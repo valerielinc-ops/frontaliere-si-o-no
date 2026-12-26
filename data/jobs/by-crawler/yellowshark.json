@@ -3298,7 +3298,8 @@
           "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch"
         ],
         "de": [
-          "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch"
+          "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch",
+          "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch-biic31"
         ]
       },
       "firstSeenAt": "2026-10-27T10:04:29.478Z",
@@ -61910,7 +61911,7 @@
       "slug": "falegname-m-f-yellowshark-ag-aarau-ag",
       "slugByLocale": {
         "it": "falegname-m-f-yellowshark-ag-aarau-ag",
-        "en": "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963",
+        "en": "carpenter-m-f-yellowshark-ag-aarau-ag",
         "de": "schreiner-m-w-aarau-ag-yellowshark-ch",
         "fr": "menuisier-h-f-yellowshark-ag-aarau-ag"
       },
@@ -61957,7 +61958,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "schreiner-m-w-aarau-ag-yellowshark-ch",
-        "carpenter-m-f-yellowshark-ag-aarau-ag"
+        "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -61965,7 +61966,7 @@
         ],
         "en": [
           "schreiner-m-w-aarau-ag-yellowshark-ch",
-          "carpenter-m-f-yellowshark-ag-aarau-ag"
+          "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963"
         ],
         "fr": [
           "schreiner-m-w-aarau-ag-yellowshark-ch"
@@ -69535,11 +69536,11 @@
     },
     {
       "id": "yellowshark-daf56209df4b",
-      "slug": "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch",
+      "slug": "automazione-automatica-idraulica-e-industriale-m-f-100-yellowshark-ag-bern-be-727fa3",
       "slugByLocale": {
         "de": "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch",
-        "it": "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch",
-        "en": "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch",
+        "it": "automazione-automatica-idraulica-e-industriale-m-f-100-yellowshark-ag-bern-be-727fa3",
+        "en": "automatic-hydraulics-industrial-automation-m-f-100-yellowshark-ag-bern-be-727fa3",
         "fr": "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch"
       },
       "company": "yellowshark AG",
@@ -69602,7 +69603,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T09:22:38.537Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-27T10:04:29.478Z"
+      "firstSeenAt": "2026-10-27T10:04:29.478Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch"
+        ],
+        "en": [
+          "automatiker-hydraulik-038-industrielle-automation-m-w-100-bern-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-dc9bf81f192d",
@@ -69691,12 +69700,12 @@
     },
     {
       "id": "yellowshark-be1d1e549ced",
-      "slug": "structural-engineer-stahlbau-038-piping-m-w-100-pratteln-bl-yellowshark-ch",
+      "slug": "ingegnere-strutturale-per-carpenteria-metallica-e-piping-m-f-100-yellowshark-ag-pratteln-bl",
       "slugByLocale": {
         "de": "structural-engineer-stahlbau-038-piping-m-w-100-pratteln-bl-yellowshark-ch",
-        "it": "structural-engineer-stahlbau-038-piping-m-w-100-pratteln-bl-yellowshark-ch",
+        "it": "ingegnere-strutturale-per-carpenteria-metallica-e-piping-m-f-100-yellowshark-ag-pratteln-bl",
         "en": "structural-engineer-stahlbau-038-piping-m-w-100-pratteln-bl-yellowshark-ch",
-        "fr": "structural-engineer-stahlbau-038-piping-m-w-100-pratteln-bl-yellowshark-ch"
+        "fr": "ingenieur-e-en-structures-construction-metallique-et-tuyauterie-h-f-100-yellowshark-ag-pratteln-bl"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69758,16 +69767,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:22:38.318Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:22:38.318Z"
+      "firstSeenAt": "2026-12-26T09:22:38.318Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "structural-engineer-stahlbau-038-piping-m-w-100-pratteln-bl-yellowshark-ch"
+        ],
+        "fr": [
+          "structural-engineer-stahlbau-038-piping-m-w-100-pratteln-bl-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-2a940866fe3b",
-      "slug": "senior-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch",
+      "slug": "tecnico-di-montaggio-senior-80-100-m-f-yellowshark-ag-arbon-tg",
       "slugByLocale": {
         "de": "senior-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch",
-        "it": "senior-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch",
-        "en": "senior-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch",
-        "fr": "senior-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch"
+        "it": "tecnico-di-montaggio-senior-80-100-m-f-yellowshark-ag-arbon-tg",
+        "en": "senior-assembly-technician-80-100-m-f-yellowshark-ag-arbon-tg",
+        "fr": "technicien-principal-d-assemblage-80-100-h-f-yellowshark-ag-arbon-tg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69829,7 +69846,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:22:38.317Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:22:38.317Z"
+      "firstSeenAt": "2026-12-26T09:22:38.317Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch"
+        ],
+        "en": [
+          "senior-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch"
+        ],
+        "fr": [
+          "senior-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-6fa0c8ab75f1",
@@ -69904,12 +69932,12 @@
     },
     {
       "id": "yellowshark-e9206e99dc3f",
-      "slug": "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch",
+      "slug": "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen-so",
       "slugByLocale": {
         "de": "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch",
-        "it": "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch",
-        "en": "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch",
-        "fr": "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch"
+        "it": "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen-so",
+        "en": "back-office-clerk-french-100-yellowshark-ag-oensingen-so",
+        "fr": "employe-e-de-back-office-francais-100-yellowshark-ag-oensingen-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69971,16 +69999,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:22:38.316Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-10T10:07:26.896Z"
+      "firstSeenAt": "2026-11-10T10:07:26.896Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-6c7d68a37c5d",
-      "slug": "ict-systemadministrator-m-w-d-80-100-derendingen-so-yellowshark-ch",
+      "slug": "amministratore-di-sistema-ict-m-f-d-80-100-yellowshark-ag-derendingen-so",
       "slugByLocale": {
         "de": "ict-systemadministrator-m-w-d-80-100-derendingen-so-yellowshark-ch",
-        "it": "ict-systemadministrator-m-w-d-80-100-derendingen-so-yellowshark-ch",
-        "en": "ict-systemadministrator-m-w-d-80-100-derendingen-so-yellowshark-ch",
-        "fr": "ict-systemadministrator-m-w-d-80-100-derendingen-so-yellowshark-ch"
+        "it": "amministratore-di-sistema-ict-m-f-d-80-100-yellowshark-ag-derendingen-so",
+        "en": "ict-system-administrator-m-f-d-80-100-yellowshark-ag-derendingen-so",
+        "fr": "administrateur-systeme-tic-h-f-d-80-100-yellowshark-ag-derendingen-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70042,7 +70081,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:22:38.314Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:22:38.314Z"
+      "firstSeenAt": "2026-12-26T09:22:38.314Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-systemadministrator-m-w-d-80-100-derendingen-so-yellowshark-ch"
+        ],
+        "en": [
+          "ict-systemadministrator-m-w-d-80-100-derendingen-so-yellowshark-ch"
+        ],
+        "fr": [
+          "ict-systemadministrator-m-w-d-80-100-derendingen-so-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-36b1b29fee54",
@@ -70210,12 +70260,12 @@
     },
     {
       "id": "yellowshark-0b1b0432b537",
-      "slug": "disponent-m-w-d-80-100-yellowshark-ag-lenzburg",
+      "slug": "dotato-di-m-f-80-100-yellowshark-ag-lenzburg-ag",
       "slugByLocale": {
         "de": "disponent-m-w-80-100-lenzburg-ag-yellowshark-ch",
-        "it": "disponent-m-w-d-80-100-yellowshark-ag-lenzburg",
+        "it": "dotato-di-m-f-80-100-yellowshark-ag-lenzburg-ag",
         "en": "disponent-m-w-80-100-lenzburg-ag-yellowshark-ch",
-        "fr": "disponent-m-w-80-100-lenzburg-ag-yellowshark-ch"
+        "fr": "composant-h-f-80-100-yellowshark-ag-lenzburg-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70262,10 +70312,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "disponent-m-w-80-100-lenzburg-ag-yellowshark-ch",
+          "disponent-m-w-d-80-100-yellowshark-ag-lenzburg"
+        ],
+        "fr": [
+          "disponent-m-w-d-80-100-yellowshark-ag-lenzburg",
           "disponent-m-w-80-100-lenzburg-ag-yellowshark-ch"
+        ],
+        "en": [
+          "disponent-m-w-d-80-100-yellowshark-ag-lenzburg"
+        ],
+        "de": [
+          "disponent-m-w-d-80-100-yellowshark-ag-lenzburg"
         ]
       },
       "previousSlugs": [
+        "disponent-m-w-d-80-100-yellowshark-ag-lenzburg",
         "disponent-m-w-80-100-lenzburg-ag-yellowshark-ch"
       ],
       "salaryMin": 62500,
@@ -70289,12 +70351,12 @@
     },
     {
       "id": "yellowshark-e53927c5ab5b",
-      "slug": "elektroniker-m-w-80-100-wettingen-ag-yellowshark-ch",
+      "slug": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-wettingen-ag",
       "slugByLocale": {
         "de": "elektroniker-m-w-80-100-wettingen-ag-yellowshark-ch",
-        "it": "elektroniker-m-w-80-100-wettingen-ag-yellowshark-ch",
-        "en": "elektroniker-m-w-80-100-wettingen-ag-yellowshark-ch",
-        "fr": "elektroniker-m-w-80-100-wettingen-ag-yellowshark-ch"
+        "it": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-wettingen-ag",
+        "en": "electronics-engineer-m-f-80-100-yellowshark-ag-wettingen-ag",
+        "fr": "ingenieur-electronique-h-f-80-100-yellowshark-ag-wettingen-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70356,7 +70418,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:22:38.310Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:22:38.310Z"
+      "firstSeenAt": "2026-12-26T09:22:38.310Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektroniker-m-w-80-100-wettingen-ag-yellowshark-ch"
+        ],
+        "en": [
+          "elektroniker-m-w-80-100-wettingen-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "elektroniker-m-w-80-100-wettingen-ag-yellowshark-ch"
+        ]
+      }
     }
   ]
 }

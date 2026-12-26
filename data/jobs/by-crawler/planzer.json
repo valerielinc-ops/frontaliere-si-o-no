@@ -704,10 +704,10 @@
     },
     {
       "id": "planzer-f1dd38f5e2a0",
-      "slug": "sachbearbeiter-administration-m-w-d-planzer-zurich",
+      "slug": "amministrazione-del-personale-m-f-d-planzer-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-administration-m-w-d-planzer-zurich",
-        "it": "sachbearbeiter-administration-m-w-d-planzer-zurich",
+        "it": "amministrazione-del-personale-m-f-d-planzer-zurich",
         "en": "sachbearbeiter-administration-m-w-d-planzer-zurich",
         "fr": "sachbearbeiter-administration-m-w-d-planzer-zurich"
       },
@@ -772,14 +772,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-26T09:51:47.332Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:51:47.332Z"
+      "firstSeenAt": "2026-12-26T09:51:47.332Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-administration-m-w-d-planzer-zurich"
+        ]
+      }
     },
     {
       "id": "planzer-f8fef97c48cd",
-      "slug": "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach",
+      "slug": "responsabile-flotta-e-operazioni-m-f-d-planzer-kallnach",
       "slugByLocale": {
         "de": "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach",
-        "it": "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach",
+        "it": "responsabile-flotta-e-operazioni-m-f-d-planzer-kallnach",
         "en": "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach",
         "fr": "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach"
       },
@@ -830,10 +835,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach"
+          "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach",
+          "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach"
+        ],
+        "en": [
+          "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach"
+        ],
+        "de": [
+          "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach"
+        ],
+        "fr": [
+          "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach"
         ]
       },
       "previousSlugs": [
+        "betriebsleiter-fuhrpark-e-betrieb-m-w-d-planzer-kallnach",
         "betriebsleiter-fuhrpark-und-betrieb-m-w-d-planzer-kallnach"
       ],
       "salaryMin": 73500,

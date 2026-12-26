@@ -10884,8 +10884,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-unterhaltsreinigung-equans-basel",
         "it": "collaboratore-trice-unterhaltsreinigung-equans-switzerland-basel",
-        "en": "mitarbeiter-in-unterhaltsreinigung-equans-basel",
-        "fr": "mitarbeiter-in-unterhaltsreinigung-equans-basel"
+        "en": "maintenance-cleaner-equans-switzerland-basel",
+        "fr": "agent-e-de-nettoyage-d-entretien-equans-switzerland-basel"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10933,6 +10933,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-unterhaltsreinigung-equans-basel"
+        ],
+        "en": [
+          "mitarbeiter-in-unterhaltsreinigung-equans-basel"
+        ],
+        "fr": [
           "mitarbeiter-in-unterhaltsreinigung-equans-basel"
         ]
       },

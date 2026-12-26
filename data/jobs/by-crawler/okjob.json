@@ -425,8 +425,8 @@
       "slug": "operaio-metalmeccanico-esperienza-rettifiche-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a0cba073",
       "slugByLocale": {
         "it": "operaio-metalmeccanico-esperienza-rettifiche-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a0cba073",
-        "en": "operaio-metalmeccanico-esperienza-rettifiche-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a0cba073",
-        "de": "operaio-metalmeccanico-esperienza-rettifiche-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a0cba073",
+        "en": "operaio-metalmeccanico-experiences-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a0cba073",
+        "de": "operaio-metalmeccanico-erlebnisse-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a0cba073",
         "fr": "operaio-metalmeccanico-esperienza-rettifiche-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a0cba073"
       },
       "slugDisambiguator": "a0cba073",
@@ -490,16 +490,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:03:12.898Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:03:12.898Z"
+      "firstSeenAt": "2026-12-26T09:03:12.898Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operaio-metalmeccanico-esperienza-rettifiche-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a0cba073"
+        ],
+        "de": [
+          "operaio-metalmeccanico-esperienza-rettifiche-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a0cba073"
+        ]
+      }
     },
     {
       "id": "okjob-5f7fbb6e4253",
       "slug": "gessatore-trice-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e",
       "slugByLocale": {
         "it": "gessatore-trice-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e",
-        "en": "gessatore-trice-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e",
-        "de": "gessatore-trice-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e",
-        "fr": "gessatore-trice-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e"
+        "en": "plasterer-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e",
+        "de": "stuckateur-in-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e",
+        "fr": "gessatore-chaine-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e"
       },
       "slugDisambiguator": "5f7fbb6e",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -562,7 +570,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:03:12.897Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T09:03:12.897Z"
+      "firstSeenAt": "2026-12-26T09:03:12.897Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "gessatore-trice-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e"
+        ],
+        "de": [
+          "gessatore-trice-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e"
+        ],
+        "fr": [
+          "gessatore-trice-ok-job-sa-succursale-di-mendrisio-mendrisio-5f7fbb6e"
+        ]
+      }
     },
     {
       "id": "okjob-7d562cc021ac",

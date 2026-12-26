@@ -273399,12 +273399,12 @@
     },
     {
       "id": "fachkraft-0730cb597dd4",
-      "slug": "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft",
+      "slug": "intonacatore-trice-operaio-a-ausiliario-a-costruzione-a-secco-lavori-di-intonacatura-a-umido-fachkraft-ch-gmbh",
       "slugByLocale": {
         "de": "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft",
-        "it": "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft",
-        "en": "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft",
-        "fr": "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
+        "it": "intonacatore-trice-operaio-a-ausiliario-a-costruzione-a-secco-lavori-di-intonacatura-a-umido-fachkraft-ch-gmbh",
+        "en": "plasterer-laborer-drywall-wet-plastering-work-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
+        "fr": "platrier-ere-ouvrier-ere-auxiliaire-construction-a-sec-travaux-de-platrerie-humide-fachkraft-ch-gmbh-schaffhausen"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -273467,16 +273467,27 @@
       "validThrough": "2027-03-26T10:36:45.820Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T10:36:45.820Z",
-      "translationHoldSince": "2026-12-26T10:38:07.065Z"
+      "translationHoldReleasedAt": "2026-12-26T16:54:31.829Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
+        ],
+        "en": [
+          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
+        ],
+        "fr": [
+          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
+        ]
+      }
     },
     {
       "id": "fachkraft-6e35ecc81c8f",
-      "slug": "gipser-in-per-trockenbau-e-nassputz-fachkraft-ch-gmbh-schaffhausen",
+      "slug": "intonacatore-trice-per-cartongesso-e-intonaco-umido-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-fachkraft-ch",
-        "it": "gipser-in-per-trockenbau-e-nassputz-fachkraft-ch-gmbh-schaffhausen",
-        "en": "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-fachkraft-ch",
-        "fr": "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-fachkraft-ch"
+        "it": "intonacatore-trice-per-cartongesso-e-intonaco-umido-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
+        "en": "plasterer-for-drywall-and-wet-plaster-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
+        "fr": "platrier-ere-en-construction-a-sec-et-enduits-humides-fachkraft-ch-gmbh-schaffhausen-schaffhausen"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -273522,10 +273533,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-fachkraft-ch",
+          "gipser-in-per-trockenbau-e-nassputz-fachkraft-ch-gmbh-schaffhausen"
+        ],
+        "en": [
+          "gipser-in-per-trockenbau-e-nassputz-fachkraft-ch-gmbh-schaffhausen",
           "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-fachkraft-ch"
+        ],
+        "fr": [
+          "gipser-in-per-trockenbau-e-nassputz-fachkraft-ch-gmbh-schaffhausen",
+          "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-fachkraft-ch"
+        ],
+        "de": [
+          "gipser-in-per-trockenbau-e-nassputz-fachkraft-ch-gmbh-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "gipser-in-per-trockenbau-e-nassputz-fachkraft-ch-gmbh-schaffhausen",
         "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-fachkraft-ch"
       ],
       "salaryMin": 58000,
@@ -273547,7 +273571,7 @@
       "validThrough": "2027-03-26T10:36:45.814Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-26T15:25:37.519Z",
-      "translationHoldSince": "2026-12-26T10:38:07.065Z"
+      "translationHoldReleasedAt": "2026-12-26T16:54:31.829Z"
     }
   ]
 }

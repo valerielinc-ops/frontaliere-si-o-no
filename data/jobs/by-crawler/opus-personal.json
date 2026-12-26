@@ -25836,12 +25836,12 @@
     },
     {
       "id": "opus-personal-4d9f7a593475",
-      "slug": "monteur-en-chauffage-cfc-h-f-vs-valais-opus-personal-ch",
+      "slug": "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-vs-valais",
       "slugByLocale": {
         "fr": "monteur-en-chauffage-cfc-h-f-vs-valais-opus-personal-ch",
-        "it": "monteur-en-chauffage-cfc-h-f-vs-valais-opus-personal-ch",
-        "en": "monteur-en-chauffage-cfc-h-f-vs-valais-opus-personal-ch",
-        "de": "monteur-en-chauffage-cfc-h-f-vs-valais-opus-personal-ch"
+        "it": "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-vs-valais",
+        "en": "heating-mount-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-vs-valais",
+        "de": "heizvorrichtung-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-vs-valais"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -25889,27 +25889,24 @@
       },
       "previousSlugs": [
         "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais",
-        "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-vs-valais",
-        "heating-mount-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-vs-valais",
-        "heizvorrichtung-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-vs-valais",
         "heating-mount-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais",
         "heizvorrichtung-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais",
         "monteur-en-chauffage-cfc-h-f-region-vs-valais-opus-personal-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-vs-valais",
-          "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais"
+          "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais",
+          "monteur-en-chauffage-cfc-h-f-vs-valais-opus-personal-ch"
         ],
         "en": [
           "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais",
-          "heating-mount-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-vs-valais",
-          "heating-mount-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais"
+          "heating-mount-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais",
+          "monteur-en-chauffage-cfc-h-f-vs-valais-opus-personal-ch"
         ],
         "de": [
           "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais",
-          "heizvorrichtung-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-vs-valais",
-          "heizvorrichtung-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais"
+          "heizvorrichtung-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais",
+          "monteur-en-chauffage-cfc-h-f-vs-valais-opus-personal-ch"
         ],
         "fr": [
           "montaggio-di-riscaldamento-cfc-m-f-opus-personal-ag-zweigniederlassung-altdorf-region-vs-valais",
@@ -26120,10 +26117,10 @@
     },
     {
       "id": "opus-personal-1e8d39092df7",
-      "slug": "automatikmonteur-in-efz-ow-obwalden-opus-personal-ch",
+      "slug": "automatikmonteur-in-cfc-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
       "slugByLocale": {
         "de": "automatikmonteur-in-efz-ow-obwalden-opus-personal-ch",
-        "it": "automatikmonteur-in-efz-ow-obwalden-opus-personal-ch",
+        "it": "automatikmonteur-in-cfc-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "en": "automatikmonteur-in-efz-ow-obwalden-opus-personal-ch",
         "fr": "automatikmonteur-in-efz-ow-obwalden-opus-personal-ch"
       },
@@ -26179,7 +26176,8 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "efz-meccanico-automatico-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "efz-meccanico-automatico-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+          "automatikmonteur-in-efz-ow-obwalden-opus-personal-ch"
         ],
         "en": [
           "automatic-mechanic-efz-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
@@ -26459,12 +26457,12 @@
     },
     {
       "id": "opus-personal-37e864b41e23",
-      "slug": "elektromonteur-efz-eba-m-w-ow-obwalden-opus-personal-ch",
+      "slug": "elektromonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
       "slugByLocale": {
         "de": "elektromonteur-efz-eba-m-w-ow-obwalden-opus-personal-ch",
-        "it": "elektromonteur-efz-eba-m-w-ow-obwalden-opus-personal-ch",
-        "en": "elektromonteur-efz-eba-m-w-ow-obwalden-opus-personal-ch",
-        "fr": "elektromonteur-efz-eba-m-w-ow-obwalden-opus-personal-ch"
+        "it": "elektromonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+        "en": "electrical-installer-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+        "fr": "installation-electrique-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -26511,19 +26509,18 @@
         "de": []
       },
       "previousSlugs": [
-        "elektromonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-        "electrical-installer-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "installateur-electrique-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elektromonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "elektromonteur-efz-eba-m-w-ow-obwalden-opus-personal-ch"
         ],
         "en": [
-          "electrical-installer-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "elektromonteur-efz-eba-m-w-ow-obwalden-opus-personal-ch"
         ],
         "fr": [
-          "installateur-electrique-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "installateur-electrique-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+          "elektromonteur-efz-eba-m-w-ow-obwalden-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,
@@ -26546,10 +26543,10 @@
     },
     {
       "id": "opus-personal-0bf548ffae92",
-      "slug": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch",
+      "slug": "schreiner-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
       "slugByLocale": {
         "de": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch",
-        "it": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch",
+        "it": "schreiner-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "en": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch",
         "fr": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch"
       },
@@ -26605,7 +26602,8 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "falegname-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "falegname-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+          "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch"
         ],
         "en": [
           "carpenter-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
@@ -26634,12 +26632,12 @@
     },
     {
       "id": "opus-personal-10dbd77d02fa",
-      "slug": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch",
+      "slug": "heizungsmonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
       "slugByLocale": {
         "de": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch",
-        "it": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch",
-        "en": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch",
-        "fr": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch"
+        "it": "heizungsmonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "en": "heating-installer-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "fr": "installateur-de-chauffage-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -26687,19 +26685,18 @@
       },
       "needsRetranslation": true,
       "previousSlugs": [
-        "tecnico-del-riscaldamento-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "heating-installer-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "installateur-de-chauffage-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+        "tecnico-del-riscaldamento-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "tecnico-del-riscaldamento-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "tecnico-del-riscaldamento-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+          "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch"
         ],
         "en": [
-          "heating-installer-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch"
         ],
         "fr": [
-          "installateur-de-chauffage-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,
