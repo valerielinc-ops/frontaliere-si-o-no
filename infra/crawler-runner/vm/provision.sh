@@ -7,7 +7,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 P=frontaliere-ticino
 R=europe-west6
-# La VM dei crawler sta a Milano. Ritorno a Zurigo (la VM e il suo disco restano li', spenti):
+# La VM dei crawler sta a Milano. Ritorno a Zurigo (la VM di la' e' stata eliminata il 26-12-2026: lo script la ricrea):
 #   CRAWLER_VM_ZONE=europe-west6-a infra/crawler-runner/vm/provision.sh
 # ripunta i due Scheduler; non serve ricreare niente.
 Z="${CRAWLER_VM_ZONE:-europe-west8-c}"

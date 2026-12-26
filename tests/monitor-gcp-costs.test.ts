@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   breakdownSeries,
   COST_DRIVERS,
+  DAILY_COST_DRIVER,
   dailyGrowth,
   evaluateCostDrivers,
   GCP_COST_ISSUE_TITLE,
   measureCostDrivers,
+  measureDailyCost,
   renderCostReport,
   STORAGE_DRIVER,
   sumSeries,
@@ -24,6 +26,7 @@ const syntheticOverThreshold = {
   'cloud-run-instance-time': { value: threshold('cloud-run-instance-time') + 1, breakdown: [{ name: 'synthetic-private-service-marker', value: 1 }] },
   'firebase-storage-egress': { value: 0 },
   'firestore-storage-growth': { value: 0, level: 0 },
+  'gcp-daily-cost': { value: 0 },
 };
 
 describe('GCP cost monitor: evaluation', () => {
@@ -42,6 +45,7 @@ describe('GCP cost monitor: evaluation', () => {
       'cloud-run-instance-time': { value: 1 },
       'firebase-storage-egress': { value: 1 },
       'firestore-storage-growth': { value: 0, level: 1 },
+      'gcp-daily-cost': { value: 1 },
     });
     expect(evaluation.breaches).toEqual([]);
   });
@@ -207,7 +211,7 @@ describe('GCP cost monitor: Cloud Monitoring calls', () => {
       json: async () => (url.includes('write_ops_count') ? { timeSeries: [] } : healthyBody(url)),
     });
     const { measurements } = await measureCostDrivers({ fetchImpl: fetchImpl as never, token: 't' });
-    const evaluation = evaluateCostDrivers(measurements);
+    const evaluation = evaluateCostDrivers({ ...measurements, 'gcp-daily-cost': { value: 1 } });
     expect(evaluation.missing.map((row) => row.driver.key)).toEqual(['firestore-writes']);
     expect(renderCostReport(evaluation)).toContain('measurements and diagnostics are withheld');
   });
@@ -231,7 +235,7 @@ describe('GCP cost monitor: Cloud Monitoring calls', () => {
       json: async () => (url.includes('data_and_index_storage_bytes') ? { timeSeries: [{ points: [point(27)] }] } : healthyBody(url)),
     });
     const { measurements } = await measureCostDrivers({ fetchImpl: fetchImpl as never, token: 't' });
-    expect(evaluateCostDrivers(measurements).missing.map((row) => row.driver.key)).toEqual([STORAGE_DRIVER.key]);
+    expect(evaluateCostDrivers({ ...measurements, 'gcp-daily-cost': { value: 1 } }).missing.map((row) => row.driver.key)).toEqual([STORAGE_DRIVER.key]);
   });
 
   it('reports a point without a readable value as missing', () => {
@@ -260,5 +264,35 @@ describe('GCP cost monitor: thresholds apply to the project total', () => {
     expect(egress(3, 3)).toEqual(['cloud-run-egress']);
     expect(egress(6)).toEqual(['cloud-run-egress']);
     expect(egress(2, 2)).toEqual([]);
+  });
+});
+
+describe('GCP cost monitor: billed cost', () => {
+  const now = new Date('2020-01-08T09:00:00Z');
+  const answer = (rows: [string, number][], extra = {}) => (async () => ({
+    ok: true, status: 200, json: async () => ({ jobComplete: true, rows: rows.map(([day, cost]) => ({ f: [{ v: day }, { v: String(cost) }] })), ...extra }),
+  })) as never;
+
+  it('takes the highest of the last two full days', async () => {
+    const bodies: any[] = [];
+    const fetchImpl = (async (_url: string, init: any) => {
+      bodies.push(JSON.parse(init.body));
+      return (answer([['2020-01-06', 3], ['2020-01-07', 9]]) as any)();
+    }) as never;
+    const measured = await measureDailyCost({ fetchImpl, token: 't', now });
+    expect(measured.value).toBe(9);
+    expect(bodies[0].queryParameters[0].parameterValue.value).toBe('2020-01-08');
+    expect(evaluateCostDrivers({ [DAILY_COST_DRIVER.key]: measured }, [DAILY_COST_DRIVER]).breaches).toHaveLength(1);
+  });
+
+  it('is missing, not zero, when the settled day is not in the export', async () => {
+    const measured = await measureDailyCost({ fetchImpl: answer([['2020-01-07', 2]]), token: 't', now });
+    expect(evaluateCostDrivers({ [DAILY_COST_DRIVER.key]: measured }, [DAILY_COST_DRIVER]).missing).toHaveLength(1);
+  });
+
+  it('fails when the query is refused or not completed', async () => {
+    await expect(measureDailyCost({ fetchImpl: answer([], { jobComplete: false }), token: 't', now })).rejects.toThrow(/not completed/);
+    const denied = (async () => ({ ok: false, status: 403, json: async () => ({ error: { message: 'Access Denied' } }) })) as never;
+    await expect(measureDailyCost({ fetchImpl: denied, token: 't', now })).rejects.toThrow(/HTTP 403 Access Denied/);
   });
 });

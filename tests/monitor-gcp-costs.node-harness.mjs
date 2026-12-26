@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import {
   breakdownSeries,
   COST_DRIVERS,
+  DAILY_COST_DRIVER,
   dailyGrowth,
   evaluateCostDrivers,
   GCP_COST_ISSUE_TITLE,
   measureCostDrivers,
+  measureDailyCost,
   renderCostReport,
   STORAGE_DRIVER,
   sumSeries,
@@ -23,6 +25,7 @@ const syntheticOverThreshold = {
   'cloud-run-instance-time': { value: threshold('cloud-run-instance-time') + 1, breakdown: [{ name: 'synthetic-private-service-marker', value: 1 }] },
   'firebase-storage-egress': { value: 0 },
   'firestore-storage-growth': { value: 0, level: 0 },
+  'gcp-daily-cost': { value: 0 },
 };
 
 async function testOverThresholdEvaluation() {
@@ -40,6 +43,7 @@ async function testNormalEvaluation() {
     'cloud-run-instance-time': { value: 1 },
     'firebase-storage-egress': { value: 1 },
     'firestore-storage-growth': { value: 0, level: 1 },
+    'gcp-daily-cost': { value: 1 },
   });
   assert.deepEqual(evaluation.breaches, []);
 }
@@ -194,7 +198,7 @@ async function testMissingSeries() {
     json: async () => (url.includes('write_ops_count') ? { timeSeries: [] } : healthyBody(url)),
   });
   const { measurements } = await measureCostDrivers({ fetchImpl, token: 't' });
-  const evaluation = evaluateCostDrivers(measurements);
+  const evaluation = evaluateCostDrivers({ ...measurements, 'gcp-daily-cost': { value: 1 } });
   assert.deepEqual(evaluation.missing.map((row) => row.driver.key), ['firestore-writes']);
   assert.ok(renderCostReport(evaluation).includes('measurements and diagnostics are withheld'));
 }
@@ -206,7 +210,7 @@ async function testSingleStorageObservation() {
     json: async () => (url.includes('data_and_index_storage_bytes') ? { timeSeries: [{ points: [point(27)] }] } : healthyBody(url)),
   });
   const { measurements } = await measureCostDrivers({ fetchImpl, token: 't' });
-  assert.deepEqual(evaluateCostDrivers(measurements).missing.map((row) => row.driver.key), [STORAGE_DRIVER.key]);
+  assert.deepEqual(evaluateCostDrivers({ ...measurements, 'gcp-daily-cost': { value: 1 } }).missing.map((row) => row.driver.key), [STORAGE_DRIVER.key]);
 }
 
 async function testUnreadablePoint() {
@@ -245,7 +249,19 @@ async function testRequestAndStorageThresholds() {
   assert.deepEqual(evaluation.breaches.map((row) => row.driver.key), ['firebase-storage-egress']);
 }
 
+async function testDailyCost() {
+  const now = new Date('2020-01-08T09:00:00Z');
+  const answer = (rows) => async () => ({
+    ok: true, status: 200, json: async () => ({ jobComplete: true, rows: rows.map(([day, cost]) => ({ f: [{ v: day }, { v: String(cost) }] })) }),
+  });
+  const over = await measureDailyCost({ fetchImpl: answer([['2020-01-06', 3], ['2020-01-07', 9]]), token: 't', now });
+  assert.equal(evaluateCostDrivers({ [DAILY_COST_DRIVER.key]: over }, [DAILY_COST_DRIVER]).breaches.length, 1);
+  const partial = await measureDailyCost({ fetchImpl: answer([['2020-01-07', 2]]), token: 't', now });
+  assert.equal(evaluateCostDrivers({ [DAILY_COST_DRIVER.key]: partial }, [DAILY_COST_DRIVER]).missing.length, 1);
+}
+
 const tests = [
+  ['billed daily cost', testDailyCost],
   ['synthetic over-threshold evaluation', testOverThresholdEvaluation],
   ['normal evaluation', testNormalEvaluation],
   ['missing driver', testMissingDriver],
