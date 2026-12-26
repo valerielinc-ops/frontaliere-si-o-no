@@ -23,6 +23,7 @@ import {
 } from '@/services/oneTapCooldown';
 import {
  hasFirebaseAuthPersistence,
+ hasStoredFirebaseAuthUser,
  setFirebaseAuthSessionMarker,
 } from '@/services/firebaseAuthPersistence';
 import {
@@ -167,6 +168,26 @@ async function ensureFirebaseAuth(): Promise<void> {
 
 function getAuthInstance(): any {
  return _auth;
+}
+
+/**
+ * Whether this page has, or may be about to have, a Firebase user: Auth loaded
+ * or loading, a session on disk, a link or a redirect return that signs in.
+ * Unknown counts as yes.
+ */
+function mayHaveAuthUser(): boolean {
+ if (getAuthInstance() || _firebaseAuthLoading || shouldStartAuthImmediately()) return true;
+ try {
+  return Boolean(window.sessionStorage.getItem('auth_redirect_provider'))
+   || hasStoredFirebaseAuthUser(window.localStorage);
+ } catch {
+  return true;
+ }
+}
+
+/** Phones sign in with a redirect (popups are often blocked there), the others with a popup. */
+function signsInByRedirect(): boolean {
+ return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
 }
 
 /** The session Firebase restored in this browser (after authStateReady), or null. */
@@ -461,9 +482,7 @@ export async function signInWithGoogle(
  googleProvider.setCustomParameters({ prompt: 'select_account' });
 
  // Mobile: redirect is more reliable (popups often blocked by browser)
- const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(
- navigator.userAgent
- );
+ const isMobile = signsInByRedirect();
  if (isMobile) {
  setAuthRedirectState('google');
  logAuthDebug('google:redirect:start', {
@@ -1010,7 +1029,7 @@ export async function signInWithFacebook(attribution?: AuthAttributionContext | 
  facebookProvider.setCustomParameters({ display: 'popup' });
 
  // Mobile browsers: use redirect
- const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+ const isMobile = signsInByRedirect();
  
  if (isMobile) {
  sessionStorage.setItem('auth_redirect_path', window.location.pathname + window.location.search);
@@ -1081,7 +1100,7 @@ export async function reAuthFacebook(): Promise<any | null> {
  facebookProvider.addScope('user_birthday');
  facebookProvider.setCustomParameters({ display: 'popup', auth_type: 'rerequest' });
 
- const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+ const isMobile = signsInByRedirect();
 
  if (isMobile) {
  sessionStorage.setItem('auth_redirect_path', window.location.pathname + window.location.search);
@@ -1618,6 +1637,7 @@ function scheduleAuthObserver() {
  authObserverScheduled = true;
  const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
  let timer: ReturnType<typeof setTimeout> | undefined;
+ let started = false;
  const stopWaiting = () => {
   clearTimeout(timer);
   window.removeEventListener('auth:eager', startAuth);
@@ -1626,10 +1646,22 @@ function scheduleAuthObserver() {
  const onInteraction = () => {
   clearTimeout(timer);
   for (const event of events) window.removeEventListener(event, onInteraction, true);
-  timer = setTimeout(startAuth, 100);
+  // With a popup Auth has to be ready by the click, or the browser blocks the
+  // window; a stored session is restored as soon as before. Otherwise Auth
+  // lets the interaction be served first.
+  timer = signsInByRedirect() && !hasStoredFirebaseAuthUser(window.localStorage)
+   ? setTimeout(startWhenIdle, 1000)
+   : setTimeout(startAuth, 100);
+ };
+ const startWhenIdle = () => {
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(() => startAuth(), { timeout: 3000 });
+  else startAuth();
  };
 
  const startAuth = () => {
+ // An idle callback already queued can fire after 'auth:eager' started Auth.
+ if (started) return;
+ started = true;
  stopWaiting();
  logAuthDebug('useAuth:startAuth', {
  redirectProvider: sessionStorage.getItem('auth_redirect_provider'),
@@ -2038,6 +2070,10 @@ async function handleOneTapResponse(response: OneTapResponse): Promise<void> {
  oneTapPromptActive = false;
  let signedIn = false;
  try {
+ // The prompt may not have loaded Auth, and a tap on Google's dialog never
+ // reaches the page: start useAuth's listener now, or the interface stays
+ // signed out until the next interaction.
+ eagerAuth();
  await ensureFirebaseAuth();
  const authInstance = getAuthInstance();
  if (!authInstance || !_authModule) return;
@@ -2111,7 +2147,9 @@ export async function promptOneTap(options: { surface?: string } = {}): Promise<
   trackOneTapMetric('blocked', `surface=${surface}|reason=autologin`);
   return;
  }
- await ensureFirebaseAuth();
+ // Here Auth is only needed to find a user who is already there. With no trace
+ // of one the SDK and its iframe wait: the credential callback loads them.
+ if (mayHaveAuthUser()) await ensureFirebaseAuth();
  const authInstance = getAuthInstance();
  if (authInstance?.currentUser) {
   trackOneTapMetric('blocked', `surface=${surface}|reason=authenticated`);
