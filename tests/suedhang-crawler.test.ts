@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { buildJobPostingSchema } from '../build-plugins/shared/jobPostingSchema';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   fetchAllSuedhangJobs,
@@ -80,12 +81,25 @@ describe('Südhang public publication inventory', () => {
     await expect(fetchAllSuedhangJobs({ fetchInventory: async () => [publication, second] })).rejects.toThrow();
   });
 
-  it.each([null, 'invalid'])('preserves unknown workload without assuming full-time (%s)', async (workload) => {
-    const jobs = await fetchAllSuedhangJobs({
+  it('uses the public part-time workload even when the technical field is null', async () => {
+    const [job] = await fetchAllSuedhangJobs({
+      fetchInventory: async () => [{ ...publication, PositionLevelOfEmployment: null }],
+    });
+    expect(job).toMatchObject({ pensum: '80%', employmentType: 'PART_TIME' });
+  });
+
+  it.each([null, 'invalid'])('keeps unknown workload in the slice and applies the schema fallback (%s)', async (workload) => {
+    const [job] = await fetchAllSuedhangJobs({
       fetchInventory: async () => [{ ...publication, PositionLevelOfEmployment: null, Designation02: workload }],
     });
-    expect(jobs[0]).toMatchObject({ contract: 'other', employmentType: 'OTHER' });
-    expect(jobs[0]).not.toHaveProperty('pensum');
+    expect(job).toMatchObject({ contract: 'other', employmentType: 'OTHER' });
+    expect(job).not.toHaveProperty('pensum');
+    const schema = buildJobPostingSchema(job, {
+      locale: 'de',
+      url: 'https://frontaliereticino.ch/de/jobs-in-bern/pflegefachperson-suedhang/',
+      now: new Date('2026-10-16T12:00:00.000Z'),
+    });
+    expect(schema.employmentType).toBe('FULL_TIME');
   });
 
   it('preserves both bounds and uses the shared contract classification for a negotiable range', async () => {
