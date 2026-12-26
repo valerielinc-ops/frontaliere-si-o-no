@@ -294,6 +294,29 @@ describe('INP phases', () => {
   });
 });
 
+describe('INP script', () => {
+  const detail = (selector: string, suffix: string) => `cwv:inp:main:pointer:${selector}|ac2|cc0${suffix}`;
+
+  it('reads the script token and leaves older rows without one', () => {
+    expect(parseDetails(detail('button.cta', '|phpr|lsc|jsvendor-react'))).toMatchObject({ phase: 'pr', loadState: 'c', script: 'vendor-react' });
+    expect(parseDetails(detail('button.cta', '|phpr|lsc'))).toMatchObject({ script: null });
+  });
+
+  it('groups by script, template and device, counting unknown targets', async () => {
+    const { out } = await run(['--dry-run'], {
+      ...FULL,
+      valuedSelectors: [
+        row(['/cerca-lavoro-ticino/', detail('button.cta', '|jsvendor-react'), '480', 'mobile'], 6),
+        row(['/cerca-lavoro-ticino/', detail('unknown', '|jsvendor-react'), '480', 'mobile'], 3),
+        row(['/cerca-lavoro-ticino/', detail('button.cta', ''), '900', 'mobile'], 9),
+      ],
+    });
+    const section = out.slice(out.indexOf('#### INP per script responsabile'), out.indexOf('#### p75 INP per bersaglio'));
+    expect(section).toMatch(/\| vendor-react \|[^\n]*\| mobile \| 480[^|]*\| 9 \| 3 \|/);
+    expect(section).not.toContain('900');
+  });
+});
+
 describe('report', () => {
   it('no attribution rows → «nessun evento di attribuzione», exit 0, no comment', async () => {
     const { code, out, gh } = await run(['--comment'], { template: TEMPLATE_ROWS });
