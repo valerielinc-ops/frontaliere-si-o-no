@@ -78,7 +78,7 @@ export default function CalcolatoreTabContent() {
    shift the moment the mobile-calc chunk arrived — root cause of the
    home@mobile CLS=1.05 regression (CrUX, 28-day rolling). The compact
    SkeletonMobileCalc mirrors the real component (~260px). */}
- <div className={`md:hidden transition-opacity duration-200${isResultStale ? ' opacity-50' : ''}`}>
+ <div data-calculator className={`md:hidden transition-opacity duration-200${isResultStale ? ' opacity-50' : ''}`}>
  {isDesktopViewport === false && (
  <Suspense fallback={<SkeletonMobileCalc />}>
  <MobileCalcLayout
@@ -116,7 +116,7 @@ export default function CalcolatoreTabContent() {
      the form below the width its CHF income input + steppers need and clipped
      them on narrower desktops. 4/12 keeps the form usable; results take 8/12,
      still ample for the dual Svizzera|Italia comparison. */}
- <div className="hidden md:grid grid-cols-12 gap-6 h-full">
+ <div data-calculator className="hidden md:grid grid-cols-12 gap-6 h-full">
  {isDesktopViewport === true && (
  <>
  <div className="md:col-span-4 lg:col-span-4 xl:col-span-4 h-full">

@@ -19,6 +19,7 @@ const SalaryAlertCTA = lazyRetry(() => import('./SalaryAlertCTA').then(m => ({ d
 const CantonNetComparison = lazyRetry(() => import('./CantonNetComparison').then(m => ({ default: m.CantonNetComparison })));
 const TicinoMunicipalTax = lazyRetry(() => import('./TicinoMunicipalTax').then(m => ({ default: m.TicinoMunicipalTax })));
 import { shouldShowPaywallFromStorage, SIM_COMPLETE_COUNTER_KEY, VISIT_COUNTER_KEY } from './CalculatorPaywall';
+import { runWhenCalculatorIdle } from '@/services/calculatorQuiet';
 import { Analytics } from '../../services/analytics';
 import { reportCaughtError } from '@/services/errorReporter';
 import { useTranslation, getLocale } from '../../services/i18n';
@@ -268,8 +269,15 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  if (!paywallEnabled) return;
  if (paywallOpen) return;
  if (!shouldShowPaywallFromStorage()) return;
- const timer = setTimeout(() => setPaywallOpen(true), 2000);
- return () => clearTimeout(timer);
+ // Never on top of a result that was just asked for.
+ let cancelWait = () => {};
+ const timer = setTimeout(() => {
+ cancelWait = runWhenCalculatorIdle(() => setPaywallOpen(true));
+ }, 2000);
+ return () => {
+ clearTimeout(timer);
+ cancelWait();
+ };
  }, [paywallEnabled, paywallOpen]);
 
  useEffect(() => {

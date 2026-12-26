@@ -9,14 +9,16 @@
  * site-nav search index — e.g. against job titles/companies/locations.
  */
 
+import { normalizeSearchText } from '@/services/searchText';
+
 interface ScoredTerm {
   term: string;
   score: number;
 }
 
 function scoreTerm(query: string, candidate: string): number {
-  const q = query.toLowerCase().trim();
-  const c = candidate.toLowerCase().trim();
+  const q = normalizeSearchText(query);
+  const c = normalizeSearchText(candidate);
   if (!q || !c) return 0;
   const qStart = q.slice(0, Math.max(3, Math.ceil(q.length * 0.6)));
   let score = 0;

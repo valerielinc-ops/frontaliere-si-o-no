@@ -20,6 +20,7 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
 import { createPortal } from 'react-dom';
 import { X, FileDown, Loader2, CheckCircle2, Mail } from 'lucide-react';
 import { Analytics } from '@/services/analytics';
@@ -164,6 +165,8 @@ const PdfDownloadGate: React.FC = () => {
       setStatus('error');
     }
   };
+
+  useEscapeToClose(closeGate, !!pending);
 
   if (!pending) return null;
 

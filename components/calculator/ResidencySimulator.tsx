@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback, Suspense } from 'react';
+import { normalizeSearchText } from '@/services/searchText';
 import { useTranslation } from '@/services/i18n';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { ArrowLeftRight, MapPin, TrendingUp, AlertCircle, ChevronDown, ChevronUp, Clock, Euro, Home, Briefcase, RefreshCw, Star, Navigation, Car, Search, X, Filter, SlidersHorizontal } from 'lucide-react';
@@ -138,10 +139,10 @@ function LocationAutocomplete({
 
  const filtered = useMemo(() => {
  if (!query.trim()) return locations.slice(0, 30);
- const q = query.toLowerCase().trim();
+ const q = normalizeSearchText(query);
  return locations.filter(l => {
- const searchStr = `${l.name} ${l.province ?? ''} ${l.country === 'IT' ? 'italia italy' : 'svizzera switzerland'}`.toLowerCase();
- return searchStr.includes(q);
+ const searchStr = `${l.name} ${l.province ?? ''} ${l.country === 'IT' ? 'italia italy' : 'svizzera switzerland'}`;
+ return normalizeSearchText(searchStr).includes(q);
  }).slice(0, 30);
  }, [query, locations]);
 

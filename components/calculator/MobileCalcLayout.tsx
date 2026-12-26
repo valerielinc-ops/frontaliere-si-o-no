@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, Suspense, startTransition, useOptimistic } from 'react';
+import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
+import { resilientImport } from '@/services/resilientImport';
 import { createPortal } from 'react-dom';
 import { Coins, TrainFront, Check, ChevronUp, ArrowDown, Settings2, Home, Briefcase, TrendingUp, TrendingDown, Ruler, Mail, X, Loader2, CheckCircle2 } from 'lucide-react';
 import { SimulationInputs, SimulationResult } from '../../types';
@@ -135,8 +137,26 @@ const MobileCalcLayout: React.FC<Props> = ({
  setSheetOpen(true);
  }, []);
 
+ // The window in front of the full analysis opens right when a result is asked
+ // for. It stays off unless Remote Config turns it back on.
+ const analysisGateOn = useRef(false);
+ const analysisGateRequested = useRef(false);
+ const loadAnalysisGate = useCallback(() => {
+ if (analysisGateRequested.current) return;
+ analysisGateRequested.current = true;
+ void (async () => {
+ try {
+ const { getConfigValue } = await resilientImport(() => import('@/services/firebase'), (m) => typeof m.getConfigValue === 'function');
+ analysisGateOn.current = (await getConfigValue('CALC_ANALYSIS_GATE')) === 'on';
+ } catch {
+ analysisGateRequested.current = false;
+ }
+ })();
+ }, []);
+
  const shouldShowGate = useCallback(() => {
  if (typeof window === 'undefined') return false;
+ if (!analysisGateOn.current) return false;
  if (readStorageItem(SUBSCRIBED_KEY) === 'true') return false;
  if (readStorageItem(NEWSLETTER_GATE_DISMISSED_KEY) === 'true') return false;
  if (fullResultsEverShown) return false;
@@ -268,6 +288,9 @@ const MobileCalcLayout: React.FC<Props> = ({
  });
  }, [proceedToAnalysis]);
 
+ useEscapeToClose(dismissGate, showNewsletterGate);
+ useEscapeToClose(() => setSheetOpen(false), sheetOpen);
+
  // Lock body scroll when sheet is open
  useEffect(() => {
  if (sheetOpen) {
@@ -292,7 +315,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  const overlayRoot = typeof document === 'undefined' ? null : document.body;
 
  return (
- <div className="space-y-4 pb-3">
+ <div className="space-y-4 pb-3" onPointerDownCapture={loadAnalysisGate} onKeyDownCapture={loadAnalysisGate}>
  {/* ─── SECTION 1: Compact Input ─── */}
  <div className="bg-surface rounded-2xl shadow-lg border border-edge overflow-hidden">
  {/* Salary */}
@@ -744,6 +767,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  {/* Sheet */}
  <div
  ref={sheetRef}
+ data-calculator
  className={`fixed inset-x-0 bottom-0 z-[70] transition-transform duration-500 ease-out max-h-[85vh] ${
  sheetOpen ? 'translate-y-0' : 'translate-y-full'
  }`}

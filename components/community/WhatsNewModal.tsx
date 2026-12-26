@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, type MouseEvent, type CSSProperties } from 'react';
+import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
 import { Bell, X, Sparkles, Zap, Bug, ChevronRight, PartyPopper, Trophy, Flame, CheckCircle2 } from 'lucide-react';
 import { useTranslation, useLocale, useTranslationNamespace, type Locale } from '@/services/i18n';
 import { calculatorIndexPath } from '@/services/calculatorIndexPath';
@@ -3416,6 +3417,8 @@ export default function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
  window.location.href = e.currentTarget.getAttribute('href') || '/';
  }
  }, [nav, onClose]);
+
+ useEscapeToClose(onClose, open);
 
  if (!open) return null;
 
