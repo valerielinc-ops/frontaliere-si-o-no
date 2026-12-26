@@ -1,7 +1,7 @@
 {
   "crawlerKey": "honegger",
-  "assembledAt": "2026-12-25T09:39:15.015Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-26T09:40:01.179Z",
+  "runId": "179827561829971260",
   "jobs": [
     {
       "id": "honegger-0823edf1fdcb",
@@ -34,7 +34,7 @@
       "url": "https://honegger.ch/job/fachfrau-fachmann-betriebsunterhalt-m-w-d-region-obwalden-nidwalden-luzern-80-100/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T09:39:06.153Z",
+      "crawledAt": "2026-12-26T09:39:52.494Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "addressRegion": "OW",
@@ -107,7 +107,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:39:06.153Z",
+      "validThrough": "2027-01-25T09:39:52.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -141,7 +141,7 @@
       "url": "https://honegger.ch/job/gaertner-in-m-w-d-stadt-zuerich-umgebung-100/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T09:39:01.167Z",
+      "crawledAt": "2026-12-26T09:39:47.990Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -239,7 +239,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:39:01.167Z",
+      "validThrough": "2027-01-25T09:39:47.990Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -273,7 +273,7 @@
       "url": "https://honegger.ch/job/mitarbeiter-in-unterhaltsreinigung-m-w-d-25-50-zuerich/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T09:38:59.876Z",
+      "crawledAt": "2026-12-26T09:39:46.490Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -355,7 +355,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:38:59.876Z",
+      "validThrough": "2027-01-25T09:39:46.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,7 +389,7 @@
       "url": "https://honegger.ch/job/vorarbeiter-in-spezialreinigung-m-w-d-region-bern-100-3/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T09:38:58.487Z",
+      "crawledAt": "2026-12-26T09:39:45.094Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -491,7 +491,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:38:58.487Z",
+      "validThrough": "2027-01-25T09:39:45.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -525,7 +525,7 @@
       "url": "https://honegger.ch/job/inspektor-in-unterhaltsreinigung-m-w-d-kanton-schwyz-von-thalwil-bis-uznach-100/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T09:38:57.142Z",
+      "crawledAt": "2026-12-26T09:39:43.500Z",
       "addressLocality": "Schwyz",
       "postalCode": "6430",
       "addressRegion": "SZ",
@@ -617,7 +617,7 @@
       },
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:38:57.142Z",
+      "validThrough": "2027-01-25T09:39:43.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -651,7 +651,7 @@
       "url": "https://honegger.ch/job/mitarbeiter-in-reinigung-m-w-d-stans-30/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T09:38:48.641Z",
+      "crawledAt": "2026-12-26T09:39:33.325Z",
       "addressLocality": "Stans",
       "postalCode": "6370",
       "addressRegion": "NW",
@@ -735,7 +735,7 @@
       },
       "streetAddress": "Stans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:38:48.641Z",
+      "validThrough": "2027-01-25T09:39:33.325Z",
       "validThroughSource": "last-observed-window"
     }
   ]
