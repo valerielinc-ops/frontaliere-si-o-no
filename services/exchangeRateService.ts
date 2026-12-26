@@ -383,7 +383,10 @@ function setLocalHistory(period: HistoryPeriod, points: HistoryPoint[]): void {
 async function getHistoryFromFirestore(period: HistoryPeriod): Promise<{ points: HistoryPoint[]; lastDate: string } | null> {
  firestoreHistoryCalls++;
  if (IS_TEST_ENV) return null;
- const data = await readPublicDocument(`exchangeHistory/chf-eur-${period}`);
+ const data = await readPublicDocument(`exchangeHistory/chf-eur-${period}`, (error) => {
+ // Without this a denied or over-quota read looks like a missing document.
+ reportCaughtError(error, 'exchangeRate.firestoreHistoryRead', { apiEndpoint: `exchangeHistory/chf-eur-${period}` });
+ });
  if (data && Array.isArray(data.points) && data.points.length > 0 && typeof data.lastDate === 'string' && data.lastDate) {
  return { points: data.points as HistoryPoint[], lastDate: data.lastDate };
  }

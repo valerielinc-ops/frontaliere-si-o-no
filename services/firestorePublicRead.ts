@@ -45,8 +45,14 @@ export function decodeFirestoreFields(fields: Record<string, RestValue> | undefi
   return decoded;
 }
 
-/** The decoded document, or null when it is missing, denied or unreachable. */
-export async function readPublicDocument(path: string): Promise<Record<string, unknown> | null> {
+/**
+ * The decoded document, or null when it is missing, denied or unreachable.
+ * `onFailure` hears of everything but a missing document, for a caller that reports it.
+ */
+export async function readPublicDocument(
+  path: string,
+  onFailure?: (error: unknown) => void,
+): Promise<Record<string, unknown> | null> {
   // Not AbortSignal.timeout(): Safari before 16 and old WebViews lack it, and
   // the throw would read as «no value» on every one of their visits.
   const controller = new AbortController();
@@ -56,10 +62,14 @@ export async function readPublicDocument(path: string): Promise<Record<string, u
     const response = await fetch(`${DOCUMENTS_BASE}/${encodedPath}`, {
       signal: controller.signal,
     });
-    if (!response.ok) return null;
+    if (!response.ok) {
+      if (response.status !== 404) onFailure?.(new Error(`read ${response.status}`));
+      return null;
+    }
     const document = await response.json() as { fields?: Record<string, RestValue> };
     return decodeFirestoreFields(document.fields);
-  } catch {
+  } catch (error) {
+    onFailure?.(error);
     return null;
   } finally {
     clearTimeout(timeoutId);

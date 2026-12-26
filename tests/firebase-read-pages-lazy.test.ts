@@ -7,6 +7,19 @@ import { trackJobView } from '@/services/jobViewsService';
 import { trackPublisherJobView } from '@/services/publisherAnalyticsService';
 import { runOnFirstEngagement } from '@/services/runOnFirstEngagement';
 
+const firestore = vi.hoisted(() => ({
+  getApp: vi.fn(async () => ({})),
+  getFirestore: vi.fn(() => ({})),
+  runTransaction: vi.fn(async () => {}),
+}));
+vi.mock('@/services/firebase', () => ({ getApp: firestore.getApp }));
+vi.mock('firebase/firestore', () => ({
+  getFirestore: firestore.getFirestore,
+  runTransaction: firestore.runTransaction,
+  doc: vi.fn(),
+  increment: vi.fn(),
+}));
+
 const read = (file: string) => readFileSync(resolve(import.meta.dirname, '..', file), 'utf8');
 
 /**
@@ -45,7 +58,9 @@ describe('read-only pages do not load the Firestore client', () => {
   it('the exchange history read goes over REST', () => {
     const rate = read('services/exchangeRateService.ts');
     const body = rate.slice(rate.indexOf('async function getHistoryFromFirestore'), rate.indexOf('async function fetchFrankfurter'));
-    expect(body).toContain('readPublicDocument(`exchangeHistory/chf-eur-${period}`)');
+    expect(body).toContain('readPublicDocument(`exchangeHistory/chf-eur-${period}`, (error) => {');
+    // A failed read is still reported, as the SDK read was.
+    expect(body).toContain("reportCaughtError(error, 'exchangeRate.firestoreHistoryRead'");
     expect(rate).not.toContain("import('firebase/firestore')");
   });
 
@@ -114,6 +129,25 @@ describe('readPublicDocument', () => {
   ])('treats %s as no value', async (_label, respond) => {
     vi.stubGlobal('fetch', vi.fn(respond));
     await expect(readPublicDocument('config/exchange_rate')).resolves.toBeNull();
+  });
+
+  it.each([
+    ['a denied read', () => Promise.resolve({ ok: false, status: 403 })],
+    ['an exhausted quota', () => Promise.resolve({ ok: false, status: 429 })],
+    ['a network failure', () => Promise.reject(new TypeError('Failed to fetch'))],
+  ])('tells the caller that asks about %s', async (_label, respond) => {
+    vi.stubGlobal('fetch', vi.fn(respond));
+    const onFailure = vi.fn();
+    await expect(readPublicDocument('exchangeHistory/chf-eur-1m', onFailure)).resolves.toBeNull();
+    expect(onFailure).toHaveBeenCalledTimes(1);
+    expect(onFailure.mock.calls[0][0]).toBeInstanceOf(Error);
+  });
+
+  it('does not report a missing document as a failure', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404 }));
+    const onFailure = vi.fn();
+    await expect(readPublicDocument('exchangeHistory/chf-eur-1m', onFailure)).resolves.toBeNull();
+    expect(onFailure).not.toHaveBeenCalled();
   });
 
   it('reads on a browser without AbortSignal.timeout', async () => {
@@ -191,6 +225,49 @@ describe('public view counters over REST', () => {
   ])('never breaks the job page on %s', async (_label, respond) => {
     vi.stubGlobal('fetch', vi.fn(respond));
     await expect(trackJobView('contabile-lugano')).resolves.toBeUndefined();
+  });
+});
+
+describe('publisher ad apply clicks', () => {
+  beforeEach(async () => {
+    // Let a warm-up started by an earlier test finish before counting calls.
+    await vi.dynamicImportSettled();
+    vi.resetModules();
+    vi.clearAllMocks();
+    vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: () => {} });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const load = () => import('@/services/publisherAnalyticsService');
+
+  it('loads the client on the view of a paid ad only', async () => {
+    const { trackPublisherJobView } = await load();
+    await trackPublisherJobView({});
+    await new Promise((done) => setTimeout(done, 0));
+    expect(firestore.getApp).not.toHaveBeenCalled();
+    await trackPublisherJobView({ publisherJobId: 'ad-1' });
+    await vi.waitFor(() => expect(firestore.getFirestore).toHaveBeenCalledTimes(1));
+    expect(firestore.runTransaction).not.toHaveBeenCalled();
+  });
+
+  it('counts both clicks made while the client is still loading', async () => {
+    const { trackPublisherApplyClick } = await load();
+    await Promise.all([
+      trackPublisherApplyClick('ad-1', { eventId: 'a' }),
+      trackPublisherApplyClick('ad-1', { eventId: 'b' }),
+    ]);
+    expect(firestore.getFirestore).toHaveBeenCalledTimes(1);
+    expect(firestore.runTransaction).toHaveBeenCalledTimes(2);
+  });
+
+  it('tries again after a load that failed', async () => {
+    firestore.getApp.mockRejectedValueOnce(new Error('public config unavailable'));
+    const { trackPublisherApplyClick } = await load();
+    await trackPublisherApplyClick('ad-1', { eventId: 'a' });
+    expect(firestore.runTransaction).not.toHaveBeenCalled();
+    await trackPublisherApplyClick('ad-1', { eventId: 'b' });
+    expect(firestore.runTransaction).toHaveBeenCalledTimes(1);
   });
 });
 
