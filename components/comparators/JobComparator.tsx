@@ -144,6 +144,7 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
               { amount: both(Math.abs(difference)) })}
     </p>
     {(result?.outsideAgreement || baseline?.outsideAgreement) && <p className="text-sm text-body">{t('jobs.v2.outside')}</p>}
+    {(result?.allowancePending || baseline?.allowancePending) && <p className="text-sm text-body">{t('calc.notes.familyAllowanceDifferential')}</p>}
     <table className="w-full table-fixed break-words text-left text-sm text-body">
       <thead><tr>
         <td />

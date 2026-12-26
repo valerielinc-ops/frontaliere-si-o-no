@@ -1,7 +1,9 @@
 import { DEFAULT_INPUTS } from '../constants';
 import { calculateItalianFrontierTax, calculateSimulation } from './calculationService';
+import { withOtherParentDefault } from './calculatorHousehold';
 import { CANTON_CODES } from './cantonList';
 import { TI_WITHHOLDING_TARIFF_YEAR, type TicinoWithholdingTaxYear } from './ticinoTariffYear';
+import type { SimulationInputs } from '../types';
 
 export type OfferTaxProfile = Pick<typeof DEFAULT_INPUTS, 'age' | 'children' | 'spouseWorks'> & {
   maritalStatus: 'SINGLE' | 'MARRIED';
@@ -84,17 +86,21 @@ export function compareJob(
   const unsupportedCanton = job.country === 'CH' && job.canton !== 'TI';
   const currencyRate = job.country === 'CH' ? exchangeRate : 1;
   let netEUR: number | null = null;
+  // Vero quando l'assegno svizzero resta fuori dal netto (l'altro genitore lavora in Italia).
+  let allowancePending = false;
   if (!unsupportedCanton) {
     if (job.salary === 0) netEUR = 0;
     else if (job.country === 'IT') netEUR = italianAnnualNet(job.salary, profile) / 12;
     else {
-      const result = calculateSimulation({
+      const inputs = withOtherParentDefault<SimulationInputs>({
         ...DEFAULT_INPUTS,
         ...profile,
         annualIncomeCHF: job.salary,
         customExchangeRate: exchangeRate,
         ticinoWithholdingTaxYear: taxYear,
       });
+      allowancePending = inputs.otherParentWork === 'IT';
+      const result = calculateSimulation(inputs);
       netEUR = result.itResident.netIncomeMonthly * exchangeRate;
     }
   }
@@ -105,7 +111,7 @@ export function compareJob(
   const parkingEUR = job.parking * currencyRate;
   const benefitsEUR = (job.monthlyBenefits + job.dailyMeal * officeDays) * currencyRate;
   return {
-    netEUR, commuteEUR, parkingEUR, benefitsEUR, outsideAgreement, unsupportedCanton,
+    netEUR, commuteEUR, parkingEUR, benefitsEUR, outsideAgreement, unsupportedCanton, allowancePending,
     travelHours: job.travelMinutes * 2 * officeDays / 60,
     remainingEUR: netEUR === null || commuteEUR === null ? null : netEUR - commuteEUR - parkingEUR + benefitsEUR,
   };
