@@ -17,7 +17,7 @@ import { resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.m
  */
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight, Building2, CheckCircle2, Clock, Euro, Loader2, Mail, MapPin, Shield } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Building2, CheckCircle2, Clock, Banknote, Loader2, Mail, MapPin, Shield } from 'lucide-react';
 import { t, useLocale } from '@/services/i18n';
 import { renderGoogleButton, signInWithLinkedIn, saveAuthJobContext } from '@/services/authService';
 import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLinkedInSignInAvailable';
@@ -39,6 +39,7 @@ import { AD_SLOTS } from '@/services/adsenseSlots';
 import { formatJobLocation } from '../../scripts/lib/job-location-display.mjs';
 import { SECTION_LEGACY_TI } from '@/build-plugins/shared/cantonSection';
 import { jobCantonListing } from '@/services/jobCantonListing';
+import { formatDaysAgo, formatJobContractLabel } from '@/services/jobs/jobCardMetadata';
 import { useJobCopyAttribution } from '@/hooks/useJobCopyAttribution';
 import { JOB_COPY_SITE_ORIGIN } from '@/services/jobCopyAttribution';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
@@ -94,25 +95,6 @@ function slugifyLocationName(name: string): string {
  return name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-const CONTRACT_COPY: Record<string, Record<string, string>> = {
- 'full-time': { it: 'Tempo pieno', en: 'Full-time', de: 'Vollzeit', fr: 'Temps plein' },
- 'part-time': { it: 'Part-time', en: 'Part-time', de: 'Teilzeit', fr: 'Temps partiel' },
- temporary: { it: 'Temporaneo', en: 'Temporary', de: 'Temporär', fr: 'Temporaire' },
- internship: { it: 'Stage', en: 'Internship', de: 'Praktikum', fr: 'Stage' },
- apprenticeship: { it: 'Apprendistato', en: 'Apprenticeship', de: 'Lehrstelle', fr: 'Apprentissage' },
-};
-function formatContractLabel(contract: string | undefined, locale: string): string | null {
- if (!contract) return null;
- return CONTRACT_COPY[contract]?.[locale] ?? CONTRACT_COPY[contract]?.it ?? contract;
-}
-function formatDaysAgo(dateStr: string | undefined, locale: string): string | null {
- if (!dateStr) return null;
- const diff = Math.floor((Date.now() - new Date(dateStr).getTime()) / 86400000);
- if (diff < 0) return null;
- if (diff === 0) return locale === 'it' ? 'Oggi' : locale === 'de' ? 'Heute' : locale === 'fr' ? "Aujourd'hui" : 'Today';
- if (diff === 1) return locale === 'it' ? 'Ieri' : locale === 'de' ? 'Gestern' : locale === 'fr' ? 'Hier' : 'Yesterday';
- return locale === 'it' ? `${diff} giorni fa` : locale === 'de' ? `Vor ${diff} Tagen` : locale === 'fr' ? `Il y a ${diff} jours` : `${diff} days ago`;
-}
 function formatRelatedSalary(rj: RelatedJob): string | null {
  if (!rj.salaryMin) return null;
  const min = (rj.salaryMin / 1000).toFixed(0);
@@ -687,7 +669,7 @@ export default function JobBridgeView({ targetSlug, jobData, relatedJobs = [], o
  const rjPath = `${prefix}/${sectionSlug}/${rjSlug}/`.replace(/\/+/g, '/');
  const rjLogo = cdnImageUrl(resolveCompanyLogoUrl({ company: rj.company, companyKey: rj.companyKey, companyDomain: rj.companyDomain, url: rj.url }));
  const rjSalary = formatRelatedSalary(rj);
- const rjContract = formatContractLabel(rj.contract, locale);
+ const rjContract = formatJobContractLabel(rj.contract, locale, rj.title);
  const rjPosted = formatDaysAgo(resolveReportedPostingDate(rj) ?? undefined, locale);
  return (
  <article
@@ -712,7 +694,7 @@ export default function JobBridgeView({ targetSlug, jobData, relatedJobs = [], o
  </p>
  {rjSalary && (
  <span className="mt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-success">
- <Euro className="w-3.5 h-3.5" />{rjSalary}
+ <Banknote className="w-3.5 h-3.5" />{rjSalary}
  </span>
  )}
  </div>

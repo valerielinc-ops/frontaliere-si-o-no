@@ -10,7 +10,7 @@ import { resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.m
  */
 
 import { Suspense, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Building2, Calendar, CheckCircle2, ChevronDown, Clock, Euro, Eye, Loader2, Mail, MapPin, Search, Shield, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Building2, Calendar, CheckCircle2, ChevronDown, Clock, Banknote, Eye, Loader2, Mail, MapPin, Search, Shield, Users } from 'lucide-react';
 import { useLocale, t, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
 import CompanyFollowCta from '@/components/community/CompanyFollowCta';
@@ -205,7 +205,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  ? new Date(job.expiredAt).toLocaleDateString(locale === 'it' ? 'it-IT' : locale === 'de' ? 'de-CH' : locale === 'fr' ? 'fr-CH' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
  : null;
  const jobSalary = formatJobSalary(job, locale);
- const jobContract = formatJobContractLabel(job.contract || job.employmentType || job.contractType, locale);
+ const jobContract = formatJobContractLabel(job.contract || job.employmentType || job.contractType, locale, job.title);
  const jobPosted = formatDaysAgo(resolveReportedPostingDate(job) ?? undefined, locale);
 
  const logoUrl = cdnImageUrl(resolveCompanyLogoUrl({ company: job.company, companyKey: job.companyKey }));
@@ -580,7 +580,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  {job.sector && <JobDetailMetaPill tone="neutral">{job.sector}</JobDetailMetaPill>}
  {jobContract && <JobDetailMetaPill tone="accent">{jobContract}</JobDetailMetaPill>}
  {jobPosted && <JobDetailMetaPill tone="success" icon={<Clock className="w-3 h-3" aria-hidden="true" />}>{jobPosted}</JobDetailMetaPill>}
- {jobSalary && <JobDetailMetaPill tone="success" icon={<Euro className="w-3 h-3" aria-hidden="true" />}>{jobSalary}</JobDetailMetaPill>}
+ {jobSalary && <JobDetailMetaPill tone="success" icon={<Banknote className="w-3 h-3" aria-hidden="true" />}>{jobSalary}</JobDetailMetaPill>}
  {alreadySignedIn && (
  <JobDetailMetaPill tone="warning" icon={<Clock className="w-3 h-3" aria-hidden="true" />}>
  {BANNER_COPY[locale] ?? BANNER_COPY.it}
@@ -653,7 +653,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  const rjPath = relatedJobPath(rj);
  const rjLogo = cdnImageUrl(resolveCompanyLogoUrl({ company: rj.company, companyKey: rj.companyKey, companyDomain: rj.companyDomain, url: rj.url }));
  const rjSalary = formatJobSalary(rj, locale);
- const rjContract = formatJobContractLabel(rj.contract, locale);
+ const rjContract = formatJobContractLabel(rj.contract, locale, rj.title);
  const rjPosted = formatDaysAgo(resolveReportedPostingDate(rj) ?? undefined, locale);
  const card = (
  <article
@@ -679,7 +679,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  </p>
  {rjSalary && (
  <span className="mt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-success">
- <Euro className="w-3.5 h-3.5" />{rjSalary}
+ <Banknote className="w-3.5 h-3.5" />{rjSalary}
  </span>
  )}
  </div>

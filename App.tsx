@@ -257,6 +257,7 @@ import {
   scheduleOwnedStaticSnapshotRemoval,
   shouldKeepStaticFallbackOutsideRoot,
   STATIC_SNAPSHOT_OWNER_ATTR,
+  claimStaticSnapshot,
 } from '@/services/staticFallbackHandoff';
 import { shouldWaitForJobBoardLcp } from '@/services/initialPaintBootstrap';
 import { NavigationContext } from '@/services/NavigationContext';
@@ -698,7 +699,7 @@ const App: React.FC = () => {
      // allowed to own the viewport.
      if (staticSnapshotOwnsBody) {
        staticMain.style.removeProperty('display');
-       staticMain.setAttribute(STATIC_SNAPSHOT_OWNER_ATTR, '');
+       claimStaticSnapshot(staticMain);
        continue;
      }
      // The SPA view took over in this very commit: the snapshot that owned

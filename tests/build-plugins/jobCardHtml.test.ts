@@ -304,6 +304,13 @@ describe('jobCardHtml — renderJobCardHtml', () => {
     expect(html).toContain('Nuovo');
   });
 
+  it('does not call an old declared posting "Nuovo" however lately it was seen', () => {
+    const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+    const old = { ...baseJob, postedDate: daysAgo(2315), firstSeenAt: daysAgo(0) };
+    const html = renderJobCardHtml(old, { href: '/x/', locale: 'it' });
+    expect(html).not.toContain('jc-newbadge');
+  });
+
   it('uses the explicit logoUrl override when provided', () => {
     const html = renderJobCardHtml(baseJob, {
       href: '/x/',
