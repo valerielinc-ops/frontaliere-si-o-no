@@ -30363,13 +30363,13 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
     description: 'Il Consiglio nazionale ha respinto il 18 dicembre 2026 l\'aumento IVA di 0,5 punti proposto per finanziare l\'esercito. Le aliquote restano invariate.',
     keywords: 'frontalieri, ticino, svizzera, italia, aumento, sicurezza, proposto, punti',
     ogTitle: 'IVA per l\'armamento: il Nazionale boccia l\'aumento',
-    ogDescription: 'Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l\'aumento: le aliquote non cambiano.',
+    ogDescription: 'Il Consiglio federale proponeva 0,5 punti di IVA in più per l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha detto no: le aliquote non cambiano.',
     canonicalPath: '/articoli-svizzera/iva-aumento-sicurezza/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "IVA per l'armamento: il Nazionale boccia l'aumento",
-      "description": "Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l'aumento: le aliquote non cambiano.",
+      "description": "Il Consiglio federale proponeva 0,5 punti di IVA in più per l'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha detto no: le aliquote non cambiano.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/iva-aumento-sicurezza.webp`,
@@ -33593,13 +33593,13 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
     description: 'Nel secondo trimestre 2026 il PIL reale svizzero è salito dell\'1,5%, al netto degli eventi sportivi. A trainarlo, l\'industria chimica e farmaceutica.',
     keywords: 'frontalieri, ticino, svizzera, italia, crescita, dell, economia, trimestre',
     ogTitle: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
-    ogDescription: 'Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria e in particolare dalla chimica e farmaceutica.',
+    ogDescription: 'Il PIL reale svizzero, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria, soprattutto chimica e farmaceutica.',
     canonicalPath: '/articoli-svizzera/economia-svizzera-crescita-trimestrale/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "PIL svizzero: +1,5% nel secondo trimestre 2026",
-      "description": "Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell'1,5% nel secondo trimestre 2026, trainato dall'industria e in particolare dalla chimica e farmaceutica.",
+      "description": "Il PIL reale svizzero, corretto degli eventi sportivi, è cresciuto dell'1,5% nel secondo trimestre 2026, trainato dall'industria, soprattutto chimica e farmaceutica.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
