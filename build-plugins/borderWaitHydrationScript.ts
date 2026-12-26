@@ -112,8 +112,9 @@ var U=${JSON.stringify(PUBLIC_TRAFFIC_CURRENT_URL)},S=${BORDER_READING_MAX_AGE_M
 function n(f){var x=f&&typeof f.integerValue==="string"?parseInt(f.integerValue,10):f&&typeof f.doubleValue==="number"?Math.round(f.doubleValue):null;return x!=null&&isFinite(x)?x:null}
 function s(f){return f&&typeof f.stringValue==="string"?f.stringValue:null}
 function t(f){var x=f?Date.parse(f.timestampValue||f.stringValue):NaN;return isFinite(x)?x:null}
-function clock(x){return new Intl.DateTimeFormat(L,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Zurich",timeZoneName:"short"}).format(new Date(x))}
-function age(at){return new Intl.RelativeTimeFormat(L,{numeric:"always"}).format(-Math.floor((Date.now()-at)/60000),"minute")}
+var clockFormat=new Intl.DateTimeFormat(L,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Zurich",timeZoneName:"short"}),ageFormat=new Intl.RelativeTimeFormat(L,{numeric:"always"});
+function clock(x){return clockFormat.format(new Date(x))}
+function age(at){return ageFormat.format(-Math.floor((Date.now()-at)/60000),"minute")}
 function observed(at){return clock(at)+" ("+age(at)+")"}
 function sortCrossings(){var lists=document.querySelectorAll("tbody,ul");for(var i=0;i<lists.length;i++){var list=lists[i],rows=Array.from(list.children);if(!rows.length||!rows.every(function(e){return e.hasAttribute("data-bw-crossing")}))continue;var sorted=rows.filter(function(e){return e.getAttribute("data-bw-data-state")==="live"}).concat(rows.filter(function(e){return e.getAttribute("data-bw-data-state")!=="live"}));if(sorted.some(function(e,j){return e!==rows[j]}))sorted.forEach(function(e){list.appendChild(e)})}}
 function stat(x){return x==="green"?C.g:x==="yellow"?C.y:x==="red"?C.r:C.na}
