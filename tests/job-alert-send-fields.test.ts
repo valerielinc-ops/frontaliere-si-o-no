@@ -78,3 +78,15 @@ describe('job alert: il controllo vede davvero un campo nuovo', () => {
     expect([...withEdit(CADENCE, line, `${line}  const x = alert[qualcosa()];\n`).dynamic]).toHaveLength(1);
   });
 });
+
+describe('job-alert-sunset: stessa query, stessa regola', () => {
+  it('chiede esattamente i campi che legge recipientsWithAllAlertsDecayed', () => {
+    const entry = 'scripts/probe-sunset.mjs';
+    const { reads, dynamic, unresolved } = collectAlertFieldReads(ROOT, entry, {
+      overrides: { [entry]: "import { recipientsWithAllAlertsDecayed } from './lib/jobAlertCadence.mjs';\nrecipientsWithAllAlertsDecayed(alerts);\n" },
+    });
+    const select = read('scripts/job-alert-sunset.mjs').match(/\.select\(([^)]*)\)/)?.[1] || '';
+    expect([...select.matchAll(/'([^']+)'/g)].map((match) => match[1]).sort()).toEqual([...reads.keys()].sort());
+    expect([...dynamic, ...unresolved]).toEqual([]);
+  });
+});
