@@ -147,6 +147,7 @@ import {
  pushPaginationSitemapEntry,
 } from './shared/paginationIndexPolicy';
 import {
+ expiredSlugRank,
  slugNamesRecordPlace,
  verifiedExpiredArchiveRoute,
  type ExpiredArchiveRecord,
@@ -14166,15 +14167,29 @@ ${staticAnalyticsHtml}
   admitDestination: previousAliasOwnership.admitWorkerDestination,
   admitCrossLocaleDestination: previousAliasOwnership.admitCrossLocaleDestination,
  });
- // Slugs of one language registered under another in a section that is not the
- // posting's (see expiredCrossLocaleAlias.ts). Names only, never the rows.
- const crossLocaleAliasSlugs = new Set<string>();
  // Keep translated aliases as redirect evidence even when the broken leaf
  // has lost its municipality. Only the clean destination can supply content.
  const observeArchive = (job: any, slug: string, slugClaims?: Parameters<typeof previousAliasOwnership.observeArchive>[2]): void => {
   previousAliasOwnership.observeArchive(job, slug, slugClaims);
   if (hasOffensiveTerm(slug)) expiredArchiveOwners.observeRedirectClaim(job, slug);
-  else if (mayNeedCrossLocaleAlias(job, slug, registryRoute)) crossLocaleAliasSlugs.add(slug);
+ };
+ type CrossLocaleAliasPlan = {
+  identity: number;
+  reference: number;
+  rank: number;
+  targets: Partial<Record<JobSeoLocale, string>>;
+ };
+ const crossLocaleAliasPlanForSelectedOwner = (job: ExpiredArchiveRecordWithIdentity, slug: string): CrossLocaleAliasPlan | undefined => {
+  if (hasOffensiveTerm(slug) || !mayNeedCrossLocaleAlias(job, slug, registryRoute)) return undefined;
+  const targets: Partial<Record<JobSeoLocale, string>> = {};
+  for (const locale of localeList) {
+   const target = expiredCrossLocaleAliasTarget(job, slug, locale, registryRoute(locale, slug));
+   if (target) targets[locale] = target;
+  }
+  return {
+   identity: expiredArchiveOwners.identityFor(job), reference: expiredArchiveOwners.referenceFor(job),
+   rank: expiredSlugRank(job, slug), targets,
+  };
  };
  let masterSlugClaimsMs = 0;
  function* includeOffensiveRedirectTargets(jobs: Iterable<any>): Generator<any> {
@@ -14201,7 +14216,10 @@ ${staticAnalyticsHtml}
  }
  // The bounded assembled file also supplies localized leaves for registry
  // keys whose own slug differs from the path's final segment.
- expiredArchiveOwners.add(includeOffensiveRedirectTargets(expiredJobsData), Infinity, _expiredJobRecency, () => true, observeArchive);
+ expiredArchiveOwners.add(
+  includeOffensiveRedirectTargets(expiredJobsData), Infinity, _expiredJobRecency, () => true, observeArchive,
+  crossLocaleAliasPlanForSelectedOwner,
+ );
  // Bound in-memory aliases, while streaming the complete per-crawler archive.
  const SLICE_AUGMENT_CAP = intFromEnv('EXPIRED_SLICE_AUGMENT_CAP', 60000);
  const expiredSliceFiles = fs.existsSync(expiredSlicesDir) ? listJobsSeoExpiredSliceFiles(expiredSlicesDir) : [];
@@ -14222,7 +14240,10 @@ ${staticAnalyticsHtml}
  }
  }
  }
- const sliceAugmented = expiredArchiveOwners.add(includeOffensiveRedirectTargets(expiredSliceJobs()), SLICE_AUGMENT_CAP, _jobRecency, isTrackedSlug, observeArchive);
+ const sliceAugmented = expiredArchiveOwners.add(
+  includeOffensiveRedirectTargets(expiredSliceJobs()), SLICE_AUGMENT_CAP, _jobRecency, isTrackedSlug, observeArchive,
+  crossLocaleAliasPlanForSelectedOwner,
+ );
  if (sliceAugmented > 0) {
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Augmented expiredBySlug with ${sliceAugmented} in-memory per-crawler aliases and ${expiredSliceOverflow.size} disk-backed aliases for complete requested archive coverage`);
  }
@@ -14449,6 +14470,29 @@ ${staticAnalyticsHtml}
   offensiveAliasesAwaitingTarget.set(target, awaiting);
   return true;
  };
+ const awaitIndexedAliasTarget = (
+  ownerIdentity: number, ownerReference: number | undefined, oldSlug: string, locale: JobSeoLocale, target: string,
+ ): boolean => {
+  const targetSlug = demandRouteSlug(target);
+  if (RESERVED_HUB_SLUGS.has(targetSlug)) return false;
+  if (expiredArchiveOwners.hasRouteClaim(target)) {
+   const targetRoutes = expiredArchiveOwners.pathScopedRoutes(targetSlug)
+    .filter((route) => ownerReference !== undefined && expiredArchiveOwners.referenceFor(route.job) === ownerReference
+      && route.locale === locale && normalizedRoutePath(route.path) === target);
+   if (targetRoutes.length !== 1 || ownerReference === undefined
+       || !expiredArchiveOwners.matchesRouteReference(ownerReference, target)) return false;
+  } else {
+   if (!expiredArchiveOwners.matchesIdentity(ownerIdentity, targetSlug)) return false;
+   // The archive can publish the clean slug in its verified canton while
+   // tracking still points at the previous canton.
+   if (canonicalGermanRoutePath(locale, normalizedRoutePath(tracking[targetSlug]?.[locale] ?? '')) !== target
+       && !expiredArchiveRouteReplacesRegistry(locale, targetSlug, target, tracking, nativeJobPrefixByLocaleAndSlug, target)) return false;
+  }
+  const awaiting = offensiveAliasesAwaitingTarget.get(target) ?? [];
+  awaiting.push(expiredRouteLedgerKey(locale, oldSlug));
+  offensiveAliasesAwaitingTarget.set(target, awaiting);
+  return true;
+ };
  for (const oldSlug of expiredSlugs) {
   if (!hasOffensiveTerm(oldSlug)) continue;
   const scopedRoutes = expiredArchiveOwners.pathScopedRoutes(oldSlug);
@@ -14481,23 +14525,28 @@ ${staticAnalyticsHtml}
  // takes only slugs the record never used in that language, which the sweep
  // refuses to render. The later passes write their stub, after every destination.
  const crossLocaleAliasStartedAt = performance.now();
- const crossLocaleAliasCandidates = crossLocaleAliasSlugs.size;
- for (const oldSlug of crossLocaleAliasSlugs) {
+ const crossLocaleAliasCandidates = expiredArchiveOwners.selectedMetadataCount;
+ for (const oldSlug of expiredArchiveOwners.selectedMetadataKeys()) {
   // An active posting, or several archived ones, answer for this slug.
   if (bridgeSlugSet.has(oldSlug) || RESERVED_HUB_SLUGS.has(oldSlug)
       || expiredArchiveOwners.pathScopedRoutes(oldSlug).length > 0) continue;
-  const archive = expiredBySlug.get(oldSlug) ?? archiveOverflow.get(oldSlug);
-  if (!archive || !expiredArchiveOwners.matches(archive, oldSlug)) continue;
+  const plan = expiredArchiveOwners.selectedMetadataFor<CrossLocaleAliasPlan>(oldSlug);
+  if (!plan || !expiredArchiveOwners.matchesOwnerClaim(plan.identity, plan.rank, oldSlug)) continue;
+  const ownerReference = expiredBySlug.has(oldSlug)
+   ? plan.reference
+   : archiveOverflow.cachedReferenceFor(oldSlug, (record) => expiredArchiveOwners.referenceFor(record));
   for (const locale of localeList) {
    if (isCurrentSlugForLocale(oldSlug, locale)) continue;
-   const target = expiredCrossLocaleAliasTarget(archive, oldSlug, locale, registryRoute(locale, oldSlug));
+   const target = plan.targets[locale];
    if (!target) continue;
    const targetSlug = demandRouteSlug(target);
    if (bridgeSlugSet.has(targetSlug) || isCurrentSlugForLocale(targetSlug, locale)) continue;
-   if (awaitAliasTarget(archive, oldSlug, locale, target)) crossLocaleAliasKeys.add(expiredRouteLedgerKey(locale, oldSlug));
+   if (awaitIndexedAliasTarget(plan.identity, ownerReference, oldSlug, locale, target)) {
+    crossLocaleAliasKeys.add(expiredRouteLedgerKey(locale, oldSlug));
+   }
   }
  }
- crossLocaleAliasSlugs.clear();
+ expiredArchiveOwners.clearSelectedMetadata();
  console.log(`[jobs-seo-pages] cross-locale aliases waiting for the localized archive page: ${crossLocaleAliasKeys.size} (${crossLocaleAliasCandidates} slugs checked in ${Math.round(performance.now() - crossLocaleAliasStartedAt)} ms)`);
  bridgeSlugSet.clear();
  const recordOffensiveAliasTarget = (path: string, slug: string, archive: ExpiredArchiveRecordWithIdentity | undefined): void => {
