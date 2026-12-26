@@ -486,17 +486,28 @@ async function* streamLegacyCompatPaths(file) {
   }
 }
 
-/**
- * Prepare the miner's additive tracking-path merge without building a global
- * compat-path array or Set. The prepared shard files live in an OS temp dir;
- * callers commit them only after their other write prerequisites succeed.
- */
-export async function prepareCompatPathsForTracking(
-  tracking,
+function* trackingCompatPaths(tracking) {
+  for (const slug in tracking) {
+    if (!Object.hasOwn(tracking, slug)) continue;
+    for (const locale of ['it', 'en', 'de', 'fr']) {
+      const value = tracking[slug]?.[locale];
+      if (value) yield value;
+    }
+  }
+}
+
+export function prepareCompatPathsForTracking(tracking, options) {
+  return prepareCompatPaths(trackingCompatPaths(tracking), options);
+}
+
+/** Stage a compat update without materializing the entire accumulator. */
+export async function prepareCompatPaths(
+  incomingPaths,
   {
     rootDir = process.cwd(),
     dryRun = false,
     lastUpdated = new Date().toISOString().split('T')[0],
+    keepPath,
   } = {},
 ) {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'compat-paths-miner-'));
@@ -519,23 +530,17 @@ export async function prepareCompatPathsForTracking(
     // Bucket tracking paths once on disk. The stream high-water marks bound
     // pending writes; this avoids rescanning/hashing every tracking path once
     // for each of the 16 shards and avoids a global in-memory bucket array.
-    for (const slug in tracking) {
-      if (!Object.hasOwn(tracking, slug)) continue;
-      const localePaths = tracking[slug];
-      for (const locale of ['it', 'en', 'de', 'fr']) {
-        const value = localePaths?.[locale];
-        if (!value) continue;
-        if (typeof value !== 'string') {
-          if (!nonStringTrackingPaths.has(value)) {
-            nonStringTrackingPaths.add(value);
-            compatAdded++;
-          }
-          continue;
+    for (const value of incomingPaths) {
+      if (typeof value !== 'string') {
+        if (!nonStringTrackingPaths.has(value)) {
+          nonStringTrackingPaths.add(value);
+          compatAdded++;
         }
-        const shardIndex = compatShardIndex(value);
-        const stream = incomingStreams[shardIndex];
-        if (!stream.write(`${JSON.stringify(value)}\n`)) await once(stream, 'drain');
+        continue;
       }
+      const shardIndex = compatShardIndex(value);
+      const stream = incomingStreams[shardIndex];
+      if (!stream.write(`${JSON.stringify(value)}\n`)) await once(stream, 'drain');
     }
     for (const stream of incomingStreams) stream.end();
     await Promise.all(incomingStreams.map((stream) => finished(stream)));
@@ -572,6 +577,7 @@ export async function prepareCompatPathsForTracking(
       const slashPaths = [];
       let nonSlashPaths = 0;
       for (const value of paths) {
+        if (keepPath && !keepPath(value)) continue;
         if (value.startsWith('/')) slashPaths.push(value);
         else nonSlashPaths++;
       }
@@ -610,7 +616,8 @@ export async function prepareCompatPathsForTracking(
     filteredPaths,
     temporaryBytes,
     changed: store.changed,
-    commit(committedLastUpdated = lastUpdated) {
+    previousMetadata: store.meta,
+    commit(committedLastUpdated = lastUpdated, source = store.meta.source) {
       if (dryRun || committed) return;
       const dir = path.resolve(rootDir, COMPAT_SHARD_DIR);
       fs.mkdirSync(dir, { recursive: true });
@@ -622,6 +629,7 @@ export async function prepareCompatPathsForTracking(
         compatManifestFile(rootDir),
         JSON.stringify({
           ...store.meta,
+          source,
           lastUpdated: committedLastUpdated,
           shardCount: COMPAT_SHARD_COUNT,
           totalPaths,

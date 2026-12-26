@@ -35,6 +35,11 @@ describe('destructive compatibility writers', () => {
         expect(code, relativePath).toContain('forEachCompatPathsStrict');
         expect(code, relativePath).toContain('prepareCompatPathsForTracking');
         expect(code, relativePath).toContain('assertCompatFloor(preparedCompat.previousTotalPaths, preparedCompat.totalPaths');
+      } else if (relativePath === 'scripts/discover-404s-via-cloudflare.mjs'
+        || relativePath === 'scripts/prune-404-compat-paths.ts') {
+        expect(code, relativePath).toContain('prepareCompatPaths');
+        expect(withoutComments(fs.readFileSync(path.join(ROOT, 'scripts/lib/compat-paths-store.mjs'), 'utf8')))
+          .toContain('store = await forEachCompatPathsStrict');
       } else {
         expect(code, relativePath).toContain('readCompatPathsStrict');
       }

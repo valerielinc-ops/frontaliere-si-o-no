@@ -49,9 +49,7 @@ import { realpathSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { assertCompatFloor, COMPAT_PATHS_SANITY_FLOOR } from './lib/compat-paths-floor-guard.mjs';
 import {
-  readCompatPathsStrict,
-  readCompatPathsStrictWithManifestRepair,
-  writeCompatPaths,
+  prepareCompatPaths,
   COMPAT_SHARD_DIR,
 } from './lib/compat-paths-store.mjs';
 import { sweepErrorPathsWindowed, resolveZoneId, DEFAULT_ZONE_NAME } from './lib/cf-analytics.mjs';
@@ -220,46 +218,31 @@ async function main() {
       `${lowCount} below min-count=${opts.minCount} skipped).`,
   );
 
-  const compat = !opts.dryRun
-    ? readCompatPathsStrictWithManifestRepair(ROOT).data
-    : readCompatPathsStrict(ROOT);
-  const compatSet = new Set(Array.isArray(compat.paths) ? compat.paths : []);
-  const before = compatSet.size;
-  for (const p of candidates) compatSet.add(p);
-  const added = compatSet.size - before;
+  const prepared = await prepareCompatPaths(candidates, { rootDir: ROOT, dryRun: opts.dryRun });
+  try {
+    const { compatAdded, previousTotalPaths, totalPaths, previousMetadata } = prepared;
+    console.log(`🔎 ${compatAdded} new path(s) not already in compat (had ${previousTotalPaths}).`);
 
-  console.log(`🔎 ${added} new path(s) not already in compat (had ${before}).`);
+    if (opts.dryRun) {
+      console.log('🧪 --dry-run: no write.');
+      return;
+    }
+    if (!compatAdded && !prepared.changed) {
+      console.log('✅ No new paths — compat unchanged.');
+      return;
+    }
 
-  if (opts.dryRun) {
-    console.log('🧪 --dry-run: no write.');
-    return;
+    assertCompatFloor(previousTotalPaths, totalPaths, {
+      floor: COMPAT_PATHS_SANITY_FLOOR,
+      label: COMPAT_PATH,
+    });
+    const originalSource = previousMetadata.source || 'gsc-export';
+    const source = originalSource.includes('cloudflare') ? originalSource : `${originalSource}+cloudflare`;
+    prepared.commit(undefined, source);
+    console.log(`✅ Wrote ${COMPAT_PATH} (${totalPaths} total paths, +${compatAdded}).`);
+  } finally {
+    prepared.cleanup();
   }
-  if (added === 0) {
-    console.log('✅ No new paths — compat unchanged.');
-    return;
-  }
-
-  const updated = {
-    ...compat,
-    paths: [...compatSet].sort(),
-    source: (compat.source || 'gsc-export').includes('cloudflare')
-      ? compat.source
-      : `${compat.source || 'gsc-export'}+cloudflare`,
-    lastUpdated: new Date().toISOString().slice(0, 10),
-  };
-
-  // Floor-guard (shared helper): the compat accumulator is a ~390k-path set;
-  // a degraded empty read must never overwrite it. Adding paths only grows the
-  // set, so this fires only if the on-disk read silently collapsed.
-  const prevCount = readCompatPathsStrict(ROOT).paths?.length ?? 0;
-  assertCompatFloor(prevCount, updated.paths.length, {
-    floor: COMPAT_PATHS_SANITY_FLOOR,
-    label: COMPAT_PATH,
-  });
-
-  writeCompatPaths(updated, ROOT);
-  console.log(`✅ Wrote ${COMPAT_PATH} (${updated.paths.length} total paths, +${added}).`);
-  console.log('   Run prune-404-compat-paths.ts next to drop non-resolving paths before commit.');
 }
 
 if ((() => {

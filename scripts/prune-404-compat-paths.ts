@@ -19,7 +19,7 @@
  * reviewing an intentional cleanup, opt in with
  * PRUNE_404_ALLOW_LARGE_PRUNE=1. Idempotent; exits 0 when nothing changes.
  */
-import { readCompatPathsStrictWithManifestRepair, writeCompatPaths } from './lib/compat-paths-store.mjs';
+import { prepareCompatPaths } from './lib/compat-paths-store.mjs';
 import { classifyCompatPath } from './lib/compat-path-safety.mjs';
 import {
   assertCompatPruneFamilySafety,
@@ -66,69 +66,55 @@ async function main(): Promise<void> {
     return;
   }
 
-  const data = readCompatPathsStrictWithManifestRepair(ROOT).data as { paths?: unknown; [k: string]: unknown };
-  if (!Array.isArray(data.paths)) {
-    console.log('[prune-404-compat] no `paths` — nothing to do.');
-    return;
-  }
-
-  const before: string[] = data.paths.filter((p): p is string => typeof p === 'string');
-  const seen = new Set<string>();
-  const kept: string[] = [];
-  const dropped: string[] = [];
+  const droppedExamples: string[] = [];
   const familyTotals = new Map<string, number>();
   const familyDropped = new Map<string, number>();
   let droppedFilesystemLimit = 0;
   let droppedAttackPayload = 0;
-  for (const p of before) {
-    if (seen.has(p)) continue; // also de-dup (raw appends can repeat)
-    seen.add(p);
-    const family = compatPathFamily(p);
-    familyTotals.set(family, (familyTotals.get(family) ?? 0) + 1);
-    const unsafeReason = classifyCompatPath(p);
-    if (unsafeReason) {
-      dropped.push(p);
+  const prepared = await prepareCompatPaths([], {
+    rootDir: ROOT,
+    keepPath(p: string): boolean {
+      const family = compatPathFamily(p);
+      familyTotals.set(family, (familyTotals.get(family) ?? 0) + 1);
+      const unsafeReason = classifyCompatPath(p);
+      if (!unsafeReason && resolveSearchConsoleCompatTarget(p) !== null) return true;
+      if (droppedExamples.length < 5) droppedExamples.push(p);
       familyDropped.set(family, (familyDropped.get(family) ?? 0) + 1);
       if (unsafeReason === 'filesystem-limit') droppedFilesystemLimit++;
       if (unsafeReason === 'attack-payload') droppedAttackPayload++;
-      continue;
-    }
-    if (resolveSearchConsoleCompatTarget(p) !== null) {
-      kept.push(p);
-    } else {
-      dropped.push(p);
-      familyDropped.set(family, (familyDropped.get(family) ?? 0) + 1);
-    }
-  }
-
-  const removed = before.length - kept.length;
-  if (removed === 0) {
-    console.log(`[prune-404-compat] ${kept.length} paths, all resolve — no change.`);
-    return;
-  }
-
-  // A resolver regression can make a large cohort look non-resolving while
-  // leaving the accumulator above its historical floor. The strict read,
-  // global limits, and per-route-family guard prevent partial-input writes and
-  // localized false deletions that are small in the global total.
-  if (ALLOW_LARGE_PRUNE) {
-    console.warn('[prune-404-compat] PRUNE_404_ALLOW_LARGE_PRUNE=1 — prune safety guards are explicitly bypassed.');
-  }
-  assertCompatPruneSafety(before.length, kept.length, {
-    label: 'seo-404-compat prune',
-    allowLargePrune: ALLOW_LARGE_PRUNE,
-  });
-  assertCompatPruneFamilySafety(familyTotals, familyDropped, {
-    label: 'seo-404-compat prune',
-    allowLargePrune: ALLOW_LARGE_PRUNE,
+      return false;
+    },
   });
 
-  writeCompatPaths({ ...data, paths: kept }, ROOT);
-  console.log(
-    `[prune-404-compat] pruned ${removed} unsafe/non-resolving/duplicate path(s) ` +
-      `(${before.length} → ${kept.length}; filesystem-limit=${droppedFilesystemLimit}, ` +
-      `attack-payload=${droppedAttackPayload}). Sample dropped: ${dropped.slice(0, 5).join(', ') || '(dups only)'}`,
-  );
+  try {
+    const { previousTotalPaths, totalPaths } = prepared;
+    const removed = previousTotalPaths - totalPaths;
+    if (removed === 0 && !prepared.changed) {
+      console.log(`[prune-404-compat] ${totalPaths} paths, all resolve — no change.`);
+      return;
+    }
+
+    if (ALLOW_LARGE_PRUNE) {
+      console.warn('[prune-404-compat] PRUNE_404_ALLOW_LARGE_PRUNE=1 — prune safety guards are explicitly bypassed.');
+    }
+    assertCompatPruneSafety(previousTotalPaths, totalPaths, {
+      label: 'seo-404-compat prune',
+      allowLargePrune: ALLOW_LARGE_PRUNE,
+    });
+    assertCompatPruneFamilySafety(familyTotals, familyDropped, {
+      label: 'seo-404-compat prune',
+      allowLargePrune: ALLOW_LARGE_PRUNE,
+    });
+
+    prepared.commit(prepared.previousMetadata.lastUpdated);
+    console.log(
+      `[prune-404-compat] pruned ${removed} unsafe/non-resolving/duplicate path(s) `
+        + `(${previousTotalPaths} → ${totalPaths}; filesystem-limit=${droppedFilesystemLimit}, `
+        + `attack-payload=${droppedAttackPayload}). Sample dropped: ${droppedExamples.join(', ') || '(dups only)'}`,
+    );
+  } finally {
+    prepared.cleanup();
+  }
 }
 
 main().catch((err) => {
