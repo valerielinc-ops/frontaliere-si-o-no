@@ -223,6 +223,7 @@ describe('Technic Emplois crawler parser', () => {
     const pages = new Map([
       [OFFICIAL, `<iframe src="${WIDGET}"></iframe>`],
       [WIDGET, '<main>legacy Jobeo tenant without current listings</main>'],
+      [TECHNIC_EMPLOIS_JOBUP_SEARCH_URL, JOBUP_SEARCH_HTML],
       [JOBUP_DETAIL, detailHtml],
     ]);
 
@@ -230,7 +231,6 @@ describe('Technic Emplois crawler parser', () => {
       spec: { ...SPEC, seedUrls: [OFFICIAL, WIDGET, TECHNIC_EMPLOIS_JOBUP_SEARCH_URL] },
       runtime: {
         fetchPageImpl: async (url: string) => pages.get(url) || '',
-        fetchJobupSearchImpl: async () => JOBUP_SEARCH_HTML,
         browserFetchImpl: async () => '',
       },
     });
