@@ -219,6 +219,33 @@ describe('Fixit source-owned sitemap census', () => {
       .toBe(true);
   });
 
+  it.each(['products only', 'no jobs partition'])('requires the official German empty widget when the index has %s', async (format) => {
+    const fixture = installCensus();
+    const body = format === 'products only'
+      ? xmlLocs('urlset', [`${ORIGIN}/produkt/mauermoertel`])
+      : sitemapIndex('de', ['pages', 'products', 'objectReferences', 'news']);
+    fixture.responses.set(ROOTS.de, { ok: true, status: 200, body });
+    fixture.responses.set(`${ORIGIN}/karriere`, {
+      ok: true, status: 200,
+      body: '<div id="fixitjobs"><span>Im Moment gibt es keine Stellenausschreibungen.</span></div>',
+    });
+
+    await expect(discoverFixitChSitemapSnapshot()).resolves.toEqual({
+      urls: fixture.expectedUrls.fr,
+      localeCounts: { de: 0, fr: 2, en: 0, it: 0 },
+    });
+
+    fixture.responses.set(`${ORIGIN}/karriere`, {
+      ok: true, status: 200,
+      body: '<div id="fixitjobs"><a href="/karriere/jobs/position/werk">Werk</a></div><!-- <div id="fixitjobs"><span>Im Moment gibt es keine Stellenausschreibungen.</span></div> -->',
+    });
+    await expectListingFailure(
+      discoverFixitChSitemapSnapshot(),
+      'locale_index',
+      format === 'products only' ? 'unexpected_xml_root' : 'missing_partition',
+    );
+  });
+
   it('deduplicates document pages in EN and IT without dropping unique DE and FR job URLs', async () => {
     const deJob = `${ORIGIN}/karriere/jobs/position/lagermitarbeiter`;
     const frJobs = [
