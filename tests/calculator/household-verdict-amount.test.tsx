@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import React, { useState } from 'react';
 import { DEFAULT_INPUTS } from '@/constants';
 import { calculateSimulation } from '@/services/calculationService';
@@ -169,6 +169,27 @@ describe('dati ricordati nel browser', () => {
     shared.unmount();
     // Aprire il link non riscrive quello che la persona aveva inserito.
     expect(readSavedInputs()).toMatchObject({ annualIncomeCHF: 91_000 });
+  });
+
+  it('precompilato dal profilo ricalcola ma non salva, nemmeno dopo una modifica a mano', async () => {
+    const visit = renderHook(() => useSimulationState('calculator', null));
+    act(() => visit.result.current.applyProfileInputs((prev) => ({ ...prev, annualIncomeCHF: 91_000, children: 1 })));
+    expect(visit.result.current.inputs).toMatchObject({ annualIncomeCHF: 91_000, familyMembers: 2 });
+    await waitFor(() => expect(visit.result.current.result?.sourceTaxByYearCHF)
+      .toEqual(calculateSimulation(visit.result.current.inputs).sourceTaxByYearCHF));
+    expect(window.localStorage.getItem(SAVED_INPUTS_KEY)).toBeNull();
+
+    act(() => visit.result.current.setInputs((prev) => ({ ...prev, age: 44 })));
+    expect(visit.result.current.inputs.age).toBe(44);
+    expect(window.localStorage.getItem(SAVED_INPUTS_KEY)).toBeNull();
+  });
+
+  it('il profilo non tocca quello che era salvato da anonimo', () => {
+    writeSavedInputs({ ...DEFAULT_INPUTS, annualIncomeCHF: 70_000 });
+    const visit = renderHook(() => useSimulationState('calculator', null));
+    act(() => visit.result.current.applyProfileInputs((prev) => ({ ...prev, annualIncomeCHF: 91_000 })));
+    act(() => visit.result.current.setInputs((prev) => ({ ...prev, age: 44 })));
+    expect(readSavedInputs()).toEqual({ annualIncomeCHF: 70_000 });
   });
 });
 

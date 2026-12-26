@@ -73,6 +73,8 @@ export const SEO_LANDING_PRESETS: Record<SeoLandingId, Partial<SimulationInputs>
 export interface SimulationState {
  inputs: SimulationInputs;
  setInputs: Dispatch<SetStateAction<SimulationInputs>>;
+ /** Come setInputs, per la precompilazione dal profilo: da lì, in questa visita, il browser non salva. */
+ applyProfileInputs: Dispatch<SetStateAction<SimulationInputs>>;
  result: SimulationResult | null;
  setResult: Dispatch<SetStateAction<SimulationResult | null>>;
  handleCalculate: (userInitiated?: boolean) => Promise<void>;
@@ -91,6 +93,9 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  // Set only by a change to what gets remembered, so visiting a landing or a
  // link (and the automatic exchange rate) never overwrites it.
  const persistRequested = useRef(false);
+ // Il profilo è già la memoria di chi lo ha: se precompila il modulo, una
+ // modifica a mano non deve portare nel browser anche stipendio e nucleo.
+ const prefilledFromProfile = useRef(false);
  const [result, setResult] = useState<SimulationResult | null>(null);
 
  const urlHydrated = useRef(false);
@@ -290,7 +295,7 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  }, [inputs]);
 
  useEffect(() => {
- if (!persistRequested.current) return;
+ if (!persistRequested.current || prefilledFromProfile.current) return;
  persistRequested.current = false;
  writeSavedInputs(inputs);
  }, [inputs]);
@@ -306,5 +311,10 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  });
  }, []);
 
- return { inputs, setInputs: setInputsUser, result, setResult, handleCalculate, urlHydrated };
+ const applyProfileInputs: SimulationState['setInputs'] = useCallback((next) => {
+  prefilledFromProfile.current = true;
+  setInputsUser(next);
+ }, [setInputsUser]);
+
+ return { inputs, setInputs: setInputsUser, applyProfileInputs, result, setResult, handleCalculate, urlHydrated };
 }

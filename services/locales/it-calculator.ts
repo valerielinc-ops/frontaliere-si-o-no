@@ -460,7 +460,7 @@ const translations: Record<string, string> = {
  'calc.familyAllowanceDifferential': 'Integrazione assegni familiari',
  'calc.toVerify': 'da verificare',
  'calc.notes.familyAllowanceDifferential': 'Assegni familiari svizzeri non sommati: l\'altro genitore lavora in Italia, quindi la Svizzera versa solo l\'eventuale differenza, da verificare (Reg. CE 883/2004, art. 68)',
- 'input.dataDisclaimer': '🔒 I tuoi dati fiscali non vengono inviati a nessun server: il calcolo avviene nel tuo browser, che li ricorda solo su questo dispositivo. «Resetta Tutto» li cancella.',
+ 'input.dataDisclaimer': '🔒 I tuoi dati fiscali non vengono inviati a nessun server: il calcolo avviene nel tuo browser, e quello che ricorda resta solo su questo dispositivo. «Resetta Tutto» lo cancella.',
  'input.avsRate': 'AVS/AI/IPG',
  'input.acRate': 'AD (Disoccupazione)',
  'input.laaRate': 'LAINF (Infortuni)',

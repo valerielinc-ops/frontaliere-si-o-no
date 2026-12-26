@@ -450,7 +450,7 @@ const frCalculator: Record<string, string> = {
  'calc.familyAllowanceDifferential': 'Complément différentiel familial',
  'calc.toVerify': 'à vérifier',
  'calc.notes.familyAllowanceDifferential': 'Allocations familiales suisses non ajoutées : l\'autre parent travaille en Italie, la Suisse ne verse donc que l\'éventuelle différence, à vérifier (Règl. CE 883/2004, art. 68)',
- 'input.dataDisclaimer': '🔒 Vos données fiscales ne sont envoyées à aucun serveur : le calcul se fait dans votre navigateur, qui les mémorise uniquement sur cet appareil. « Tout réinitialiser » les efface.',
+ 'input.dataDisclaimer': '🔒 Vos données fiscales ne sont envoyées à aucun serveur : le calcul se fait dans votre navigateur, et ce qu’il mémorise reste uniquement sur cet appareil. « Tout réinitialiser » l’efface.',
  'input.avsRate': 'AVS/AI/APG',
  'input.acRate': 'AD (Chômage)',
  'input.laaRate': 'LAA (Accidents)',

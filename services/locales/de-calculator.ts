@@ -450,7 +450,7 @@ const deCalculator: Record<string, string> = {
  'calc.familyAllowanceDifferential': 'Differenzzulage Familie',
  'calc.toVerify': 'zu prüfen',
  'calc.notes.familyAllowanceDifferential': 'Schweizer Familienzulagen nicht eingerechnet: Der andere Elternteil arbeitet in Italien, die Schweiz zahlt daher nur eine allfällige Differenz, die zu prüfen ist (Verordnung (EG) 883/2004, Art. 68)',
- 'input.dataDisclaimer': '🔒 Ihre Steuerdaten werden an keinen Server gesendet: Die Berechnung läuft in Ihrem Browser, der sie nur auf diesem Gerät speichert. «Alles zurücksetzen» löscht sie.',
+ 'input.dataDisclaimer': '🔒 Ihre Steuerdaten werden an keinen Server gesendet: Die Berechnung läuft in Ihrem Browser, und was er speichert, bleibt nur auf diesem Gerät. «Alles zurücksetzen» löscht es.',
  'input.avsRate': 'AVS/AI/IPG',
  'input.acRate': 'AD (Arbeitslosigkeit)',
  'input.laaRate': 'LAINF (Unfälle)',

@@ -450,7 +450,7 @@ const enCalculator: Record<string, string> = {
  'calc.familyAllowanceDifferential': 'Family allowance top-up',
  'calc.toVerify': 'to be checked',
  'calc.notes.familyAllowanceDifferential': 'Swiss family allowances not added: the other parent works in Italy, so Switzerland only pays the difference, if any, which must be checked (Reg. EC 883/2004, art. 68)',
- 'input.dataDisclaimer': '🔒 Your tax data is never sent to any server: the calculation runs in your browser, which remembers it on this device only. “Reset All” deletes it.',
+ 'input.dataDisclaimer': '🔒 Your tax data is never sent to any server: the calculation runs in your browser, and anything it remembers stays on this device only. “Reset All” deletes it.',
  'input.avsRate': 'AVS/AI/IPG',
  'input.acRate': 'AD (Unemployment)',
  'input.laaRate': 'LAINF (Accidents)',

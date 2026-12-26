@@ -14,6 +14,7 @@ import CalculatorFormBoxAd from '@/components/shared/CalculatorFormBoxAd';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import ProfessionPresetChips from '@/components/calculator/ProfessionPresetChips';
 import AmountInput from '@/components/calculator/AmountInput';
+import { writeSavedInputs } from '@/components/calculator/savedInputs';
 import { asksOtherParentWork, effectiveOtherParentWork } from '@/services/calculatorHousehold';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
 // exchangeRateService is lazy-loaded to reduce main bundle size
@@ -300,6 +301,8 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
 
  const handleReset = () => {
  setInputs(DEFAULT_INPUTS);
+ // Cancella anche dove il salvataggio è spento (modulo precompilato dal profilo).
+ writeSavedInputs(DEFAULT_INPUTS);
  Analytics.trackUIInteraction('simulatore', 'input', 'bottone_reset', 'click', undefined, 'calculator.input.reset');
  };
  
