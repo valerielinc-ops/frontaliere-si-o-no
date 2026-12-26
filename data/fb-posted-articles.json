@@ -2,12 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "delitto-garlasco-chiara-omicidio-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/delitto-garlasco-chiara-omicidio-2026/",
-      "ts": "2026-05-08T01:43:16.728Z",
-      "seed": true
-    },
-    {
       "id": "hondius-frontalieri-ticino-2026",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/hondius-frontalieri-ticino-2026/",
       "ts": "2026-05-08T01:51:38.279Z",
@@ -7001,6 +6995,23 @@
       "url": "https://frontaliereticino.ch/articoli-svizzera/parere-cpi-credit-suisse/",
       "ts": "2026-12-23T02:37:45.504Z",
       "fbPostId": "951226518080080_122134739715272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro oltreconfine: leggi la fonte nel suo contesto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "piombo-cannella-richiamo",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/piombo-cannella-richiamo/",
+      "ts": "2026-12-26T01:21:34.305Z",
+      "fbPostId": "951226518080080_122134992477272498",
       "copyMode": "codex",
       "copySlot": "article",
       "copyPromptVersion": "frontaliere-social-copy-v5",
