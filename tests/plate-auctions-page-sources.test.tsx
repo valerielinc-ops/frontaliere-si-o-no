@@ -1,11 +1,11 @@
 /** The hydrated plate page reads one source state: the registry and the feed together. */
 
 import React from 'react';
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PlateAuctionsPage } from '@/components/pages/PlateAuctionsPage';
-import { parsePlateAuctionApiSnapshot, PLATE_AUCTION_DETAIL_SEED_ID } from '@/services/plateAuctions/api';
+import { fetchPlateAuctionSnapshot, parsePlateAuctionApiSnapshot, PLATE_AUCTION_DETAIL_SEED_ID } from '@/services/plateAuctions/api';
 import { buildPlateAuctionPath } from '@/services/plateAuctions/paths';
 import { plateCantonHeading, plateDetailHeading, plateDirectoryHeading, plateRankingsHeading } from '@/services/plateAuctions/cantonPage';
 
@@ -25,7 +25,8 @@ vi.mock('@/data/plate-auction-sources-registry.json', () => ({ default: { source
   ge: { plateCode: 'GE', status: 'blocked' }, gr: { plateCode: 'GR', status: 'active' }, ti: { plateCode: 'TI', status: 'active' },
 } } }));
 
-vi.mock('@/services/i18n', () => ({ useTranslation: () => ({ t: (key: string) => key, locale: 'it' as const }) }));
+const i18n = vi.hoisted(() => ({ locale: 'it' as 'it' | 'de' }));
+vi.mock('@/services/i18n', () => ({ useTranslation: () => ({ t: (key: string) => key, locale: i18n.locale }) }));
 
 vi.mock('@/services/runtimeArticleResolution', () => ({ articlesApiBase: () => '' }));
 
@@ -130,6 +131,7 @@ describe('handoff from the served page to the live one', () => {
     cleanup();
     served.remove();
     scrollTo(0);
+    i18n.locale = 'it';
     vi.restoreAllMocks();
   });
 
@@ -181,6 +183,33 @@ describe('handoff from the served page to the live one', () => {
     act(() => { window.dispatchEvent(new Event('scroll')); });
     await waitFor(() => expect(live()).toBeTruthy());
     expect(live()?.getAttribute('data-query-state')).toMatch(/^final:week:/);
+  });
+
+  // With no served page to swap away either: the reader reached the rankings from another view of the app.
+  it.each([true, false])('keeps the rankings filters when the language changes on the live page (served page: %s)', async (servedPage) => {
+    if (!servedPage) served.remove();
+    window.history.pushState({}, '', buildPlateAuctionPath({ locale: 'it', view: 'rankings' }));
+    const view = render(<PlateAuctionsPage />);
+    await waitFor(() => expect(live()?.getAttribute('data-query-state')).toMatch(/^final:week:/));
+    // What an in-place language switch does: the address is rewritten without popstate, then the copy changes.
+    window.history.replaceState({}, '', buildPlateAuctionPath({ locale: 'de', view: 'rankings' }));
+    i18n.locale = 'de';
+    view.rerender(<PlateAuctionsPage />);
+    await settle();
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(plateRankingsHeading('de')));
+    expect(live()?.getAttribute('data-query-state')).toMatch(/^final:week:/);
+  });
+
+  it('follows the served link also when the first reading failed and the retry brought the data', async () => {
+    vi.mocked(fetchPlateAuctionSnapshot).mockRejectedValueOnce(new Error('offline'));
+    scrollTo(1800);
+    render(<PlateAuctionsPage />);
+    const retry = await screen.findByRole('button');
+    window.history.pushState({}, '', buildPlateAuctionPath({ locale: 'it', view: 'canton', canton: 'GR' }));
+    served.remove();
+    fireEvent.click(retry);
+    await waitFor(() => expect(live()).toBeTruthy());
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(plateCantonHeading('it', 'Grigioni'));
   });
 
   it('gives up the wait when the reader leaves the page', async () => {
