@@ -604,7 +604,7 @@ const frFisco: Record<string, string> = {
  'taxCredit.info': 'Le crédit d\'impôt retranche de l\'IRPEF italienne l\'impôt à la source déjà payé en Suisse et réduit la double imposition du salaire (art. 165 TUIR). Il concerne les personnes qui déclarent ce salaire en Italie, comme les nouveaux frontaliers : un ancien frontalier est imposé uniquement en Suisse.',
  'taxCredit.grossSalary': 'Salaire brut annuel',
  'taxCredit.swissTax': 'Impôt à la source payé',
- 'taxCredit.exchangeRate': 'Taux de change EUR/CHF',
+ 'taxCredit.exchangeRate': 'Taux de change CHF → EUR',
  'taxCredit.otherIncome': 'Autres revenus italiens',
  'taxCredit.newFrontaliere': 'Nouveau frontalier',
  'taxCredit.newFrontaliereHelp': 'Abattement de 10 000 euros. Est nouveau celui qui ne travaillait pas déjà comme frontalier entre le 31 décembre 2018 et le 17 juillet 2023 en habitant dans une commune que le canton de travail reconnaissait alors comme frontalière.',

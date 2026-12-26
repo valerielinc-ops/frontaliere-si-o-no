@@ -8,6 +8,7 @@
  */
 
 import React, { useState } from 'react';
+import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
 import { createPortal } from 'react-dom';
 import { AlertCircle, BellRing, Bookmark, Loader2, Mail, Shield, X } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
@@ -176,6 +177,8 @@ export default function SignupPromptModal({
       setEmailStatus('error');
     }
   };
+
+  useEscapeToClose(onDismiss);
 
   return createPortal(
     <div

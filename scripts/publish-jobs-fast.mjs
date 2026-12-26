@@ -58,7 +58,7 @@ import {
   mergeNewJobsSitemap,
 } from "./lib/new-jobs-sitemap.mjs";
 import { notifyFastNewJobs } from "./lib/new-jobs-search-notify.mjs";
-import { decodeCfEmailText } from "./lib/email-finder.mjs";
+import { restoreCloudflareEmails, stripEdgeAdditions } from "./lib/strip-edge-additions.mjs";
 import { fastPublishPriority } from "./lib/indexing-priority-file.mjs";
 import {
   acquireShardWriterLeases,
@@ -1035,41 +1035,8 @@ function renderJobHtmlWithEdgeHead(rendered) {
     : withArticlesApi;
 }
 
-// Cloudflare email obfuscation, in the exact shapes it writes on the served page.
-const CF_EMAIL_HEX = "((?:[0-9a-f]{2}){2,})";
-const CF_EMAIL_PLACEHOLDER = "\\[email&#160;protected\\]";
-const CF_EMAIL_TEXT = new RegExp(
-  `<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="${CF_EMAIL_HEX}">${CF_EMAIL_PLACEHOLDER}</a>`,
-  "gu",
-);
-// The text of a mailto link gets a span, because an anchor cannot nest.
-const CF_EMAIL_SPAN = new RegExp(
-  `<span class="__cf_email__" data-cfemail="${CF_EMAIL_HEX}">${CF_EMAIL_PLACEHOLDER}</span>`,
-  "gu",
-);
-const CF_EMAIL_HREF = new RegExp(`(<a\\s(?:[^<>]*\\s)?)href="/cdn-cgi/l/email-protection#${CF_EMAIL_HEX}"`, "gu");
-const CF_EMAIL_DECODER_SCRIPT = /<script data-cfasync="false" src="\/cdn-cgi\/scripts\/[0-9a-f]+\/cloudflare-static\/email-decode\.min\.js"><\/script>/gu;
-const DECODED_EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/u;
-const DECODED_MAILTO = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:\?[^\s"'<>]*)?$/u;
 // The minifier leaves a mailto href unquoted and Cloudflare rewrites it quoted.
 const UNQUOTED_MAILTO_HREF = /(<a\s(?:[^<>]*\s)?)href=(mailto:[^\s"'<>`=]+)(?=[\s>])/gu;
-
-/** Puts the address back where Cloudflare hid it; anything unexpected stays, and fails parity. */
-function restoreCloudflareEmails(html) {
-  const text = (form, hex) => {
-    const email = decodeCfEmailText(hex);
-    return DECODED_EMAIL.test(email) ? email : form;
-  };
-  return html
-    .replace(CF_EMAIL_TEXT, text)
-    .replace(CF_EMAIL_SPAN, text)
-    .replace(CF_EMAIL_HREF, (form, open, hex) => {
-      const target = decodeCfEmailText(hex);
-      return DECODED_MAILTO.test(target) ? `${open}href="mailto:${target.replaceAll("&", "&amp;")}"` : form;
-    })
-    .replace(CF_EMAIL_DECODER_SCRIPT, "");
-}
-
 const quoteMailtoHrefs = (html) => html.replace(UNQUOTED_MAILTO_HREF, '$1href="$2"');
 
 export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) {
@@ -1472,6 +1439,26 @@ function hubCardHrefs(block) {
   return scanMarkupStartTags(block, "a")
     .filter(({ raw }) => readAttr(raw, "class").split(/\s+/u).includes("jc-link"))
     .map(({ raw }) => readAttr(raw, "href"));
+}
+
+/**
+ * The served hub with the list of this run. The clean-up does not depend on the
+ * list: a hub that stored edge additions is rewritten even if its list is the same.
+ */
+export async function patchLiveHubPage(update, live) {
+  const html = stripEdgeAdditions(live);
+  if (update.kind === "ticino") {
+    const { applyTiHubLatestJobsSlot } = await import("../build-plugins/shared/tiHubLatestJobs.ts");
+    const result = applyTiHubLatestJobsSlot(html, String(update.block || ""));
+    if (result.outcome === "no-slot")
+      throw new Error(`[jobs-fast] Ticino hub latest-jobs slot is missing: ${update.path}`);
+    return result.html;
+  }
+  if (update.kind === "canton-list") {
+    const { replaceCantonJobListingGrid } = await import("../build-plugins/shared/cantonJobListingGrid.ts");
+    return replaceCantonJobListingGrid(html, String(update.grid || ""));
+  }
+  throw new Error(`[jobs-fast] unknown hub update kind ${update.kind}`);
 }
 
 export async function assertHubUpdateSelection(update, html) {
@@ -2866,28 +2853,7 @@ export async function runJobsFastPublish({
     const prepareHubUpdates = async (heartbeat = null) => {
       for (const update of receipt.hubUpdates || []) {
         heartbeat?.assertHealthy();
-        const live = await fetchLiveText(`${BASE_URL}${update.path}`);
-        let patched;
-        if (update.kind === "ticino") {
-          const ti = await import("../build-plugins/shared/tiHubLatestJobs.ts");
-          const result = ti.applyTiHubLatestJobsSlot(
-            live,
-            String(update.block || ""),
-          );
-          if (result.outcome === "no-slot")
-            throw new Error(
-              `[jobs-fast] Ticino hub latest-jobs slot is missing: ${update.path}`,
-            );
-          patched = result.html;
-        } else if (update.kind === "canton-list") {
-          const grid =
-            await import("../build-plugins/shared/cantonJobListingGrid.ts");
-          patched = grid.replaceCantonJobListingGrid(
-            live,
-            String(update.grid || ""),
-          );
-        } else
-          throw new Error(`[jobs-fast] unknown hub update kind ${update.kind}`);
+        const patched = await patchLiveHubPage(update, await fetchLiveText(`${BASE_URL}${update.path}`));
         const target = scopePlan.register(update.path, false);
         fs.writeFileSync(target, patched, "utf8");
         await assertHubUpdateSelection(update, fs.readFileSync(target, "utf8"));

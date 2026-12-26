@@ -604,7 +604,7 @@ const deFisco: Record<string, string> = {
  'taxCredit.info': 'Die Steuergutschrift rechnet die in der Schweiz bezahlte Quellensteuer auf die italienische IRPEF an und mindert so die Doppelbesteuerung des Lohns (Art. 165 TUIR). Sie betrifft Personen, die diesen Lohn in Italien deklarieren, etwa neue Grenzgänger: Alte Grenzgänger werden nur in der Schweiz besteuert.',
  'taxCredit.grossSalary': 'Jährliches Bruttogehalt',
  'taxCredit.swissTax': 'Gezahlte Quellensteuer',
- 'taxCredit.exchangeRate': 'EUR/CHF Wechselkurs',
+ 'taxCredit.exchangeRate': 'Wechselkurs CHF → EUR',
  'taxCredit.otherIncome': 'Sonstige italienische Einkünfte',
  'taxCredit.newFrontaliere': 'Neuer Grenzgänger',
  'taxCredit.newFrontaliereHelp': 'Freibetrag von 10\'000 Euro. Neu ist, wer nicht schon zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als Grenzgänger arbeitete und dabei in einer Gemeinde wohnte, die der Arbeitskanton damals als Grenzgemeinde anerkannte.',

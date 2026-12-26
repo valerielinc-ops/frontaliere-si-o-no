@@ -22,7 +22,7 @@ const deSeoLinks: Record<string, string> = {
   'seoLinks.quickLinks.title': 'Schnellzugriff',
   'seoLinks.quickLinks.ariaLabel': 'Schnellzugriff auf meistbesuchte Seiten',
   'seoLinks.quickLinks.trafficHub': 'Wartezeiten an der Grenze',
-  'seoLinks.quickLinks.trafficHubDesc': 'Aktuelle Wartezeiten an den Tessiner Grenzübergängen',
+  'seoLinks.quickLinks.trafficHubDesc': 'Letzte verfügbare Messungen an den Tessiner Grenzübergängen',
   'seoLinks.quickLinks.fuelToday': 'Dieselpreis heute',
   'seoLinks.quickLinks.fuelTodayDesc': 'Jeden Morgen aktualisiert',
   'seoLinks.quickLinks.crossingDesc': 'Wartezeit heute',

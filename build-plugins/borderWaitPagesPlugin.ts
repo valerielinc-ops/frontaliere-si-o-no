@@ -2007,7 +2007,7 @@ function renderLeafPage(inp: LeafInputs): string {
     unavailable: renderBorderWaitUnavailableBanner(locale),
   };
   // statusColor(null) is 'unknown', which the leaf shows as «non disponibile».
-  const adviceState = readingState !== 'live' || status.label === 'unknown' ? 'unavailable' : status.label;
+  const adviceState = 'unavailable';
   const adviceBannerHtml = renderLiveSwap(
     'advice',
     adviceState,
@@ -2509,9 +2509,12 @@ function renderHubPage(inp: HubInputs): string {
   const canonicalPath = region ? buildRegionalHubPath(locale, region) : buildRootHubPath(locale);
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
 
-  const crossingsInScope = region
-    ? BORDER_WAIT_CROSSINGS.filter((c) => CROSSING_TO_REGION[c] === region)
-    : BORDER_WAIT_CROSSINGS;
+  const crossingsInScope = BORDER_WAIT_CROSSINGS
+    .filter((c) => !region || CROSSING_TO_REGION[c] === region)
+    .sort((a, b) =>
+      Number(attestedWaitMinutes(current.perCrossing[b], today.getTime()) !== null)
+      - Number(attestedWaitMinutes(current.perCrossing[a], today.getTime()) !== null),
+    );
 
   const regionDisplay = region ? regionLabel(copy, region) : '';
 

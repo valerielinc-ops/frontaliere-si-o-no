@@ -134,3 +134,32 @@ describe('prezzo della benzina per la SPA', () => {
     warn.mockRestore();
   });
 });
+
+describe('benzina in Ticino per il calcolatore', () => {
+  const observedAt = '2026-12-26T13:38:26.957Z';
+  const station = (extra: Record<string, unknown>) =>
+    ({ canton: 'TI', source: 'tcs', observedAt, sp95PriceChf: 1.7, priceStatus: { sp95: 'available' }, ...extra });
+
+  it('media solo i prezzi disponibili del Ticino letti nell’ultima acquisizione', () => {
+    const fuel = carFuelFromDataset({
+      ...dataset(2),
+      national: {
+        source: { sourceId: 'tcs', observedAt },
+        stations: [
+          station({ sp95PriceChf: 1.6 }),
+          station({ sp95PriceChf: 1.8 }),
+          station({ canton: 'ZH', sp95PriceChf: 9 }),
+          station({ observedAt: '2026-12-01T00:00:00Z', sp95PriceChf: 9 }),
+          station({ priceStatus: { sp95: 'unavailable' }, sp95PriceChf: 9 }),
+          station({ sp95PriceChf: null }),
+        ],
+      },
+    })!;
+    expect(fuel.swiss!.pricePerLitreCHF).toBeCloseTo(1.7, 6);
+    expect(fuel.swiss!.priceDate).toBe('2026-12-26');
+  });
+
+  it('senza campione svizzero lascia il campo vuoto e il confronto resta', () => {
+    expect(carFuelFromDataset(dataset(2))!.swiss).toBeNull();
+  });
+});

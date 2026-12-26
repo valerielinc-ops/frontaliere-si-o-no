@@ -19,6 +19,7 @@ import {
   filterAssetDeferredOffers,
   hasGoogleAnalyticsRuntime,
   normalizeJobHtmlForParity,
+  patchLiveHubPage,
   prepareFastJobAssets,
   prepareOffloadedPages,
   MAX_SITEMAP_REMOVALS_PER_RUN,
@@ -42,6 +43,7 @@ import {
 } from "../scripts/publish-jobs-fast.mjs";
 import { discoverFastPublishJobs } from "../scripts/lib/jobs-fast-publish-state.mjs";
 import { createOfferDefects } from "../scripts/lib/jobs-fast-offer-defects.mjs";
+import { stripEdgeAdditions } from "../scripts/lib/strip-edge-additions.mjs";
 import { dedupeListingInventoryById } from "../scripts/lib/listing-inventory-identity.mjs";
 import { compareActiveJobsByStableOrder } from "../build-plugins/shared/activeJobOrder.mjs";
 import { filterFastLaneHubInventory } from "../build-plugins/shared/fastLaneHubInventory";
@@ -53,6 +55,8 @@ import {
 import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPath";
 import { buildActiveJobBridgePathPlan } from "../build-plugins/shared/jobCanonBridgePaths";
 import { planFastLaneHubUpdates } from "../build-plugins/jobsSeoPagesPlugin";
+import { CANTON_LISTING_GRID_END, CANTON_LISTING_GRID_START } from "../build-plugins/shared/cantonJobListingGrid";
+import { TI_HUB_LATEST_JOBS_MARKER } from "../build-plugins/shared/tiHubLatestJobs";
 import { ALL_CANTON_CODES } from "../build-plugins/shared/cantonSection";
 import { SITEMAP_SHARD_CAP } from "../scripts/lib/sitemap-limits.mjs";
 
@@ -244,6 +248,64 @@ describe("jobs fast-publish parity diagnostics", () => {
       vi.unstubAllEnvs();
       rmSync(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe("jobs fast-publish hubs start from the served page", () => {
+  // Shapes read on /cerca-lavoro-svizzera/ on 2026-12-26 (12 copies of the head
+  // tags, 11 of the challenge). Ray and timestamp are made up.
+  const challenge = (ray: string) =>
+    `<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'${ray}',t:'MTIzNDU2Nzg5MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=${ray}',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>`;
+  const decoder = '<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>';
+  // Everything a hub ships itself, next to the places where the edge writes.
+  const hub = (list: string) => `<!doctype html>
+<html lang=it><head><meta charset=utf-8><link rel="preconnect" href="https://cdn.frontaliereticino.ch" crossorigin><script>window.__CDN_DATA_BASE__="https://cdn.frontaliereticino.ch"</script>
+<script defer src="https://cdn.frontaliereticino.ch/assets/gpt-loader.js"></script>
+<script defer src="https://cdn.frontaliereticino.ch/assets/job-board-fc-loader.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","potentialAction":{"@type":"SearchAction","target":"https://frontaliereticino.ch/?q={query}"}}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied'});</script>
+<script async crossorigin="anonymous" src="https://www.googletagmanager.com/gtag/js?id=G-TEST&amp;l=dataLayer"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "t", "version": "2024.6.1"}'></script>
+<script defer data-cfasync="false" src="https://cdn.frontaliereticino.ch/assets/site-support.js"></script>
+<script defer src="https://cdn.frontaliereticino.ch/assets/adsense-loader.js"></script>
+</head><body><main><h1>Offerte di lavoro</h1>${list}<p>Scrivi a Redazione@esempio.ch</p></main>
+<script type="module" crossorigin src="https://cdn.frontaliereticino.ch/assets/index-entry.js"></script>
+</body>
+</html>`;
+  const asServed = (html: string, copies: number) => html
+    .replace("<head>", `<head>${articlesApiBaseScriptTag().repeat(copies)}`)
+    .replace("</head>", `${AGENT_SEARCH_HEAD_HTML.repeat(copies)}</head>`)
+    .replace("Redazione@esempio.ch", '<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5a083f3e3b203335343f1a3f293f372a3335743932">[email&#160;protected]</a>')
+    .replace("</body>", `${decoder}${Array.from({ length: copies }, (_, index) => challenge(`a6ff${index}`)).join("")}</body>`);
+  const card = (slug: string) => `<a class="jc-link" href="/cerca-lavoro-zurigo/${slug}/">${slug}</a>`;
+  const grid = (slug: string) => `${CANTON_LISTING_GRID_START}<section data-listing-grid>${card(slug)}</section>${CANTON_LISTING_GRID_END}`;
+  const block = (slug: string) => `<section ${TI_HUB_LATEST_JOBS_MARKER}>${card(slug)}</section>`;
+
+  it.each([1, 3, 12])("cleans a page that stored %i copies in one pass, and once clean leaves it alone", (copies) => {
+    const page = hub(grid("cuoco"));
+    expect(asServed(page, copies)).not.toBe(page);
+    expect(stripEdgeAdditions(asServed(page, copies))).toBe(page);
+    expect(stripEdgeAdditions(page)).toBe(page);
+  });
+
+  it("recognises what the Worker writes, whatever corpus host it names", () => {
+    expect(stripEdgeAdditions(articlesApiBaseScriptTag())).toBe("");
+    expect(stripEdgeAdditions(articlesApiBaseScriptTag("https://previous-host.example/frontaliere-articles"))).toBe("");
+    expect(stripEdgeAdditions(AGENT_SEARCH_HEAD_HTML)).toBe("");
+  });
+
+  it("publishes the new list on a clean page", async () => {
+    await expect(patchLiveHubPage({ kind: "canton-list", path: "/cerca-lavoro-svizzera/", grid: grid("saldatore") }, asServed(hub(grid("cuoco")), 3)))
+      .resolves.toBe(hub(grid("saldatore")));
+    await expect(patchLiveHubPage({ kind: "ticino", path: "/cerca-lavoro-ticino/", block: block("saldatore") }, asServed(hub(block("cuoco")), 3)))
+      .resolves.toBe(hub(block("saldatore")));
+  });
+
+  it("still cleans a hub whose list did not change", async () => {
+    await expect(patchLiveHubPage({ kind: "canton-list", path: "/cerca-lavoro-svizzera/", grid: grid("cuoco") }, asServed(hub(grid("cuoco")), 3)))
+      .resolves.toBe(hub(grid("cuoco")));
+    await expect(patchLiveHubPage({ kind: "ticino", path: "/cerca-lavoro-ticino/", block: block("cuoco") }, asServed(hub(block("cuoco")), 3)))
+      .resolves.toBe(hub(block("cuoco")));
   });
 });
 

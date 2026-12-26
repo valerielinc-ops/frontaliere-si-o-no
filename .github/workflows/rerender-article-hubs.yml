@@ -106,6 +106,7 @@ on:
       - 'scripts/rerender-article-hubs.mjs'
       - 'scripts/lib/render-and-push-hubs.mjs'
       - 'scripts/lib/refresh-article-hub-landings.mjs'
+      - 'scripts/lib/strip-edge-additions.mjs'
       # Self-test on change. A push touching only this file still schedules the
       # workflow, and its successful full-deploy completion then exercises the
       # changed path against the published shell assets.

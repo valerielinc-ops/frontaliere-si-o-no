@@ -211,7 +211,7 @@ const translations: Record<string, string> = {
  'profile.widget.netSalary': 'Stipendio netto stimato',
  'profile.widget.netCH': 'Netto CH',
  'profile.widget.netIT': 'Netto IT',
- 'profile.widget.fxRate': 'Tasso di cambio EUR/CHF',
+ 'profile.widget.fxRate': 'Tasso di cambio CHF → EUR',
  'profile.widget.live': 'In tempo reale',
  'profile.widget.month': 'mese',
  'profile.widget.morning': 'Buongiorno',

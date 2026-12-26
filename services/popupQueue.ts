@@ -19,6 +19,7 @@
  * 4. Call `releaseSlot(id)` when dismissed / auto-hidden
  */
 import { ADS_CONSENT_CHANGE_EVENT } from './adsConsent';
+import { calculatorQuietRemaining } from './calculatorQuiet';
 
 
 type Listener = () => void;
@@ -282,10 +283,35 @@ let lastPromotionalPromptAt = 0;
 function promotionalDelay(now = Date.now()): number {
   let last = lastPromotionalPromptAt;
   try { last = Math.max(last, Number(sessionStorage.getItem(PROMOTIONAL_PROMPT_KEY)) || 0); } catch { /* storage optional */ }
-  return last ? Math.max(0, 60_000 - (now - last)) : 0;
+  const spacing = last ? Math.max(0, 60_000 - (now - last)) : 0;
+  return Math.max(spacing, calculatorQuietRemaining(now));
 }
 export function canShowPromotionalPrompt(now = Date.now()): boolean {
-  return promotionalDelay(now) === 0;
+  return !visitCapReached() && promotionalDelay(now) === 0;
+}
+
+/**
+ * At most one invite per visit, only while Remote Config says `on`. Off by
+ * default: without it the spacing above is the only limit. A consent choice is
+ * not an invite, so it never spends this cap.
+ */
+const INVITE_SHOWN_KEY = 'ft_invite_shown';
+let inviteShown = false;
+let oneInvitePerVisit = false;
+let visitCapRequest: Promise<void> | null = null;
+// Read only once an invite has been shown: before that the cap changes nothing.
+function loadVisitCap(): void {
+  visitCapRequest ??= import('./firebase')
+    .then(({ getConfigValue }) => getConfigValue('PROMPT_ONE_PER_VISIT'))
+    .then((value) => { oneInvitePerVisit = value === 'on'; })
+    .catch(() => { visitCapRequest = null; });
+}
+function visitCapReached(): boolean {
+  let shown = inviteShown;
+  try { shown ||= sessionStorage.getItem(INVITE_SHOWN_KEY) === '1'; } catch { /* storage optional */ }
+  if (!shown) return false;
+  loadVisitCap();
+  return oneInvitePerVisit;
 }
 /** Visibility acknowledgement: queued/unmounted requests do not spend the cap. */
 export function markSlotShown(id: string): void {
@@ -293,6 +319,9 @@ export function markSlotShown(id: string): void {
  if (activeId !== id || !entry || entry.shown || !isPromotional(id)) return;
  entry.shown = true;
  markPromotionalPromptShown();
+ inviteShown = true;
+ try { sessionStorage.setItem(INVITE_SHOWN_KEY, '1'); } catch { /* storage optional */ }
+ loadVisitCap();
 }
 export function markPromotionalPromptShown(now = Date.now()): void {
   lastPromotionalPromptAt = now;

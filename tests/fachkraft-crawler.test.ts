@@ -3,6 +3,7 @@ import { beforeEach, describe, it, expect } from 'vitest';
 import {
   FACHKRAFT_KEY,
   FACHKRAFT_COMPANY_NAME,
+  FACHKRAFT_DETAIL_REFRESH_DAYS,
   FACHKRAFT_DESCRIPTION_MIN_WORDS,
   fetchAllFachkraftJobs,
   fetchFachkraftSnapshot,
@@ -541,6 +542,7 @@ describe('fachkraft.ch GmbH crawler parser', () => {
         if (target === 'https://www.fachkraft.ch/stellen/' && listingAttempts++ === 0) {
           return new Response('busy', { status: 503 });
         }
+        if (target === url) return new Response('', { status: 500 });
         return new Response(listingHtml(listingCard({ title, path: 'polymechaniker-in-luzern-123' })), {
           status: 200,
         });
@@ -754,12 +756,12 @@ describe('fachkraft.ch GmbH crawler parser', () => {
         postedDate: new Date(Date.now() - 2 * 86_400_000).toISOString(),
         postingDateSource: 'reported',
       }));
-      const fetchImpl = async (target: string, init: RequestInit = {}) => {
+      const fetchImpl = async (target: string) => {
         if (target.endsWith('/robots.txt')) return new Response('', { status: 200 });
         if (target === 'https://www.fachkraft.ch/stellen/') return new Response(cards, { status: 200 });
-        if (target === staleUrl && init.method === 'HEAD') return new Response('', { status: 404 });
-        if (target === liveUrl && init.method === 'HEAD') return new Response('', { status: 200 });
-        throw new Error(`unexpected cached detail request: ${init.method || 'GET'} ${target}`);
+        if (target === staleUrl) return new Response('', { status: 404 });
+        if (target === liveUrl) return new Response(detailHtml({ title: liveTitle, description: words(60) }), { status: 200 });
+        throw new Error(`unexpected cached detail request: ${target}`);
       };
 
       const snapshot = await fetchFachkraftSnapshot({
@@ -1199,5 +1201,208 @@ describe('Fachkraft cached publication evidence', () => {
     expect(jobs[0].postedDate).toBe(date);
     expect(jobs[0].postingDateSource).toBe('reported');
     expect(jobs.fachkraftSnapshot.reused).toBe(marker === 'reported' ? 1 : 0);
+  });
+});
+
+
+describe('Fachkraft detail reuse and rotation', () => {
+  beforeEach(() => clearPoliteFetchStateForTests());
+
+  const DAY = 86_400_000;
+  const NOW = Date.parse('2026-12-20T02:00:00Z');
+  const LISTING = 'https://www.fachkraft.ch/stellen/';
+  const jobKey = (index: number) => `99${index}-ABC`;
+  const applyUrl = (index: number) => `https://www.fachkraft.ch/bewerbung-handwerker/?job-id=${jobKey(index)}`;
+  type Ad = { title: string; path: string; location: string; canton: string; teaser?: string; body?: string };
+  const ads = (count: number): Ad[] => Array.from({ length: count }, (_, index) => ({
+    title: `Monteur Beispiel ${index}`,
+    path: `monteur-beispiel-${index}`,
+    location: index % 2 ? 'Luzern' : 'Bern',
+    canton: index % 2 ? 'LU' : 'BE',
+  }));
+  const page = (ad: Ad, index: number) => detailHtml({
+    title: ad.title, description: ad.body || words(60, `text${index}x`), location: ad.location, canton: ad.canton, datePosted: '2026-12-01T00:00:00+01:00',
+  }).replace('<body>', `<body><div class="ff-detail-page"><div class="ff-detail__job-internal-job-id"><p>99${index}</p></div>`
+    + `<div class="ff-sidebar__actions"><a href="${applyUrl(index)}">Jetzt bewerben</a></div></div>`);
+
+  type Job = Record<string, unknown> & { url: string; description: string; applyUrl: string; _sourceRevision?: { fetchedAt: string; contentHash: string; codeRevision: string } };
+  const crawl = async (list: Ad[], existingJobs: Job[], { nowMs = NOW, respond, env = {} }: {
+    nowMs?: number; respond?: (url: string) => Response | null; env?: Record<string, string>;
+  } = {}) => {
+    const details: string[] = [];
+    clearPoliteFetchStateForTests();
+    const fetchImpl = async (target: string) => {
+      if (target.endsWith('/robots.txt')) return new Response('', { status: 200 });
+      if (target === LISTING) return new Response(listingHtml(...list.map((ad) => listingCard(ad))), { status: 200 });
+      details.push(target);
+      const override = respond?.(target);
+      if (override) return override;
+      const index = list.findIndex((ad) => target === `${LISTING}${ad.path}/`);
+      return new Response(page(list[index], index), { status: 200 });
+    };
+    const jobs = await fetchAllFachkraftJobs({
+      ...runtimeOptions, runTimeoutMs: 20_000, requestTimeoutMs: 2_000, retries: 0, fetchImpl, existingJobs, nowMs, env,
+    }) as unknown as Job[] & { fachkraftSnapshot: Record<string, number> };
+    expect(validateFachkraftAuthoritativeSnapshot(jobs)).toBe(true);
+    return { jobs, details, audit: jobs.fachkraftSnapshot };
+  };
+  const comparable = (jobs: Job[]) => jobs.map(({ crawledAt: _crawledAt, _sourceRevision, ...job }) => job);
+  const withoutStamp = (jobs: Job[]) => jobs.map(({ _sourceRevision, ...job }) => job as Job);
+
+  it('publishes the same records as a full read without asking for unchanged pages', async () => {
+    const list = ads(6);
+    const first = await crawl(list, []);
+    expect(first.details).toHaveLength(6);
+    expect(first.jobs.map((job) => job.applyUrl)).toEqual(list.map((_, index) => applyUrl(index)));
+
+    const second = await crawl(list, first.jobs, { nowMs: NOW + DAY });
+    expect(second.details).toEqual([]);
+    expect(second.audit).toMatchObject({ reused: 6, refreshRequested: 0, detailRequested: 0, published: 6 });
+    expect(comparable(second.jobs)).toEqual(comparable(first.jobs));
+    // The stamp still says when the page was really read.
+    expect(second.jobs[0]._sourceRevision).toEqual(first.jobs[0]._sourceRevision);
+  });
+
+  it('takes a vacancy that left the listing out, whatever the cache holds, and reads only the new one', async () => {
+    const list = ads(5);
+    const first = await crawl(list, []);
+    const added = { ...ads(6)[5] };
+    const second = await crawl([...list.slice(1), added], first.jobs, { nowMs: NOW + DAY });
+    expect(second.details).toEqual([`${LISTING}${added.path}/`]);
+    expect(second.jobs.map((job) => job.url)).not.toContain(first.jobs[0].url);
+    expect(second.jobs).toHaveLength(5);
+  });
+
+  it('reads a changed card again at once and a card that moved publishes the new place', async () => {
+    const list = ads(8);
+    const first = await crawl(list, []);
+    const changed = list.map((ad, index) => (index === 2 ? { ...ad, teaser: words(24, 'andere'), body: words(60, 'geaendert') }
+      : index === 3 ? { ...ad, location: 'Zug', canton: 'ZG' } : ad));
+    const second = await crawl(changed, first.jobs, { nowMs: NOW + DAY });
+    expect(second.details.sort()).toEqual([2, 3].map((index) => `${LISTING}${list[index].path}/`));
+    expect(second.jobs[2].description).toContain('geaendert1');
+    expect(second.jobs[3]).toMatchObject({ addressLocality: 'Zug', canton: 'ZG' });
+  });
+
+  it('reads every page again within the window, never more than the share of a run', async () => {
+    const list = ads(70);
+    let jobs = (await crawl(list, [])).jobs;
+    const limit = Math.ceil((70 / FACHKRAFT_DETAIL_REFRESH_DAYS) * 2);
+    const read = new Set<string>();
+    // One run of slack: the hash does not split 70 pages perfectly evenly.
+    for (let day = 1; day <= FACHKRAFT_DETAIL_REFRESH_DAYS + 1; day += 1) {
+      const run = await crawl(list, jobs, { nowMs: NOW + day * DAY });
+      expect(run.details.length).toBeLessThanOrEqual(limit);
+      run.details.forEach((url) => read.add(url));
+      jobs = run.jobs;
+    }
+    expect(read.size).toBe(70);
+  });
+
+  it('spreads the first reads of a slice without stamps instead of asking for every page', async () => {
+    const list = ads(70);
+    let jobs = withoutStamp((await crawl(list, [])).jobs);
+    const perRun: number[] = [];
+    for (let day = 1; day <= 5; day += 1) {
+      const run = await crawl(list, jobs, { nowMs: NOW + day * DAY });
+      expect(run.jobs).toHaveLength(70);
+      perRun.push(run.details.length);
+      jobs = run.jobs;
+    }
+    expect(perRun.slice(0, 4)).toEqual([20, 20, 20, 10]);
+    expect(jobs.every((job) => job._sourceRevision)).toBe(true);
+  });
+
+  it('drops a due page that is gone, keeps the record and its old stamp when the read fails', async () => {
+    const list = ads(4);
+    const first = await crawl(list, []);
+    const late = { nowMs: NOW + 8 * DAY, env: {} };
+    const gone = await crawl(list.slice(0, 1), first.jobs, { ...late, respond: () => new Response('', { status: 410 }) }).catch((error: Error) => error);
+    expect(gone).not.toBeInstanceOf(Error);
+    expect((gone as Awaited<ReturnType<typeof crawl>>).audit).toMatchObject({ staleDropped: 1, published: 0 });
+
+    const failed = await crawl(list.slice(0, 1), first.jobs, { ...late, respond: () => new Response('', { status: 500 }) });
+    expect(failed.audit).toMatchObject({ refreshRequested: 1, refreshFallbacks: 1, reused: 1, published: 1 });
+    expect(failed.jobs[0]._sourceRevision).toEqual(first.jobs[0]._sourceRevision);
+    expect(failed.jobs[0].applyUrl).toBe(applyUrl(0));
+  });
+
+  it('keeps the published layout of a text that did not change, and takes a changed one', async () => {
+    const list = ads(2);
+    const first = await crawl(list, []);
+    const published = first.jobs.map((job) => {
+      const description = job.description.replace(/ (?=text\dx20\b)/, '\n• ');
+      return { ...job, description, descriptionByLocale: { de: description } } as Job;
+    });
+    const edited = [list[0], { ...list[1], body: words(60, 'neu') }];
+    const second = await crawl(edited, published, { nowMs: NOW + 8 * DAY, env: { JOBS_FACHKRAFT_DETAIL_REFRESH_DAYS: '1' } });
+    expect(second.audit).toMatchObject({ refreshed: 2 });
+    expect(second.jobs[0].description).toContain('• text0x20');
+    expect(second.jobs[1].description).toBe(words(60, 'neu'));
+  });
+
+  it('stops re-reading a source that refuses it, without a rescue route, and keeps every record', async () => {
+    const list = ads(70);
+    const first = await crawl(list, []);
+    const added = { ...ads(71)[70] };
+    let refused = 0;
+    const blocked = await crawl([...list, added], first.jobs, {
+      nowMs: NOW + 8 * DAY,
+      respond: (url) => (url === `${LISTING}${added.path}/` ? null : (refused++, new Response('', { status: 403 }))),
+    });
+    // The new vacancy is read before any re-read can get the address blocked.
+    expect(blocked.details[0]).toBe(`${LISTING}${added.path}/`);
+    expect(blocked.details.some((url) => url.includes('r.jina.ai'))).toBe(false);
+    expect(refused).toBeGreaterThanOrEqual(10);
+    expect(refused).toBeLessThan(14);
+    expect(blocked.audit).toMatchObject({ refreshRequested: 20, refreshed: 0, published: 71 });
+    expect(blocked.audit.refreshFallbacks + blocked.audit.refreshSkipped).toBe(20);
+    expect(blocked.jobs.slice(0, 70).map((job) => job.applyUrl)).toEqual(first.jobs.map((job) => job.applyUrl));
+  });
+
+  it('moves on to the other due pages when the first ones keep refusing', async () => {
+    const list = ads(70);
+    const first = await crawl(list, []);
+    const refuse = () => new Response('', { status: 403 });
+    const one = await crawl(list, first.jobs, { nowMs: NOW + 8 * DAY, respond: refuse, env: { JOBS_FACHKRAFT_DETAIL_REFRESH_DAYS: '7' } });
+    const refused = new Set(one.details);
+    const two = await crawl(list, one.jobs, { nowMs: NOW + 9 * DAY });
+    expect(two.details.length).toBeGreaterThan(0);
+    expect(two.details.filter((url) => refused.has(url))).toEqual([]);
+    for (const job of one.jobs.filter((entry) => refused.has(entry.url))) {
+      expect(job._sourceRevision).toEqual(first.jobs.find((entry) => entry.url === job.url)?._sourceRevision);
+    }
+    // Once a failed page is read again the mark goes away.
+    let jobs = two.jobs;
+    for (let day = 10; day <= 16; day += 1) jobs = (await crawl(list, jobs, { nowMs: NOW + day * DAY })).jobs;
+    expect(jobs.filter((job) => '_detailFailedAt' in job)).toEqual([]);
+  });
+
+  it('keeps a published record whose re-read page has no usable detail', async () => {
+    const list = ads(1);
+    const first = await crawl(list, []);
+    const second = await crawl(list, first.jobs, {
+      nowMs: NOW + 8 * DAY,
+      respond: () => new Response('<html><body>Wartung</body></html>', { status: 200 }),
+    });
+    expect(second.audit).toMatchObject({ refreshRequested: 1, refreshed: 0, refreshFallbacks: 1, qualityDropped: 0, published: 1 });
+    expect(second.jobs[0].description).toBe(first.jobs[0].description);
+    expect(second.jobs[0]._sourceRevision).toEqual(first.jobs[0]._sourceRevision);
+  });
+
+  it('never publishes a cached application link that is not a route of the source', async () => {
+    const list = ads(1);
+    const first = await crawl(list, []);
+    const tampered = first.jobs.map((job) => ({ ...job, applyUrl: 'https://example.org/bewerbung-handwerker/?job-id=990-ABC' }));
+    const second = await crawl(list, tampered, { nowMs: NOW + DAY });
+    expect(second.details).toEqual([]);
+    expect(second.jobs[0].applyUrl).toBe(second.jobs[0].url);
+  });
+
+  it.each([{ JOBS_FACHKRAFT_DETAIL_REFRESH_DAYS: '0' }, { CRAWLER_DETAIL_REUSE: '0' }])('reads every page with %o', async (env) => {
+    const list = ads(10);
+    const first = await crawl(list, []);
+    const second = await crawl(list, first.jobs, { nowMs: NOW + DAY, env });
+    expect(second.details).toHaveLength(10);
   });
 });

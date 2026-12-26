@@ -898,13 +898,17 @@ export function aggregateEmployerEvents(inputRows = [], { catalog, window, sourc
     if (sourceRow.path) state.companyPaths.add(sourceRow.path);
     const pageview = isPageview(sourceRow);
     const applyClick = isApplyClick(sourceRow);
-    const views = pageview ? (sourceRow.views == null ? count : numberOr(sourceRow.views, count)) : 0;
-    const visitors = pageview ? numberOr(sourceRow.visitors || sourceRow.persons, 0) : 0;
-    const clicks = applyClick ? (sourceRow.clicks == null ? count : numberOr(sourceRow.clicks, count)) : 0;
+    // Grouped provider rows retain raw metrics for evidence. Once an emission
+    // identity proves that group is one event, its counters must use that same
+    // retained event count when producing employer and ad totals.
+    const limit = sourceRow.emissionId ? count : Number.POSITIVE_INFINITY;
+    const views = pageview ? Math.min(sourceRow.views ?? count, limit) : 0;
+    const visitors = pageview ? Math.min(numberOr(sourceRow.visitors || sourceRow.persons, 0), limit) : 0;
+    const clicks = applyClick ? Math.min(sourceRow.clicks ?? count, limit) : 0;
     // GA4/PostHog expose users per grouped row, not a cross-window user union.
     // Keep the observed units for context, but never present them as named or
     // globally unique people.
-    const applyClickUsers = applyClick ? numberOr(sourceRow.persons, 0) : 0;
+    const applyClickUsers = applyClick ? Math.min(numberOr(sourceRow.persons, 0), limit) : 0;
     state.applyClicks += clicks;
     state.applyClickUsers += applyClickUsers;
     if (job) {

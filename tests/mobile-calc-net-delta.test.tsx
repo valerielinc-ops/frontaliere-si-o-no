@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import MobileCalcLayout from '@/components/calculator/MobileCalcLayout';
 
@@ -29,6 +29,12 @@ vi.mock('@/services/i18n', () => ({
     },
   }),
   getCantonI18nParams: () => ({} as Record<string, string>),
+}));
+
+const { remoteConfig } = vi.hoisted(() => ({ remoteConfig: { analysisGate: 'off' } }));
+vi.mock('@/services/firebase', () => ({
+  getConfigValue: vi.fn(async () => remoteConfig.analysisGate),
+  getApp: vi.fn(),
 }));
 
 vi.mock('@/services/analytics', () => ({
@@ -142,7 +148,27 @@ describe('MobileCalcLayout distance zone', () => {
 });
 
 describe('MobileCalcLayout analysis gate', () => {
-  it('keeps the gate usable when localStorage reads and writes are blocked', () => {
+  it('shows the requested analysis with no window in front of it', async () => {
+    render(
+      <MobileCalcLayout
+        inputs={baseInputs as any}
+        setInputs={vi.fn()}
+        onCalculate={vi.fn()}
+        result={buildResult(5000, 4700)}
+        renderResultView={() => <p>analisi</p>}
+      />,
+    );
+    const button = screen.getByRole('button', { name: 'Analisi completa (Vivo in CH)' });
+    fireEvent.pointerDown(button);
+    await act(async () => { await vi.dynamicImportSettled(); });
+    fireEvent.click(button);
+
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByText('analisi')).toBeInTheDocument();
+  });
+
+  it('keeps the gate, when Remote Config turns it on, usable with storage blocked', async () => {
+    remoteConfig.analysisGate = 'on';
     const realStorage = window.localStorage;
     const blockedStorage: Storage = {
       getItem: () => { throw new DOMException('storage blocked', 'SecurityError'); },
@@ -155,17 +181,18 @@ describe('MobileCalcLayout analysis gate', () => {
     Object.defineProperty(window, 'localStorage', { value: blockedStorage, configurable: true });
 
     try {
-      expect(() => {
-        render(
-          <MobileCalcLayout
-            inputs={baseInputs as any}
-            setInputs={vi.fn()}
-            onCalculate={vi.fn()}
-            result={buildResult(5000, 4700)}
-          />,
-        );
-        fireEvent.click(screen.getByRole('button', { name: 'Analisi completa (Vivo in CH)' }));
-      }).not.toThrow();
+      expect(() => render(
+        <MobileCalcLayout
+          inputs={baseInputs as any}
+          setInputs={vi.fn()}
+          onCalculate={vi.fn()}
+          result={buildResult(5000, 4700)}
+        />,
+      )).not.toThrow();
+      const button = screen.getByRole('button', { name: 'Analisi completa (Vivo in CH)' });
+      fireEvent.pointerDown(button);
+      await act(async () => { await vi.dynamicImportSettled(); });
+      expect(() => fireEvent.click(button)).not.toThrow();
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
       expect(() => fireEvent.click(screen.getByRole('button', { name: 'newsletterGate.skip' }))).not.toThrow();

@@ -13,6 +13,7 @@ import { PERMIT_COMPARISON_PATH, renderPermitComparison } from '@/build-plugins/
 import { MUNICIPALITIES, type Municipality } from '@/data/municipalities';
 import { Users, TrendingUp, TrendingDown, Minus, AlertTriangle, Download, Info, Sparkles, CheckSquare, ExternalLink, FileText } from 'lucide-react';
 import { useExchangeRate } from '@/services/exchangeRateService';
+import { TICINO_AVERAGE_PREMIUM_SOURCE_URL, ticinoAdultAveragePremium } from '@/services/ticinoAveragePremium';
 import { calculateEmployeeDeduction, calculateProportionalTaxCredit, calculateIrpefGross, getTicinoTaxRate } from '@/services/calculationService';
 import { lppCoordinatedSalaryCHF } from '@/services/pensionParameters';
 import { defaultTicinoCalculatorTaxYear, type TicinoWithholdingTaxYear } from '@/services/ticinoTariffYear';
@@ -85,13 +86,16 @@ export const getPermitBSwissTaxRate = (grossCHF: number, year: TicinoWithholding
 // brackets. Two homonymous declarations of one quantity is the defect (#5379):
 // one source of truth, one direction.
 
+// Il premio della cassa malati non cambia fra le città: il Ticino è un'unica regione di premio.
+const TI_PREMIUM = ticinoAdultAveragePremium();
+
 // Swiss cities for Permit B (simplified)
 const SWISS_CITIES = [
- { name: 'Lugano', rentCHF: 1650, healthCHF: 380 },
- { name: 'Bellinzona', rentCHF: 1350, healthCHF: 370 },
- { name: 'Locarno', rentCHF: 1400, healthCHF: 375 },
- { name: 'Mendrisio', rentCHF: 1300, healthCHF: 370 },
- { name: 'Chiasso', rentCHF: 1200, healthCHF: 370 },
+ { name: 'Lugano', rentCHF: 1650 },
+ { name: 'Bellinzona', rentCHF: 1350 },
+ { name: 'Locarno', rentCHF: 1400 },
+ { name: 'Mendrisio', rentCHF: 1300 },
+ { name: 'Chiasso', rentCHF: 1200 },
 ];
 
 interface ComparisonResult {
@@ -176,7 +180,7 @@ function compare(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_C
  const rentB = swissCity.rentCHF * 12;
  const foodB = 600 * 12; // CHF/month (higher cost of living)
  const transportB = 100 * 12; // CHF/month (local transport only)
- const healthB = swissCity.healthCHF * 12;
+ const healthB = TI_PREMIUM.chf * 12;
 
  const totalCostsBCHF = socialB + swissTaxB + rentB + foodB + transportB + healthB;
  const netBCHF = grossCHF - totalCostsBCHF;
@@ -240,7 +244,7 @@ function compare_simple_net(grossCHF: number, muni: Municipality, swissCity: typ
 
  const socialB = socialContributionsCHF(grossCHF);
  const swissTaxB = grossCHF * getPermitBSwissTaxRate(grossCHF);
- const totalCostsBCHF = socialB + swissTaxB + swissCity.rentCHF * 12 + 600 * 12 + 100 * 12 + swissCity.healthCHF * 12;
+ const totalCostsBCHF = socialB + swissTaxB + swissCity.rentCHF * 12 + 600 * 12 + 100 * 12 + TI_PREMIUM.chf * 12;
  const netB = (grossCHF - totalCostsBCHF) * EXCHANGE_RATE;
 
  return { netG, netB };
@@ -817,6 +821,12 @@ export default function PermitCompare({ userProfile }: { userProfile?: UserProfi
  </tfoot>
  </table>
  </div>
+
+ <p className="mt-2 text-xs text-muted">
+   <a href={TICINO_AVERAGE_PREMIUM_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="text-link underline">
+     {t('permitCompare.healthSource', { year: TI_PREMIUM.year, amount: TI_PREMIUM.chf.toFixed(2) })}
+   </a>
+ </p>
 
  {/* Breakeven */}
  <div className="mt-4 bg-neutral-subtle rounded-lg p-4 border border-neutral-border">

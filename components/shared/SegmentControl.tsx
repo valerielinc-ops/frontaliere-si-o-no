@@ -13,12 +13,12 @@ interface SegmentControlProps {
  onChange: (key: string) => void;
  /** Tailwind text class for the active segment, e.g. 'text-section-confronti' */
  activeTextClass?: string;
- /** sm = compact (text-xs, h-11) for form fields. md = default. */
+ /** sm = compact (text-xs, min-h-11) for form fields. md = default. */
  size?: 'sm' | 'md';
 }
 
 const sizeStyles = {
- sm: { container: 'h-11', button: 'text-xs', iconSize: 14 },
+ sm: { container: 'min-h-11', button: 'text-xs', iconSize: 14 },
  md: { container: '', button: 'text-sm py-2.5', iconSize: 16 },
 } as const;
 
@@ -41,7 +41,7 @@ export function SegmentControl({
  onClick={() => onChange(opt.key)}
  aria-pressed={isActive}
  aria-label={opt.label}
- className={`flex-1 flex items-center justify-center gap-2 px-4 rounded-lg ${s.button} font-bold transition-[color,background-color,box-shadow,transform] ${
+ className={`flex-1 flex items-center justify-center gap-2 rounded-lg ${IconEl ? 'px-4' : 'min-w-0 px-2 text-center leading-tight'} ${s.button} font-bold transition-[color,background-color,box-shadow,transform] ${
  isActive
  ? `bg-segment-active-bg ${activeTextClass} shadow-sm`
  : 'text-muted hover:text-strong'
@@ -51,7 +51,8 @@ export function SegmentControl({
  ? IconEl
  : createElement(IconEl as LucideIcon, { size: s.iconSize })
  )}
- <span className="hidden sm:inline">{opt.label}</span>
+ {/* Sotto `sm` l'icona basta da sola; senza icona resta solo il testo, quindi va mostrato. */}
+ <span className={IconEl ? 'hidden sm:inline' : 'min-w-0 break-words'}>{opt.label}</span>
  </button>
  );
  })}

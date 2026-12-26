@@ -794,24 +794,51 @@ export function normalizeJobCategory(raw: unknown, hintText = ''): CanonicalJobC
  return normalizeJobCategoryCore(raw, hintText) as CanonicalJobCategory;
 }
 
-export function normalizeJobContract(raw: unknown, title = '', description = ''): CanonicalContractType {
- const rawText = `${String(raw || '')} ${String(title || '')} ${String(description || '')}`;
- const norm = normalizeText(rawText);
+/** A contract as declared; the filter folds the last two into full-time / temporary. */
+export type DeclaredContractType = CanonicalContractType | 'permanent' | 'fixed-term';
 
- // Range-aware, source-precedence workload (#3482): "70% - 100%" is full
- // time, and a marketing percent in the description never overrides the title.
- const workloadSource = [raw, title, description]
+// Matched on normalizeText() output (lowercase, no accents), in order. Whole
+// words: «temp» sits inside «tempo pieno» and «temps plein», «befristet» inside
+// «unbefristet».
+const CONTRACT_WORDS: ReadonlyArray<readonly [DeclaredContractType, RegExp]> = [
+ ['internship', /\b(?:thesis\b|internship|interns?\b|stages?\b|stagista\b|tirocin|apprendist|praktikum|lehrstelle)/],
+ ['part-time', /\b(?:part time|tempo parziale|teilzeit|temps partiel)/],
+ ['fixed-term', /\b(?:tempo determinato|fixed term|befristet|duree determinee)/],
+ ['temporary', /\b(?:tempora(?:r|ne|ir)|seasonal\b)/],
+ ['contract', /\b(?:freelance|projektvertrag)/],
+ ['permanent', /\b(?:unbefristet|tempo indeterminato|duree indeterminee)/],
+ ['full-time', /\b(?:full time|fulltime|tempo pieno|vollzeit|temps plein)/],
+];
+
+/** Values that mean a contract only in the source field: in a title they name a role. */
+const SOURCE_ONLY_CONTRACT: Readonly<Record<string, DeclaredContractType>> = {
+ permanent: 'permanent', temp: 'temporary', contract: 'contract', contracting: 'contract', contractor: 'contract',
+};
+
+/**
+ * The contract a listing declares, or null when it declares none. Only the
+ * source value and the title are read: every surface has both, so list and
+ * detail agree. The description is not read, it speaks of agencies, former
+ * employers and «a tempo pieno» alike.
+ */
+export function declaredJobContract(raw: unknown, title = ''): DeclaredContractType | null {
+ // Range-aware workload (#3482): "70% - 100%" is full time.
+ const workloadSource = [raw, title]
    .map((value) => String(value || ''))
    .find((value) => Number.isFinite(workloadPercent(value)));
  if (workloadSource && isPartTimeWorkload(workloadSource)) return 'part-time';
 
- if (looksLike(norm, /\b(thesis|internship|intern(?:ship)?s?(?![a-zA-Z0-9_À-ÖØ-öø-ÿ])|stages?(?![a-zA-Z0-9_À-ÖØ-öø-ÿ])|tirocin|apprendist|praktikum)/)) return 'internship';
- if (looksLike(norm, /(part time|tempo parziale|teilzeit|temps partiel)/)) return 'part-time';
- if (looksLike(norm, /(temp|temporary|determinato|fixed term|befristet)/)) return 'temporary';
- if (looksLike(norm, /(contractor|freelance|consul|progetto|projektvertrag|contract)/)) return 'contract';
- if (looksLike(norm, /(permanent|indeterminato|full time|vollzeit|temps plein|fulltime)/)) return 'full-time';
+ const source = normalizeText(raw);
+ const text = `${source} ${normalizeText(title)}`;
+ const match = CONTRACT_WORDS.find(([, words]) => words.test(text));
+ return match ? match[0] : SOURCE_ONLY_CONTRACT[source] ?? null;
+}
 
- return 'full-time';
+/** Filter bucket: an undeclared contract stays listed under full time. */
+export function normalizeJobContract(raw: unknown, title = ''): CanonicalContractType {
+ const declared = declaredJobContract(raw, title);
+ if (declared === 'fixed-term') return 'temporary';
+ return declared === null || declared === 'permanent' ? 'full-time' : declared;
 }
 
 function normalizeCompanyIdentity(value: unknown): string {

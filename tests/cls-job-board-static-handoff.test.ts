@@ -33,10 +33,12 @@ import {
 } from '@/services/initialPaintBootstrap';
 import {
   adoptStaticFallbackIntoRoot,
+  claimStaticSnapshot,
   preserveRootForPaint,
   shouldKeepStaticFallbackOutsideRoot,
   shouldKeepStaticRootVisible,
   STATIC_HANDOFF_PRESERVE_MARK,
+  STATIC_SNAPSHOT_OWNER_ATTR,
 } from '@/services/staticFallbackHandoff';
 import type { AppRoute } from '@/services/router';
 
@@ -562,6 +564,25 @@ describe('static → SPA job-board geometry — #9815', () => {
     expect(appSource).toContain('cancelPendingSnapshotReleases');
     expect(readFileSync(resolve(ROOT, 'services/staticFallbackHandoff.ts'), 'utf-8'))
       .toContain('let framesRemaining = 2');
+  });
+
+  // The SPA listing enters the flow above the snapshot, which leaves two frames
+  // later: anchored to it, a phone scrolled by 300px landed at 4365px.
+  it('takes the owned snapshot and its rail wrapper out of scroll anchoring', () => {
+    document.body.innerHTML = `
+      <div id="root"></div>
+      <div class="ft-rail-grid"><aside></aside><main class="seo-static-content job-board-static-content">x</main></div>
+      <main class="seo-static-content" id="bare">y</main>`;
+    const railed = document.querySelector<HTMLElement>('.ft-rail-grid > main')!;
+    const bare = document.getElementById('bare')!;
+
+    claimStaticSnapshot(railed);
+    claimStaticSnapshot(bare);
+
+    expect(railed.hasAttribute(STATIC_SNAPSHOT_OWNER_ATTR)).toBe(true);
+    expect(railed.parentElement!.getAttribute('style')).toContain('overflow-anchor: none');
+    expect(bare.getAttribute('style')).toContain('overflow-anchor: none');
+    expect(appSource).toContain('claimStaticSnapshot(staticMain)');
   });
 
   it('derives the static cap and centering from the hydrated job-board main contract', () => {

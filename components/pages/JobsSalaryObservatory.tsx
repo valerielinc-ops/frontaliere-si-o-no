@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Briefcase, Building2, Loader2, MapPin, RefreshCw, Search, TrendingUp, Wallet } from 'lucide-react';
+import { Briefcase, Building2, Loader2, MapPin, RefreshCw, Search, Wallet } from 'lucide-react';
 
 import { Analytics } from '@/services/analytics';
 import { useTranslation, type Locale } from '@/services/i18n';
@@ -7,10 +7,18 @@ import {
  fetchJobBoardStats,
  type JobBoardLeader,
  type JobBoardSalaryLeader,
- type JobBoardStatsData,
+ type CantonJobBoardStats,
 } from '@/services/jobBoardStatsService';
 import { buildPath, ensureJobSlugMapLoaded, pushRoute } from '@/services/router';
 import { SalaryPercentileCard } from '@/components/community/SalaryPercentileCard';
+
+const MIN_DECLARED_SALARY_SAMPLE = 30;
+const COVERAGE_COPY = {
+ it: ['Annunci attivi in Ticino', 'Stipendi dichiarati', 'Stipendi stimati', 'Campione ridotto', 'Ruoli con più annunci attivi', 'Località con più annunci attivi', 'Aziende con più annunci attivi'],
+ en: ['Active listings in Ticino', 'Reported salaries', 'Estimated salaries', 'Small sample', 'Roles with the most active listings', 'Locations with the most active listings', 'Companies with the most active listings'],
+ de: ['Aktive Stellenanzeigen im Tessin', 'Angegebene Löhne', 'Geschätzte Löhne', 'Kleine Stichprobe', 'Berufe mit den meisten aktiven Inseraten', 'Orte mit den meisten aktiven Inseraten', 'Unternehmen mit den meisten aktiven Inseraten'],
+ fr: ['Offres actives au Tessin', 'Salaires déclarés', 'Salaires estimés', 'Échantillon réduit', 'Métiers avec le plus d’offres actives', 'Localités avec le plus d’offres actives', 'Entreprises avec le plus d’offres actives'],
+} as const;
 
 const COPY: Record<Locale, {
  title: string;
@@ -22,16 +30,10 @@ const COPY: Record<Locale, {
  salaryCompare: string;
  jobsToday: string;
  overview: string;
- kpiSalaryCoverage: string;
- kpiAverageMid: string;
- kpiMedianMid: string;
  kpiTrackedLocations: string;
  salaryCompanies: string;
  salaryLocations: string;
  salaryTitles: string;
- hottestTitles: string;
- hottestLocations: string;
- hiringCompanies: string;
  empty: string;
  noteTitle: string;
  noteBody: string;
@@ -39,34 +41,28 @@ const COPY: Record<Locale, {
  disclaimer: string;
 }> = {
  it: {
- title: 'Osservatorio stipendi e lavori piu richiesti in Ticino',
- intro: 'Questo osservatorio unisce i nostri dati giornalieri sul job board con i salary range presenti negli annunci: vedi dove si concentra la domanda, quali ruoli compaiono piu spesso e quali aziende pubblicano di piu.',
- methodology: 'Aggiornamento giornaliero dal board Frontaliere Ticino. I ruoli piu richiesti qui sotto derivano dalla presenza e dalla pubblicazione degli annunci, non da stime inventate.',
+ title: 'Osservatorio stipendi e lavori più richiesti in Ticino',
+ intro: 'Offerte attive in Ticino, stipendi dichiarati negli annunci e stime del portale.',
+ methodology: 'Fonte: portale lavoro Frontaliere Ticino. Le classifiche degli annunci si basano sulle offerte attive al momento dell’aggiornamento.',
  updated: 'Aggiornato',
  refresh: 'Aggiorna osservatorio',
  allJobs: 'Tutte le offerte in Ticino',
  salaryCompare: 'Confronta stipendi',
  jobsToday: 'Offerte di lavoro Ticino oggi',
  overview: 'Panoramica statistiche',
- kpiSalaryCoverage: 'Annunci con stipendio',
- kpiAverageMid: 'Range medio osservato',
- kpiMedianMid: 'Mediana osservata',
- kpiTrackedLocations: 'Localita monitorate',
- salaryCompanies: 'Aziende con stipendio medio piu alto',
- salaryLocations: 'Localita con stipendio medio piu alto',
- salaryTitles: 'Ruoli con stipendio medio piu alto',
- hottestTitles: 'Ruoli piu pubblicati negli ultimi 30 giorni',
- hottestLocations: 'Localita piu attive negli ultimi 30 giorni',
- hiringCompanies: 'Aziende che assumono di piu nel periodo recente',
+ kpiTrackedLocations: 'Località monitorate',
+ salaryCompanies: 'Aziende con stipendio medio più alto',
+ salaryLocations: 'Località con stipendio medio più alto',
+ salaryTitles: 'Ruoli con stipendio medio più alto',
  empty: 'Osservatorio non disponibile in questo momento.',
  noteTitle: 'Come leggere questi dati',
- noteBody: 'Usa questa pagina per capire dove si muove il mercato: per entrare nel dettaglio apri le pagine azienda, le landing per localita e il confronto stipendi.',
+ noteBody: 'Usa questa pagina per capire dove si muove il mercato: per entrare nel dettaglio apri le pagine azienda, le landing per località e il confronto stipendi.',
  disclaimerTitle: 'Nota sugli stipendi',
  disclaimer: 'I valori degli stipendi riportati in questa pagina sono stime indicative, ricavate tramite euristiche applicate ai dati presenti negli annunci di lavoro. Sono da considerare esclusivamente a scopo informativo e orientativo e non costituiscono un riferimento contrattuale ne retributivo.',
  },
  en: {
  title: 'Ticino salary and job demand observatory',
- intro: 'This observatory combines our daily job-board data with salary ranges found in listings, so you can see where demand is building, which roles appear most often and which companies are hiring the most.',
+ intro: 'Active listings in Ticino, salaries reported in listings and estimates from the job board.',
  methodology: 'Updated daily from the Frontaliere Ticino board. The “most in-demand” roles below are based on observed listing volume and publishing activity.',
  updated: 'Updated',
  refresh: 'Refresh observatory',
@@ -74,16 +70,10 @@ const COPY: Record<Locale, {
  salaryCompare: 'Compare salaries',
  jobsToday: 'Ticino jobs today',
  overview: 'Stats overview',
- kpiSalaryCoverage: 'Jobs with salary',
- kpiAverageMid: 'Observed average range',
- kpiMedianMid: 'Observed median',
  kpiTrackedLocations: 'Tracked locations',
  salaryCompanies: 'Companies with the highest average salary',
  salaryLocations: 'Locations with the highest average salary',
  salaryTitles: 'Roles with the highest average salary',
- hottestTitles: 'Most posted roles in the last 30 days',
- hottestLocations: 'Most active locations in the last 30 days',
- hiringCompanies: 'Companies hiring the most recently',
  empty: 'Observatory not available right now.',
  noteTitle: 'How to read this page',
  noteBody: 'Use this view to spot where the market is moving. Then open company pages, city landings and the salary comparison page for deeper analysis.',
@@ -92,7 +82,7 @@ const COPY: Record<Locale, {
  },
  de: {
  title: 'Observatorium fur Löhne und gefragte Jobs im Tessin',
- intro: 'Dieses Observatorium verbindet unsere täglichen Job-Board-Daten mit den in Inseraten vorhandenen Lohnspannen. So sehen Sie, wo Nachfrage entsteht, welche Rollen am häufigsten erscheinen und welche Unternehmen am meisten einstellen.',
+ intro: 'Aktive Stellen im Tessin, in Inseraten angegebene Löhne und Schätzungen des Jobportals.',
  methodology: 'Tägliches Update aus dem Frontaliere-Ticino-Board. Die hier gezeigten gefragten Rollen basieren auf beobachtetem Inserate- und Veröffentlichungsvolumen.',
  updated: 'Aktualisiert',
  refresh: 'Observatorium aktualisieren',
@@ -100,16 +90,10 @@ const COPY: Record<Locale, {
  salaryCompare: 'Gehälter vergleichen',
  jobsToday: 'Jobs im Tessin heute',
  overview: 'Statistik-Übersicht',
- kpiSalaryCoverage: 'Jobs mit Gehalt',
- kpiAverageMid: 'Beobachtete Durchschnittsspanne',
- kpiMedianMid: 'Beobachteter Median',
  kpiTrackedLocations: 'Erfasste Orte',
  salaryCompanies: 'Unternehmen mit dem höchsten Durchschnittsgehalt',
  salaryLocations: 'Orte mit dem höchsten Durchschnittsgehalt',
  salaryTitles: 'Rollen mit dem höchsten Durchschnittsgehalt',
- hottestTitles: 'Am häufigsten veröffentlichte Rollen in den letzten 30 Tagen',
- hottestLocations: 'Aktivste Orte in den letzten 30 Tagen',
- hiringCompanies: 'Unternehmen mit den meisten neuen Jobs',
  empty: 'Observatorium derzeit nicht verfügbar.',
  noteTitle: 'So lesen Sie diese Daten',
  noteBody: 'Mit dieser Seite erkennen Sie Marktbewegungen. Wechseln Sie dann zu Unternehmensseiten, Orts-Landings und zum Gehaltsvergleich für mehr Tiefe.',
@@ -118,7 +102,7 @@ const COPY: Record<Locale, {
  },
  fr: {
  title: 'Observatoire des salaires et des emplois les plus demandes au Tessin',
- intro: 'Cet observatoire combine nos donnees quotidiennes du job board avec les fourchettes salariales presentes dans les annonces. Vous voyez ainsi ou la demande se concentre, quels postes reviennent le plus et quelles entreprises recrutent le plus.',
+ intro: 'Offres actives au Tessin, salaires déclarés dans les annonces et estimations du portail.',
  methodology: 'Mise a jour quotidienne a partir du job board Frontaliere Ticino. Les postes “les plus demandes” ci-dessous reposent sur le volume observe des annonces et des publications.',
  updated: 'Mis a jour',
  refresh: 'Rafraichir l observatoire',
@@ -126,16 +110,10 @@ const COPY: Record<Locale, {
  salaryCompare: 'Comparer les salaires',
  jobsToday:"Offres d'emploi au Tessin aujourd'hui",
  overview: 'Apercu des statistiques',
- kpiSalaryCoverage: 'Annonces avec salaire',
- kpiAverageMid: 'Fourchette moyenne observee',
- kpiMedianMid: 'Mediane observee',
  kpiTrackedLocations: 'Lieux suivis',
  salaryCompanies: 'Entreprises avec le salaire moyen le plus eleve',
  salaryLocations: 'Lieux avec le salaire moyen le plus eleve',
  salaryTitles: 'Postes avec le salaire moyen le plus eleve',
- hottestTitles: 'Postes les plus publies sur 30 jours',
- hottestLocations: 'Lieux les plus actifs sur 30 jours',
- hiringCompanies: 'Entreprises qui recrutent le plus recemment',
  empty: 'Observatoire indisponible pour le moment.',
  noteTitle: 'Comment lire ces donnees',
  noteBody: 'Utilisez cette page pour voir ou bouge le marche. Ouvrez ensuite les pages entreprise, les landing locales et la page de comparaison des salaires.',
@@ -234,7 +212,7 @@ function LeaderBlock(props: {
  <div className="space-y-3">
  {props.items.map((item, index) => (
  <a
- key={`${item.key}-${item.url}`} href={leaderHref(item, props.locale)} className="flex items-center justify-between gap-3 rounded-2xl border border-edge px-3 py-2 no-underline transition-colors hover:border-accent" onClick={(event) => { event.preventDefault(); navigateTo({ activeTab: 'job-board', jobSlug: localizeLeaderSlug(item.url, props.locale) }, props.locale); }} > <div className="min-w-0"> <div className="text-xs font-bold font-display text-muted">#{index + 1}</div> <div className="line-clamp-2 text-sm font-semibold font-display text-heading">{item.name}</div> </div> <div className="shrink-0 text-right text-sm font-bold font-display text-accent"> {props.valueRenderer(item)} </div> </a> ))} </div> )} </div> ); } export const JobsSalaryObservatory: React.FC = () => { const { locale } = useTranslation(); const copy = COPY[locale] || COPY.it; const [data, setData] = useState<JobBoardStatsData | null>(null); const [loading, setLoading] = useState(true); const [refreshing, setRefreshing] = useState(false); const [error, setError] = useState<string | null>(null); const load = async (forceRefresh = false) => { try { setError(null); if (forceRefresh) setRefreshing(true); else setLoading(true); const result = await fetchJobBoardStats(forceRefresh); setData(result); } catch (err: any) { setError(err?.message || copy.empty); } finally { setLoading(false); setRefreshing(false); } }; useEffect(() => { Analytics.trackPageView(buildPath({ activeTab: 'stats', statsSubTab: 'jobs-observatory' }, locale), copy.title); /* Leader links may point at real job slugs: buildPath resolves their canton + localized slug via the job slug map (by-construction canton-correct links). The map is no longer idle-loaded on every route (issue #3526), so this corpus-wide consumer loads the monolith on demand, on this route only. */ void ensureJobSlugMapLoaded().catch(() => { /* non-critical: links degrade to legacy TI base, clicks still bridge */ }); void load(false); }, [locale, copy.title]); if (loading) { return ( <div className="rounded-3xl border border-edge bg-surface p-6 shadow-sm flex items-center justify-center"> <Loader2 className="h-5 w-5 animate-spin text-accent" /> </div> ); } if (!data) { return ( <div className="rounded-3xl border border-edge bg-surface p-6 text-sm text-subtle shadow-sm"> {error || copy.empty} </div> ); } const salary = data.salary?.coverage; const reportedSalary = data.salary?.reportedSalaryData; const salaryLeaders = data.salary?.leaders; return ( <div className="space-y-6"> <div className="rounded-3xl border border-edge bg-surface p-6 shadow-sm"> <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between"> <div className="max-w-4xl"> <h2 className="flex items-center gap-2 text-lg font-bold font-display text-heading"> <Wallet className="h-5 w-5 text-accent" /> {copy.title} </h2> <p className="mt-3 text-sm leading-7 text-subtle">{copy.intro}</p> <p className="mt-3 text-sm leading-7 text-muted">{copy.methodology}</p> <div className="mt-5 flex flex-wrap gap-2"> <ActionLink label={copy.allJobs} route={{ activeTab: 'job-board' }} locale={locale} /> <ActionLink label={copy.jobsToday} route={{ activeTab: 'job-board', jobSlug: locale === 'it' ? 'offerte-di-lavoro-ticino-oggi' : locale === 'en' ? 'ticino-jobs-today' : locale === 'de' ? 'jobs-tessin-heute' : 'offres-emploi-tessin-aujourdhui' }} locale={locale} /> <ActionLink label={copy.salaryCompare} route={{ activeTab: 'stats', statsSubTab: 'salary-compare' }} locale={locale} /> <ActionLink label={copy.overview} route={{ activeTab: 'stats', statsSubTab: 'overview' }} locale={locale} /> </div> </div> <div className="rounded-2xl border border-edge bg-surface-alt p-4"> <div className="text-xs font-bold font-display uppercase tracking-[0.16em] text-muted">{copy.updated}</div> <div className="mt-2 text-sm font-semibold font-display text-strong">{formatDate(data.generatedAt, locale)}</div> <button type="button" onClick={() => void load(true)} disabled={refreshing} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-edge px-3 py-2 text-xs font-bold font-display text-body hover:border-accent" > <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
+ key={`${item.key}-${item.url}`} href={leaderHref(item, props.locale)} className="flex items-center justify-between gap-3 rounded-2xl border border-edge px-3 py-2 no-underline transition-colors hover:border-accent" onClick={(event) => { event.preventDefault(); navigateTo({ activeTab: 'job-board', jobSlug: localizeLeaderSlug(item.url, props.locale) }, props.locale); }} > <div className="min-w-0"> <div className="text-xs font-bold font-display text-muted">#{index + 1}</div> <div className="line-clamp-2 text-sm font-semibold font-display text-heading">{item.name}</div> </div> <div className="shrink-0 text-right text-sm font-bold font-display text-accent"> {props.valueRenderer(item)} </div> </a> ))} </div> )} </div> ); } export const JobsSalaryObservatory: React.FC = () => { const { locale } = useTranslation(); const copy = COPY[locale] || COPY.it; const [data, setData] = useState<CantonJobBoardStats | null>(null); const [loading, setLoading] = useState(true); const [refreshing, setRefreshing] = useState(false); const [error, setError] = useState<string | null>(null); const load = async (forceRefresh = false) => { try { setError(null); if (forceRefresh) setRefreshing(true); else setLoading(true); const result = await fetchJobBoardStats(forceRefresh); setData(result?.byCanton?.TI ?? null); } catch (err: any) { setError(err?.message || copy.empty); } finally { setLoading(false); setRefreshing(false); } }; useEffect(() => { Analytics.trackPageView(buildPath({ activeTab: 'stats', statsSubTab: 'jobs-observatory' }, locale), copy.title); /* Leader links may point at real job slugs: buildPath resolves their canton + localized slug via the job slug map (by-construction canton-correct links). The map is no longer idle-loaded on every route (issue #3526), so this corpus-wide consumer loads the monolith on demand, on this route only. */ void ensureJobSlugMapLoaded().catch(() => { /* non-critical: links degrade to legacy TI base, clicks still bridge */ }); void load(false); }, [locale, copy.title]); if (loading) { return ( <div className="rounded-3xl border border-edge bg-surface p-6 shadow-sm flex items-center justify-center"> <Loader2 className="h-5 w-5 animate-spin text-accent" /> </div> ); } if (!data) { return ( <div className="rounded-3xl border border-edge bg-surface p-6 text-sm text-subtle shadow-sm"> {error || copy.empty} </div> ); } const coverageCopy = COVERAGE_COPY[locale] || COVERAGE_COPY.it; const reportedSalary = data.salary?.reportedSalaryData; const salaryLeaders = data.salary?.leaders; return ( <div className="space-y-6"> <div className="rounded-3xl border border-edge bg-surface p-6 shadow-sm"> <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between"> <div className="max-w-4xl"> <h2 className="flex items-center gap-2 text-lg font-bold font-display text-heading"> <Wallet className="h-5 w-5 text-accent" /> {copy.title} </h2> <p className="mt-3 text-sm leading-7 text-subtle">{copy.intro}</p> <p className="mt-3 text-sm leading-7 text-muted">{copy.methodology}</p> <div className="mt-5 flex flex-wrap gap-2"> <ActionLink label={copy.allJobs} route={{ activeTab: 'job-board', jobBoardCanton: 'TI' }} locale={locale} /> <ActionLink label={copy.jobsToday} route={{ activeTab: 'job-board', jobSlug: locale === 'it' ? 'offerte-di-lavoro-ticino-oggi' : locale === 'en' ? 'ticino-jobs-today' : locale === 'de' ? 'jobs-tessin-heute' : 'offres-emploi-tessin-aujourdhui' }} locale={locale} /> <ActionLink label={copy.salaryCompare} route={{ activeTab: 'stats', statsSubTab: 'salary-compare' }} locale={locale} /> <ActionLink label={copy.overview} route={{ activeTab: 'stats', statsSubTab: 'overview' }} locale={locale} /> </div> </div> <div className="rounded-2xl border border-edge bg-surface-alt p-4"> <div className="text-xs font-bold font-display uppercase tracking-[0.16em] text-muted">{copy.updated}</div> <div className="mt-2 text-sm font-semibold font-display text-strong">{formatDate(data.generatedAt, locale)}</div> <button type="button" onClick={() => void load(true)} disabled={refreshing} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-edge px-3 py-2 text-xs font-bold font-display text-body hover:border-accent" > <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
  {copy.refresh}
  </button>
  </div>
@@ -242,12 +220,13 @@ function LeaderBlock(props: {
  </div>
 
  <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
- <Kpi label={copy.kpiSalaryCoverage} value={`${salary?.jobsWithSalary || 0} (${salary?.coveragePct || 0}%)`} accent="border-success-border bg-success-subtle" />
- <Kpi label={copy.kpiAverageMid} value={formatCurrency(salary?.avgMid || 0, locale)} accent="border-accent-border bg-accent-subtle" />
- <Kpi label={copy.kpiMedianMid} value={formatCurrency(salary?.medianMid || 0, locale)} accent="border-warning-border bg-warning-subtle" />
- <Kpi label={copy.kpiTrackedLocations} value={String(data.totals.activeLocations || 0)} accent="border-accent-border bg-accent-subtle" />
+ <Kpi label={coverageCopy[0]} value={String(data.totals.activeJobs)} accent="border-accent-border bg-accent-subtle" />
+ <Kpi label={coverageCopy[1]} value={String(data.declaredCount)} accent="border-success-border bg-success-subtle" />
+ <Kpi label={coverageCopy[2]} value={String(data.estimatedCount)} accent="border-accent-border bg-accent-subtle" />
+ <Kpi label={copy.kpiTrackedLocations} value={String(data.totals.activeLocations)} accent="border-accent-border bg-accent-subtle" />
  </div>
 
+ {data.declaredCount < MIN_DECLARED_SALARY_SAMPLE && <p className="text-sm text-muted">{coverageCopy[3]}</p>}
  <SalaryPercentileCard
   p10Salary={reportedSalary?.p10}
   p25Salary={reportedSalary?.p25}
@@ -282,14 +261,9 @@ function LeaderBlock(props: {
  </div>
 
  <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
- <LeaderBlock title={copy.hottestTitles} items={data.leaders.topTitlesAdded30d || []} locale={locale} valueRenderer={(item) => String(Number(item.added || 0))} icon={<Search size={16} className="text-accent" />} empty={copy.empty} />
- <LeaderBlock title={copy.hottestLocations} items={data.leaders.topLocationsAdded30d || []} locale={locale} valueRenderer={(item) => String(Number(item.added || 0))} icon={<MapPin size={16} className="text-accent" />} empty={copy.empty} />
- <LeaderBlock title={copy.hiringCompanies} items={data.leaders.topCompaniesAdded30d || []} locale={locale} valueRenderer={(item) => String(Number(item.added || 0))} icon={<Briefcase size={16} className="text-accent" />} empty={copy.empty} />
- </div>
-
- <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
- <LeaderBlock title={copy.salaryCompanies} items={data.leaders.topCompaniesActive || []} locale={locale} valueRenderer={(item) => String(Number(item.count || 0))} icon={<TrendingUp size={16} className="text-accent" />} empty={copy.empty} />
- <LeaderBlock title={copy.salaryLocations} items={data.leaders.topLocationsActive || []} locale={locale} valueRenderer={(item) => String(Number(item.count || 0))} icon={<MapPin size={16} className="text-success" />} empty={copy.empty} />
+ <LeaderBlock title={coverageCopy[4]} items={data.leaders.topTitlesActive} locale={locale} valueRenderer={(item) => String(item.count ?? 0)} icon={<Search size={16} className="text-accent" />} empty={copy.empty} />
+ <LeaderBlock title={coverageCopy[5]} items={data.leaders.topLocationsActive} locale={locale} valueRenderer={(item) => String(item.count ?? 0)} icon={<MapPin size={16} className="text-accent" />} empty={copy.empty} />
+ <LeaderBlock title={coverageCopy[6]} items={data.leaders.topCompaniesActive} locale={locale} valueRenderer={(item) => String(item.count ?? 0)} icon={<Briefcase size={16} className="text-accent" />} empty={copy.empty} />
  </div>
  </div>
  );

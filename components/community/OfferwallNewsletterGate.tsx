@@ -18,6 +18,7 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
 import { createPortal } from 'react-dom';
 import { X, Mail, Loader2, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
@@ -267,6 +268,8 @@ const OfferwallNewsletterGate: React.FC = () => {
       setStatus('error');
     }
   };
+
+  useEscapeToClose(() => settle(false), open);
 
   if (!open) return null;
 
