@@ -778,7 +778,7 @@ export function buildJobsStatsArtifacts(options = {}) {
   const summary = buildJobsStatsSummary(currentJobs, history, { now });
   const ticino = currentJobs.filter((job) => String(job?.canton || '').toUpperCase() === 'TI');
   const { generatedAt, totals, leaders, salary } = buildJobsStatsSummary(ticino, {}, { now });
-  summary.byCanton = {
+  const byCanton = {
     TI: {
       generatedAt,
       totals: { activeJobs: totals.activeJobs, activeLocations: totals.activeLocations },
@@ -792,5 +792,5 @@ export function buildJobsStatsArtifacts(options = {}) {
       estimatedCount: ticino.filter((job) => job.salarySource === 'estimated' && getSalaryNumbers(job)).length,
     },
   };
-  return { diff, history, summary };
+  return { diff, history, summary: { ...summary, byCanton } };
 }
