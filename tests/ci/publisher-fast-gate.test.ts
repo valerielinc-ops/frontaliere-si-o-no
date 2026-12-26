@@ -259,11 +259,13 @@ const ARCHIVE_DIGEST = '7'.repeat(64);
 // real evidence is. Evidence manifests are only built when `withEvidence`.
 // `unboundLocales` keep their canary in the evidence but get NO required Ticino
 // shard, so the canary can never be verified against published bytes.
-function archiveFixture({ archiveLocales, canaryLocales, withEvidence = true, unboundLocales = [] }: {
+function archiveFixture({ archiveLocales, canaryLocales, withEvidence = true, unboundLocales = [], keptUnchanged }: {
   archiveLocales: Array<keyof typeof ARCHIVE_URLS>;
   canaryLocales: Array<keyof typeof ARCHIVE_URLS>;
   withEvidence?: boolean;
   unboundLocales?: Array<keyof typeof ARCHIVE_URLS>;
+  /** The build rendered some archive pages in every language, and says whether it kept the others. */
+  keptUnchanged?: boolean;
 }) {
   const base = fixture();
   base.currentSitemapSnapshot.perSitemap['sitemap-jobs-expired-001.xml'] = archiveLocales.map((l) => ARCHIVE_URLS[l]);
@@ -321,7 +323,8 @@ function archiveFixture({ archiveLocales, canaryLocales, withEvidence = true, un
       indexedOverflowAliases: 1000,
       // a locale without a canary renders no overflow page: the pre-existing per-locale
       // check (indexed>0 && rendered>0) stays silent, which is the hole the new check closes
-      renderedOverflowPages: entries.length ? 1000 : 0,
+      renderedOverflowPages: entries.length || keptUnchanged !== undefined ? 1000 : 0,
+      ...(keptUnchanged ? { partial: true } : {}),
       sampleSize: entries.length,
       entries,
     };
@@ -546,6 +549,17 @@ describe('publisher fast provenance gate', () => {
         expiredArchiveSitemapCoveredByCanary: 1,
         expiredArchiveSitemapCoveredByCanaryByLocale: { it: 0, en: 1, de: 0, fr: 0 },
       });
+    });
+
+    it('asks no canary of a build that kept the unchanged pages, except where the archive sitemaps list URLs', () => {
+      const none = { archiveLocales: [], canaryLocales: [] };
+      expect(archiveFixture({ ...none, keptUnchanged: true }).validate()).toMatchObject({ passed: true, errors: [] });
+      expect(archiveFixture({ ...none, keptUnchanged: false }).validate().errors).toEqual(expect.arrayContaining([
+        expect.stringContaining('overflow pages have no publication canary'),
+        'expired archive overflow has no trusted publication canary',
+      ]));
+      const listed = archiveFixture({ archiveLocales: ['en', 'de'], canaryLocales: ['en'], keptUnchanged: true }).validate();
+      expect(listed.errors).toEqual(['expired archive sitemaps list 1 de URL(s) but the de archive evidence has no publication canary']);
     });
 
     it('does not count a canary as coverage when its section is not a required shard (never verified)', () => {

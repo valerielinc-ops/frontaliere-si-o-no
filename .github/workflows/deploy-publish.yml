@@ -1489,6 +1489,10 @@ jobs:
           if [ -d "$RUNNER_TEMP/it-publish-plan/incremental-manifest" ]; then
             cp -a "$RUNNER_TEMP/it-publish-plan/incremental-manifest/." .cache/incremental-manifest/
           fi
+          # Pages the build left to their published copy (shard-retained.mjs).
+          if [ -d "$RUNNER_TEMP/it-publish-plan/expired-archive-lists" ]; then
+            echo "SHARD_RETAINED_DIR=$RUNNER_TEMP/it-publish-plan/expired-archive-lists" >> "$GITHUB_ENV"
+          fi
           if [ -f "$RUNNER_TEMP/it-publish-plan/og-jobs/.deferred-fallbacks.json" ]; then
             cp "$RUNNER_TEMP/it-publish-plan/og-jobs/.deferred-fallbacks.json" .cache/og-jobs/.deferred-fallbacks.json
           fi
@@ -2771,6 +2775,10 @@ jobs:
               fail "unsupported incremental manifest handoff state: $manifest_state"
               ;;
           esac
+          # Pages the build left to their published copy (shard-retained.mjs).
+          if [ -d "$RUNNER_TEMP/locale-shard-source/expired-archive-lists" ]; then
+            echo "SHARD_RETAINED_DIR=$RUNNER_TEMP/locale-shard-source/expired-archive-lists" >> "$GITHUB_ENV"
+          fi
           [ -s dist/build-id.txt ] || fail "dist/build-id.txt missing or empty"
           [ "$(cat dist/build-id.txt)" = "$DEPLOY_BUILD_ID" ] || fail "build id $(cat dist/build-id.txt) != $DEPLOY_BUILD_ID"
           [ -s "dist/${BUILD_LOCALE}/index.html" ] || fail "dist/${BUILD_LOCALE}/index.html missing or empty"
@@ -3280,6 +3288,7 @@ jobs:
           mapfile -t ordered_sections <<< "$order"
           bp_run_bounded 4 push_one "${ordered_sections[@]}" || fail=1
           publish_disk_log "$loc-after-section-push"
+          node "$PUBLISHER_ROOT/scripts/ci/report-shard-push-failure.mjs" --locale "$loc" --archive-notices || true
           # Same visibility contract as the IT leg above — see that comment.
           if [ -s "$BP_FAILED_FILE" ]; then
             node "$PUBLISHER_ROOT/scripts/ci/report-shard-push-failure.mjs" \

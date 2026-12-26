@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createExpiredArchivePublicationEvidence } from '../build-plugins/shared/expiredArchivePublicationEvidence.mjs';
 import { minifyHtml } from '../build-plugins/shared/htmlMinify';
 
@@ -204,6 +204,30 @@ describe('expired archive publication evidence', () => {
     expect(() => evidence.write({
       distDir: root, indexedOverflowAliases: 1, sourceRunId: '101', sourceSha: SOURCE_SHA,
     })).toThrow('no complete noindex canary');
+  });
+
+  it('lets a build that kept the unchanged pages be attested by an indexable one, or by none', () => {
+    const context = { indexedOverflowAliases: 2, sourceRunId: '101', sourceSha: SOURCE_SHA };
+    const undescribed = (evidence: ReturnType<typeof createExpiredArchivePublicationEvidence>, values: ReturnType<typeof fixture>) => evidence.record({
+      locale: 'it', expectedNoindex: true, path: 'cerca-lavoro-ticino/other/index.html', url: `${values.url}other/`, payloadJson: '{"slug":"other"}', owner: {},
+    });
+    const values = fixture({ robots: 'index,follow' });
+    const mixed = createExpiredArchivePublicationEvidence({ canariesPerLocale: 1 });
+    undescribed(mixed, values);
+    recordFixture(mixed, values, { expectedNoindex: false });
+    expect(() => mixed.write({ distDir: values.root, ...context })).toThrow('no complete noindex canary');
+    expect(mixed.write({ distDir: values.root, ...context, partial: true })[0]).toMatchObject({
+      partial: true, renderedOverflowPages: 2, sampleSize: 1, entries: [{ path: values.route }],
+    });
+
+    const alone = createExpiredArchivePublicationEvidence({ canariesPerLocale: 1 });
+    undescribed(alone, values);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(alone.write({ distDir: values.root, ...context, partial: true })[0]).toMatchObject({ partial: true, renderedOverflowPages: 1, entries: [] });
+    expect(warn.mock.calls.flat().join('\n')).toMatch(/^::warning::.*it: none of the 1 archive pages/);
+    warn.mockRestore();
+    // A complete build says nothing of the sort: its evidence is what it was.
+    expect(createExpiredArchivePublicationEvidence().write({ distDir: values.root, ...context })[0]).not.toHaveProperty('partial');
   });
 
   it('keeps build, shard publisher, and post-deploy validation on one evidence contract', () => {

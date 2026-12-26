@@ -128,6 +128,7 @@ function parseArgs(argv) {
     else if (arg.startsWith('--full-rewrite-threshold=')) args.fullRewriteThreshold = arg.slice('--full-rewrite-threshold='.length);
     else if (arg.startsWith('--stage=')) args.stage = arg.slice('--stage='.length);
     else if (arg.startsWith('--fast-pages=')) args.fastPages = arg.slice('--fast-pages='.length);
+    else if (arg.startsWith('--archive-changed=')) args.archiveChanged = arg.slice('--archive-changed='.length);
     else if (arg === '--snapshot-only') args.snapshotOnly = true;
     else if (arg === '--help' || arg === '-h') args.help = true;
   }
@@ -389,6 +390,7 @@ async function main() {
   const renderStale = {};
   let carried = new Map();
   let carriedKinds = {};
+  let published = null;
   if (!args.snapshotOnly) {
     const previous = await loadManifest(args.previous);
     validateManifest(previous, 'previous');
@@ -419,7 +421,8 @@ async function main() {
     if (retainedList) {
       if (retainedList.R.size > 0) {
         if (!args.stage) throw new Error('le pagine conservate richiedono --stage');
-        carried = carriedEntries(previousEntries, currentEntries, retainedList.R, scope, treeFiles(args.stage, 'HEAD', scope));
+        published = treeFiles(args.stage, 'HEAD', scope);
+        carried = carriedEntries(previousEntries, currentEntries, retainedList.R, scope, published);
       }
       carriedKinds = previous.data.kinds;
       // The carried pages keep the bytes of an earlier renderer: the snapshot
@@ -498,6 +501,16 @@ async function main() {
   const fastKept = [...readFastPages(args.fastPages)].filter((file) => retainedList?.R.has(file));
   fs.writeFileSync(path.join(args.out, 'fast-kept.txt'), fastKept.map((file) => `${file}\n`).join(''));
   if (retainedList) {
+    // Archive pages online that the ledger of the last complete build does not
+    // describe any more. The next plan has them rendered; so does a page the
+    // fast lane wrote, whatever this build made of it, and a page to keep that
+    // an earlier publication had removed.
+    const changedNow = new Set(changedFiles);
+    const gone = published ? [...retainedList.R].filter((file) => !published.has(file)) : [];
+    fs.writeFileSync(path.join(args.out, 'archive-changed.txt'), [...new Set([
+      ...readFastPages(args.archiveChanged), ...readFastPages(args.fastPages), ...retainedList.D, ...gone,
+      ...[...retainedList.W].filter((file) => changedNow.has(file)),
+    ])].sort().map((file) => `${file}\n`).join(''));
     writePathList(path.join(args.out, 'kept-files.txt'), [...payloadFiles, ...retainedList.R].sort());
     console.log(`manifest delta: retained files=${retainedList.R.size} carried entries=${carried.size}`);
   }

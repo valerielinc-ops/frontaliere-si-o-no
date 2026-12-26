@@ -277,10 +277,15 @@ shard_delta_clone_and_prepare() {
 
   # Pages the fast lane wrote since a build last rendered them: their snapshot
   # entry describes other bytes. Only shards with kept pages have the file.
-  rm -f "$out_dir/fast-pages.txt" "$out_dir/fast-kept.txt"
+  rm -f "$out_dir/fast-pages.txt" "$out_dir/fast-kept.txt" "$out_dir/archive-changed-before.txt" "$out_dir/archive-changed.txt"
   if [ -n "$(git -C "$stage" ls-tree HEAD -- .shard-fast-pages)" ] \
      && ! git -C "$stage" show HEAD:.shard-fast-pages > "$out_dir/fast-pages.txt"; then
     SHARD_DELTA_REASON='list of the fast lane pages unreadable'
+    return 1
+  fi
+  if [ -n "$(git -C "$stage" ls-tree HEAD -- .shard-archive-changed)" ] \
+     && ! git -C "$stage" show HEAD:.shard-archive-changed > "$out_dir/archive-changed-before.txt"; then
+    SHARD_DELTA_REASON='list of the changed archive pages unreadable'
     return 1
   fi
 
@@ -290,6 +295,7 @@ shard_delta_clone_and_prepare() {
         --previous="$previous_manifest" \
         --stage="$stage" \
         --fast-pages="$out_dir/fast-pages.txt" \
+        --archive-changed="$out_dir/archive-changed-before.txt" \
         --scope="$scope" \
         --source-root="$source_root" \
         --out="$out_dir" \
@@ -325,6 +331,7 @@ shard_delta_clone_and_prepare() {
         --previous="$previous_manifest" \
         --stage="$stage" \
         --fast-pages="$out_dir/fast-pages.txt" \
+        --archive-changed="$out_dir/archive-changed-before.txt" \
         --scope="$scope" \
         --source-root="$source_root" \
         --out="$out_dir"; then

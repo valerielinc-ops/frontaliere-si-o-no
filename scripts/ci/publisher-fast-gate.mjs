@@ -329,7 +329,9 @@ export function validatePublisherFastGate({
     if (!Number.isSafeInteger(indexed) || indexed < 0) errors.push(`${label}: indexedOverflowAliases is invalid`);
     if (!Number.isSafeInteger(rendered) || rendered < 0) errors.push(`${label}: renderedOverflowPages is invalid`);
     if (!Array.isArray(manifest.entries)) { errors.push(`${label}: entries is not an array`); continue; }
-    if (indexed > 0 && rendered > 0 && manifest.entries.length === 0) errors.push(`${label}: overflow pages have no publication canary`);
+    // A build that kept the unchanged pages may have rendered none that can attest
+    // it. Locales whose archive sitemaps list pages still need a canary, below.
+    if (indexed > 0 && rendered > 0 && manifest.entries.length === 0 && manifest.partial !== true) errors.push(`${label}: overflow pages have no publication canary`);
     if (manifest.sampleSize !== manifest.entries.length) errors.push(`${label}: sampleSize differs from entries`);
     for (const entry of manifest.entries) {
       const url = String(entry?.url ?? '');
@@ -353,7 +355,8 @@ export function validatePublisherFastGate({
     );
     if (indexedPopulations.size > 1) errors.push('expired archive indexed overflow population differs between locales');
     const indexedPopulation = Number([...indexedPopulations][0] ?? 0);
-    if (indexedPopulation > 0 && archiveEvidenceByUrl.size === 0) {
+    const partial = archiveEvidenceByLocale.size > 0 && [...archiveEvidenceByLocale.values()].every((manifest) => manifest.partial === true);
+    if (indexedPopulation > 0 && archiveEvidenceByUrl.size === 0 && !partial) {
       errors.push('expired archive overflow has no trusted publication canary');
     }
   }

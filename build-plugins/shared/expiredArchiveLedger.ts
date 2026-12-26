@@ -6,15 +6,16 @@ import { ACTIVE_JOB_PAGE_LOCALES, type ActiveJobPageLocale } from './activeJobPa
 
 /**
  * What the expired sweep decided for every archive route, in a compact file the
- * next build can read. Shadow only: the sweep still computes and writes every
- * page. With the file of an earlier build it also answers, task by task, "could
- * this result have been read instead of computed?" and counts every answer that
- * would have been wrong. Off unless `EXPIRED_ARCHIVE_LEDGER=1`.
+ * next build can read. Written with `EXPIRED_ARCHIVE_LEDGER=1`, by a sweep that
+ * still computes and writes every page. With the file of an earlier build it
+ * also answers, task by task, "could this result have been read instead of
+ * computed?" and counts every answer that would have been wrong. The build that
+ * acts on the answer is in expiredArchiveReuse.ts.
  *
  * One line per sweep task, `[common, leg]`. `common` is the same in the four
  * language legs of a build (the sweep claims every language's paths in every
  * leg), so its digest, printed at the end, proves it across the legs. `leg` is
- * what only this leg decides (sitemap, archive index).
+ * what only this leg decides (sitemap, archive index) or did (pages written).
  *
  * The text of the pages is NOT compared: every page also lists open jobs, which
  * change at each build, so its bytes would always differ. A page read from the
@@ -22,7 +23,7 @@ import { ACTIVE_JOB_PAGE_LOCALES, type ActiveJobPageLocale } from './activeJobPa
  */
 export const EXPIRED_LEDGER_LOCALES = ACTIVE_JOB_PAGE_LOCALES;
 export type ExpiredLedgerLocale = ActiveJobPageLocale;
-export const EXPIRED_LEDGER_VERSION = 2;
+export const EXPIRED_LEDGER_VERSION = 4;
 /**
  * Share of this build's rows an earlier ledger must know before a comparison
  * counts. The only default: a bench leg may ask for more, never by editing it.
@@ -58,13 +59,17 @@ export const EXPIRED_LEDGER_STATUS = {
 const FLAG_NOINDEX = 1;
 const FLAG_HREFLANG = 2;
 const FLAG_TITLED = 4;
+/** An address with a word the filter knows, kept because the job title has it. */
+const FLAG_TERM = 8;
 
-type LocalePaths = Partial<Record<ExpiredLedgerLocale, string>>;
-type CommonRow = [
+export type LocalePaths = Partial<Record<ExpiredLedgerLocale, string>>;
+export type CommonRow = [
   slug: string, scope: string, record: string, routes: string, orphan: string,
-  status: string, paths: 0 | Array<0 | 1 | string>, flags: number, expiredAt: string,
+  status: string, paths: 0 | Array<0 | string>, flags: number, expiredAt: string,
   redirects: 0 | Array<0 | string>,
 ];
+/** Bits by language: in the sitemap, in the archive index, page written to dist. */
+export type LegRow = [sitemap: number, archive: number, written: number];
 
 export function expiredLedgerDigest(value: string | Buffer): string {
   return createHash('sha1').update(value).digest('hex').slice(0, 16);
@@ -79,16 +84,27 @@ const packStatus = (status: string): number => Number.parseInt(status, 8);
 const statusAt = (packed: number, index: number): number => (packed >> (3 * (EXPIRED_LEDGER_LOCALES.length - 1 - index))) & 7;
 
 /**
- * A path as the file stores it: 1 when the task names it itself, only the
- * section (`^/en/find-jobs-bern/`) when it ends with the slug, else in full.
+ * A path as the file stores it: only the section (`^/en/find-jobs-bern/`) when
+ * it ends with the slug, else in full. `=` in front when the task names it
+ * itself: whoever holds the task needs no copy of it in memory.
  */
-function encodePath(value: string, slug: string, named: string | undefined): 1 | string {
-  if (value === named) return 1;
+function encodePath(value: string, slug: string, named: string | undefined): string {
   const leaf = `${slug}/`;
-  return value.endsWith(`/${leaf}`) ? `^${value.slice(0, -leaf.length)}` : value;
+  const stored = value.endsWith(`/${leaf}`) ? `^${value.slice(0, -leaf.length)}` : value;
+  return value === named ? `=${stored}` : stored;
 }
 
-/** Rows of an earlier build, in about 85 bytes each. */
+/** The path itself, from the row alone. */
+export function decodeLedgerPath(stored: string, slug: string): string {
+  const value = stored.startsWith('=') ? stored.slice(1) : stored;
+  return value.startsWith('^') ? `${value.slice(1)}${slug}/` : value;
+}
+
+/** Bits of the languages with a redirect to the page's section. */
+const redirectBits = (redirects: CommonRow[9]): number => (redirects === 0 ? 0
+  : redirects.reduce<number>((bits, entry, index) => (entry === 0 ? bits : bits | (1 << index)), 0));
+
+/** Rows of an earlier build, in about 86 bytes each. */
 export class ExpiredLedgerIndex {
   readonly rows: number;
   /** Rows found more than once under one key. */
@@ -101,6 +117,8 @@ export class ExpiredLedgerIndex {
   private readonly status: Uint16Array;
   private readonly flags: Uint8Array;
   private readonly leg: Uint8Array;
+  /** Pages written (low bits) and redirects (high bits), by language. */
+  private readonly pages: Uint8Array;
   private readonly results: Uint32Array;
   private readonly seen: Uint8Array;
   /** Per row and language: 0, or 1 + the index of the stored path in `pathTable`. */
@@ -125,7 +143,7 @@ export class ExpiredLedgerIndex {
         if (!Number.isFinite(header.builtAt) || header.builtAt > expected.builtAt) throw new Error(`invalid date ${header.builtAt}`);
         index = new ExpiredLedgerIndex(footer.rows, header.builtAt, footer.common);
       } else {
-        const [common, leg] = JSON.parse(line) as [CommonRow, [number, number]];
+        const [common, leg] = JSON.parse(line) as [CommonRow, LegRow];
         index.add(common, leg);
       }
     });
@@ -144,6 +162,7 @@ export class ExpiredLedgerIndex {
     this.status = new Uint16Array(rows);
     this.flags = new Uint8Array(rows);
     this.leg = new Uint8Array(rows);
+    this.pages = new Uint8Array(rows);
     this.results = new Uint32Array(rows * 6);
     this.seen = new Uint8Array(rows);
     this.pathIds = new Uint32Array(rows * 4);
@@ -160,7 +179,7 @@ export class ExpiredLedgerIndex {
     return slot;
   }
 
-  private add(common: CommonRow, [sitemap, archive]: [number, number]): void {
+  private add(common: CommonRow, [sitemap, archive, written]: LegRow): void {
     const [slug, scope, record, routes, orphan, status, paths, flags, expiredAt, redirects] = common;
     const row = this.used;
     if (row >= this.rows) throw new Error('more rows than the footer says');
@@ -181,10 +200,11 @@ export class ExpiredLedgerIndex {
     this.status[row] = packStatus(status);
     this.flags[row] = flags;
     this.leg[row] = legBits(sitemap, archive);
+    this.pages[row] = legBits(written, redirectBits(redirects));
     this.results.set(resultWords(paths, expiredAt, redirects), row * 6);
     if (!Array.isArray(paths)) return;
     for (const [index, entry] of paths.entries()) {
-      if (typeof entry !== 'string') continue;
+      if (entry === 0 || entry.startsWith('=')) continue;
       let id = this.pathTableIds.get(entry);
       if (id === undefined) {
         id = this.pathTable.push(entry);
@@ -216,17 +236,21 @@ export class ExpiredLedgerIndex {
   }
 
   isNoindex(row: number): boolean { return (this.flags[row] & FLAG_NOINDEX) !== 0; }
+  hasFilteredTerm(row: number): boolean { return (this.flags[row] & FLAG_TERM) !== 0; }
+  /** In this leg's sitemap or archive index? */
+  isListed(row: number): boolean { return this.leg[row] !== 0; }
+  wasWritten(row: number, localeIndex: number): boolean { return ((this.pages[row] >> localeIndex) & 1) !== 0; }
+  redirects(row: number, localeIndex: number): boolean { return ((this.pages[row] >> (EXPIRED_LEDGER_LOCALES.length + localeIndex)) & 1) !== 0; }
   statusOf(row: number, localeIndex: number): number { return statusAt(this.status[row], localeIndex); }
 
   pathOf(row: number, localeIndex: number, slug: string, named: LocalePaths): string | undefined {
     const id = this.pathIds[row * 4 + localeIndex];
     if (id === 0) return named[EXPIRED_LEDGER_LOCALES[localeIndex]];
-    const stored = this.pathTable[id - 1];
-    return stored.startsWith('^') ? `${stored.slice(1)}${slug}/` : stored;
+    return decodeLedgerPath(this.pathTable[id - 1], slug);
   }
 
   /** Categories in which `current` differs from the stored result. */
-  differences(row: number, current: CommonRow, [sitemap, archive]: [number, number]): string[] {
+  differences(row: number, current: CommonRow, [sitemap, archive, written]: LegRow): string[] {
     const [, , , , , status, paths, flags, expiredAt, redirects] = current;
     const out: string[] = [];
     const words = resultWords(paths, expiredAt, redirects);
@@ -239,12 +263,17 @@ export class ExpiredLedgerIndex {
     if (flipped & FLAG_NOINDEX) out.push('noindex');
     if (flipped & FLAG_HREFLANG) out.push('hreflang');
     if (flipped & FLAG_TITLED) out.push('title');
+    if (flipped & FLAG_TERM) out.push('term');
     if (moved(2)) out.push('expiredAt');
     if (moved(4)) out.push('redirect');
     if ((this.leg[row] & localeBits) !== sitemap) out.push('sitemap');
     if (this.leg[row] >> EXPIRED_LEDGER_LOCALES.length !== archive) out.push('archive');
+    if ((this.pages[row] & localeBits) !== written) out.push('written');
     return out;
   }
+
+  /** Did a task of this build ask for the row? */
+  wasAsked(row: number): boolean { return this.seen[row] !== 0; }
 
   /** Rows no task of this build asked for. */
   get unseen(): number {
@@ -278,7 +307,7 @@ function readFooter(file: string): { rows: number; common: string; digest: strin
   }
 }
 
-function forEachLine(file: string, visit: (line: string) => void): void {
+export function forEachLine(file: string, visit: (line: string) => void): void {
   const fd = fs.openSync(file, 'r');
   try {
     const chunk = Buffer.allocUnsafe(4 * 1024 * 1024);
@@ -301,8 +330,8 @@ function forEachLine(file: string, visit: (line: string) => void): void {
 }
 
 /** Why a result of the previous build could not be read. */
-const RECOMPUTE_REASONS = ['new', 'duplicate', 'record', 'routes', 'orphan', 'indexable', 'contested', 'freed'] as const;
-type RecomputeReason = (typeof RECOMPUTE_REASONS)[number];
+export const RECOMPUTE_REASONS = ['new', 'duplicate', 'record', 'routes', 'orphan', 'indexable', 'contested', 'freed'] as const;
+export type RecomputeReason = (typeof RECOMPUTE_REASONS)[number];
 
 export type ExpiredLedgerTask = {
   slug: string;
@@ -311,10 +340,12 @@ export type ExpiredLedgerTask = {
   routes: string;
   orphan: string;
   named: LocalePaths;
+  settled: boolean;
   status: number[];
   redirects: Array<0 | string>;
   sitemap: number;
   archive: number;
+  written: number;
   row: number;
   reusable: boolean;
   startedAt: number;
@@ -325,8 +356,81 @@ export type ExpiredLedgerOutcome = {
   noindex: boolean;
   hreflang: boolean;
   titled: boolean;
+  /** One of its addresses has a word the filter knows. */
+  term?: boolean;
   expiredAt: string;
 };
+
+export type ExpiredLedgerInput = {
+  slug: string;
+  pathScoped: boolean;
+  /** The paths the registry, or the task itself, gives the slug. */
+  named: LocalePaths;
+  /** Who owns those paths; null when a restored address makes it depend on more. */
+  owners: string | null;
+  record: string;
+  orphan: unknown;
+  isActiveSlug: (locale: ExpiredLedgerLocale) => boolean;
+  /** Does a page or an earlier task hold it right now? */
+  isTaken: (path: string, locale: ExpiredLedgerLocale) => boolean;
+};
+
+export function newExpiredLedgerTask(input: ExpiredLedgerInput): ExpiredLedgerTask {
+  const named = EXPIRED_LEDGER_LOCALES.map((locale) => input.named[locale] ?? '').join('\n');
+  return {
+    slug: input.slug,
+    scope: input.pathScoped ? expiredLedgerDigest(named) : '',
+    record: input.record,
+    routes: expiredLedgerDigest(`${named}\n${input.owners ?? ''}`),
+    orphan: input.orphan === undefined ? '' : expiredLedgerDigest(JSON.stringify(input.orphan)),
+    named: input.named,
+    settled: input.owners !== null,
+    status: [0, 0, 0, 0],
+    redirects: [0, 0, 0, 0],
+    sitemap: 0,
+    archive: 0,
+    written: 0,
+    row: -1,
+    reusable: false,
+    startedAt: 0,
+  };
+}
+
+/**
+ * Why the earlier result cannot stand for the task, or null. Fills `task.row`.
+ * This half only compares inputs, so it can run ahead of the sweep.
+ */
+export function matchExpiredInputs(previous: ExpiredLedgerIndex, task: ExpiredLedgerTask): RecomputeReason | null {
+  const found = previous.take(task.slug, task.scope);
+  if (typeof found !== 'number') return found;
+  task.row = found;
+  const changed = previous.changedInput(task.row, task.record, task.routes, task.orphan);
+  if (changed) return changed;
+  if (!task.settled) return 'routes';
+  // Indexable pages feed the sitemap, the archive index and the title
+  // registry: they stay computed at every build.
+  return previous.isNoindex(task.row) ? null : 'indexable';
+}
+
+/** The other half: are the addresses free, or held, as they were? Only true at the task's turn. */
+export function matchExpiredOwners(previous: ExpiredLedgerIndex, task: ExpiredLedgerTask, now: ExpiredLedgerInput): RecomputeReason | null {
+  for (const [index, locale] of EXPIRED_LEDGER_LOCALES.entries()) {
+    const status = previous.statusOf(task.row, index);
+    if (status === EXPIRED_LEDGER_STATUS.none) continue;
+    const active = now.isActiveSlug(locale);
+    if (status === EXPIRED_LEDGER_STATUS.active) {
+      if (!active) return 'freed';
+      continue;
+    }
+    if (active) return 'contested';
+    if (status !== EXPIRED_LEDGER_STATUS.won && status !== EXPIRED_LEDGER_STATUS.taken) continue;
+    const held = previous.pathOf(task.row, index, task.slug, task.named);
+    const taken = held !== undefined && now.isTaken(held, locale);
+    if (status === EXPIRED_LEDGER_STATUS.won && (held === undefined || taken)) return 'contested';
+    if (status === EXPIRED_LEDGER_STATUS.taken && !taken) return 'freed';
+  }
+  return null;
+}
 
 export type ExpiredLedgerOptions = {
   file: string;
@@ -451,72 +555,15 @@ export class ExpiredArchiveLedger {
     }
   }
 
-  /**
-   * `named`: the paths the registry, or the task itself, gives the slug.
-   * `isTaken(path, locale)`: does a page or an earlier task hold it right now?
-   */
-  begin(input: {
-    slug: string;
-    pathScoped: boolean;
-    named: LocalePaths;
-    record: string;
-    orphan: unknown;
-    isActiveSlug: (locale: ExpiredLedgerLocale) => boolean;
-    isTaken: (path: string, locale: ExpiredLedgerLocale) => boolean;
-  }): ExpiredLedgerTask {
-    const named = EXPIRED_LEDGER_LOCALES.map((locale) => input.named[locale] ?? '').join('\n');
-    const task: ExpiredLedgerTask = {
-      slug: input.slug,
-      scope: input.pathScoped ? expiredLedgerDigest(named) : '',
-      record: input.record,
-      routes: expiredLedgerDigest(named),
-      orphan: input.orphan === undefined ? '' : expiredLedgerDigest(JSON.stringify(input.orphan)),
-      named: input.named,
-      status: [0, 0, 0, 0],
-      redirects: [0, 0, 0, 0],
-      sitemap: 0,
-      archive: 0,
-      row: -1,
-      reusable: false,
-      startedAt: 0,
-    };
+  begin(input: ExpiredLedgerInput): ExpiredLedgerTask {
+    const task = newExpiredLedgerTask(input);
     if (this.previous) {
-      const found = this.previous.take(task.slug, task.scope);
-      if (typeof found === 'number') task.row = found;
-      const reason = typeof found === 'number' ? this.recomputeReason(this.previous, task, input) : found;
+      const reason = matchExpiredInputs(this.previous, task) ?? matchExpiredOwners(this.previous, task, input);
       if (reason) this.recomputed[reason]++;
       else task.reusable = true;
     }
     task.startedAt = performance.now();
     return task;
-  }
-
-  private recomputeReason(
-    previous: ExpiredLedgerIndex,
-    task: ExpiredLedgerTask,
-    now: Pick<Parameters<ExpiredArchiveLedger['begin']>[0], 'isActiveSlug' | 'isTaken'>,
-  ): RecomputeReason | null {
-    const changed = previous.changedInput(task.row, task.record, task.routes, task.orphan);
-    if (changed) return changed;
-    // Indexable pages feed the sitemap, the archive index and the title
-    // registry: they stay computed at every build.
-    if (!previous.isNoindex(task.row)) return 'indexable';
-    for (const [index, locale] of EXPIRED_LEDGER_LOCALES.entries()) {
-      const status = previous.statusOf(task.row, index);
-      if (status === EXPIRED_LEDGER_STATUS.none) continue;
-      const active = now.isActiveSlug(locale);
-      if (status === EXPIRED_LEDGER_STATUS.active) {
-        if (!active) return 'freed';
-        continue;
-      }
-      if (active) return 'contested';
-      if (status !== EXPIRED_LEDGER_STATUS.won && status !== EXPIRED_LEDGER_STATUS.taken) continue;
-      const held = previous.pathOf(task.row, index, task.slug, task.named);
-      const taken = held !== undefined && now.isTaken(held, locale);
-      if (status === EXPIRED_LEDGER_STATUS.won && (held === undefined || taken)) return 'contested';
-      if (status === EXPIRED_LEDGER_STATUS.taken && !taken) return 'freed';
-    }
-    return null;
   }
 
   /** An error in the shadow check drops the ledger, never the build. */
@@ -532,7 +579,7 @@ export class ExpiredArchiveLedger {
   finish(task: ExpiredLedgerTask, outcome: ExpiredLedgerOutcome): void {
     const elapsed = performance.now() - task.startedAt;
     let anyPath = false;
-    const paths = EXPIRED_LEDGER_LOCALES.map((locale): 0 | 1 | string => {
+    const paths = EXPIRED_LEDGER_LOCALES.map((locale): 0 | string => {
       const value = outcome.paths[locale];
       if (!value) return 0;
       anyPath = true;
@@ -544,12 +591,13 @@ export class ExpiredArchiveLedger {
     const common: CommonRow = [
       task.slug, task.scope, task.record, task.routes, task.orphan,
       task.status.join(''), anyPath ? paths : 0,
-      (outcome.noindex ? FLAG_NOINDEX : 0) | (outcome.hreflang ? FLAG_HREFLANG : 0) | (outcome.titled ? FLAG_TITLED : 0),
+      (outcome.noindex ? FLAG_NOINDEX : 0) | (outcome.hreflang ? FLAG_HREFLANG : 0) | (outcome.titled ? FLAG_TITLED : 0)
+        | (outcome.term ? FLAG_TERM : 0),
       outcome.expiredAt, task.redirects.some(Boolean) ? task.redirects : 0,
     ];
     const line = JSON.stringify(common);
     this.common.update(line);
-    const leg: [number, number] = [task.sitemap, task.archive];
+    const leg: LegRow = [task.sitemap, task.archive, task.written];
     this.write(`[${line},${JSON.stringify(leg)}]`);
     this.rows++;
     const ownPages = EXPIRED_LEDGER_LOCALES.filter((locale, index) => (

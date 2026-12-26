@@ -77,6 +77,10 @@ export const ALLOWED_ENV_KEYS = Object.freeze([
   // Share of the rows that ledger must know (default EXPIRED_LEDGER_MIN_MATCH).
   // With `1` the leg claims the same data: any difference fails it too.
   'EXPIRED_ARCHIVE_LEDGER_MIN_MATCH',
+  // `<run id|self>:<variant>`, a leg with EXPIRED_ARCHIVE_LEDGER=1 and
+  // INCREMENTAL_MANIFEST=1: this one is the short build after it, which leaves
+  // the unchanged expired pages out (expiredArchiveReuse.ts).
+  'EXPIRED_ARCHIVE_REUSE_FROM',
 ]);
 
 const ALLOWED_ENV_KEY_SET = new Set(ALLOWED_ENV_KEYS);
@@ -121,10 +125,16 @@ function parseVariantLine(line, lineNumber) {
           + 'expected 512 or 1024',
       );
     }
-    if (key === 'EXPIRED_ARCHIVE_LEDGER_FROM' && !/^(?:self|\d+):[a-z0-9-]+$/u.test(value)) {
+    if (['EXPIRED_ARCHIVE_LEDGER_FROM', 'EXPIRED_ARCHIVE_REUSE_FROM'].includes(key) && !/^(?:self|\d+):[a-z0-9-]+$/u.test(value)) {
       fail(
-        `variant ${JSON.stringify(name)} uses invalid EXPIRED_ARCHIVE_LEDGER_FROM ${JSON.stringify(value)}; `
+        `variant ${JSON.stringify(name)} uses invalid ${key} ${JSON.stringify(value)}; `
           + 'expected <run id>:<variant> or self:<variant>',
+      );
+    }
+    if (key === 'EXPIRED_ARCHIVE_LEDGER_MIN_MATCH' && !(/^(?:1|0?\.\d+)$/u.test(value) && Number(value) > 0)) {
+      fail(
+        `variant ${JSON.stringify(name)} uses invalid EXPIRED_ARCHIVE_LEDGER_MIN_MATCH ${JSON.stringify(value)}; `
+          + 'expected a share above 0 and up to 1',
       );
     }
     if (Object.hasOwn(env, key)) {
@@ -134,6 +144,9 @@ function parseVariantLine(line, lineNumber) {
   }
   if (env.EXPIRED_ARCHIVE_LEDGER_FROM && env.EXPIRED_ARCHIVE_LEDGER !== '1') {
     fail(`variant ${JSON.stringify(name)} compares nothing: EXPIRED_ARCHIVE_LEDGER_FROM needs EXPIRED_ARCHIVE_LEDGER=1`);
+  }
+  if (env.EXPIRED_ARCHIVE_REUSE_FROM && (env.INCREMENTAL_MANIFEST !== '1' || env.EXPIRED_ARCHIVE_LEDGER)) {
+    fail(`variant ${JSON.stringify(name)}: EXPIRED_ARCHIVE_REUSE_FROM needs INCREMENTAL_MANIFEST=1 and no EXPIRED_ARCHIVE_LEDGER`);
   }
 
   return { name, env };

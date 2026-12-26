@@ -69,7 +69,9 @@ describe('expired slice overflow', () => {
   it('streams each crawler slice instead of materializing its JSON array', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     const sliceReader = source.slice(source.indexOf('function* expiredSliceJobs()'), source.indexOf('const sliceAugmented'));
-    expect(sliceReader).toMatch(/for\s*\(const sliceFile of listJobsSeoExpiredSliceFiles\(expiredSlicesDir\)\)/);
+    // The names of the slices are listed once, before: no slice at all is an unreadable archive.
+    expect(source).toMatch(/const expiredSliceFiles = [^;\n]*listJobsSeoExpiredSliceFiles\(expiredSlicesDir\)/);
+    expect(sliceReader).toMatch(/for\s*\(const sliceFile of expiredSliceFiles\)/);
     const sliceIterator = String.raw`iterateJsonArrayFile\(np\.resolve\(expiredSlicesDir, sliceFile\)\)`;
     // A row filter needs its own loop. Both forms consume the file iterator directly.
     expect(sliceReader).toMatch(new RegExp(

@@ -696,6 +696,48 @@ jobs:
           run-id: ${{ steps.expired-ledger-source.outputs.run }}
           github-token: ${{ github.token }}
 
+      # Archive lane: a leg with the ledger signs as the complete build of this
+      # run; EXPIRED_ARCHIVE_REUSE_FROM=<run id|self>:<variant> is the short
+      # build after such a leg, whose pages count as published everywhere.
+      - name: Sign the complete build of the archive lane
+        if: env.EXPIRED_ARCHIVE_LEDGER == '1'
+        run: echo "EXPIRED_ARCHIVE_RUN=$GITHUB_RUN_ID" >> "$GITHUB_ENV"
+      - name: Resolve the complete build of the archive lane
+        if: env.EXPIRED_ARCHIVE_REUSE_FROM != ''
+        id: archive-source
+        shell: bash
+        env:
+          LEDGER_LOCALE: ${{ matrix.locale }}
+        run: |
+          set -euo pipefail
+          run="${EXPIRED_ARCHIVE_REUSE_FROM%%:*}"
+          if [ "$run" = 'self' ]; then run="$GITHUB_RUN_ID"; fi
+          node scripts/ci/expired-archive-plan.mjs --assume-online="$run" --out="$RUNNER_TEMP/expired-archive-plan.json"
+          {
+            echo "run=$run"
+            echo "variant=${EXPIRED_ARCHIVE_REUSE_FROM#*:}"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "EXPIRED_ARCHIVE_PLAN=$RUNNER_TEMP/expired-archive-plan.json"
+            echo "EXPIRED_ARCHIVE_LEDGER_PREVIOUS=$RUNNER_TEMP/archive-source/$LEDGER_LOCALE.jsonl"
+          } >> "$GITHUB_ENV"
+      - name: Download the ledger of the complete build
+        if: env.EXPIRED_ARCHIVE_REUSE_FROM != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: expired-ledger-${{ matrix.locale }}-${{ steps.archive-source.outputs.variant }}
+          path: ${{ runner.temp }}/archive-source
+          run-id: ${{ steps.archive-source.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Download the manifest of the complete build
+        if: env.EXPIRED_ARCHIVE_REUSE_FROM != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: archive-build-${{ matrix.locale }}-${{ steps.archive-source.outputs.variant }}
+          path: ${{ runner.temp }}/archive-source-build
+          run-id: ${{ steps.archive-source.outputs.run }}
+          github-token: ${{ github.token }}
+
       - name: Enforce stop-after jobs SEO control
         if: inputs.stop_after_jobs_seo == true
         run: echo 'BUILD_STOP_AFTER=jobsSeoPages' >> "$GITHUB_ENV"
@@ -814,6 +856,10 @@ jobs:
             echo "[incremental-manifest] previous ${MANIFEST_LOCALE} manifest stashed ($(wc -l < ".cache/incremental-manifest-prev/${MANIFEST_LOCALE}.jsonl") lines)"
           else
             echo "[incremental-manifest] no previous ${MANIFEST_LOCALE} manifest (first run or cache miss)"
+          fi
+          # The short build of the archive lane follows the build it names.
+          if [ -n "${EXPIRED_ARCHIVE_REUSE_FROM:-}" ]; then
+            cp "$RUNNER_TEMP/archive-source-build/incremental-manifest/${MANIFEST_LOCALE}.jsonl" ".cache/incremental-manifest-prev/${MANIFEST_LOCALE}.jsonl"
           fi
 
       - name: Join disk cleanup
@@ -1116,6 +1162,22 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+      # What the publisher receives: the build manifest and the pages left out.
+      - name: Upload the archive lane build
+        if: env.INCREMENTAL_MANIFEST == '1' && (env.EXPIRED_ARCHIVE_LEDGER == '1' || env.EXPIRED_ARCHIVE_REUSE_FROM != '')
+        uses: actions/upload-artifact@v7
+        with:
+          name: archive-build-${{ matrix.locale }}-${{ matrix.variant }}
+          path: |
+            .cache/incremental-manifest/${{ matrix.locale }}.jsonl
+            .cache/expired-archive-lists/${{ matrix.locale }}.txt
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      # A short build that fell back to rendering everything proves nothing.
+      - name: Require pages left to their published copy
+        if: env.EXPIRED_ARCHIVE_REUSE_FROM != ''
+        run: grep -c '^R' ".cache/expired-archive-lists/${{ matrix.locale }}.txt"
       # A ledger that was refused, or matched no task, checks nothing: without
       # this the leg would look like a comparison that found no difference.
       - name: Require an actual expired ledger comparison
@@ -1558,6 +1620,12 @@ jobs:
           path: /tmp/variant-manifests
           pattern: variant-manifest-*
           merge-multiple: false
+      - name: Download archive lane builds
+        uses: actions/download-artifact@v8
+        with:
+          path: /tmp/variant-manifests
+          pattern: archive-build-*
+          merge-multiple: false
       - name: Compare every variant against base
         env:
           FROZEN_CLOCK: ${{ needs.prep.outputs.build_id }}
@@ -1573,6 +1641,8 @@ jobs:
             for other_dir in "$prefix"-*; do
               [ "$other_dir" = "$base_dir" ] && continue
               variant="${other_dir##"$prefix"-}"
+              # A short build of the archive lane is judged by archive-union.
+              if [ -f "$root/archive-build-${locale}-${variant}/expired-archive-lists/${locale}.txt" ]; then compared=$((compared + 1)); continue; fi
               base_file="$(find "$base_dir" -type f -name '*.txt' | head -1)"
               other_file="$(find "$other_dir" -type f -name '*.txt' | head -1)"
               if [ -z "$base_file" ] || [ -z "$other_file" ]; then
@@ -1596,4 +1666,60 @@ jobs:
             echo "::error::no variant manifest to compare against a 'base' variant"
             exit 1
           fi
+          exit "$status"
+
+  # ── Archive lane: short build + pages it left out === complete build ───────
+  # The complete build is `base`, or without one the leg that wrote the ledger:
+  # then the data are the same, and every page left out must have its bytes.
+  archive-union:
+    needs: [matrix-setup, build-locale]
+    if: >-
+      !cancelled()
+      && inputs.compare_variants == true && inputs.stop_after_jobs_seo != true
+      && contains(inputs.variants, 'EXPIRED_ARCHIVE_REUSE_FROM=')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Compare every short build with the complete one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MATRIX: ${{ needs.matrix-setup.outputs.matrix }}
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: |
+          set -euo pipefail
+          fetch() { mkdir -p "$3"; gh run download "$1" --name "$2" --dir "$3"; }
+          status=0
+          while IFS=$'\t' read -r locale variant from; do
+            run="${from%%:*}"; source="${from#*:}"
+            if [ "$run" = self ]; then run="$GITHUB_RUN_ID"; fi
+            dir="$(mktemp -d)"
+            fetch "$GITHUB_RUN_ID" "variant-manifest-$locale-$variant" "$dir/short"
+            fetch "$GITHUB_RUN_ID" "archive-build-$locale-$variant" "$dir/list"
+            fetch "$run" "variant-manifest-$locale-$source" "$dir/published"
+            same=()
+            if jq -e --arg locale "$locale" 'any(.[]; .locale == $locale and .variant == "base")' <<< "$MATRIX" >/dev/null; then
+              fetch "$GITHUB_RUN_ID" "variant-manifest-$locale-base" "$dir/complete"
+              if [ "$run" = "$GITHUB_RUN_ID" ]; then same=(--same-data); fi
+            else
+              cp -R "$dir/published" "$dir/complete"
+              same=(--same-data)
+            fi
+            echo "== $locale/$variant after $run:$source ${same[*]:-}"
+            node scripts/ci/archive-union-check.mjs \
+              --complete="$dir/complete/manifest-$locale.txt" --short="$dir/short/manifest-$locale.txt" \
+              --published="$dir/published/manifest-$locale.txt" \
+              --list="$dir/list/expired-archive-lists/$locale.txt" "${same[@]}" || status=1
+            rm -rf "$dir"
+          done < <(jq -r '.[] | . as $row | (.env_json | fromjson | .EXPIRED_ARCHIVE_REUSE_FROM // empty) as $from | [$row.locale, $row.variant, $from] | @tsv' <<< "$MATRIX")
           exit "$status"

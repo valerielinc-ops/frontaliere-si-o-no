@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { SHARD_ARCHIVE_RUN_FILE, SHARD_FAST_PAGES_FILE } from "../lib/expired-archive-lane.mjs";
 import { sectionTreePhysicalPath } from "../lib/ticino-tree-fanout.mjs";
 import { isInvokedDirectly } from "../lib/is-invoked-directly.mjs";
 
@@ -241,12 +242,12 @@ export function applyFastShardOverlay(options) {
       [".shard-deploys", `${nextDeployCount}`],
       [".shard-source", sourceSha],
     ];
-    // A build may have kept some of these addresses: tell the next one which
+    // A build may keep some of these addresses, or have kept them: tell it which
     // pages are no longer the ones it knows (scripts/ci/shard-retained.mjs).
-    if (rootFile(stage, ".shard-carried") !== null) {
-      const known = (rootFile(stage, ".shard-fast-pages") ?? "").split("\n").filter(Boolean);
+    if ([".shard-carried", SHARD_ARCHIVE_RUN_FILE].some((name) => rootFile(stage, name) !== null)) {
+      const known = (rootFile(stage, SHARD_FAST_PAGES_FILE) ?? "").split("\n").filter(Boolean);
       const pages = new Set([...known, ...files.map((file) => file.relative).filter((file) => file.endsWith(".html"))]);
-      metadata.push([".shard-fast-pages", [...pages].sort().map((file) => `${file}\n`).join("")]);
+      metadata.push([SHARD_FAST_PAGES_FILE, [...pages].sort().map((file) => `${file}\n`).join("")]);
     }
     for (const [relative, value] of metadata) {
       const oid = git(stage, ["hash-object", "-w", "--stdin"], {
