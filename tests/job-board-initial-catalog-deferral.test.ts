@@ -76,6 +76,7 @@ describe('job-board catalog loading after the first listing paint', () => {
     expect(JOB_BOARD_SOURCE).toContain("const interactionSurface = '#main-content';");
     expect(JOB_BOARD_SOURCE).not.toContain('JOB_BOARD_STATIC_CONTENT_SELECTOR');
     expect(JOB_BOARD_SOURCE).toContain('if (snapshotReleased) noteJobBoardInteraction();');
+    expect(JOB_BOARD_SOURCE).toContain("if (targetElement?.closest('[data-bottom-prompt]')) return;");
   });
 
   it('keeps the mobile handoff footprint aligned with the static latest-jobs block', () => {

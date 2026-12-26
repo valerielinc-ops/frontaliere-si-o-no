@@ -3153,6 +3153,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
    const target = event.target;
    const activeElement = document.activeElement;
    const targetElement = target instanceof Element ? target : null;
+   // Il riquadro fisso degli avvisi sta dentro #main-content ma non è la bacheca.
+   if (targetElement?.closest('[data-bottom-prompt]')) return;
    const activeBoardControl = activeElement instanceof Element
     && activeElement.closest(interactionSurface)
     && activeElement.closest(interactionControl);
