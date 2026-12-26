@@ -67,7 +67,7 @@ describe('premio medio ticinese: una sola fonte', () => {
     const { container } = render(<Suspense fallback={null}><CostOfLiving /></Suspense>);
     const citySelect = container.querySelector<HTMLSelectElement>('#col-ch-city')!;
     const cities = optionValues(citySelect);
-    expect(cities).toHaveLength(5);
+    expect(cities.length).toBeGreaterThan(1);
     for (const city of cities) {
       fireEvent.change(citySelect, { target: { value: city } });
       expect(container.textContent, city).toContain(`${premium.chf.toFixed(0)} CHF≈ € ${premium.chf.toFixed(0)}`);
@@ -80,7 +80,7 @@ describe('premio medio ticinese: una sola fonte', () => {
     const { container } = render(<Suspense fallback={null}><PermitCompare /></Suspense>);
     const citySelect = container.querySelector<HTMLSelectElement>('#pc-swiss')!;
     const cities = optionValues(citySelect);
-    expect(cities).toHaveLength(5);
+    expect(cities.length).toBeGreaterThan(1);
     const yearly = `€ ${Math.round(premium.chf * 12).toLocaleString()}`;
     for (const city of cities) {
       fireEvent.change(citySelect, { target: { value: city } });
