@@ -89,6 +89,10 @@ const FACHKRAFT_REFRESH_SHARE = 2;
 // Consecutive refusals (403, 429, challenge page) after which a run stops re-reading: the origin
 // has blocked this address, and the records it has not reached keep their data.
 const FACHKRAFT_REFRESH_REFUSAL_LIMIT = 10;
+// When a re-read failed. The stamp keeps saying when the page was last read;
+// this only sends the record to the back of the queue, so pages that keep
+// failing cannot hold the others back. A successful read drops it.
+const FACHKRAFT_FAILED_AT_FIELD = '_detailFailedAt';
 const FACHKRAFT_LIB_DIR = path.dirname(fileURLToPath(import.meta.url));
 // The code that turns a detail page into the stored fields.
 const FACHKRAFT_CODE_REVISION_FILES = [
@@ -361,8 +365,10 @@ function listingCardRevision(row) {
   };
 }
 
-// Which due re-reads go first when a run cannot take them all: changed cards,
-// then expired deadlines (oldest read first), then records with no valid stamp.
+// Which due re-reads go first when a run cannot take them all: records whose
+// last re-read did not fail, among them changed cards, then expired deadlines
+// (oldest read first), then records with no valid stamp; failed ones last,
+// longest-waiting first.
 const REFRESH_PRIORITY = { rotation: 1, code: 2, unstamped: 3 };
 
 /**
@@ -380,10 +386,11 @@ function planCachedRefresh(candidates, { codeRevision, nowMs, refreshDays }) {
     refreshDays,
   });
   const readAt = (item) => Date.parse(item.existing?.[DETAIL_REVISION_FIELD]?.fetchedAt || '') || 0;
+  const failedAt = (item) => Date.parse(item.existing?.[FACHKRAFT_FAILED_AT_FIELD] || '') || 0;
   const priority = (item) => REFRESH_PRIORITY[plan.fetchReasons.get(item.row.url)] || 0;
   const due = candidates
     .filter((item) => plan.fetchReasons.has(item.row.url))
-    .sort((a, b) => priority(a) - priority(b) || readAt(a) - readAt(b) || a.index - b.index);
+    .sort((a, b) => failedAt(a) - failedAt(b) || priority(a) - priority(b) || readAt(a) - readAt(b) || a.index - b.index);
   const limit = refreshDays > 0
     ? Math.ceil((candidates.length / refreshDays) * FACHKRAFT_REFRESH_SHARE)
     : due.length;
@@ -440,6 +447,7 @@ function reusableExistingListing(row, existing) {
     // re-reads the page itself.
     applyUrl: verifiedFachkraftApplicationUrl(existing.applyUrl, row.url),
     revisionStamp: existing[DETAIL_REVISION_FIELD],
+    detailFailedAt: existing[FACHKRAFT_FAILED_AT_FIELD],
     // Cached legacy/crawl dates are not evidence of employer publication.
     postedDate: resolveReportedPostingDate(existing),
     employmentType: existing.employmentType || existing.contract || '',
@@ -909,7 +917,7 @@ export async function fetchFachkraftSnapshot(options = {}) {
             // A transient read failure is not evidence that a previously
             // published detail disappeared: retain the bounded cache entry with
             // its old stamp, so the next run tries again.
-            enriched[item.index] = item.cached;
+            enriched[item.index] = { ...item.cached, detailFailedAt: new Date(nowMs).toISOString() };
             reused++;
             refreshFallbacks++;
           }
@@ -1194,6 +1202,7 @@ export async function fetchAllFachkraftJobs(options = {}) {
       requirements: [],
       requirementsByLocale: { [sourceLang]: [] },
       ...(listing.revisionStamp ? { [DETAIL_REVISION_FIELD]: listing.revisionStamp } : {}),
+      ...(listing.detailFailedAt ? { [FACHKRAFT_FAILED_AT_FIELD]: listing.detailFailedAt } : {}),
     };
 
     jobs.push(job);

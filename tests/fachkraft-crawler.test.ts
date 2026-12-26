@@ -1360,6 +1360,24 @@ describe('Fachkraft detail reuse and rotation', () => {
     expect(blocked.jobs.slice(0, 70).map((job) => job.applyUrl)).toEqual(first.jobs.map((job) => job.applyUrl));
   });
 
+  it('moves on to the other due pages when the first ones keep refusing', async () => {
+    const list = ads(70);
+    const first = await crawl(list, []);
+    const refuse = () => new Response('', { status: 403 });
+    const one = await crawl(list, first.jobs, { nowMs: NOW + 8 * DAY, respond: refuse, env: { JOBS_FACHKRAFT_DETAIL_REFRESH_DAYS: '7' } });
+    const refused = new Set(one.details);
+    const two = await crawl(list, one.jobs, { nowMs: NOW + 9 * DAY });
+    expect(two.details.length).toBeGreaterThan(0);
+    expect(two.details.filter((url) => refused.has(url))).toEqual([]);
+    for (const job of one.jobs.filter((entry) => refused.has(entry.url))) {
+      expect(job._sourceRevision).toEqual(first.jobs.find((entry) => entry.url === job.url)?._sourceRevision);
+    }
+    // Once a failed page is read again the mark goes away.
+    let jobs = two.jobs;
+    for (let day = 10; day <= 16; day += 1) jobs = (await crawl(list, jobs, { nowMs: NOW + day * DAY })).jobs;
+    expect(jobs.filter((job) => '_detailFailedAt' in job)).toEqual([]);
+  });
+
   it('never publishes a cached application link that is not a route of the source', async () => {
     const list = ads(1);
     const first = await crawl(list, []);
