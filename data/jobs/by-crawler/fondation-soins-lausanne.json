@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fondation-soins-lausanne",
-  "assembledAt": "2026-12-24T22:26:15.012Z",
-  "runId": "179814601929969100",
+  "assembledAt": "2026-12-26T10:33:24.796Z",
+  "runId": "179827561829971260",
   "jobs": [
     {
       "id": "fondation-soins-lausanne-cf6c5851537b",
@@ -35,7 +35,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/af989b10-d253-4094-a47d-584c0c399890/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:25:55.600Z",
+      "crawledAt": "2026-12-26T10:33:10.878Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -79,7 +79,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:25:55.600Z",
+      "validThrough": "2027-01-29T10:33:10.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +113,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/76f18fdd-e148-4da3-89d1-d51cfae0e0f6/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:25:55.048Z",
+      "crawledAt": "2026-12-26T10:33:10.279Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:25:55.048Z",
+      "validThrough": "2027-03-18T10:33:10.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -197,7 +197,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/b613200b-ad8e-4a37-8f5e-56f85c2cd41b/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:25:54.481Z",
+      "crawledAt": "2026-12-26T10:33:09.727Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -252,7 +252,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:54.481Z",
+      "validThrough": "2027-03-17T10:33:09.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -287,7 +287,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/c2417f6c-595e-437a-a56f-91c20582d3ae/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:25:53.415Z",
+      "crawledAt": "2026-12-26T10:33:09.160Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -339,7 +339,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:53.415Z",
+      "validThrough": "2027-03-17T10:33:09.160Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -373,7 +373,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/e9e416d7-6cf5-4df1-92a7-7a7c00d545f1/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:25:52.809Z",
+      "crawledAt": "2026-12-26T10:33:08.509Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -425,7 +425,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:52.809Z",
+      "validThrough": "2027-03-17T10:33:08.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +460,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/acaceeb0-5c50-41aa-9a83-1d978f06179b/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:25:52.268Z",
+      "crawledAt": "2026-12-26T10:33:07.893Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -510,41 +510,42 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:52.268Z",
+      "validThrough": "2027-03-17T10:33:07.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "fondation-soins-lausanne-d8c9cd9c010d",
       "slug": "dipendente-operativo-m-f-fondation-soins-lausanne-lausanne",
       "slugByLocale": {
-        "fr": "employe-d-exploitation-h-f-fondation-soins-lausanne-lausanne",
         "it": "dipendente-operativo-m-f-fondation-soins-lausanne-lausanne",
         "en": "operating-employee-m-f-fondation-soins-lausanne-lausanne",
-        "de": "betriebsinhaber-m-w-fondation-soins-lausanne-lausanne"
+        "de": "betriebsinhaber-m-w-fondation-soins-lausanne-lausanne",
+        "fr": "employe-d-exploitation-h-f-fondation-soins-lausanne-lausanne"
       },
       "company": "Fondation Soins Lausanne",
       "companyKey": "fondation-soins-lausanne",
       "companyDomain": "fondationsoinslausanne.ch",
       "title": "Employé d'exploitation (H/F)",
       "titleByLocale": {
-        "fr": "Employé d'exploitation (H/F)",
         "it": "Dipendente operativo (M/F)",
         "en": "Operating employee (M/F)",
-        "de": "Betriebsinhaber (M/W)"
+        "de": "Betriebsinhaber (M/W)",
+        "fr": "Employé d'exploitation (H/F)"
       },
       "description": "Nos centres Médico-Sociaux (CMS) offrent à la population Lausannoise des prestations pluridisciplinaires de qualité et leurs interventions reposent sur des valeurs d’humanité et d’équité .\n En rejoignant la Fondation Soins Lausanne, vous vous engagez de manière concrète en faveur de la santé et du bien-vivre dans le canton de Vaud, au sein d’équipes expertes, motivées et enthousiastes, dans une activité variée et riche en contacts humains.\n Afin de compléter son équipe, la Fondation Soins Lausanne recherche de suite ou à convenir un·e:\n\nEmployé d'exploitation (H/F)\n\nTaux d'activité 50% (demi-journées)\n Contrat à durée déterminée jusqu'au 30 juin 2027\n\nVotre mission\n Vous assurez un soutien logistique et technique transversal aux CMS et à la Direction, prenez en charge les activités de transport, de livraison et d'approvisionnement en matériel ainsi que les petits travaux d'entretien, de maintenance et de conciergerie.\n\n• Gérer les annonces de défectuosités des outils mobiles , assurer le transport entre les différents centres médicaux sociaux et l'Association Vaudoise d'aide et de soins à domicile (AVASAD) et gérer les flux lors des entrées et sorties du personnel\n\n• Assurer la gestion des déchets des centres médicaux sociaux\n\n• Réaliser des travaux d'entretien et de maintenance des infrastructures, intervenir sur les dépannages courants en lien avec les équipements électriques et aménager les espaces et postes de travail (montage, déplacement de mobilier, pose d'équipement)\n\n• Veiller à la propreté et au bon état du véhicule mis à disposition pour vos missions, suivre les entretiens et contrôles obligatoires et signaler tout problème technique\n\n• Prendre en charge les demandes ponctuelles des centres médicaux sociaux et de l'unité du Secrétariat de la direction et récupérer les commandes auprès des prestataires externes\n\n• Distribuer et récupérer le matériel de soins infirmiers entre la centrale et les centres médicaux sociaux\n\nVotre profil et vos compétences\n\n• CFC d'agent d'exploitation ou titre jugé équivalent\n\n• Aisance avec les outils informatiques et la téléphonie mobile\n\n• Capacité d'organisation, gestion des priorités, autonomie et flexibilité face aux diverses demandes des différents services\n\n• Doté d'un bon sens pratique et manuel\n\n• Permis de conduire obligatoire\n\nNous offrons\n\n• Un cadre de travail stimulant et chaleureux où l'autonomie est mise en avant\n\n• Un environnement de travail qui privilégie le contact humain et l'échange\n\n• Un travail passionnant dans un cadre agréable pour le bien-être des clients\n\n• Des conditions de travail et de rémunération équitables\n\n• Des conditions de prévoyance professionnelle qui s’étendent au-delà des prestations minimales prévues par la loi\n\nLes avantages de nous rejoindre\n\n• Plan d’intégration par métier, offres de formations continues riches et variées, possibilités d’évolution professionnelle\n\n• L'équité salariale entre femmes et hommes (certification Fair-ON-Pay)\n\n• Rémunération selon la Convention Collective de Travail (CCT) du secteur sanitaire parapublic vaudois\n\n• Offres avantageuses avec tarifs préférentiels dans des sociétés de services autour du sport, santé et bien-être et loisirs divers\n\n• Politique de mobilité douce et participation aux frais de transports publics\n\n• Cinq semaines de vacances par année et six semaines dès 50 ans\n\nPour un traitement de qualité de votre candidature, nous vous prions d'adresser un dossier de candidature complet via Jobup jusqu'au 10 janvier 2027. Le service des Ressources Humaines se fera un plaisir de vous répondre dans les meilleurs délais.",
       "descriptionByLocale": {
-        "fr": "Nos centres Médico-Sociaux (CMS) offrent à la population Lausannoise des prestations pluridisciplinaires de qualité et leurs interventions reposent sur des valeurs d’humanité et d’équité .\n En rejoignant la Fondation Soins Lausanne, vous vous engagez de manière concrète en faveur de la santé et du bien-vivre dans le canton de Vaud, au sein d’équipes expertes, motivées et enthousiastes, dans une activité variée et riche en contacts humains.\n Afin de compléter son équipe, la Fondation Soins Lausanne recherche de suite ou à convenir un·e:\n\nEmployé d'exploitation (H/F)\n\nTaux d'activité 50% (demi-journées)\n Contrat à durée déterminée jusqu'au 30 juin 2027\n\nVotre mission\n Vous assurez un soutien logistique et technique transversal aux CMS et à la Direction, prenez en charge les activités de transport, de livraison et d'approvisionnement en matériel ainsi que les petits travaux d'entretien, de maintenance et de conciergerie.\n\n• Gérer les annonces de défectuosités des outils mobiles , assurer le transport entre les différents centres médicaux sociaux et l'Association Vaudoise d'aide et de soins à domicile (AVASAD) et gérer les flux lors des entrées et sorties du personnel\n\n• Assurer la gestion des déchets des centres médicaux sociaux\n\n• Réaliser des travaux d'entretien et de maintenance des infrastructures, intervenir sur les dépannages courants en lien avec les équipements électriques et aménager les espaces et postes de travail (montage, déplacement de mobilier, pose d'équipement)\n\n• Veiller à la propreté et au bon état du véhicule mis à disposition pour vos missions, suivre les entretiens et contrôles obligatoires et signaler tout problème technique\n\n• Prendre en charge les demandes ponctuelles des centres médicaux sociaux et de l'unité du Secrétariat de la direction et récupérer les commandes auprès des prestataires externes\n\n• Distribuer et récupérer le matériel de soins infirmiers entre la centrale et les centres médicaux sociaux\n\nVotre profil et vos compétences\n\n• CFC d'agent d'exploitation ou titre jugé équivalent\n\n• Aisance avec les outils informatiques et la téléphonie mobile\n\n• Capacité d'organisation, gestion des priorités, autonomie et flexibilité face aux diverses demandes des différents services\n\n• Doté d'un bon sens pratique et manuel\n\n• Permis de conduire obligatoire\n\nNous offrons\n\n• Un cadre de travail stimulant et chaleureux où l'autonomie est mise en avant\n\n• Un environnement de travail qui privilégie le contact humain et l'échange\n\n• Un travail passionnant dans un cadre agréable pour le bien-être des clients\n\n• Des conditions de travail et de rémunération équitables\n\n• Des conditions de prévoyance professionnelle qui s’étendent au-delà des prestations minimales prévues par la loi\n\nLes avantages de nous rejoindre\n\n• Plan d’intégration par métier, offres de formations continues riches et variées, possibilités d’évolution professionnelle\n\n• L'équité salariale entre femmes et hommes (certification Fair-ON-Pay)\n\n• Rémunération selon la Convention Collective de Travail (CCT) du secteur sanitaire parapublic vaudois\n\n• Offres avantageuses avec tarifs préférentiels dans des sociétés de services autour du sport, santé et bien-être et loisirs divers\n\n• Politique de mobilité douce et participation aux frais de transports publics\n\n• Cinq semaines de vacances par année et six semaines dès 50 ans\n\nPour un traitement de qualité de votre candidature, nous vous prions d'adresser un dossier de candidature complet via Jobup jusqu'au 10 janvier 2027. Le service des Ressources Humaines se fera un plaisir de vous répondre dans les meilleurs délais.",
-        "it": "I nostri centri medico-sociali (CMS) offrono alla popolazione di Losanna servizi multidisciplinari di alta qualità e i loro interventi si basano su valori di umanità e correttezza.\n Entrando nella Lausanne Care Foundation, vi impegnate in modo concreto per promuovere la salute e il benessere nel cantone di Vaud, all'interno di team esperti, motivati ed entusiasti, in una variegata attività ricca di contatti umani.\n Per completare il suo team, la Lausanne Care Foundation cerca una continuazione o accetta:\n\nDipendente operativo (M/F)\n\nTasso di partecipazione 50% (mezzo-giorni)\n Contratto a tempo determinato fino al 30 giugno 2027\n\nLa tua missione\n L'utente fornisce supporto logistico e tecnico trasversale a CMS e alla Direzione, si occupa di attività di trasporto, consegna e fornitura di materiale, nonché di manutenzione, manutenzione e concierge minori.\n\n• Gestire gli annunci di difetti di strumenti mobili, il trasporto tra i vari centri medici sociali e l'Associazione Vaudoise di Aiuto e assistenza domestica (AVASAD) e gestire i flussi durante gli ingressi e le uscite del personale\n\n• Assicurare la gestione dei rifiuti dei centri sanitari sociali\n\n• Per eseguire la manutenzione e la manutenzione dell'infrastruttura, intervenire sulla risoluzione comune dei problemi in connessione con l'apparecchiatura elettrica e organizzare gli spazi e le postazioni di lavoro (assembly, spostamento di mobili, posa di attrezzature)\n\n• Assicurare la pulizia e la buona condizione del veicolo reso disponibile per le vostre missioni, seguire interviste e controlli obbligatori e segnalare eventuali problemi tecnici\n\n• Sostenere richieste ad hoc da parte dei centri sanitari sociali e dell'unità di segretariato di gestione e recuperare ordini da fornitori esterni\n\n• Distribuire e recuperare le attrezzature di cura tra la pianta e i centri medici sociali\n\nIl tuo profilo e competenze\n\n• Agente operativo CFC o equivalente\n\n• Accesso con strumenti IT e telefonia mobile\n\n• Capacità organizzativa, gestione prioritaria, autonomia e flessibilità in risposta alle diverse esigenze dei diversi servizi\n\n• Con senso comune pratico e manuale\n\n• Patente di guida obbligatoria\n\nOffriamo\n\n• Un ambiente di lavoro stimolante e caldo in cui si sottolinea l'autonomia\n\n• Un ambiente di lavoro che favorisce il contatto umano e lo scambio\n\n• Lavoro emozionante in un ambiente piacevole per il benessere dei clienti\n\n• Condizioni di lavoro eque e remunerazione\n\n• Condizioni di sicurezza sul lavoro che vanno oltre le prestazioni minime previste dalla legge\n\nI vantaggi di unirsi a noi\n\n• Piano d'integrazione per occupazione, offerte di formazione continua ricca e diversificata, opportunità di sviluppo professionale\n\n• Gender pay equity (certificazione Fair-ON-Pay)\n\n• Remunerazione secondo la Convenzione Collettiva del Lavoro (CCT) del settore sanitario pubblico del voodoo\n\n• Offerte vantaggiose con tariffe preferenziali nelle aziende di servizi intorno allo sport, alla salute e al benessere e allo svago varie\n\n• Politica di mobilità morbida e partecipazione ai costi dei trasporti pubblici\n\n• Cinque settimane di vacanza all'anno e sei settimane da 50 anni\n\nPer l'elaborazione di qualità della vostra applicazione, si prega di inviare un modulo di domanda completo tramite Jobup fino al 10 gennaio 2027. Il reparto Risorse Umane sarà lieto di rispondere il prima possibile.",
-        "en": "Our Medical-Social Centres (CMS) offer the Lausanne population high quality multidisciplinary services and their interventions are based on values of humanity and fairness.\n By joining the Lausanne Care Foundation, you are committed in a concrete way to promoting health and well-being in the canton of Vaud, within expert, motivated and enthusiastic teams, in a varied activity rich in human contacts.\n In order to complete its team, the Lausanne Care Foundation is looking for a continuation or to agree to:\n\nOperating employee (M/F)\n\nParticipation rate 50% (half-days)\n Fixed-term contract until 30 June 2027\n\nYour Mission\n You provide cross-sectional logistical and technical support to CMS and the Directorate, take charge of transportation, delivery and material supply activities, as well as minor maintenance, maintenance and concierge.\n\n• Manage the announcements of defects of mobile tools, transport between the various social medical centres and the Vaudoise Association of Help and Home Care (AVASAD) and manage the flows during the entrances and exits of staff\n\n• Ensure waste management of social health centres\n\n• To carry out maintenance and maintenance of the infrastructure, to intervene on the common troubleshooting in connection with the electrical equipment and to arrange the spaces and workstations (assembly, moving of furniture, laying of equipment)\n\n• Ensure the cleanliness and good condition of the vehicle made available for your missions, follow mandatory interviews and checks and report any technical problems\n\n• Support ad hoc requests from social health centres and the Management Secretariat Unit and recover orders from external providers\n\n• Distribute and recover nursing equipment between the plant and social medical centres\n\nYour profile and skills\n\n• Operating Agent CFC or equivalent\n\n• Access with IT tools and mobile telephony\n\n• Organizational capacity, priority management, autonomy and flexibility in response to the various demands of different services\n\n• With practical and manual common sense\n\n• Compulsory driving licence\n\nWe offer\n\n• A stimulating and warm working environment where autonomy is emphasized\n\n• A working environment that favours human contact and exchange\n\n• Exciting work in a pleasant environment for the well-being of clients\n\n• Fair working conditions and remuneration\n\n• Conditions of occupational security which extend beyond the minimum benefits provided by law\n\nThe benefits of joining us\n\n• Plan of integration by occupation, offers of rich and varied continuing training, opportunities for vocational development\n\n• Gender pay equity ( Fair-ON-Pay certification)\n\n• Remuneration according to the Collective Labour Convention (CCT) of the public health sector of voodoo\n\n• Favourable offers with preferential rates in service companies around sport, health and welfare and miscellaneous leisure\n\n• Soft mobility policy and participation in public transport costs\n\n• Five weeks of vacation per year and six weeks from 50 years\n\nFor quality processing of your application, please send a complete application form via Jobup until 10 January 2027. The Human Resources department will be happy to respond as soon as possible.",
-        "de": "Unsere medizinischen Sozialzentren (CMS) bieten der Lausanner Bevölkerung qualitativ hochwertige multidisziplinäre Dienstleistungen und ihre Interventionen basieren auf Werten von Menschlichkeit und Fairness.\n Mit dem Beitritt zur Lausanne Care Foundation engagieren Sie sich konkret für die Förderung von Gesundheit und Wohlbefinden im Kanton Waadt, in kompetenten, motivierten und begeisterten Teams, in einer vielfältigen Tätigkeit, die reich an menschlichen Kontakten ist.\n Um ihr Team zu vervollständigen, sucht die Lausanne Care Foundation eine Fortsetzung oder stimmt zu:\n\nBetriebsinhaber (M/W)\n\nTeilnahmequote 50% (Halbtage)\n Befristeter Vertrag bis zum 30. Juni 2027\n\nDeine Mission\n Sie bieten CMS und der Direktion logistische und technische Unterstützung im Querschnitt, übernehmen die Transport-, Liefer- und Materialversorgung sowie kleinere Wartungs-, Wartungs- und Concierge-Aktivitäten.\n\n• Verwalten Sie die Meldungen von Defekten von mobilen Werkzeugen, den Transport zwischen den verschiedenen sozialmedizinischen Zentren und der Vaudoise Association of Help and Home Care (AVASAD) und verwalten Sie die Ströme während der Ein- und Ausgänge des Personals\n\n• Abfallbewirtschaftung von Sozialzentren\n\n• Wartung und Wartung der Infrastruktur, Eingriff in die gemeinsame Fehlersuche im Zusammenhang mit den elektrischen Geräten und Anordnung der Räume und Arbeitsplätze (Montage, Bewegung von Möbeln, Verlegung von Geräten)\n\n• Stellen Sie die Sauberkeit und den guten Zustand des für Ihre Missionen zur Verfügung gestellten Fahrzeugs sicher, folgen Sie den obligatorischen Interviews und Kontrollen und melden Sie alle technischen Probleme\n\n• Unterstützung von Ad-hoc-Anfragen von Sozialgesundheitszentren und der Geschäftsstelle des Managementsekretariats und Einziehung von Aufträgen von externen Anbietern\n\n• Verteilung und Rückgewinnung von Pflegegeräten zwischen dem Werk und sozialmedizinischen Zentren\n\nIhr Profil und Ihre Fähigkeiten\n\n• Operating Agent CFC oder gleichwertiges Unternehmen\n\n• Zugang mit IT-Tools und Mobilfunk\n\n• Organisationsfähigkeit, Prioritätsmanagement, Autonomie und Flexibilität als Reaktion auf die unterschiedlichen Anforderungen verschiedener Dienste\n\n• Mit praktischem und manuellem gesunden Menschenverstand\n\n• Pflichtführerschein\n\nWir bieten\n\n• Ein anregendes und warmes Arbeitsumfeld, in dem Autonomie betont wird\n\n• Ein Arbeitsumfeld, das den menschlichen Kontakt und Austausch begünstigt\n\n• Spannende Arbeit in einem angenehmen Umfeld für das Wohl der Kunden\n\n• Faire Arbeitsbedingungen und Vergütung\n\n• Arbeitssicherheitsbedingungen, die über die gesetzlich vorgesehenen Mindestleistungen hinausgehen\n\nDie Vorteile eines Beitritts zu uns\n\n• Integrationsplan durch Beruf, Angebote reicher und abwechslungsreicher Weiterbildungen, Möglichkeiten zur beruflichen Entwicklung\n\n• Gender Pay Equity (Fair-ON-Pay-Zertifizierung)\n\n• Vergütung nach dem Kollektivarbeitsübereinkommen (CCT) des öffentlichen Gesundheitssektors von Voodoo\n\n• Günstige Angebote mit Vorzugstarifen in Dienstleistungsunternehmen rund um Sport, Gesundheit und Wohlfahrt sowie verschiedene Freizeitangebote\n\n• Soft Mobility Policy und Beteiligung an öffentlichen Verkehrskosten\n\n• Fünf Wochen Urlaub pro Jahr und sechs Wochen ab 50 Jahren\n\nFür eine qualitativ hochwertige Bearbeitung Ihrer Bewerbung senden Sie bitte bis zum 10. Januar 2027 ein vollständiges Bewerbungsformular über Jobup. Die Personalabteilung wird gerne so schnell wie möglich antworten."
+        "it": "I nostri centri medico-sociali (CMS) offrono alla popolazione di Losanna servizi multidisciplinari di alta qualità e i loro interventi si basano su valori di umanità e correttezza.\nEntrando nella Lausanne Care Foundation, vi impegnate in modo concreto per promuovere la salute e il benessere nel cantone di Vaud, all'interno di team esperti, motivati ed entusiasti, in una variegata attività ricca di contatti umani.\nPer completare il suo team, la Lausanne Care Foundation cerca una continuazione o accetta:\n\nDipendente operativo (M/F)\n\nTasso di partecipazione 50% (mezzo-giorni)\nContratto a tempo determinato fino al 30 giugno 2027\n\nLa tua missione\nL'utente fornisce supporto logistico e tecnico trasversale a CMS e alla Direzione, si occupa di attività di trasporto, consegna e fornitura di materiale, nonché di manutenzione, manutenzione e concierge minori.\n\n• Gestire gli annunci di difetti di strumenti mobili, il trasporto tra i vari centri medici sociali e l'Associazione Vaudoise di Aiuto e assistenza domestica (AVASAD) e gestire i flussi durante gli ingressi e le uscite del personale\n\n• Assicurare la gestione dei rifiuti dei centri sanitari sociali\n\n• Per eseguire la manutenzione e la manutenzione dell'infrastruttura, intervenire sulla risoluzione comune dei problemi in connessione con l'apparecchiatura elettrica e organizzare gli spazi e le postazioni di lavoro (assembly, spostamento di mobili, posa di attrezzature)\n\n• Assicurare la pulizia e la buona condizione del veicolo reso disponibile per le vostre missioni, seguire interviste e controlli obbligatori e segnalare eventuali problemi tecnici\n\n• Sostenere richieste ad hoc da parte dei centri sanitari sociali e dell'unità di segretariato di gestione e recuperare ordini da fornitori esterni\n\n• Distribuire e recuperare le attrezzature di cura tra la pianta e i centri medici sociali\n\nIl tuo profilo e competenze\n\n• Agente operativo CFC o equivalente\n\n• Accesso con strumenti IT e telefonia mobile\n\n• Capacità organizzativa, gestione prioritaria, autonomia e flessibilità in risposta alle diverse esigenze dei diversi servizi\n\n• Con senso comune pratico e manuale\n\n• Patente di guida obbligatoria\n\nOffriamo\n\n• Un ambiente di lavoro stimolante e caldo in cui si sottolinea l'autonomia\n\n• Un ambiente di lavoro che favorisce il contatto umano e lo scambio\n\n• Lavoro emozionante in un ambiente piacevole per il benessere dei clienti\n\n• Condizioni di lavoro eque e remunerazione\n\n• Condizioni di sicurezza sul lavoro che vanno oltre le prestazioni minime previste dalla legge\n\nI vantaggi di unirsi a noi\n\n• Piano d'integrazione per occupazione, offerte di formazione continua ricca e diversificata, opportunità di sviluppo professionale\n\n• Gender pay equity (certificazione Fair-ON-Pay)\n\n• Remunerazione secondo la Convenzione Collettiva del Lavoro (CCT) del settore sanitario pubblico del voodoo\n\n• Offerte vantaggiose con tariffe preferenziali nelle aziende di servizi intorno allo sport, alla salute e al benessere e allo svago varie\n\n• Politica di mobilità morbida e partecipazione ai costi dei trasporti pubblici\n\n• Cinque settimane di vacanza all'anno e sei settimane da 50 anni\n\nPer l'elaborazione di qualità della vostra applicazione, si prega di inviare un modulo di domanda completo tramite Jobup fino al 10 gennaio 2027. Il reparto Risorse Umane sarà lieto di rispondere il prima possibile.",
+        "en": "Our Medical-Social Centres (CMS) offer the Lausanne population high quality multidisciplinary services and their interventions are based on values of humanity and fairness.\nBy joining the Lausanne Care Foundation, you are committed in a concrete way to promoting health and well-being in the canton of Vaud, within expert, motivated and enthusiastic teams, in a varied activity rich in human contacts.\nIn order to complete its team, the Lausanne Care Foundation is looking for a continuation or to agree to:\n\nOperating employee (M/F)\n\nParticipation rate 50% (half-days)\nFixed-term contract until 30 June 2027\n\nYour Mission\nYou provide cross-sectional logistical and technical support to CMS and the Directorate, take charge of transportation, delivery and material supply activities, as well as minor maintenance, maintenance and concierge.\n\n• Manage the announcements of defects of mobile tools, transport between the various social medical centres and the Vaudoise Association of Help and Home Care (AVASAD) and manage the flows during the entrances and exits of staff\n\n• Ensure waste management of social health centres\n\n• To carry out maintenance and maintenance of the infrastructure, to intervene on the common troubleshooting in connection with the electrical equipment and to arrange the spaces and workstations (assembly, moving of furniture, laying of equipment)\n\n• Ensure the cleanliness and good condition of the vehicle made available for your missions, follow mandatory interviews and checks and report any technical problems\n\n• Support ad hoc requests from social health centres and the Management Secretariat Unit and recover orders from external providers\n\n• Distribute and recover nursing equipment between the plant and social medical centres\n\nYour profile and skills\n\n• Operating Agent CFC or equivalent\n\n• Access with IT tools and mobile telephony\n\n• Organizational capacity, priority management, autonomy and flexibility in response to the various demands of different services\n\n• With practical and manual common sense\n\n• Compulsory driving licence\n\nWe offer\n\n• A stimulating and warm working environment where autonomy is emphasized\n\n• A working environment that favours human contact and exchange\n\n• Exciting work in a pleasant environment for the well-being of clients\n\n• Fair working conditions and remuneration\n\n• Conditions of occupational security which extend beyond the minimum benefits provided by law\n\nThe benefits of joining us\n\n• Plan of integration by occupation, offers of rich and varied continuing training, opportunities for vocational development\n\n• Gender pay equity ( Fair-ON-Pay certification)\n\n• Remuneration according to the Collective Labour Convention (CCT) of the public health sector of voodoo\n\n• Favourable offers with preferential rates in service companies around sport, health and welfare and miscellaneous leisure\n\n• Soft mobility policy and participation in public transport costs\n\n• Five weeks of vacation per year and six weeks from 50 years\n\nFor quality processing of your application, please send a complete application form via Jobup until 10 January 2027. The Human Resources department will be happy to respond as soon as possible.",
+        "de": "Unsere medizinischen Sozialzentren (CMS) bieten der Lausanner Bevölkerung qualitativ hochwertige multidisziplinäre Dienstleistungen und ihre Interventionen basieren auf Werten von Menschlichkeit und Fairness.\nMit dem Beitritt zur Lausanne Care Foundation engagieren Sie sich konkret für die Förderung von Gesundheit und Wohlbefinden im Kanton Waadt, in kompetenten, motivierten und begeisterten Teams, in einer vielfältigen Tätigkeit, die reich an menschlichen Kontakten ist.\nUm ihr Team zu vervollständigen, sucht die Lausanne Care Foundation eine Fortsetzung oder stimmt zu:\n\nBetriebsinhaber (M/W)\n\nTeilnahmequote 50% (Halbtage)\nBefristeter Vertrag bis zum 30. Juni 2027\n\nDeine Mission\nSie bieten CMS und der Direktion logistische und technische Unterstützung im Querschnitt, übernehmen die Transport-, Liefer- und Materialversorgung sowie kleinere Wartungs-, Wartungs- und Concierge-Aktivitäten.\n\n• Verwalten Sie die Meldungen von Defekten von mobilen Werkzeugen, den Transport zwischen den verschiedenen sozialmedizinischen Zentren und der Vaudoise Association of Help and Home Care (AVASAD) und verwalten Sie die Ströme während der Ein- und Ausgänge des Personals\n\n• Abfallbewirtschaftung von Sozialzentren\n\n• Wartung und Wartung der Infrastruktur, Eingriff in die gemeinsame Fehlersuche im Zusammenhang mit den elektrischen Geräten und Anordnung der Räume und Arbeitsplätze (Montage, Bewegung von Möbeln, Verlegung von Geräten)\n\n• Stellen Sie die Sauberkeit und den guten Zustand des für Ihre Missionen zur Verfügung gestellten Fahrzeugs sicher, folgen Sie den obligatorischen Interviews und Kontrollen und melden Sie alle technischen Probleme\n\n• Unterstützung von Ad-hoc-Anfragen von Sozialgesundheitszentren und der Geschäftsstelle des Managementsekretariats und Einziehung von Aufträgen von externen Anbietern\n\n• Verteilung und Rückgewinnung von Pflegegeräten zwischen dem Werk und sozialmedizinischen Zentren\n\nIhr Profil und Ihre Fähigkeiten\n\n• Operating Agent CFC oder gleichwertiges Unternehmen\n\n• Zugang mit IT-Tools und Mobilfunk\n\n• Organisationsfähigkeit, Prioritätsmanagement, Autonomie und Flexibilität als Reaktion auf die unterschiedlichen Anforderungen verschiedener Dienste\n\n• Mit praktischem und manuellem gesunden Menschenverstand\n\n• Pflichtführerschein\n\nWir bieten\n\n• Ein anregendes und warmes Arbeitsumfeld, in dem Autonomie betont wird\n\n• Ein Arbeitsumfeld, das den menschlichen Kontakt und Austausch begünstigt\n\n• Spannende Arbeit in einem angenehmen Umfeld für das Wohl der Kunden\n\n• Faire Arbeitsbedingungen und Vergütung\n\n• Arbeitssicherheitsbedingungen, die über die gesetzlich vorgesehenen Mindestleistungen hinausgehen\n\nDie Vorteile eines Beitritts zu uns\n\n• Integrationsplan durch Beruf, Angebote reicher und abwechslungsreicher Weiterbildungen, Möglichkeiten zur beruflichen Entwicklung\n\n• Gender Pay Equity (Fair-ON-Pay-Zertifizierung)\n\n• Vergütung nach dem Kollektivarbeitsübereinkommen (CCT) des öffentlichen Gesundheitssektors von Voodoo\n\n• Günstige Angebote mit Vorzugstarifen in Dienstleistungsunternehmen rund um Sport, Gesundheit und Wohlfahrt sowie verschiedene Freizeitangebote\n\n• Soft Mobility Policy und Beteiligung an öffentlichen Verkehrskosten\n\n• Fünf Wochen Urlaub pro Jahr und sechs Wochen ab 50 Jahren\n\nFür eine qualitativ hochwertige Bearbeitung Ihrer Bewerbung senden Sie bitte bis zum 10. Januar 2027 ein vollständiges Bewerbungsformular über Jobup. Die Personalabteilung wird gerne so schnell wie möglich antworten.",
+        "fr": "Nos centres Médico-Sociaux (CMS) offrent à la population Lausannoise des prestations pluridisciplinaires de qualité et leurs interventions reposent sur des valeurs d’humanité et d’équité .\nEn rejoignant la Fondation Soins Lausanne, vous vous engagez de manière concrète en faveur de la santé et du bien-vivre dans le canton de Vaud, au sein d’équipes expertes, motivées et enthousiastes, dans une activité variée et riche en contacts humains.\nAfin de compléter son équipe, la Fondation Soins Lausanne recherche de suite ou à convenir un·e:\n\nEmployé d'exploitation (H/F)\n\nTaux d'activité 50% (demi-journées)\nContrat à durée déterminée jusqu'au 30 juin 2027\n\nVotre mission\nVous assurez un soutien logistique et technique transversal aux CMS et à la Direction, prenez en charge les activités de transport, de livraison et d'approvisionnement en matériel ainsi que les petits travaux d'entretien, de maintenance et de conciergerie.\n\n• Gérer les annonces de défectuosités des outils mobiles , assurer le transport entre les différents centres médicaux sociaux et l'Association Vaudoise d'aide et de soins à domicile (AVASAD) et gérer les flux lors des entrées et sorties du personnel\n\n• Assurer la gestion des déchets des centres médicaux sociaux\n\n• Réaliser des travaux d'entretien et de maintenance des infrastructures, intervenir sur les dépannages courants en lien avec les équipements électriques et aménager les espaces et postes de travail (montage, déplacement de mobilier, pose d'équipement)\n\n• Veiller à la propreté et au bon état du véhicule mis à disposition pour vos missions, suivre les entretiens et contrôles obligatoires et signaler tout problème technique\n\n• Prendre en charge les demandes ponctuelles des centres médicaux sociaux et de l'unité du Secrétariat de la direction et récupérer les commandes auprès des prestataires externes\n\n• Distribuer et récupérer le matériel de soins infirmiers entre la centrale et les centres médicaux sociaux\n\nVotre profil et vos compétences\n\n• CFC d'agent d'exploitation ou titre jugé équivalent\n\n• Aisance avec les outils informatiques et la téléphonie mobile\n\n• Capacité d'organisation, gestion des priorités, autonomie et flexibilité face aux diverses demandes des différents services\n\n• Doté d'un bon sens pratique et manuel\n\n• Permis de conduire obligatoire\n\nNous offrons\n\n• Un cadre de travail stimulant et chaleureux où l'autonomie est mise en avant\n\n• Un environnement de travail qui privilégie le contact humain et l'échange\n\n• Un travail passionnant dans un cadre agréable pour le bien-être des clients\n\n• Des conditions de travail et de rémunération équitables\n\n• Des conditions de prévoyance professionnelle qui s’étendent au-delà des prestations minimales prévues par la loi\n\nLes avantages de nous rejoindre\n\n• Plan d’intégration par métier, offres de formations continues riches et variées, possibilités d’évolution professionnelle\n\n• L'équité salariale entre femmes et hommes (certification Fair-ON-Pay)\n\n• Rémunération selon la Convention Collective de Travail (CCT) du secteur sanitaire parapublic vaudois\n\n• Offres avantageuses avec tarifs préférentiels dans des sociétés de services autour du sport, santé et bien-être et loisirs divers\n\n• Politique de mobilité douce et participation aux frais de transports publics\n\n• Cinq semaines de vacances par année et six semaines dès 50 ans\n\nPour un traitement de qualité de votre candidature, nous vous prions d'adresser un dossier de candidature complet via Jobup jusqu'au 10 janvier 2027. Le service des Ressources Humaines se fera un plaisir de vous répondre dans les meilleurs délais."
       },
+      "needsRetranslation": false,
       "location": "Lausanne",
       "canton": "VD",
       "url": "https://www.jobup.ch/fr/emplois/detail/bf2c53ea-7123-469a-bbab-2aab4b99df4c/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:25:51.746Z",
+      "crawledAt": "2026-12-26T10:33:07.345Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -562,10 +563,23 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.jobup.ch/fr/emplois/detail/bf2c53ea-7123-469a-bbab-2aab4b99df4c/",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "careerSiteUrl": "https://www.jobup.ch/fr/emplois/?term=Fondation%20Soins%20Lausanne",
+      "previousSlugsByLocale": {
+        "it": [
+          "employe-d-exploitation-h-f-fondation-soins-lausanne-lausanne"
+        ],
+        "en": [
+          "employe-d-exploitation-h-f-fondation-soins-lausanne-lausanne"
+        ],
+        "de": [
+          "employe-d-exploitation-h-f-fondation-soins-lausanne-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "employe-d-exploitation-h-f-fondation-soins-lausanne-lausanne"
+      ],
+      "firstSeenAt": "2026-12-24T22:25:51.746Z",
       "salaryMin": 85000,
       "salaryMax": 121000,
       "salarySource": "estimated",
@@ -581,20 +595,8 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T22:25:51.746Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T22:25:51.746Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "employe-d-exploitation-h-f-fondation-soins-lausanne-lausanne"
-        ],
-        "en": [
-          "employe-d-exploitation-h-f-fondation-soins-lausanne-lausanne"
-        ],
-        "de": [
-          "employe-d-exploitation-h-f-fondation-soins-lausanne-lausanne"
-        ]
-      }
+      "validThrough": "2027-02-07T10:33:07.345Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "fondation-soins-lausanne-3777a23006cc",
@@ -628,7 +630,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/139aa8c2-d23c-4426-8abb-52808d7cb652/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:25:51.154Z",
+      "crawledAt": "2026-12-26T10:33:06.821Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -682,7 +684,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:51.154Z",
+      "validThrough": "2027-03-17T10:33:06.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -716,7 +718,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/4ae3bb14-2652-4860-99db-17d1395f9cb1/",
       "source": "Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T22:25:50.558Z",
+      "crawledAt": "2026-12-26T10:33:06.254Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -764,7 +766,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:25:50.558Z",
+      "validThrough": "2027-03-17T10:33:06.254Z",
       "validThroughSource": "last-observed-window"
     }
   ]
