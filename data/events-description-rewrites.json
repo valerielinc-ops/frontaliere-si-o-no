@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T02:33:09.498Z",
+  "generatedAt": "2026-12-26T03:25:55.488Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -52814,6 +52814,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-16T08:07:48.449Z"
     },
+    "guidle:Aer4Ymi::1ae6ea0f713470a7b1fccfec645bbbf71d935f4c9451d34d9c131c5fe4d82832": {
+      "id": "guidle:Aer4Ymi",
+      "sourceDescriptionHash": "1ae6ea0f713470a7b1fccfec645bbbf71d935f4c9451d34d9c131c5fe4d82832",
+      "description": "L’appuntamento con LUCIA CADOTSCH è previsto al Ton sur ton di La Chaux-de-Fonds. La sua attività musicale comprende uno stile vocale e progetti musicali.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento con LUCIA CADOTSCH è previsto al Ton sur ton di La Chaux-de-Fonds. La sua attività musicale comprende uno stile vocale e progetti musicali.",
+        "en": "LUCY CADOTSCH is featured in an event at Ton sur ton in La Chaux-de-Fonds. Her musical work includes a vocal style and music projects.",
+        "de": "LUCIA CADOTSCH ist Teil einer Veranstaltung im Ton sur ton in La Chaux-de-Fonds. Zu ihrer musikalischen Arbeit gehören Gesang und Musikprojekte.",
+        "fr": "L’événement avec LUCIE CADOTSCH se tient à Ton sur ton, à La Chaux-de-Fonds. Son activité musicale comprend un style vocal et des projets musicaux."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T03:20:33.686Z"
+    },
     "guidle:Aer9FYq::298efc5be526fe056d9031391fa81053978d58781b714d5600f0d217427bc3d0": {
       "id": "guidle:Aer9FYq",
       "sourceDescriptionHash": "298efc5be526fe056d9031391fa81053978d58781b714d5600f0d217427bc3d0",
@@ -79078,6 +79092,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-10T06:16:09.024Z"
     },
+    "guidle:AQX81As::90d85789d94df3e6bed9beff4e06e69da158ddea2aa90787fba8b35bc4d7be9e": {
+      "id": "guidle:AQX81As",
+      "sourceDescriptionHash": "90d85789d94df3e6bed9beff4e06e69da158ddea2aa90787fba8b35bc4d7be9e",
+      "description": "Il corso propone di dipingere un soggetto ispirato al Bollenhut, scegliendo tra i modelli disponibili e ricevendo indicazioni durante il lavoro. Si usano colori acrilici su tela quadrata, con diverse tinte a disposizione; non è richiesta esperienza e il dipinto resta ai partecipanti.",
+      "descriptionByLocale": {
+        "it": "Il corso propone di dipingere un soggetto ispirato al Bollenhut, scegliendo tra i modelli disponibili e ricevendo indicazioni durante il lavoro. Si usano colori acrilici su tela quadrata, con diverse tinte a disposizione; non è richiesta esperienza e il dipinto resta ai partecipanti.",
+        "en": "In this painting class, participants choose from prepared Bollenhut designs and receive guidance as they create an image. They use acrylics on a square canvas with several colours to choose from; no prior painting experience is needed, and each person keeps the finished work.",
+        "de": "Im Malkurs entsteht ein Bild mit Bollenhut-Motiv; die Teilnehmenden wählen aus bereitgestellten Vorlagen und werden beim Malen angeleitet. Gearbeitet wird mit Acrylfarben auf quadratischer Leinwand und verschiedenen Farbtönen; Vorkenntnisse sind nicht erforderlich, und das fertige Werk nehmen die Teilnehmenden mit.",
+        "fr": "Cet atelier de peinture porte sur un motif de Bollenhut : les participants choisissent un modèle parmi ceux proposés et sont accompagnés pendant la réalisation. La peinture acrylique est appliquée sur une toile carrée avec plusieurs teintes au choix ; aucune pratique préalable n’est nécessaire et chacun garde son tableau."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T03:17:53.661Z"
+    },
     "guidle:AqXCRBc::0d60c088ed9d680cec921b1aafe008f9030e09cc4b0d64564f8ca9538f834023": {
       "id": "guidle:AqXCRBc",
       "sourceDescriptionHash": "0d60c088ed9d680cec921b1aafe008f9030e09cc4b0d64564f8ca9538f834023",
@@ -87001,6 +87029,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T14:18:35.404Z"
+    },
+    "guidle:ATx4uKK::33b474750b049e7575cc69c76e1cc3942b5f4ad47299ba98f1efe9e128434297": {
+      "id": "guidle:ATx4uKK",
+      "sourceDescriptionHash": "33b474750b049e7575cc69c76e1cc3942b5f4ad47299ba98f1efe9e128434297",
+      "description": "L’assemblea civica d’autunno è ospitata dal Kirch- und Kulturzentrum Sentupada. L’incontro è una riunione dei cittadini prevista per la stagione autunnale.",
+      "descriptionByLocale": {
+        "it": "L’assemblea civica d’autunno è ospitata dal Kirch- und Kulturzentrum Sentupada. L’incontro è una riunione dei cittadini prevista per la stagione autunnale.",
+        "en": "The autumn citizens’ assembly is held at Kirch- und Kulturzentrum Sentupada. It is a civic meeting scheduled for the autumn season.",
+        "de": "Die herbstliche Bürgerversammlung ist im Kirch- und Kulturzentrum Sentupada angesetzt. Sie ist als Zusammenkunft der Bürgerinnen und Bürger vorgesehen.",
+        "fr": "L’assemblée citoyenne d’automne est prévue au Kirch- und Kulturzentrum Sentupada. Il s’agit d’une réunion de la communauté civique pour la saison automnale."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T03:16:41.738Z"
     },
     "guidle:AtXBZ7A::31d0aa9ecdd3e07347b42a284cae8fa380e3a8a756eafae7084bb03309ba65d4": {
       "id": "guidle:AtXBZ7A",
@@ -243955,15 +243997,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:Aer4Ymi::1ae6ea0f713470a7b1fccfec645bbbf71d935f4c9451d34d9c131c5fe4d82832": {
-      "id": "guidle:Aer4Ymi",
-      "sourceDescriptionHash": "1ae6ea0f713470a7b1fccfec645bbbf71d935f4c9451d34d9c131c5fe4d82832",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T01:17:45.658Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AEtmVMM::47037cef9071d7d8909026be65ba1ddc8f1d7d9cfb175f1d8018166eeee56cb5": {
       "id": "guidle:AEtmVMM",
       "sourceDescriptionHash": "47037cef9071d7d8909026be65ba1ddc8f1d7d9cfb175f1d8018166eeee56cb5",
@@ -244436,8 +244469,8 @@
       "id": "guidle:AJq5vR8",
       "sourceDescriptionHash": "b5d5e54ece91505d24ef5ec7073d6c04454d5dbb23d8f96ab444dc0d46393ea7",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T01:19:38.672Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T03:22:18.832Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244454,8 +244487,8 @@
       "id": "guidle:AJSCQfN",
       "sourceDescriptionHash": "310a9a2b4d1e1f477e8ba1ebbd6c4a942103e2a9a911248bd2682c80d2cff97f",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T01:19:13.450Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T03:19:14.553Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244508,8 +244541,8 @@
       "id": "guidle:AkehNnA",
       "sourceDescriptionHash": "131ba1f1b56ca6deb694e28d73883579ab59cb0f8fcebb6a547b05aeec0a4ec2",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T01:22:31.934Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T03:19:14.211Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245305,15 +245338,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AQX81As::90d85789d94df3e6bed9beff4e06e69da158ddea2aa90787fba8b35bc4d7be9e": {
-      "id": "guidle:AQX81As",
-      "sourceDescriptionHash": "90d85789d94df3e6bed9beff4e06e69da158ddea2aa90787fba8b35bc4d7be9e",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T01:28:35.001Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AR4FuRk::d9fc249684179583a645684da32fa00f39f30b4bb5caf6db84c9116bce1e4aa5": {
       "id": "guidle:AR4FuRk",
       "sourceDescriptionHash": "d9fc249684179583a645684da32fa00f39f30b4bb5caf6db84c9116bce1e4aa5",
@@ -245624,8 +245648,8 @@
       "id": "guidle:ATFt9Un",
       "sourceDescriptionHash": "460f2c7c649c04f23342092e8cd2019acce0af685cc539cef9e2ef0528281ff6",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T01:25:47.499Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T03:18:30.102Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245689,15 +245713,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T04:34:06.926Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ATx4uKK::33b474750b049e7575cc69c76e1cc3942b5f4ad47299ba98f1efe9e128434297": {
-      "id": "guidle:ATx4uKK",
-      "sourceDescriptionHash": "33b474750b049e7575cc69c76e1cc3942b5f4ad47299ba98f1efe9e128434297",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T01:22:01.988Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
