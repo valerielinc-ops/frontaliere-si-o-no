@@ -96,6 +96,20 @@ describe('prospector source-backed empty listing contract', () => {
     });
   });
 
+  it('recognizes the explicit AZ systems careers notice without accepting a generic empty page', async () => {
+    const azSpec = JSON.parse(readFileSync(
+      new URL('../data/prospector/crawlers/az-systems-ch.json', import.meta.url),
+      'utf8',
+    ));
+    const explicitEmpty = await runSpecInProduction(azSpec, runtime(
+      '<main><h1>Offene Stellen</h1><p>Aktuell sind alle Stellen besetzt.</p></main>',
+    ));
+    const genericEmpty = await runSpecInProduction(azSpec, runtime('<main><h1>Offene Stellen</h1></main>'));
+    expect(isAuthoritativeEmptySnapshot(explicitEmpty)).toBe(true);
+    expect(explicitEmpty).toHaveProperty('discoveredCount', 0);
+    expect(isAuthoritativeEmptySnapshot(genericEmpty)).toBe(false);
+  });
+
   it('stamps a zero only when the configured source marker is present', async () => {
     const rows = await runSpecInProduction(spec(), runtime());
 

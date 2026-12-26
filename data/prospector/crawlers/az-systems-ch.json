@@ -8,6 +8,7 @@
   "seedUrls": [
     "https://www.az-systems.ch/jobs-karriere/offene-stellen"
   ],
+  "authoritativeEmptyText": "Aktuell sind alle Stellen besetzt.",
   "detailTemplate": "/jobs-karriere/offene-stellen/detail/*",
   "detailEnrichment": true,
   "employerSiteLocationFallback": true,
