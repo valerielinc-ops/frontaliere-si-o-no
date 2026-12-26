@@ -986,7 +986,7 @@ const deCore: Record<string, string> = {
  'jobBoard.pasteLink.lede': 'Füge den Link zu einer Stellenanzeige in der Schweiz ein. Wir lesen sie und bereiten deine Bewerbung für {price} vor.',
  'jobBoard.pasteLink.flow': "Wir bereiten deine Bewerbung vor. Du gibst sie frei und wir versenden sie in deinem Namen.",
  'jobBoard.pasteLink.currentPrice': "Der Preis beträgt {price} pro Bewerbung.",
- 'jobBoard.pasteLink.retention': "Wir speichern deine Bewerbungsdaten 90 Tage lang.",
+ 'jobBoard.pasteLink.retention': "Die regelmässige Löschung entfernt Lebensläufe und Entwürfe aus Aufträgen, die dafür infrage kommen.",
  'jobBoard.pasteLink.signInBeforePaste': "Melde dich an, bevor du den Link einfügst.",
  'jobBoard.pasteLink.paste': 'Einfügen',
  'jobBoard.pasteLink.emptyLink': 'Füge zuerst den Link zur Stellenanzeige ein',

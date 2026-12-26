@@ -600,15 +600,22 @@ export function maskProtectedTokens(text = '', { protectTitleLocation = false } 
       return `${boundary}${capture(raw, false)}`;
     });
   if (protectTitleLocation) {
-    // Only a terminal place following a gender marker or a location separator
-    // qualifies. A municipality can also be an ordinary word in a job title.
-    const location = masked.match(/(?:ZQX\d+XQZ|[–—|]| -)\s+([^|]+?)\s*$/u);
-    const name = location?.[1];
-    if (name && swissMunicipalityNames().has(name)) {
+    // Work backwards from the end. Internal hyphens in municipality names
+    // are not separators, and parentheses must close at the end of the title.
+    const end = masked.trimEnd().length;
+    const parenthesized = /\(([^()]+)\)$/u.exec(masked.slice(0, end));
+    const separators = [...masked.matchAll(/ZQX\d+XQZ(?=\s)|[–—|,]|\s+(?:-|in|a)(?=\s)/gu)];
+    const last = separators.at(-1);
+    const start = parenthesized
+      ? parenthesized.index + 1
+      : last ? last.index + last[0].length : end;
+    const locationEnd = parenthesized ? end - 1 : end;
+    const name = masked.slice(start, locationEnd).trim();
+    if (start > 0 && name && swissMunicipalityNames().has(name)) {
       const placeholder = `ZQX${tokens.length}XQZ`;
       tokens.push({ placeholder, raw: name, municipality: true });
-      const start = location.index + location[0].indexOf(name);
-      masked = masked.slice(0, start) + placeholder + masked.slice(start + name.length);
+      const nameStart = start + masked.slice(start, locationEnd).indexOf(name);
+      masked = masked.slice(0, nameStart) + placeholder + masked.slice(nameStart + name.length);
     }
   }
   return { text: masked, tokens };

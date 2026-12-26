@@ -986,7 +986,7 @@ const frCore: Record<string, string> = {
  'jobBoard.pasteLink.lede': 'Colle le lien d’une offre en Suisse. Nous la lisons et préparons ta candidature pour {price}.',
  'jobBoard.pasteLink.flow': "Nous préparons ta candidature. Tu la valides et nous l’envoyons en ton nom.",
  'jobBoard.pasteLink.currentPrice': "Le prix est de {price} par candidature.",
- 'jobBoard.pasteLink.retention': "Nous conservons les données de ta candidature pendant 90 jours.",
+ 'jobBoard.pasteLink.retention': "La suppression périodique efface les CV et les brouillons des commandes admissibles.",
  'jobBoard.pasteLink.signInBeforePaste': "Connecte-toi avant de coller le lien.",
  'jobBoard.pasteLink.paste': 'Coller',
  'jobBoard.pasteLink.emptyLink': 'Colle d’abord le lien de l’offre',

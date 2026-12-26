@@ -983,7 +983,7 @@ const enCore: Record<string, string> = {
  'jobBoard.pasteLink.lede': 'Paste the link to a job posting in Switzerland. We’ll read it and prepare your application for {price}.',
  'jobBoard.pasteLink.flow': "We prepare your application. You approve it and we send it on your behalf.",
  'jobBoard.pasteLink.currentPrice': "The price is {price} per application.",
- 'jobBoard.pasteLink.retention': "We keep your application data for 90 days.",
+ 'jobBoard.pasteLink.retention': "The scheduled cleanup removes CVs and drafts from eligible orders.",
  'jobBoard.pasteLink.signInBeforePaste': "Sign in before pasting the link.",
  'jobBoard.pasteLink.paste': 'Paste',
  'jobBoard.pasteLink.emptyLink': 'Paste the job posting link first',

@@ -101,9 +101,18 @@ describe('niente numeri di iscritti o di download senza una fonte', () => {
   });
 });
 
-it.each(['it', 'en', 'de', 'fr'] as const)('includes official start-date deadlines in %s', (locale) => {
+it.each([
+  ['it', 'https://www.sem.admin.ch/it/procedura-di-notifica/',
+    'https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera/'],
+  ['en', 'https://www.sem.admin.ch/en/notification-procedure/',
+    'https://www.bag.admin.ch/en/health-insurance-cross-border-commuters-working-in-switzerland/'],
+  ['de', 'https://www.sem.admin.ch/de/meldeverfahren/',
+    'https://www.bag.admin.ch/de/krankenversicherung-grenzgaengerinnen-und-grenzgaenger-in-der-schweiz/'],
+  ['fr', 'https://www.sem.admin.ch/fr/procedure-d-annonce/',
+    'https://www.bag.admin.ch/fr/assurance-maladie-travailleurs-frontaliers-en-suisse/'],
+] as const)('includes official start-date deadlines in %s', (locale, semUrl, bagUrl) => {
   const checklist = buildChecklist('salary_guide', locale, NOW);
   const items = checklist.sections.flatMap((section) => section.items);
-  expect(items).toContain('https://www.sem.admin.ch/it/procedura-di-notifica/');
-  expect(items).toContain('https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera/');
+  expect(items).toContain(semUrl);
+  expect(items).toContain(bagUrl);
 });

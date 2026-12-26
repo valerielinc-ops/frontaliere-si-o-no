@@ -1022,7 +1022,7 @@ const translations: Record<string, string> = {
  'jobBoard.pasteLink.lede': 'Incolla il link di un annuncio in Svizzera: lo leggiamo e prepariamo la candidatura per {price}.',
  'jobBoard.pasteLink.flow': "Prepariamo la candidatura. Tu la approvi e noi la inviamo a tuo nome.",
  'jobBoard.pasteLink.currentPrice': "Il prezzo è {price} per candidatura.",
- 'jobBoard.pasteLink.retention': "Conserviamo i dati della candidatura per 90 giorni.",
+ 'jobBoard.pasteLink.retention': "Il CV e le bozze degli ordini idonei vengono rimossi con la procedura di cancellazione periodica.",
  'jobBoard.pasteLink.signInBeforePaste': "Accedi prima di incollare il link.",
  'jobBoard.pasteLink.paste': 'Incolla',
  'jobBoard.pasteLink.emptyLink': 'Incolla prima il link dell’annuncio',

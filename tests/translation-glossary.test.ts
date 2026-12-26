@@ -1224,3 +1224,19 @@ it.each(['ENOENT', 'EACCES'])('continues title translation when the gazetteer re
     warn.mockRestore();
   }
 });
+
+it.each([
+  ['Pflegefachkraft (m/w/d) - Basel', 'Pflegefachkraft ZQX0XQZ - ZQX1XQZ', 'Basel'],
+  ['Pflegefachkraft | Spital – Basel', 'Pflegefachkraft | Spital – ZQX0XQZ', 'Basel'],
+  ['Pflegefachkraft – Spital, Basel', 'Pflegefachkraft – Spital, ZQX0XQZ', 'Basel'],
+  ['Soins | poste à plein temps in La Chaux-de-Fonds', 'Soins | poste à plein temps in ZQX0XQZ', 'La Chaux-de-Fonds'],
+  ['Infermiere – turno a Saint-Prex', 'Infermiere – turno a ZQX0XQZ', 'Saint-Prex'],
+  ['Pflegefachkraft | Spital ( Basel )', 'Pflegefachkraft | Spital ( ZQX0XQZ )', 'Basel'],
+  ['Pflegefachkraft (m/w/d)', 'Pflegefachkraft ZQX0XQZ', undefined],
+  ['Pflegefachkraft – Dipl. Pflegefachperson', 'Pflegefachkraft – Dipl. Pflegefachperson', undefined],
+  ['Basel Pflegefachkraft', 'Basel Pflegefachkraft', undefined],
+] as const)('recognizes the terminal municipality in %s', (source, expected, place) => {
+  const result = maskProtectedTokens(source, { protectTitleLocation: true });
+  expect(result.text).toBe(expected);
+  expect(result.tokens.find(({ municipality }) => municipality)?.raw).toBe(place);
+});
