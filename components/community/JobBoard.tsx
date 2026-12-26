@@ -105,6 +105,7 @@ import {
 import { normalizeSearchText, buildStemmedHaystack, stemSearchToken } from '@/services/textUtils';
 import { professionSynonymText } from '@/services/professionSynonyms';
 import { findJobSearchCorrection } from '@/services/jobSearchTypo';
+import JobListingHints from '@/components/community/JobListingHints';
 import { groupIdenticalListings } from '@/services/jobListGrouping';
 import { jobSectorFamily, jobSectorFamilyLabel, jobSectorOptions } from '@/services/jobSectorFamily';
 import { jobListUrlParams, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
@@ -11727,6 +11728,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {gateContractKey && <span className="inline-flex items-center gap-1"><Clock size={14} />{t(gateContractKey)}</span>}
  <span className={`inline-flex items-center gap-1${gateIsNew ? ' font-semibold text-accent' : ''}`}><Calendar size={14} />{gatePosted}</span>
  </div>
+ <JobListingHints job={selectedJob} locale={locale as Locale} />
  </div>
 
  {/* Save toggle, same node and same corner as the unlocked header. It was
@@ -12742,6 +12744,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </JobDetailMetaPill>
  )}
  </JobDetailMetadataRow>
+ <JobListingHints job={selectedJob} locale={locale as Locale} />
 
  {/* The employer's evergreen hub. `jobsSeoPagesPlugin` already emits this
      link into the STATIC job page, so a crawler saw it and the reader lost

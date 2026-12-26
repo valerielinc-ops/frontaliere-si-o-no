@@ -48,6 +48,8 @@ export const PUBLIC_CONFIG_KEYS = [
   'ENABLE_CALCULATOR_PAYWALL',
   'ENABLE_JOB_ALERTS',
   'ENABLE_JOB_PERSONALIZATION',
+  // `true` shows workload, languages and experience next to a job's data. Off by default.
+  'JOB_GATE_FACTS',
   // Firebase Web API key: public client configuration, never a server secret.
   // It is delivered at runtime so it is not embedded in source or static HTML.
   'FIREBASE_API_KEY',
