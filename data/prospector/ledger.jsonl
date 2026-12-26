@@ -122503,3 +122503,5 @@
 {"eventType":"candidate_transition","key":"the-swatch","from":"synthesized","to":"validated","at":"2026-12-26T14:37:48.934Z","runId":"51932687779","runAttempt":1,"phase":"validate","eventId":"5e28a5f2b8b33845409a4715"}
 {"eventType":"candidate_attempt","key":"institut-montana-zugerberg@zugerberg","status":"validated","outcome":"weak","at":"2026-12-26T14:38:08.170Z","runId":"51932687779","runAttempt":1,"phase":"validate","eventId":"0858fe8548e584a9a285efd6"}
 {"eventType":"phase_finished","at":"2026-12-26T14:38:09.360Z","outcome":"complete","durationMs":2637563,"inputCount":65,"successCount":22,"retryCount":43,"runId":"51932687779","runAttempt":1,"phase":"validate","eventId":"a2c8455338230e804d49df0c"}
+{"eventType":"phase_started","at":"2026-12-26T14:39:53.373Z","runId":"51932687779","runAttempt":1,"phase":"promote","eventId":"10e01319cf2a01e3ca4f4a7c"}
+{"eventType":"candidate_attempt","key":"sintio.ch","status":"awaiting_first_crawl","outcome":"updated","at":"2026-12-26T14:40:00.468Z","runId":"51932687779","runAttempt":1,"phase":"promote","eventId":"4f932f46a732450383368d9f"}
