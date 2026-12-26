@@ -23,9 +23,15 @@ import { MIN_SOURCE_BODY_WORDS, meetsSourceBodyFloor, sourceBodyWordCount } from
 import { cantonNamedByLocation, preferLocationEncodedCanton } from './job-location-display.mjs';
 import {
   createSpecUrlPolicy,
-  fetchFollowingValidatedRedirects,
+  fetchFollowingValidatedRedirectsWithUrl,
 } from './prospector/public-fetch-policy.mjs';
-import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
+import { prospectivePlatformFetch } from './prospective-platform-fetch.mjs';
+import {
+  fetchWithRetry,
+  isTransientFetchError,
+  markRetryExhaustedError,
+  RETRYABLE_STATUS,
+} from './transient-fetch.mjs';
 import {
   isDistinctRouteOwnershipRefusal,
   isUnresolvedRouteOwnershipRefusal,
@@ -1328,8 +1334,22 @@ export async function enrichCoopSourceBackedJobs(jobs, {
   const validateUrl = createSpecUrlPolicy({
     seedUrls: allowedHosts.map((hostname) => `https://${hostname}`),
   });
-  const workers = Array.from({ length: Math.min(Math.max(1, concurrency), Math.max(1, input.length)) }, async (_, worker) => {
-    for (let index = worker; index < input.length; index += Math.min(Math.max(1, concurrency), Math.max(1, input.length))) {
+  // Coop's Prospective-hosted pages share a request budget across retailers.
+  // Apply the platform scheduler to every actual HTTP hop of these pages.
+  const platformFetch = prospectivePlatformFetch(fetchImpl, {
+    timeoutMs,
+    shouldReadBody: (response) => response.ok,
+  });
+  const usesPlatformScheduler = (url) => fetchImpl === undiciFetch
+    && new URL(url).hostname === 'jobs.coopjobs.ch';
+  const requestDetail = (url, options) => usesPlatformScheduler(url)
+    ? platformFetch(url, options)
+    : fetchImpl(url, { ...options, signal: options.signal ?? AbortSignal.timeout(timeoutMs) });
+  const workerCount = Math.min(Math.max(1, concurrency), Math.max(1, input.length));
+  let firstUnexpectedError;
+  let hasUnexpectedError = false;
+  const workers = Array.from({ length: workerCount }, async (_, worker) => {
+    for (let index = worker; index < input.length; index += workerCount) {
       const job = input[index];
       const url = new URL(String(job?.url || ''));
       if (!allowedHosts.includes(url.hostname)) {
@@ -1338,14 +1358,17 @@ export async function enrichCoopSourceBackedJobs(jobs, {
       let response;
       try {
         response = await fetchWithRetry(async () => {
+          // Keep the original deadline for a direct redirect chain. For a
+          // scheduled hop the platform starts its timeout after the cooldown.
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          const timer = usesPlatformScheduler(url) ? null : setTimeout(() => controller.abort(), timeoutMs);
+          let detail;
           try {
-            const res = await fetchFollowingValidatedRedirects(url.toString(), {
-              fetchImpl,
+            detail = await fetchFollowingValidatedRedirectsWithUrl(url.toString(), {
+              fetchImpl: requestDetail,
               validateUrl,
               requestOptions: {
-                signal: controller.signal,
+                signal: timer ? controller.signal : undefined,
                 dispatcher: validateUrl.dispatcher,
                 headers: {
                   Accept: 'text/html',
@@ -1353,16 +1376,27 @@ export async function enrichCoopSourceBackedJobs(jobs, {
                 },
               },
             });
-            if (!res?.ok && isRetryableHttpStatus(res?.status)) {
-              const err = new Error(`HTTP ${res.status}`);
-              err.status = res.status;
-              throw err;
-            }
-            return res;
           } finally {
-            clearTimeout(timer);
+            if (timer) clearTimeout(timer);
           }
-        }, { label: `coop-detail:${url.hostname}` });
+          const { response: res, effectiveUrl } = detail;
+          if (!res?.ok && isRetryableHttpStatus(res?.status)) {
+            const err = Object.assign(new Error(`HTTP ${res.status}`), {
+              status: res.status,
+              retryAfter: res.headers?.get?.('retry-after'),
+            });
+            await res.body?.cancel?.();
+            // The platform scheduler has already used the complete 429 budget.
+            if (res.status === 429 && usesPlatformScheduler(effectiveUrl)) {
+              throw markRetryExhaustedError(err);
+            }
+            throw err;
+          }
+          return res;
+        }, {
+          label: `coop-detail:${url.hostname}`,
+          isTransient: (error) => error?.retryExhausted !== true && isTransientFetchError(error),
+        });
       } catch (error) {
         if (preserveListingOnTransientFailure
           && error?.retryExhausted === true
@@ -1398,8 +1432,6 @@ export async function enrichCoopSourceBackedJobs(jobs, {
       }
     }
   });
-  let firstUnexpectedError;
-  let hasUnexpectedError = false;
   const settledWorkers = workers.map((workerPromise) => workerPromise.catch((error) => {
     if (!hasUnexpectedError) {
       firstUnexpectedError = error;
