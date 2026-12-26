@@ -802,6 +802,7 @@ const frCore: Record<string, string> = {
  'jobBoard.sort.relevance': 'Pertinence',
  'jobBoard.sort.date': 'Plus récentes',
  'jobBoard.sort.salary': 'Salaire le plus élevé',
+ 'jobBoard.sameAdAlsoFrom': '+{count} : même annonce aussi chez {companies}',
  'jobBoard.search.corrected': 'Aucun résultat pour « {query} » : voici ceux pour « {corrected} ».',
  'jobBoard.onlineLongTime': 'En ligne depuis longtemps',
  'jobBoard.requirements': 'Exigences',

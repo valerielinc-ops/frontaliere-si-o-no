@@ -838,6 +838,7 @@ const translations: Record<string, string> = {
  'jobBoard.sort.relevance': 'Rilevanza',
  'jobBoard.sort.date': 'Più recenti',
  'jobBoard.sort.salary': 'Stipendio più alto',
+ 'jobBoard.sameAdAlsoFrom': '+{count}: stesso annuncio anche da {companies}',
  'jobBoard.search.corrected': 'Nessun risultato per «{query}»: mostriamo «{corrected}».',
  'jobBoard.onlineLongTime': 'Online da tempo',
  'jobBoard.requirements': 'Requisiti',

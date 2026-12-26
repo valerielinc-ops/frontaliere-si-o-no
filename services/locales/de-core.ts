@@ -802,6 +802,7 @@ const deCore: Record<string, string> = {
  'jobBoard.sort.relevance': 'Relevanz',
  'jobBoard.sort.date': 'Neueste',
  'jobBoard.sort.salary': 'Höchster Lohn',
+ 'jobBoard.sameAdAlsoFrom': '+{count}: gleiches Inserat auch von {companies}',
  'jobBoard.search.corrected': 'Keine Treffer für «{query}»: angezeigt wird «{corrected}».',
  'jobBoard.onlineLongTime': 'Schon länger online',
  'jobBoard.requirements': 'Anforderungen',

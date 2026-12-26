@@ -799,6 +799,7 @@ const enCore: Record<string, string> = {
  'jobBoard.sort.relevance': 'Relevance',
  'jobBoard.sort.date': 'Newest',
  'jobBoard.sort.salary': 'Highest salary',
+ 'jobBoard.sameAdAlsoFrom': '+{count}: same advert also from {companies}',
  'jobBoard.search.corrected': 'No results for “{query}”: showing “{corrected}”.',
  'jobBoard.onlineLongTime': 'Online for a while',
  'jobBoard.requirements': 'Requirements',

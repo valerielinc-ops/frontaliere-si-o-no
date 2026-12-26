@@ -105,6 +105,7 @@ import {
 import { normalizeSearchText, buildStemmedHaystack, stemSearchToken } from '@/services/textUtils';
 import { professionSynonymText } from '@/services/professionSynonyms';
 import { findJobSearchCorrection } from '@/services/jobSearchTypo';
+import { groupIdenticalListings } from '@/services/jobListGrouping';
 import { jobSectorFamily, jobSectorFamilyLabel, jobSectorOptions } from '@/services/jobSectorFamily';
 import { jobListUrlParams, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
 import {
@@ -2565,8 +2566,10 @@ interface JobCardProps {
  saved: boolean;
  /** Toggle save/unsave for this job. */
  onToggleSave: (job: JobListing) => void;
+ /** Other publishers of the same ad, grouped into this card. */
+ alsoFrom?: readonly string[];
 }
-const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, locale, t, onSelect, linkRef, saved, onToggleSave }: JobCardProps) => (
+const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, locale, t, onSelect, linkRef, saved, onToggleSave, alsoFrom }: JobCardProps) => (
  <article
  key={job.id}
  className={`relative rounded-xl border p-3 sm:p-4 transition-colors min-h-[72px] ${
@@ -2634,6 +2637,11 @@ const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, lo
  <span className="text-accent font-semibold">+{((job as any).copies as Array<unknown>).length - 3}</span>
  )}
  </div>
+ )}
+ {alsoFrom && (
+  <p data-testid="job-card-also-from" className="mt-1 text-xs text-muted">
+   {t('jobBoard.sameAdAlsoFrom', { count: String(alsoFrom.length), companies: alsoFrom.join(', ') })}
+  </p>
  )}
  {salary && (
  <span className="mt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-success">
@@ -7163,18 +7171,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
  [filteredJobs, trendingJobs, enablePersonalization],
  );
 
- const totalPages = Math.max(1, Math.ceil(filteredJobs.length / pageSize));
+ // The same ad from several agencies takes one card.
+ const listing = useMemo(() => groupIdenticalListings(filteredJobs), [filteredJobs]);
+ const listedJobs = listing.jobs;
+ const totalPages = Math.max(1, Math.ceil(listedJobs.length / pageSize));
  const currentPage = Math.min(page, totalPages);
 
  const pagedJobs = useMemo(() => {
  const start = (currentPage - 1) * pageSize;
- return filteredJobs.slice(start, start + pageSize);
- }, [filteredJobs, currentPage]);
+ return listedJobs.slice(start, start + pageSize);
+ }, [listedJobs, currentPage]);
 
  // Mobile: accumulate jobs via load-more; Desktop: use pagedJobs
- const mobileJobs = useMemo(() => filteredJobs.slice(0, mobileJobLimit), [filteredJobs, mobileJobLimit]);
+ const mobileJobs = useMemo(() => listedJobs.slice(0, mobileJobLimit), [listedJobs, mobileJobLimit]);
  const displayJobs = isMobile ? mobileJobs : pagedJobs;
- const hasMoreMobileJobs = isMobile && mobileJobLimit < filteredJobs.length;
+ const hasMoreMobileJobs = isMobile && mobileJobLimit < listedJobs.length;
 
  const loadMoreMobile = useCallback(() => {
  setMobileJobLimit((prev) => prev + 10);
@@ -8106,7 +8117,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }
  }, [authResolved, onJobRouteChange, locale, enablePersonalization, behaviorData, userProfile, jobMatchProfile]);
 
- const renderJobCard = (job: JobListing) => (
+ const renderJobCard = (job: JobListing, alsoFrom?: readonly string[]) => (
  <JobCard
  key={buildListingDedupKey(job)}
  job={job}
@@ -8121,6 +8132,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  linkRef={jobLinkRef}
  saved={savedJobIds.has(job.id)}
  onToggleSave={handleToggleSaveFromList}
+ alsoFrom={alsoFrom}
  />
  );
 
@@ -13836,7 +13848,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {resultsResolving
  ? t('jobBoard.loadingResults')
  : isMobile && filteredJobs.length > 0
- ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(filteredJobs.length) })
+ ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(listedJobs.length) })
  : t('jobBoard.resultsCount', { count: String(filteredJobs.length) })}
  </p>
  <label className="flex items-center gap-2 text-xs sm:text-sm text-muted sm:ml-auto">
@@ -13992,7 +14004,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }) && pos < displayJobs.length;
  return (
  <React.Fragment key={job.id || job.slug || idx}>
- {renderJobCard(job)}
+ {renderJobCard(job, listing.alsoFrom.get(job.id))}
  {showAd && renderInfeedAd(`main-${idx}`, adExperimentVariant)}
  {!resultsResolving && pos === utilitiesAfterPosition && postFirstResultsUtilities}
  </React.Fragment>
