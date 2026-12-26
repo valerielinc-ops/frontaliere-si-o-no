@@ -4070,7 +4070,7 @@ export function isDocumentPath(pathname) {
 // link was a MISS of its own. A closed list on purpose: `?v=`, `?dwcheck=` and
 // any unknown key still read the origin, and the freshness probes rely on that.
 const CLIENT_ONLY_QUERY_KEY_RE =
-  /^(?:utm_\w+|gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid|msclkid|ttclid|srsltid|ne|ac|at|authtoken|newsletter_email|email|je|job_id|surface|surface_id|delivery_id|position|variant|job_alert_id|newsletter_id|ranking_score|relevance_score|ctr_shrink|random_boost|q)$/i;
+  /^(?:utm_\w+|gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid|msclkid|ttclid|srsltid|ne|ac|at|authtoken|newsletter_email|email|je|as|pos|job_id|surface|surface_id|delivery_id|position|variant|job_alert_id|newsletter_id|ranking_score|relevance_score|ctr_shrink|random_boost|q)$/i;
 
 /** The URL asked to a static origin for a page: the public one minus the browser-only parameters. */
 export function documentOriginUrl(input) {
@@ -5586,11 +5586,15 @@ export function stripStaleAssetIntegrity(request, response) {
 // one spent on the network. The value is Cloudflare's status in lower case,
 // `stale` for the last-good copy (its stored headers still carry the status of
 // the moment it was saved), `r2` for the editorial mirror, `none` when the page
-// has no status to report.
+// has no status to report. A 304 carries it too, or the browser would keep the
+// state of the first visit; it has no Content-Type, so the path says it is a page.
 export function withCacheServerTiming(request, response) {
   try {
-    if (request.method !== 'GET' || response.status !== 200) return response;
-    if (!/^text\/html\b/i.test(response.headers.get('Content-Type') || '')) return response;
+    if (request.method !== 'GET') return response;
+    const isPage = response.status === 304
+      ? isDocumentPath(new URL(request.url).pathname)
+      : response.status === 200 && /^text\/html\b/i.test(response.headers.get('Content-Type') || '');
+    if (!isPage) return response;
     const state = response.headers.has('X-Served-Stale')
       ? 'stale'
       : response.headers.get('cf-cache-status') || (response.headers.has(SHARD_MIRROR_HEADER) ? 'r2' : 'none');

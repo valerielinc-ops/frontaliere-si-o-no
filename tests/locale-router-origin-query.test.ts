@@ -11,6 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker, { documentOriginUrl, resetSectionTreeLayoutCacheForTests } from '../infra/cloudflare-worker/locale-router.js';
 import { appendJobRankingParams } from '../functions/src/lib/jobEmailRankingLinks.js';
 import { makeAuthenticatedUrl } from '../functions/src/lib/newsletterUrls.js';
+import { buildRecommendedHref, pickNewsletterRecommendation } from '../functions/src/lib/recommendedBlock.js';
 
 const APEX = 'https://frontaliereticino.ch';
 const RECIPIENT = 'persona.finta@example.com';
@@ -95,6 +96,32 @@ describe('locale-router — query sent to the static origin', () => {
 
     expect(response.status).toBe(200);
     expect(pageRequests()).toEqual([`https://${host}${path}`]);
+  });
+
+  it('asks for the recommended service of a job alert without its placement fields', async () => {
+    const campaign = 'jobalert';
+    const rec = pickNewsletterRecommendation({ locale: 'it', interest: 'jobs', campaign });
+    const link = makeAuthenticatedUrl(
+      buildRecommendedHref(rec!, { acquisitionSource: 'job-board', campaign }),
+      RECIPIENT,
+      { autologinCode: 'abc123' },
+    );
+    expect([...new URL(link).searchParams.keys()]).toEqual(expect.arrayContaining(['pos', 'as']));
+    // The sender writes the path without its slash: GitHub Pages adds it, query included.
+    const page = origin;
+    origin = (url) => {
+      if (url.pathname.endsWith('/')) return page(url);
+      const target = new URL(url);
+      target.pathname += '/';
+      return new Response(null, { status: 301, headers: { Location: target.toString() } });
+    };
+
+    const redirect = await get(link);
+    fetched = [];
+    const response = await get(redirect.headers.get('Location')!);
+
+    expect(response.status).toBe(200);
+    expect(pageRequests()).toEqual([`${APEX}${new URL(link).pathname}/`]);
   });
 
   it('asks the apex passthrough without them too, with no request more than the clean URL', async () => {
