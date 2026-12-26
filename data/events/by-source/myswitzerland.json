@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-25T12:53:11.073Z",
+  "assembledAt": "2026-12-26T12:14:56.544Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -293677,6 +293677,531 @@
         }
       ],
       "sourceDescriptionHash": "c632a257bf214a687587aad9ed4a762ecc8a218a550ca53507dbab2ac03daefb"
+    },
+    {
+      "id": "myswitzerland:68bf82c3a5224a4c8a18cf3138937b5b",
+      "title": "Wine tasting",
+      "titleByLocale": {
+        "it": "Wine tasting",
+        "en": "Wine tasting",
+        "de": "Weindegustation",
+        "fr": "Dégustation de vin"
+      },
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-20",
+      "category": "Event",
+      "venue": "Arosa",
+      "comune": "Arosa",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/wine-tasting-6/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7907643,
+        "lng": 9.6753663
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2b51326fa58b77ec0e809a4028de1f896af9f7ed2565d359a2cc285dd61c7c6a"
+    },
+    {
+      "id": "myswitzerland:6852793208104f6dbfe4ef234c0aab10",
+      "title": "Wine and tapas evenings at the Sommet",
+      "titleByLocale": {
+        "it": "Wine and tapas evenings at the Sommet",
+        "en": "Wine and tapas evenings at the Sommet",
+        "de": "Wein- und Tapasabende auf dem Gipfel",
+        "fr": "Soirées vins et tapas au Sommet"
+      },
+      "startDate": "2027-04-09",
+      "endDate": "2027-10-29",
+      "category": "Event",
+      "venue": "Moléson-sur-Gruyères",
+      "comune": "Gruyères",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/wine-and-tapas-evenings-at-the-sommet/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.56502,
+        "lng": 7.0382
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "353ee27f116eb9d3f65f76b59e703b7574e696181b66c6352ebe96645417f82b"
+    },
+    {
+      "id": "myswitzerland:6830503358bd4969b4a8a72244fb47ca",
+      "title": "New Year’s Eve at Hotel Berghof",
+      "titleByLocale": {
+        "it": "New Year’s Eve at Hotel Berghof",
+        "en": "New Year’s Eve at Hotel Berghof",
+        "de": "Silvester im Hotel Berghof",
+        "fr": "Réveillon de la Saint-Sylvestre à l’Hôtel Berghof"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "category": "Event",
+      "venue": "Zermatt",
+      "comune": "Zermatt",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/new-years-eve-at-hotel-berghof/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.0145459,
+        "lng": 7.7433466
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ce7a5594bfcc513fe20ba3dcdb28554e5129f8ceefb215f6a50739c11b31e04f"
+    },
+    {
+      "id": "myswitzerland:682ef31854d64c4ab275df9647eb11a1",
+      "title": "Führung der Kuration",
+      "titleByLocale": {
+        "it": "Führung der Kuration",
+        "en": "Führung der Kuration",
+        "de": "Führung der Kuration",
+        "fr": "Führung der Kuration"
+      },
+      "startDate": "2027-01-31",
+      "endDate": "2027-10-03",
+      "category": "Event",
+      "venue": "Pfäffikon SZ",
+      "comune": "Pfäffikon",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/fuehrung-der-kuration/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1992273,
+        "lng": 8.791866
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "aba5760f29254c70f5c4d5ceaded680c2be63599c5627d059fe0cf45e1b0b88d"
+    },
+    {
+      "id": "myswitzerland:67ee989d455648b5ad185cdd429a7b66",
+      "title": "Grundkenntnistest",
+      "titleByLocale": {
+        "it": "Grundkenntnistest",
+        "en": "Grundkenntnistest",
+        "de": "Grundkenntnistest",
+        "fr": "Grundkenntnistest"
+      },
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-08",
+      "category": "Event",
+      "venue": "Dübendorf",
+      "comune": "Dübendorf",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/grundkenntnistest-9/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3955306,
+        "lng": 8.6161336
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "943e5726b372dc37b6637be6b7ff55967e954d8900c4a591da2b877251a38eb3"
+    },
+    {
+      "id": "myswitzerland:66bfb3f070ed4756942617b078686cce",
+      "title": "TrickChischte Flumserberg",
+      "titleByLocale": {
+        "it": "TrickChischte Flumserberg",
+        "en": "TrickChischte Flumserberg",
+        "de": "TrickChischte Flumserberg",
+        "fr": "TrickChischte Flumserberg"
+      },
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Flumserberg",
+      "comune": "Flums",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/trickchischte-flumserberg/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0881,
+        "lng": 9.30517
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "671e400cb95c178ce48f9d2a6e2801f5cfee83f9b31a4ea463246ac9b079041a"
+    },
+    {
+      "id": "myswitzerland:666db11742824f21872de9b26a12d9aa",
+      "title": "Boulimy Comedy Jeudy - 6",
+      "titleByLocale": {
+        "it": "Boulimy Comedy Jeudy - 6",
+        "en": "Boulimy Comedy Jeudy - 6",
+        "de": "Boulimy Comedy Jeudy - 6",
+        "fr": "Boulimy Comedy Jeudy - 6"
+      },
+      "startDate": "2027-02-18",
+      "endDate": "2027-02-18",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/boulimy-comedy-jeudy-6/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5216805,
+        "lng": 6.627876
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Cinzia Cattaneo"
+        },
+        {
+          "name": "Marion Agoston"
+        }
+      ],
+      "sourceDescriptionHash": "acd4a22e981f28d4df36083cf926501acfb10f7fa2811a1005d73de9c9556562"
+    },
+    {
+      "id": "myswitzerland:652283e23a064fff8af7221bcb7a33ab",
+      "title": "Schulfasnacht Primarstufe Allschwil und Schönenbuch",
+      "titleByLocale": {
+        "it": "Schulfasnacht Primarstufe Allschwil und Schönenbuch",
+        "en": "Schulfasnacht Primarstufe Allschwil und Schönenbuch",
+        "de": "Schulfasnacht Primarstufe Allschwil und Schönenbuch",
+        "fr": "Schulfasnacht Primarstufe Allschwil und Schönenbuch"
+      },
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-05",
+      "category": "Event",
+      "venue": "Allschwil",
+      "comune": "Schönenbuch",
+      "canton": "BL",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/schulfasnacht-primarstufe-allschwil-und-schoenenbuch/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.541164,
+        "lng": 7.533236
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e31dabbd2331e3d42ddaeb064fac7867704bd9af42e667677cc024d02675a9b6"
+    },
+    {
+      "id": "myswitzerland:6520b8a74d6d4b5abf0171913820c2c0",
+      "title": "Yodelling with M. Boitard",
+      "titleByLocale": {
+        "it": "Yodelling with M. Boitard",
+        "en": "Yodelling with M. Boitard",
+        "de": "Jodel mit M. Boitard",
+        "fr": "Yodel avec M. Boitard"
+      },
+      "startDate": "2027-05-11",
+      "endDate": "2027-05-11",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/yodelling-with-m-boitard/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2283929,
+        "lng": 7.3624633
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "29e642b20586553f6a66e5f7e628de41a43aec6af513c031e6a1200b706d6a3c"
+    },
+    {
+      "id": "myswitzerland:64d05d92ccb6401682bba4ce8a1faded",
+      "title": "Femi Luna - Concert",
+      "titleByLocale": {
+        "it": "Femi Luna - Concert",
+        "en": "Femi Luna - Concert",
+        "de": "Femi Luna - Konzert",
+        "fr": "Femi Luna - Concert"
+      },
+      "startDate": "2027-04-30",
+      "endDate": "2027-04-30",
+      "category": "Event",
+      "venue": "Solothurn",
+      "comune": "Solothurn",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/femi-luna-concert/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2051164,
+        "lng": 7.535909
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Songwriterin"
+      },
+      "sourceDescriptionHash": "58d72dc6cc127f5c9e2c0cb2d8c898ba6b4d56a00e38232f52eb3fe48e8cf4ef"
+    },
+    {
+      "id": "myswitzerland:64cadef8e290454db312d16f4b1ad37b",
+      "title": "Würfel, Wabe, Pyramide – Magische Modelle aus Papier",
+      "titleByLocale": {
+        "it": "Würfel, Wabe, Pyramide – Magische Modelle aus Papier",
+        "en": "Würfel, Wabe, Pyramide – Magische Modelle aus Papier",
+        "de": "Würfel, Wabe, Pyramide – Magische Modelle aus Papier",
+        "fr": "Würfel, Wabe, Pyramide – Magische Modelle aus Papier"
+      },
+      "startDate": "2027-05-23",
+      "endDate": "2027-05-23",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/wuerfel-wabe-pyramide-magische-modelle-aus-papier/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3901339835423,
+        "lng": 8.512038991996
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Nicola von Albrecht"
+        },
+        {
+          "name": "Kuratorin Vermittlung"
+        }
+      ],
+      "sourceDescriptionHash": "e409e41eca87755db846a162331bc07d00f8ce2c4e6f3081a4ceea492bffe7ce"
+    },
+    {
+      "id": "myswitzerland:64bdbeec616e4c7c9ee675b4a10bf0f2",
+      "title": "Cenk – D.N.A.",
+      "titleByLocale": {
+        "it": "Cenk – D.N.A.",
+        "en": "Cenk – D.N.A.",
+        "de": "Cenk – D.N.A.",
+        "fr": "Cenk – D.N.A."
+      },
+      "startDate": "2027-05-14",
+      "endDate": "2027-05-14",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cenk-dna-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3517119,
+        "lng": 8.5613559
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4362e4494a4d3ca70bf87de210825f56d8b9c9d2604366cbe27dd87f271ab729"
+    },
+    {
+      "id": "myswitzerland:64aa7fc54a1a44099b0dffa2ce49d943",
+      "title": "DITTER (FR) + SUPPORT",
+      "titleByLocale": {
+        "it": "DITTER (FR) + SUPPORT",
+        "en": "DITTER (FR) + SUPPORT",
+        "de": "DITTER (FR) + SUPPORT",
+        "fr": "DITTER (FR) + SUPPORT"
+      },
+      "startDate": "2027-02-11",
+      "endDate": "2027-02-11",
+      "category": "Event",
+      "venue": "Losanna",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/ditter-fr-support/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5201041,
+        "lng": 6.6313666
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Pop"
+        },
+        {
+          "name": "Humor"
+        },
+        {
+          "name": "Zynismus"
+        }
+      ],
+      "sourceDescriptionHash": "eb28eeb117b491eefe8b6f5c744ffff6f56fb5e75acabc7508cc891761c162e3"
+    },
+    {
+      "id": "myswitzerland:64745f80dfa34a4687bf9111ea66bd90",
+      "title": "Miss Jemima: Eine Reise durch die Schweiz im Jahr 1863",
+      "titleByLocale": {
+        "it": "Miss Jemima: Eine Reise durch die Schweiz im Jahr 1863",
+        "en": "Miss Jemima: Eine Reise durch die Schweiz im Jahr 1863",
+        "de": "Miss Jemima: Eine Reise durch die Schweiz im Jahr 1863",
+        "fr": "Miss Jemima: Eine Reise durch die Schweiz im Jahr 1863"
+      },
+      "startDate": "2027-01-17",
+      "endDate": "2027-04-25",
+      "category": "Event",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "canton": "SZ",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/miss-jemima-eine-reise-durch-die-schweiz-im-jahr-1863/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0213418,
+        "lng": 8.651601
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "fe28ee8e40c45cc6d5e6b6dd4cac4a2700f33ba48f8e5a9d059c689a357f54ec"
+    },
+    {
+      "id": "myswitzerland:6436e093befd448398e2cad5c18909d5",
+      "title": "Turmmeditation zum Sonnenuntergang",
+      "titleByLocale": {
+        "it": "Turmmeditation zum Sonnenuntergang",
+        "en": "Turmmeditation zum Sonnenuntergang",
+        "de": "Turmmeditation zum Sonnenuntergang",
+        "fr": "Turmmeditation zum Sonnenuntergang"
+      },
+      "startDate": "2027-08-24",
+      "endDate": "2027-09-07",
+      "category": "Event",
+      "venue": "Soletta",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/turmmeditation-zum-sonnenuntergang/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2081654,
+        "lng": 7.5390074
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Achtsamkeits"
+        },
+        {
+          "name": "Atemübungen"
+        }
+      ],
+      "sourceDescriptionHash": "88c17f031fe085aa1f90e6563e8121cdf9495c5f1c859aefc5d3147109bbb1ef"
+    },
+    {
+      "id": "myswitzerland:63c032dab4574a22be26b78065c6571f",
+      "title": "Jassnachmittag",
+      "titleByLocale": {
+        "it": "Jassnachmittag",
+        "en": "Jassnachmittag",
+        "de": "Jassnachmittag",
+        "fr": "Jassnachmittag"
+      },
+      "startDate": "2027-01-06",
+      "endDate": "2027-12-01",
+      "category": "Event",
+      "venue": "Näfels",
+      "comune": "Glarus Nord",
+      "canton": "GL",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/jassnachmittag/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0984271,
+        "lng": 9.0643567
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "147c4ebace5a7f08a5b05501a9fd81924eacb2f3771f2ea0d32fc67b4a4e685c"
+    },
+    {
+      "id": "myswitzerland:6389d702fc67437d88d68090c0b234eb",
+      "title": "open space tanz",
+      "titleByLocale": {
+        "it": "open space tanz",
+        "en": "open space tanz",
+        "de": "open space tanz",
+        "fr": "open space tanz"
+      },
+      "startDate": "2027-01-06",
+      "endDate": "2027-06-23",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/open-space-tanz/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "myswitzerland",
+        "priceField": "index-content"
+      },
+      "geo": {
+        "lat": 47.3654459,
+        "lng": 8.5472918
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Tanz"
+      },
+      "sourceDescriptionHash": "b78d70b34ce7d16341dcbf34caefe11cbd28ab50ad44bf27d3e76b1d31ee7983"
+    },
+    {
+      "id": "myswitzerland:6388950eb2f34663bdec5302f32dfdcf",
+      "title": "SOLENNELLE",
+      "titleByLocale": {
+        "it": "SOLENNELLE",
+        "en": "SOLENNELLE",
+        "de": "SOLENNELLE",
+        "fr": "SOLENNELLE"
+      },
+      "startDate": "2027-04-24",
+      "endDate": "2027-04-25",
+      "category": "Event",
+      "venue": "Basel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/solennelle/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.563569,
+        "lng": 7.6061626
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Instrumentalist"
+      },
+      "sourceDescriptionHash": "fcab26bf6b04dcb924c36f9956da474a14750d4fcfc90a46c772fcda0c26d36b"
+    },
+    {
+      "id": "myswitzerland:637003d8b2d24374969d3167f21daa23",
+      "title": "NYE at KURVE",
+      "titleByLocale": {
+        "it": "NYE at KURVE",
+        "en": "NYE at KURVE",
+        "de": "Silvester in der KURVE",
+        "fr": "Veille de nouvel-an à la KURVE"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "category": "Event",
+      "venue": "Adelboden",
+      "comune": "Adelboden",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/nye-at-kurve/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4927377,
+        "lng": 7.5634836
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1a2f67253de9280990981e103647c7b6f587777ad4b999119bc3d9c9c17258ad"
     }
   ]
 }
