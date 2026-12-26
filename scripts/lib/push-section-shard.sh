@@ -159,8 +159,10 @@ retained_list=0
 retained_n=0
 # The complete build this one relies on for them or, without a list, is.
 archive_run=-
+archive_notice="${RUNNER_TEMP:-/tmp}/shard-archive-notice-$section-$loc"
+rm -f "$archive_notice"
 if [ "${SHARD_FAST_OVERLAY_ONLY:-}" != 1 ]; then
-  if ! retained_plan="$(node "$retained_tool" --manifest="$manifest_dir/$loc.jsonl" --dir="${SHARD_RETAINED_DIR:-}" --locale="$loc" --scope="$sub")"; then
+  if ! retained_plan="$(node "$retained_tool" --manifest="$manifest_dir/$loc.jsonl" --dir="${SHARD_RETAINED_DIR:-}" --locale="$loc" --scope="$sub" --notice="$archive_notice")"; then
     echo "::error::$section-$loc shard: unusable retained list — refusing to publish" >&2
     printf 'retained pages: unusable list' > "${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc" 2>/dev/null || true
     exit 1
@@ -406,7 +408,7 @@ main_push_gate() {
   if [ "$fast_overlay" = 1 ]; then return 0; fi
   previous="$RUNNER_TEMP/shard-retained-previous-$section-$loc.jsonl"
   check=(--manifest="$manifest_dir/$loc.jsonl" --dir="${SHARD_RETAINED_DIR:-}" --locale="$loc" --scope="$sub"
-    --previous="$previous" --stage="$dir" --tree="$tree")
+    --previous="$previous" --stage="$dir" --tree="$tree" --notice="$archive_notice")
   if [ "$delta_applied" = 1 ]; then
     if ! archive_signature="$(published_file "$reader" "$tip" .shard-archive-run)"; then
       published_unreadable 'the signature of the published complete build' "$carried"

@@ -14082,14 +14082,15 @@ ${staticAnalyticsHtml}
  // 2. Load expired job data for rich content (previousSlugs, title, company, etc.)
  const expiredJobsPath = np.resolve(rootDir, 'data/expired-jobs.json');
  let expiredJobsData: any[] = [];
- // Archive files that are there and could not be read.
+ // Parts of the archive this build does not have: unreadable, or missing from
+ // the checkout. It must not pass for one that rendered the whole archive.
  const skippedExpiredFiles: string[] = [];
  try {
  expiredJobsData = readJsonFile(expiredJobsPath);
  if (!Array.isArray(expiredJobsData)) expiredJobsData = [];
  expiredJobsData = filterRetiredJobPostings(expiredJobsData);
  } catch {
-  if (fs.existsSync(expiredJobsPath)) skippedExpiredFiles.push('expired-jobs.json');
+  skippedExpiredFiles.push('expired-jobs.json');
  }
  // Recency breaks ties between versions of the same assembled identity.
  // Exact current routes and conflicting identities are resolved across both tiers.
@@ -14203,12 +14204,14 @@ ${staticAnalyticsHtml}
  expiredArchiveOwners.add(includeOffensiveRedirectTargets(expiredJobsData), Infinity, _expiredJobRecency, () => true, observeArchive);
  // Bound in-memory aliases, while streaming the complete per-crawler archive.
  const SLICE_AUGMENT_CAP = intFromEnv('EXPIRED_SLICE_AUGMENT_CAP', 60000);
- if (fs.existsSync(expiredSlicesDir)) {
+ const expiredSliceFiles = fs.existsSync(expiredSlicesDir) ? listJobsSeoExpiredSliceFiles(expiredSlicesDir) : [];
+ if (expiredSliceFiles.length === 0) skippedExpiredFiles.push('jobs/expired/by-crawler');
+ else {
  // Predicato condiviso (scripts/lib/crawler-slice-files.mjs): e' lo stesso che
  // assemble-jobs-dataset.mjs applica gia' a EXPIRED_SLICES_DIR. `.json` da solo
  // raccoglieva anche i companion `-locale-cache` e gli orfani `.cleanup-tmp`.
  function* expiredSliceJobs(): Generator<any> {
- for (const sliceFile of listJobsSeoExpiredSliceFiles(expiredSlicesDir)) {
+ for (const sliceFile of expiredSliceFiles) {
  try {
  for (const row of iterateJsonArrayFile(np.resolve(expiredSlicesDir, sliceFile))) {
   if (!isRetiredJobPosting(row)) yield row;

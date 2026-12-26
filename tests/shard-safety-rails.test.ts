@@ -12,7 +12,7 @@ import { describe, it, expect } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { buildFailureIssue, readShardFailureReasons } from '../scripts/ci/report-shard-push-failure.mjs';
+import { buildArchiveNoticeIssue, buildFailureIssue, readArchiveNotices, readShardFailureReasons } from '../scripts/ci/report-shard-push-failure.mjs';
 
 const read = (p: string) => readFileSync(resolve(p), 'utf8');
 
@@ -218,6 +218,32 @@ describe('scripts/ci/report-shard-push-failure.mjs — cause ordering', () => {
     } finally {
       rmSync(runnerTemp, { recursive: true, force: true });
     }
+  });
+});
+
+describe('scripts/ci/report-shard-push-failure.mjs — archive notices of published shards', () => {
+  it('names each shard of the language, and nothing when there is nothing to say', () => {
+    const runnerTemp = mkdtempSync(join(tmpdir(), 'shard-notices-'));
+    const file = (name: string, text: string) => writeFileSync(join(runnerTemp, `shard-archive-notice-${name}`), text);
+    try {
+      file('uri-de', '');
+      file('uri-fr', 'altra lingua\n');
+      expect(readArchiveNotices({ locale: 'de', runnerTemp })).toEqual({});
+      file('san-gallo-de', 'primo\nsecondo\n');
+      const notices = readArchiveNotices({ locale: 'de', runnerTemp });
+      expect(notices).toEqual({ 'san-gallo': ['primo', 'secondo'] });
+      const { title, description } = buildArchiveNoticeIssue({ locale: 'de', notices });
+      expect(title.length).toBeLessThanOrEqual(60);
+      expect(title).not.toBe(buildFailureIssue({ locale: 'de', shards: ['uri'] }).title);
+      expect(description).toContain('- `san-gallo-de`: primo\n- `san-gallo-de`: secondo');
+    } finally {
+      rmSync(runnerTemp, { recursive: true, force: true });
+    }
+  });
+
+  it.each(['scripts/ci/push-it-shard-group.sh', '.github/workflows/deploy-publish.yml'])('%s files them whether or not a push failed', (file) => {
+    const text = read(file);
+    expect(text).toMatch(/report-shard-push-failure\.mjs"? --locale (it|"\$loc") --archive-notices \|\| true\n(\s*#.*\n)*\s*if .*(failed_sections|BP_FAILED_FILE)/);
   });
 });
 

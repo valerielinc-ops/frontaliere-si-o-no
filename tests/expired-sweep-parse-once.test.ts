@@ -58,7 +58,7 @@ function readTree(dir: string, base = dir, tree: Record<string, string> = {}): R
 }
 
 /** Run the jobs SEO plugin over disk-backed records only; `budget` undefined = the default. */
-async function sweep(budget?: string, { edgeSections, env = {}, broken }: { edgeSections?: string; env?: Record<string, string>; broken?: string } = {}) {
+async function sweep(budget?: string, { edgeSections, env = {}, broken, missing }: { edgeSections?: string; env?: Record<string, string>; broken?: string; missing?: string } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-sweep-parse-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -92,6 +92,7 @@ async function sweep(budget?: string, { edgeSections, env = {}, broken }: { edge
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
     fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(rows));
     if (broken) fs.writeFileSync(path.join(data, broken), '[{"id":');
+    if (missing) fs.rmSync(path.join(data, missing), { recursive: true });
     const tracking: Record<string, Partial<Record<Locale, string>>> = {};
     for (const row of rows) for (const locale of LOCALES) for (const slug of [row.slugByLocale[locale], ...row.previousSlugsByLocale[locale]]) {
       tracking[slug] = { [locale]: buildCanonicalJobDetailPath(locale, 'BE', slug) };
@@ -198,6 +199,9 @@ describe('expired sweep: disk-backed archive records', () => {
       { env, edgeSections: 'berna' },
       { env, broken: 'jobs/expired/by-crawler/other.json' },
       { env, broken: 'expired-jobs.json' },
+      { env, missing: 'jobs/expired/by-crawler' },
+      { env, missing: 'jobs/expired/by-crawler/example.json' },
+      { env, missing: 'expired-jobs.json' },
     ]) {
       const partial = await sweep(undefined, options);
       expect(partial.footer.counts).toBeDefined();

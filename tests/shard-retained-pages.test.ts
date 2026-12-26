@@ -9,6 +9,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { MANIFEST_VERSION, PAGE_KINDS } from '../build-plugins/shared/incrementalManifest.mjs';
+import { readArchiveNotices } from '../scripts/ci/report-shard-push-failure.mjs';
 import { describeRetainedList, findLosses, loadRetainedList, undeclaredLimit } from '../scripts/ci/shard-retained.mjs';
 
 const ROOT = process.cwd();
@@ -184,6 +185,7 @@ console.log(JSON.stringify({ decision: fanned ? 'already' : 'keep', moved: Numbe
     pushed: fs.existsSync(path.join(temp, `shard-ok-${section}-en`)),
     reason: fs.existsSync(path.join(temp, `shard-fail-reason-${section}-en`))
       ? fs.readFileSync(path.join(temp, `shard-fail-reason-${section}-en`), 'utf8') : '',
+    notices: readArchiveNotices({ locale: 'en', runnerTemp: temp }),
   };
 }
 
@@ -514,6 +516,16 @@ describe('section shard with retained archive pages', () => {
     expectStopped2(push(LIVE, { retained: ARCHIVE, gitShim: noClones }), before, /delta not possible/);
   }, 180_000);
 
+  it('replaces only the commit it read when the branch does not answer', () => {
+    seed();
+    const { theirs, lands } = otherWriter();
+    const noBranch = failing('*" ls-remote "*', 99);
+    const gitShim: Push['gitShim'] = (real, run) => `${lands('commit-tree')(real, run)}\n${noBranch(real, run)}`;
+    const blind = push({ ...FIRST, job: active('b') }, { run: '100', gitShim });
+    expect(blind.status, blind.output).not.toBe(0);
+    expect([blind.pushed, head()]).toEqual([false, theirs]);
+  }, 60_000);
+
   it.each(['delta', 'full'])('gets out of a published manifest of another version with a build of everything (%s)', (mode) => {
     seed();
     expect(push(LIVE, { retained: ARCHIVE }).status).toBe(0);
@@ -618,6 +630,9 @@ describe('section shard with retained archive pages', () => {
       const back = push({ ...LIVE, ...Object.fromEntries(Object.entries(many).slice(0, left)) }, { rendered: true });
       expect(back.status, back.output).toBe(0);
       expect(back.output.includes(`::warning::${scope}: ${40 - left} archive pages kept so far were not rendered`), back.output).toBe(warns);
+      // The log of a green run is read by nobody: the same goes into an issue.
+      expect(Object.keys(back.notices)).toEqual(warns ? [section] : []);
+      if (warns) expect(back.notices[section]).toEqual([expect.stringMatching(new RegExp(`^${40 - left} pagine d'archivio .*prime ${40 - left}: ${scope}/`))]);
       expect(push({ ...LIVE, ...many }, { run: '100' }).status).toBe(0);
     }
   }, 180_000);
@@ -742,6 +757,7 @@ describe('section shard with retained archive pages', () => {
     const miscounted = push({ ...FIRST, job: active('c') }, { rendered: 4, run: '300' });
     expect(miscounted.status, miscounted.output).toBe(0);
     expect(miscounted.output).toMatch(/::warning::.*dichiara 4 pagine d'archivio rifatte/);
+    expect(miscounted.notices[section]).toEqual([expect.stringMatching(/dichiara 4 pagine d'archivio rifatte/)]);
     expect(() => service('.shard-archive-run')).toThrow();
   }, 240_000);
 

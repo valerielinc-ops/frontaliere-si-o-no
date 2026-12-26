@@ -25,6 +25,8 @@ export type Sweep = {
   impressed?: string[];
   /** An archive file that is not JSON, next to the good one. */
   broken?: boolean;
+  /** A checkout without the archive of the crawlers. */
+  missing?: boolean;
   cap?: string;
   env?: Record<string, string>;
   /** Manifest of the build before this one. */
@@ -52,7 +54,7 @@ function posting(name: string) {
   };
 }
 
-export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], impressed = [], broken = false, cap = '0', env = {}, previousManifest }: Sweep) {
+export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], impressed = [], broken = false, missing = false, cap = '0', env = {}, previousManifest }: Sweep) {
   const site = fs.mkdtempSync(path.join(root, 'site-'));
   const data = path.join(site, 'data');
   const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
@@ -78,6 +80,7 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
     fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(rows));
     if (broken) fs.writeFileSync(path.join(slices, 'torn.json'), '[{');
+    if (missing) fs.rmSync(slices, { recursive: true });
     writeAllKnownJobSlugs(Object.fromEntries(rows.flatMap((row) => LOCALES.flatMap((loc) => (
       [row.slugByLocale[loc], ...row.previousSlugsByLocale[loc]].map((slug: string) => [slug, { [loc]: buildCanonicalJobDetailPath(loc, 'BE', slug) }])
     )))), site);

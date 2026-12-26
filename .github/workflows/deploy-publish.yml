@@ -3288,6 +3288,7 @@ jobs:
           mapfile -t ordered_sections <<< "$order"
           bp_run_bounded 4 push_one "${ordered_sections[@]}" || fail=1
           publish_disk_log "$loc-after-section-push"
+          node "$PUBLISHER_ROOT/scripts/ci/report-shard-push-failure.mjs" --locale "$loc" --archive-notices || true
           # Same visibility contract as the IT leg above — see that comment.
           if [ -s "$BP_FAILED_FILE" ]; then
             node "$PUBLISHER_ROOT/scripts/ci/report-shard-push-failure.mjs" \

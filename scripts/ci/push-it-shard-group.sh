@@ -144,6 +144,7 @@ while IFS= read -r section; do
   fi
   publish_disk_log "$section-it-after-tar"
 done <<< "$group_sections"
+node scripts/ci/report-shard-push-failure.mjs --locale it --archive-notices || true
 if (( ${#failed_sections[@]} )); then
   node scripts/ci/report-shard-push-failure.mjs --locale it --shards "$(IFS=,; echo "${failed_sections[*]}")" || true
 fi

@@ -272,6 +272,7 @@ export function findLosses({ head, next, list, payload, entries, scope, fast = n
  *   … --rendered                         succeed only after a build of the whole archive
  *   … --previous --stage --tree          check a tree that replaces the published one
  *     … --base --payload --signature [--fast --changed]   … built as changes to that commit
+ *   … --notice                           file for what someone should look at, although it publishes
  * Exit code 3: the published manifest is missing, or of another version.
  */
 async function main() {
@@ -282,6 +283,9 @@ async function main() {
   }));
   if (!args.manifest || !args.locale || !args.scope) throw new Error('servono --manifest, --locale e --scope');
   const { loadManifest } = await import('./incremental-manifest-report.mjs');
+  // The log of a green run is read by nobody: report-shard-push-failure.mjs
+  // opens an issue with these.
+  const notice = (text) => { if (args.notice) fs.appendFileSync(args.notice, `${text}\n`); };
   if (args.rendered) {
     if (!renderedArchive(await loadManifest(args.manifest), args.scope)) throw new Error('nessuna dichiarazione nel manifest della build');
     return;
@@ -297,6 +301,7 @@ async function main() {
     } catch (error) {
       signs = false;
       console.error(`::warning::[shard-retained] ${args.scope}: ${error.message}`);
+      notice(error.message);
     }
     console.log(`${list ? 1 : 0} ${list?.R.size ?? 0} ${reliesOn ?? (signs ? own.run : '-')}`);
     return;
@@ -345,6 +350,7 @@ async function main() {
   const limit = undeclaredLimit(entries.filter((entry) => entry.kind === ARCHIVE_KIND).length);
   if (dropped.length > limit) {
     console.log(`::warning::${args.scope}: ${dropped.length} archive pages kept so far were not rendered by a build of the whole archive (usually up to ${limit}) — published without them, addresses in the log`);
+    notice(`${dropped.length} pagine d'archivio conservate finora non sono state rifatte da una build completa (di solito al massimo ${limit}), prime ${Math.min(20, dropped.length)}: ${dropped.slice(0, 20).join(' ')}`);
   }
   if (losses.length === 0) return;
   for (const [file, reason] of losses.slice(0, 10)) console.error(`[shard-retained] ${file}: ${reason}`);

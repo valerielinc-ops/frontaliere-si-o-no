@@ -100,6 +100,11 @@ describe('archive lane in the jobs SEO build', () => {
     const torn = await whole(shortBuild(reference, {}, { broken: true }), /part of the archive could not be read/);
     expect(fs.existsSync(torn.list)).toBe(false);
     expect(footerOf(torn.manifest)).not.toHaveProperty('archive');
+    // Nor one that is not in the checkout: the postings did not disappear.
+    const bare = await shortBuild(reference, {}, { missing: true });
+    expect(bare.archive).toMatch(/part of the archive could not be read/);
+    expect(fs.existsSync(bare.list)).toBe(false);
+    expect(footerOf(bare.manifest)).not.toHaveProperty('archive');
     // One page replaced since: that one is rendered, the others are not.
     const page = Object.keys(reference.tree).find((file) => /alfa-bern\/index\.html$/.test(file) && file.startsWith(`${scope}/`))!;
     const one = await shortBuild(reference, { rewritten: [path.dirname(page)] });
