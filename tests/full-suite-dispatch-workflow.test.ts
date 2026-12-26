@@ -159,7 +159,7 @@ describe('full-suite-dispatch.yml: la suite è intera e il rosso resta rosso', (
     expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain('tests/run-related-tests-selection.test.ts');
     expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain('tests/generated-content-parses.test.ts');
     expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain('tests/live-data-test-guard.test.ts');
-    expect(VITEST_SLOW_TEST_EXCLUSIONS).not.toContain('tests/generate-crawler-group-workflows.test.ts');
+    expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain('tests/generate-crawler-group-workflows.test.ts');
     expect(VITEST_CONFIG).toContain('...VITEST_SLOW_TEST_EXCLUSIONS');
     expect(RELATED_RUNNER).toContain('...VITEST_SLOW_TEST_EXCLUSIONS');
     expect(LIVE_DATA_GUARD).toContain('new Set(VITEST_SLOW_TEST_EXCLUSIONS)');
