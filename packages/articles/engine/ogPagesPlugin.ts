@@ -29,7 +29,6 @@ import { ARTICLE_SECTION_DESCRIPTORS, SITE_RENDERED_ARTICLE_SECTION_DESCRIPTORS,
 import { ARTICLE_ROBOTS_INDEX_ENHANCED } from './shared/robotsDirective';
 import { hasArticleBodyPromptPlaceholder } from './shared/articleBodyQuality';
 import { ARTICLE_NOINDEX_TARGET_MARKER } from './shared/articleNoindexTargetMarker.mjs';
-import { publicArticleByline } from './shared/publicByline.mjs';
 import { ARTICLE_INDEX_EXCLUSIONS_FILES, articleIndexExclusionKey, loadArticleIndexExclusions } from './shared/articleIndexExclusions.mjs';
 import { readImageIntrinsicSize } from './shared/imageIntrinsicSize';
 import { parseStaticArticleTranslationSource, parseStaticBlogBodySource } from './shared/articleStaticSource.mjs';
@@ -928,10 +927,8 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  || seoDateMod;
 
  if (cp.startsWith(SECTION.canonicalPrefix)) {
- const { authorSlug = '', authorName = '' } = publicArticleByline({
-  authorSlug: articleAuthorSlugById[articleId] || '',
-  authorName: articleAuthorNameById[articleId] || '',
- });
+ const authorSlug = articleAuthorSlugById[articleId] || '';
+ const authorName = articleAuthorNameById[articleId] || '';
  const aiAssisted = articleAiAssistedById[articleId];
  entries.push({ key, articleId, title, desc, keywords, ogT, ogD, path: cp, img: im, imgW: imSize.width, imgH: imSize.height, datePub, dateMod, sdType, sdAuthorHasId, sdBlock, authorSlug, authorName, aiAssisted });
  }
