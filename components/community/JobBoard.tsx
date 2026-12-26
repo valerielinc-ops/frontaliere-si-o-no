@@ -105,6 +105,8 @@ import {
 import { normalizeSearchText, buildStemmedHaystack, stemSearchToken } from '@/services/textUtils';
 import { professionSynonymText } from '@/services/professionSynonyms';
 import { findJobSearchCorrection } from '@/services/jobSearchTypo';
+import { jobSectorFamily, jobSectorFamilyLabel, jobSectorOptions } from '@/services/jobSectorFamily';
+import { jobListUrlParams, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
 import {
  addJobSearchLocationTokens,
  addJobBoardAutocompleteSuggestions,
@@ -2486,6 +2488,9 @@ function queryMatchesJob(job: JobListing, query: string, locale: Locale): boolea
  return queryTokens.every((token) => haystack.includes(token));
 }
 
+const TICINO_QUICK_LOCATIONS = ['Lugano', 'Mendrisio', 'Bellinzona', 'Locarno', 'Chiasso']
+  .map((label) => ({ value: label.toLowerCase(), label }));
+
 /** Date-range facet → lookback window. Module-level because both the strict
  * tier and the build-seed tier derive their cutoff from it; inline copies would
  * be the same literal in two places. */
@@ -3421,8 +3426,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const [selectedCategory, setSelectedCategory] = useState<JobCategory | 'all'>('all');
  const [selectedContract, setSelectedContract] = useState<ContractType | 'all'>('all');
  const [selectedCompany, setSelectedCompany] = useState<string>('all');
- const [selectedDateRange, setSelectedDateRange] = useState<DateRange>('all');
- const [selectedLocation, setSelectedLocation] = useState<string>('all');
+ const [selectedDateRange, setSelectedDateRange] = useState<DateRange>(() => readJobListUrlState().dateRange);
+ const [selectedLocation, setSelectedLocation] = useState<string>(() => readJobListUrlState().location);
+ const [sortMode, setSortMode] = useState<JobListSort>(() => readJobListUrlState().sort);
  const [selectedSector, setSelectedSector] = useState<string>('all');
  const [showNewOnly, setShowNewOnly] = useState(false);
  // INP: defer the filter atoms that feed the heavy job-filtering memos, exactly
@@ -4217,6 +4223,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // reserved prefix is not a search landing either.
  const next = (isBridgePage || isSeededExpiredDetail ? null : parseJobRouteSearchFilter(initialJobSlug, jobs)) || readSearchQueryFromUrl();
  const nextPage = readPageFromUrl();
+ const restored = readJobListUrlState();
+ setSelectedLocation(restored.location);
+ setSelectedDateRange(restored.dateRange);
+ setSortMode(restored.sort);
  applySearchQuery((prev) => (prev === next ? prev : next));
  setPage(nextPage);
  // Query changes are refreshed exactly once by the deferred-filter effect
@@ -4570,6 +4580,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return { value, label };
  });
  }, [jobs]);
+ // Quick location chips follow the canton on screen.
+ const quickLocations = (initialFilterCanton || getDefaultCantonForVisit()) === 'TI'
+  ? TICINO_QUICK_LOCATIONS
+  : uniqueLocalities.slice(0, TICINO_QUICK_LOCATIONS.length);
 
  // City landing slugs use locale-independent keys (for example `basel` and
  // `geneve`). Prefer the spelling already present in the job data; the slug
@@ -4603,22 +4617,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ? [selectedBoardAlertLocation]
    : [];
 
- const uniqueSectors = useMemo(() => {
- const counts = new Map<string, number>();
- for (const job of jobs) {
- const sec = (job.sector || '').trim();
- if (sec) {
- const key = sec.toLowerCase();
- counts.set(key, (counts.get(key) || 0) + 1);
- }
- }
- return Array.from(counts.entries())
- .sort((a, b) => b[1] - a[1])
- .map(([key]) => {
- const job = jobs.find(j => (j.sector || '').toLowerCase() === key);
- return job?.sector || key;
- });
- }, [jobs]);
+ const uniqueSectors = useMemo(() => jobSectorOptions(jobs, locale), [jobs, locale]);
+ const selectedSectorFamily = selectedSector === 'all' ? null : jobSectorFamily(selectedSector);
+ const selectedSectorName = selectedSectorFamily ? jobSectorFamilyLabel(selectedSectorFamily, locale) : '';
 
  const editorialLandingDescriptor = useMemo(
  () => resolveEditorialJobLandingDescriptor(initialJobSlug || ''),
@@ -4709,7 +4710,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    : sanitizeHouseAdContextLabel(t(`jobBoard.filter.${selectedCategory}`).replace(/^[^\p{L}\p{N}]+/u, ''), 40);
   const sectorLabel = selectedSector === 'all'
    ? undefined
-   : sanitizeHouseAdContextLabel(uniqueSectors.find((sector) => sector.toLowerCase() === selectedSector) || selectedSector, 40);
+   : sanitizeHouseAdContextLabel(selectedSectorName, 40);
   const place = sanitizeHouseAdContextLabel(filteredLocality || cantonLabel, 36);
   return {
    source: 'job_filter',
@@ -4858,6 +4859,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Trigger: single-job-detail view, logged-in user with email, feature flag on,
  // localStorage gating allows it, AND no existing alert covers this category.
  const isJobDetailView = selectedJob !== null;
+ // A job page keeps its own address: only the list writes its filters there.
+ useEffect(() => {
+  if (isJobDetailView) return;
+  syncQueryParamsToUrl(jobListUrlParams({ location: selectedLocation, dateRange: selectedDateRange, sort: sortMode }));
+ }, [isJobDetailView, selectedLocation, selectedDateRange, sortMode]);
  const candidateProposalId = selectedJob ? candidateProposalIdFromSearch(locationSearch || '') : null;
  const candidateProposalJobPanel = selectedJob && candidateProposalId && (
   <Suspense fallback={null}>
@@ -5165,8 +5171,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  const boardFilterAlertSectorLabel = useMemo(() => {
  if (selectedSector === 'all') return '';
- return uniqueSectors.find((sector) => sector.toLowerCase() === selectedSector) || selectedSector;
- }, [selectedSector, uniqueSectors]);
+ return selectedSectorName;
+ }, [selectedSector, selectedSectorName]);
 
  const boardFilterAlertContext = selectedCategory !== 'all'
  ? 'category'
@@ -5808,7 +5814,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  if (deferredSelectedContract !== 'all' && job.contract !== deferredSelectedContract) return false;
  if (deferredSelectedCompany !== 'all' && job.company.toLowerCase() !== deferredSelectedCompany) return false;
  if (deferredSelectedLocation !== 'all' && normalizeLocalityKey(job.addressLocality || '') !== deferredSelectedLocation) return false;
- if (deferredSelectedSector !== 'all' && (job.sector || '').toLowerCase() !== deferredSelectedSector) return false;
+ if (deferredSelectedSector !== 'all' && jobSectorFamily(job.sector) !== jobSectorFamily(deferredSelectedSector)) return false;
  if (!isJobWithinDateRange(job, cutoff)) return false;
  if (deferredShowNewOnly && !isJobNewAt(job, now)) return false;
  // "Salvati" view (#4466): same mechanics as the new-only pill — an
@@ -6467,9 +6473,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
  });
  const returnVisitNewJobs = returnVisitNewJobsDerivation.value;
  const returnVisitResultsPending = deferredShowSinceLastVisitOnly && returnVisitNewJobsDerivation.pending;
+ const deferredSortMode = useDeferredValue(sortMode);
  const filteredJobs = useMemo(
-  () => deferredShowSinceLastVisitOnly ? returnVisitNewJobs : preReturnVisitFilteredJobs,
-  [deferredShowSinceLastVisitOnly, preReturnVisitFilteredJobs, returnVisitNewJobs],
+() => {
+ const list = deferredShowSinceLastVisitOnly ? returnVisitNewJobs : preReturnVisitFilteredJobs;
+ if (deferredSortMode === 'relevance') return list;
+ return orderFeaturedFirstJobs(sortJobList(list, deferredSortMode, (job, sort) => {
+  if (sort === 'date') {
+   const { postedAt, firstSeenAt } = cachedJobDates(job);
+   return postedAt || firstSeenAt;
+  }
+  // Only CHF figures compare; the others go last.
+  return job.currency === 'EUR' ? 0 : ((Number(job.salaryMin) || 0) + (Number(job.salaryMax) || Number(job.salaryMin) || 0)) / 2;
+ }));
+},
+[deferredShowSinceLastVisitOnly, preReturnVisitFilteredJobs, returnVisitNewJobs, deferredSortMode],
  );
 
  // Count only the pre-return-filter result set, so the action's number and its
@@ -7511,7 +7529,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  : searchHeadingQuery
  ? t('jobBoard.searchPageTitle', { query: searchHeadingQuery })
  : selectedSector !== 'all'
- ? `${selectedSector} — ${t('jobBoard.title', cantonI18n)}`
+ ? `${jobSectorFamilyLabel(jobSectorFamily(selectedSector), locale)} — ${t('jobBoard.title', cantonI18n)}`
  : selectedLocation !== 'all'
  ? `${selectedLocation} — ${t('jobBoard.title', cantonI18n)}`
  : t('jobBoard.title', cantonI18n);
@@ -13445,11 +13463,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  { id: 'today', group: 'date', icon: Clock, label: t('jobBoard.quickFilters.today'), active: selectedDateRange === '24h', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedDateRange((prev) => (prev === '24h' ? 'all' : '24h')); } },
  { id: '3days', group: 'date', icon: Clock, label: t('jobBoard.quickFilters.3days'), active: selectedDateRange === '3d', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedDateRange((prev) => (prev === '3d' ? 'all' : '3d')); } },
  { id: '7days', group: 'date', icon: Clock, label: t('jobBoard.quickFilters.7days'), active: selectedDateRange === '7d', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedDateRange((prev) => (prev === '7d' ? 'all' : '7d')); } },
- { id: 'lugano', group: 'location', icon: MapPin, label: 'Lugano', active: selectedLocation === 'lugano', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'lugano' ? 'all' : 'lugano')); } },
- { id: 'mendrisio', group: 'location', icon: MapPin, label: 'Mendrisio', active: selectedLocation === 'mendrisio', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'mendrisio' ? 'all' : 'mendrisio')); } },
- { id: 'bellinzona', group: 'location', icon: MapPin, label: 'Bellinzona', active: selectedLocation === 'bellinzona', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'bellinzona' ? 'all' : 'bellinzona')); } },
- { id: 'locarno', group: 'location', icon: MapPin, label: 'Locarno', active: selectedLocation === 'locarno', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'locarno' ? 'all' : 'locarno')); } },
- { id: 'chiasso', group: 'location', icon: MapPin, label: 'Chiasso', active: selectedLocation === 'chiasso', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'chiasso' ? 'all' : 'chiasso')); } },
+ ...quickLocations.map(({ value, label }) => ({ id: value, group: 'location' as const, icon: MapPin, label, active: selectedLocation === value, action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === value ? 'all' : value)); } })),
  ]} />
  </div>
  </div>
@@ -13587,7 +13601,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  <div className="relative">
  <select
- value={selectedSector}
+ value={selectedSectorFamily ? uniqueSectors.find((sec) => sec.family === selectedSectorFamily)?.value ?? 'all' : 'all'}
  onChange={(e) => { jobBoardSearchResumeInteractionRef.current = true; setSelectedSector(e.target.value); }}
  className={`w-full appearance-none pl-3 pr-8 py-2.5 min-h-[44px] text-sm rounded-xl border transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-transparent truncate ${
  selectedSector !== 'all'
@@ -13598,9 +13612,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  >
  <option value="all">{t('jobBoard.filter.allSectors')}</option>
  {uniqueSectors.map((sec) => (
- <option key={sec} value={sec.toLowerCase()}>
- {sec}
- </option>
+  <option key={sec.family} value={sec.value}>
+   {sec.label}
+  </option>
  ))}
  </select>
  <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" />
@@ -13825,6 +13839,18 @@ const JobBoard: React.FC<JobBoardProps> = ({
  ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(filteredJobs.length) })
  : t('jobBoard.resultsCount', { count: String(filteredJobs.length) })}
  </p>
+ <label className="flex items-center gap-2 text-xs sm:text-sm text-muted sm:ml-auto">
+  {t('jobBoard.sort.label')}
+  <select
+   value={sortMode}
+   onChange={(e) => { setSortMode(e.target.value as JobListSort); setPage(1); setMobileJobLimit(10); }}
+   className="min-h-[44px] rounded-xl border border-edge bg-surface px-2 text-sm text-heading focus-visible:ring-2 focus-visible:ring-accent"
+  >
+   <option value="relevance">{t('jobBoard.sort.relevance')}</option>
+   <option value="date">{t('jobBoard.sort.date')}</option>
+   <option value="salary">{t('jobBoard.sort.salary')}</option>
+  </select>
+ </label>
  {!isMobile && renderPagination()}
  </div>
 
