@@ -46,6 +46,8 @@ export const PUBLIC_CONFIG_KEYS = [
   'CLARITY_PROJECT_ID',
   'ENABLE_CALCULATOR_CONSULTING_CTA',
   'ENABLE_CALCULATOR_PAYWALL',
+  // «Quanto mettere da parte» nel calcolatore: `true` lo mostra. Off by default.
+  'CALCULATOR_SET_ASIDE_ENABLED',
   'ENABLE_JOB_ALERTS',
   'ENABLE_JOB_PERSONALIZATION',
   // Firebase Web API key: public client configuration, never a server secret.
