@@ -73,7 +73,13 @@ export async function restOfBuild(site: string): Promise<void> {
   // The last one waits for the fuel pages, which this site does not have.
   (await import('../../build-plugins/shared/buildSignals')).resolveFuelDailyPagesFlushed();
   for (const [file, name, ...options] of REST_OF_BUILD) {
-    const { closeBundle } = (await import(`../../build-plugins/${file}.ts`))[name](site, ...options);
+    const { configResolved, closeBundle } = (await import(`../../build-plugins/${file}.ts`))[name](site, ...options);
+    // Where a plugin without the site argument learns its folder: without it, it writes in the dist of the repo.
+    configResolved?.({ root: site, build: { outDir: 'dist' } });
     await (closeBundle.handler ?? closeBundle).call({ warn: console.warn });
   }
+  const { enumerateCantonOrphanRedirects } = await import('../../build-plugins/cantonOrphanRedirectsPlugin');
+  const redirects = enumerateCantonOrphanRedirects().map(({ from }) => path.join(site, 'dist', from, 'index.html'));
+  expect(redirects.length).toBeGreaterThan(0);
+  expect(redirects.filter((file) => !fs.existsSync(file)), 'the canton redirects are in this site, not in the repo').toEqual([]);
 }
