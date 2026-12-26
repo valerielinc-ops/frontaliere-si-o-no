@@ -32,10 +32,22 @@ for (const kind of ['valid', 'missing', 'invalid', 'future', 'deadline-only', 'l
     const dateLabel = kind === 'future' ? `15 giugno ${year + 3}` : kind === 'long-year' ? `15 giugno ${year}0` : kind === 'year-suffix' ? `15 giugno ${year}junk` : date;
     const html = `<article class="job-position"><h4>Tecnico</h4>${['missing', 'deadline-only'].includes(kind) ? '' : `Data di pubblicazione <span>${dateLabel}</span>`}Data di chiusura <span>15 giugno ${year + 3}</span></article>`;
     const normalizeSpace = (s: string) => String(s).replace(/\s+/g, ' ').trim();
+    const decodeHtmlEntities = (s: string) => s;
+    const isTrustedDomain = declaration('ail', 'isTrustedDomain', {});
+    const pdfLinksOf = declaration('ail', 'pdfLinksOf', {
+      normalizeSpace, decodeHtmlEntities, isTrustedDomain, BASE_URL: 'https://ail.ch',
+    });
     const parseItalianDate = declaration('ail', 'parseItalianDate', { ITALIAN_MONTHS: { giugno: '06', aprile: '04' } });
-    const parseListingPage = declaration('ail', 'parseListingPage', { ...common, parseItalianDate, normalizeSpace, decodeHtmlEntities: (s: string) => s, BASE_URL: 'https://ail.ch', CAREERS_URL: 'https://ail.ch/jobs' });
+    const parseListingPage = declaration('ail', 'parseListingPage', { ...common, parseItalianDate, pdfLinksOf, normalizeSpace, decodeHtmlEntities, BASE_URL: 'https://ail.ch', CAREERS_URL: 'https://ail.ch/jobs' });
     const classifyAilListingHtml = declaration('ail', 'classifyAilListingHtml', { parseListingPage, normalizeSpace, decodeHtmlEntities: (s: string) => s, AIL_EMPTY_SOURCE_RE: /^al momento\s+non ci sono\s+posizioni\s+aperte[.!]?$/i });
-    const producer = declaration('ail', 'fetchAilJobs', { ...common, SUMMARY_COUNTS, parseListingPage, classifyAilListingHtml, AJAX_URL: 'https://ail.ch/ajax', CAREERS_URL: 'https://ail.ch/jobs', fetchPage: async () => ({ html, fetchOutcome: 'ok' }), buildAilDescriptionFields: () => ({ description: '', descriptionByLocale: {}, sourceLang: 'it' }), slugify: () => 'tecnico', detectCategory: () => 'engineering', detectEmploymentType: () => 'full-time', detectExperienceLevel: () => 'mid' });
+    const producer = declaration('ail', 'fetchAilJobs', {
+      ...common, SUMMARY_COUNTS, parseListingPage, classifyAilListingHtml,
+      ailPostingUrls: declaration('ail', 'ailPostingUrls', { CAREERS_URL: 'https://ail.ch/jobs' }),
+      AJAX_URL: 'https://ail.ch/ajax', CAREERS_URL: 'https://ail.ch/jobs',
+      fetchPage: async () => ({ html, fetchOutcome: 'ok' }),
+      buildAilDescriptionFields: () => ({ description: '', descriptionByLocale: {}, sourceLang: 'it' }),
+      slugify: () => 'tecnico', detectCategory: () => 'engineering', detectEmploymentType: () => 'full-time', detectExperienceLevel: () => 'mid',
+    });
     const pending = producer(); await vi.runAllTimersAsync(); const jobs = await pending;
     expect(jobs).toHaveLength(1);
     expect(jobs[0]).toMatchObject(kind === 'valid' ? { datePosted: `${year}-06-15`, postedDate: `${year}-06-15`, postingDateSource: 'reported' } : unknown);

@@ -44,8 +44,10 @@ async function crawl(company: string, suffix: string, dates: Record<string, unkn
     isWorkModeLocationLabel: () => false, SWISS_LOCATION_RE: /Zurich/,
     fetchPersonioJobs: async () => [job], fetchGreenhouseJobs: async () => [job],
   };
-  const fetchJobListings = company !== 'felfel' ? realFunction(company, 'fetchJobListings', deps) : undefined;
-  return realFunction(company, `fetchAll${suffix}Jobs`, { ...deps, fetchJobListings })();
+  const attachFetchMetadata = company === 'scandit' ? realFunction(company, 'attachFetchMetadata') : undefined;
+  const producerDeps = { ...deps, attachFetchMetadata };
+  const fetchJobListings = company !== 'felfel' ? realFunction(company, 'fetchJobListings', producerDeps) : undefined;
+  return realFunction(company, `fetchAll${suffix}Jobs`, { ...producerDeps, fetchJobListings })();
 }
 describe.each(families)('%s publication provenance consumer', (company, suffix) => {
   it.each([

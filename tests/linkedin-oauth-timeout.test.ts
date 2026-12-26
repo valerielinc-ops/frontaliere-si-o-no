@@ -11,7 +11,7 @@ describe('LinkedIn OAuth callback', () => {
     const exchange = source.slice(handlerStart, exchangeEnd);
 
     expect(exchangeEnd).toBeGreaterThan(handlerStart);
-    expect(source).toContain('const LINKEDIN_REQUEST_TIMEOUT_MS = 30_000;');
+    expect(source).toContain('const LINKEDIN_REQUEST_TIMEOUT_MS = 12_000;');
     expect(exchange).toContain('signal: AbortSignal.timeout(LINKEDIN_REQUEST_TIMEOUT_MS)');
   });
 });
