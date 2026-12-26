@@ -5685,7 +5685,7 @@
       "companyDomain": "pdag.ch",
       "title": "Dipl. Pflegefachfrau / Pflegefachmann HF/FH Klinik für Forensische Psychiatrie",
       "titleByLocale": {
-        "it": "Dipl. Pflegefachfrau / Pflegefachmann HF/FH Klinik per Forensische Psychiatrie",
+        "it": "Dipl. Pflegesfachfrau / Pflegesfachmann HF/FH Klinik für Forensische Psychiatric",
         "en": "Dipl. Nursing specialist HF/FH Clinic for Forensic Psychiatry",
         "de": "Dipl. Pflegefachfrau / Pflegefachmann HF/FH Klinik für Forensische Psychiatrie",
         "fr": "Dipl. Spécialiste des soins infirmiers HF/FH Clinique de psychiatrie légale"
@@ -5747,7 +5747,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-20T21:05:33.069Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "pdag-10152eacf03b",

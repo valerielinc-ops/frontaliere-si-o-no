@@ -216,15 +216,18 @@
       "en": {
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2": "BE",
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern": "BE",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662": "BE"
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662": "BE",
+        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern-870a5ecd": "BE"
       },
       "fr": {
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2": "BE",
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern": "BE",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662": "BE"
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662": "BE",
+        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern-870a5ecd": "BE"
       },
       "de": {
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662": "BE"
+        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662": "BE",
+        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern-870a5ecd": "BE"
       }
     },
     "postalCode": "3004",
@@ -885,7 +888,10 @@
       "ticketkontrolleur-in-und-kundenberatung-postauto-bern-e8435e89",
       "ticket-controller-in-and-customer-advice-postauto-ag-interlaken-73cd4759",
       "controleur-de-billetterie-in-et-conseil-client-postauto-ag-bern-acb2e27d",
-      "controleur-de-billetterie-in-et-conseil-client-postauto-ag-interlaken-b6e39134"
+      "controleur-de-billetterie-in-et-conseil-client-postauto-ag-interlaken-b6e39134",
+      "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
+      "ticket-inspector-and-customer-advisory-services-postauto-ag-bern",
+      "controleur-euse-de-billets-et-conseil-a-la-clientele-postauto-ag-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -909,7 +915,8 @@
         "controleur-de-billetterie-in-et-conseil-client-postauto-ag-interlaken",
         "ticket-controller-in-and-customer-advice-postauto-ag-bern",
         "controleur-de-billetterie-in-et-conseil-client-postauto-ag-bern",
-        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken"
+        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken",
+        "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken"
       ],
       "en": [
         "ticket-inspector-and-customer-service-advisor-postauto-ag-brugg-ag",
@@ -930,7 +937,8 @@
         "ticketkontrolleur-in-e-kundenberatung-postauto-ag-interlaken-198c27b5",
         "controleur-de-billetterie-in-et-conseil-client-postauto-ag-interlaken",
         "controleur-de-billetterie-in-et-conseil-client-postauto-ag-bern",
-        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken"
+        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken",
+        "ticket-inspector-and-customer-advisory-services-postauto-ag-bern"
       ],
       "fr": [
         "controleur-euse-de-billets-et-conseil-a-la-clientele-postauto-ag-brugg-ag",
@@ -951,7 +959,8 @@
         "ticketkontrolleur-in-e-kundenberatung-postauto-ag-interlaken-198c27b5",
         "ticket-controller-in-and-customer-advice-postauto-ag-interlaken",
         "ticket-controller-in-and-customer-advice-postauto-ag-bern",
-        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken"
+        "ticketkontrolleur-in-und-kundenberatung-postauto-interlaken",
+        "controleur-euse-de-billets-et-conseil-a-la-clientele-postauto-ag-bern"
       ],
       "de": [
         "ticketkontrolleur-in-und-kundenberatung-postauto-brugg-ag",
@@ -966,7 +975,8 @@
         "ticket-controller-in-and-customer-advice-postauto-ag-interlaken",
         "controleur-de-billetterie-in-et-conseil-client-postauto-ag-interlaken",
         "ticket-controller-in-and-customer-advice-postauto-ag-bern",
-        "controleur-de-billetterie-in-et-conseil-client-postauto-ag-bern"
+        "controleur-de-billetterie-in-et-conseil-client-postauto-ag-bern",
+        "ticketkontrolleur-in-und-kundenberatung-postauto-bern"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -1014,7 +1024,8 @@
         "ticketkontrolleur-in-e-kundenberatung-postauto-ag-interlaken-198c27b5": "BE",
         "controleur-de-billetterie-in-et-conseil-client-postauto-ag-interlaken": "BE",
         "controleur-de-billetterie-in-et-conseil-client-postauto-ag-bern": "BE",
-        "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-brugg-ag": "BE"
+        "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-brugg-ag": "BE",
+        "ticket-inspector-and-customer-advisory-services-postauto-ag-bern": "BE"
       },
       "de": {
         "ticketkontrolleur-in-und-kundenberatung-postauto-brugg-ag": "AG",
@@ -1031,7 +1042,8 @@
         "controleur-de-billetterie-in-et-conseil-client-postauto-ag-interlaken": "BE",
         "ticket-controller-in-and-customer-advice-postauto-ag-bern": "BE",
         "controleur-de-billetterie-in-et-conseil-client-postauto-ag-bern": "BE",
-        "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-brugg-ag": "BE"
+        "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-brugg-ag": "BE",
+        "ticketkontrolleur-in-und-kundenberatung-postauto-bern": "BE"
       },
       "fr": {
         "controleur-euse-de-billets-et-conseil-a-la-clientele-postauto-ag-brugg-ag": "AG",
@@ -1053,7 +1065,8 @@
         "ticketkontrolleur-in-e-kundenberatung-postauto-ag-interlaken-198c27b5": "BE",
         "ticket-controller-in-and-customer-advice-postauto-ag-interlaken": "BE",
         "ticket-controller-in-and-customer-advice-postauto-ag-bern": "BE",
-        "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-brugg-ag": "BE"
+        "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-brugg-ag": "BE",
+        "controleur-euse-de-billets-et-conseil-a-la-clientele-postauto-ag-bern": "BE"
       }
     },
     "postalCode": "3800",
@@ -1094,6 +1107,32 @@
         "sourceIdentity": "url:https://job.post.ch/default/job/ticketkontrolleurin-und-kundenberatung/75337-de_de",
         "firstSeenAt": "2026-08-03T22:23:10.749Z",
         "title": "Ticketkontrolleur:in und Kundenberatung"
+      }
+    ],
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
+        "path": "/cerca-lavoro-ticino/controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
+        "path": "/en/find-jobs-bern/controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
+        "canton": "BE"
+      },
+      {
+        "locale": "de",
+        "slug": "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
+        "path": "/de/jobs-in-bern/controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
+        "canton": "BE"
+      },
+      {
+        "locale": "fr",
+        "slug": "controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
+        "path": "/fr/trouver-emploi-berne/controllore-trice-dei-biglietti-e-consulenza-alla-clientela-postauto-ag-interlaken",
+        "canton": "BE"
       }
     ]
   },
