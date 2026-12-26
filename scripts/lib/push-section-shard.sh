@@ -363,7 +363,9 @@ main_push_gate() {
     return 0
   fi
   main_lease="$tip"
-  if [ "$delta_applied" = 1 ] && [ "$tip" != "$delta_base_sha" ]; then
+  # A tree built as changes to a commit replaces that commit only. The fast
+  # overlay is one too.
+  if { [ "$delta_applied" = 1 ] || [ "$fast_overlay" = 1 ]; } && [ "$tip" != "$delta_base_sha" ]; then
     retained_stop 'another publication arrived in the meantime'
     return 1
   fi
