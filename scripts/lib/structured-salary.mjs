@@ -1,3 +1,4 @@
+import { statedYearlySalaryBand } from './posting-salary-band.mjs';
 import { estimateSwissSalary, isSectorEstimate, isTrainingEstimate } from './salary-estimation.mjs';
 import { isTrainingJob } from './training-role.mjs';
 
@@ -209,9 +210,18 @@ export function ensureStructuredSalary(job) {
   const estimatedFingerprintMax = reducedEstimate ? reducedEstimate.max : estimated.max;
   const isEstimateFingerprint =
     hasExisting && matchesEstimateFingerprint(existingMin, existingMax, estimatedFingerprintMin, estimatedFingerprintMax);
-  const salarySource = hasExisting && !isEstimateFingerprint ? 'reported' : 'estimated';
+  let salarySource = hasExisting && !isEstimateFingerprint ? 'reported' : 'estimated';
 
   const currency = normalizeCurrency(job);
+
+  // A band the posting states in words («Lohnband 80'000 - 100'000 CHF») wins
+  // over our estimate. It never replaces a figure the source structured.
+  const stated = salarySource === 'estimated' && currency === 'CHF' ? statedYearlySalaryBand(job.description) : null;
+  if (stated) {
+    minValue = stated.min;
+    maxValue = stated.max;
+    salarySource = 'reported';
+  }
   const next = {
     ...job,
     salaryMin: minValue,
