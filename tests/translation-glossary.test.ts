@@ -1195,3 +1195,31 @@ it('translates exact section labels and normalizes German inclusive intern title
   expect(translateJobSectionLabel('Weitere Aufgaben erledigen', 'it')).toBeUndefined();
   expect(normalizeGermanGenderForms('Rechtspraktikant*innen – Austria')).toBe('Rechtspraktikant – Austria');
 });
+
+it.each(['ENOENT', 'EACCES'])('continues title translation when the gazetteer returns %s', async (code) => {
+  const readFileSync = vi.fn(() => {
+    throw Object.assign(new Error('gazetteer unavailable'), { code });
+  });
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  vi.resetModules();
+  vi.doMock('node:fs', async (importOriginal) => ({
+    ...await importOriginal<typeof import('node:fs')>(),
+    readFileSync,
+  }));
+  try {
+    const { maskProtectedTokens, restoreProtectedTokens } = await import('../scripts/lib/translation-glossary.mjs');
+    const title = 'Mechanische Wartung (m/w/d) Meilen';
+    const masked = maskProtectedTokens(title, { protectTitleLocation: true });
+    expect(masked).toEqual(maskProtectedTokens(title));
+    expect(restoreProtectedTokens('Manutenzione meccanica ZQX0XQZ miglia', masked.tokens, 'it'))
+      .toBe('Manutenzione meccanica (m/f/d) miglia');
+    expect(maskProtectedTokens(title, { protectTitleLocation: true })).toEqual(masked);
+    expect(readFileSync).toHaveBeenCalledOnce();
+    expect(warn).toHaveBeenCalledOnce();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining(code));
+  } finally {
+    vi.doUnmock('node:fs');
+    vi.resetModules();
+    warn.mockRestore();
+  }
+});

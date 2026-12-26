@@ -561,25 +561,27 @@ export function localizeGenderTrigraphs(text = '', locale = '') {
     });
 }
 
-/**
- * Replace every gender trigraph with an opaque sentinel BEFORE translation.
- *
- * @param {string} text
- * @returns {{ text: string, tokens: Array<{placeholder: string, raw: string,
- *            hasThird: boolean, thirdMarker: string, upper: boolean,
- *            bracketed: boolean}> }}
- *   `tokens` is empty (and `text` is returned byte-identical) when there is
- *   nothing to protect — the overwhelmingly common case, so the cascade sends
- *   unmodified text unless a trigraph is actually present.
- */
 let municipalityNames;
 function swissMunicipalityNames() {
-  municipalityNames ??= new Set(JSON.parse(readFileSync(
-    new URL('../../data/swiss-municipality-map.json', import.meta.url), 'utf8',
-  )).municipalities.map(({ name }) => name));
+  if (municipalityNames) return municipalityNames;
+  try {
+    municipalityNames = new Set(JSON.parse(readFileSync(
+      new URL('../../data/swiss-municipality-map.json', import.meta.url), 'utf8',
+    )).municipalities.map(({ name }) => name));
+  } catch (error) {
+    municipalityNames = new Set();
+    console.warn(`[translation-glossary] Swiss municipality protection unavailable (${error.code || error.name}): data/swiss-municipality-map.json`);
+  }
   return municipalityNames;
 }
 
+/**
+ * Mask gender markers and, optionally, a recognized title location before translation.
+ *
+ * @param {string} text
+ * @param {{protectTitleLocation?: boolean}} [options]
+ * @returns {{text: string, tokens: Array}} The provider input and tokens for restoration.
+ */
 export function maskProtectedTokens(text = '', { protectTitleLocation = false } = {}) {
   const input = String(text ?? '');
   if (!input) return { text: input, tokens: [] };
@@ -1480,20 +1482,6 @@ function hasMeaningfulText(value = '') {
   return /[\p{L}\p{N}]/u.test(String(value ?? ''));
 }
 
-/**
- * The single exit transform for BOTH translation entry points: restore
- * protected tokens, apply the protected-term glossary, strip placeholder
- * debris. Kept as one exported function so the two callers cannot drift.
- *
- * @param {Object} args
- * @param {string} args.sourceText       Original source-language text (the
- *          glossary triggers are matched against this, UNMASKED).
- * @param {string} args.translatedText   Raw translator output.
- * @param {string} args.targetLang       it/en/de/fr.
- * @param {('title'|'description')} [args.fieldType='title']
- * @param {Array} [args.protectedTokens=[]]  From `maskProtectedTokens`.
- * @returns {string} Corrected text, or '' when nothing meaningful survives.
- */
 const sectionLabels = [
   [/^(?:Aufgaben|Mansioni|Responsibilities|Missions):?$/i, {
     it: 'Mansioni', en: 'Responsibilities', de: 'Aufgaben', fr: 'Missions',
@@ -1509,6 +1497,20 @@ export function translateJobSectionLabel(text, locale) {
   return label && (text.endsWith(':') ? `${label}:` : label);
 }
 
+/**
+ * The single exit transform for the translation entry points: restore
+ * protected tokens, apply the protected-term glossary, strip placeholder
+ * debris. Kept as one exported function so callers cannot drift.
+ *
+ * @param {Object} args
+ * @param {string} args.sourceText       Original source-language text (the
+ *          glossary triggers are matched against this, UNMASKED).
+ * @param {string} args.translatedText   Raw translator output.
+ * @param {string} args.targetLang       it/en/de/fr.
+ * @param {('title'|'description')} [args.fieldType='title']
+ * @param {Array} [args.protectedTokens=[]]  From `maskProtectedTokens`.
+ * @returns {string} Corrected text, or '' when nothing meaningful survives.
+ */
 export function finalizeTranslatedText({
   sourceText,
   translatedText,
