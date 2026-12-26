@@ -417,11 +417,12 @@
     <!-- First paint only, until index.css swaps in (home CLS). Unstyled, the
          discovery links form one unbreakable line (~500px): mobile Chrome widens
          the layout viewport and the fixed shell reflows when the sheet lands.
-         The rest anticipates preflight and the utilities of the static <main>.
-         The layer is declared before index.css, so it ranks below Tailwind's
-         layers and every unlayered rule: keep this block ahead of the
-         stylesheet. Separate <style> because the minifier of the block above
-         (clean-css) drops the closing brace of @layer. -->
+         The rest anticipates preflight and the utilities of the static main
+         element. The layer is declared before index.css, so it ranks below
+         Tailwind's layers and every unlayered rule: keep this block ahead of
+         the stylesheet. Separate style element because the minifier of the
+         block above (clean-css) drops the closing brace of @layer. Write no
+         literal tags here: build steps match them inside comments too. -->
     <style>
       @layer ft-first-paint {
         *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }

@@ -18,6 +18,7 @@ import {
   renderHomeExpiredArchiveLink,
   renderHomeNewJobsBlock,
 } from '@/build-plugins/shared/homeNewJobs';
+import { minifyHtml } from '@/build-plugins/shared/htmlMinify';
 import { injectHomepageSeoContent, renderLocaleRootShell } from '@/build-plugins/staticPagesPlugin';
 
 const template = fs.readFileSync(path.resolve(__dirname, '../../index.html'), 'utf8');
@@ -33,8 +34,19 @@ describe('homepage first-paint layer', () => {
     expect(before).not.toMatch(/<link[^>]+rel="stylesheet"/);
   });
 
-  it('survives the critical CSS minifier untouched (clean-css breaks @layer)', async () => {
-    await expect(minifyRootCriticalIndexCss(template)).resolves.toContain(block);
+  it('survives the CSS minifier (clean-css breaks @layer) and the HTML minifier', async () => {
+    expect(block).not.toBe('');
+    const built = await minifyRootCriticalIndexCss(template);
+    expect(built).toContain(block);
+    // A literal style tag in a comment would be masked up to the next closing
+    // tag, then dropped with the comment, taking this block with it.
+    expect(minifyHtml(built)).toContain(block);
+  });
+
+  it('leaves the static main element as the first main tag of the built page', async () => {
+    // Link plugins inject after the first match, comments included.
+    const built = await minifyRootCriticalIndexCss(template);
+    expect(built.match(/<main\b[^>]*>/)?.[0]).toBe('<main id="main-content">');
   });
 
   it('anticipates preflight', () => {
