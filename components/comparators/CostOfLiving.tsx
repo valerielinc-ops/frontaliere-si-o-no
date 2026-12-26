@@ -4,10 +4,10 @@ import { Home, TrendingDown, TrendingUp, MapPin, Train, Zap, Wifi, Utensils, Hea
 import { lazyRetry } from '@/services/lazyRetry';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
+import { TICINO_AVERAGE_PREMIUM_SOURCE_URL, ticinoAdultAveragePremium } from '@/services/ticinoAveragePremium';
 import { useTranslation } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import { useExchangeRate } from '@/services/exchangeRateService';
-import { TICINO_AVERAGE_PREMIUM_SOURCE_URL, ticinoAdultAveragePremium } from '@/services/ticinoAveragePremium';
 import DataFreshness from '@/components/shared/DataFreshness';
 
 interface CityData {
