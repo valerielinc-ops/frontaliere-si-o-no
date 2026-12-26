@@ -12,7 +12,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { checkArchiveUnion } from '../scripts/ci/archive-union-check.mjs';
 import { chooseArchivePlan, completeLedgers, jobShards, readShard } from '../scripts/ci/expired-archive-plan.mjs';
 import { describeRetainedList } from '../scripts/ci/shard-retained.mjs';
-import { parseArchiveSignature, parseExpiredArchivePlan } from '../scripts/lib/expired-archive-lane.mjs';
+import { EXPIRED_ARCHIVE_REVISION, expiredLedgerArtifactName, parseArchiveSignature, parseExpiredArchivePlan } from '../scripts/lib/expired-archive-lane.mjs';
 import { sweep, type Sweep } from './helpers/expiredSweepSite';
 
 let root: string;
@@ -243,6 +243,9 @@ describe('choice of the build', () => {
     const all = (artifacts: object[]) => completeLedgers([artifacts, artifacts, artifacts, artifacts] as never).map(({ run }: { run: string }) => run);
     expect(all([artifact(1), artifact(2, 'branch'), artifact(3, 'main', true)])).toEqual(['1']);
     expect(completeLedgers([[artifact(1)], [artifact(1)], [artifact(1)], []] as never)).toEqual([]);
+    // The name asked for has the revision in it: raised, there is no ledger yet and every page is rendered.
+    expect(expiredLedgerArtifactName('de')).toBe(`expired-archive-ledger-r${EXPIRED_ARCHIVE_REVISION}-de`);
+    expect(chooseArchivePlan({ ledgers: [], shards: [], now: new Date() } as never)).toMatchObject({ mode: 'complete' });
   });
 
   it('knows the job shards and reads only a well-formed signature', () => {
