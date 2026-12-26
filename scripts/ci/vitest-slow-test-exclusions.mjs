@@ -18,6 +18,7 @@ export const VITEST_PUBLICATION_SAFETY_TESTS = Object.freeze([
   'tests/build-plugins/job-board-hub-output.test.ts',
   'tests/build-plugins/job-canon-active-owner-render.test.ts',
   'tests/check-cron-count-literals.test.ts',
+  'tests/checkout-sparse-profiles.test.ts',
   'tests/crawler-group-generation-finalizer.test.ts',
   'tests/deploy-cdn-ordering-gate.test.ts',
   'tests/events-derived-dataset-reconcile.test.ts',

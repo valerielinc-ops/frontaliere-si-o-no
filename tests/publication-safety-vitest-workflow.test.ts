@@ -24,6 +24,10 @@ const REQUIRED_PUBLICATION_SOURCES = [
   'scripts/lib/push-section-shard.sh',
   'scripts/ci/check-cron-count-literals.mjs',
   'scripts/ci/technical-operations-audit.mjs',
+  'scripts/ci/apply-checkout-profiles.mjs',
+  'scripts/ci/checkout-profile-analyzer.mjs',
+  'scripts/ci/verify-checkout-profiles.mjs',
+  'scripts/lib/source-comments.mjs',
   'scripts/ci/shard-*.mjs',
   'scripts/ci/expired-archive-*.mjs',
   'scripts/lib/expired-archive-lane.mjs',
@@ -42,6 +46,7 @@ const REQUIRED_PUBLICATION_TESTS = [
 const ADDITIONAL_DATA_PUBLICATION_TESTS = [
   'tests/assisted-application-privacy-preflight.test.ts',
   'tests/check-cron-count-literals.test.ts',
+  'tests/checkout-sparse-profiles.test.ts',
   'tests/crawler-group-generation-finalizer.test.ts',
   'tests/generate-crawler-group-workflows.test.ts',
   'tests/live-data-test-guard.test.ts',
@@ -73,7 +78,7 @@ describe('publication-safety-vitest.yml', () => {
     const run = String(SAFETY_STEP.run ?? '');
     const job = DOC.jobs['publication-safety'];
     expect(new Set(VITEST_PUBLICATION_SAFETY_TESTS).size).toBe(VITEST_PUBLICATION_SAFETY_TESTS.length);
-    expect(VITEST_PUBLICATION_SAFETY_TESTS.length).toBeGreaterThanOrEqual(45);
+    expect(VITEST_PUBLICATION_SAFETY_TESTS.length).toBeGreaterThanOrEqual(46);
     for (const file of VITEST_PUBLICATION_SAFETY_TESTS) {
       expect(run).toContain(file);
       expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);

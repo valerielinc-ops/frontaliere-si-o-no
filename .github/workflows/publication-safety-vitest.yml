@@ -27,6 +27,8 @@ on:
       - 'scripts/ci/expired-archive-*.mjs'
       - 'scripts/ci/crawler-group-launcher.mjs'
       - 'scripts/ci/check-cron-count-literals.mjs'
+      - 'scripts/ci/apply-checkout-profiles.mjs'
+      - 'scripts/ci/checkout-profile-analyzer.mjs'
       - 'scripts/ci/corpus-wide-tests.mjs'
       - 'scripts/ci/live-data-test-guard.mjs'
       - 'scripts/ci/reconcile-data-refresh-main.mjs'
@@ -34,6 +36,7 @@ on:
       - 'scripts/ci/technical-operations-audit.mjs'
       - 'scripts/ci/section-tree-layout-preflight.mjs'
       - 'scripts/ci/shard-*.mjs'
+      - 'scripts/ci/verify-checkout-profiles.mjs'
       - 'scripts/lib/expired-archive-lane.mjs'
       - 'scripts/lib/expired-jobs-archive.mjs'
       - 'scripts/lib/crawler-generation-*.mjs'
@@ -52,6 +55,7 @@ on:
       - 'scripts/lib/section-tree-layout-registry.mjs'
       - 'scripts/lib/section-tree-layout-stage.mjs'
       - 'scripts/lib/shard-git-helpers.sh'
+      - 'scripts/lib/source-comments.mjs'
       - 'scripts/lib/ticino-tree-fanout.sh'
       - 'scripts/lib/unescape-ts-string.mjs'
       - 'scripts/lib/weisse-arena-job-parser.mjs'
@@ -67,6 +71,7 @@ on:
       - 'tests/build-plugins/job-board-hub-output.test.ts'
       - 'tests/build-plugins/job-canon-active-owner-render.test.ts'
       - 'tests/check-cron-count-literals.test.ts'
+      - 'tests/checkout-sparse-profiles.test.ts'
       - 'tests/crawler-group-generation-finalizer.test.ts'
       - 'tests/deploy-cdn-ordering-gate.test.ts'
       - 'tests/events-derived-dataset-reconcile.test.ts'
@@ -153,6 +158,7 @@ jobs:
             tests/build-plugins/job-board-hub-output.test.ts \
             tests/build-plugins/job-canon-active-owner-render.test.ts \
             tests/check-cron-count-literals.test.ts \
+            tests/checkout-sparse-profiles.test.ts \
             tests/crawler-group-generation-finalizer.test.ts \
             tests/deploy-cdn-ordering-gate.test.ts \
             tests/events-derived-dataset-reconcile.test.ts \
