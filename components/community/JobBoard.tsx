@@ -5,6 +5,7 @@ import { useConciergeProposalAction } from '@/hooks/useConciergeProposalAction';
 import { conciergeServiceHref } from '@/services/applicationConciergeNavigation';
 import { CANDIDATE_PROPOSAL_ANCHOR, candidateProposalIdFromSearch } from '../../functions/src/candidateProposalLink.js';
 import { resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.mjs';
+import { LONG_ONLINE_DAYS, NEW_DECLARED_MAX_DAYS } from '@/services/jobAge';
 import { jobDisplayTitle, jobSearchTitleText, localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
 import { resolveRolloutPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
 import { buildSwissCityMapHref as buildSwissCityMapRoute } from '@/services/jobMapRoutes';
@@ -215,7 +216,7 @@ import {
  ChevronsLeft,
  ChevronsRight,
  Clock,
- Euro,
+ Banknote,
  Eye,
  Heart,
  Loader2,
@@ -400,6 +401,8 @@ import {
  isMultiLocation,
  normalizeJobCategory,
  normalizeJobContract,
+ declaredJobContract,
+ type DeclaredContractType,
  resolveCompanyLogoUrl,
 } from '@/services/jobDataNormalization';
 import {
@@ -929,7 +932,17 @@ const CATEGORY_EMOJI: Record<JobCategory, string> = {
  other: '📌',
 };
 
-const contractLabelKey: Record<ContractType, string> = {
+/** The same four sentences JobBridgeView, JobExpiredView and the static page carry. */
+const COMPANY_MONITORING_COPY: Record<Locale, string> = {
+ it: 'Frontaliere Ticino ha scovato questa opportunità nel monitoraggio aziende.',
+ en: 'Frontaliere Ticino discovered this opportunity through company monitoring.',
+ de: 'Frontaliere Ticino hat diese Möglichkeit im Unternehmensmonitoring entdeckt.',
+ fr: 'Frontaliere Ticino a repéré cette opportunité dans le suivi des entreprises.',
+};
+
+const contractLabelKey: Record<DeclaredContractType, string> = {
+ permanent: 'permanent',
+ 'fixed-term': 'fixedTerm',
  'full-time': 'fullTime',
  'part-time': 'partTime',
  temporary: 'temporary',
@@ -1034,7 +1047,7 @@ export function normalizeIncomingJob(raw: any): JobListing {
  location: String(raw?.location || '').trim() || DEFAULT_CANTON_DISPLAY,
  canton: String(raw?.canton || '').trim() || DEFAULT_CANTON,
  category: normalizeJobCategory(raw?.category, `${title} ${String(raw?.department || '')}`) as JobCategory,
- contract: normalizeJobContract(raw?.contract, title, description) as ContractType,
+ contract: normalizeJobContract(raw?.contract, title) as ContractType,
  sourceContract: String(raw?.contract || '').trim() || undefined,
  // These values are source-owned JobPosting fields. Keep them explicit in the
  // normalized listing so the selected-job SPA schema receives the same values
@@ -1182,9 +1195,10 @@ export function formatSalary(
  return suffix ? `${range} ${suffix}` : range;
 }
 
-function contractTranslationKey(job: Pick<JobListing, 'contract' | 'title' | 'description'>): string {
- const normalized = normalizeJobContract(job.contract, job.title, job.description) as ContractType;
- return `jobBoard.contract.${contractLabelKey[normalized]}`;
+/** Null when the listing declares no contract: then nothing is shown. */
+export function contractTranslationKey(job: Pick<JobListing, 'sourceContract' | 'title'>): string | null {
+ const declared = declaredJobContract(job.sourceContract, job.title);
+ return declared ? `jobBoard.contract.${contractLabelKey[declared]}` : null;
 }
 
 function categoryTranslationKey(job: Pick<JobListing, 'category' | 'title'>): string {
@@ -2440,7 +2454,7 @@ export function computeExpiredSimilarJobs(expired: ExpiredJob, pool: JobListing[
   location: job.location,
   // Same canton as `href`, so a tap and an opened link land on the same page.
   canton: resolveJobCanton(job),
-  contract: job.contract,
+  contract: job.sourceContract,
   postingDateSource: job.postingDateSource,
   datePosted: job.datePosted,
   postedDate: job.postedDate,
@@ -2516,10 +2530,16 @@ export function isJobWithinDateRange(job: JobDateFields, cutoff: number): boolea
 
 const NEW_JOB_MS = 72 * 60 * 60 * 1000;
 
-/** Newness follows first discovery, so a later recrawl cannot renew a listing. */
+/**
+ * Newness follows first discovery, so a later recrawl cannot renew a listing.
+ * A declared date, when there is one, must be recent too: «Nuovo» beside
+ * «2315 giorni fa» is false however lately we found the listing.
+ */
 export function isJobNewAt(job: JobDateFields, now: number): boolean {
- const firstSeen = cachedJobDates(job).firstSeenAt;
- return Number.isFinite(firstSeen) && now - firstSeen < NEW_JOB_MS;
+ const { firstSeenAt, postedAt } = cachedJobDates(job);
+ return Number.isFinite(firstSeenAt) && now - firstSeenAt < NEW_JOB_MS
+  // firstParsableMs gives 0 for a listing with no declared date.
+  && (postedAt === 0 || now - postedAt <= NEW_DECLARED_MAX_DAYS * 86400000);
 }
 
 // --- Memoized JobCard to avoid re-renders on filter/sort ---
@@ -2611,7 +2631,7 @@ const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, lo
  )}
  {salary && (
  <span className="mt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-success">
- <Euro className="w-3.5 h-3.5" />
+ <Banknote className="w-3.5 h-3.5" />
  {salary}
  </span>
  )}
@@ -2623,9 +2643,9 @@ const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, lo
  <MapPin className="w-3 h-3" />
  {isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : job.location}
  </span>
- <span className="px-1.5 py-0.5 rounded bg-surface-raised text-subtle">
- {t(contractTranslationKey(job))}
- </span>
+ {contractTranslationKey(job) && <span className="px-1.5 py-0.5 rounded bg-surface-raised text-subtle">
+ {t(contractTranslationKey(job)!)}
+ </span>}
  <span className="inline-flex items-center gap-1">
  <Clock className="w-3 h-3" />
  {postedLabel}
@@ -2928,9 +2948,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ? (isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton, locale))
    : null,
   salary: formatSalary(job, locale),
-  contract: job.sourceContract || job.employmentType || job.contractType
-   ? t(contractTranslationKey(job))
-   : null,
+  contract: contractTranslationKey(job) ? t(contractTranslationKey(job)!) : null,
   description: String(job.descriptionByLocale?.[locale] ?? job.description ?? '').trim(),
  });
  // Paid offer as the fallback of an Offerwall that could not load
@@ -7514,6 +7532,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const diff = Math.floor((Date.now() - new Date(dateStr).getTime()) / 86400000);
  if (diff === 0) return t('jobBoard.today');
  if (diff === 1) return t('jobBoard.yesterday');
+ if (diff > LONG_ONLINE_DAYS) return t('jobBoard.onlineLongTime');
  return t('jobBoard.daysAgo', { days: String(diff) });
  };
 
@@ -11512,7 +11531,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const jobLocation = selectedJob.location || '';
  const jobCategory = selectedJob.category || '';
  const gateSalary = formatSalary(selectedJob, locale);
- const gateContract = t(contractTranslationKey(selectedJob));
+ const gateContractKey = contractTranslationKey(selectedJob);
  const gatePosted = daysSincePosted(selectedJob.displayPostingDate);
  const gateIsNew = isNewJob(selectedJob);
  const logoUrl = cdnImageUrl(resolveCompanyLogoUrl(selectedJob));
@@ -11663,8 +11682,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {jobCategory && jobCategory !== 'other' && (
  <span className="inline-flex items-center gap-1"><Briefcase size={14} />{t(categoryTranslationKey(selectedJob))}</span>
  )}
- {gateSalary && <span className="inline-flex items-center gap-1 font-semibold text-success"><Euro size={14} />{gateSalary}</span>}
- <span className="inline-flex items-center gap-1"><Clock size={14} />{gateContract}</span>
+ {gateSalary && <span className="inline-flex items-center gap-1 font-semibold text-success"><Banknote size={14} />{gateSalary}</span>}
+ {gateContractKey && <span className="inline-flex items-center gap-1"><Clock size={14} />{t(gateContractKey)}</span>}
  <span className={`inline-flex items-center gap-1${gateIsNew ? ' font-semibold text-accent' : ''}`}><Calendar size={14} />{gatePosted}</span>
  </div>
  </div>
@@ -11960,7 +11979,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {companyName} · {jobLocation} ({selectedJob.canton})
  </p>
  <p className="text-sm text-muted mt-2">
- Frontaliere Ticino ha scovato questa opportunità nel monitoraggio aziende.
+ {COMPANY_MONITORING_COPY[locale]}
  </p>
  </div>
  </div>
@@ -12032,7 +12051,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  )}
  {jobSalary && (
  <span className="mt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-success">
- <Euro className="w-3.5 h-3.5" />
+ <Banknote className="w-3.5 h-3.5" />
  {jobSalary}
  </span>
  )}
@@ -12043,9 +12062,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <MapPin className="w-3 h-3" />
  {isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : job.location}
  </span>
- <span className="px-1.5 py-0.5 rounded bg-surface-raised text-subtle">
- {t(contractTranslationKey(job))}
- </span>
+ {contractTranslationKey(job) && <span className="px-1.5 py-0.5 rounded bg-surface-raised text-subtle">
+ {t(contractTranslationKey(job)!)}
+ </span>}
  <span className="inline-flex items-center gap-1">
  <Clock className="w-3 h-3" />
  {daysSincePosted(job.displayPostingDate)}
@@ -12402,7 +12421,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <p className="hybrid-ab-sub">{selectedJob.company} · {selectedJob.location} ({selectedJob.canton})</p>
  <div className="hybrid-ab-meta">
  <span>{`${JOB_META_LABELS[jobMetaLocale(locale)].category}: ${t(categoryTranslationKey(selectedJob))}`}</span>
- <span>{`${JOB_META_LABELS[jobMetaLocale(locale)].contract}: ${t(contractTranslationKey(selectedJob))}`}</span>
+ {contractTranslationKey(selectedJob) && <span>{`${JOB_META_LABELS[jobMetaLocale(locale)].contract}: ${t(contractTranslationKey(selectedJob)!)}`}</span>}
  <span>{`${JOB_META_LABELS[jobMetaLocale(locale)].salary}: ${salary || JOB_META_LABELS[jobMetaLocale(locale)].notSpecified}`}</span>
  <span className="coverage">{`Coverage parser: ${parserCoverage}%`}</span>
  </div>
@@ -12478,7 +12497,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
                       // (same mapping the JobPosting structured data uses) so the claim
                       // pre-fill seeds it instead of leaving it at the FULL_TIME default.
                       const employmentType = CONTRACT_TO_EMPLOYMENT_TYPE[
-                        normalizeJobContract(selectedJob.contract, selectedJob.title, selectedJob.description)
+                        normalizeJobContract(selectedJob.contract, selectedJob.title)
                       ];
                       // The publish form's salary inputs are CHF-only (submit hard-codes
                       // currency: 'CHF'). Only seed salary from CHF crawled listings — an
@@ -12663,9 +12682,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <JobDetailMetaPill tone="neutral">
  {t(categoryTranslationKey(selectedJob))}
  </JobDetailMetaPill>
- <JobDetailMetaPill tone="accent">
- {t(contractTranslationKey(selectedJob))}
- </JobDetailMetaPill>
+ {contractTranslationKey(selectedJob) && <JobDetailMetaPill tone="accent">
+ {t(contractTranslationKey(selectedJob)!)}
+ </JobDetailMetaPill>}
  <JobDetailMetaPill tone="success">
  {daysSincePosted(selectedJob.displayPostingDate)}
  </JobDetailMetaPill>
@@ -12677,7 +12696,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </JobDetailMetaPill>
  )}
  {salary && (
- <JobDetailMetaPill tone="success" icon={<Euro className="w-3 h-3" />}>
+ <JobDetailMetaPill tone="success" icon={<Banknote className="w-3 h-3" />}>
  {salary}
  </JobDetailMetaPill>
  )}
@@ -12864,12 +12883,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {locationSnapshot?.locality || selectedJob.location}
  </dd>
  </div>
- <div className="rounded-lg bg-surface-alt p-2 text-center">
+ {contractTranslationKey(selectedJob) && <div className="rounded-lg bg-surface-alt p-2 text-center">
  <dt className="uppercase tracking-wide text-[10px] text-muted">{t('jobBoard.snapshot.contract')}</dt>
  <dd className="font-semibold font-display text-strong mt-0.5 leading-tight">
- {t(contractTranslationKey(selectedJob))}
+ {t(contractTranslationKey(selectedJob)!)}
  </dd>
- </div>
+ </div>}
  <div className="rounded-lg bg-surface-alt p-2 text-center">
  <dt className="uppercase tracking-wide text-[10px] text-muted">{t('jobBoard.snapshot.published')}</dt>
  <dd className="font-semibold font-display text-strong mt-0.5 leading-tight">
@@ -12932,7 +12951,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  width={28}
  height={28}
  loading="lazy"
- onError={handleCompanyLogoError} /> ) : ( <Building2 className="w-4 h-4 text-muted" /> )} </div> <div className="min-w-0"> <h3 className="text-sm font-bold font-display text-heading">{t('jobBoard.companyHeading')}</h3> <p className="text-sm text-subtle mt-1"> {selectedJob.company} · {selectedJob.location} ({selectedJob.canton}) </p> <p className="text-sm text-muted mt-2"> {/* BLOCK-B: Regionalize for national expansion — currently hardcodes Ticino/Tessin text */} Frontaliere Ticino ha scovato questa opportunità nel monitoraggio aziende. </p> </div> </div> </a> <div className="flex flex-wrap gap-3 pt-1">
+ onError={handleCompanyLogoError} /> ) : ( <Building2 className="w-4 h-4 text-muted" /> )} </div> <div className="min-w-0"> <h3 className="text-sm font-bold font-display text-heading">{t('jobBoard.companyHeading')}</h3> <p className="text-sm text-subtle mt-1"> {selectedJob.company} · {selectedJob.location} ({selectedJob.canton}) </p> <p className="text-sm text-muted mt-2"> {/* BLOCK-B: Regionalize for national expansion — currently hardcodes Ticino/Tessin text */} {COMPANY_MONITORING_COPY[locale]} </p> </div> </div> </a> <div className="flex flex-wrap gap-3 pt-1">
  <button onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-sm font-semibold font-display bg-accent hover:bg-accent-hover text-on-accent rounded-lg transition-colors" >
  <ArrowUpRight className="w-4 h-4" />
  {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.apply')}
@@ -12973,7 +12992,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  )}
- </article> <aside className="hidden lg:block lg:col-span-4"> <div className="sticky top-20 space-y-4"> <Callout status="accent" icon={<Briefcase size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.snapshotTitle')} </div> <div className="mt-3 space-y-2 text-xs text-subtle"> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.location')}</span> <div className="text-right"> <div className="font-semibold font-display text-strong"> {locationSnapshot?.locality || selectedJob.location} </div> {locationSnapshot?.postalCode && ( <div className="text-[11px] text-muted leading-tight mt-0.5"> {t('jobBoard.snapshot.postalCode')}: {locationSnapshot.postalCode} </div> )} </div> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.contract')}</span> <span className="font-semibold font-display text-strong"> {t(contractTranslationKey(selectedJob))} </span> </div> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.published')}</span> <span className="font-semibold font-display text-strong">{daysSincePosted(selectedJob.displayPostingDate)}</span> </div> {locationSnapshot?.crossings && locationSnapshot.crossings.length > 0 && ( <div className="pt-2 border-t border-edge/60"> <div className="mb-1.5 text-xs font-semibold font-display uppercase tracking-wide text-muted"> {t('jobBoard.snapshot.borderCrossings')} </div> <div className="space-y-1"> {locationSnapshot.crossings.map((crossing) => ( <a key={crossing.id} href={buildPath({ activeTab: 'guida', guidaSubTab: 'border', borderCrossing: crossing.id, }, locale)} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2.5 min-h-[44px] lg:min-h-0 lg:py-1.5 bg-surface-alt hover:bg-surface-raised/50 text-body transition-colors" > <span className="font-medium font-display leading-tight">{crossing.name}</span> <ArrowUpRight className="w-3 h-3 text-muted" /> </a> ))} </div> </div> )} </div> </Callout> {canonicalContent.process.length > 0 && timelineSections.length === 0 && ( <Callout status="info" icon={<Calendar size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.process} </div> <ul className="mt-2 space-y-1.5 pl-4 list-disc marker:text-info "> {canonicalContent.process.map((item, i) => ( <li key={i} className="text-sm leading-relaxed text-subtle">{item}</li> ))} </ul> </Callout> )} <Callout status="success" icon={<Users size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.adviceTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.adviceDescription')} </p> <button onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-lg" > {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.adviceCta')} </button> </Callout> {relatedSearches.length > 0 && ( <Callout status="accent" icon={<Search size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.keywords} </div> <div className="mt-2 flex flex-wrap gap-2"> {relatedSearches.map((keyword, i) => { const searchHref = buildPath({ activeTab: 'job-board' as any, jobBoardCanton: JOB_BOARD_CANTON_AGGREGATE, jobSlug: buildSearchSlug(keyword, locale) }, locale); return ( <a key={i} href={searchHref} onClick={(e) => { e.preventDefault(); navigateToRelatedSearch(keyword); }} className="text-xs px-2.5 py-1.5 min-h-[44px] inline-flex items-center rounded-full bg-accent-subtle text-accent border border-accent-border" > {keyword} </a> ); })} </div> </Callout> )} {salaryEstimateWidget} {sectorContextWidget} <Suspense fallback={null}><PartnerRecommendations context="jobs" maxCards={1} /></Suspense> {isDesktopLg && ( <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_SIDEBAR.slot} adFormat={AD_SLOTS.JOBDETAIL_SIDEBAR.format} fullWidthResponsive className="mt-2" /> )}<Callout status="accent" icon={<Mail size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.publishTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.publishDescription', cantonI18n)} </p> <button onClick={onPostJob} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display border border-accent-border text-accent rounded-lg hover:bg-accent-subtle" > {t('jobBoard.publishCta')} </button> </Callout> </div> </aside> </div> {/* ── Right Rail (desktop xl only) ── */} <aside className={RAIL_ASIDE_CLASS_X}> <Suspense fallback={null}><ArticleRailAdStack side="right" onEmptyResolved={onRightEmptyResolved} /></Suspense> </aside> </div> {/* AdSense — job detail end multiplex */} <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.slot} adFormat={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.format} className="mt-6 mb-4" /> {relatedJobs.length > 0 && ( <section className="rounded-2xl border border-edge bg-surface p-5"> <h2 className="text-lg font-bold font-display text-heading mb-4">{t('jobBoard.relatedTitle')}</h2> <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"> {relatedJobs.flatMap((job, relIdx) => { const jobLogo = companyLogoUrl(job); const card = ( <div key={buildListingDedupKey(job)} className="relative"> <a ref={jobLinkRef} href={buildJobPath(job)} onClick={(e) => { if (selectedJob) { Analytics.trackJobMatchSimilarClick(selectedJob.slug || '', job.slug || '', describeSimilarJobMatchReason(selectedJob, job), relIdx); } openDetail(job, false, e); }} className="flex flex-col justify-center w-full h-full text-left rounded-xl border border-edge p-3 pr-12 hover:border-accent-border hover:bg-surface-raised/40 transition-colors" > <div className="flex items-start gap-3"> <div className="w-12 h-12 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0"> {jobLogo ? ( <img src={jobLogo} alt={`Logo ${job.company}`} className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" onError={handleCompanyLogoError} />
+ </article> <aside className="hidden lg:block lg:col-span-4"> <div className="sticky top-20 space-y-4"> <Callout status="accent" icon={<Briefcase size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.snapshotTitle')} </div> <div className="mt-3 space-y-2 text-xs text-subtle"> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.location')}</span> <div className="text-right"> <div className="font-semibold font-display text-strong"> {locationSnapshot?.locality || selectedJob.location} </div> {locationSnapshot?.postalCode && ( <div className="text-[11px] text-muted leading-tight mt-0.5"> {t('jobBoard.snapshot.postalCode')}: {locationSnapshot.postalCode} </div> )} </div> </div> {contractTranslationKey(selectedJob) && <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.contract')}</span> <span className="font-semibold font-display text-strong"> {t(contractTranslationKey(selectedJob)!)} </span> </div>} <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.published')}</span> <span className="font-semibold font-display text-strong">{daysSincePosted(selectedJob.displayPostingDate)}</span> </div> {locationSnapshot?.crossings && locationSnapshot.crossings.length > 0 && ( <div className="pt-2 border-t border-edge/60"> <div className="mb-1.5 text-xs font-semibold font-display uppercase tracking-wide text-muted"> {t('jobBoard.snapshot.borderCrossings')} </div> <div className="space-y-1"> {locationSnapshot.crossings.map((crossing) => ( <a key={crossing.id} href={buildPath({ activeTab: 'guida', guidaSubTab: 'border', borderCrossing: crossing.id, }, locale)} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2.5 min-h-[44px] lg:min-h-0 lg:py-1.5 bg-surface-alt hover:bg-surface-raised/50 text-body transition-colors" > <span className="font-medium font-display leading-tight">{crossing.name}</span> <ArrowUpRight className="w-3 h-3 text-muted" /> </a> ))} </div> </div> )} </div> </Callout> {canonicalContent.process.length > 0 && timelineSections.length === 0 && ( <Callout status="info" icon={<Calendar size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.process} </div> <ul className="mt-2 space-y-1.5 pl-4 list-disc marker:text-info "> {canonicalContent.process.map((item, i) => ( <li key={i} className="text-sm leading-relaxed text-subtle">{item}</li> ))} </ul> </Callout> )} <Callout status="success" icon={<Users size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.adviceTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.adviceDescription')} </p> <button onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-lg" > {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.adviceCta')} </button> </Callout> {relatedSearches.length > 0 && ( <Callout status="accent" icon={<Search size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.keywords} </div> <div className="mt-2 flex flex-wrap gap-2"> {relatedSearches.map((keyword, i) => { const searchHref = buildPath({ activeTab: 'job-board' as any, jobBoardCanton: JOB_BOARD_CANTON_AGGREGATE, jobSlug: buildSearchSlug(keyword, locale) }, locale); return ( <a key={i} href={searchHref} onClick={(e) => { e.preventDefault(); navigateToRelatedSearch(keyword); }} className="text-xs px-2.5 py-1.5 min-h-[44px] inline-flex items-center rounded-full bg-accent-subtle text-accent border border-accent-border" > {keyword} </a> ); })} </div> </Callout> )} {salaryEstimateWidget} {sectorContextWidget} <Suspense fallback={null}><PartnerRecommendations context="jobs" maxCards={1} /></Suspense> {isDesktopLg && ( <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_SIDEBAR.slot} adFormat={AD_SLOTS.JOBDETAIL_SIDEBAR.format} fullWidthResponsive className="mt-2" /> )}<Callout status="accent" icon={<Mail size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.publishTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.publishDescription', cantonI18n)} </p> <button onClick={onPostJob} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display border border-accent-border text-accent rounded-lg hover:bg-accent-subtle" > {t('jobBoard.publishCta')} </button> </Callout> </div> </aside> </div> {/* ── Right Rail (desktop xl only) ── */} <aside className={RAIL_ASIDE_CLASS_X}> <Suspense fallback={null}><ArticleRailAdStack side="right" onEmptyResolved={onRightEmptyResolved} /></Suspense> </aside> </div> {/* AdSense — job detail end multiplex */} <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.slot} adFormat={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.format} className="mt-6 mb-4" /> {relatedJobs.length > 0 && ( <section className="rounded-2xl border border-edge bg-surface p-5"> <h2 className="text-lg font-bold font-display text-heading mb-4">{t('jobBoard.relatedTitle')}</h2> <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"> {relatedJobs.flatMap((job, relIdx) => { const jobLogo = companyLogoUrl(job); const card = ( <div key={buildListingDedupKey(job)} className="relative"> <a ref={jobLinkRef} href={buildJobPath(job)} onClick={(e) => { if (selectedJob) { Analytics.trackJobMatchSimilarClick(selectedJob.slug || '', job.slug || '', describeSimilarJobMatchReason(selectedJob, job), relIdx); } openDetail(job, false, e); }} className="flex flex-col justify-center w-full h-full text-left rounded-xl border border-edge p-3 pr-12 hover:border-accent-border hover:bg-surface-raised/40 transition-colors" > <div className="flex items-start gap-3"> <div className="w-12 h-12 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0"> {jobLogo ? ( <img src={jobLogo} alt={`Logo ${job.company}`} className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" onError={handleCompanyLogoError} />
  ) : (
  <Building2 className="w-5 h-5 text-muted" />
  )}
