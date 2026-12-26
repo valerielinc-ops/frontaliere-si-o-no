@@ -1,0 +1,98 @@
+{
+  "key": "averecura",
+  "label": "averecura",
+  "generatedAt": "2026-12-26T21:20:28.880Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "averecura",
+    "seedUrls": [
+      "https://app.reflinejobs.io/3034/0072/index.html"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://app.reflinejobs.io/3034/0072/index.html"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 4148,
+  "avgDurationMs": 4148,
+  "durationHistory": [
+    4148
+  ],
+  "newJobs": [
+    {
+      "id": "averecura-f93327af8563",
+      "slug": "stationsleitung-geriatrie-100-gossau-zh-averecura-ch",
+      "company": "averecura",
+      "companyKey": "averecura",
+      "companyDomain": "app.reflinejobs.io",
+      "title": "Stationsleitung Geriatrie 100%",
+      "location": "Gossau, ZH",
+      "canton": "ZH",
+      "url": "https://app.reflinejobs.io/3034/0072/index.html",
+      "source": "averecura Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-26T21:20:25.387Z",
+      "addressLocality": "Gossau",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8625",
+      "streetAddress": "Laufenbachstrasse 21",
+      "category": "health",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-07-28T06:58:34.728000+00:00",
+      "postedDate": "2026-07-28T06:58:34.728000+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://app.reflinejobs.io/3034/0072/index.html",
+      "needsRetranslation": true,
+      "salaryMin": 90500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-25T21:20:25.387Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-26T21:20:25.387Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+}

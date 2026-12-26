@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { filterResolvableCandidates } from '../scripts/discover-404s-via-cloudflare.mjs';
+import { createInspectionBatch } from '../scripts/discover-404s-via-inspection.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const read = (relativePath: string) => readFileSync(resolve(ROOT, relativePath), 'utf8');
@@ -181,4 +182,20 @@ describe('Cloudflare 404 candidate boundary', () => {
     expect(result).toMatchObject({ skipped: 1, lowCount: 1, unresolved: 1 });
     expect(resolverCalls).toEqual(['/known-content', '/unknown-bot-family']);
   });
+});
+
+it('selects an oldest-first bounded inspection batch and retains compat membership', () => {
+  const now = Date.parse('2026-12-26T12:00:00Z');
+  const { consider, ranked } = createInspectionBatch({
+    '/fresh': { lastInspected: '2026-12-25T12:00:00Z' },
+    '/older': { lastInspected: '2026-12-01T12:00:00Z' },
+  }, { now, max: 2, minAge: 7 * 24 * 60 * 60 * 1000 });
+  consider('/fresh', false);
+  consider('/coverage', false);
+  consider('/older', false);
+  consider('/compat', true);
+  consider('/coverage', true);
+  consider('/later-tie', true);
+  expect(ranked.map(({ p, inCompat }: { p: string; inCompat: boolean }) => [p, inCompat]))
+    .toEqual([['/coverage', true], ['/compat', true]]);
 });

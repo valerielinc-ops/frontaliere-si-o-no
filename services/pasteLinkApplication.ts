@@ -12,21 +12,29 @@ export function readPasteLinkOrderId(search: string): string | null {
   return value && /^[A-Za-z0-9_-]{1,200}$/.test(value) ? value : null;
 }
 
-/** True only once Remote Config says `on`; every doubt (loading, error, off) is false, so nothing links to the page. */
-export function usePasteLinkApplicationEnabled(): boolean {
-  const [enabled, setEnabled] = useState(false);
+export type PasteLinkSwitch = 'loading' | 'on' | 'off';
+
+/** The switch as Remote Config answers it: `loading` until it does; any other value or an error is `off`. */
+export function usePasteLinkApplicationSwitch(): PasteLinkSwitch {
+  const [state, setState] = useState<PasteLinkSwitch>('loading');
   useEffect(() => {
     let cancelled = false;
     try {
       Promise.resolve(getPublicConfigValue(PASTE_LINK_APPLICATION_RC_KEY))
-        .then((value) => { if (!cancelled) setEnabled(String(value ?? '').trim().toLowerCase() === 'on'); })
-        .catch(() => { if (!cancelled) setEnabled(false); });
+        .then((value) => { if (!cancelled) setState(String(value ?? '').trim().toLowerCase() === 'on' ? 'on' : 'off'); })
+        .catch(() => { if (!cancelled) setState('off'); });
     } catch {
       // A read that cannot even start counts as «off».
+      setState('off');
     }
     return () => { cancelled = true; };
   }, []);
-  return enabled;
+  return state;
+}
+
+/** True only once Remote Config says `on`; every doubt (loading, error, off) is false, so nothing links to the page. */
+export function usePasteLinkApplicationEnabled(): boolean {
+  return usePasteLinkApplicationSwitch() === 'on';
 }
 
 /** Where a link to the page sits: one value per surface, sent as `placement` on the GA4 click event. */

@@ -9,7 +9,7 @@
  * - Analytics initialization (consent-aware, interaction-deferred)
  * - SPA pageview tracking (pushState/popstate/hashchange)
  */
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, startTransition } from 'react';
 import { initLocale, isTranslationsReady, itReady, loadTabTranslations } from '@/services/i18n';
 import { onConsentChange, isAnalyticsGranted } from '@/services/consentService';
 import type { ActiveTab } from '@/services/router';
@@ -19,6 +19,7 @@ import { Analytics, unlockAchievement, fireCalcEntryIfNeeded } from '@/services/
 import { initPostHog } from '@/services/posthog';
 import { invalidateHeaderBiddingOnNavigation } from '@/services/headerBidding';
 import { callNativeHistory } from '@/services/nativeHistoryCall';
+import { runAfterNextPaint } from '@/services/afterNextPaint';
 import { deriveAnalyticsPageContext } from '@/services/analyticsPageContext';
 import {
  DECISION_MOMENT_COMPLETED_ATTRIBUTE,
@@ -319,9 +320,12 @@ export function useUIState(activeTab: ActiveTab): UIState {
  const complete = () => {
  if (done) return;
  done = true;
- setShowDeferredHomeWidgets(true);
  events.forEach((eventName) => window.removeEventListener(eventName, complete, listenerOptions));
  clearTimeout(timer);
+ // The first tap on a page still loading must not pay for a re-render of the
+ // whole App: the tap is painted first, then the widgets arrive in a
+ // transition.
+ runAfterNextPaint(() => startTransition(() => setShowDeferredHomeWidgets(true)));
  };
  const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart'];
  const listenerOptions: AddEventListenerOptions = { passive: true };

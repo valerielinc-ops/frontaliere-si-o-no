@@ -266,6 +266,8 @@ import type { UserProfileData } from '@/components/pages/UserProfile';
 import type { ContactPrefill } from '@/components/pages/ContactPage';
 import { SubTabNav } from '@/components/navigation/SubTabNav';
 import { MobileMenuButton, MobileMenuPanel, setMobileMenuOpen } from '@/components/navigation/MobileMenu';
+import { PendingTab } from '@/components/navigation/PendingTab';
+import { runAfterNextPaint } from '@/services/afterNextPaint';
 import { MobileMenuLinks } from '@/components/navigation/MobileMenuLinks';
 import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
 import { runWhenCalculatorIdle } from '@/services/calculatorQuiet';
@@ -790,7 +792,12 @@ const App: React.FC = () => {
  // defaults to false on RC failure so links stay SHOWN.
  const killSwitches = useKillSwitches();
 
- const { inputs, setInputs, applyProfileInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(activeTab, seoLanding);
+ const { inputs, setInputs, setInputsAutomatic, applyProfileInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(
+ activeTab,
+ seoLanding,
+ // The result is on screen in the calculator and prefills the renovation comparator.
+ activeTab === 'calculator' || (activeTab === 'confronti' && confrontiSubTab === 'renovation'),
+ );
  const deferredResult = useDeferredValue(result);
  // The deferred value is useful after an existing result changes, but it must
  // not hide the first result forever when the transition is starved by other
@@ -800,9 +807,19 @@ const App: React.FC = () => {
  const isResultStale = deferredResult !== result && deferredResult !== null;
 
  // Wrap the hook's handleTabChange to also close the mobile menu
+ const pendingTabRef = useRef<ActiveTab | null>(null);
  const handleTabChange = useCallback((tab: ActiveTab) => {
  setMobileMenuOpen(false);
- navHandleTabChange(tab);
+ // Address, view and scroll still change together, but after the tap has been
+ // painted: in the click itself the new section rendered and laid out before
+ // the browser could show anything. Two quick taps: the last one wins.
+ pendingTabRef.current = tab;
+ runAfterNextPaint(() => {
+  const next = pendingTabRef.current;
+  if (!next) return;
+  pendingTabRef.current = null;
+  navHandleTabChange(next);
+ });
  }, [navHandleTabChange]);
 
  const [scopedUserProfile, setScopedUserProfile] = useState<{ uid: string | null; profile: UserProfileData | null }>({ uid: null, profile: null });
@@ -824,7 +841,7 @@ const App: React.FC = () => {
  const previousPrefill = profileAppliedInputsRef.current;
  if (previousPrefill && previousPrefill.uid !== nextUid) {
   profileAppliedInputsRef.current = null;
-  setInputs(prev => {
+  setInputsAutomatic(prev => {
    const next = { ...prev };
    for (const key of Object.keys(previousPrefill.values) as Array<keyof SimulationInputs>) {
     if (Object.is(prev[key], previousPrefill.values[key])) {
@@ -2508,7 +2525,7 @@ const App: React.FC = () => {
 
  // FRO-367: TabContentContext passes app-level state to lazy tab components.
  const tabContentValue = useMemo<TabContentState>(() => ({
- inputs, setInputs, result: visibleResult, isResultStale, handleCalculate,
+ inputs, setInputs, setInputsAutomatic, result: visibleResult, isResultStale, handleCalculate,
  showDeferredHomeWidgets, seoLanding, setSeoLanding,
  userProfile, authUser, authLoading, isPrivilegedAdmin,
  googleSignIn, facebookSignIn,
@@ -4527,6 +4544,8 @@ const App: React.FC = () => {
  className={hideSiteNavigation ? 'hidden' : 'mobile-bottom-nav fixed bottom-0 inset-x-0 z-50 md:hidden bg-surface/95 border-t border-edge/50 pb-[env(safe-area-inset-bottom,0px)]'}
  style={{ '--mobile-nav-ad-clearance': `${autoAdOverlayClearance}px` } as React.CSSProperties}
  >
+ {/* The tapped entry lights up at once; the section follows after the paint. */}
+ <PendingTab activeTab={activeTab}>{(shownTab, press) => (
  <div className="grid grid-cols-6 h-14">
  {([
  { tab: 'job-board' as const, icon: Briefcase, label: jobsNavLabel },
@@ -4536,12 +4555,12 @@ const App: React.FC = () => {
  { tab: 'guida' as const, icon: BookOpen, label: t('nav.guida.mobile') },
  { tab: 'vita' as const, icon: Home, label: t('nav.vita.mobile') },
  ] as const).map(({ tab, icon: Icon, label }) => {
- const isActive = activeTab === tab;
+ const isActive = shownTab === tab;
  return (
  <a
  key={tab}
  href={buildPath({ activeTab: tab })}
- onClick={(e) => { e.preventDefault(); handleTabChange(tab); }}
+ onClick={(e) => { e.preventDefault(); press(tab); handleTabChange(tab); }}
  className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 transition-colors no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 ${
  isActive ? 'text-accent' : 'text-tab-inactive-text'
  }`}
@@ -4555,6 +4574,7 @@ const App: React.FC = () => {
  );
  })}
  </div>
+ )}</PendingTab>
  </nav>
 
  <SafeLazy boundary="newsletter-popup"><NewsletterPopup deferGoogleButtonUntilIntent={isArticleDetailForAuth} /></SafeLazy>

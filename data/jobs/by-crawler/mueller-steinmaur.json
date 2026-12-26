@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mueller-steinmaur",
-  "assembledAt": "2026-12-25T10:17:36.499Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-26T21:57:28.935Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "mueller-steinmaur-510b014742eb",
@@ -34,7 +34,7 @@
       "url": "https://www.mueller-steinmaur.ch/job/betriebsmechanikerin-landmaschinenmechanikerin-50-100/",
       "source": "mueller-steinmaur Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:17:28.259Z",
+      "crawledAt": "2026-12-26T21:57:20.734Z",
       "addressLocality": "Steinmaur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T10:17:28.259Z",
+      "validThrough": "2027-01-25T21:57:20.734Z",
       "validThroughSource": "last-observed-window"
     }
   ]

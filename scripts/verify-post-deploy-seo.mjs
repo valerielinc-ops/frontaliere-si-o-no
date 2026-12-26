@@ -26,10 +26,12 @@
 import { readFileSync, existsSync, appendFileSync, realpathSync } from 'node:fs';
 import { createSign } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { utcDaysBefore } from './lib/analytics-settled-window.mjs';
 import { validateMandatoryJobPostingFields } from './lib/jobposting-mandatory-fields.mjs';
 import { extractRobots, isJobDetailPath } from './lib/seo-health-contract.mjs';
 import { hasJobOrphanNoindexBridgeMarker } from '../build-plugins/shared/jobOrphanNoindexBridgeMarker.mjs';
+import { readAttr, scanMarkupStartTags } from './lib/html-attr.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
 const LISTING_PATH = '/cerca-lavoro-ticino/';
@@ -191,11 +193,24 @@ export function inspectLiveJobPostingHtml(html) {
     && !malformedJobPosting
     && ['CollectionPage', 'ItemList', 'SearchResultsPage'].some(type => schemaTypes.has(type));
   const robots = extractRobots(html);
+  const expiredMain = [...scanMarkupStartTags(html, 'main')]
+    .filter(({ raw }) => readAttr(raw, 'data-expired-static-body') === 'true');
+  const archiveArticles = [...scanMarkupStartTags(html, 'article')]
+    .filter(({ raw }) => readAttr(raw, 'class').split(/\s+/).includes('ft-expired-page'));
+  const canonicalLinks = [...scanMarkupStartTags(html, 'link')]
+    .filter(({ raw }) => readAttr(raw, 'rel').toLowerCase() === 'canonical');
   return {
     isJobPage: records.length > 0 || malformedJobPosting,
     isListingPage,
     noindex: robots.noindex,
     isJobOrphanNoindexBridge: hasJobOrphanNoindexBridgeMarker(html),
+    expiredStaticPath: expiredMain.length === 1
+      ? readAttr(expiredMain[0].raw, 'data-expired-static-path')
+      : null,
+    isArchiveTemplate: archiveArticles.length === 1,
+    liveCanonical: canonicalLinks.length === 1
+      ? normalizedPublicUrl(readAttr(canonicalLinks[0].raw, 'href'))
+      : null,
     records,
     errors,
   };
@@ -262,17 +277,23 @@ async function getLiveBuildMarker() {
  */
 export function parseLiveJobSitemapSignals(xml) {
   const signals = new Map();
-  for (const match of String(xml ?? '').matchAll(/<url>([\s\S]*?)<\/url>/gi)) {
-    const entry = match[1];
-    const loc = entry.match(/<loc>\s*([^<]+?)\s*<\/loc>/i)?.[1];
-    const normalized = normalizedPublicUrl(loc);
+  const source = String(xml ?? '').trim();
+  if (!source || /<!DOCTYPE/i.test(source) || XMLValidator.validate(source) !== true) return signals;
+  const parsed = new XMLParser({
+    parseTagValue: false,
+    ignoreDeclaration: true,
+    ignorePiTags: true,
+    processEntities: false,
+  }).parse(source);
+  const entries = parsed.urlset?.url;
+  for (const entry of Array.isArray(entries) ? entries : entries ? [entries] : []) {
+    const normalized = typeof entry.loc === 'string' && normalizedPublicUrl(entry.loc);
     if (!normalized) continue;
-    const priority = entry.match(/<priority>\s*([^<]+?)\s*<\/priority>/i)?.[1]?.trim();
-    const hasLastmod = /<lastmod>\s*[^<]+?\s*<\/lastmod>/i.test(entry);
-    // jobsSeoPagesPlugin emits active detail URLs at priority 0.6 with a
-    // listing date; landing/search/company entries use other priorities or
-    // omit lastmod. Both signals are required to avoid a landing false positive.
-    signals.set(normalized, hasLastmod && priority === '0.6');
+    // Active detail URLs have the listing date and priority 0.6. The URL set
+    // can also carry listing/search/company entries with different priority.
+    const isDetail = typeof entry.lastmod === 'string' && entry.lastmod.trim() !== ''
+      && entry.priority === '0.6';
+    signals.set(normalized, isDetail || signals.get(normalized) === true);
   }
   return signals;
 }
@@ -305,6 +326,29 @@ async function inspectLivePage(pageUrl) {
   }
 }
 
+/**
+ * Confirm archive provenance independently of sitemap omissions. The crawler
+ * must have successfully read the exact canonical page on the live build and
+ * observed its noindex tag. Sitemap data plays no role in this proof.
+ */
+export function hasConfirmedExpiredJobArchive(pageUrl, live, inspection, buildTimestamp) {
+  const normalizedUrl = normalizedPublicUrl(pageUrl);
+  if (!normalizedUrl
+    || normalizedPublicUrl(inspection?.canonical) !== normalizedUrl
+    || inspection?.pageFetchState !== 'SUCCESSFUL'
+    || inspection.indexingState !== 'BLOCKED_BY_META_TAG'
+    || !Number.isFinite(buildTimestamp)
+    || buildTimestamp <= 0
+    || !crawlIsAfterBuild(inspection.crawlTime, buildTimestamp)) {
+    return false;
+  }
+
+  return live?.noindex === true
+    && live.liveCanonical === normalizedUrl
+    && live.expiredStaticPath === new URL(normalizedUrl).pathname
+    && live.isArchiveTemplate === true;
+}
+
 export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
   const detailPageSignal = isLikelyJobDetailUrl(pageUrl, sitemapSignals);
   const sitemapAvailable = sitemapSignals instanceof Map && sitemapSignals.size > 0;
@@ -318,12 +362,6 @@ export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
   if (live?.isJobPage === true) {
     return { detailPageSignal, shouldInspect: true, issue: null, skipped: false };
   }
-  // A matched legacy-job bridge may be generated before the canonical detail
-  // file is available in this shard. It is intentionally noindex and carries
-  // only navigation/breadcrumb JSON-LD; do not mistake that bridge for an
-  // active detail whose JobPosting disappeared. An authoritative active
-  // sitemap signal still wins, so an accidental noindex on a real detail is
-  // reported by the branch below.
   if (
     live?.isJobOrphanNoindexBridge === true
     && live?.noindex === true
@@ -347,6 +385,7 @@ export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
       detailPageSignal,
       shouldInspect: true,
       issue: 'missing-jobposting',
+      inspectArchive: live?.isArchiveTemplate === true && !authoritativeSitemapDetailSignal,
       skipped: false,
     };
   }
@@ -498,6 +537,8 @@ async function inspectUrl(accessToken, siteUrl, inspectionUrl) {
       richResults: result?.richResultsResult?.verdict || 'UNKNOWN',
       richResultIssues: extractRichResultsIssues(result),
       crawlTime: result?.indexStatusResult?.lastCrawlTime || null,
+      indexingState: result?.indexStatusResult?.indexingState || null,
+      pageFetchState: result?.indexStatusResult?.pageFetchState || null,
       coverageState: result?.indexStatusResult?.coverageState || null,
     };
   } catch (err) {
@@ -562,6 +603,7 @@ async function main() {
     live: await inspectLivePage(pageUrl),
   }));
   const candidates = [];
+  const pendingArchiveAlerts = new Set();
   let nonJobPageCount = 0;
   let unavailablePageCount = 0;
   for (const candidate of liveCandidates) {
@@ -578,12 +620,16 @@ async function main() {
       continue;
     }
     if (classification.issue === 'missing-jobposting') {
-      log('  ❌', `${shortPath} — live detail page has no JobPosting JSON-LD`);
-      addIssue({
-        url: pageUrl,
-        issue: 'missing-jobposting',
-        details: 'live detail page contains no JobPosting JSON-LD',
-      });
+      if (classification.inspectArchive) {
+        pendingArchiveAlerts.add(pageUrl);
+      } else {
+        log('  ❌', `${shortPath} — live detail page has no JobPosting JSON-LD`);
+        addIssue({
+          url: pageUrl,
+          issue: 'missing-jobposting',
+          details: 'live detail page contains no JobPosting JSON-LD',
+        });
+      }
     } else if (classification.skipped) {
       nonJobPageCount++;
       log('  ↪️', `${shortPath} — live JSON-LD is not a JobPosting; skipped`);
@@ -624,6 +670,14 @@ async function main() {
 
     const path = new URL(pageUrl).pathname;
     const shortPath = path.slice(0, 60);
+
+    if (pendingArchiveAlerts.has(pageUrl)
+      && hasConfirmedExpiredJobArchive(pageUrl, live, result, liveBuild?.timestamp)) {
+      pendingArchiveAlerts.delete(pageUrl);
+      log('  ↪️', `${shortPath} — current GSC crawl confirms the noindex archive`);
+      await sleep(150);
+      continue;
+    }
 
     // Do not turn an older GSC crawl into a regression for the build that is
     // live now. The current HTML check above is still authoritative for the
@@ -668,6 +722,11 @@ async function main() {
     }
 
     await sleep(150); // Be gentle with API
+  }
+
+  for (const url of pendingArchiveAlerts) {
+    log('  ❌', `${new URL(url).pathname.slice(0, 60)} — live detail page has no JobPosting JSON-LD`);
+    addIssue({ url, issue: 'missing-jobposting', details: 'live detail page contains no JobPosting JSON-LD' });
   }
 
   // Summary

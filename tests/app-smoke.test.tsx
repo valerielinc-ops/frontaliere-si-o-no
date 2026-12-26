@@ -4,9 +4,14 @@
  * and does not trigger React warnings (infinite loops, setState-in-render, etc.).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor, cleanup } from '@testing-library/react';
+import { render, screen, waitFor, cleanup, act, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '@/App';
+import { pushRoute } from '@/services/router';
+import { flushAfterNextPaintForTests } from '@/services/afterNextPaint';
+
+// A section tap navigates after the next paint: run it before going on.
+const paintTap = () => act(() => flushAfterNextPaintForTests());
 
 // Mock seoHelpers to prevent enableRuntimeSeo() from setting module-level
 // runtimeSeoEnabled = true, which would persist across all test files in this
@@ -167,19 +172,24 @@ describe('App smoke test', () => {
     render(<App />);
 
     // Navigate to each tab — none should cause infinite re-renders
-    // Use getAllByText since nav items appear in both desktop and mobile nav
-    const tabs = ['Lavoro', 'nav.confronti', 'nav.fisco', 'nav.guida', 'nav.vita', 'nav.stats'];
-    for (const tabText of tabs) {
-      const btns = screen.getAllByText(tabText);
-      await user.click(btns[0]);
-    }
+    // Use getAllByText since nav items appear in both desktop and mobile nav.
+    // Each click is painted and checked, or the section would never open.
+    const open = async (label: string, tab: string) => {
+      vi.mocked(pushRoute).mockClear();
+      await user.click(screen.getAllByText(label)[0]);
+      paintTap();
+      expect(pushRoute).toHaveBeenCalledWith(expect.objectContaining({ activeTab: tab }));
+    };
+    await open('Lavoro', 'job-board');
+    await open('nav.confronti', 'confronti');
+    await open('nav.fisco', 'fisco');
+    await open('nav.guida', 'guida');
+    await open('nav.vita', 'vita');
+    await open('nav.stats', 'stats');
     // footer.improveTitle link appears in footer (simplified footer uses title as link text)
-    const improveLinks = screen.getAllByText('footer.improveTitle');
-    await user.click(improveLinks[0]);
-
+    await open('footer.improveTitle', 'feedback');
     // Back to calculator
-    const calcBtns = screen.getAllByText('nav.simulator');
-    await user.click(calcBtns[0]);
+    await open('nav.simulator', 'calculator');
 
     // No React errors during navigation
     const reactErrors = consoleErrorSpy.mock.calls.filter(
@@ -233,6 +243,7 @@ describe('App smoke test', () => {
 
     // Navigate to confronti
     await user.click(screen.getAllByText('nav.confronti')[0]);
+    paintTap();
 
     // Click each confronti sub-tab — some may not render if a component errors,
     // so we use queryAllByText and skip if not found (labels appear in both tab nav and footer sitemap)
@@ -270,6 +281,7 @@ describe('App smoke test', () => {
 
     // Navigate to guida
     await user.click(screen.getAllByText('nav.guida')[0]);
+    paintTap();
 
     // Click each guida tab — use queryAllByText for resilience (labels appear in both tab nav and footer sitemap)
     const guidaTabs = [
@@ -306,6 +318,7 @@ describe('App smoke test', () => {
 
     // Navigate to fisco
     await user.click(screen.getAllByText('nav.fisco')[0]);
+    paintTap();
 
     // Click each fisco sub-tab — use queryAllByText for resilience (labels appear in both tab nav and footer sitemap)
     const fiscoTabs = [
@@ -355,6 +368,46 @@ describe('App smoke test', () => {
 
     consoleErrorSpy.mockRestore();
   }, 15000);
+
+  it('lights up the tapped section at once and navigates after the paint', () => {
+    render(<App />);
+    paintTap();
+    vi.mocked(pushRoute).mockClear();
+    const mobile = screen.getByRole('navigation', { name: 'Navigazione mobile' });
+    const header = screen.getByRole('tablist', { name: 'Navigazione principale' });
+    const headerTab = () => within(header).getByRole('tab', { name: 'nav.fisco' });
+    const mobileLink = within(mobile).getByText('nav.fisco.mobile').closest('a')!;
+
+    fireEvent.click(mobileLink);
+
+    expect(mobileLink).toHaveClass('text-accent');
+    expect(pushRoute).not.toHaveBeenCalled();
+    expect(headerTab()).toHaveAttribute('aria-selected', 'false');
+
+    paintTap();
+
+    // Address and view change in the same step.
+    expect(pushRoute).toHaveBeenCalledTimes(1);
+    expect(pushRoute).toHaveBeenCalledWith(expect.objectContaining({ activeTab: 'fisco' }));
+    expect(headerTab()).toHaveAttribute('aria-selected', 'true');
+    expect(mobileLink).toHaveClass('text-accent');
+    consoleErrorSpy.mockRestore();
+  });
+
+  it('navigates only to the last of two taps made before the paint', () => {
+    render(<App />);
+    paintTap();
+    vi.mocked(pushRoute).mockClear();
+    const mobile = screen.getByRole('navigation', { name: 'Navigazione mobile' });
+
+    fireEvent.click(within(mobile).getByText('nav.fisco.mobile'));
+    fireEvent.click(within(mobile).getByText('nav.guida.mobile'));
+    paintTap();
+
+    expect(pushRoute).toHaveBeenCalledTimes(1);
+    expect(pushRoute).toHaveBeenCalledWith(expect.objectContaining({ activeTab: 'guida' }));
+    consoleErrorSpy.mockRestore();
+  });
 
   it('keeps the mobile navigation above a fixed Auto Ads anchor', async () => {
     const previousWidth = window.innerWidth;

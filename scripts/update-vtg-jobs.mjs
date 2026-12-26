@@ -9,7 +9,8 @@ import { readJsonFile } from './lib/read-large-json.mjs';
  * This script:
  *   1. Queries the Prospective.ch API for VTG departments
  *      (verwaltungseinheit IDs) across the Swiss-wide feed.
- *   2. Writes discovered job detail URLs as seed URLs in the adapter config.
+ *   2. Writes complete API detail URLs to the adapter, but attaches a
+ *      workplace seed only when the source workplace resolves in Switzerland.
  *   3. Runs the shared base crawler which fetches each detail page.
  *   4. The shared infrastructure keeps Swiss locations and resolves their cantons.
  *   5. Translates missing locales and validates coverage.
@@ -53,6 +54,7 @@ import {
 import {
   federalRegionCantons,
   federalWorkplaceFactValue,
+  hasExplicitForeignFederalWorkplace,
   normalizeFederalDepartmentCompany,
   normalizeFederalJobLocation,
   resolveFederalWorkplaceAddress,
@@ -138,12 +140,7 @@ function normalizeCantonCode(raw = '', fallback = '') {
 
 function buildSeedMetaFromApiJob(job) {
   const arbeitsort = String(job?.attributes?.['arbeitsort']?.[0] || '').trim();
-  const region = String(job?.attributes?.['region']?.[0] || '').trim();
   const normalizedLocation = normalizeFederalJobLocation(arbeitsort, '');
-  const canton = normalizeCantonCode(normalizedLocation.canton)
-    || inferAnyCanton(arbeitsort)
-    || inferAnyCanton(normalizedLocation.location)
-    || inferAnyCanton(region);
   const dept = String(job?.attributes?.['verwaltungseinheit']?.[0] || '').trim();
   // The page's JSON-LD address is the administrative unit (Bern for 174/184
   // jobs), not the workplace: hand the engine the vacancy's own `arbeitsort`
@@ -170,20 +167,28 @@ function buildSeedMetaFromApiJob(job) {
   const markerCanton = normalizeSwissCantonCode(
     normalizedLocation.canton || arbeitsort.match(/\b([A-Z]{2})\b(?=\s*(?:,|$))/)?.[1] || '',
   );
-  let workplaceLocation = '';
-  let workplaceCanton = '';
-  if (resolvedWorkplace && (isKnownSwissMunicipality(resolvedWorkplace) || inferAnyCanton(resolvedWorkplace))) {
-    workplaceLocation = resolvedWorkplace;
-  } else if (resolvedWorkplace && markerCanton) {
-    workplaceLocation = `${resolvedWorkplace} (${markerCanton})`;
-  } else if (resolvedWorkplace && (workplaceCanton = directoryCanton(resolvedWorkplace))) {
-    workplaceLocation = `${resolvedWorkplace} (${workplaceCanton})`;
-  }
-  const seedCanton = workplaceCanton || canton;
+  const globalDirectoryCanton = resolvedWorkplace ? resolveSwissLocalityCanton(resolvedWorkplace) : '';
+  const inferredCanton = resolvedWorkplace ? inferAnyCanton(resolvedWorkplace) : '';
+  const workplaceCanton = resolvedWorkplace
+    ? markerCanton
+      || directoryCanton(resolvedWorkplace)
+      || globalDirectoryCanton
+      || inferredCanton
+    : '';
+  const localityIsGloballyKnown = Boolean(
+    resolvedWorkplace
+      && (isKnownSwissMunicipality(resolvedWorkplace) || inferredCanton),
+  );
+  const workplaceLocation = resolvedWorkplace && workplaceCanton
+    ? localityIsGloballyKnown ? resolvedWorkplace : `${resolvedWorkplace} (${workplaceCanton})`
+    : '';
   return {
-    location: normalizedLocation.location || region || 'Schweiz',
+    // No region facet or administrative fallback becomes a workplace. A
+    // source row with no placed arbeitsort stays without location metadata so
+    // its own detail facts can verify it before the previous snapshot is kept.
+    location: workplaceLocation,
     ...(workplaceLocation ? { workplaceLocation } : {}),
-    ...(seedCanton ? { canton: seedCanton } : {}),
+    ...(workplaceLocation && workplaceCanton ? { canton: workplaceCanton } : {}),
     company: normalizeFederalDepartmentCompany(dept, VTG_COMPANY_NAME) || VTG_COMPANY_NAME,
     ...sourcePostingDateFields(job?.start_date),
   };
@@ -210,6 +215,9 @@ export async function fetchVtgJobUrls(options = {}) {
   const allUrls = new Set();
   const stableIdToUrl = new Map();
   const seedMetaByUrl = {};
+  const unresolvedWorkplaceUrls = new Set();
+  const explicitForeignWorkplaceUrls = new Set();
+  let explicitForeignMarked = 0;
   const timeoutMs = Number(options.timeoutMs) || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 12000;
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const scope = options.scope || 'legacy-regional';
@@ -320,8 +328,19 @@ export async function fetchVtgJobUrls(options = {}) {
             continue;
           }
           stableIdToUrl.set(stableId, directLink);
+          const seedMeta = buildSeedMetaFromApiJob(job);
+          if (!seedMeta.workplaceLocation || !seedMeta.canton) {
+            const arbeitsort = String(job?.attributes?.['arbeitsort']?.[0] || '');
+            if (hasExplicitForeignFederalWorkplace(arbeitsort)) {
+              explicitForeignMarked += 1;
+              explicitForeignWorkplaceUrls.add(directLink);
+            } else unresolvedWorkplaceUrls.add(directLink);
+            // Explicit foreign and unknown source text remain detail seeds so
+            // their own workplace facts can prove a Swiss location. Neither
+            // carries a region-derived place or canton.
+          }
           allUrls.add(directLink);
-          seedMetaByUrl[directLink] = buildSeedMetaFromApiJob(job);
+          seedMetaByUrl[directLink] = seedMeta;
           addedCount++;
         }
 
@@ -345,16 +364,25 @@ export async function fetchVtgJobUrls(options = {}) {
       || expectedScopes.some((key) => !Object.hasOwn(regionTotals, key))
       || droppedMalformed !== 0
       || allUrls.size + duplicateIdentity !== fetched
+      || explicitForeignWorkplaceUrls.size !== explicitForeignMarked
       || Object.keys(seedMetaByUrl).length !== allUrls.size
       || (sourceZero && Object.values(regionTotals).some((total) => total !== 0))) {
     throw new Error(
-      `VTG discovery invariant failed: scopes=${Object.keys(regionTotals).length}/${expectedScopes.length}, fetched=${fetched}, canonical=${allUrls.size}, duplicates=${duplicateIdentity}, malformed=${droppedMalformed}, metadata=${Object.keys(seedMetaByUrl).length}.`
+      `VTG discovery invariant failed: scopes=${Object.keys(regionTotals).length}/${expectedScopes.length}, fetched=${fetched}, canonical=${allUrls.size}, foreign=${explicitForeignMarked}, unresolved=${unresolvedWorkplaceUrls.size}, duplicates=${duplicateIdentity}, malformed=${droppedMalformed}, metadata=${Object.keys(seedMetaByUrl).length}.`
+    );
+  }
+  if (explicitForeignMarked > 0 || unresolvedWorkplaceUrls.size > 0) {
+    console.log(
+      `  🧭 VTG workplace evidence: ${allUrls.size - unresolvedWorkplaceUrls.size - explicitForeignMarked} source-placed, ${explicitForeignMarked} explicit foreign and ${unresolvedWorkplaceUrls.size} unknown sent to detail verification.`,
     );
   }
   console.log(`\n✅ Total unique VTG detail URLs discovered: ${allUrls.size}\n`);
   return {
     urls: [...allUrls],
     seedMetaByUrl,
+    unresolvedWorkplaceUrls: [...unresolvedWorkplaceUrls],
+    explicitForeignWorkplaceUrls: [...explicitForeignWorkplaceUrls],
+    explicitForeignMarked,
     regionTotals,
     scope,
     fetched,
@@ -362,6 +390,87 @@ export async function fetchVtgJobUrls(options = {}) {
     droppedMalformed,
     sourceZero,
   };
+}
+
+/**
+ * Keep the previous row for a feed record whose workplace is neither source-
+ * placed in Switzerland nor explicitly foreign. Such an unknown row supplies
+ * no location seed: letting its administrative JSON-LD address replace the
+ * last snapshot would invent a Swiss workplace. New unknown rows are omitted
+ * until evidence can place them.
+ */
+export function preserveUnresolvedVtgWorkplaceSnapshot(
+  currentJobs = [],
+  previousVtgJobs = [],
+  unresolvedWorkplaceUrls = [],
+  explicitForeignWorkplaceUrls = [],
+  detailVerifiedWorkplaceUrls = [],
+) {
+  const detailVerifiedIds = new Set(
+    detailVerifiedWorkplaceUrls.map((url) => extractStableJobId(url)).filter(Boolean),
+  );
+  const unresolvedIds = new Set(
+    unresolvedWorkplaceUrls
+      .map((url) => extractStableJobId(url))
+      .filter((id) => Boolean(id) && !detailVerifiedIds.has(id)),
+  );
+  const foreignIds = new Set(
+    explicitForeignWorkplaceUrls
+      .map((url) => extractStableJobId(url))
+      .filter((id) => Boolean(id) && !detailVerifiedIds.has(id)),
+  );
+  if (unresolvedIds.size === 0 && foreignIds.size === 0) return {
+    jobs: currentJobs,
+    restored: 0,
+    omitted: 0,
+    foreignRemoved: 0,
+  };
+
+  const previousById = new Map(
+    previousVtgJobs
+      .filter((job) => isVtgJob(job))
+      .map((job) => [extractStableJobId(job?.url || ''), job])
+      .filter(([id]) => Boolean(id)),
+  );
+  const seen = new Set();
+  const jobs = [];
+  let restored = 0;
+  let omitted = 0;
+  let foreignRemoved = 0;
+
+  for (const job of currentJobs) {
+    const id = isVtgJob(job) ? extractStableJobId(job?.url || '') : '';
+    if (foreignIds.has(id)) {
+      foreignRemoved += 1;
+      continue;
+    }
+    if (!unresolvedIds.has(id)) {
+      jobs.push(job);
+      continue;
+    }
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const previous = previousById.get(id);
+    if (previous) {
+      jobs.push(structuredClone(previous));
+      restored += 1;
+    } else {
+      omitted += 1;
+    }
+  }
+
+  for (const id of unresolvedIds) {
+    if (seen.has(id)) continue;
+    const previous = previousById.get(id);
+    if (previous) {
+      jobs.push(structuredClone(previous));
+      restored += 1;
+    } else {
+      omitted += 1;
+    }
+  }
+
+  return { jobs, restored, omitted, foreignRemoved };
 }
 
 /* ── Adapter ───────────────────────────────────────────────── */
@@ -458,9 +567,10 @@ function ensureSourceLang() {
  * Amp-Strasse 12, 9552 Bronschhofen"): see applyVtgWorkplaceAddress.
  */
 async function enrichVtgDescriptionsFromDetailPages(seedMetaByUrl = {}) {
-  if (!fs.existsSync(DATA_JOBS)) return;
+  const detailVerifiedWorkplaceUrls = new Set();
+  if (!fs.existsSync(DATA_JOBS)) return detailVerifiedWorkplaceUrls;
   const jobs = readJsonFile(DATA_JOBS);
-  if (!Array.isArray(jobs)) return;
+  if (!Array.isArray(jobs)) return detailVerifiedWorkplaceUrls;
   const seedMetaById = new Map(Object.entries(seedMetaByUrl || {})
     .map(([url, meta]) => [extractStableJobId(url), meta])
     .filter(([id]) => Boolean(id)));
@@ -471,6 +581,9 @@ async function enrichVtgDescriptionsFromDetailPages(seedMetaByUrl = {}) {
   await mapPool(targets, 3, async (job) => {
     try {
       const extras = parseFederalJobDetailExtras(await fetchHtml(job.url));
+      if (resolveFederalWorkplaceAddress(federalWorkplaceFactValue(extras.facts))) {
+        detailVerifiedWorkplaceUrls.add(job.url);
+      }
       const next = composeFederalJobDescription(job.description, extras);
       if (next && next !== job.description) {
         job.description = next;
@@ -495,6 +608,7 @@ async function enrichVtgDescriptionsFromDetailPages(seedMetaByUrl = {}) {
   });
   if (enriched > 0 || addressed > 0) writeJsonAtomic(DATA_JOBS, jobs);
   console.log(`📝 VTG detail sections added to ${enriched}/${targets.length} job(s), workplace address from the page on ${addressed}${failed ? ` (${failed} page(s) unreadable, engine text kept)` : ''}.`);
+  return detailVerifiedWorkplaceUrls;
 }
 
 /**
@@ -612,17 +726,35 @@ async function main() {
     console.log('ℹ️ No VTG detail URLs found from API. Exiting OK.');
     return;
   }
-
+  const previousVtgJobs = readExistingCrawlerJobs(VTG_KEY, DATA_JOBS).filter(isVtgJob);
+  const _beforeSnapshot = snapshotJobSlugs(previousVtgJobs);
   // Step 2: Update the adapter with discovered seed URLs
   ensureAdapterSeedUrls(detailUrls, discovery.seedMetaByUrl);
 
   // Snapshot before crawl for diff summary
-    const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(VTG_KEY, DATA_JOBS).filter(isVtgJob))
-
   // Step 3: Run the base crawler (fetches detail pages)
   await runBaseCrawler();
   ensureSourceLang();
-  await enrichVtgDescriptionsFromDetailPages(discovery.seedMetaByUrl);
+  const detailVerifiedWorkplaceUrls = await enrichVtgDescriptionsFromDetailPages(discovery.seedMetaByUrl);
+  if (discovery.unresolvedWorkplaceUrls.length > 0 || discovery.explicitForeignWorkplaceUrls.length > 0) {
+    const currentJobs = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
+    if (!Array.isArray(currentJobs)) {
+      throw new Error('VTG workplace evidence reconciliation failed: crawler scratch is not an array.');
+    }
+    const preserved = preserveUnresolvedVtgWorkplaceSnapshot(
+      currentJobs,
+      previousVtgJobs,
+      discovery.unresolvedWorkplaceUrls,
+      discovery.explicitForeignWorkplaceUrls,
+      [...detailVerifiedWorkplaceUrls],
+    );
+    if (preserved.restored > 0 || preserved.omitted > 0 || preserved.foreignRemoved > 0) {
+      writeJsonAtomic(DATA_JOBS, preserved.jobs);
+      console.log(
+        `🧭 VTG workplace evidence: removed ${preserved.foreignRemoved} explicit foreign row(s), retained ${preserved.restored} prior unknown row(s), omitted ${preserved.omitted} new unverified row(s).`,
+      );
+    }
+  }
 
   // Step 4: Translate missing locales
   await translateMissingJobLocales({

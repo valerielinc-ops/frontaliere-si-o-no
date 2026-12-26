@@ -207,6 +207,23 @@ describe('rittmeyer-job-parser', () => {
     expect(job.description).toContain('Identifichi i rischi');
   });
 
+  it('excludes an ATS vacancy with an explicit foreign workplace', async () => {
+    const html = `<script type="application/ld+json">{
+      "@type": "JobPosting",
+      "title": "Projektingenieur Wasserkraftwerke (a) Wien",
+      "jobLocation": { "address": { "addressLocality": "Vienna", "addressCountry": "AT", "postalCode": "1010" } }
+    }</script>`;
+    const fetch = vi.fn(async () => new Response(html));
+    vi.stubGlobal('fetch', fetch);
+    const job = await buildRittmeyerJob({
+      href: 'https://brugg.onlyfy.jobs/en/job/rittmeyer-vienna/',
+      title: 'Projektingenieur Wasserkraftwerke (a) Wien',
+      location: 'Baar',
+    });
+    expect(job).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
   it('follows Onlyfy listing pages when the board advertises more than one page', async () => {
     const card = (id: number, location: string) => `
       <a data-testid="job-card" aria-label="Rittmeyer role ${id}"
@@ -574,9 +591,8 @@ describe('resolveRittmeyerSiteAddress', () => {
     expect(site.streetAddress).toBe('Inwilerriedstrasse 57');
   });
 
-  it('falls back to Baar HQ for empty input', () => {
-    const site = resolveRittmeyerSiteAddress('');
-    expect(site.key).toBe('baar');
+  it('requires evidence for a workplace', () => {
+    expect(resolveRittmeyerSiteAddress('')).toBeNull();
   });
 
   it('infers the canton for an off-registry Swiss site, never forging Baar HQ', () => {
@@ -593,10 +609,21 @@ describe('resolveRittmeyerSiteAddress', () => {
     expect(site.postalCode).not.toBe('6340');
   });
 
-  it('falls back to Baar HQ only when the canton cannot be inferred', () => {
-    const site = resolveRittmeyerSiteAddress('Atlantis');
-    expect(site.key).toBe('baar');
-    expect(site.canton).toBe('ZG');
+  it('rejects an unmapped or foreign workplace', () => {
+    expect(resolveRittmeyerSiteAddress('Atlantis')).toBeNull();
+    expect(resolveRittmeyerSiteAddress('Baar', { addressCountry: 'AT' })).toBeNull();
+  });
+
+  it('uses the detail locality and postal evidence for Kleindöttingen', () => {
+    expect(resolveRittmeyerSiteAddress('Kleindöttingen', {
+      addressLocality: 'Kleindöttingen', addressCountry: 'CH', postalCode: '5314',
+    })).toMatchObject({ addressLocality: 'Kleindöttingen', canton: 'AG', postalCode: '5314' });
+  });
+
+  it('maps the published Viamala region to Graubünden', () => {
+    expect(resolveRittmeyerSiteAddress('Viamala')).toMatchObject({
+      location: 'Viamala', canton: 'GR', postalCode: '', streetAddress: '',
+    });
   });
 
   it('registry exposes Camorino with verified Via Sottomontagna 9 address', () => {

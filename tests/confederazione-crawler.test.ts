@@ -10,6 +10,7 @@ import {
   filterConfederazioneApiRecords,
   confederazionePublishableBody,
   isRetiredFederalFiller,
+  parseApiJob,
 } from '../scripts/update-confederazione-jobs.mjs';
 import { VTG_VERWALTUNGSEINHEIT_IDS } from '../scripts/lib/federal-job-ownership.mjs';
 
@@ -102,5 +103,42 @@ describe('Confederazione shared federal-feed ownership', () => {
     };
 
     expect(filterConfederazioneApiRecords([unresolvedPosting])).toEqual([unresolvedPosting]);
+  });
+});
+
+describe('Confederazione workplace evidence', () => {
+  const parseLocation = (arbeitsort: string, region: string) => parseApiJob({
+    attributes: { arbeitsort: [arbeitsort], region: [region] },
+  });
+
+  it('keeps Swiss localities named by the source, including country-prefixed and directory-placed values', () => {
+    expect(parseLocation('Schweiz, Bern', 'Espace Mittelland (BE, FR, JU, NE, SO)'))
+      .toMatchObject({ city: 'Bern', canton: 'BE' });
+    expect(parseLocation('Schweiz, Payerne', 'Genferseeregion (GE, VD, VS)'))
+      .toMatchObject({ city: 'Payerne', canton: 'VD' });
+    expect(parseLocation('Bronschhofen', 'Ostschweiz (AI, AR, GL, GR, SG, SH, TG)'))
+      .toMatchObject({ city: 'Bronschhofen', canton: 'SG' });
+  });
+
+  it('does not substitute a region facet for a foreign multi-location assignment', () => {
+    const parsed = parseLocation(
+      "Einsatzorte: Niamey, N&#39;Djamena, Bujumbura, Damaskus und Kiew",
+      'Zürich (ZH)',
+    );
+
+    expect(parsed).toMatchObject({ city: '', canton: '' });
+    expect(parseLocation('Einsatzorte: Niamey, N&#39', 'Zürich (ZH)'))
+      .toMatchObject({ city: '', canton: '' });
+  });
+
+  it('leaves a missing workplace unresolved even when the feed has one canton region', () => {
+    expect(parseLocation('', 'Zürich (ZH)')).toMatchObject({ city: '', canton: '' });
+  });
+
+  it('does not guess between same-named municipalities inside a multi-canton region', () => {
+    expect(parseLocation(
+      'Romont',
+      'Genferseeregion (GE, VD, VS); Espace Mittelland (BE, FR, JU, NE, SO)',
+    )).toMatchObject({ city: '', canton: '' });
   });
 });

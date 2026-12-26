@@ -1,5 +1,6 @@
 import { inferAnyCanton, isKnownSwissMunicipality, normalizeCantonCode } from './target-swiss-locations.mjs';
 import { resolveSwissLocalityCanton } from './swiss-locality-directory.mjs';
+import { decodeHtmlEntities } from './decode-html-entities.mjs';
 
 export { resolveSwissLocalityCanton };
 
@@ -43,7 +44,7 @@ export function isFederalJobsPortalUrl(rawUrl = '') {
 }
 
 export function normalizeFederalJobLocation(rawLocation = '', fallbackCanton = '') {
-  const location = normalizeFederalLocationDisplay(rawLocation);
+  const location = normalizeFederalLocationDisplay(decodeHtmlEntities(String(rawLocation || '')));
   const addressLocality = extractFederalLocality(location);
   const canton = inferFederalCanton(location, fallbackCanton);
 
@@ -69,9 +70,11 @@ const FEDERAL_LEADING_QUALIFIER_RE =
 // Meiringen", "Bern & Zimmerwald", "Emmen<br/>Emmen") or appends notes
 // ("Dübendorf - Im Pikettfall …", "Bern (und Homeoffice)").
 const FEDERAL_LOCALITY_SEPARATOR_RE = /\s*(?:[/&;,(]|\s[-–]\s|\s(?:und|oder|et|ou)\s)\s*/i;
-// Values that name no Swiss workplace at all.
+// Country and placement labels are not localities; continue scanning later
+// segments because a value can name a Swiss base after one of these labels.
 const FEDERAL_NON_LOCALITY_RE =
   /^(?:ausland|abroad|estero|[ée]tranger|schweiz|suisse|svizzera|switzerland|weltweit|international|kosovo)\b/i;
+const FEDERAL_SWISS_COUNTRY_LABEL_RE = /^(?:schweiz|suisse|svizzera|switzerland|svizra)\b/i;
 
 function titleCaseIfShouting(value) {
   if (value !== value.toUpperCase() || value === value.toLowerCase()) return value;
@@ -91,7 +94,7 @@ function titleCaseIfShouting(value) {
  * `workplaceLocation` makes the shared engine publish the workplace.
  */
 export function resolveFederalWorkplaceLocality(rawLocation = '', { isPlaced = null } = {}) {
-  const decoded = String(rawLocation || '')
+  const decoded = decodeHtmlEntities(String(rawLocation || ''))
     .replace(/<br\s*\/?>/gi, ' / ')
     .replace(/&amp;/gi, '&')
     .replace(/&nbsp;/gi, ' ');
@@ -101,7 +104,10 @@ export function resolveFederalWorkplaceLocality(rawLocation = '', { isPlaced = n
   // A posting abroad ("Pristina, Kosovo") names a foreign city first; only a
   // place we can place in Switzerland survives next to a foreign marker
   // ("Stans-Oberdorf / Kosovo" is the Swiss base of a KFOR role).
-  const mentionsAbroad = segments.some((part) => FEDERAL_NON_LOCALITY_RE.test(normalizeSpace(part)));
+  const mentionsAbroad = segments.some((part) => (
+    FEDERAL_NON_LOCALITY_RE.test(normalizeSpace(part))
+    && !FEDERAL_SWISS_COUNTRY_LABEL_RE.test(normalizeSpace(part))
+  ));
   for (const segment of segments) {
     const trimmed = normalizeSpace(segment).replace(/\)+$/, '');
     const candidate = trimmed
@@ -109,7 +115,11 @@ export function resolveFederalWorkplaceLocality(rawLocation = '', { isPlaced = n
       .replace(/\s+[A-Z]{2}$/, '')
       .trim();
     if (!candidate) continue;
-    if (FEDERAL_NON_LOCALITY_RE.test(candidate)) return '';
+    // A country prefix is not a workplace, but it must not hide a Swiss
+    // locality in a value such as `Schweiz, Bern`. Foreign markers are skipped
+    // too: a later, source-named Swiss base remains valid.
+    if (FEDERAL_SWISS_COUNTRY_LABEL_RE.test(candidate)) continue;
+    if (FEDERAL_NON_LOCALITY_RE.test(candidate)) continue;
     // Street lines ("Stauffacherstrasse 65") and other non-place fragments.
     if (!/^\p{L}[\p{L}'’. -]{1,60}$/u.test(candidate)) continue;
     const locality = titleCaseIfShouting(candidate);
@@ -129,6 +139,27 @@ export function resolveFederalWorkplaceLocality(rawLocation = '', { isPlaced = n
     if (federalCantonMarkerAfter(display, trimmed, candidate)) return locality;
   }
   return '';
+}
+
+/**
+ * Whether the source workplace explicitly marks an assignment as abroad.
+ * Country labels for Switzerland are deliberately excluded: "Schweiz, Bern"
+ * still names a Swiss workplace, while "Ausland / Kosovo" is affirmative
+ * foreign evidence. Callers must still prefer a Swiss locality when the same
+ * source value names a Swiss base.
+ */
+export function hasExplicitForeignFederalWorkplace(rawLocation = '') {
+  const decoded = decodeHtmlEntities(String(rawLocation || ''))
+    .replace(/<br\s*\/?>/gi, ' / ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&nbsp;/gi, ' ');
+  const display = normalizeFederalLocationDisplay(normalizeSpace(decoded))
+    .replace(FEDERAL_LEADING_QUALIFIER_RE, '');
+  return display.split(FEDERAL_LOCALITY_SEPARATOR_RE).some((part) => {
+    const candidate = normalizeSpace(part);
+    return FEDERAL_NON_LOCALITY_RE.test(candidate)
+      && !FEDERAL_SWISS_COUNTRY_LABEL_RE.test(candidate);
+  });
 }
 
 /**
