@@ -79,6 +79,14 @@ describe('Südhang public publication inventory', () => {
     await expect(fetchAllSuedhangJobs({ fetchInventory: async () => [publication, second] })).rejects.toThrow();
   });
 
+  it.each([null, 'invalid'])('preserves unknown workload without assuming full-time (%s)', async (workload) => {
+    const jobs = await fetchAllSuedhangJobs({
+      fetchInventory: async () => [{ ...publication, PositionLevelOfEmployment: workload }],
+    });
+    expect(jobs[0]).toMatchObject({ contract: 'other', employmentType: 'OTHER' });
+    expect(jobs[0]).not.toHaveProperty('pensum');
+  });
+
   it('treats only a real empty array as an authoritative zero', async () => {
     const jobs = await fetchAllSuedhangJobs({ fetchInventory: async () => [] });
     expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);

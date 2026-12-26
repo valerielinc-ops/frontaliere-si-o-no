@@ -176,7 +176,7 @@ function parsePublication(record) {
     pensumMin: workload, pensumMax: workload, pensum: `${workload}%`,
     contract: workload === 100 ? 'full-time' : 'part-time',
     employmentType: workload === 100 ? 'FULL_TIME' : 'PART_TIME',
-  } : {};
+  } : { contract: 'other', employmentType: 'OTHER' };
 
   return {
     id: `${SUEDHANG_KEY}-${urlHash}`,
