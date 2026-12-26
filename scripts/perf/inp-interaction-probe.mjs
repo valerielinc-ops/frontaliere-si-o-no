@@ -19,7 +19,8 @@
  * Interactions are touches, as on the phone being emulated: the page listens
  * for `touchstart` too, which a mouse click never sends. The chip exists only
  * once the app has taken the place of the static listing, so the tap that opens
- * it is measured first, as `jobboard-first-tap`.
+ * it is measured first, as `jobboard-first-tap`. A tap under the 16 ms
+ * threshold leaves no entry: when the chip shows up after it, it reads «<16».
  *
  * The scroll scenarios flick down a listing 12 times, then stay still for 12 s:
  * CLS from the first flick on, how far the link under the finger ended from
@@ -39,8 +40,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium, devices } from 'playwright';
 import {
- isValidRun, maxSessionCls, median, medianReadingShift, parseRuns, readingShift, scenariosWithoutMeasurement,
- scrollBreaches, summarizeInteraction, transferKb, worstBlock,
+ isValidRun, maxSessionCls, median, medianInp, medianReadingShift, parseRuns, readingShift,
+ scenariosWithoutMeasurement, scrollBreaches, summarizeInteraction, tapShownByItsEffect, transferKb, worstBlock,
 } from './lib/inp-probe-summary.mjs';
 import { SECTION_LEGACY_TI } from '../../build-plugins/shared/cantonResolvers.mjs';
 
@@ -168,9 +169,11 @@ async function measureScroll(page, cdp, transfers) {
  const fingerY = 600;
  const steps = [];
  const start = await page.evaluate(lookAtListing, { fingerY });
+ if (!start.link) throw new Error('no link to follow in the listing');
  let seen = start;
  const follow = async (distance, move) => {
- if (!seen.link) throw new Error('no link to follow in the listing');
+ // Nothing left to follow: the step that emptied the screen already recorded the position as lost.
+ if (!seen.link) return;
  const followed = { href: seen.link.href, expected: seen.link.top - Math.min(distance, seen.room) };
  await move();
  seen = await page.evaluate(lookAtListing, { followed, fingerY });
@@ -226,8 +229,10 @@ async function runScenario(browser, scenario) {
  }
  const target = scenario.locate(page);
  if (scenario.open) {
- results.push({ scenario: FIRST_TAP, ...(await scenario.open(page, target)) });
+ const opening = { scenario: FIRST_TAP, ...(await scenario.open(page, target)) };
+ const at = results.push(opening) - 1;
  await target.waitFor({ state: 'visible', timeout: BOARD_READY_MS });
+ results[at] = tapShownByItsEffect(opening);
  }
  await target.scrollIntoViewIfNeeded({ timeout: 20000 });
  await page.waitForTimeout(1500);
@@ -259,7 +264,7 @@ for (const scenario of tapScenarios) {
  rows.push({
  interaction: scenario.id,
  runs: notApplicable ? 'not applicable' : `${ok.length}/${runs}`,
- inp: pick((r) => r.tap.inp),
+ inp: medianInp(ok.map((r) => r.tap.inp)),
  inputDelay: pick((r) => r.tap.inputDelay),
  processing: pick((r) => r.tap.processing),
  presentation: pick((r) => r.tap.presentation),

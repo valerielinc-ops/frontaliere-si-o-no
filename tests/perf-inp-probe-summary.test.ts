@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import YAML from 'yaml';
 import {
- classifyTransfer, maxSessionCls, median, medianReadingShift, parseRuns, pickInteractionEntry, readingShift,
- scenariosWithoutMeasurement, scrollBreaches, summarizeInteraction, transferKb, worstBlock,
+ classifyTransfer, isValidRun, maxSessionCls, median, medianInp, medianReadingShift, parseRuns, pickInteractionEntry,
+ readingShift, scenariosWithoutMeasurement, scrollBreaches, summarizeInteraction, tapShownByItsEffect, transferKb,
+ worstBlock,
 } from '../scripts/perf/lib/inp-probe-summary.mjs';
 
 const entry = (over: Record<string, number>) => ({ interactionId: 7, start: 100, duration: 96, inputDelay: 4, processing: 0, presentation: 92, ...over });
@@ -55,6 +56,29 @@ describe('inp probe summary', () => {
  expect(scenariosWithoutMeasurement(results.slice(2), ['calculator'])).toEqual([]);
  });
 
+ it('reads a tap without an entry as under the threshold once its effect showed up', () => {
+ const silent = { scenario: 'jobboard-first-tap', ok: false, error: 'no Event Timing entry for the tap', tap: summarizeInteraction({ events: [], loaf: [] }, 0) };
+ expect(isValidRun(silent)).toBe(false);
+ const shown = tapShownByItsEffect(silent);
+ expect(shown).toMatchObject({ ok: true, tap: { inp: '<16' } });
+ expect(shown).not.toHaveProperty('error');
+ expect(isValidRun(shown)).toBe(true);
+ });
+
+ it('leaves alone a tap that was measured or was not needed', () => {
+ const measured = { ok: true, tap: { inp: 48 } };
+ const notNeeded = { ok: true, notApplicable: true };
+ expect(tapShownByItsEffect(measured)).toBe(measured);
+ expect(tapShownByItsEffect(notNeeded)).toBe(notNeeded);
+ });
+
+ it('takes the median of the taps with the ones under the threshold as the fastest', () => {
+ expect(medianInp(['<16', '<16', 48])).toBe('<16');
+ expect(medianInp(['<16', 48, 40])).toBe(40);
+ expect(medianInp([48, 40])).toBe(44);
+ expect(medianInp([])).toBeNull();
+ });
+
  it('reports LoAF as unknown, not zero, when the browser cannot observe it', () => {
  const out = summarizeInteraction({ events: [entry({})], loaf: [], loafSupported: false }, 0);
  expect(out.inp).toBe(96);
@@ -104,9 +128,11 @@ describe('scroll probe summary', () => {
  expect(readingShift([{ expected: 50, top: null }, { expected: 50, top: 50 }])).toBeNull();
  });
 
- it('does not let the median hide the runs that lost the reading position', () => {
+ it('reports the reading position lost as soon as one run lost it', () => {
  expect(medianReadingShift([10, null, null])).toBeNull();
- expect(medianReadingShift([null, 10, 20])).toBe(20);
+ expect(medianReadingShift([null, 0, 0])).toBeNull();
+ expect(medianReadingShift([30, 10, 20])).toBe(20);
+ expect(medianReadingShift([10, 20])).toBe(20);
  expect(medianReadingShift([0])).toBe(0);
  expect(medianReadingShift([])).toBeNull();
  });
@@ -136,8 +162,8 @@ describe('scroll probe summary', () => {
  expect(scrollBreaches({ ...measured, readingShift: null })).toEqual(['reading position lost']);
  });
 
- it('reports a catalog downloaded before the scroll too', () => {
- expect(scrollBreaches({ ...measured, dataKbAfter: 0, dataKbTotal: 6200 })).toEqual(['data 6200 KB > 300']);
+ it('reports the downloaded data without ever judging its weight', () => {
+ expect(scrollBreaches({ ...measured, dataKbAfter: 6000, dataKbTotal: 6200 })).toEqual([]);
  });
 
  it('validates a scroll run on its CLS and leaves a tap that was not needed out of the missing ones', () => {

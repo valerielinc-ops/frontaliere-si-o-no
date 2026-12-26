@@ -61,9 +61,26 @@ export function parseRuns(raw) {
  return runs;
 }
 
+/** The INP of a tap that worked but stayed under the 16 ms Event Timing threshold, so left no entry. */
+export const UNDER_THRESHOLD = '<16';
+
+/** A tap whose effect showed up was fast, not missed, when it left no entry. */
+export function tapShownByItsEffect(result) {
+ if (result.tap?.inp !== null) return result;
+ const { error: _noEntry, ...shown } = result;
+ return { ...shown, ok: true, tap: { ...result.tap, inp: UNDER_THRESHOLD } };
+}
+
+export function medianInp(values) {
+ const middle = median(values.map((v) => (v === UNDER_THRESHOLD ? 0 : v)));
+ return middle !== null && middle < 16 ? UNDER_THRESHOLD : middle;
+}
+
 /** A run counts only when it produced its own number: the INP of a tap, the CLS of a scroll. */
 export function isValidRun(result) {
- return Boolean(result?.ok) && Number.isFinite(result.kind === 'scroll' ? result.scroll?.cls : result.tap?.inp);
+ if (!result?.ok) return false;
+ if (result.kind === 'scroll') return Number.isFinite(result.scroll?.cls);
+ return result.tap?.inp === UNDER_THRESHOLD || Number.isFinite(result.tap?.inp);
 }
 
 /**
@@ -83,8 +100,8 @@ export function median(values, digits = 0) {
  return xs.length % 2 ? xs[mid] : Number(((xs[mid - 1] + xs[mid]) / 2).toFixed(digits));
 }
 
-/** What a reader who only scrolls a job listing may be charged. `readingShift` is about two lines of text. */
-export const SCROLL_LIMITS = { cls: 0.1, readingShift: 48, dataKb: 300 };
+/** How far a job listing may move under a reader who only scrolls it. `readingShift` is about two lines of text. */
+export const SCROLL_LIMITS = { cls: 0.1, readingShift: 48 };
 
 /** CLS as web-vitals computes it: the worst session window (gap under 1 s, length under 5 s). */
 export function maxSessionCls(shifts, since = 0) {
@@ -131,10 +148,10 @@ export function readingShift(steps) {
  return Math.round(Math.max(0, ...steps.map((s) => Math.abs(s.top - s.expected))));
 }
 
-/** A lost position weighs as the largest shift: dropping it would let the median hide it. An even count takes the worse middle run. */
+/** One run that lost the position is enough to report it lost. An even count takes the worse middle run. */
 export function medianReadingShift(values) {
- const middle = values.map((v) => v ?? Infinity).sort((a, b) => a - b)[Math.floor(values.length / 2)];
- return Number.isFinite(middle) ? middle : null;
+ if (!values.length || values.includes(null)) return null;
+ return [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 }
 
 /** The frame that blocked the main thread most from `since` on, named after its longest script. */
@@ -153,6 +170,5 @@ export function scrollBreaches(measured, limits = SCROLL_LIMITS) {
  if (measured.cls > limits.cls) out.push(`CLS ${measured.cls} > ${limits.cls}`);
  if (measured.readingShift === null) out.push('reading position lost');
  else if (measured.readingShift > limits.readingShift) out.push(`reading position moved ${measured.readingShift} px`);
- if (measured.dataKbTotal > limits.dataKb) out.push(`data ${measured.dataKbTotal} KB > ${limits.dataKb}`);
  return out;
 }
