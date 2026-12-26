@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { getRegisteredSlug, loadSlugRegistry, registryPinnedLocaleSlug, sourceSlugPinContext } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { buildSlug, slugNeedsBrandRefresh } from '../scripts/lib/regenerate-slugs-helpers.mjs';
 import { normalizeJobLocale } from '../scripts/lib/job-locale-utils.mjs';
 import { readCanonicalGscAllowlist } from '../scripts/restore-first-served-slugs.mjs';
@@ -69,11 +70,14 @@ describe('#7722 source-locale brand refresh', () => {
   });
 
   it('rende canonico lo slug del source-locale includendo la company dichiarata', () => {
-    // Unica eccezione: gli slot che il ripristino approvato degli slug serviti
+    // Il pin della vacancy registrata precede lo slug derivato dal titolo,
+    // come nella rigenerazione della lingua sorgente (#23122). In assenza di
+    // un pin valido restano gli slot che il ripristino degli slug serviti
     // per primi (#19625, #20543) riporta sull'URL con impression in Search
     // Console. Vale per la sola coppia esatta slug rigenerato -> slug servito,
     // provata dalla allowlist con ricevuta firmata (sha256).
     const firstServed = readCanonicalGscAllowlist();
+    const registry = loadSlugRegistry();
     for (const key of Object.keys(STALE_BRAND_BY_KEY)) {
       for (const job of readSlice(key)) {
         const locale = sourceLocale(job);
@@ -89,7 +93,10 @@ describe('#7722 source-locale brand refresh', () => {
           && approved.nextSlug === job.slugByLocale?.[locale]
           ? approved.nextSlug
           : expected;
-        expect(job.slugByLocale?.[locale], `${key}/${job.id}`).toBe(accepted);
+        const pinned = registryPinnedLocaleSlug(
+          getRegisteredSlug(job, registry), locale, locale, sourceSlugPinContext(job, locale),
+        );
+        expect(job.slugByLocale?.[locale], `${key}/${job.id}`).toBe(pinned ?? accepted);
       }
     }
   });
