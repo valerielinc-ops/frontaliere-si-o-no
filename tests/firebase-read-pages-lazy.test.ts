@@ -94,7 +94,11 @@ describe('decodeFirestoreFields', () => {
 });
 
 describe('readPublicDocument', () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   it('returns the decoded document and encodes every path segment', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ fields: { a: { stringValue: 'b' } } }) });
@@ -110,6 +114,24 @@ describe('readPublicDocument', () => {
   ])('treats %s as no value', async (_label, respond) => {
     vi.stubGlobal('fetch', vi.fn(respond));
     await expect(readPublicDocument('config/exchange_rate')).resolves.toBeNull();
+  });
+
+  it('reads on a browser without AbortSignal.timeout', async () => {
+    vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => {
+      throw new TypeError('AbortSignal.timeout is not a function');
+    });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ fields: { total: { integerValue: '7' } } }) }));
+    await expect(readPublicDocument('counters/simulations')).resolves.toEqual({ total: 7 });
+  });
+
+  it('gives up on a read that hangs for five seconds', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', vi.fn((_url: string, init: RequestInit) => new Promise((_resolve, reject) => {
+      init.signal!.addEventListener('abort', () => reject(new Error('aborted')));
+    })));
+    const pending = readPublicDocument('config/exchange_rate');
+    await vi.advanceTimersByTimeAsync(5000);
+    await expect(pending).resolves.toBeNull();
   });
 });
 

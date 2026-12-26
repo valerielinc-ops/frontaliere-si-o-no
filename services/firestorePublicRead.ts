@@ -47,15 +47,21 @@ export function decodeFirestoreFields(fields: Record<string, RestValue> | undefi
 
 /** The decoded document, or null when it is missing, denied or unreachable. */
 export async function readPublicDocument(path: string): Promise<Record<string, unknown> | null> {
+  // Not AbortSignal.timeout(): Safari before 16 and old WebViews lack it, and
+  // the throw would read as «no value» on every one of their visits.
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), READ_TIMEOUT_MS);
   try {
     const encodedPath = path.split('/').map(encodeURIComponent).join('/');
     const response = await fetch(`${DOCUMENTS_BASE}/${encodedPath}`, {
-      signal: AbortSignal.timeout(READ_TIMEOUT_MS),
+      signal: controller.signal,
     });
     if (!response.ok) return null;
     const document = await response.json() as { fields?: Record<string, RestValue> };
     return decodeFirestoreFields(document.fields);
   } catch {
     return null;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
