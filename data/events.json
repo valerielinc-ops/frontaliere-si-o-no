@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T00:09:19.131Z",
+  "generatedAt": "2026-12-26T00:35:45.411Z",
   "totalEvents": 21790,
   "events": [
     {
@@ -731576,7 +731576,16 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Stabio, l’appuntamento musicale di inizio anno si svolge nell’aula magna della scuola media. Veronika Miecznikowski suona il violino, mentre Daniel Moos è al pianoforte.",
+      "descriptionByLocale": {
+        "it": "A Stabio, l’appuntamento musicale di inizio anno si svolge nell’aula magna della scuola media. Veronika Miecznikowski suona il violino, mentre Daniel Moos è al pianoforte.",
+        "en": "The New Year music event is held in the assembly hall of the lower secondary school in Stabio. Veronika Miecznikowski plays violin, while Daniel Moos performs on piano.",
+        "de": "Das musikalische Neujahrstreffen findet in der Aula des Sekundarschulhauses in Stabio statt. Veronika Miecznikowski spielt Violine, während Daniel Moos am Klavier sitzt.",
+        "fr": "Le rendez-vous musical de début d’année a lieu dans la grande salle de l’école secondaire de Stabio. Veronika Miecznikowski joue du violon, tandis que Daniel Moos est au piano."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "ge-agenda:tasty-dancehall-afro",
@@ -732341,7 +732350,16 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La No Hay Banda propone un set acustico con sonorità rock, pop, blues e soul. L’esibizione si tiene al Ristorante Hollywood Live Music di Lugano.",
+      "descriptionByLocale": {
+        "it": "La No Hay Banda propone un set acustico con sonorità rock, pop, blues e soul. L’esibizione si tiene al Ristorante Hollywood Live Music di Lugano.",
+        "en": "No Hay Banda plays an acoustic set with rock, pop, blues, and soul influences. The performance takes place at Ristorante Hollywood Live Music in Lugano.",
+        "de": "No Hay Banda spielt ein akustisches Set mit Einflüssen aus Rock, Pop, Blues und Soul. Der Auftritt findet im Ristorante Hollywood Live Music in Lugano statt.",
+        "fr": "No Hay Banda propose un set acoustique aux sonorités rock, pop, blues et soul. La prestation a lieu au Ristorante Hollywood Live Music, à Lugano."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:AXh6Fm3",
@@ -733968,7 +733986,16 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento si svolge nella Palestra della Casa Comunale. Durante l’attività si ascoltano gong, campane tibetane e tamburo in posizione distesa.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento si svolge nella Palestra della Casa Comunale. Durante l’attività si ascoltano gong, campane tibetane e tamburo in posizione distesa.",
+        "en": "The event takes place at the Palestra della Casa Comunale. Participants lie down and listen to the sounds of gongs, Tibetan bowls, and a drum.",
+        "de": "Die Veranstaltung findet in der Palestra della Casa Comunale statt. Die Teilnehmenden liegen und hören Gong, tibetische Klangschalen und Trommel.",
+        "fr": "Ce rendez-vous a lieu à la Palestra della Casa Comunale. Les participants restent allongés et écoutent des gongs, des bols tibétains et un tambour."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:bf43d8d0976941d8b86f6245e4701e5e",
@@ -735193,7 +735220,16 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La Hollywood Band si esibisce al Ristorante Hollywood Live Music di Lugano. Il repertorio comprende brani rock e blues.",
+      "descriptionByLocale": {
+        "it": "La Hollywood Band si esibisce al Ristorante Hollywood Live Music di Lugano. Il repertorio comprende brani rock e blues.",
+        "en": "Hollywood Band performs at Ristorante Hollywood Live Music in Lugano. The repertoire includes rock and blues selections.",
+        "de": "Die Hollywood Band tritt im Ristorante Hollywood Live Music in Lugano auf. Das Repertoire umfasst Rock und Blues.",
+        "fr": "Le groupe Hollywood Band se produit au Ristorante Hollywood Live Music de Lugano. Son répertoire comprend du rock et du blues."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:121817c53b0d46989e13aad39876ec4e",
@@ -739151,7 +739187,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "A Brissago, la Sala consiglio comunale ospita un appuntamento dedicato al tango argentino. Sono previste porte aperte e una lezione di prova gratuita.",
+      "descriptionByLocale": {
+        "it": "A Brissago, la Sala consiglio comunale ospita un appuntamento dedicato al tango argentino. Sono previste porte aperte e una lezione di prova gratuita.",
+        "en": "The Sala consiglio comunale in Brissago hosts an event focused on Argentine tango. The programme includes an open house and a free trial lesson.",
+        "de": "In Brissago ist in der Sala consiglio comunale eine Veranstaltung zum argentinischen Tango angesetzt. Vorgesehen sind offene Türen und eine kostenlose Schnupperlektion.",
+        "fr": "La Sala consiglio comunale de Brissago accueille une rencontre autour du tango argentin. Des portes ouvertes et un cours d’essai gratuit sont prévus."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:AQeb6Lu",
@@ -741705,7 +741749,16 @@
       },
       "imageSourcePageUrl": "https://www.pexels.com/photo/dawn-sky-above-mountains-15276621/",
       "imageCopyrightNotice": "© Hugo",
-      "imageAcquireLicensePage": "https://www.pexels.com/photo/dawn-sky-above-mountains-15276621/"
+      "imageAcquireLicensePage": "https://www.pexels.com/photo/dawn-sky-above-mountains-15276621/",
+      "description": "L’incontro affronta il modo in cui le emozioni morali prendono forma entro rapporti sociali e ambienti culturali, anziché restare soltanto esperienze individuali. La conferenza esamina inoltre come i pregiudizi di genere incidano sul vissuto e sull’accoglimento della rabbia delle donne.",
+      "descriptionByLocale": {
+        "it": "L’incontro affronta il modo in cui le emozioni morali prendono forma entro rapporti sociali e ambienti culturali, anziché restare soltanto esperienze individuali. La conferenza esamina inoltre come i pregiudizi di genere incidano sul vissuto e sull’accoglimento della rabbia delle donne.",
+        "en": "The conference considers how moral emotions are shaped by social relationships and cultural settings, rather than arising only within individuals. It also looks at how gender bias can affect women’s experience of anger and whether that anger is acknowledged.",
+        "de": "Die Konferenz beleuchtet, wie moralische Gefühle durch soziale Beziehungen und kulturelle Umfelder geprägt werden und nicht nur im Einzelnen entstehen. Zudem geht es darum, wie geschlechtsspezifische Vorurteile das Erleben weiblicher Wut und deren Anerkennung beeinflussen können.",
+        "fr": "La conférence examine comment les émotions morales sont façonnées par les relations sociales et les cadres culturels, plutôt que de relever uniquement de la vie individuelle. Elle aborde aussi l’effet possible des préjugés de genre sur la colère vécue par les femmes et sur la manière dont celle-ci est reconnue."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "ge-agenda:rock-stage-heavy-christophe-godin-0",
@@ -742247,7 +742300,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "La proiezione al Lux Art House di Massagno è pensata per il pubblico infantile nell’ambito di un cineclub dedicato al cinema. Prima del film è previsto uno spettacolo interattivo; nei giorni precedenti, il club invia ai partecipanti un fascicolo illustrato che presenta la pellicola.",
+      "descriptionByLocale": {
+        "it": "La proiezione al Lux Art House di Massagno è pensata per il pubblico infantile nell’ambito di un cineclub dedicato al cinema. Prima del film è previsto uno spettacolo interattivo; nei giorni precedenti, il club invia ai partecipanti un fascicolo illustrato che presenta la pellicola.",
+        "en": "The screening at Lux Art House in Massagno is part of a cinema club for children. An interactive performance comes before the film, and participants receive an illustrated booklet from the club beforehand that introduces the film.",
+        "de": "Die Vorführung im Lux Art House in Massagno gehört zu einem Filmclub für Kinder. Vor dem Film gibt es eine interaktive Darbietung; zuvor erhalten die Kinder vom Club ein illustriertes Heft, das den Film vorstellt.",
+        "fr": "La séance au Lux Art House de Massagno s’inscrit dans un ciné-club destiné aux enfants. Un spectacle interactif précède le film, et les enfants reçoivent auparavant du club un livret illustré qui le présente."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:A9Zby6T",
@@ -774774,7 +774835,15 @@
       "imageSourcePageUrl": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
       "imageCopyrightNotice": "© Shamba Datta",
       "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
-      "contentChangedAt": "2026-12-24"
+      "description": "A Schlieren è previsto un concerto da salotto con posti limitati. Per partecipare è richiesta la registrazione.",
+      "descriptionByLocale": {
+        "it": "A Schlieren è previsto un concerto da salotto con posti limitati. Per partecipare è richiesta la registrazione.",
+        "en": "A salon concert is scheduled in Schlieren, with a limited number of places. Registration is required to attend.",
+        "de": "In Schlieren findet ein Salotto-Konzert mit begrenzter Platzzahl statt. Für die Teilnahme ist eine Anmeldung erforderlich.",
+        "fr": "Un concert de salon est prévu à Schlieren, avec un nombre de places limité. L’inscription est nécessaire pour y assister."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:ASTxxmc",
@@ -788362,7 +788431,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "A La Chaux-de-Fonds, questa proposta per le famiglie si articola in ambienti multisensoriali dedicati all’esplorazione e al gioco condiviso. Ideato da BARAMÔMES, il percorso mette in relazione colori, forme, superfici, suoni e luce per stimolare attività creative.",
+      "descriptionByLocale": {
+        "it": "A La Chaux-de-Fonds, questa proposta per le famiglie si articola in ambienti multisensoriali dedicati all’esplorazione e al gioco condiviso. Ideato da BARAMÔMES, il percorso mette in relazione colori, forme, superfici, suoni e luce per stimolare attività creative.",
+        "en": "In La Chaux-de-Fonds, this family-oriented exhibition offers multisensory spaces for exploration and shared play. Created by BARAMÔMES, the experience brings together colour, shape, texture, sound and light as prompts for creative activity.",
+        "de": "In La Chaux-de-Fonds bietet diese Ausstellung für Familien multisensorische Räume zum Entdecken und gemeinsamen Spielen. Das von BARAMÔMES entwickelte Angebot verbindet Farben, Formen, Oberflächen, Klänge und Licht als Anregungen für kreatives Tun.",
+        "fr": "À La Chaux-de-Fonds, cette proposition destinée aux familles se déploie dans des espaces multisensoriels propices à l’exploration et au jeu partagé. Imaginé par BARAMÔMES, le parcours associe couleurs, volumes, matières, sons et lumière pour encourager des activités créatives."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:AhJB4iK",
@@ -792952,7 +793029,15 @@
       "imageSourcePageUrl": "https://www.pexels.com/photo/lake-geneva-from-village-26973562/",
       "imageCopyrightNotice": "© Amauri Filho",
       "imageAcquireLicensePage": "https://www.pexels.com/photo/lake-geneva-from-village-26973562/",
-      "contentChangedAt": "2026-12-24"
+      "description": "Due artiste accostano ritratti di persone e immagini di animali africani, esplorando soggetti e tecniche diversi. La mostra affronta anche la siccità, il deterioramento degli habitat e i rischi che riguardano la fauna selvatica.",
+      "descriptionByLocale": {
+        "it": "Due artiste accostano ritratti di persone e immagini di animali africani, esplorando soggetti e tecniche diversi. La mostra affronta anche la siccità, il deterioramento degli habitat e i rischi che riguardano la fauna selvatica.",
+        "en": "The exhibition brings two artists’ perspectives into a presentation of human subjects alongside African wildlife. It also considers drought, habitat loss and the threats wild animals face.",
+        "de": "Porträts von Menschen treffen in den Arbeiten auf Darstellungen afrikanischer Wildtiere; beteiligt sind zwei Künstlerinnen. Neben diesen Motiven behandelt die Ausstellung auch Dürre, den Verlust von Lebensräumen und Gefahren für Wildtiere.",
+        "fr": "Au fil de l’exposition, les portraits et les images d’animaux sauvages font dialoguer les sujets humains et la faune africaine. Elle évoque également les pressions exercées sur les milieux naturels, de la sécheresse à la réduction des habitats et aux menaces pour les espèces sauvages."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:ARpkpRF",
@@ -794140,7 +794225,15 @@
       "imageSourcePageUrl": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
       "imageCopyrightNotice": "© Shamba Datta",
       "imageAcquireLicensePage": "https://www.pexels.com/photo/scenic-view-of-lake-lucerne-with-hills-and-boats-33286550/",
-      "contentChangedAt": "2026-12-24"
+      "description": "A Basilea si tiene un concerto nella fascia di mezzogiorno. Il programma propone musica di compositori e compositrici dell’Ucraina.",
+      "descriptionByLocale": {
+        "it": "A Basilea si tiene un concerto nella fascia di mezzogiorno. Il programma propone musica di compositori e compositrici dell’Ucraina.",
+        "en": "This lunchtime concert takes place in Basel. Its programme features music by composers from Ukraine.",
+        "de": "In Basel findet ein Konzert zur Mittagszeit statt. Auf dem Programm steht Musik von Komponistinnen und Komponisten aus der Ukraine.",
+        "fr": "Un concert à l’heure du déjeuner est proposé à Bâle. Le programme comprend des œuvres de compositeurs et compositrices d’Ukraine."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:e366cbfac3d7475dabe6ce20c028ea97",
@@ -804748,7 +804841,15 @@
       "imageSourcePageUrl": "https://www.pexels.com/photo/fireworks-on-dark-sky-13071333/",
       "imageCopyrightNotice": "© Ryan Klaus",
       "imageAcquireLicensePage": "https://www.pexels.com/photo/fireworks-on-dark-sky-13071333/",
-      "contentChangedAt": "2026-12-24"
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Triesenberg; categoria: Event; data: 2027-02-10. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Triesenberg; categoria: Event; data: 2027-02-10. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Triesenberg; category: Event; date: 2027-02-10. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Triesenberg; kategorie: Event; datum: 2027-02-10. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Triesenberg; catégorie: Event; date: 2027-02-10. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:c156096455fd43858d3fad55da4d17f6",
@@ -834668,7 +834769,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "Il concerto accosta brani legati all’opera italiana a melodie della tradizione popolare. Flauto, clarinetto, mandolino e chitarra formano l’organico indicato per questo itinerario musicale.",
+      "descriptionByLocale": {
+        "it": "Il concerto accosta brani legati all’opera italiana a melodie della tradizione popolare. Flauto, clarinetto, mandolino e chitarra formano l’organico indicato per questo itinerario musicale.",
+        "en": "The concert brings Italian operatic repertoire into dialogue with popular song. Its instrumentation includes flute, clarinet, mandolin and guitar.",
+        "de": "Das Konzert verbindet Opernmelodien aus Italien mit Liedern aus dem populären Repertoire. Zu den genannten Instrumenten gehören Flöte, Klarinette, Mandoline und Gitarre.",
+        "fr": "Le concert rapproche le répertoire lyrique italien de chansons populaires. Les parties instrumentales associent clarinette, guitare, mandoline et flûte."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:b36c5d0cfd9f4775bfe424da0345b18b",
@@ -838877,7 +838986,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "L’esposizione riunisce ritratti a fumetti di donne friburghesi attive in ambiti diversi. Il percorso illustra come si sviluppa una pagina a fumetti e include un quaderno per esplorare le figure presentate.",
+      "descriptionByLocale": {
+        "it": "L’esposizione riunisce ritratti a fumetti di donne friburghesi attive in ambiti diversi. Il percorso illustra come si sviluppa una pagina a fumetti e include un quaderno per esplorare le figure presentate.",
+        "en": "The exhibition uses comics to portray women from Fribourg who worked in a range of fields. It also traces the making of a comic page and offers an activity booklet for exploring the portraits.",
+        "de": "Die Ausstellung zeigt Comicporträts von Frauen aus Freiburg, die in unterschiedlichen Bereichen tätig waren. Sie macht außerdem den Entstehungsprozess einer Comicseite nachvollziehbar und ergänzt die Porträts mit einem Entdeckerheft zur interaktiven Erkundung.",
+        "fr": "L’exposition rassemble des portraits en bande dessinée de femmes fribourgeoises issues de domaines variés. Elle présente également les étapes de création d’une planche et s’accompagne d’un carnet permettant d’explorer les portraits de façon interactive."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:AhfjLPL",
@@ -855373,7 +855490,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-03-12. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-03-12. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Zurich; municipality: Zürich; canton: ZH; category: Event; date: 2027-03-12. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Zurich; gemeinde: Zürich; kanton: ZH; kategorie: Event; datum: 2027-03-12. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Zurich; commune: Zürich; canton: ZH; catégorie: Event; date: 2027-03-12. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:AMxUVdF",
@@ -895875,7 +896000,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Fribourg; cantone: FR; categoria: Event; data: 2027-04-07. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Fribourg; cantone: FR; categoria: Event; data: 2027-04-07. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Fribourg; canton: FR; category: Event; date: 2027-04-07. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Fribourg; kanton: FR; kategorie: Event; datum: 2027-04-07. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Fribourg; canton: FR; catégorie: Event; date: 2027-04-07. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:d1e74da2692c442bb575342ad6aa2492",
@@ -916843,7 +916976,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "A Porrentruy, la paleontologia viene presentata attraverso momenti formativi, conferenze, escursioni e scambi di esperienze. L’incontro offre diversi modi per conoscere questa disciplina e comprenderne meglio il campo di studio.",
+      "descriptionByLocale": {
+        "it": "A Porrentruy, la paleontologia viene presentata attraverso momenti formativi, conferenze, escursioni e scambi di esperienze. L’incontro offre diversi modi per conoscere questa disciplina e comprenderne meglio il campo di studio.",
+        "en": "Porrentruy is the setting for a public day about paleontology, combining learning sessions, talks, excursions and experience-sharing. The program gives participants several ways to explore what the discipline covers.",
+        "de": "Ein öffentlicher Veranstaltungstag in Porrentruy widmet sich der Paläontologie und umfasst Weiterbildungsangebote, Vorträge, Exkursionen sowie Erfahrungsaustausch. So wird das Fach aus mehreren Perspektiven vorgestellt.",
+        "fr": "À Porrentruy, une journée publique autour de la paléontologie associe des temps de formation, des conférences, des excursions et des échanges d’expériences. Cette diversité de formats permet d’aborder la discipline et d’en clarifier les notions."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:06f628b9c442471aa337cf512975e446",
@@ -925065,7 +925206,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "A La Chaux-de-Fonds, questa proposta unisce arte contemporanea e movimento in un percorso allestito nell’ex area dei macelli. Le opere diventano ostacoli da superare, coinvolgendo il pubblico nel percorso.",
+      "descriptionByLocale": {
+        "it": "A La Chaux-de-Fonds, questa proposta unisce arte contemporanea e movimento in un percorso allestito nell’ex area dei macelli. Le opere diventano ostacoli da superare, coinvolgendo il pubblico nel percorso.",
+        "en": "In La Chaux-de-Fonds, this event combines contemporary art and movement in a course set within the former slaughterhouse site. The artworks serve as obstacles to cross, making the public’s movement part of the experience.",
+        "de": "In La Chaux-de-Fonds verbindet die Veranstaltung zeitgenössische Kunst mit einem Parcours auf dem Gelände der früheren Schlachthöfe. Die Werke bilden Hindernisse, die das Publikum überwindet und so in das Geschehen einbezogen wird.",
+        "fr": "À La Chaux-de-Fonds, cette proposition associe des œuvres contemporaines à un parcours aménagé dans l’ancien site des abattoirs. Les pièces deviennent des obstacles à franchir, et le passage du public fait partie de l’expérience."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:6034750c336f46068a0f7ad4bd078321",
@@ -945766,7 +945915,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "A La Chaux-de-Fonds, l’evento propone attività pratiche e creative legate allo skate park. Il programma comprende un’opera murale in mosaico, la costruzione di elementi da skate ispirati a Le Corbusier, una mostra per l’anniversario e laboratori di costruzione, personalizzazione e skate per tutte le età.",
+      "descriptionByLocale": {
+        "it": "A La Chaux-de-Fonds, l’evento propone attività pratiche e creative legate allo skate park. Il programma comprende un’opera murale in mosaico, la costruzione di elementi da skate ispirati a Le Corbusier, una mostra per l’anniversario e laboratori di costruzione, personalizzazione e skate per tutte le età.",
+        "en": "In La Chaux-de-Fonds, the event combines hands-on and creative activities connected with the skate park. It includes a mosaic wall artwork, the construction of skateable features inspired by Le Corbusier, an anniversary exhibition, and workshops on building, customizing, and skateboarding for all ages.",
+        "de": "In La Chaux-de-Fonds verbindet die Veranstaltung praktische Arbeiten am Skatepark mit kreativen Angeboten. Geplant sind ein Mosaikbild, der Bau skateboardtauglicher Elemente mit Bezug zu Le Corbusier, eine Jubiläumsausstellung und Workshops zu Bau, Gestaltung und Skateboardfahren für alle Altersgruppen.",
+        "fr": "À La Chaux-de-Fonds, l’événement associe des activités manuelles autour du skatepark à des propositions créatives. Au programme figurent une œuvre murale en mosaïque, des modules praticables en skateboard inspirés de Le Corbusier, une exposition anniversaire et des ateliers de construction, de personnalisation et de skate pour tous les âges."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:a0ea9ce74b3f49eda0b13f743ec605fd",
@@ -950773,7 +950930,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "A La Chaux-de-Fonds, Îles è un’esposizione incentrata su un’installazione temporanea nello spazio pubblico. Il progetto coinvolge un atelier di architettura del primo anno dell’EPFL e comprende sia la progettazione sia la costruzione dell’installazione.",
+      "descriptionByLocale": {
+        "it": "A La Chaux-de-Fonds, Îles è un’esposizione incentrata su un’installazione temporanea nello spazio pubblico. Il progetto coinvolge un atelier di architettura del primo anno dell’EPFL e comprende sia la progettazione sia la costruzione dell’installazione.",
+        "en": "In La Chaux-de-Fonds, Îles is an exhibition centered on a temporary installation in a public space. The project involves an EPFL first-year architecture studio in both the design and construction of the installation.",
+        "de": "In La Chaux-de-Fonds ist Îles eine Ausstellung, in deren Mittelpunkt eine zeitlich begrenzte Installation im öffentlichen Raum steht. An dem Projekt ist ein Architekturatelier des ersten Studienjahrs an der EPFL beteiligt, das sowohl den Entwurf als auch den Bau der Installation umfasst.",
+        "fr": "À La Chaux-de-Fonds, Îles est une exposition organisée autour d’une installation temporaire dans l’espace public. Le projet fait participer un atelier d’architecture de première année de l’EPFL à la conception et à la réalisation de l’installation."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:546c87b2700a4572b4f0e2c91146e53c",
@@ -973797,7 +973962,16 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A La Chaux-de-Fonds, un’installazione richiama il passato di un ex macello attraverso oggetti sospesi e intrappolati nel ghiaccio. Gli oggetti affiorano e si liberano gradualmente, evocando memoria, resistenza e rinascita.",
+      "descriptionByLocale": {
+        "it": "A La Chaux-de-Fonds, un’installazione richiama il passato di un ex macello attraverso oggetti sospesi e intrappolati nel ghiaccio. Gli oggetti affiorano e si liberano gradualmente, evocando memoria, resistenza e rinascita.",
+        "en": "An installation in La Chaux-de-Fonds revisits the history of a former slaughterhouse through objects suspended in ice. The objects gradually emerge from their frozen enclosures, evoking memory, resistance and renewal.",
+        "de": "Eine Installation in La Chaux-de-Fonds greift die Vergangenheit eines früheren Schlachthofs mit aufgehängten, in Eis eingeschlossenen Gegenständen auf. Nach und nach werden sie sichtbar und lösen sich aus dem Eis; dabei stehen Erinnerung, Widerstand und Erneuerung im Mittelpunkt.",
+        "fr": "À La Chaux-de-Fonds, une installation évoque le passé d’un ancien abattoir au moyen d’objets suspendus pris dans la glace. Peu à peu, ceux-ci apparaissent et se dégagent, dans une transformation liée à la mémoire, à la résistance et au renouveau."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:AZEtrZJ",
@@ -979621,7 +979795,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "Clever Magic è un evento dedicato alla magia presso ABC Temple Allemand, a La Chaux-de-Fonds. Propone un gioco di percezione in cui un elemento fermo può sembrare in movimento.",
+      "descriptionByLocale": {
+        "it": "Clever Magic è un evento dedicato alla magia presso ABC Temple Allemand, a La Chaux-de-Fonds. Propone un gioco di percezione in cui un elemento fermo può sembrare in movimento.",
+        "en": "Clever Magic is a magic-themed event at ABC Temple Allemand in La Chaux-de-Fonds. It plays with perception, as a stationary detail can seem to move.",
+        "de": "Clever Magic ist eine Veranstaltung rund um Magie im ABC Temple Allemand in La Chaux-de-Fonds. Dabei kann ein unbewegtes Detail den Eindruck erwecken, sich zu bewegen.",
+        "fr": "Clever Magic est un rendez-vous autour de la magie à ABC Temple Allemand, à La Chaux-de-Fonds. L’événement joue sur la perception, un élément immobile pouvant sembler bouger."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:AW8Ukar",
@@ -984343,7 +984525,16 @@
       },
       "imageSourcePageUrl": "https://www.pexels.com/photo/fireworks-on-dark-sky-13071333/",
       "imageCopyrightNotice": "© Ryan Klaus",
-      "imageAcquireLicensePage": "https://www.pexels.com/photo/fireworks-on-dark-sky-13071333/"
+      "imageAcquireLicensePage": "https://www.pexels.com/photo/fireworks-on-dark-sky-13071333/",
+      "description": "L’incontro riguarda il modo di raccontare le questioni climatiche attraverso storie sviluppate con attenzione alla sensibilità del tema. Ron Kellermann conduce un seminario di scrittura presso Schreibwerk Ost.",
+      "descriptionByLocale": {
+        "it": "L’incontro riguarda il modo di raccontare le questioni climatiche attraverso storie sviluppate con attenzione alla sensibilità del tema. Ron Kellermann conduce un seminario di scrittura presso Schreibwerk Ost.",
+        "en": "The session considers how climate issues can be shaped into narratives with care for their subject. Ron Kellermann leads a writing seminar at Schreibwerk Ost.",
+        "de": "Die Veranstaltung behandelt das Erzählen von Klimathemen und deren sensible Ausarbeitung in Geschichten. Ron Kellermann leitet das Schreibseminar bei Schreibwerk Ost.",
+        "fr": "Cette rencontre porte sur la manière de construire des récits qui abordent le climat avec tact. Ron Kellermann anime un séminaire d’écriture à Schreibwerk Ost."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "ow-agenda:96136",
@@ -985234,7 +985425,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-24"
+      "description": "Il corso illustra metodi per coltivare nel proprio orto una varietà di piante, dagli ortaggi alla frutta. A Leuk, l’attività si svolge presso il parcheggio vicino alla scuola OS e si tiene in tedesco e francese.",
+      "descriptionByLocale": {
+        "it": "Il corso illustra metodi per coltivare nel proprio orto una varietà di piante, dagli ortaggi alla frutta. A Leuk, l’attività si svolge presso il parcheggio vicino alla scuola OS e si tiene in tedesco e francese.",
+        "en": "The course covers ways to grow a broad range of plants in a home garden, from vegetables to fruit-bearing plants. It takes place at the parking area by the OS school in Leuk, with instruction in German and French.",
+        "de": "Im Kurs geht es um den Anbau unterschiedlicher Pflanzen im eigenen Garten, darunter Gemüse und Obst. Der Treffpunkt ist der Parkplatz beim OS-Schulhaus in Leuk; unterrichtet wird auf Deutsch und Französisch.",
+        "fr": "Le cours présente des façons de faire pousser diverses plantes dans un jardin, des légumes aux fruits. Il a lieu au parking près de l’école CO à Leuk et est donné en allemand et en français."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:ADg4r1e",
@@ -988909,7 +989108,15 @@
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
       "imageProvider": "openai-codex",
-      "contentChangedAt": "2026-12-25"
+      "description": "La manifestazione esplora diversi ambiti della cultura pop: fumetti, K-pop, videogiochi, cosplay e intrattenimento digitale, oltre a manga e anime. L’evento si tiene alla Messe Zürich, a Zurigo.",
+      "descriptionByLocale": {
+        "it": "La manifestazione esplora diversi ambiti della cultura pop: fumetti, K-pop, videogiochi, cosplay e intrattenimento digitale, oltre a manga e anime. L’evento si tiene alla Messe Zürich, a Zurigo.",
+        "en": "The programme spans pop culture, with comics, manga, anime and K-pop alongside digital entertainment, gaming and cosplay. The event is hosted at Messe Zürich in Zürich.",
+        "de": "Auf dem Programm stehen verschiedene Bereiche der Popkultur, darunter Comics, Manga und Anime sowie Gaming, Cosplay, K-Pop und digitale Unterhaltung. Veranstaltungsort ist die Messe Zürich in Zürich.",
+        "fr": "La programmation parcourt la culture pop, avec notamment les mangas, les bandes dessinées et l’animation, ainsi que le cosplay, le divertissement numérique, les jeux vidéo et la K-pop. L’événement se tient à Messe Zürich, à Zurich."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:A4sbXCZ",
