@@ -3,14 +3,6 @@
   "_description": "Slug di schede farmacia ticinesi pubblicate e poi ritirate. L'importer (scripts/import-pharmacies-border.mjs) lo legge a ogni giro per generare gli alias e vi aggiunge gli slug che spariscono. «unresolved» spiega perché uno slug non ha ancora un record canonico.",
   "retired": [
     {
-      "slug": "amavita-centro-breggia-balerna",
-      "city": "Balerna",
-      "name": "Amavita Centro Breggia",
-      "address": "Via San Gottardo 56 A",
-      "postalCode": "6828",
-      "retiredAt": "2026-12-25T09:27:47.425Z"
-    },
-    {
       "slug": "amavita-serfontana-serfontana",
       "city": "Serfontana",
       "name": "Amavita Serfontana",
@@ -147,14 +139,6 @@
       "address": "Via Campora 2",
       "postalCode": "6883",
       "retiredAt": "2026-12-22T21:54:00.471Z"
-    },
-    {
-      "slug": "stazione-biasca",
-      "city": "Biasca",
-      "name": "Stazione",
-      "address": "Via Bellinzona",
-      "postalCode": "6710",
-      "retiredAt": "2026-12-25T21:46:59.641Z"
     },
     {
       "slug": "sun-store-bellinzona",

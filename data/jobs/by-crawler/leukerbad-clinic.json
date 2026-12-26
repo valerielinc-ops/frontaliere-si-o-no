@@ -1,7 +1,7 @@
 {
   "crawlerKey": "leukerbad-clinic",
-  "assembledAt": "2026-12-25T22:52:38.665Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T11:13:26.321Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "leukerbad-clinic-da2b5a07f962",
@@ -50,7 +50,7 @@
       "applyUrl": "https://leukerbadclinic.ch/fr/carriere/candidature-spontanee?offre=specialiste-finances-80-100",
       "source": "Leukerbad Clinic Dedicated Parser (official Astro HTML)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:52:26.671Z",
+      "crawledAt": "2026-12-24T11:13:22.289Z",
       "needsRetranslation": false,
       "sourceConditions": "80–100 % · Durée indéterminée · De suite ou à convenir",
       "previousSlugs": [
@@ -94,7 +94,7 @@
       },
       "streetAddress": "Willy-Spühler-Strasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:52:26.671Z",
+      "validThrough": "2027-03-19T11:13:22.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -144,7 +144,7 @@
       "applyUrl": "https://leukerbadclinic.ch/de/karriere/initiativbewerbung?offre=specialiste-finances-80-100",
       "source": "Leukerbad Clinic Dedicated Parser (official Astro HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:52:26.654Z",
+      "crawledAt": "2026-12-24T11:13:22.272Z",
       "needsRetranslation": false,
       "sourceConditions": "80–100 % · Unbefristet · Ab sofort oder nach Vereinbarung",
       "previousSlugs": [
@@ -188,7 +188,7 @@
       },
       "streetAddress": "Willy-Spühler-Strasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:52:26.654Z",
+      "validThrough": "2027-03-19T11:13:22.272Z",
       "validThroughSource": "last-observed-window"
     }
   ]

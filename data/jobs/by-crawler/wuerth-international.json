@@ -1,7 +1,7 @@
 {
   "crawlerKey": "wuerth-international",
-  "assembledAt": "2026-12-25T22:52:43.295Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T11:13:28.199Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "wuerth-international-35517bb69a72",
@@ -50,12 +50,11 @@
       "applyUrl": "https://www.wurth-international.com/wurth-international-group/Karriere/Job-Portal/Job-details_17728.php",
       "source": "Wuerth International Dedicated Parser (HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:52:31.715Z",
-      "previousSlugs": [
-        "sachbearbeiter-warendisposition-a-wuerth-international-landquart",
-        "sachbearbeiter-warendisposition-a-wurth-international-landquart"
-      ],
+      "crawledAt": "2026-12-24T11:13:24.285Z",
       "previousSlugsByLocale": {
+        "de": [
+          "sachbearbeiter-warendisposition-a-wuerth-international-landquart"
+        ],
         "it": [
           "sachbearbeiter-warendisposition-a-wuerth-international-landquart",
           "sachbearbeiter-warendisposition-a-wurth-international-landquart"
@@ -64,14 +63,15 @@
           "sachbearbeiter-warendisposition-a-wurth-international-landquart",
           "sachbearbeiter-warendisposition-a-wuerth-international-landquart"
         ],
-        "de": [
-          "sachbearbeiter-warendisposition-a-wuerth-international-landquart"
-        ],
         "fr": [
           "sachbearbeiter-warendisposition-a-wurth-international-landquart",
           "sachbearbeiter-warendisposition-a-wuerth-international-landquart"
         ]
       },
+      "previousSlugs": [
+        "sachbearbeiter-warendisposition-a-wuerth-international-landquart",
+        "sachbearbeiter-warendisposition-a-wurth-international-landquart"
+      ],
       "firstSeenAt": "2026-12-21T23:22:02.566Z",
       "salaryMin": 80500,
       "salaryMax": 171500,
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:52:31.715Z",
+      "validThrough": "2027-01-23T11:13:24.285Z",
       "validThroughSource": "last-observed-window"
     }
   ]

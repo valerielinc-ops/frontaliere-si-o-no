@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pictet",
-  "assembledAt": "2026-12-25T10:36:10.287Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-24T10:25:47.636Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "pictet-0b2cedfd1d18",
@@ -34,7 +34,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125533&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:35:59.742Z",
+      "crawledAt": "2026-12-24T10:25:35.543Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -115,7 +115,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:35:59.742Z",
+      "validThrough": "2027-03-15T10:25:35.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -149,7 +149,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125539&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:35:59.307Z",
+      "crawledAt": "2026-12-24T10:25:35.193Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -214,7 +214,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:35:59.307Z",
+      "validThrough": "2027-03-15T10:25:35.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -248,7 +248,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125195&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:35:58.547Z",
+      "crawledAt": "2026-12-24T10:25:34.488Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -292,7 +292,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:35:58.547Z",
+      "validThrough": "2027-01-23T10:25:34.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -326,7 +326,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125308&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:35:57.769Z",
+      "crawledAt": "2026-12-24T10:25:33.645Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -378,7 +378,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:35:57.769Z",
+      "validThrough": "2027-01-27T10:25:33.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -412,7 +412,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125604&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:35:56.992Z",
+      "crawledAt": "2026-12-24T10:25:32.942Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -463,7 +463,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:35:56.992Z",
+      "validThrough": "2027-03-22T10:25:32.942Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fincons-group",
-  "assembledAt": "2026-12-25T22:08:57.062Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T22:01:12.789Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "title": "BPMN Process Modeler (Flowable)",
@@ -77,7 +77,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -104,7 +104,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-09-23",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Konzeption, Weiterentwicklung und Betrieb von Datenbank-Services für PostgreSQL, MongoDB und MS SQL auf Azure und AWS\n- Bereitstellung der Datenbank-Services über GitOps, Operatoren und ein Self-Service-Portal\n- Unterstützung der Anwendungsteams bei der Nutzung und Anbindung der Datenbanken\n- Begleitung von Service-Umstellungen sowie Umsetzung von neuen Anforderungen und Verbesserungen\n- Wartung und Betrieb der Datenbank-Services in Zusammenarbeit mit externen Betriebsteams\n\n## Anforderungen\n\n- Erfahrung in der Softwareentwicklung mit Go und Node.js, idealerweise für die Automatisierung von Infrastrukturprozessen\n- Gute praktische Erfahrung im Bmit Infrastructure as Code und Automatisierungstools wie Terraform und Crossplane\n- Kenntnisse in CI/CD- und GitOps-Umgebungen mit Git, ArgoCD und Tekton\n- Erfahrung mit Kubernetes oder OpenShift\n- Gute Kenntnisse von Cloud-Plattformen, insbesondere AWS oder Azure\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -152,7 +152,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
@@ -262,7 +262,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -353,7 +353,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -425,7 +425,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -473,7 +473,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-07-20",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Mitwirkung bei der Konzeption und Weiterentwicklung anwendungsspezifischer UX/UI-Konzepte und Designprinzipien unter Berücksichtigung definierter Design- und Usability-Standards.\n- Entwicklung, Weiterentwicklung und Wartung des Frontends einer zentralen Anwendung im Bereich Vulnerability Management.\n- Fachlicher Sparringspartner für Architekturthemen sowie aktive Unterstützung bei der Bewertung und Weiterentwicklung technischer Lösungsansätze.\n- Entwicklung und Bereitstellung von APIs mit PHP sowie Integration und Anbindung von Backend-Schnittstellen in Angular-Applikationen.\n- Sicherstellung einer hohen Softwarequalität durch die Einhaltung von Coding-, Architektur- und Design-Standards sowie die kontinuierliche Optimierung des Quellcodes.\n\n## Anforderungen\n\n- Fundierte Kenntnisse in Angular, HTML, CSS und JavaScript sowie Erfahrung in UX/UI-Design und der API-Entwicklung mit PHP.\n- Ausgeprägte Teamfähigkeit und Kommunikationsstärke sowie die Fähigkeit, effektiv mit unterschiedlichen Stakeholdern und interdisziplinären Teams zusammenzuarbeiten.\n- Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise mit hoher Eigeninitiative.\n- Hohe Lernbereitschaft und schnelle Auffassungsgabe, um sich in komplexe fachliche und technische Zusammenhänge einzuarbeiten.\n- Enge Zusammenarbeit mit verschiedenen Fach- und Projektrollen, um eine konsistente und benutzerzentrierte User Experience sicherzustellen.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -521,7 +521,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "en": [
@@ -567,7 +567,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-07-08",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Analyse der technischen Machbarkeit von Automatisierungslösungen für Service- und Supportprozesse\n- Konzeption und kontinuierliche Weiterentwicklung von Zielarchitekturen für System- und Plattformintegrationen\n- Entwicklung, Implementierung und Optimierung von Schnittstellenlösungen (APIs sowie ereignisbasierte Integrationen, z. B. mit Kafka)\n- Realisierung von End-to-End-Automatisierungen unter Einbezug moderner Agentic-AI-Ansätze\n- Integration und Weiterentwicklung bestehender Plattformen wie Microsoft Power Platform, Dynamics oder ServiceNow\n- Aktive Unterstützung, Befähigung und Begleitung interner Engineers durch Hands-on-Coaching, Pair Programming und Wissenstransfer\n\n## Anforderungen\n\n- Mehrjährige praktische Erfahrung im Bereich komplexer Systemintegrationen und Automatisierungsarchitekturen auf Professional Level\n- Fundierte Kenntnisse moderner Integrationskonzepte wie API-first, eventgetriebene Architekturen und Microservices\n- Nachweisbare Erfahrung in der Entwicklung, Implementierung und Weiterentwicklung von APIs sowie Integrationslösungen\n- Erfahrung in der Konzeption und Umsetzung von End-to-End-Automatisierungslösungen\n- Erfahrung mit Microsoft-Technologien wie Power Automate, Dynamics, Copilot Studio und Azure Services\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -647,7 +647,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/ine6woc7j2/professional-applikationsentwicklerin-80-100"
     },
@@ -725,7 +725,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -806,7 +806,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -887,7 +887,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -917,7 +917,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Entwicklung von Anwendungen im Frontend und Backend in Zusammenarbeit mit einem erfahrenen Team.\n- Erstellung und Pflege technischer Dokumentationen sowie Vorbereitung und Durchführung von Tests.\n- Umsetzung von User Stories in enger Zusammenarbeit mit Entwicklern, Analysten und Fachbereichen.\n- Unterstützung im Support bei der Analyse und Behebung technischer Probleme sowie Betreuung der Anwender.\n- Mitarbeit in agilen Entwicklungsprozessen nach Scrum und SAFe.\n- Analyse, Konzeption und Design komplexer technischer Systeme.\n\n## Anforderungen\n\n- Mindestens 3 Jahre Erfahrung als Fullstack Developer mit Java und TypeScript.\n- Gute Kenntnisse in Angular, Spring Boot sowie modernen Entwicklungsstandards und Frameworks.\n- Erfahrung mit OpenShift oder vergleichbaren Kubernetes-Plattformen.\n- Fundierte Kenntnisse in Kafka, MongoDB oder ähnlichen Technologien für Datenverarbeitung und Messaging.\n- Erfahrung mit agilen Methoden (Scrum/SAFe), CI/CD-Umgebungen sowie eine hohe Eigenverantwortung und Teamfähigkeit.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -982,7 +982,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
@@ -1054,7 +1054,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -1122,7 +1122,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-08-19",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Konzeption und Entwicklung zentraler Komponenten eines Rail Control Systems sowie Analyse technischer Störungen zur Sicherstellung von Stabilität und Betriebsbereitschaft.\n- Umsetzung von Backend-Features von der Analyse über die Implementierung bis hin zum Testing, um neue Funktionen produktiv bereitzustellen.\n- Mitarbeit bei Aktivitäten zur Sicherstellung von Verfügbarkeit, Performance, Kontinuität und effizientem Ressourcenverbrauch der Applikation.\n- Erstellung und Pflege von Dokumentationen zur Unterstützung der Wartbarkeit, Skalierbarkeit und des Wissenstransfers.\n- Mitarbeit in einem skalierten agilen Umfeld sowie Übernahme von Aufgaben in unterschiedlichen Bereichen wie Business Analyse, Testing und weiteren Teamaktivitäten.\n\n## Anforderungen\n\n- Mehrjährige praktische Erfahrung in der Java-Backend-Entwicklung in komplexen Projekten mit hohen Verfügbarkeitsanforderungen\n- Fundierte Kenntnisse in Java 21 und Spring Boot\n- Erfahrung mit SQL und Hibernate\n- Praxiserfahrung in der Cloud-nativen Entwicklung mit OpenShift, Helm, Docker und Git\n- Erfahrung mit Messaging-Lösungen und Event-Driven Architekturen\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1194,7 +1194,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/egmdovqm0v/professional-softwareingenieurin-80-100"
     },
@@ -1285,7 +1285,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -1312,7 +1312,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Du arbeitest als Full-Stack Software Engineer über den gesamten Software-Lifecycle hinweg – von der Anforderungsanalyse und Softwarearchitektur über die Entwicklung und Testautomatisierung bis hin zum Betrieb und Support der Anwendungen.\n- Zu deinen Aufgaben gehören die Spezifikation, Entwicklung und Qualitätssicherung von Domain-Modellen, Fachlogik, APIs und Benutzeroberflächen unter Einsatz moderner Technologien und Entwicklungswerkzeuge.\n- Du unterstützt den stabilen Betrieb der Anwendungen durch Fehleranalysen, Bugfixing, Vulnerability-Patching sowie die Bearbeitung komplexer Supportanfragen.\n- In einem agilen Scrum-Team arbeitest du eng mit Business Analysten, Software Engineers, Betriebsverantwortlichen und Fachexperten zusammen und bringst dich aktiv in die Umsetzung fachlicher und technischer Anforderungen ein.\n- Mit deinem Know-how trägst du zur Entwicklung professioneller, robuster und wartbarer Softwarelösungen bei und unterstützt das Team bei der kontinuierlichen Verbesserung von Architektur, Qualität und Entwicklungsprozessen.\n\n## Anforderungen\n\n- Mehrjährige Erfahrung in der professionellen Full-Stack-Softwareentwicklung (mindestens 5 Jahre).\n- Fundierte Kenntnisse in Java, Spring, PostgreSQL sowie im Umgang mit Cloud-Plattformen.\n- Gute Kenntnisse in Angular sowie Erfahrung mit modernen Microservice-Architekturen.\n- Agiles Mindset sowie Freude an der Zusammenarbeit in interdisziplinären Teams.\n- Hohe Lernbereitschaft und Interesse an komplexen fachlichen Themen, idealerweise im Bereich Bahninfrastruktur, Leittechnik oder Asset Management.\n- Sehr gute Deutschkenntnisse (C1/C2)\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1383,7 +1383,7 @@
       ],
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/hepemkc7c1/senior-applikationsentwickler-in-80-100"
     },
@@ -1410,7 +1410,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Entwicklung von Datenmodellen auf einer Enterprise Analytics Plattform (Snowflake und Microsoft Azure).\n- ​​​​​​​Bereitstellung von Reporting-Applikationen in Microsoft Power BI oder Streamlit sowie Unterstützung der Fachbereiche im Self-Service.\n- Mitarbeit im BizDevOps-Team mit Fokus auf Entwicklung, Betrieb und kontinuierliche Optimierung der Lösungen.\n- Mitarbeit in der Anforderungsanalyse, Erarbeitung von Lösungsvorschlägen sowie Umsetzung fachlicher Anforderungen.\n\n## Anforderungen\n\n- Fundierte Kenntnisse in SQL sowie in der relationalen Datenmodellierung.\n- ​​​​​​​Fundierte Erfahrung in der Erstellung von Berichten und Dashboards mit Microsoft Power BI.\n- Grundlegende Kenntnisse von Cloud-Plattformen, idealerweise im Microsoft-Umfeld.\n- Kenntnisse in der Programmiersprache Python.\n- Nachgewiesene Erfahrung im Stakeholder-Management.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1499,7 +1499,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
@@ -1526,7 +1526,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-07-28",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Entwicklung, Erweiterung und Optimierung cloud-nativer Microservices auf Basis von Java und Spring Boot.\n- Konzeption und Implementierung hochperformanter Anwendungen mit asynchroner Programmierung, reaktiven Systemen und Vert.X.\n- Sicherstellung hoher Softwarequalität durch automatisierte End-to-End-Tests, Codequalitätsanalysen sowie Anwendung von Clean-Code-Prinzipien.\n- Design und Weiterentwicklung von event-driven und API-first Architekturen für performante und skalierbare Anwendungen.\n- Aufbau, Automatisierung und Betrieb der AWS-Infrastruktur (EKS, Aurora, S3) mittels Terraform sowie Entwicklung und Pflege von CI/CD-Pipelines mit GitHub Actions.\n- Implementierung und Optimierung von Monitoring-, Logging- und Observability-Lösungen sowie Unterstützung von Cloud-Migrationen, Infrastrukturmodernisierung und FinOps-Initiativen.\n\n## Anforderungen\n\n- Mehrjährige, fundierte Erfahrung in der Softwareentwicklung mit Java sowie vertiefte Kenntnisse im Spring Boot Umfeld.\n- Erfahrung mit asynchroner Programmierung, reaktiven Systemen, Vert.X oder vergleichbaren Frameworks sowie mit Event-Driven-Architekturen und Microservices.\n- Fundierte Praxiserfahrung mit AWS, Terraform und dem Aufbau moderner CI/CD-Pipelines mit GitHub Actions.\n- Gute Kenntnisse in Kubernetes (EKS), OpenSearch/Elasticsearch sowie Monitoring- und Logging-Lösungen wie VictoriaMetrics und FluentBit.\n- Verständnis von FinOps und Cloud-Kostenoptimierung, sehr gute Deutsch- und Englischkenntnisse sowie ausgeprägte Kommunikations- und Stakeholder-Management-Fähigkeiten.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1599,7 +1599,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/r6flkfxkkm/senior-applikationsentwicklerin"
     },
@@ -1677,7 +1677,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -1757,7 +1757,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -1784,7 +1784,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-07-29",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Verantwortung für die Konzeption, den Aufbau und den Betrieb moderner Container-Plattformen auf Basis von Kubernetes und OpenShift in einem grossen und anspruchsvollen Infrastrukturumfeld\n- Verwaltung und Weiterentwicklung der Server- und Cloud-Infrastruktur nach Infrastructure-as-Code-Prinzipien mit einem hohen Automatisierungsgrad\n- Enge Zusammenarbeit mit internen Stakeholdern zur Aufnahme neuer Anforderungen, Entwicklung passender Lösungen und deren Umsetzung in der Plattformlandschaft\n- Bearbeitung von Supportanfragen, Pflege technischer Dokumentationen sowie kontinuierliche Optimierung und Weiterentwicklung der Plattform-Services\n- Beteiligung am rotierenden Bereitschaftsdienst zur Sicherstellung eines stabilen und zuverlässigen Plattformbetriebs nach modernen SRE-Prinzipien (ca. eine Woche alle sieben Wochen)\n\n## Anforderungen\n\n- Erfahrung in der Administration und Automatisierung von Kubernetes- und OpenShift-Umgebungen\n- Kenntnisse im Umgang mit Cloud-Plattformen wie AWS, Azure oder OpenStack\n- Ausgeprägte Linux-Kenntnisse sowie starke Fähigkeiten in der Netzwerkanalyse und im Troubleshooting\n- Fähigkeit, auch in komplexen und dynamischen Situationen strukturiert, ruhig und lösungsorientiert zu handeln\n- Teamorientierte Persönlichkeit mit hoher Motivation und Engagement für gemeinsame Ziele und eine stabile Plattform\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1832,7 +1832,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "en": [
@@ -1878,7 +1878,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Entwicklung von Java-basierten Microservices für die PostAuto-Flotte\n- Konzeption, Entwicklung und Implementierung von REST/JSON-basierten Services\n- Entwicklung und Integration hardwarenaher Geräteanbindungen\n- Testautomatisierung auf allen Ebenen mit modernen Test-Frameworks\n- Betrieb und Weiterentwicklung von Anwendungen in Linux-, Docker- und DevOps-Umgebungen\n- Anbindung und Abstraktion von Hardware inkl. serieller Schnittstellen, binärer Serialisierung und Timing-Management\n\n## Anforderungen\n\n- Mehrjährige Erfahrung in der Java-Entwicklung, insbesondere mit Microservices\n- Fundierte Kenntnisse im Umgang mit Hardware und hardwarenaher Softwareentwicklung\n- Abgeschlossenes Informatikstudium (HF/FH/Universität) oder vergleichbare Ausbildung\n- Erfahrung mit Linux, Docker, GitHub Actions sowie Testautomatisierung (Selenium, Cypress, Cucumber)\n- ausgeprägte Teamfähigkeit\n- Sehr gute Deutschkenntnisse (C1/C2)\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -1951,7 +1951,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/lglbmddouw/senior-java-applikationsentwickler-80-100"
     },
@@ -1975,7 +1975,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-11",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Fincons Group is an IT business consulting company that has been designing the digital future of leading companies on international markets for 40 years. Fincons Group built its reputation on foreseeing and interpreting new business models and the rapid evolution of IT systems by building a complete range of services: from research and consulting to design and development, from system integration of leading vendor software solutions right up to application management, supporting clients step by step along their digital transformation journey. Fincons is a multinational with over 2,600 people and several offices worldwide (in Italy, Switzerland, Germany, France, the United Kingdom, Belgium, and the USA), but above all a Family Company where the founders play a strategic role with commitment and passion, grounding the company in the same principles of a united and caring family. We firmly believe in the value of cooperation and in the contribution that every idea and intuition can bring. We believe that everyone’s effort can make a difference. Transforming knowledge into a strategic resource is our company mission, and we pursue it with the help of our most strategic asset: our people. Job Overview We are looking for a highly skilled Senior Software Engineer with strong expertise in Java backend development , who will join an Agile Release Train (ART) in a SAFe context. The role involves contributing to innovative projects in the CRM field, the development of new trasversal features and bugfixing activities on enterprise system. What you'll do:\n\n- Development & Integration: Design, develop, integrate, and test Java-based backend solutions, microservices architectures, and REST APIs\n- Expertise in Java/Microservices/API Solutions: Act as a subject matter expert, supporting the lifecycle management and development of robust Java solutions\n- Collaboration: Work closely with Agile teams, providing expert consultation and support to product owners to gather requirements and document solutions that align with business objectives\n- Secure Coding: Apply best practices in secure coding to ensure all solutions are robust, secure, and aligned with regulatory requirements\n\n## What you bring\n\n- Bachelor's/Master's degree, preferably in computer science or engineering\n- At least 5 years of experience in software design and development of Java 21+ (up to v.25), with excellent command of Stream, Lambda, Try-with-resources\n- Excellent knowledge of microservices architecture\n- Advanced practical skills with Spring Boot, Spring Framework, Spring Data and RESTful API design and implementation\n- Solid knowledge of JPA and Hibernate, including entity modeling, query optimization, transaction management, and persistence layer best practices\n- Test automation: JUnit, TDD; BDD with Cucumber is a plus\n- Experience with relational databases (Oracle, PostgreSQL), including stored procedures\n- Versioning and CI/CD with Git and GitHub Actions\n- Knowledge of SwaggerHub and ability to understand and manage API payloads (JSON)\n- Experience in Agile and SAFe (Scaled Agile Framework) environments\n- Proficiency in Italian and English is a must\n\nLocation and Work Flexibility\n\n- Please note that a fully remote work policy is not offered for this role\n- Candidates should be prepared to relocate to Canton Ticino/Switzerland or Italian border areas close to Switzerland (ex. Como)\n- Work-from-home days may be possible according to the Client's policy\n\nDo not hesitate and apply now! Our personnel search is addressed to candidates of all genders. The data will be processed and stored exclusively for the purposes of this or future selections, in compliance with the Federal Data Protection Law (LPD) and guaranteeing the rights referred to in art. 13 Legislative Decree 196/03 and EU regulation 679/2016 (GDPR)",
@@ -2050,7 +2050,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/qepomku4de/senior-java-developer"
     },
@@ -2124,7 +2124,7 @@
       "needsRetranslation": true,
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
@@ -2224,7 +2224,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -2251,7 +2251,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-08-10",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Fachliche und technische Führung eines agilen Entwicklungsteams ohne disziplinarische Personalverantwortung\n- Entwicklung und Weiterentwicklung moderner Backend-Anwendungen auf Basis von Python\n- Konzeption, Design und Implementierung cloud-nativer Microservice-Lösungen\n- Mitwirkung bei der Definition und Weiterentwicklung der Zielarchitektur\n- Entwicklung leistungsfähiger REST-APIs mit FastAPI sowie Umsetzung eventgetriebener Anwendungen mit Apache Kafka\n- Deployment und Betrieb containerisierter Anwendungen auf OpenShift- und Kubernetes-Plattformen\n\n## Anforderungen\n\n- Mindestens acht Jahre praktische Erfahrung in der professionellen Softwareentwicklung\n- Mehrjährige Tätigkeit als Senior Developer, Technical Lead oder Lead Engineer\n- Sehr fundierte Kenntnisse in Python sowie modernen Python-Frameworks, insbesondere FastAPI\n- Umfangreiche Erfahrung in der Entwicklung und dem Betrieb von Microservice-Architekturen\n- Mehrjährige Erfahrung mit Kubernetes und OpenShift\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -2322,7 +2322,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://fincons.applytojob.com/apply/46gvjw8sfx/senior-softwareingenieurin-100"
     },
@@ -2392,7 +2392,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
@@ -2439,7 +2439,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-09-11",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Mitarbeit im vollständigen Entwicklungszyklus vom Refinement der Anforderungen bis zur Produktivsetzung inkl. Testing und Betrieb\n- Planung und Refinement von Stories und Tasks im Rahmen der agilen Zeremonien\n- Analyse, Überwachung, Verfolgung und Lösung von Problemen\n- Mitarbeit bei Testing der Anwendungen\n- Mitarbeit beim Betrieb der Anwendungen\n\n## Anforderungen\n\n- Erfahrung als Backend Entwickler:in\n- Kenntnisse in Spring Boot\n- Kenntnisse in JPA / Hibernate\n- Erfahrung mit REST Services (Server und Client)\n- Kenntnisse in Docker und Jenkins Pipelines für Build und Deployment\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -2487,7 +2487,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
@@ -2533,7 +2533,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "2026-09-01",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Du betreibst und optimierst gemeinsam mit deinem Team zentrale Plattformen und Werkzeuge für die Softwareentwicklung.\n- Du unterstützt Entwicklungsteams im 2nd- und 3rd-Level-Support bei der Nutzung des eingesetzten Tool-Stacks.\n- Du analysierst Störungen, bearbeitest Benutzeranfragen und sorgst für eine schnelle und nachhaltige Problemlösung.\n- Du erstellst und pflegst technische Dokumentationen, Anleitungen, Checklisten sowie Best Practices für den Betrieb und die Nutzung der Plattformen.\n- Du wirkst aktiv an der Weiterentwicklung von Plattformen, Prozessen und Automatisierungslösungen mit und bringst eigene Ideen ein.\n- Du teilst dein Fachwissen im Team und nutzt die Möglichkeit, dich kontinuierlich fachlich und persönlich weiterzuentwickeln.\n\n## Anforderungen\n\n- Abgeschlossene höhere Ausbildung im Bereich Informatik (ETH, FH, HF) oder vergleichbare mehrjährige Berufserfahrung.\n- Fundierte Kenntnisse in der IT sowie praktische Erfahrung im DevOps- oder BizDevOps-Umfeld.\n- Erfahrung mit Git, Ansible, Terraform, Docker und/oder Kubernetes.\n- Kenntnisse von Cloud-Plattformen, idealerweise AWS.\n- Selbstständige und verantwortungsbewusste Arbeitsweise mit der Bereitschaft, Verantwortung für technische Themen zu übernehmen.\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -2582,7 +2582,7 @@
       "needsRetranslation": true,
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "de": [
@@ -2629,7 +2629,7 @@
       "source": "fincons-dedicated-crawler",
       "sourceLang": "de",
       "postedDate": "",
-      "validThrough": "2027-01-24T22:08:56.586Z",
+      "validThrough": "2027-01-23T22:01:12.304Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "description": "Unternehmen im Überblick Die Fincons Group ist ein IT-Beratungsunternehmen, welches seit 40 Jahren die digitale Zukunft führender Unternehmen auf internationalen Märkten gestaltet. Die Fincons Group hat sich einen Namen gemacht, indem sie neue Geschäftsmodelle und die rasche Entwicklung von IT-Systemen vorhersieht und erfolgreich interpretiert. Dazu hat sie ein komplettes Dienstleistungsangebot aufgebaut: von der Forschung und Beratung bis hin zu Design und Entwicklung, von der Systemintegration führender Softwarelösungen bis hin zum Anwendungsmanagement, wobei sie ihre Kunden Schritt für Schritt auf ihrem Weg der digitalen Transformation unterstützt. Fincons ist ein multinationales Unternehmen mit mehr als 2.600 Mitarbeitern und mehreren Niederlassungen weltweit (in Italien, der Schweiz, Deutschland, Frankreich, dem Vereinigten Königreich, Belgien und den USA), aber vor allem ein Familienunternehmen, in dem die Gründer mit Engagement und Leidenschaft eine strategische Rolle spielen und das Unternehmen auf den gleichen Prinzipien einer vereinten und fürsorglichen Familie gründen. Aufgaben:\n\n- Abstimmung mit dem Entwicklungsteam zur Erarbeitung und Weiterentwicklung von Teststrategien\n- Prüfung und Auswertung von Anforderungen und Spezifikationen als Grundlage für manuelle und automatisierte Testfälle\n- Durchführung manueller und automatisierter Tests sowie Bewertung der Testergebnisse\n- Erfassung und Dokumentation von Testergebnissen sowie Meldung und Nachverfolgung von Defekten gegenüber dem Entwicklungsteam\n- Gemeinsame Erarbeitung und Konkretisierung von Anforderungen mit dem Entwicklungsteam\n- Unterstützung bei der Analyse und Lösung auftretender Probleme\n\n## Anforderungen\n\n- Abgeschlossenes Studium der Informatik (Universität, ETH, Fachhochschule) oder eine gleichwertige Qualifikation\n- Erfahrung als Testerin bzw. Tester in einem agilen Entwicklungsumfeld (Scrum/Kanban)\n- Nachweisbare Kenntnisse im manuellen Testen sowie in der Testautomatisierung und im Test-Scripting, vorzugsweise mit Cucumber\n- Fundierte Kenntnisse im Testmanagement sowie in Testmethoden und -verfahren\n- Praktische Erfahrung im Testen grosser und komplexer Bahnsysteme, idealerweise in den Bereichen Disposition, Steuerung, Leittechnik oder Stellwerklogik\n- n sowie selbstständige und verantwortungsbewusste Arbeitsweise\n- Sehr gute Deutschkenntnisse (C1/C2) sowie gute Englischkenntnisse.\n\nWarum Fincons?\n\n- Innovation & Vielfalt: Arbeite an zukunftsweisenden Technologien in einem kreativen Umfeld.\n- Karriere & Weiterentwicklung: Profitiere von individuellen Entwicklungsmöglichkeiten.\n- Eine Unternehmenskultur, in der unsere hochqualifizierten und zufriedenen Mitarbeiter der Motor unseres Erfolgs sind.\n- Flexibilität: Hybrides Arbeiten mit Home-Office-Option.\n\nBewirb dich jetzt! Alle qualifizierten Bewerber werden ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft, Alter, Behinderung oder geschützten Veteranenstatus oder eine andere gesetzlich geschützte Grundlage in Übereinstimmung mit dem geltenden Recht für eine Beschäftigung in Betracht gezogen. Die Daten werden ausschließlich zum Zwecke dieser oder zukünftiger Auswahl verarbeitet und gespeichert, wodurch die in Art. 1 genannten Rechte garantiert werden. 13 Gesetzesdekret 196/03 und EU-Verordnung 679/2016 (DSGVO)",
@@ -2677,7 +2677,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-25T22:08:56.586Z",
+      "crawledAt": "2026-12-24T22:01:12.304Z",
       "crawledAtSource": "slice-writer",
       "previousSlugsByLocale": {
         "en": [

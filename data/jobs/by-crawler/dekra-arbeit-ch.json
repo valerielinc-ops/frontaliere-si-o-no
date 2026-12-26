@@ -1,7 +1,7 @@
 {
   "crawlerKey": "dekra-arbeit-ch",
-  "assembledAt": "2026-12-25T21:15:27.954Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T21:18:45.866Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "dekra-arbeit-ch-1de849852abe",
@@ -34,7 +34,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/mitarbeit-gartenunterhalt-job-in-oberriet/1662bd08-6ef0-46ed-9b40-8eeefad2f710?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:15:18.360Z",
+      "crawledAt": "2026-12-24T21:18:37.211Z",
       "addressLocality": "Oberriet",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:15:18.360Z",
+      "validThrough": "2027-03-18T21:18:37.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/dachspengler-job-in-domat-ems/1972d39b-14cb-4aa2-8dcd-643bd8476ceb?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:15:18.360Z",
+      "crawledAt": "2026-12-24T21:18:37.211Z",
       "addressLocality": "Domat/Ems",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -175,7 +175,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:15:18.360Z",
+      "validThrough": "2027-03-08T21:18:37.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/heizungsinstallateur-efz-%e2%80%93-sanitaer-heizung-100-prozent--job-in-grabs/13e96cbc-1622-4d70-84b8-7532bd9daad3?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:15:18.359Z",
+      "crawledAt": "2026-12-24T21:18:37.210Z",
       "addressLocality": "Grabs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -265,7 +265,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:15:18.359Z",
+      "validThrough": "2027-03-07T21:18:37.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/sanitaerinstallateur-job-in-sevelen/0c75cd6d-b5ef-4da3-8bb9-2b50e0896dfe?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:15:18.358Z",
+      "crawledAt": "2026-12-24T21:18:37.209Z",
       "addressLocality": "Sevelen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -355,7 +355,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T21:15:18.358Z",
+      "validThrough": "2027-03-20T21:18:37.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,7 +389,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/betriebsmechaniker100-prozent--job-in-sargans/0e2edffd-7c0b-4759-a229-98c8f7715bdd?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:15:18.358Z",
+      "crawledAt": "2026-12-24T21:18:37.209Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -445,93 +445,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T21:15:18.358Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "dekra-arbeit-ch-7a28b91b8a9e",
-      "slug": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
-      "slugByLocale": {
-        "it": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
-        "en": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
-        "de": "zimmermann-m-w-d-dekra-arbeit-schweiz-ag-munchenstein",
-        "fr": "zimmermann-h-f-d-dekra-arbeit-schweiz-ag-munchenstein"
-      },
-      "company": "DEKRA Arbeit Schweiz AG",
-      "companyKey": "dekra-arbeit-ch",
-      "companyDomain": "dekra-arbeit.ch",
-      "title": "Zimmermann (m/w/d)",
-      "titleByLocale": {
-        "it": "Zimmermann (m/f/d)",
-        "en": "Zimmermann (m/f/d)",
-        "de": "Zimmermann (m/w/d)",
-        "fr": "Zimmermann (h/f/d)"
-      },
-      "description": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung. Ab sofort suchen wir für unsere Kunden einen/eineZimmermann (m/w/d) \n• Ihre Aufgaben: Treppenelemente betonieren und ausschalenSchalungsarbeiten und Einrichten der Treppenschalungen nach PlanExaktes Erfassen der Planvorlagen und Umsetzen im SchalungsbauSicherstellung der Qualitätsanforderungen \n• Ihre Qualifikationen: Abgeschlossene Berufslehre als Zimmermann EFZSelbstständiges, sorgfältiges und zuverlässiges Arbeiten mit hoher EigeninitiativeFreude an produktionstechnischen \n• Aufgaben und HerausforderungenMotiviert, teamorientiert und selbständiges Arbeiten gewohntTechnisches Verständnis und handwerkliches Geschick \n• Wir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
-      "descriptionByLocale": {
-        "it": "DEKRA Arbeit Group fa parte della DEKRA SE ed è da anni uno dei fornitori di servizi per il personale in più rapida crescita in Europa. In Svizzera e nel Principato del Liechtenstein, le aziende e i candidati beneficiano di servizi completi di personale orientati al reclutamento grazie ai nostri rami di successo. Con noi, continui ad espandere il tuo modello di successo. Applicare ora e diventare parte del team DEKRA Arbeit Group! Attendiamo con ansia la vostra applicazione. D'ora in poi, stiamo cercando un uomo di stanza (m/f/d) per i nostri clienti\n• Le vostre mansioni: Elementi di scale calcestruzzo e lavori di formatura di conchiglia e impostare il formwork scala in base alla registrazione PlanExact dei modelli di piano e l'implementazione nella produzione di formwork costruzione dei requisiti di qualità\n• Le vostre qualifiche: apprendistato professionale completo come falegname EFZ Lavoro indipendente, meticoloso e affidabile con un alto livello di iniziativaFreudere sulla tecnologia di produzione\n• Compiti e sfide Lavoro motivato, orientato al team e indipendente familiareComprensione tecnica e artigianalità\n• Vi offriamo: Un'attività eccitante, varia e auto-responsabile in cui è possibile sfruttare il vostro potenzialeUna remunerazione equa che corrisponde alla vostra istruzione, età e esperienza Un datore di lavoro che si preoccupa del bilanciamento della vita lavorativa dei suoi dipendenti? Se vuoi candidarti direttamente, puoi inviarci il tuo CV via e-mail o inviarci i tuoi dati sull'applicazione online offerta. Quando si applica online, è possibile caricare il CV dopo aver inserito i dati di contatto. Ci vuole solo un minuto.",
-        "en": "DEKRA Arbeit Group is part of DEKRA SE and has been one of the fastest growing personnel service providers in Europe for years. In Switzerland and the Principality of Liechtenstein, companies and applicants benefit from comprehensive recruitment-oriented personnel services thanks to our successful branches. With us, you continue to expand your model of success. Apply now and become part of the DEKRA Arbeit Group team! We look forward to your application. From now on, we are looking for a room man (m/f/d) for our customers\n• Your tasks: Staircase elements concrete and shell formwork work and set up the staircase formwork according to PlanExact recording of the plan templates and implementation in formwork construction production of the quality requirements\n• Your qualifications: Completed vocational apprenticeship as a carpenter EFZ Independent, meticulous and reliable work with a high level of initiativeFreude on production technology\n• Tasks and challenges Motivated, team-oriented and independent work familiarTechnical understanding and craftsmanship\n• We offer you: An exciting, varied and self-responsible activity in which you can exploit your potentialA fair remuneration that corresponds to your education, age and experienceOutstanding development opportunitiesAn employer who cares about the work-life balance of its employees?If you want to apply directly, you can send us your CV by email or send us your data about the offered online application. When applying online, you can upload your CV after entering your contact details. This only takes 1 minute.",
-        "de": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung. Ab sofort suchen wir für unsere Kunden einen/eineZimmermann (m/w/d) \n• Ihre Aufgaben: Treppenelemente betonieren und ausschalenSchalungsarbeiten und Einrichten der Treppenschalungen nach PlanExaktes Erfassen der Planvorlagen und Umsetzen im SchalungsbauSicherstellung der Qualitätsanforderungen \n• Ihre Qualifikationen: Abgeschlossene Berufslehre als Zimmermann EFZSelbstständiges, sorgfältiges und zuverlässiges Arbeiten mit hoher EigeninitiativeFreude an produktionstechnischen \n• Aufgaben und HerausforderungenMotiviert, teamorientiert und selbständiges Arbeiten gewohntTechnisches Verständnis und handwerkliches Geschick \n• Wir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
-        "fr": "DEKRA Arbeit Group fait partie de DEKRA SE et est depuis des années l'un des fournisseurs de services au personnel les plus dynamiques d'Europe. En Suisse et dans la Principauté de Liechtenstein, les entreprises et les candidats bénéficient de services complets de personnel orientés vers le recrutement grâce à nos succursales réussies. Avec nous, vous continuez à développer votre modèle de réussite. Postulez dès maintenant et devenez membre de l'équipe DEKRA Arbeit Group! Nous attendons avec impatience votre candidature. A partir de maintenant, nous recherchons un homme de chambre (h/f/d) pour nos clients\n• Vos tâches: Travaux de coffrage en béton et en coque d'éléments d'escalier et mise en place du coffrage d'escalier selon PlanEnregistrement exact des modèles de plan et mise en œuvre dans la construction de coffrage des exigences de qualité\n• Vos qualifications: Apprentissage professionnel terminé en tant que charpentier EFZ Travail indépendant, méticuleux et fiable avec un haut niveau d'initiativeFreude sur la technologie de production\n• Tâches et défis Travail motivé, axé sur l'équipe et indépendant familierCompréhension technique et artisanat\n• Nous vous offrons: Une activité passionnante, variée et auto-responsable dans laquelle vous pouvez exploiter votre potentielUne rémunération équitable qui correspond à votre éducation, votre âge et votre expérienceDes possibilités de développement exceptionnelles Un employeur qui se soucie de l'équilibre entre le travail et la vie personnelle de ses employés? Si vous souhaitez postuler directement, vous pouvez nous envoyer votre CV par courriel ou nous envoyer vos données sur l'application en ligne offerte. Lorsque vous postulez en ligne, vous pouvez télécharger votre CV après avoir entré vos coordonnées. Ça ne prend qu'une minute."
-      },
-      "location": "Münchenstein, Basel-Landschaft",
-      "canton": "BL",
-      "url": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
-      "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:15:18.357Z",
-      "addressLocality": "Münchenstein",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4142",
-      "streetAddress": "Münchenstein",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-12T23:30:02.442Z",
-      "postedDate": "2026-12-12T23:30:02.442Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
-        ],
-        "en": [
-          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
-        ],
-        "de": [
-          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
-        ],
-        "fr": [
-          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T23:03:35.791Z",
-      "salaryMin": 70000,
-      "salaryMax": 102500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 102500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T21:15:18.357Z",
+      "validThrough": "2027-03-05T21:18:37.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -565,7 +479,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/elektroinstallateur-als-servicetechniker-job-in-duebendorf/0548f298-3153-48ad-91a4-4e6dddabb689?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:15:18.357Z",
+      "crawledAt": "2026-12-24T21:18:37.208Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -622,7 +536,93 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:15:18.357Z",
+      "validThrough": "2027-03-07T21:18:37.208Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "dekra-arbeit-ch-7a28b91b8a9e",
+      "slug": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
+      "slugByLocale": {
+        "it": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
+        "en": "zimmermann-m-f-d-dekra-arbeit-schweiz-ag-munchenstein",
+        "de": "zimmermann-m-w-d-dekra-arbeit-schweiz-ag-munchenstein",
+        "fr": "zimmermann-h-f-d-dekra-arbeit-schweiz-ag-munchenstein"
+      },
+      "company": "DEKRA Arbeit Schweiz AG",
+      "companyKey": "dekra-arbeit-ch",
+      "companyDomain": "dekra-arbeit.ch",
+      "title": "Zimmermann (m/w/d)",
+      "titleByLocale": {
+        "it": "Zimmermann (m/f/d)",
+        "en": "Zimmermann (m/f/d)",
+        "de": "Zimmermann (m/w/d)",
+        "fr": "Zimmermann (h/f/d)"
+      },
+      "description": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung. Ab sofort suchen wir für unsere Kunden einen/eineZimmermann (m/w/d) \n• Ihre Aufgaben: Treppenelemente betonieren und ausschalenSchalungsarbeiten und Einrichten der Treppenschalungen nach PlanExaktes Erfassen der Planvorlagen und Umsetzen im SchalungsbauSicherstellung der Qualitätsanforderungen \n• Ihre Qualifikationen: Abgeschlossene Berufslehre als Zimmermann EFZSelbstständiges, sorgfältiges und zuverlässiges Arbeiten mit hoher EigeninitiativeFreude an produktionstechnischen \n• Aufgaben und HerausforderungenMotiviert, teamorientiert und selbständiges Arbeiten gewohntTechnisches Verständnis und handwerkliches Geschick \n• Wir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
+      "descriptionByLocale": {
+        "it": "DEKRA Arbeit Group fa parte della DEKRA SE ed è da anni uno dei fornitori di servizi per il personale in più rapida crescita in Europa. In Svizzera e nel Principato del Liechtenstein, le aziende e i candidati beneficiano di servizi completi di personale orientati al reclutamento grazie ai nostri rami di successo. Con noi, continui ad espandere il tuo modello di successo. Applicare ora e diventare parte del team DEKRA Arbeit Group! Attendiamo con ansia la vostra applicazione. D'ora in poi, stiamo cercando un uomo di stanza (m/f/d) per i nostri clienti\n• Le vostre mansioni: Elementi di scale calcestruzzo e lavori di formatura di conchiglia e impostare il formwork scala in base alla registrazione PlanExact dei modelli di piano e l'implementazione nella produzione di formwork costruzione dei requisiti di qualità\n• Le vostre qualifiche: apprendistato professionale completo come falegname EFZ Lavoro indipendente, meticoloso e affidabile con un alto livello di iniziativaFreudere sulla tecnologia di produzione\n• Compiti e sfide Lavoro motivato, orientato al team e indipendente familiareComprensione tecnica e artigianalità\n• Vi offriamo: Un'attività eccitante, varia e auto-responsabile in cui è possibile sfruttare il vostro potenzialeUna remunerazione equa che corrisponde alla vostra istruzione, età e esperienza Un datore di lavoro che si preoccupa del bilanciamento della vita lavorativa dei suoi dipendenti? Se vuoi candidarti direttamente, puoi inviarci il tuo CV via e-mail o inviarci i tuoi dati sull'applicazione online offerta. Quando si applica online, è possibile caricare il CV dopo aver inserito i dati di contatto. Ci vuole solo un minuto.",
+        "en": "DEKRA Arbeit Group is part of DEKRA SE and has been one of the fastest growing personnel service providers in Europe for years. In Switzerland and the Principality of Liechtenstein, companies and applicants benefit from comprehensive recruitment-oriented personnel services thanks to our successful branches. With us, you continue to expand your model of success. Apply now and become part of the DEKRA Arbeit Group team! We look forward to your application. From now on, we are looking for a room man (m/f/d) for our customers\n• Your tasks: Staircase elements concrete and shell formwork work and set up the staircase formwork according to PlanExact recording of the plan templates and implementation in formwork construction production of the quality requirements\n• Your qualifications: Completed vocational apprenticeship as a carpenter EFZ Independent, meticulous and reliable work with a high level of initiativeFreude on production technology\n• Tasks and challenges Motivated, team-oriented and independent work familiarTechnical understanding and craftsmanship\n• We offer you: An exciting, varied and self-responsible activity in which you can exploit your potentialA fair remuneration that corresponds to your education, age and experienceOutstanding development opportunitiesAn employer who cares about the work-life balance of its employees?If you want to apply directly, you can send us your CV by email or send us your data about the offered online application. When applying online, you can upload your CV after entering your contact details. This only takes 1 minute.",
+        "de": "Die DEKRA Arbeit Gruppe ist Teil der DEKRA SE und seit Jahren einer der am stärksten wachsenden Personaldienstleister in ganz Europa. In der Schweiz und im Fürstentum Liechtenstein profitieren Unternehmen und Bewerber dank unseren erfolgreichen Niederlassungen von umfassenden vermittlungsorientierten Personaldienstleistungen. Mit uns bauen Sie Ihr Erfolgsmodell immer weiter aus. Bewerben Sie sich jetzt und werden Sie Teil des DEKRA Arbeit Gruppe-Teams! Wir freuen uns auf Ihre Bewerbung. Ab sofort suchen wir für unsere Kunden einen/eineZimmermann (m/w/d) \n• Ihre Aufgaben: Treppenelemente betonieren und ausschalenSchalungsarbeiten und Einrichten der Treppenschalungen nach PlanExaktes Erfassen der Planvorlagen und Umsetzen im SchalungsbauSicherstellung der Qualitätsanforderungen \n• Ihre Qualifikationen: Abgeschlossene Berufslehre als Zimmermann EFZSelbstständiges, sorgfältiges und zuverlässiges Arbeiten mit hoher EigeninitiativeFreude an produktionstechnischen \n• Aufgaben und HerausforderungenMotiviert, teamorientiert und selbständiges Arbeiten gewohntTechnisches Verständnis und handwerkliches Geschick \n• Wir bieten Ihnen:Eine spannende, abwechslungsreiche und eigenverantwortliche Tätigkeit in der Sie Ihr Potenzial ausschöpfen könnenEine faire Vergütung die Ihrer Ausbildung, Alter und Erfahrung entsprichtHervorragende EntwicklungsmöglichkeitenEinen Arbeitgeber dem die Work-Life Balance seiner Mitarbeiter wichtig istSie haben Interesse?Falls Sie sich direkt bewerben wollen, so können Sie uns gerne Ihren Lebenslauf per Email senden oder uns Ihre Daten über die angebotene Online-Bewerbung zukommen lassen. Bei der Online-Bewerbung können Sie nach Eingabe Ihrer Kontaktdaten Ihren Lebenslauf hochladen. Dies dauert nur 1 Minute.",
+        "fr": "DEKRA Arbeit Group fait partie de DEKRA SE et est depuis des années l'un des fournisseurs de services au personnel les plus dynamiques d'Europe. En Suisse et dans la Principauté de Liechtenstein, les entreprises et les candidats bénéficient de services complets de personnel orientés vers le recrutement grâce à nos succursales réussies. Avec nous, vous continuez à développer votre modèle de réussite. Postulez dès maintenant et devenez membre de l'équipe DEKRA Arbeit Group! Nous attendons avec impatience votre candidature. A partir de maintenant, nous recherchons un homme de chambre (h/f/d) pour nos clients\n• Vos tâches: Travaux de coffrage en béton et en coque d'éléments d'escalier et mise en place du coffrage d'escalier selon PlanEnregistrement exact des modèles de plan et mise en œuvre dans la construction de coffrage des exigences de qualité\n• Vos qualifications: Apprentissage professionnel terminé en tant que charpentier EFZ Travail indépendant, méticuleux et fiable avec un haut niveau d'initiativeFreude sur la technologie de production\n• Tâches et défis Travail motivé, axé sur l'équipe et indépendant familierCompréhension technique et artisanat\n• Nous vous offrons: Une activité passionnante, variée et auto-responsable dans laquelle vous pouvez exploiter votre potentielUne rémunération équitable qui correspond à votre éducation, votre âge et votre expérienceDes possibilités de développement exceptionnelles Un employeur qui se soucie de l'équilibre entre le travail et la vie personnelle de ses employés? Si vous souhaitez postuler directement, vous pouvez nous envoyer votre CV par courriel ou nous envoyer vos données sur l'application en ligne offerte. Lorsque vous postulez en ligne, vous pouvez télécharger votre CV après avoir entré vos coordonnées. Ça ne prend qu'une minute."
+      },
+      "location": "Münchenstein, Basel-Landschaft",
+      "canton": "BL",
+      "url": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
+      "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T21:18:37.207Z",
+      "addressLocality": "Münchenstein",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4142",
+      "streetAddress": "Münchenstein",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-12T23:30:02.442Z",
+      "postedDate": "2026-12-12T23:30:02.442Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.dekra-arbeit.ch/stellenmarkt/zimmermann-job-in-muenchenstein/046a4981-8c75-48a7-a0e4-403848348658?origin=%2fstellenmarkt",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+        ],
+        "en": [
+          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+        ],
+        "de": [
+          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+        ],
+        "fr": [
+          "zimmermann-m-w-d-munchenstein-basel-landschaft-dekra-arbeit-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T23:03:35.791Z",
+      "salaryMin": 70000,
+      "salaryMax": 102500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70000,
+          "maxValue": 102500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-13T21:18:37.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -656,7 +656,7 @@
       "url": "https://www.dekra-arbeit.ch/stellenmarkt/inbetriebnahme-montage-spezialist-maschinenbau-job-in-buchs/02f71f51-a5e8-4e81-bfa4-b370120f15c8?origin=%2fstellenmarkt",
       "source": "DEKRA Arbeit Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:15:18.354Z",
+      "crawledAt": "2026-12-24T21:18:37.204Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -714,7 +714,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:15:18.354Z",
+      "validThrough": "2027-03-11T21:18:37.204Z",
       "validThroughSource": "last-observed-window"
     }
   ]

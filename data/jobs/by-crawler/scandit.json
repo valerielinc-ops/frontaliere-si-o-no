@@ -1,7 +1,7 @@
 {
   "crawlerKey": "scandit",
-  "assembledAt": "2026-12-25T09:03:26.581Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-24T09:02:02.871Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "scandit-1ff3bd6dc0de",
@@ -34,7 +34,7 @@
       "url": "https://www.scandit.com/careers/job-description/?gh_jid=8437374",
       "source": "Scandit AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T09:03:16.768Z",
+      "crawledAt": "2026-12-24T09:01:59.705Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -80,7 +80,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:03:16.768Z",
+      "validThrough": "2027-03-03T09:01:59.705Z",
       "validThroughSource": "last-observed-window"
     }
   ]

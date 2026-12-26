@@ -1,7 +1,7 @@
 {
   "key": "lemco-precision-com",
   "label": "Lemco Précision SA",
-  "generatedAt": "2026-12-25T22:28:59.412Z",
+  "generatedAt": "2026-12-24T22:38:59.824Z",
   "total": 1,
   "discovered": 3,
   "parsed": 3,
@@ -70,10 +70,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 22365,
-  "avgDurationMs": 22365,
+  "durationMs": 24526,
+  "avgDurationMs": 24526,
   "durationHistory": [
-    22365
+    24526
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -91,7 +91,7 @@
       "url": "https://www.lemco-precision.com/career/job-openings/decolleteur-programmeur-iso-h-f-description-in-french",
       "source": "Lemco Précision SA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:28:49.132Z",
+      "crawledAt": "2026-12-24T22:38:46.781Z",
       "addressLocality": "Vionnaz",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -128,7 +128,7 @@
         "checkedAt": "2026-11-16T15:23:23.814Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T22:28:49.132Z",
+      "validThrough": "2027-02-02T22:38:46.781Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -139,5 +139,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

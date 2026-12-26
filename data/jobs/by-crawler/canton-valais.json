@@ -1,7 +1,7 @@
 {
   "crawlerKey": "canton-valais",
-  "assembledAt": "2026-12-25T10:48:03.704Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-24T21:44:45.249Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "canton-valais-a963c6bf18d8",
@@ -34,7 +34,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=111351&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:51.530Z",
+      "crawledAt": "2026-12-24T21:44:34.101Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:51.530Z",
+      "validThrough": "2027-03-18T21:44:34.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100927&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:51.005Z",
+      "crawledAt": "2026-12-24T21:44:33.618Z",
       "addressLocality": "Sierre",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       },
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:51.005Z",
+      "validThrough": "2027-03-18T21:44:33.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=103755&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:50.519Z",
+      "crawledAt": "2026-12-24T21:44:33.168Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:50.519Z",
+      "validThrough": "2027-03-18T21:44:33.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=114677&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:50.063Z",
+      "crawledAt": "2026-12-24T21:44:32.714Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -332,7 +332,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:50.063Z",
+      "validThrough": "2027-03-18T21:44:32.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=112922&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:49.577Z",
+      "crawledAt": "2026-12-24T21:44:32.264Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -415,7 +415,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:49.577Z",
+      "validThrough": "2027-03-18T21:44:32.264Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -449,7 +449,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100009&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:49.094Z",
+      "crawledAt": "2026-12-24T21:44:31.811Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:49.094Z",
+      "validThrough": "2027-03-18T21:44:31.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +532,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=110253&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:48.429Z",
+      "crawledAt": "2026-12-24T21:44:31.372Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -578,7 +578,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:48.429Z",
+      "validThrough": "2027-03-18T21:44:31.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -612,7 +612,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21035?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:47:47.836Z",
+      "crawledAt": "2026-12-24T21:44:30.917Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -661,7 +661,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:47.836Z",
+      "validThrough": "2027-03-18T21:44:30.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -695,7 +695,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21075?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:47.444Z",
+      "crawledAt": "2026-12-24T21:44:30.526Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -744,7 +744,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:47:47.444Z",
+      "validThrough": "2027-03-19T21:44:30.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -778,13 +778,13 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=113332&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:47:46.996Z",
+      "crawledAt": "2026-12-24T21:44:30.117Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1950",
-      "category": "Altro",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -827,7 +827,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:46.996Z",
+      "validThrough": "2027-03-18T21:44:30.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +861,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108663&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:47:46.558Z",
+      "crawledAt": "2026-12-24T21:44:29.660Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -910,7 +910,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T10:47:46.558Z",
+      "validThrough": "2027-01-23T21:44:29.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -944,7 +944,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108351&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:47:45.783Z",
+      "crawledAt": "2026-12-24T21:44:29.179Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -993,7 +993,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:45.783Z",
+      "validThrough": "2027-03-18T21:44:29.179Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1027,7 +1027,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108924&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:47:43.660Z",
+      "crawledAt": "2026-12-24T21:44:27.885Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1076,7 +1076,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:43.660Z",
+      "validThrough": "2027-03-18T21:44:27.885Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1110,7 +1110,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108395&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:47:43.217Z",
+      "crawledAt": "2026-12-24T21:44:27.439Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1159,7 +1159,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:47:43.217Z",
+      "validThrough": "2027-03-18T21:44:27.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1193,7 +1193,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21076?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:41.794Z",
+      "crawledAt": "2026-12-24T21:44:26.067Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1242,7 +1242,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:47:41.794Z",
+      "validThrough": "2027-03-22T21:44:26.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1276,7 +1276,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100062&publication=2652",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T10:47:41.400Z",
+      "crawledAt": "2026-12-24T21:44:25.682Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1311,7 +1311,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:47:41.400Z",
+      "validThrough": "2027-03-24T21:44:25.682Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -3645,58 +3645,46 @@
     },
     "slugByLocale": {
       "it": "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-2e55d9b1",
-      "en": "operational-storage-assistance-spital-bulach-bulach-6864d192",
-      "de": "op-lagerungsassistenz-spital-buelach-bulach-28b9e6ad",
-      "fr": "aide-au-stockage-operationnel-spital-bulach-bulach-b8c0be4d"
+      "en": "operational-storage-assistance-spital-bulach-bulach",
+      "de": "op-lagerungsassistenz-spital-buelach-bulach",
+      "fr": "aide-au-stockage-operationnel-spital-bulach-bulach"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-21T21:40:05.992Z",
     "previousSlugs": [
+      "op-lagerungsassistenz-spital-buelach-bulach",
+      "op-lagerungsassistenz-spital-bulach-bulach",
       "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-8d6cbe",
       "op-lagerungsassistenz-spital-bulach-bulach-60d96924",
       "op-lagerungsassistenz-spital-buelach-bulach-1de23bfc",
+      "operational-storage-assistance-spital-bulach-bulach",
+      "aide-au-stockage-operationnel-spital-bulach-bulach",
       "operational-storage-assistance-spital-bulach-bulach-8d6cbe",
       "operational-storage-assistance-spital-bulach-bulach-fe4cdf5e",
       "aide-au-stockage-operationnel-spital-bulach-bulach-8d6cbe",
-      "aide-au-stockage-operationnel-spital-bulach-bulach-0eb76e7d",
-      "operational-storage-assistance-spital-bulach-bulach",
-      "aide-au-stockage-operationnel-spital-bulach-bulach",
-      "op-lagerungsassistenz-spital-bulach-bulach-d8be0769",
-      "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
-      "op-lagerungsassistenz-spital-buelach-bulach",
-      "op-lagerungsassistenz-spital-bulach-bulach"
+      "aide-au-stockage-operationnel-spital-bulach-bulach-0eb76e7d"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "op-lagerungsassistenz-spital-buelach-bulach-28b9e6ad",
+        "op-lagerungsassistenz-spital-buelach-bulach",
         "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-8d6cbe",
         "op-lagerungsassistenz-spital-bulach-bulach-60d96924",
         "op-lagerungsassistenz-spital-buelach-bulach-1de23bfc",
         "operational-storage-assistance-spital-bulach-bulach",
         "aide-au-stockage-operationnel-spital-bulach-bulach",
-        "op-lagerungsassistenz-spital-bulach-bulach-d8be0769",
-        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
-        "op-lagerungsassistenz-spital-buelach-bulach",
         "op-lagerungsassistenz-spital-bulach-bulach"
       ],
       "de": [
-        "op-lagerungsassistenz-spital-bulach-bulach-d8be0769",
+        "op-lagerungsassistenz-spital-bulach-bulach",
         "op-lagerungsassistenz-spital-buelach-bulach-1de23bfc",
         "operational-storage-assistance-spital-bulach-bulach",
-        "aide-au-stockage-operationnel-spital-bulach-bulach",
-        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
-        "op-lagerungsassistenz-spital-buelach-bulach-28b9e6ad",
-        "op-lagerungsassistenz-spital-bulach-bulach"
+        "aide-au-stockage-operationnel-spital-bulach-bulach"
       ],
       "en": [
         "operational-storage-assistance-spital-bulach-bulach-8d6cbe",
         "op-lagerungsassistenz-spital-bulach-bulach-60d96924",
         "operational-storage-assistance-spital-bulach-bulach-fe4cdf5e",
         "aide-au-stockage-operationnel-spital-bulach-bulach",
-        "op-lagerungsassistenz-spital-bulach-bulach-d8be0769",
-        "op-lagerungsassistenz-spital-buelach-bulach-28b9e6ad",
-        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
-        "operational-storage-assistance-spital-bulach-bulach-6864d192",
         "op-lagerungsassistenz-spital-bulach-bulach",
         "op-lagerungsassistenz-spital-buelach-bulach"
       ],
@@ -3705,10 +3693,6 @@
         "op-lagerungsassistenz-spital-bulach-bulach-60d96924",
         "aide-au-stockage-operationnel-spital-bulach-bulach-0eb76e7d",
         "operational-storage-assistance-spital-bulach-bulach",
-        "op-lagerungsassistenz-spital-bulach-bulach-d8be0769",
-        "op-lagerungsassistenz-spital-buelach-bulach-28b9e6ad",
-        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2",
-        "aide-au-stockage-operationnel-spital-bulach-bulach-b8c0be4d",
         "op-lagerungsassistenz-spital-bulach-bulach",
         "op-lagerungsassistenz-spital-buelach-bulach"
       ]
@@ -3745,43 +3729,20 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-2e55d9b1": "ZH",
-        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2": "ZH",
-        "op-lagerungsassistenz-spital-buelach-bulach-28b9e6ad": "ZH",
-        "op-lagerungsassistenz-spital-bulach-bulach-d8be0769": "ZH"
+        "op-lagerungsassistenz-spital-buelach-bulach": "ZH",
+        "op-lagerungsassistenz-spital-bulach-bulach": "ZH",
+        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-2e55d9b1": "ZH"
       },
       "de": {
-        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2": "ZH",
-        "op-lagerungsassistenz-spital-buelach-bulach-28b9e6ad": "ZH",
-        "op-lagerungsassistenz-spital-bulach-bulach-d8be0769": "ZH"
+        "op-lagerungsassistenz-spital-bulach-bulach": "ZH"
       },
       "en": {
-        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2": "ZH",
-        "operational-storage-assistance-spital-bulach-bulach-6864d192": "ZH",
-        "op-lagerungsassistenz-spital-bulach-bulach-d8be0769": "ZH",
-        "op-lagerungsassistenz-spital-buelach-bulach-28b9e6ad": "ZH"
+        "op-lagerungsassistenz-spital-bulach-bulach": "ZH"
       },
       "fr": {
-        "assistenza-di-stoccaggio-operativa-spital-bulach-bulach-1b64d11ef2": "ZH",
-        "aide-au-stockage-operationnel-spital-bulach-bulach-b8c0be4d": "ZH",
-        "op-lagerungsassistenz-spital-bulach-bulach-d8be0769": "ZH",
-        "op-lagerungsassistenz-spital-buelach-bulach-28b9e6ad": "ZH"
+        "op-lagerungsassistenz-spital-bulach-bulach": "ZH"
       }
-    },
-    "routeOwners": [
-      {
-        "locale": "it",
-        "slug": "op-lagerungsassistenz-spital-bulach-bulach",
-        "path": "/cerca-lavoro-ticino/op-lagerungsassistenz-spital-bulach-bulach",
-        "canton": "TI"
-      },
-      {
-        "locale": "it",
-        "slug": "op-lagerungsassistenz-spital-bulach-bulach-d8be0769",
-        "path": "/cerca-lavoro-zurigo/op-lagerungsassistenz-spital-bulach-bulach-d8be0769",
-        "canton": "ZH"
-      }
-    ]
+    }
   },
   {
     "slug": "mpa-segretario-medico-gastroenterologia-angiologia-spital-bulach-bulach-b8af498fde",

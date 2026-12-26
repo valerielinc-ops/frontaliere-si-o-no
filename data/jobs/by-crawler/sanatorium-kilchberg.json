@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sanatorium-kilchberg",
-  "assembledAt": "2026-12-25T21:37:14.261Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T10:25:04.306Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "sanatorium-kilchberg-57bc0cc78487",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/289/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:37:03.141Z",
+      "crawledAt": "2026-12-24T10:25:00.287Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -125,7 +125,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:37:03.141Z",
+      "validThrough": "2027-01-23T10:25:00.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -160,7 +160,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/344/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:37:01.149Z",
+      "crawledAt": "2026-12-24T10:24:58.271Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -242,7 +242,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:37:01.149Z",
+      "validThrough": "2027-01-23T10:24:58.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -277,7 +277,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/528/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:59.161Z",
+      "crawledAt": "2026-12-24T10:24:56.250Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -363,7 +363,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:36:59.161Z",
+      "validThrough": "2027-01-23T10:24:56.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -397,7 +397,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/542/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:57.155Z",
+      "crawledAt": "2026-12-24T10:24:54.270Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -489,7 +489,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:36:57.155Z",
+      "validThrough": "2027-01-23T10:24:54.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -524,7 +524,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/629/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:55.152Z",
+      "crawledAt": "2026-12-24T10:24:52.270Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -624,7 +624,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:36:55.152Z",
+      "validThrough": "2027-01-23T10:24:52.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -659,7 +659,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/655/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:53.144Z",
+      "crawledAt": "2026-12-24T10:24:50.285Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -679,13 +679,12 @@
       "applyUrl": "https://recruitingapp-3010.umantis.com/Vacancies/655/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
-        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-4x5fk5",
-        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-3",
-        "cura-professionale-hf-fh-sanatorium-kilchberg-kilchberg-6bba6b"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
+          "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-3",
+          "cura-professionale-hf-fh-sanatorium-kilchberg-kilchberg-6bba6b"
+        ],
         "it": [
           "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
           "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-4x5fk5",
@@ -697,17 +696,18 @@
           "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-3",
           "cura-professionale-hf-fh-sanatorium-kilchberg-kilchberg-6bba6b"
         ],
-        "de": [
-          "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
-          "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-3",
-          "cura-professionale-hf-fh-sanatorium-kilchberg-kilchberg-6bba6b"
-        ],
         "fr": [
           "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
           "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-3",
           "cura-professionale-hf-fh-sanatorium-kilchberg-kilchberg-6bba6b"
         ]
       },
+      "previousSlugs": [
+        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg",
+        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-4x5fk5",
+        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg-3",
+        "cura-professionale-hf-fh-sanatorium-kilchberg-kilchberg-6bba6b"
+      ],
       "firstSeenAt": "2026-07-29T11:41:38.590Z",
       "salaryMin": 90500,
       "salaryMax": 128000,
@@ -724,7 +724,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:36:53.144Z",
+      "validThrough": "2027-01-23T10:24:50.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -758,7 +758,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/673/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:51.163Z",
+      "crawledAt": "2026-12-24T10:24:48.253Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -815,7 +815,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:36:51.163Z",
+      "validThrough": "2027-01-23T10:24:48.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -850,7 +850,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/702/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:49.141Z",
+      "crawledAt": "2026-12-24T10:24:46.269Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -900,7 +900,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:36:49.141Z",
+      "validThrough": "2027-01-23T10:24:46.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -934,7 +934,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/717/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:47.807Z",
+      "crawledAt": "2026-12-24T10:24:44.249Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -984,7 +984,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:36:47.807Z",
+      "validThrough": "2027-02-09T10:24:44.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1018,7 +1018,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/720/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:47.400Z",
+      "crawledAt": "2026-12-24T10:24:43.059Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1068,7 +1068,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:36:47.400Z",
+      "validThrough": "2027-02-25T10:24:43.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1102,7 +1102,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/724/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:46.979Z",
+      "crawledAt": "2026-12-24T10:24:42.636Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1152,7 +1152,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:36:46.979Z",
+      "validThrough": "2027-02-15T10:24:42.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1187,7 +1187,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/726/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:46.533Z",
+      "crawledAt": "2026-12-24T10:24:42.211Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1207,17 +1207,17 @@
       "applyUrl": "https://recruitingapp-3010.umantis.com/Vacancies/726/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg"
-      ],
       "previousSlugsByLocale": {
-        "it": [
+        "de": [
           "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg"
         ],
-        "de": [
+        "it": [
           "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg"
         ]
       },
+      "previousSlugs": [
+        "pflegefachperson-hf-fh-sanatorium-kilchberg-kilchberg"
+      ],
       "firstSeenAt": "2026-07-29T11:41:38.590Z",
       "salaryMin": 90500,
       "salaryMax": 128000,
@@ -1234,7 +1234,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:36:46.533Z",
+      "validThrough": "2027-01-23T10:24:42.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1269,7 +1269,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/743/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:46.087Z",
+      "crawledAt": "2026-12-24T10:24:41.807Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1319,7 +1319,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:36:46.087Z",
+      "validThrough": "2027-03-19T10:24:41.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1353,7 +1353,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/746/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:45.651Z",
+      "crawledAt": "2026-12-24T10:24:41.403Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1403,7 +1403,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:36:45.651Z",
+      "validThrough": "2027-03-23T10:24:41.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1437,7 +1437,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/747/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:45.206Z",
+      "crawledAt": "2026-12-24T10:24:40.941Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1486,7 +1486,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T21:36:45.206Z",
+      "validThrough": "2027-03-24T10:24:40.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1521,7 +1521,7 @@
       "url": "https://recruitingapp-3010.umantis.com/Vacancies/748/Description/1",
       "source": "Sanatorium Kilchberg Dedicated Parser (Umantis listing tenant 3010)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:36:44.782Z",
+      "crawledAt": "2026-12-24T10:24:40.495Z",
       "addressLocality": "Kilchberg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1573,7 +1573,7 @@
       },
       "streetAddress": "Kilchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:36:44.782Z",
+      "validThrough": "2027-03-19T10:24:40.495Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,10 +1,10 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-25T22:53:10.464Z",
+  "generatedAt": "2026-12-24T22:54:29.615Z",
   "total": 1,
   "discovered": 99,
-  "parsed": 92,
+  "parsed": 91,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "absolut-liv-ch",
@@ -29,10 +29,6 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/impressum"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100069-2-1"
       },
       {
         "status": 200,
@@ -213,6 +209,10 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100219-2-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100219-1-1"
       }
     ],
     "listingTerminalStatus": 200,
@@ -227,42 +227,41 @@
   "detailCandidates": 99,
   "detailGone": 0,
   "detailRejected": 6,
-  "listedUnpublishedCount": 2,
+  "listedUnpublishedCount": 3,
   "listedRetainedCount": 0,
-  "resurrectedJobs": 2,
+  "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
-  "updatedCount": 1,
-  "removedCount": 0,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 126454,
-  "avgDurationMs": 126454,
+  "durationMs": 123025,
+  "avgDurationMs": 123025,
   "durationHistory": [
-    126454
+    123025
   ],
-  "newJobs": [],
-  "updatedJobs": [
+  "newJobs": [
     {
-      "id": "absolut-liv-ch-1d7c8acf4930",
-      "slug": "bau-projektassistent-in-60-80-absolutliv-ag-region-aarau",
+      "id": "absolut-liv-ch-b3f95d6de771",
+      "slug": "gelernte-r-logistiker-in-cfc-nach-lehre-region-aarau-absolutliv-ag-region-aarau",
       "company": "absolutLIV AG",
       "companyKey": "absolut-liv-ch",
       "companyDomain": "absolut-liv.ch",
-      "title": "Bau-Projektassistent*in 60 - 80 %",
+      "title": "Gelernte*r Logistiker*in EFZ / nach Lehre / Region Aarau",
       "location": "Region Aarau",
       "canton": "AG",
-      "url": "https://absolut-liv.ch/jobs/2240-100054-11-1",
+      "url": "https://absolut-liv.ch/jobs/2240-100005-114-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:52:57.157Z",
+      "crawledAt": "2026-12-24T22:54:19.673Z",
       "addressLocality": "Region Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "5034",
+      "postalCode": "5000",
       "streetAddress": "Region Aarau",
-      "category": "engineering",
+      "category": "Logistica",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -272,25 +271,72 @@
       "datePosted": "2026-11-18",
       "postedDate": "2026-11-18",
       "postingDateSource": "reported",
-      "applyUrl": "https://absolut-liv.ch/jobs/2240-100054-11-1",
+      "applyUrl": "https://absolut-liv.ch/jobs/2240-100005-114-1",
       "needsRetranslation": true,
-      "salaryMin": 56000,
-      "salaryMax": 82000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:52:57.157Z",
+      "validThrough": "2027-02-16T22:54:19.673Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T11:08:00.682Z",
-      "_qualityScore": 84,
+      "firstSeenAt": "2026-12-24T22:54:19.673Z",
+      "_qualityScore": 87,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 19,
         "completeness": 25
       }
     }
   ],
-  "removedJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [
+    {
+      "id": "absolut-liv-ch-14d539cad020",
+      "slug": "marketing-personality-sea-media-planning-regione-di-basilea-absolutliv-ag-basel",
+      "company": "absolutLIV AG",
+      "companyKey": "absolut-liv-ch",
+      "companyDomain": "absolut-liv.ch",
+      "title": "Marketing Persönlichkeit SEA & Mediaplanung, Region Basel",
+      "location": "Basel",
+      "canton": "BS",
+      "url": "https://absolut-liv.ch/jobs/2240-100025-5-1",
+      "source": "absolutLIV AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T11:12:58.751Z",
+      "addressLocality": "Basel",
+      "addressRegion": "BS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4001",
+      "streetAddress": "Basel",
+      "category": "Marketing",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "1840-12-31",
+      "postedDate": "1840-12-31",
+      "postingDateSource": "reported",
+      "applyUrl": "https://absolut-liv.ch/jobs/2240-100025-5-1",
+      "salaryMin": 59000,
+      "salaryMax": 95000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T11:12:58.751Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T14:59:29.004Z",
+      "_qualityScore": 93,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 25,
+        "completeness": 25
+      }
+    }
+  ],
   "unchangedJobs": [],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

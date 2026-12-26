@@ -1,8 +1,78 @@
 {
   "crawlerKey": "chopard",
-  "assembledAt": "2026-12-25T22:09:11.798Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T22:23:30.728Z",
+  "runId": "179814601929969100",
   "jobs": [
+    {
+      "id": "chopard-cc64eb02f9cf",
+      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
+      "slugByLocale": {
+        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
+        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
+        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
+        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Constructeur Mouvements (H/F/D)",
+      "titleByLocale": {
+        "it": "Constructeur Mouvements (f/m/d)",
+        "en": "Manufacturer Movements (M/F/D)",
+        "de": "Hersteller Uhrwerke (M/W/D)",
+        "fr": "Constructeur Mouvements (H/F/D)"
+      },
+      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
+      "descriptionByLocale": {
+        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
+        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
+        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
+        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
+      },
+      "location": "Fleurier",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:23:18.606Z",
+      "addressLocality": "Fleurier",
+      "addressRegion": "Genève",
+      "streetAddress": "Fleurier",
+      "postalCode": "",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-06",
+      "postedDate": "2026-10-06",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
+      "jobReqId": "2644",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-10-07T09:23:31.807Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T22:23:18.606Z",
+      "validThroughSource": "last-observed-window"
+    },
     {
       "id": "chopard-cbc25eff9178",
       "slug": "assistente-esecutivo-di-comunicazione-m-f-chopard-meyrin",
@@ -34,7 +104,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2607?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.355Z",
+      "crawledAt": "2026-12-24T22:23:18.606Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -90,77 +160,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:08:59.355Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-cc64eb02f9cf",
-      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
-      "slugByLocale": {
-        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
-        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
-        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
-        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Constructeur Mouvements (H/F/D)",
-      "titleByLocale": {
-        "it": "Constructeur Mouvements (f/m/d)",
-        "en": "Manufacturer Movements (M/F/D)",
-        "de": "Hersteller Uhrwerke (M/W/D)",
-        "fr": "Constructeur Mouvements (H/F/D)"
-      },
-      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
-      "descriptionByLocale": {
-        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
-        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
-        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
-        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
-      },
-      "location": "Fleurier",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.354Z",
-      "addressLocality": "Fleurier",
-      "addressRegion": "Genève",
-      "streetAddress": "Fleurier",
-      "postalCode": "",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06",
-      "postedDate": "2026-10-06",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "jobReqId": "2644",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-10-07T09:23:31.807Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:08:59.354Z",
+      "validThrough": "2027-01-23T22:23:18.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +194,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.353Z",
+      "crawledAt": "2026-12-24T22:23:18.584Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -244,7 +244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:08:59.353Z",
+      "validThrough": "2027-01-23T22:23:18.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +278,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.353Z",
+      "crawledAt": "2026-12-24T22:23:18.584Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -328,7 +328,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:08:59.353Z",
+      "validThrough": "2027-01-23T22:23:18.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -362,7 +362,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.350Z",
+      "crawledAt": "2026-12-24T22:23:18.581Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -406,7 +406,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:08:59.350Z",
+      "validThrough": "2027-01-25T22:23:18.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -440,7 +440,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.350Z",
+      "crawledAt": "2026-12-24T22:23:18.581Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -490,91 +490,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:08:59.350Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-1bc91b2cdfbd",
-      "slug": "m-f-collaboratore-esportatore-chopard-meyrin",
-      "slugByLocale": {
-        "it": "m-f-collaboratore-esportatore-chopard-meyrin",
-        "en": "m-f-collaborator-export-chopard-meyrin",
-        "de": "m-w-mitarbeiter-export-chopard-meyrin",
-        "fr": "h-f-collaborateur-trice-export-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "(H/F) Collaborateur(trice) Export",
-      "titleByLocale": {
-        "it": "(M/F) Collaboratore Esportatore",
-        "en": "(M/F) Collaborator Export",
-        "de": "(M/W) Mitarbeiter Export",
-        "fr": "(H/F) Collaborateur(trice) Export"
-      },
-      "description": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)",
-      "descriptionByLocale": {
-        "it": "La vostra missione Assicura la fatturazione e l'esportazione di formalità all'interno di un settore di mercato definito.\n• Le vostre principali responsabilità Billing Shipping, che coinvolge la preparazione di documenti necessari come dichiarazioni di esportazione, ordini di trasporto, legalizzazioni, Cites, assicurazioni Coordinamento con spedizionieri Collaborazione con i dipartimenti ordini, vendite e spedizione Partecipazione in compiti condivisi (depacking di carico, stoccaggio di magazzino, inventori, ecc.)",
-        "en": "Your Mission Ensure invoicing and export formalities within a defined market area.\n• Your major responsibilities Billing Shipping, involving the preparation of necessary documents such as export declarations, transport orders, legalizations, Cites, insurances Coordination with freight forwarders Collaboration with departments orders, sales and shipping Participation in shared tasks (depacking of cargo, storage of stock, inventories, etc.)",
-        "de": "Ihre Mission Sicherstellen von Rechnungsstellungs- und Exportformalitäten innerhalb eines definierten Marktgebiets.\n• Ihre Hauptverantwortung für die Abrechnung des Versands, einschließlich der Erstellung notwendiger Dokumente wie Ausfuhrerklärungen, Transportaufträge, Legalisierungen, Cites, Versicherungen Koordination mit Spediteuren Zusammenarbeit mit Abteilungen Bestellungen, Verkauf und Versand Teilnahme an gemeinsamen Aufgaben (Depacken von Fracht, Lagerung von Lagerbeständen, etc.)",
-        "fr": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)"
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.349Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23",
-      "postedDate": "2026-11-23",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
-      "jobReqId": "2740",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "h-f-collaborateur-trice-export-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ],
-        "en": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ],
-        "de": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T09:25:29.797Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:08:59.349Z",
+      "validThrough": "2027-01-23T22:23:18.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -608,7 +524,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.349Z",
+      "crawledAt": "2026-12-24T22:23:18.579Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -658,7 +574,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T22:08:59.349Z",
+      "validThrough": "2027-02-07T22:23:18.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +608,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.348Z",
+      "crawledAt": "2026-12-24T22:23:18.578Z",
       "addressLocality": "Fleurier",
       "addressRegion": "Genève",
       "streetAddress": "Fleurier",
@@ -742,7 +658,91 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:08:59.348Z",
+      "validThrough": "2027-02-22T22:23:18.578Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-1bc91b2cdfbd",
+      "slug": "m-f-collaboratore-esportatore-chopard-meyrin",
+      "slugByLocale": {
+        "it": "m-f-collaboratore-esportatore-chopard-meyrin",
+        "en": "m-f-collaborator-export-chopard-meyrin",
+        "de": "m-w-mitarbeiter-export-chopard-meyrin",
+        "fr": "h-f-collaborateur-trice-export-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "(H/F) Collaborateur(trice) Export",
+      "titleByLocale": {
+        "it": "(M/F) Collaboratore Esportatore",
+        "en": "(M/F) Collaborator Export",
+        "de": "(M/W) Mitarbeiter Export",
+        "fr": "(H/F) Collaborateur(trice) Export"
+      },
+      "description": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)",
+      "descriptionByLocale": {
+        "it": "La vostra missione Assicura la fatturazione e l'esportazione di formalità all'interno di un settore di mercato definito.\n• Le vostre principali responsabilità Billing Shipping, che coinvolge la preparazione di documenti necessari come dichiarazioni di esportazione, ordini di trasporto, legalizzazioni, Cites, assicurazioni Coordinamento con spedizionieri Collaborazione con i dipartimenti ordini, vendite e spedizione Partecipazione in compiti condivisi (depacking di carico, stoccaggio di magazzino, inventori, ecc.)",
+        "en": "Your Mission Ensure invoicing and export formalities within a defined market area.\n• Your major responsibilities Billing Shipping, involving the preparation of necessary documents such as export declarations, transport orders, legalizations, Cites, insurances Coordination with freight forwarders Collaboration with departments orders, sales and shipping Participation in shared tasks (depacking of cargo, storage of stock, inventories, etc.)",
+        "de": "Ihre Mission Sicherstellen von Rechnungsstellungs- und Exportformalitäten innerhalb eines definierten Marktgebiets.\n• Ihre Hauptverantwortung für die Abrechnung des Versands, einschließlich der Erstellung notwendiger Dokumente wie Ausfuhrerklärungen, Transportaufträge, Legalisierungen, Cites, Versicherungen Koordination mit Spediteuren Zusammenarbeit mit Abteilungen Bestellungen, Verkauf und Versand Teilnahme an gemeinsamen Aufgaben (Depacken von Fracht, Lagerung von Lagerbeständen, etc.)",
+        "fr": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:23:18.578Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-23",
+      "postedDate": "2026-11-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
+      "jobReqId": "2740",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "h-f-collaborateur-trice-export-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "h-f-collaborateur-trice-export-chopard-meyrin"
+        ],
+        "en": [
+          "h-f-collaborateur-trice-export-chopard-meyrin"
+        ],
+        "de": [
+          "h-f-collaborateur-trice-export-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-11-24T09:25:29.797Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-21T22:23:18.578Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -776,7 +776,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2769?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.345Z",
+      "crawledAt": "2026-12-24T22:23:18.545Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -857,7 +857,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:08:59.345Z",
+      "validThrough": "2027-03-09T22:23:18.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +891,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:08:59.344Z",
+      "crawledAt": "2026-12-24T22:23:18.543Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -941,7 +941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:08:59.344Z",
+      "validThrough": "2027-03-17T22:23:18.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2767?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.343Z",
+      "crawledAt": "2026-12-24T22:23:18.541Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1022,7 +1022,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:08:59.343Z",
+      "validThrough": "2027-03-18T22:23:18.541Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1056,7 +1056,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2772?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:08:59.340Z",
+      "crawledAt": "2026-12-24T22:23:18.537Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1103,7 +1103,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:08:59.340Z",
+      "validThrough": "2027-03-18T22:23:18.537Z",
       "validThroughSource": "last-observed-window"
     }
   ]

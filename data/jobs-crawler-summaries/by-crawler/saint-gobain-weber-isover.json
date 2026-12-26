@@ -1,7 +1,7 @@
 {
   "key": "saint-gobain-weber-isover",
   "label": "Saint-Gobain Weber/Isover Suisse",
-  "generatedAt": "2026-12-25T21:01:42.943Z",
+  "generatedAt": "2026-12-24T21:02:34.090Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 14854,
-  "avgDurationMs": 14854,
+  "durationMs": 15388,
+  "avgDurationMs": 15388,
   "durationHistory": [
-    14854
+    15388
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/9187c323-cfd1-4706-96eb-0b8fd9111d41/",
       "source": "Saint-Gobain Weber/Isover Suisse Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:01:30.864Z",
+      "crawledAt": "2026-12-24T21:02:21.484Z",
       "addressLocality": "Switzerland",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "salaryMax": 97500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:01:30.864Z",
+      "validThrough": "2027-03-01T21:02:21.484Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/03f54408-868a-4ba1-95ee-0f9447d9cb12/",
       "source": "Saint-Gobain Weber/Isover Suisse Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:01:30.227Z",
+      "crawledAt": "2026-12-24T21:02:20.882Z",
       "addressLocality": "Switzerland",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -107,7 +107,7 @@
       "salaryMax": 102500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:01:30.227Z",
+      "validThrough": "2027-03-03T21:02:20.882Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/aed04893-cb83-48ca-b801-527ef3ecad19/",
       "source": "Saint-Gobain Weber/Isover Suisse Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:01:29.518Z",
+      "crawledAt": "2026-12-24T21:02:20.422Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -153,7 +153,7 @@
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:01:29.518Z",
+      "validThrough": "2027-03-10T21:02:20.422Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -176,7 +176,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/793b3323-c8a8-4274-ba91-0ebceb47cfdf/",
       "source": "Saint-Gobain Weber/Isover Suisse Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:01:28.550Z",
+      "crawledAt": "2026-12-24T21:02:19.953Z",
       "addressLocality": "Schweiz",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -199,7 +199,7 @@
       "salaryMax": 102500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:01:28.550Z",
+      "validThrough": "2027-03-23T21:02:19.953Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -210,5 +210,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

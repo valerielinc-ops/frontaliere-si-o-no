@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T00:07:02.463Z",
+  "generatedAt": "2026-12-24T00:18:57.916Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -29098,20 +29098,6 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T21:14:38.591Z"
     },
-    "guidle:A1bqDYp::148a2627b077fef82bd59f6c36483ff743fcc54ee1fbed7b84ed9bee8c321db4": {
-      "id": "guidle:A1bqDYp",
-      "sourceDescriptionHash": "148a2627b077fef82bd59f6c36483ff743fcc54ee1fbed7b84ed9bee8c321db4",
-      "description": "Genius Loci è un progetto espositivo a La Chaux-de-Fonds sul rapporto tra cultura alternativa e patrimonio architettonico industriale. Giona Bierens de Haan ha ideato un padiglione trasportabile che riproduce in scala ridotta un edificio locale; i suoi spostamenti in città sono accompagnati da parate.",
-      "descriptionByLocale": {
-        "it": "Genius Loci è un progetto espositivo a La Chaux-de-Fonds sul rapporto tra cultura alternativa e patrimonio architettonico industriale. Giona Bierens de Haan ha ideato un padiglione trasportabile che riproduce in scala ridotta un edificio locale; i suoi spostamenti in città sono accompagnati da parate.",
-        "en": "Genius Loci is an exhibition project in La Chaux-de-Fonds exploring the connection between alternative culture and the city’s industrial architecture. Giona Bierens de Haan conceived a portable pavilion modeled at reduced scale on a local building, with parades accompanying its moves around the city.",
-        "de": "Das Ausstellungsprojekt Genius Loci in La Chaux-de-Fonds thematisiert den Zusammenhang zwischen alternativer Kultur und dem industriellen Baubestand der Stadt. Giona Bierens de Haan entwarf einen transportablen Pavillon als verkleinerte Wiedergabe eines örtlichen Gebäudes; Paraden begleiten seine wechselnden Standorte.",
-        "fr": "À La Chaux-de-Fonds, Genius Loci présente un projet autour des pratiques culturelles alternatives et du patrimoine bâti industriel. Imaginé par Giona Bierens de Haan, il prend la forme d’un pavillon mobile reproduisant en réduction un bâtiment local, dont les déplacements sont accompagnés de parades."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:55:41.306Z"
-    },
     "guidle:A1bR7K8::208dc4285055788e8267d5fce09ade86f05ad660bbea7a1a76a65e1687f4ad0e": {
       "id": "guidle:A1bR7K8",
       "sourceDescriptionHash": "208dc4285055788e8267d5fce09ade86f05ad660bbea7a1a76a65e1687f4ad0e",
@@ -39597,20 +39583,6 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-10T21:41:16.972Z"
-    },
-    "guidle:A9r8ef5::2b5fd865cae42a0fb114741ea5cc4a0a1027771ea57a5685e2f3c364a545ecb3": {
-      "id": "guidle:A9r8ef5",
-      "sourceDescriptionHash": "2b5fd865cae42a0fb114741ea5cc4a0a1027771ea57a5685e2f3c364a545ecb3",
-      "description": "A La Chaux-de-Fonds, l’esposizione porta nello spazio pubblico grandi sculture ispirate a forme legate al gioco. Le opere si possono esplorare da vicino e alcune vengono attivate attraverso percorsi e performance.",
-      "descriptionByLocale": {
-        "it": "A La Chaux-de-Fonds, l’esposizione porta nello spazio pubblico grandi sculture ispirate a forme legate al gioco. Le opere si possono esplorare da vicino e alcune vengono attivate attraverso percorsi e performance.",
-        "en": "In La Chaux-de-Fonds, this exhibition presents large-scale sculptures in public space, drawing on shapes associated with play. Visitors can explore the works up close, and they are also activated through routes and performances.",
-        "de": "In La Chaux-de-Fonds zeigt diese Ausstellung großformatige Skulpturen im öffentlichen Raum, deren Formen mit dem Spiel verbunden sind. Das Publikum kann die Werke aus nächster Nähe erkunden; außerdem werden sie bei Rundgängen und Performances aktiviert.",
-        "fr": "À La Chaux-de-Fonds, cette exposition présente dans l’espace public de grandes sculptures aux formes liées au jeu. Le public peut s’approcher des œuvres et les manipuler, tandis que des parcours et des performances permettent de les activer."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:55:00.679Z"
     },
     "guidle:A9RrL4S::1f306ff9bde5dde75078137256f50c74c97bee776f7d35f42df8632313d30279": {
       "id": "guidle:A9RrL4S",
@@ -61788,20 +61760,6 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-29T16:33:26.714Z"
     },
-    "guidle:AiPZdre::eeb02ecbd01905e4e154a4604429c96bdd6c10afb4fd09857043d6f37fb36e63": {
-      "id": "guidle:AiPZdre",
-      "sourceDescriptionHash": "eeb02ecbd01905e4e154a4604429c96bdd6c10afb4fd09857043d6f37fb36e63",
-      "description": "Hannah Weinberger colloca grandi scritte che imitano versi animali lungo il viale diretto agli ex mattatoi di La Chaux-de-Fonds. L’intervento evoca le presenze animali che un tempo caratterizzavano la zona.",
-      "descriptionByLocale": {
-        "it": "Hannah Weinberger colloca grandi scritte che imitano versi animali lungo il viale diretto agli ex mattatoi di La Chaux-de-Fonds. L’intervento evoca le presenze animali che un tempo caratterizzavano la zona.",
-        "en": "Along an avenue leading toward the former slaughterhouses in La Chaux-de-Fonds, Hannah Weinberger installs oversized words that imitate animal calls. The work recalls the animals once associated with this part of the city.",
-        "de": "Auf einer Allee in Richtung der ehemaligen Schlachthöfe von La Chaux-de-Fonds platziert Hannah Weinberger großformatige Lautwörter für Tierstimmen. Die Arbeit erinnert an die tierische Präsenz, die aus diesem Viertel verschwunden ist.",
-        "fr": "Sur l’avenue qui conduit aux anciens abattoirs de La Chaux-de-Fonds, Hannah Weinberger dispose des mots de grande dimension évoquant des cris d’animaux. Cette intervention rappelle une présence animale autrefois liée au quartier."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:53:29.425Z"
-    },
     "guidle:AiQDtE6::965e513a32fc7ddee617fc939d1fc7f377aa69fd138bc8aaea5cd9502aae34e6": {
       "id": "guidle:AiQDtE6",
       "sourceDescriptionHash": "965e513a32fc7ddee617fc939d1fc7f377aa69fd138bc8aaea5cd9502aae34e6",
@@ -70257,20 +70215,6 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-23T14:19:00.178Z"
-    },
-    "guidle:AmLsW3p::8c6a35f8cc7a6e16e8269603712f05a297b3ff5484a17928700b58f00c6a39c7": {
-      "id": "guidle:AmLsW3p",
-      "sourceDescriptionHash": "8c6a35f8cc7a6e16e8269603712f05a297b3ff5484a17928700b58f00c6a39c7",
-      "description": "A La Chaux-de-Fonds, l’esposizione riunisce poesia, performance e narrazione condivisa. I sogni e i racconti degli abitanti confluiscono in un’installazione immersiva.",
-      "descriptionByLocale": {
-        "it": "A La Chaux-de-Fonds, l’esposizione riunisce poesia, performance e narrazione condivisa. I sogni e i racconti degli abitanti confluiscono in un’installazione immersiva.",
-        "en": "In La Chaux-de-Fonds, the exhibition brings together poetry, performance and shared storytelling. Dreams and stories from local residents inform an immersive installation.",
-        "de": "In La Chaux-de-Fonds verbindet die Ausstellung poetische Ausdrucksformen, Performance und gemeinsames Erzählen. Träume und Erzählungen aus der Bevölkerung bilden die Grundlage für eine immersive Installation.",
-        "fr": "À La Chaux-de-Fonds, l’exposition associe expression poétique, performance et narration collective. Les rêves et les récits de la population prennent forme dans une installation immersive."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:54:02.175Z"
     },
     "guidle:Amm5VRW::d0961067723de9db8ab4cf659a2c089539915ff6cf609f123c9aa82fc8999510": {
       "id": "guidle:Amm5VRW",
@@ -78951,20 +78895,6 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-07T19:23:22.969Z"
-    },
-    "guidle:AR47QHp::94d82667471ac5717a5aa6a2de46c15556d1205e71d542a106e59c3c57939b0e": {
-      "id": "guidle:AR47QHp",
-      "sourceDescriptionHash": "94d82667471ac5717a5aa6a2de46c15556d1205e71d542a106e59c3c57939b0e",
-      "description": "A Winterthur, la mostra considera la mano come strumento di lavoro, mezzo espressivo e parte della comunicazione sociale, concentrandosi su gesti, contatto e abilità manuali. Il percorso affronta anche l’automazione, le protesi e la robotica, e comprende attività interattive dedicate alla percezione e all’uso delle mani.",
-      "descriptionByLocale": {
-        "it": "A Winterthur, la mostra considera la mano come strumento di lavoro, mezzo espressivo e parte della comunicazione sociale, concentrandosi su gesti, contatto e abilità manuali. Il percorso affronta anche l’automazione, le protesi e la robotica, e comprende attività interattive dedicate alla percezione e all’uso delle mani.",
-        "en": "The Winterthur exhibition examines the hand in making, communication and tactile experience, connecting creative practice with social uses of gesture. It also considers manual work alongside automation and technical solutions such as prostheses and robotics, with interactive elements exploring touch and coordination.",
-        "de": "Die Ausstellung in Winterthur beleuchtet, wie Hände beim Gestalten, Arbeiten und Kommunizieren eingesetzt werden, und richtet den Blick auf Gesten und haptische Erfahrungen. Sie behandelt außerdem das Verhältnis von Handarbeit, Automatisierung und technischen Lösungen wie Prothesen oder Robotik und bietet interaktive Zugänge zu Wahrnehmung und Bewegung.",
-        "fr": "À Winterthour, l’exposition explore la main comme outil de travail et de création, mais aussi comme support de gestes et d’échanges sociaux. Elle traite également de l’automatisation, des prothèses et de la robotique, et propose des dispositifs interactifs autour du toucher et des capacités manuelles."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:55:01.555Z"
     },
     "guidle:AR4ACjK::44cb0ad6093507dc213aebe93a4c3ede65a495b7dd1d4d7186acf2c431572c41": {
       "id": "guidle:AR4ACjK",
@@ -188166,20 +188096,6 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T07:18:14.390Z"
     },
-    "myswitzerland:b8f7676f572f448bb81a83cbebde6ce1::26b924c012ee064fef9096a38bc76e97a7c744b9f11786e136e616f5f79488d8": {
-      "id": "myswitzerland:b8f7676f572f448bb81a83cbebde6ce1",
-      "sourceDescriptionHash": "26b924c012ee064fef9096a38bc76e97a7c744b9f11786e136e616f5f79488d8",
-      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-01-06. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
-      "descriptionByLocale": {
-        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Zurich; comune: Zürich; cantone: ZH; categoria: Event; data: 2027-01-06. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
-        "en": "The record describes an event and preserves the available structured references: venue: Zurich; municipality: Zürich; canton: ZH; category: Event; date: 2027-01-06. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
-        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Zurich; gemeinde: Zürich; kanton: ZH; kategorie: Event; datum: 2027-01-06. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
-        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Zurich; commune: Zürich; canton: ZH; catégorie: Event; date: 2027-01-06. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:52:23.124Z"
-    },
     "myswitzerland:b904655abe634c4a92ea31d560b2bd24::0d5e0a242e36c0f684642fdb943581bb1012b2ffd949c691c509a746a3a1e887": {
       "id": "myswitzerland:b904655abe634c4a92ea31d560b2bd24",
       "sourceDescriptionHash": "0d5e0a242e36c0f684642fdb943581bb1012b2ffd949c691c509a746a3a1e887",
@@ -190041,20 +189957,6 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T04:18:32.980Z"
-    },
-    "myswitzerland:bc9c5b3ccaf54547be2a33f0f794bac1::c0c88997c132156e6c3bd32e0c321ef25c31f0fb881f53c04ce21cfa8d866a6a": {
-      "id": "myswitzerland:bc9c5b3ccaf54547be2a33f0f794bac1",
-      "sourceDescriptionHash": "c0c88997c132156e6c3bd32e0c321ef25c31f0fb881f53c04ce21cfa8d866a6a",
-      "description": "Al cinema Corso di Martigny è in programma la proiezione di un film. La pellicola Wilding è presentata in inglese.",
-      "descriptionByLocale": {
-        "it": "Al cinema Corso di Martigny è in programma la proiezione di un film. La pellicola Wilding è presentata in inglese.",
-        "en": "The Corso cinema in Martigny hosts a film screening. Wilding is shown in English.",
-        "de": "Im Kino Corso in Martigny steht eine Filmvorführung auf dem Programm. Wilding wird in englischer Sprache gezeigt.",
-        "fr": "Le cinéma Corso de Martigny accueille une séance de cinéma. Wilding est présenté en anglais."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:56:39.185Z"
     },
     "myswitzerland:bca4552145774121adb458933581efa0::78691b24d1d9f41f067675f1425e3bb66aa31ef2cf796f7918c3956c8df19e54": {
       "id": "myswitzerland:bca4552145774121adb458933581efa0",
@@ -192982,20 +192884,6 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T19:14:57.739Z"
     },
-    "myswitzerland:c21c0d9fe56a4e80a2418e24c3729243::53cc0ebc5dc2cd44cab724f41a1732aab7c6ed6d6c9076e423a95174dcf554ac": {
-      "id": "myswitzerland:c21c0d9fe56a4e80a2418e24c3729243",
-      "sourceDescriptionHash": "53cc0ebc5dc2cd44cab724f41a1732aab7c6ed6d6c9076e423a95174dcf554ac",
-      "description": "Seelisberg ospita un incontro di fine anno con una sfilata tradizionale a cui partecipano i Trychler e le Yffelen. Il programma comprende anche una serata con musica Ländler dal vivo.",
-      "descriptionByLocale": {
-        "it": "Seelisberg ospita un incontro di fine anno con una sfilata tradizionale a cui partecipano i Trychler e le Yffelen. Il programma comprende anche una serata con musica Ländler dal vivo.",
-        "en": "Seelisberg hosts a year-end gathering with a traditional procession involving Trychler and Yffelen. The programme also includes an evening of live Ländler music.",
-        "de": "Der Jahresabschluss in Seelisberg umfasst einen traditionellen Umzug mit Trychler und Yffelen. Zum Programm gehört auch ein Festabend mit live gespielter Ländlermusik.",
-        "fr": "À Seelisberg, la rencontre de fin d’année comprend un cortège traditionnel avec les Trychler et les Yffelen. Une soirée festive avec de la musique Ländler jouée en direct complète le programme."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:57:41.314Z"
-    },
     "myswitzerland:c21f7956b3594819aec2068371b693ad::044540a2a6e4c5884d0a3353701eaa0e1d3ab89a5712a52350d65fc044e8e3cf": {
       "id": "myswitzerland:c21f7956b3594819aec2068371b693ad",
       "sourceDescriptionHash": "044540a2a6e4c5884d0a3353701eaa0e1d3ab89a5712a52350d65fc044e8e3cf",
@@ -193093,20 +192981,6 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T00:22:10.202Z"
-    },
-    "myswitzerland:c24469a7f6274de38f2f28f9bb5a0d5a::5e85c01c14ae8665432da93cae76407cf65528487e8d264b13127674a74d7ecc": {
-      "id": "myswitzerland:c24469a7f6274de38f2f28f9bb5a0d5a",
-      "sourceDescriptionHash": "5e85c01c14ae8665432da93cae76407cf65528487e8d264b13127674a74d7ecc",
-      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Lenzerheide; comune: Vaz/Obervaz; cantone: GR; categoria: Event; partecipante: Glühwein; data: 2027-01-01. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
-      "descriptionByLocale": {
-        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Lenzerheide; comune: Vaz/Obervaz; cantone: GR; categoria: Event; partecipante: Glühwein; data: 2027-01-01. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
-        "en": "The record describes an event and preserves the available structured references: venue: Lenzerheide; municipality: Vaz/Obervaz; canton: GR; category: Event; participant: Glühwein; date: 2027-01-01. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
-        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Lenzerheide; gemeinde: Vaz/Obervaz; kanton: GR; kategorie: Event; mitwirkender: Glühwein; datum: 2027-01-01. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
-        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Lenzerheide; commune: Vaz/Obervaz; canton: GR; catégorie: Event; participant: Glühwein; date: 2027-01-01. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:52:23.114Z"
     },
     "myswitzerland:c245081950cf4165bd47e8ecdfad9beb::f0771c9f6d97e8421ca864f464b2db9595ffaba7aaa4623763c49d2351562026": {
       "id": "myswitzerland:c245081950cf4165bd47e8ecdfad9beb",
@@ -240931,34 +240805,6 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-21T15:18:33.488Z"
-    },
-    "tio-agenda:65510::d007961cb08a26d48e84230b18c0646069a8fad3e2da9ca6bf8e28ba14257c10": {
-      "id": "tio-agenda:65510",
-      "sourceDescriptionHash": "d007961cb08a26d48e84230b18c0646069a8fad3e2da9ca6bf8e28ba14257c10",
-      "description": "A Lugano, il Ristorante Hollywood Live Music ospita una jam session musicale. La serata coinvolge i musicisti del locale e accoglie chi desidera suonare o ballare.",
-      "descriptionByLocale": {
-        "it": "A Lugano, il Ristorante Hollywood Live Music ospita una jam session musicale. La serata coinvolge i musicisti del locale e accoglie chi desidera suonare o ballare.",
-        "en": "A music jam session is scheduled at Ristorante Hollywood Live Music in Lugano. The format brings together the venue’s musicians and others who want to play or dance.",
-        "de": "Im Ristorante Hollywood Live Music in Lugano findet eine musikalische Jam-Session statt. Neben den Musikern des Lokals können auch weitere Interessierte mitspielen oder tanzen.",
-        "fr": "Le Ristorante Hollywood Live Music à Lugano accueille une jam session musicale. Les musiciens du lieu y participent, et les personnes qui souhaitent jouer ou danser peuvent se joindre à la soirée."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-26T00:03:19.336Z"
-    },
-    "tio-agenda:65527::786fbbdf0a0cb9838dc61775ab0275c9ef2f43c402fc9b9d61da9b20f1b02a27": {
-      "id": "tio-agenda:65527",
-      "sourceDescriptionHash": "786fbbdf0a0cb9838dc61775ab0275c9ef2f43c402fc9b9d61da9b20f1b02a27",
-      "description": "A Isone, presso il Ristorante Vedeggio e il Ristorante Camoghè, è prevista una tombola a tema natalizio. Tra le ricompense figurano monete d’oro, cesti di prodotti e buoni per acquisti.",
-      "descriptionByLocale": {
-        "it": "A Isone, presso il Ristorante Vedeggio e il Ristorante Camoghè, è prevista una tombola a tema natalizio. Tra le ricompense figurano monete d’oro, cesti di prodotti e buoni per acquisti.",
-        "en": "A Christmas-themed bingo event is scheduled at Ristorante Vedeggio and Ristorante Camoghè in Isone. Prizes include gold coins, baskets of goods, and shopping vouchers.",
-        "de": "In Isone findet im Ristorante Vedeggio und im Ristorante Camoghè eine weihnachtliche Tombola statt. Zu den Preisen gehören Goldmünzen, Warenkörbe und Einkaufsgutscheine.",
-        "fr": "Une tombola sur le thème de Noël est prévue au Ristorante Vedeggio et au Ristorante Camoghè, à Isone. Les lots comprennent des pièces d’or, des paniers de produits et des bons d’achat."
-      },
-      "model": "gpt-6-luna",
-      "promptVersion": "event-description-rewrite-v3",
-      "rewrittenAt": "2026-12-25T23:15:32.469Z"
     }
   },
   "rejections": {
@@ -242132,15 +241978,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:A5rpfVV::947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468": {
-      "id": "guidle:A5rpfVV",
-      "sourceDescriptionHash": "947e3fe84cc651ce1411b0ee05cdf6809c79823dcecf46996bb1724532e59468",
-      "code": "source-ngram-8",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-25T23:54:24.136Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:A5WMmeD::0ce8e83f6a63f8f33552602a22ef20d06d13528c36188173b9ca865cf0eea24b": {
       "id": "guidle:A5WMmeD",
       "sourceDescriptionHash": "0ce8e83f6a63f8f33552602a22ef20d06d13528c36188173b9ca865cf0eea24b",
@@ -242408,15 +242245,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T19:22:50.307Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AaArd4p::374fceccf9307024a37383d6baa81673d897f85fec2236cf1f7c99e959b7bd0b": {
-      "id": "guidle:AaArd4p",
-      "sourceDescriptionHash": "374fceccf9307024a37383d6baa81673d897f85fec2236cf1f7c99e959b7bd0b",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:00:02.105Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245156,15 +244984,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AXKTuZZ::852662a86da8f15a75e9d597fb93e054a9658ee3262b60e4c1e604385cf9a151": {
-      "id": "guidle:AXKTuZZ",
-      "sourceDescriptionHash": "852662a86da8f15a75e9d597fb93e054a9658ee3262b60e4c1e604385cf9a151",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-25T23:58:36.159Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AXmHMxN::a6a3c0911afbae997c779f491811d16768d99f765da80dc7767372458688ed2c": {
       "id": "guidle:AXmHMxN",
       "sourceDescriptionHash": "a6a3c0911afbae997c779f491811d16768d99f765da80dc7767372458688ed2c",
@@ -245387,15 +245206,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-15T02:24:26.180Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AZNeWDU::46195c949f040485fa54ff58e06b8442b877136675f9209579a52dddfed1e6a6": {
-      "id": "guidle:AZNeWDU",
-      "sourceDescriptionHash": "46195c949f040485fa54ff58e06b8442b877136675f9209579a52dddfed1e6a6",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-25T23:58:49.002Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248423,15 +248233,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:bacbf2b2835b479a8bfecd0496ea49c1::ab5c6cc2bd36144b431b72a96aa445457154697f78003314f85691e14aa189bd": {
-      "id": "myswitzerland:bacbf2b2835b479a8bfecd0496ea49c1",
-      "sourceDescriptionHash": "ab5c6cc2bd36144b431b72a96aa445457154697f78003314f85691e14aa189bd",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-25T23:57:31.510Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:bafa87c8c68e443c82bc4ed695418ce6::a87f2bd262e86b009690349f6ce7d921c269c5d911cb5c7dece55b6ec401c95b": {
       "id": "myswitzerland:bafa87c8c68e443c82bc4ed695418ce6",
       "sourceDescriptionHash": "a87f2bd262e86b009690349f6ce7d921c269c5d911cb5c7dece55b6ec401c95b",
@@ -248609,15 +248410,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T11:42:16.182Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:c293a321c96445c6b335629d78ded07f::5ff234d8662c6bbdf341da0ce4b8276458c9f63ad352bdfae1d2a8c43b503ac9": {
-      "id": "myswitzerland:c293a321c96445c6b335629d78ded07f",
-      "sourceDescriptionHash": "5ff234d8662c6bbdf341da0ce4b8276458c9f63ad352bdfae1d2a8c43b503ac9",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-25T23:57:11.864Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250841,24 +250633,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-22T14:20:32.631Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65518::8d19bbda1c345e02303f6f068e1bda3487fa6a01c7234364caa93acac3e37808": {
-      "id": "tio-agenda:65518",
-      "sourceDescriptionHash": "8d19bbda1c345e02303f6f068e1bda3487fa6a01c7234364caa93acac3e37808",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:03:03.019Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65520::edc26e7859ef330e5fda91a2890e91f2af1c8099d0cfad679ec94c80d804ef2b": {
-      "id": "tio-agenda:65520",
-      "sourceDescriptionHash": "edc26e7859ef330e5fda91a2890e91f2af1c8099d0cfad679ec94c80d804ef2b",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T00:02:04.703Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }

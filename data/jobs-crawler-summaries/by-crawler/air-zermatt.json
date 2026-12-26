@@ -1,7 +1,7 @@
 {
   "key": "air-zermatt",
   "label": "Air Zermatt AG",
-  "generatedAt": "2026-12-25T22:49:33.610Z",
+  "generatedAt": "2026-12-24T22:39:05.783Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 16615,
-  "avgDurationMs": 16615,
+  "durationMs": 13578,
+  "avgDurationMs": 13578,
   "durationHistory": [
-    16615
+    13578
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -53,7 +53,7 @@
       "applyUrl": "https://www.air-zermatt.ch/de/service/offene-stellen/stipendium-atc-amp-swiss-sherpa-foundation-442",
       "source": "Air Zermatt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:49:17.997Z",
+      "crawledAt": "2026-12-24T22:38:52.644Z",
       "firstSeenAt": "2026-04-13T09:52:19.659Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -61,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:49:17.997Z",
+      "validThrough": "2027-01-23T22:38:52.644Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -98,7 +98,7 @@
       "applyUrl": "https://www.air-zermatt.ch/de/service/offene-stellen/flughelferin-saisonnier-100--641",
       "source": "Air Zermatt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:49:17.685Z",
+      "crawledAt": "2026-12-24T22:38:52.447Z",
       "firstSeenAt": "2026-12-04T09:25:07.007Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -106,7 +106,7 @@
       "salarySource": "estimated",
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:49:17.685Z",
+      "validThrough": "2027-03-04T22:38:52.447Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -117,5 +117,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jobmatchpro-ch",
-  "assembledAt": "2026-12-25T22:40:01.060Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-24T21:46:17.392Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "jobmatchpro-ch-9ef982a462aa",
@@ -34,7 +34,7 @@
       "url": "https://jobmatchpro.ch/jobs/chauffeur-poids-lourds-5584-2",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.445Z",
+      "crawledAt": "2026-12-24T21:46:06.459Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:39:49.445Z",
+      "validThrough": "2027-02-11T21:46:06.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobmatchpro.ch/jobs/chef-equipe-paysagiste-h-f-5629",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.445Z",
+      "crawledAt": "2026-12-24T21:46:06.459Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -174,94 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:39:49.445Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jobmatchpro-ch-4835ad1b814e",
-      "slug": "segretario-tecnico-m-f-jobmatch-pro-sarl-lausanne",
-      "slugByLocale": {
-        "it": "segretario-tecnico-m-f-jobmatch-pro-sarl-lausanne",
-        "en": "technical-secretary-m-f-jobmatch-pro-sarl-lausanne",
-        "de": "technischer-sekretar-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
-      },
-      "company": "JobMatch Pro Sàrl",
-      "companyKey": "jobmatchpro-ch",
-      "companyDomain": "jobmatchpro.ch",
-      "title": "Secrétaire technique (H/F)",
-      "titleByLocale": {
-        "it": "Segretario tecnico (M/F)",
-        "en": "Technical Secretary (M/F)",
-        "de": "Technischer Sekretär (M/W)",
-        "fr": "Secrétaire technique (H/F)"
-      },
-      "description": "Description\nÀ propos de l'entreprise\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nDescription du poste\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nMissions au quotidien\n- Gestion et suivi administratif des chantiers (correspondances, rapports, classements)\n- Préparation et mise en forme des appels d’offres, devis et contrats\n- Suivi des soumissions et établissement de comparatifs\n- Organisation des réunions de chantier et rédaction de procès-verbaux\n- Suivi des plannings et coordination avec les équipes techniques et les sous-traitants\n- Gestion des documents techniques (plans, permis, attestations, etc.)\nMissions ponctuelles\n- Participer au suivi budgétaire des chantiers en collaboration avec le service comptable\n- Assurer l’accueil téléphonique et la coordination entre les différents intervenants du projet\n- Contribuer à l’amélioration des procédures administratives et au suivi qualité\nProfil recherché\n- Expérience confirmée dans le secteur du bâtiment ou génie civil (administration technique)\n- Aisance rédactionnelle et excellente maîtrise du français (l’allemand est un plus)\n- Excellentes compétences organisationnelles et capacité à gérer les priorités\n- Maîtrise des outils bureautiques usuels (Word, Excel, Outlook)\n- Esprit d’équipe, rigueur et sens du détail\nNous vous offrons\n- Un environnement de travail stimulant et varié\n- Une équipe engagée et dynamique\n- Des projets motivants dans le domaine du bâtiment\n- Des perspectives de développement professionnel",
-      "descriptionByLocale": {
-        "it": "Designazione\nInformazioni sull'azienda\nAl fine di rafforzare il team amministrativo e tecnico, stiamo cercando un segretario tecnico (costruzione) per uno dei nostri clienti nella regione di Losanna. Il vostro ruolo sarà essenziale per il monitoraggio dei progetti, la gestione dei documenti tecnici e il supporto amministrativo per i conducenti edili e la gestione.\nDescrizione del post\nAl fine di rafforzare il team amministrativo e tecnico, stiamo cercando un segretario tecnico (costruzione) per uno dei nostri clienti nella regione di Losanna. Il vostro ruolo sarà essenziale per il monitoraggio dei progetti, la gestione dei documenti tecnici e il supporto amministrativo per i conducenti edili e la gestione.\nMissioni giornaliere\n- Gestione e controllo amministrativo dei cantieri (correspondenze, relazioni, classificazioni)\n- Preparazione e formattazione delle offerte, delle specifiche e dei contratti\n- Monitoraggio delle presentazioni e benchmarking\n- Organizzazione di riunioni del sito e report dei verbatim\n- Monitoraggio della pianificazione e del coordinamento con team tecnici e subappaltatori\n- Gestione dei documenti tecnici (piani, permessi, certificati, ecc.)\nMissioni specifiche\n- Partecipa al monitoraggio del bilancio dei progetti in collaborazione con il Servizio Contabilità\n- Assicurare la ricezione e il coordinamento telefonico tra i vari stakeholder del progetto\n- Aiuta a migliorare le procedure amministrative e il monitoraggio della qualità\nProfilo ricercato\n- Esperienza confermata nel settore dell'edilizia o dell'ingegneria civile (amministrazione tecnica)\n- Esperienza di scrittura e ottima padronanza del francese (il tedesco è un plus)\n- Eccellente capacità organizzativa e capacità di gestire le priorità\n- Mastering strumenti di ufficio comuni (Word, Excel, Outlook)\n- Spirito di squadra, rigore e dettaglio\nVi offriamo\n- Un ambiente di lavoro stimolante e vario\n- Un team impegnato e dinamico\n- Motivazione di progetti nel settore dell'edilizia\n- Prospettive di sviluppo professionale",
-        "en": "Description\nAbout the company\nIn order to strengthen the administrative and technical team, we are looking for a technical secretary (building) for one of our clients in the Lausanne region. Your role will be essential for project monitoring, management of technical documents, and administrative support for construction drivers and management.\nDescription of post\nIn order to strengthen the administrative and technical team, we are looking for a technical secretary (building) for one of our clients in the Lausanne region. Your role will be essential for project monitoring, management of technical documents, and administrative support for construction drivers and management.\nDaily missions\n- Management and administrative monitoring of construction sites (correspondences, reports, classifications)\n- Preparation and formatting of tenders, specifications and contracts\n- Monitoring of submissions and benchmarking\n- Organization of site meetings and verbatim reporting\n- Monitoring of planning and coordination with technical teams and subcontractors\n- Management of technical documents (plans, permits, certificates, etc.)\nSpecific missions\n- Participate in the budget monitoring of the projects in collaboration with the Accounting Service\n- Ensure telephone reception and coordination among the various project stakeholders\n- Help improve administrative procedures and quality monitoring\nProfile sought\n- Experience confirmed in the building or civil engineering sector (technical administration)\n- Writing experience and excellent mastery of French (German is a plus)\n- Excellent organizational skills and ability to manage priorities\n- Mastering common office tools (Word, Excel, Outlook)\n- Team spirit, rigour and detail\nWe offer you\n- A stimulating and varied working environment\n- A committed and dynamic team\n- Motivating projects in the field of building\n- Prospects for professional development",
-        "de": "Beschreibung\nÜber das Unternehmen\nUm das administrative und technische Team zu stärken, suchen wir eine technische Sekretärin (Gebäude) für einen unserer Kunden in der Region Lausanne. Ihre Rolle wird für die Projektüberwachung, die Verwaltung technischer Dokumente und die administrative Unterstützung für Bautreiber und das Management von wesentlicher Bedeutung sein.\nBeschreibung der Post\nUm das administrative und technische Team zu stärken, suchen wir eine technische Sekretärin (Gebäude) für einen unserer Kunden in der Region Lausanne. Ihre Rolle wird für die Projektüberwachung, die Verwaltung technischer Dokumente und die administrative Unterstützung für Bautreiber und das Management von wesentlicher Bedeutung sein.\nTägliche Missionen\n- Management und administrative Überwachung von Baustellen (Korrespondenzen, Berichte, Klassifikationen)\n- Erstellung und Formatierung der Angebote, Spezifikationen und Verträge\n- Überwachung von Einreichungen und Benchmarking\n- Organisation von Sitzungen vor Ort und ausführliche Sitzungsberichte\n- Überwachung der Planung und Koordinierung mit technischen Teams und Unterauftragnehmern\n- Verwaltung technischer Dokumente (Pläne, Genehmigungen, Bescheinigungen usw.)\nBesondere Missionen\n- Beteiligen Sie sich an der Budgetüberwachung der Projekte in Zusammenarbeit mit dem Accounting Service\n- Telefonempfang und Koordination zwischen den verschiedenen Projektbeteiligten sicherstellen\n- Verbesserung der Verwaltungsverfahren und Qualitätsüberwachung\nProfil gesucht\n- Erfahrung bestätigt im Hoch- oder Tiefbau (technische Verwaltung)\n- Schreiberfahrung und ausgezeichnete Beherrschung von Französisch (Deutsch ist ein Plus)\n- Hervorragende organisatorische Fähigkeiten und Fähigkeit, Prioritäten zu verwalten\n- Beherrschen von gängigen Office-Tools (Word, Excel, Outlook)\n- Teamgeist, Strenge und Details\nWir bieten Ihnen\n- Ein anregendes und abwechslungsreiches Arbeitsumfeld\n- Ein engagiertes und dynamisches Team\n- Motivierende Projekte im Bereich Bauen\n- Perspektiven für die berufliche Entwicklung",
-        "fr": "Description\nÀ propos de l'entreprise\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nDescription du poste\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nMissions au quotidien\n- Gestion et suivi administratif des chantiers (correspondances, rapports, classements)\n- Préparation et mise en forme des appels d’offres, devis et contrats\n- Suivi des soumissions et établissement de comparatifs\n- Organisation des réunions de chantier et rédaction de procès-verbaux\n- Suivi des plannings et coordination avec les équipes techniques et les sous-traitants\n- Gestion des documents techniques (plans, permis, attestations, etc.)\nMissions ponctuelles\n- Participer au suivi budgétaire des chantiers en collaboration avec le service comptable\n- Assurer l’accueil téléphonique et la coordination entre les différents intervenants du projet\n- Contribuer à l’amélioration des procédures administratives et au suivi qualité\nProfil recherché\n- Expérience confirmée dans le secteur du bâtiment ou génie civil (administration technique)\n- Aisance rédactionnelle et excellente maîtrise du français (l’allemand est un plus)\n- Excellentes compétences organisationnelles et capacité à gérer les priorités\n- Maîtrise des outils bureautiques usuels (Word, Excel, Outlook)\n- Esprit d’équipe, rigueur et sens du détail\nNous vous offrons\n- Un environnement de travail stimulant et varié\n- Une équipe engagée et dynamique\n- Des projets motivants dans le domaine du bâtiment\n- Des perspectives de développement professionnel"
-      },
-      "location": "Lausanne, VD",
-      "canton": "VD",
-      "url": "https://jobmatchpro.ch/jobs/secretaire-technique",
-      "source": "JobMatch Pro Sàrl Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.444Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "category": "Tecnica",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-14T14:18:27+01:00",
-      "postedDate": "2026-11-14T14:18:27+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobmatchpro.ch/jobs/secretaire-technique",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "en": [
-          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "de": [
-          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "fr": [
-          "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:51:52.292Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.444Z",
+      "validThrough": "2027-02-08T21:46:06.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -295,7 +208,7 @@
       "url": "https://jobmatchpro.ch/jobs/technicien-en-etancheite",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.444Z",
+      "crawledAt": "2026-12-24T21:46:06.458Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -348,7 +261,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.444Z",
+      "validThrough": "2027-02-12T21:46:06.458Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "jobmatchpro-ch-4835ad1b814e",
+      "slug": "segretario-tecnico-m-f-jobmatch-pro-sarl-lausanne",
+      "slugByLocale": {
+        "it": "segretario-tecnico-m-f-jobmatch-pro-sarl-lausanne",
+        "en": "technical-secretary-m-f-jobmatch-pro-sarl-lausanne",
+        "de": "technischer-sekretar-m-w-jobmatch-pro-sarl-lausanne",
+        "fr": "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+      },
+      "company": "JobMatch Pro Sàrl",
+      "companyKey": "jobmatchpro-ch",
+      "companyDomain": "jobmatchpro.ch",
+      "title": "Secrétaire technique (H/F)",
+      "titleByLocale": {
+        "it": "Segretario tecnico (M/F)",
+        "en": "Technical Secretary (M/F)",
+        "de": "Technischer Sekretär (M/W)",
+        "fr": "Secrétaire technique (H/F)"
+      },
+      "description": "Description\nÀ propos de l'entreprise\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nDescription du poste\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nMissions au quotidien\n- Gestion et suivi administratif des chantiers (correspondances, rapports, classements)\n- Préparation et mise en forme des appels d’offres, devis et contrats\n- Suivi des soumissions et établissement de comparatifs\n- Organisation des réunions de chantier et rédaction de procès-verbaux\n- Suivi des plannings et coordination avec les équipes techniques et les sous-traitants\n- Gestion des documents techniques (plans, permis, attestations, etc.)\nMissions ponctuelles\n- Participer au suivi budgétaire des chantiers en collaboration avec le service comptable\n- Assurer l’accueil téléphonique et la coordination entre les différents intervenants du projet\n- Contribuer à l’amélioration des procédures administratives et au suivi qualité\nProfil recherché\n- Expérience confirmée dans le secteur du bâtiment ou génie civil (administration technique)\n- Aisance rédactionnelle et excellente maîtrise du français (l’allemand est un plus)\n- Excellentes compétences organisationnelles et capacité à gérer les priorités\n- Maîtrise des outils bureautiques usuels (Word, Excel, Outlook)\n- Esprit d’équipe, rigueur et sens du détail\nNous vous offrons\n- Un environnement de travail stimulant et varié\n- Une équipe engagée et dynamique\n- Des projets motivants dans le domaine du bâtiment\n- Des perspectives de développement professionnel",
+      "descriptionByLocale": {
+        "it": "Designazione\nInformazioni sull'azienda\nAl fine di rafforzare il team amministrativo e tecnico, stiamo cercando un segretario tecnico (costruzione) per uno dei nostri clienti nella regione di Losanna. Il vostro ruolo sarà essenziale per il monitoraggio dei progetti, la gestione dei documenti tecnici e il supporto amministrativo per i conducenti edili e la gestione.\nDescrizione del post\nAl fine di rafforzare il team amministrativo e tecnico, stiamo cercando un segretario tecnico (costruzione) per uno dei nostri clienti nella regione di Losanna. Il vostro ruolo sarà essenziale per il monitoraggio dei progetti, la gestione dei documenti tecnici e il supporto amministrativo per i conducenti edili e la gestione.\nMissioni giornaliere\n- Gestione e controllo amministrativo dei cantieri (correspondenze, relazioni, classificazioni)\n- Preparazione e formattazione delle offerte, delle specifiche e dei contratti\n- Monitoraggio delle presentazioni e benchmarking\n- Organizzazione di riunioni del sito e report dei verbatim\n- Monitoraggio della pianificazione e del coordinamento con team tecnici e subappaltatori\n- Gestione dei documenti tecnici (piani, permessi, certificati, ecc.)\nMissioni specifiche\n- Partecipa al monitoraggio del bilancio dei progetti in collaborazione con il Servizio Contabilità\n- Assicurare la ricezione e il coordinamento telefonico tra i vari stakeholder del progetto\n- Aiuta a migliorare le procedure amministrative e il monitoraggio della qualità\nProfilo ricercato\n- Esperienza confermata nel settore dell'edilizia o dell'ingegneria civile (amministrazione tecnica)\n- Esperienza di scrittura e ottima padronanza del francese (il tedesco è un plus)\n- Eccellente capacità organizzativa e capacità di gestire le priorità\n- Mastering strumenti di ufficio comuni (Word, Excel, Outlook)\n- Spirito di squadra, rigore e dettaglio\nVi offriamo\n- Un ambiente di lavoro stimolante e vario\n- Un team impegnato e dinamico\n- Motivazione di progetti nel settore dell'edilizia\n- Prospettive di sviluppo professionale",
+        "en": "Description\nAbout the company\nIn order to strengthen the administrative and technical team, we are looking for a technical secretary (building) for one of our clients in the Lausanne region. Your role will be essential for project monitoring, management of technical documents, and administrative support for construction drivers and management.\nDescription of post\nIn order to strengthen the administrative and technical team, we are looking for a technical secretary (building) for one of our clients in the Lausanne region. Your role will be essential for project monitoring, management of technical documents, and administrative support for construction drivers and management.\nDaily missions\n- Management and administrative monitoring of construction sites (correspondences, reports, classifications)\n- Preparation and formatting of tenders, specifications and contracts\n- Monitoring of submissions and benchmarking\n- Organization of site meetings and verbatim reporting\n- Monitoring of planning and coordination with technical teams and subcontractors\n- Management of technical documents (plans, permits, certificates, etc.)\nSpecific missions\n- Participate in the budget monitoring of the projects in collaboration with the Accounting Service\n- Ensure telephone reception and coordination among the various project stakeholders\n- Help improve administrative procedures and quality monitoring\nProfile sought\n- Experience confirmed in the building or civil engineering sector (technical administration)\n- Writing experience and excellent mastery of French (German is a plus)\n- Excellent organizational skills and ability to manage priorities\n- Mastering common office tools (Word, Excel, Outlook)\n- Team spirit, rigour and detail\nWe offer you\n- A stimulating and varied working environment\n- A committed and dynamic team\n- Motivating projects in the field of building\n- Prospects for professional development",
+        "de": "Beschreibung\nÜber das Unternehmen\nUm das administrative und technische Team zu stärken, suchen wir eine technische Sekretärin (Gebäude) für einen unserer Kunden in der Region Lausanne. Ihre Rolle wird für die Projektüberwachung, die Verwaltung technischer Dokumente und die administrative Unterstützung für Bautreiber und das Management von wesentlicher Bedeutung sein.\nBeschreibung der Post\nUm das administrative und technische Team zu stärken, suchen wir eine technische Sekretärin (Gebäude) für einen unserer Kunden in der Region Lausanne. Ihre Rolle wird für die Projektüberwachung, die Verwaltung technischer Dokumente und die administrative Unterstützung für Bautreiber und das Management von wesentlicher Bedeutung sein.\nTägliche Missionen\n- Management und administrative Überwachung von Baustellen (Korrespondenzen, Berichte, Klassifikationen)\n- Erstellung und Formatierung der Angebote, Spezifikationen und Verträge\n- Überwachung von Einreichungen und Benchmarking\n- Organisation von Sitzungen vor Ort und ausführliche Sitzungsberichte\n- Überwachung der Planung und Koordinierung mit technischen Teams und Unterauftragnehmern\n- Verwaltung technischer Dokumente (Pläne, Genehmigungen, Bescheinigungen usw.)\nBesondere Missionen\n- Beteiligen Sie sich an der Budgetüberwachung der Projekte in Zusammenarbeit mit dem Accounting Service\n- Telefonempfang und Koordination zwischen den verschiedenen Projektbeteiligten sicherstellen\n- Verbesserung der Verwaltungsverfahren und Qualitätsüberwachung\nProfil gesucht\n- Erfahrung bestätigt im Hoch- oder Tiefbau (technische Verwaltung)\n- Schreiberfahrung und ausgezeichnete Beherrschung von Französisch (Deutsch ist ein Plus)\n- Hervorragende organisatorische Fähigkeiten und Fähigkeit, Prioritäten zu verwalten\n- Beherrschen von gängigen Office-Tools (Word, Excel, Outlook)\n- Teamgeist, Strenge und Details\nWir bieten Ihnen\n- Ein anregendes und abwechslungsreiches Arbeitsumfeld\n- Ein engagiertes und dynamisches Team\n- Motivierende Projekte im Bereich Bauen\n- Perspektiven für die berufliche Entwicklung",
+        "fr": "Description\nÀ propos de l'entreprise\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nDescription du poste\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nMissions au quotidien\n- Gestion et suivi administratif des chantiers (correspondances, rapports, classements)\n- Préparation et mise en forme des appels d’offres, devis et contrats\n- Suivi des soumissions et établissement de comparatifs\n- Organisation des réunions de chantier et rédaction de procès-verbaux\n- Suivi des plannings et coordination avec les équipes techniques et les sous-traitants\n- Gestion des documents techniques (plans, permis, attestations, etc.)\nMissions ponctuelles\n- Participer au suivi budgétaire des chantiers en collaboration avec le service comptable\n- Assurer l’accueil téléphonique et la coordination entre les différents intervenants du projet\n- Contribuer à l’amélioration des procédures administratives et au suivi qualité\nProfil recherché\n- Expérience confirmée dans le secteur du bâtiment ou génie civil (administration technique)\n- Aisance rédactionnelle et excellente maîtrise du français (l’allemand est un plus)\n- Excellentes compétences organisationnelles et capacité à gérer les priorités\n- Maîtrise des outils bureautiques usuels (Word, Excel, Outlook)\n- Esprit d’équipe, rigueur et sens du détail\nNous vous offrons\n- Un environnement de travail stimulant et varié\n- Une équipe engagée et dynamique\n- Des projets motivants dans le domaine du bâtiment\n- Des perspectives de développement professionnel"
+      },
+      "location": "Lausanne, VD",
+      "canton": "VD",
+      "url": "https://jobmatchpro.ch/jobs/secretaire-technique",
+      "source": "JobMatch Pro Sàrl Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T21:46:06.457Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-14T14:18:27+01:00",
+      "postedDate": "2026-11-14T14:18:27+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobmatchpro.ch/jobs/secretaire-technique",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "en": [
+          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "de": [
+          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:51:52.292Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T21:46:06.457Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -382,7 +382,7 @@
       "url": "https://jobmatchpro.ch/jobs/charpentier-ere-5634",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.443Z",
+      "crawledAt": "2026-12-24T21:46:06.456Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -435,7 +435,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.443Z",
+      "validThrough": "2027-02-12T21:46:06.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -469,7 +469,7 @@
       "url": "https://jobmatchpro.ch/jobs/ouvrier-ere-de-production-3568",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.443Z",
+      "crawledAt": "2026-12-24T21:46:06.456Z",
       "addressLocality": "Villeneuve",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -521,94 +521,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.443Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jobmatchpro-ch-8d1a8e6dae67",
-      "slug": "operatore-del-paesaggio-cfc-m-f-jobmatch-pro-sarl-lausanne",
-      "slugByLocale": {
-        "it": "operatore-del-paesaggio-cfc-m-f-jobmatch-pro-sarl-lausanne",
-        "en": "landscape-operator-cfc-m-f-jobmatch-pro-sarl-lausanne",
-        "de": "landschaftsbetreiber-cfc-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
-      },
-      "company": "JobMatch Pro Sàrl",
-      "companyKey": "jobmatchpro-ch",
-      "companyDomain": "jobmatchpro.ch",
-      "title": "Paysagiste CFC (H/F)",
-      "titleByLocale": {
-        "it": "operatore del paesaggio CFC (M/F)",
-        "en": "Landscape operator CFC (M/F)",
-        "de": "Landschaftsbetreiber CFC (M/W)",
-        "fr": "Paysagiste CFC (H/F)"
-      },
-      "description": "Description\nVous souhaitez mettre votre expertise au service de projets d'aménagement extérieur ambitieux et variés ? Rejoignez une entreprise reconnue qui façonne des espaces exceptionnels depuis plus de 30 ans. Si vous êtes passionné par le paysagisme et souhaitez évoluer dans un cadre stimulant et professionnel, cette opportunité est faite pour vous.\nÀ propos de l'entreprise\nSociété vaudoise spécialisée dans la création, l’entretien et l’aménagement de jardins, elle propose des services de plantations, taille, élagage et abattage. Forte d’une vingtaine de collaborateurs qualifiés, elle met l’accent sur le respect, le professionnalisme et l’honnêteté dans chacune de ses réalisations paysagères.\nVos responsabilités principales\n- Réaliser des projets d'aménagement paysager de A à Z, en autonomie ou en équipe\n- Effectuer les travaux de terrassement, de préparation des sols et de plantation de végétaux\n- Concevoir et entretenir des espaces verts dans le respect des attentes des clients\n- Installer et régler des systèmes d'arrosage automatique et autres équipements techniques\n- Encadrer et guider les aides-paysagistes sur les chantiers\n- Assurer la maintenance et le bon état du matériel et des outils\n- Veiller au respect des normes de sécurité et de qualité sur l'ensemble des interventions\nVotre profil\n- Titulaire d'un CFC de paysagiste\n- Expérience confirmée dans le domaine de l'aménagement paysager\n- Autonomie, rigueur et sens aigu de l'organisation\n- Aisance dans le travail en équipe et bonnes capacités relationnelles\n- Passion pour la nature, sens de l’esthétique et souci du détail\n- Permis de conduire (cat. B) apprécié\nCe que nous offrons\n- Un poste à responsabilités avec une grande variété de projets\n- Un environnement de travail stimulant au contact de la nature\n- Des opportunités de formation continue pour approfondir vos compétences\n- Une équipe conviviale et dynamique où l'entraide et le professionnalisme sont valorisés\nPrêt à donner vie à des projets paysagers d'exception ? Postulez dès maintenant et intégrez une entreprise passionnée, fière de son savoir-faire depuis plus de 30 ans.",
-      "descriptionByLocale": {
-        "it": "Designazione\nVuoi mettere la tua esperienza al servizio di progetti di sviluppo outdoor ambiziosi e diversificati? Unisciti a una società riconosciuta che sta plasmando spazi eccezionali da oltre 30 anni. Se siete appassionati di paesaggio e volete evolvere in un ambiente stimolante e professionale, questa opportunità è per voi.\nInformazioni sull'azienda\nUna società Vaudiana specializzata nella creazione, manutenzione e sviluppo di giardini, offre servizi di piantagione, dimensioni, potatura e macellazione. Con circa 20 collaboratori qualificati, sottolinea il rispetto, la professionalità e l'onestà in ciascuno dei suoi successi paesaggistici.\nLe tue principali responsabilità\n- Realizzare progetti di abbattimento da A a Z, in autonomia o in team\n- Lavorare sulla terramoving, la preparazione del suolo e la piantagione\n- Progettare e mantenere spazi verdi in linea con le aspettative dei clienti\n- Installare e regolare i sistemi di irrigazione automatici e altre attrezzature tecniche\n- Quadro e guida gli aiuti paesaggistici sui cantieri\n- Mantenere e mantenere attrezzature e strumenti\n- Garantire il rispetto degli standard di sicurezza e qualità in tutti gli interventi\nIl tuo profilo\n- Titolare di un paesaggista CFC\n- Esperienza confermata nel paesaggio\n- Autonomia, rigore e alto senso dell'organizzazione\n- Lavorare in team e buone relazioni\n- Passione per la natura, l'estetica e l'attenzione al dettaglio\n- Patente di guida (cat. B) apprezzata\nCosa offriamo\n- Una posizione responsabile con una vasta gamma di progetti\n- Un ambiente di lavoro stimolante a contatto con la natura\n- Proseguendo opportunità di formazione per approfondire le tue competenze\n- Un team amichevole e dinamico dove il sostegno reciproco e la professionalità sono apprezzati\nPronto a dare vita a progetti paesaggistici eccezionali? Applicare ora e integrare una società appassionata, orgogliosa della sua esperienza per oltre 30 anni.",
-        "en": "Description\nDo you want to put your expertise at the service of ambitious and varied outdoor development projects? Join a recognized company that has been shaping exceptional spaces for more than 30 years. If you are passionate about landscape and want to evolve in a stimulating and professional setting, this opportunity is for you.\nAbout the company\nA Vaudian company specialized in the creation, maintenance and development of gardens, it offers plantation services, size, pruning and slaughtering. With about 20 qualified collaborators, she emphasizes respect, professionalism and honesty in each of her landscape achievements.\nYour main responsibilities\n- Carry out landscaping projects from A to Z, in autonomy or in teams\n- Work on earthmoving, soil preparation and plant planting\n- Design and maintain green spaces in line with customer expectations\n- Install and adjust automatic watering systems and other technical equipment\n- Framework and guide landscape aids on construction sites\n- Maintain and maintain equipment and tools\n- Ensure compliance with safety and quality standards across all interventions\nYour profile\n- Holder of a landscaper CFC\n- Confirmed experience in landscaping\n- Autonomy, rigor and high sense of organization\n- Working in teams and good relationships\n- Passion for nature, aesthetics and attention to detail\n- Driver's licence (cat. B) appreciated\nWhat We Offer\n- A responsible position with a wide variety of projects\n- A stimulating working environment in contact with nature\n- Continuing training opportunities to deepen your skills\n- A friendly and dynamic team where mutual support and professionalism are valued\nReady to give life to exceptional landscape projects? Apply now and integrate a passionate company, proud of its expertise for over 30 years.",
-        "de": "Beschreibung\nMöchten Sie Ihre Expertise in den Dienst ehrgeiziger und abwechslungsreicher Outdoor-Entwicklungsprojekte stellen? Treten Sie einem anerkannten Unternehmen bei, das seit mehr als 30 Jahren außergewöhnliche Räume gestaltet. Wenn Sie sich für Landschaft begeistern und sich in einer anregenden und professionellen Umgebung weiterentwickeln möchten, ist diese Gelegenheit genau das Richtige für Sie.\nÜber das Unternehmen\nEin Waadtianisches Unternehmen, spezialisiert auf die Schaffung, Pflege und Entwicklung von Gärten, bietet Plantagendienste, Größe, Beschneiden und Schlachten. Mit etwa 20 qualifizierten Mitarbeitern betont sie Respekt, Professionalität und Ehrlichkeit in jeder ihrer Landschaftsleistungen.\nIhre Hauptaufgaben\n- Durchführung von Landschaftsprojekten von A bis Z, autonom oder in Teams\n- Arbeiten zur Erdbewegung, Bodenaufbereitung und Pflanzenpflanzung\n- Design und Pflege von Grünflächen im Einklang mit den Erwartungen der Kunden\n- Installation und Anpassung automatischer Bewässerungssysteme und anderer technischer Einrichtungen\n- Rahmen- und Orientierungshilfen auf Baustellen\n- Wartung und Wartung von Ausrüstung und Werkzeugen\n- Gewährleistung der Einhaltung von Sicherheits- und Qualitätsstandards bei allen Eingriffen\nDein Profil\n- Halter eines Landschaftsgärtners CFC\n- Bestätigte Erfahrung im Landschaftsbau\n- Autonomie, Strenge und hoher Organisationssinn\n- Arbeiten in Teams und gute Beziehungen\n- Leidenschaft für Natur, Ästhetik und Liebe zum Detail\n- Führerschein (Kat. B) geschätzt\nWas wir anbieten\n- Eine verantwortungsvolle Position mit einer Vielzahl von Projekten\n- Ein anregendes Arbeitsumfeld im Kontakt mit der Natur\n- Weiterbildungsmöglichkeiten, um Ihre Fähigkeiten zu vertiefen\n- Ein freundliches und dynamisches Team, in dem gegenseitige Unterstützung und Professionalität geschätzt werden\nBereit, außergewöhnlichen Landschaftsprojekten Leben zu schenken? Bewerben Sie sich jetzt und integrieren Sie ein leidenschaftliches Unternehmen, das seit über 30 Jahren stolz auf seine Expertise ist.",
-        "fr": "Description\nVous souhaitez mettre votre expertise au service de projets d'aménagement extérieur ambitieux et variés ? Rejoignez une entreprise reconnue qui façonne des espaces exceptionnels depuis plus de 30 ans. Si vous êtes passionné par le paysagisme et souhaitez évoluer dans un cadre stimulant et professionnel, cette opportunité est faite pour vous.\nÀ propos de l'entreprise\nSociété vaudoise spécialisée dans la création, l’entretien et l’aménagement de jardins, elle propose des services de plantations, taille, élagage et abattage. Forte d’une vingtaine de collaborateurs qualifiés, elle met l’accent sur le respect, le professionnalisme et l’honnêteté dans chacune de ses réalisations paysagères.\nVos responsabilités principales\n- Réaliser des projets d'aménagement paysager de A à Z, en autonomie ou en équipe\n- Effectuer les travaux de terrassement, de préparation des sols et de plantation de végétaux\n- Concevoir et entretenir des espaces verts dans le respect des attentes des clients\n- Installer et régler des systèmes d'arrosage automatique et autres équipements techniques\n- Encadrer et guider les aides-paysagistes sur les chantiers\n- Assurer la maintenance et le bon état du matériel et des outils\n- Veiller au respect des normes de sécurité et de qualité sur l'ensemble des interventions\nVotre profil\n- Titulaire d'un CFC de paysagiste\n- Expérience confirmée dans le domaine de l'aménagement paysager\n- Autonomie, rigueur et sens aigu de l'organisation\n- Aisance dans le travail en équipe et bonnes capacités relationnelles\n- Passion pour la nature, sens de l’esthétique et souci du détail\n- Permis de conduire (cat. B) apprécié\nCe que nous offrons\n- Un poste à responsabilités avec une grande variété de projets\n- Un environnement de travail stimulant au contact de la nature\n- Des opportunités de formation continue pour approfondir vos compétences\n- Une équipe conviviale et dynamique où l'entraide et le professionnalisme sont valorisés\nPrêt à donner vie à des projets paysagers d'exception ? Postulez dès maintenant et intégrez une entreprise passionnée, fière de son savoir-faire depuis plus de 30 ans."
-      },
-      "location": "Lausanne, VD",
-      "canton": "VD",
-      "url": "https://jobmatchpro.ch/jobs/paysagiste-cfc-h-f",
-      "source": "JobMatch Pro Sàrl Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.442Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-14T14:18:44+01:00",
-      "postedDate": "2026-11-14T14:18:44+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobmatchpro.ch/jobs/paysagiste-cfc-h-f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "paysagiste-cfc-h-f-jobmatch-pro-sarl-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "en": [
-          "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "de": [
-          "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "fr": [
-          "paysagiste-cfc-h-f-jobmatch-pro-sarl-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:51:52.293Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.442Z",
+      "validThrough": "2027-02-12T21:46:06.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -642,7 +555,7 @@
       "url": "https://jobmatchpro.ch/jobs/disponent",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.442Z",
+      "crawledAt": "2026-12-24T21:46:06.455Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -697,94 +610,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.442Z",
+      "validThrough": "2027-02-12T21:46:06.455Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "jobmatchpro-ch-ee8bf960e8d8",
-      "slug": "meccanismo-di-costruzione-meccanico-m-f-jobmatch-pro-sarl-lausanne",
+      "id": "jobmatchpro-ch-8d1a8e6dae67",
+      "slug": "operatore-del-paesaggio-cfc-m-f-jobmatch-pro-sarl-lausanne",
       "slugByLocale": {
-        "it": "meccanismo-di-costruzione-meccanico-m-f-jobmatch-pro-sarl-lausanne",
-        "en": "mechanic-construction-machinery-m-f-jobmatch-pro-sarl-lausanne",
-        "de": "maschinenbaumaschinen-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        "it": "operatore-del-paesaggio-cfc-m-f-jobmatch-pro-sarl-lausanne",
+        "en": "landscape-operator-cfc-m-f-jobmatch-pro-sarl-lausanne",
+        "de": "landschaftsbetreiber-cfc-m-w-jobmatch-pro-sarl-lausanne",
+        "fr": "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
       },
       "company": "JobMatch Pro Sàrl",
       "companyKey": "jobmatchpro-ch",
       "companyDomain": "jobmatchpro.ch",
-      "title": "Mécanicien machines de chantier (H/F)",
+      "title": "Paysagiste CFC (H/F)",
       "titleByLocale": {
-        "it": "Meccanismo di costruzione meccanico (M/F)",
-        "en": "Mechanic construction machinery (M/F)",
-        "de": "Maschinenbaumaschinen (M/W)",
-        "fr": "Mécanicien machines de chantier (H/F)"
+        "it": "operatore del paesaggio CFC (M/F)",
+        "en": "Landscape operator CFC (M/F)",
+        "de": "Landschaftsbetreiber CFC (M/W)",
+        "fr": "Paysagiste CFC (H/F)"
       },
-      "description": "Description\nRejoignez une entreprise dynamique et en pleine croissance ! Reconnue pour son expertise dans la vente et la maintenance de machines de chantier, si vous êtes passionné(e) par la mécanique et souhaitez évoluer dans un environnement technique stimulant au sein d'une équipe engagée, ce poste de Mécanicien-ne machines de chantier est fait pour vous !\nA propos de l'entreprise\nSpécialisée dans la vente et la maintenance d’engins de chantier, cette société propose du matériel neuf et d’occasion, avec un service après-vente complet et une couverture nationale. Basée dans le canton de Vaud, l’entreprise accompagne ses clients professionnels à chaque étape, de l’acquisition à l’entretien, en garantissant réactivité, expertise technique et solutions sur mesure.\nVos responsabilités principales\n- Diagnostiquer et résoudre les pannes des machines de chantier.\n- Effectuer les réparations et l'entretien préventif sur divers équipements.\n- Assurer la maintenance corrective en respectant les délais impartis.\n- Collaborer avec l’équipe pour optimiser les processus de travail.\n- Rédiger des rapports d'interventions et prendre en charge la gestion des pièces de rechange.\nVotre profil\n- Diplôme en mécanique ou formation équivalente dans le domaine.\n- Expérience significative dans un poste similaire, idéalement sur des engins de chantier.\n- Bonne connaissance des systèmes hydrauliques et électriques.\n- Autonomie, rigueur et sens de l’initiative.\n- Être à l’aise avec les outils numériques et logiciels de gestion.\nCe que nous offrons\n- Un cadre de travail agréable et une ambiance collaborative.\n- Des opportunités de formation et de développement professionnel.\n- Un équipement moderne et un accès aux dernières technologies.\n- Des possibilités d’évolution au sein d’une entreprise en pleine expansion.\nSi vous êtes prêt(e) à relever ce défi et à rejoindre une équipe passionnée, n’hésitez pas à postuler dès maintenant. Votre future carrière commence ici, avec JobMatch Pro !",
+      "description": "Description\nVous souhaitez mettre votre expertise au service de projets d'aménagement extérieur ambitieux et variés ? Rejoignez une entreprise reconnue qui façonne des espaces exceptionnels depuis plus de 30 ans. Si vous êtes passionné par le paysagisme et souhaitez évoluer dans un cadre stimulant et professionnel, cette opportunité est faite pour vous.\nÀ propos de l'entreprise\nSociété vaudoise spécialisée dans la création, l’entretien et l’aménagement de jardins, elle propose des services de plantations, taille, élagage et abattage. Forte d’une vingtaine de collaborateurs qualifiés, elle met l’accent sur le respect, le professionnalisme et l’honnêteté dans chacune de ses réalisations paysagères.\nVos responsabilités principales\n- Réaliser des projets d'aménagement paysager de A à Z, en autonomie ou en équipe\n- Effectuer les travaux de terrassement, de préparation des sols et de plantation de végétaux\n- Concevoir et entretenir des espaces verts dans le respect des attentes des clients\n- Installer et régler des systèmes d'arrosage automatique et autres équipements techniques\n- Encadrer et guider les aides-paysagistes sur les chantiers\n- Assurer la maintenance et le bon état du matériel et des outils\n- Veiller au respect des normes de sécurité et de qualité sur l'ensemble des interventions\nVotre profil\n- Titulaire d'un CFC de paysagiste\n- Expérience confirmée dans le domaine de l'aménagement paysager\n- Autonomie, rigueur et sens aigu de l'organisation\n- Aisance dans le travail en équipe et bonnes capacités relationnelles\n- Passion pour la nature, sens de l’esthétique et souci du détail\n- Permis de conduire (cat. B) apprécié\nCe que nous offrons\n- Un poste à responsabilités avec une grande variété de projets\n- Un environnement de travail stimulant au contact de la nature\n- Des opportunités de formation continue pour approfondir vos compétences\n- Une équipe conviviale et dynamique où l'entraide et le professionnalisme sont valorisés\nPrêt à donner vie à des projets paysagers d'exception ? Postulez dès maintenant et intégrez une entreprise passionnée, fière de son savoir-faire depuis plus de 30 ans.",
       "descriptionByLocale": {
-        "it": "Designazione\nUnisciti a una società dinamica e in crescita! Riconosciuta per la sua esperienza nella vendita e manutenzione di macchine edili, se siete appassionati di meccanica e volete evolvere in un ambiente tecnico stimolante all'interno di un team impegnato, questa posizione di macchine Mechanic-ne è per voi!\nInformazioni sull'azienda\nSpecializzata nella vendita e manutenzione di attrezzature per la costruzione, questa società offre attrezzature nuove e usate, con servizio post-vendita completo e copertura nazionale. Con sede nel cantone di Vaud, l'azienda sostiene i propri clienti professionali in ogni fase, dall'acquisizione alla manutenzione, garantendo responsiveness, competenze tecniche e soluzioni su misura.\nLe tue principali responsabilità\n- Diagnosi e risoluzione del fallimento dei macchinari di costruzione.\n- Eseguire riparazioni e manutenzione preventiva su varie attrezzature.\n- Fornire la manutenzione correttiva entro limiti di tempo.\n- Lavorare con il team per ottimizzare i processi di lavoro.\n- Scrivere rapporti di intervento e gestire parti di ricambio.\nIl tuo profilo\n- Laurea in meccanica o formazione equivalente nel campo.\n- Esperienza significativa in una posizione simile, idealmente su attrezzature di costruzione.\n- Buona conoscenza dei sistemi idraulici ed elettrici.\n- Autonomia, rigore e senso di iniziativa.\n- Sii comodo con strumenti digitali e software di gestione.\nCosa offriamo\n- Un ambiente di lavoro piacevole e un'atmosfera collaborativa.\n- Opportunità di formazione e sviluppo professionale.\n- Attrezzature moderne e l'accesso alle ultime tecnologie.\n- Opportunità di cambiamento all'interno di una società in espansione.\nSe siete pronti a soddisfare questa sfida e unirsi a un team appassionato, non esitate ad applicare ora. La tua carriera futura inizia qui, con JobMatch Pro!",
-        "en": "Description\nJoin a dynamic and growing company! Recognized for its expertise in the sale and maintenance of construction machinery, if you are passionate about mechanics and want to evolve in a stimulating technical environment within a committed team, this position of Mechanic-ne machines is for you!\nAbout the company\nSpecialized in the sale and maintenance of construction equipment, this company offers new and used equipment, with complete after-sales service and national coverage. Based in the canton of Vaud, the company supports its professional customers at every stage, from acquisition to maintenance, guaranteeing responsiveness, technical expertise and tailored solutions.\nYour main responsibilities\n- Diagnosis and resolve failure of construction machinery.\n- Perform repairs and preventive maintenance on various equipment.\n- Provide corrective maintenance within time limits.\n- Work with the team to optimize work processes.\n- Write intervention reports and manage spare parts.\nYour profile\n- Degree in mechanics or equivalent training in the field.\n- Significant experience in a similar position, ideally on construction equipment.\n- Good knowledge of hydraulic and electrical systems.\n- Autonomy, rigor and sense of initiative.\n- Be comfortable with digital tools and management software.\nWhat We Offer\n- A pleasant working environment and a collaborative atmosphere.\n- Training and professional development opportunities.\n- Modern equipment and access to the latest technologies.\n- Opportunities for change within an expanding company.\nIf you are ready to meet this challenge and join a passionate team, do not hesitate to apply now. Your future career starts here, with JobMatch Pro!",
-        "de": "Beschreibung\nTreten Sie einem dynamischen und wachsenden Unternehmen bei! Anerkannt für seine Expertise im Verkauf und in der Wartung von Baumaschinen, wenn Sie sich für Mechaniker begeistern und sich in einem anregenden technischen Umfeld in einem engagierten Team weiterentwickeln möchten, ist diese Position von Mechanic-ne Maschinen genau das Richtige für Sie!\nÜber das Unternehmen\nSpezialisiert auf den Verkauf und die Wartung von Baumaschinen, bietet dieses Unternehmen neue und gebrauchte Geräte mit komplettem After-Sales-Service und nationaler Abdeckung. Mit Sitz im Kanton Waadt unterstützt das Unternehmen seine professionellen Kunden in jeder Phase, von der Akquisition bis zur Wartung, und garantiert Reaktionsfähigkeit, technisches Know-how und maßgeschneiderte Lösungen.\nIhre Hauptaufgaben\n- Diagnose und Behebung des Ausfalls von Baumaschinen.\n- Führen Sie Reparaturen und vorbeugende Wartung an verschiedenen Geräten durch.\n- Korrektive Wartung innerhalb von Fristen.\n- Arbeiten Sie mit dem Team, um Arbeitsprozesse zu optimieren.\n- Schreiben Sie Interventionsberichte und verwalten Sie Ersatzteile.\nDein Profil\n- Abschluss in Mechanik oder gleichwertige Ausbildung auf dem Gebiet.\n- Bedeutende Erfahrung in einer ähnlichen Position, idealerweise auf Baumaschinen.\n- Gute Kenntnisse der hydraulischen und elektrischen Systeme.\n- Autonomie, Strenge und Sinn für Initiative.\n- Seien Sie bequem mit digitalen Tools und Management-Software.\nWas wir anbieten\n- Ein angenehmes Arbeitsumfeld und eine kollaborative Atmosphäre.\n- Ausbildung und berufliche Entwicklungsmöglichkeiten.\n- Moderne Ausrüstung und Zugang zu den neuesten Technologien.\n- Veränderungsmöglichkeiten innerhalb eines expandierenden Unternehmens.\nWenn Sie bereit sind, sich dieser Herausforderung zu stellen und einem leidenschaftlichen Team beizutreten, zögern Sie nicht, sich jetzt zu bewerben. Ihre zukünftige Karriere beginnt hier, mit JobMatch Pro!",
-        "fr": "Description\nRejoignez une entreprise dynamique et en pleine croissance ! Reconnue pour son expertise dans la vente et la maintenance de machines de chantier, si vous êtes passionné(e) par la mécanique et souhaitez évoluer dans un environnement technique stimulant au sein d'une équipe engagée, ce poste de Mécanicien-ne machines de chantier est fait pour vous !\nA propos de l'entreprise\nSpécialisée dans la vente et la maintenance d’engins de chantier, cette société propose du matériel neuf et d’occasion, avec un service après-vente complet et une couverture nationale. Basée dans le canton de Vaud, l’entreprise accompagne ses clients professionnels à chaque étape, de l’acquisition à l’entretien, en garantissant réactivité, expertise technique et solutions sur mesure.\nVos responsabilités principales\n- Diagnostiquer et résoudre les pannes des machines de chantier.\n- Effectuer les réparations et l'entretien préventif sur divers équipements.\n- Assurer la maintenance corrective en respectant les délais impartis.\n- Collaborer avec l’équipe pour optimiser les processus de travail.\n- Rédiger des rapports d'interventions et prendre en charge la gestion des pièces de rechange.\nVotre profil\n- Diplôme en mécanique ou formation équivalente dans le domaine.\n- Expérience significative dans un poste similaire, idéalement sur des engins de chantier.\n- Bonne connaissance des systèmes hydrauliques et électriques.\n- Autonomie, rigueur et sens de l’initiative.\n- Être à l’aise avec les outils numériques et logiciels de gestion.\nCe que nous offrons\n- Un cadre de travail agréable et une ambiance collaborative.\n- Des opportunités de formation et de développement professionnel.\n- Un équipement moderne et un accès aux dernières technologies.\n- Des possibilités d’évolution au sein d’une entreprise en pleine expansion.\nSi vous êtes prêt(e) à relever ce défi et à rejoindre une équipe passionnée, n’hésitez pas à postuler dès maintenant. Votre future carrière commence ici, avec JobMatch Pro !"
+        "it": "Designazione\nVuoi mettere la tua esperienza al servizio di progetti di sviluppo outdoor ambiziosi e diversificati? Unisciti a una società riconosciuta che sta plasmando spazi eccezionali da oltre 30 anni. Se siete appassionati di paesaggio e volete evolvere in un ambiente stimolante e professionale, questa opportunità è per voi.\nInformazioni sull'azienda\nUna società Vaudiana specializzata nella creazione, manutenzione e sviluppo di giardini, offre servizi di piantagione, dimensioni, potatura e macellazione. Con circa 20 collaboratori qualificati, sottolinea il rispetto, la professionalità e l'onestà in ciascuno dei suoi successi paesaggistici.\nLe tue principali responsabilità\n- Realizzare progetti di abbattimento da A a Z, in autonomia o in team\n- Lavorare sulla terramoving, la preparazione del suolo e la piantagione\n- Progettare e mantenere spazi verdi in linea con le aspettative dei clienti\n- Installare e regolare i sistemi di irrigazione automatici e altre attrezzature tecniche\n- Quadro e guida gli aiuti paesaggistici sui cantieri\n- Mantenere e mantenere attrezzature e strumenti\n- Garantire il rispetto degli standard di sicurezza e qualità in tutti gli interventi\nIl tuo profilo\n- Titolare di un paesaggista CFC\n- Esperienza confermata nel paesaggio\n- Autonomia, rigore e alto senso dell'organizzazione\n- Lavorare in team e buone relazioni\n- Passione per la natura, l'estetica e l'attenzione al dettaglio\n- Patente di guida (cat. B) apprezzata\nCosa offriamo\n- Una posizione responsabile con una vasta gamma di progetti\n- Un ambiente di lavoro stimolante a contatto con la natura\n- Proseguendo opportunità di formazione per approfondire le tue competenze\n- Un team amichevole e dinamico dove il sostegno reciproco e la professionalità sono apprezzati\nPronto a dare vita a progetti paesaggistici eccezionali? Applicare ora e integrare una società appassionata, orgogliosa della sua esperienza per oltre 30 anni.",
+        "en": "Description\nDo you want to put your expertise at the service of ambitious and varied outdoor development projects? Join a recognized company that has been shaping exceptional spaces for more than 30 years. If you are passionate about landscape and want to evolve in a stimulating and professional setting, this opportunity is for you.\nAbout the company\nA Vaudian company specialized in the creation, maintenance and development of gardens, it offers plantation services, size, pruning and slaughtering. With about 20 qualified collaborators, she emphasizes respect, professionalism and honesty in each of her landscape achievements.\nYour main responsibilities\n- Carry out landscaping projects from A to Z, in autonomy or in teams\n- Work on earthmoving, soil preparation and plant planting\n- Design and maintain green spaces in line with customer expectations\n- Install and adjust automatic watering systems and other technical equipment\n- Framework and guide landscape aids on construction sites\n- Maintain and maintain equipment and tools\n- Ensure compliance with safety and quality standards across all interventions\nYour profile\n- Holder of a landscaper CFC\n- Confirmed experience in landscaping\n- Autonomy, rigor and high sense of organization\n- Working in teams and good relationships\n- Passion for nature, aesthetics and attention to detail\n- Driver's licence (cat. B) appreciated\nWhat We Offer\n- A responsible position with a wide variety of projects\n- A stimulating working environment in contact with nature\n- Continuing training opportunities to deepen your skills\n- A friendly and dynamic team where mutual support and professionalism are valued\nReady to give life to exceptional landscape projects? Apply now and integrate a passionate company, proud of its expertise for over 30 years.",
+        "de": "Beschreibung\nMöchten Sie Ihre Expertise in den Dienst ehrgeiziger und abwechslungsreicher Outdoor-Entwicklungsprojekte stellen? Treten Sie einem anerkannten Unternehmen bei, das seit mehr als 30 Jahren außergewöhnliche Räume gestaltet. Wenn Sie sich für Landschaft begeistern und sich in einer anregenden und professionellen Umgebung weiterentwickeln möchten, ist diese Gelegenheit genau das Richtige für Sie.\nÜber das Unternehmen\nEin Waadtianisches Unternehmen, spezialisiert auf die Schaffung, Pflege und Entwicklung von Gärten, bietet Plantagendienste, Größe, Beschneiden und Schlachten. Mit etwa 20 qualifizierten Mitarbeitern betont sie Respekt, Professionalität und Ehrlichkeit in jeder ihrer Landschaftsleistungen.\nIhre Hauptaufgaben\n- Durchführung von Landschaftsprojekten von A bis Z, autonom oder in Teams\n- Arbeiten zur Erdbewegung, Bodenaufbereitung und Pflanzenpflanzung\n- Design und Pflege von Grünflächen im Einklang mit den Erwartungen der Kunden\n- Installation und Anpassung automatischer Bewässerungssysteme und anderer technischer Einrichtungen\n- Rahmen- und Orientierungshilfen auf Baustellen\n- Wartung und Wartung von Ausrüstung und Werkzeugen\n- Gewährleistung der Einhaltung von Sicherheits- und Qualitätsstandards bei allen Eingriffen\nDein Profil\n- Halter eines Landschaftsgärtners CFC\n- Bestätigte Erfahrung im Landschaftsbau\n- Autonomie, Strenge und hoher Organisationssinn\n- Arbeiten in Teams und gute Beziehungen\n- Leidenschaft für Natur, Ästhetik und Liebe zum Detail\n- Führerschein (Kat. B) geschätzt\nWas wir anbieten\n- Eine verantwortungsvolle Position mit einer Vielzahl von Projekten\n- Ein anregendes Arbeitsumfeld im Kontakt mit der Natur\n- Weiterbildungsmöglichkeiten, um Ihre Fähigkeiten zu vertiefen\n- Ein freundliches und dynamisches Team, in dem gegenseitige Unterstützung und Professionalität geschätzt werden\nBereit, außergewöhnlichen Landschaftsprojekten Leben zu schenken? Bewerben Sie sich jetzt und integrieren Sie ein leidenschaftliches Unternehmen, das seit über 30 Jahren stolz auf seine Expertise ist.",
+        "fr": "Description\nVous souhaitez mettre votre expertise au service de projets d'aménagement extérieur ambitieux et variés ? Rejoignez une entreprise reconnue qui façonne des espaces exceptionnels depuis plus de 30 ans. Si vous êtes passionné par le paysagisme et souhaitez évoluer dans un cadre stimulant et professionnel, cette opportunité est faite pour vous.\nÀ propos de l'entreprise\nSociété vaudoise spécialisée dans la création, l’entretien et l’aménagement de jardins, elle propose des services de plantations, taille, élagage et abattage. Forte d’une vingtaine de collaborateurs qualifiés, elle met l’accent sur le respect, le professionnalisme et l’honnêteté dans chacune de ses réalisations paysagères.\nVos responsabilités principales\n- Réaliser des projets d'aménagement paysager de A à Z, en autonomie ou en équipe\n- Effectuer les travaux de terrassement, de préparation des sols et de plantation de végétaux\n- Concevoir et entretenir des espaces verts dans le respect des attentes des clients\n- Installer et régler des systèmes d'arrosage automatique et autres équipements techniques\n- Encadrer et guider les aides-paysagistes sur les chantiers\n- Assurer la maintenance et le bon état du matériel et des outils\n- Veiller au respect des normes de sécurité et de qualité sur l'ensemble des interventions\nVotre profil\n- Titulaire d'un CFC de paysagiste\n- Expérience confirmée dans le domaine de l'aménagement paysager\n- Autonomie, rigueur et sens aigu de l'organisation\n- Aisance dans le travail en équipe et bonnes capacités relationnelles\n- Passion pour la nature, sens de l’esthétique et souci du détail\n- Permis de conduire (cat. B) apprécié\nCe que nous offrons\n- Un poste à responsabilités avec une grande variété de projets\n- Un environnement de travail stimulant au contact de la nature\n- Des opportunités de formation continue pour approfondir vos compétences\n- Une équipe conviviale et dynamique où l'entraide et le professionnalisme sont valorisés\nPrêt à donner vie à des projets paysagers d'exception ? Postulez dès maintenant et intégrez une entreprise passionnée, fière de son savoir-faire depuis plus de 30 ans."
       },
       "location": "Lausanne, VD",
       "canton": "VD",
-      "url": "https://jobmatchpro.ch/jobs/mecanicien-ne-machines-de-chantier-5633",
+      "url": "https://jobmatchpro.ch/jobs/paysagiste-cfc-h-f",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.441Z",
+      "crawledAt": "2026-12-24T21:46:06.454Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1003",
       "streetAddress": "Lausanne",
-      "category": "engineering",
+      "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
       "sector": "Altro",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-14T14:18:48+01:00",
-      "postedDate": "2026-11-14T14:18:48+01:00",
+      "datePosted": "2026-11-14T14:18:44+01:00",
+      "postedDate": "2026-11-14T14:18:44+01:00",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobmatchpro.ch/jobs/mecanicien-ne-machines-de-chantier-5633",
+      "applyUrl": "https://jobmatchpro.ch/jobs/paysagiste-cfc-h-f",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "mecanicien-machines-de-chantier-h-f-jobmatch-pro-sarl-lausanne"
+        "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "paysagiste-cfc-h-f-jobmatch-pro-sarl-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+          "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
         "en": [
-          "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+          "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
         "de": [
-          "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+          "paysagiste-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
         ],
         "fr": [
-          "mecanicien-machines-de-chantier-h-f-jobmatch-pro-sarl-lausanne"
+          "paysagiste-cfc-h-f-jobmatch-pro-sarl-lausanne"
         ]
       },
-      "firstSeenAt": "2026-12-07T21:51:52.295Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
+      "firstSeenAt": "2026-12-07T21:51:52.293Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.441Z",
+      "validThrough": "2027-02-12T21:46:06.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -818,7 +731,7 @@
       "url": "https://jobmatchpro.ch/jobs/peintre-en-batiment-5657",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.441Z",
+      "crawledAt": "2026-12-24T21:46:06.453Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -871,7 +784,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.441Z",
+      "validThrough": "2027-02-12T21:46:06.453Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "jobmatchpro-ch-ee8bf960e8d8",
+      "slug": "meccanismo-di-costruzione-meccanico-m-f-jobmatch-pro-sarl-lausanne",
+      "slugByLocale": {
+        "it": "meccanismo-di-costruzione-meccanico-m-f-jobmatch-pro-sarl-lausanne",
+        "en": "mechanic-construction-machinery-m-f-jobmatch-pro-sarl-lausanne",
+        "de": "maschinenbaumaschinen-m-w-jobmatch-pro-sarl-lausanne",
+        "fr": "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+      },
+      "company": "JobMatch Pro Sàrl",
+      "companyKey": "jobmatchpro-ch",
+      "companyDomain": "jobmatchpro.ch",
+      "title": "Mécanicien machines de chantier (H/F)",
+      "titleByLocale": {
+        "it": "Meccanismo di costruzione meccanico (M/F)",
+        "en": "Mechanic construction machinery (M/F)",
+        "de": "Maschinenbaumaschinen (M/W)",
+        "fr": "Mécanicien machines de chantier (H/F)"
+      },
+      "description": "Description\nRejoignez une entreprise dynamique et en pleine croissance ! Reconnue pour son expertise dans la vente et la maintenance de machines de chantier, si vous êtes passionné(e) par la mécanique et souhaitez évoluer dans un environnement technique stimulant au sein d'une équipe engagée, ce poste de Mécanicien-ne machines de chantier est fait pour vous !\nA propos de l'entreprise\nSpécialisée dans la vente et la maintenance d’engins de chantier, cette société propose du matériel neuf et d’occasion, avec un service après-vente complet et une couverture nationale. Basée dans le canton de Vaud, l’entreprise accompagne ses clients professionnels à chaque étape, de l’acquisition à l’entretien, en garantissant réactivité, expertise technique et solutions sur mesure.\nVos responsabilités principales\n- Diagnostiquer et résoudre les pannes des machines de chantier.\n- Effectuer les réparations et l'entretien préventif sur divers équipements.\n- Assurer la maintenance corrective en respectant les délais impartis.\n- Collaborer avec l’équipe pour optimiser les processus de travail.\n- Rédiger des rapports d'interventions et prendre en charge la gestion des pièces de rechange.\nVotre profil\n- Diplôme en mécanique ou formation équivalente dans le domaine.\n- Expérience significative dans un poste similaire, idéalement sur des engins de chantier.\n- Bonne connaissance des systèmes hydrauliques et électriques.\n- Autonomie, rigueur et sens de l’initiative.\n- Être à l’aise avec les outils numériques et logiciels de gestion.\nCe que nous offrons\n- Un cadre de travail agréable et une ambiance collaborative.\n- Des opportunités de formation et de développement professionnel.\n- Un équipement moderne et un accès aux dernières technologies.\n- Des possibilités d’évolution au sein d’une entreprise en pleine expansion.\nSi vous êtes prêt(e) à relever ce défi et à rejoindre une équipe passionnée, n’hésitez pas à postuler dès maintenant. Votre future carrière commence ici, avec JobMatch Pro !",
+      "descriptionByLocale": {
+        "it": "Designazione\nUnisciti a una società dinamica e in crescita! Riconosciuta per la sua esperienza nella vendita e manutenzione di macchine edili, se siete appassionati di meccanica e volete evolvere in un ambiente tecnico stimolante all'interno di un team impegnato, questa posizione di macchine Mechanic-ne è per voi!\nInformazioni sull'azienda\nSpecializzata nella vendita e manutenzione di attrezzature per la costruzione, questa società offre attrezzature nuove e usate, con servizio post-vendita completo e copertura nazionale. Con sede nel cantone di Vaud, l'azienda sostiene i propri clienti professionali in ogni fase, dall'acquisizione alla manutenzione, garantendo responsiveness, competenze tecniche e soluzioni su misura.\nLe tue principali responsabilità\n- Diagnosi e risoluzione del fallimento dei macchinari di costruzione.\n- Eseguire riparazioni e manutenzione preventiva su varie attrezzature.\n- Fornire la manutenzione correttiva entro limiti di tempo.\n- Lavorare con il team per ottimizzare i processi di lavoro.\n- Scrivere rapporti di intervento e gestire parti di ricambio.\nIl tuo profilo\n- Laurea in meccanica o formazione equivalente nel campo.\n- Esperienza significativa in una posizione simile, idealmente su attrezzature di costruzione.\n- Buona conoscenza dei sistemi idraulici ed elettrici.\n- Autonomia, rigore e senso di iniziativa.\n- Sii comodo con strumenti digitali e software di gestione.\nCosa offriamo\n- Un ambiente di lavoro piacevole e un'atmosfera collaborativa.\n- Opportunità di formazione e sviluppo professionale.\n- Attrezzature moderne e l'accesso alle ultime tecnologie.\n- Opportunità di cambiamento all'interno di una società in espansione.\nSe siete pronti a soddisfare questa sfida e unirsi a un team appassionato, non esitate ad applicare ora. La tua carriera futura inizia qui, con JobMatch Pro!",
+        "en": "Description\nJoin a dynamic and growing company! Recognized for its expertise in the sale and maintenance of construction machinery, if you are passionate about mechanics and want to evolve in a stimulating technical environment within a committed team, this position of Mechanic-ne machines is for you!\nAbout the company\nSpecialized in the sale and maintenance of construction equipment, this company offers new and used equipment, with complete after-sales service and national coverage. Based in the canton of Vaud, the company supports its professional customers at every stage, from acquisition to maintenance, guaranteeing responsiveness, technical expertise and tailored solutions.\nYour main responsibilities\n- Diagnosis and resolve failure of construction machinery.\n- Perform repairs and preventive maintenance on various equipment.\n- Provide corrective maintenance within time limits.\n- Work with the team to optimize work processes.\n- Write intervention reports and manage spare parts.\nYour profile\n- Degree in mechanics or equivalent training in the field.\n- Significant experience in a similar position, ideally on construction equipment.\n- Good knowledge of hydraulic and electrical systems.\n- Autonomy, rigor and sense of initiative.\n- Be comfortable with digital tools and management software.\nWhat We Offer\n- A pleasant working environment and a collaborative atmosphere.\n- Training and professional development opportunities.\n- Modern equipment and access to the latest technologies.\n- Opportunities for change within an expanding company.\nIf you are ready to meet this challenge and join a passionate team, do not hesitate to apply now. Your future career starts here, with JobMatch Pro!",
+        "de": "Beschreibung\nTreten Sie einem dynamischen und wachsenden Unternehmen bei! Anerkannt für seine Expertise im Verkauf und in der Wartung von Baumaschinen, wenn Sie sich für Mechaniker begeistern und sich in einem anregenden technischen Umfeld in einem engagierten Team weiterentwickeln möchten, ist diese Position von Mechanic-ne Maschinen genau das Richtige für Sie!\nÜber das Unternehmen\nSpezialisiert auf den Verkauf und die Wartung von Baumaschinen, bietet dieses Unternehmen neue und gebrauchte Geräte mit komplettem After-Sales-Service und nationaler Abdeckung. Mit Sitz im Kanton Waadt unterstützt das Unternehmen seine professionellen Kunden in jeder Phase, von der Akquisition bis zur Wartung, und garantiert Reaktionsfähigkeit, technisches Know-how und maßgeschneiderte Lösungen.\nIhre Hauptaufgaben\n- Diagnose und Behebung des Ausfalls von Baumaschinen.\n- Führen Sie Reparaturen und vorbeugende Wartung an verschiedenen Geräten durch.\n- Korrektive Wartung innerhalb von Fristen.\n- Arbeiten Sie mit dem Team, um Arbeitsprozesse zu optimieren.\n- Schreiben Sie Interventionsberichte und verwalten Sie Ersatzteile.\nDein Profil\n- Abschluss in Mechanik oder gleichwertige Ausbildung auf dem Gebiet.\n- Bedeutende Erfahrung in einer ähnlichen Position, idealerweise auf Baumaschinen.\n- Gute Kenntnisse der hydraulischen und elektrischen Systeme.\n- Autonomie, Strenge und Sinn für Initiative.\n- Seien Sie bequem mit digitalen Tools und Management-Software.\nWas wir anbieten\n- Ein angenehmes Arbeitsumfeld und eine kollaborative Atmosphäre.\n- Ausbildung und berufliche Entwicklungsmöglichkeiten.\n- Moderne Ausrüstung und Zugang zu den neuesten Technologien.\n- Veränderungsmöglichkeiten innerhalb eines expandierenden Unternehmens.\nWenn Sie bereit sind, sich dieser Herausforderung zu stellen und einem leidenschaftlichen Team beizutreten, zögern Sie nicht, sich jetzt zu bewerben. Ihre zukünftige Karriere beginnt hier, mit JobMatch Pro!",
+        "fr": "Description\nRejoignez une entreprise dynamique et en pleine croissance ! Reconnue pour son expertise dans la vente et la maintenance de machines de chantier, si vous êtes passionné(e) par la mécanique et souhaitez évoluer dans un environnement technique stimulant au sein d'une équipe engagée, ce poste de Mécanicien-ne machines de chantier est fait pour vous !\nA propos de l'entreprise\nSpécialisée dans la vente et la maintenance d’engins de chantier, cette société propose du matériel neuf et d’occasion, avec un service après-vente complet et une couverture nationale. Basée dans le canton de Vaud, l’entreprise accompagne ses clients professionnels à chaque étape, de l’acquisition à l’entretien, en garantissant réactivité, expertise technique et solutions sur mesure.\nVos responsabilités principales\n- Diagnostiquer et résoudre les pannes des machines de chantier.\n- Effectuer les réparations et l'entretien préventif sur divers équipements.\n- Assurer la maintenance corrective en respectant les délais impartis.\n- Collaborer avec l’équipe pour optimiser les processus de travail.\n- Rédiger des rapports d'interventions et prendre en charge la gestion des pièces de rechange.\nVotre profil\n- Diplôme en mécanique ou formation équivalente dans le domaine.\n- Expérience significative dans un poste similaire, idéalement sur des engins de chantier.\n- Bonne connaissance des systèmes hydrauliques et électriques.\n- Autonomie, rigueur et sens de l’initiative.\n- Être à l’aise avec les outils numériques et logiciels de gestion.\nCe que nous offrons\n- Un cadre de travail agréable et une ambiance collaborative.\n- Des opportunités de formation et de développement professionnel.\n- Un équipement moderne et un accès aux dernières technologies.\n- Des possibilités d’évolution au sein d’une entreprise en pleine expansion.\nSi vous êtes prêt(e) à relever ce défi et à rejoindre une équipe passionnée, n’hésitez pas à postuler dès maintenant. Votre future carrière commence ici, avec JobMatch Pro !"
+      },
+      "location": "Lausanne, VD",
+      "canton": "VD",
+      "url": "https://jobmatchpro.ch/jobs/mecanicien-ne-machines-de-chantier-5633",
+      "source": "JobMatch Pro Sàrl Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T21:46:06.452Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-14T14:18:48+01:00",
+      "postedDate": "2026-11-14T14:18:48+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobmatchpro.ch/jobs/mecanicien-ne-machines-de-chantier-5633",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "mecanicien-machines-de-chantier-h-f-jobmatch-pro-sarl-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "en": [
+          "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "de": [
+          "mecanicien-machines-de-chantier-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "mecanicien-machines-de-chantier-h-f-jobmatch-pro-sarl-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:51:52.295Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T21:46:06.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -905,7 +905,7 @@
       "url": "https://jobmatchpro.ch/jobs/serrurier-ere-5639",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.440Z",
+      "crawledAt": "2026-12-24T21:46:06.451Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -958,7 +958,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.440Z",
+      "validThrough": "2027-02-12T21:46:06.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -992,7 +992,7 @@
       "url": "https://jobmatchpro.ch/jobs/magasinier-cariste-5585",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.439Z",
+      "crawledAt": "2026-12-24T21:46:06.448Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1045,7 +1045,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.439Z",
+      "validThrough": "2027-02-12T21:46:06.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1079,7 +1079,7 @@
       "url": "https://jobmatchpro.ch/jobs/carreleur-euse-cfc-5635",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.438Z",
+      "crawledAt": "2026-12-24T21:46:06.447Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1132,7 +1132,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.438Z",
+      "validThrough": "2027-02-12T21:46:06.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1166,7 +1166,7 @@
       "url": "https://jobmatchpro.ch/jobs/conducteur-rice-de-travaux-304643",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-25T22:39:49.436Z",
+      "crawledAt": "2026-12-24T21:46:06.444Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1219,7 +1219,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:39:49.436Z",
+      "validThrough": "2027-02-12T21:46:06.444Z",
       "validThroughSource": "last-observed-window"
     }
   ]
