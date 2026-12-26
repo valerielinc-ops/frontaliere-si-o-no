@@ -4308,7 +4308,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  jobsObservatory: {
  title: 'Osservatorio stipendi e lavori piu cercati in Ticino',
- description: 'Osservatorio aggiornato ogni giorno su stipendi, ruoli piu richiesti, aziende che assumono e localita piu attive nel lavoro in Ticino. Dati collegati alle.',
+ description: 'Offerte attive in Ticino per ruolo, azienda e località. L’osservatorio distingue gli stipendi dichiarati negli annunci dalle stime del portale.',
  keywords: 'stipendi ticino, lavori piu cercati ticino, aziende che assumono ticino, offerte lavoro ticino oggi, osservatorio lavoro ticino, stipendi frontalieri ticino',
  ogTitle: 'Osservatorio stipendi e lavori in Ticino',
  ogDescription: 'Dati giornalieri su stipendi osservati negli annunci, ruoli piu pubblicati, aziende che assumono e localita piu attive nel mercato del lavoro ticinese.',
@@ -4336,7 +4336,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "FAQPage",
  "mainEntity": [
  { "@type": "Question", "name": "Come vengono calcolati i ruoli piu richiesti in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "La pagina usa il volume di annunci attivi e pubblicati nel job board Frontaliere Ticino per mostrare ruoli, aziende e localita piu dinamici." } },
- { "@type": "Question", "name": "Gli stipendi mostrati sono netti o lordi?", "acceptedAnswer": { "@type": "Answer", "text": "L osservatorio usa i salary range annuali lordi presenti negli annunci e ne calcola medie e mediane osservate per aziende, localita e ruoli." } },
+ { "@type": "Question", "name": "Gli stipendi mostrati sono netti o lordi?", "acceptedAnswer": { "@type": "Answer", "text": "Gli importi sono in CHF lordi annui. Gli stipendi dichiarati negli annunci sono distinti dalle stime del portale." } },
  { "@type": "Question", "name": "Con quale frequenza viene aggiornato l osservatorio?", "acceptedAnswer": { "@type": "Answer", "text": "L osservatorio viene aggiornato ogni giorno quando il job board viene rigenerato con i nuovi annunci, le rimozioni e gli aggiornamenti." } }
  ]
  }

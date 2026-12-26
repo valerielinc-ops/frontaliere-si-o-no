@@ -22,7 +22,7 @@ const frSeoLinks: Record<string, string> = {
   'seoLinks.quickLinks.title': 'Liens rapides',
   'seoLinks.quickLinks.ariaLabel': 'Liens rapides vers les pages les plus consultées',
   'seoLinks.quickLinks.trafficHub': 'Temps d\'attente aux douanes',
-  'seoLinks.quickLinks.trafficHubDesc': 'Temps d\'attente en temps réel aux passages frontaliers',
+  'seoLinks.quickLinks.trafficHubDesc': 'Dernières mesures disponibles aux passages frontaliers',
   'seoLinks.quickLinks.fuelToday': 'Prix du gasoil aujourd\'hui',
   'seoLinks.quickLinks.fuelTodayDesc': 'Mis à jour chaque matin',
   'seoLinks.quickLinks.crossingDesc': 'Temps d\'attente aujourd\'hui',

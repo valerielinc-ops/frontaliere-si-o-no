@@ -22,7 +22,7 @@ const enSeoLinks: Record<string, string> = {
   'seoLinks.quickLinks.title': 'Quick links',
   'seoLinks.quickLinks.ariaLabel': 'Quick links to top pages',
   'seoLinks.quickLinks.trafficHub': 'Border wait times',
-  'seoLinks.quickLinks.trafficHubDesc': 'Live wait times at Swiss-Italian crossings',
+  'seoLinks.quickLinks.trafficHubDesc': 'Latest available readings at Swiss-Italian crossings',
   'seoLinks.quickLinks.fuelToday': "Today's diesel price",
   'seoLinks.quickLinks.fuelTodayDesc': 'Updated every morning',
   'seoLinks.quickLinks.crossingDesc': "Today's wait time",

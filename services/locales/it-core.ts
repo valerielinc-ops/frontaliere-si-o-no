@@ -569,7 +569,7 @@ const translations: Record<string, string> = {
  'stats.tabFuelPrices': 'Carburanti',
  'stats.tabHealthPremiums': 'Premi Malattia',
  'healthPremiums.subtitle': 'Confronta i premi dell\'assicurazione malattia per comune in Svizzera: scopri le variazioni cantonali e trova il comune piu conveniente per la tua fascia d\'eta.',
- 'stats.jobsObservatory.subtitle': 'Trend giornalieri su stipendi osservati, aziende che assumono e ruoli piu presenti nel job board {canton}.',
+ 'stats.jobsObservatory.subtitle': 'Offerte attive in Ticino, stipendi dichiarati negli annunci e stime del portale.',
  'fuelPrices.subtitle': 'Confronta i prezzi campione della benzina nei comuni italiani e nelle stazioni svizzere vicine. Il confronto manuale considera i costi del percorso che inserisci.',
  'fuelPrices.dieselSubtitle': 'Confronta i prezzi campione del diesel nei comuni italiani e nelle stazioni svizzere vicine. Il confronto manuale considera i costi del percorso che inserisci.',
  'fuelPrices.benzina': 'Benzina',
