@@ -333,18 +333,23 @@ async function inspectLivePage(pageUrl) {
  */
 export function hasConfirmedExpiredJobArchive(pageUrl, live, sitemapSignals, inspection, buildTimestamp) {
   const normalizedUrl = normalizedPublicUrl(pageUrl);
-  return Boolean(normalizedUrl)
-    && live?.noindex === true
+  if (!normalizedUrl
+    || normalizedPublicUrl(inspection?.canonical) !== normalizedUrl
+    || inspection?.pageFetchState !== 'SUCCESSFUL'
+    || inspection.indexingState !== 'BLOCKED_BY_META_TAG'
+    || !Number.isFinite(buildTimestamp)
+    || buildTimestamp <= 0
+    || !crawlIsAfterBuild(inspection.crawlTime, buildTimestamp)) {
+    return false;
+  }
+
+  // A sitemap can contradict the positive proof. Missing rows are expected
+  // in partial inventories and cannot supply the proof on their own.
+  return live?.noindex === true
     && live.liveCanonical === normalizedUrl
     && live.expiredStaticPath === new URL(normalizedUrl).pathname
     && live.isArchiveTemplate === true
-    && !hasAuthoritativeSitemapDetailSignal(pageUrl, sitemapSignals)
-    && normalizedPublicUrl(inspection?.canonical) === normalizedUrl
-    && inspection?.pageFetchState === 'SUCCESSFUL'
-    && inspection.indexingState === 'BLOCKED_BY_META_TAG'
-    && Number.isFinite(buildTimestamp)
-    && buildTimestamp > 0
-    && crawlIsAfterBuild(inspection.crawlTime, buildTimestamp);
+    && !hasAuthoritativeSitemapDetailSignal(pageUrl, sitemapSignals);
 }
 
 export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
