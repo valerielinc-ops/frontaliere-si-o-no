@@ -10,7 +10,7 @@ import AmountInput from '@/components/calculator/AmountInput';
 import { verdictState } from '@/components/calculator/verdict';
 import { readSavedInputs, savedDelta, SAVED_INPUTS_KEY, writeSavedInputs } from '@/components/calculator/savedInputs';
 import TaxYearNotice from '@/components/calculator/TaxYearNotice';
-import { ticinoAdultAveragePremium, ticinoChildAveragePremium } from '@/services/ticinoAveragePremium';
+import { TICINO_CHILD_AVERAGE_PREMIUM_CHF, ticinoAdultAveragePremium } from '@/services/ticinoAveragePremium';
 import { getWithholdingRate } from '@/components/calculator/PayslipSimulator';
 import { useSimulationState } from '@/hooks/useSimulationState';
 import type { SimulationInputs, SimulationResult } from '@/types';
@@ -200,11 +200,14 @@ describe('premi cassa malati del residente', () => {
   it('parte dalla media UFSP di un adulto in Ticino', () => {
     expect(DEFAULT_INPUTS.healthInsuranceCHF).toBe(ticinoAdultAveragePremium().chf);
     expect(ticinoAdultAveragePremium(new Date(2026, 11, 31)).chf).toBe(582.3);
-    expect(ticinoChildAveragePremium(new Date(2027, 0, 1)).chf).toBe(153.2);
+    expect(ticinoAdultAveragePremium(new Date(2027, 0, 1)).chf).toBe(603.6);
   });
 
   it('conta i figli al premio dei minorenni, mai più di quello adulto', () => {
-    const child = ticinoChildAveragePremium().chf;
+    const child = TICINO_CHILD_AVERAGE_PREMIUM_CHF[2026];
+    // L'anno e' quello del calcolo, non quello dell'orologio.
+    expect(paid({ children: 1, familyMembers: 3, healthInsuranceCHF: 500, ticinoWithholdingTaxYear: 2027 }))
+      .toBeCloseTo((2 * 500 + TICINO_CHILD_AVERAGE_PREMIUM_CHF[2027]) * 12, 6);
     expect(paid({ children: 2, familyMembers: 4, healthInsuranceCHF: 500 })).toBeCloseTo((2 * 500 + 2 * child) * 12, 6);
     expect(paid({ children: 1, familyMembers: 3, healthInsuranceCHF: 100 })).toBe(3 * 100 * 12);
     expect(paid({ children: 2, familyMembers: 4, healthInsuranceCHF: 0 })).toBe(0);

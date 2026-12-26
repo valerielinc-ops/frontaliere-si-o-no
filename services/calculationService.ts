@@ -6,7 +6,7 @@ import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from './pensionPara
 import { hasTicinoTariffCode, TI_TARIFF_MAX_CHILDREN, TI_WITHHOLDING_TARIFF_YEAR, ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from './withholdingTariffTi';
 export { defaultTicinoCalculatorTaxYear } from './ticinoTariffYear';
 import { effectiveOtherParentWork } from './calculatorHousehold';
-import { ticinoChildAveragePremium } from './ticinoAveragePremium';
+import { TICINO_CHILD_AVERAGE_PREMIUM_CHF } from './ticinoAveragePremium';
 
 // --- Imposta alla fonte svizzera: tariffe ufficiali AFC (Ticino) ---
 // Le aliquote NON si calcolano piu' da punti interpolati: stanno nella tariffa
@@ -296,7 +296,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  // healthInsuranceCHF è il premio di un adulto. I figli pagano la media UFSP dei
  // minorenni, mai più dell'adulto: con 0 (SSN, o premio escluso) non paga nessuno.
  const childMembers = Math.min(Math.max(0, children), Math.max(0, inputs.familyMembers - 1));
- const childPremiumCHF = Math.min(healthInsuranceCHF, ticinoChildAveragePremium().chf);
+ const childPremiumCHF = Math.min(healthInsuranceCHF, TICINO_CHILD_AVERAGE_PREMIUM_CHF[ticinoWithholdingTaxYear]);
  const healthAnnualCH = (healthInsuranceCHF * (inputs.familyMembers - childMembers) + childPremiumCHF * childMembers) * 12;
  const expensesTotalCH = calcExpensesTotal(expensesCH);
  const wealthTaxCH = calculateTicinoWealthTax(netWealthCHF || 0);
