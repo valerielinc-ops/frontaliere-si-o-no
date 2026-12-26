@@ -20,7 +20,7 @@ import {
   getEmployerBrandForCompany,
   listEmployerBrandKeys,
 } from '@/services/employerBrands';
-import { EMPLOYER_BRAND_KEYS } from '@/services/employerBrandKeys';
+import { EMPLOYER_BRAND_NAMES } from '@/services/employerBrandKeys';
 import type { Locale } from '@/services/i18n';
 
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'];
@@ -72,8 +72,8 @@ describe('employerBrands registry', () => {
     expect(keys).toContain('eoc-ente-ospedaliero-cantonale');
   });
 
-  it('keeps the light list of slugs, the one the browser ships, aligned with the registry', () => {
-    expect([...EMPLOYER_BRAND_KEYS]).toEqual(keys);
+  it('keeps the light list of slugs and names, the one the browser ships, aligned with the registry', () => {
+    expect([...EMPLOYER_BRAND_NAMES]).toEqual(keys.map((key) => [key, EMPLOYER_BRANDS[key].name]));
   });
 
   for (const key of keys) {

@@ -199,6 +199,7 @@ import { fetchEmployerHubCounts } from '@/hooks/useEmployerHub';
 import PopularSearchChips from '@/components/community/PopularSearchChips';
 import EmployerBrandHub from '@/components/jobs/EmployerBrandHub';
 import { useEmployerBrand } from '@/hooks/useEmployerBrand';
+import { EMPLOYER_BRAND_NAMES } from '@/services/employerBrandKeys';
 // NOT a static `import … from '@/data/job-popularity.json'`: Rollup inlines a
 // static JSON import into this chunk, which put 3.6 MB of a 4.1 MB JobBoard.js
 // on the modulepreloaded critical path of /cerca-lavoro-ticino/ (#5001).
@@ -6826,8 +6827,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // use the same job that supplies the canonical follow key.
  const companyDisplayName = useMemo(() => {
  if (!companySlugFilter) return null;
- return companyFollowJob?.company ?? employerBrand?.name ?? null;
- }, [companyFollowJob, companySlugFilter, employerBrand]);
+ return companyFollowJob?.company ?? EMPLOYER_BRAND_NAMES.get(companySlugFilter) ?? null;
+ }, [companyFollowJob, companySlugFilter]);
 
  // Resolve the display name of the location when a location slug filter is active
  const locationDisplayName = useMemo(() => {
@@ -7098,7 +7099,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // above, so the page set here is not reset to 1.
  useEffect(() => {
   const saved = pendingListReturnRef.current;
-  if (!saved || !authResolved || isJobDetailView || jobsLoading) return;
+  if (!saved || !authResolved || isJobDetailView || jobsLoading || employerBrandPending) return;
   if (selectedCategory !== saved.category || selectedContract !== saved.contract || selectedCompany !== saved.company
    || selectedDateRange !== saved.dateRange || selectedLocation !== saved.location || selectedSector !== saved.sector
    || showNewOnly !== saved.newOnly || showSinceLastVisitOnly !== saved.sinceLastVisitOnly || showSavedOnly !== saved.savedOnly
@@ -7121,7 +7122,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   setMobileJobLimit(saved.mobileJobLimit);
   syncQueryParamsToUrl({ page: saved.page > 1 ? String(saved.page) : null });
   restoreScrollPosition(saved.scrollY);
- }, [authResolved, isJobDetailView, jobsLoading, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
+ }, [authResolved, isJobDetailView, jobsLoading, employerBrandPending, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
 
  // Sync search query to URL (?q=) and track in GA4
  useEffect(() => {

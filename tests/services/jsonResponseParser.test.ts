@@ -8,6 +8,7 @@ class SourceWorker {
  static instances: SourceWorker[] = [];
  onmessage: ((event: { data: any }) => void) | null = null;
  onerror: ((event: unknown) => void) | null = null;
+ onmessageerror: (() => void) | null = null;
  messages: any[] = [];
  terminate = vi.fn();
  constructor(public readonly url: string) {
@@ -90,6 +91,22 @@ describe('parseJsonResponse', () => {
   const batches = SourceWorker.instances[0].messages.filter((message) => message.rows);
   expect(batches.length).toBeGreaterThan(1);
   expect(Math.max(...batches.map((message) => message.rows.length))).toBe(250);
+ });
+
+ it('does not resolve a truncated catalogue when a batch cannot be deserialised', async () => {
+  class LossyWorker extends SourceWorker {
+   override postMessage(buffer: ArrayBuffer): void {
+    const deliver = this.onmessage!;
+    let batches = 0;
+    // The second batch never arrives: the browser reports it as messageerror.
+    this.onmessage = (event) => (event.data.rows && ++batches === 2 ? this.onmessageerror?.() : deliver(event));
+    super.postMessage(buffer);
+   }
+  }
+  vi.stubGlobal('Worker', LossyWorker);
+  const rows = bigRows(600);
+
+  await expect(parseJsonResponse(new Response(JSON.stringify(rows)))).resolves.toEqual(rows);
  });
 
  it('returns an empty array that is large only for its whitespace', async () => {

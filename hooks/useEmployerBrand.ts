@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { EmployerBrand } from '@/services/employerBrands';
-import { EMPLOYER_BRAND_KEYS } from '@/services/employerBrandKeys';
+import { EMPLOYER_BRAND_NAMES } from '@/services/employerBrandKeys';
 import { resilientImport } from '@/services/resilientImport';
 
 /**
@@ -9,7 +9,7 @@ import { resilientImport } from '@/services/resilientImport';
  * settles with no brand.
  */
 export function useEmployerBrand(slug: string | null): { brand: EmployerBrand | null; pending: boolean } {
-  const curatedSlug = slug && EMPLOYER_BRAND_KEYS.has(slug) ? slug : null;
+  const curatedSlug = slug && EMPLOYER_BRAND_NAMES.has(slug) ? slug : null;
   const [loaded, setLoaded] = useState<{ slug: string; brand: EmployerBrand | null } | null>(null);
   useEffect(() => {
     if (!curatedSlug) return;

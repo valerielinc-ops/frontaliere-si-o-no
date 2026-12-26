@@ -1645,7 +1645,7 @@ describe('CTA on the per-employer city hubs /aziende-che-assumono/ (#5012)', () 
 
   it('never chooses the first job as an arbitrary company on the hub', () => {
     const board = readRepoFile('components/community/JobBoard.tsx');
-    expect(board).toContain('return companyFollowJob?.company ?? employerBrand?.name ?? null;');
+    expect(board).toContain('return companyFollowJob?.company ?? EMPLOYER_BRAND_NAMES.get(companySlugFilter) ?? null;');
     expect(board).not.toContain('return filteredJobs[0]?.company ?? companyFollowJob?.company');
   });
 });

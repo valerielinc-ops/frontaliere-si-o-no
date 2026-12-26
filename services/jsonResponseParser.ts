@@ -71,6 +71,12 @@ function parseInWorker(buffer: ArrayBuffer): Promise<unknown> {
       finish();
       reject(event.error instanceof Error ? event.error : new Error(event.message || 'JSON worker failed'));
     };
+    // A batch that cannot be deserialised is lost: rowsDone would then resolve
+    // a truncated catalogue.
+    worker.onmessageerror = () => {
+      finish();
+      reject(new Error('JSON worker message failed'));
+    };
 
     // Keep the original buffer available for the local fallback if the worker
     // asset is blocked by a CSP or fails to load. The normal path still keeps
