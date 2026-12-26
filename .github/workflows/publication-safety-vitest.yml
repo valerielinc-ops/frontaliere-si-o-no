@@ -9,8 +9,10 @@ on:
       - '.github/workflows/deploy.yml'
       - '.github/workflows/deploy-publish.yml'
       - '.github/workflows/crawler-group-*.yml'
+      - '.github/workflows/**'
       - '.github/workflows/publication-safety-vitest.yml'
       - 'build-plugins/**'
+      - 'data/**'
       - 'packages/articles/**'
       - 'data/jobs/**'
       - 'infra/cloudflare-worker/section-tree-layout*.js'
@@ -24,10 +26,12 @@ on:
       - 'functions/src/lib/applicationConsent.js'
       - 'scripts/ci/expired-archive-*.mjs'
       - 'scripts/ci/crawler-group-launcher.mjs'
+      - 'scripts/ci/check-cron-count-literals.mjs'
       - 'scripts/ci/corpus-wide-tests.mjs'
       - 'scripts/ci/live-data-test-guard.mjs'
       - 'scripts/ci/reconcile-data-refresh-main.mjs'
       - 'scripts/ci/run-related-tests.mjs'
+      - 'scripts/ci/technical-operations-audit.mjs'
       - 'scripts/ci/section-tree-layout-preflight.mjs'
       - 'scripts/ci/shard-*.mjs'
       - 'scripts/lib/expired-archive-lane.mjs'
@@ -62,6 +66,7 @@ on:
       - 'tests/border-wait-pages.test.ts'
       - 'tests/build-plugins/job-board-hub-output.test.ts'
       - 'tests/build-plugins/job-canon-active-owner-render.test.ts'
+      - 'tests/check-cron-count-literals.test.ts'
       - 'tests/crawler-group-generation-finalizer.test.ts'
       - 'tests/deploy-cdn-ordering-gate.test.ts'
       - 'tests/events-derived-dataset-reconcile.test.ts'
@@ -81,6 +86,7 @@ on:
       - 'tests/public-admin-canton-pages.test.ts'
       - 'tests/public-employer-hub.test.ts'
       - 'tests/r2-calls-bounded.test.ts'
+      - 'tests/run-related-tests-selection.test.ts'
       - 'tests/search-console-compat.test.ts'
       - 'tests/scripts/prompt-placeholder-guard.test.ts'
       - 'tests/scripts/shrink-guard-evidence.test.ts'
@@ -93,6 +99,7 @@ on:
       - 'tests/translation-schedule-run-v2.test.ts'
       - 'tests/translation-state-drainer-v2.test.ts'
       - 'tests/translation-state-store-v2.test.ts'
+      - 'tests/technical-operations-audit.test.ts'
       - 'tests/volg-crawler.test.ts'
       - 'tests/weisse-arena-crawler.test.ts'
       - 'vitest.config.ts'
@@ -145,6 +152,7 @@ jobs:
             tests/border-wait-pages.test.ts \
             tests/build-plugins/job-board-hub-output.test.ts \
             tests/build-plugins/job-canon-active-owner-render.test.ts \
+            tests/check-cron-count-literals.test.ts \
             tests/crawler-group-generation-finalizer.test.ts \
             tests/deploy-cdn-ordering-gate.test.ts \
             tests/events-derived-dataset-reconcile.test.ts \
@@ -164,6 +172,7 @@ jobs:
             tests/public-admin-canton-pages.test.ts \
             tests/public-employer-hub.test.ts \
             tests/r2-calls-bounded.test.ts \
+            tests/run-related-tests-selection.test.ts \
             tests/search-console-compat.test.ts \
             tests/scripts/prompt-placeholder-guard.test.ts \
             tests/scripts/shrink-guard-evidence.test.ts \
@@ -173,6 +182,7 @@ jobs:
             tests/shard-git-helpers.test.ts \
             tests/shard-retained-pages.test.ts \
             tests/sitemap-jobs-dist-truth.test.ts \
+            tests/technical-operations-audit.test.ts \
             tests/translation-schedule-run-v2.test.ts \
             tests/translation-state-drainer-v2.test.ts \
             tests/translation-state-store-v2.test.ts \
@@ -196,7 +206,7 @@ jobs:
           **Trigger:** ${GITHUB_EVENT_NAME}
           **Run:** ${RUN_URL}
 
-          The daily or source-triggered non-blocking safety suite failed. The run covers archive and shard retention, public page generation, route compatibility, data history, translation state, CDN ordering, sitemap checks, article prompt placeholders, and assisted-application privacy consent."
+          The daily or source-triggered non-blocking safety suite failed. The run covers archive and shard retention, public page generation, route compatibility, data history, translation state, CDN ordering, sitemap checks, scheduled-workflow integrity, related-test selection, article prompt placeholders, and assisted-application privacy consent."
           args=(
             --title 'Publication and data safety Vitest: retention or privacy regression'
             --exact-title

@@ -22,6 +22,8 @@ const REQUIRED_PUBLICATION_SOURCES = [
   'scripts/lib/prompt-placeholder-guard.mjs',
   'scripts/lib/unescape-ts-string.mjs',
   'scripts/lib/push-section-shard.sh',
+  'scripts/ci/check-cron-count-literals.mjs',
+  'scripts/ci/technical-operations-audit.mjs',
   'scripts/ci/shard-*.mjs',
   'scripts/ci/expired-archive-*.mjs',
   'scripts/lib/expired-archive-lane.mjs',
@@ -39,12 +41,15 @@ const REQUIRED_PUBLICATION_TESTS = [
 
 const ADDITIONAL_DATA_PUBLICATION_TESTS = [
   'tests/assisted-application-privacy-preflight.test.ts',
+  'tests/check-cron-count-literals.test.ts',
   'tests/crawler-group-generation-finalizer.test.ts',
   'tests/generate-crawler-group-workflows.test.ts',
   'tests/live-data-test-guard.test.ts',
   'tests/r2-calls-bounded.test.ts',
+  'tests/run-related-tests-selection.test.ts',
   'tests/scripts/prompt-placeholder-guard.test.ts',
   'tests/scripts/shrink-guard-evidence.test.ts',
+  'tests/technical-operations-audit.test.ts',
   'tests/volg-crawler.test.ts',
   'tests/weisse-arena-crawler.test.ts',
 ];
@@ -54,6 +59,8 @@ describe('publication-safety-vitest.yml', () => {
     expect(DOC.on.schedule).toEqual([{ cron: '41 4 * * *' }]);
     expect(DOC.on.push.branches).toContain('main');
     expect(DOC.on).not.toHaveProperty('pull_request');
+    expect(DOC.on.push.paths).toContain('.github/workflows/**');
+    expect(DOC.on.push.paths).toContain('data/**');
     for (const source of REQUIRED_PUBLICATION_SOURCES) {
       expect(DOC.on.push.paths).toContain(source);
     }
@@ -66,7 +73,7 @@ describe('publication-safety-vitest.yml', () => {
     const run = String(SAFETY_STEP.run ?? '');
     const job = DOC.jobs['publication-safety'];
     expect(new Set(VITEST_PUBLICATION_SAFETY_TESTS).size).toBe(VITEST_PUBLICATION_SAFETY_TESTS.length);
-    expect(VITEST_PUBLICATION_SAFETY_TESTS.length).toBeGreaterThanOrEqual(42);
+    expect(VITEST_PUBLICATION_SAFETY_TESTS.length).toBeGreaterThanOrEqual(45);
     for (const file of VITEST_PUBLICATION_SAFETY_TESTS) {
       expect(run).toContain(file);
       expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);
