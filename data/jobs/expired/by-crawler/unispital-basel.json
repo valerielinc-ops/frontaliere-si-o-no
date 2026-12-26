@@ -598,6 +598,7 @@
       "de": [
         "team-leader-cardiology-heart-catheter-laboratory-universitatsspital-basel-basel",
         "cardiologie-chef-d-equipe-laboratoire-de-catheter-cardiaque-universitatsspital-basel-basel",
+        "teamleitung-kardiologie-herzkatheterlabor-unispital-basel-ch-d63fb1f1",
         "team-leader-cardiologia-heart-catheter-lab-universitatsspital-basel-basel"
       ]
     },
@@ -1613,7 +1614,8 @@
       ],
       "de": [
         "fachfrau-fachmann-op-lagerung-hf-fh-im-springerpool-universitatsspital-basel-basel",
-        "specialist-expert-surgical-storage-hf-fh-in-springerpool-universitatsspital-basel-basel"
+        "specialist-expert-surgical-storage-hf-fh-in-springerpool-universitatsspital-basel-basel",
+        "fachfrau-fachmann-op-lagerung-hf-fh-im-springerpool-unispital-basel-ch-081cf2e0"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2726,17 +2728,29 @@
     "expiredAt": "2026-11-26T21:33:58.092Z",
     "previousSlugs": [
       "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-34f4b425b2",
-      "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch"
+      "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch",
+      "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+      "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel",
+      "expert-en-soins-infirmiers-apn-radiooncologie-universitatsspital-basel-basel",
+      "nursing-expert-apn-radiooncology-universitatsspital-basel-basel"
     ],
     "previousSlugsByLocale": {
       "it": [
         "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch-73bb6752",
-        "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-34f4b425b2"
+        "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-34f4b425b2",
+        "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch",
+        "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel"
       ],
       "fr": [
-        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch"
+        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch",
+        "expert-en-soins-infirmiers-apn-radiooncologie-universitatsspital-basel-basel"
       ],
       "en": [
+        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch",
+        "nursing-expert-apn-radiooncology-universitatsspital-basel-basel"
+      ],
+      "de": [
         "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch"
       ]
     },
@@ -2744,17 +2758,22 @@
       "it": {
         "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-c2c3fab9": "BS",
         "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch-73bb6752": "BS",
-        "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-34f4b425b2": "BS"
+        "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-34f4b425b2": "BS",
+        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch": "BS",
+        "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel": "BS"
       },
       "de": {
-        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch-73bb6752": "BS"
+        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch-73bb6752": "BS",
+        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch": "BS"
       },
       "fr": {
         "expert-en-soins-infirmiers-apn-radiooncologie-universitatsspital-basel-basel-a01981b4": "BS",
-        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch": "BS"
+        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch": "BS",
+        "expert-en-soins-infirmiers-apn-radiooncologie-universitatsspital-basel-basel": "BS"
       },
       "en": {
-        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch": "BS"
+        "pflegeexpertin-pflegeexperte-apn-radioonkologie-unispital-basel-ch": "BS",
+        "nursing-expert-apn-radiooncology-universitatsspital-basel-basel": "BS"
       }
     },
     "postalCode": "4001",
@@ -2775,6 +2794,32 @@
         "sourceIdentity": "url:https://job.unispital-basel.ch/offene-stellen/pflegeexpertin-pflegeexperte-apn-radioonkologie/f0691a77-085e-4317-9145-4e65e0b2b5c2",
         "firstSeenAt": "2026-10-28T20:15:12.036Z",
         "title": "Pflegeexpertin/Pflegeexperte APN (Radioonkologie)"
+      }
+    ],
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+        "path": "/cerca-lavoro-ticino/esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+        "path": "/en/find-jobs-basel/esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "de",
+        "slug": "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+        "path": "/de/jobs-in-basel/esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "fr",
+        "slug": "esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+        "path": "/fr/trouver-emploi-bale/esperto-infermieristico-apn-radiooncologia-universitatsspital-basel-basel-5e665b46e8",
+        "canton": "BASILEA"
       }
     ]
   },
@@ -2824,12 +2869,14 @@
         "psicologo-psicologo-universitatsspital-basel-basel-17b0923907",
         "psychologist-psychologist-universitatsspital-basel-basel",
         "psychologue-psychologue-universitatsspital-basel-basel",
+        "psicologo-psicologo-universitatsspital-basel-basel-3d2ae283",
         "psicologo-psicologo-universitatsspital-basel-basel",
         "psychologin-psychologe-unispital-basel-ch"
       ],
       "en": [
         "psicologo-psicologo-universitatsspital-basel-basel-3d2ae283",
         "psychologue-psychologue-universitatsspital-basel-basel",
+        "psychologist-psychologist-universitatsspital-basel-basel-386126cc",
         "psicologo-psicologo-universitatsspital-basel-basel",
         "psychologin-psychologe-unispital-basel-ch",
         "psychologist-psychologist-universitatsspital-basel-basel"
@@ -2837,6 +2884,7 @@
       "fr": [
         "psicologo-psicologo-universitatsspital-basel-basel-3d2ae283",
         "psychologist-psychologist-universitatsspital-basel-basel",
+        "psychologue-psychologue-universitatsspital-basel-basel-4e3f729d",
         "psicologo-psicologo-universitatsspital-basel-basel",
         "psychologin-psychologe-unispital-basel-ch",
         "psychologue-psychologue-universitatsspital-basel-basel"
@@ -6861,6 +6909,7 @@
       ],
       "de": [
         "stationssekretarin-stationssekretar-universitatsspital-basel-basel-58b2f37a",
+        "stationssekretarin-stationssekretar-unispital-basel-ch-0f601fc1",
         "stationssekretarin-stationssekretar-universitatsspital-basel-basel"
       ]
     },
@@ -10973,6 +11022,7 @@
         "leitende-hebamme-unispital-basel-ch-21b6adac",
         "leitende-hebamme-unispital-basel-ch-62d7a9e5",
         "hebamme-geburtsabteilung-universitatsspital-basel-basel-3ee009ec",
+        "hebamme-geburtsabteilung-unispital-basel-ch-a786fcaa",
         "le-ostetriche-senior-universitatsspital-basel-basel",
         "hebamme-geburtsabteilung-universitatsspital-basel-basel"
       ],
@@ -24215,7 +24265,8 @@
       "it": [
         "med-praxisassistentin-praxisassistent-mpa-notfallzentrum-unispital-basel-ch-6b694bf8",
         "med-praxisassistentin-praxisassistent-mpa-centro-di-emergenza-universitatsspital-basel-basel",
-        "med-assistente-pratico-assistente-pratico-mpa-centro-di-emergenza-universitatsspital-basel-basel"
+        "med-assistente-pratico-assistente-pratico-mpa-centro-di-emergenza-universitatsspital-basel-basel",
+        "med-praxisassistentin-praxisassistent-mpa-notfallzentrum-universitatsspital-basel-basel-f2d274c8"
       ],
       "en": [
         "med-praxisassistentin-praxisassistent-mpa-emergency-center-universitatsspital-basel-basel",
@@ -24227,6 +24278,7 @@
       "de": [
         "med-praxisassistentin-praxisassistent-mpa-notfallzentrum-universitatsspital-basel-basel-f2d274c8",
         "med-praxisassistentin-praxisassistent-mpa-notfallzentrum-universitatsspital-basel-basel-i2436r",
+        "med-praxisassistentin-praxisassistent-mpa-notfallzentrum-unispital-basel-ch-6b694bf8",
         "med-praxisassistentin-praxisassistent-mpa-notfallzentrum-universitatsspital-basel-basel"
       ],
       "fr": [
