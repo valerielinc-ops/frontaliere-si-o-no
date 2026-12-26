@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T02:35:23.942Z",
+  "generatedAt": "2026-12-26T03:27:25.455Z",
   "totalEvents": 21790,
   "events": [
     {
@@ -994658,7 +994658,16 @@
         "cropped",
         "resized",
         "converted-to-webp"
-      ]
+      ],
+      "description": "L’assemblea civica d’autunno è ospitata dal Kirch- und Kulturzentrum Sentupada. L’incontro è una riunione dei cittadini prevista per la stagione autunnale.",
+      "descriptionByLocale": {
+        "it": "L’assemblea civica d’autunno è ospitata dal Kirch- und Kulturzentrum Sentupada. L’incontro è una riunione dei cittadini prevista per la stagione autunnale.",
+        "en": "The autumn citizens’ assembly is held at Kirch- und Kulturzentrum Sentupada. It is a civic meeting scheduled for the autumn season.",
+        "de": "Die herbstliche Bürgerversammlung ist im Kirch- und Kulturzentrum Sentupada angesetzt. Sie ist als Zusammenkunft der Bürgerinnen und Bürger vorgesehen.",
+        "fr": "L’assemblée citoyenne d’automne est prévue au Kirch- und Kulturzentrum Sentupada. Il s’agit d’une réunion de la communauté civique pour la saison automnale."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:AddmyB8",
@@ -1000093,7 +1000102,16 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il corso propone di dipingere un soggetto ispirato al Bollenhut, scegliendo tra i modelli disponibili e ricevendo indicazioni durante il lavoro. Si usano colori acrilici su tela quadrata, con diverse tinte a disposizione; non è richiesta esperienza e il dipinto resta ai partecipanti.",
+      "descriptionByLocale": {
+        "it": "Il corso propone di dipingere un soggetto ispirato al Bollenhut, scegliendo tra i modelli disponibili e ricevendo indicazioni durante il lavoro. Si usano colori acrilici su tela quadrata, con diverse tinte a disposizione; non è richiesta esperienza e il dipinto resta ai partecipanti.",
+        "en": "In this painting class, participants choose from prepared Bollenhut designs and receive guidance as they create an image. They use acrylics on a square canvas with several colours to choose from; no prior painting experience is needed, and each person keeps the finished work.",
+        "de": "Im Malkurs entsteht ein Bild mit Bollenhut-Motiv; die Teilnehmenden wählen aus bereitgestellten Vorlagen und werden beim Malen angeleitet. Gearbeitet wird mit Acrylfarben auf quadratischer Leinwand und verschiedenen Farbtönen; Vorkenntnisse sind nicht erforderlich, und das fertige Werk nehmen die Teilnehmenden mit.",
+        "fr": "Cet atelier de peinture porte sur un motif de Bollenhut : les participants choisissent un modèle parmi ceux proposés et sont accompagnés pendant la réalisation. La peinture acrylique est appliquée sur une toile carrée avec plusieurs teintes au choix ; aucune pratique préalable n’est nécessaire et chacun garde son tableau."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "guidle:A3irgU3",
@@ -1005723,7 +1005741,16 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento con LUCIA CADOTSCH è previsto al Ton sur ton di La Chaux-de-Fonds. La sua attività musicale comprende uno stile vocale e progetti musicali.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento con LUCIA CADOTSCH è previsto al Ton sur ton di La Chaux-de-Fonds. La sua attività musicale comprende uno stile vocale e progetti musicali.",
+        "en": "LUCY CADOTSCH is featured in an event at Ton sur ton in La Chaux-de-Fonds. Her musical work includes a vocal style and music projects.",
+        "de": "LUCIA CADOTSCH ist Teil einer Veranstaltung im Ton sur ton in La Chaux-de-Fonds. Zu ihrer musikalischen Arbeit gehören Gesang und Musikprojekte.",
+        "fr": "L’événement avec LUCIE CADOTSCH se tient à Ton sur ton, à La Chaux-de-Fonds. Son activité musicale comprend un style vocal et des projets musicaux."
+      },
+      "descriptionRewriteValidated": true,
+      "contentChangedAt": "2026-12-26"
     },
     {
       "id": "myswitzerland:7a937b03ad8044568d731c10913de38d",
