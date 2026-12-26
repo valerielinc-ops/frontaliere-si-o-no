@@ -20,7 +20,8 @@
  * Caching: shard responses are cached by Cloudflare's NATIVE edge cache via
  * `cf: { cacheEverything, cacheTtlByStatus }` on the origin fetch — keyed on
  * the origin-{loc} URL, tiered across colos. Positive responses keep the
- * configured TTL; 5xx responses are never cached.
+ * configured TTL; 5xx responses are never cached. Query parameters that only the
+ * browser reads are left out of that URL (see documentOriginUrl).
  * The editorial sections have no Pages origin: they come from their R2 mirror.
  *
  * Cache API (caches.default): last-good copies (synthetic `/__last-good` keys) are WRITTEN on every
@@ -3753,7 +3754,7 @@ export async function serveVideoSection(request, url, ctx) {
 const LAST_GOOD_PATH_PREFIX = '/__last-good';
 
 function lastGoodCacheKey(url) {
-  const keyUrl = new URL(url.toString());
+  const keyUrl = documentOriginUrl(url);
   keyUrl.pathname = `${LAST_GOOD_PATH_PREFIX}${keyUrl.pathname}`;
   return new Request(keyUrl.toString(), { method: 'GET' });
 }
@@ -4061,6 +4062,48 @@ const DOCUMENT_PATH_RE = /(?:\/|\.html)$/u;
 
 export function isDocumentPath(pathname) {
   return DOCUMENT_PATH_RE.test(String(pathname || ''));
+}
+
+// Query parameters read only in the browser: campaign tags, ad click ids, the
+// autologin and attribution fields of our email links, the job board search.
+// GitHub Pages ignores the query but the edge cache keys on it, so every email
+// link was a MISS of its own. A closed list on purpose: `?v=`, `?dwcheck=` and
+// any unknown key still read the origin, and the freshness probes rely on that.
+const CLIENT_ONLY_QUERY_KEY_RE =
+  /^(?:utm_\w+|gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid|msclkid|ttclid|srsltid|ne|ac|at|authtoken|newsletter_email|email|je|as|pos|job_id|surface|surface_id|delivery_id|position|variant|job_alert_id|newsletter_id|ranking_score|relevance_score|ctr_shrink|random_boost|q)$/i;
+
+/** The URL asked to a static origin for a page: the public one minus the browser-only parameters. */
+export function documentOriginUrl(input) {
+  const url = new URL(input);
+  if (!url.search || !isDocumentPath(url.pathname)) return url;
+  for (const key of [...url.searchParams.keys()]) {
+    if (CLIENT_ONLY_QUERY_KEY_RE.test(key)) url.searchParams.delete(key);
+  }
+  return url;
+}
+
+// GitHub Pages copies the query it was asked for into its redirects. The
+// visitor's own query goes back on the Location, or the redirect would drop the
+// campaign, the click id and the autologin code that documentOriginUrl removed.
+function restoreRedirectQuery(target, upstream, url) {
+  if (!target.search || target.search === upstream.search) target.search = url.search;
+}
+
+// Same rule for the apex passthrough, where the origin host is the public one.
+function withVisitorQuery(response, upstream, url) {
+  const loc = url.search && response.headers.get('location');
+  if (!loc) return response;
+  let target;
+  try {
+    target = new URL(loc, upstream);
+  } catch {
+    return response;
+  }
+  if (target.hostname !== url.hostname) return response;
+  restoreRedirectQuery(target, upstream, url);
+  const headers = new Headers(response.headers);
+  headers.set('location', target.toString());
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 // The two national editorial sections (x it/en/de/fr) have ONE source: their R2
@@ -5176,8 +5219,8 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
 
   const isRead = request.method === 'GET' || request.method === 'HEAD';
   const articleSection = EDITORIAL_SECTIONS.has(sectionRoute?.section);
-  const upstream = new URL(request.url);
-  if (!articleSection) upstream.hostname = origin; // rewrite Host only; path + query preserved
+  const upstream = documentOriginUrl(request.url);
+  if (!articleSection) upstream.hostname = origin; // rewrite Host only; path preserved
 
   async function readOrigin() {
     const jobDetail = JOB_DETAIL_RE.exec(url.pathname);
@@ -5339,6 +5382,7 @@ async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRout
     if (locUrl && locUrl.hostname === origin) {
       locUrl.pathname = sectionShardPublicPath(locUrl.pathname, sectionRoute);
       locUrl.hostname = url.hostname; // public apex
+      restoreRedirectQuery(locUrl, upstream, url);
       const headers = new Headers(resp.headers);
       headers.set('location', locUrl.toString());
       return new Response(resp.body, {
@@ -5531,6 +5575,32 @@ export function stripStaleAssetIntegrity(request, response) {
       statusText: rewritten.statusText,
       headers,
     });
+  } catch {
+    return response;
+  }
+}
+
+// ── Cache state for the browser ─────────────────────────────────────────────
+// JavaScript cannot read `cf-cache-status`, but it can read a Server-Timing
+// entry of the navigation: this is what tells a TTFB spent on a cache miss from
+// one spent on the network. The value is Cloudflare's status in lower case,
+// `stale` for the last-good copy (its stored headers still carry the status of
+// the moment it was saved), `r2` for the editorial mirror, `none` when the page
+// has no status to report. A 304 carries it too, or the browser would keep the
+// state of the first visit; it has no Content-Type, so the path says it is a page.
+export function withCacheServerTiming(request, response) {
+  try {
+    if (request.method !== 'GET') return response;
+    const isPage = response.status === 304
+      ? isDocumentPath(new URL(request.url).pathname)
+      : response.status === 200 && /^text\/html\b/i.test(response.headers.get('Content-Type') || '');
+    if (!isPage) return response;
+    const state = response.headers.has('X-Served-Stale')
+      ? 'stale'
+      : response.headers.get('cf-cache-status') || (response.headers.has(SHARD_MIRROR_HEADER) ? 'r2' : 'none');
+    const timed = new Response(response.body, response);
+    timed.headers.append('Server-Timing', `fte-cache;desc="${state.toLowerCase()}"`);
+    return timed;
   } catch {
     return response;
   }
@@ -5935,7 +6005,8 @@ export const router = {
       // Documents and sitemaps keep a last-good copy, as serveShard does: on
       // 2026-10-28 this path answered 503 with nothing to fall back on.
       try {
-        const response = await fetchOriginWithRetry(url, request);
+        const upstream = documentOriginUrl(url);
+        const response = await fetchOriginWithRetry(upstream, request);
         if (request.method === 'GET' && response.status >= 500) {
           const stale = await serveStaleOnError(url, `apex-${response.status}`, { status: response.status });
           if (stale) return stale;
@@ -5957,16 +6028,16 @@ export const router = {
           }
         }
         if (request.method === 'GET' && response.status === 200 && APEX_STALE_PATH_RE.test(url.pathname)) {
-          const { resp, body } = await readShardBodyWithRetry(response, url, request);
+          const { resp, body } = await readShardBodyWithRetry(response, upstream, request);
           if (resp.status >= 500) {
             const stale = await serveStaleOnError(url, `apex-${resp.status}`, { status: resp.status });
             if (stale) return stale;
           }
-          if (resp.status !== 200 || body === null) return resp;
+          if (resp.status !== 200 || body === null) return withVisitorQuery(resp, upstream, url);
           storeLastGoodCopy(request, url, ctx, body, resp.headers);
           return new Response(body, { status: 200, statusText: resp.statusText, headers: resp.headers });
         }
-        return response;
+        return withVisitorQuery(response, upstream, url);
       } catch {
         if (request.method === 'GET') {
           const stale = await serveStaleOnError(url, 'apex-timeout');
@@ -6157,7 +6228,7 @@ async function handleRouterRequest(inbound, env, ctx) {
     );
     return await pruneNewJobsSitemapResponse(
       request,
-      stripStaleAssetIntegrity(request, served),
+      withCacheServerTiming(request, stripStaleAssetIntegrity(request, served)),
     );
   } catch (error) {
     if (request.method === 'GET' && url.pathname === PUBLIC_CONFIG_PATH) {
