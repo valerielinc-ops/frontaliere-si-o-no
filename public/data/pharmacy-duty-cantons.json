@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T15:01:36.828Z",
+  "generatedAt": "2026-12-26T16:22:40.725Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -8,19 +8,128 @@
       "members": [
         "TI"
       ],
-      "state": "partial",
-      "fetchedAt": "2026-12-26T15:00:48.405Z",
+      "state": "fresh",
+      "fetchedAt": "2026-12-26T16:21:51.153Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
-      "duties": [],
-      "unresolvedDuties": 0
+      "duties": [
+        {
+          "pharmacy": "Visagno",
+          "city": "Claro",
+          "coverageName": "Biasca e Valli",
+          "dutyType": "day",
+          "startsAt": "2026-12-25T17:00:00.000Z",
+          "endsAt": "2026-12-26T17:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
+        },
+        {
+          "pharmacy": "Coop Vitality Mendrisio",
+          "city": "Mendrisio",
+          "coverageName": "Mendrisiotto",
+          "dutyType": "day",
+          "startsAt": "2026-12-26T07:00:00.000Z",
+          "endsAt": "2026-12-29T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
+        },
+        {
+          "pharmacy": "Farmacia Victoria Lac",
+          "city": "Lugano",
+          "coverageName": "Luganese",
+          "dutyType": "day",
+          "startsAt": "2026-12-26T07:00:00.000Z",
+          "endsAt": "2026-12-31T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/luganese/"
+        },
+        {
+          "pharmacy": "Fenice",
+          "city": "Giubiasco",
+          "coverageName": "Bellinzonese",
+          "dutyType": "day",
+          "startsAt": "2026-12-26T08:00:00.000Z",
+          "endsAt": "2026-12-27T08:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/bellinzonese/"
+        },
+        {
+          "pharmacy": "Moderna",
+          "city": "Bodio",
+          "coverageName": "Biasca e Valli",
+          "dutyType": "day",
+          "startsAt": "2026-12-26T17:00:00.000Z",
+          "endsAt": "2027-01-01T17:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
+        },
+        {
+          "pharmacy": "Semine",
+          "city": "Bellinzona",
+          "coverageName": "Bellinzonese",
+          "dutyType": "day",
+          "startsAt": "2026-12-27T08:00:00.000Z",
+          "endsAt": "2027-01-01T08:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/bellinzonese/"
+        },
+        {
+          "pharmacy": "Quattrini",
+          "city": "Mendrisio",
+          "coverageName": "Mendrisiotto",
+          "dutyType": "day",
+          "startsAt": "2026-12-29T07:00:00.000Z",
+          "endsAt": "2027-01-01T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
+        },
+        {
+          "pharmacy": "Farmacia Contrada dei Patrizi Molino Nuovo",
+          "city": "Lugano",
+          "coverageName": "Luganese",
+          "dutyType": "day",
+          "startsAt": "2026-12-31T07:00:00.000Z",
+          "endsAt": "2027-01-02T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/luganese/"
+        },
+        {
+          "pharmacy": "Ferrari",
+          "city": "Mendrisio",
+          "coverageName": "Mendrisiotto",
+          "dutyType": "day",
+          "startsAt": "2027-01-01T07:00:00.000Z",
+          "endsAt": "2027-01-02T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
+        },
+        {
+          "pharmacy": "S. Gottardo",
+          "city": "Bellinzona",
+          "coverageName": "Bellinzonese",
+          "dutyType": "day",
+          "startsAt": "2027-01-01T08:00:00.000Z",
+          "endsAt": "2027-01-03T08:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/bellinzonese/"
+        },
+        {
+          "pharmacy": "Alchemilla",
+          "city": "Mendrisio",
+          "coverageName": "Mendrisiotto",
+          "dutyType": "day",
+          "startsAt": "2027-01-02T07:00:00.000Z",
+          "endsAt": "2027-01-05T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
+        },
+        {
+          "pharmacy": "Farmacia Luganese",
+          "city": "Lugano",
+          "coverageName": "Luganese",
+          "dutyType": "day",
+          "startsAt": "2027-01-02T07:00:00.000Z",
+          "endsAt": "2027-01-05T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/luganese/"
+        }
+      ],
+      "unresolvedDuties": 4
     },
     "GE": {
       "members": [
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T15:01:35.691Z",
+      "fetchedAt": "2026-12-26T16:22:39.497Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -97,7 +206,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T15:01:36.828Z",
+      "fetchedAt": "2026-12-26T16:22:40.725Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -163,7 +272,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T15:01:36.828Z",
+      "fetchedAt": "2026-12-26T16:22:40.725Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
