@@ -1,7 +1,7 @@
 {
   "crawlerKey": "staubli",
-  "assembledAt": "2026-12-25T22:08:55.975Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-26T10:17:48.949Z",
+  "runId": "179827561829971260",
   "jobs": [
     {
       "id": "staubli-d29099ec1ee8",
@@ -34,7 +34,7 @@
       "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000153200419-business-development-manager-industrial-testing?oga=true",
       "source": "Stäubli Dedicated Parser (SmartRecruiters)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:08:44.486Z",
+      "crawledAt": "2026-12-26T10:17:38.349Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "streetAddress": "Stockbrunnenrain 8",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:08:44.486Z",
+      "validThrough": "2027-01-25T10:17:38.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000152644069-corporate-operations-controller?oga=true",
       "source": "Stäubli Dedicated Parser (SmartRecruiters)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:08:44.485Z",
+      "crawledAt": "2026-12-26T10:17:38.348Z",
       "addressLocality": "Pfaffikon",
       "addressRegion": "ZH",
       "streetAddress": "Poststrasse 5",
@@ -165,7 +165,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:08:44.485Z",
+      "validThrough": "2027-01-25T10:17:38.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000158021879-facility-manager?oga=true",
       "source": "Stäubli Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:08:44.483Z",
+      "crawledAt": "2026-12-26T10:17:38.345Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "streetAddress": "Stockbrunnenrain 8",
@@ -250,7 +250,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:08:44.483Z",
+      "validThrough": "2027-01-26T10:17:38.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -284,7 +284,7 @@
       "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000158001380-global-head-of-r-d-center-of-excellence-renewable-energy-mc4-line?oga=true",
       "source": "Stäubli Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:08:44.483Z",
+      "crawledAt": "2026-12-26T10:17:38.345Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "streetAddress": "Stockbrunnenrain 8",
@@ -331,77 +331,77 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:08:44.483Z",
+      "validThrough": "2027-01-25T10:17:38.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "staubli-a66ec212c25c",
-      "slug": "supplier-quality-ingegnere-lieferantenmanagement-m-w-d-staubli-allschwil",
+      "id": "staubli-4526fe89f2bb",
+      "slug": "ingegnere-di-progettazione-m-f-d-staubli-allschwil-switzerland",
       "slugByLocale": {
-        "it": "supplier-quality-ingegnere-lieferantenmanagement-m-w-d-staubli-allschwil",
-        "en": "supplier-quality-engineer-supplier-management-m-f-d-staubli-allschwil",
-        "de": "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland",
-        "fr": "supplier-qualite-ingenieur-lieferantenmanagement-m-w-d-staubli-allschwil"
+        "it": "ingegnere-di-progettazione-m-f-d-staubli-allschwil-switzerland",
+        "en": "design-engineer-m-f-d-staubli-allschwil-switzerland",
+        "de": "konstrukteur-m-w-d-staubli-allschwil-switzerland",
+        "fr": "konstrukteur-m-w-d-staubli-allschwil"
       },
       "company": "Stäubli",
       "companyKey": "staubli",
       "companyDomain": "staubli.com",
-      "title": "Supplier Quality Engineer / Lieferantenmanagement (m/w/d)",
+      "title": "Konstrukteur (m/w/d)",
       "titleByLocale": {
-        "it": "Supplier Quality Ingegnere / Lieferantenmanagement (m/w/d)",
-        "en": "Supplier Quality Engineer / Supplier Management (m/f/d)",
-        "de": "Supplier Quality Engineer / Lieferantenmanagement (m/w/d)",
-        "fr": "Supplier Qualité Ingénieur / Lieferantenmanagement (m/w/d)"
+        "it": "Ingegnere di progettazione (m/f/d)",
+        "en": "Design engineer (m/f/d)",
+        "de": "Konstrukteur (m/w/d)",
+        "fr": "Ingénieur de conception (h/f/d)"
       },
-      "description": "• Betreuung, Qualifizierung und kontinuierliche Weiterentwicklung nationaler und internationaler Lieferanten während der Projekt-, Anlauf- und Serienphase.\n\n• Mitwirkung bei der Auswahl neuer Lieferanten sowie Freigabe von Produktionsprozessen und Produkten nach APQP- und PPAP-Standards.\n\n• Planung und Durchführung von Lieferantenaudits gemäß VDA 6.3, ISO 9001/14001 und internen Anforderungen.\n\n• Durchführung von Potenzialanalysen und Risikobewertungen bei neuen und bestehenden Lieferanten\n\n• Analyse von Qualitätskennzahlen sowie Ableitung und Umsetzung nachhaltiger Verbesserungsmaßnahmen.\n\n• Unterstützung von Entwicklungs- und Industrialisierungsprojekten hinsichtlich Lieferantenqualität, Herstellbarkeit und Qualitätsplanung.\n\n• Sicherstellung der Einhaltung von Qualitäts-, Umwelt- und Nachhaltigkeitsanforderungen entlang der Lieferkette.\n\n• Eskalationsmanagement bei kritischen Qualitäts- und Lieferproblemen sowie Moderation von Verbesserungsworkshops beim Lieferanten.\n\n• Erstellung von Qualitätsreports und regelmäßige Berichterstattung an den Director Quality Management.\n\n• Abgeschlossene technische Ausbildung sowie mehrjährige relevante Berufserfahrung im Qualitäts- oder Lieferantenmanagement und Auditierung.\n\n• Erfahrung in der Qualitätsabsicherung von mechanischen Bauteilen, Kunststoffspritzgussteilen, sowie Oberflächentechnik werden vorausgesetzt.\n\n• Sehr gute Kenntnisse von Produktionsabläufen in der mechanischen Bearbeitung und/oder Kunststoffverarbeitung.\n\n• Fundierte Erfahrung mit Qualitätsmethoden wie APQP, PPAP, FMEA, SPC und strukturierten Problemlösungsmethoden.\n\n• Profunde Kenntnisse der Managementsysteme ISO 9001 und ISO 14001 sowie idealerweise IATF 16949.\n\n• Sicherer Umgang mit Microsoft Office; Kenntnisse im SAP-QM-Umfeld sind von Vorteil.\n\n• Verhandlungssichere Deutsch- und Englischkenntnisse; Französischkenntnisse sind ein zusätzliches Plus.\n\n• Reisebereitschaft für Lieferantenbesuche und Audits im In- und Ausland (ca. 30-40 %).\n\n• Hohes Maß an Eigeninitiative, Durchsetzungsvermögen sowie ausgeprägte Kommunikations- und Moderationsfähigkeiten.\n\n• Analytische, strukturierte und lösungsorientierte Arbeitsweise.\n\nDas bieten wir:\n\n• Ein global tätiges Schweizer Familienunternehmen mit sehr guter Marktposition und innovativen hochleistungsfähigen Lösungen\n\n• Eine wertschätzende Unternehmenskultur und motivierte Mitarbeitende, die mit Ihnen die täglichen Herausforderungen bewältigen\n\n• Die Vorteile eines mittelständischen Unternehmens als auch die eines internationalen Konzerns\n\n• Die Möglichkeit an zukunftsorientierten Technologien mitzuwirken\n\n• Viele weitere Benefits wie flexible Arbeitszeiten, vielfältiges internes Weiterbildungsangebot, Parkplätze, zusätzliche Brückentage, moderne Arbeitsplätze und vieles mehr\n\n#LI-PR1\n\nHinweis für Personalvermittler:\n Wir arbeiten bei der Besetzung unserer Position nicht mit Personaldienstleistern oder Personalvermittlungen zusammen. Bitte sehen Sie daher von der unaufgeforderten Zusendung von Kandidatenprofilen ab. Vielen Dank für Ihr Verständnis.",
+      "description": "Sie begeistern sich für Technik und möchten innovative Produkte aktiv mitgestalten? Als Konstrukteur (m/w/d) entwickeln Sie intelligente Lösungen für unsere elektrischen Steckverbinder und begleiten Projekte von der Idee bis zur Markteinführung. Dabei erwarten Sie spannende technische Herausforderungen, ein internationales Umfeld und die Möglichkeit, eigene Ideen einzubringen und umzusetzen.\n\n• Entwicklung neuer sowie Weiterentwicklung bestehender elektrischer Steckverbinder\n\n• Umsetzung von Kundenanforderungen sowie Lasten- und Pflichtenheften in innovative und wirtschaftliche Produktlösungen\n\n• Eigenständige Planung und Bearbeitung von Entwicklungsprojekten sowie Koordination technischer Arbeitspakete\n\n• Identifikation technischer Herausforderungen und Erarbeitung nachhaltiger Lösungsansätze in enger Zusammenarbeit mit internen Schnittstellen\n\n• Mitwirkung bei Risikoanalysen, FMEAs, technischen Untersuchungen sowie der Verifizierung und Validierung von Produktentwicklungen\n\n• Technische Beratung von Kunden, Produktmanagement und internen Fachbereichen sowie Erstellung und Pflege technischer Dokumentationen und Montageanleitungen\n\n• Abgeschlossene technische Ausbildung mit Weiterbildung oder Studium im Bereich Maschinenbau, Konstruktion oder einer vergleichbaren Fachrichtung\n\n• Mehrjährige Erfahrung in der Konstruktion und Produktentwicklung, idealerweise im industriellen Umfeld\n\n• Sicherer Umgang mit 3D-CAD-Systemen, vorzugsweise Autodesk Inventor\n\n• Ausgeprägtes technisches Verständnis sowie die Fähigkeit, technische Herausforderungen selbstständig zu analysieren und praxisgerechte Lösungen zu entwickeln\n\n• Strukturierte, eigenverantwortliche und lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke sowie Freude an der Zusammenarbeit in interdisziplinären und internationalen Teams\n\n• Sehr gute Deutsch- und gute Englischkenntnisse in Wort und Schrift\n\n• Erfahrung mit Simulations- und Berechnungstools (z. B. ANSYS) sind von Vorteil\n\nDas bieten wir:\n\n• Ein global tätiges Schweizer Familienunternehmen mit sehr guter Marktposition und innovativen hochleistungsfähigen Lösungen\n\n• Eine wertschätzende Unternehmenskultur und motivierte Mitarbeitende, die mit Ihnen die täglichen Herausforderungen bewältigen\n\n• Die Vorteile eines mittelständischen Unternehmens als auch die eines internationalen Konzerns\n\n• Die Möglichkeit an zukunftsorientierten Technologien mitzuwirken\n\n• Viele weitere Benefits wie flexible Arbeitszeiten, vielfältiges internes Weiterbildungsangebot, Parkplätze, zusätzliche Brückentage, moderne Arbeitsplätze und vieles mehr\n\nSie sind ein echter Team-Player (m/w/d) und bereit für neue Herausforderungen? Dann freuen wir uns auf Ihre Bewerbung!\n\n#LI-GB1",
       "descriptionByLocale": {
-        "it": "• Supporto, qualificazione e sviluppo continuo dei fornitori nazionali e internazionali durante la fase di progettazione, start-up e serie.\n\n• Partecipazione alla selezione di nuovi fornitori e approvazione dei processi produttivi e dei prodotti secondo gli standard APQP e PPAP.\n\n• Pianificazione e implementazione di audit dei fornitori secondo VDA 6.3, ISO 9001/14001 e requisiti interni.\n\n• Condurre analisi potenziali e valutazioni dei rischi di fornitori nuovi ed esistenti\n\n• Analisi degli indicatori di qualità e derivazione e attuazione di misure di miglioramento sostenibile.\n\n• Supporto per progetti di sviluppo e industrializzazione in termini di qualità dei fornitori, manufacturability e pianificazione della qualità.\n\n• Assicurare il rispetto dei requisiti di qualità, ambiente e sostenibilità lungo la supply chain.\n\n• Gestione dell'escalation per problemi di qualità critica e di consegna, nonché moderazione dei laboratori di miglioramento presso il fornitore.\n\n• Preparazione di report di qualità e report periodici al direttore Quality Management.\n\n• Formazione tecnica completata e diversi anni di esperienza professionale rilevante nella gestione e nella verifica di qualità o fornitori.\n\n• L'esperienza nella garanzia di qualità dei componenti meccanici, parti stampate ad iniezione di plastica, così come la tecnologia di superficie sono necessari.\n\n• Ottima conoscenza dei processi produttivi nella lavorazione meccanica e/o nella lavorazione della plastica.\n\n• Esperienza approfondita con metodi di qualità come APQP, PPAP, FMEA, SPC e metodi di risoluzione dei problemi strutturati.\n\n• Conoscenze comprovate dei sistemi di gestione ISO 9001 e ISO 14001 e idealmente IATF 16949.\n\n• Uso sicuro di Microsoft Office; La conoscenza nell'ambiente SAP QM è un vantaggio.\n\n• Conoscenza negoziabile del tedesco e dell'inglese; La conoscenza del francese è un plus aggiunto.\n\n• Volontà di viaggiare per visite dei fornitori e audit in patria e all'estero (circa 30-40%).\n\n• Alto livello di iniziativa, assertività e forti capacità di comunicazione e moderazione.\n\n• Metodo di lavoro analitico, strutturato e orientato alla soluzione.\n\nQuesto è ciò che offriamo:\n\n• Un business familiare svizzero attivo a livello mondiale con una posizione di mercato molto buona e soluzioni innovative ad alte prestazioni\n\n• Una cultura aziendale apprezzativa e dipendenti motivati che soddisfano le sfide quotidiane con voi\n\n• I vantaggi di una società di medie dimensioni e di un gruppo internazionale\n\n• L'opportunità di partecipare a tecnologie orientate al futuro\n\n• Molti altri vantaggi come orari di lavoro flessibili, formazione interna diversificata, parcheggio, giorni di ponti aggiuntivi, luoghi di lavoro moderni e molto altro\n\n#LI-PR1\n\nNota per i reclutatori:\nNon collaboriamo con i fornitori di servizi del personale o le agenzie di reclutamento durante il riempimento della nostra posizione. Si prega di astenersi dall'invio di profili candidati non richiesti. Grazie per la vostra comprensione.",
-        "en": "• Support, qualification and continuous development of national and international suppliers during the project, start-up and series phase.\n\n• Participation in the selection of new suppliers and approval of production processes and products according to APQP and PPAP standards.\n\n• Planning and implementation of supplier audits according to VDA 6.3, ISO 9001/14001 and internal requirements.\n\n• Conduct potential analyses and risk assessments of new and existing suppliers\n\n• Analysis of quality indicators and derivation and implementation of sustainable improvement measures.\n\n• Support for development and industrialization projects in terms of supplier quality, manufacturability and quality planning.\n\n• Ensure compliance with quality, environmental and sustainability requirements along the supply chain.\n\n• Escalation management for critical quality and delivery problems as well as moderation of improvement workshops at the supplier.\n\n• Preparation of quality reports and regular reporting to the Director Quality Management.\n\n• Completed technical training and several years of relevant professional experience in quality or supplier management and auditing.\n\n• Experience in the quality assurance of mechanical components, plastic injection molded parts, as well as surface technology are required.\n\n• Very good knowledge of production processes in mechanical processing and/or plastics processing.\n\n• In-depth experience with quality methods such as APQP, PPAP, FMEA, SPC and structured problem-solving methods.\n\n• Profound knowledge of the management systems ISO 9001 and ISO 14001 as well as ideally IATF 16949.\n\n• Safe use of Microsoft Office; Knowledge in the SAP QM environment is an advantage.\n\n• Negotiable knowledge of German and English; Knowledge of French is an added plus.\n\n• Willingness to travel for supplier visits and audits at home and abroad (about 30-40%).\n\n• High level of initiative, assertiveness and strong communication and moderation skills.\n\n• Analytical, structured and solution-oriented working method.\n\nThis is what we offer:\n\n• A globally active Swiss family business with a very good market position and innovative high-performance solutions\n\n• An appreciative company culture and motivated employees who meet the daily challenges with you\n\n• The advantages of a medium-sized company as well as that of an international group\n\n• The opportunity to participate in future-oriented technologies\n\n• Many other benefits such as flexible working hours, diverse internal training, parking, additional bridge days, modern workplaces and much more\n\n#LI-PR1\n\nNote for recruiters:\nWe do not cooperate with personnel service providers or recruitment agencies when filling our position. Please refrain from sending unsolicited candidate profiles. Thank you for your understanding.",
-        "de": "• Betreuung, Qualifizierung und kontinuierliche Weiterentwicklung nationaler und internationaler Lieferanten während der Projekt-, Anlauf- und Serienphase.\n\n• Mitwirkung bei der Auswahl neuer Lieferanten sowie Freigabe von Produktionsprozessen und Produkten nach APQP- und PPAP-Standards.\n\n• Planung und Durchführung von Lieferantenaudits gemäß VDA 6.3, ISO 9001/14001 und internen Anforderungen.\n\n• Durchführung von Potenzialanalysen und Risikobewertungen bei neuen und bestehenden Lieferanten\n\n• Analyse von Qualitätskennzahlen sowie Ableitung und Umsetzung nachhaltiger Verbesserungsmaßnahmen.\n\n• Unterstützung von Entwicklungs- und Industrialisierungsprojekten hinsichtlich Lieferantenqualität, Herstellbarkeit und Qualitätsplanung.\n\n• Sicherstellung der Einhaltung von Qualitäts-, Umwelt- und Nachhaltigkeitsanforderungen entlang der Lieferkette.\n\n• Eskalationsmanagement bei kritischen Qualitäts- und Lieferproblemen sowie Moderation von Verbesserungsworkshops beim Lieferanten.\n\n• Erstellung von Qualitätsreports und regelmäßige Berichterstattung an den Director Quality Management.\n\n• Abgeschlossene technische Ausbildung sowie mehrjährige relevante Berufserfahrung im Qualitäts- oder Lieferantenmanagement und Auditierung.\n\n• Erfahrung in der Qualitätsabsicherung von mechanischen Bauteilen, Kunststoffspritzgussteilen, sowie Oberflächentechnik werden vorausgesetzt.\n\n• Sehr gute Kenntnisse von Produktionsabläufen in der mechanischen Bearbeitung und/oder Kunststoffverarbeitung.\n\n• Fundierte Erfahrung mit Qualitätsmethoden wie APQP, PPAP, FMEA, SPC und strukturierten Problemlösungsmethoden.\n\n• Profunde Kenntnisse der Managementsysteme ISO 9001 und ISO 14001 sowie idealerweise IATF 16949.\n\n• Sicherer Umgang mit Microsoft Office; Kenntnisse im SAP-QM-Umfeld sind von Vorteil.\n\n• Verhandlungssichere Deutsch- und Englischkenntnisse; Französischkenntnisse sind ein zusätzliches Plus.\n\n• Reisebereitschaft für Lieferantenbesuche und Audits im In- und Ausland (ca. 30-40 %).\n\n• Hohes Maß an Eigeninitiative, Durchsetzungsvermögen sowie ausgeprägte Kommunikations- und Moderationsfähigkeiten.\n\n• Analytische, strukturierte und lösungsorientierte Arbeitsweise.\n\nDas bieten wir:\n\n• Ein global tätiges Schweizer Familienunternehmen mit sehr guter Marktposition und innovativen hochleistungsfähigen Lösungen\n\n• Eine wertschätzende Unternehmenskultur und motivierte Mitarbeitende, die mit Ihnen die täglichen Herausforderungen bewältigen\n\n• Die Vorteile eines mittelständischen Unternehmens als auch die eines internationalen Konzerns\n\n• Die Möglichkeit an zukunftsorientierten Technologien mitzuwirken\n\n• Viele weitere Benefits wie flexible Arbeitszeiten, vielfältiges internes Weiterbildungsangebot, Parkplätze, zusätzliche Brückentage, moderne Arbeitsplätze und vieles mehr\n\n#LI-PR1\n\nHinweis für Personalvermittler:\nWir arbeiten bei der Besetzung unserer Position nicht mit Personaldienstleistern oder Personalvermittlungen zusammen. Bitte sehen Sie daher von der unaufgeforderten Zusendung von Kandidatenprofilen ab. Vielen Dank für Ihr Verständnis.",
-        "fr": "• Soutien, qualification et développement continu des fournisseurs nationaux et internationaux pendant la phase de projet, de démarrage et de série.\n\n• Participation à la sélection des nouveaux fournisseurs et approbation des procédés de production et des produits selon les normes APQP et PPAP.\n\n• Planification et mise en œuvre des audits des fournisseurs selon VDA 6.3, ISO 9001/14001 et exigences internes.\n\n• Effectuer des analyses et des évaluations des risques potentiels pour les fournisseurs nouveaux et existants\n\n• Analyse des indicateurs de qualité et dérivation et mise en œuvre de mesures d'amélioration durable.\n\n• Appui aux projets de développement et d'industrialisation en termes de qualité des fournisseurs, de fabrication et de planification de la qualité.\n\n• Assurer le respect des exigences de qualité, d'environnement et de durabilité tout au long de la chaîne d'approvisionnement.\n\n• Gestion de l'escalation pour les problèmes critiques de qualité et de livraison ainsi que modération des ateliers d'amélioration au fournisseur.\n\n• Préparation de rapports sur la qualité et de rapports réguliers au directeur, Gestion de la qualité.\n\n• Formation technique complétée et plusieurs années d'expérience professionnelle pertinente dans la gestion et la vérification de la qualité ou des fournisseurs.\n\n• Une expérience dans l'assurance de la qualité des composants mécaniques, les pièces moulées par injection en plastique, ainsi que la technologie de surface sont nécessaires.\n\n• Très bonne connaissance des processus de production dans le traitement mécanique et/ou le traitement des plastiques.\n\n• Expérience approfondie des méthodes de qualité telles que l'APQP, le PPAP, le FMEA, le CPS et les méthodes structurées de résolution de problèmes.\n\n• Connaissance approfondie des systèmes de gestion ISO 9001 et ISO 14001 ainsi que idéalement IATF 16949.\n\n• Utilisation sûre de Microsoft Office; la connaissance dans l'environnement SAP QM est un avantage.\n\n• Connaissance négociable de l'allemand et de l'anglais; Connaissance du français est un plus.\n\n• Volonté de voyager pour des visites de fournisseurs et des vérifications au pays et à l'étranger (environ 30 à 40 %).\n\n• Un haut niveau d'initiative, d'affirmation et de communication et de modération.\n\n• Méthode de travail analytique, structurée et axée sur la solution.\n\nVoici ce que nous offrons :\n\n• Une entreprise familiale suisse mondialement active avec une très bonne position sur le marché et des solutions innovantes et performantes\n\n• Une culture d'entreprise reconnaissante et des employés motivés qui répondent aux défis quotidiens avec vous\n\n• Les avantages d'une entreprise de taille moyenne ainsi que ceux d'un groupe international\n\n• L'occasion de participer aux technologies orientées vers l'avenir\n\n• Beaucoup d'autres avantages tels que des horaires de travail flexibles, une formation interne diversifiée, le stationnement, des journées supplémentaires de pont, des lieux de travail modernes et bien plus encore\n\nN°LI-PR1\n\nNote pour les recruteurs :\nNous ne coopérons pas avec les fournisseurs de services de personnel ou les agences de recrutement pour combler notre poste. Veuillez vous abstenir d'envoyer des profils de candidats non sollicités. Merci de votre compréhension."
+        "it": "Sei entusiasta della tecnologia e vuoi modellare attivamente prodotti innovativi? Come designer (m/f/d), svilupperai soluzioni intelligenti per i nostri connettori elettrici e accompagnerai progetti dall'idea al lancio del mercato. Vi attendono interessanti sfide tecniche, un ambiente internazionale e l'opportunità di contribuire e implementare le vostre idee.\n\n• Sviluppo di nuovi e ulteriori sviluppi dei connettori elettrici esistenti\n\n• Attuazione dei requisiti e delle specifiche dei clienti in soluzioni innovative ed economiche dei prodotti\n\n• Pianificazione e elaborazione indipendenti di progetti di sviluppo e coordinamento dei pacchetti di lavoro tecnici\n\n• Identificazione delle sfide tecniche e sviluppo di soluzioni sostenibili in stretta collaborazione con le interfacce interne\n\n• Partecipazione all'analisi dei rischi, alle FMEA, alle indagini tecniche e alla verifica e validazione degli sviluppi dei prodotti\n\n• Consulenza tecnica ai clienti, alla gestione dei prodotti e alle aree specialistiche interne, nonché preparazione e manutenzione di documentazione tecnica e istruzioni di montaggio\n\n• Formazione tecnica completa con ulteriore istruzione o studi in ingegneria meccanica, progettazione o specializzazione equivalente\n\n• Diversi anni di esperienza nel design e nello sviluppo del prodotto, idealmente nell'ambiente industriale\n\n• Gestione sicura dei sistemi CAD 3D, preferibilmente Autodesk Inventor\n\n• Forte comprensione tecnica e la capacità di analizzare in modo indipendente le sfide tecniche e sviluppare soluzioni pratiche\n\n• Metodo di lavoro strutturato, indipendente e orientato alla soluzione\n\n• Forza della comunicazione e del godimento del lavoro in team interdisciplinari e internazionali\n\n• Molto buone competenze in tedesco e buona inglese in parola e scrittura\n\n• L'esperienza con strumenti di simulazione e calcolo (ad esempio ANSYS) è un vantaggio\n\nQuesto è ciò che offriamo:\n\n• Un business familiare svizzero attivo a livello mondiale con una posizione di mercato molto buona e soluzioni innovative ad alte prestazioni\n\n• Una cultura aziendale apprezzativa e dipendenti motivati che soddisfano le sfide quotidiane con voi\n\n• I vantaggi di una società di medie dimensioni e di un gruppo internazionale\n\n• L'opportunità di partecipare a tecnologie orientate al futuro\n\n• Molti altri vantaggi come orari di lavoro flessibili, formazione interna diversificata, parcheggio, giorni di ponti aggiuntivi, luoghi di lavoro moderni e molto altro\n\nSei un vero giocatore di squadra (m/f/d) e pronto per nuove sfide? Attendiamo con ansia la vostra applicazione!\n\n#LI-GB1",
+        "en": "Are you enthusiastic about technology and would like to actively shape innovative products? As a designer (m/f/d), you will develop intelligent solutions for our electrical connectors and accompany projects from idea to market launch. Exciting technical challenges await you, an international environment and the opportunity to contribute and implement your own ideas.\n\n• Development of new and further development of existing electrical connectors\n\n• Implementation of customer requirements and specifications into innovative and economical product solutions\n\n• Independent planning and processing of development projects as well as coordination of technical work packages\n\n• Identification of technical challenges and development of sustainable solutions in close cooperation with internal interfaces\n\n• Participation in risk analysis, FMEAs, technical investigations and the verification and validation of product developments\n\n• Technical advice to customers, product management and internal specialist areas as well as preparation and maintenance of technical documentation and assembly instructions\n\n• Completed technical training with further education or studies in mechanical engineering, design or equivalent specialisation\n\n• Several years of experience in design and product development, ideally in the industrial environment\n\n• Safe handling of 3D CAD systems, preferably Autodesk Inventor\n\n• Strong technical understanding and the ability to independently analyze technical challenges and develop practical solutions\n\n• Structured, independent and solution-oriented working method\n\n• Strength of communication and enjoyment of working in interdisciplinary and international teams\n\n• Very good German and good English skills in word and writing\n\n• Experience with simulation and calculation tools (e.g. ANSYS) is an advantage\n\nThis is what we offer:\n\n• A globally active Swiss family business with a very good market position and innovative high-performance solutions\n\n• An appreciative company culture and motivated employees who meet the daily challenges with you\n\n• The advantages of a medium-sized company as well as that of an international group\n\n• The opportunity to participate in future-oriented technologies\n\n• Many other benefits such as flexible working hours, diverse internal training, parking, additional bridge days, modern workplaces and much more\n\nAre you a real team player (m/f/d) and ready for new challenges? We look forward to your application!\n\n#LI-GB1",
+        "de": "Sie begeistern sich für Technik und möchten innovative Produkte aktiv mitgestalten? Als Konstrukteur (m/w/d) entwickeln Sie intelligente Lösungen für unsere elektrischen Steckverbinder und begleiten Projekte von der Idee bis zur Markteinführung. Dabei erwarten Sie spannende technische Herausforderungen, ein internationales Umfeld und die Möglichkeit, eigene Ideen einzubringen und umzusetzen.\n\n• Entwicklung neuer sowie Weiterentwicklung bestehender elektrischer Steckverbinder\n\n• Umsetzung von Kundenanforderungen sowie Lasten- und Pflichtenheften in innovative und wirtschaftliche Produktlösungen\n\n• Eigenständige Planung und Bearbeitung von Entwicklungsprojekten sowie Koordination technischer Arbeitspakete\n\n• Identifikation technischer Herausforderungen und Erarbeitung nachhaltiger Lösungsansätze in enger Zusammenarbeit mit internen Schnittstellen\n\n• Mitwirkung bei Risikoanalysen, FMEAs, technischen Untersuchungen sowie der Verifizierung und Validierung von Produktentwicklungen\n\n• Technische Beratung von Kunden, Produktmanagement und internen Fachbereichen sowie Erstellung und Pflege technischer Dokumentationen und Montageanleitungen\n\n• Abgeschlossene technische Ausbildung mit Weiterbildung oder Studium im Bereich Maschinenbau, Konstruktion oder einer vergleichbaren Fachrichtung\n\n• Mehrjährige Erfahrung in der Konstruktion und Produktentwicklung, idealerweise im industriellen Umfeld\n\n• Sicherer Umgang mit 3D-CAD-Systemen, vorzugsweise Autodesk Inventor\n\n• Ausgeprägtes technisches Verständnis sowie die Fähigkeit, technische Herausforderungen selbstständig zu analysieren und praxisgerechte Lösungen zu entwickeln\n\n• Strukturierte, eigenverantwortliche und lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke sowie Freude an der Zusammenarbeit in interdisziplinären und internationalen Teams\n\n• Sehr gute Deutsch- und gute Englischkenntnisse in Wort und Schrift\n\n• Erfahrung mit Simulations- und Berechnungstools (z. B. ANSYS) sind von Vorteil\n\nDas bieten wir:\n\n• Ein global tätiges Schweizer Familienunternehmen mit sehr guter Marktposition und innovativen hochleistungsfähigen Lösungen\n\n• Eine wertschätzende Unternehmenskultur und motivierte Mitarbeitende, die mit Ihnen die täglichen Herausforderungen bewältigen\n\n• Die Vorteile eines mittelständischen Unternehmens als auch die eines internationalen Konzerns\n\n• Die Möglichkeit an zukunftsorientierten Technologien mitzuwirken\n\n• Viele weitere Benefits wie flexible Arbeitszeiten, vielfältiges internes Weiterbildungsangebot, Parkplätze, zusätzliche Brückentage, moderne Arbeitsplätze und vieles mehr\n\nSie sind ein echter Team-Player (m/w/d) und bereit für neue Herausforderungen? Dann freuen wir uns auf Ihre Bewerbung!\n\n#LI-GB1",
+        "fr": "Êtes-vous enthousiaste à l'égard de la technologie et souhaitez-vous façonner activement des produits innovants? En tant que designer (h/f/d), vous développerez des solutions intelligentes pour nos connecteurs électriques et accompagnerez les projets de l'idée au lancement du marché. Des défis techniques passionnants vous attendent, un environnement international et l'occasion de contribuer et de mettre en œuvre vos propres idées.\n\n• Développement de nouveaux connecteurs électriques existants\n\n• Mise en œuvre des exigences et spécifications du client dans des solutions de produits innovantes et économiques\n\n• Planification et traitement indépendants des projets de développement et coordination des travaux techniques\n\n• Identification des défis techniques et mise au point de solutions durables en étroite coopération avec les interfaces internes\n\n• Participation à l'analyse des risques, aux FMEA, aux enquêtes techniques et à la vérification et à la validation de l'évolution des produits\n\n• Conseils techniques aux clients, gestion de produits et domaines spécialisés internes ainsi que préparation et maintenance de la documentation technique et des instructions de montage\n\n• Formation technique complétée avec formation continue ou études en génie mécanique, conception ou spécialisation équivalente\n\n• Plusieurs années d'expérience dans le design et le développement de produits, idéalement dans l'environnement industriel\n\n• Gestion sûre des systèmes CAO 3D, de préférence Autodesk Inventor\n\n• Une bonne compréhension technique et la capacité d'analyser indépendamment les défis techniques et de développer des solutions pratiques\n\n• Méthode de travail structurée, indépendante et axée sur la solution\n\n• Force de communication et plaisir de travailler dans des équipes interdisciplinaires et internationales\n\n• Très bonne maîtrise de l'allemand et de l'anglais en paroles et en écriture\n\n• L'expérience des outils de simulation et de calcul (p. ex.\n\nVoici ce que nous offrons:\n\n• Une entreprise familiale suisse mondialement active avec une très bonne position sur le marché et des solutions innovantes et performantes\n\n• Une culture d'entreprise reconnaissante et des employés motivés qui répondent aux défis quotidiens avec vous\n\n• Les avantages d'une entreprise de taille moyenne ainsi que ceux d'un groupe international\n\n• L'occasion de participer aux technologies orientées vers l'avenir\n\n• Beaucoup d'autres avantages tels que des horaires de travail flexibles, une formation interne diversifiée, le stationnement, des journées supplémentaires de pont, des lieux de travail modernes et bien plus encore\n\nÊtes-vous un vrai joueur d'équipe (h/f/d) et prêt pour de nouveaux défis? Nous attendons avec impatience votre candidature!\n\n#LI-GB1"
       },
       "needsRetranslation": false,
       "location": "Allschwil, , Switzerland",
       "canton": "BL",
-      "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000165703473-supplier-quality-engineer-lieferantenmanagement-m-w-d-?oga=true",
+      "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000158275420-konstrukteur-m-w-d-?oga=true",
       "source": "Stäubli Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:08:44.482Z",
+      "crawledAt": "2026-12-26T10:17:38.344Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "streetAddress": "Stockbrunnenrain 8",
       "postalCode": "4123",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Ingegneria",
+      "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
       "sector": "Industria / Meccatronica",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-07T09:26:34.622Z",
-      "postedDate": "2026-12-07T09:26:34.622Z",
+      "datePosted": "2026-10-28T12:02:45.835Z",
+      "postedDate": "2026-10-28T12:02:45.835Z",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/StaubliGroup/744000165703473-supplier-quality-engineer-lieferantenmanagement-m-w-d-?oga=true",
-      "jobReqId": "744000165703473",
+      "applyUrl": "https://jobs.smartrecruiters.com/StaubliGroup/744000158275420-konstrukteur-m-w-d-?oga=true",
+      "jobReqId": "744000158275420",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland"
+        "konstrukteur-m-w-d-staubli-allschwil-switzerland"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland"
+          "konstrukteur-m-w-d-staubli-allschwil-switzerland"
         ],
         "en": [
-          "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland"
+          "konstrukteur-m-w-d-staubli-allschwil-switzerland"
         ],
         "fr": [
-          "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland"
+          "konstrukteur-m-w-d-staubli-allschwil-switzerland"
         ]
       },
-      "firstSeenAt": "2026-12-07T21:59:27.739Z",
+      "firstSeenAt": "2026-10-28T20:16:51.451Z",
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
@@ -416,7 +416,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:08:44.482Z",
+      "validThrough": "2027-01-27T10:17:38.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +451,7 @@
       "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000164823441-it-senior-system-engineer?oga=true",
       "source": "Stäubli Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:08:44.481Z",
+      "crawledAt": "2026-12-26T10:17:38.343Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "streetAddress": "Stockbrunnenrain 8",
@@ -502,7 +502,92 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:08:44.481Z",
+      "validThrough": "2027-03-03T10:17:38.343Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "staubli-a66ec212c25c",
+      "slug": "supplier-quality-ingegnere-lieferantenmanagement-m-w-d-staubli-allschwil",
+      "slugByLocale": {
+        "it": "supplier-quality-ingegnere-lieferantenmanagement-m-w-d-staubli-allschwil",
+        "en": "supplier-quality-engineer-supplier-management-m-f-d-staubli-allschwil",
+        "de": "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland",
+        "fr": "supplier-qualite-ingenieur-lieferantenmanagement-m-w-d-staubli-allschwil"
+      },
+      "company": "Stäubli",
+      "companyKey": "staubli",
+      "companyDomain": "staubli.com",
+      "title": "Supplier Quality Engineer / Lieferantenmanagement (m/w/d)",
+      "titleByLocale": {
+        "it": "Supplier Quality Ingegnere / Lieferantenmanagement (m/w/d)",
+        "en": "Supplier Quality Engineer / Supplier Management (m/f/d)",
+        "de": "Supplier Quality Engineer / Lieferantenmanagement (m/w/d)",
+        "fr": "Supplier Qualité Ingénieur / Lieferantenmanagement (m/w/d)"
+      },
+      "description": "• Betreuung, Qualifizierung und kontinuierliche Weiterentwicklung nationaler und internationaler Lieferanten während der Projekt-, Anlauf- und Serienphase.\n\n• Mitwirkung bei der Auswahl neuer Lieferanten sowie Freigabe von Produktionsprozessen und Produkten nach APQP- und PPAP-Standards.\n\n• Planung und Durchführung von Lieferantenaudits gemäß VDA 6.3, ISO 9001/14001 und internen Anforderungen.\n\n• Durchführung von Potenzialanalysen und Risikobewertungen bei neuen und bestehenden Lieferanten\n\n• Analyse von Qualitätskennzahlen sowie Ableitung und Umsetzung nachhaltiger Verbesserungsmaßnahmen.\n\n• Unterstützung von Entwicklungs- und Industrialisierungsprojekten hinsichtlich Lieferantenqualität, Herstellbarkeit und Qualitätsplanung.\n\n• Sicherstellung der Einhaltung von Qualitäts-, Umwelt- und Nachhaltigkeitsanforderungen entlang der Lieferkette.\n\n• Eskalationsmanagement bei kritischen Qualitäts- und Lieferproblemen sowie Moderation von Verbesserungsworkshops beim Lieferanten.\n\n• Erstellung von Qualitätsreports und regelmäßige Berichterstattung an den Director Quality Management.\n\n• Abgeschlossene technische Ausbildung sowie mehrjährige relevante Berufserfahrung im Qualitäts- oder Lieferantenmanagement und Auditierung.\n\n• Erfahrung in der Qualitätsabsicherung von mechanischen Bauteilen, Kunststoffspritzgussteilen, sowie Oberflächentechnik werden vorausgesetzt.\n\n• Sehr gute Kenntnisse von Produktionsabläufen in der mechanischen Bearbeitung und/oder Kunststoffverarbeitung.\n\n• Fundierte Erfahrung mit Qualitätsmethoden wie APQP, PPAP, FMEA, SPC und strukturierten Problemlösungsmethoden.\n\n• Profunde Kenntnisse der Managementsysteme ISO 9001 und ISO 14001 sowie idealerweise IATF 16949.\n\n• Sicherer Umgang mit Microsoft Office; Kenntnisse im SAP-QM-Umfeld sind von Vorteil.\n\n• Verhandlungssichere Deutsch- und Englischkenntnisse; Französischkenntnisse sind ein zusätzliches Plus.\n\n• Reisebereitschaft für Lieferantenbesuche und Audits im In- und Ausland (ca. 30-40 %).\n\n• Hohes Maß an Eigeninitiative, Durchsetzungsvermögen sowie ausgeprägte Kommunikations- und Moderationsfähigkeiten.\n\n• Analytische, strukturierte und lösungsorientierte Arbeitsweise.\n\nDas bieten wir:\n\n• Ein global tätiges Schweizer Familienunternehmen mit sehr guter Marktposition und innovativen hochleistungsfähigen Lösungen\n\n• Eine wertschätzende Unternehmenskultur und motivierte Mitarbeitende, die mit Ihnen die täglichen Herausforderungen bewältigen\n\n• Die Vorteile eines mittelständischen Unternehmens als auch die eines internationalen Konzerns\n\n• Die Möglichkeit an zukunftsorientierten Technologien mitzuwirken\n\n• Viele weitere Benefits wie flexible Arbeitszeiten, vielfältiges internes Weiterbildungsangebot, Parkplätze, zusätzliche Brückentage, moderne Arbeitsplätze und vieles mehr\n\n#LI-PR1\n\nHinweis für Personalvermittler:\n Wir arbeiten bei der Besetzung unserer Position nicht mit Personaldienstleistern oder Personalvermittlungen zusammen. Bitte sehen Sie daher von der unaufgeforderten Zusendung von Kandidatenprofilen ab. Vielen Dank für Ihr Verständnis.",
+      "descriptionByLocale": {
+        "it": "• Supporto, qualificazione e sviluppo continuo dei fornitori nazionali e internazionali durante la fase di progettazione, start-up e serie.\n\n• Partecipazione alla selezione di nuovi fornitori e approvazione dei processi produttivi e dei prodotti secondo gli standard APQP e PPAP.\n\n• Pianificazione e implementazione di audit dei fornitori secondo VDA 6.3, ISO 9001/14001 e requisiti interni.\n\n• Condurre analisi potenziali e valutazioni dei rischi di fornitori nuovi ed esistenti\n\n• Analisi degli indicatori di qualità e derivazione e attuazione di misure di miglioramento sostenibile.\n\n• Supporto per progetti di sviluppo e industrializzazione in termini di qualità dei fornitori, manufacturability e pianificazione della qualità.\n\n• Assicurare il rispetto dei requisiti di qualità, ambiente e sostenibilità lungo la supply chain.\n\n• Gestione dell'escalation per problemi di qualità critica e di consegna, nonché moderazione dei laboratori di miglioramento presso il fornitore.\n\n• Preparazione di report di qualità e report periodici al direttore Quality Management.\n\n• Formazione tecnica completata e diversi anni di esperienza professionale rilevante nella gestione e nella verifica di qualità o fornitori.\n\n• L'esperienza nella garanzia di qualità dei componenti meccanici, parti stampate ad iniezione di plastica, così come la tecnologia di superficie sono necessari.\n\n• Ottima conoscenza dei processi produttivi nella lavorazione meccanica e/o nella lavorazione della plastica.\n\n• Esperienza approfondita con metodi di qualità come APQP, PPAP, FMEA, SPC e metodi di risoluzione dei problemi strutturati.\n\n• Conoscenze comprovate dei sistemi di gestione ISO 9001 e ISO 14001 e idealmente IATF 16949.\n\n• Uso sicuro di Microsoft Office; La conoscenza nell'ambiente SAP QM è un vantaggio.\n\n• Conoscenza negoziabile del tedesco e dell'inglese; La conoscenza del francese è un plus aggiunto.\n\n• Volontà di viaggiare per visite dei fornitori e audit in patria e all'estero (circa 30-40%).\n\n• Alto livello di iniziativa, assertività e forti capacità di comunicazione e moderazione.\n\n• Metodo di lavoro analitico, strutturato e orientato alla soluzione.\n\nQuesto è ciò che offriamo:\n\n• Un business familiare svizzero attivo a livello mondiale con una posizione di mercato molto buona e soluzioni innovative ad alte prestazioni\n\n• Una cultura aziendale apprezzativa e dipendenti motivati che soddisfano le sfide quotidiane con voi\n\n• I vantaggi di una società di medie dimensioni e di un gruppo internazionale\n\n• L'opportunità di partecipare a tecnologie orientate al futuro\n\n• Molti altri vantaggi come orari di lavoro flessibili, formazione interna diversificata, parcheggio, giorni di ponti aggiuntivi, luoghi di lavoro moderni e molto altro\n\n#LI-PR1\n\nNota per i reclutatori:\nNon collaboriamo con i fornitori di servizi del personale o le agenzie di reclutamento durante il riempimento della nostra posizione. Si prega di astenersi dall'invio di profili candidati non richiesti. Grazie per la vostra comprensione.",
+        "en": "• Support, qualification and continuous development of national and international suppliers during the project, start-up and series phase.\n\n• Participation in the selection of new suppliers and approval of production processes and products according to APQP and PPAP standards.\n\n• Planning and implementation of supplier audits according to VDA 6.3, ISO 9001/14001 and internal requirements.\n\n• Conduct potential analyses and risk assessments of new and existing suppliers\n\n• Analysis of quality indicators and derivation and implementation of sustainable improvement measures.\n\n• Support for development and industrialization projects in terms of supplier quality, manufacturability and quality planning.\n\n• Ensure compliance with quality, environmental and sustainability requirements along the supply chain.\n\n• Escalation management for critical quality and delivery problems as well as moderation of improvement workshops at the supplier.\n\n• Preparation of quality reports and regular reporting to the Director Quality Management.\n\n• Completed technical training and several years of relevant professional experience in quality or supplier management and auditing.\n\n• Experience in the quality assurance of mechanical components, plastic injection molded parts, as well as surface technology are required.\n\n• Very good knowledge of production processes in mechanical processing and/or plastics processing.\n\n• In-depth experience with quality methods such as APQP, PPAP, FMEA, SPC and structured problem-solving methods.\n\n• Profound knowledge of the management systems ISO 9001 and ISO 14001 as well as ideally IATF 16949.\n\n• Safe use of Microsoft Office; Knowledge in the SAP QM environment is an advantage.\n\n• Negotiable knowledge of German and English; Knowledge of French is an added plus.\n\n• Willingness to travel for supplier visits and audits at home and abroad (about 30-40%).\n\n• High level of initiative, assertiveness and strong communication and moderation skills.\n\n• Analytical, structured and solution-oriented working method.\n\nThis is what we offer:\n\n• A globally active Swiss family business with a very good market position and innovative high-performance solutions\n\n• An appreciative company culture and motivated employees who meet the daily challenges with you\n\n• The advantages of a medium-sized company as well as that of an international group\n\n• The opportunity to participate in future-oriented technologies\n\n• Many other benefits such as flexible working hours, diverse internal training, parking, additional bridge days, modern workplaces and much more\n\n#LI-PR1\n\nNote for recruiters:\nWe do not cooperate with personnel service providers or recruitment agencies when filling our position. Please refrain from sending unsolicited candidate profiles. Thank you for your understanding.",
+        "de": "• Betreuung, Qualifizierung und kontinuierliche Weiterentwicklung nationaler und internationaler Lieferanten während der Projekt-, Anlauf- und Serienphase.\n\n• Mitwirkung bei der Auswahl neuer Lieferanten sowie Freigabe von Produktionsprozessen und Produkten nach APQP- und PPAP-Standards.\n\n• Planung und Durchführung von Lieferantenaudits gemäß VDA 6.3, ISO 9001/14001 und internen Anforderungen.\n\n• Durchführung von Potenzialanalysen und Risikobewertungen bei neuen und bestehenden Lieferanten\n\n• Analyse von Qualitätskennzahlen sowie Ableitung und Umsetzung nachhaltiger Verbesserungsmaßnahmen.\n\n• Unterstützung von Entwicklungs- und Industrialisierungsprojekten hinsichtlich Lieferantenqualität, Herstellbarkeit und Qualitätsplanung.\n\n• Sicherstellung der Einhaltung von Qualitäts-, Umwelt- und Nachhaltigkeitsanforderungen entlang der Lieferkette.\n\n• Eskalationsmanagement bei kritischen Qualitäts- und Lieferproblemen sowie Moderation von Verbesserungsworkshops beim Lieferanten.\n\n• Erstellung von Qualitätsreports und regelmäßige Berichterstattung an den Director Quality Management.\n\n• Abgeschlossene technische Ausbildung sowie mehrjährige relevante Berufserfahrung im Qualitäts- oder Lieferantenmanagement und Auditierung.\n\n• Erfahrung in der Qualitätsabsicherung von mechanischen Bauteilen, Kunststoffspritzgussteilen, sowie Oberflächentechnik werden vorausgesetzt.\n\n• Sehr gute Kenntnisse von Produktionsabläufen in der mechanischen Bearbeitung und/oder Kunststoffverarbeitung.\n\n• Fundierte Erfahrung mit Qualitätsmethoden wie APQP, PPAP, FMEA, SPC und strukturierten Problemlösungsmethoden.\n\n• Profunde Kenntnisse der Managementsysteme ISO 9001 und ISO 14001 sowie idealerweise IATF 16949.\n\n• Sicherer Umgang mit Microsoft Office; Kenntnisse im SAP-QM-Umfeld sind von Vorteil.\n\n• Verhandlungssichere Deutsch- und Englischkenntnisse; Französischkenntnisse sind ein zusätzliches Plus.\n\n• Reisebereitschaft für Lieferantenbesuche und Audits im In- und Ausland (ca. 30-40 %).\n\n• Hohes Maß an Eigeninitiative, Durchsetzungsvermögen sowie ausgeprägte Kommunikations- und Moderationsfähigkeiten.\n\n• Analytische, strukturierte und lösungsorientierte Arbeitsweise.\n\nDas bieten wir:\n\n• Ein global tätiges Schweizer Familienunternehmen mit sehr guter Marktposition und innovativen hochleistungsfähigen Lösungen\n\n• Eine wertschätzende Unternehmenskultur und motivierte Mitarbeitende, die mit Ihnen die täglichen Herausforderungen bewältigen\n\n• Die Vorteile eines mittelständischen Unternehmens als auch die eines internationalen Konzerns\n\n• Die Möglichkeit an zukunftsorientierten Technologien mitzuwirken\n\n• Viele weitere Benefits wie flexible Arbeitszeiten, vielfältiges internes Weiterbildungsangebot, Parkplätze, zusätzliche Brückentage, moderne Arbeitsplätze und vieles mehr\n\n#LI-PR1\n\nHinweis für Personalvermittler:\nWir arbeiten bei der Besetzung unserer Position nicht mit Personaldienstleistern oder Personalvermittlungen zusammen. Bitte sehen Sie daher von der unaufgeforderten Zusendung von Kandidatenprofilen ab. Vielen Dank für Ihr Verständnis.",
+        "fr": "• Soutien, qualification et développement continu des fournisseurs nationaux et internationaux pendant la phase de projet, de démarrage et de série.\n\n• Participation à la sélection des nouveaux fournisseurs et approbation des procédés de production et des produits selon les normes APQP et PPAP.\n\n• Planification et mise en œuvre des audits des fournisseurs selon VDA 6.3, ISO 9001/14001 et exigences internes.\n\n• Effectuer des analyses et des évaluations des risques potentiels pour les fournisseurs nouveaux et existants\n\n• Analyse des indicateurs de qualité et dérivation et mise en œuvre de mesures d'amélioration durable.\n\n• Appui aux projets de développement et d'industrialisation en termes de qualité des fournisseurs, de fabrication et de planification de la qualité.\n\n• Assurer le respect des exigences de qualité, d'environnement et de durabilité tout au long de la chaîne d'approvisionnement.\n\n• Gestion de l'escalation pour les problèmes critiques de qualité et de livraison ainsi que modération des ateliers d'amélioration au fournisseur.\n\n• Préparation de rapports sur la qualité et de rapports réguliers au directeur, Gestion de la qualité.\n\n• Formation technique complétée et plusieurs années d'expérience professionnelle pertinente dans la gestion et la vérification de la qualité ou des fournisseurs.\n\n• Une expérience dans l'assurance de la qualité des composants mécaniques, les pièces moulées par injection en plastique, ainsi que la technologie de surface sont nécessaires.\n\n• Très bonne connaissance des processus de production dans le traitement mécanique et/ou le traitement des plastiques.\n\n• Expérience approfondie des méthodes de qualité telles que l'APQP, le PPAP, le FMEA, le CPS et les méthodes structurées de résolution de problèmes.\n\n• Connaissance approfondie des systèmes de gestion ISO 9001 et ISO 14001 ainsi que idéalement IATF 16949.\n\n• Utilisation sûre de Microsoft Office; la connaissance dans l'environnement SAP QM est un avantage.\n\n• Connaissance négociable de l'allemand et de l'anglais; Connaissance du français est un plus.\n\n• Volonté de voyager pour des visites de fournisseurs et des vérifications au pays et à l'étranger (environ 30 à 40 %).\n\n• Un haut niveau d'initiative, d'affirmation et de communication et de modération.\n\n• Méthode de travail analytique, structurée et axée sur la solution.\n\nVoici ce que nous offrons :\n\n• Une entreprise familiale suisse mondialement active avec une très bonne position sur le marché et des solutions innovantes et performantes\n\n• Une culture d'entreprise reconnaissante et des employés motivés qui répondent aux défis quotidiens avec vous\n\n• Les avantages d'une entreprise de taille moyenne ainsi que ceux d'un groupe international\n\n• L'occasion de participer aux technologies orientées vers l'avenir\n\n• Beaucoup d'autres avantages tels que des horaires de travail flexibles, une formation interne diversifiée, le stationnement, des journées supplémentaires de pont, des lieux de travail modernes et bien plus encore\n\nN°LI-PR1\n\nNote pour les recruteurs :\nNous ne coopérons pas avec les fournisseurs de services de personnel ou les agences de recrutement pour combler notre poste. Veuillez vous abstenir d'envoyer des profils de candidats non sollicités. Merci de votre compréhension."
+      },
+      "needsRetranslation": false,
+      "location": "Allschwil, , Switzerland",
+      "canton": "BL",
+      "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000165703473-supplier-quality-engineer-lieferantenmanagement-m-w-d-?oga=true",
+      "source": "Stäubli Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-26T10:17:38.340Z",
+      "addressLocality": "Allschwil",
+      "addressRegion": "BL",
+      "streetAddress": "Stockbrunnenrain 8",
+      "postalCode": "4123",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industria / Meccatronica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-07T09:26:34.622Z",
+      "postedDate": "2026-12-07T09:26:34.622Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/StaubliGroup/744000165703473-supplier-quality-engineer-lieferantenmanagement-m-w-d-?oga=true",
+      "jobReqId": "744000165703473",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland"
+        ],
+        "en": [
+          "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland"
+        ],
+        "fr": [
+          "supplier-quality-engineer-lieferantenmanagement-m-w-d-staubli-allschwil-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:59:27.739Z",
+      "salaryMin": 70000,
+      "salaryMax": 102500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70000,
+          "maxValue": 102500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-07T10:17:38.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -537,7 +622,7 @@
       "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000159556359-division-procurement-controller?oga=true",
       "source": "Stäubli Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:08:44.481Z",
+      "crawledAt": "2026-12-26T10:17:38.339Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "streetAddress": "Stockbrunnenrain 8",
@@ -587,7 +672,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T22:08:44.481Z",
+      "validThrough": "2027-02-02T10:17:38.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -621,7 +706,7 @@
       "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000166129199-product-manger-power-transmission-distribution-m-w-d-?oga=true",
       "source": "Stäubli Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:08:44.480Z",
+      "crawledAt": "2026-12-26T10:17:38.335Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "streetAddress": "Stockbrunnenrain 8",
@@ -683,92 +768,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:08:44.480Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "staubli-4526fe89f2bb",
-      "slug": "ingegnere-di-progettazione-m-f-d-staubli-allschwil-switzerland",
-      "slugByLocale": {
-        "it": "ingegnere-di-progettazione-m-f-d-staubli-allschwil-switzerland",
-        "en": "design-engineer-m-f-d-staubli-allschwil-switzerland",
-        "de": "konstrukteur-m-w-d-staubli-allschwil-switzerland",
-        "fr": "konstrukteur-m-w-d-staubli-allschwil"
-      },
-      "company": "Stäubli",
-      "companyKey": "staubli",
-      "companyDomain": "staubli.com",
-      "title": "Konstrukteur (m/w/d)",
-      "titleByLocale": {
-        "it": "Ingegnere di progettazione (m/f/d)",
-        "en": "Design engineer (m/f/d)",
-        "de": "Konstrukteur (m/w/d)",
-        "fr": "Ingénieur de conception (h/f/d)"
-      },
-      "description": "Sie begeistern sich für Technik und möchten innovative Produkte aktiv mitgestalten? Als Konstrukteur (m/w/d) entwickeln Sie intelligente Lösungen für unsere elektrischen Steckverbinder und begleiten Projekte von der Idee bis zur Markteinführung. Dabei erwarten Sie spannende technische Herausforderungen, ein internationales Umfeld und die Möglichkeit, eigene Ideen einzubringen und umzusetzen.\n\n• Entwicklung neuer sowie Weiterentwicklung bestehender elektrischer Steckverbinder\n\n• Umsetzung von Kundenanforderungen sowie Lasten- und Pflichtenheften in innovative und wirtschaftliche Produktlösungen\n\n• Eigenständige Planung und Bearbeitung von Entwicklungsprojekten sowie Koordination technischer Arbeitspakete\n\n• Identifikation technischer Herausforderungen und Erarbeitung nachhaltiger Lösungsansätze in enger Zusammenarbeit mit internen Schnittstellen\n\n• Mitwirkung bei Risikoanalysen, FMEAs, technischen Untersuchungen sowie der Verifizierung und Validierung von Produktentwicklungen\n\n• Technische Beratung von Kunden, Produktmanagement und internen Fachbereichen sowie Erstellung und Pflege technischer Dokumentationen und Montageanleitungen\n\n• Abgeschlossene technische Ausbildung mit Weiterbildung oder Studium im Bereich Maschinenbau, Konstruktion oder einer vergleichbaren Fachrichtung\n\n• Mehrjährige Erfahrung in der Konstruktion und Produktentwicklung, idealerweise im industriellen Umfeld\n\n• Sicherer Umgang mit 3D-CAD-Systemen, vorzugsweise Autodesk Inventor\n\n• Ausgeprägtes technisches Verständnis sowie die Fähigkeit, technische Herausforderungen selbstständig zu analysieren und praxisgerechte Lösungen zu entwickeln\n\n• Strukturierte, eigenverantwortliche und lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke sowie Freude an der Zusammenarbeit in interdisziplinären und internationalen Teams\n\n• Sehr gute Deutsch- und gute Englischkenntnisse in Wort und Schrift\n\n• Erfahrung mit Simulations- und Berechnungstools (z. B. ANSYS) sind von Vorteil\n\nDas bieten wir:\n\n• Ein global tätiges Schweizer Familienunternehmen mit sehr guter Marktposition und innovativen hochleistungsfähigen Lösungen\n\n• Eine wertschätzende Unternehmenskultur und motivierte Mitarbeitende, die mit Ihnen die täglichen Herausforderungen bewältigen\n\n• Die Vorteile eines mittelständischen Unternehmens als auch die eines internationalen Konzerns\n\n• Die Möglichkeit an zukunftsorientierten Technologien mitzuwirken\n\n• Viele weitere Benefits wie flexible Arbeitszeiten, vielfältiges internes Weiterbildungsangebot, Parkplätze, zusätzliche Brückentage, moderne Arbeitsplätze und vieles mehr\n\nSie sind ein echter Team-Player (m/w/d) und bereit für neue Herausforderungen? Dann freuen wir uns auf Ihre Bewerbung!\n\n#LI-GB1",
-      "descriptionByLocale": {
-        "it": "Sei entusiasta della tecnologia e vuoi modellare attivamente prodotti innovativi? Come designer (m/f/d), svilupperai soluzioni intelligenti per i nostri connettori elettrici e accompagnerai progetti dall'idea al lancio del mercato. Vi attendono interessanti sfide tecniche, un ambiente internazionale e l'opportunità di contribuire e implementare le vostre idee.\n\n• Sviluppo di nuovi e ulteriori sviluppi dei connettori elettrici esistenti\n\n• Attuazione dei requisiti e delle specifiche dei clienti in soluzioni innovative ed economiche dei prodotti\n\n• Pianificazione e elaborazione indipendenti di progetti di sviluppo e coordinamento dei pacchetti di lavoro tecnici\n\n• Identificazione delle sfide tecniche e sviluppo di soluzioni sostenibili in stretta collaborazione con le interfacce interne\n\n• Partecipazione all'analisi dei rischi, alle FMEA, alle indagini tecniche e alla verifica e validazione degli sviluppi dei prodotti\n\n• Consulenza tecnica ai clienti, alla gestione dei prodotti e alle aree specialistiche interne, nonché preparazione e manutenzione di documentazione tecnica e istruzioni di montaggio\n\n• Formazione tecnica completa con ulteriore istruzione o studi in ingegneria meccanica, progettazione o specializzazione equivalente\n\n• Diversi anni di esperienza nel design e nello sviluppo del prodotto, idealmente nell'ambiente industriale\n\n• Gestione sicura dei sistemi CAD 3D, preferibilmente Autodesk Inventor\n\n• Forte comprensione tecnica e la capacità di analizzare in modo indipendente le sfide tecniche e sviluppare soluzioni pratiche\n\n• Metodo di lavoro strutturato, indipendente e orientato alla soluzione\n\n• Forza della comunicazione e del godimento del lavoro in team interdisciplinari e internazionali\n\n• Molto buone competenze in tedesco e buona inglese in parola e scrittura\n\n• L'esperienza con strumenti di simulazione e calcolo (ad esempio ANSYS) è un vantaggio\n\nQuesto è ciò che offriamo:\n\n• Un business familiare svizzero attivo a livello mondiale con una posizione di mercato molto buona e soluzioni innovative ad alte prestazioni\n\n• Una cultura aziendale apprezzativa e dipendenti motivati che soddisfano le sfide quotidiane con voi\n\n• I vantaggi di una società di medie dimensioni e di un gruppo internazionale\n\n• L'opportunità di partecipare a tecnologie orientate al futuro\n\n• Molti altri vantaggi come orari di lavoro flessibili, formazione interna diversificata, parcheggio, giorni di ponti aggiuntivi, luoghi di lavoro moderni e molto altro\n\nSei un vero giocatore di squadra (m/f/d) e pronto per nuove sfide? Attendiamo con ansia la vostra applicazione!\n\n#LI-GB1",
-        "en": "Are you enthusiastic about technology and would like to actively shape innovative products? As a designer (m/f/d), you will develop intelligent solutions for our electrical connectors and accompany projects from idea to market launch. Exciting technical challenges await you, an international environment and the opportunity to contribute and implement your own ideas.\n\n• Development of new and further development of existing electrical connectors\n\n• Implementation of customer requirements and specifications into innovative and economical product solutions\n\n• Independent planning and processing of development projects as well as coordination of technical work packages\n\n• Identification of technical challenges and development of sustainable solutions in close cooperation with internal interfaces\n\n• Participation in risk analysis, FMEAs, technical investigations and the verification and validation of product developments\n\n• Technical advice to customers, product management and internal specialist areas as well as preparation and maintenance of technical documentation and assembly instructions\n\n• Completed technical training with further education or studies in mechanical engineering, design or equivalent specialisation\n\n• Several years of experience in design and product development, ideally in the industrial environment\n\n• Safe handling of 3D CAD systems, preferably Autodesk Inventor\n\n• Strong technical understanding and the ability to independently analyze technical challenges and develop practical solutions\n\n• Structured, independent and solution-oriented working method\n\n• Strength of communication and enjoyment of working in interdisciplinary and international teams\n\n• Very good German and good English skills in word and writing\n\n• Experience with simulation and calculation tools (e.g. ANSYS) is an advantage\n\nThis is what we offer:\n\n• A globally active Swiss family business with a very good market position and innovative high-performance solutions\n\n• An appreciative company culture and motivated employees who meet the daily challenges with you\n\n• The advantages of a medium-sized company as well as that of an international group\n\n• The opportunity to participate in future-oriented technologies\n\n• Many other benefits such as flexible working hours, diverse internal training, parking, additional bridge days, modern workplaces and much more\n\nAre you a real team player (m/f/d) and ready for new challenges? We look forward to your application!\n\n#LI-GB1",
-        "de": "Sie begeistern sich für Technik und möchten innovative Produkte aktiv mitgestalten? Als Konstrukteur (m/w/d) entwickeln Sie intelligente Lösungen für unsere elektrischen Steckverbinder und begleiten Projekte von der Idee bis zur Markteinführung. Dabei erwarten Sie spannende technische Herausforderungen, ein internationales Umfeld und die Möglichkeit, eigene Ideen einzubringen und umzusetzen.\n\n• Entwicklung neuer sowie Weiterentwicklung bestehender elektrischer Steckverbinder\n\n• Umsetzung von Kundenanforderungen sowie Lasten- und Pflichtenheften in innovative und wirtschaftliche Produktlösungen\n\n• Eigenständige Planung und Bearbeitung von Entwicklungsprojekten sowie Koordination technischer Arbeitspakete\n\n• Identifikation technischer Herausforderungen und Erarbeitung nachhaltiger Lösungsansätze in enger Zusammenarbeit mit internen Schnittstellen\n\n• Mitwirkung bei Risikoanalysen, FMEAs, technischen Untersuchungen sowie der Verifizierung und Validierung von Produktentwicklungen\n\n• Technische Beratung von Kunden, Produktmanagement und internen Fachbereichen sowie Erstellung und Pflege technischer Dokumentationen und Montageanleitungen\n\n• Abgeschlossene technische Ausbildung mit Weiterbildung oder Studium im Bereich Maschinenbau, Konstruktion oder einer vergleichbaren Fachrichtung\n\n• Mehrjährige Erfahrung in der Konstruktion und Produktentwicklung, idealerweise im industriellen Umfeld\n\n• Sicherer Umgang mit 3D-CAD-Systemen, vorzugsweise Autodesk Inventor\n\n• Ausgeprägtes technisches Verständnis sowie die Fähigkeit, technische Herausforderungen selbstständig zu analysieren und praxisgerechte Lösungen zu entwickeln\n\n• Strukturierte, eigenverantwortliche und lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke sowie Freude an der Zusammenarbeit in interdisziplinären und internationalen Teams\n\n• Sehr gute Deutsch- und gute Englischkenntnisse in Wort und Schrift\n\n• Erfahrung mit Simulations- und Berechnungstools (z. B. ANSYS) sind von Vorteil\n\nDas bieten wir:\n\n• Ein global tätiges Schweizer Familienunternehmen mit sehr guter Marktposition und innovativen hochleistungsfähigen Lösungen\n\n• Eine wertschätzende Unternehmenskultur und motivierte Mitarbeitende, die mit Ihnen die täglichen Herausforderungen bewältigen\n\n• Die Vorteile eines mittelständischen Unternehmens als auch die eines internationalen Konzerns\n\n• Die Möglichkeit an zukunftsorientierten Technologien mitzuwirken\n\n• Viele weitere Benefits wie flexible Arbeitszeiten, vielfältiges internes Weiterbildungsangebot, Parkplätze, zusätzliche Brückentage, moderne Arbeitsplätze und vieles mehr\n\nSie sind ein echter Team-Player (m/w/d) und bereit für neue Herausforderungen? Dann freuen wir uns auf Ihre Bewerbung!\n\n#LI-GB1",
-        "fr": "Êtes-vous enthousiaste à l'égard de la technologie et souhaitez-vous façonner activement des produits innovants? En tant que designer (h/f/d), vous développerez des solutions intelligentes pour nos connecteurs électriques et accompagnerez les projets de l'idée au lancement du marché. Des défis techniques passionnants vous attendent, un environnement international et l'occasion de contribuer et de mettre en œuvre vos propres idées.\n\n• Développement de nouveaux connecteurs électriques existants\n\n• Mise en œuvre des exigences et spécifications du client dans des solutions de produits innovantes et économiques\n\n• Planification et traitement indépendants des projets de développement et coordination des travaux techniques\n\n• Identification des défis techniques et mise au point de solutions durables en étroite coopération avec les interfaces internes\n\n• Participation à l'analyse des risques, aux FMEA, aux enquêtes techniques et à la vérification et à la validation de l'évolution des produits\n\n• Conseils techniques aux clients, gestion de produits et domaines spécialisés internes ainsi que préparation et maintenance de la documentation technique et des instructions de montage\n\n• Formation technique complétée avec formation continue ou études en génie mécanique, conception ou spécialisation équivalente\n\n• Plusieurs années d'expérience dans le design et le développement de produits, idéalement dans l'environnement industriel\n\n• Gestion sûre des systèmes CAO 3D, de préférence Autodesk Inventor\n\n• Une bonne compréhension technique et la capacité d'analyser indépendamment les défis techniques et de développer des solutions pratiques\n\n• Méthode de travail structurée, indépendante et axée sur la solution\n\n• Force de communication et plaisir de travailler dans des équipes interdisciplinaires et internationales\n\n• Très bonne maîtrise de l'allemand et de l'anglais en paroles et en écriture\n\n• L'expérience des outils de simulation et de calcul (p. ex.\n\nVoici ce que nous offrons:\n\n• Une entreprise familiale suisse mondialement active avec une très bonne position sur le marché et des solutions innovantes et performantes\n\n• Une culture d'entreprise reconnaissante et des employés motivés qui répondent aux défis quotidiens avec vous\n\n• Les avantages d'une entreprise de taille moyenne ainsi que ceux d'un groupe international\n\n• L'occasion de participer aux technologies orientées vers l'avenir\n\n• Beaucoup d'autres avantages tels que des horaires de travail flexibles, une formation interne diversifiée, le stationnement, des journées supplémentaires de pont, des lieux de travail modernes et bien plus encore\n\nÊtes-vous un vrai joueur d'équipe (h/f/d) et prêt pour de nouveaux défis? Nous attendons avec impatience votre candidature!\n\n#LI-GB1"
-      },
-      "needsRetranslation": false,
-      "location": "Allschwil, , Switzerland",
-      "canton": "BL",
-      "url": "https://jobs.smartrecruiters.com/StaubliGroup/744000158275420-konstrukteur-m-w-d-?oga=true",
-      "source": "Stäubli Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:08:44.477Z",
-      "addressLocality": "Allschwil",
-      "addressRegion": "BL",
-      "streetAddress": "Stockbrunnenrain 8",
-      "postalCode": "4123",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industria / Meccatronica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-28T12:02:45.835Z",
-      "postedDate": "2026-10-28T12:02:45.835Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/StaubliGroup/744000158275420-konstrukteur-m-w-d-?oga=true",
-      "jobReqId": "744000158275420",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "konstrukteur-m-w-d-staubli-allschwil-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "konstrukteur-m-w-d-staubli-allschwil-switzerland"
-        ],
-        "en": [
-          "konstrukteur-m-w-d-staubli-allschwil-switzerland"
-        ],
-        "fr": [
-          "konstrukteur-m-w-d-staubli-allschwil-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-10-28T20:16:51.451Z",
-      "salaryMin": 70000,
-      "salaryMax": 102500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70000,
-          "maxValue": 102500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T22:08:44.477Z",
+      "validThrough": "2027-03-09T10:17:38.335Z",
       "validThroughSource": "last-observed-window"
     }
   ]
