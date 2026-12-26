@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import {
   finalizeTranslatedText,
+  translateJobSectionLabel,
   maskProtectedTokens,
   normalizeGermanGenderForms,
   normalizeProtectedTokenSentinels,
@@ -386,6 +387,8 @@ export async function translateTextWithLocalPipeline({
     : rawClean;
   if (!clean) return '';
   if (sourceLang === targetLang) return clean;
+  const sectionLabel = kind === 'description' && translateJobSectionLabel(clean, targetLang);
+  if (sectionLabel) return sectionLabel;
   if (!hasProviderConfigured()) return '';
   // Protected TOKENS: mask DACH gender trigraphs ("(m/w/d)") before any local
   // provider sees them — NLLB/LibreTranslate/Ollama expand the letters as words
@@ -393,7 +396,7 @@ export async function translateTextWithLocalPipeline({
   // input byte-identical when there is nothing to protect, so the provider
   // payload is unchanged for text without a trigraph — no `tokens.length`
   // branch is needed to keep the common case untouched.
-  const { text: providerInput, tokens: protectedTokens } = maskProtectedTokens(clean);
+  const { text: providerInput, tokens: protectedTokens } = maskProtectedTokens(clean, { protectTitleLocation: kind === 'title' });
   // Protected TERMS: the glossary corrects meaning-inverted MT output (e.g.
   // German "Nachtwache" → IT "orologio notturno") that passes every language
   // gate. Applied — together with the token restore and the placeholder strip —
@@ -409,10 +412,11 @@ export async function translateTextWithLocalPipeline({
     fieldType,
     protectedTokens,
   });
-  const key = buildMemoryKey({ text: clean, sourceLang, targetLang, kind, context });
+  const key = buildMemoryKey({ text: providerInput, sourceLang, targetLang, kind, context });
   const memoized = getMemoryEntry(key);
   if (memoized && passesQualityGate({ sourceText: clean, candidate: memoized, kind, minChars })) {
-    return finalize(memoized);
+    const finalized = finalize(memoized);
+    if (finalized) return finalized;
   }
 
   let bestDraft = '';
@@ -421,6 +425,8 @@ export async function translateTextWithLocalPipeline({
       const candidate = normalizeParagraphs(await provider.fn({ text: providerInput, sourceLang, targetLang, kind, context }));
       if (!candidate) continue;
       if (passesQualityGate({ sourceText: clean, candidate, kind, minChars })) {
+        const finalized = finalize(candidate);
+        if (!finalized) continue;
         stats.providerHits[provider.name] += 1;
         setMemoryEntry(key, candidate, {
           provider: provider.name,
@@ -429,7 +435,7 @@ export async function translateTextWithLocalPipeline({
           targetLang,
           sourceHash: sha256(clean),
         });
-        return finalize(candidate);
+        return finalized;
       }
       bestDraft = candidate;
       stats.providerFailures[provider.name] += 1;

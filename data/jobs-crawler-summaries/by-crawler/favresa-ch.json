@@ -1,45 +1,30 @@
 {
   "key": "favresa-ch",
   "label": "Favre SA",
-  "generatedAt": "2026-12-26T10:50:33.600Z",
+  "generatedAt": "2026-12-26T19:23:46.647Z",
   "total": 0,
-  "discovered": null,
+  "discovered": 0,
   "parsed": 0,
-  "lastFetchOutcome": "source_extraction_failed",
-  "fetchReceipt": {
-    "specKey": "favresa-ch",
-    "seedUrls": [
-      "https://www.groupe-r.ch/emploi.html?id=19"
-    ],
-    "phase": "listing",
-    "pages": 1,
-    "httpStatuses": [
-      {
-        "status": 404,
-        "url": "https://www.groupe-r.ch/emploi.html?id=19"
-      }
-    ],
-    "listingTerminalStatus": 404,
-    "listingCompletion": null,
-    "proxiedBy": [],
-    "fetchOutcome": null,
-    "fetchDetail": "Prospector fetch failed for https://www.groupe-r.ch/emploi.html?id=19: HTTP 404"
-  },
+  "lastFetchOutcome": null,
+  "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "source-extraction-failed",
   "written": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
+  "durationMs": 3737,
+  "avgDurationMs": 3737,
+  "durationHistory": [
+    3737
+  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "earlyExit": true,
-  "exitCode": 0,
-  "failureStage": "unknown",
-  "failureKind": "unknown",
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "82598a620f63824bbeb43550e9ae1fcfb29223ae"
 }

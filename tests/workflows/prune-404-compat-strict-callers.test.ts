@@ -31,9 +31,9 @@ describe('404 compatibility prune workflow callers', () => {
 
   it('runs global and route-family safety guards before writing a pruned snapshot', () => {
     const source = fs.readFileSync(path.join(ROOT, PRUNE_SCRIPT), 'utf-8');
-    const globalGuardIndex = source.indexOf('assertCompatPruneSafety(before.length, kept.length');
+    const globalGuardIndex = source.indexOf('assertCompatPruneSafety(previousTotalPaths, totalPaths');
     const familyGuardIndex = source.indexOf('assertCompatPruneFamilySafety(familyTotals, familyDropped');
-    const writeIndex = source.indexOf('writeCompatPaths({ ...data, paths: kept }, ROOT)');
+    const writeIndex = source.indexOf('prepared.commit(prepared.previousMetadata.lastUpdated)');
 
     expect(globalGuardIndex).toBeGreaterThan(-1);
     expect(familyGuardIndex).toBeGreaterThan(globalGuardIndex);

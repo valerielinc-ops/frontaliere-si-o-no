@@ -52,6 +52,7 @@ import { calculateSimulation } from '@/services/calculationService';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { DEFAULT_INPUTS } from '@/constants';
+import { withDerivedHousehold } from '@/services/calculatorHousehold';
 import type { SimulationInputs } from '@/types';
 import Autocomplete from '@/components/shared/Autocomplete';
 
@@ -737,7 +738,7 @@ const UserProfile: React.FC = () => {
  customExchangeRate: fxRate,
  ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear(),
  };
- return calculateSimulation(simInputs);
+ return calculateSimulation(withDerivedHousehold(DEFAULT_INPUTS, simInputs));
  } catch {
  return null;
  }
@@ -1553,7 +1554,7 @@ const UserProfile: React.FC = () => {
     detail={quickSimResult ? (
      <span className="block tabular-nums">
       <span className="block">{Math.round(quickSimResult.chResident.netIncomeMonthly).toLocaleString('de-CH')} CHF · {Math.round(quickSimResult.itResident.netIncomeMonthly).toLocaleString('de-CH')} EUR</span>
-      <span className="mt-1 block text-xs font-medium text-warning">EUR/CHF {fxRate.toFixed(4)} · {t('profile.widget.live')}</span>
+      <span className="mt-1 block text-xs font-medium text-warning">1 CHF = {fxRate.toFixed(4)} EUR · {t('profile.widget.live')}</span>
      </span>
     ) : t('profile.dashboard.financeEmpty')}
     action={t('profile.dashboard.financeAction')}

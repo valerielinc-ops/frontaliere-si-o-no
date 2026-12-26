@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   classifyLiveJobCandidate,
+  hasConfirmedExpiredJobArchive,
   crawlIsAfterBuild,
   extractRichResultsIssues,
   isLikelyJobDetailUrl,
@@ -94,6 +95,50 @@ describe('post-deploy SEO verification', () => {
     expect(hasJobOrphanNoindexBridgeMarker('<meta data-name=frontaliereticino-bridge data-content=job-orphan-noindex>')).toBe(false);
     expect(hasJobOrphanNoindexBridgeMarker('<script>const fake = "<meta name=frontaliereticino-bridge content=job-orphan-noindex>";</script>')).toBe(false);
     expect(hasJobOrphanNoindexBridgeMarker('<meta name="frontaliereticino-bridge content=job-orphan-noindex>')).toBe(false);
+  });
+
+  it('recognizes only the matching expired page and keeps an active sitemap contradiction visible', () => {
+    const path = '/cerca-lavoro-ticino/project-manager-delle-comunicazione-ail-lugano/';
+    const pageUrl = `https://frontaliereticino.ch${path}`;
+    const noindex = '<meta name=robots content=noindex,follow>';
+    const marker = `<main data-expired-static-body=true data-expired-static-path="${path}"></main>`;
+    const body = `<link rel=canonical href="${pageUrl}">${marker.replace('</main>', '<article class="ft-expired-page"></article></main>')}`;
+    const live = inspectLiveJobPostingHtml(`${noindex}${body}`);
+    const inventory = new Map([['https://frontaliereticino.ch/cerca-lavoro-ticino/other-vacancy/', true]]);
+
+    expect(classifyLiveJobCandidate(pageUrl, live, inventory))
+      .toMatchObject({ issue: 'missing-jobposting', skipped: false, shouldInspect: true });
+    const buildTimestamp = Date.parse('2026-12-26T13:28:57.130Z');
+    const inspection = {
+      canonical: pageUrl,
+      crawlTime: '2026-12-26T16:46:04Z',
+      indexingState: 'BLOCKED_BY_META_TAG',
+      pageFetchState: 'SUCCESSFUL',
+    };
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, undefined, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { error: 'quota' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { error: 'request-failed' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inspection, buildTimestamp)).toBe(true);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inspection, buildTimestamp + 86_400_000)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, inspection, undefined)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { ...inspection, canonical: 'https://frontaliereticino.ch/' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { ...inspection, pageFetchState: 'SOFT_404' }, buildTimestamp)).toBe(false);
+    expect(hasConfirmedExpiredJobArchive(pageUrl, live, { ...inspection, indexingState: 'INDEXING_ALLOWED' }, buildTimestamp)).toBe(false);
+    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(noindex + marker), inventory).issue)
+      .toBe('missing-jobposting');
+    expect(classifyLiveJobCandidate(pageUrl, live, new Map()).issue).toBe('missing-jobposting');
+    const truncated = parseLiveJobSitemapSignals('<urlset><url><loc>https://frontaliereticino.ch/other/</loc></url>');
+    expect(classifyLiveJobCandidate(pageUrl, live, truncated).issue).toBe('missing-jobposting');
+    const genericUrlset = parseLiveJobSitemapSignals('<urlset><url><loc>https://frontaliereticino.ch/other/</loc></url></urlset>');
+    expect(classifyLiveJobCandidate(pageUrl, live, genericUrlset).issue).toBe('missing-jobposting');
+    expect(classifyLiveJobCandidate(pageUrl, live, new Map([[pageUrl, true]])))
+      .toMatchObject({ issue: 'missing-jobposting', inspectArchive: false, skipped: false });
+    expect(classifyLiveJobCandidate(pageUrl, { ...live, expiredStaticPath: '/wrong/' }, inventory).issue)
+      .toBe('missing-jobposting');
+    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(`${noindex}<!--${body}-->`), inventory).issue)
+      .toBe('missing-jobposting');
+    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(body), inventory).issue)
+      .toBe('missing-jobposting');
   });
 
   it('does not exempt an unowned noindex detail-shaped response', () => {

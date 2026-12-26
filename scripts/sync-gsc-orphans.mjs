@@ -38,9 +38,8 @@ import { JOB_BOARD_SEGMENT_RX, JOB_BOARD_SECTION_GSC_STEMS } from './lib/jobBoar
 import { stripScriptsAndStyles } from './lib/crawler-template.mjs';
 import { assertCompatFloor } from './lib/compat-paths-floor-guard.mjs';
 import {
-  readCompatPathsStrict,
-  readCompatPathsStrictWithManifestRepair,
-  writeCompatPaths,
+  forEachCompatPathsStrict,
+  prepareCompatPaths,
 } from './lib/compat-paths-store.mjs';
 import { readAllKnownJobSlugs, writeAllKnownJobSlugs } from './lib/all-known-job-slugs-store.mjs';
 import {
@@ -1257,13 +1256,10 @@ async function main() {
   // Search Analytics (no impressions/clicks). They get thin "Pagina archiviata" compat
   // pages at build time — feeding them into the orphan pipeline gives them proper
   // soft-landing pages with enriched content instead.
-  // Sharded accumulator (issue #2988): logical {paths} spread across shards;
-  // always go through readCompatPathsStrict/writeCompatPaths, never a single file.
+  // Read the cohort shard by shard. The accumulated orphan records are the
+  // output of this pass; the raw compatibility store need not stay in memory.
   const compatPathsFile = dataPath('seo-404-compat');
-  const compatData = !DRY_RUN
-    ? readCompatPathsStrictWithManifestRepair(ROOT).data
-    : readCompatPathsStrict(ROOT);
-  if (compatData?.paths && Array.isArray(compatData.paths)) {
+  {
     // Canton-aware: the previous regex matched ONLY the four Ticino sections,
     // so every non-TI compat job path (grigioni, vallese, zurigo, soletta, …)
     // skipped this enrichment step and its soft-landing page degraded to
@@ -1284,18 +1280,18 @@ async function main() {
     }
     let compatAdded = 0;
     let compatFolded = 0;
-    for (const p of compatData.paths) {
+    await forEachCompatPathsStrict(ROOT, (p) => {
       const m = String(p || '').match(COMPAT_JOB_RE);
-      if (!m) continue;
+      if (!m) return;
       const slug = m[1].toLowerCase();
-      if (!slug || SKIP_RE.test(slug)) continue;
+      if (!slug || SKIP_RE.test(slug)) return;
       const locale = detectLocaleFromPath(p);
-      if (knownSlugs.has(slug)) continue;
+      if (knownSlugs.has(slug)) return;
       const normalizedPath = p.replace(/\/$/, '');
       const existing = bySlug.get(slug);
       if (existing) {
         if (recordCompatObservation(existing, locale, normalizedPath)) compatFolded++;
-        continue;
+        return;
       }
       const entry = {
         slug,
@@ -1310,7 +1306,10 @@ async function main() {
       bySlug.set(slug, entry);
       orphans.push(entry);
       compatAdded++;
-    }
+    }, {
+      allowStaleManifest: !DRY_RUN,
+      repairExactCrossShardDuplicates: !DRY_RUN,
+    });
     if (compatAdded > 0 || compatFolded > 0) {
       console.log(
         `  📋 GSC-404 compat paths: ${compatAdded} supplementary orphans added, ` +
@@ -1378,7 +1377,6 @@ async function main() {
   // Add both slug-based paths AND any already-tracked locale-specific paths
   let feedbackAdded = 0;
   if (!DRY_RUN) {
-    const existingCompatPaths = new Set((compatData?.paths || []).filter(Boolean));
     const trackingData = readAllKnownJobSlugs(ROOT);
 
     // Build reverse index: locale path → tracking entry
@@ -1398,66 +1396,54 @@ async function main() {
     // `/en/find-jobs-graubunden/...` had no page to land on and 404'd.
     const cityIndex = buildCityCantonIndex();
 
-    for (const o of orphans) {
-      // Skip enrichment-only entries (already in tracking, no new compat paths needed)
-      if (o.source === 'enrichment-only') continue;
-      // 1. Add basic slug × 4 locale paths — canton-aware where possible,
-      //    falling back to legacy Ticino-only shape for unresolvable slugs.
-      const inferred = buildOrphanLocalePaths(
-        { slug: o.slug, path: o.path },
-        { cityIndex, pathHints: trackingData[o.slug] },
-      );
-      const basicPaths = [inferred.it, inferred.en, inferred.de, inferred.fr];
-      for (const p of basicPaths) {
-        if (!existingCompatPaths.has(p)) {
-          existingCompatPaths.add(p);
-          feedbackAdded++;
-        }
-      }
+    function* feedbackPaths() {
+      for (const o of orphans) {
+        // Skip enrichment-only entries (already in tracking, no new compat paths needed)
+        if (o.source === 'enrichment-only') continue;
+        // 1. Add basic slug × 4 locale paths — canton-aware where possible,
+        //    falling back to legacy Ticino-only shape for unresolvable slugs.
+        const inferred = buildOrphanLocalePaths(
+          { slug: o.slug, path: o.path },
+          { cityIndex, pathHints: trackingData[o.slug] },
+        );
+        const basicPaths = [inferred.it, inferred.en, inferred.de, inferred.fr];
+        yield* basicPaths;
 
-      // 2. If this slug is a tracking key, add its (possibly translated) locale paths
-      if (trackingData[o.slug]) {
-        for (const locale of ['it', 'en', 'de', 'fr']) {
-          const tracked = trackingData[o.slug][locale];
-          if (tracked && !existingCompatPaths.has(tracked)) {
-            existingCompatPaths.add(tracked);
-            feedbackAdded++;
+        // 2. If this slug is a tracking key, add its (possibly translated) locale paths
+        if (trackingData[o.slug]) {
+          for (const locale of ['it', 'en', 'de', 'fr']) {
+            const tracked = trackingData[o.slug][locale];
+            if (tracked) yield tracked;
           }
         }
-      }
 
-      // 3. If the orphan's original GSC path is tracked under a different key, add all sibling paths
-      if (o.path) {
-        const trackingEntry = pathToTrackingEntry.get(o.path);
-        if (trackingEntry) {
-          for (const locale of ['it', 'en', 'de', 'fr']) {
-            const p = trackingEntry[locale];
-            if (p && !existingCompatPaths.has(p)) {
-              existingCompatPaths.add(p);
-              feedbackAdded++;
+        // 3. If the orphan's original GSC path is tracked under a different key, add all sibling paths
+        if (o.path) {
+          const trackingEntry = pathToTrackingEntry.get(o.path);
+          if (trackingEntry) {
+            for (const locale of ['it', 'en', 'de', 'fr']) {
+              const p = trackingEntry[locale];
+              if (p) yield p;
             }
           }
         }
       }
     }
-    if (feedbackAdded > 0) {
-      const updatedCompat = {
-        ...compatData,
-        paths: [...existingCompatPaths].filter(p => typeof p === 'string' && p.startsWith('/')).sort(),
-        lastUpdated: new Date().toISOString().split('T')[0]
-      };
-      // Floor-guard (#1353): seo-404-compat-paths.json è un ACCUMULATORE indicizzato
-      // (404→301 engine). readJsonSafe ritorna `null` su file corrotto/parse-fail →
-      // compatData=null → existingCompatPaths parte vuoto → con feedbackAdded>0 questo
-      // write TRONCA i centinaia di migliaia di path buoni a poche migliaia. prevCount
-      // da una lettura on-disk fresca; il guard condiviso aborta se il write scende
-      // sotto floor mentre l'esistente è già grande (stessa semantica di discover-404s).
-      const prevCount = readCompatPathsStrict(ROOT)?.paths?.length ?? 0;
-      assertCompatFloor(prevCount, updatedCompat.paths.length, { label: compatPathsFile });
-      writeCompatPaths(updatedCompat, ROOT);
-      console.log(`  ✅ Fed back ${feedbackAdded} orphan paths to the seo-404-compat store`);
-    } else {
-      console.log(`  📝 No new orphan paths to feed back`);
+
+    const prepared = await prepareCompatPaths(feedbackPaths(), { rootDir: ROOT });
+    try {
+      feedbackAdded = prepared.compatAdded;
+      if (feedbackAdded || prepared.needsRepair) {
+        assertCompatFloor(prepared.previousTotalPaths, prepared.totalPaths, { label: compatPathsFile });
+        prepared.commit();
+      }
+      if (feedbackAdded > 0) {
+        console.log(`  ✅ Fed back ${feedbackAdded} orphan paths to the seo-404-compat store`);
+      } else {
+        console.log('  📝 No new orphan paths to feed back');
+      }
+    } finally {
+      prepared.cleanup();
     }
   }
 

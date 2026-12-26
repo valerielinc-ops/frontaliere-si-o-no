@@ -41,6 +41,24 @@ describe('local-mt-mopup missingSlots()', () => {
     expect(slots).not.toContainEqual({ locale: 'fr', field: 'title' });
   });
 
+  it('repairs translations that retained a card action after source-title correction', () => {
+    const source = 'Anlagen- und Apparatebauer / Schweisser (Pensum 100 %)';
+    const localized = {
+      de: source,
+      it: 'Costruttore di impianti / Saldatore (100%) Per saperne di più',
+      en: 'Plant and apparatus manufacturer / welder (100%) Find out more',
+      fr: 'Fabricant d’appareils / soudeur (100%) En savoir plus',
+    };
+    const job = { sourceLang: 'de', title: source, titleByLocale: localized };
+    for (const locale of ['it', 'en', 'fr']) {
+      expect(missingSlots(job)).toContainEqual({ locale, field: 'title' });
+    }
+    const uncorrected = source + ' Mehr erfahren';
+    expect(missingSlots({
+      ...job, title: uncorrected, titleByLocale: { ...localized, de: uncorrected },
+    }).filter(({ field }) => field === 'title')).toEqual([]);
+  });
+
   it('keeps classified work in the selected locales', () => {
     const job = {
       sourceLang: 'de',

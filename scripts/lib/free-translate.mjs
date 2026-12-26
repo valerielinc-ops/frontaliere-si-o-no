@@ -32,7 +32,7 @@
 import { performance } from 'node:perf_hooks';
 import { existsSync, readFileSync } from 'node:fs';
 import { translateWithMyMemory } from './mymemory-translate.mjs';
-import { finalizeTranslatedText, maskProtectedTokens, normalizeGermanGenderForms, normalizeProtectedTokenSentinels } from './translation-glossary.mjs';
+import { translateJobSectionLabel, finalizeTranslatedText, maskProtectedTokens, normalizeGermanGenderForms, normalizeProtectedTokenSentinels } from './translation-glossary.mjs';
 import { translateWithLocalOpusMt, localOpusMtEnabled } from './local-opus-mt.mjs';
 import { hasStructuredContent, preserveStructuredTranslation } from './translation-quality.mjs';
 import { getKeyFactsHeading, getTldrHeading } from './ai-search-template.mjs';
@@ -2420,6 +2420,8 @@ async function freeTranslateCore({ text, sourceLang, targetLang, fieldType = 'ti
   const sourceClean = normalizeBlock(sourceInput);
   if (!sourceClean) return '';
   if (sourceLang === targetLang) return sourceClean;
+  const sectionLabel = fieldType === 'description' && translateJobSectionLabel(sourceClean, targetLang);
+  if (sectionLabel) return sectionLabel;
 
   if (_outcome) {
     _outcome.lastRung = null;
@@ -2437,7 +2439,7 @@ async function freeTranslateCore({ text, sourceLang, targetLang, fieldType = 'ti
   // nothing to protect, so the cascade payload only differs for the small
   // fraction of titles that actually carry a trigraph — no `tokens.length`
   // branch is needed to keep the common case untouched.
-  const { text: clean, tokens: protectedTokens } = maskProtectedTokens(sourceClean);
+  const { text: clean, tokens: protectedTokens } = maskProtectedTokens(sourceClean, { protectTitleLocation: fieldType === 'title' });
 
   // Single exit transform: balance markdown markers, restore the protected
   // tokens in the TARGET locale's display form, apply the protected-term

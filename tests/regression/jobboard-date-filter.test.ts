@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  contractTranslationKey,
   isJobNewAt,
   isJobWithinDateRange,
   normalizeIncomingJob,
@@ -115,5 +116,29 @@ describe('JobBoard date filters', () => {
     };
 
     expect(isJobNewAt(recrawledOldListing, NOW)).toBe(false);
+  });
+
+  // We had just found it, the employer had published it in 2020: not «Nuovo».
+  it.each([
+    [2315, false],
+    [15, false],
+    [13, true],
+  ])('a listing first seen today and declared %i days ago is new: %s', (age, expected) => {
+    const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
+    const record = { postingDateSource: 'reported', datePosted: daysAgo(age), firstSeenAt: daysAgo(0.1) };
+    expect(isJobNewAt(record, Date.now())).toBe(expected);
+  });
+});
+
+describe('JobBoard contract label', () => {
+  // The list index has no description, the detail has it: both read the same two fields.
+  it('is the same with and without the description, and absent when nothing declares it', () => {
+    const raw = { id: 'a-1', title: 'Elettromeccanico', company: 'Acme' };
+    const inList = normalizeIncomingJob(raw);
+    const inDetail = normalizeIncomingJob({ ...raw, description: 'Assunzione temporanea tramite agenzia, poi a tempo pieno in organico.' });
+    expect(contractTranslationKey(inList)).toBeNull();
+    expect(contractTranslationKey(inDetail)).toBeNull();
+    expect(inDetail.contract).toBe(inList.contract);
+    expect(contractTranslationKey(normalizeIncomingJob({ ...raw, contract: 'permanent' }))).toBe('jobBoard.contract.permanent');
   });
 });

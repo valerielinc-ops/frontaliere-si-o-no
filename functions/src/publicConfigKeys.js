@@ -48,8 +48,14 @@ export const PUBLIC_CONFIG_KEYS = [
   'ENABLE_CALCULATOR_PAYWALL',
   // «Quanto mettere da parte» nel calcolatore: `true` lo mostra. Off by default.
   'CALCULATOR_SET_ASIDE_ENABLED',
+  // `on` limits our own invites to one per visit. Off by default.
+  'PROMPT_ONE_PER_VISIT',
+  // `on` puts the newsletter window back in front of the mobile full analysis. Off by default.
+  'CALC_ANALYSIS_GATE',
   'ENABLE_JOB_ALERTS',
   'ENABLE_JOB_PERSONALIZATION',
+  // `true` shows workload, languages and experience next to a job's data. Off by default.
+  'JOB_GATE_FACTS',
   // Firebase Web API key: public client configuration, never a server secret.
   // It is delivered at runtime so it is not embedded in source or static HTML.
   'FIREBASE_API_KEY',

@@ -16,6 +16,7 @@ vi.mock('@/hooks/useMediaQuery', () => ({ useMediaQuery: () => true }));
 
 import { InputCard } from '@/components/calculator/InputCard';
 import { DEFAULT_INPUTS } from '@/constants';
+import { readSavedInputs, writeSavedInputs } from '@/components/calculator/savedInputs';
 import type { SimulationInputs } from '@/types';
 
 const renderCard = (overrides: Partial<SimulationInputs>) => {
@@ -43,5 +44,14 @@ describe('InputCard: fascia di confine', () => {
     expect(screen.queryByText('input.experimentalFeatures')).toBeNull();
     renderCard({ frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM' });
     expect(screen.queryByText('input.experimentalFeatures')).not.toBeNull();
+  });
+});
+
+describe('InputCard: «Resetta Tutto»', () => {
+  it('cancella i dati ricordati anche quando il salvataggio è spento', () => {
+    writeSavedInputs({ ...DEFAULT_INPUTS, annualIncomeCHF: 70_000 });
+    renderCard({ annualIncomeCHF: 91_000 });
+    fireEvent.click(screen.getByRole('button', { name: 'input.resetAll' }));
+    expect(readSavedInputs()).toEqual({});
   });
 });

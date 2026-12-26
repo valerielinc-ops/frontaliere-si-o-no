@@ -158,6 +158,18 @@ function ownedStaticSnapshotContainer(snapshot: Element): HTMLElement {
   return snapshot.closest<HTMLElement>('.ft-rail-grid') ?? (snapshot as HTMLElement);
 }
 
+/**
+ * Mark `snapshot` as the owner of the body while the SPA view loads, and take it
+ * out of scroll anchoring. The SPA view enters the flow ABOVE the snapshot and
+ * the job board's one leaves two frames later: anchored to it, the browser
+ * pushes a reader who has scrolled down by the whole height of the new view
+ * (phone listing: 300px scrolled became 4365px).
+ */
+export function claimStaticSnapshot(snapshot: HTMLElement): void {
+  snapshot.setAttribute(STATIC_SNAPSHOT_OWNER_ATTR, '');
+  ownedStaticSnapshotContainer(snapshot).style.setProperty('overflow-anchor', 'none');
+}
+
 export interface StaticSnapshotReleaseSchedule {
   requestFrame?: (callback: () => void) => number;
   cancelFrame?: (frame: number) => void;

@@ -62,6 +62,6 @@ export function renderSiteOwnerHtml(locale: OwnerLocale, classes: { heading: str
   const copy = SITE_OWNER_COPY[locale];
   return [
     `<h2 class="${classes.heading}">${copy.title}</h2>`,
-    `<p>${copy.line} <a class="${classes.link}" href="${SITE_OWNER.linkedin}" rel="noopener noreferrer">${copy.linkedin}</a>. ${copy.contact}: <a class="${classes.link}" href="mailto:${PUBLIC_CONTACT_EMAIL}">${PUBLIC_CONTACT_EMAIL}</a>. ${copy.bylines}</p>`,
+    `<p>${copy.line} <a class="${classes.link}" href="${SITE_OWNER.linkedin}" target="_blank" rel="noopener noreferrer">${copy.linkedin}</a>. ${copy.contact}: <a class="${classes.link}" href="mailto:${PUBLIC_CONTACT_EMAIL}">${PUBLIC_CONTACT_EMAIL}</a>. ${copy.bylines}</p>`,
   ];
 }

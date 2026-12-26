@@ -6,6 +6,8 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 const AdSenseBanner = lazyRetry(() => import('@/components/shared/AdSenseBanner'));
 import { AD_SLOTS } from '@/services/adsenseSlots';
 import { calculateSimulation } from '@/services/calculationService';
+import { withDerivedHousehold, withOtherParentDefault } from '@/services/calculatorHousehold';
+import { verdictState } from './verdict';
 import { Analytics } from '@/services/analytics';
 import { SimulationInputs, SimulationResult } from '@/types';
 import { DEFAULT_INPUTS } from '@/constants';
@@ -172,10 +174,11 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
  const [activeScenario, setActiveScenario] = useState<string>('child');
  const [shareState, setShareState] = useState<'idle' | 'copied'>('idle');
 
- const whatIfInputs = useMemo(() => ({
- ...baseInputs,
- ...modifiedInputs,
- }), [baseInputs, modifiedInputs]);
+ const whatIfInputs = useMemo(() => withOtherParentDefault(withDerivedHousehold(
+ baseInputs,
+ { ...baseInputs, ...modifiedInputs },
+ modifiedInputs.familyMembers !== undefined,
+ )), [baseInputs, modifiedInputs]);
 
  const whatIfResult = useMemo(() => {
  // Stessa tariffa del risultato di partenza: la differenza mostrata e' della sola modifica.
@@ -213,6 +216,8 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
  
  // Best option for the user
  const bestOptionNow = newDifferential >= 0 ? 'IT' : 'CH';
+ // Come nel calcolatore: senza l'affitto in Svizzera non si dichiara un vincitore.
+ const verdictReady = verdictState(baseInputs) === 'ready';
  const bestNetNow = bestOptionNow === 'IT' ? newNetIT : newNetCH;
  const bestNetBase = bestOptionNow === 'IT' ? baseNetIT : baseNetCH;
  const bestNetDiff = bestNetNow - bestNetBase;
@@ -233,7 +238,9 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
  `🇮🇹 ${t('whatif.netIT')}: € ${Math.round(newNetIT).toLocaleString('it-IT')}${hasChanges ? ` (${diffIT >= 0 ? '+' : ''}${Math.round(diffIT)} €)` : ''}`,
  `🇨🇭 ${t('whatif.netCH')}: CHF ${Math.round(newNetCH).toLocaleString('it-IT')}${hasChanges ? ` (${diffCH >= 0 ? '+' : ''}${Math.round(diffCH)} CHF)` : ''}`,
  '',
- bestOptionNow === 'IT'
+ !verdictReady
+ ? `${t('results.beforeHousing')}: € ${Math.abs(Math.round(newDifferential)).toLocaleString('it-IT')}/${t('whatif.perYear')}`
+ : bestOptionNow === 'IT'
  ? `${t('whatif.italyBetterBy')} € ${Math.abs(Math.round(newDifferential)).toLocaleString('it-IT')}/${t('whatif.perYear')}`
  : `${t('whatif.swissBetterBy')} € ${Math.abs(Math.round(newDifferential)).toLocaleString('it-IT')}/${t('whatif.perYear')}`,
  '',
@@ -261,7 +268,7 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
  }
  Analytics.trackWhatIf(activeScenario, 'view_result', 'share');
  } catch { /* user cancelled share */ }
- }, [t, newNetIT, newNetCH, diffIT, diffCH, bestOptionNow, newDifferential, hasChanges, activeScenario]);
+ }, [t, newNetIT, newNetCH, diffIT, diffCH, bestOptionNow, verdictReady, newDifferential, hasChanges, activeScenario]);
 
  const scenarios = getScenarios(t, userProfile, baseInputs.customExchangeRate, baseInputs.annualIncomeCHF);
  const currentScenario = scenarios.find(s => s.id === activeScenario) ?? scenarios[0];
@@ -473,13 +480,13 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
  )}
  </div>
 
- <div className={`rounded-2xl border-2 p-5 shadow-sm ${bestOptionNow === 'IT' ? 'bg-success-subtle border-success-border' : 'bg-accent-subtle border-accent-border'}`}>
+ <div className={`rounded-2xl border-2 p-5 shadow-sm ${!verdictReady ? 'bg-surface border-edge' : bestOptionNow === 'IT' ? 'bg-success-subtle border-success-border' : 'bg-accent-subtle border-accent-border'}`}>
  <div className="text-xs font-bold text-muted uppercase mb-1 flex items-center gap-1">
  <ArrowLeftRight size={12} />
- {t('whatif.bestOption')}
+ {verdictReady ? t('whatif.bestOption') : t('whatif.comparisonLabel')}
  </div>
- <div className={`text-lg font-bold ${bestOptionNow === 'IT' ? 'text-success' : 'text-accent'}`}>
- {bestOptionNow === 'IT' ? '🇮🇹 ' + t('whatif.liveInItaly') : '🇨🇭 ' + t('whatif.liveInSwiss')}
+ <div className={`text-lg font-bold ${!verdictReady ? 'text-strong' : bestOptionNow === 'IT' ? 'text-success' : 'text-accent'}`}>
+ {!verdictReady ? t('results.beforeHousing') : bestOptionNow === 'IT' ? '🇮🇹 ' + t('whatif.liveInItaly') : '🇨🇭 ' + t('whatif.liveInSwiss')}
  </div>
  <div className="text-xs text-muted mt-1">
  {t('whatif.diffPerYear')}: <span className={`font-bold ${newDifferential >= 0 ? 'text-success' : 'text-accent'}`}>
@@ -559,7 +566,7 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
 
  {/* Summary — clearer explanation */}
  <div className="border-t border-edge pt-3">
- <div className={`p-4 rounded-xl ${bestOptionNow === 'IT' ? 'bg-success-subtle' : 'bg-accent-subtle'}`}>
+ <div className={`p-4 rounded-xl ${!verdictReady ? 'bg-surface-alt' : bestOptionNow === 'IT' ? 'bg-success-subtle' : 'bg-accent-subtle'}`}>
  <div className="text-sm font-bold text-body mb-2">
  📊 {t('whatif.scenarioSummary')}
  </div>
@@ -594,8 +601,10 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
  <ArrowLeftRight size={14} className="text-warning" />
  <span className="text-subtle">{t('whatif.comparisonLabel')}:</span>
  </div>
- <div className={`text-lg font-bold mt-1 ${newDifferential >= 0 ? 'text-success' : 'text-accent'}`}>
- {newDifferential >= 0 
+ <div className={`text-lg font-bold mt-1 ${!verdictReady ? 'text-strong' : newDifferential >= 0 ? 'text-success' : 'text-accent'}`}>
+ {!verdictReady
+ ? `${t('results.beforeHousing')}: € ${Math.abs(Math.round(newDifferential)).toLocaleString('it-IT')}/${t('whatif.perYear')}`
+ : newDifferential >= 0
  ? `🇮🇹 ${t('whatif.italyBetterBy')} € ${Math.abs(Math.round(newDifferential)).toLocaleString('it-IT')}/${t('whatif.perYear')}`
  : `🇨🇭 ${t('whatif.swissBetterBy')} € ${Math.abs(Math.round(newDifferential)).toLocaleString('it-IT')}/${t('whatif.perYear')}`
  }

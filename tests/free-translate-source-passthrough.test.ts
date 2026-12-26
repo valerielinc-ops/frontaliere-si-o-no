@@ -185,8 +185,8 @@ function runExhaustedTierSkipScenario(
         ${JSON.stringify(myMemoryStub)},
       )
       .replace(
-        "import { finalizeTranslatedText, maskProtectedTokens, normalizeGermanGenderForms, normalizeProtectedTokenSentinels } from './translation-glossary.mjs';",
-        "const finalizeTranslatedText = ({ translatedText }) => translatedText; const maskProtectedTokens = (text) => ({ text, tokens: [] }); const normalizeGermanGenderForms = (text) => text; const normalizeProtectedTokenSentinels = (text) => text;",
+        /^import [^\\n]+ from '\\.\\/translation-glossary\\.mjs';/m,
+        "const translateJobSectionLabel = () => undefined; const finalizeTranslatedText = ({ translatedText }) => translatedText; const maskProtectedTokens = (text) => ({ text, tokens: [] }); const normalizeGermanGenderForms = (text) => text; const normalizeProtectedTokenSentinels = (text) => text;",
       )
       .replace(
         "import { translateWithLocalOpusMt, localOpusMtEnabled } from './local-opus-mt.mjs';",
@@ -303,8 +303,8 @@ function runRetryOutcomeResetScenario() {
         "const translateWithMyMemory = async () => '';",
       )
       .replace(
-        "import { finalizeTranslatedText, maskProtectedTokens, normalizeGermanGenderForms, normalizeProtectedTokenSentinels } from './translation-glossary.mjs';",
-        "const finalizeTranslatedText = ({ translatedText }) => translatedText; const maskProtectedTokens = (text) => ({ text, tokens: [] }); const normalizeGermanGenderForms = (text) => text; const normalizeProtectedTokenSentinels = (text) => text;",
+        /^import [^\\n]+ from '\\.\\/translation-glossary\\.mjs';/m,
+        "const translateJobSectionLabel = () => undefined; const finalizeTranslatedText = ({ translatedText }) => translatedText; const maskProtectedTokens = (text) => ({ text, tokens: [] }); const normalizeGermanGenderForms = (text) => text; const normalizeProtectedTokenSentinels = (text) => text;",
       )
       .replace(
         "import { translateWithLocalOpusMt, localOpusMtEnabled } from './local-opus-mt.mjs';",
@@ -595,7 +595,7 @@ describe('freeTranslate — guardia «uscita == sorgente»', () => {
 
   it('traduce il contenuto di ogni riga e ricompone marcatori e righe vuote', async () => {
     const source = [
-      '## Aufgaben',
+      '## Weitere Hinweise',
       '- Erste Aufgabe',
       '',
       '• Zweite Aufgabe',
@@ -607,13 +607,23 @@ describe('freeTranslate — guardia «uscita == sorgente»', () => {
     const out = await freeTranslate({ text: source, sourceLang: 'de', targetLang: 'en', fieldType: 'description' });
 
     expect(out).toBe([
-      '## EN Aufgaben',
+      '## EN Weitere Hinweise',
       '- EN Erste Aufgabe',
       '',
       '• EN Zweite Aufgabe',
       '1. EN Dritte Aufgabe',
       '1) EN Vierte Aufgabe',
     ].join('\n'));
+  });
+
+  it('traduce le intestazioni note senza inviarle al provider', async () => {
+    vi.mocked(translateWithMyMemory).mockImplementation(async (line: string) => `EN ${line}`);
+    const out = await freeTranslate({
+      text: '## Aufgaben\n- Erste Aufgabe',
+      sourceLang: 'de', targetLang: 'en', fieldType: 'description',
+    });
+    expect(out).toBe('## Responsibilities\n- EN Erste Aufgabe');
+    expect(vi.mocked(translateWithMyMemory).mock.calls.map(([text]) => text)).not.toContain('Aufgaben');
   });
 
   it('usa il fallback whole-body quando una riga ignora il boundary e un altra viene tradotta', async () => {

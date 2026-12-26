@@ -1,4 +1,5 @@
 import { currentRate, rateDate } from './data/exchange-rate-snapshot.json';
+import { ticinoAdultAveragePremium } from './services/ticinoAveragePremium';
 
 /**
  * Tasso CHF→EUR di riferimento: lo stesso della pagina /cambio-franco-euro/,
@@ -135,7 +136,8 @@ export const DEFAULT_INPUTS = {
  annualIncomeCHF: 75000,
  familyMembers: 1,
  children: 0,
- healthInsuranceCHF: 450,
+ // Premio di un adulto: la media UFSP in Ticino, non una cifra tonda.
+ healthInsuranceCHF: ticinoAdultAveragePremium().chf,
  frontierWorkerType: 'NEW' as const,
  distanceZone: 'WITHIN_20KM' as const,
  customExchangeRate: DEFAULT_EXCHANGE_RATE,

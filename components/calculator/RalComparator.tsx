@@ -14,6 +14,7 @@ import { AC_SALARY_CAP_CHF, DEFAULT_TECH_PARAMS } from '@/constants';
 import { calculateEmployeeDeduction, calculateSpouseDeduction, calculateChildrenDeduction, calculateIrpefGross, getTicinoTaxRate } from '@/services/calculationService';
 import { lppCoordinatedSalaryCHF, PENSION_PARAMETERS_YEAR } from '@/services/pensionParameters';
 import { defaultTicinoCalculatorTaxYear, type TicinoWithholdingTaxYear } from '@/services/ticinoTariffYear';
+import { ticinoAdultAveragePremium } from '@/services/ticinoAveragePremium';
 
 // ─── Italian INPS Contribution Rates 2026 ────────────────────────────────
 
@@ -165,7 +166,7 @@ const RalComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ use
  const [maritalStatus, setMaritalStatus] = useState<'SINGLE' | 'MARRIED'>('SINGLE');
  const [children, setChildren] = useState(0);
  const [ageGroup, setAgeGroup] = useState('25-34');
- const [healthInsurance, setHealthInsurance] = useState(450);
+ const [healthInsurance, setHealthInsurance] = useState<number>(() => ticinoAdultAveragePremium().chf);
  const [showDetails, setShowDetails] = useState(false);
 
  // CHF/EUR rate from API (e.g. 0.94 = 1 CHF → 0.94 EUR)
@@ -308,7 +309,8 @@ const RalComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ use
  <label className="block text-sm font-bold text-body mb-2">{t('ral.healthInsurance')}</label>
  <input
  type="number"
- inputMode="numeric"
+ step="0.1"
+ inputMode="decimal"
  value={healthInsurance}
  onChange={(e) => {
  const value = Number(e.target.value) || 0;
@@ -318,7 +320,6 @@ const RalComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ use
  className="w-full px-4 py-2.5 rounded-lg border border-edge bg-surface-alt text-strong font-bold"
  min={0}
  max={1500}
- step={10}
  aria-label="Costo assicurazione sanitaria mensile in CHF"
  />
  <p className="text-xs text-muted mt-1">{t('ral.healthInsuranceNote')}</p>

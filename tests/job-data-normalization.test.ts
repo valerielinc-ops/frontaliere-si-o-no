@@ -6,6 +6,7 @@ import {
   isMultiLocation,
   MAX_JOB_SLUG_LENGTH,
   normalizeJobCategory,
+  declaredJobContract,
   normalizeJobContract,
   resolveCompanyLogoUrl,
   resolveCompanyWebsiteHost,
@@ -73,11 +74,32 @@ describe('jobDataNormalization', () => {
   });
 
   it('still detects genuine internship/stage signals as standalone words or plurals', () => {
-    expect(normalizeJobContract('', '', 'Stage de formation en informatique')).toBe('internship');
-    expect(normalizeJobContract('', '', 'Plusieurs stages disponibles cet ete')).toBe('internship');
-    expect(normalizeJobContract('', 'Summer Intern, Investment Banking', '')).toBe('internship');
-    expect(normalizeJobContract('Internship', '', '')).toBe('internship');
-    expect(normalizeJobContract('', '', 'Multiple Internships available')).toBe('internship');
+    expect(normalizeJobContract('', 'Stage de formation en informatique')).toBe('internship');
+    expect(normalizeJobContract('', 'Plusieurs stages disponibles cet ete')).toBe('internship');
+    expect(normalizeJobContract('', 'Summer Intern, Investment Banking')).toBe('internship');
+    expect(normalizeJobContract('Internship', '')).toBe('internship');
+    expect(normalizeJobContract('', 'Multiple Internships available')).toBe('internship');
+  });
+
+  // «temp» is inside «tempo pieno» and «temps plein», «befristet» inside «unbefristet».
+  it.each([
+    [undefined, 'Elettromeccanico a tempo pieno', 'full-time'],
+    ['', 'Mécanicien à temps plein', 'full-time'],
+    ['Unbefristet', 'Elektriker', 'permanent'],
+    ['', 'Contratto a tempo indeterminato', 'permanent'],
+    ['fixed-term', 'Contabile', 'fixed-term'],
+    ['Befristet', 'Buchhalter', 'fixed-term'],
+    ['temporary', 'Magazziniere', 'temporary'],
+    ['full-time', 'Docente temporaneo', 'temporary'],
+    ['FULL_TIME', 'Contabile', 'full-time'],
+    ['', 'Consulente previdenziale', null],
+    ['', 'Responsabile del progetto', null],
+    ['', 'Elettromeccanico', null],
+    ['other', 'Contract Manager', null],
+    ['apprenticeship', 'Elettromeccanico', 'internship'],
+    ['', 'Apprenticeship Manager', null],
+  ] as const)('declares from source %s and title %s: %s', (source, title, expected) => {
+    expect(declaredJobContract(source, title)).toBe(expected);
   });
 
   it('resolves Medacta website host even when the job URL is hosted on Allibo', () => {

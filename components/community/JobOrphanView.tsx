@@ -14,7 +14,7 @@ import { isCrawlerVisitorAgent } from '@/functions/src/lib/returnVisit.js';
  */
 
 import { Suspense, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Briefcase, Building2, CheckCircle2, ChevronDown, Clock, Euro, Eye, Loader2, Mail, MapPin, Search, Shield } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Briefcase, Building2, CheckCircle2, ChevronDown, Clock, Banknote, Eye, Loader2, Mail, MapPin, Search, Shield } from 'lucide-react';
 import { useLocale, t, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
 import CompanyFollowCta from '@/components/community/CompanyFollowCta';
@@ -685,7 +685,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
   : link.location;
  const company = activeJob?.company || link.company;
  const salary = activeJob ? formatJobSalary(activeJob, locale) : null;
- const contract = activeJob ? formatJobContractLabel(activeJob.contract || activeJob.employmentType || activeJob.contractType, locale) : null;
+ const contract = activeJob ? formatJobContractLabel(activeJob.contract || activeJob.employmentType || activeJob.contractType, locale, activeJob.title) : null;
  const posted = activeJob ? formatDaysAgo(resolveReportedPostingDate(activeJob) ?? undefined, locale) : null;
  const saveJob = activeJob?.id ? toSaveableJob(activeJob) : link.save;
  const card = (
@@ -708,7 +708,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
    <div className="min-w-0 flex-1">
     <span className="block text-sm sm:text-base font-bold leading-tight text-heading line-clamp-2">{link.title}</span>
     {company && <span className="block text-xs sm:text-sm text-subtle mt-0.5 line-clamp-2">{company}</span>}
-    {salary && <span className="mt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-success"><Euro className="w-3.5 h-3.5" aria-hidden="true" />{salary}</span>}
+    {salary && <span className="mt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-success"><Banknote className="w-3.5 h-3.5" aria-hidden="true" />{salary}</span>}
    </div>
   </div>
   <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-2 sm:gap-1.5 text-xs text-muted">

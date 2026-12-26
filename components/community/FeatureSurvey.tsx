@@ -17,6 +17,7 @@
  */
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
 import { createPortal } from 'react-dom';
 import { X, Lightbulb, Send, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
@@ -140,6 +141,8 @@ const FeatureSurvey: React.FC = () => {
       releaseSlot(SLOT_ID);
     }, 2200);
   };
+
+  useEscapeToClose(handleDismiss, !isBot && visible && queueActive);
 
   if (isBot || !visible || !queueActive) return null;
 

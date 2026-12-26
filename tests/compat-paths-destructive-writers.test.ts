@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
+import { compatShardIndex, readCompatPathsStrict, writeCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -35,6 +36,18 @@ describe('destructive compatibility writers', () => {
         expect(code, relativePath).toContain('forEachCompatPathsStrict');
         expect(code, relativePath).toContain('prepareCompatPathsForTracking');
         expect(code, relativePath).toContain('assertCompatFloor(preparedCompat.previousTotalPaths, preparedCompat.totalPaths');
+      } else if ([
+        'scripts/discover-404s-via-cloudflare.mjs',
+        'scripts/discover-404s-via-inspection.mjs',
+        'scripts/prune-404-compat-paths.ts',
+        'scripts/build-search-cluster-301-map.mjs',
+        'scripts/ingest-gsc-coverage-404s.ts',
+        'scripts/sync-gsc-orphans.mjs',
+        'scripts/lib/resolve-404-compat-conflict.mjs',
+      ].includes(relativePath)) {
+        expect(code, relativePath).toContain('prepareCompatPaths');
+        expect(withoutComments(fs.readFileSync(path.join(ROOT, 'scripts/lib/compat-paths-store.mjs'), 'utf8')))
+          .toContain('store = await forEachCompatPathsStrict');
       } else {
         expect(code, relativePath).toContain('readCompatPathsStrict');
       }
@@ -48,26 +61,71 @@ describe('destructive compatibility writers', () => {
       'utf8',
     );
     expect(source).toContain('throw new Error(`[resolve-404-compat] ${label} is invalid:');
-    expect(source).toContain('const mergedFiles = mergeFiles.map((file) => ({ file, ...mergeCompatFile(file) }));');
-    expect(source).toContain('const shardEntries = expectedMergedShardEntries(mergedFiles, shardConflicts);');
+    expect(source).toContain('for (const entry of expectedMergedShardEntries(shardConflicts))');
+    expect(source).toContain('if (conflictSet.has(file))');
     expect(source).toContain('clean shard ${file} differs from its merged index entry');
     expect(source).toContain('despite indexed compatibility shards; refusing a sparse/incomplete merge');
     expect(source).toContain('const previousTotal = previousStoreTotal();');
     expect(source).toContain('assertCompatFloor(previousTotal, finalTotal');
     expect(source).toContain('assertCompatPruneSafety(previousTotal, finalTotal');
     expect(source).toContain('assertCompatPruneFamilySafety(familyTotals, familyRemoved');
-    expect(source).toContain('writeCompatPaths({ ...manifestMeta, paths: candidatePaths });');
-    expect(source).toContain('readCompatPathsStrictAfterMerge');
+    expect(source).toContain('prepared.commit(manifestMeta.lastUpdated, manifestMeta.source, process.cwd());');
+    expect(source).toContain('forEachCompatPathsStrict(process.cwd())');
+    expect(source).toContain('finalStore.totalPaths !== finalTotal');
     expect(source).toContain('err?.status === 128');
-    expect(source).toContain('function appendPaths(target, paths)');
+    expect(source).toContain('const stream = baselineStreams[compatShardIndex(route)]');
     expect(source).not.toMatch(/\.push\(\.\.\./);
     expect(source).toContain('const baseline = new Set();');
 
     const guardOffset = source.indexOf('assertCompatPruneFamilySafety(familyTotals, familyRemoved');
-    const writeOffset = source.indexOf('writeCompatPaths({ ...manifestMeta, paths: candidatePaths });');
+    const writeOffset = source.indexOf('prepared.commit(manifestMeta.lastUpdated, manifestMeta.source, process.cwd());');
     expect(guardOffset).toBeGreaterThanOrEqual(0);
     expect(writeOffset).toBeGreaterThan(guardOffset);
   });
+
+  it('commits a three-way shard union while keeping the local removal and metadata', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'compat-conflict-sharded-'));
+    const root = 'data/seo-404-compat';
+    const git = (...args: string[]) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8' });
+    const cohort = Array.from({ length: 200 }, (_, i) => `/jobs/local-${String(i).padStart(3, '0')}/`)
+      .filter((route) => compatShardIndex(route) === 0);
+    const [removed, keep, upstream, local] = cohort;
+    const write = (paths: string[]) => writeCompatPaths({ paths, source: 'fixture', lastUpdated: '2026-12-20' }, dir);
+
+    try {
+      git('init', '-q', '-b', 'main');
+      git('config', 'user.email', 'compat-test@example.test');
+      git('config', 'user.name', 'compat test');
+      write([removed, keep]);
+      git('add', root);
+      git('commit', '-qm', 'base');
+      git('checkout', '-qb', 'local');
+      write([keep, local]);
+      git('add', root);
+      git('commit', '-qm', 'local');
+      git('checkout', 'main');
+      write([removed, keep, upstream]);
+      git('add', root);
+      git('commit', '-qm', 'upstream');
+      const merge = spawnSync('git', ['-C', dir, 'merge', '--no-edit', '--no-commit', 'local'], { encoding: 'utf8' });
+      expect(merge.status).not.toBe(0);
+
+      // Isolate rebase index handling from the separately tested strict prune.
+      const bin = path.join(dir, 'bin');
+      fs.mkdirSync(bin);
+      fs.writeFileSync(path.join(bin, 'npx'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+      const result = spawnSync('node', [
+        path.join(ROOT, 'scripts/lib/resolve-404-compat-conflict.mjs'),
+      ], { cwd: dir, encoding: 'utf8', env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` } });
+      expect(result.status, result.stderr).toBe(0);
+      expect(git('diff', '--name-only', '--diff-filter=U')).toBe('');
+      const snapshot = readCompatPathsStrict(dir);
+      expect(new Set(snapshot.paths)).toEqual(new Set([keep, upstream, local]));
+      expect(snapshot).toMatchObject({ source: 'fixture', lastUpdated: '2026-12-20' });
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }, 30_000);
 
   it('counts a legacy staged accumulator before allowing a destructive conflict merge', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'compat-conflict-legacy-'));

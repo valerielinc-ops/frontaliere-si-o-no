@@ -33,6 +33,7 @@ const translations: Record<string, string> = {
  'permits.cmp.5yearsParens': '(5 anni)',
  'permits.cmp.selfEmployed': 'Lavoro autonomo',
  'permits.cmp.pillar3': '3° pilastro',
+ 'permits.cmp.yesNoAutoDeduction': 'Sì, deduzione non automatica',
  // Permit G
  'permits.g.name': 'Permesso G',
  'permits.g.fullName': 'Permesso per Frontalieri',
@@ -54,7 +55,7 @@ const translations: Record<string, string> = {
  'permits.g.processingTime': '2-4 settimane',
  'permits.g.cost': 'CHF 75 in Ticino per gli adulti UE/AELS, CHF 40 per i minorenni (tariffario SPOP). Negli altri cantoni vale la tariffa cantonale.',
  'permits.g.renewal': 'Vale 5 anni con contratto a tempo indeterminato o superiore a un anno, altrimenti quanto il contratto. Il rinnovo non è automatico: in Ticino va chiesto almeno 14 giorni prima della scadenza. Se smetti di lavorare, perde validità dopo sei mesi.',
- 'permits.g.right1': 'Lavorare in Svizzera (dipendente)',
+ 'permits.g.right1': 'Lavorare in Svizzera come dipendente o in proprio (con sede dell’impresa in Svizzera)',
  'permits.g.right2': 'Aprire un conto bancario svizzero',
  'permits.g.right3': 'Accedere ai servizi sociali svizzeri (AVS, AI, LPP)',
  'permits.g.right4': 'Far contare il lavoro svizzero per la disoccupazione in Italia (NASpI), con il documento U1',
@@ -185,7 +186,7 @@ const translations: Record<string, string> = {
  'permits.l.right2': 'Accesso ai servizi sociali proporzionale',
  'permits.l.right3': 'Possibilità di conversione in permesso B',
  'permits.l.limit1': 'Durata massima limitata',
- 'permits.l.limit2': 'Legato strettamente al contratto specifico',
+ 'permits.l.limit2': 'La durata segue il contratto; il datore di lavoro si può cambiare (ALC, allegato I, art. 8)',
  'permits.l.limit3': 'Ricongiungimento familiare limitato (solo se contratto > 6 mesi)',
  'permits.l.limit4': 'Meno diritti sociali rispetto al B',
  'permits.l.limit5': 'Non conta per l\'anzianità verso il permesso C',
@@ -1034,5 +1035,6 @@ const translations: Record<string, string> = {
 
  // ── AI-extractable intro paragraphs ──
  'guide.permitCompare.intro.p1': 'Il permesso G ti lascia vivere in Italia e lavorare in Svizzera, con rientro a casa almeno una volta a settimana e imposta alla fonte trattenuta in Svizzera. Con il permesso B abiti in Svizzera e la cassa malati svizzera è obbligatoria: in Ticino il premio medio di un adulto è di 603.60 franchi al mese nel 2027.',
+ 'permitCompare.healthSource': 'Permesso B: per la cassa malati si usa il premio medio di un adulto in Ticino nel {year}, CHF {amount} al mese (UFSP).',
 };
 export default translations;

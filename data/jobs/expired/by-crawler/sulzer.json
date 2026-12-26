@@ -4879,7 +4879,6 @@
       "meccanico-manuale-sulzer-gillette",
       "manual-machinist-sulzer-gillette",
       "meccanico-manuale-sulzer-la-porte",
-      "manueller-maschinist-sulzer-mobile",
       "manueller-maschinist-sulzer-gillette",
       "machiniste-manuel-sulzer-mobile",
       "machiniste-manuel-sulzer-gillette"
@@ -4926,7 +4925,6 @@
         "manueller-maschinist-sulzer-la-porte",
         "fitter-machinist-sulzer-ch",
         "manual-machinist-sulzer-ch-3",
-        "manueller-maschinist-sulzer-mobile",
         "manueller-maschinist-sulzer-pasadena",
         "manueller-maschinist-sulzer-gillette",
         "manual-machinist-sulzer-ch-2",
@@ -5116,7 +5114,6 @@
       "machinist-sulzer-toronto",
       "maschinist-sulzer-toronto",
       "machiniste-sulzer-toronto",
-      "maschinist-sulzer-chattanooga",
       "machiniste-sulzer-chattanooga"
     ],
     "previousSlugsByLocale": {
@@ -5142,8 +5139,7 @@
         "machinist-sulzer-ch-2",
         "maschinist-sulzer-mobile",
         "maschinist-sulzer-toronto",
-        "machinist-sulzer-ch-3",
-        "maschinist-sulzer-chattanooga"
+        "machinist-sulzer-ch-3"
       ],
       "fr": [
         "machinist-sulzer-ch-4",
@@ -12663,7 +12659,6 @@
       "mechanik-sulzer-pasadena",
       "mechanik-sulzer-santa-fe-springs",
       "mechanik-sulzer-bridgeport",
-      "mechaniker-sulzer-bridgeport",
       "mechanik-sulzer-colton",
       "mechanik-sulzer-farmington",
       "mecanicien-sulzer-pasadena-42dbaf",
@@ -12726,7 +12721,6 @@
         "mechanik-sulzer-pasadena",
         "mechanik-sulzer-santa-fe-springs",
         "mechanik-sulzer-bridgeport",
-        "mechaniker-sulzer-bridgeport",
         "mechanik-sulzer-colton",
         "mechanik-sulzer-farmington",
         "helfer-mechaniker-sulzer-orange",
@@ -23556,23 +23550,17 @@
     "sector": "Industria",
     "expiredAt": "2026-09-18T14:17:44.335Z",
     "previousSlugs": [
-      "journeylevel-machinist-sulzer-ch",
-      "macchinista-a-livello-di-viaggio-sulzer-odessa",
-      "journeylevel-maschinist-sulzer-odessa",
-      "machiniste-de-niveau-voyage-sulzer-odessa"
+      "journeylevel-machinist-sulzer-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "journeylevel-machinist-sulzer-ch",
-        "macchinista-a-livello-di-viaggio-sulzer-odessa"
+        "journeylevel-machinist-sulzer-ch"
       ],
       "de": [
-        "journeylevel-machinist-sulzer-ch",
-        "journeylevel-maschinist-sulzer-odessa"
+        "journeylevel-machinist-sulzer-ch"
       ],
       "fr": [
-        "journeylevel-machinist-sulzer-ch",
-        "machiniste-de-niveau-voyage-sulzer-odessa"
+        "journeylevel-machinist-sulzer-ch"
       ]
     },
     "salaryMin": 73500,
@@ -23796,7 +23784,6 @@
     "previousSlugs": [
       "mechanic-sulzer-ch",
       "mechanic-sulzer-bridgeport",
-      "mechaniker-sulzer-bridgeport",
       "mecanicien-sulzer-bridgeport",
       "meccanica-sulzer-colton",
       "mechanic-sulzer-ch-4",
@@ -23838,7 +23825,6 @@
       ],
       "de": [
         "mechanic-sulzer-ch",
-        "mechaniker-sulzer-bridgeport",
         "mechanik-sulzer-colton",
         "mechanic-sulzer-ch-4",
         "mechanik-sulzer-pasadena",
@@ -24002,13 +23988,11 @@
     "sector": "Industria",
     "expiredAt": "2026-09-18T14:17:44.335Z",
     "previousSlugs": [
-      "mechanical-supervisor-sulzer-ch",
-      "mechanical-supervisor-sulzer-la-porte"
+      "mechanical-supervisor-sulzer-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mechanical-supervisor-sulzer-ch",
-        "mechanical-supervisor-sulzer-la-porte"
+        "mechanical-supervisor-sulzer-ch"
       ],
       "de": [
         "mechanical-supervisor-sulzer-ch"
@@ -24146,15 +24130,11 @@
     "sector": "Industria",
     "expiredAt": "2026-09-17T10:31:21.617Z",
     "previousSlugs": [
-      "advance-scheduler-sulzer-ch",
-      "vorausplaner-sulzer-suzhou"
+      "advance-scheduler-sulzer-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
         "advance-scheduler-sulzer-ch"
-      ],
-      "de": [
-        "vorausplaner-sulzer-suzhou"
       ],
       "fr": [
         "advance-scheduler-sulzer-ch"
@@ -24986,13 +24966,11 @@
     "sector": "Industria",
     "expiredAt": "2026-09-09T14:05:04.868Z",
     "previousSlugs": [
-      "office-administrator-sulzer-ch",
-      "office-administrator-sulzer-leeds"
+      "office-administrator-sulzer-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "office-administrator-sulzer-ch",
-        "office-administrator-sulzer-leeds"
+        "office-administrator-sulzer-ch"
       ],
       "de": [
         "office-administrator-sulzer-ch"
@@ -25281,13 +25259,11 @@
     "sector": "Industria",
     "expiredAt": "2026-09-05T23:04:44.044Z",
     "previousSlugs": [
-      "jr-machinist-sulzer-ch",
-      "jr-machinist-sulzer-la-porte"
+      "jr-machinist-sulzer-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "jr-machinist-sulzer-ch",
-        "jr-machinist-sulzer-la-porte"
+        "jr-machinist-sulzer-ch"
       ]
     },
     "salaryMin": 62000,

@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, Suspense, startTransition, useOptimistic } from 'react';
+import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
+import { resilientImport } from '@/services/resilientImport';
 import { createPortal } from 'react-dom';
 import { Coins, TrainFront, Check, ChevronUp, ArrowDown, Settings2, Home, Briefcase, TrendingUp, TrendingDown, Ruler, Mail, X, Loader2, CheckCircle2 } from 'lucide-react';
 import { SimulationInputs, SimulationResult } from '../../types';
@@ -13,6 +15,10 @@ import { NEWSLETTER_SUBSCRIBED_KEY as SUBSCRIBED_KEY, isNewsletterCtaEligible } 
 import { readStorageItem, writeStorageItem } from '@/services/storageAvailability';
 import { SkeletonMobileResultCard } from '@/components/shared/Skeletons';
 import InlineNetDeltaBadge from './InlineNetDeltaBadge';
+import AmountInput from './AmountInput';
+import TaxYearNotice from './TaxYearNotice';
+import { verdictState } from './verdict';
+import { asksOtherParentWork, effectiveOtherParentWork } from '@/services/calculatorHousehold';
 
 /** Last-touch attribution for a login started from this box (see authService). */
 const MOBILE_CALC_AUTH_ATTRIBUTION = { cta: 'mobile_calc_gate_social', component: 'MobileCalcLayout' } as const;
@@ -21,6 +27,8 @@ const ShareableResultCard = lazyRetry(() => import('@/components/shared/Shareabl
 const SubscriptionCTA = lazyRetry(() => import('@/components/shared/SubscriptionCTA'));
 
 const NEWSLETTER_GATE_DISMISSED_KEY = 'newsletter_gate_dismissed';
+
+type CalcFocusField = 'age' | 'maritalStatus' | 'children' | 'expenses';
 
 interface Props {
  inputs: SimulationInputs;
@@ -34,7 +42,7 @@ interface Props {
  ) => React.ReactNode;
  /** Render callback — InputCard JS is only loaded when the bottom sheet opens */
  renderInputCard?: (
- focusField?: 'age' | 'maritalStatus' | 'children' | null,
+ focusField?: CalcFocusField | null,
  focusRequestId?: number
  ) => React.ReactNode;
 }
@@ -84,7 +92,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  const [showFullResults, setShowFullResults] = useState(false);
  const [fullResultsEverShown, setFullResultsEverShown] = useState(false);
  const [analysisFocus, setAnalysisFocus] = useState<'CH' | 'IT' | null>(null);
- const [pendingFocusField, setPendingFocusField] = useState<'age' | 'maritalStatus' | 'children' | null>(null);
+ const [pendingFocusField, setPendingFocusField] = useState<CalcFocusField | null>(null);
  const [focusRequestId, setFocusRequestId] = useState(0);
  const [showNewsletterGate, setShowNewsletterGate] = useState(false);
  // CLS fix (#3529): decide synchronously (localStorage) whether the
@@ -100,13 +108,6 @@ const MobileCalcLayout: React.FC<Props> = ({
  const linkedInAvailable = useLinkedInSignInAvailable();
  const [gateGoogleButtonReady, setGateGoogleButtonReady] = useState(false);
  const gateGoogleButtonRef = useRef<HTMLDivElement>(null);
-
- // Format number for salary input
- const formatNumber = (val: number) => val === 0 ? '' : val.toLocaleString('it-IT');
- const parseNumber = (val: string) => {
- const clean = val.replace(/\./g, '').replace(/[^0-9]/g, '');
- return clean === '' ? 0 : Math.min(1_000_000, parseInt(clean, 10));
- };
 
  const handleChange = useCallback((field: keyof SimulationInputs, value: any) => {
  setInputs(prev => ({ ...prev, [field]: value }));
@@ -127,7 +128,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  }, [handleChange, showSalary]);
 
  // Track first open for deferred rendering
- const openSheet = useCallback((focusField?: 'age' | 'maritalStatus' | 'children') => {
+ const openSheet = useCallback((focusField?: CalcFocusField) => {
  if (focusField) {
  setPendingFocusField(focusField);
  setFocusRequestId(prev => prev + 1);
@@ -136,8 +137,26 @@ const MobileCalcLayout: React.FC<Props> = ({
  setSheetOpen(true);
  }, []);
 
+ // The window in front of the full analysis opens right when a result is asked
+ // for. It stays off unless Remote Config turns it back on.
+ const analysisGateOn = useRef(false);
+ const analysisGateRequested = useRef(false);
+ const loadAnalysisGate = useCallback(() => {
+ if (analysisGateRequested.current) return;
+ analysisGateRequested.current = true;
+ void (async () => {
+ try {
+ const { getConfigValue } = await resilientImport(() => import('@/services/firebase'), (m) => typeof m.getConfigValue === 'function');
+ analysisGateOn.current = (await getConfigValue('CALC_ANALYSIS_GATE')) === 'on';
+ } catch {
+ analysisGateRequested.current = false;
+ }
+ })();
+ }, []);
+
  const shouldShowGate = useCallback(() => {
  if (typeof window === 'undefined') return false;
+ if (!analysisGateOn.current) return false;
  if (readStorageItem(SUBSCRIBED_KEY) === 'true') return false;
  if (readStorageItem(NEWSLETTER_GATE_DISMISSED_KEY) === 'true') return false;
  if (fullResultsEverShown) return false;
@@ -269,6 +288,9 @@ const MobileCalcLayout: React.FC<Props> = ({
  });
  }, [proceedToAnalysis]);
 
+ useEscapeToClose(dismissGate, showNewsletterGate);
+ useEscapeToClose(() => setSheetOpen(false), sheetOpen);
+
  // Lock body scroll when sheet is open
  useEffect(() => {
  if (sheetOpen) {
@@ -279,7 +301,11 @@ const MobileCalcLayout: React.FC<Props> = ({
  return () => { document.body.style.overflow = ''; };
  }, [sheetOpen]);
 
- const isBetterIT = result ? result.savingsCHF > 0 : null; // savingsCHF > 0 means frontaliere is better
+ const verdict = verdictState(inputs);
+ // Senza stipendio o senza affitto in Svizzera non si dichiara un vincitore.
+ const isBetterIT = result && verdict === 'ready' ? result.savingsCHF > 0 : null; // savingsCHF > 0 means frontaliere is better
+ const isBetterCH = isBetterIT === false;
+ const allowancePending = asksOtherParentWork(inputs) && effectiveOtherParentWork(inputs) === 'IT';
  const savingsMonthly = result ? Math.abs(result.savingsEUR / (result.monthsBasis || 12)) : 0;
  const chNetMonthly = result ? (result.chResident.swissNetIncomeMonthlyCHF ?? result.chResident.netIncomeMonthly) : null;
  const itNetMonthly = result ? result.itResident.netIncomeMonthly : null;
@@ -289,7 +315,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  const overlayRoot = typeof document === 'undefined' ? null : document.body;
 
  return (
- <div className="space-y-4 pb-3">
+ <div className="space-y-4 pb-3" onPointerDownCapture={loadAnalysisGate} onKeyDownCapture={loadAnalysisGate}>
  {/* ─── SECTION 1: Compact Input ─── */}
  <div className="bg-surface rounded-2xl shadow-lg border border-edge overflow-hidden">
  {/* Salary */}
@@ -309,12 +335,10 @@ const MobileCalcLayout: React.FC<Props> = ({
  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
  <span className="text-muted font-bold text-base">CHF</span>
  </div>
- <input
+ <AmountInput
  id="mc-salary"
- type="text"
- inputMode="numeric"
- value={formatNumber(shownSalary)}
- onChange={(e) => handleChange('annualIncomeCHF', parseNumber(e.target.value))}
+ value={shownSalary}
+ onValueChange={(v) => handleChange('annualIncomeCHF', Math.min(SALARY_MAX, v))}
  className="w-full pl-14 pr-3 py-3.5 bg-surface-alt border-2 border-edge rounded-xl focus-visible:ring-4 focus-visible:border-accent focus-visible:ring-accent/10 outline-none transition-[color,border-color,box-shadow] font-bold text-strong text-2xl tracking-tight text-center"
  placeholder="0"
  />
@@ -422,11 +446,33 @@ const MobileCalcLayout: React.FC<Props> = ({
  {!result && <SkeletonMobileResultCard />}
  {result && (
  <div className={`rounded-2xl shadow-lg border overflow-hidden transition-colors duration-300 ${
- isBetterIT
+ isBetterIT === null
+ ? 'bg-surface border-edge'
+ : isBetterIT
  ? 'bg-gradient-to-br from-success-subtle to-surface border-success-border'
  : 'bg-gradient-to-br from-accent-subtle to-surface border-accent-border'
  }`}>
  {/* Verdict banner */}
+ {isBetterIT === null ? (
+ <div data-testid="mobile-neutral-banner" className="px-4 py-3 flex items-center gap-3 bg-surface-raised">
+ <div className="p-1.5 bg-surface rounded-lg">
+ <Home size={20} className="text-link" />
+ </div>
+ <div className="flex-1 min-w-0">
+ <div className="text-strong font-bold text-sm tracking-tight">
+ {verdict === 'noSalary' ? t('results.noSalary') : t('results.beforeHousing')}
+ </div>
+ {verdict === 'beforeHousing' && (
+ <div className="text-subtle text-xs font-bold flex flex-wrap items-center gap-x-2">
+ <span>€{formatEUR(savingsMonthly)}{t('mobileCalc.perMonth')}</span>
+ <button type="button" onClick={() => openSheet('expenses')} className="relative text-link underline after:absolute after:-inset-3 after:content-['']">
+ {t('results.addSwissRent')}
+ </button>
+ </div>
+ )}
+ </div>
+ </div>
+ ) : (
  <div className={`px-4 py-3 flex items-center gap-3 ${
  isBetterIT
  ? 'bg-success'
@@ -447,6 +493,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  </div>
  </div>
  </div>
+ )}
 
  {/* Side-by-side comparison */}
  <div className="p-4">
@@ -456,7 +503,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  type="button"
  onClick={() => openFullAnalysisFocused('CH')}
  className={`w-full text-left p-3 rounded-xl transition-[color,background-color,transform] active:scale-[0.99] ${
- !isBetterIT
+ isBetterCH
  ? 'bg-accent-subtle ring-2 ring-accent'
  : 'bg-surface/60 hover:bg-accent-subtle'
  }`}
@@ -468,7 +515,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  </div>
  <div className="flex flex-wrap items-center gap-1.5">
  <div className="text-lg font-bold text-strong tracking-tight">
- CHF {formatCHF(chNetMonthly ?? 0)}
+ {verdict === 'noSalary' ? '—' : `CHF ${formatCHF(chNetMonthly ?? 0)}`}
  </div>
  {chDelta.key > 0 && (
  <InlineNetDeltaBadge key={`ch-${chDelta.key}`} delta={chDelta.delta} size="mobile" />
@@ -494,7 +541,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  </div>
  <div className="flex flex-wrap items-center gap-1.5">
  <div className="text-lg font-bold text-strong tracking-tight">
- CHF {formatCHF(itNetMonthly ?? 0)}
+ {verdict === 'noSalary' ? '—' : `CHF ${formatCHF(itNetMonthly ?? 0)}`}
  </div>
  {itDelta.key > 0 && (
  <InlineNetDeltaBadge key={`it-${itDelta.key}`} delta={itDelta.delta} size="mobile" />
@@ -503,6 +550,9 @@ const MobileCalcLayout: React.FC<Props> = ({
  <div className="text-xs text-muted font-semibold">{t('mobileCalc.perMonth')}</div>
  </button>
  </div>
+
+ {verdict !== 'noSalary' && <TaxYearNotice result={result} className="mt-3" />}
+ {allowancePending && <p className="mt-2 text-xs text-subtle">{t('calc.notes.familyAllowanceDifferential')}</p>}
 
  {/* Action buttons */}
  <div className="flex gap-2 mt-3">
@@ -717,6 +767,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  {/* Sheet */}
  <div
  ref={sheetRef}
+ data-calculator
  className={`fixed inset-x-0 bottom-0 z-[70] transition-transform duration-500 ease-out max-h-[85vh] ${
  sheetOpen ? 'translate-y-0' : 'translate-y-full'
  }`}

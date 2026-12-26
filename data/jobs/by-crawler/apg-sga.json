@@ -1,7 +1,7 @@
 {
   "crawlerKey": "apg-sga",
-  "assembledAt": "2026-12-25T21:16:24.549Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-26T21:18:18.757Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "apg-sga-56f878368d6b",
@@ -34,7 +34,7 @@
       "url": "https://jobs.apgsga.ch/publication/enterprise-architect-zuerich/yj9l55bo1bdmcbmc4foykxsn2c4aqovopuo84egbfppubz3rpwfhcvw88mtwa2s6",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:16:14.621Z",
+      "crawledAt": "2026-12-26T21:18:09.476Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:16:14.621Z",
+      "validThrough": "2027-03-07T21:18:09.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://jobs.apgsga.ch/publication/afficheur-in-luzern/d5ghm24fj85etmkmaa5y0gyyr3m8lmndl4jixwib32mmjpejmzq4qw717zzzm3vs",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:16:14.276Z",
+      "crawledAt": "2026-12-26T21:18:09.129Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -160,7 +160,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:16:14.276Z",
+      "validThrough": "2027-03-14T21:18:09.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +194,7 @@
       "url": "https://jobs.apgsga.ch/publication/afficheur-in-bern/dh7sjqcmf68vaatpsxame0tybkc2pjjooxsvpw6p448dg04dhyulsth2g5fnjpzx",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:16:13.939Z",
+      "crawledAt": "2026-12-26T21:18:08.794Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -241,7 +241,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:16:13.939Z",
+      "validThrough": "2027-03-14T21:18:08.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -275,7 +275,7 @@
       "url": "https://jobs.apgsga.ch/publication/business-engineer-in-zuerich/b1obn2krddkn3xy0qgzogtxv31fb5ea6togixmbdc3yvozell7nr12hoyoiqzqz3",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T21:16:13.601Z",
+      "crawledAt": "2026-12-26T21:18:08.461Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -321,7 +321,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:16:13.601Z",
+      "validThrough": "2027-03-16T21:18:08.461Z",
       "validThroughSource": "last-observed-window"
     }
   ]

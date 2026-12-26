@@ -11827,28 +11827,23 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-caissiere-migros': {
-    title: 'Migros Vaud e casse automatiche: cosa sapere',
-    description: 'Migros Vaud automatizza alcune casse. Il cambiamento riguarda l\'organizzazione del lavoro, non le imposte dei frontalieri.',
-    keywords: 'frontalieri, ticino, svizzera, italia, nuova, caissière, migros, vaud',
-    ogTitle: 'Migros Vaud e casse automatiche: cosa sapere',
-    ogDescription: 'Migros Vaud automatizza alcune casse. Il cambiamento riguarda l\'organizzazione del lavoro, non le imposte dei frontalieri.',
+    title: 'Migros e Coop: come le casse automatiche cambiano il lavoro di cassa',
+    description: 'Casse automatiche in Migros e Coop: i racconti di chi lavora in cassa, le critiche di Unia e le risposte delle aziende, con date e fonti.',
+    keywords: 'migros, coop, casse automatiche, self-checkout, cassiere, unia, svizzera',
+    ogTitle: 'Migros e Coop: come le casse automatiche cambiano il lavoro di cassa',
+    ogDescription: 'Casse automatiche in Migros e Coop: i racconti di chi lavora in cassa, le critiche di Unia e le risposte delle aziende, con date e fonti.',
     canonicalPath: '/articoli-svizzera/caissiere-migros/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Migros Vaud e casse automatiche: cosa sapere",
-      "description": "Migros Vaud automatizza alcune casse. Il cambiamento riguarda l'organizzazione del lavoro, non le imposte dei frontalieri.",
+      "headline": "Migros e Coop: come le casse automatiche cambiano il lavoro di cassa",
+      "description": "Casse automatiche in Migros e Coop: i racconti di chi lavora in cassa, le critiche di Unia e le risposte delle aziende, con date e fonti.",
       "image": {
         "@type": "ImageObject",
-        "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
-        "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.",
-        "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
-        "creator": { "@type": "NewsMediaOrganization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
-        "creditText": "Frontaliere Ticino",
-        "url": `${BASE_URL}/images/blog/caissiere-migros.webp`,
+        "url": `${BASE_URL}/images/blog/tema-migros-1.webp`,
         "width": 1200,
         "height": 675,
-        "caption": "Immagine di una caissière di Migros a Lugano, con sfondo della città e dei monti"
+        "caption": "Un edificio della Migros"
       },
       "datePublished": "2026-07-07T01:01:38+00:00",
       "dateModified": "2026-07-07T01:01:38+00:00",
@@ -15605,16 +15600,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-coronavirus-frontalieri-svizzera': {
     title: 'Coronavirus: lavoro in Svizzera solo con permesso \'G\'',
-    description: 'Il consigliere di Stato Christian Vitta ha chiarito che i lavoratori frontaliere potranno andare al lavoro in Svizzera nonostante la chiusura della Lombardia.',
+    description: 'Il 16 marzo 2020 il Consolato d’Italia a Basilea avvisava che i frontalieri provenienti dall’Italia potevano continuare a entrare in Svizzera.',
     keywords: 'frontalieri, ticino, svizzera, italia, coronavirus, lavoro, solo, permesso',
     ogTitle: 'Coronavirus: Frontalieri, il consigliere Vitta: "In Svizzera solo per lavoro e col permesso \'G\'".',
-    ogDescription: 'Il consigliere di Stato Christian Vitta ha chiarito che i lavoratori frontaliere potranno andare al lavoro in Svizzera nonostante la chiusura della Lombardia.',
+    ogDescription: 'Il 16 marzo 2020 il Consolato d’Italia a Basilea avvisava che i frontalieri provenienti dall’Italia potevano continuare a entrare in Svizzera.',
     canonicalPath: '/articoli-svizzera/coronavirus-frontalieri-svizzera/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Coronavirus: lavoro in Svizzera solo con permesso 'G'",
-      "description": "Il consigliere di Stato Christian Vitta ha chiarito che i lavoratori frontaliere potranno andare al lavoro in Svizzera nonostante la chiusura della Lombardia.",
+      "description": "Il 16 marzo 2020 il Consolato d’Italia a Basilea avvisava che i frontalieri provenienti dall’Italia potevano continuare a entrare in Svizzera.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -20962,16 +20957,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-cerca-lavoro-svizzera-dal-estero': {
     title: 'Guida completa per cercare lavoro in Svizzera dall\'estero',
-    description: 'Imposte, leggi, procedure: tutto ciò che devi sapere per cercare lavoro in Svizzera come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Permessi, dove cercare, annuncio al Comune e assicurazione malattia: le regole per cercare lavoro in Svizzera dall\'estero, con le fonti ufficiali.',
     keywords: 'frontalieri, ticino, svizzera, italia, completa, cercare, lavoro, dall',
     ogTitle: 'Guida completa per cercare lavoro in Svizzera dall\'estero',
-    ogDescription: 'Imposte, leggi, procedure: tutto ciò che devi sapere per cercare lavoro in Svizzera come frontaliere.',
+    ogDescription: 'Permessi, dove cercare, annuncio al Comune e assicurazione malattia: le regole per cercare lavoro in Svizzera dall\'estero, con le fonti ufficiali.',
     canonicalPath: '/articoli-svizzera/cerca-lavoro-svizzera-dal-estero/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Guida completa per cercare lavoro in Svizzera dall'estero",
-      "description": "Imposte, leggi, procedure: tutto ciò che devi sapere per cercare lavoro in Svizzera come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Permessi, dove cercare, annuncio al Comune e assicurazione malattia: le regole per cercare lavoro in Svizzera dall'estero, con le fonti ufficiali.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -30360,16 +30355,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-iva-aumento-sicurezza': {
     title: 'IVA per l\'armamento: il Nazionale boccia l\'aumento',
-    description: 'Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l\'aumento: le aliquote non cambiano.',
+    description: 'Il Consiglio nazionale ha respinto il 18 dicembre 2026 l\'aumento IVA di 0,5 punti proposto per finanziare l\'esercito. Le aliquote restano invariate.',
     keywords: 'frontalieri, ticino, svizzera, italia, aumento, sicurezza, proposto, punti',
     ogTitle: 'IVA per l\'armamento: il Nazionale boccia l\'aumento',
-    ogDescription: 'Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l\'aumento: le aliquote non cambiano.',
+    ogDescription: 'Il Consiglio federale proponeva 0,5 punti di IVA in più per l\'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha detto no: le aliquote non cambiano.',
     canonicalPath: '/articoli-svizzera/iva-aumento-sicurezza/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "IVA per l'armamento: il Nazionale boccia l'aumento",
-      "description": "Il Consiglio federale aveva proposto 0,5 punti di IVA in più per finanziare l'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha respinto l'aumento: le aliquote non cambiano.",
+      "description": "Il Consiglio federale proponeva 0,5 punti di IVA in più per l'esercito. Il 18 dicembre 2026 il Consiglio nazionale ha detto no: le aliquote non cambiano.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/iva-aumento-sicurezza.webp`,
@@ -33589,17 +33584,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-economia-svizzera-crescita-trimestrale': {
-    title: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
-    description: 'Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria e in particolare dalla chimica e farmaceutica.',
+    title: 'PIL svizzero: +1,3% nel 2° trimestre 2026, dato rivisto',
+    description: 'Il 30 novembre 2026 la SECO ha rivisto all\'1,3% la crescita del PIL svizzero nel 2° trimestre, al netto degli eventi sportivi. Il 3 settembre era 1,5%.',
     keywords: 'frontalieri, ticino, svizzera, italia, crescita, dell, economia, trimestre',
-    ogTitle: 'PIL svizzero: +1,5% nel secondo trimestre 2026',
-    ogDescription: 'Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell\'1,5% nel secondo trimestre 2026, trainato dall\'industria e in particolare dalla chimica e farmaceutica.',
+    ogTitle: 'PIL svizzero: +1,3% nel 2° trimestre 2026, dato rivisto',
+    ogDescription: 'Il 30 novembre 2026 la SECO ha rivisto all\'1,3% la crescita del PIL svizzero nel 2° trimestre, al netto degli eventi sportivi. Il 3 settembre era 1,5%.',
     canonicalPath: '/articoli-svizzera/economia-svizzera-crescita-trimestrale/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "PIL svizzero: +1,5% nel secondo trimestre 2026",
-      "description": "Il PIL reale della Svizzera, corretto degli eventi sportivi, è cresciuto dell'1,5% nel secondo trimestre 2026, trainato dall'industria e in particolare dalla chimica e farmaceutica.",
+      "headline": "PIL svizzero: +1,3% nel 2° trimestre 2026, dato rivisto",
+      "description": "Il 30 novembre 2026 la SECO ha rivisto all'1,3% la crescita del PIL svizzero nel 2° trimestre, al netto degli eventi sportivi. Il 3 settembre era 1,5%.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -86207,16 +86202,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-iniziativa-alimentazione-respinta': {
     title: 'Iniziativa alimentazione: nettamente respinta da Cantoni',
-    description: 'L\'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,66%. Scopri tutti i dati ufficiali.',
+    description: 'L\'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,76%. Scopri tutti i dati ufficiali.',
     keywords: 'frontalieri, ticino, svizzera, italia, iniziativa, alimentazione, nettamente, respinta',
     ogTitle: 'Iniziativa alimentazione nettamente respinta dai Cantoni',
-    ogDescription: 'L\'iniziativa sull\'alimentazione è stata respinta da tutti i 16 Cantoni con spoglio completato. In Ticino i contrari sono al 68,66% e nei Grigioni al 75,01%. Ecco tutti i dettagli e i dati ufficiali del voto.',
+    ogDescription: 'L\'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,76%. Scopri tutti i dati ufficiali.',
     canonicalPath: '/articoli-svizzera/iniziativa-alimentazione-respinta/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Iniziativa alimentazione: nettamente respinta da Cantoni",
-      "description": "L'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,66%. Scopri tutti i dati ufficiali.",
+      "description": "L'iniziativa per la sicurezza alimentare è stata respinta da tutti i Cantoni scrutinati. In Ticino il no al 68,76%. Scopri tutti i dati ufficiali.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/iniziativa-alimentazione-respinta.webp`,

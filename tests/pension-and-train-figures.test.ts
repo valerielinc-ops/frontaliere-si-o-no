@@ -77,17 +77,39 @@ describe('prezzo dell’abbonamento transfrontaliero', () => {
     }
   });
 
-  it('usa il listino nel confronto tra offerte di lavoro e il netto torna con le voci', async () => {
+  it('riconcilia le cifre dell’esempio Italia–Ticino senza riproporre prezzi del treno', async () => {
     const route = '/compara-servizi/confronta-offerte-lavoro/';
     const html = (await emitStaticPages(route, [route]))[route];
-    expect(html).toContain('Arcobaleno Como-Mendrisio CHF 765,');
-    // Netto del calcolatore (vecchio frontaliere, 30 anni): 69.600 − 765 − 4.620 e 69.600 − 4.200 € − 1.800 − 15.400.
-    expect(html).toContain('circa CHF 69.600/anno');
-    expect(html).toContain('circa CHF 53.900');
-    expect(html).toContain('~CHF 64.200/anno');
-    expect(html).toContain('~CHF 48.500/anno');
-    expect(html).toContain('CHF 15.700 in più');
-    expect(html).not.toMatch(/CHF 1\.450|64\.300/);
+    const page = new JSDOM(html).window.document;
+    const visible = spaces(page.body.textContent!);
+    expect(visible).not.toMatch(/CHF 1\.450|64\.300|CHF 765\b|69\.600|53\.900|64\.200|48\.500|15\.700/);
+    expect(visible).not.toMatch(/Arcobaleno|abbonamento (?:del treno|ferroviario|transfrontaliero)/i);
+    const readEuros = (text: string, pattern: RegExp) => {
+      const amount = text.match(pattern)?.[1];
+      expect(amount, pattern.source).toBeDefined();
+      return Number(amount!.replaceAll('.', ''));
+    };
+    const paragraphs = [...page.querySelectorAll('p')].map(node => spaces(node.textContent!));
+    const today = paragraphs.find(text => text.startsWith('Oggi, Italia.')) ?? '';
+    const offer = paragraphs.find(text => text.startsWith('L’offerta, Ticino.')) ?? '';
+
+    expect(`${today} ${offer}`).not.toMatch(/4\.200|1\.800|15\.400|4\.620/);
+    expect(today).toContain('senza pedaggi, parcheggio o benefit');
+    const todayNet = readEuros(today, /€ ([\d.]+) netti al mese/);
+    const todayCommute = readEuros(today, /€ ([\d.]+) di tragitto/);
+    const todayRemaining = readEuros(today, /Restano € ([\d.]+) al mese/);
+
+    const offerNet = readEuros(offer, /€ ([\d.]+) netti,/);
+    const offerCommute = readEuros(offer, /€ ([\d.]+) di tragitto/);
+    const offerParking = readEuros(offer, /€ ([\d.]+) di parcheggio/);
+    const offerBenefits = readEuros(offer, /€ ([\d.]+) di benefit/);
+    const offerRemaining = readEuros(offer, /Restano € ([\d.]+) al mese/);
+    const difference = readEuros(offer, /La differenza stimata è € ([\d.]+) in più al mese/);
+
+    // Ogni cifra è arrotondata separatamente all’euro: al massimo 0,50 € per termine.
+    expect(Math.abs(todayNet - todayCommute - todayRemaining)).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(offerNet - offerCommute - offerParking + offerBenefits - offerRemaining)).toBeLessThanOrEqual(2.5);
+    expect(Math.abs(offerRemaining - todayRemaining - difference)).toBeLessThanOrEqual(1.5);
   }, 120_000);
 
   it('descrive il quiz fiscale com’è: tante domande quante ne ha l’archivio, senza revisori inventati', async () => {

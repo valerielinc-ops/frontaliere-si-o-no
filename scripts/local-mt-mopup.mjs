@@ -526,7 +526,7 @@ function prepareArgosRequestText(text, from, field) {
  */
 export function buildMopupRequest({ id, text, from, to, field = 'title' }) {
   const sourceText = prepareArgosRequestText(text, from, field);
-  const { text: masked, tokens: protectedTokens } = maskProtectedTokens(sourceText);
+  const { text: masked, tokens: protectedTokens } = maskProtectedTokens(sourceText, { protectTitleLocation: field === 'title' });
   return { request: { id, text: masked, from, to }, protectedTokens };
 }
 

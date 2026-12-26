@@ -24,6 +24,7 @@ import { renderArticleSiteNav } from './shared/articleSiteNav';
 import { boostDescriptionForCtr } from './shared/ctrBoostDescription';
 import { composeArticleMetaDescription } from './shared/articleMetaDescription';
 import { isHumanTragedy } from './shared/humanTragedy.mjs';
+import { publicArticleByline } from './shared/publicByline.mjs';
 import { articleDescriptionBudget, noDescFillerTag } from './shared/descriptionFiller';
 import { ARTICLE_SECTION_DESCRIPTORS, SITE_RENDERED_ARTICLE_SECTION_DESCRIPTORS, extractBlogEntryPositions, blogKeyToArticleId, type OgSection as OgSectionDescriptor } from './shared/articleSectionDescriptors';
 import { ARTICLE_ROBOTS_INDEX_ENHANCED } from './shared/robotsDirective';
@@ -927,8 +928,11 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  || seoDateMod;
 
  if (cp.startsWith(SECTION.canonicalPrefix)) {
- const authorSlug = articleAuthorSlugById[articleId] || '';
- const authorName = articleAuthorNameById[articleId] || '';
+ // What the reader sees: invented bylines are signed by the newsroom.
+ const { authorSlug = '', authorName = '' } = publicArticleByline({
+   authorSlug: articleAuthorSlugById[articleId] || '',
+   authorName: articleAuthorNameById[articleId] || '',
+ });
  const aiAssisted = articleAiAssistedById[articleId];
  entries.push({ key, articleId, title, desc, keywords, ogT, ogD, path: cp, img: im, imgW: imSize.width, imgH: imSize.height, datePub, dateMod, sdType, sdAuthorHasId, sdBlock, authorSlug, authorName, aiAssisted });
  }

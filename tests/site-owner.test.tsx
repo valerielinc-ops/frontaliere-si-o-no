@@ -12,7 +12,7 @@ describe('who is responsible for the site', () => {
     expect(html).toContain(SITE_OWNER_COPY[locale].title);
     expect(html).toContain('Valerie Linc, CEO');
     expect(html).toContain('Lugano');
-    expect(html).toContain(`href="${SITE_OWNER.linkedin}"`);
+    expect(html).toContain(`href="${SITE_OWNER.linkedin}" target="_blank" rel="noopener noreferrer"`);
     expect(html).toContain(`mailto:${PUBLIC_CONTACT_EMAIL}`);
   });
 

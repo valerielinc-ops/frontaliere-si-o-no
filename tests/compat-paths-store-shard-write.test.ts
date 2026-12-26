@@ -10,6 +10,7 @@ import {
   readCompatPathsStrictAfterMerge,
   readCompatPathsStrictWithManifestRepair,
   forEachCompatPathsStrict,
+  prepareCompatPaths,
   prepareCompatPathsForTracking,
   repairCompatManifest,
   writeCompatPaths,
@@ -35,6 +36,56 @@ beforeEach(() => {
 
 afterEach(() => {
   fs.rmSync(rootDir, { recursive: true, force: true });
+});
+
+describe('prepareCompatPaths', () => {
+  it('repairs duplicate bytes even when the manifest already has the unique total', async () => {
+    const route = '/duplicated-in-place/';
+    writeCompatPaths({ paths: [route] }, rootDir);
+    const shard = compatShardFile(compatShardIndex(route), rootDir);
+    fs.writeFileSync(shard, JSON.stringify({ paths: [route, route] }));
+    const prepared = await prepareCompatPaths([], { rootDir });
+    try {
+      expect(prepared.changed).toBe(false);
+      expect(prepared.needsRepair).toBe(true);
+      expect(prepared.previousTotalPaths).toBe(prepared.totalPaths);
+      prepared.commit();
+      expect(JSON.parse(fs.readFileSync(shard, 'utf-8')).paths).toEqual([route]);
+    } finally {
+      prepared.cleanup();
+    }
+  });
+
+  it('stages an additive merge and a prune before committing either change', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'compat-staged-'));
+    try {
+      writeCompatPaths({
+        paths: ['/keep/', '/drop/'], source: 'gsc-export', lastUpdated: '2026-12-25',
+      }, root);
+      const added = await prepareCompatPaths(['/keep/', '/new/'], { rootDir: root });
+      try {
+        expect(added.compatAdded).toBe(1);
+        expect(added.totalPaths).toBe(3);
+        expect(readCompatPathsStrict(root).paths).not.toContain('/new/');
+        added.commit('2026-12-26', 'gsc-export+cloudflare');
+      } finally {
+        added.cleanup();
+      }
+
+      const pruned = await prepareCompatPaths([], { rootDir: root, keepPath: (value: string) => value !== '/drop/' });
+      try {
+        expect(pruned.previousTotalPaths - pruned.totalPaths).toBe(1);
+        expect(readCompatPathsStrict(root).paths).toContain('/drop/');
+        pruned.commit(pruned.previousMetadata.lastUpdated);
+        expect(readCompatPathsStrict(root)).toMatchObject({ source: 'gsc-export+cloudflare', lastUpdated: '2026-12-26' });
+        expect(new Set(readCompatPathsStrict(root).paths)).toEqual(new Set(['/keep/', '/new/']));
+      } finally {
+        pruned.cleanup();
+      }
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('writeCompatPaths — shard write minimization', () => {

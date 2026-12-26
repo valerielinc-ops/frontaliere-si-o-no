@@ -32,6 +32,7 @@ const deGuide: Record<string, string> = {
  'permits.cmp.5yearsParens': '(5 Jahre)',
  'permits.cmp.selfEmployed': 'Selbstständigkeit',
  'permits.cmp.pillar3': '3. Säule',
+ 'permits.cmp.yesNoAutoDeduction': 'Ja, Abzug nicht automatisch',
  'permits.g.name': 'Ausweis G',
  'permits.g.fullName': 'Grenzgängerbewilligung',
  'permits.g.duration': '5 Jahre (verlängerbar)',
@@ -52,7 +53,7 @@ const deGuide: Record<string, string> = {
  'permits.g.processingTime': '2-4 Wochen',
  'permits.g.cost': 'CHF 75 im Tessin für Erwachsene aus EU/EFTA, CHF 40 für Minderjährige (Tarif SPOP). Andere Kantone wenden ihren eigenen Tarif an.',
  'permits.g.renewal': 'Gilt 5 Jahre bei unbefristetem oder über einjährigem Vertrag, sonst so lange wie der Vertrag. Die Verlängerung erfolgt nicht automatisch: Im Tessin ist sie mindestens 14 Tage vor Ablauf zu beantragen. Wenn Sie nicht mehr arbeiten, verliert die Bewilligung nach sechs Monaten ihre Gültigkeit.',
- 'permits.g.right1': 'Arbeiten in der Schweiz (angestellt)',
+ 'permits.g.right1': 'In der Schweiz angestellt oder selbstständig arbeiten (mit Firmensitz in der Schweiz)',
  'permits.g.right2': 'Eröffnung eines Schweizer Bankkontos',
  'permits.g.right3': 'Zugang zu Schweizer Sozialleistungen (AHV, IV, BVG)',
  'permits.g.right4': 'Die Schweizer Arbeitszeit mit dem Formular U1 für das italienische Arbeitslosengeld (NASpI) anrechnen lassen',
@@ -179,7 +180,7 @@ const deGuide: Record<string, string> = {
  'permits.l.right2': 'Anteiliger Zugang zu Sozialleistungen',
  'permits.l.right3': 'Möglichkeit der Umwandlung in Ausweis B',
  'permits.l.limit1': 'Maximale Dauer begrenzt',
- 'permits.l.limit2': 'Streng an den spezifischen Vertrag gebunden',
+ 'permits.l.limit2': 'Die Gültigkeit folgt dem Vertrag; ein Stellenwechsel ist möglich (FZA, Anhang I, Art. 8)',
  'permits.l.limit3': 'Familiennachzug eingeschränkt (nur bei Vertrag > 6 Monate)',
  'permits.l.limit4': 'Weniger Sozialrechte im Vergleich zum B',
  'permits.l.limit5': 'Zählt nicht für die Dauer zum Ausweis C',
@@ -1007,6 +1008,7 @@ const deGuide: Record<string, string> = {
 
  // ── AI-extractable intro paragraphs ──
  'guide.permitCompare.intro.p1': 'Mit der G-Bewilligung wohnen Sie in Italien, arbeiten in der Schweiz, kehren mindestens einmal pro Woche nach Hause zurück und zahlen in der Schweiz Quellensteuer. Mit der B-Bewilligung wohnen Sie in der Schweiz und die Schweizer Krankenversicherung ist obligatorisch: Im Tessin beträgt die mittlere Prämie für Erwachsene 2027 603.60 Franken pro Monat.',
+ 'permitCompare.healthSource': 'Bewilligung B: Für die Krankenkasse gilt die mittlere Prämie für Erwachsene im Tessin {year}, CHF {amount} pro Monat (BAG).',
 };
 
 export default deGuide;

@@ -51,3 +51,4 @@
 | 2026-11-26 | Migrazione dei workflow Codex Luna a GPT-6 Luna, mantenendo max e i tier di review high esistenti | Istruzione diretta dopo benchmark Frontaliere |
 | 2026-11-27 | Candidature ferme su documenti/risposte: sollecito settimanale, a 30 giorni chiusura (`candidate_requirements_expired`) con email; rimborso solo v1/v2, mai v3/concierge | istruzione diretta 27-11 |
 | 2026-12-24 | **Sitemap**: fuori i vecchi slug degli annunci chiusi e le pagine italiane scadute; le pagine restano online | owner, 24-12 |
+| 2026-12-26 | #22955: stime by design, prevale la fonte del datore | owner |
