@@ -2969,6 +2969,16 @@ const App: React.FC = () => {
  <span className="text-sm font-medium">What&apos;s New</span>
  </button>
 
+ {/* About: otherwise only at the bottom of very long pages */}
+ <a
+ href={buildPath({ activeTab: 'chi-siamo' })}
+ onClick={(e) => { e.preventDefault(); handleTabChange('chi-siamo'); }}
+ className="flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl text-body hover:bg-surface-raised transition-colors w-full text-left no-underline"
+ >
+ <Users size={18} aria-hidden="true" />
+ <span className="text-sm font-medium">{t('footer.aboutUs')}</span>
+ </a>
+
  {/* Profile / Login */}
  {authUser ? (
  <button
@@ -3224,8 +3234,9 @@ const App: React.FC = () => {
  path={notFoundPath}
  onNavigate={(tab, subTab) => {
  setNotFoundPath(undefined);
- handleTabChange(tab as ActiveTab);
- void subTab; // subTab handled by handleTabChange via existing subtab state
+ // The same navigation the site search uses: it opens the sub-tab
+ // the link names, not only its section.
+ handleSearchNavigate(tab, subTab);
  }}
  />
  </div>

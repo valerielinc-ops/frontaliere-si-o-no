@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { type Locale, getLocale, setLocale, onLocaleChange, LOCALE_LABELS } from '@/services/i18n';
-import { ensureArticleSlugData, ensureJobSlugMapForPath, isArticleRouteAvailableInLocale, parsePath, updatePathForLocale } from '@/services/router';
+import { type Locale, getLocale, onLocaleChange, LOCALE_LABELS } from '@/services/i18n';
+import { ensureArticleSlugData, isArticleRouteAvailableInLocale, parsePath } from '@/services/router';
+import { switchSiteLanguage } from '@/services/routerLocaleSwitch';
 import { Analytics } from '@/services/analytics';
 
 const allLocales = Object.keys(LOCALE_LABELS) as Locale[];
@@ -66,21 +67,11 @@ const LanguageSelector: React.FC = () => {
  }, [isOpen, current]);
 
  const handleSelect = useCallback(async (locale: Locale) => {
- try {
- // Per-slug shard fetch (~16 KB br) covering the current URL's job slug,
- // if any — updatePathForLocale / getLocalizedJobSlug only ever translate
- // the CURRENT slug, so the full slug-map monolith is not needed here
- // (issue #3526).
- await ensureJobSlugMapForPath();
- } catch {
- // Non-blocking
- }
- setLocale(locale);
- updatePathForLocale(locale);
- setCurrent(locale);
  setIsOpen(false);
  buttonRef.current?.focus();
  Analytics.trackSettingsChange('locale', locale);
+ await switchSiteLanguage(locale);
+ setCurrent(getLocale());
  }, []);
 
  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {

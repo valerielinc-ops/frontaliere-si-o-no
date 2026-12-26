@@ -45,15 +45,19 @@ describe('author metadata derives from the registry', () => {
     }
   });
 
-  it('the static /chi-siamo/ roster lists every author with registry name, role and expertise', () => {
+  it('the static /chi-siamo/ roster lists every signing author with registry name, role and expertise', () => {
     // Wiring: the plugin imports the registry-driven helper (the hand-copied
     // roster it replaced is caught by the roster-line check above).
     expect(read('build-plugins/staticPagesPlugin.ts')).toMatch(
       /import\s*\{[^}]*\brenderAuthorRosterItems\b[^}]*\}\s*from\s*['"]\.\/shared\/authorEditorial['"]/,
     );
     const roster = renderAuthorRosterItems('it', 'item', 'link');
-    expect(roster.match(/<li /g)).toHaveLength(AUTHORS.length);
-    for (const source of AUTHORS) {
+    // Owner decision 2026-12-26: the invented bylines are not presented as
+    // signatures any more; their profile pages stay (authors hub).
+    const signing = AUTHORS.filter((author) => !['marco-ferrari', 'laura-bianchi'].includes(author.slug));
+    expect(roster.match(/<li /g)).toHaveLength(signing.length);
+    expect(roster).not.toMatch(/Marco Ferrari|Laura Bianchi/);
+    for (const source of signing) {
       const author = localizeAuthor(source, 'it');
       expect(roster).toContain(`href="/autori/${author.slug}/" rel="author">${html(author.name)}</a> — ${html(author.role)}`);
       for (const topic of author.expertise) expect(roster, `${author.slug}: ${topic}`).toContain(html(topic));

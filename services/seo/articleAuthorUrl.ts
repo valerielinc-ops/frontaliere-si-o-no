@@ -23,6 +23,7 @@
  * regenerates the article's data; the tag follows it from there.
  */
 import { getAuthorBySlug } from '@/data/authors';
+import { publicArticleByline } from '../../packages/articles/engine/shared/publicByline.mjs';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -39,9 +40,11 @@ export const authorPageUrl = (slug: string): string => `${BASE_URL}/autori/${slu
  * against the registry in `tests/article-author-source-parity.test.ts` without a DOM.
  */
 export function resolveArticleAuthorUrl(
-  article: { authorSlug?: string } | undefined,
+  record: { authorSlug?: string } | undefined,
   blobAuthor?: { '@type'?: string; url?: string } | undefined,
 ): string {
+  // The same signature the page shows (invented bylines read as the newsroom).
+  const article = record && publicArticleByline(record);
   const resolved = article?.authorSlug ? getAuthorBySlug(article.authorSlug) : undefined;
   if (resolved) return authorPageUrl(resolved.slug);
   if ((blobAuthor?.['@type'] === 'Organization' || blobAuthor?.['@type'] === 'Person') && typeof blobAuthor.url === 'string' && blobAuthor.url) {
