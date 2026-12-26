@@ -29,16 +29,21 @@ export const MAX_OFFER_SALARY = 10_000_000;
 export function readOfferPrefill(search: string, hash: string): Partial<Pick<ComparedJob, 'salary' | 'canton' | 'company'>> {
   const query = new URLSearchParams(search);
   const fragment = new URLSearchParams(hash.replace(/^#/, ''));
-  const read = (key: string) => fragment.get(key) ?? query.get(key) ?? '';
-  const salaryText = read('salary');
-  const salary = Number(salaryText);
-  const canton = read('canton').trim().toUpperCase();
-  const company = read('company').trim();
-  return {
-    ...(/^\d+(?:\.\d{1,2})?$/.test(salaryText) && salary > 0 && salary <= MAX_OFFER_SALARY ? { salary } : {}),
-    ...(CANTON_CODES.includes(canton) ? { canton } : {}),
-    ...(company && company.length <= 120 && !/[\x00-\x1f\x7f]/.test(company) ? { company } : {}),
-  };
+  const read = <T>(key: string, validate: (value: string) => T | undefined) =>
+    validate(fragment.get(key) ?? '') ?? validate(query.get(key) ?? '');
+  const salary = read('salary', value => {
+    const amount = Number(value);
+    return /^\d+(?:\.\d{1,2})?$/.test(value) && amount > 0 && amount <= MAX_OFFER_SALARY ? amount : undefined;
+  });
+  const canton = read('canton', value => {
+    const code = value.trim().toUpperCase();
+    return CANTON_CODES.includes(code) ? code : undefined;
+  });
+  const company = read('company', value => {
+    const name = value.trim();
+    return name && name.length <= 120 && !/[\x00-\x1f\x7f]/.test(name) ? name : undefined;
+  });
+  return { ...(salary !== undefined && { salary }), ...(canton && { canton }), ...(company && { company }) };
 }
 
 // IVS ordinaria FPLD, quota dipendente: INPS, messaggio n. 4623 del

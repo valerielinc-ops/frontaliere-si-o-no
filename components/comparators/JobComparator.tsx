@@ -28,19 +28,19 @@ function initialTaxProfile(userProfile?: UserProfileData | null): OfferTaxProfil
   return {
     age: prefill.age ?? DEFAULT_INPUTS.age,
     children: prefill.children ?? DEFAULT_INPUTS.children,
-    spouseWorks: DEFAULT_INPUTS.spouseWorks,
+    spouseWorks: prefill.spouseWorks ?? DEFAULT_INPUTS.spouseWorks,
     maritalStatus: prefill.maritalStatus === 'MARRIED' ? 'MARRIED' : DEFAULT_INPUTS.maritalStatus,
-    frontierWorkerType: DEFAULT_INPUTS.frontierWorkerType,
+    frontierWorkerType: prefill.frontierWorkerType ?? DEFAULT_INPUTS.frontierWorkerType,
     distanceZone: prefill.distanceZone ?? DEFAULT_INPUTS.distanceZone,
     itAddizionaleRate: DEFAULT_INPUTS.itAddizionaleRate,
   };
 }
 
-function initialCurrentJob(userProfile?: UserProfileData | null): JobDraft {
+function initialCurrentJob(userProfile?: UserProfileData | null): JobDraft & { salaryCountry: JobDraft['country'] } {
   const swiss = userProfile?.frontaliereType === 'permit-g' || userProfile?.frontaliereType === 'permit-b';
   const grossSalary = userProfile?.grossSalary?.trim();
   const salary = Number(grossSalary);
-  return { ...newOffer, country: swiss ? 'CH' : 'IT', salary: grossSalary && salary >= 0 && salary <= MAX_OFFER_SALARY ? salary : null };
+  return { ...newOffer, country: swiss ? 'CH' : 'IT', salaryCountry: swiss ? 'CH' : 'IT', salary: grossSalary && salary >= 0 && salary <= MAX_OFFER_SALARY ? salary : null };
 }
 
 function NumberField({ label, value, onChange, min = 0, max = MAX_OFFER_SALARY, step = 'any' }: {
@@ -89,7 +89,10 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
   const taxYear = defaultTicinoCalculatorTaxYear();
   const taxProfile = { ...personal, age: Math.max(18, personal.age) };
   const estimate = (job: JobDraft) => job.salary === null ? null : compareJob({ ...job, salary: job.salary }, taxProfile, rate, litres, fuel, taxYear);
-  const baseline = estimate(today);
+  const currentSalary = today.salary === null || today.salaryCountry === today.country
+    ? today.salary
+    : Math.round(today.salary * (today.country === 'CH' ? 1 / rate : rate));
+  const baseline = estimate({ ...today, salary: currentSalary });
   const comparisons = offers.map(offer => ({ offer, result: estimate(offer) }));
   const result = (comparisons.find(entry => entry.offer.id === activeOffer.id) ?? comparisons[0]).result;
   const difference = result?.remainingEUR == null || baseline?.remainingEUR == null ? null : result.remainingEUR - baseline.remainingEUR;
@@ -123,8 +126,8 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
     <div className="grid grid-cols-2 gap-3">
       <fieldset className="min-w-0">
         <legend className="font-bold text-heading">{t('jobs.v2.today')}</legend>
-        <NumberField label={t('jobs.v2.salary', { currency: currency(today) })} value={today.salary}
-          onChange={value => setToday(previous => ({ ...previous, salary: value }))} />
+        <NumberField label={t('jobs.v2.salary', { currency: currency(today) })} value={currentSalary}
+          onChange={value => setToday(previous => ({ ...previous, salary: value, salaryCountry: previous.country }))} />
       </fieldset>
       <fieldset className="min-w-0">
         <legend className="font-bold text-heading">{t('jobs.v2.offer')}</legend>
@@ -187,7 +190,7 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
             onChange={event => {
               const country = event.target.value === 'CH' ? 'CH' : 'IT';
               const factor = country === 'CH' ? 1 / rate : rate;
-              setToday(previous => ({ ...previous, country, salary: previous.salary === null ? null : Math.round(previous.salary * factor),
+              setToday(previous => ({ ...previous, country,
                 parking: Math.round(previous.parking * factor * 100) / 100, monthlyBenefits: Math.round(previous.monthlyBenefits * factor * 100) / 100,
                 dailyMeal: Math.round(previous.dailyMeal * factor * 100) / 100 }));
             }}>

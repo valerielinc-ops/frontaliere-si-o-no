@@ -64,4 +64,8 @@ describe('offer comparison', () => {
     expect(readOfferPrefill('?salary=1e5&canton=XX&company=foo%0Abar', '')).toEqual({});
     expect(readOfferPrefill('', '#salary=-1&canton=GR')).toEqual({ canton: 'GR' });
   });
+  it.each(['', '-1', '1e5'])('usa la query se lo stipendio nel frammento è invalido (%s)', salary => {
+    expect(readOfferPrefill('?salary=64000', `#salary=${salary}`)).toEqual({ salary: 64000 });
+  });
+
 });
