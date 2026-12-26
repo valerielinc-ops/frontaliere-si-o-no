@@ -3180,11 +3180,11 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
  de: {
  q: "Wie oft werden die Daten aktualisiert?",
- a: "Das Job-Board-Observatorium wird einmal taeglich mit neuen Stellen aktualisiert. Die BFS-Daten zu Grenzgaengern werden vierteljaehrlich aktualisiert. Die Treibstoffpreise werden stuendlich aktualisiert. Die Arbeitslosenquote des SECO wird monatlich aktualisiert."
+ a: "Das Job-Board-Observatorium wird einmal täglich mit neuen Stellen aktualisiert. Die BFS-Daten zu Grenzgängern werden vierteljährlich aktualisiert. Die Treibstoffpreise werden stündlich aktualisiert. Die Arbeitslosenquote des SECO wird monatlich aktualisiert."
  },
  fr: {
- q: "A quelle frequence les donnees sont-elles mises a jour ?",
- a: "L'observatoire de la plateforme emploi est mis a jour une fois par jour avec les nouvelles offres. Les donnees OFS sur les frontaliers sont mises a jour trimestriellement. Les prix des carburants sont mis a jour toutes les heures. Le taux de chomage du SECO est mis a jour mensuellement."
+ q: "À quelle fréquence les données sont-elles mises à jour ?",
+ a: "L'observatoire de la plateforme emploi est mis à jour une fois par jour avec les nouvelles offres. Les données OFS sur les frontaliers sont mises à jour trimestriellement. Les prix des carburants sont mis à jour toutes les heures. Le taux de chômage du SECO est mis à jour mensuellement."
  }
  },
 
@@ -3968,8 +3968,8 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
  "Dove trovo le statistiche aggiornate su stipendi e mercato del lavoro frontaliero?": {
  en: { q: "Where can I find up-to-date statistics on salaries and the cross-border job market?", a: "The 'Statistiche' section gathers Ticino salary observatory data, unemployment, customs traffic and weekly job-market snapshots, all refreshed automatically from official Swiss and Italian sources." },
- de: { q: "Wo finde ich aktuelle Statistiken zu Loehnen und Grenzgaenger-Arbeitsmarkt?", a: "Die Rubrik 'Statistiche' buendelt Daten des Tessiner Lohnobservatoriums, Arbeitslosigkeit, Grenzverkehr und woechentliche Arbeitsmarkt-Snapshots, automatisch aktualisiert aus offiziellen Schweizer und italienischen Quellen." },
- fr: { q: "Ou trouver les statistiques a jour sur les salaires et le marche du travail frontalier ?", a: "La section 'Statistiche' regroupe les donnees de l'observatoire des salaires tessinois, le chomage, le trafic douanier et des snapshots hebdomadaires du marche de l'emploi, mis a jour automatiquement a partir de sources officielles suisses et italiennes." }
+ de: { q: "Wo finde ich aktuelle Statistiken zu Löhnen und Grenzgänger-Arbeitsmarkt?", a: "Die Rubrik 'Statistiche' bündelt Daten des Tessiner Lohnobservatoriums, Arbeitslosigkeit, Grenzverkehr und wöchentliche Arbeitsmarkt-Snapshots, automatisch aktualisiert aus offiziellen Schweizer und italienischen Quellen." },
+ fr: { q: "Où trouver les statistiques à jour sur les salaires et le marché du travail frontalier ?", a: "La section 'Statistiche' regroupe les données de l'observatoire des salaires tessinois, le chômage, le trafic douanier et des snapshots hebdomadaires du marché de l'emploi, mis à jour automatiquement à partir de sources officielles suisses et italiennes." }
  },
  "Gli articoli sostituiscono una consulenza professionale?": {
  en: { q: "Do the articles replace professional advice?", a: "No. The articles are editorial and educational content. For specific tax, legal or pension questions always consult a certified accountant, tax lawyer or pension adviser specialised in cross-border work." },

@@ -180,7 +180,7 @@ const frGuide: Record<string, string> = {
  'permits.l.right2': 'Accès proportionnel aux services sociaux',
  'permits.l.right3': 'Possibilité de conversion en permis B',
  'permits.l.limit1': 'Durée maximale limitée',
- 'permits.l.limit2': 'Strictement lié au contrat spécifique',
+ 'permits.l.limit2': 'La validité suit le contrat ; un changement d’employeur reste possible (ALCP, annexe I, art. 8)',
  'permits.l.limit3': 'Regroupement familial limité (seulement si contrat > 6 mois)',
  'permits.l.limit4': 'Moins de droits sociaux par rapport au B',
  'permits.l.limit5': 'Ne compte pas pour l\'ancienneté vers le permis C',

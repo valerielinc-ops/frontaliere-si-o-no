@@ -52,6 +52,7 @@ import { calculateSimulation } from '@/services/calculationService';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { DEFAULT_INPUTS } from '@/constants';
+import { withDerivedHousehold } from '@/services/calculatorHousehold';
 import type { SimulationInputs } from '@/types';
 import Autocomplete from '@/components/shared/Autocomplete';
 
@@ -737,7 +738,7 @@ const UserProfile: React.FC = () => {
  customExchangeRate: fxRate,
  ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear(),
  };
- return calculateSimulation(simInputs);
+ return calculateSimulation(withDerivedHousehold(DEFAULT_INPUTS, simInputs));
  } catch {
  return null;
  }

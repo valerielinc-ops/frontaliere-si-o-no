@@ -297,7 +297,9 @@ const WorkPermitsGuide: React.FC = () => {
  const comparisonRows = [
  { feature: t('permits.cmp.residenceCH'), ...valuesByPermit([t('permits.cmp.no'), t('permits.cmp.yes'), t('permits.cmp.yes'), t('permits.cmp.yes')]) },
  { feature: t('permits.cmp.duration'), ...valuesByPermit([t('permits.cmp.5years'), t('permits.cmp.5years'), '\u221e', t('permits.cmp.max1year')]) },
- { feature: t('permits.cmp.jobChange'), ...valuesByPermit([t('permits.cmp.free'), t('permits.cmp.free'), t('permits.cmp.free'), t('permits.cmp.no')]) },
+ // Anche con il permesso L un cittadino UE/AELS puo' cambiare datore di lavoro:
+ // Accordo sulla libera circolazione, allegato I, art. 8 (RS 0.142.112.681).
+ { feature: t('permits.cmp.jobChange'), ...valuesByPermit([t('permits.cmp.free'), t('permits.cmp.free'), t('permits.cmp.free'), t('permits.cmp.free')]) },
  { feature: t('permits.cmp.familyCH'), ...valuesByPermit([t('permits.cmp.no'), t('permits.cmp.yes'), t('permits.cmp.yes'), t('permits.cmp.limited')]) },
  { feature: t('permits.cmp.toPermitC'), ...valuesByPermit([t('permits.cmp.no'), t('permits.cmp.5yearsParens'), '\u2014', t('permits.cmp.no')]) },
  { feature: t('permits.cmp.selfEmployed'), ...valuesByPermit([t('permits.cmp.yes'), t('permits.cmp.yes'), t('permits.cmp.yes'), t('permits.cmp.no')]) },

@@ -112,7 +112,7 @@ const TransportCalculator: React.FC = () => {
 
  return [
  {
- name: 'Auto Benzina (rifornimento IT)',
+ name: t('transport.option.petrolIT'),
  type: 'car-benzina',
  costPerMonth: costsBenzinaIT.total,
  costPerYear: costsBenzinaIT.total * 12,
@@ -122,7 +122,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: 'IT'
  },
  {
- name: 'Auto Benzina (rifornimento CH)',
+ name: t('transport.option.petrolCH'),
  type: 'car-benzina',
  costPerMonth: costsBenzinaCH.total,
  costPerYear: costsBenzinaCH.total * 12,
@@ -132,7 +132,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: 'CH'
  },
  {
- name: 'Auto Diesel (rifornimento IT)',
+ name: t('transport.option.dieselIT'),
  type: 'car-diesel',
  costPerMonth: costsDieselIT.total,
  costPerYear: costsDieselIT.total * 12,
@@ -142,7 +142,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: 'IT'
  },
  {
- name: 'Auto Elettrica (ricarica casa IT)',
+ name: t('transport.option.electricIT'),
  type: 'car-electric',
  costPerMonth: costsElectricIT.total,
  costPerYear: costsElectricIT.total * 12,
@@ -152,7 +152,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: 'IT'
  },
  {
- name: 'Auto Elettrica (ricarica CH)',
+ name: t('transport.option.electricCH'),
  type: 'car-electric',
  costPerMonth: costsElectricCH.total,
  costPerYear: costsElectricCH.total * 12,
@@ -162,7 +162,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: 'CH'
  },
  {
- name: 'Treno',
+ name: t('transport.option.train'),
  type: 'train',
  costPerMonth: trainCostPerMonth,
  costPerYear: trainCostPerMonth * 12,
@@ -172,7 +172,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: null
  },
  {
- name: 'eBike + Treno (giorni pioggia)',
+ name: t('transport.option.ebikeTrain'),
  type: 'ebike',
  costPerMonth: ebikeCostPerMonth,
  costPerYear: ebikeCostPerMonth * 12,
@@ -182,7 +182,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: null
  }
  ].sort((a, b) => a.costPerMonth - b.costPerMonth);
- }, [kmOneWay, workDaysPerMonth, fuelPriceIT, fuelPriceCH, consumptionPer100km, tollsCost, parkingCost]);
+ }, [kmOneWay, workDaysPerMonth, fuelPriceIT, fuelPriceCH, consumptionPer100km, tollsCost, parkingCost, t, locale]);
 
  const cheapest = results[0];
  const mostExpensive = results[results.length - 1];
@@ -371,10 +371,10 @@ const TransportCalculator: React.FC = () => {
  </div>
  </div>
  <div className="text-2xl sm:text-3xl font-bold text-success mb-2">
- € {cheapest.costPerMonth.toFixed(2)}/mese
+ € {cheapest.costPerMonth.toFixed(2)}/{t('transport.month')}
  </div>
  <p className="text-sm text-subtle">
- {cheapest.costPerYear.toFixed(2)} €/anno
+ {cheapest.costPerYear.toFixed(2)} €/{t('transport.year')}
  </p>
  </div>
 
@@ -389,7 +389,7 @@ const TransportCalculator: React.FC = () => {
  </div>
  </div>
  <div className="text-2xl sm:text-3xl font-bold text-danger mb-2">
- € {mostExpensive.costPerMonth.toFixed(2)}/mese
+ € {mostExpensive.costPerMonth.toFixed(2)}/{t('transport.month')}
  </div>
  <p className="text-sm text-subtle">
  {t('transport.youSave')} <strong className="text-success">{savings.toFixed(2)} €/{t('transport.month')}</strong> {t('transport.with')} {cheapest.name}
