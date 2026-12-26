@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { decodeFirestoreFields, readPublicDocument } from '@/services/firestorePublicRead';
+import { incrementPublicCounter } from '@/services/firestorePublicCounter';
+import { trackJobView } from '@/services/jobViewsService';
+import { trackPublisherJobView } from '@/services/publisherAnalyticsService';
 import { runOnFirstEngagement } from '@/services/runOnFirstEngagement';
 
 const read = (file: string) => readFileSync(resolve(import.meta.dirname, '..', file), 'utf8');
@@ -29,6 +32,21 @@ describe('read-only pages do not load the Firestore client', () => {
     const authors = read('services/authorProfileService.ts');
     expect(authors).toContain('readPublicDocument(`article_author_overrides/${articleId}`)');
     expect(authors).toContain('readPublicDocument(`author_profiles/${slug}`)');
+  });
+
+  it.each([
+    'components/shared/SocialProofBadge.tsx',
+    'services/jobViewsService.ts',
+    'services/firestorePublicCounter.ts',
+  ])('%s reaches Firestore over REST only', (file) => {
+    expect(read(file)).not.toMatch(/firebase\/firestore|@\/services\/firebase'/);
+  });
+
+  it('the exchange history read goes over REST', () => {
+    const rate = read('services/exchangeRateService.ts');
+    const body = rate.slice(rate.indexOf('async function getHistoryFromFirestore'), rate.indexOf('async function fetchFrankfurter'));
+    expect(body).toContain('readPublicDocument(`exchangeHistory/chf-eur-${period}`)');
+    expect(rate).not.toContain("import('firebase/firestore')");
   });
 
   it('the footer newsletter loads GSI only near the viewport', () => {
@@ -92,6 +110,65 @@ describe('readPublicDocument', () => {
   ])('treats %s as no value', async (_label, respond) => {
     vi.stubGlobal('fetch', vi.fn(respond));
     await expect(readPublicDocument('config/exchange_rate')).resolves.toBeNull();
+  });
+});
+
+describe('public view counters over REST', () => {
+  const session = new Map<string, string>();
+  beforeEach(() => {
+    session.clear();
+    vi.stubGlobal('sessionStorage', {
+      getItem: (key: string) => session.get(key) ?? null,
+      setItem: (key: string, value: string) => { session.set(key, value); },
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const writeOf = (call: unknown[]) => JSON.parse((call[1] as RequestInit).body as string).writes[0];
+
+  it('commits the merge-with-increment write, and lets it outlive the page', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal('fetch', fetchMock);
+    await incrementPublicCounter('job_views', 'contabile-lugano', { lastViewed: new Date() });
+
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toMatch(/\/databases\/\(default\)\/documents:commit$/);
+    expect(init).toMatchObject({ method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' } });
+    const write = writeOf(fetchMock.mock.calls[0]);
+    expect(write.update.name).toMatch(/^projects\/[^/]+\/databases\/\(default\)\/documents\/job_views\/contabile-lugano$/);
+    expect(Number.isNaN(Date.parse(write.update.fields.lastViewed.timestampValue))).toBe(false);
+    // The mask keeps every other field; the counter is added server-side.
+    expect(write.updateMask).toEqual({ fieldPaths: ['lastViewed'] });
+    expect(write.updateTransforms).toEqual([{ fieldPath: 'views', increment: { integerValue: '1' } }]);
+  });
+
+  it('counts a job once per session, under its Italian slug', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal('fetch', fetchMock);
+    const job = { id: 'j1', slug: 'accountant-lugano', slugByLocale: { it: 'contabile-lugano' } };
+    await trackJobView(job);
+    await trackJobView(job);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(writeOf(fetchMock.mock.calls[0]).update.name).toMatch(/\/job_views\/contabile-lugano$/);
+  });
+
+  it('counts a publisher ad view with the fields its dashboard reads', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal('fetch', fetchMock);
+    await trackPublisherJobView({ publisherJobId: 'ad-1' });
+    const write = writeOf(fetchMock.mock.calls[0]);
+    expect(write.update.name).toMatch(/\/publisher_job_events\/ad-1$/);
+    expect(write.update.fields.jobId).toEqual({ stringValue: 'ad-1' });
+    expect(write.updateMask).toEqual({ fieldPaths: ['jobId', 'updatedAt'] });
+    expect(write.updateTransforms).toEqual([{ fieldPath: 'views', increment: { integerValue: '1' } }]);
+  });
+
+  it.each([
+    ['a denied write', () => Promise.resolve({ ok: false, status: 403 })],
+    ['a network failure', () => Promise.reject(new TypeError('Failed to fetch'))],
+  ])('never breaks the job page on %s', async (_label, respond) => {
+    vi.stubGlobal('fetch', vi.fn(respond));
+    await expect(trackJobView('contabile-lugano')).resolves.toBeUndefined();
   });
 });
 

@@ -14,6 +14,7 @@
 
 import type { Firestore } from 'firebase/firestore';
 import { createAnalyticsEmissionId } from '@/services/analytics';
+import { incrementPublicCounter } from '@/services/firestorePublicCounter';
 
 let _db: Firestore | null = null;
 let _dbInit = false;
@@ -119,19 +120,8 @@ async function incrementView(eventDocId: string): Promise<void> {
   }
 
   try {
-    if (!_dbInit) {
-      _dbInit = true;
-      const { getFirestore } = await import('firebase/firestore');
-      const { app } = await import('@/services/firebase');
-      _db = getFirestore(app);
-    }
-    if (!_db) return;
-    const { doc, setDoc, increment: fsIncrement } = await import('firebase/firestore');
-    await setDoc(
-      doc(_db, 'publisher_job_events', eventDocId),
-      { jobId: eventDocId, views: fsIncrement(1), updatedAt: new Date() },
-      { merge: true },
-    );
+    // REST, without the SDK: see firestorePublicCounter.ts
+    await incrementPublicCounter('publisher_job_events', eventDocId, { jobId: eventDocId, updatedAt: new Date() });
   } catch {
     // Non-blocking — analytics must never break the page.
   }

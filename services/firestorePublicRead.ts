@@ -12,8 +12,8 @@
  * Never throws: every failure means "no value", which is what each caller
  * already handles by falling back to its next source.
  */
-const PROJECT_ID = import.meta.env.VITE_FIREBASE_PROJECT_ID || 'frontaliere-ticino';
-const DOCUMENTS_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
+export const PROJECT_ID = import.meta.env.VITE_FIREBASE_PROJECT_ID || 'frontaliere-ticino';
+export const DOCUMENTS_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const READ_TIMEOUT_MS = 5000;
 
 type RestValue = {

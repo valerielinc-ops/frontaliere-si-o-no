@@ -34,6 +34,7 @@ import EmailInput, { validateEmailStrict } from '@/components/shared/EmailInput'
 import { useAuth, getAuthEmail, renderGoogleButtonWithReadiness, signInWithLinkedIn } from '@/services/authService';
 import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLinkedInSignInAvailable';
 import SocialSignInButtons from '@/components/shared/SocialSignInButtons';
+import { useNearViewport } from '@/hooks/useNearViewport';
 import { isDismissalActive, NEWSLETTER_SUBSCRIBED_KEY as SUBSCRIBED_KEY } from '@/services/newsletterCtaState';
 import { readStorageItem, writeStorageItem } from '@/services/storageAvailability';
 import { useCaptureImpression } from '@/hooks/useCaptureImpression';
@@ -190,12 +191,16 @@ const LeadMagnetCTA: React.FC<LeadMagnetCTAProps> = ({
  }, [delay]);
 
 
+ // The GSI client loads only once the button can be seen (no element, i.e. the full variant: no-op).
+ const nearViewport = useNearViewport(googleButtonRef, visible && !user);
+
  useEffect(() => {
  if (!visible || user) {
  if (googleButtonRef.current) googleButtonRef.current.innerHTML = '';
  setGoogleButtonReady(false);
  return;
  }
+ if (!nearViewport) return;
  let cancelled = false;
  const mount = async () => {
  if (!googleButtonRef.current || cancelled) return;
@@ -211,7 +216,7 @@ const LeadMagnetCTA: React.FC<LeadMagnetCTAProps> = ({
  };
  void mount();
  return () => { cancelled = true; };
- }, [visible, user, locale]);
+ }, [visible, user, locale, nearViewport]);
 
  // Shared auth owns persisted-session restoration and deferred startup.
  useEffect(() => {
@@ -396,10 +401,10 @@ const LeadMagnetCTA: React.FC<LeadMagnetCTAProps> = ({
  <div className="flex-1 h-px bg-surface-raised" />
  </div>
  <div className={`grid grid-cols-1 gap-2 ${linkedInAvailable !== false ? 'sm:grid-cols-2' : ''}`}>
- <div>
- <div ref={googleButtonRef} className="flex min-h-[40px] w-full items-center justify-center overflow-hidden rounded-lg" />
+ <div className="relative h-[44px]" data-google-signin-slot>
+ <div ref={googleButtonRef} className="absolute inset-0 flex w-full items-center justify-center overflow-hidden rounded-lg" />
  {!googleButtonReady && (
- <button type="button" onClick={() => googleSignIn(LEAD_MAGNET_AUTH_ATTRIBUTION)} className="w-full min-h-[44px] grid grid-cols-[16px_1fr_16px] items-center px-3 py-1.5 bg-surface border border-edge rounded-lg text-body text-xs font-semibold hover:bg-surface-raised transition-colors">
+ <button type="button" onClick={() => googleSignIn(LEAD_MAGNET_AUTH_ATTRIBUTION)} className="absolute inset-0 w-full min-h-[44px] grid grid-cols-[16px_1fr_16px] items-center px-3 py-1.5 bg-surface border border-edge rounded-lg text-body text-xs font-semibold hover:bg-surface-raised transition-colors">
  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
  <span className="text-center">Google</span>
  <span aria-hidden="true" />
