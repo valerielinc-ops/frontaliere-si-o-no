@@ -26,10 +26,13 @@ const parser = createRexxSystemsParser({
   defaultPostalCode: '6340',
   publicCareerUrl: 'https://www.zugerkantonsspital.ch/karriere/offene-stellen/',
   defaultSourceLang: 'de',
-  // The ATS can omit jobLocation while describing the workplace near Baar station.
-  readWorkplaceLocality: (description) => /\bArbeitsumfeld an zentraler Lage, in unmittelbarer Nähe des Bahnhofs Baar\b/i.test(description)
-    ? 'Baar'
-    : '',
+  // The ATS can omit jobLocation. Recover Baar only from a direct workplace
+  // statement in the offer text; employer identity, canton context and footer
+  // contact/address text are not workplace evidence.
+  readWorkplaceLocality: (description) => (
+    /\bArbeitsumfeld an zentraler Lage, in unmittelbarer Nähe des Bahnhofs Baar\b/i.test(description)
+    || /\b(?:Das|Unser) Spital befindet sich an zentraler Lage in unmittelbarer Nähe des Bahnhofs und des Autobahnanschlusses Baar\b/i.test(description)
+  ) ? 'Baar' : '',
 });
 
 export const fetchAllZugerKantonsspitalJobs = parser.fetchAllJobs;

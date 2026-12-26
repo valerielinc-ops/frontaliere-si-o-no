@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { archiveIdentity, ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
+import { expiredSlugRank } from '../build-plugins/shared/expiredArchiveOwner';
+import { withInferredCanton } from '../build-plugins/shared/archivedRecordCanton';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { expiredArchiveRouteSweepTasks } from '../build-plugins/shared/expiredArchiveRoute';
 import { buildExpiredEntry } from '../scripts/lib/expired-jobs-archive.mjs';
@@ -82,7 +84,9 @@ describe('expired slice overflow', () => {
   });
   it('wires overflow into both native consumers and closes it on build failure', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
-    expect(source).toContain('expiredArchiveOwners.add(includeOffensiveRedirectTargets(expiredSliceJobs()), SLICE_AUGMENT_CAP, _jobRecency, isTrackedSlug, observeArchive)');
+    expect(source).toContain('includeOffensiveRedirectTargets(expiredSliceJobs()), SLICE_AUGMENT_CAP, _jobRecency, isTrackedSlug, observeArchive,');
+    expect(source).toContain('crossLocaleAliasPlanForSelectedOwner,');
+    expect(source).toContain('if (hasOffensiveTerm(slug) || !mayNeedCrossLocaleAlias(job, slug, registryRoute)) return undefined;');
     expect(source).toContain('const isTrackedSlug = (slug: string): boolean => Object.prototype.hasOwnProperty.call(tracking, slug)');
     expect(source).not.toContain('new Set(Object.keys(tracking))');
     expect(source).toContain('expiredBySlug.get(slug) ?? archiveOverflow.get(slug)');
@@ -114,6 +118,163 @@ describe('expired slice overflow', () => {
     const dispatch = source.slice(source.indexOf('const sweepTask = expiredSweepTasks[expiredSlugIndex];'));
     expect(dispatch).toContain('const expiredRouteOwner = sweepTask.owner ?? (sweepTask.pathScoped ? undefined : archiveOverflow.get(slug));');
     expect(dispatch).toContain('sweepTask.owner = undefined;');
+
+    const crossLocale = source.slice(
+      source.indexOf('for (const oldSlug of expiredArchiveOwners.selectedMetadataKeys())'),
+      source.indexOf('expiredArchiveOwners.clearSelectedMetadata()'),
+    );
+    expect(crossLocale).toContain('selectedMetadataFor<CrossLocaleAliasPlan>(oldSlug)');
+    expect(crossLocale).toContain('awaitIndexedAliasTarget(plan.identity, ownerReference, oldSlug, locale, target)');
+    expect(crossLocale).not.toContain('archiveOverflow.get(');
+    expect(crossLocale).not.toContain('JSON.parse(');
+  });
+
+  it.each([0, 1])('keeps cross-locale metadata for the exact selected same-identity, same-rank row (memory limit %i)', (memoryLimit) => {
+    const slug = 'shared-role-lausanne';
+    const first = {
+      id: 'same-posting', url: 'https://example.test/jobs/same-posting', company: 'Example AG',
+      companyKey: 'example-ag', location: 'Lausanne', canton: 'VD', slug,
+      slugByLocale: { en: 'recycling-worker-lausanne', fr: 'premier-agent-lausanne' }, title: 'Worker',
+    };
+    const second = { ...first, slugByLocale: { ...first.slugByLocale, fr: 'second-agent-lausanne' } };
+    expect(archiveIdentity(first)).toBe(archiveIdentity(second));
+    expect(expiredSlugRank(first, slug)).toBe(expiredSlugRank(second, slug));
+
+    const primary = new Map<string, typeof first>();
+    const overflow = new ExpiredSliceOverflow<typeof first>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
+    try {
+      owners.add([first, second], memoryLimit, () => 1, (candidate) => candidate === slug, undefined, (job, candidate) => ({
+        identity: owners.identityFor(job), rank: expiredSlugRank(job, candidate), target: job.slugByLocale.fr,
+      }));
+      expect(primary.has(slug)).toBe(memoryLimit > 0);
+      expect(overflow.has(slug)).toBe(memoryLimit === 0);
+      expect(owners.selectedMetadataFor(slug)).toEqual({
+        identity: owners.identityFor(first), rank: expiredSlugRank(first, slug), target: first.slugByLocale.fr,
+      });
+      expect(owners.matchesOwnerClaim(owners.identityFor(first), expiredSlugRank(first, slug), slug)).toBe(true);
+
+      const legacyOwner = primary.get(slug) ?? overflow.get(slug);
+      expect(legacyOwner?.slugByLocale.fr).toBe(owners.selectedMetadataFor<{ target: string }>(slug)?.target);
+      const diskReads = overflow.diskReadCount;
+      const readMs = overflow.readMs;
+      const parseMs = overflow.parseMs;
+      const bytesRead = overflow.bytesRead;
+      expect(owners.selectedMetadataFor(slug)?.target).toBe(first.slugByLocale.fr);
+      expect(overflow.diskReadCount).toBe(diskReads);
+      expect(overflow.readMs).toBe(readMs);
+      expect(overflow.parseMs).toBe(parseMs);
+      expect(overflow.bytesRead).toBe(bytesRead);
+    } finally { overflow.close(); }
+  });
+
+  it('transfers selected metadata from an adopted inferred owner without reading its spill', () => {
+    const slug = 'metzger-coop-sion';
+    const row: {
+      id: string; url: string; company: string; companyKey: string; location: string; slug: string;
+      slugByLocale: { de: string }; title: string; canton?: string;
+    } = {
+      id: 'inferred-sion', url: 'https://example.test/jobs/inferred-sion', company: 'Coop',
+      companyKey: 'coop', location: 'Sion', slug, slugByLocale: { de: slug }, title: 'Metzger',
+    };
+    const primary = new Map<string, typeof row>();
+    const overflow = new ExpiredSliceOverflow<typeof row>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, () => true, {
+      infer: withInferredCanton,
+      isPublishedRoute: () => true,
+    });
+    try {
+      owners.add([row], 0, () => 1, () => true, undefined, (job) => ({ id: job.id, canton: job.canton ?? null }));
+      expect(owners.selectedMetadataFor(slug)).toBeUndefined();
+      owners.adoptOwnSlugs();
+      expect(owners.adoptInferred()).toBeGreaterThan(0);
+      expect(owners.selectedMetadataFor(slug)).toEqual({ id: row.id, canton: 'VS' });
+      expect(owners.matchesIdentity(owners.identityFor(row), slug)).toBe(true);
+    } finally { overflow.close(); }
+  });
+
+  it('drops selected metadata when a slug becomes path-scoped across routes', () => {
+    const slug = 'role-example-buchs';
+    const ag = persistActiveRouteOwners({
+      id: 'buchs-ag-posting', url: 'https://example.test/jobs/buchs-ag', slug,
+      slugByLocale: { it: slug }, title: 'Role in Buchs', location: 'Buchs', canton: 'AG',
+    });
+    const sg = persistActiveRouteOwners({
+      id: 'buchs-sg-posting', url: 'https://example.test/jobs/buchs-sg', slug,
+      slugByLocale: { it: slug }, title: 'Role in Buchs', location: 'Buchs', canton: 'SG',
+    });
+    const overflow = new ExpiredSliceOverflow<typeof ag>();
+    const owners = new ExpiredArchiveOwnerIndex(new Map<string, typeof ag>(), overflow, (candidate) => candidate === slug);
+    try {
+      owners.add([ag, sg], 1, () => 1, (candidate) => candidate === slug, undefined, (job) => ({ id: job.id }));
+      expect(owners.pathScopedRoutes(slug).length).toBeGreaterThan(0);
+      expect(owners.selectedMetadataFor(slug)).toBeUndefined();
+      expect(owners.selectedMetadataCount).toBe(0);
+    } finally { overflow.close(); }
+  });
+
+  it.each([0, 1])('preserves path-scoped route admission for a same-identity owner (memory limit %i)', (memoryLimit) => {
+    const sourceSlug = 'source-role-buchs';
+    const targetSlug = 'target-role-buchs';
+    const common = {
+      id: 'same-posting', url: 'https://example.test/jobs/same-posting', company: 'Example AG',
+      companyKey: 'example-ag', title: 'Worker', location: 'Buchs',
+    };
+    const ag = {
+      ...common, slug: sourceSlug, slugByLocale: { it: sourceSlug }, canton: 'AG',
+      routeOwners: [{ locale: 'fr', slug: targetSlug, path: canonicalRoutePath('fr', 'AG', targetSlug), canton: 'AG' }],
+    };
+    const sg = {
+      ...common, slug: 'other-role-buchs', slugByLocale: { it: 'other-role-buchs' }, canton: 'SG',
+      routeOwners: [{ locale: 'fr', slug: targetSlug, path: canonicalRoutePath('fr', 'SG', targetSlug), canton: 'SG' }],
+    };
+    expect(archiveIdentity(ag)).toBe(archiveIdentity(sg));
+
+    const primary = new Map<string, typeof ag>();
+    const overflow = new ExpiredSliceOverflow<typeof ag>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === sourceSlug || candidate === targetSlug);
+    try {
+      owners.add([ag, sg], memoryLimit, () => 1, (candidate) => candidate === sourceSlug || candidate === targetSlug,
+        undefined, (job, candidate) => candidate === sourceSlug ? ({
+          identity: owners.identityFor(job), reference: owners.referenceFor(job), rank: expiredSlugRank(job, candidate),
+        }) : undefined);
+      expect(owners.pathScopedRoutes(targetSlug).map(({ path }) => path).sort()).toEqual([
+        canonicalRoutePath('fr', 'AG', targetSlug), canonicalRoutePath('fr', 'SG', targetSlug),
+      ].sort());
+      const sourcePlan = owners.selectedMetadataFor<{ identity: number; reference: number; rank: number }>(sourceSlug)!;
+      const legacyArchive = primary.get(sourceSlug) ?? overflow.get(sourceSlug)!;
+      const readsAfterLegacyLookup = overflow.diskReadCount;
+      const parsedAfterLegacyLookup = overflow.parseMs;
+      const legacyAdmission = (path: string): boolean => {
+        const routes = owners.pathScopedRoutes(targetSlug).filter((route) => route.job === legacyArchive
+          && route.locale === 'fr' && route.path === path);
+        return routes.length === 1 && owners.matchesRoute(legacyArchive, path);
+      };
+      const indexedSourceReference = primary.has(sourceSlug)
+        ? sourcePlan.reference
+        : overflow.cachedReferenceFor(sourceSlug, (record) => owners.referenceFor(record));
+      const indexedAdmission = (path: string): boolean => {
+        const routes = owners.pathScopedRoutes(targetSlug).filter((route) => indexedSourceReference !== undefined
+          && owners.referenceFor(route.job) === indexedSourceReference
+          && route.locale === 'fr' && route.path === path);
+        return routes.length === 1 && indexedSourceReference !== undefined
+          && owners.matchesRouteReference(indexedSourceReference, path);
+      };
+
+      for (const canton of ['AG', 'SG'] as const) {
+        const path = canonicalRoutePath('fr', canton, targetSlug);
+        expect(indexedAdmission(path)).toBe(legacyAdmission(path));
+      }
+      const agPath = canonicalRoutePath('fr', 'AG', targetSlug);
+      const sgPath = canonicalRoutePath('fr', 'SG', targetSlug);
+      expect(legacyAdmission(agPath)).toBe(false);
+      expect(legacyAdmission(sgPath)).toBe(false);
+      expect(owners.identityFor(ag)).toBe(owners.identityFor(sg));
+      expect(owners.matchesRouteReference(sourcePlan.reference, sgPath)).toBe(false);
+      expect(owners.matchesRouteReference(owners.referenceFor(sg), sgPath)).toBe(true);
+      expect(overflow.diskReadCount).toBe(readsAfterLegacyLookup);
+      expect(overflow.parseMs).toBe(parsedAfterLegacyLookup);
+    } finally { overflow.close(); }
   });
   it('releases in-memory and slice-backed aliases after their last tracked reader', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
