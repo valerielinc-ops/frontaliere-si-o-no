@@ -11,6 +11,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { MANIFEST_VERSION, PAGE_KINDS } from '../build-plugins/shared/incrementalManifest.mjs';
 import { readArchiveNotices } from '../scripts/ci/report-shard-push-failure.mjs';
 import { describeRetainedList, findLosses, loadRetainedList, undeclaredLimit } from '../scripts/ci/shard-retained.mjs';
+import { ordinaryLimit } from '../scripts/lib/expired-archive-lane.mjs';
 
 const ROOT = process.cwd();
 type Kind = 'active-job' | 'expired-soft-landing';
@@ -650,6 +651,34 @@ describe('section shard with retained archive pages', () => {
     expect(Object.keys(published()).sort()).toEqual(['', 'job', 'nude', 'old1', 'old3', 'other']);
     expect(() => service('.shard-carried')).toThrow();
   }, 120_000);
+
+  it('warns when a short build removes many pages of other kinds, and only then', () => {
+    const bares = (name: string, length: number) => Object.fromEntries(Array.from({ length }, (_, i) => [`${name}-${i}`, bare(`${name} ${i}`)]));
+    const many = bares('tutti', 101);
+    // Enough other pages not to meet the guard on large shrinks first.
+    const stay = bares('stay', 110);
+    const all = { ...FIRST, ...stay, ...many };
+    expect(push(all, { run: '100' }).status).toBe(0);
+    // One page less than that is an ordinary night.
+    const few = push({ ...LIVE, ...stay, 'tutti-0': many['tutti-0'] }, { retained: ARCHIVE });
+    expect([few.status, few.notices], few.output).toEqual([0, {}]);
+    expect(few.output).toContain('removed-ordinary=100 losses=0');
+
+    expect(push(all, { run: '100' }).status).toBe(0);
+    const short = push({ ...LIVE, ...stay }, { retained: ARCHIVE });
+    expect(short.status, short.output).toBe(0);
+    expect(service('.shard-filecount')).toBe('117');
+    expect(short.output).toContain(`::warning::${scope}: 101 pages that are not archive ones removed`);
+    expect(short.notices[section]).toEqual([expect.stringMatching(new RegExp(`^101 pagine che non sono d'archivio .*46\\.33% di 218 file, di solito al massimo 100\\), prime 20: (${scope}/tutti-\\d+/index\\.html ?){20}$`))]);
+
+    // A complete build is judged as before.
+    expect(push(all, { run: '100' }).status).toBe(0);
+    const complete = push({ ...FIRST, ...stay }, { run: '200' });
+    expect([complete.status, complete.notices], complete.output).toEqual([0, {}]);
+
+    // The case that asked for it: 7'284 of 323'853 pages; a normal night removed 408 of 325'584.
+    expect(ordinaryLimit(323_853)).toBe(3_238);
+  }, 180_000);
 
   it('warns when a build of everything lets many kept pages go', () => {
     const many = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`a${i}`, archived(`c${i}`)]));
