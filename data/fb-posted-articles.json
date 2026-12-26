@@ -2,18 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "josi-fischer-lettera-cuore",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/josi-fischer-lettera-cuore/",
-      "ts": "2026-05-08T02:47:45.316Z",
-      "seed": true
-    },
-    {
-      "id": "votazione-popolare-lamal-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/votazione-popolare-lamal-frontalieri/",
-      "ts": "2026-05-08T02:54:51.566Z",
-      "seed": true
-    },
-    {
       "id": "maxi-blitz-cocaina-atlantico-30-tonnellate",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/maxi-blitz-cocaina-atlantico-30-tonnellate/",
       "ts": "2026-05-08T03:01:02.382Z",
@@ -7056,6 +7044,40 @@
       "url": "https://frontaliereticino.ch/articoli-frontaliere/valli-confine-lavoro-casa/",
       "ts": "2026-12-26T07:26:38.713Z",
       "fbPostId": "951226518080080_122135021829272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "parkride-posteggi-lugano",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/parkride-posteggi-lugano/",
+      "ts": "2026-12-26T15:01:24.708Z",
+      "fbPostId": "951226518080080_122135056935272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "notifica-lavoro-permesso-f",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/notifica-lavoro-permesso-f/",
+      "ts": "2026-12-26T15:01:32.640Z",
+      "fbPostId": "951226518080080_122135056971272498",
       "copyMode": "codex",
       "copySlot": "article",
       "copyPromptVersion": "frontaliere-social-copy-v5",
