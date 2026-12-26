@@ -107,15 +107,23 @@ export function createExpiredArchivePublicationEvidence({
       });
     },
 
-    write({ distDir, indexedOverflowAliases, sourceRunId = '', sourceSha = '' }) {
+    /**
+     * `partial`: this build left the unchanged pages online and rendered the
+     * rest. The few noindex ones among those may all lack a description: then
+     * an indexable page attests the build, and without any the gate decides,
+     * which asks for a canary only where the archive sitemaps list pages.
+     */
+    write({ distDir, indexedOverflowAliases, sourceRunId = '', sourceSha = '', partial = false }) {
       const manifests = [];
       for (const locale of LOCALES) {
         const renderedOverflowPages = renderedByLocale.get(locale);
         const expectedNoindexPages = expectedNoindexByLocale.get(locale);
-        const localeCandidates = expectedNoindexPages > 0
+        const localeCandidates = expectedNoindexPages > 0 && !(partial && candidates.get(locale).length === 0)
           ? candidates.get(locale)
           : indexableCandidates.get(locale);
-        if (indexedOverflowAliases > 0 && renderedOverflowPages > 0 && localeCandidates.length === 0) {
+        if (partial && renderedOverflowPages > 0 && localeCandidates.length === 0) {
+          console.warn(`::warning::[expired-archive] ${locale}: none of the ${renderedOverflowPages} archive pages rendered can attest the publication`);
+        } else if (indexedOverflowAliases > 0 && renderedOverflowPages > 0 && localeCandidates.length === 0) {
           const expected = expectedNoindexPages > 0 ? `, including ${expectedNoindexPages} noindex page(s),` : '';
           const canaryKind = expectedNoindexPages > 0 ? 'noindex canary' : 'canary';
           throw new Error(`expired archive overflow rendered ${renderedOverflowPages} ${locale} page(s)${expected} but no complete ${canaryKind}`);
@@ -190,6 +198,7 @@ export function createExpiredArchivePublicationEvidence({
           locale,
           indexedOverflowAliases,
           renderedOverflowPages,
+          ...(partial ? { partial: true } : {}),
           sampleSize: entries.length,
           entries,
         };

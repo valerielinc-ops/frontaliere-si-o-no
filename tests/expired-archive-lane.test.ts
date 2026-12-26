@@ -114,6 +114,58 @@ describe('archive lane in the jobs SEO build', () => {
   }, 900_000);
 });
 
+describe('pages the rest of the build depends on', () => {
+  const clean = (problems: Record<string, string[]>) => expect(problems).toEqual(Object.fromEntries(Object.keys(problems).map((name) => [name, []])));
+  const pageOf = (built: Built, name: string) => Object.keys(built.tree).find((file) => file.endsWith(`/de-sachbearbeitung-${name}-bern/index.html`))!;
+
+  it('renders the pages copied into another language, wherever the registry has them', async () => {
+    const site: Sweep = { names: ['alfa', 'xray', 'yankee'], assembled: ['xray', 'yankee'], registryCanton: { yankee: 'TI' } };
+    const reference = await complete(site);
+    const copies = Object.keys(reference.tree).filter((file) => /^de\/.*\/(en|fr)-sachbearbeitung-(xray|yankee)-bern\//.test(file));
+    expect(copies).toHaveLength(4);
+    const short = await shortBuild(reference, {}, site);
+    clean(union(reference, short, reference, true).problems);
+    expect(rowsOf(short, 'W')).toEqual(expect.arrayContaining([pageOf(reference, 'xray'), pageOf(reference, 'yankee')]));
+    expect(rowsOf(short, 'R')).toContain(pageOf(reference, 'alfa'));
+    expect(short.archive).toMatch(/ needed=[1-9]/);
+  }, 600_000);
+
+  it('renders again what the short build before it replaced', async () => {
+    const reference = await complete();
+    const alfa = pageOf(reference, 'alfa');
+    const between = await shortBuild(reference, {}, { edited: ['alfa'] });
+    expect(between.tree[alfa]).toContain('Teilzeit');
+    // The text is back to what the ledger has; the page online is not.
+    const last = await shortBuild(reference, {}, { previousManifest: between.manifest });
+    expect(rowsOf(last, 'W')).toContain(alfa);
+    expect(rowsOf(last, 'R')).toContain(pageOf(reference, 'bravo'));
+    const online = { ...between, tree: { ...reference.tree, ...between.tree } };
+    clean(union(reference, last, online, true).problems);
+  }, 600_000);
+
+  it('decides again about an address whose owner is gone', async () => {
+    // The registry gives alfa the German address of bravo: refused while bravo is there.
+    const site: Sweep = { names: ['alfa', 'bravo', 'charlie'], borrowed: { alfa: 'bravo' } };
+    const reference = await complete(site);
+    expect(reference.tree[pageOf(reference, 'bravo')]).toContain('im Team bravo');
+    const now = { ...site, names: ['alfa', 'charlie'] };
+    const short = await shortBuild(reference, {}, now);
+    // Neither alfa's record nor its row in the registry changed.
+    expect(short.archive).toMatch(/ record=0 routes=[1-9]/);
+    clean(union(await complete(now), short, reference).problems);
+  }, 600_000);
+
+  it('does not fail when the few pages it renders cannot attest the publication', async () => {
+    const reference = await complete();
+    const now: Sweep = { names: ['alfa', 'bravo', 'charlie'], undescribed: ['charlie'] };
+    const short = await shortBuild(reference, {}, now);
+    clean(union(await complete(now), short, reference).problems);
+    const evidence = JSON.parse(short.tree['assets/expired-archive-evidence-de.json']);
+    expect(evidence).toMatchObject({ partial: true, locale: 'de' });
+    expect(evidence.entries.length).toBeGreaterThan(0);
+  }, 600_000);
+});
+
 describe('union check', () => {
   it('names every way a short build can differ from a complete one', () => {
     const tree = (files: string) => new Map(files.split(' ').filter(Boolean).map((file) => [file.split(':')[0], file.split(':')[1] ?? '1']));
@@ -144,6 +196,14 @@ describe('choice of the build', () => {
     const plan = chooseArchivePlan({ ledgers: [ledger('100', noon, 9)], shards: shards([['100'], ['100', '90'], ['200', '100'], []]), now: noon });
     expect(plan).toMatchObject({ mode: 'reuse', run: '100', scopes: ['de/s0', 'de/s1', 'de/s2'], rewritten: ['de/s0/a'] });
     expect(parseExpiredArchivePlan(JSON.stringify(plan))).toMatchObject({ mode: 'reuse', run: '100' });
+    // One shard behind costs the pages of that shard, not the newer ledger.
+    const both = [ledger('200', noon, 10), ledger('100', noon, 34)];
+    const behind = (late: number) => shards(Array.from({ length: 20 }, (_, index) => (index < late ? ['100'] : ['200', '100'])));
+    const ahead = chooseArchivePlan({ ledgers: both, shards: behind(1), now: noon });
+    expect(ahead).toMatchObject({ mode: 'reuse', run: '200' });
+    expect(ahead.scopes).toHaveLength(19);
+    expect(ahead.scopes).not.toContain('de/s0');
+    expect(chooseArchivePlan({ ledgers: both, shards: behind(3), now: noon })).toMatchObject({ mode: 'reuse', run: '100' });
     // Its build ended, its publication did not: the one before still serves.
     expect(chooseArchivePlan({ ledgers: [ledger('200', noon, 2), ledger('100', noon, 26)], shards: shards([['100'], ['100'], ['200', '100']]), now: noon }))
       .toMatchObject({ mode: 'reuse', run: '100' });
@@ -192,6 +252,21 @@ describe('choice of the build', () => {
     expect(known.filter(({ scope }: { scope: string }) => scope.includes('articol'))).toEqual([]);
     expect([parseArchiveSignature('200 100'), parseArchiveSignature('100'), parseArchiveSignature('x 100'), parseArchiveSignature('3 2 1'), parseArchiveSignature(null)])
       .toEqual([['200', '100'], ['100'], [], [], []]);
+  });
+});
+
+describe('a run started again', () => {
+  it('leaves no ledger under a number that may be online already', () => {
+    const choose = (attempt: string) => {
+      const [out, output] = ['plan.json', 'github-output'].map((name) => path.join(root, `${attempt}-${name}`));
+      // Without a token there is nothing to choose from: a complete build.
+      const env = { PATH: process.env.PATH!, GITHUB_OUTPUT: output, GITHUB_RUN_ATTEMPT: attempt };
+      const log = execFileSync('node', ['scripts/ci/expired-archive-plan.mjs', `--out=${out}`], { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+      expect(log).toContain('[expired-archive] complete');
+      return fs.existsSync(output) ? fs.readFileSync(output, 'utf8') : '';
+    };
+    expect(choose('1')).toMatch(/^mode=complete\nrun=\nledger=expired-archive-ledger-r\d+-\n$/);
+    expect(choose('2')).toBe('');
   });
 });
 

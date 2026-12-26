@@ -343,7 +343,8 @@ async function main() {
     if (pages.length > 0) console.log(`[shard-retained] ${args.scope}: ${pages.length} ${text}, first ${Math.min(20, pages.length)}: ${pages.slice(0, 20).join(' ')}`);
   };
   if (list) report(undeclared, 'archive pages newer than the list are gone');
-  report(gone, 'pages to keep had already left the shard; the next build renders them');
+  if (gone.length > 0) console.log(`::warning::${args.scope}: ${gone.length} pages to keep are not online`);
+  report(gone, 'pages to keep had already left the shard; noted in it, the next build renders them');
   report(dropped, 'pages kept so far are gone, by a build that rendered the whole archive');
   // Not a refusal: jobs that opened again move that many in one night on a small
   // shard, and nothing else could ever publish it. But someone should look.

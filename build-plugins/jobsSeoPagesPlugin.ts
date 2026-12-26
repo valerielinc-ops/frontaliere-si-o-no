@@ -15787,6 +15787,7 @@ ${staticAnalyticsHtml}
  const isSelfHealTrackingPathClaimed = (relativePath: string): boolean => pathWasClaimed(selfHealIndexFile(relativePath))
   || isArchivedPageOutput(selfHealIndexFile(relativePath));
  const expiredCacheKeys = new Set<string>();
+ const crossLocaleBaseKeys = expiredArchivePlanFile ? new Set<string>() : null;
  for (const ej of expiredJobsData) {
  const sbl = (ej && ej.slugByLocale) as Record<string, string> | undefined;
  if (!sbl || typeof sbl !== 'object') continue;
@@ -15798,6 +15799,12 @@ ${staticAnalyticsHtml}
  if (s) progressiveExpiredCrossLocaleSlugs?.add(s);
  const relPath = s ? tracking[s]?.[loc] : undefined;
  if (relPath) expiredCacheKeys.add(jobsSeoHtmlCacheKey(loc, relPath));
+ // The cross-locale pass looks for the page where the record says it is,
+ // which may be another section than the registry's.
+ if (s && crossLocaleBaseKeys) {
+  const claim = resolveExpiredCanonicalRouteForEmission(ej, loc, s);
+  if (claim.kind === 'resolved') crossLocaleBaseKeys.add(jobsSeoHtmlCacheKey(loc, claim.path));
+ }
  }
  }
 
@@ -16148,7 +16155,7 @@ ${staticAnalyticsHtml}
     mustRender: (pagePath, locale) => isRetiredJobRoutePath(pagePath)
      || offensiveAliasesAwaitingTarget.has(withSlash(pagePath))
      // The page is copied into another one later in this build.
-     || expiredCacheKeys.has(jobsSeoHtmlCacheKey(locale, pagePath))
+     || crossLocaleBaseKeys?.has(jobsSeoHtmlCacheKey(locale, pagePath)) === true
      || orphanTargets.get(locale)?.has(demandRouteSlug(pagePath)) === true
      // Two files, one of them listed nowhere.
      || shouldEmitFlat(pagePath.replace(/^\/+|\/+$/g, '')),
@@ -17666,6 +17673,7 @@ ${staticAnalyticsHtml}
   indexedOverflowAliases: expiredArchiveOverflowPopulation,
   sourceRunId: process.env.GITHUB_RUN_ID || '',
   sourceSha: process.env.GITHUB_SHA || '',
+  partial: expiredReuse !== null,
  });
  // Entries add up to `total`; the `archiveRead:` figures are a detail of that phase.
  console.log(`[profile] expired-sweep ${expiredSweepClock.summary()}`
@@ -17752,6 +17760,7 @@ ${staticAnalyticsHtml}
  bridgeClaimedPaths.clear();
  claimedJobPaths.clear();
  expiredCacheKeys.clear();
+ crossLocaleBaseKeys?.clear();
  expiredSlugs.length = 0;
  progressiveExpiredCrossLocaleSlugs?.clear();
  progressiveExpiredArchiveIndexByRow?.clear();

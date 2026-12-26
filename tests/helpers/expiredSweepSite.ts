@@ -27,6 +27,15 @@ export type Sweep = {
   broken?: boolean;
   /** A checkout without the archive of the crawlers. */
   missing?: boolean;
+  /** Of `names`, those with another text, and those with none. */
+  edited?: string[];
+  undescribed?: string[];
+  /** Of `names`, those in data/expired-jobs.json, whose addresses in one language get copies in the others. */
+  assembled?: string[];
+  /** Section of a posting's addresses in the registry, when it is not the record's. */
+  registryCanton?: Record<string, string>;
+  /** Posting whose German page the registry also gives to another posting. */
+  borrowed?: Record<string, string>;
   cap?: string;
   env?: Record<string, string>;
   /** Manifest of the build before this one. */
@@ -54,7 +63,7 @@ function posting(name: string) {
   };
 }
 
-export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], impressed = [], broken = false, missing = false, cap = '0', env = {}, previousManifest }: Sweep) {
+export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], impressed = [], broken = false, missing = false, edited = [], undescribed = [], assembled = [], registryCanton = {}, borrowed = {}, cap = '0', env = {}, previousManifest }: Sweep) {
   const site = fs.mkdtempSync(path.join(root, 'site-'));
   const data = path.join(site, 'data');
   const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
@@ -72,17 +81,24 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
       windowDays: 90,
       gsc: { pages: Object.fromEntries([...Array.from({ length: GSC_DEMAND_MIN_IMPRESSED_PATHS }, (_, i) => `/impressed-${i}/`), ...impressed].map((page) => [page, 1])) },
     }));
-    const rows = [...names, 'fresh'].map((name) => ({ ...posting(name), expiredAt: daysAgo(name === 'fresh' ? 5 : 120) }));
+    const records = [...names, 'fresh'].map((name) => {
+      const record = posting(name);
+      const description = undescribed.includes(name) ? '' : `${record.description}${edited.includes(name) ? ' Teilzeit möglich.' : ''}`;
+      return { name, row: { ...record, description, expiredAt: daysAgo(name === 'fresh' ? 5 : 120) } };
+    });
+    const rows = records.map(({ row }) => row);
     fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify(open.map((name) => {
       const { sourceIdentity: _, ...job } = posting(name);
       return { ...job, postedDate: daysAgo(1), crawledAt: daysAgo(0), addressLocality: 'Bern', postalCode: '3011' };
     })));
-    fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
-    fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(rows));
+    fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify(records.filter(({ name }) => assembled.includes(name)).map(({ row }) => row)));
+    fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(records.filter(({ name }) => !assembled.includes(name)).map(({ row }) => row)));
     if (broken) fs.writeFileSync(path.join(slices, 'torn.json'), '[{');
     if (missing) fs.rmSync(slices, { recursive: true });
-    writeAllKnownJobSlugs(Object.fromEntries(rows.flatMap((row) => LOCALES.flatMap((loc) => (
-      [row.slugByLocale[loc], ...row.previousSlugsByLocale[loc]].map((slug: string) => [slug, { [loc]: buildCanonicalJobDetailPath(loc, 'BE', slug) }])
+    writeAllKnownJobSlugs(Object.fromEntries(records.flatMap(({ name, row }) => LOCALES.flatMap((loc) => (
+      [row.slugByLocale[loc], ...row.previousSlugsByLocale[loc]].map((slug: string) => [slug, {
+        [loc]: buildCanonicalJobDetailPath(loc, registryCanton[name] ?? 'BE', loc === 'de' && borrowed[name] ? posting(borrowed[name]).slugByLocale.de : slug),
+      }])
     )))), site);
     if (previousManifest) {
       fs.mkdirSync(path.join(site, '.cache', 'incremental-manifest-prev'), { recursive: true });

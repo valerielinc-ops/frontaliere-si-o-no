@@ -33,6 +33,8 @@ const HOUR = 3_600_000;
 /** One complete build a day, started in these hours of the Swiss evening. */
 const NIGHT_HOURS = [21, 22, 23, 0, 1];
 const NIGHTLY_AGE_HOURS = 16;
+/** The newest ledger online on this share of the shards is used: the others are rendered. */
+const NEWEST_ONLINE_PCT = 90;
 /** Without a complete build at night, the next one renders everything. */
 const MAX_AGE_HOURS = 36;
 const USER_AGENT = 'frontaliereticino-build/1.0 (+https://frontaliereticino.ch)';
@@ -70,6 +72,7 @@ export function chooseArchivePlan({ ledgers, shards, now }) {
     if (ageHours(ledger) > MAX_AGE_HOURS) continue;
     const online = shards.filter(({ runs }) => runs.includes(ledger.run));
     if (!best || online.length > best.online.length) best = { ledger, online };
+    if (online.length * 100 >= shards.length * NEWEST_ONLINE_PCT) break;
   }
   if (!best) return complete(`every ledger is older than ${MAX_AGE_HOURS} h`);
   if (best.online.length * 2 < shards.length) return complete(`a complete build is online on ${best.online.length} shards of ${shards.length}`);
@@ -160,6 +163,12 @@ async function main() {
     // Not knowing what is online, render it all: slower, never wrong.
     console.warn(`::warning::[expired-archive] no plan: ${error?.message || error}`);
     chosen = { version: EXPIRED_ARCHIVE_PLAN_VERSION, mode: 'complete', reason: 'the plan could not be made' };
+  }
+  // Started again under the same number, a build would replace a ledger whose
+  // pages may be online already, signed with that number: it leaves none.
+  if (chosen.mode === 'complete' && Number(process.env.GITHUB_RUN_ATTEMPT) > 1) {
+    console.log(`[expired-archive] complete: ${chosen.reason}; run started again, no ledger`);
+    return;
   }
   fs.writeFileSync(out, `${JSON.stringify(chosen)}\n`);
   console.log(`[expired-archive] ${chosen.mode}: ${chosen.reason}${chosen.mode === 'reuse' ? `, run ${chosen.run}, ${chosen.rewritten.length} pages replaced since` : ''}`);

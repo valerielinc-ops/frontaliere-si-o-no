@@ -1373,13 +1373,14 @@ jobs:
             "$RUNNER_TEMP/article-mirror-input/mirror.tar" \
             "$RUNNER_TEMP/article-mirror-input/approval.json" "$RUNNER_TEMP/article-link-mirror"
 
+      # A language without the plan or its ledger renders every page and says so.
       - name: Download the expired-job page plan
         if: needs.prep.outputs.archive_mode == 'reuse'
+        continue-on-error: true
         uses: actions/download-artifact@v8
         with:
           name: expired-archive-plan
           path: ${{ runner.temp }}/expired-archive-plan
-      # A language without its ledger renders every page and says so.
       - name: Download the ledger of the last complete build
         if: needs.prep.outputs.archive_mode == 'reuse'
         continue-on-error: true

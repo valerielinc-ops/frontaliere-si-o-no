@@ -739,13 +739,16 @@ describe('section shard with retained archive pages', () => {
     expect(complete.status, complete.output).toBe(0);
     expect(service('.shard-archive-run')).toBe('200 100');
     expect(() => service('.shard-archive-changed')).toThrow();
+    // No publication since build 200 removed old1: it can only be a mistake.
+    expectStopped(push(LIVE, { retained: ARCHIVE, run: '200' }), head(), /old1\/index\.html: conservata ma assente dal pubblicato/);
     const running = push(LIVE, { retained: ARCHIVE, run: '100' });
     expect(running.status, running.output).toBe(0);
     expect(running.output).toContain('already-gone=1');
+    expect(running.output).toMatch(/::warning::.*1 pages to keep are not online/);
+    expect(service('.shard-archive-changed').split('\n')).toContain('old1/index.html');
     const later = { ...LIVE, job: active('open job, edited twice') };
     const before = head();
     expectStopped(push(later, { retained: ['old2', 'old3'], run: '99' }), before, /dipende dalla build 99, lo shard è firmato da 200 100/);
-    expectStopped(push(later, { retained: ARCHIVE, run: '200' }), before, /old1\/index\.html: conservata ma assente dal pubblicato/);
     expectStopped(push(later, { retained: ['old2', 'old3'], run: 'x' }), before, /non dice da quale build completa dipende/);
     expectStopped(push(FIRST, { rendered: 4, run: '300' }), before, /dichiara 4 pagine d'archivio rifatte/);
 

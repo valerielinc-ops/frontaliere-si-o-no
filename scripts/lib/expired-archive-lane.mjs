@@ -9,8 +9,10 @@ import fs from 'node:fs';
  */
 
 /**
- * Raise it in the PR that changes how expired-job pages look or read: no ledger
- * carries the new number yet, so the next build renders all of them.
+ * Raise it, in a PR, to have the next build render every expired-job page: no
+ * ledger carries the new number yet. Needed whenever they look or read
+ * differently (tests/expired-archive-revision.test.ts notices), and enough by
+ * itself when the pages online are to be replaced for any other reason.
  */
 export const EXPIRED_ARCHIVE_REVISION = 1;
 
