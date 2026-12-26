@@ -110,6 +110,25 @@ describe('section tree measurement', () => {
     expect(await measure(list)).toBe(whole);
   });
 
+  it('says so when a short build comes without the list of the pages it left online', () => {
+    const evidence = path.join(dist, 'assets', 'expired-archive-evidence-en.json');
+    fs.mkdirSync(path.dirname(evidence), { recursive: true });
+    const warned = (partial: boolean, list = 'missing.txt') => {
+      fs.writeFileSync(evidence, JSON.stringify({ partial }));
+      const result = spawnSync(process.execPath, ['scripts/ci/measure-section-tree-layout-metrics.mjs', '--dist', dist, '--locale', 'en',
+        '--source-run-id', '1', '--source-run-attempt', '1', '--source-sha', 'a'.repeat(40), '--tree-limit', '52428800',
+        '--retained', path.join(tmp, list), '--out', path.join(tmp, 'out.json')], { encoding: 'utf8' });
+      expect(result.status, result.stderr).toBe(0);
+      return /::warning::en: this build left pages to their published copy but their list .* is missing/.test(result.stderr);
+    };
+    expect(warned(true)).toBe(true);
+    expect(warned(false)).toBe(false);
+    const rows = [{ type: 'header', version: 1, locale: 'en' }, { type: 'footer', rows: 0 }];
+    fs.writeFileSync(path.join(tmp, 'list.txt'), rows.map((row) => `${JSON.stringify(row)}\n`).join(''));
+    expect(warned(true, 'list.txt')).toBe(false);
+    fs.rmSync(path.dirname(evidence), { recursive: true });
+  });
+
   it('still refuses an unsupported entry, with the same message', async () => {
     const pipe = path.join(root(), 'annuncio-di-prova-3-è', 'coda');
     expect(spawnSync('mkfifo', [pipe]).status).toBe(0);

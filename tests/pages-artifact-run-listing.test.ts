@@ -150,7 +150,7 @@ function resolve({
   for (const id of planned) {
     const file = path.join(dir, `artifacts-${id}.json`);
     const { artifacts } = JSON.parse(readFileSync(file, 'utf8'));
-    writeFileSync(file, JSON.stringify({ artifacts: [...artifacts, { id: id * 10 + 1, name: 'expired-archive-plan', expired: true, created_at: isoDaysAgo(1) }] }));
+    writeFileSync(file, JSON.stringify({ artifacts: [...artifacts, { id: id * 10 + 1, name: 'expired-archive-plan', expired: false, created_at: isoDaysAgo(1) }] }));
   }
   for (const [id, jobs] of Object.entries(publisherJobs)) {
     writeFileSync(path.join(dir, `jobs-${id}.json`), JSON.stringify(jobs));
@@ -514,6 +514,22 @@ describe('la finestra created segue la retention dichiarata in deploy-publish.ym
   it('deploy-publish.yml dichiara la retention di github-pages', () => {
     expect(uploads).toHaveLength(1);
     expect(retention).toMatch(/^\d+$/);
+  });
+
+  // L'API smette di elencare un artifact oltre la retention: senza il piano una
+  // build corta passerebbe per una dell'intero sito finché il suo si scarica.
+  it('il piano della build corta dura più di ciò che si pubblica o si controlla da quella build', () => {
+    const steps = [DEPLOY_PATH, PUBLISH_PATH].flatMap((file) => Object.values((yaml.load(readFileSync(path.join(ROOT, file), 'utf8')) as typeof publisher).jobs)
+      .flatMap((job) => job.steps ?? []));
+    const days = (name: RegExp) => steps.filter((step) => name.test(String(step.with?.name)) && 'retention-days' in (step.with ?? {}))
+      .map((step) => Number(step.with!['retention-days']));
+    const plan = days(/^expired-archive-plan/);
+    expect(plan).toHaveLength(2);
+    const read = days(/^(github-pages$|jobs-master-|sitemap-page-manifest-|section-page-manifest-|sitemaps-|locale-dist-|shard-batch-)/);
+    expect(read.length).toBeGreaterThan(8);
+    // La pubblicazione carica i suoi anche un giorno dopo il piano.
+    expect(Math.min(...plan)).toBeGreaterThanOrEqual(Number(retention) + 1);
+    expect(Math.min(...plan)).toBeGreaterThanOrEqual(Math.max(...read) + 1);
   });
 
   it.each([ACTION_PATH, MEASURE_PATH])('%s usa la stessa retention', (file) => {

@@ -175,13 +175,27 @@ function flag(args, name) {
   return args[index + 1];
 }
 
+/** Whether the build in `dist` says it left pages to their published copy. */
+async function leftPagesOnline(dist, locale) {
+  try {
+    return JSON.parse(await readFile(path.join(dist, 'assets', `expired-archive-evidence-${locale}.json`), 'utf8')).partial === true;
+  } catch {
+    return false;
+  }
+}
+
 async function main(args = process.argv.slice(2)) {
   // Only a build that left pages to their published copy writes this list.
   const retained = args.includes('--retained') ? flag(args, '--retained') : '';
+  const dist = flag(args, '--dist');
+  const locale = flag(args, '--locale');
+  if (!existsSync(retained) && await leftPagesOnline(dist, locale)) {
+    console.error(`::warning::${locale}: this build left pages to their published copy but their list ${retained || '(--retained)'} is missing: the section trees measured here are smaller than those published`);
+  }
   const metrics = await measureSectionTreeLayoutMetrics({
     retainedFile: existsSync(retained) ? retained : '',
-    dist: flag(args, '--dist'),
-    locale: flag(args, '--locale'),
+    dist,
+    locale,
     sourceRunId: flag(args, '--source-run-id'),
     sourceRunAttempt: Number(flag(args, '--source-run-attempt')),
     sourceSha: flag(args, '--source-sha'),

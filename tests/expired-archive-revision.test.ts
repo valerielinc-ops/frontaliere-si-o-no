@@ -20,7 +20,7 @@ afterEach(() => { fs.rmSync(root, { recursive: true, force: true }); });
 it('a change to the expired-job pages comes with a new revision', async () => {
   const digest = createHash('sha256');
   for (const locale of ['it', 'en', 'de', 'fr']) {
-    const { tree } = await sweep(root, { locale, names: ['alfa'] });
+    const { tree } = await sweep(root, { locale, names: ['alfa'], lean: 'minified' });
     const pages = Object.keys(tree).filter((file) => new RegExp(`/${locale}-sachbearbeitung-alfa-bern/index\\.html$`).test(file)).sort();
     expect(pages.length, locale).toBeGreaterThan(0);
     for (const page of pages) {

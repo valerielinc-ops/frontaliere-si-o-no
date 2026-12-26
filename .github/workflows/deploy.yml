@@ -613,6 +613,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/expired-archive-plan"
           node scripts/ci/expired-archive-plan.mjs --out="$RUNNER_TEMP/expired-archive-plan/plan.json"
       # Without it every language renders every page, as with the lane off.
+      # Its presence is also how others tell this build from one of the whole site,
+      # and an artifact past its retention is no longer listed: it must outlive
+      # those published from this build, which appear up to a day later.
       - name: Upload the expired-job page plan
         id: upload-archive-plan
         if: steps.archive_lane.outputs.mode == 'reuse'
@@ -621,7 +624,7 @@ jobs:
         with:
           name: expired-archive-plan
           path: ${{ runner.temp }}/expired-archive-plan/plan.json
-          retention-days: 2
+          retention-days: 10
           if-no-files-found: error
       - name: Retry upload the expired-job page plan
         id: upload-archive-plan-retry
@@ -631,7 +634,7 @@ jobs:
         with:
           name: expired-archive-plan
           path: ${{ runner.temp }}/expired-archive-plan/plan.json
-          retention-days: 2
+          retention-days: 10
           if-no-files-found: error
           overwrite: true
 
