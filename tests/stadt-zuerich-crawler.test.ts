@@ -253,6 +253,7 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     successFactorsRefs = [],
     listingHtml = listing,
     currentOfficialHtml = '',
+    currentIndexRefs = [],
   }: {
     indexOk: boolean;
     directAdOk?: boolean;
@@ -260,10 +261,16 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     successFactorsRefs?: string[];
     listingHtml?: string;
     currentOfficialHtml?: string;
+    currentIndexRefs?: string[];
   }) {
     const fetchMock = vi.fn(async (url: string) => {
       const u = String(url);
       if (u.startsWith('https://jobs.stadt-zuerich.ch/search/')) return new Response(listingHtml, { status: 200 });
+      if (u.includes('/stzh/search?')) {
+        return new Response(JSON.stringify({
+          results: currentIndexRefs.map((ref) => ({ href: `/jobs/de/gsz-${ref}.html?source=search` })),
+        }), { status: 200 });
+      }
       if (u.includes('/stzh/jobsearch')) {
         return indexOk
           ? new Response(JSON.stringify({ results: [{ href: '/content/web/de/politik-und-verwaltung/arbeiten-bei-der-stadt/jobs/job-detailseite.61759.html' }] }), { status: 200 })
@@ -369,6 +376,27 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     expect(jobs.map((job) => job.title)).toEqual(['Gärtner*in']);
     expect(jobs[0].description).toContain('Grün Stadt Zürich gestaltet');
     expect(jobs[0].description).not.toContain('Kontaktperson');
+  }, 20_000);
+
+  it('reads the current official index first and recovers only the missing reference', async () => {
+    const fetchMock = mockPortal({
+      indexOk: false,
+      currentOfficialHtml: CURRENT_OFFICIAL_FIXTURE,
+      currentIndexRefs: ['51726'],
+      successFactorsRefs: ['99999'],
+    });
+
+    const jobs = await fetchAllStadtZuerichJobs({
+      fetchCurrentOfficialIndexPage: async () => '',
+      fetchCurrentDetailPage: async () => ({ html: '', descriptionHtml: '' }),
+    });
+
+    expect(jobs.map((job) => job.referenceNumber)).toEqual(['51726', '99999']);
+    expect(jobs[0].description).toContain('Grün Stadt Zürich gestaltet');
+    const urls = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(urls.some((url) => url.includes('/stzh/jobsearch'))).toBe(false);
+    expect(urls.filter((url) => url.startsWith('https://career2.successfactors.eu/career?'))
+      .map((url) => new URL(url).searchParams.get('career_job_req_id'))).toEqual(['99999']);
   }, 20_000);
 
   it('parses only current official detail links bound to requested references', () => {

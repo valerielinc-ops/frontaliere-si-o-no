@@ -94,12 +94,17 @@ export function vacancyTitleFromDocumentTitle(value) {
   return title.split(/\s+(?:\||–|—|-)\s+/)[0]?.trim() || '';
 }
 
+// A listing card may put its action link text after the role heading.
+const CARD_ACTION_RX = /^(?:mehr erfahren|weitere informationen|weiterlesen|read more|learn more|apply now|jetzt bewerben|zum job|zur stelle|en savoir plus|scopri di piu)$/;
+
 /**
  * Prefer the detail-page title only when it names a vacancy. Some sources put
  * a generic layout heading such as "Header" in the detail H1 while the listing
  * still carries the real role title; publishing the H1 would replace good
  * listing evidence with detail chrome. Raw H1 and document-title evidence are
  * later fallbacks when both extracted fields are generic calls to action.
+ * A raw detail heading or Open Graph title can also confirm the entire role
+ * when an extracted candidate appends a card action.
  *
  * @param {unknown} detailTitle
  * @param {unknown} listingTitle
@@ -109,9 +114,17 @@ export function vacancyTitleFromDocumentTitle(value) {
 export function selectPublishableTitle(detailTitle, listingTitle, rawDetailTitles = [], options) {
   const rawTitles = Array.isArray(rawDetailTitles) ? rawDetailTitles : [];
   const documentTitle = rawTitles.at(-1);
-  for (const value of [detailTitle, listingTitle, ...rawTitles.slice(0, -1)]) {
-    const title = String(value || '').replace(/\s+/g, ' ').trim();
-    if (title && !isGenericVacancyTitle(title, options)) return title;
+  const cleanTitle = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+  const detailEvidence = rawTitles.slice(0, -1).map(cleanTitle)
+    .filter((title) => title && !isGenericVacancyTitle(title, options));
+  for (const value of [detailTitle, listingTitle, ...detailEvidence]) {
+    const title = cleanTitle(value);
+    if (!title || isGenericVacancyTitle(title, options)) continue;
+    const comparable = title.normalize('NFKC').toLowerCase();
+    return detailEvidence.find((evidence) => {
+      const prefix = `${evidence.normalize('NFKC').toLowerCase()} `;
+      return comparable.startsWith(prefix) && CARD_ACTION_RX.test(normalizedTitle(comparable.slice(prefix.length)));
+    }) || title;
   }
   const documentTitleCandidate = vacancyTitleFromDocumentTitle(documentTitle);
   if (documentTitleCandidate && !isGenericVacancyTitle(documentTitleCandidate, options)) return documentTitleCandidate;
