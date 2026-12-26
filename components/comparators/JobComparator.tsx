@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { Briefcase, Plus, Trash2, Trophy, Car, Clock, DollarSign, TrendingUp, Home, Coffee, ParkingCircle, Info, Calculator, MapPin } from 'lucide-react';
 import { lazyRetry } from '@/services/lazyRetry';
+import { getPublicConfigValue } from '@/services/firebase';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 import { calculateSimulation } from '@/services/calculationService';
@@ -44,7 +45,7 @@ const defaultOffer = (): JobOffer => ({
  canton: 'TI',
 });
 
-const JobComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ userProfile }) => {
+const LegacyJobComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ userProfile }) => {
  const { t } = useTranslation();
  const { rate: exchangeRate } = useExchangeRate();
  const [offers, setOffers] = useState<JobOffer[]>([
@@ -369,4 +370,18 @@ const JobComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ use
  );
 };
 
-export default JobComparator;
+const OfferComparison = lazyRetry(() => import('./OfferComparison'));
+
+export default function JobComparator({ userProfile }: { userProfile?: UserProfileData | null }) {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void getPublicConfigValue('offer_comparison_v2_enabled').then(value => {
+      if (active) setEnabled(value === 'true');
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
+  return enabled
+    ? <Suspense fallback={null}><OfferComparison userProfile={userProfile} /></Suspense>
+    : <LegacyJobComparator userProfile={userProfile} />;
+}
