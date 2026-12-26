@@ -1,25 +1,26 @@
 {
   "key": "baronie",
   "label": "Baronie",
-  "generatedAt": "2026-12-26T10:21:03.440Z",
+  "generatedAt": "2026-12-26T15:46:56.236Z",
   "total": 0,
   "discovered": 0,
-  "parsed": null,
-  "lastFetchOutcome": null,
-  "fetchReceipt": null,
-  "sourceBodyFailureCount": 0,
-  "sourceBodyFailures": [],
-  "abortKind": "no-jobs-parsed",
+  "parsed": 0,
   "written": 0,
+  "lastFetchOutcome": null,
+  "authoritativeEmptySnapshot": true,
+  "abortKind": null,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
+  "durationMs": 1346,
+  "avgDurationMs": 1346,
+  "durationHistory": [
+    1346
+  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "earlyExit": true,
-  "exitCode": 0,
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "6ce1317c95213b12538e97c8771c14de27935894"
 }
