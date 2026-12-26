@@ -40,7 +40,9 @@ import {
  ROBOTS_INDEX_ENHANCED_CONTENT,
  FAVICON_LINKS,
 } from './constants';
-import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
+import { DEFAULT_INPUTS, SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
+import { compareJob } from '../services/offerComparison';
+import { FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
 import { asyncCssLink, rootShell, ASYNC_CSS_FALLBACK_SCRIPT, HEAD_PREFIX, asyncCssHeadBlock } from './htmlTemplate';
 import { WriteCollector } from './batchWrite';
 import { resolveSpaBundle } from './spaBundleResolver';
@@ -4502,10 +4504,35 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Il tetto di spesa ammesso varia per tipologia di intervento: 96.000 EUR per ristrutturazione edilizia, 60.000-100.000 EUR per Ecobonus, 10.000 EUR per Bonus Mobili. Per chi ha acquistato casa come prima abitazione in Italia pur lavorando in Svizzera, la detrazione degli interessi sul mutuo può cumularsi con il bonus ristrutturazione, ottimizzando ulteriormente il risparmio fiscale complessivo.`,
  );
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-offerte-lavoro')) {
+ const fuelEUR = 1.8;
+ const litresPer100Km = 6.5;
+ const currentJob = {
+  country: 'IT' as const, canton: '', company: '', salary: 35_000,
+  distanceKm: 10, travelMinutes: 20, remoteDays: 0, tollsEUR: 0, parking: 0, dailyMeal: 0, monthlyBenefits: 0,
+ };
+ const ticinoOffer = {
+  ...currentJob, country: 'CH' as const, canton: 'TI', salary: 68_000,
+  distanceKm: 30, travelMinutes: 45, remoteDays: 1, tollsEUR: 2, parking: 80, dailyMeal: 8,
+ };
+ const current = compareJob(currentJob, DEFAULT_INPUTS, FISCAL_EXAMPLES_FX, litresPer100Km, fuelEUR, 2026);
+ const offer = compareJob(ticinoOffer, DEFAULT_INPUTS, FISCAL_EXAMPLES_FX, litresPer100Km, fuelEUR, 2026);
+ const eur = (amount: number | null) => amount === null ? '—' : `€ ${formatInteger(amount, 'it')}`;
+ const hours = (amount: number) => amount.toLocaleString('it-IT', { maximumFractionDigits: 1 });
+ const difference = current.remainingEUR === null || offer.remainingEUR === null ? null : offer.remainingEUR - current.remainingEUR;
  editorialBlocks.push(
  `<h2 class="text-xl font-bold text-heading">Come confrontare un’offerta con lo stipendio attuale</h2>`,
- `Parti dal lordo annuo, tredicesima inclusa, e confronta i netti sulla stessa base di 12 mesi. Per un residente in Italia che lavora in Ticino, il risultato dipende dal regime fiscale, dal comune di residenza e dalla situazione familiare. Per leggere le trattenute nel dettaglio, usa il <a href="/calcola-stipendio/">simulatore dello stipendio da frontaliere</a>.`,
- `Sottrai poi carburante, pedaggi e parcheggio e conta i buoni pasto e gli altri benefit spendibili. Per capire quanto cambia la tua settimana, confronta anche le ore di viaggio mensili. Considera i giorni in sede per ciascun lavoro: il telelavoro riduce i tragitti. Il <a href="/guida-frontaliere/costo-auto-pendolare/">calcolatore del costo auto</a> aiuta a stimare anche usura e manutenzione.`,
+ `<strong>1. Inserisci il lordo annuo.</strong> In Oggi scegli il paese e usa la valuta del contratto. In L’offerta inserisci il lordo annuo in franchi, includendo la tredicesima dove prevista. Puoi provare fino a quattro offerte con lo stesso lavoro di partenza. Il risultato usa una media su dodici mesi anche quando la busta paga ha più mensilità.`,
+ `<strong>2. Controlla la stima fiscale.</strong> Per il lavoro in Italia il comparatore applica i contributi ordinari del dipendente, gli scaglioni IRPEF 2026, le detrazioni e le addizionali che indichi. Per il Ticino usa il simulatore del sito, con età, situazione familiare, regime fiscale e comune di residenza. Converte il netto svizzero da CHF a EUR prima di confrontare le due somme.`,
+ `<strong>3. Inserisci tragitto e benefit per entrambi i lavori.</strong> Carburante e pedaggi dipendono dai chilometri e dai giorni in sede. Puoi cambiare consumo e prezzo al litro, indicare il parcheggio mensile e aggiungere i buoni pasto per giornata in sede o altri benefit netti mensili. Le ore di viaggio compaiono a parte, così puoi valutare quanto tempo richiede il cambio di lavoro.`,
+ `<h2 class="text-xl font-bold text-heading">Esempio calcolato: lavoro in Italia e offerta in Ticino</h2>`,
+ `L’esempio riguarda una persona di ${DEFAULT_INPUTS.age} anni, non coniugata e senza figli, residente in un comune italiano dell’elenco dei 20 km, con regime da nuovo frontaliere. Assume addizionali del ${DEFAULT_INPUTS.itAddizionaleRate * 100}%, tariffe 2026, cambio fisso di ${FISCAL_EXAMPLES_FX.toLocaleString('it-IT')} EUR per CHF, consumo di ${litresPer100Km.toLocaleString('it-IT')} l/100 km e benzina a ${fuelEUR.toLocaleString('it-IT', { minimumFractionDigits: 2 })} €/l. Sono ipotesi dell’esempio, da sostituire con i dati del proprio contratto e percorso.`,
+ `<strong>Oggi, Italia.</strong> Con ${eur(currentJob.salary)} lordi all’anno, ${currentJob.distanceKm} km e ${currentJob.travelMinutes} minuti a tratta, si assumono 20 giorni in sede al mese, senza pedaggi, parcheggio o benefit. Il motore stima ${eur(current.netEUR)} netti al mese e ${eur(current.commuteEUR)} di tragitto. Restano <strong>${eur(current.remainingEUR)} al mese</strong>, con ${hours(current.travelHours)} ore di viaggio.`,
+ `<strong>L’offerta, Ticino.</strong> Con CHF ${formatInteger(ticinoOffer.salary, 'it')} lordi all’anno, ${ticinoOffer.distanceKm} km e ${ticinoOffer.travelMinutes} minuti a tratta e un giorno di telelavoro a settimana, si assumono € ${ticinoOffer.tollsEUR} di pedaggio al giorno, CHF ${ticinoOffer.parking} di parcheggio al mese e CHF ${ticinoOffer.dailyMeal} di buoni pasto per giorno in sede. Il motore stima ${eur(offer.netEUR)} netti, ${eur(offer.commuteEUR)} di tragitto, ${eur(offer.parkingEUR)} di parcheggio e ${eur(offer.benefitsEUR)} di benefit. Restano <strong>${eur(offer.remainingEUR)} al mese</strong>, con ${hours(offer.travelHours)} ore di viaggio. La differenza stimata è <strong>${eur(difference)} in più al mese</strong>.`,
+ `<h2 class="text-xl font-bold text-heading">Quali offerte copre il calcolo</h2>`,
+ `La stima svizzera è per chi risiede in Italia e lavora in Ticino. Il regime transitorio dei vecchi frontalieri riguarda solo Ticino, Grigioni e Vallese, per chi soddisfa le condizioni dell’accordo. Per Grigioni, Vallese e gli altri cantoni il comparatore segnala che manca una stima del netto. I giorni di telelavoro riducono le corse nell’esempio. Per la quota di lavoro da remoto applicabile al tuo caso consulta le regole fiscali e previdenziali.`,
+ `<h2 class="text-xl font-bold text-heading">Fonti e altri strumenti</h2>`,
+ `Puoi controllare le trattenute nel <a href="/calcola-stipendio/">simulatore dello stipendio da frontaliere</a>, approfondire il credito d’imposta nella <a href="/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/">simulazione per nuovi frontalieri</a> e stimare manutenzione e usura nel <a href="/guida-frontaliere/costo-auto-pendolare/">calcolatore del costo auto</a>. Per confrontare altre opportunità consulta le <a href="/cerca-lavoro-ticino/">offerte di lavoro in Ticino</a>.`,
+ `Fonti: <a href="https://www4.ti.ch/dfe/dipartimento/" rel="noopener">Divisione delle contribuzioni del Ticino</a>, <a href="https://www.estv.admin.ch/it/italia" rel="noopener">AFC, accordo con l’Italia</a>, <a href="https://www.agenziaentrate.gov.it/portale/imposta-sul-reddito-delle-persone-fisiche-irpef-aliquote-e-scaglioni" rel="noopener">Agenzia delle Entrate, aliquote IRPEF</a> e <a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.lavoratori-dipendenti-limite-minimo-di-retribuzione-giornaliera-2026.html" rel="noopener">INPS, limiti contributivi 2026</a>. Lo strumento interattivo usa il cambio CHF/EUR del sito, rilevato da <a href="https://twelvedata.com/" rel="noopener">TwelveData</a>.`,
  );
  } else if (canonicalPath.startsWith('/compara-servizi/costo-auto')) {
  editorialBlocks.push(
