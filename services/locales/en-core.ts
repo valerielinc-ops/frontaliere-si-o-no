@@ -422,6 +422,8 @@ const enCore: Record<string, string> = {
  'jobs.v2.offer': "Job offer",
  'jobs.v2.salary': "Annual gross pay ({currency})",
  'jobs.v2.unsupported': "Cantonal tax data is unavailable in the calculator. Net pay can be estimated for Ticino only.",
+ 'jobs.v2.enterTodaySalary': "Enter your current gross pay to see the difference.",
+ 'jobs.v2.enterOfferSalary': "Enter the gross pay in the offer to see the difference.",
  'jobs.v2.missingFuel': "Enter a fuel price to calculate your commute costs.",
  'jobs.v2.equal': "You would have about the same amount left each month.",
  'jobs.v2.more': "You would have about {amount} more left each month.",

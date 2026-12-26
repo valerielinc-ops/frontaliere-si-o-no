@@ -446,6 +446,8 @@ const translations: Record<string, string> = {
  'jobs.v2.offer': "L’offerta",
  'jobs.v2.salary': "Lordo annuo ({currency})",
  'jobs.v2.unsupported': "Imposta cantonale non disponibile nel simulatore: il netto è stimato solo per il Ticino.",
+ 'jobs.v2.enterTodaySalary': "Scrivi quanto prendi oggi per vedere la differenza.",
+ 'jobs.v2.enterOfferSalary': "Scrivi il lordo dell’offerta per vedere la differenza.",
  'jobs.v2.missingFuel': "Inserisci il prezzo della benzina per calcolare il costo del tragitto.",
  'jobs.v2.equal': "Il netto disponibile è circa lo stesso.",
  'jobs.v2.more': "Ti restano circa {amount} in più al mese.",

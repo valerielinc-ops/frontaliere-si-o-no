@@ -425,6 +425,8 @@ const deCore: Record<string, string> = {
  'jobs.v2.offer': "Stellenangebot",
  'jobs.v2.salary': "Jahresbrutto ({currency})",
  'jobs.v2.unsupported': "Für diesen Kanton fehlen Steuerdaten. Der Nettolohn kann nur für das Tessin geschätzt werden.",
+ 'jobs.v2.enterTodaySalary': "Gib deinen aktuellen Bruttolohn ein, um den Unterschied zu sehen.",
+ 'jobs.v2.enterOfferSalary': "Gib den Bruttolohn aus dem Angebot ein, um den Unterschied zu sehen.",
  'jobs.v2.missingFuel': "Gib den Benzinpreis ein, um die Fahrtkosten zu berechnen.",
  'jobs.v2.equal': "Dir bleibt im Monat ungefähr gleich viel übrig.",
  'jobs.v2.more': "Dir bleiben rund {amount} mehr im Monat.",

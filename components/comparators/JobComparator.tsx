@@ -16,8 +16,10 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 const control = 'block w-full min-w-0 min-h-12 rounded-lg border border-edge bg-surface-alt px-2 text-base text-strong focus-visible:ring-2 focus-visible:ring-accent';
 const button = 'min-h-12 rounded-lg border border-edge px-3 text-accent focus-visible:ring-2 focus-visible:ring-accent';
 
-const newOffer: ComparedJob = {
-  country: 'CH', canton: 'TI', company: '', salary: DEFAULT_INPUTS.annualIncomeCHF,
+type JobDraft = Omit<ComparedJob, 'salary'> & { salary: number | null };
+
+const newOffer: JobDraft = {
+  country: 'CH', canton: 'TI', company: '', salary: null,
   distanceKm: 0, travelMinutes: 0, remoteDays: 0, tollsEUR: 0, parking: 0, dailyMeal: 0, monthlyBenefits: 0,
 };
 
@@ -34,10 +36,11 @@ function initialTaxProfile(userProfile?: UserProfileData | null): OfferTaxProfil
   };
 }
 
-function initialCurrentJob(userProfile?: UserProfileData | null): ComparedJob {
+function initialCurrentJob(userProfile?: UserProfileData | null): JobDraft {
   const swiss = userProfile?.frontaliereType === 'permit-g' || userProfile?.frontaliereType === 'permit-b';
-  const salary = Number(userProfile?.grossSalary);
-  return { ...newOffer, country: swiss ? 'CH' : 'IT', salary: salary > 0 && salary <= MAX_OFFER_SALARY ? salary : 0 };
+  const grossSalary = userProfile?.grossSalary?.trim();
+  const salary = Number(grossSalary);
+  return { ...newOffer, country: swiss ? 'CH' : 'IT', salary: grossSalary && salary >= 0 && salary <= MAX_OFFER_SALARY ? salary : null };
 }
 
 function NumberField({ label, value, onChange, min = 0, max = MAX_OFFER_SALARY, step = 'any' }: {
@@ -81,20 +84,21 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
   const [litres, setLitres] = useState(6.5);
   const [fuel, setFuel] = useState<number | null>(carFuel?.pricePerLitreEUR ?? null);
   const activeOffer = offers.find(offer => offer.id === activeId) ?? offers[0];
-  const updateOffer = (patch: Partial<ComparedJob>) => setOffers(previous =>
+  const updateOffer = (patch: Partial<JobDraft>) => setOffers(previous =>
     previous.map(offer => offer.id === activeOffer.id ? { ...offer, ...patch } : offer));
   const taxYear = defaultTicinoCalculatorTaxYear();
   const taxProfile = { ...personal, age: Math.max(18, personal.age) };
-  const baseline = compareJob(today, taxProfile, rate, litres, fuel, taxYear);
-  const comparisons = offers.map(offer => ({ offer, result: compareJob(offer, taxProfile, rate, litres, fuel, taxYear) }));
+  const estimate = (job: JobDraft) => job.salary === null ? null : compareJob({ ...job, salary: job.salary }, taxProfile, rate, litres, fuel, taxYear);
+  const baseline = estimate(today);
+  const comparisons = offers.map(offer => ({ offer, result: estimate(offer) }));
   const result = (comparisons.find(entry => entry.offer.id === activeOffer.id) ?? comparisons[0]).result;
-  const difference = result.remainingEUR === null || baseline.remainingEUR === null ? null : result.remainingEUR - baseline.remainingEUR;
+  const difference = result?.remainingEUR == null || baseline?.remainingEUR == null ? null : result.remainingEUR - baseline.remainingEUR;
   const money = (eur: number, currency: 'EUR' | 'CHF' = 'EUR') =>
     new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 0 }).format(currency === 'CHF' ? eur / rate : eur);
   const both = (eur: number | null) => eur === null ? '—' : `${money(eur)} (${money(eur, 'CHF')})`;
-  const currency = (job: ComparedJob) => job.country === 'IT' ? 'EUR' : 'CHF';
+  const currency = (job: JobDraft) => job.country === 'IT' ? 'EUR' : 'CHF';
 
-  const details = (job: ComparedJob, update: (patch: Partial<ComparedJob>) => void, id: string) => {
+  const details = (job: JobDraft, update: (patch: Partial<JobDraft>) => void, id: string) => {
     const field = (key: 'distanceKm' | 'travelMinutes' | 'remoteDays' | 'tollsEUR' | 'parking' | 'dailyMeal' | 'monthlyBenefits', label: string, max?: number, step?: number) =>
       <NumberField label={label} value={job[key]} max={max} step={step} onChange={value => update({ [key]: value ?? 0 })} />;
     return <div className="grid gap-3">
@@ -120,21 +124,23 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
       <fieldset className="min-w-0">
         <legend className="font-bold text-heading">{t('jobs.v2.today')}</legend>
         <NumberField label={t('jobs.v2.salary', { currency: currency(today) })} value={today.salary}
-          onChange={value => setToday(previous => ({ ...previous, salary: value ?? 0 }))} />
+          onChange={value => setToday(previous => ({ ...previous, salary: value }))} />
       </fieldset>
       <fieldset className="min-w-0">
         <legend className="font-bold text-heading">{t('jobs.v2.offer')}</legend>
         <NumberField label={t('jobs.v2.salary', { currency: 'CHF' })} value={activeOffer.salary}
-          onChange={value => updateOffer({ salary: value ?? 0 })} />
+          onChange={value => updateOffer({ salary: value })} />
       </fieldset>
     </div>
     <p role="status" className="break-words rounded-xl bg-surface-alt p-3 text-lg font-bold text-heading">
-      {difference === null
-        ? t(result.unsupportedCanton || baseline.unsupportedCanton ? 'jobs.v2.unsupported' : 'jobs.v2.missingFuel')
-        : t(Math.round(difference) === 0 ? 'jobs.v2.equal' : difference > 0 ? 'jobs.v2.more' : 'jobs.v2.less',
-          { amount: both(Math.abs(difference)) })}
+      {today.salary === null ? t('jobs.v2.enterTodaySalary')
+        : activeOffer.salary === null ? t('jobs.v2.enterOfferSalary')
+          : difference === null
+            ? t(result?.unsupportedCanton || baseline?.unsupportedCanton ? 'jobs.v2.unsupported' : 'jobs.v2.missingFuel')
+            : t(Math.round(difference) === 0 ? 'jobs.v2.equal' : difference > 0 ? 'jobs.v2.more' : 'jobs.v2.less',
+              { amount: both(Math.abs(difference)) })}
     </p>
-    {(result.outsideAgreement || baseline.outsideAgreement) && <p className="text-sm text-body">{t('jobs.v2.outside')}</p>}
+    {(result?.outsideAgreement || baseline?.outsideAgreement) && <p className="text-sm text-body">{t('jobs.v2.outside')}</p>}
     <table className="w-full table-fixed break-words text-left text-sm text-body">
       <thead><tr>
         <td />
@@ -143,11 +149,11 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
       </tr></thead>
       <tbody>
       {([
-        ['jobs.netTaxes', both(baseline.netEUR), both(result.netEUR)],
-        ['jobs.transport', both(baseline.commuteEUR), both(result.commuteEUR)],
-        ['jobs.v2.parkingRow', both(baseline.parkingEUR), both(result.parkingEUR)],
-        ['jobs.benefits', both(baseline.benefitsEUR), both(result.benefitsEUR)],
-        ['jobs.v2.hours', baseline.travelHours.toLocaleString(locale, { maximumFractionDigits: 1 }), result.travelHours.toLocaleString(locale, { maximumFractionDigits: 1 })],
+        ['jobs.netTaxes', both(baseline?.netEUR ?? null), both(result?.netEUR ?? null)],
+        ['jobs.transport', both(baseline?.commuteEUR ?? null), both(result?.commuteEUR ?? null)],
+        ['jobs.v2.parkingRow', both(baseline?.parkingEUR ?? null), both(result?.parkingEUR ?? null)],
+        ['jobs.benefits', both(baseline?.benefitsEUR ?? null), both(result?.benefitsEUR ?? null)],
+        ['jobs.v2.hours', baseline?.travelHours.toLocaleString(locale, { maximumFractionDigits: 1 }) ?? '—', result?.travelHours.toLocaleString(locale, { maximumFractionDigits: 1 }) ?? '—'],
       ]).map(([label, current, offer]) => <tr key={label}>
         <th scope="row" className="p-1 font-normal">{t(label)}</th>
         <td className="p-1">{current}</td><td className="p-1">{offer}</td>
@@ -164,11 +170,11 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
       {offers.length > 1 && <button type="button" className={button} onClick={() => setOffers(offers.filter(offer => offer.id !== activeOffer.id))}>{t('jobs.removeOffer')}</button>}
     </div>
     {offers.length > 1 && <ol className="space-y-2 break-words text-sm text-body" aria-label={t('jobs.ranking')}>
-      {[...comparisons].sort((a, b) => (b.result.remainingEUR ?? -Infinity) - (a.result.remainingEUR ?? -Infinity)).map(({ offer, result: item }) => (
+      {[...comparisons].sort((a, b) => (b.result?.remainingEUR ?? -Infinity) - (a.result?.remainingEUR ?? -Infinity)).map(({ offer, result: item }) => (
         <li key={offer.id}>
           <button type="button" className={button + " max-w-full break-words"} aria-pressed={offer.id === activeOffer.id} onClick={() => setActiveId(offer.id)}>
             {offer.company || `${t('jobs.offer')} ${offers.findIndex(entry => entry.id === offer.id) + 1}`}
-          </button>{' '}{both(item.remainingEUR)}
+          </button>{' '}{both(item?.remainingEUR ?? null)}
         </li>
       ))}
     </ol>}
@@ -181,7 +187,7 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
             onChange={event => {
               const country = event.target.value === 'CH' ? 'CH' : 'IT';
               const factor = country === 'CH' ? 1 / rate : rate;
-              setToday(previous => ({ ...previous, country, salary: Math.round(previous.salary * factor),
+              setToday(previous => ({ ...previous, country, salary: previous.salary === null ? null : Math.round(previous.salary * factor),
                 parking: Math.round(previous.parking * factor * 100) / 100, monthlyBenefits: Math.round(previous.monthlyBenefits * factor * 100) / 100,
                 dailyMeal: Math.round(previous.dailyMeal * factor * 100) / 100 }));
             }}>

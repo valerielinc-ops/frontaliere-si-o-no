@@ -425,6 +425,8 @@ const frCore: Record<string, string> = {
  'jobs.v2.offer': "L’offre",
  'jobs.v2.salary': "Brut annuel ({currency})",
  'jobs.v2.unsupported': "Les données fiscales de ce canton ne sont pas disponibles. Le salaire net est estimé uniquement pour le Tessin.",
+ 'jobs.v2.enterTodaySalary': "Indique ton salaire brut actuel pour voir la différence.",
+ 'jobs.v2.enterOfferSalary': "Indique le salaire brut de l’offre pour voir la différence.",
  'jobs.v2.missingFuel': "Indique le prix de l’essence pour calculer le coût du trajet.",
  'jobs.v2.equal': "Il te reste environ la même somme par mois.",
  'jobs.v2.more': "Il te reste environ {amount} de plus par mois.",
