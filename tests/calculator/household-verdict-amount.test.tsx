@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import React, { useState } from 'react';
 import { DEFAULT_INPUTS } from '@/constants';
@@ -14,6 +14,10 @@ import { TICINO_CHILD_AVERAGE_PREMIUM_CHF, ticinoAdultAveragePremium } from '@/s
 import { getWithholdingRate } from '@/components/calculator/PayslipSimulator';
 import { useSimulationState } from '@/hooks/useSimulationState';
 import type { SimulationInputs, SimulationResult } from '@/types';
+
+// Il contatore «simulazioni» parte dopo il disegno: senza Firebase finisce in un
+// console.warn e, se arriva a file ormai chiuso, Vitest esce con errore.
+vi.mock('@/services/firestoreService', () => ({ registerSimulationForSocialProof: vi.fn(async () => {}) }));
 
 vi.mock('@/services/i18n', () => ({
   useTranslation: () => ({ t: (key: string, params?: Record<string, unknown>) => (params ? `${key} ${Object.values(params).join(' ')}` : key), locale: 'it' }),
@@ -145,6 +149,13 @@ describe('importi e verdetto', () => {
 });
 
 describe('dati ricordati nel browser', () => {
+  // Il calcolo chiesto da un test finisce dentro quel test: lasciati in coda,
+  // partono insieme a file concluso e uno riceve il modulo vero.
+  afterEach(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    await vi.dynamicImportSettled();
+  });
+
   it('salva le sole differenze, scarta i valori non validi e non si rompe su JSON guasto', () => {
     expect(savedDelta({ ...DEFAULT_INPUTS, customExchangeRate: 1.2 })).toEqual({});
     writeSavedInputs({ ...DEFAULT_INPUTS, annualIncomeCHF: 92_000.5, children: 2 });

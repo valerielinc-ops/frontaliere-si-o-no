@@ -46,6 +46,7 @@ vi.mock('@/services/clarity', () => ({
 }));
 
 import { useUIState } from '@/hooks/useUIState';
+import { flushAfterNextPaintForTests } from '@/services/afterNextPaint';
 import { Analytics, unlockAchievement } from '@/services/analyticsProxy';
 
 describe('useUIState', () => {
@@ -186,6 +187,33 @@ describe('useUIState', () => {
       } finally {
         if (protoDescriptor) Object.defineProperty(History.prototype, 'pushState', protoDescriptor);
       }
+    });
+  });
+
+  describe('deferred home widgets', () => {
+    afterEach(() => { vi.useRealTimers(); });
+
+    it('lets the first tap paint before showing them', () => {
+      const { result } = renderHook(() => useUIState('calculator'));
+
+      act(() => {
+        window.dispatchEvent(new Event('pointerdown'));
+        window.dispatchEvent(new Event('touchstart'));
+      });
+      expect(result.current.showDeferredHomeWidgets).toBe(false);
+
+      act(() => flushAfterNextPaintForTests());
+      expect(result.current.showDeferredHomeWidgets).toBe(true);
+    });
+
+    it('shows them after 7 s without any interaction', () => {
+      vi.useFakeTimers();
+      const { result } = renderHook(() => useUIState('calculator'));
+
+      act(() => { vi.advanceTimersByTime(7000); });
+      act(() => flushAfterNextPaintForTests());
+
+      expect(result.current.showDeferredHomeWidgets).toBe(true);
     });
   });
 });

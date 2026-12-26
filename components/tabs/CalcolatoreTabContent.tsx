@@ -56,7 +56,7 @@ const ResultsPaneFallback = () => (
 export default function CalcolatoreTabContent() {
  const { calcolatoreSubTab } = useNavigation();
  const {
- inputs, setInputs, result, isResultStale, handleCalculate,
+ inputs, setInputs, setInputsAutomatic, result, isResultStale, handleCalculate,
  showDeferredHomeWidgets, seoLanding, userProfile, authUser,
  setActiveTab, setBlogArticle, navigateTo,
  } = useTabContent();
@@ -66,7 +66,7 @@ export default function CalcolatoreTabContent() {
  // Hidden desktop results still ran charts/effects on every mobile salary edit.
  // Mount only the calculator for the active breakpoint; state lives in the parent.
  const isDesktopViewport = useMediaQuery('(min-width: 768px)');
- const exchangeRate = useCalculatorExchangeRate(setInputs,
+ const exchangeRate = useCalculatorExchangeRate(setInputsAutomatic,
   calcolatoreSubTab === 'calculator' && seoLanding !== 'new-frontier-over20km' && seoLanding !== 'seasonal-vs-annual-naspi');
 
  if (calcolatoreSubTab === 'calculator') {
