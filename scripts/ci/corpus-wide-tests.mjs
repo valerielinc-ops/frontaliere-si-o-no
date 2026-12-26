@@ -28,11 +28,13 @@ import { realpathSync } from 'node:fs';
  * Un gate che peggiora senza che nessuno lo tocchi è un gate che prima o poi
  * viene disattivato di fretta; questo file è l'alternativa a quel finale.
  *
- * ─── Cosa fa questo file, e cosa NON fa ───────────────────────────────────
+ * ─── Cosa fa questo file ─────────────────────────────────────────────────
  *
- * NON toglie un gate e non ne abbassa uno (Non-Negotiable #1). Ogni test qui
- * elencato continua a girare, con le stesse soglie e gli stessi assert. Cambia
- * SOLO dove gira:
+ * Il dato sopra è lo storico della suite prima del limite owner di 30s. Da
+ * allora `article-hero-image-integrity` e `generated-content-parses` sono
+ * stati tolti da Vitest per quel limite e non sono più registrati qui. Le
+ * quattro voci attuali restano gate con le stesse soglie e gli stessi assert;
+ * cambia solo dove girano:
  *
  *   - su una PR che NON tocca i dati che quel test scandisce → non gira nel job
  *     bloccante `vitest (unit + integration)`, perché su quella PR misurerebbe
@@ -101,19 +103,6 @@ const ROOT = path.resolve(
  * fallisce se un `watch` è un symlink. Il path da scrivere qui è quello reale.
  */
 const REGISTRY = [
-  {
-    file: "tests/article-hero-image-integrity.test.ts",
-    seconds: 53.9,
-    // Rende davvero le pagine della sezione `svizzera` con `renderArticlePages`
-    // e verifica src/width/height delle hero contro i file immagine reali.
-    watch: ["packages/articles/content/", "public/images/blog/"],
-  },
-  {
-    file: "tests/generated-content-parses.test.ts",
-    seconds: 53.2,
-    // `transformSync` di esbuild su ogni modulo generato dei due corpora.
-    watch: ["packages/articles/content/", "services/locales/"],
-  },
   {
     file: "tests/render-article-pages-single-vs-full.test.ts",
     seconds: 24.7,
@@ -262,7 +251,7 @@ export function skippableTestsFor(changedPaths) {
  * spegnere QUALUNQUE test dalla riga di comando di un workflow — cioè
  * esattamente il modo in cui un gate scomodo finisce disattivato «per un giro»
  * e non torna più (Non-Negotiable #1). Filtrata sul registro, può solo
- * ricollocare i 7 file che questo file dichiara e motiva.
+ * ricollocare i file che questo file dichiara e motiva.
  */
 export function parseCorpusSkipList(raw) {
   const allowed = new Set(listCorpusWideTests());

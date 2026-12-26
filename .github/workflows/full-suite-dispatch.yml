@@ -1,7 +1,8 @@
 name: full-suite dispatch
 
-# Suite Vitest COMPLETA in un checkout PIENO, solo su richiesta (issue #9740,
-# FU-2026-09-18-013).
+# Suite Vitest in un checkout PIENO, solo su richiesta (issue #9740,
+# FU-2026-09-18-013). Il config globale esclude i file sopra la soglia owner
+# di 30s; gli altri selector usano la stessa lista.
 #
 # ─── PERCHÉ ESISTE ─────────────────────────────────────────────────────────
 #
@@ -120,9 +121,9 @@ jobs:
       - name: vitest run (suite completa)
         id: suite
         # Nessuna env di selezione o tolleranza (`VITEST_CORPUS_GROUP`,
-        # `VITEST_DATASET_GROUP`, `VITEST_SKIP_*`), nessun `--bail`, nessun
-        # `continue-on-error`: gira tutta la suite riproducibile, mentre i
-        # test che ricostruiscono dati/artifact generati restano targettizzati.
+        # `VITEST_DATASET_GROUP`, `VITEST_SKIP_*`), nessun `--exclude`, nessun
+        # `--bail`, nessun `continue-on-error`: il config applica solo la lista
+        # owner dei file oltre soglia, condivisa con gli altri selector Vitest.
         # Il comando completo gira dentro `firebase emulators:exec`, così
         # l'emulator viene avviato e ripulito anche quando Vitest è rosso.
         # L'exit code viene catturato prima di stampare il log per non
@@ -135,8 +136,6 @@ jobs:
             --only firestore \
             --project frontaliereticino-rules-test \
             "npm test -- --reporter=default --reporter=json --outputFile=full-suite-report.json \
-              --exclude tests/generate-crawler-group-workflows.test.ts \
-              --exclude tests/translation-state-drainer-v2.test.ts \
               > full-suite-vitest.log 2>&1"
           status=$?
           cat full-suite-vitest.log

@@ -2265,19 +2265,16 @@ jobs:
       - name: Collect changed paths (corpus gates delegated to frontaliere-articles)
         # ─── LO SPLIT CORPUS-WIDE (registro: scripts/ci/corpus-wide-tests.mjs)
         #
-        # Sette file di test costano 201,4s misurati (run 32172467043): il 20,1%
-        # del tempo-file della suite per l'1,2% dei test. Non sono lenti per
-        # test — `tests/seo-completeness.test.ts` ne fa 65.750 in 21s — sono
-        # lenti perché iterano sull'intero corpus (~14.748 file) o rendono una
-        # sezione. Il costo è O(corpus) e cresce da solo a ogni articolo
-        # pubblicato, quindi il problema peggiora mentre nessuno tocca niente.
+        # Il dato storico era 201,4s per sette file (run 32172467043). I file
+        # sopra il limite owner di 30s sono ora esclusi globalmente da Vitest;
+        # il registro corpus-wide mantiene solo i gate ancora sotto soglia.
         #
-        # NON sono stati tolti né allentati (Non-Negotiable #1). Girano:
+        # I gate ancora registrati non sono stati allentati. Girano:
         #   - QUI, bloccanti e identici a prima, quando il diff tocca i dati che
         #     scandiscono o il codice che li rende — cioè quando sono il gate
         #     che serve. La decisione è PER-TEST: un diff su
         #     `data/jobs/by-crawler/**` (il caso più frequente del repo) tiene
-        #     bloccante il solo `job-locale-consistency`, non tutti e sette;
+        #     bloccante solo i gate pertinenti, non tutto il registro;
         #   - su main, sempre, in `.github/workflows/corpus-wide-gates.yml`, che
         #     a rosso apre una issue `Workflow Failure: corpus-wide gates`
         #     chiusa dal reconciler orario `close-recovered-failure-issues.yml`.
@@ -2286,13 +2283,13 @@ jobs:
         # compare: non hanno un numero di PR associato, ma ricevono la STESSA
         # valutazione per-diff. Prima di questa configurazione un push che non
         # toccava affatto il corpus faceva
-        # comunque ripartire tutti e sette i gate O(corpus) dentro `tests.yml`,
+        # comunque ripartire tutti i gate O(corpus) dentro `tests.yml`,
         # e una deriva pura
         # del DATO (es. job-locale-consistency, 25744/77967 = 33,02% contro il
         # tetto 33,00%, misurato 2026-08-24) rendeva rosso il check bloccante
         # `vitest (unit + integration)` su main — il segnale che AGENTS.md
         # tratta come priorità assoluta — per un difetto già tracciato
-        # altrove: `corpus-wide-gates.yml` misura questi stessi sette gate in
+        # altrove: `corpus-wide-gates.yml` misura questi stessi gate in
         # modo indipendente e aveva già aperto la issue #6315 sullo stesso
         # identico fallimento. Duplicare il rosso su `tests.yml` non aggiunge
         # copertura: aggiunge un secondo posto dove main sembra rotto, e uno

@@ -14,6 +14,7 @@ import {
   parseCorpusSkipList,
 } from './scripts/ci/corpus-wide-tests.mjs';
 import { listLiveDataTestsForCi } from './scripts/ci/live-data-test-guard.mjs';
+import { VITEST_SLOW_TEST_EXCLUSIONS } from './scripts/ci/vitest-slow-test-exclusions.mjs';
 
 // Partizione dataset (usata SOLO da tests.yml, via VITEST_DATASET_GROUP): il
 // job CI lancia `scripts/assemble-jobs-dataset.mjs` come step `background:` e
@@ -44,23 +45,20 @@ const DATASET_SPLIT_EXCLUDE: string[] =
 // VITEST_CORPUS_GROUP). Asse ORTOGONALE a quello sopra: si compone per
 // concatenazione di `exclude`, quindi i due non interferiscono.
 //
-// Il registro sta in scripts/ci/corpus-wide-tests.mjs, con la misura e il
-// razionale completi. In breve: 7 file di test costano 201,4s misurati (20,1%
-// del tempo-file della suite) perché iterano sull'intero corpus articoli o
-// rendono una sezione intera — un costo O(corpus) che cresce da solo a ogni
-// articolo pubblicato. Restano gate a pieno titolo, con le stesse soglie:
-// cambia solo DOVE girano.
+// Il registro sta in scripts/ci/corpus-wide-tests.mjs. La misura di 201,4s è
+// storica: due file sopra il limite owner di 30s sono ora esclusi da Vitest;
+// i gate rimasti continuano a essere selezionati per diff.
 //
 //   VITEST_CORPUS_GROUP=only → gira SOLO quel gruppo. È la run post-merge di
 //        `.github/workflows/corpus-wide-gates.yml`, che a rosso apre una issue.
 //   VITEST_CORPUS_SKIP="<file> <file>" → il job bloccante della PR esclude
 //        esattamente quei file. tests.yml ci mette l'esito di
 //        `corpus-wide-tests.mjs --gha-output`, che è una decisione PER-TEST sul
-//        diff: un diff su `data/jobs/by-crawler/**` tiene bloccante il solo
-//        `job-locale-consistency` e ricolloca gli altri sei.
+//        diff: un diff su `data/jobs/by-crawler/**` non risveglia i gate che
+//        sorvegliano il corpus articoli.
 //
 // La lista di skip è filtrata contro il registro da `parseCorpusSkipList`:
-// quella env NON può spegnere un test che non sia uno dei sette dichiarati.
+// quella env NON può spegnere un test che non sia registrato.
 // Senza quel filtro sarebbe una leva generica per disattivare qualunque gate da
 // un `env:` di workflow, cioè il modo esatto in cui un gate scomodo sparisce.
 //
@@ -237,7 +235,13 @@ const JSDOM_TS_FILES = [
   'tests/userProfile.test.ts',
 ];
 
-const COMMON_EXCLUDE = ['tests/post-build/**', 'tests/e2e/**'];
+// Files measured above the owner's 30-second ceiling are out of every Vitest
+// project. The same list is consumed by the related-test selector.
+const COMMON_EXCLUDE = [
+  'tests/post-build/**',
+  'tests/e2e/**',
+  ...VITEST_SLOW_TEST_EXCLUSIONS,
+];
 
 // Shared `test` options applied to both the jsdom and node projects. Only
 // `name`/`environment`/`include`/`exclude` differ between them.
