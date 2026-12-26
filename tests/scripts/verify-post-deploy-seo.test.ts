@@ -102,15 +102,17 @@ describe('post-deploy SEO verification', () => {
     const body = `<main data-expired-static-body=true data-expired-static-path="${path}"></main>`;
     const noindex = '<meta name=robots content=noindex,follow>';
     const live = inspectLiveJobPostingHtml(`${noindex}${body}`);
+    const inventory = new Map([['https://frontaliereticino.ch/cerca-lavoro-ticino/other-vacancy/', true]]);
 
-    expect(classifyLiveJobCandidate(pageUrl, live, new Map()).skipped).toBe(true);
+    expect(classifyLiveJobCandidate(pageUrl, live, inventory).skipped).toBe(true);
+    expect(classifyLiveJobCandidate(pageUrl, live, new Map()).issue).toBe('missing-jobposting');
     expect(classifyLiveJobCandidate(pageUrl, live, new Map([[pageUrl, true]])).issue)
       .toBe('missing-jobposting');
-    expect(classifyLiveJobCandidate(pageUrl, { ...live, expiredStaticPath: '/wrong/' }).issue)
+    expect(classifyLiveJobCandidate(pageUrl, { ...live, expiredStaticPath: '/wrong/' }, inventory).issue)
       .toBe('missing-jobposting');
-    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(`${noindex}<!--${body}-->`)).issue)
+    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(`${noindex}<!--${body}-->`), inventory).issue)
       .toBe('missing-jobposting');
-    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(body)).issue)
+    expect(classifyLiveJobCandidate(pageUrl, inspectLiveJobPostingHtml(body), inventory).issue)
       .toBe('missing-jobposting');
   });
 

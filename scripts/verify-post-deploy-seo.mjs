@@ -327,10 +327,10 @@ export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
   const normalizedUrl = live?.expiredStaticPath ? normalizedPublicUrl(pageUrl) : null;
   const isSameExpiredRoute = normalizedUrl !== null
     && new URL(normalizedUrl).pathname === live.expiredStaticPath;
-  // The emitter identifies both unpublished bridge pages and expired
-  // landings. An active sitemap entry still requires a valid JobPosting.
+  // An expired marker proves which layout was served. Keep the failure
+  // observable when the active inventory cannot corroborate expiration.
   if (
-    (live?.isJobOrphanNoindexBridge === true || isSameExpiredRoute)
+    (live?.isJobOrphanNoindexBridge === true || (isSameExpiredRoute && sitemapAvailable))
     && live?.noindex === true
     && !authoritativeSitemapDetailSignal
   ) {
