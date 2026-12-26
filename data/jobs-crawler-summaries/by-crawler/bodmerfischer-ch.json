@@ -1,7 +1,7 @@
 {
   "key": "bodmerfischer-ch",
   "label": "BodmerFischer AG – Rechtsanwälte",
-  "generatedAt": "2026-12-25T22:27:41.316Z",
+  "generatedAt": "2026-12-26T10:48:15.606Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 9201,
-  "avgDurationMs": 9201,
+  "durationMs": 13588,
+  "avgDurationMs": 13588,
   "durationHistory": [
-    9201
+    13588
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://weblaw.ch/produkte/lawjobs?lawjobParam=db76ba73-4928-4f0c-9116-fb8802df27e2",
       "source": "BodmerFischer AG – Rechtsanwälte Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:27:32.590Z",
+      "crawledAt": "2026-12-26T10:48:01.739Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 145000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:27:32.590Z",
+      "validThrough": "2027-01-25T10:48:01.739Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }

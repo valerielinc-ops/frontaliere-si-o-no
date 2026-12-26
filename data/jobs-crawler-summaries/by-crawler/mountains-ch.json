@@ -1,7 +1,7 @@
 {
   "key": "mountains-ch",
   "label": "Engadin St. Moritz Mountains AG",
-  "generatedAt": "2026-12-25T22:29:19.128Z",
+  "generatedAt": "2026-12-26T10:49:46.094Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -52,78 +52,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 16896,
-  "avgDurationMs": 16896,
+  "durationMs": 18445,
+  "avgDurationMs": 18445,
   "durationHistory": [
-    16896
+    18445
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "mountains-ch-6d792f65e734",
-      "slug": "addetto-a-alla-contabilita-e-finanza-engadin-st-moritz-mountains-ag-7500-st-moritz",
-      "company": "Engadin St. Moritz Mountains AG",
-      "companyKey": "mountains-ch",
-      "companyDomain": "mountains.ch",
-      "title": "Mitarbeiter/in Finanz- & Rechnungswesen",
-      "location": "7500 St. Moritz",
-      "canton": "GR",
-      "url": "https://www.mountains.ch/de/offene-stellen/mitarbeiterin-finanz-and-rechnungswesen",
-      "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:07:21.432Z",
-      "addressLocality": "St. Moritz",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7500",
-      "streetAddress": "Via S. Gian 30",
-      "category": "Finanza",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.mountains.ch/de/offene-stellen/mitarbeiterin-finanz-and-rechnungswesen",
-      "firstSeenAt": "2026-12-19T01:13:16.526Z",
-      "salaryMin": 80500,
-      "salaryMax": 171500,
-      "salarySource": "estimated",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Engadin St. Moritz Mountains AG",
-        "streetAddress": "Via S. Gian 30",
-        "postalCode": "7500",
-        "registeredName": "Engadin St. Moritz Mountains AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "7500",
-        "addressLocality": "St. Moritz",
-        "addressRegion": "GR",
-        "checkedAt": "2026-11-16T15:23:08.822Z"
-      },
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T11:07:21.432Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T22:38:56.909Z",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "mountains-ch-84dab299dc9e",
@@ -137,7 +75,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/schnupperlehre-seilbahnmechatronikerin-efz",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:29:09.388Z",
+      "crawledAt": "2026-12-26T10:49:34.957Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -174,7 +112,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T22:29:09.388Z",
+      "validThrough": "2027-02-03T10:49:34.957Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -196,7 +134,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/leitung-rezeption-und-bankette",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:29:09.387Z",
+      "crawledAt": "2026-12-26T10:49:34.956Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -233,7 +171,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T22:29:09.387Z",
+      "validThrough": "2027-02-03T10:49:34.956Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -244,5 +182,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }

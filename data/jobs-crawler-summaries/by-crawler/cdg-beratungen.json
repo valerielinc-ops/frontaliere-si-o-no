@@ -1,7 +1,7 @@
 {
   "key": "cdg-beratungen",
   "label": "cdg Beratungen AG",
-  "generatedAt": "2026-12-25T22:29:37.316Z",
+  "generatedAt": "2026-12-26T10:50:30.099Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 9015,
-  "avgDurationMs": 9015,
+  "durationMs": 10100,
+  "avgDurationMs": 10100,
   "durationHistory": [
-    9015
+    10100
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://cdg-beratungen.softgarden.io/job/67261350?l=de",
       "source": "cdg Beratungen AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:29:28.740Z",
+      "crawledAt": "2026-12-26T10:50:20.438Z",
       "addressLocality": "Opfikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 101000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:29:28.740Z",
+      "validThrough": "2027-01-25T10:50:20.438Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }
