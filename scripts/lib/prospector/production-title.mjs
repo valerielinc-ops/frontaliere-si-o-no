@@ -120,10 +120,10 @@ export function selectPublishableTitle(detailTitle, listingTitle, rawDetailTitle
   for (const value of [detailTitle, listingTitle, ...detailEvidence]) {
     const title = cleanTitle(value);
     if (!title || isGenericVacancyTitle(title, options)) continue;
-    const normalized = normalizedTitle(title);
+    const comparable = title.normalize('NFKC').toLowerCase();
     return detailEvidence.find((evidence) => {
-      const prefix = `${normalizedTitle(evidence)} `;
-      return normalized.startsWith(prefix) && CARD_ACTION_RX.test(normalized.slice(prefix.length));
+      const prefix = `${evidence.normalize('NFKC').toLowerCase()} `;
+      return comparable.startsWith(prefix) && CARD_ACTION_RX.test(normalizedTitle(comparable.slice(prefix.length)));
     }) || title;
   }
   const documentTitleCandidate = vacancyTitleFromDocumentTitle(documentTitle);

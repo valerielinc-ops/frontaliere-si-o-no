@@ -206,6 +206,8 @@ describe('Prospector production validation', () => {
     const role = 'Anlagen- und Apparatebauer / Schweisser - w / m / d (Pensum 100 %)';
     const card = `${role} Mehr erfahren`;
     expect(selectPublishableTitle('', card, ['', role, role])).toBe(role);
+    expect(selectPublishableTitle('', 'C# developer apply now', ['C developer', '', '']))
+      .toBe('C# developer apply now');
     expect(selectPublishableTitle(card, card, [role, '', role])).toBe(role);
     expect(selectPublishableTitle('', card, ['', 'Offene Stellen', role])).toBe(card);
     expect(selectPublishableTitle('', `${role} für die Produktion`, ['', role, role]))
