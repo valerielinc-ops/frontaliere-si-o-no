@@ -9,6 +9,7 @@ import {
   KnownPostings,
   archivedRow,
   assertOnlyAdded,
+  givenBy,
   lastActivity,
   namesEmployer,
   onlyRoutesAdded,
@@ -21,6 +22,7 @@ import {
   runWanted,
   withRoutes,
   withinBudget,
+  withoutGiven,
   writeAdditions,
 } from '../scripts/recover-unowned-expired-postings';
 
@@ -108,6 +110,28 @@ it('tells two postings that carried one slug from two versions of one', () => {
   expect(carriers.get('x')).toHaveLength(2);
   recordCarrier(carriers, 'x', ['url:2', 'acme|id:1']);
   expect(carriers.get('x')).toHaveLength(1);
+});
+
+describe('the address given back leaves the old slugs of the other rows', () => {
+  const other = {
+    ...posting('koch-acme-chur'), previousSlugs: ['metzger-acme-bern', 'alt'],
+    previousSlugsByLocale: { it: ['metzger-acme-bern'], fr: ['alt'] },
+  };
+
+  it('and nothing else of them', () => {
+    const next = withoutGiven(other, 'acme', givenBy([{ slugs: ['metzger-acme-bern'] }], []));
+
+    expect(next).toEqual({ ...other, previousSlugs: ['alt'], previousSlugsByLocale: { fr: ['alt'] } });
+    expect(other.previousSlugs).toEqual(['metzger-acme-bern', 'alt']);
+  });
+
+  it('keeps the row that receives it, and the one that carries it as its own', () => {
+    const slugs = ['metzger-acme-bern'];
+    expect(withoutGiven(other, 'acme', givenBy([], [{ crawler: 'acme', row: rowKey(other), slugs }]))).toBe(other);
+    expect(withoutGiven(other, 'other', givenBy([], [{ crawler: 'acme', row: rowKey(other), slugs }]))).not.toBe(other);
+    const own = { ...other, slug: 'metzger-acme-bern' };
+    expect(withoutGiven(own, 'acme', givenBy([{ slugs }], []))).toBe(own);
+  });
 });
 
 describe('the slug appended to the row that is the posting', () => {
@@ -233,6 +257,12 @@ it('gives lost postings their page back from the git history, and changes nothin
   const renamedLater = posting('kasse-acme-bern', { id: 'acme-kasse', url: kept.url });
   write('data/jobs/by-crawler/acme.json', [lost, moved, elsewhere, silent, renamedLater]);
   write('data/jobs/expired/by-crawler/acme.json', [kept]);
+  // A row of another posting, in another place, that lists two of the lost addresses among its old slugs.
+  const stale = {
+    slug: 'koch-other-chur', slugByLocale: { it: 'koch-other-chur' }, company: 'Other', location: 'Chur', addressLocality: 'Chur',
+    expiredAt: daysAgo(5), previousSlugs: [lost.slug, 'nur-hier'], previousSlugsByLocale: { it: [lost.slug, renamedLater.slug, 'nur-hier'] },
+  };
+  write('data/jobs/expired/by-crawler/other.json', [stale]);
   write('data/orphan-indexed-job-slugs.json', []);
   write('data/prev-slug-restore-denylist.json', { entries: [{ file: 'x.json', slug: 'x' }] });
   commit('one', 40);
@@ -251,7 +281,9 @@ it('gives lost postings their page back from the git history, and changes nothin
   runHistory(root, out, wanted, '0/1');
   const archive = path.join(root, 'data/jobs/expired/by-crawler/acme.json');
   const open = path.join(root, 'data/jobs/by-crawler/acme.json');
+  const other = path.join(root, 'data/jobs/expired/by-crawler/other.json');
   const before = [archive, open].map((file) => fs.readFileSync(file, 'utf8'));
+  const untouched = fs.readFileSync(other, 'utf8');
   runPlan(root, out, wanted, out);
   const readReport = (file: string) => JSON.parse(fs.readFileSync(path.join(out, file), 'utf8'));
   expect(readReport('report.json')).toMatchObject({
@@ -262,6 +294,7 @@ it('gives lost postings their page back from the git history, and changes nothin
   runPick(out, 1, new Set());
   runApply(root, out, false);
   expect([archive, open].map((file) => fs.readFileSync(file, 'utf8'))).toEqual(before);
+  expect(fs.readFileSync(other, 'utf8')).toBe(untouched);
 
   // A row that claims the slug of a posting the site serves is left out: that page would change.
   const chosen = path.join(out, 'chosen.jsonl');
@@ -287,6 +320,8 @@ it('gives lost postings their page back from the git history, and changes nothin
   expect(rows.map((row: { slug: string }) => row.slug)).toEqual([kept.slug, lost.slug]);
   expect(rows[0]).toEqual({ ...kept, previousSlugsByLocale: everywhere(renamedLater.slug) });
   expect(JSON.parse(fs.readFileSync(open, 'utf8'))).toEqual([{ ...renamed, previousSlugsByLocale: everywhere(moved.slug) }]);
+  // One row only names each address given back; the rest of the other row is as it was.
+  expect(JSON.parse(fs.readFileSync(other, 'utf8'))).toEqual([{ ...stale, previousSlugs: ['nur-hier'], previousSlugsByLocale: { it: ['nur-hier'] } }]);
   expect(readReport('applied.json')).toMatchObject({
     rows: { rows: 1, slugs: 1, pages: 4, noLongerNeeded: 0 },
     aliases: { rows: 2, slugs: 2, addresses: 8, noLongerNeeded: 0 },

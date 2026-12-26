@@ -38240,13 +38240,13 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Permessi G e B in Ticino: nessun obbligo di passare al B nel 2026, contributi uguali e rinnovo da chiedere nei termini. Le risposte ai dubbi più comuni.',
     keywords: 'frontalieri, ticino, svizzera, italia, permessi, errori, comuni, cambiarne',
     ogTitle: 'Permesso G e B: gli equivoci più comuni',
-    ogDescription: 'Nessun obbligo di passare al permesso B nel 2026, contributi uguali, rinnovo da chiedere in tempo: le risposte agli equivoci più comuni tra permesso G e permesso B in Ticino.',
+    ogDescription: 'Nessun obbligo di passare al permesso B nel 2026, contributi uguali, rinnovo da chiedere in tempo: risposte agli equivoci più comuni su permessi G e B in Ticino.',
     canonicalPath: '/articoli-frontaliere/permesso-g-vs-b-frontalieri-2026-errori-comuni/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Permesso G e B: gli equivoci più comuni",
-"description": "Nessun obbligo di passare al permesso B nel 2026, contributi uguali, rinnovo da chiedere in tempo: le risposte agli equivoci più comuni tra permesso G e permesso B in Ticino.",
+"description": "Nessun obbligo di passare al permesso B nel 2026, contributi uguali, rinnovo da chiedere in tempo: risposte agli equivoci più comuni su permessi G e B in Ticino.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",

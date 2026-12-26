@@ -1,7 +1,7 @@
 {
   "key": "rieter",
   "label": "Rieter",
-  "generatedAt": "2026-12-26T09:08:01.720Z",
+  "generatedAt": "2026-12-26T21:08:03.856Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 11987,
-  "avgDurationMs": 11987,
+  "durationMs": 11586,
+  "avgDurationMs": 11586,
   "durationHistory": [
-    11987
+    11586
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Senior-Finance-Business-Partner-mfd---4113948",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:07:49.790Z",
+      "crawledAt": "2026-12-26T21:07:52.511Z",
       "addressLocality": "Wädenswil",
       "addressRegion": "Zürich",
       "streetAddress": "Wädenswil",
@@ -63,7 +63,7 @@
       "salaryMax": 375000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:07:49.790Z",
+      "validThrough": "2027-03-19T21:07:52.511Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/SAP-Senior-Consultant-Service-and-Repair-CS-100-wmd---4114892",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:07:49.406Z",
+      "crawledAt": "2026-12-26T21:07:52.122Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -110,7 +110,7 @@
       "salaryMax": 202000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:07:49.406Z",
+      "validThrough": "2027-01-25T21:07:52.122Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -121,5 +121,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

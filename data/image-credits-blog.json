@@ -110020,6 +110020,24 @@
         "attributionRequired": true
       },
       "fetchedAt": "2026-10-04"
+    },
+    "Langendorf-lanco-migros.jpg": {
+      "source": "wikimedia-commons",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Langendorf-lanco-migros.jpg",
+      "author": {
+        "text": "Gestumblindi",
+        "name": "Gestumblindi",
+        "url": "https://commons.wikimedia.org/wiki/User:Gestumblindi",
+        "type": "Person"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "CC0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "family": "cc0",
+        "attributionRequired": false
+      },
+      "fetchedAt": "2026-12-23"
     }
   },
   "covers": {
@@ -152320,6 +152338,10 @@
       "provider": null,
       "verifiedAt": "2026-12-22",
       "status": "no-credit"
+    },
+    "tema-migros-1": {
+      "file": "Langendorf-lanco-migros.jpg",
+      "modified": "cropped"
     }
   }
 }

@@ -39,9 +39,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { assertCompatFloor, COMPAT_PATHS_SANITY_FLOOR } from './lib/compat-paths-floor-guard.mjs';
 import {
-  readCompatPathsStrict,
-  readCompatPathsStrictWithManifestRepair,
-  writeCompatPaths,
+  forEachCompatPathsStrict,
+  prepareCompatPaths,
 } from './lib/compat-paths-store.mjs';
 import { gscCoveragePopulationSummary, readCanonicalGscCoverage } from './lib/gsc-coverage-population.mjs';
 import { intFromEnv } from './lib/int-from-env.mjs';
@@ -134,6 +133,41 @@ export function collectCandidatePaths(
 }
 
 /**
+ * Keep only the oldest eligible batch. Equal timestamps retain input order
+ * (coverage first, then the strict accumulator's shard order).
+ */
+export function createInspectionBatch(inspected, { now, max, minAge }) {
+  const ranked = [];
+  const selected = new Map();
+
+  function consider(p, inCompat) {
+    const existing = selected.get(p);
+    if (existing) {
+      existing.inCompat ||= inCompat;
+      return;
+    }
+    const timestamp = inspected[p]?.lastInspected;
+    const lastInspected = timestamp ? new Date(timestamp).getTime() : 0;
+    if (!(now - lastInspected >= minAge) || max <= 0) return;
+    if (ranked.length === max && lastInspected >= ranked[max - 1].lastInspected) return;
+
+    let start = 0;
+    let end = ranked.length;
+    while (start < end) {
+      const midpoint = (start + end) >>> 1;
+      if (ranked[midpoint].lastInspected <= lastInspected) start = midpoint + 1;
+      else end = midpoint;
+    }
+    const entry = { p, inCompat, lastInspected };
+    ranked.splice(start, 0, entry);
+    selected.set(p, entry);
+    if (ranked.length > max) selected.delete(ranked.pop().p);
+  }
+
+  return { consider, ranked };
+}
+
+/**
  * Decide if an inspection response indicates a URL is effectively 404.
  * Checks both the structured `pageFetchState` (authoritative) and the
  * human-readable `coverageState` string (catches older / localized forms).
@@ -189,36 +223,26 @@ async function main() {
   // Coverage export. Keep the job-orphan ledger separate; it is owned by the
   // dedicated synchronizer.
   const compatPath = dataPath('seo-404-compat'); // sharded dir (issue #2988)
-  const compat = !DRY_RUN
-    ? readCompatPathsStrictWithManifestRepair(ROOT).data
-    : readCompatPathsStrict(ROOT);
+  const { ranked, consider } = createInspectionBatch(state.inspected, {
+    now: Date.now(), max: BATCH_SIZE, minAge: MIN_AGE_MS,
+  });
+  for (const candidate of population.paths) consider(candidate, false);
+  const store = await forEachCompatPathsStrict(ROOT, (candidate) => consider(candidate, true), {
+    allowStaleManifest: !DRY_RUN,
+    repairExactCrossShardDuplicates: !DRY_RUN,
+  });
 
-  // Collect candidate URLs and rank by "most in need of inspection"
-  const candidates = collectCandidatePaths(population, compat.paths);
-  console.log(`📦 Candidate URLs: ${candidates.length} (GSC cohort + compat cleanup)`);
+  console.log(`📦 Compatibility accumulator: ${store.totalPaths} paths.`);
+  console.log(`📋 Eligible batch (≥${MIN_AGE_DAYS}d since last check): ${ranked.length}`);
 
-  const now = Date.now();
-  const ranked = candidates
-    .map((p) => ({
-      p,
-      lastInspected: state.inspected[p]?.lastInspected
-        ? new Date(state.inspected[p].lastInspected).getTime()
-        : 0,
-    }))
-    .filter((c) => now - c.lastInspected >= MIN_AGE_MS)
-    .sort((a, b) => a.lastInspected - b.lastInspected)
-    .slice(0, BATCH_SIZE);
-
-  console.log(`📋 Eligible (≥${MIN_AGE_DAYS}d since last check): ${ranked.length}`);
-
-  if (ranked.length === 0) {
+  const needsRepair = store.changed || store.duplicatesRemoved > 0;
+  if (ranked.length === 0 && !needsRepair) {
     console.log('✅ Nothing to do — all URLs are fresh.');
     return;
   }
-
-  if (!compat.source) compat.source = 'gsc-export';
-  if (!Array.isArray(compat.paths)) compat.paths = [];
-  const compatSet = new Set(compat.paths);
+  const compatSet = new Set(ranked.filter(({ inCompat }) => inCompat).map(({ p }) => p));
+  const additions = new Set();
+  const removals = new Set();
 
   let inspected = 0;
   let newlyFound404 = 0;
@@ -271,6 +295,8 @@ async function main() {
       };
 
       const compatChanges = applyInspectionResult(compatSet, p, result);
+      if (compatChanges.newlyFound404) additions.add(p);
+      if (compatChanges.clearedFromCompat) removals.add(p);
       newlyFound404 += compatChanges.newlyFound404;
       clearedFromCompat += compatChanges.clearedFromCompat;
 
@@ -297,42 +323,27 @@ async function main() {
     return;
   }
 
-  // Persist state (always — captures what we inspected even if nothing changed)
-  fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
-
-  if (newlyFound404 > 0 || clearedFromCompat > 0) {
-    const updatedCompat = {
-      ...compat,
-      paths: [...compatSet].sort(),
-      source: (compat.source || 'gsc-export').includes('url-inspection')
-        ? compat.source
-        : `${compat.source || 'gsc-export'}+url-inspection`,
-      lastUpdated: new Date().toISOString().slice(0, 10),
-    };
-    // Floor-guard (2026-06-04, #404-truncation; #1353 shared helper): il compat
-    // è un ACCUMULATORE (~300-650k path). Se la lettura iniziale (riga ~154) è
-    // fallita con fallback `{paths:[]}` — es. file già toccato da un job
-    // cancellato mid-write, o read race — `compatSet` parte vuoto e questo write
-    // SOVRASCRIVE i 657k path buoni con poche migliaia → 404→301 resolver giù in
-    // prod (osservato: commit 06546ba ha troncato 657594→0, main rosso, test
-    // floor 150000 violato). Guard condiviso in scripts/lib/compat-paths-floor-guard.mjs
-    // (stessa semantica per tutti i writer del compat): fire solo se il write
-    // scende sotto floor MENTRE l'esistente è già grande. ABORTISCE rumorosamente.
-    const prevCount = readCompatPathsStrict(ROOT).paths?.length ?? 0;
+  if (additions.size || removals.size || needsRepair) {
+    const prepared = await prepareCompatPaths(additions, {
+      rootDir: ROOT,
+      keepPath: (p) => !removals.has(p),
+    });
     try {
-      assertCompatFloor(prevCount, updatedCompat.paths.length, {
+      assertCompatFloor(prepared.previousTotalPaths, prepared.totalPaths, {
         floor: COMPAT_PATHS_SANITY_FLOOR,
         label: compatPath,
       });
-    } catch (err) {
-      console.error(err.message);
-      process.exit(1);
+      const source = prepared.previousMetadata.source || 'gsc-export';
+      prepared.commit(undefined, source.includes('url-inspection') ? source : `${source}+url-inspection`);
+      console.log(`\n✅ Wrote ${compatPath} (${prepared.totalPaths} total paths)`);
+    } finally {
+      prepared.cleanup();
     }
-    writeCompatPaths(updatedCompat, ROOT);
-    console.log(`\n✅ Wrote ${compatPath} (${updatedCompat.paths.length} total paths)`);
-  } else {
-    console.log('\n✅ Inspection state updated (no compat changes)');
   }
+
+  // Record an inspection only after the corresponding compat change commits.
+  fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
+  console.log('✅ Inspection state updated');
 }
 
 if (process.argv[1] && (() => {

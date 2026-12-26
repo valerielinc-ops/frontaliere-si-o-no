@@ -1,7 +1,7 @@
 {
   "key": "clariant",
   "label": "Clariant",
-  "generatedAt": "2026-12-26T09:48:45.593Z",
+  "generatedAt": "2026-12-26T21:13:55.343Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 10770,
-  "avgDurationMs": 10770,
+  "durationMs": 10713,
+  "avgDurationMs": 10713,
   "durationHistory": [
-    10770
+    10713
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Senior-Manager-%28mfd%29-CoE-Accounting-systems-and-Projects/1462951433/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:48:36.145Z",
+      "crawledAt": "2026-12-26T21:13:46.029Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -62,7 +62,7 @@
       "salaryMax": 307500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:48:36.145Z",
+      "validThrough": "2027-03-03T21:13:46.029Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Head-of-ESHA-&-IGSM/1450668933/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:48:35.767Z",
+      "crawledAt": "2026-12-26T21:13:45.646Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -108,7 +108,7 @@
       "salaryMax": 307500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:48:35.767Z",
+      "validThrough": "2027-01-25T21:13:45.646Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Finance-Trainee/1468706333/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:48:35.388Z",
+      "crawledAt": "2026-12-26T21:13:45.290Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -154,7 +154,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T09:48:35.388Z",
+      "validThrough": "2027-02-05T21:13:45.290Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -176,7 +176,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Internal-Audit-Manager-%28mfd%29/1468610533/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:48:35.045Z",
+      "crawledAt": "2026-12-26T21:13:44.925Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -200,7 +200,7 @@
       "salaryMax": 133500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T09:48:35.045Z",
+      "validThrough": "2027-03-22T21:13:44.925Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -222,7 +222,7 @@
       "url": "https://careers.clariant.com/job/Pratteln-Head-of-Supplier-Innovation-&-Sustainability/1460539133/",
       "source": "Clariant Dedicated Parser (SuccessFactors Jobs2Web)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:48:34.701Z",
+      "crawledAt": "2026-12-26T21:13:44.538Z",
       "addressLocality": "Pratteln",
       "addressRegion": "Basel-Landschaft",
       "streetAddress": "Rothausstrasse 61",
@@ -246,7 +246,7 @@
       "salaryMax": 307500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T09:48:34.701Z",
+      "validThrough": "2027-02-23T21:13:44.538Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -257,5 +257,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "rero-ag-5109c8d0c2f7",
-      "slug": "apprendistato-oberflachenbeschichter-in-cfc-rero-ag-waldenburg",
+      "slug": "apprendistato-rivestitore-rivestitrice-di-superfici-efz-rero-ag-4437-waldenburg",
       "slugByLocale": {
         "de": "lehrstelle-oberflachenbeschichter-in-efz-4437-waldenburg-rero-ag-ch",
-        "it": "apprendistato-oberflachenbeschichter-in-cfc-rero-ag-waldenburg",
-        "en": "lehrstelle-oberflachenbeschichter-in-efz-4437-waldenburg-rero-ag-ch",
-        "fr": "lehrstelle-oberflachenbeschichter-in-efz-4437-waldenburg-rero-ag-ch"
+        "it": "apprendistato-rivestitore-rivestitrice-di-superfici-efz-rero-ag-4437-waldenburg",
+        "en": "apprenticeship-surface-coater-efz-rero-ag-4437-waldenburg",
+        "fr": "place-d-apprentissage-galvanoplaste-cfc-rero-ag-4437-waldenburg"
       },
       "company": "RERO AG",
       "companyKey": "rero-ag",
@@ -56,13 +56,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-oberflachenbeschichter-in-efz-4437-waldenburg-rero-ag-ch",
+          "apprendistato-oberflachenbeschichter-in-cfc-rero-ag-waldenburg"
+        ],
+        "en": [
+          "apprendistato-oberflachenbeschichter-in-cfc-rero-ag-waldenburg",
           "lehrstelle-oberflachenbeschichter-in-efz-4437-waldenburg-rero-ag-ch"
+        ],
+        "fr": [
+          "apprendistato-oberflachenbeschichter-in-cfc-rero-ag-waldenburg",
+          "lehrstelle-oberflachenbeschichter-in-efz-4437-waldenburg-rero-ag-ch"
+        ],
+        "de": [
+          "apprendistato-oberflachenbeschichter-in-cfc-rero-ag-waldenburg"
         ]
       },
       "previousSlugs": [
+        "apprendistato-oberflachenbeschichter-in-cfc-rero-ag-waldenburg",
         "lehrstelle-oberflachenbeschichter-in-efz-4437-waldenburg-rero-ag-ch"
       ],
       "salaryMin": 7800,
@@ -85,12 +97,12 @@
     },
     {
       "id": "rero-ag-d460d14e8593",
-      "slug": "apprendistato-fachmann-fachfrau-betriebsunterhalt-cfc-rero-ag-waldenburg",
+      "slug": "apprendistato-addetto-a-alla-manutenzione-aziendale-efz-rero-ag-4437-waldenburg",
       "slugByLocale": {
         "de": "lehrstelle-fachmann-fachfrau-betriebsunterhalt-efz-4437-waldenburg-rero-ag-ch",
-        "it": "apprendistato-fachmann-fachfrau-betriebsunterhalt-cfc-rero-ag-waldenburg",
-        "en": "lehrstelle-fachmann-fachfrau-betriebsunterhalt-efz-4437-waldenburg-rero-ag-ch",
-        "fr": "lehrstelle-fachmann-fachfrau-betriebsunterhalt-efz-4437-waldenburg-rero-ag-ch"
+        "it": "apprendistato-addetto-a-alla-manutenzione-aziendale-efz-rero-ag-4437-waldenburg",
+        "en": "apprenticeship-expert-specialist-operating-maintenance-efz-rero-ag-4437-waldenburg",
+        "fr": "apprentissage-expert-specialiste-maintenance-d-exploitation-efz-rero-ag-4437-waldenburg"
       },
       "company": "RERO AG",
       "companyKey": "rero-ag",
@@ -136,13 +148,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-fachmann-fachfrau-betriebsunterhalt-efz-4437-waldenburg-rero-ag-ch",
+          "apprendistato-fachmann-fachfrau-betriebsunterhalt-cfc-rero-ag-waldenburg"
+        ],
+        "en": [
+          "apprendistato-fachmann-fachfrau-betriebsunterhalt-cfc-rero-ag-waldenburg",
           "lehrstelle-fachmann-fachfrau-betriebsunterhalt-efz-4437-waldenburg-rero-ag-ch"
+        ],
+        "fr": [
+          "apprendistato-fachmann-fachfrau-betriebsunterhalt-cfc-rero-ag-waldenburg",
+          "lehrstelle-fachmann-fachfrau-betriebsunterhalt-efz-4437-waldenburg-rero-ag-ch"
+        ],
+        "de": [
+          "apprendistato-fachmann-fachfrau-betriebsunterhalt-cfc-rero-ag-waldenburg"
         ]
       },
       "previousSlugs": [
+        "apprendistato-fachmann-fachfrau-betriebsunterhalt-cfc-rero-ag-waldenburg",
         "lehrstelle-fachmann-fachfrau-betriebsunterhalt-efz-4437-waldenburg-rero-ag-ch"
       ],
       "salaryMin": 7800,
@@ -165,12 +189,12 @@
     },
     {
       "id": "rero-ag-3c3e4c86c1d1",
-      "slug": "praktikum-4437-waldenburg-rero-ag-ch",
+      "slug": "formazione-rero-ag-4437-waldenburg",
       "slugByLocale": {
         "de": "praktikum-4437-waldenburg-rero-ag-ch",
-        "it": "praktikum-4437-waldenburg-rero-ag-ch",
-        "en": "praktikum-4437-waldenburg-rero-ag-ch",
-        "fr": "praktikum-4437-waldenburg-rero-ag-ch"
+        "it": "formazione-rero-ag-4437-waldenburg",
+        "en": "traineeship-rero-ag-4437-waldenburg",
+        "fr": "stage-rero-ag-4437-waldenburg"
       },
       "company": "RERO AG",
       "companyKey": "rero-ag",
@@ -232,16 +256,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T16:59:41.595Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T16:59:41.595Z"
+      "firstSeenAt": "2026-12-26T16:59:41.595Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikum-4437-waldenburg-rero-ag-ch"
+        ],
+        "en": [
+          "praktikum-4437-waldenburg-rero-ag-ch"
+        ],
+        "fr": [
+          "praktikum-4437-waldenburg-rero-ag-ch"
+        ]
+      }
     },
     {
       "id": "rero-ag-669bb51e866a",
-      "slug": "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
+      "slug": "apprendistato-rivestitore-rivestitrice-di-superfici-eba-rero-ag-4437-waldenburg",
       "slugByLocale": {
         "de": "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
-        "it": "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
-        "en": "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
-        "fr": "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch"
+        "it": "apprendistato-rivestitore-rivestitrice-di-superfici-eba-rero-ag-4437-waldenburg",
+        "en": "apprenticeship-surface-coater-eba-rero-ag-4437-waldenburg",
+        "fr": "place-d-apprentissage-galvanoplaste-afp-rero-ag-4437-waldenburg"
       },
       "company": "RERO AG",
       "companyKey": "rero-ag",
@@ -287,13 +322,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
+          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg"
+        ],
+        "en": [
+          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
           "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch"
+        ],
+        "fr": [
+          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
+          "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch"
+        ],
+        "de": [
+          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg"
         ]
       },
       "previousSlugs": [
+        "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
         "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch"
       ],
       "salaryMin": 6600,
@@ -316,12 +363,12 @@
     },
     {
       "id": "rero-ag-07d563d9dd3a",
-      "slug": "apprendistato-kv-ausbildung-rero-ag-waldenburg",
+      "slug": "apprendistato-formazione-commerciale-rero-ag-4437-waldenburg",
       "slugByLocale": {
         "de": "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
-        "it": "apprendistato-kv-ausbildung-rero-ag-waldenburg",
-        "en": "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
-        "fr": "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch"
+        "it": "apprendistato-formazione-commerciale-rero-ag-4437-waldenburg",
+        "en": "apprenticeship-cv-training-rero-ag-4437-waldenburg",
+        "fr": "apprentissage-formation-au-cv-rero-ag-4437-waldenburg"
       },
       "company": "RERO AG",
       "companyKey": "rero-ag",
@@ -367,13 +414,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch",
+          "apprendistato-kv-ausbildung-rero-ag-waldenburg"
+        ],
+        "en": [
+          "apprendistato-kv-ausbildung-rero-ag-waldenburg",
           "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch"
+        ],
+        "fr": [
+          "apprendistato-kv-ausbildung-rero-ag-waldenburg",
+          "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch"
+        ],
+        "de": [
+          "apprendistato-kv-ausbildung-rero-ag-waldenburg"
         ]
       },
       "previousSlugs": [
+        "apprendistato-kv-ausbildung-rero-ag-waldenburg",
         "lehrstelle-kv-ausbildung-4437-waldenburg-rero-ag-ch"
       ],
       "salaryMin": 10000,
@@ -396,12 +455,12 @@
     },
     {
       "id": "rero-ag-d7e893473652",
-      "slug": "betriebsmitarbeiter-in-produktion-galvanik-4437-waldenburg-rero-ag-ch",
+      "slug": "operatore-trice-di-produzione-galvanica-rero-ag-4437-waldenburg",
       "slugByLocale": {
         "de": "betriebsmitarbeiter-in-produktion-galvanik-4437-waldenburg-rero-ag-ch",
-        "it": "betriebsmitarbeiter-in-produktion-galvanik-4437-waldenburg-rero-ag-ch",
-        "en": "betriebsmitarbeiter-in-produktion-galvanik-4437-waldenburg-rero-ag-ch",
-        "fr": "betriebsmitarbeiter-in-produktion-galvanik-4437-waldenburg-rero-ag-ch"
+        "it": "operatore-trice-di-produzione-galvanica-rero-ag-4437-waldenburg",
+        "en": "production-operator-electroplating-rero-ag-4437-waldenburg",
+        "fr": "operateur-rice-de-production-galvanoplastie-rero-ag-4437-waldenburg"
       },
       "company": "RERO AG",
       "companyKey": "rero-ag",
@@ -447,7 +506,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 62500,
       "salaryMax": 93500,
       "salarySource": "estimated",
@@ -464,7 +522,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T16:59:41.592Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T16:59:41.592Z"
+      "firstSeenAt": "2026-12-26T16:59:41.592Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmitarbeiter-in-produktion-galvanik-4437-waldenburg-rero-ag-ch"
+        ],
+        "en": [
+          "betriebsmitarbeiter-in-produktion-galvanik-4437-waldenburg-rero-ag-ch"
+        ],
+        "fr": [
+          "betriebsmitarbeiter-in-produktion-galvanik-4437-waldenburg-rero-ag-ch"
+        ]
+      }
     }
   ]
 }
