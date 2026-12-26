@@ -74,6 +74,8 @@ describe('nucleo familiare e altro genitore', () => {
     expect(effectiveOtherParentWork({ ...family, spouseWorks: true })).toBe('IT');
     expect(effectiveOtherParentWork({ ...family, maritalStatus: 'SINGLE' })).toBe('NONE');
     expect(effectiveOtherParentWork({ ...family, children: 0, spouseWorks: true })).toBe('NONE');
+    // Dove la domanda non si pone, al motore arrivano i dati di prima.
+    expect(withOtherParentDefault(DEFAULT_INPUTS)).toBe(DEFAULT_INPUTS);
   });
 
   it('se l’altro genitore lavora in Italia non somma l’assegno svizzero', () => {
@@ -89,9 +91,9 @@ describe('nucleo familiare e altro genitore', () => {
     expect(calculateSimulation(working).itResident.familyAllowance).toBe(inSwitzerland.itResident.familyAllowance);
   });
 
-  it('il link condiviso conserva la risposta e il nucleo non ricavato', () => {
-    const derived = encodeSimulationParams(family);
-    expect(derived).not.toContain('famiglia=');
+  it('il link condiviso conserva la risposta e il nucleo, anche se torna a 1', () => {
+    expect(encodeSimulationParams(DEFAULT_INPUTS)).toBe('');
+    expect(decodeSimulationParams(encodeSimulationParams(family)).familyMembers).toBe(3);
     const manual = encodeSimulationParams({ ...family, familyMembers: 1, otherParentWork: 'CH' });
     expect(decodeSimulationParams(manual)).toMatchObject({ familyMembers: 1, otherParentWork: 'CH' });
     expect(decodeSimulationParams('?altro-genitore=XX').otherParentWork).toBeUndefined();

@@ -50,8 +50,9 @@ export function effectiveOtherParentWork(inputs: Household): OtherParentWork {
 
 /**
  * Lo passano i calcolatori interattivi al motore. Le pagine con esempi fissi non
- * lo passano: il motore resta com'era per loro.
+ * lo passano: il motore resta com'era per loro. Dove la domanda non si pone i
+ * dati restano invariati.
  */
 export function withOtherParentDefault<T extends Household>(inputs: T): T {
-  return { ...inputs, otherParentWork: effectiveOtherParentWork(inputs) };
+  return asksOtherParentWork(inputs) ? { ...inputs, otherParentWork: effectiveOtherParentWork(inputs) } : inputs;
 }

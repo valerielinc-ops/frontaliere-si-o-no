@@ -72,8 +72,8 @@ export function encodeSimulationParams(inputs: SimulationInputs): string {
  const defaultValue = (DEFAULT_INPUTS as unknown as Record<string, unknown>)[field];
 
  // Skip if value matches default. The household is derived from spouse and
- // children when the link omits it, so that is its default.
- if (value === (field === 'familyMembers' ? householdSize(inputs) : defaultValue)) continue;
+ // children when the link omits it, so a manual 1 with children must be kept.
+ if (value === defaultValue && (field !== 'familyMembers' || householdSize(inputs) === defaultValue)) continue;
  // Skip undefined/null
  if (value === undefined || value === null) continue;
 
