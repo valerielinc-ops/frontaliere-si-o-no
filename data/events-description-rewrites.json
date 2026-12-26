@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T14:42:15.707Z",
+  "generatedAt": "2026-12-26T17:37:11.355Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -44624,6 +44624,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-08T18:17:31.944Z"
     },
+    "guidle:ABRXTWY::6041a8d0b91580f94d8535a2527044928ccb46835dc1f66bb2a8791a37bfa7cd": {
+      "id": "guidle:ABRXTWY",
+      "sourceDescriptionHash": "6041a8d0b91580f94d8535a2527044928ccb46835dc1f66bb2a8791a37bfa7cd",
+      "description": "Il webinar presenta il concetto di copione inconscio nell’analisi transazionale e il modo in cui le decisioni prese nell’infanzia possono influenzare abitudini e reazioni da adulti. I partecipanti esplorano come riconoscere questi schemi, riflettere sulle relazioni interpersonali e considerare scelte più autonome nel presente.",
+      "descriptionByLocale": {
+        "it": "Il webinar presenta il concetto di copione inconscio nell’analisi transazionale e il modo in cui le decisioni prese nell’infanzia possono influenzare abitudini e reazioni da adulti. I partecipanti esplorano come riconoscere questi schemi, riflettere sulle relazioni interpersonali e considerare scelte più autonome nel presente.",
+        "en": "This webinar introduces the transactional-analysis concept of an unconscious life script and examines how childhood perceptions and choices can shape later behaviour. It considers how to identify recurring patterns, reflect on relationships, and make more autonomous decisions in the present.",
+        "de": "Das Webinar behandelt das Skript-Konzept der Transaktionsanalyse und fragt, wie unbewusste Erfahrungen und Entscheidungen aus der Kindheit spätere Verhaltensweisen mitprägen können. Es geht darum, wiederkehrende Muster und zwischenmenschliche Beziehungen einzuordnen und eigene Entscheidungen gegenwärtig bewusster zu treffen.",
+        "fr": "Ce webinaire présente la notion de scénario inconscient en analyse transactionnelle et le lien possible entre les choix de l’enfance et les comportements ultérieurs. Il aborde le repérage des habitudes répétées, la réflexion sur les relations avec autrui et la possibilité de décider avec davantage d’autonomie dans le présent."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T17:27:51.687Z"
+    },
     "guidle:Abs4Ubm::6dee657c98587ffb660ca1a9e0ef26f60b695eb438dc4b8f2569d75a89d8044c": {
       "id": "guidle:Abs4Ubm",
       "sourceDescriptionHash": "6dee657c98587ffb660ca1a9e0ef26f60b695eb438dc4b8f2569d75a89d8044c",
@@ -54871,6 +54885,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T10:22:27.006Z"
+    },
+    "guidle:AfcqeJU::f302ea96bdbc2335547d5eed8b54e6d230708aeec3ff03598b7bdf0dee7578b9": {
+      "id": "guidle:AfcqeJU",
+      "sourceDescriptionHash": "f302ea96bdbc2335547d5eed8b54e6d230708aeec3ff03598b7bdf0dee7578b9",
+      "description": "Il Glion Institute of Higher Education ospita per la prima volta in Svizzera una mostra internazionale di ritratti femminili. Le storie delle protagoniste trattano leadership, coraggio e identità, mentre l’esposizione è al ristorante Maison Décotterd di Glion.",
+      "descriptionByLocale": {
+        "it": "Il Glion Institute of Higher Education ospita per la prima volta in Svizzera una mostra internazionale di ritratti femminili. Le storie delle protagoniste trattano leadership, coraggio e identità, mentre l’esposizione è al ristorante Maison Décotterd di Glion.",
+        "en": "The Glion Institute of Higher Education hosts an international exhibition of women's portraits for its first presentation in Switzerland. The stories accompanying the portraits examine leadership, courage, and identity, and the display is at Restaurant Maison Décotterd in Glion.",
+        "de": "Das Glion Institute of Higher Education zeigt erstmals in der Schweiz eine internationale Ausstellung mit Frauenporträts. Die dazugehörigen Erzählungen greifen Führung, Mut und Identität auf; die Ausstellung ist im Restaurant Maison Décotterd in Glion zu sehen.",
+        "fr": "Le Glion Institute of Higher Education accueille en Suisse, pour la première fois, une exposition internationale consacrée à des portraits de femmes. Les récits présentés abordent le leadership, le courage et l’identité ; l’exposition est visible au restaurant Maison Décotterd à Glion."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T17:27:28.092Z"
     },
     "guidle:AfcUuA5::9ec02c98c946695fcca469ddfcf8c590561a66acb8f1661199d68d0d4baa976e": {
       "id": "guidle:AfcUuA5",
@@ -77006,6 +77034,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T12:16:20.036Z"
     },
+    "guidle:APQw8Gf::eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52": {
+      "id": "guidle:APQw8Gf",
+      "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52",
+      "description": "Alla Gemeindebibliothek und Ludothek Ostermundigen, una persona esperta presenta giochi recenti e altri già conosciuti. In seguito è possibile provarli oppure portare un gioco personale.",
+      "descriptionByLocale": {
+        "it": "Alla Gemeindebibliothek und Ludothek Ostermundigen, una persona esperta presenta giochi recenti e altri già conosciuti. In seguito è possibile provarli oppure portare un gioco personale.",
+        "en": "At the Gemeindebibliothek und Ludothek Ostermundigen, a games specialist introduces a selection of new and familiar games. Visitors can try them afterward or bring a game of their own to play.",
+        "de": "In der Gemeindebibliothek und Ludothek Ostermundigen stellt eine Spielefachperson neue und vertraute Titel vor. Danach können die Gäste verschiedene Spiele ausprobieren oder ein eigenes mitbringen.",
+        "fr": "À la Gemeindebibliothek und Ludothek Ostermundigen, une personne spécialiste présente des nouveautés et des jeux déjà connus. Les participants peuvent ensuite y jouer ou apporter leur propre jeu."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T17:26:16.782Z"
+    },
     "guidle:APrdWjS::e82278530dbda0e9a13430e3c5b454467e3064a04b7358017e1fcba17c4abdf7": {
       "id": "guidle:APrdWjS",
       "sourceDescriptionHash": "e82278530dbda0e9a13430e3c5b454467e3064a04b7358017e1fcba17c4abdf7",
@@ -84047,6 +84089,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T13:17:42.292Z"
+    },
+    "guidle:AshxqPE::1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d": {
+      "id": "guidle:AshxqPE",
+      "sourceDescriptionHash": "1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d",
+      "description": "Al Castello di Chillon, a Veytaux, l’appuntamento propone un tema medievale legato al periodo natalizio. Le decorazioni del castello fanno parte dell’iniziativa, che si svolge in più fine settimana.",
+      "descriptionByLocale": {
+        "it": "Al Castello di Chillon, a Veytaux, l’appuntamento propone un tema medievale legato al periodo natalizio. Le decorazioni del castello fanno parte dell’iniziativa, che si svolge in più fine settimana.",
+        "en": "At Château de Chillon in Veytaux, this event brings a medieval theme to the Christmas season. The castle is decorated for the occasion, and the programme takes place over several weekends.",
+        "de": "Im Château de Chillon in Veytaux verbindet die Veranstaltung die Weihnachtszeit mit einem mittelalterlichen Thema. Das Schloss wird dafür dekoriert; das Programm erstreckt sich über mehrere Wochenenden.",
+        "fr": "Au Château de Chillon, à Veytaux, cette manifestation associe la période de Noël à un thème médiéval. Le château reçoit des décorations pour l’occasion, et le programme se déroule sur plusieurs week-ends."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T16:18:12.495Z"
     },
     "guidle:AShXW1J::10c8fb38b5e73fde20f7e8fdcbfd3832e582063209cda236e81b19194e62916c": {
       "id": "guidle:AShXW1J",
@@ -243018,6 +243074,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-26T04:17:20.452Z"
     },
+    "tio-agenda:65444::e7be9d3e3ca31d86c7d6f77ec69a18bc995bab2f34f6fe0d2da3ba8595bcd6a9": {
+      "id": "tio-agenda:65444",
+      "sourceDescriptionHash": "e7be9d3e3ca31d86c7d6f77ec69a18bc995bab2f34f6fe0d2da3ba8595bcd6a9",
+      "description": "Al GranRex di Locarno è in programma un film di Wim Wenders in versione originale tedesca con sottotitoli italiani. La storia segue un tecnico di proiettori che viaggia su un camion e un uomo alle prese con la fine del matrimonio.",
+      "descriptionByLocale": {
+        "it": "Al GranRex di Locarno è in programma un film di Wim Wenders in versione originale tedesca con sottotitoli italiani. La storia segue un tecnico di proiettori che viaggia su un camion e un uomo alle prese con la fine del matrimonio.",
+        "en": "GranRex in Locarno screens a German-language film by Wim Wenders with Italian subtitles. Its story brings together a traveling cinema-projector repairer and a child psycholinguist whose wife has left him.",
+        "de": "Im GranRex in Locarno wird ein deutschsprachiger Film von Wim Wenders mit italienischen Untertiteln gezeigt. Im Mittelpunkt stehen ein mobiler Filmprojektor-Reparateur und ein Kinderpsycholinguist, den seine Frau verlassen hat.",
+        "fr": "Le GranRex de Locarno présente un film allemand de Wim Wenders en version originale sous-titrée en italien. Le récit suit un réparateur de projecteurs itinérant et un psycholinguiste pour enfants délaissé par son épouse."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T17:26:12.847Z"
+    },
     "tio-agenda:65447::a6dd75fb53aaf2605db95880dd01de38a716f61d742505477d9298a76ad75a0f": {
       "id": "tio-agenda:65447",
       "sourceDescriptionHash": "a6dd75fb53aaf2605db95880dd01de38a716f61d742505477d9298a76ad75a0f",
@@ -244967,9 +245037,9 @@
     "guidle:AA94GUj::9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483": {
       "id": "guidle:AA94GUj",
       "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:27:47.366Z",
+      "code": "new-number",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T17:28:49.148Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245087,15 +245157,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T18:19:10.806Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:ABRXTWY::6041a8d0b91580f94d8535a2527044928ccb46835dc1f66bb2a8791a37bfa7cd": {
-      "id": "guidle:ABRXTWY",
-      "sourceDescriptionHash": "6041a8d0b91580f94d8535a2527044928ccb46835dc1f66bb2a8791a37bfa7cd",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:23:47.989Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245264,9 +245325,9 @@
     "guidle:AcYne3F::b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52": {
       "id": "guidle:AcYne3F",
       "sourceDescriptionHash": "b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:31:58.635Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:22:53.105Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245540,15 +245601,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AfcqeJU::f302ea96bdbc2335547d5eed8b54e6d230708aeec3ff03598b7bdf0dee7578b9": {
-      "id": "guidle:AfcqeJU",
-      "sourceDescriptionHash": "f302ea96bdbc2335547d5eed8b54e6d230708aeec3ff03598b7bdf0dee7578b9",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:19:24.271Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AFE7pSu::e5b4cb82723e99169248ad763365740a6cfcb221bdd5cbe4dfd6c44ed6e4c628": {
       "id": "guidle:AFE7pSu",
       "sourceDescriptionHash": "e5b4cb82723e99169248ad763365740a6cfcb221bdd5cbe4dfd6c44ed6e4c628",
@@ -245760,8 +245812,8 @@
       "id": "guidle:AHbgxci",
       "sourceDescriptionHash": "16f8be4e12be4a9b9817607e9dbee71c5fcb69ca72fe0558273677ac4ce4c224",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:29:47.371Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T17:25:47.002Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245832,8 +245884,8 @@
       "id": "guidle:AHX58Hn",
       "sourceDescriptionHash": "beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:17:33.037Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:20:01.475Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245858,9 +245910,9 @@
     "guidle:Ai3PUGK::aa80ceb1b7d4b0ee4a4702244dbf9c2f5c6b99e81e852c596c53d13152f03da9": {
       "id": "guidle:Ai3PUGK",
       "sourceDescriptionHash": "aa80ceb1b7d4b0ee4a4702244dbf9c2f5c6b99e81e852c596c53d13152f03da9",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:34:11.043Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T17:27:48.069Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246524,9 +246576,9 @@
     "guidle:ANH1krB::9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483": {
       "id": "guidle:ANH1krB",
       "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:22:07.750Z",
+      "code": "new-number",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T17:31:03.630Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246579,8 +246631,8 @@
       "id": "guidle:AnSVUZB",
       "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:23:11.391Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:19:20.556Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246716,15 +246768,6 @@
       "code": "new-name",
       "rejectedRuns": 2,
       "lastAttemptAt": "2026-12-14T22:27:20.993Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:APQw8Gf::eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52": {
-      "id": "guidle:APQw8Gf",
-      "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:18:06.310Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247025,15 +247068,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AshxqPE::1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d": {
-      "id": "guidle:AshxqPE",
-      "sourceDescriptionHash": "1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:27:24.812Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:ASkxXT3::a0c2bfd548c1109981f4c5da42536df7eab47673411bee5a06b89ecfa7b2494a": {
       "id": "guidle:ASkxXT3",
       "sourceDescriptionHash": "a0c2bfd548c1109981f4c5da42536df7eab47673411bee5a06b89ecfa7b2494a",
@@ -247290,8 +247324,8 @@
       "id": "guidle:AUfJwyg",
       "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:18:36.764Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:21:10.547Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247415,9 +247449,9 @@
     "guidle:AuZSYj8::8c3e25ed3f0c45562397bf044715e3549eea2327b00609a31b1de87d39ab55b3": {
       "id": "guidle:AuZSYj8",
       "sourceDescriptionHash": "8c3e25ed3f0c45562397bf044715e3549eea2327b00609a31b1de87d39ab55b3",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:22:50.639Z",
+      "code": "new-number",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T17:27:28.765Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248028,8 +248062,8 @@
       "id": "guidle:AYwiTtU",
       "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-26T14:20:28.917Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-26T16:17:41.391Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248037,8 +248071,8 @@
       "id": "guidle:AyWJghH",
       "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:38:03.534Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T17:26:45.849Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249801,8 +249835,8 @@
       "id": "myswitzerland:6388950eb2f34663bdec5302f32dfdcf",
       "sourceDescriptionHash": "fcab26bf6b04dcb924c36f9956da474a14750d4fcfc90a46c772fcda0c26d36b",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:35:10.741Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T17:28:34.495Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253499,18 +253533,9 @@
     "tio-agenda:65440::46b5170d36b0d2fc3467ef52fe5532c6e974a187c31f29d33a5018419261def2": {
       "id": "tio-agenda:65440",
       "sourceDescriptionHash": "46b5170d36b0d2fc3467ef52fe5532c6e974a187c31f29d33a5018419261def2",
-      "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:17:41.786Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "tio-agenda:65444::e7be9d3e3ca31d86c7d6f77ec69a18bc995bab2f34f6fe0d2da3ba8595bcd6a9": {
-      "id": "tio-agenda:65444",
-      "sourceDescriptionHash": "e7be9d3e3ca31d86c7d6f77ec69a18bc995bab2f34f6fe0d2da3ba8595bcd6a9",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:24:04.758Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T17:26:57.938Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253518,8 +253543,8 @@
       "id": "tio-agenda:65454",
       "sourceDescriptionHash": "a386b5a2d60a0ade52e21dbb394a105dae334bf0bf6b9cdef59d3a448b0bbb77",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T14:19:52.360Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T17:29:30.143Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }

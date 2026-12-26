@@ -724,6 +724,48 @@ describe('TalentLink pagination completeness', () => {
     expect(existingJobs).toHaveLength(2);
   });
 
+  it.each([true, false])('publishes a zero only with the confirmed unfiltered board (%s)', async (boardZero) => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'weisse-arena-zero-'));
+    mocks.scratchPath = path.join(tmp, 'jobs.json');
+    vi.stubEnv('GITHUB_STEP_SUMMARY', path.join(tmp, 'step-summary.md'));
+    vi.stubEnv('CRAWLER_SLICE_ONLY', '1');
+    const existingJobs = [existingJob(1), existingJob(2)];
+    vi.stubGlobal('fetch', vi.fn(async (input: string | URL) => {
+      const url = new URL(String(input));
+      return detailJobId(url) === null
+        ? Response.json({ globals: { jobsCount: 0 } })
+        : detailNotFound();
+    }));
+    mocks.readExistingCrawlerJobs.mockReturnValueOnce(existingJobs);
+
+    try {
+      await runStandardCrawlerPipeline({
+        companyKey: WEISSE_ARENA_KEY,
+        companyLabel: WEISSE_ARENA_COMPANY_NAME,
+        fetchJobs: (options) => fetchAllWeisseArenaJobs({ ...options, confirmBoardZero: async () => boardZero }),
+        isCompanyJob: isWeisseArenaJob,
+      });
+      if (boardZero) {
+        expect(mocks.writeJobsCrawlerSliceVerified).toHaveBeenCalledWith(
+          WEISSE_ARENA_KEY, [], expect.any(Object),
+        );
+        expect(mocks.archiveRemovedJobsToSlice).toHaveBeenCalledWith(
+          existingJobs, WEISSE_ARENA_KEY, expect.any(Object),
+        );
+        expect(mocks.writeSummaryCrawlerSlice).toHaveBeenCalledWith(expect.objectContaining({
+          removedCount: 2,
+          authoritativeEmptySnapshot: true,
+        }));
+      } else {
+        expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+        expect(mocks.archiveRemovedJobsToSlice).not.toHaveBeenCalled();
+      }
+    } finally {
+      mocks.scratchPath = '';
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
   it('archives and passes bracketed omissions to the guarded writer on an 11-to-3 crawl', async () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'weisse-arena-crawler-'));
     mocks.scratchPath = path.join(tmp, 'jobs.json');

@@ -3399,12 +3399,12 @@
     },
     {
       "id": "ikea-ba4dcca99a75",
-      "slug": "collaboratore-trice-ikea-food-logistik-schwedenshop-80-ikea-dietlikon",
+      "slug": "addetto-a-alla-logistica-ikea-food-e-al-negozio-svedese-80-ikea-dietlikon-zurich",
       "slugByLocale": {
         "de": "mitarbeiter-in-ikea-food-logistik-schwedenshop-80-ikea-ch",
-        "it": "collaboratore-trice-ikea-food-logistik-schwedenshop-80-ikea-dietlikon",
-        "en": "mitarbeiter-in-ikea-food-logistik-schwedenshop-80-ikea-ch",
-        "fr": "mitarbeiter-in-ikea-food-logistik-schwedenshop-80-ikea-ch"
+        "it": "addetto-a-alla-logistica-ikea-food-e-al-negozio-svedese-80-ikea-dietlikon-zurich",
+        "en": "employee-ikea-food-logistics-swedish-shop-80-ikea-dietlikon-zurich",
+        "fr": "agent-e-logistique-ikea-food-boutique-suedoise-80-ikea-dietlikon-zurich"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -3449,13 +3449,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-ikea-food-logistik-schwedenshop-80-ikea-ch",
+          "collaboratore-trice-ikea-food-logistik-schwedenshop-80-ikea-dietlikon"
+        ],
+        "en": [
+          "collaboratore-trice-ikea-food-logistik-schwedenshop-80-ikea-dietlikon",
           "mitarbeiter-in-ikea-food-logistik-schwedenshop-80-ikea-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-ikea-food-logistik-schwedenshop-80-ikea-dietlikon",
+          "mitarbeiter-in-ikea-food-logistik-schwedenshop-80-ikea-ch"
+        ],
+        "de": [
+          "collaboratore-trice-ikea-food-logistik-schwedenshop-80-ikea-dietlikon"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-ikea-food-logistik-schwedenshop-80-ikea-dietlikon",
         "mitarbeiter-in-ikea-food-logistik-schwedenshop-80-ikea-ch"
       ],
       "salaryMin": 60800,

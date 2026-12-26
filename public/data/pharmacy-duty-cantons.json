@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T16:22:40.725Z",
+  "generatedAt": "2026-12-26T17:18:37.180Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,19 +9,10 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T16:21:51.153Z",
+      "fetchedAt": "2026-12-26T17:17:47.598Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
-        {
-          "pharmacy": "Visagno",
-          "city": "Claro",
-          "coverageName": "Biasca e Valli",
-          "dutyType": "day",
-          "startsAt": "2026-12-25T17:00:00.000Z",
-          "endsAt": "2026-12-26T17:00:00.000Z",
-          "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
-        },
         {
           "pharmacy": "Coop Vitality Mendrisio",
           "city": "Mendrisio",
@@ -120,6 +111,15 @@
           "startsAt": "2027-01-02T07:00:00.000Z",
           "endsAt": "2027-01-05T07:00:00.000Z",
           "sourceUrl": "https://www.ofct.ch/luganese/"
+        },
+        {
+          "pharmacy": "delle Alpi",
+          "city": "Faido",
+          "coverageName": "Biasca e Valli",
+          "dutyType": "day",
+          "startsAt": "2027-01-02T17:00:00.000Z",
+          "endsAt": "2027-01-05T17:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
         }
       ],
       "unresolvedDuties": 4
@@ -129,7 +129,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T16:22:39.497Z",
+      "fetchedAt": "2026-12-26T17:18:35.398Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -206,7 +206,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T16:22:40.725Z",
+      "fetchedAt": "2026-12-26T17:18:37.180Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -272,7 +272,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-26T16:22:40.725Z",
+      "fetchedAt": "2026-12-26T17:18:37.180Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
@@ -337,11 +337,66 @@
       "members": [
         "SO"
       ],
-      "state": "stale",
-      "fetchedAt": "2026-12-25T16:52:32.877Z",
+      "state": "fresh",
+      "fetchedAt": "2026-12-26T17:18:37.180Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
-      "duties": [],
+      "duties": [
+        {
+          "pharmacy": "Saner Apotheke Dornach",
+          "city": "Dornach",
+          "coverageName": "Dorneck-Thierstein",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-27T08:00:00.000Z",
+          "endsAt": "2026-12-27T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Amavita Derendingen",
+          "city": "Derendingen",
+          "coverageName": "Solothurn",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-27T09:00:00.000Z",
+          "endsAt": "2026-12-27T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Jura Apotheke Eichenberger",
+          "city": "Dulliken",
+          "coverageName": "Olten",
+          "dutyType": "holiday",
+          "startsAt": "2026-12-27T09:00:00.000Z",
+          "endsAt": "2026-12-27T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Saner Apotheke Dornach",
+          "city": "Dornach",
+          "coverageName": "Dorneck-Thierstein",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-01T08:00:00.000Z",
+          "endsAt": "2027-01-01T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Amavita Derendingen",
+          "city": "Derendingen",
+          "coverageName": "Solothurn",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-01T09:00:00.000Z",
+          "endsAt": "2027-01-01T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        },
+        {
+          "pharmacy": "Coop-Vitality Apotheke - Biberist",
+          "city": "Biberist",
+          "coverageName": "Solothurn",
+          "dutyType": "holiday",
+          "startsAt": "2027-01-02T09:00:00.000Z",
+          "endsAt": "2027-01-02T11:00:00.000Z",
+          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
+        }
+      ],
       "unresolvedDuties": 0
     }
   }
