@@ -259,7 +259,7 @@ export function assertJsonListShapeMultiKey(
  * site root as link and no publication date. All three are required, so a
  * vacancy with one odd field stays an item.
  */
-function isNoVacancyPlaceholderItem(item) {
+export function isNoVacancyPlaceholderItem(item) {
   if (item == null || typeof item !== 'object') return false;
   const guid = typeof item.guid === 'object' && item.guid !== null ? item.guid['#text'] : item.guid;
   if (String(guid ?? '').trim() !== '0' || String(item.pubDate ?? '').trim()) return false;

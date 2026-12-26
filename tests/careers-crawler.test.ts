@@ -8,6 +8,7 @@ import {
   isTrustedDomain,
   parseCareersRss,
 } from '../scripts/lib/careers-job-parser.mjs';
+import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
 
@@ -223,6 +224,21 @@ describe('lepatron crawler parser', () => {
       expect(parseCareersRss('<rss><channel><title>Le Patron</title></channel></rss>'))
         .toEqual([]);
       expect(parseCareersRss('<rss><channel></channel></rss>')).toEqual([]);
+    });
+
+    it('preserves explicit Le Patron zero-vacancy evidence through the fetcher', async () => {
+      const channelLink = '<link>https://careers.orior.ch/go/Le-Patron/4574301/</link>';
+      const placeholder = '<item><title>Derzeit sind keine Stellen verfügbar</title>'
+        + '<link>https://careers.orior.ch</link><guid isPermaLink="false">0</guid></item>';
+      const xml = rssFeed(channelLink, placeholder);
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(xml, {
+        headers: { 'content-type': 'application/rss+xml' },
+      })));
+
+      expect(isAuthoritativeEmptySnapshot(await fetchAllCareersJobs())).toBe(true);
+      expect(isAuthoritativeEmptySnapshot(parseCareersRss(rssFeed(channelLink)))).toBe(false);
+      expect(isAuthoritativeEmptySnapshot(parseCareersRss(rssFeed(placeholder)))).toBe(false);
+      expect(parseCareersRss(rssFeed(channelLink, placeholder, rssItemXml()))).toHaveLength(1);
     });
 
     it('fails loudly when the RSS item is primitive', () => {
