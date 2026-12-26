@@ -6,6 +6,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { normalizeSourceExpiryDate } from '../scripts/lib/source-expiry-date.mjs';
 import { sourcePostingDateFields, sourceRssPostingDateFields, mergeSourcePostingDates } from '../scripts/lib/source-posting-date.mjs';
 import { parseAgroscopeApiResponse } from '../scripts/lib/agroscope-job-parser.mjs';
+import {
+  federalRegionCantons,
+  resolveFederalWorkplaceLocality,
+  resolveSwissLocalityCanton,
+} from '../scripts/lib/federal-job-normalization.mjs';
 import { buildAxaJob } from '../scripts/update-axa-jobs.mjs';
 import { parseConvitDetailPage } from '../scripts/lib/convit-job-parser.mjs';
 
@@ -64,6 +69,7 @@ describe('source publication date conversion across crawler families', () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date('2026-10-03T12:00:00Z'));
     const parseFederal = runnerFunction('update-confederazione-jobs.mjs', 'parseApiJob', {
       normalizeFederalJobLocation: () => ({ addressLocality: 'Bern', canton: 'BE' }), normalizeCantonCode: (v: string) => v,
+      federalRegionCantons, resolveFederalWorkplaceLocality, resolveSwissLocalityCanton,
       inferAnyCanton: () => 'BE', federalApiDescription: () => 'Employment begins March 2027', normalizeSpace: (v: string) => v,
     });
     // The medium1000624 source sample has start_date2026-10-01T22Z while
