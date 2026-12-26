@@ -24,8 +24,15 @@ describe('averecura crawler parser', () => {
       expect(isAverecuraJob({ company: 'averecura' })).toBe(true);
     });
 
-    it('matches by URL domain', () => {
-      expect(isAverecuraJob({ url: 'https://app.reflinejobs.io/jobs/123' })).toBe(true);
+    it('matches by the averecura tenant URL', () => {
+      expect(isAverecuraJob({ url: 'https://app.reflinejobs.io/3034/0072/job/123' })).toBe(true);
+    });
+
+    it('rejects another tenant on the shared Refline domain', () => {
+      expect(isAverecuraJob({
+        company: 'Other AG',
+        url: 'https://app.reflinejobs.io/9999/8888/job/1',
+      })).toBe(false);
     });
 
     it('rejects unrelated jobs', () => {

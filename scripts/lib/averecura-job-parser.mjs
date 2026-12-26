@@ -32,6 +32,7 @@ export const AVERECURA_COMPANY_NAME = 'averecura';
 export const AVERECURA_COMPANY_DOMAIN = 'app.reflinejobs.io';
 
 const CAREER_URL = 'https://app.reflinejobs.io/3034/0072/index.html';
+const AVERECURA_TENANT_PATH = '/3034/0072';
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -56,13 +57,21 @@ export function isAverecuraJob(job) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   const company = normalize(job?.company || '');
-  const url = normalize(job?.url || '');
+  let isAverecuraTenantUrl = false;
+  try {
+    const parsedUrl = new URL(String(job?.url || ''));
+    isAverecuraTenantUrl = parsedUrl.hostname.toLowerCase() === AVERECURA_COMPANY_DOMAIN
+      && (parsedUrl.pathname === AVERECURA_TENANT_PATH
+        || parsedUrl.pathname.startsWith(`${AVERECURA_TENANT_PATH}/`));
+  } catch {
+    // A malformed or relative URL cannot establish company ownership.
+  }
 
   return (
     key === AVERECURA_KEY ||
     key.startsWith('averecura-') ||
     company.includes('averecura') ||
-    url.includes('app.reflinejobs.io')
+    isAverecuraTenantUrl
   );
 }
 
