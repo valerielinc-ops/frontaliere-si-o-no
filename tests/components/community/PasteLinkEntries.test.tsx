@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   pathFor: vi.fn(),
   localeReads: vi.fn(),
   readThrows: false,
+  readPending: false,
 }));
 
 vi.mock('@/services/firebase', async (importOriginal) => ({
@@ -21,6 +22,7 @@ vi.mock('@/services/firebase', async (importOriginal) => ({
   getPublicConfigValue: vi.fn((key: string) => {
     if (key !== 'PASTE_LINK_APPLICATION') return Promise.resolve(null);
     if (mocks.readThrows) throw new Error('no config');
+    if (mocks.readPending) return new Promise<string | null>(() => {});
     return Promise.resolve(mocks.switchValue);
   }),
 }));
@@ -51,6 +53,7 @@ vi.mock('@/services/assistedApplicationExperiment', () => ({
 }));
 
 import PasteLinkCallout from '@/components/community/PasteLinkCallout';
+import { usePasteLinkApplicationEnabled } from '@/services/pasteLinkApplication';
 import { PasteLinkFooterLink, PasteLinkOfferLine } from '@/components/community/PasteLinkLine';
 import AssistedApplicationOffer from '@/components/community/AssistedApplicationOffer';
 
@@ -92,6 +95,7 @@ function renderOffer(overrides: Partial<ComponentProps<typeof AssistedApplicatio
 
 beforeEach(() => {
   mocks.readThrows = false;
+  mocks.readPending = false;
   mocks.switchValue = 'on';
   mocks.locale = 'it';
 });
@@ -131,6 +135,45 @@ describe('«Incolla link»: links to the page', () => {
     for (const id of ['paste-link-callout-concierge', 'paste-link-callout-job_list', 'paste-link-offer-line', 'paste-link-footer-link']) {
       expect(screen.getByTestId(id)).toHaveAttribute('href', PATHS[locale]);
     }
+  });
+
+  it('keeps the room of the box on the job list while the switch is being read', async () => {
+    mocks.readPending = true;
+    const { container } = renderAll();
+    await settle();
+    const reserve = screen.getByTestId('paste-link-callout-reserve');
+    expect(reserve).toHaveAttribute('aria-hidden', 'true');
+    expect(reserve.className).toContain('invisible');
+    expect(reserve).toHaveTextContent('jobBoard.pasteLink.callout.body');
+    expect(container.querySelector('a, button, [tabindex]')).toBeNull();
+    // One reserve only: the concierge page keeps nothing.
+    expect(screen.getAllByTestId('paste-link-callout-reserve')).toHaveLength(1);
+    expect(mocks.pathFor).not.toHaveBeenCalled();
+    expect(mocks.localeReads).not.toHaveBeenCalled();
+  });
+
+  it('swaps the reserve for a link with the same box', async () => {
+    render(<PasteLinkCallout surface="job_list" />);
+    const reserved = screen.getByTestId('paste-link-callout-reserve').className.replace(' invisible', '');
+    const link = await screen.findByTestId('paste-link-callout-job_list');
+    expect(link.className.startsWith(`${reserved} `)).toBe(true);
+    expect(screen.queryByTestId('paste-link-callout-reserve')).toBeNull();
+  });
+
+  it.each(['off', null, 'throws'])('closes the reserve when the switch reads %j', async (value) => {
+    mocks.switchValue = value;
+    mocks.readThrows = value === 'throws';
+    const { container } = render(<PasteLinkCallout surface="job_list" />);
+    await settle();
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('reports «not enabled» while the switch is being read', () => {
+    mocks.readPending = true;
+    const seen: boolean[] = [];
+    function Probe() { seen.push(usePasteLinkApplicationEnabled()); return null; }
+    render(<Probe />);
+    expect(seen).toEqual([false]);
   });
 
   it('records the click of each place with its own placement', async () => {
