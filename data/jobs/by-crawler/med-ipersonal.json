@@ -1,7 +1,7 @@
 {
   "crawlerKey": "med-ipersonal",
-  "assembledAt": "2026-12-26T09:10:24.349Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-25T21:10:24.777Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "med-ipersonal-eae14dd54039",
@@ -34,7 +34,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-100-fuer-die-region-beckenried-stellenangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:09.250Z",
+      "crawledAt": "2026-12-25T21:10:12.320Z",
       "addressLocality": "Beckenried",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
       "postalCode": "6375",
       "streetAddress": "Beckenried",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:09.250Z",
+      "validThrough": "2027-01-24T21:10:12.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-100-fuer-die-region-dallenwil-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:08.947Z",
+      "crawledAt": "2026-12-25T21:10:12.020Z",
       "addressLocality": "Dallenwil",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -202,7 +202,7 @@
       "postalCode": "6383",
       "streetAddress": "Dallenwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:08.947Z",
+      "validThrough": "2027-01-24T21:10:12.020Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -236,7 +236,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-100-fuer-die-region-oberdorf-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:08.646Z",
+      "crawledAt": "2026-12-25T21:10:11.719Z",
       "addressLocality": "Oberdorf",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -294,7 +294,7 @@
       },
       "streetAddress": "Oberdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:08.646Z",
+      "validThrough": "2027-01-24T21:10:11.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -328,7 +328,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-100-fuer-die-region-emmetten-temporaer-dauerstelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:08.345Z",
+      "crawledAt": "2026-12-25T21:10:11.418Z",
       "addressLocality": "Emmetten",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -395,7 +395,7 @@
       "postalCode": "6376",
       "streetAddress": "Emmetten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:08.345Z",
+      "validThrough": "2027-01-24T21:10:11.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -429,7 +429,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-100-in-der-region-engelberg-stellenangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:08.044Z",
+      "crawledAt": "2026-12-25T21:10:11.117Z",
       "addressLocality": "Engelberg",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -496,7 +496,7 @@
       "postalCode": "6390",
       "streetAddress": "Engelberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:08.044Z",
+      "validThrough": "2027-01-24T21:10:11.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -530,7 +530,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-100-fuer-die-region-giswil-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:07.742Z",
+      "crawledAt": "2026-12-25T21:10:10.816Z",
       "addressLocality": "Giswil",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -597,7 +597,7 @@
       "postalCode": "6074",
       "streetAddress": "Giswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:07.742Z",
+      "validThrough": "2027-01-24T21:10:10.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -631,7 +631,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-100-in-der-region-lungern-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:07.441Z",
+      "crawledAt": "2026-12-25T21:10:10.515Z",
       "addressLocality": "Lungern",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -698,7 +698,7 @@
       "postalCode": "6078",
       "streetAddress": "Lungern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:07.441Z",
+      "validThrough": "2027-01-24T21:10:10.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -732,7 +732,7 @@
       "url": "https://www.ipersonal.ch/jobs/sanitaerinstallateur-100-fuer-die-region-salgesch-temporaer-dauerstelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:07.140Z",
+      "crawledAt": "2026-12-25T21:10:10.214Z",
       "addressLocality": "Salgesch",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -796,7 +796,7 @@
       "postalCode": "3970",
       "streetAddress": "Salgesch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:07.140Z",
+      "validThrough": "2027-01-24T21:10:10.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -830,7 +830,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-100-in-der-region-st-gallen-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:06.839Z",
+      "crawledAt": "2026-12-25T21:10:09.913Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -897,7 +897,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:06.839Z",
+      "validThrough": "2027-01-24T21:10:09.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -931,7 +931,7 @@
       "url": "https://www.ipersonal.ch/jobs/immobilienbewerter-100-fuer-die-region-dietikon-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:06.537Z",
+      "crawledAt": "2026-12-25T21:10:09.612Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -998,7 +998,7 @@
       "postalCode": "8953",
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:06.537Z",
+      "validThrough": "2027-01-24T21:10:09.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1032,7 +1032,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-service-100-in-der-region-buch-sh-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:06.236Z",
+      "crawledAt": "2026-12-25T21:10:09.311Z",
       "addressLocality": "Buch SH",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1088,7 +1088,7 @@
       },
       "streetAddress": "Buch SH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:06.236Z",
+      "validThrough": "2027-01-24T21:10:09.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1122,7 +1122,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-service-100-fuer-die-region-hemmental-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:05.935Z",
+      "crawledAt": "2026-12-25T21:10:09.010Z",
       "addressLocality": "Hemmental",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1178,7 +1178,7 @@
       },
       "streetAddress": "Hemmental",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:05.935Z",
+      "validThrough": "2027-01-24T21:10:09.010Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1212,7 +1212,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-service-100-fuer-die-region-gaechlingen-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:05.634Z",
+      "crawledAt": "2026-12-25T21:10:08.710Z",
       "addressLocality": "Gächlingen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1268,7 +1268,7 @@
       },
       "streetAddress": "Gächlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:05.634Z",
+      "validThrough": "2027-01-24T21:10:08.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1302,7 +1302,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-service-100-in-der-region-buchberg-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:05.333Z",
+      "crawledAt": "2026-12-25T21:10:08.409Z",
       "addressLocality": "Buchberg",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1358,7 +1358,7 @@
       },
       "streetAddress": "Buchberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:05.333Z",
+      "validThrough": "2027-01-24T21:10:08.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1392,7 +1392,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-service-100-in-der-region-lohn-sh-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:05.032Z",
+      "crawledAt": "2026-12-25T21:10:08.108Z",
       "addressLocality": "Lohn SH",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1448,7 +1448,7 @@
       },
       "streetAddress": "Lohn SH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:05.032Z",
+      "validThrough": "2027-01-24T21:10:08.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1482,7 +1482,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-in-der-region-waldstatt-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:04.732Z",
+      "crawledAt": "2026-12-25T21:10:07.807Z",
       "addressLocality": "Waldstatt",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -1549,7 +1549,7 @@
       "postalCode": "9104",
       "streetAddress": "Waldstatt",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:04.732Z",
+      "validThrough": "2027-01-24T21:10:07.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1583,7 +1583,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-schoenengrund-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:04.431Z",
+      "crawledAt": "2026-12-25T21:10:07.507Z",
       "addressLocality": "Schönengrund",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -1647,7 +1647,7 @@
       "postalCode": "9105",
       "streetAddress": "Schönengrund",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:04.431Z",
+      "validThrough": "2027-01-24T21:10:07.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1681,7 +1681,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-lutzenberg-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:04.129Z",
+      "crawledAt": "2026-12-25T21:10:07.206Z",
       "addressLocality": "Lutzenberg",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -1745,7 +1745,7 @@
       "postalCode": "9426",
       "streetAddress": "Lutzenberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:04.129Z",
+      "validThrough": "2027-01-24T21:10:07.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1779,7 +1779,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-reute-ar-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:03.828Z",
+      "crawledAt": "2026-12-25T21:10:06.904Z",
       "addressLocality": "Reute (AR)",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -1846,7 +1846,7 @@
       "postalCode": "9411",
       "streetAddress": "Reute (AR)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:03.828Z",
+      "validThrough": "2027-01-24T21:10:06.904Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1880,7 +1880,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-in-der-region-buehler-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:03.528Z",
+      "crawledAt": "2026-12-25T21:10:06.603Z",
       "addressLocality": "Bühler",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -1947,7 +1947,7 @@
       "postalCode": "9055",
       "streetAddress": "Bühler",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:03.528Z",
+      "validThrough": "2027-01-24T21:10:06.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1981,7 +1981,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-in-der-region-appenzell-stellenangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:03.227Z",
+      "crawledAt": "2026-12-25T21:10:06.302Z",
       "addressLocality": "Appenzell",
       "addressRegion": "AI",
       "addressCountry": "CH",
@@ -2048,7 +2048,7 @@
       "postalCode": "9050",
       "streetAddress": "Appenzell",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:03.227Z",
+      "validThrough": "2027-01-24T21:10:06.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2082,7 +2082,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-gonten-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:02.926Z",
+      "crawledAt": "2026-12-25T21:10:06.002Z",
       "addressLocality": "Gonten",
       "addressRegion": "AI",
       "addressCountry": "CH",
@@ -2149,7 +2149,7 @@
       "postalCode": "9108",
       "streetAddress": "Gonten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:02.926Z",
+      "validThrough": "2027-01-24T21:10:06.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2183,7 +2183,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-in-der-region-schwende-ruete-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:02.625Z",
+      "crawledAt": "2026-12-25T21:10:05.701Z",
       "addressLocality": "Schwende-Rüte",
       "addressRegion": "AI",
       "addressCountry": "CH",
@@ -2245,7 +2245,7 @@
       "postalCode": "9057",
       "streetAddress": "Schwende-Rüte",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:02.625Z",
+      "validThrough": "2027-01-24T21:10:05.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2279,7 +2279,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-in-der-region-oberegg-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:02.324Z",
+      "crawledAt": "2026-12-25T21:10:05.400Z",
       "addressLocality": "Oberegg",
       "addressRegion": "AI",
       "addressCountry": "CH",
@@ -2343,7 +2343,7 @@
       "postalCode": "9413",
       "streetAddress": "Oberegg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:02.324Z",
+      "validThrough": "2027-01-24T21:10:05.400Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2377,7 +2377,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-haslen-gl-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:02.023Z",
+      "crawledAt": "2026-12-25T21:10:05.099Z",
       "addressLocality": "Glarus",
       "addressRegion": "GL",
       "addressCountry": "CH",
@@ -2433,7 +2433,7 @@
       "postalCode": "8750",
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:02.023Z",
+      "validThrough": "2027-01-24T21:10:05.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2467,7 +2467,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-obstalden-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:01.721Z",
+      "crawledAt": "2026-12-25T21:10:04.797Z",
       "addressLocality": "Obstalden",
       "addressRegion": "GL",
       "addressCountry": "CH",
@@ -2523,7 +2523,7 @@
       },
       "streetAddress": "Obstalden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:01.721Z",
+      "validThrough": "2027-01-24T21:10:04.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2557,7 +2557,7 @@
       "url": "https://www.ipersonal.ch/jobs/immobilienbewerter-100-fuer-die-region-thalwil-stellenangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:01.420Z",
+      "crawledAt": "2026-12-25T21:10:04.497Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2624,7 +2624,7 @@
       "postalCode": "8800",
       "streetAddress": "Thalwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:01.420Z",
+      "validThrough": "2027-01-24T21:10:04.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2658,7 +2658,7 @@
       "url": "https://www.ipersonal.ch/jobs/polymechaniker-cam-programmieren-100-in-der-region-naefels-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:01.119Z",
+      "crawledAt": "2026-12-25T21:10:04.196Z",
       "addressLocality": "Näfels",
       "addressRegion": "GL",
       "addressCountry": "CH",
@@ -2712,7 +2712,7 @@
       },
       "streetAddress": "Näfels",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:01.119Z",
+      "validThrough": "2027-01-24T21:10:04.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2746,7 +2746,7 @@
       "url": "https://www.ipersonal.ch/jobs/carrosserielackierer-100-in-der-region-glarus-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:00.818Z",
+      "crawledAt": "2026-12-25T21:10:03.895Z",
       "addressLocality": "Glarus",
       "addressRegion": "GL",
       "addressCountry": "CH",
@@ -2813,7 +2813,7 @@
       "postalCode": "8750",
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:00.818Z",
+      "validThrough": "2027-01-24T21:10:03.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2847,7 +2847,7 @@
       "url": "https://www.ipersonal.ch/jobs/polymechaniker-montage-100-fuer-die-region-hoelstein-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:00.517Z",
+      "crawledAt": "2026-12-25T21:10:03.594Z",
       "addressLocality": "Hölstein",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2901,7 +2901,7 @@
       },
       "streetAddress": "Hölstein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:00.517Z",
+      "validThrough": "2027-01-24T21:10:03.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2935,7 +2935,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-sufers-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:10:00.216Z",
+      "crawledAt": "2026-12-25T21:10:03.293Z",
       "addressLocality": "Sufers",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3002,7 +3002,7 @@
       "postalCode": "7434",
       "streetAddress": "Sufers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:10:00.216Z",
+      "validThrough": "2027-01-24T21:10:03.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3036,7 +3036,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-in-der-region-brusio-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:59.916Z",
+      "crawledAt": "2026-12-25T21:10:02.992Z",
       "addressLocality": "Brusio",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -3103,7 +3103,7 @@
       "postalCode": "7743",
       "streetAddress": "Brusio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:59.916Z",
+      "validThrough": "2027-01-24T21:10:02.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3137,7 +3137,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-thalwil-stellenangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:59.615Z",
+      "crawledAt": "2026-12-25T21:10:02.691Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3199,7 +3199,7 @@
       "postalCode": "8800",
       "streetAddress": "Thalwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:59.615Z",
+      "validThrough": "2027-01-24T21:10:02.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3233,7 +3233,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-effretikon-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:59.314Z",
+      "crawledAt": "2026-12-25T21:10:02.390Z",
       "addressLocality": "Effretikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3287,7 +3287,7 @@
       },
       "streetAddress": "Effretikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:59.314Z",
+      "validThrough": "2027-01-24T21:10:02.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3321,7 +3321,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-wallisellen-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:59.013Z",
+      "crawledAt": "2026-12-25T21:10:02.088Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3397,7 +3397,7 @@
       },
       "streetAddress": "Bahnhofplatz 1c",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T09:09:59.013Z",
+      "validThrough": "2027-01-24T21:10:02.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3431,7 +3431,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-steffisburg-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:58.712Z",
+      "crawledAt": "2026-12-25T21:10:01.788Z",
       "addressLocality": "Steffisburg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3493,7 +3493,7 @@
       "postalCode": "3612",
       "streetAddress": "Steffisburg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:58.712Z",
+      "validThrough": "2027-01-24T21:10:01.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3527,7 +3527,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-langenthal-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:58.411Z",
+      "crawledAt": "2026-12-25T21:10:01.487Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3589,7 +3589,7 @@
       "postalCode": "4900",
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:58.411Z",
+      "validThrough": "2027-01-24T21:10:01.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3623,7 +3623,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-lyss-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:58.110Z",
+      "crawledAt": "2026-12-25T21:10:01.185Z",
       "addressLocality": "Lyss",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3685,7 +3685,7 @@
       "postalCode": "3250",
       "streetAddress": "Lyss",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:58.110Z",
+      "validThrough": "2027-01-24T21:10:01.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3719,7 +3719,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-spiez-stellenangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:57.809Z",
+      "crawledAt": "2026-12-25T21:10:00.884Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3781,7 +3781,7 @@
       "postalCode": "3700",
       "streetAddress": "Spiez",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:57.809Z",
+      "validThrough": "2027-01-24T21:10:00.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3815,7 +3815,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-muensingen-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:57.508Z",
+      "crawledAt": "2026-12-25T21:10:00.583Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3877,7 +3877,7 @@
       "postalCode": "3110",
       "streetAddress": "Münsingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:57.508Z",
+      "validThrough": "2027-01-24T21:10:00.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3911,7 +3911,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-muri-bei-bern-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:57.207Z",
+      "crawledAt": "2026-12-25T21:10:00.282Z",
       "addressLocality": "Muri bei Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3973,7 +3973,7 @@
       "postalCode": "3074",
       "streetAddress": "Muri bei Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:57.207Z",
+      "validThrough": "2027-01-24T21:10:00.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4007,7 +4007,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-luzern-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:56.906Z",
+      "crawledAt": "2026-12-25T21:09:59.982Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4069,7 +4069,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:56.906Z",
+      "validThrough": "2027-01-24T21:09:59.982Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4103,7 +4103,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-emmen-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:56.605Z",
+      "crawledAt": "2026-12-25T21:09:59.681Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4165,7 +4165,7 @@
       "postalCode": "6032",
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:56.605Z",
+      "validThrough": "2027-01-24T21:09:59.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4199,7 +4199,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-kriens-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:56.304Z",
+      "crawledAt": "2026-12-25T21:09:59.380Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4261,7 +4261,7 @@
       "postalCode": "6010",
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:56.304Z",
+      "validThrough": "2027-01-24T21:09:59.380Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4295,7 +4295,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-horw-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:56.003Z",
+      "crawledAt": "2026-12-25T21:09:59.079Z",
       "addressLocality": "Horw",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4357,7 +4357,7 @@
       "postalCode": "6048",
       "streetAddress": "Horw",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:56.003Z",
+      "validThrough": "2027-01-24T21:09:59.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4391,7 +4391,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-ebikon-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:55.702Z",
+      "crawledAt": "2026-12-25T21:09:58.778Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4453,7 +4453,7 @@
       "postalCode": "6030",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:55.702Z",
+      "validThrough": "2027-01-24T21:09:58.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4487,7 +4487,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-sursee-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:55.401Z",
+      "crawledAt": "2026-12-25T21:09:58.477Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -4549,7 +4549,7 @@
       "postalCode": "6210",
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:55.401Z",
+      "validThrough": "2027-01-24T21:09:58.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4583,7 +4583,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-altdorf-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:55.100Z",
+      "crawledAt": "2026-12-25T21:09:58.176Z",
       "addressLocality": "Altdorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -4645,7 +4645,7 @@
       "postalCode": "6460",
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:55.100Z",
+      "validThrough": "2027-01-24T21:09:58.176Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4679,7 +4679,7 @@
       "url": "https://www.ipersonal.ch/jobs/allrounder-buero-100-in-der-region-dietlikon-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:54.799Z",
+      "crawledAt": "2026-12-25T21:09:57.875Z",
       "addressLocality": "Dietlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4741,7 +4741,7 @@
       "postalCode": "8305",
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:54.799Z",
+      "validThrough": "2027-01-24T21:09:57.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4775,7 +4775,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-freienbach-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:54.498Z",
+      "crawledAt": "2026-12-25T21:09:57.574Z",
       "addressLocality": "Freienbach",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -4837,7 +4837,7 @@
       "postalCode": "8807",
       "streetAddress": "Freienbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:54.498Z",
+      "validThrough": "2027-01-24T21:09:57.574Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4871,7 +4871,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-einsiedeln-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:54.197Z",
+      "crawledAt": "2026-12-25T21:09:57.273Z",
       "addressLocality": "Einsiedeln",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -4933,7 +4933,7 @@
       "postalCode": "8840",
       "streetAddress": "Einsiedeln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:54.197Z",
+      "validThrough": "2027-01-24T21:09:57.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4967,7 +4967,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-schwyz-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:53.896Z",
+      "crawledAt": "2026-12-25T21:09:56.973Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -5029,7 +5029,7 @@
       "postalCode": "6430",
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:53.896Z",
+      "validThrough": "2027-01-24T21:09:56.973Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5063,7 +5063,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-kuessnacht-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:53.595Z",
+      "crawledAt": "2026-12-25T21:09:56.672Z",
       "addressLocality": "Küssnacht",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -5117,7 +5117,7 @@
       "postalCode": "6403",
       "streetAddress": "Küssnacht",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:53.595Z",
+      "validThrough": "2027-01-24T21:09:56.672Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5151,7 +5151,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-arth-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:53.294Z",
+      "crawledAt": "2026-12-25T21:09:56.371Z",
       "addressLocality": "Arth",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -5213,7 +5213,7 @@
       "postalCode": "6415",
       "streetAddress": "Arth",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:53.294Z",
+      "validThrough": "2027-01-24T21:09:56.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5247,7 +5247,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-sarnen-jobangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:52.993Z",
+      "crawledAt": "2026-12-25T21:09:56.071Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -5309,7 +5309,7 @@
       "postalCode": "6060",
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:52.993Z",
+      "validThrough": "2027-01-24T21:09:56.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5343,7 +5343,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-stans-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:52.692Z",
+      "crawledAt": "2026-12-25T21:09:55.769Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -5405,7 +5405,7 @@
       "postalCode": "6370",
       "streetAddress": "Stans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:52.692Z",
+      "validThrough": "2027-01-24T21:09:55.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5439,7 +5439,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-100-fuer-die-region-bettingen-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:52.391Z",
+      "crawledAt": "2026-12-25T21:09:55.469Z",
       "addressLocality": "Bettingen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -5506,7 +5506,7 @@
       "postalCode": "4126",
       "streetAddress": "Bettingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:52.391Z",
+      "validThrough": "2027-01-24T21:09:55.469Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5540,7 +5540,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-glarus-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:52.090Z",
+      "crawledAt": "2026-12-25T21:09:55.167Z",
       "addressLocality": "Glarus",
       "addressRegion": "GL",
       "addressCountry": "CH",
@@ -5602,7 +5602,7 @@
       "postalCode": "8750",
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:52.090Z",
+      "validThrough": "2027-01-24T21:09:55.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5636,7 +5636,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-naefels-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:51.789Z",
+      "crawledAt": "2026-12-25T21:09:54.866Z",
       "addressLocality": "Näfels",
       "addressRegion": "GL",
       "addressCountry": "CH",
@@ -5690,7 +5690,7 @@
       },
       "streetAddress": "Näfels",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:51.789Z",
+      "validThrough": "2027-01-24T21:09:54.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5724,7 +5724,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-baar-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:51.488Z",
+      "crawledAt": "2026-12-25T21:09:54.565Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -5786,7 +5786,7 @@
       "postalCode": "6340",
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:51.488Z",
+      "validThrough": "2027-01-24T21:09:54.565Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5820,7 +5820,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-rotkreuz-stellenangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:51.187Z",
+      "crawledAt": "2026-12-25T21:09:54.264Z",
       "addressLocality": "Rotkreuz",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -5874,7 +5874,7 @@
       },
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:51.187Z",
+      "validThrough": "2027-01-24T21:09:54.264Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5908,7 +5908,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-duedingen-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:50.886Z",
+      "crawledAt": "2026-12-25T21:09:53.963Z",
       "addressLocality": "Düdingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -5970,7 +5970,7 @@
       "postalCode": "3186",
       "streetAddress": "Düdingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:50.886Z",
+      "validThrough": "2027-01-24T21:09:53.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6004,7 +6004,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-olten-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:50.585Z",
+      "crawledAt": "2026-12-25T21:09:53.662Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -6066,7 +6066,7 @@
       "postalCode": "4600",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:50.585Z",
+      "validThrough": "2027-01-24T21:09:53.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6100,7 +6100,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-grenchen-jobangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:50.284Z",
+      "crawledAt": "2026-12-25T21:09:53.361Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -6162,7 +6162,7 @@
       "postalCode": "2540",
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:50.284Z",
+      "validThrough": "2027-01-24T21:09:53.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6196,7 +6196,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-solothurn-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:49.983Z",
+      "crawledAt": "2026-12-25T21:09:53.060Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -6258,7 +6258,7 @@
       "postalCode": "4500",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:49.983Z",
+      "validThrough": "2027-01-24T21:09:53.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6292,7 +6292,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-riehen-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:49.682Z",
+      "crawledAt": "2026-12-25T21:09:52.760Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -6354,7 +6354,7 @@
       "postalCode": "4125",
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:49.682Z",
+      "validThrough": "2027-01-24T21:09:52.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6388,7 +6388,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-allschwil-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:49.381Z",
+      "crawledAt": "2026-12-25T21:09:52.458Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6450,7 +6450,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:49.381Z",
+      "validThrough": "2027-01-24T21:09:52.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6484,7 +6484,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-muttenz-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:49.080Z",
+      "crawledAt": "2026-12-25T21:09:52.158Z",
       "addressLocality": "Muttenz",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6546,7 +6546,7 @@
       "postalCode": "4132",
       "streetAddress": "Muttenz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:49.080Z",
+      "validThrough": "2027-01-24T21:09:52.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6580,7 +6580,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-pratteln-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:48.779Z",
+      "crawledAt": "2026-12-25T21:09:51.857Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6642,7 +6642,7 @@
       "postalCode": "4133",
       "streetAddress": "Pratteln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:48.779Z",
+      "validThrough": "2027-01-24T21:09:51.857Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6676,7 +6676,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-binningen-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:48.478Z",
+      "crawledAt": "2026-12-25T21:09:51.556Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6738,7 +6738,7 @@
       "postalCode": "4102",
       "streetAddress": "Binningen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:48.478Z",
+      "validThrough": "2027-01-24T21:09:51.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6772,7 +6772,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-liestal-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:48.177Z",
+      "crawledAt": "2026-12-25T21:09:51.255Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6834,7 +6834,7 @@
       "postalCode": "4410",
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:48.177Z",
+      "validThrough": "2027-01-24T21:09:51.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6868,7 +6868,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-schaffhausen-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:47.875Z",
+      "crawledAt": "2026-12-25T21:09:50.954Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -6930,7 +6930,7 @@
       "postalCode": "8200",
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:47.875Z",
+      "validThrough": "2027-01-24T21:09:50.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6964,7 +6964,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-herisau-jobangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:47.574Z",
+      "crawledAt": "2026-12-25T21:09:50.654Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -7026,7 +7026,7 @@
       "postalCode": "9100",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:47.574Z",
+      "validThrough": "2027-01-24T21:09:50.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7060,7 +7060,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-appenzell-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:47.273Z",
+      "crawledAt": "2026-12-25T21:09:50.353Z",
       "addressLocality": "Appenzell",
       "addressRegion": "AI",
       "addressCountry": "CH",
@@ -7122,7 +7122,7 @@
       "postalCode": "9050",
       "streetAddress": "Appenzell",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:47.273Z",
+      "validThrough": "2027-01-24T21:09:50.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7156,7 +7156,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-buchs-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:46.973Z",
+      "crawledAt": "2026-12-25T21:09:50.052Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7218,7 +7218,7 @@
       "postalCode": "9470",
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:46.973Z",
+      "validThrough": "2027-01-24T21:09:50.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7252,7 +7252,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-uzwil-gesucht/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:46.672Z",
+      "crawledAt": "2026-12-25T21:09:49.751Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7314,7 +7314,7 @@
       "postalCode": "9240",
       "streetAddress": "Uzwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:46.672Z",
+      "validThrough": "2027-01-24T21:09:49.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7348,7 +7348,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-altstaetten-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:46.371Z",
+      "crawledAt": "2026-12-25T21:09:49.450Z",
       "addressLocality": "Altstätten",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7410,7 +7410,7 @@
       "postalCode": "9450",
       "streetAddress": "Altstätten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:46.371Z",
+      "validThrough": "2027-01-24T21:09:49.450Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7444,7 +7444,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-flawil-jobangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:46.070Z",
+      "crawledAt": "2026-12-25T21:09:49.150Z",
       "addressLocality": "Flawil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7506,7 +7506,7 @@
       "postalCode": "9230",
       "streetAddress": "Flawil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:46.070Z",
+      "validThrough": "2027-01-24T21:09:49.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7540,7 +7540,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-landquart-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:45.769Z",
+      "crawledAt": "2026-12-25T21:09:48.849Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -7602,7 +7602,7 @@
       "postalCode": "7302",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:45.769Z",
+      "validThrough": "2027-01-24T21:09:48.849Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7636,7 +7636,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-domat-ems-stellenangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:45.467Z",
+      "crawledAt": "2026-12-25T21:09:48.548Z",
       "addressLocality": "Domat",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -7698,7 +7698,7 @@
       "postalCode": "7000",
       "streetAddress": "Domat",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:45.467Z",
+      "validThrough": "2027-01-24T21:09:48.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7732,7 +7732,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-rheinfelden-jobangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:45.166Z",
+      "crawledAt": "2026-12-25T21:09:48.247Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7794,7 +7794,7 @@
       "postalCode": "4310",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:45.166Z",
+      "validThrough": "2027-01-24T21:09:48.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7828,7 +7828,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-frauenfeld-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:44.864Z",
+      "crawledAt": "2026-12-25T21:09:47.946Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -7890,7 +7890,7 @@
       "postalCode": "8500",
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:44.864Z",
+      "validThrough": "2027-01-24T21:09:47.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7924,7 +7924,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-kreuzlingen-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:44.563Z",
+      "crawledAt": "2026-12-25T21:09:47.645Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -7986,7 +7986,7 @@
       "postalCode": "8280",
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:44.563Z",
+      "validThrough": "2027-01-24T21:09:47.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8020,7 +8020,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-amriswil-jobangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:44.078Z",
+      "crawledAt": "2026-12-25T21:09:47.344Z",
       "addressLocality": "Amriswil",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -8082,7 +8082,7 @@
       "postalCode": "8580",
       "streetAddress": "Amriswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:44.078Z",
+      "validThrough": "2027-01-24T21:09:47.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8116,7 +8116,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-brig-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:43.777Z",
+      "crawledAt": "2026-12-25T21:09:47.043Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -8178,7 +8178,7 @@
       "postalCode": "3900",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:43.777Z",
+      "validThrough": "2027-01-24T21:09:47.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8212,7 +8212,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-bankschreiner-100-fuer-die-region-kappel-so-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:43.476Z",
+      "crawledAt": "2026-12-25T21:09:46.742Z",
       "addressLocality": "Kappel SO",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -8266,7 +8266,7 @@
       },
       "streetAddress": "Kappel SO",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:43.476Z",
+      "validThrough": "2027-01-24T21:09:46.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8300,7 +8300,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-zug-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:43.175Z",
+      "crawledAt": "2026-12-25T21:09:46.441Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -8362,7 +8362,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:43.175Z",
+      "validThrough": "2027-01-24T21:09:46.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8396,7 +8396,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-cham-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:42.874Z",
+      "crawledAt": "2026-12-25T21:09:46.140Z",
       "addressLocality": "Cham",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -8458,7 +8458,7 @@
       "postalCode": "6330",
       "streetAddress": "Cham",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:42.874Z",
+      "validThrough": "2027-01-24T21:09:46.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8492,7 +8492,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-murten-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:42.573Z",
+      "crawledAt": "2026-12-25T21:09:45.839Z",
       "addressLocality": "Murten",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -8554,7 +8554,7 @@
       "postalCode": "3280",
       "streetAddress": "Murten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:42.573Z",
+      "validThrough": "2027-01-24T21:09:45.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8588,7 +8588,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-basel-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:42.273Z",
+      "crawledAt": "2026-12-25T21:09:45.538Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -8650,7 +8650,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:42.273Z",
+      "validThrough": "2027-01-24T21:09:45.538Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8684,7 +8684,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-chur-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:41.972Z",
+      "crawledAt": "2026-12-25T21:09:45.237Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -8746,7 +8746,7 @@
       "postalCode": "7000",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:41.972Z",
+      "validThrough": "2027-01-24T21:09:45.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8780,7 +8780,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-davos-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:41.671Z",
+      "crawledAt": "2026-12-25T21:09:44.936Z",
       "addressLocality": "Davos",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -8842,7 +8842,7 @@
       "postalCode": "7270",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:41.671Z",
+      "validThrough": "2027-01-24T21:09:44.936Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8876,7 +8876,7 @@
       "url": "https://www.ipersonal.ch/jobs/montageleiter-kuechenbau-100-in-der-region-neuheim-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:41.370Z",
+      "crawledAt": "2026-12-25T21:09:44.635Z",
       "addressLocality": "Neuheim",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -8938,7 +8938,7 @@
       "postalCode": "6345",
       "streetAddress": "Neuheim",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:41.370Z",
+      "validThrough": "2027-01-24T21:09:44.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8972,7 +8972,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-oftringen-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:41.069Z",
+      "crawledAt": "2026-12-25T21:09:44.334Z",
       "addressLocality": "Oftringen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -9034,7 +9034,7 @@
       "postalCode": "4665",
       "streetAddress": "Oftringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:41.069Z",
+      "validThrough": "2027-01-24T21:09:44.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9068,7 +9068,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-zofingen-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:40.768Z",
+      "crawledAt": "2026-12-25T21:09:44.033Z",
       "addressLocality": "Zofingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -9130,7 +9130,7 @@
       "postalCode": "4800",
       "streetAddress": "Zofingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:40.768Z",
+      "validThrough": "2027-01-24T21:09:44.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9164,7 +9164,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-brugg-offene-stelle-2/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:40.467Z",
+      "crawledAt": "2026-12-25T21:09:43.732Z",
       "addressLocality": "Brugg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -9226,7 +9226,7 @@
       "postalCode": "5200",
       "streetAddress": "Brugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:40.467Z",
+      "validThrough": "2027-01-24T21:09:43.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9260,7 +9260,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-spreitenbach-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:40.166Z",
+      "crawledAt": "2026-12-25T21:09:43.431Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -9322,7 +9322,7 @@
       "postalCode": "8957",
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:40.166Z",
+      "validThrough": "2027-01-24T21:09:43.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9356,7 +9356,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-lenzburg-jobangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:39.865Z",
+      "crawledAt": "2026-12-25T21:09:43.130Z",
       "addressLocality": "Lenzburg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -9418,7 +9418,7 @@
       "postalCode": "5600",
       "streetAddress": "Lenzburg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:39.865Z",
+      "validThrough": "2027-01-24T21:09:43.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9452,7 +9452,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-bankschreiner-100-in-der-region-basel-freie-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:39.564Z",
+      "crawledAt": "2026-12-25T21:09:42.829Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -9506,7 +9506,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:39.564Z",
+      "validThrough": "2027-01-24T21:09:42.829Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9540,7 +9540,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-arbon-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:39.263Z",
+      "crawledAt": "2026-12-25T21:09:42.528Z",
       "addressLocality": "Arbon",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -9602,7 +9602,7 @@
       "postalCode": "9320",
       "streetAddress": "Arbon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:39.263Z",
+      "validThrough": "2027-01-24T21:09:42.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9636,7 +9636,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-bankschreiner-100-fuer-die-region-riehen-gesucht-jetzt-bewerben/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:38.962Z",
+      "crawledAt": "2026-12-25T21:09:42.228Z",
       "addressLocality": "Riehen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -9690,7 +9690,7 @@
       },
       "streetAddress": "Riehen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:38.962Z",
+      "validThrough": "2027-01-24T21:09:42.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9724,7 +9724,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-bankschreiner-100-in-der-region-bettingen-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:38.662Z",
+      "crawledAt": "2026-12-25T21:09:41.927Z",
       "addressLocality": "Bettingen",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -9778,7 +9778,7 @@
       },
       "streetAddress": "Bettingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:38.662Z",
+      "validThrough": "2027-01-24T21:09:41.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9812,7 +9812,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-weinfelden-jobangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:38.361Z",
+      "crawledAt": "2026-12-25T21:09:41.626Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -9874,7 +9874,7 @@
       "postalCode": "8570",
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:38.361Z",
+      "validThrough": "2027-01-24T21:09:41.626Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9908,7 +9908,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-in-der-region-romanshorn-temporaerbuero-ipersonal/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:38.060Z",
+      "crawledAt": "2026-12-25T21:09:41.325Z",
       "addressLocality": "Romanshorn",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -9970,7 +9970,7 @@
       "postalCode": "8590",
       "streetAddress": "Romanshorn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:38.060Z",
+      "validThrough": "2027-01-24T21:09:41.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10004,7 +10004,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-100-fuer-die-region-visp-stellenangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:37.759Z",
+      "crawledAt": "2026-12-25T21:09:41.024Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -10066,7 +10066,7 @@
       "postalCode": "3930",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:37.759Z",
+      "validThrough": "2027-01-24T21:09:41.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10100,7 +10100,7 @@
       "url": "https://www.ipersonal.ch/jobs/techniker-elektronik-100-fuer-die-region-zug-direkte-festanstellung/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:37.459Z",
+      "crawledAt": "2026-12-25T21:09:40.723Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -10162,7 +10162,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:37.459Z",
+      "validThrough": "2027-01-24T21:09:40.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10196,7 +10196,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-bankschreiner-100-in-der-region-selzach-jobangebot/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:37.158Z",
+      "crawledAt": "2026-12-25T21:09:40.422Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -10250,7 +10250,7 @@
       },
       "streetAddress": "Selzach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:37.158Z",
+      "validThrough": "2027-01-24T21:09:40.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10284,7 +10284,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-bankschreiner-100-in-der-region-luterbach-offene-stelle/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:36.857Z",
+      "crawledAt": "2026-12-25T21:09:40.121Z",
       "addressLocality": "Luterbach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -10338,7 +10338,7 @@
       },
       "streetAddress": "Luterbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:36.857Z",
+      "validThrough": "2027-01-24T21:09:40.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10372,7 +10372,7 @@
       "url": "https://www.ipersonal.ch/jobs/sanitaerinstallateur-in-efz-100-au-sg-i-2026-0012/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:36.557Z",
+      "crawledAt": "2026-12-25T21:09:39.819Z",
       "addressLocality": "Au SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -10421,7 +10421,7 @@
       },
       "streetAddress": "Au SG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:09:36.557Z",
+      "validThrough": "2027-02-02T21:09:39.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10455,7 +10455,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-in-efz-100-baden-i-2026-0015/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:36.256Z",
+      "crawledAt": "2026-12-25T21:09:39.518Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -10504,7 +10504,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:09:36.256Z",
+      "validThrough": "2027-02-03T21:09:39.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10538,7 +10538,7 @@
       "url": "https://www.ipersonal.ch/jobs/metallbauer-in-100-schenkon-i-2026-0021/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:35.955Z",
+      "crawledAt": "2026-12-25T21:09:39.024Z",
       "addressLocality": "Schenkon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -10585,7 +10585,7 @@
       },
       "streetAddress": "Schenkon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:09:35.955Z",
+      "validThrough": "2027-02-04T21:09:39.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10619,7 +10619,7 @@
       "url": "https://www.ipersonal.ch/jobs/konstrukteur-in-efz-100-meinisberg-i-2026-0023/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:35.654Z",
+      "crawledAt": "2026-12-25T21:09:38.723Z",
       "addressLocality": "Meinisberg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10684,7 +10684,7 @@
       "postalCode": "2554",
       "streetAddress": "Meinisberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:09:35.654Z",
+      "validThrough": "2027-02-04T21:09:38.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10718,7 +10718,7 @@
       "url": "https://www.ipersonal.ch/jobs/gaertner-in-efz-garten-und-landschaftsbau-100-stettlen-i-2026-0019/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:35.353Z",
+      "crawledAt": "2026-12-25T21:09:38.422Z",
       "addressLocality": "Stettlen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10787,7 +10787,7 @@
       "postalCode": "3066",
       "streetAddress": "Stettlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:09:35.353Z",
+      "validThrough": "2027-02-04T21:09:38.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10821,7 +10821,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-in-efz-100-eiken-i-2026-0020/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:35.052Z",
+      "crawledAt": "2026-12-25T21:09:38.121Z",
       "addressLocality": "Eiken",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -10886,7 +10886,7 @@
       "postalCode": "5074",
       "streetAddress": "Eiken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:09:35.052Z",
+      "validThrough": "2027-02-04T21:09:38.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10920,7 +10920,7 @@
       "url": "https://www.ipersonal.ch/jobs/zimmermann-zimmerin-efz-100-zug-i-2026-0033/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:34.750Z",
+      "crawledAt": "2026-12-25T21:09:37.820Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -10967,7 +10967,7 @@
       },
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T09:09:34.750Z",
+      "validThrough": "2027-02-06T21:09:37.820Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11001,7 +11001,7 @@
       "url": "https://www.ipersonal.ch/jobs/zimmermann-zimmerin-efz-100-allenwinden-i-2026-0034/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:34.449Z",
+      "crawledAt": "2026-12-25T21:09:37.519Z",
       "addressLocality": "Allenwinden",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -11048,7 +11048,7 @@
       },
       "streetAddress": "Allenwinden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T09:09:34.449Z",
+      "validThrough": "2027-02-06T21:09:37.519Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11082,7 +11082,7 @@
       "url": "https://www.ipersonal.ch/jobs/automatiker-in-efz-100-beringen-i-2026-0043/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:34.149Z",
+      "crawledAt": "2026-12-25T21:09:37.218Z",
       "addressLocality": "Beringen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -11135,7 +11135,7 @@
       },
       "streetAddress": "Beringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:09:34.149Z",
+      "validThrough": "2027-02-09T21:09:37.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11169,7 +11169,7 @@
       "url": "https://www.ipersonal.ch/jobs/personalvermittler-in-100-personalberater-in-logistik-und-lager-wallisellen-i-2026-0037/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:33.848Z",
+      "crawledAt": "2026-12-25T21:09:36.917Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -11247,7 +11247,7 @@
       },
       "streetAddress": "Bahnhofplatz 1c",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T09:09:33.848Z",
+      "validThrough": "2027-02-10T21:09:36.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11281,7 +11281,7 @@
       "url": "https://www.ipersonal.ch/jobs/personalvermittler-in-100-personalberater-in-kaufmaennische-berufe-wallisellen-i-2026-0038/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:33.547Z",
+      "crawledAt": "2026-12-25T21:09:36.616Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -11355,7 +11355,7 @@
       },
       "streetAddress": "Bahnhofplatz 1c",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T09:09:33.547Z",
+      "validThrough": "2027-02-10T21:09:36.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11389,7 +11389,7 @@
       "url": "https://www.ipersonal.ch/jobs/personalvermittler-in-100-personalberater-in-elektro-und-haustechnik-wallisellen-i-2026-0036/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:33.246Z",
+      "crawledAt": "2026-12-25T21:09:36.315Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -11467,7 +11467,7 @@
       },
       "streetAddress": "Bahnhofplatz 1c",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T09:09:33.246Z",
+      "validThrough": "2027-02-10T21:09:36.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11501,7 +11501,7 @@
       "url": "https://www.ipersonal.ch/jobs/personalvermittler-in-100-personalberater-in-bauhaupt-und-baunebengewerbe-i-2026-0035/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:32.945Z",
+      "crawledAt": "2026-12-25T21:09:36.014Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -11579,7 +11579,7 @@
       },
       "streetAddress": "Bahnhofplatz 1c",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T09:09:32.945Z",
+      "validThrough": "2027-02-10T21:09:36.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11613,7 +11613,7 @@
       "url": "https://www.ipersonal.ch/jobs/produktionsmechaniker-in-efz-100-benken-sg-i-2026-0057/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:32.644Z",
+      "crawledAt": "2026-12-25T21:09:35.713Z",
       "addressLocality": "Benken SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -11662,7 +11662,7 @@
       },
       "streetAddress": "Benken SG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:09:32.644Z",
+      "validThrough": "2027-02-15T21:09:35.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11696,7 +11696,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-fachmann-frau-efz-100-grosshoechstetten-i-2026-0063/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:32.343Z",
+      "crawledAt": "2026-12-25T21:09:35.413Z",
       "addressLocality": "Grosshöchstetten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11747,16 +11747,16 @@
       },
       "streetAddress": "Grosshöchstetten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:09:32.343Z",
+      "validThrough": "2027-02-17T21:09:35.413Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "med-ipersonal-cf2d83b93d4a",
-      "slug": "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be",
+      "slug": "efz-per-metalmeccanismi-ipersonal-ag-lyss-be",
       "slugByLocale": {
         "it": "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be",
         "en": "metalworker-efz-ipersonal-ag-region-lyss-be",
-        "de": "metallbauer-in-efz-100-ipersonal-ag-region-lyss-be",
+        "de": "metallbauer-in-efz-ipersonal-ag-lyss-be",
         "fr": "efz-des-metallurgistes-ipersonal-ag-region-lyss-be"
       },
       "company": "iPersonal AG",
@@ -11781,7 +11781,7 @@
       "url": "https://www.ipersonal.ch/jobs/metallbauer-in-efz-100-lyss-i-2026-0066/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:32.042Z",
+      "crawledAt": "2026-12-25T21:09:35.111Z",
       "addressLocality": "Lyss",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11813,7 +11813,8 @@
           "metallbauer-in-efz-100-ipersonal-ag-region-lyss-be",
           "metalworker-efz-ipersonal-ag-lyss-be",
           "efz-des-metallurgistes-ipersonal-ag-lyss-be",
-          "efz-per-metalmeccanismi-ipersonal-ag-lyss-be"
+          "efz-per-metalmeccanismi-ipersonal-ag-lyss-be",
+          "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be"
         ],
         "en": [
           "metallbauer-in-efz-ipersonal-ag-lyss-be",
@@ -11828,7 +11829,7 @@
           "efz-des-metallurgistes-ipersonal-ag-lyss-be",
           "efz-per-metalmeccanismi-ipersonal-ag-lyss-be",
           "efz-per-metalmeccanismi-ipersonal-ag-region-lyss-be",
-          "metallbauer-in-efz-ipersonal-ag-lyss-be"
+          "metallbauer-in-efz-100-ipersonal-ag-region-lyss-be"
         ],
         "fr": [
           "metallbauer-in-efz-ipersonal-ag-lyss-be",
@@ -11856,7 +11857,7 @@
       "postalCode": "3250",
       "streetAddress": "Lyss",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:09:32.042Z",
+      "validThrough": "2027-02-18T21:09:35.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11890,7 +11891,7 @@
       "url": "https://www.ipersonal.ch/jobs/lastwagenchauffeur-euse-100-untersiggenthal-i-2026-0075/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:31.741Z",
+      "crawledAt": "2026-12-25T21:09:34.810Z",
       "addressLocality": "Untersiggenthal",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -11937,7 +11938,7 @@
       },
       "streetAddress": "Untersiggenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:09:31.741Z",
+      "validThrough": "2027-02-23T21:09:34.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11971,7 +11972,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-in-efz-dulliken-i-2026-0077/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:31.440Z",
+      "crawledAt": "2026-12-25T21:09:34.509Z",
       "addressLocality": "Dulliken",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -12033,7 +12034,7 @@
       "postalCode": "4657",
       "streetAddress": "Dulliken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:09:31.440Z",
+      "validThrough": "2027-02-25T21:09:34.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12067,7 +12068,7 @@
       "url": "https://www.ipersonal.ch/jobs/projektleiter-in-schreinerei-100-dulliken-i-2026-0076/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:31.139Z",
+      "crawledAt": "2026-12-25T21:09:34.208Z",
       "addressLocality": "Dulliken",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -12122,7 +12123,7 @@
       },
       "streetAddress": "Dulliken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:09:31.139Z",
+      "validThrough": "2027-02-25T21:09:34.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12156,7 +12157,7 @@
       "url": "https://www.ipersonal.ch/jobs/servicetechniker-in-100-huenenberg-i-2026-0091/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:30.838Z",
+      "crawledAt": "2026-12-25T21:09:33.907Z",
       "addressLocality": "Hünenberg",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -12205,7 +12206,7 @@
       },
       "streetAddress": "Hünenberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T09:09:30.838Z",
+      "validThrough": "2027-03-01T21:09:33.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12239,7 +12240,7 @@
       "url": "https://www.ipersonal.ch/jobs/logistiker-in-100-untersiggenthal-i-2026-0007/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:30.537Z",
+      "crawledAt": "2026-12-25T21:09:33.607Z",
       "addressLocality": "Untersiggenthal",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -12288,7 +12289,7 @@
       },
       "streetAddress": "Untersiggenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T09:09:30.537Z",
+      "validThrough": "2027-03-01T21:09:33.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12322,7 +12323,7 @@
       "url": "https://www.ipersonal.ch/jobs/sanitaerinstallateur-in-efz-100-naters-i-2026-0095/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:30.236Z",
+      "crawledAt": "2026-12-25T21:09:33.306Z",
       "addressLocality": "Naters",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -12371,7 +12372,7 @@
       },
       "streetAddress": "Naters",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:09:30.236Z",
+      "validThrough": "2027-03-02T21:09:33.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12405,7 +12406,7 @@
       "url": "https://www.ipersonal.ch/jobs/heizungsinstallateur-in-efz-100-dachsen-i-2026-0094/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:29.935Z",
+      "crawledAt": "2026-12-25T21:09:33.005Z",
       "addressLocality": "Dachsen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12454,7 +12455,7 @@
       },
       "streetAddress": "Dachsen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:09:29.935Z",
+      "validThrough": "2027-03-02T21:09:33.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12488,7 +12489,7 @@
       "url": "https://www.ipersonal.ch/jobs/schreiner-in-efz-80-100-regensdorf-i-2026-0096/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:29.634Z",
+      "crawledAt": "2026-12-25T21:09:32.704Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12537,7 +12538,7 @@
       },
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:09:29.634Z",
+      "validThrough": "2027-03-03T21:09:32.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12571,7 +12572,7 @@
       "url": "https://www.ipersonal.ch/jobs/polymechaniker-in-efz-100-ruemlang-i-2026-0103/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:29.333Z",
+      "crawledAt": "2026-12-25T21:09:32.403Z",
       "addressLocality": "Rümlang",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12620,7 +12621,7 @@
       },
       "streetAddress": "Rümlang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:09:29.333Z",
+      "validThrough": "2027-03-03T21:09:32.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12654,7 +12655,7 @@
       "url": "https://www.ipersonal.ch/jobs/maurer-in-efz-100-bern-i-2026-0098/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:29.032Z",
+      "crawledAt": "2026-12-25T21:09:32.102Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -12703,7 +12704,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:09:29.032Z",
+      "validThrough": "2027-03-03T21:09:32.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12737,7 +12738,7 @@
       "url": "https://www.ipersonal.ch/jobs/kaufmann-frau-efz-80-100-kestenholz-i-2026-0099/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:28.731Z",
+      "crawledAt": "2026-12-25T21:09:31.800Z",
       "addressLocality": "Kestenholz",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -12788,7 +12789,7 @@
       },
       "streetAddress": "Kestenholz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:09:28.731Z",
+      "validThrough": "2027-03-03T21:09:31.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12822,7 +12823,7 @@
       "url": "https://www.ipersonal.ch/jobs/kaufmann-frau-efz-80-100-moutier-i-2026-0102/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:28.431Z",
+      "crawledAt": "2026-12-25T21:09:31.497Z",
       "addressLocality": "Moutier",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -12873,7 +12874,7 @@
       },
       "streetAddress": "Moutier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:09:28.431Z",
+      "validThrough": "2027-03-03T21:09:31.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12907,7 +12908,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-in-efz-100-moosseedorf-i-2026-0101/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:28.130Z",
+      "crawledAt": "2026-12-25T21:09:31.196Z",
       "addressLocality": "Moosseedorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -12956,7 +12957,7 @@
       },
       "streetAddress": "Moosseedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:09:28.130Z",
+      "validThrough": "2027-03-03T21:09:31.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12990,7 +12991,7 @@
       "url": "https://www.ipersonal.ch/jobs/lastwagenchauffeur-euse-100-schaenis-i-2026-0105/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:27.829Z",
+      "crawledAt": "2026-12-25T21:09:30.895Z",
       "addressLocality": "Schänis",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -13037,7 +13038,7 @@
       },
       "streetAddress": "Schänis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:09:27.829Z",
+      "validThrough": "2027-03-04T21:09:30.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13071,7 +13072,7 @@
       "url": "https://www.ipersonal.ch/jobs/kaeltesystem-monteur-in-rotkreuz-i-2026-0107/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:27.527Z",
+      "crawledAt": "2026-12-25T21:09:30.594Z",
       "addressLocality": "Rotkreuz",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -13118,7 +13119,7 @@
       },
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:09:27.527Z",
+      "validThrough": "2027-03-04T21:09:30.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13152,7 +13153,7 @@
       "url": "https://www.ipersonal.ch/jobs/heizungsinstallateur-in-efz-100-rotkreuz-i-2026-0108/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:27.227Z",
+      "crawledAt": "2026-12-25T21:09:30.293Z",
       "addressLocality": "Rotkreuz",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -13201,7 +13202,7 @@
       },
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:09:27.227Z",
+      "validThrough": "2027-03-04T21:09:30.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13235,7 +13236,7 @@
       "url": "https://www.ipersonal.ch/jobs/anlagen-und-apparatebauer-in-efz-100-erlen-i-2026-0104/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:26.926Z",
+      "crawledAt": "2026-12-25T21:09:29.992Z",
       "addressLocality": "Erlen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -13286,7 +13287,7 @@
       "postalCode": "8586",
       "streetAddress": "Erlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:09:26.926Z",
+      "validThrough": "2027-03-04T21:09:29.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13320,7 +13321,7 @@
       "url": "https://www.ipersonal.ch/jobs/treuhaender-in-bp-50-100-st-gallen-i-2026-0114/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:26.625Z",
+      "crawledAt": "2026-12-25T21:09:29.691Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -13367,7 +13368,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:09:26.625Z",
+      "validThrough": "2027-03-08T21:09:29.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13401,7 +13402,7 @@
       "url": "https://www.ipersonal.ch/jobs/sanitaerinstallateur-in-efz-100-davos-platz-i-2026-0116/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:26.324Z",
+      "crawledAt": "2026-12-25T21:09:29.390Z",
       "addressLocality": "Davos",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -13450,7 +13451,7 @@
       "postalCode": "7270",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:09:26.324Z",
+      "validThrough": "2027-03-08T21:09:29.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13484,7 +13485,7 @@
       "url": "https://www.ipersonal.ch/jobs/lueftungsanlagenbauer-in-efz-100-davos-platz-i-2026-0117/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:26.022Z",
+      "crawledAt": "2026-12-25T21:09:29.089Z",
       "addressLocality": "Davos",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -13533,7 +13534,7 @@
       "postalCode": "7270",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:09:26.022Z",
+      "validThrough": "2027-03-08T21:09:29.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13567,7 +13568,7 @@
       "url": "https://www.ipersonal.ch/jobs/zimmermann-zimmerin-efz-100-pfungen-i-2026-0118/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:25.721Z",
+      "crawledAt": "2026-12-25T21:09:28.788Z",
       "addressLocality": "Pfungen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -13614,7 +13615,7 @@
       "postalCode": "8422",
       "streetAddress": "Pfungen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:09:25.721Z",
+      "validThrough": "2027-03-09T21:09:28.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13648,7 +13649,7 @@
       "url": "https://www.ipersonal.ch/jobs/hauswart-in-bp-60-100-st-gallen-i-2026-0123/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:25.420Z",
+      "crawledAt": "2026-12-25T21:09:28.487Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -13695,7 +13696,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:09:25.420Z",
+      "validThrough": "2027-03-09T21:09:28.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13729,7 +13730,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-in-efz-100-bischofszell-i-2026-0122/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:25.119Z",
+      "crawledAt": "2026-12-25T21:09:28.186Z",
       "addressLocality": "Region Bischofszell (TG)",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -13776,7 +13777,7 @@
       "postalCode": "8500",
       "streetAddress": "Region Bischofszell (TG)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:09:25.119Z",
+      "validThrough": "2027-03-09T21:09:28.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13810,7 +13811,7 @@
       "url": "https://www.ipersonal.ch/jobs/detailhandelsangestellte-r-60-100-oberkirch-lu-i-2026-0119/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:24.817Z",
+      "crawledAt": "2026-12-25T21:09:27.884Z",
       "addressLocality": "Oberkirch",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -13857,7 +13858,7 @@
       "postalCode": "6208",
       "streetAddress": "Oberkirch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:09:24.817Z",
+      "validThrough": "2027-03-09T21:09:27.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13891,7 +13892,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-in-efz-100-taesch-i-2026-0127/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:24.516Z",
+      "crawledAt": "2026-12-25T21:09:27.583Z",
       "addressLocality": "Täsch",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -13940,7 +13941,7 @@
       "postalCode": "3929",
       "streetAddress": "Täsch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:09:24.516Z",
+      "validThrough": "2027-03-10T21:09:27.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13974,7 +13975,7 @@
       "url": "https://www.ipersonal.ch/jobs/treuhandexperte-in-dipl-hfp-50-100-st-gallen-i-2026-0135/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:24.214Z",
+      "crawledAt": "2026-12-25T21:09:27.282Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -14021,7 +14022,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T09:09:24.214Z",
+      "validThrough": "2027-03-11T21:09:27.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14055,7 +14056,7 @@
       "url": "https://www.ipersonal.ch/jobs/sanitaerinstallateur-in-efz-100-boswil-i-2026-0130/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:23.913Z",
+      "crawledAt": "2026-12-25T21:09:26.981Z",
       "addressLocality": "Boswil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -14104,7 +14105,7 @@
       "postalCode": "5623",
       "streetAddress": "Boswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T09:09:23.913Z",
+      "validThrough": "2027-03-11T21:09:26.981Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14138,7 +14139,7 @@
       "url": "https://www.ipersonal.ch/jobs/sanitaerinstallateur-in-efz-100-thayngen-i-2026-0138/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:23.612Z",
+      "crawledAt": "2026-12-25T21:09:26.680Z",
       "addressLocality": "Thayngen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -14187,7 +14188,7 @@
       },
       "streetAddress": "Thayngen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T09:09:23.612Z",
+      "validThrough": "2027-03-14T21:09:26.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14221,7 +14222,7 @@
       "url": "https://www.ipersonal.ch/jobs/polymechaniker-in-efz-100-sempach-station-i-2026-0137/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:23.311Z",
+      "crawledAt": "2026-12-25T21:09:26.379Z",
       "addressLocality": "Sempach",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -14270,7 +14271,7 @@
       "postalCode": "6204",
       "streetAddress": "Sempach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T09:09:23.311Z",
+      "validThrough": "2027-03-14T21:09:26.379Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14304,7 +14305,7 @@
       "url": "https://www.ipersonal.ch/jobs/metallbauer-in-efz-100-ottenbach-i-2026-0142/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:23.010Z",
+      "crawledAt": "2026-12-25T21:09:26.077Z",
       "addressLocality": "Ottenbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -14353,7 +14354,7 @@
       },
       "streetAddress": "Ottenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:09:23.010Z",
+      "validThrough": "2027-03-15T21:09:26.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14387,7 +14388,7 @@
       "url": "https://www.ipersonal.ch/jobs/lastwagenchauffeur-euse-100-kaegiswil-i-2026-0147/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:22.709Z",
+      "crawledAt": "2026-12-25T21:09:25.776Z",
       "addressLocality": "Kägiswil",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -14434,7 +14435,7 @@
       },
       "streetAddress": "Kägiswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:09:22.709Z",
+      "validThrough": "2027-03-15T21:09:25.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14468,7 +14469,7 @@
       "url": "https://www.ipersonal.ch/jobs/fahrzeugschlosser-in-efz-100-hedingen-i-2026-0140/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:22.408Z",
+      "crawledAt": "2026-12-25T21:09:25.475Z",
       "addressLocality": "Hedingen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -14517,7 +14518,7 @@
       "postalCode": "8908",
       "streetAddress": "Hedingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:09:22.408Z",
+      "validThrough": "2027-03-15T21:09:25.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14551,7 +14552,7 @@
       "url": "https://www.ipersonal.ch/jobs/automobil-mechatroniker-in-efz-100-frick-i-2026-0146/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:22.106Z",
+      "crawledAt": "2026-12-25T21:09:25.173Z",
       "addressLocality": "Frick",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -14600,7 +14601,7 @@
       "postalCode": "5070",
       "streetAddress": "Frick",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:09:22.106Z",
+      "validThrough": "2027-03-15T21:09:25.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14634,7 +14635,7 @@
       "url": "https://www.ipersonal.ch/jobs/anlagenfuehrer-in-efz-100-schuepfheim-i-2026-0141/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:21.805Z",
+      "crawledAt": "2026-12-25T21:09:24.872Z",
       "addressLocality": "Schüpfheim",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -14683,7 +14684,7 @@
       },
       "streetAddress": "Schüpfheim",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:09:21.805Z",
+      "validThrough": "2027-03-15T21:09:24.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14717,7 +14718,7 @@
       "url": "https://www.ipersonal.ch/jobs/kaufmann-frau-efz-40-60-fislisbach-i-2026-0151/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:21.504Z",
+      "crawledAt": "2026-12-25T21:09:24.570Z",
       "addressLocality": "Fislisbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -14768,7 +14769,7 @@
       "postalCode": "5442",
       "streetAddress": "Fislisbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:09:21.504Z",
+      "validThrough": "2027-03-16T21:09:24.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14802,7 +14803,7 @@
       "url": "https://www.ipersonal.ch/jobs/logistiker-in-100-bassersdorf-i-2026-0159/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:21.203Z",
+      "crawledAt": "2026-12-25T21:09:24.268Z",
       "addressLocality": "Bassersdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -14851,7 +14852,7 @@
       },
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:09:21.203Z",
+      "validThrough": "2027-03-17T21:09:24.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14885,7 +14886,7 @@
       "url": "https://www.ipersonal.ch/jobs/montage-elektriker-in-efz-100-luzern-i-2026-0170/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:20.902Z",
+      "crawledAt": "2026-12-25T21:09:23.967Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -14934,7 +14935,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:09:20.902Z",
+      "validThrough": "2027-03-18T21:09:23.967Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14968,7 +14969,7 @@
       "url": "https://www.ipersonal.ch/jobs/montage-elektriker-in-efz-100-mettmenstetten-i-2026-0171/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:20.601Z",
+      "crawledAt": "2026-12-25T21:09:23.666Z",
       "addressLocality": "Mettmenstetten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -15017,7 +15018,7 @@
       },
       "streetAddress": "Mettmenstetten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:09:20.601Z",
+      "validThrough": "2027-03-18T21:09:23.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15051,7 +15052,7 @@
       "url": "https://www.ipersonal.ch/jobs/elektroinstallateur-in-efz-100-luzern-i-2026-0168/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:20.299Z",
+      "crawledAt": "2026-12-25T21:09:23.364Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -15100,7 +15101,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:09:20.299Z",
+      "validThrough": "2027-03-18T21:09:23.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15134,7 +15135,7 @@
       "url": "https://www.ipersonal.ch/jobs/disponent-in-transport-und-logistik-bp-100-rickenbach-lu-i-2026-0172/",
       "source": "iPersonal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T09:09:19.997Z",
+      "crawledAt": "2026-12-25T21:09:23.061Z",
       "addressLocality": "Rickenbach LU",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -15193,7 +15194,7 @@
       },
       "streetAddress": "Rickenbach LU",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:09:19.997Z",
+      "validThrough": "2027-03-22T21:09:23.061Z",
       "validThroughSource": "last-observed-window"
     }
   ]

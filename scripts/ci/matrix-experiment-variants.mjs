@@ -5,6 +5,10 @@ import { realpathSync } from 'node:fs';
 export const LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
 
 export const ALLOWED_ENV_KEYS = Object.freeze([
+  'SIM_PREVIOUS',
+  'SIM_PUBLISH_ONTO',
+  'SIM_CODE_REF',
+  'SIM_CHECKS',
   'INCREMENTAL_MANIFEST',
   'INCREMENTAL_MANIFEST_VERIFY',
   'JOBS_SEO_REUSE',
@@ -194,7 +198,7 @@ export function parseLocales(input = 'it,en,de,fr', allLocales = false) {
 export function buildMatrix({ locales = 'it,en,de,fr', allLocales = false, variants = 'base=' } = {}) {
   const localeRows = parseLocales(locales, allLocales);
   const variantRows = parseVariants(variants);
-  return localeRows.flatMap(({ locale, all_locales }) => variantRows.map(({ name, env }) => ({
+  return variantRows.flatMap(({ name, env }) => localeRows.map(({ locale, all_locales }) => ({
     locale,
     variant: name,
     env_json: JSON.stringify(env),
