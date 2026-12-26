@@ -839,19 +839,30 @@ export function titleLooksUntranslated({
   return { ...idle, overlap, detected, markers, genderCode };
 }
 
+// Card actions can remain in translations after the source is corrected.
+const TRAILING_VACANCY_ACTION = /\s+(mehr erfahren|find out more|en savoir plus|per saperne di piu)[.!?]*$/;
+
 /**
  * Additional evidence available in the translation queue. Keep this out of
  * title-derived slug repair, which must not rederive served paths from it.
  */
 export function titleLooksUntranslatedForRepair({ englishTitle, ...input }) {
   const verdict = titleLooksUntranslated(input);
-  if (verdict.untranslated || input.targetLocale !== 'it') return verdict;
+  if (verdict.untranslated) return verdict;
 
   const body = foldText(stripEntityNames(input.title, input.company, input.location));
   const source = foldText(stripEntityNames(input.sourceTitle, input.company, input.location));
   const mark = (reason, evidence) => ({
     ...verdict, untranslated: true, reason, evidence, markers: [...verdict.markers, reason],
   });
+
+  const action = foldText(input.title).trim().match(TRAILING_VACANCY_ACTION);
+  if (input.targetLocale !== input.sourceLang && source.trim() && action
+      && !TRAILING_VACANCY_ACTION.test(foldText(input.sourceTitle).trim())) {
+    return mark('trailing-card-action', action[1]);
+  }
+
+  if (input.targetLocale !== 'it') return verdict;
 
   // A copied English engineering role is actionable when the authoritative
   // title names the role in another language. English corporate titles whose
