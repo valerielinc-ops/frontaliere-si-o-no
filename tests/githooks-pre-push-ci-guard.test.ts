@@ -205,6 +205,70 @@ function runHistoryGuard(
   }
 }
 
+function runWorkflowMarkerGuard({
+  commitMarker,
+  workingTreeMarker,
+  remoteRef,
+}: {
+  commitMarker: boolean;
+  workingTreeMarker: boolean;
+  remoteRef: string;
+}) {
+  const repo = mkdtempSync(join(tmpdir(), 'pre-push-workflow-marker-repo-'));
+  const stubDir = mkdtempSync(join(tmpdir(), 'pre-push-workflow-marker-bin-'));
+  const gateMarker = join(stubDir, 'sibling-gate-ran');
+  try {
+    runGit(repo, ['init', '-q']);
+    runGit(repo, ['config', 'user.name', 'Fixture']);
+    runGit(repo, ['config', 'user.email', 'fixture@example.invalid']);
+    mkdirSync(join(repo, '.github', 'workflows'), { recursive: true });
+    const committedContent = commitMarker
+      ? 'name: fixture\n<<<<<<< HEAD\non: push\n=======\non: workflow_dispatch\n>>>>>>> origin/main\n'
+      : 'name: fixture\non: push\njobs: {}\n';
+    writeFileSync(join(repo, '.github', 'workflows', 'deploy.yml'), committedContent);
+    runGit(repo, ['add', '.github/workflows/deploy.yml']);
+    runGit(repo, ['commit', '-q', '-m', 'workflow fixture']);
+    const localHead = runGit(repo, ['rev-parse', 'HEAD']);
+
+    if (workingTreeMarker) {
+      writeFileSync(
+        join(repo, '.github', 'workflows', 'untracked.yml'),
+        'name: untracked\n<<<<<<< HEAD\non: push\n=======\non: workflow_dispatch\n>>>>>>> origin/main\n',
+      );
+    }
+
+    writeFileSync(
+      join(stubDir, 'node'),
+      `#!/usr/bin/env bash\nif [[ "\${1:-}" == *check-sibling-patterns.mjs ]]; then echo ran > "${gateMarker}"; exit 42; fi\nexit 0\n`,
+    );
+    chmodSync(join(stubDir, 'node'), 0o755);
+    const hookPath = join(repo, 'pre-push');
+    writeFileSync(hookPath, readFileSync(HOOK, 'utf8'));
+    chmodSync(hookPath, 0o755);
+
+    const env = { ...process.env, PATH: `${stubDir}:${process.env.PATH}`, GITHUB_ACTIONS: 'true' };
+    delete env.FRONTALIERE_AUTOMATED_DATA_PUSH;
+    let code = 0;
+    let stdout = '';
+    try {
+      stdout = execFileSync('bash', [hookPath, 'origin', 'https://example.invalid/repo'], {
+        cwd: repo,
+        env,
+        input: `${remoteRef} ${localHead} ${remoteRef} ${ZERO_SHA}\n`,
+        encoding: 'utf8',
+        timeout: 10_000,
+      });
+    } catch (error: any) {
+      code = error.status ?? 1;
+      stdout = (error.stdout?.toString() ?? '') + (error.stderr?.toString() ?? '');
+    }
+    return { code, stdout, gateRan: existsSync(gateMarker), localHead };
+  } finally {
+    rmSync(repo, { recursive: true, force: true });
+    rmSync(stubDir, { recursive: true, force: true });
+  }
+}
+
 const MAIN_REF =
   'refs/heads/main 1111111111111111111111111111111111111111 refs/heads/main 2222222222222222222222222222222222222222\n';
 const NEW_SHA256_MAIN_REF =
@@ -221,6 +285,44 @@ const SNAPSHOT_TAG_REF =
   `${SNAPSHOT_TAG} 3333333333333333333333333333333333333333 ${SNAPSHOT_TAG} 0000000000000000000000000000000000000000\n`;
 
 describe('.githooks/pre-push CI automation guard', () => {
+  it('refuses workflow conflict markers in the pushed tree before the GitHub Actions main exemption', () => {
+    const { code, stdout, gateRan } = runWorkflowMarkerGuard({
+      commitMarker: true,
+      workingTreeMarker: false,
+      remoteRef: 'refs/heads/main',
+    });
+    expect(code).toBe(1);
+    expect(stdout).toContain('Refusing push: Git conflict markers found in workflow YAML');
+    expect(stdout).toContain('.github/workflows/deploy.yml');
+    expect(stdout).toContain('<<<<<<< HEAD');
+    expect(stdout).not.toContain('skipped (GitHub Actions automated push to main)');
+    expect(gateRan).toBe(false);
+  });
+
+  it('refuses workflow conflict markers on a non-main branch pushed by GitHub Actions', () => {
+    const { code, stdout, gateRan } = runWorkflowMarkerGuard({
+      commitMarker: true,
+      workingTreeMarker: false,
+      remoteRef: 'refs/heads/bench',
+    });
+    expect(code).toBe(1);
+    expect(stdout).toContain('Refusing push: Git conflict markers found in workflow YAML');
+    expect(stdout).toContain('.github/workflows/deploy.yml');
+    expect(gateRan).toBe(false);
+  });
+
+  it('checks the pushed tree rather than an untracked conflicting workflow in the checkout', () => {
+    const { code, stdout, gateRan } = runWorkflowMarkerGuard({
+      commitMarker: false,
+      workingTreeMarker: true,
+      remoteRef: 'refs/heads/main',
+    });
+    expect(code).toBe(0);
+    expect(stdout).toContain('sibling-gate: skipped (GitHub Actions automated push to main)');
+    expect(stdout).not.toContain('Refusing push: Git conflict markers found in workflow YAML');
+    expect(gateRan).toBe(false);
+  });
+
   it('skips only the sibling reminder for a snapshot tag push; old-history-guard still runs', () => {
     const { code, stdout, gateRan, oldHistoryRan } = runHook({ stdinRefs: SNAPSHOT_TAG_REF });
     expect(code).toBe(0);
