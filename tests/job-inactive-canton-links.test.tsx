@@ -15,6 +15,9 @@ import { getCantonCities, resolveCantonCityHub } from '@/build-plugins/shared/ca
 import { setLocale } from '@/services/i18n';
 import { __resetEmployerHubCounts, fetchEmployerHubCounts } from '@/hooks/useEmployerHub';
 import type { ExpiredJob } from '@/hooks/useExpiredJob';
+import { muteLateActWarnings } from './helpers/muteLateActWarnings';
+
+muteLateActWarnings();
 
 vi.mock(import('@/services/authService'), async (importOriginal) => ({
   ...(await importOriginal()),
