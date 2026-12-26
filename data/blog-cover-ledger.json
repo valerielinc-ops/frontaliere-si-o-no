@@ -16,16 +16,16 @@
       "3": 0,
       "4": 0,
       "5": 1346,
-      "6": 5067
+      "6": 5068
     },
-    "publishedCovers": 8093,
+    "publishedCovers": 8094,
     "publishedWithExistingOrInheritedRecord": 1769,
     "publishedReplacements": 150,
     "inheritedRecordsMaterialized": 197,
     "sourceRecordsMaterialized": 0,
     "generatedQueued": 1,
     "fallbackRepointed": 0,
-    "inferredRecords": 4978
+    "inferredRecords": 4979
   },
   "covers": {
     "139-frontalieri-ticino-special-olympics": {
@@ -211913,6 +211913,29 @@
       "provider": null,
       "status": "no-credit",
       "currentlyPublished": true
+    },
+    "tema-migros-1": {
+      "cover": "/images/blog/tema-migros-1.webp",
+      "hash": "a43fe5c09b3076d41fd46d88a168d6d5f46b4a45402621e230e789233909f9d9",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "svizzera",
+          "id": "caissiere-migros",
+          "category": "pratico",
+          "date": "2026-07-07T01:01:38.213Z",
+          "updatedAt": "2026-12-26",
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 1,
+      "evidence": "ledger-record",
+      "recordFile": "packages/articles/content/image-credits/blog/tema-migros-1.json",
+      "inheritedFrom": null,
+      "action": "keep",
+      "reason": "Record di licenza già presente nel ledger.",
+      "priority": 1798
     }
   },
   "repair": {
