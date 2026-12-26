@@ -20,6 +20,7 @@ on:
       - 'scripts/backfill-expired-from-history.mjs'
       - 'scripts/assemble-jobs-dataset.mjs'
       - 'scripts/assisted-application/**'
+      - 'scripts/create-article.mjs'
       - 'functions/src/lib/applicationConsent.js'
       - 'scripts/ci/expired-archive-*.mjs'
       - 'scripts/ci/crawler-group-launcher.mjs'
@@ -41,12 +42,14 @@ on:
       - 'scripts/lib/git-commit-data.sh'
       - 'scripts/lib/old-history-guard.mjs'
       - 'scripts/lib/open-data-refresh-pr.sh'
+      - 'scripts/lib/prompt-placeholder-guard.mjs'
       - 'scripts/lib/published-slug-stability.mjs'
       - 'scripts/lib/push-section-shard.sh'
       - 'scripts/lib/section-tree-layout-registry.mjs'
       - 'scripts/lib/section-tree-layout-stage.mjs'
       - 'scripts/lib/shard-git-helpers.sh'
       - 'scripts/lib/ticino-tree-fanout.sh'
+      - 'scripts/lib/unescape-ts-string.mjs'
       - 'scripts/lib/weisse-arena-job-parser.mjs'
       - 'scripts/update-volg-jobs.mjs'
       - 'scripts/update-weisse-arena-jobs.mjs'
@@ -79,6 +82,7 @@ on:
       - 'tests/public-employer-hub.test.ts'
       - 'tests/r2-calls-bounded.test.ts'
       - 'tests/search-console-compat.test.ts'
+      - 'tests/scripts/prompt-placeholder-guard.test.ts'
       - 'tests/scripts/shrink-guard-evidence.test.ts'
       - 'tests/section-tree-layout.test.ts'
       - 'tests/seo-completeness.test.ts'
@@ -159,6 +163,7 @@ jobs:
             tests/public-employer-hub.test.ts \
             tests/r2-calls-bounded.test.ts \
             tests/search-console-compat.test.ts \
+            tests/scripts/prompt-placeholder-guard.test.ts \
             tests/scripts/shrink-guard-evidence.test.ts \
             tests/section-tree-layout.test.ts \
             tests/seo-completeness.test.ts \
@@ -189,7 +194,7 @@ jobs:
           **Trigger:** ${GITHUB_EVENT_NAME}
           **Run:** ${RUN_URL}
 
-          The daily or source-triggered non-blocking safety suite failed. The run covers archive and shard retention, public page generation, route compatibility, data history, translation state, CDN ordering, sitemap checks, and assisted-application privacy consent."
+          The daily or source-triggered non-blocking safety suite failed. The run covers archive and shard retention, public page generation, route compatibility, data history, translation state, CDN ordering, sitemap checks, article prompt placeholders, and assisted-application privacy consent."
           args=(
             --title 'Publication and data safety Vitest: retention or privacy regression'
             --exact-title

@@ -37,6 +37,7 @@ export const VITEST_PUBLICATION_SAFETY_TESTS = Object.freeze([
   'tests/public-employer-hub.test.ts',
   'tests/r2-calls-bounded.test.ts',
   'tests/search-console-compat.test.ts',
+  'tests/scripts/prompt-placeholder-guard.test.ts',
   'tests/scripts/shrink-guard-evidence.test.ts',
   'tests/section-tree-layout.test.ts',
   'tests/seo-completeness.test.ts',
