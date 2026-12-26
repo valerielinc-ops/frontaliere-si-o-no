@@ -3512,7 +3512,7 @@
       "title": "Senior Systems Engineer Missile Systems (m/w/d)",
       "titleByLocale": {
         "it": "Ingegnere senior di sistemi missilistici (m/f/d)",
-        "en": "Senior Systems Engineer Missile Systems",
+        "en": "Senior Systems Engineer, Missile Systems (m/f/d)",
         "de": "Senior Systems Engineer Missile Systems (m/w/d)",
         "fr": "Ingénieur systèmes senior, systèmes de missiles (H/F/D)"
       },
@@ -3595,10 +3595,9 @@
           "senior-systems-engineer-missile-systems-m-w-d-rheinmetall-air-defence-ag-zurich"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 1389,
-      "retranslationAttempts": 7,
+      "retranslationAttempts": 8,
       "firstSeenAt": "2026-07-22T11:54:38.092Z",
       "salaryMin": 138000,
       "salaryMax": 202000,
@@ -3615,7 +3614,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T10:28:36.049Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rheinmetall-air-defence-2df4ee5323f7",

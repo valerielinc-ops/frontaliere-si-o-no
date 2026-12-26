@@ -1333338,7 +1333338,9 @@
   "id|bls.ch|fa88d7a0-546e-4705-8d17-d62e26cc8f09": {
     "canonicalSlug": "key-account-manager-in-industrie-mit-teamleitung-bls-ch",
     "slugByLocale": {
-      "de": "key-account-manager-in-industrie-mit-teamleitung-bls-ch"
+      "de": "key-account-manager-in-industrie-mit-teamleitung-bls-ch",
+      "it": "key-account-manager-nel-settore-industriale-con-responsabilita-di-team-leader-bls-ag-bern",
+      "en": "key-account-manager-in-industry-with-team-leadership-bls-ag-bern"
     },
     "createdAt": "2026-12-25",
     "canton": "BE"
@@ -1333738,7 +1333740,9 @@
     "canonicalSlug": "collaboratore-trice-unterhaltsreinigung-equans-switzerland-basel",
     "slugByLocale": {
       "de": "mitarbeiter-in-unterhaltsreinigung-equans-basel",
-      "it": "collaboratore-trice-unterhaltsreinigung-equans-switzerland-basel"
+      "it": "collaboratore-trice-unterhaltsreinigung-equans-switzerland-basel",
+      "en": "maintenance-cleaner-equans-switzerland-basel",
+      "fr": "agent-e-de-nettoyage-d-entretien-equans-switzerland-basel"
     },
     "createdAt": "2026-12-26",
     "canton": "BS"
@@ -1334984,5 +1334988,249 @@
     },
     "createdAt": "2026-12-26",
     "canton": "ZH"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/0b66dafa-3433-43c8-9f28-a37bea06401e/ats": {
+    "canonicalSlug": "assistente-di-studio-medico-reparto-di-pneumologia-spital-sts-thun",
+    "slugByLocale": {
+      "it": "assistente-di-studio-medico-reparto-di-pneumologia-spital-sts-thun",
+      "en": "medical-practiceassistant-pneumology-spital-sts-thun",
+      "de": "med-praxisassistent-in-pneumologie-spital-sts-thun",
+      "fr": "assistant-de-pratique-medicale-en-pneumologie-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/767b9a10-8616-4b56-ab2a-044396780cf0/ats": {
+    "canonicalSlug": "dipl-specialista-hf-fh-flex-personal-care-spital-sts-thun",
+    "slugByLocale": {
+      "it": "dipl-specialista-hf-fh-flex-personal-care-spital-sts-thun",
+      "de": "dipl-pflegefachperson-hf-fh-flex-personal-pflege-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/e7d0152a-618d-4573-a4eb-f99042334eb7/ats": {
+    "canonicalSlug": "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen",
+    "slugByLocale": {
+      "it": "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen",
+      "en": "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen",
+      "de": "radiologiefachfrau-radiologiefachmann-hf-spital-sts-zweisimmen",
+      "fr": "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/77263077-8c86-4c11-8496-5d1bedbcc0f3/ats": {
+    "canonicalSlug": "assistente-di-studio-medico-in-endocrinologia-diabetologia-spital-sts-thun",
+    "slugByLocale": {
+      "it": "assistente-di-studio-medico-in-endocrinologia-diabetologia-spital-sts-thun",
+      "en": "medical-practice-assistant-endocrinology-diabetology-spital-sts-thun",
+      "de": "med-praxisassistent-in-endokrinologie-diabetologie-spital-sts-thun",
+      "fr": "assistante-assistant-medical-e-en-endocrinologie-diabetologie-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/0a356152-135a-4299-ab73-0a05775d032c/ats": {
+    "canonicalSlug": "responsabile-del-team-della-segreteria-di-endocrinologia-diabetologia-11-2026-spital-sts-thun",
+    "slugByLocale": {
+      "it": "responsabile-del-team-della-segreteria-di-endocrinologia-diabetologia-11-2026-spital-sts-thun",
+      "en": "team-leader-endocrinology-diabetology-secretarial-office-11-2026-spital-sts-thun",
+      "de": "teamleiter-in-sekretariat-endokrinologie-diabetologie-11-2026-spital-sts-thun",
+      "fr": "chef-fe-d-equipe-du-secretariat-d-endocrinologie-diabetologie-11-2026-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/11c6262b-4378-42c2-9586-4b9d98e25d8d/ats": {
+    "canonicalSlug": "infermiere-a-diplomato-a-in-medicina-spital-sts-thun-c448bb154a",
+    "slugByLocale": {
+      "it": "infermiere-a-diplomato-a-in-medicina-spital-sts-thun-c448bb154a",
+      "en": "registered-nurse-medicine-spital-sts-thun",
+      "de": "dipl-pflegefachfrau-mann-medizin-spital-sts-thun",
+      "fr": "infirmiere-infirmier-diplomee-diplome-en-medecine-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/315707bd-4c68-43d6-8e1d-01008524198e/ats": {
+    "canonicalSlug": "psicologia-della-gestione-del-sito-spital-sts-zweisimmen",
+    "slugByLocale": {
+      "it": "psicologia-della-gestione-del-sito-spital-sts-zweisimmen",
+      "en": "site-management-psychology-spital-sts-zweisimmen",
+      "de": "standortleitung-psychologie-spital-sts-zweisimmen",
+      "fr": "psychologie-de-la-gestion-du-site-spital-sts-zweisimmen"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/a8d61d89-1bf5-44d0-a817-d2223606e15e/ats": {
+    "canonicalSlug": "psichiatria-specialistica-spital-sts-zweisimmen",
+    "slugByLocale": {
+      "it": "psichiatria-specialistica-spital-sts-zweisimmen",
+      "en": "specialist-psychiatry-spital-sts-zweisimmen",
+      "de": "facharztin-facharzt-psychiatrie-spital-sts-zweisimmen",
+      "fr": "psychiatrie-specialisee-spital-sts-zweisimmen"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/8e2a91b4-2fdd-4135-abc7-132557a913bb/ats": {
+    "canonicalSlug": "dipl-esperto-di-ferite-esperto-di-ferite-spital-sts-thun",
+    "slugByLocale": {
+      "it": "dipl-esperto-di-ferite-esperto-di-ferite-spital-sts-thun",
+      "en": "dipl-wound-expert-wound-expert-spital-sts-thun",
+      "de": "dipl-wundexpertin-wundexperte-spital-sts-thun",
+      "fr": "dipl-expert-en-blessure-expert-en-blessure-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/01f544ba-ab5a-4701-834a-68b79115c005/ats": {
+    "canonicalSlug": "dipl-infermiera-uomo-spital-sts-steffisburg",
+    "slugByLocale": {
+      "it": "dipl-infermiera-uomo-spital-sts-steffisburg",
+      "en": "dipl-nurse-man-spital-sts-steffisburg",
+      "de": "dipl-pflegefachfrau-mann-spital-sts-steffisburg",
+      "fr": "dipl-infirmiere-homme-spital-sts-steffisburg"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/6790c406-6417-493f-930c-f342aedc15e3/ats": {
+    "canonicalSlug": "assistente-medico-a-di-pratica-efz-practice-walk-in-spital-sts-thun",
+    "slugByLocale": {
+      "it": "assistente-medico-a-di-pratica-efz-practice-walk-in-spital-sts-thun",
+      "en": "medical-practice-assistant-efz-walk-in-clinic-spital-sts-thun",
+      "de": "med-praxisassistent-in-efz-walk-in-praxis-spital-sts-thun",
+      "fr": "assistant-e-medical-e-cfc-cabinet-sans-rendez-vous-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/ac4bc3d0-f550-4c06-99c5-4ca993cdf227/ats": {
+    "canonicalSlug": "operatore-trice-sociosanitario-a-opas-ambulatorio-di-chirurgia-e-anestesia-spital-sts-thun",
+    "slugByLocale": {
+      "it": "operatore-trice-sociosanitario-a-opas-ambulatorio-di-chirurgia-e-anestesia-spital-sts-thun",
+      "en": "healthcare-specialist-opas-surgery-and-anesthesia-consultation-spital-sts-thun",
+      "de": "fachfrau-mann-gesundheit-opas-operations-und-anasthesiesprechstunde-spital-sts-thun",
+      "fr": "assistant-e-en-soins-et-sante-communautaire-opas-consultation-de-chirurgie-et-d-anesthesie-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/df7c0744-a8bf-4a65-ba39-9c80762b1b00/ats": {
+    "canonicalSlug": "infermiere-a-diplomato-a-o-fage-come-jolly-in-chirurgia-spital-sts-thun",
+    "slugByLocale": {
+      "it": "infermiere-a-diplomato-a-o-fage-come-jolly-in-chirurgia-spital-sts-thun",
+      "de": "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/f6982a10-d81f-41ed-873b-074f9c9ea3e0/ats": {
+    "canonicalSlug": "medico-a-capo-ginecologia-e-ostetricia-spital-sts-thun",
+    "slugByLocale": {
+      "it": "medico-a-capo-ginecologia-e-ostetricia-spital-sts-thun",
+      "en": "chief-physician-gynaecology-obstetrics-spital-sts-thun",
+      "de": "oberarztin-oberarzt-gynakologie-amp-geburtshilfe-spital-sts-thun",
+      "fr": "medecin-cheffe-medecin-chef-gynecologie-obstetrique-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/76bc772f-bf42-494d-80a2-3537ae68a545/ats": {
+    "canonicalSlug": "medico-a-capo-in-psichiatria-spital-sts-steffisburg",
+    "slugByLocale": {
+      "it": "medico-a-capo-in-psichiatria-spital-sts-steffisburg",
+      "en": "lead-physician-psychiatry-spital-sts-steffisburg",
+      "de": "leitende-arztin-leitender-arzt-psychiatrie-spital-sts-steffisburg",
+      "fr": "medecin-chef-medecin-chef-en-psychiatrie-h-f-spital-sts-steffisburg"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/aa66f8de-fefe-48b0-8f1f-fc2be0b8d43d/ats": {
+    "canonicalSlug": "segretario-a-medico-a-di-cardiologia-spital-sts-thun",
+    "slugByLocale": {
+      "it": "segretario-a-medico-a-di-cardiologia-spital-sts-thun",
+      "en": "medical-secretary-cardiology-spital-sts-thun",
+      "de": "med-sekretar-in-kardiologie-spital-sts-thun",
+      "fr": "secretaire-medical-e-en-cardiologie-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/0223f391-15c8-4323-bc69-8fc0d02ad1bb/ats": {
+    "canonicalSlug": "medica-specialista-medico-specialista-del-centro-di-emergenza-a-tempo-parziale-o-a-tempo-pieno-spital-sts-thun",
+    "slugByLocale": {
+      "it": "medica-specialista-medico-specialista-del-centro-di-emergenza-a-tempo-parziale-o-a-tempo-pieno-spital-sts-thun",
+      "en": "specialist-physician-emergency-center-part-time-or-full-time-spital-sts-thun",
+      "de": "facharztin-facharzt-notfallzentrum-teil-oder-vollzeit-spital-sts-thun",
+      "fr": "medecin-specialiste-du-centre-des-urgences-a-temps-partiel-ou-a-plein-temps-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/7d15e070-ef3a-4317-9da7-f12b28d2a0f2/ats": {
+    "canonicalSlug": "assistente-di-studio-medico-segretaria-medica-centro-di-oncologia-ed-ematologia-spital-sts-thun",
+    "slugByLocale": {
+      "it": "assistente-di-studio-medico-segretaria-medica-centro-di-oncologia-ed-ematologia-spital-sts-thun",
+      "en": "medical-practice-assistant-medical-secretary-oncology-and-hematology-center-spital-sts-thun",
+      "de": "medizinische-r-praxisassistent-in-medizinische-r-sekretar-in-onkologie-und",
+      "fr": "assistant-e-medical-e-secretaire-medical-e-du-centre-d-oncologie-et-d-hematologie-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/ee453f38-1cc1-479a-826a-c26ada68d231/ats": {
+    "canonicalSlug": "infermiere-a-dipl-fage-mpa-o-pa-dialisi-a-zweisimmen-spital-sts-zweisimmen",
+    "slugByLocale": {
+      "it": "infermiere-a-dipl-fage-mpa-o-pa-dialisi-a-zweisimmen-spital-sts-zweisimmen",
+      "en": "nurse-dipl-fage-mpa-or-pa-dialysis-two-simms-spital-sts-zweisimmen",
+      "de": "pflegefachperson-dipl-fage-mpa-oder-pa-dialyse-zweisimmen-spital-sts-zweisimmen",
+      "fr": "infirmiere-dipl-fage-mpa-ou-pa-dialyse-deux-sims-spital-sts-zweisimmen"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/30c9b690-36c8-491c-b5c3-52b8ade74a0f/ats": {
+    "canonicalSlug": "dipl-infermieristica-professionale-hf-fh-oncologia-spital-sts-thun",
+    "slugByLocale": {
+      "it": "dipl-infermieristica-professionale-hf-fh-oncologia-spital-sts-thun",
+      "de": "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "url|https://ohws.prospective.ch/public/v1/redirect/26c0267b-a6c8-42ec-9b3e-21c2d94995e3/ats": {
+    "canonicalSlug": "segretario-medico-gastroenterologia-01-04-27-limitato-fino-alla-fine-del-2027-spital-sts-thun",
+    "slugByLocale": {
+      "it": "segretario-medico-gastroenterologia-01-04-27-limitato-fino-alla-fine-del-2027-spital-sts-thun",
+      "en": "medical-secretary-gastroenterology-01-04-27-limited-until-the-end-of-2027-spital-sts-thun",
+      "de": "med-sekretar-in-gastroenterologie-01-04-27-befristet-bis-ende-2027-spital-sts-thun",
+      "fr": "secretaire-medical-gastroenterologie-01-04-27-limite-jusqu-a-fin-2027-spital-sts-thun"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "BE"
+  },
+  "id|suva.ch|1467873233": {
+    "canonicalSlug": "centro-di-competenza-80-100-suva-friburgo",
+    "slugByLocale": {
+      "it": "centro-di-competenza-80-100-suva-friburgo",
+      "en": "centre-of-competence-manager-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse",
+      "de": "kompetenzzentrum-manager-80-100-suva-friburgo",
+      "fr": "gestionnaire-centre-de-competence-80-100-suva-friburgo"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "FR"
+  },
+  "id|suva.ch|1466415033": {
+    "canonicalSlug": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz",
+    "slugByLocale": {
+      "de": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz"
+    },
+    "createdAt": "2026-12-26",
+    "canton": "LU"
   }
 }
