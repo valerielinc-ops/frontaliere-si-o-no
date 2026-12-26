@@ -202,10 +202,9 @@ function catalogueCandidates(row, catalogue) {
     if (pharmacy.country !== 'CH') return false;
     if (typeof pharmacy.canton !== 'string' || normalizedTokens(pharmacy.canton).join(' ') !== 'ticino') return false;
     if (!sameCatalogueCity(row.city, pharmacy.city)) return false;
+    if (alias && normalizedTokens(pharmacy.address).join(' ') !== alias.address) return false;
     if (sameCatalogueName(row.name, pharmacy.name, pharmacy.city)) return true;
-    return Boolean(alias
-      && normalizedTokens(pharmacy.name, { dropGeneric: true }).join(' ') === alias.name
-      && normalizedTokens(pharmacy.address).join(' ') === alias.address);
+    return Boolean(alias && normalizedTokens(pharmacy.name, { dropGeneric: true }).join(' ') === alias.name);
   });
 }
 

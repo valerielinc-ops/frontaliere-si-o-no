@@ -64,6 +64,9 @@ describe('Locarnese pharmacy duty parser', () => {
     expect(match).toMatchObject({ name: 'Farmacia Amavita Centro Ascona', address: 'Via Borgo 28' });
     expect(resolveLocarnesePharmacyIdentity(row, [{ ...match, address: 'Via Borgo 20' }])).toBeNull();
     expect(resolveLocarnesePharmacyIdentity(row, [
+      { ...match, name: 'Farmacia Amavita Ascona', address: 'Via Borgo 20' },
+    ])).toBeNull();
+    expect(resolveLocarnesePharmacyIdentity(row, [
       match,
       { ...match, id: 'different-ascona-branch', name: 'Farmacia Amavita Ascona' },
     ])).toBeNull();
