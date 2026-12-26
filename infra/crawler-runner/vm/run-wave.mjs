@@ -394,16 +394,17 @@ export async function runSwissFallback({ group, members, config, siteCommit, fet
 }
 
 /**
- * Toglie dal rilancio i membri in sosta: dalla Svizzera non avevano letto piu' di Milano meno di 7 giorni fa
- * (stato scritto da `crawler-egress-suspects.mjs`). Il rifiuto di rete ignora la sosta; uno stato illeggibile
- * non ferma il rilancio.
+ * Toglie dal rilancio i membri in sosta (stato scritto da `crawler-egress-suspects.mjs`): `until` ferma il solo
+ * calo del conteggio, `blockedUntil` anche il rifiuto di rete, perche' la Svizzera non e' servita per due lanci di
+ * fila. Uno stato illeggibile non ferma il rilancio.
  */
 export async function splitByCooldown(suspects, { gcs, now }) {
   const due = [];
   const cooling = [];
   for (const suspect of suspects) {
-    const state = suspect.refused ? null : await gcs.getJson(`vm/egress/${suspect.slug}.json`).catch(() => null);
-    if (Date.parse(state?.until ?? '') > now.getTime()) cooling.push(suspect.slug);
+    const state = await gcs.getJson(`vm/egress/${suspect.slug}.json`).catch(() => null);
+    const paused = [state?.blockedUntil, suspect.refused ? null : state?.until].some((until) => Date.parse(until ?? '') > now.getTime());
+    if (paused) cooling.push(suspect.slug);
     else due.push(suspect);
   }
   return { due, cooling };

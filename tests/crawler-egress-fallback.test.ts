@@ -108,10 +108,11 @@ describe('sosta di 7 giorni', () => {
   const now = new Date('2026-12-24T09:00:00Z');
   const IN_SEVEN_DAYS = '2026-12-31T09:00:00.000Z';
 
-  const record = async (members: Record<string, Member>, counts: string) => {
+  const record = async (members: Record<string, Member>, counts: string, previous: Record<string, any> = {}) => {
     const written = new Map<string, any>();
     await recordSwissOutcomes({
       ...run(members), now, milanCounts: parseMilanCounts(counts)!,
+      read: async (object: string) => previous[object] ?? null,
       write: async (object: string, body: any) => { written.set(object, body); },
     });
     return written;
@@ -128,7 +129,7 @@ describe('sosta di 7 giorni', () => {
     expect(written.get(egressStateObject('sotto'))).toMatchObject({ milan: 2, swiss: 1, until: IN_SEVEN_DAYS });
   });
 
-  it('lancio svizzero guasto, o che legge di piu: nessuna scrittura', async () => {
+  it('lancio svizzero guasto: conta come inutile, ma da solo non mette in sosta; chi legge di piu non viene scritto', async () => {
     const written = await record({
       timeout: { status: '124', jobs: 340, after: null },
       crash: { status: '1', jobs: 5, after: { parsed: 0 } },
@@ -141,27 +142,44 @@ describe('sosta di 7 giorni', () => {
       'parziale-dopo-503': { status: '0', log: 'HTTP 503', jobs: 40, after: { parsed: 16, outcome: 'ok' } },
       'kanton-aargau': { status: '0', jobs: 98, before: 0, after: { parsed: 83 } },
     }, 'timeout:0,crash:0,limite-429:0,senza-riepilogo:0,senza-conteggio:0,zero-dopo-429:0,zero-dopo-timeout:0,parziale-dopo-429:20,parziale-dopo-503:16,kanton-aargau:0');
-    expect([...written.keys()]).toEqual([]);
+    expect(written.has(egressStateObject('kanton-aargau'))).toBe(false);
+    expect(written.size).toBe(9);
+    for (const state of written.values()) expect(state).toMatchObject({ useless: 1, until: null, blockedUntil: null });
+  });
+
+  it('secondo lancio inutile di fila: sosta totale di 3 giorni, poi di 7; un lancio utile azzera', async () => {
+    const at = (useless: number) => ({ [egressStateObject('rotto')]: { useless } });
+    const broken = { rotto: { status: '124', jobs: 340, after: null } };
+    expect((await record(broken, 'rotto:0', at(1))).get(egressStateObject('rotto'))).toMatchObject({ useless: 2, blockedUntil: '2026-12-27T09:00:00.000Z' });
+    expect((await record(broken, 'rotto:0', at(2))).get(egressStateObject('rotto'))).toMatchObject({ useless: 3, blockedUntil: IN_SEVEN_DAYS });
+    const recovered = { rotto: { status: '0', jobs: 98, before: 0, after: { parsed: 83 } } };
+    expect((await record(recovered, 'rotto:0', at(3))).get(egressStateObject('rotto'))).toMatchObject({ useless: 0, until: null, blockedUntil: null });
+  });
+
+  it('un lancio interrotto a meta che ha letto piu di Milano e utile', async () => {
+    const written = await record({ parziale: { status: '0', log: 'HTTP 429 on page 9', jobs: 300, before: 0, after: { parsed: 120 } } }, 'parziale:10', { [egressStateObject('parziale')]: { useless: 1 } });
+    expect(written.get(egressStateObject('parziale'))).toMatchObject({ useless: 0, blockedUntil: null });
   });
 
   it('uno stato che non si scrive non fa fallire il gruppo', async () => {
     const input = run({ pari: { status: '0', jobs: 4, before: 0, after: { parsed: 0 } } });
-    await expect(recordSwissOutcomes({ ...input, now, milanCounts: parseMilanCounts('pari:0')!, write: async () => { throw new Error('HTTP 503'); } })).resolves.toBeUndefined();
+    await expect(recordSwissOutcomes({ ...input, now, milanCounts: parseMilanCounts('pari:0')!, read: async () => null, write: async () => { throw new Error('HTTP 503'); } })).resolves.toBeUndefined();
   });
 
-  it('la VM salta solo il calo di un membro in sosta: il rifiuto di rete parte sempre', async () => {
+  it('la VM salta il calo di un membro in sosta, e anche il rifiuto di rete se la sosta e totale', async () => {
     const objects: Record<string, any> = {
       'vm/egress/cronico.json': { until: IN_SEVEN_DAYS },
       'vm/egress/bloccato.json': { until: IN_SEVEN_DAYS },
       'vm/egress/scaduto.json': { until: '2026-12-23T00:00:00Z' },
       'vm/egress/utile.json': { until: null },
+      'vm/egress/rotto.json': { until: null, blockedUntil: IN_SEVEN_DAYS },
     };
     const gcs = { getJson: async (object: string) => { if (object === 'vm/egress/illeggibile.json') throw new Error('HTTP 500'); return objects[object] ?? null; } };
     const s = (slug: string, refused = false) => ({ slug, count: 0, refused });
     const { due, cooling } = await splitByCooldown(
-      [s('cronico'), s('bloccato', true), s('scaduto'), s('utile'), s('mai-visto'), s('illeggibile')], { gcs, now },
+      [s('cronico'), s('rotto', true), s('bloccato', true), s('scaduto'), s('utile'), s('mai-visto'), s('illeggibile')], { gcs, now },
     );
-    expect(cooling).toEqual(['cronico']);
+    expect(cooling).toEqual(['cronico', 'rotto']);
     expect(due.map((m) => m.slug)).toEqual(['bloccato', 'scaduto', 'utile', 'mai-visto', 'illeggibile']);
   });
 

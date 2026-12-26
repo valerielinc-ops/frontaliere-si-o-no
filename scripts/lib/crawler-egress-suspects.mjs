@@ -106,12 +106,25 @@ export function parseMilanCounts(value) {
   return pairs.length ? new Map(pairs.map(([, slug, count]) => [slug, Number(count)])) : null;
 }
 
-async function putEgressState(object, body, { bucket, fetchImpl = fetch }) {
+async function metadataToken(fetchImpl) {
   const token = await fetchImpl('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token', { headers: { 'Metadata-Flavor': 'Google' } });
   if (!token.ok) throw new Error(`metadata token HTTP ${token.status}`);
+  return (await token.json()).access_token;
+}
+
+async function getEgressState(object, { bucket, fetchImpl = fetch }) {
+  const response = await fetchImpl(`https://storage.googleapis.com/storage/v1/b/${bucket}/o/${encodeURIComponent(object)}?alt=media`, {
+    headers: { Authorization: `Bearer ${await metadataToken(fetchImpl)}` },
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`GCS get ${object} HTTP ${response.status}`);
+  return response.json();
+}
+
+async function putEgressState(object, body, { bucket, fetchImpl = fetch }) {
   const response = await fetchImpl(`https://storage.googleapis.com/upload/storage/v1/b/${bucket}/o?uploadType=media&name=${encodeURIComponent(object)}`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${(await token.json()).access_token}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${await metadataToken(fetchImpl)}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
   if (!response.ok) throw new Error(`GCS put ${object} HTTP ${response.status}`);
@@ -133,29 +146,46 @@ function cleanRead(member, { memberStateDir, workDir, before }) {
   return NETWORK_REFUSAL_RE.test(log) || SOURCE_TROUBLE_RE.test(log) ? null : observedCount(summary);
 }
 
+/** Giorni di sosta totale dopo N lanci svizzeri inutili di fila: il primo non basta, puo' essere un guasto passeggero. */
+const uselessPauseDays = (useless) => (useless < 2 ? 0 : useless === 2 ? 3 : EGRESS_COOLDOWN_DAYS);
+
 /**
- * Nel lancio svizzero: mette in sosta per 7 giorni i membri letti senza guasti e senza superare Milano. Negli
- * altri casi non scrive: un timeout o un 429 in Svizzera non dicono che il membro non serva. Un errore di
- * scrittura non fa fallire il gruppo: al massimo si rilancia ancora.
+ * Nel lancio svizzero, scrive quanto e' servito a ogni membro:
+ * - `until`: lettura pulita che non supera Milano. Per 7 giorni niente rilancio per un calo; il rifiuto di rete passa.
+ * - `blockedUntil`: secondo lancio di fila senza un annuncio piu' di Milano, comunque sia finito (timeout, 429,
+ *   rifiuto anche qui). Niente rilancio per nessun motivo per 3 giorni, poi 7: dal 23 al 26-12-2026 i membri rotti
+ *   in entrambe le sedi ripartivano a ogni ondata, 86 lanci su 115 senza un annuncio in piu'.
+ * Un lancio utile azzera il conto. Un errore di lettura o scrittura dello stato non fa fallire il gruppo: al
+ * massimo si rilancia ancora.
  */
 export async function recordSwissOutcomes({
   milanCounts, members, memberStateDir, workDir, baselines, bucket, now = new Date(), log = () => {},
+  read = (object) => getEgressState(object, { bucket }),
   write = (object, body) => putEgressState(object, body, { bucket }),
 }) {
+  const after = (days) => new Date(now.getTime() + days * 86_400_000).toISOString();
   for (const member of members) {
     if (!milanCounts.has(member.slug)) continue;
+    const object = egressStateObject(member.slug);
+    const before = baselines.get(member.slug);
     const milan = milanCounts.get(member.slug);
-    const swiss = cleanRead(member, { memberStateDir, workDir, before: baselines.get(member.slug) });
-    if (swiss === null || swiss > milan) {
-      log(`[egress] ${member.slug}: Milano ${milan}, Svizzera ${swiss ?? 'senza lettura pulita'}, nessuna sosta`);
-      continue;
-    }
-    const until = new Date(now.getTime() + EGRESS_COOLDOWN_DAYS * 86_400_000).toISOString();
+    const clean = cleanRead(member, { memberStateDir, workDir, before });
+    const swiss = clean ?? observedThisRun(member, { memberStateDir, workDir, before });
     try {
-      await write(egressStateObject(member.slug), { slug: member.slug, milan, swiss, until, checkedAt: now.toISOString() });
-      log(`[egress] ${member.slug}: Milano ${milan}, Svizzera ${swiss}, niente rilancio per calo fino al ${until}`);
+      const previous = await read(object);
+      if (swiss !== null && swiss > milan) {
+        if (previous) await write(object, { slug: member.slug, milan, swiss, useless: 0, until: null, blockedUntil: null, checkedAt: now.toISOString() });
+        log(`[egress] ${member.slug}: Milano ${milan}, Svizzera ${swiss}, nessuna sosta`);
+        continue;
+      }
+      const useless = (previous?.useless ?? 0) + 1;
+      const pause = uselessPauseDays(useless);
+      const until = clean === null ? null : after(EGRESS_COOLDOWN_DAYS);
+      const blockedUntil = pause ? after(pause) : null;
+      await write(object, { slug: member.slug, milan, swiss, useless, until, blockedUntil, checkedAt: now.toISOString() });
+      log(`[egress] ${member.slug}: Milano ${milan}, Svizzera ${swiss ?? 'senza lettura'}, lancio inutile n. ${useless}, calo in sosta fino al ${until ?? '-'}, tutto fino al ${blockedUntil ?? '-'}`);
     } catch (error) {
-      log(`[egress] ${member.slug}: stato non scritto (${error.message})`);
+      log(`[egress] ${member.slug}: stato non aggiornato (${error.message})`);
     }
   }
 }

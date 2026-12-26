@@ -8,8 +8,9 @@ Il job `crawler-wave` e lo Scheduler `crawler-wave-daily` restano come riserva.
 
 ## Milano, con ripiego svizzero (dal 2026-12-23)
 La VM sta in `europe-west8-c` (c3-highmem-8 spot). Bucket, registro immagini e job `crawler-wave` restano in
-`europe-west6`. La VM di Zurigo non si cancella: resta spenta finche' due ondate vere a Milano non sono verdi.
-- **Ritorno immediato**: `CRAWLER_VM_ZONE=europe-west6-a infra/crawler-runner/vm/provision.sh` ripunta i due
+`europe-west6`. La VM di Zurigo, spenta dal 23-12, e' stata eliminata il 26-12-2026 col suo disco dopo sei ondate
+complete a Milano: non teneva stato, che sta tutto nel bucket.
+- **Ritorno a Zurigo**: `CRAWLER_VM_ZONE=europe-west6-a infra/crawler-runner/vm/provision.sh` ricrea la VM e ripunta i due
   Scheduler; il ripiego si spegne da solo, perche' dipende dalla zona (`boot.sh` la passa in `VM_ZONE`).
 - **Siti che rifiutano l'IP italiano**: nessun elenco. Il launcher segnala un membro in due casi
   (`scripts/lib/crawler-egress-suspects.mjs`): e' fallito con un rifiuto di rete nel log e ha annunci
@@ -19,10 +20,13 @@ La VM sta in `europe-west8-c` (c3-highmem-8 spot). Bucket, registro immagini e j
   stato dell'ondata (`groups.NN.egressFallback`).
   **Sosta**: se il lancio svizzero termina pulito (uscita 0, nessun esito di guasto, riepilogo riscritto) e
   non legge piu' di Milano, scrive `vm/egress/<slug>.json` e per 7 giorni il solo calo non rilancia quel
-  membro. Un lancio svizzero guasto (anche solo una riga di 429, 5xx o rete nel log, con qualunque conteggio) non scrive; il rifiuto di rete
-  ignora la sosta. `"egressFallback": false` in `config.json` lo spegne.
+  membro. Un lancio svizzero guasto (anche solo una riga di 429, 5xx o rete nel log, con qualunque conteggio) non mette in sosta; il rifiuto di rete
+  ignora questa sosta.
+  **Sosta totale**: al secondo lancio svizzero di fila che non legge un annuncio piu' di Milano, comunque sia finito,
+  il membro non riparte per nessun motivo per 3 giorni, poi per 7 (`blockedUntil`). Un lancio utile azzera il conto.
+  Per riprovare subito un membro si cancella `vm/egress/<slug>.json`. `"egressFallback": false` in `config.json` lo spegne.
 - **Costo noto**: un membro bloccato fa comunque il suo tentativo a Milano (per `stadt-zuerich` fino al
-  watchdog di 1800 s) e un membro rotto o calato anche dalla Svizzera viene rilanciato lo stesso.
+  watchdog di 1800 s). Dal 23 al 26-12, prima della sosta totale, 86 lanci svizzeri su 115 non hanno portato annunci.
 - **Prima misura** (ondata shadow del 23-12, 7 gruppi): da `www.stadt-zuerich.ch` nessuna risposta e da
   `locarnofestival.ch` 403 sul robots.txt, entrambi raggiungibili da un datacenter di Zurigo.
 
@@ -116,7 +120,7 @@ circa 0,43 CHF al giorno, 18,3 CHF al mese con il disco; con le fasce erano 14,6
   Per capirlo l'orchestratore salva ora ogni 10 minuti la coda dei log del container in `vm/waves/<WAVE_ID>/logs/NN.live.log`.
 
 ## Risorse GCP (create da `provision.sh`)
-- VM `crawler-vm`, europe-west8-c, c3-highmem-8 (8 vCPU, 64 GB), SPOT (a Zurigo, spenta: europe-west6-a, e2-highmem-8), `instance-termination-action=STOP`, Container-Optimized OS
+- VM `crawler-vm`, europe-west8-c, c3-highmem-8 (8 vCPU, 64 GB), SPOT, `instance-termination-action=STOP`, Container-Optimized OS
   stabile, disco balanced 50 GB, IP esterno effimero (nessun Cloud NAT), SA `crawler-runner@` (stessi ruoli del
   job), `block-project-ssh-keys=true`. Il disco persistente tiene immagini docker e `/var/lib/docker/crawler-work`.
 - SA `crawler-vm-starter@` col ruolo custom `projects/frontaliere-ticino/roles/crawlerVmStarter`

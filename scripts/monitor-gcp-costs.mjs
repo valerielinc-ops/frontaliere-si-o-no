@@ -3,13 +3,13 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 /**
  * Guard on the Google Cloud usage that becomes the bill. Runs every 6 hours
  * (Cloud Scheduler, see functions/src/gcpCostMonitorDispatch.js) over a
- * rolling 24-hour window.
+ * rolling 24-hour window, plus the billed cost of the last two full days.
  *
  * The project's alert channel is a stable-title GitHub issue. Public output
  * contains alert status only; usage, thresholds and cost estimates stay private.
  *
  * Auth: FIREBASE_SERVICE_ACCOUNT_JSON (or GOOGLE_APPLICATION_CREDENTIALS
- * pointing at the same JSON), scope monitoring.read. Missing credentials fail
+ * pointing at the same JSON), scopes monitoring.read and bigquery.readonly. Missing credentials fail
  * the run: a cost monitor that skips silently is the failure it exists for.
  *
  * Usage: node scripts/monitor-gcp-costs.mjs [--dry-run]
@@ -20,7 +20,7 @@ import { fetchWithRetry } from './lib/transient-fetch.mjs';
 
 export const GCP_COST_ISSUE_TITLE = 'Costi GCP sopra la soglia giornaliera (monitor-gcp-costs)';
 export const GCP_PROJECT_ID = 'frontaliere-ticino';
-const MONITORING_SCOPE = 'https://www.googleapis.com/auth/monitoring.read';
+const SCOPES = 'https://www.googleapis.com/auth/monitoring.read https://www.googleapis.com/auth/bigquery.readonly';
 const MONITORING_API = 'https://monitoring.googleapis.com/v3';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const GIB = 1024 ** 3;
@@ -70,6 +70,8 @@ export const COST_DRIVERS = [
     key: 'cloud-run-instance-time',
     label: 'Tempo istanza fatturabile Cloud Run',
     metric: 'run.googleapis.com/container/billable_instance_time',
+    // Services only: jobs run long by design and their cost is guarded by DAILY_COST_DRIVER.
+    filter: 'resource.type="cloud_run_revision"',
     breakdownBy: 'resource.label.service_name',
     threshold: 20_000,
     unit: 'seconds',
@@ -150,11 +152,54 @@ export function dailyGrowth(series) {
 }
 
 /**
+ * What Google actually bills, from the BigQuery billing export: the usage drivers above miss Cloud Run jobs, VMs,
+ * builds and storage. The highest of the last two full UTC days counts: yesterday can still be incomplete (the
+ * export lags by up to a day), the day before is settled.
+ */
+export const DAILY_COST_DRIVER = {
+  key: 'gcp-daily-cost',
+  label: 'Costo fatturato al giorno',
+  threshold: 8,
+  unit: 'CHF/day',
+};
+
+const BILLING_QUERY = `
+  SELECT DATE(usage_start_time) AS day, SUM(cost) AS cost
+  FROM \`${GCP_PROJECT_ID}.billing_export.gcp_billing_export_v1_*\`
+  WHERE _PARTITIONTIME >= TIMESTAMP(DATE_SUB(@today, INTERVAL 3 DAY))
+    AND DATE(usage_start_time) BETWEEN DATE_SUB(@today, INTERVAL 2 DAY) AND DATE_SUB(@today, INTERVAL 1 DAY)
+  GROUP BY day ORDER BY day`;
+
+/** Highest daily cost of the last two full days; NaN (missing) when the settled day is not in the export. */
+export async function measureDailyCost({ fetchImpl = fetch, token, now = new Date() }) {
+  const today = now.toISOString().slice(0, 10);
+  const response = await fetchImpl(`https://bigquery.googleapis.com/bigquery/v2/projects/${GCP_PROJECT_ID}/queries`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      query: BILLING_QUERY,
+      useLegacySql: false,
+      location: 'EU',
+      timeoutMs: 25_000,
+      queryParameters: [{ name: 'today', parameterType: { type: 'DATE' }, parameterValue: { value: today } }],
+    }),
+    signal: AbortSignal.timeout(MONITORING_TIMEOUT_MS),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok || body?.jobComplete !== true) {
+    throw new Error(`Billing export: HTTP ${response.status} ${body?.error?.message || 'query not completed'}`);
+  }
+  const days = new Map((body.rows || []).map(({ f }) => [f[0].v, Number(f[1].v)]));
+  const settled = new Date(now.getTime() - 2 * DAY_MS).toISOString().slice(0, 10);
+  return { value: days.has(settled) ? Math.max(...days.values()) : Number.NaN };
+}
+
+/**
  * Compare measurements with the thresholds. `measurements` maps a driver key
  * to `{ value, breakdown? }`; a driver without a measurement is reported as
  * missing, never as healthy.
  */
-export function evaluateCostDrivers(measurements, drivers = [...COST_DRIVERS, STORAGE_DRIVER]) {
+export function evaluateCostDrivers(measurements, drivers = [...COST_DRIVERS, STORAGE_DRIVER, DAILY_COST_DRIVER]) {
   const rows = drivers.map((driver) => {
     const measured = measurements[driver.key];
     if (!measured || !Number.isFinite(measured.value)) {
@@ -313,8 +358,9 @@ async function main(argv = process.argv.slice(2)) {
   const dryRun = argv.includes('--dry-run');
   const credentials = await readCredentials();
   if (!credentials) throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON is missing or is not a service account JSON');
-  const token = await getServiceAccountAccessToken(credentials, MONITORING_SCOPE);
+  const token = await getServiceAccountAccessToken(credentials, SCOPES);
   const { measurements } = await measureCostDrivers({ token });
+  measurements[DAILY_COST_DRIVER.key] = await measureDailyCost({ token });
   const evaluation = evaluateCostDrivers(measurements);
   const runUrl = process.env.GITHUB_RUN_ID
     ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
