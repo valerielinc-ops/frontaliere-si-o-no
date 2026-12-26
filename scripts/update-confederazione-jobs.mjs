@@ -8,9 +8,10 @@ import { readJsonFile } from './lib/read-large-json.mjs';
  *
  * The Confederazione Svizzera (federal government) is a national CH-wide
  * employer, so this crawler fetches the unfiltered national listing (no
- * region facet) and keeps every job whose location resolves to a Swiss
- * canton via inferAnyCanton (all 26 cantons). Foreign postings ("Estero")
- * and jobs with no resolvable Swiss canton are dropped.
+ * region facet) and keeps a job only when its `arbeitsort` names a Swiss
+ * workplace that resolves to a canton. The region facet may disambiguate a
+ * source-named locality, but it cannot stand in for a missing or foreign
+ * workplace. Foreign postings ("Estero") and unresolved jobs are dropped.
  *
  * This crawler fills the gap left by the department-specific VTG and Agroscope
  * crawlers. It captures federal jobs from ALL departments (DATEC, DEFR, DFGP,
@@ -25,8 +26,9 @@ import { readJsonFile } from './lib/read-large-json.mjs';
  * different company key.
  *
  * 1. Fetches the unfiltered national listing via API (no region filter)
- * 2. Infers per-job canton from the location text (inferAnyCanton, 26 cantons)
- * 3. Keeps only jobs that resolve to a Swiss canton (drops "Estero"/foreign)
+ * 2. Resolves each source-named workplace and uses the region facet only to
+ *    disambiguate a real locality
+ * 3. Keeps only jobs with a source-backed Swiss workplace
  * 4. The API carries tasks, requirements, benefits and unit profile; each
  *    detail page adds the role summary, key facts and additional information
  * 5. Skips jobs already covered by VTG / Agroscope crawlers
@@ -66,7 +68,12 @@ import {
 } from './lib/dedicated-crawler-common.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
 import { inferAnyCanton, normalizeCantonCode } from './lib/target-swiss-locations.mjs';
-import { normalizeFederalJobLocation } from './lib/federal-job-normalization.mjs';
+import {
+  federalRegionCantons,
+  normalizeFederalJobLocation,
+  resolveFederalWorkplaceLocality,
+  resolveSwissLocalityCanton,
+} from './lib/federal-job-normalization.mjs';
 import {
   composeFederalJobDescription,
   federalApiDescription,
@@ -105,8 +112,8 @@ const COMPANY_HOST = 'jobs.admin.ch';
 const COMPANY_DOMAIN = 'admin.ch';
 const API_BASE = 'https://ohws.prospective.ch/public/v1/medium/1000624/jobs';
 // CH-wide: the federal government is a national employer, so we fetch the
-// unfiltered national listing (no `f=region:` facet) and keep every job whose
-// location resolves to a Swiss canton via inferAnyCanton (all 26 cantons).
+// unfiltered national listing (no `f=region:` facet). Every kept job needs a
+// source-named Swiss workplace; region facets only disambiguate localities.
 const LOCALES = ['it', 'en', 'de', 'fr'];
 
 const TIMEOUT_MS = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 25000;
@@ -204,7 +211,7 @@ function extractViewkey(url = '') {
 
 /* ── API Parsing ──────────────────────────────────────────── */
 
-function parseApiJob(j = {}) {
+export function parseApiJob(j = {}) {
   const attrs = j.attributes || {};
   const szas = j.szas || {};
   const links = j.links || {};
@@ -212,26 +219,33 @@ function parseApiJob(j = {}) {
   const locationRaw = (attrs.arbeitsort || [])[0] || '';
   const regionRaw = (attrs.region || [])[0] || '';
   const normalizedLocation = normalizeFederalJobLocation(locationRaw);
+  const regionCantons = federalRegionCantons(regionRaw);
+  const directoryCanton = (locality) => (
+    regionCantons.size > 0 ? resolveSwissLocalityCanton(locality, { cantons: regionCantons }) : ''
+  );
+  const workplaceLocation = resolveFederalWorkplaceLocality(locationRaw, {
+    isPlaced: (locality) => Boolean(directoryCanton(locality)),
+  });
   const pensum = (attrs['75'] || [])[0] || '';
   const pensumMin = szas['sza_pensum.min'] || szas.sza_pensum_min || '';
 
-  const city =
-    normalizedLocation.addressLocality ||
-    locationRaw.match(/^\d{4}\s+(.+)$/)?.[1]?.trim() ||
-    locationRaw.replace(/,\s*Schweiz$/i, '').trim();
+  const city = workplaceLocation;
 
-  // Per-job canton (CH-wide). Prefer the normalized location canton, then infer
-  // from the location text via inferAnyCanton (all 26 cantons). Most federal
-  // region labels are composite (e.g. "Espace Mittelland (BE, FR, JU, NE, SO)"),
-  // so we infer from the actual arbeitsort/city rather than trust the label.
-  // A single-canton region label is used only as a last resort.
-  const cantonMatch = regionRaw.match(/\(([A-Z]{2})\)$/);
-  const cantonFromRegion = normalizeCantonCode(cantonMatch ? cantonMatch[1] : '');
-  const canton = normalizedLocation.canton
-    || inferAnyCanton(locationRaw)
-    || inferAnyCanton(normalizedLocation.location || '')
-    || inferAnyCanton(normalizedLocation.addressLocality || '')
-    || cantonFromRegion || '';
+  // A region facet is a search grouping, not evidence of the vacancy's
+  // workplace. Resolve a source-named locality first, using the facet only to
+  // disambiguate official localities such as former municipalities. Foreign or
+  // unresolved arbeitsort values stay unresolved and are filtered out below.
+  const markerCanton = normalizeCantonCode(
+    normalizedLocation.canton
+      || locationRaw.match(/\b([A-Z]{2})\b(?=\s*(?:,|$))/)?.[1]
+      || '',
+  );
+  const localityCanton = regionCantons.size > 0
+    ? directoryCanton(workplaceLocation)
+    : inferAnyCanton(workplaceLocation);
+  const canton = workplaceLocation
+    ? markerCanton || localityCanton || ''
+    : '';
 
   // Department info
   const department = (attrs.verwaltungseinheit || [])[0] || '';
@@ -452,9 +466,9 @@ export async function fetchNationalListings({ fetchJsonImpl = fetchJson } = {}) 
 }
 
 async function fetchAllListings() {
-  // Fetch the national listing and keep only jobs that resolve to a Swiss
-  // canton (parseApiJob already inferred per-job canton via inferAnyCanton).
-  // Jobs with no resolvable Swiss canton ("Estero"/foreign postings) are dropped.
+  // Fetch the national listing and keep only jobs whose source-named workplace
+  // resolves to a Swiss canton. Jobs with no resolvable Swiss workplace are
+  // dropped even if a region facet names a Swiss canton.
   const nationalJobs = await fetchNationalListings();
   const swissJobs = nationalJobs.filter((job) => Boolean(job.canton));
   console.log(`  CH-wide → kept ${swissJobs.length} jobs with a Swiss canton (discarded ${nationalJobs.length - swissJobs.length} foreign/unresolved)`);
@@ -762,7 +776,7 @@ function updateAdapterConfig(jobs) {
     seedUrls: [
       `${API_BASE}?lang=it`,
     ],
-    notes: 'Confederazione Svizzera — CH-wide federal jobs (all 26 cantons). Fetches the unfiltered national listing from the Prospective.ch API (medium 1000624 — Stellenportal Bund / jobs.admin.ch) and keeps every job whose location resolves to a Swiss canton (inferAnyCanton); foreign "Estero" postings are dropped. Covers departments not handled by VTG or Agroscope crawlers: DATEC, DEFR/SECO, DFGP, TPF, etc. Includes apprenticeship and internship positions.',
+    notes: 'Confederazione Svizzera — CH-wide federal jobs (all 26 cantons). Fetches the unfiltered national listing from the Prospective.ch API (medium 1000624 — Stellenportal Bund / jobs.admin.ch). Keeps only jobs whose source-named workplace resolves to a Swiss canton; the region facet may disambiguate a locality but cannot replace an absent or foreign workplace. Covers departments not handled by VTG or Agroscope crawlers: DATEC, DEFR/SECO, DFGP, TPF, etc. Includes apprenticeship and internship positions.',
     updatedAt: new Date().toISOString(),
     seedMetaByUrl,
   });
