@@ -1,7 +1,7 @@
 {
   "key": "octapharma",
   "label": "Octapharma",
-  "generatedAt": "2026-12-25T21:02:19.101Z",
+  "generatedAt": "2026-12-26T09:02:07.668Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -15,64 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 10083,
-  "avgDurationMs": 10083,
+  "durationMs": 12265,
+  "avgDurationMs": 12265,
   "durationHistory": [
-    10083
+    12265
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "octapharma-bcf2f4b50027",
-      "slug": "group-senior-analyst-quality-applications-octapharma-lachen",
-      "company": "Octapharma",
-      "companyKey": "octapharma",
-      "companyDomain": "octapharma.com",
-      "title": "Group Senior Analyst Quality Applications",
-      "location": "Lachen",
-      "canton": "SZ",
-      "url": "https://careers.octapharma.com/job/Lachen-Group-Senior-Analyst-Quality-Applications/1451699233/",
-      "source": "Octapharma Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:46:15.782Z",
-      "addressLocality": "Lachen",
-      "addressRegion": "SZ",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8853",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Farmaceutica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-27T00:00:00Z",
-      "postedDate": "2026-10-27T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.octapharma.com/talentcommunity/apply/1451699233/?locale=en_GB",
-      "firstSeenAt": "2026-10-28T09:26:22.625Z",
-      "salaryMin": 130500,
-      "salaryMax": 191000,
-      "salarySource": "estimated",
-      "streetAddress": "Lachen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:46:15.782Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-24T21:02:55.206Z",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "octapharma-18ebbb436c47",
@@ -86,7 +38,7 @@
       "url": "https://careers.octapharma.com/job/Lachen-Group-Senior-Manager-Data-&-AI/1456437433/",
       "source": "Octapharma Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T21:02:09.112Z",
+      "crawledAt": "2026-12-26T09:01:55.391Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -109,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:02:09.112Z",
+      "validThrough": "2027-02-09T09:01:55.391Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -131,7 +83,7 @@
       "url": "https://careers.octapharma.com/job/Lachen-Group-Senior-Manager-IT-Sales%2C-Marketing-&-Communications-Applications/1454562433/",
       "source": "Octapharma Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T21:02:08.746Z",
+      "crawledAt": "2026-12-26T09:01:55.040Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -154,7 +106,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:02:08.746Z",
+      "validThrough": "2027-02-03T09:01:55.040Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -165,5 +117,5 @@
       }
     }
   ],
-  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
+  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
 }
