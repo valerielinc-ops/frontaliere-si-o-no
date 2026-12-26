@@ -11728,7 +11728,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {gateContractKey && <span className="inline-flex items-center gap-1"><Clock size={14} />{t(gateContractKey)}</span>}
  <span className={`inline-flex items-center gap-1${gateIsNew ? ' font-semibold text-accent' : ''}`}><Calendar size={14} />{gatePosted}</span>
  </div>
- <JobListingHints job={selectedJob} locale={locale as Locale} />
+ <JobListingHints job={selectedJob} locale={locale as Locale} beforeSignIn />
  </div>
 
  {/* Save toggle, same node and same corner as the unlocked header. It was

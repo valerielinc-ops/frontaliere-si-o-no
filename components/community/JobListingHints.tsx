@@ -9,6 +9,8 @@ export const JOB_GATE_FACTS_KEY = 'JOB_GATE_FACTS';
 interface JobListingHintsProps {
   readonly job: Parameters<typeof jobComparatorHref>[0] & Parameters<typeof extractJobPostingFacts>[0];
   readonly locale: Locale;
+  /** Above the sign-in form: the whole block waits for the switch. */
+  readonly beforeSignIn?: boolean;
 }
 
 function useJobGateFacts(): boolean {
@@ -24,10 +26,16 @@ function useJobGateFacts(): boolean {
   return enabled;
 }
 
-/** Extra lines under a job's data, the same before and after sign-in. */
-export default function JobListingHints({ job, locale }: JobListingHintsProps) {
-  const comparatorHref = jobComparatorHref(job, locale);
+/**
+ * Extra lines under a job's data. Signed in, the comparator link and the
+ * old-regime notice always show and the posting facts follow the switch. Before
+ * sign-in nothing shows while the switch is off: jobgate-v7 is being measured on
+ * that view, and an exit next to the form would change what it measures.
+ */
+export default function JobListingHints({ job, locale, beforeSignIn = false }: JobListingHintsProps) {
   const factsEnabled = useJobGateFacts();
+  const hidden = beforeSignIn && !factsEnabled;
+  const comparatorHref = hidden ? null : jobComparatorHref(job, locale);
   const facts = factsEnabled ? extractJobPostingFacts(job) : null;
   const factLines = facts ? [
     facts.workload && t('jobBoard.facts.workload', { value: facts.workload }),
@@ -36,7 +44,7 @@ export default function JobListingHints({ job, locale }: JobListingHintsProps) {
     }),
     facts.experienceYears && t('jobBoard.facts.experience', { years: String(facts.experienceYears) }),
   ].filter(Boolean) as string[] : [];
-  const oldRegimeNotice = isOutsideOldRegimeCantons(job.canton);
+  const oldRegimeNotice = !hidden && isOutsideOldRegimeCantons(job.canton);
 
   if (!comparatorHref && factLines.length === 0 && !oldRegimeNotice) return null;
   return (

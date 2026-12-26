@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import JobListingHints from '../components/community/JobListingHints';
@@ -68,5 +68,25 @@ describe('JobListingHints', () => {
     getConfigValue.mockResolvedValueOnce('true');
     render(<JobListingHints job={job} locale="it" />);
     expect((await screen.findByTestId('job-listing-facts')).textContent).toContain('80%');
+  });
+
+  it.each(['TI', 'ZH'])('renders nothing above the sign-in form of a %s job while the switch is off', async (canton) => {
+    getConfigValue.mockClear();
+    const { container } = render(<JobListingHints job={{ ...job, canton }} locale="it" beforeSignIn />);
+    await vi.waitFor(() => expect(getConfigValue).toHaveBeenCalledWith('JOB_GATE_FACTS'));
+    await act(async () => {});
+    expect(container.innerHTML).toBe('');
+  });
+
+  it('shows the whole block above the sign-in form when the switch is on', async () => {
+    getConfigValue.mockResolvedValueOnce('true');
+    render(<JobListingHints job={job} locale="it" beforeSignIn />);
+    expect((await screen.findByTestId('job-listing-facts')).textContent).toContain('80%');
+    expect(screen.getByRole('link').getAttribute('rel')).toBe('nofollow');
+  });
+
+  it('shows the old-regime notice at once after sign-in', () => {
+    render(<JobListingHints job={{ ...job, canton: 'ZH' }} locale="it" />);
+    expect(screen.getByTestId('job-old-regime-notice')).toBeTruthy();
   });
 });
