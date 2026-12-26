@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-26T05:24:42.665Z",
+  "generatedAt": "2026-12-26T05:44:42.674Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -54186,6 +54186,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-20T22:17:07.296Z"
     },
+    "guidle:AfADyVi::423f4830ab3fc6d426257d5d87dce6c03c7edf0699e4a9aa0d41cdd7471c88d3": {
+      "id": "guidle:AfADyVi",
+      "sourceDescriptionHash": "423f4830ab3fc6d426257d5d87dce6c03c7edf0699e4a9aa0d41cdd7471c88d3",
+      "description": "A La Chaux-de-Fonds, la mostra presenta una raccolta legata a Maurice Sandoz e alla Fondation Edouard et Maurice Sandoz. Vi si trovano oggetti di valore e meccanismi elaborati, insieme a creazioni di orologiai, smaltatori, miniaturisti, orafi e costruttori di automi.",
+      "descriptionByLocale": {
+        "it": "A La Chaux-de-Fonds, la mostra presenta una raccolta legata a Maurice Sandoz e alla Fondation Edouard et Maurice Sandoz. Vi si trovano oggetti di valore e meccanismi elaborati, insieme a creazioni di orologiai, smaltatori, miniaturisti, orafi e costruttori di automi.",
+        "en": "In La Chaux-de-Fonds, the exhibition presents a collection associated with Maurice Sandoz and the Fondation Edouard et Maurice Sandoz. It features valued objects and intricate mechanisms, alongside creations by watchmakers, enamellers, miniaturists, goldsmiths and automaton makers.",
+        "de": "In La Chaux-de-Fonds zeigt die Ausstellung eine Sammlung, die mit Maurice Sandoz und der Fondation Edouard et Maurice Sandoz verbunden ist. Zu sehen sind wertvolle Gegenstände und ausgeklügelte Mechanismen sowie Werke von Uhrmachern, Emailkünstlern, Miniaturisten, Goldschmieden und Automatenbauern.",
+        "fr": "À La Chaux-de-Fonds, l’exposition présente une collection liée à Maurice Sandoz et à la Fondation Edouard et Maurice Sandoz. Elle rassemble des objets de valeur et des mécanismes élaborés, ainsi que des créations d’horlogers, d’émailleurs, de miniaturistes, d’orfèvres et de fabricants d’automates."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T05:35:18.744Z"
+    },
     "guidle:AfAECBX::8d7501a6f7d9bb1963baebf80331a8b408ac548d20c196e9b634761f5c43c017": {
       "id": "guidle:AfAECBX",
       "sourceDescriptionHash": "8d7501a6f7d9bb1963baebf80331a8b408ac548d20c196e9b634761f5c43c017",
@@ -64280,6 +64294,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-12T22:37:51.807Z"
     },
+    "guidle:AJq5vR8::b5d5e54ece91505d24ef5ec7073d6c04454d5dbb23d8f96ab444dc0d46393ea7": {
+      "id": "guidle:AJq5vR8",
+      "sourceDescriptionHash": "b5d5e54ece91505d24ef5ec7073d6c04454d5dbb23d8f96ab444dc0d46393ea7",
+      "description": "A La Chaux-de-Fonds, l’esposizione prende spunto dalla dismissione del cimitero des Éplatures, dove le tombe vengono rimosse e i resti riesumati. Julie Houriet Salomon e Virginie Rebetez utilizzano archivi, testimonianze, sculture e fotografie per raccontare le vite legate a quel luogo e metterle in relazione con il presente.",
+      "descriptionByLocale": {
+        "it": "A La Chaux-de-Fonds, l’esposizione prende spunto dalla dismissione del cimitero des Éplatures, dove le tombe vengono rimosse e i resti riesumati. Julie Houriet Salomon e Virginie Rebetez utilizzano archivi, testimonianze, sculture e fotografie per raccontare le vite legate a quel luogo e metterle in relazione con il presente.",
+        "en": "In La Chaux-de-Fonds, the exhibition explores the decommissioning of the Éplatures cemetery, including the removal of graves and the exhumation of remains. Julie Houriet Salomon and Virginie Rebetez use archives, accounts, sculpture, and photography to present lives connected to the site and relate them to the present.",
+        "de": "In La Chaux-de-Fonds nimmt die Ausstellung die Auflösung des Friedhofs des Éplatures in den Blick, bei der Gräber entfernt und sterbliche Überreste exhumiert werden. Julie Houriet Salomon und Virginie Rebetez verbinden Archivmaterial, Erzählungen, Skulpturen und Fotografien, um an die mit diesem Ort verbundenen Leben zu erinnern und Vergangenheit und Gegenwart aufeinander zu beziehen.",
+        "fr": "À La Chaux-de-Fonds, l’exposition aborde la désaffectation du cimetière des Éplatures, avec le retrait des sépultures et l’exhumation des restes. Julie Houriet Salomon et Virginie Rebetez s’appuient sur des archives, des récits, des sculptures et des photographies pour évoquer les personnes liées à ce lieu et faire dialoguer passé et présent."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T05:35:41.278Z"
+    },
     "guidle:AJQ9ns6::a9da24d25414daea449d86183b89a6e0a874680a036dcae82d1c4f89815cab82": {
       "id": "guidle:AJQ9ns6",
       "sourceDescriptionHash": "a9da24d25414daea449d86183b89a6e0a874680a036dcae82d1c4f89815cab82",
@@ -66029,6 +66057,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-20T15:16:45.517Z"
+    },
+    "guidle:AkehNnA::131ba1f1b56ca6deb694e28d73883579ab59cb0f8fcebb6a547b05aeec0a4ec2": {
+      "id": "guidle:AkehNnA",
+      "sourceDescriptionHash": "131ba1f1b56ca6deb694e28d73883579ab59cb0f8fcebb6a547b05aeec0a4ec2",
+      "description": "Mahé è un comico e l’evento è classificato tra gli altri eventi. L’appuntamento si tiene al Théâtre du Martolet.",
+      "descriptionByLocale": {
+        "it": "Mahé è un comico e l’evento è classificato tra gli altri eventi. L’appuntamento si tiene al Théâtre du Martolet.",
+        "en": "Mahé is a comedian, and the event is listed under other events. It takes place at Théâtre du Martolet.",
+        "de": "Mahé ist Comedian; der Eintrag ordnet die Veranstaltung den sonstigen Veranstaltungen zu. Sie findet im Théâtre du Martolet statt.",
+        "fr": "Mahé est humoriste, et l’événement figure parmi les autres événements. Il se déroule au Théâtre du Martolet."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T05:40:58.915Z"
     },
     "guidle:AKeiKcU::30d7d8fac9678608892cc66c0a3dea2c3bd046d32034be746884b17b2a5d8b87": {
       "id": "guidle:AKeiKcU",
@@ -192492,6 +192534,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T21:30:10.159Z"
     },
+    "myswitzerland:bfc1bd71f86b440eb351007a8739ff42::fae46ddbf880f95c0898150b3790d380a141be7eed3fe93cc8b980c0acebc45f": {
+      "id": "myswitzerland:bfc1bd71f86b440eb351007a8739ff42",
+      "sourceDescriptionHash": "fae46ddbf880f95c0898150b3790d380a141be7eed3fe93cc8b980c0acebc45f",
+      "description": "L’appuntamento considera la storia svizzera dal punto di vista delle donne. Per secoli le svizzere non poterono esercitare diritti civili e politici, pur restando una parte fondamentale della società.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento considera la storia svizzera dal punto di vista delle donne. Per secoli le svizzere non poterono esercitare diritti civili e politici, pur restando una parte fondamentale della società.",
+        "en": "Women’s experiences provide the perspective for this account of Switzerland’s past. Although excluded from civic and political rights for centuries, they remained important contributors to social life.",
+        "de": "Die Veranstaltung richtet den Blick auf Frauen in der Geschichte der Schweiz. Obwohl ihnen über Jahrhunderte politische und bürgerliche Rechte verwehrt blieben, waren Schweizerinnen weiterhin wichtige Kräfte im sozialen Gefüge.",
+        "fr": "L’événement aborde le passé suisse en prenant les femmes comme point de vue. Écartées des droits civils et politiques pendant des siècles, elles ont néanmoins occupé une place importante dans la société."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-26T05:37:56.944Z"
+    },
     "myswitzerland:bfc51820160545aea4599460fe7dd0a8::a00cd0d366afcff1c40d6f5147f499975dcab41687e2ebbe257d2b8be4e0d679": {
       "id": "myswitzerland:bfc51820160545aea4599460fe7dd0a8",
       "sourceDescriptionHash": "a00cd0d366afcff1c40d6f5147f499975dcab41687e2ebbe257d2b8be4e0d679",
@@ -244036,7 +244092,7 @@
       "sourceDescriptionHash": "490111dfe6bd2a3b16a62358c413b39191ada5ee33720a6f074db413fe5447b3",
       "code": "sentence-count",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T05:18:44.052Z",
+      "lastAttemptAt": "2026-12-26T05:37:04.528Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244091,15 +244147,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-27T23:28:07.661Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AfADyVi::423f4830ab3fc6d426257d5d87dce6c03c7edf0699e4a9aa0d41cdd7471c88d3": {
-      "id": "guidle:AfADyVi",
-      "sourceDescriptionHash": "423f4830ab3fc6d426257d5d87dce6c03c7edf0699e4a9aa0d41cdd7471c88d3",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T05:18:57.010Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244526,15 +244573,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AJq5vR8::b5d5e54ece91505d24ef5ec7073d6c04454d5dbb23d8f96ab444dc0d46393ea7": {
-      "id": "guidle:AJq5vR8",
-      "sourceDescriptionHash": "b5d5e54ece91505d24ef5ec7073d6c04454d5dbb23d8f96ab444dc0d46393ea7",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T03:22:18.832Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AJQHEvE::5dcbc0f535fce2879720cda31ad2dfec52292eda350c0d4d534ccac38bd98a51": {
       "id": "guidle:AJQHEvE",
       "sourceDescriptionHash": "5dcbc0f535fce2879720cda31ad2dfec52292eda350c0d4d534ccac38bd98a51",
@@ -244548,8 +244586,8 @@
       "id": "guidle:AJSCQfN",
       "sourceDescriptionHash": "310a9a2b4d1e1f477e8ba1ebbd6c4a942103e2a9a911248bd2682c80d2cff97f",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T03:19:14.553Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T05:34:51.995Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -244595,15 +244633,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-13T16:38:07.549Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AkehNnA::131ba1f1b56ca6deb694e28d73883579ab59cb0f8fcebb6a547b05aeec0a4ec2": {
-      "id": "guidle:AkehNnA",
-      "sourceDescriptionHash": "131ba1f1b56ca6deb694e28d73883579ab59cb0f8fcebb6a547b05aeec0a4ec2",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T03:19:14.211Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245709,8 +245738,8 @@
       "id": "guidle:ATFt9Un",
       "sourceDescriptionHash": "460f2c7c649c04f23342092e8cd2019acce0af685cc539cef9e2ef0528281ff6",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-26T03:18:30.102Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-26T05:40:41.078Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246565,7 +246594,7 @@
       "sourceDescriptionHash": "46195c949f040485fa54ff58e06b8442b877136675f9209579a52dddfed1e6a6",
       "code": "new-name",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T05:21:08.350Z",
+      "lastAttemptAt": "2026-12-26T05:37:51.087Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249598,7 +249627,7 @@
       "sourceDescriptionHash": "ab5c6cc2bd36144b431b72a96aa445457154697f78003314f85691e14aa189bd",
       "code": "new-name",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T05:20:39.455Z",
+      "lastAttemptAt": "2026-12-26T05:36:16.781Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249680,15 +249709,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T20:33:00.191Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:bfc1bd71f86b440eb351007a8739ff42::fae46ddbf880f95c0898150b3790d380a141be7eed3fe93cc8b980c0acebc45f": {
-      "id": "myswitzerland:bfc1bd71f86b440eb351007a8739ff42",
-      "sourceDescriptionHash": "fae46ddbf880f95c0898150b3790d380a141be7eed3fe93cc8b980c0acebc45f",
-      "code": "new-name",
-      "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T05:19:38.101Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252008,9 +252028,9 @@
     "tio-agenda:65480::806a4aecde014425250aaf94389f812b880ee8f968ced66625bbede19e47c97a": {
       "id": "tio-agenda:65480",
       "sourceDescriptionHash": "806a4aecde014425250aaf94389f812b880ee8f968ced66625bbede19e47c97a",
-      "code": "new-number",
+      "code": "sentence-count",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-26T05:19:59.531Z",
+      "lastAttemptAt": "2026-12-26T05:35:36.799Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }
