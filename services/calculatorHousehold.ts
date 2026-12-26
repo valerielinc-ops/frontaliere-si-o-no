@@ -3,7 +3,7 @@
  * (`calculationService`, caricato a richiesta con le tariffe) perche' servono
  * anche allo stato iniziale, ai link condivisi e ai campi del modulo.
  */
-import type { SimulationInputs } from '@/types';
+import type { SimulationInputs } from '../types';
 
 type Household = Pick<SimulationInputs, 'maritalStatus' | 'children' | 'spouseWorks' | 'familyMembers' | 'otherParentWork'>;
 export type OtherParentWork = NonNullable<SimulationInputs['otherParentWork']>;
