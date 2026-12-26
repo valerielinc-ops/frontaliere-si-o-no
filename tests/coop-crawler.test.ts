@@ -39,6 +39,19 @@ import {
   extractCoopFamilyPageDetails,
 } from '../scripts/lib/coop-job-parser.mjs';
 
+vi.mock('../scripts/lib/prospective-platform-fetch.mjs', async (importOriginal) => {
+  const module = await importOriginal<typeof import('../scripts/lib/prospective-platform-fetch.mjs')>();
+  let time = Date.now();
+  return {
+    ...module,
+    prospectivePlatformFetch: (fetchImpl: typeof fetch, options = {}) => module.prospectivePlatformFetch(fetchImpl, {
+      ...options,
+      now: () => time,
+      wait: async (ms: number) => { time += ms; },
+    }),
+  };
+});
+
 const frenchDetailFixture = JSON.parse(
   fs.readFileSync(path.resolve(import.meta.dirname, 'fixtures', 'coop-french-detail.json'), 'utf8'),
 );
