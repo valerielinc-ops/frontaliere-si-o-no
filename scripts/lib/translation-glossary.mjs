@@ -661,10 +661,15 @@ export function restoreProtectedTokens(text = '', tokens = [], targetLang = '', 
 
   if (list.length) {
     const dropped = list.filter((_t, i) => !seen.has(i));
-    if (dropped.some((token) => token.municipality && !out.includes(token.raw))) return '';
+    const droppedMunicipality = dropped.find((token) => token.municipality);
     const droppedGender = dropped.find((token) => !token.municipality);
     if (droppedGender && fieldType === 'title' && out && !hasGenderTrigraph(out)) {
       out = `${out} ${genderTrigraphForLocale(targetLang, { ...droppedGender, bracketed: true })}`.trim();
+    }
+    if (droppedMunicipality && hasMeaningfulText(out)) {
+      const place = droppedMunicipality.raw;
+      const placeBoundary = new RegExp(`(?:^|[^\\p{L}\\p{N}])${escapeRegExp(place)}(?![\\p{L}\\p{N}])`, 'u');
+      if (!placeBoundary.test(out)) out = `${out.trimEnd().replace(/\s*[–—|-]$/u, '')} — ${place}`;
     }
   }
   return out;

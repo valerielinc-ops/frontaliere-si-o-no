@@ -1184,7 +1184,8 @@ it('protects a Swiss municipality in the location slot of new titles', () => {
   expect(text).toBe('Mechanische Wartung ZQX0XQZ ZQX1XQZ');
   expect(restoreProtectedTokens('Manutenzione meccanica ZQX0XQZ ZQX1XQZ', tokens, 'it'))
     .toBe('Manutenzione meccanica (m/f/d) Meilen');
-  expect(restoreProtectedTokens('Manutenzione meccanica ZQX0XQZ', tokens, 'it')).toBe('');
+  expect(restoreProtectedTokens('Manutenzione meccanica ZQX0XQZ', tokens, 'it'))
+    .toBe('Manutenzione meccanica (m/f/d) — Meilen');
   expect(maskProtectedTokens('Mechanische Wartung und Meilen', { protectTitleLocation: true }).tokens).toEqual([]);
 });
 
