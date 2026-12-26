@@ -500,7 +500,17 @@ export function prepareCompatPathsForTracking(tracking, options) {
   return prepareCompatPaths(trackingCompatPaths(tracking), options);
 }
 
-/** Stage a compat update without materializing the entire accumulator. */
+/**
+ * Stage a compat update without materializing the entire accumulator.
+ * @param {Iterable<unknown>} incomingPaths
+ * @param {{
+ *   rootDir?: string,
+ *   dryRun?: boolean,
+ *   lastUpdated?: string,
+ *   keepPath?: (value: string) => boolean,
+ *   normalizeExistingPath?: (value: string) => string,
+ * }} [options]
+ */
 export async function prepareCompatPaths(
   incomingPaths,
   {
