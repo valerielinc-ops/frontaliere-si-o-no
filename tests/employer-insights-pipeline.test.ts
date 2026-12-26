@@ -350,6 +350,18 @@ describe('employer insights event coverage', () => {
     expect(doc.ads[0]).toMatchObject({ eventsObserved: 0, applyClicks: 0 });
   });
 
+  it('reconciles grouped provider metrics with the retained emission count', () => {
+    const [doc] = build([
+      event({ event: 'page_view', emissionId: 'view-group', observed: 7, views: 7, persons: 3 }),
+      event({ emissionId: 'apply-group', observed: 4, clicks: 4, persons: 2 }),
+      event({ emissionId: '', observed: 3, clicks: 3, persons: 2 }),
+    ]);
+
+    expect(doc.totals).toMatchObject({ views: 1, visitors: 1, applyClicks: 4, applyClickUsers: 3 });
+    expect(doc.ads[0]).toMatchObject({ views: 1, applyClicks: 4, eventsObserved: 5 });
+    expect(doc.coverage).toMatchObject({ rawObserved: 14, observed: 5, attributed: 5, technicalDuplicatesRemoved: 9 });
+  });
+
   it('creates an ad from an apply event even when no pageview exists', () => {
     const [doc] = build([event({ jobSlug: 'role-en' })]);
 
