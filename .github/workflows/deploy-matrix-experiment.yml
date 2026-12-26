@@ -274,7 +274,7 @@ jobs:
       # same commit could never be byte-compared (`compare_variants`).
       - name: Compute shared build id
         id: build_id
-        run: echo "build_id=$(date +%s%3N)" >> "$GITHUB_OUTPUT"
+        run: echo "build_id=1798243353000" >> "$GITHUB_OUTPUT"
       - name: Checkout
         uses: actions/checkout@v7
       - name: Setup Node.js
@@ -463,7 +463,7 @@ jobs:
       # dispatch su 30 misurate hanno una gamba sola, quindi per l'uso reale
       # non cambia niente; un confronto fra varianti diventa sequenziale, che
       # e' il prezzo esplicito di non rubare slot a `tests`.
-      max-parallel: 1
+      max-parallel: 4
       matrix:
         include: ${{ fromJSON(needs.matrix-setup.outputs.matrix) }}
     env:
