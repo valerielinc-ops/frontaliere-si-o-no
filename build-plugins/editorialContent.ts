@@ -12,6 +12,7 @@
 import { AI_USE_STATEMENT } from '../packages/articles/engine/shared/aiDisclosure';
 import { getBankComparisonContent, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { renderRevenueModelHtml } from '../services/revenueDisclosure';
+import { renderSiteOwnerHtml } from '../services/siteOwner';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { renderSchoolCalendarSource, renderSchoolYearLinks } from './schoolCalendarLinks';
 import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
@@ -2858,6 +2859,7 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  // The one AI statement shared with the IT page, React /chi-siamo/ and articles.
  AI_USE_STATEMENT.en,
  renderRevenueModelHtml('en'),
+ ...renderSiteOwnerHtml('en', { heading: 's-o3IET6', link: 's-OsohZU' }),
  ],
  de: [
  'Frontaliere Ticino ist eine unabhängige Informationsplattform für Grenzgänger zwischen der Schweiz (Kanton Tessin) und Italien. Die Plattform bietet kostenlose Rechner, Vergleichstools, praktische Leitfäden und Stellenangebote — alle mit Daten aus offiziellen schweizerischen und italienischen Quellen gepflegt.',
@@ -2865,6 +2867,7 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  'Inhalte werden kontinuierlich aktualisiert, um Gesetzesänderungen, neue Steuersätze und sich weiterentwickelnde bilaterale Abkommen widerzuspiegeln. Die Plattform arbeitet unabhängig von Finanzinstituten, Versicherungsanbietern oder Arbeitgebern.',
  AI_USE_STATEMENT.de,
  renderRevenueModelHtml('de'),
+ ...renderSiteOwnerHtml('de', { heading: 's-o3IET6', link: 's-OsohZU' }),
  ],
  fr: [
  'Frontaliere Ticino est une plateforme d\'information indépendante pour les travailleurs frontaliers entre la Suisse (Canton du Tessin) et l\'Italie. La plateforme offre des calculateurs gratuits, des outils de comparaison, des guides pratiques et des offres d\'emploi — le tout alimenté par des données de sources officielles suisses et italiennes.',
@@ -2872,6 +2875,7 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  'Le contenu est mis à jour en continu pour refléter les changements législatifs, les nouveaux taux d\'imposition et l\'évolution des accords bilatéraux. La plateforme fonctionne indépendamment de toute institution financière, assureur ou employeur.',
  AI_USE_STATEMENT.fr,
  renderRevenueModelHtml('fr'),
+ ...renderSiteOwnerHtml('fr', { heading: 's-o3IET6', link: 's-OsohZU' }),
  ],
  },
 
