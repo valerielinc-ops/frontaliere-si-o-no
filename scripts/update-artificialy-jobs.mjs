@@ -570,6 +570,22 @@ function cleanStoredJobsOnSoftExit() {
   });
 }
 
+export async function writeArtificialySlice(jobs, observedJobs, retirementProof) {
+  if (!retirementProof.length) {
+    writeJobsCrawlerSlice(COMPANY_KEY, jobs, { observedJobs });
+    return;
+  }
+  await writeJobsCrawlerSliceVerified(COMPANY_KEY, jobs, {
+    observedJobs,
+    housekeepingProof: retirementProof,
+    // Complete, exact closure evidence is handled by the writer's proof path.
+    // A shrink that reaches this callback has no complete retirement proof.
+    validate: async () => {
+      throw new Error('[artificialy] Refusing shrink without exact JazzHR closure evidence for every removed row');
+    },
+  });
+}
+
 async function main() {
   setCrawlerStartTime();
   const counts = { discovered: null, parsed: null, lastFetchOutcome: null, abortKind: null };
@@ -645,17 +661,7 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isTargetJob) : [];
-  const writeOptions = { observedJobs: selected.items };
-  if (retirementProof.length) {
-    await writeJobsCrawlerSliceVerified(COMPANY_KEY, _sliceJobs, {
-      ...writeOptions,
-      housekeepingProof: retirementProof,
-      // The shared shrink recovery may only accept this run's tenant evidence.
-      validate: async (jobs) => jobs.map(() => ({ valid: true, reason: 'no-exact-jazzhr-closure' })),
-    });
-  } else {
-    writeJobsCrawlerSlice(COMPANY_KEY, _sliceJobs, writeOptions);
-  }
+  await writeArtificialySlice(_sliceJobs, selected.items, retirementProof);
   writeSummaryCrawlerSlice({
     key: COMPANY_KEY,
     label: 'Artificialy',
