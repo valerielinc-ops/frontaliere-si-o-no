@@ -1,34 +1,7 @@
+import { CANTON_NEIGHBORS } from '../../services/cantonNeighbors';
 import { jobMatchesSectorFallback, type SectorFallbackJob } from '../jobSectorLanding';
 import type { SectorHubKey } from './jobSectorPaths';
 import { SECTOR_HUB_SIBLINGS } from './sectorHubClusters';
-
-// URL groups BASILEA and APPENZELLO combine the borders of their members.
-const CANTON_NEIGHBORS: Record<string, readonly string[]> = {
-  AG: ['BASILEA', 'BE', 'LU', 'SO', 'ZG', 'ZH'],
-  APPENZELLO: ['SG'],
-  BASILEA: ['AG', 'JU', 'SO'],
-  BE: ['AG', 'FR', 'JU', 'LU', 'NE', 'NW', 'OW', 'SO', 'UR', 'VD', 'VS'],
-  FR: ['BE', 'NE', 'VD'],
-  GE: ['VD'],
-  GL: ['GR', 'SG', 'SZ', 'UR'],
-  GR: ['GL', 'SG', 'TI', 'UR'],
-  JU: ['BASILEA', 'BE', 'NE', 'SO'],
-  LU: ['AG', 'BE', 'NW', 'OW', 'SZ', 'ZG'],
-  NE: ['BE', 'FR', 'JU', 'VD'],
-  NW: ['BE', 'LU', 'OW', 'SZ', 'UR'],
-  OW: ['BE', 'LU', 'NW', 'UR'],
-  SG: ['APPENZELLO', 'GL', 'GR', 'SZ', 'TG', 'ZH'],
-  SH: ['TG', 'ZH'],
-  SO: ['AG', 'BASILEA', 'BE', 'JU'],
-  SZ: ['GL', 'LU', 'NW', 'SG', 'UR', 'ZG', 'ZH'],
-  TG: ['SG', 'SH', 'ZH'],
-  TI: ['GR', 'UR', 'VS'],
-  UR: ['BE', 'GL', 'GR', 'NW', 'OW', 'SZ', 'TI', 'VS'],
-  VD: ['BE', 'FR', 'GE', 'NE', 'VS'],
-  VS: ['BE', 'TI', 'UR', 'VD'],
-  ZG: ['AG', 'LU', 'SZ', 'ZH'],
-  ZH: ['AG', 'SG', 'SH', 'SZ', 'TG', 'ZG'],
-};
 
 // Extend the editorial sibling map only for hubs outside its coverage.
 const EXTRA_RELATED_SECTORS: Partial<Record<SectorHubKey, readonly SectorHubKey[]>> = {
