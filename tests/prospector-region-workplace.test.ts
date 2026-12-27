@@ -97,6 +97,20 @@ describe('an ad that names an area instead of a town', () => {
     expect(resolveLabel(`Arbeitsort - ${workplace}`).explicitlyForeign).toBe(false);
   });
 
+  it.each([
+    ['Zürich', 'Ausland'],
+    ['Ausland', 'Zürich'],
+    ['Zürich', 'Konstanz, Deutschland'],
+    ['Zürich', 'Deutschland'],
+  ])('keeps the Swiss workplace of an ad that lists «%s» and «%s»', (first, second) => {
+    expect(resolveLabel(`Arbeitsort - ${first}\nArbeitsort - ${second}`))
+      .toMatchObject({ geography: { location: 'Zürich', canton: 'ZH' }, explicitlyForeign: false });
+  });
+
+  it('does not disown an ad with a Swiss street address beside an abroad line', () => {
+    expect(resolveLabel('Arbeitsort - 8000 Zürich\nArbeitsort - Ausland').explicitlyForeign).toBe(false);
+  });
+
   it('does the same for a region written in a structured field', () => {
     expect(resolveDetailOrListingSwissGeography(
       {}, { location: 'Ostschweiz' }, { officialEmployerSiteLocation: employer },
@@ -126,6 +140,15 @@ describe('the second geography check of a spec parser', () => {
     );
     if (!fields) return; // the runtime itself did not place it
     expect(parserPlacement(fields)).toMatchObject({ location: fields.location, canton: fields.canton });
+  });
+
+  it('refuses a runtime verdict on a row that carries a foreign country', () => {
+    const row = { location: 'Region Aargau', canton: 'AG', locationEvidence: { source: 'offer' } };
+    expect(resolveSpecRowSwissGeography({ ...row, addressCountry: 'DE' })).toBeNull();
+    expect(resolveSpecRowSwissGeography({ ...row, country: 'Deutschland' })).toBeNull();
+    for (const addressCountry of ['CH', 'Schweiz', 'Suisse', 'Svizzera', 'Switzerland', '']) {
+      expect(resolveSpecRowSwissGeography({ ...row, addressCountry })).toMatchObject({ canton: 'AG' });
+    }
   });
 
   it('judges a row without a runtime verdict as before', () => {

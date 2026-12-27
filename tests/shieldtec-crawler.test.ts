@@ -179,6 +179,25 @@ describe('SHIELDTEC vacancy pages', () => {
     ]);
   });
 
+  it.each(['Sevelen, SG', 'Sevelen, Suisse', 'Sevelen, Svizzera', 'Sevelen, Schweiz'])(
+    'reads «%s» as a Swiss workplace', async (place) => {
+      const { vacancies } = await crawl({ anlagenfuehrer: page('Anlagenführer (m/w/d)', `Ab sofort | ${place}`) });
+      expect(vacancies.map((row: any) => [row.location, row.canton, row.country])).toEqual([['Sevelen', 'SG', 'CH']]);
+    },
+  );
+
+  // `FR` is France or Fribourg: a town outside that canton decides neither.
+  it('neither places nor disowns a town that is not in the canton written', async () => {
+    const { vacancies, observation } = await crawl({
+      anlagenfuehrer: page('Anlagenführer (m/w/d)', 'Ab sofort | Sevelen, SG'),
+      lyon: page('Logistics Coordinator (m/w/d)', 'Ab sofort | Lyon, FR'),
+    });
+    expect(vacancies).toHaveLength(1);
+    expect(observation.expectedFilters.source_geography).toBe(0);
+    expect(observation.dropCounts.source_backed_geography_missing).toBe(1);
+    expect(vacancies.listedVacancyUrls).toHaveLength(2);
+  });
+
   it('does not place a page without the workplace line on the footer address', async () => {
     const { vacancies } = await crawl({
       anlagenfuehrer: page('Anlagenführer (m/w/d)', 'Ab sofort'),

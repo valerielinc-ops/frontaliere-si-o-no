@@ -518,6 +518,8 @@ export function resolveSpecRowSwissGeography(row, evidence = row) {
   const location = String(row?.location || '').replace(/\s+/g, ' ').trim();
   if (!canton || !location) return resolveSourceBackedSwissGeography(evidence);
   const addressCountry = String(row.addressCountry || row.country || '').trim();
+  // The runtime places no foreign row: a foreign country here contradicts it.
+  if (addressCountry && !isSwissCountry(addressCountry)) return null;
   const postalCode = String(row.postalCode || '').trim();
   const streetAddress = String(row.streetAddress || '').trim();
   return {
@@ -888,6 +890,12 @@ const SEVERAL_PLACES_RX = /[ \t]+[-–—/&][ \t]+|[ \t]+(?:und|oder)[ \t]+/i;
 // A workplace line that says «abroad» without naming the country.
 const ABROAD_VALUE_RX = /^(?:(?:im[ \t]+)?ausland|(?:all['’])?estero|(?:à[ \t]+l['’])?[ée]tranger|abroad)\.?$/i;
 
+const workplaceParts = (value) => value.split(/[,;|/()]+|[ \t]+(?:[-–—&]|und|oder)[ \t]+/i)
+  .map((part) => part.trim()).filter(Boolean);
+
+const isSwissPlace = (part) => isSwissMultiCantonArea(part)
+  || Boolean(evaluateSourceBackedSwissGeography([{ location: part, addressCountry: '' }]).geography);
+
 /**
  * A line with a street, a postal code or a list is not read for a canton, but
  * it still declares a workplace abroad when it ends on a foreign country name
@@ -895,14 +903,12 @@ const ABROAD_VALUE_RX = /^(?:(?:im[ \t]+)?ausland|(?:all['’])?estero|(?:à[ \t
  * names only: the canton code of `5734 Reinach AG` reads like a country code.
  */
 function endsAbroad(value) {
-  const parts = value.split(/[,;|/()]+|[ \t]+(?:[-–—&]|und|oder)[ \t]+/i)
-    .map((part) => part.trim()).filter(Boolean);
+  const parts = workplaceParts(value);
   const country = parts.at(-1) || '';
   return /^\p{L}[\p{L} .'’-]{3,}$/u.test(country)
     && hasOnlyExplicitForeignCountry(country)
     && hasOnlyExplicitForeignCountry(value)
-    && !parts.slice(0, -1).some((part) => isSwissMultiCantonArea(part)
-      || evaluateSourceBackedSwissGeography([{ location: part, addressCountry: '' }]).geography);
+    && !parts.slice(0, -1).some(isSwissPlace);
 }
 
 const declaredSeveralCantons = (declaredRegion) => ({
@@ -933,27 +939,33 @@ function workplaceValueDecision(value) {
  */
 function labelledWorkplaceDecision(...descriptions) {
   const places = new Map();
-  const written = [];
+  let unreadSwissLine = false;
   for (const description of descriptions) {
     for (const [, value] of String(description || '').matchAll(WORKPLACE_LINE_RX)) {
       const unread = /[\d,|]/.test(value);
-      const decision = ABROAD_VALUE_RX.test(value) || (unread && endsAbroad(value))
+      const abroad = ABROAD_VALUE_RX.test(value) || (unread && endsAbroad(value));
+      if (unread && !abroad) {
+        unreadSwissLine ||= workplaceParts(value).some(isSwissPlace);
+        continue;
+      }
+      const decision = abroad
         ? { ...noGeography(), explicitlyForeign: true, hasDeclaredLocation: true }
-        : !unread && workplaceValueDecision(value);
+        : workplaceValueDecision(value);
       if (!decision) continue;
       const key = decision.geography?.canton || value.toLowerCase();
-      if (!places.has(key)) written.push(value);
-      places.set(key, decision);
+      places.set(key, { decision, written: places.get(key)?.written || value });
     }
   }
   if (places.size === 0) return noGeography();
-  const [first] = places.values();
-  if (places.size === 1) return first;
-  // Several lines naming different places: none of them is picked.
   const readings = [...places.values()];
-  return readings.some((decision) => decision.explicitlyForeign)
-    ? { ...noGeography(), hasDeclaredLocation: true }
-    : declaredSeveralCantons(written.join(' - '));
+  // A foreign line beside a Swiss one leaves the Swiss workplace standing.
+  const swiss = readings.filter(({ decision }) => !decision.explicitlyForeign);
+  if (swiss.length === 1) return swiss[0].decision;
+  // Several Swiss lines naming different places: none of them is picked.
+  if (swiss.length > 1) return declaredSeveralCantons(swiss.map(({ written }) => written).join(' - '));
+  // A Swiss address the reader skips stands too: the abroad line decides nothing.
+  if (unreadSwissLine) return noGeography();
+  return readings.length === 1 ? readings[0].decision : { ...noGeography(), hasDeclaredLocation: true };
 }
 
 /**
