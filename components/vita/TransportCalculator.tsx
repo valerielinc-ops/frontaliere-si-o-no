@@ -42,7 +42,7 @@ const transportOptions: TransportOption[] = [
 ];
 
 const TransportCalculator: React.FC = () => {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const [kmOneWay, setKmOneWay] = useState<number>(30);
  const [workDaysPerMonth, setWorkDaysPerMonth] = useState<number>(20);
  const [fuelPriceCH, setFuelPriceCH] = useState<number>(toPrice(carFuel?.swiss?.pricePerLitreCHF ?? FALLBACK_FUEL_PRICE_CH)); // CHF/litro benzina
@@ -185,7 +185,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: null
  }
  ].sort((a, b) => a.costPerMonth - b.costPerMonth);
- }, [kmOneWay, workDaysPerMonth, fuelPriceIT, fuelPriceCH, consumptionPer100km, tollsCost, parkingCost, t, locale]);
+ }, [kmOneWay, workDaysPerMonth, fuelPriceIT, fuelPriceCH, consumptionPer100km, tollsCost, parkingCost, t, locale, translationRevision]);
 
  const cheapest = results[0];
  const mostExpensive = results[results.length - 1];

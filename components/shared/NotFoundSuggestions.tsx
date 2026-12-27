@@ -103,7 +103,7 @@ const SECTION_KEYWORDS: Record<string, string[]> = {
 };
 
 const NotFoundSuggestions: React.FC<NotFoundSuggestionsProps> = ({ path, onNavigate }) => {
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const contentType = detectContentType(path);
  const keywords = useMemo(() => extractKeywords(path), [path]);
 
@@ -139,7 +139,7 @@ const NotFoundSuggestions: React.FC<NotFoundSuggestionsProps> = ({ path, onNavig
  }
 
  return top;
- }, [keywords, contentType, t]);
+ }, [keywords, contentType, t, translationRevision]);
 
  const contextMessage = contentType === 'job'
  ? t('notFound.jobExpired')

@@ -256,7 +256,7 @@ const Spinner: React.FC<{ tone: 'border-accent' | 'border-info' }> = ({ tone }) 
 // ─── Component ───────────────────────────────────────────────
 
 const MorningDashboard: React.FC = () => {
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const { user } = useAuth();
  const displayName = getUserDisplayName(user);
  const { weather, loading: weatherLoading, refresh: refreshWeather } = useWeather(user?.uid);
@@ -292,7 +292,7 @@ const MorningDashboard: React.FC = () => {
  unlockAchievement('first_visit');
  }, []);
 
- const greeting = useMemo(() => getGreeting(t), [currentTime, t]);
+ const greeting = useMemo(() => getGreeting(t), [currentTime, t, translationRevision]);
  const timeEmoji = useMemo(() => getTimeEmoji(), [currentTime]);
 
  const timeStr = currentTime.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });

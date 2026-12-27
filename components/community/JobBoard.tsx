@@ -2898,7 +2898,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  userProfile = null,
  initialFilterCanton = null,
 }) => {
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const [locale] = useLocale();
  const { variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const killSwitches = useKillSwitches();
@@ -4151,7 +4151,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   swisstopoAttribution: t('jobBoard.map.swisstopoAttribution'),
   commonsAttribution: t('jobBoard.map.commonsAttribution'),
   symbolSource: t('jobBoard.map.symbolSource'),
- }), [t]);
+ }), [t, translationRevision]);
  const buildSwissCityMapHref = useCallback((cantonCode: string, cityName: string) => (
   buildSwissCityMapRoute(cantonCode, cityName, locale)
  ), [locale]);
@@ -4740,7 +4740,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ...((sectorLabel || categoryLabel) ? { role: sectorLabel || categoryLabel } : {}),
    ...(place ? { place } : {}),
   };
- }, [selectedJob, initialFilterCanton, locale, locationSlugFilter, boardRouteAlertLocation, selectedLocation, uniqueLocalities, selectedCategory, selectedSector, t]);
+ }, [selectedJob, initialFilterCanton, locale, locationSlugFilter, boardRouteAlertLocation, selectedLocation, uniqueLocalities, selectedCategory, selectedSector, t, translationRevision]);
 
  // Profession landing links use `?alert=1`; query state is reliable even if
  // SPA boot has already discarded the URL hash. Queue the open request before
@@ -5208,7 +5208,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // job-detail one-tap prompt already uses. The sector label is the next
  // strongest signal; free-text search remains the fallback.
  return categoryLabel || boardFilterAlertSectorLabel || searchQuery.trim();
- }, [boardFilterAlertSectorLabel, searchQuery, selectedCategory, t]);
+ }, [boardFilterAlertSectorLabel, searchQuery, selectedCategory, t, translationRevision]);
 
  // null = still checking (existing alerts / quota), false = hide, true = show.
  const [boardFilterAlertEligible, setBoardFilterAlertEligible] = useState<boolean | null>(null);
@@ -7308,7 +7308,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const relatedArticles = useMemo(() => {
  if (!selectedJob || !blogMetaReady || blogArticles.length === 0) return [];
  return getRelatedArticlesForJob(selectedJob, blogArticles, locale, t);
- }, [selectedJob, blogMetaReady, blogArticles, locale, t]);
+ }, [selectedJob, blogMetaReady, blogArticles, locale, t, translationRevision]);
 
  const detailDescription = useMemo(() => {
  if (!selectedJob) return '';
