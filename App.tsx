@@ -258,7 +258,6 @@ import {
   shouldKeepStaticFallbackOutsideRoot,
   STATIC_SNAPSHOT_OWNER_ATTR,
   claimStaticSnapshot,
-  mayReleaseJobBoardSnapshotUnasked,
 } from '@/services/staticFallbackHandoff';
 import JobBoardSnapshotActions, { type JobBoardSnapshotTarget } from '@/components/community/JobBoardSnapshotActions';
 import { shouldWaitForJobBoardLcp } from '@/services/initialPaintBootstrap';
@@ -486,21 +485,6 @@ const App: React.FC = () => {
    afterRootCrossfade(() => setCantonTopicReadyKey(key));
  }, []);
  const [jobBoardSnapshotReadyPath, setJobBoardSnapshotReadyPath] = useState<string | null>(null);
- const markJobBoardSnapshotReady = useCallback(() => {
-   const route = parsePath(contextualPath).route;
-   const fallback = document.querySelector<HTMLElement>('main.seo-static-content.job-board-static-content');
-   const root = document.getElementById('root');
-   if (!fallback || root?.contains(fallback)
-     || !shouldKeepStaticFallbackOutsideRoot(
-       route,
-       'job-board',
-       true,
-       { keepJobBoardOutsideRoot: keepJobBoardSnapshotOutsideRoot },
-     )) return;
-   afterRootCrossfade(() => {
-     if (mayReleaseJobBoardSnapshotUnasked(window.scrollY)) setJobBoardSnapshotReadyPath(contextualPath);
-   });
- }, [contextualPath, keepJobBoardSnapshotOutsideRoot]);
  const cantonTopicRouteKey = blogSection.startsWith('canton-') && cantonTopic
    ? `${blogSection}:${cantonTopic}:${locale}`
    : null;
@@ -3514,7 +3498,6 @@ const App: React.FC = () => {
  initialFilterParams={jobBoardFilterParams}
  initialFilterCanton={typeof window !== 'undefined' ? (parsePath(window.location.pathname).route.jobBoardCanton ?? null) : null}
  onFilterParamsConsumed={() => setJobBoardFilterParams(null)}
- onInitialContentReady={markJobBoardSnapshotReady}
  onBoardRequested={openJobBoardFromSnapshot}
  snapshotReleased={jobBoardSnapshotReadyPath === contextualPath}
  snapshotOwnsBody={jobBoardStaticFallback}

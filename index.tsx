@@ -497,7 +497,11 @@ const bootstrapApp = async () => {
  rootElement.style.minHeight = '';
  }
 
- document.getElementById('loading-shell')?.remove();
+ const loadingShell = document.getElementById('loading-shell');
+ if (loadingShell) {
+   staticHandoff.adoptCalculatorScopeNotice(loadingShell, rootElement);
+   loadingShell.remove();
+ }
  };
 
  await mountApp();

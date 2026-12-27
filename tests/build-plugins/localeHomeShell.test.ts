@@ -20,6 +20,11 @@ import { buildFaqHubPath } from '../../data/faq-hub/routes';
 import { EVENTS_INDEX_PATH } from '../../scripts/lib/events-utils.mjs';
 import { calculatorIndexPath } from '../../services/calculatorIndexPath';
 import { buildPath, parsePath } from '../../services/router';
+import itCalculator from '../../services/locales/it-calculator';
+import enCalculator from '../../services/locales/en-calculator';
+import deCalculator from '../../services/locales/de-calculator';
+import frCalculator from '../../services/locales/fr-calculator';
+
 
 const LOCALES = ['en', 'de', 'fr'] as const;
 const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
@@ -126,4 +131,18 @@ describe('the Italian home directory', () => {
     }
     expect(rail).not.toMatch(/>(en|de|fr) [a-z]/);
   });
+});
+
+it.each([
+  ['it', itCalculator],
+  ['en', enCalculator],
+  ['de', deCalculator],
+  ['fr', frCalculator],
+] as const)('emits the authoritative %s calculator notice once before JavaScript', async (locale, dictionary) => {
+  const italian = await italianRoot();
+  const html = locale === 'it' ? italian : renderLocaleRootShell(italian, locale);
+  const notices = [...html.matchAll(/<p id="sh-calculator-regime-scope"[^>]*>([^<]*)<\/p>/g)];
+  expect(notices.map((match) => match[1])).toEqual([dictionary['calculator.regimeScope.notice']]);
+  expect(html.indexOf('id="loading-shell"')).toBeLessThan(notices[0].index!);
+  expect(notices[0].index!).toBeLessThan(html.indexOf('id="root"'));
 });

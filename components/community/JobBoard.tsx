@@ -106,7 +106,7 @@ import { findJobSearchCorrection } from '@/services/jobSearchTypo';
 import JobListingHints from '@/components/community/JobListingHints';
 import { groupIdenticalListings } from '@/services/jobListGrouping';
 import { jobSectorFamily, jobSectorFamilyLabel, jobSectorOptions } from '@/services/jobSectorFamily';
-import { jobListUrlParams, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
+import { jobListUrlParams, parseJobListSearchQuery, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
 import {
  addJobSearchLocationTokens,
  addJobBoardAutocompleteSuggestions,
@@ -889,7 +889,7 @@ interface JobBoardFilterParams {
 }
 
 interface JobBoardProps {
- /** Called after authoritative listing content commits over an external static snapshot. */
+ /** Notifies a host once the first authoritative view has committed. */
  onInitialContentReady?: () => void;
  /** The URL, or a list to put back, asks for what the static snapshot cannot show. */
  onBoardRequested?: () => void;
@@ -2170,8 +2170,7 @@ export function shouldRestoreJobBoardListState(
 function readSearchQueryFromUrl(): string {
  if (typeof window === 'undefined') return '';
  try {
- const params = new URLSearchParams(window.location.search || '');
- return String(params.get('q') || '').trim();
+ return parseJobListSearchQuery(new URLSearchParams(window.location.search));
  } catch {
  return '';
  }
@@ -6791,22 +6790,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
  || (snapshotReleased && fullLoadPending && !catalogLoadFailed);
  const initialContentReadyRef = useRef(false);
  useLayoutEffect(() => {
- // The slim first page is enough to paint the SPA, but not enough to release
- // the external snapshot: the authoritative catalog can still replace the
- // result set and card/ad geometry after the deferred interaction load.
- // If the first-page asset is unavailable, the full catalog can settle without
- // reader intent (for example while a CDN/deploy handoff is in progress). Keep
- // the static snapshot as the visible owner in that case; releasing it would
- // replace the already-painted LCP surface with the hidden SPA shell. Desktop
- // adopts the snapshot into #root, so it does not need the interaction gate.
- if (initialContentReadyRef.current
-   || (deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved)
-   || jobsLoading
-   || fullLoadPending
-   || jobs.length === 0
-   || resultsResolving) return;
- initialContentReadyRef.current = true;
- onInitialContentReady?.();
+  // Readiness is a notification. The listing snapshot changes ownership only
+  // through onBoardRequested or a dedicated control in App.
+  if (!onInitialContentReady
+    || initialContentReadyRef.current
+    || (deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved)
+    || jobsLoading
+    || fullLoadPending
+    || jobs.length === 0
+    || resultsResolving) return;
+  initialContentReadyRef.current = true;
+  onInitialContentReady();
  }, [deferJobBoardCatalogUntilInteraction, fullLoadPending, jobBoardInteractionObserved, jobs.length, jobsLoading, onInitialContentReady, resultsResolving]);
 
  // The canonical unfiltered TI/aggregate listing has a deterministic first
@@ -7217,13 +7211,18 @@ const JobBoard: React.FC<JobBoardProps> = ({
   restoreScrollPosition(saved.scrollY);
  }, [authResolved, isJobDetailView, jobsLoading, employerBrandPending, snapshotReleased, fullLoadPending, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
 
- // The served listing is unfiltered and by date: a filtered or sorted URL, or a
- // list to put back where the reader left it, can only be answered by the board.
+ // The snapshot is the first unfiltered page in date order. Searches, filters,
+ // sort, pagination and a saved position need the live board.
  useEffect(() => {
-  if (activeFilterCount > 0 || salaryRangeFilter.min !== null || sortMode !== 'relevance' || pendingListReturnRef.current) {
+  if (deferredSearchQuery.trim()
+   || activeFilterCount > 0
+   || salaryRangeFilter.min !== null
+   || sortMode !== 'relevance'
+   || page > 1
+   || pendingListReturnRef.current) {
    onBoardRequested?.();
   }
- }, [activeFilterCount, salaryRangeFilter.min, sortMode, onBoardRequested]);
+ }, [deferredSearchQuery, activeFilterCount, salaryRangeFilter.min, sortMode, page, onBoardRequested]);
 
  // Sync search query to URL (?q=) and track in GA4
  useEffect(() => {
