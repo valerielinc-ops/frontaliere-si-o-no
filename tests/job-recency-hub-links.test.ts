@@ -258,7 +258,11 @@ describe('compact list markup', () => {
     expect(html).not.toContain(BASE);
     expect(html).toContain('Cuoco &amp; pizzaiolo');
     expect(html).toContain('Rossi &quot;SA&quot;');
-    expect(html).toContain('min-height:44px');
+    expect(html.match(/min-height:44px/g)).toHaveLength(1);
+    expect(html.match(/<style>/g)).toHaveLength(1);
+    expect(html.match(/<li><a /g)).toHaveLength(2);
+    expect(html).toContain('content-visibility:auto;contain-intrinsic-size:auto 62px');
+    expect(html).toContain('<ul class="fjr">');
     expect(html).toContain('<h2');
     expect((html.match(/<a /g) || []).length).toBe(2);
   });
