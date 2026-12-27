@@ -29,9 +29,9 @@ on:
   workflow_dispatch:
     inputs:
       days:
-        description: 'Days horizon to crawl'
+        description: 'Days horizon to crawl for tio.ch'
         required: false
-        default: '21'
+        default: '180'
       dry_run:
         description: 'Keep the run preview-only unless explicitly disabled.'
         required: false
@@ -314,7 +314,7 @@ jobs:
         if: ${{ !inputs.myswitzerland_ids && !inputs.guidle_ids }}
         env:
           # Dispatch inputs reach the shell as DATA, never as script text.
-          INPUT_DAYS: ${{ github.event.inputs.days || '21' }}
+          INPUT_DAYS: ${{ github.event.inputs.days || '180' }}
           INPUT_TIO_IDS: ${{ inputs.tio_ids || '' }}
         run: |
           args=()
