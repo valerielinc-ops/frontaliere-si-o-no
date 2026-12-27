@@ -28,6 +28,8 @@
  *    an expired copy): the bridge would go to it, or the build would refuse it.
  */
 
+import { applyAttestedSlugOwnershipCorrection } from './slug-history-journal.mjs';
+
 /**
  * @typedef {{ key: string, reason: string,
  *   locales: Partial<Record<'it'|'en'|'de'|'fr', { from: string | string[], to: string }>>,
@@ -292,31 +294,5 @@ export function repairSourcePostingSlugOwnership(job) {
   if (!correction?.sourcePosting ||
       String(job.canton || '').toUpperCase() !== correction.sourcePosting.canton) return false;
 
-  const { locales } = correction;
-  const slots = Object.values(locales);
-  const matches = (slug, slot) => [slot.from].flat().includes(slug);
-  let changed = false;
-  const replacement = slots.find((slot) => matches(job.slug, slot));
-  if (replacement) {
-    job.slug = (locales.it || replacement).to;
-    changed = true;
-  }
-  for (const [locale, slot] of Object.entries(locales)) {
-    if (!matches(job.slugByLocale?.[locale], slot)) continue;
-    job.slugByLocale[locale] = slot.to;
-    changed = true;
-  }
-  const cleanHistory = (owner, key) => {
-    const history = owner[key];
-    if (!Array.isArray(history)) return;
-    const clean = history.filter((slug) => !slots.some((slot) => matches(slug, slot)));
-    if (clean.length === history.length) return;
-    owner[key] = clean;
-    changed = true;
-  };
-  cleanHistory(job, 'previousSlugs');
-  for (const locale of Object.keys(job.previousSlugsByLocale || {})) {
-    cleanHistory(job.previousSlugsByLocale, locale);
-  }
-  return changed;
+  return applyAttestedSlugOwnershipCorrection(job, correction);
 }
