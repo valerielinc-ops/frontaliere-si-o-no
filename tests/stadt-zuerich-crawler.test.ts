@@ -399,6 +399,41 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
       .map((url) => new URL(url).searchParams.get('career_job_req_id'))).toEqual(['99999']);
   }, 20_000);
 
+  it('reuses an exact official ref and URL attempt and rejects unresolved production snapshots', async () => {
+    const fetchMock = mockPortal({
+      indexOk: false,
+      currentOfficialHtml: CURRENT_OFFICIAL_FIXTURE,
+      currentIndexRefs: ['51726', '99999'],
+    });
+
+    await expect(fetchAllStadtZuerichJobs({
+      requireResolvedRefs: true,
+      fetchCurrentOfficialIndexPage: async () => '<a href="/jobs/de/gsz-99999.html">same detail</a>',
+      fetchCurrentDetailPage: async () => '',
+    })).rejects.toThrow('1/2 unresolved references');
+
+    const attempts = fetchMock.mock.calls.filter(([url]) => String(url).endsWith('/jobs/de/gsz-99999.html'));
+    expect(attempts).toHaveLength(1);
+  }, 20_000);
+
+  it('withholds a partial snapshot when the rendered detail attempt limit is exhausted', async () => {
+    const extraTiles = Array.from({ length: 25 }, (_, index) =>
+      tile(String(2100 + index), 'Test posting', String(61000 + index)));
+    mockPortal({
+      indexOk: false,
+      currentOfficialHtml: CURRENT_OFFICIAL_FIXTURE,
+      currentIndexRefs: ['51726'],
+      listingHtml: [tile('1101', 'Gärtner*in', '51726'), ...extraTiles].join(''),
+    });
+    const fetchCurrentDetailPage = vi.fn(async () => '');
+
+    await expect(fetchAllStadtZuerichJobs({
+      fetchCurrentOfficialIndexPage: async () => '',
+      fetchCurrentDetailPage,
+    })).rejects.toMatchObject({ code: 'ZURICH_DETAIL_BUDGET' });
+    expect(fetchCurrentDetailPage).toHaveBeenCalledTimes(24);
+  }, 30_000);
+
   it('parses only current official detail links bound to requested references', () => {
     const links = parseCurrentOfficialJobLinks(`
       <a href="/jobs/de/gsz-51726.html">wanted</a>
