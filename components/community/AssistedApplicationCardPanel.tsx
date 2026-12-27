@@ -86,6 +86,18 @@ export default function AssistedApplicationCardPanel({
     responseTimeoutRef.current = null;
   }, []);
 
+  const startResponseTimeout = useCallback(() => {
+    clearResponseTimeout();
+    responseTimeoutRef.current = window.setTimeout(() => {
+      responseTimeoutRef.current = null;
+      if (!submittingRef.current) return;
+      submittingRef.current = false;
+      setSubmitting(false);
+      setLocalError(t('jobBoard.assisted.card.errorNoResponse'));
+      onResponse('timeout', { reason: 'no_response' });
+    }, 60_000);
+  }, [clearResponseTimeout, onResponse, t]);
+
   // Switching payment options remounts SumUp; its old onLoad cannot make the new form ready.
   useEffect(() => {
     clearResponseTimeout();
@@ -116,7 +128,8 @@ export default function AssistedApplicationCardPanel({
       showForm();
     } else if (type === 'auth-screen') {
       // The bank's 3-D Secure step opens inside the form: show it (the bar would otherwise hide its button).
-      clearResponseTimeout();
+      // Give the challenge its own full response window; a silent provider must still release the button.
+      startResponseTimeout();
       showForm();
     } else if (type === 'fail' || type === 'error') {
       clearResponseTimeout();
@@ -130,7 +143,7 @@ export default function AssistedApplicationCardPanel({
     }
     onResponse(type, body);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clearResponseTimeout, onResponse, registering, t]);
+  }, [clearResponseTimeout, onResponse, registering, startResponseTimeout, t]);
 
   const markLoaded = useCallback((formOption: AssistedApplicationPaymentOption, formCheckoutId: string) => {
     setLoadedForms((previous) => (previous[formOption] === formCheckoutId ? previous : { ...previous, [formOption]: formCheckoutId }));
@@ -145,15 +158,7 @@ export default function AssistedApplicationCardPanel({
     setSubmitting(true);
     setLocalError(null);
     onSubmitStart?.();
-    clearResponseTimeout();
-    responseTimeoutRef.current = window.setTimeout(() => {
-      responseTimeoutRef.current = null;
-      if (!submittingRef.current) return;
-      submittingRef.current = false;
-      setSubmitting(false);
-      setLocalError(t('jobBoard.assisted.card.errorNoResponse'));
-      onResponse('timeout', { reason: 'no_response' });
-    }, 60_000);
+    startResponseTimeout();
     submitForm();
     showForm();
   };

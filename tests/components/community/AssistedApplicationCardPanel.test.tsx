@@ -375,17 +375,24 @@ describe('AssistedApplicationCardPanel', () => {
       expect(props.onResponse).toHaveBeenCalledWith('timeout', { reason: 'no_response' });
     });
 
-    it('stops the response timeout when SumUp opens the bank authentication screen', async () => {
-      renderPanel();
+    it('restarts the response timeout after SumUp opens the bank authentication screen', async () => {
+      const { props } = renderPanel();
       await formOnScreen();
       vi.useFakeTimers();
       const button = screen.getByTestId('assisted-application-card-submit');
       fireEvent.click(button);
+      act(() => vi.advanceTimersByTime(30_000));
       act(() => mount.mock.calls[0][0].onResponse('auth-screen', {}));
-      act(() => vi.advanceTimersByTime(120_000));
+      act(() => vi.advanceTimersByTime(59_999));
 
       expect(screen.queryByTestId('assisted-application-card-error')).toBeNull();
       expect(button).toBeDisabled();
+
+      act(() => vi.advanceTimersByTime(1));
+
+      expect(button).toBeEnabled();
+      expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorNoResponse');
+      expect(props.onResponse).toHaveBeenCalledWith('timeout', { reason: 'no_response' });
     });
   });
 });
