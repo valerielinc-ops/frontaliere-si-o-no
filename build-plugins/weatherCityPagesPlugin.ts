@@ -657,6 +657,7 @@ function wrapHtml(opts: WrapOpts & { distDir: string }): string {
     bodyHtml: `${bodyHtml}\n${hydrationScript}`,
     jsonLdScripts,
     distDir,
+    hubChrome: { hubKey: 'stats', activeSubTab: 'overview' },
   });
 }
 

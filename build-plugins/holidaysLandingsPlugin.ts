@@ -857,6 +857,7 @@ function renderPage(opts: {
     ],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'guida', activeSubTab: 'first-day' },
   });
 
   return { urlPath, html, wordCount };

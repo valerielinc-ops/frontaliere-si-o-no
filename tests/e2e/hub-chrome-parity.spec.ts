@@ -32,10 +32,10 @@ const PARITY_LANDINGS: ReadonlyArray<{
     expectedActiveSubTab: 'fuel-prices',
   },
   {
-    name: 'Health premiums (F2)',
+    name: 'LAMal guide dossier',
     path: '/guida-frontaliere/lamal-frontalieri/',
-    expectedHubKey: 'confronti',
-    expectedActiveSubTab: 'health',
+    expectedHubKey: 'guida',
+    expectedActiveSubTab: 'first-day',
   },
   {
     name: 'Weekly employers (F5)',

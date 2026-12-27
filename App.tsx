@@ -819,12 +819,15 @@ const App: React.FC = () => {
  useLayoutEffect(() => {
    const body = document.body;
    if (!body) return;
+   // The job board draws no SubTabNav of its own: on its static pages the served
+   // bar is the only one, and removing it pulled the whole page up by 69px.
+   if (activeTab === 'job-board' && staticOverlay) return;
    for (const nav of Array.from(body.children)) {
      if (nav.tagName === 'NAV' && (nav as HTMLElement).classList.contains('seo-hub-subnav')) {
        nav.remove();
      }
    }
- }, []);
+ }, [activeTab, staticOverlay]);
  // Runtime kill-switches (Firebase Remote Config) for the 5 SEO feature link
  // surfaces. When a flag is flipped to true in the RC console, every SPA link
  // to that feature is hidden within ~1 minute (RC cache). Default-safe:

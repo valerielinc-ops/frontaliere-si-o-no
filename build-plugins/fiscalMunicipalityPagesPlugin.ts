@@ -1056,6 +1056,7 @@ export function renderAboveFloorPage(params: {
     bodyHtml: bodyWithAd,
     distDir,
     skipMainWrap: true,
+    hubChrome: { hubKey: 'fisco', activeSubTab: 'tax-return' },
   });
 
   return { urlPath: canonicalPath, html, wordCount };
@@ -1102,6 +1103,7 @@ export function renderBridgePage(params: {
     bodyHtml: body,
     distDir,
     skipMainWrap: true,
+    hubChrome: { hubKey: 'fisco', activeSubTab: 'tax-return' },
   });
 }
 
@@ -1183,6 +1185,7 @@ function renderHubPage(params: { locale: FiscalLocale; dateStamp: string; distDi
     bodyHtml: bodyWithAd,
     distDir,
     skipMainWrap: true,
+    hubChrome: { hubKey: 'fisco', activeSubTab: 'tax-return' },
   });
 
   return { urlPath: canonicalPath, html };

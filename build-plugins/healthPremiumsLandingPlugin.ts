@@ -1711,7 +1711,7 @@ function renderLeafPage(inp: LeafInputs): string {
     jsonLdScripts: [breadcrumbLd, webPageLd, faqLd, insuranceServiceLd],
     bodyHtml,
     distDir,
-    hubChrome: { hubKey: 'confronti', activeSubTab: 'health' },
+    hubChrome: { hubKey: 'stats', activeSubTab: 'health-premiums' },
   });
 }
 
@@ -2173,7 +2173,7 @@ function renderCantonHubPage(inp: CantonHubInputs): string {
     jsonLdScripts: [breadcrumbLd, webPageLd, faqLd],
     bodyHtml,
     distDir,
-    hubChrome: { hubKey: 'confronti', activeSubTab: 'health' },
+    hubChrome: { hubKey: 'stats', activeSubTab: 'health-premiums' },
   });
 }
 
@@ -2451,7 +2451,7 @@ function renderRootHubPage(inp: RootHubInputs): string {
     jsonLdScripts: [breadcrumbLd, webPageLd, faqLd],
     bodyHtml,
     distDir,
-    hubChrome: { hubKey: 'confronti', activeSubTab: 'health' },
+    hubChrome: { hubKey: 'stats', activeSubTab: 'health-premiums' },
   });
 }
 
