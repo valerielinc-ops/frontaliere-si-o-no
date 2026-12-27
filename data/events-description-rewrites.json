@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-27T13:50:52.567Z",
+  "generatedAt": "2026-12-27T14:31:39.334Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -46542,6 +46542,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T07:17:49.267Z"
     },
+    "guidle:ACCJYNs::1f531b3582b676130e8b5ffadec3013fb5c11ede14b9c02d948b4bc2cee1948b": {
+      "id": "guidle:ACCJYNs",
+      "sourceDescriptionHash": "1f531b3582b676130e8b5ffadec3013fb5c11ede14b9c02d948b4bc2cee1948b",
+      "description": "Jean-Christophe Geiser si esibisce nel concerto ospitato dalla Cathédrale de Lausanne. La sede si trova a Lausanne.",
+      "descriptionByLocale": {
+        "it": "Jean-Christophe Geiser si esibisce nel concerto ospitato dalla Cathédrale de Lausanne. La sede si trova a Lausanne.",
+        "en": "Jean-Christophe Geiser performs in a concert hosted at Lausanne Cathedral. The venue is in Lausanne.",
+        "de": "Jean-Christophe Geiser tritt bei dem Konzert in der Kathedrale von Lausanne auf. Der Veranstaltungsort befindet sich in Lausanne.",
+        "fr": "Jean-Christophe Geiser se produit lors du concert accueilli à la Cathédrale de Lausanne. Le lieu se trouve à Lausanne."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:23:21.859Z"
+    },
     "guidle:ACcN5mS::28ddad99be90ae83ad912d919ac998dae5e12a0947ad0273ec053238249f6c59": {
       "id": "guidle:ACcN5mS",
       "sourceDescriptionHash": "28ddad99be90ae83ad912d919ac998dae5e12a0947ad0273ec053238249f6c59",
@@ -50013,6 +50027,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T13:16:40.309Z"
+    },
+    "guidle:ADjLUjr::47b544cfc4a818d92cb9a09ee432d3a7f12c4e72c985762c20595fce419a0934": {
+      "id": "guidle:ADjLUjr",
+      "sourceDescriptionHash": "47b544cfc4a818d92cb9a09ee432d3a7f12c4e72c985762c20595fce419a0934",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Queen Kong Club; comune: Neuchâtel; cantone: NE; categoria: Altri eventi; data: 2027-12-12; ora: 20:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Queen Kong Club; comune: Neuchâtel; cantone: NE; categoria: Altri eventi; data: 2027-12-12; ora: 20:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Queen Kong Club; municipality: Neuchâtel; canton: NE; category: Altri eventi; date: 2027-12-12; time: 20:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Queen Kong Club; gemeinde: Neuchâtel; kanton: NE; kategorie: Altri eventi; datum: 2027-12-12; uhrzeit: 20:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Queen Kong Club; commune: Neuchâtel; canton: NE; catégorie: Altri eventi; date: 2027-12-12; heure: 20:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:15:53.048Z"
     },
     "guidle:AdJrjHE::0eb378814f1f8aa990c038fd55beddb24229569f3d9d607458783d88df1bdd72": {
       "id": "guidle:AdJrjHE",
@@ -56874,6 +56902,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-19T14:09:30.913Z"
     },
+    "guidle:AFWiLnD::629c4c0bb8034ccd50d87c4e60525d54c8f6058b9c0252fcc89b2c52da7f7663": {
+      "id": "guidle:AFWiLnD",
+      "sourceDescriptionHash": "629c4c0bb8034ccd50d87c4e60525d54c8f6058b9c0252fcc89b2c52da7f7663",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Lorzensaal Cham; comune: Cham; cantone: ZG; categoria: Altre comunità civile; data: 2027-12-13; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Lorzensaal Cham; comune: Cham; cantone: ZG; categoria: Altre comunità civile; data: 2027-12-13; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Lorzensaal Cham; municipality: Cham; canton: ZG; category: Altre comunità civile; date: 2027-12-13; time: 19:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Lorzensaal Cham; gemeinde: Cham; kanton: ZG; kategorie: Altre comunità civile; datum: 2027-12-13; uhrzeit: 19:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Lorzensaal Cham; commune: Cham; canton: ZG; catégorie: Altre comunità civile; date: 2027-12-13; heure: 19:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:15:53.058Z"
+    },
     "guidle:AfWkDCc::11e9f32ae026044ae8c649aa18bfe18be6bf1ec1b8358ef8d7dcf1dac9e13602": {
       "id": "guidle:AfWkDCc",
       "sourceDescriptionHash": "11e9f32ae026044ae8c649aa18bfe18be6bf1ec1b8358ef8d7dcf1dac9e13602",
@@ -62361,6 +62403,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T00:37:35.658Z"
+    },
+    "guidle:AHxkj3v::2493744c7d93669e465c1043ee7ea52f051ad52e2ec2b69f1452614017d2db96": {
+      "id": "guidle:AHxkj3v",
+      "sourceDescriptionHash": "2493744c7d93669e465c1043ee7ea52f051ad52e2ec2b69f1452614017d2db96",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: SG; categoria: Informatica per i amatori; data: 2027-12-31; ora: 23:50. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: SG; categoria: Informatica per i amatori; data: 2027-12-31; ora: 23:50. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: canton: SG; category: Informatica per i amatori; date: 2027-12-31; time: 23:50. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: kanton: SG; kategorie: Informatica per i amatori; datum: 2027-12-31; uhrzeit: 23:50. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : canton: SG; catégorie: Informatica per i amatori; date: 2027-12-31; heure: 23:50. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:15:53.066Z"
     },
     "guidle:AhY35Hk::266967e4cfba280d4f4c3afc8fb1ea8f20f7240349d9e5a60daff9bda8fd2769": {
       "id": "guidle:AhY35Hk",
@@ -68956,6 +69012,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T02:15:20.159Z"
     },
+    "guidle:AkW1tqY::8b5c074df4627f3b9adc9174d7b76997ba67543023a05fba83d5f6bb4ba2b001": {
+      "id": "guidle:AkW1tqY",
+      "sourceDescriptionHash": "8b5c074df4627f3b9adc9174d7b76997ba67543023a05fba83d5f6bb4ba2b001",
+      "description": "La visita guidata si svolge nel Vivarium del Tierpark Bern, a Berna. Propone uno sguardo su ambienti tropicali dal carattere esotico.",
+      "descriptionByLocale": {
+        "it": "La visita guidata si svolge nel Vivarium del Tierpark Bern, a Berna. Propone uno sguardo su ambienti tropicali dal carattere esotico.",
+        "en": "This guided visit takes place in the Vivarium at Tierpark Bern in Bern. It introduces visitors to tropical environments with an exotic character.",
+        "de": "Die Führung findet im Vivarium des Tierpark Bern in Bern statt. Sie vermittelt Einblicke in tropische Umgebungen mit exotischem Charakter.",
+        "fr": "Cette visite guidée a lieu au Vivarium du Tierpark Bern, à Berne. Elle présente des environnements tropicaux au caractère exotique."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:22:17.441Z"
+    },
     "guidle:AKw27Es::8f772df951bafa60370bffc9a88a6b0a7e0a63c3c0f0ad82acf8d17a8987c146": {
       "id": "guidle:AKw27Es",
       "sourceDescriptionHash": "8f772df951bafa60370bffc9a88a6b0a7e0a63c3c0f0ad82acf8d17a8987c146",
@@ -75466,6 +75536,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T02:15:11.327Z"
     },
+    "guidle:AnttKFB::8b5c074df4627f3b9adc9174d7b76997ba67543023a05fba83d5f6bb4ba2b001": {
+      "id": "guidle:AnttKFB",
+      "sourceDescriptionHash": "8b5c074df4627f3b9adc9174d7b76997ba67543023a05fba83d5f6bb4ba2b001",
+      "description": "Nel Vivarium del Tierpark Bern è proposta una visita guidata serale. Il percorso attraversa un ambiente che richiama la giungla e presenta il mondo tropicale.",
+      "descriptionByLocale": {
+        "it": "Nel Vivarium del Tierpark Bern è proposta una visita guidata serale. Il percorso attraversa un ambiente che richiama la giungla e presenta il mondo tropicale.",
+        "en": "At the Vivarium in Tierpark Bern, the event takes the form of a guided evening tour. The route evokes a jungle setting and introduces the tropical world.",
+        "de": "Im Vivarium des Tierpark Bern wird eine Führung am Abend angeboten. Der Rundgang führt durch einen Dschungeleindruck und gibt Einblicke in tropische Umgebungen.",
+        "fr": "Au Vivarium du Tierpark Bern, l’événement prend la forme d’une visite guidée en soirée. Le parcours évoque un cadre de jungle et fait découvrir les tropiques."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:22:17.460Z"
+    },
     "guidle:AntxVYT::30c1190732eb4a6f5fdf3bfb43a84a08612f6084279c333983adf93e425f4645": {
       "id": "guidle:AntxVYT",
       "sourceDescriptionHash": "30c1190732eb4a6f5fdf3bfb43a84a08612f6084279c333983adf93e425f4645",
@@ -77986,6 +78070,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T05:19:50.112Z"
     },
+    "guidle:APU6Xib::2493744c7d93669e465c1043ee7ea52f051ad52e2ec2b69f1452614017d2db96": {
+      "id": "guidle:APU6Xib",
+      "sourceDescriptionHash": "2493744c7d93669e465c1043ee7ea52f051ad52e2ec2b69f1452614017d2db96",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: SG; categoria: Informatica per i amatori; data: 2027-12-31; ora: 23:50. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: cantone: SG; categoria: Informatica per i amatori; data: 2027-12-31; ora: 23:50. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: canton: SG; category: Informatica per i amatori; date: 2027-12-31; time: 23:50. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: kanton: SG; kategorie: Informatica per i amatori; datum: 2027-12-31; uhrzeit: 23:50. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : canton: SG; catégorie: Informatica per i amatori; date: 2027-12-31; heure: 23:50. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:16:28.409Z"
+    },
     "guidle:ApU7nuP::a25d52a99420e8ac05214857f1b6acb475c048e3d5e4bb48c365601b196c3ffb": {
       "id": "guidle:ApU7nuP",
       "sourceDescriptionHash": "a25d52a99420e8ac05214857f1b6acb475c048e3d5e4bb48c365601b196c3ffb",
@@ -80464,6 +80562,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T16:18:54.713Z"
     },
+    "guidle:AQujPxd::33a13b8f4fb9ac58868ffff47c588d2b1b24bd1793babdf7e8eb7b97f337328e": {
+      "id": "guidle:AQujPxd",
+      "sourceDescriptionHash": "33a13b8f4fb9ac58868ffff47c588d2b1b24bd1793babdf7e8eb7b97f337328e",
+      "description": "Il corso di Pfäffikon tratta l’uso quotidiano del cellulare, dalla gestione delle applicazioni alle impostazioni essenziali e al telefon banking. I partecipanti si esercitano con i comandi di base e imparano accorgimenti per proteggersi; è richiesta una conoscenza elementare del tedesco.",
+      "descriptionByLocale": {
+        "it": "Il corso di Pfäffikon tratta l’uso quotidiano del cellulare, dalla gestione delle applicazioni alle impostazioni essenziali e al telefon banking. I partecipanti si esercitano con i comandi di base e imparano accorgimenti per proteggersi; è richiesta una conoscenza elementare del tedesco.",
+        "en": "This course in Pfäffikon covers everyday mobile-phone use, including apps, important settings and telephone banking. Participants practise basic controls and learn ways to use the device more safely; basic German is required.",
+        "de": "Der Kurs in Pfäffikon behandelt die sichere Nutzung eines Mobiltelefons, darunter Apps, wichtige Geräteeinstellungen und Telefonbanking. Die Teilnehmenden üben grundlegende Bedienhandlungen und lernen Schutzmassnahmen kennen; einfache Deutschkenntnisse werden vorausgesetzt.",
+        "fr": "À Pfäffikon, le cours aborde les usages courants du téléphone, notamment les applications, les réglages importants et les services bancaires par téléphone. Les participants s’exercent aux commandes de base et découvrent des précautions pour utiliser l’appareil plus sûrement; des notions élémentaires d’allemand sont nécessaires."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:18:29.754Z"
+    },
     "guidle:AqUmpmy::1ff65ac98f440d0618ef01f48530562405e8798f0011320c031fffedf90431de": {
       "id": "guidle:AqUmpmy",
       "sourceDescriptionHash": "1ff65ac98f440d0618ef01f48530562405e8798f0011320c031fffedf90431de",
@@ -80617,6 +80729,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T20:22:06.121Z"
+    },
+    "guidle:Aqw8Y49::ab2e3e6738e6de56690fdbfd8b9bb1a9bc764a39bc49ff4de45154292ad8647f": {
+      "id": "guidle:Aqw8Y49",
+      "sourceDescriptionHash": "ab2e3e6738e6de56690fdbfd8b9bb1a9bc764a39bc49ff4de45154292ad8647f",
+      "description": "A Bonvillars, La Sauvageraie ospita un mercato dedicato ai tartufi. La manifestazione è descritta come la prima iniziativa di questo tipo in Svizzera.",
+      "descriptionByLocale": {
+        "it": "A Bonvillars, La Sauvageraie ospita un mercato dedicato ai tartufi. La manifestazione è descritta come la prima iniziativa di questo tipo in Svizzera.",
+        "en": "At La Sauvageraie, Bonvillars holds a market devoted to truffles. The event is identified as the first market of its kind in Switzerland.",
+        "de": "In Bonvillars dient La Sauvageraie als Veranstaltungsort für einen Markt rund um Trüffel. Er gilt als der erste Markt dieser Art in der Schweiz.",
+        "fr": "À Bonvillars, La Sauvageraie accueille un marché consacré aux truffes. Il est présenté comme le premier rendez-vous de ce type en Suisse."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:21:02.788Z"
     },
     "guidle:AQWQJpT::5c0629e0752ffeb3da088ff1ea9c7026a5c2e3f86e739ee7c38206d0ee3ec277": {
       "id": "guidle:AQWQJpT",
@@ -82941,6 +83067,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-15T16:57:00.150Z"
+    },
+    "guidle:Arqy5jA::905c55641e5c868d3151e3fa26d7c1a4c6fd0630388613911054cb33a0a19994": {
+      "id": "guidle:Arqy5jA",
+      "sourceDescriptionHash": "905c55641e5c868d3151e3fa26d7c1a4c6fd0630388613911054cb33a0a19994",
+      "description": "A Weinfelden, l’Impuls Lounge propone un incontro informale dedicato a temi della fede evangelica riformata. Tra momenti di ristoro e gioco, gli argomenti possono essere orientati anche dalle domande e dalle esigenze dei partecipanti.",
+      "descriptionByLocale": {
+        "it": "A Weinfelden, l’Impuls Lounge propone un incontro informale dedicato a temi della fede evangelica riformata. Tra momenti di ristoro e gioco, gli argomenti possono essere orientati anche dalle domande e dalle esigenze dei partecipanti.",
+        "en": "At Haus zum Kreuz in Weinfelden, Impuls Lounge offers an informal gathering focused on reformed evangelical faith. The programme combines a snack and games with faith-related topics, and can take account of participants’ questions and concerns.",
+        "de": "Im Haus zum Kreuz in Weinfelden findet ein informeller Anlass zu Themen des evangelisch-reformierten Glaubens statt. Zum Programm gehören eine Zwischenmahlzeit und Spiele; Fragen und Anliegen der Teilnehmenden können die Themen mitbestimmen.",
+        "fr": "Au Haus zum Kreuz, à Weinfelden, cette rencontre informelle porte sur des questions liées à la foi évangélique réformée. Le programme associe une collation et des jeux, tout en pouvant tenir compte des préoccupations et des questions des participants."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:17:25.656Z"
     },
     "guidle:ArQZD5d::30bf3c586ffe39ed1e95ee20ba8a5b9b298b78bea54d1610b5026d1ce5e0e247": {
       "id": "guidle:ArQZD5d",
@@ -100652,6 +100792,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-29T22:17:13.914Z"
     },
+    "guidle:AYEYxkg::33a13b8f4fb9ac58868ffff47c588d2b1b24bd1793babdf7e8eb7b97f337328e": {
+      "id": "guidle:AYEYxkg",
+      "sourceDescriptionHash": "33a13b8f4fb9ac58868ffff47c588d2b1b24bd1793babdf7e8eb7b97f337328e",
+      "description": "A Zug, il corso affronta l’uso pratico e autonomo del cellulare. Tra gli argomenti figurano le applicazioni, le impostazioni del dispositivo e la sicurezza nei servizi bancari telefonici; è richiesto di portare un telefono Android o iPhone e conoscere il tedesco a livello di base.",
+      "descriptionByLocale": {
+        "it": "A Zug, il corso affronta l’uso pratico e autonomo del cellulare. Tra gli argomenti figurano le applicazioni, le impostazioni del dispositivo e la sicurezza nei servizi bancari telefonici; è richiesto di portare un telefono Android o iPhone e conoscere il tedesco a livello di base.",
+        "en": "A course in Zug addresses practical, independent use of mobile phones. Topics include apps, device settings and safety in phone banking; participants should bring an Android or iPhone and have basic German skills.",
+        "de": "Der Kurs in Zug behandelt den eigenständigen und sicheren Umgang mit dem Mobiltelefon. Auf dem Programm stehen Apps, Geräteeinstellungen und Telefonbanking; das eigene Android-Handy oder iPhone sowie grundlegende Deutschkenntnisse werden vorausgesetzt.",
+        "fr": "À Zug, ce cours porte sur l’utilisation autonome du téléphone mobile. Les thèmes abordés sont les applications, les réglages de l’appareil et la sécurité des opérations bancaires par téléphone; il faut apporter un appareil Android ou un iPhone et disposer de notions élémentaires d’allemand."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:17:25.637Z"
+    },
     "guidle:AYEZBuR::a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4": {
       "id": "guidle:AYEZBuR",
       "sourceDescriptionHash": "a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4",
@@ -101057,6 +101211,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T16:17:45.527Z"
+    },
+    "guidle:AyJQu1F::2493744c7d93669e465c1043ee7ea52f051ad52e2ec2b69f1452614017d2db96": {
+      "id": "guidle:AyJQu1F",
+      "sourceDescriptionHash": "2493744c7d93669e465c1043ee7ea52f051ad52e2ec2b69f1452614017d2db96",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Chur; cantone: GR; categoria: Informatica per i amatori; data: 2027-12-31; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Chur; cantone: GR; categoria: Informatica per i amatori; data: 2027-12-31; ora: 17:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Chur; canton: GR; category: Informatica per i amatori; date: 2027-12-31; time: 17:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Chur; kanton: GR; kategorie: Informatica per i amatori; datum: 2027-12-31; uhrzeit: 17:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Chur; canton: GR; catégorie: Informatica per i amatori; date: 2027-12-31; heure: 17:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:16:28.399Z"
     },
     "guidle:AyjZHCb::da73f8bb3f7245ab95a5d66e3dc6c06a88b72b0863d95e8f104e1345b24b7925": {
       "id": "guidle:AyjZHCb",
@@ -165640,6 +165808,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T12:32:16.508Z"
     },
+    "myswitzerland:83410b2639d147bc8b62a152734f6768::e3c5d3f9083fd8e29c16e81ff48f5e27978d95f81921b47c6926e703301b85c0": {
+      "id": "myswitzerland:83410b2639d147bc8b62a152734f6768",
+      "sourceDescriptionHash": "e3c5d3f9083fd8e29c16e81ff48f5e27978d95f81921b47c6926e703301b85c0",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kiental; comune: Reichenbach im Kandertal; cantone: BE; categoria: Event; data: 2026-12-11. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kiental; comune: Reichenbach im Kandertal; cantone: BE; categoria: Event; data: 2026-12-11. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Kiental; municipality: Reichenbach im Kandertal; canton: BE; category: Event; date: 2026-12-11. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Kiental; gemeinde: Reichenbach im Kandertal; kanton: BE; kategorie: Event; datum: 2026-12-11. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Kiental; commune: Reichenbach im Kandertal; canton: BE; catégorie: Event; date: 2026-12-11. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:16:09.844Z"
+    },
     "myswitzerland:834768b44dbc443985d18407866ad28f::9f69d32b2c566edb113061d91e554eb32ddc0e2d80d6c621b06bfea6317704f8": {
       "id": "myswitzerland:834768b44dbc443985d18407866ad28f",
       "sourceDescriptionHash": "9f69d32b2c566edb113061d91e554eb32ddc0e2d80d6c621b06bfea6317704f8",
@@ -165850,6 +166032,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-12T09:21:16.934Z"
     },
+    "myswitzerland:83ae4f6e59eb4b188a2e5e54cb495e2f::eee7caa0dc9304ce295c284b1fb8c26fdf8cb5adf51e5e5d473cd9c961161ba3": {
+      "id": "myswitzerland:83ae4f6e59eb4b188a2e5e54cb495e2f",
+      "sourceDescriptionHash": "eee7caa0dc9304ce295c284b1fb8c26fdf8cb5adf51e5e5d473cd9c961161ba3",
+      "description": "Snowquake è un evento ricorrente legato a Samnaun. La festa si svolge presso l’Alptrider Sattel.",
+      "descriptionByLocale": {
+        "it": "Snowquake è un evento ricorrente legato a Samnaun. La festa si svolge presso l’Alptrider Sattel.",
+        "en": "Snowquake is a recurring event associated with Samnaun. The gathering takes place at Alptrider Sattel.",
+        "de": "Schneebeben ist eine wiederkehrende Veranstaltung in Samnaun. Das Fest findet am Alptrider Sattel statt.",
+        "fr": "Séisme de neige est un événement récurrent associé à Samnaun. La fête a lieu à l’Alptrider Sattel."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:19:41.299Z"
+    },
     "myswitzerland:83c632bd278f4dc39917cb4bde44b5e0::2bc29df0e58d287fefaaba2fafb7d3a0cbd22031f2c5fac6c22d2e7899a583a1": {
       "id": "myswitzerland:83c632bd278f4dc39917cb4bde44b5e0",
       "sourceDescriptionHash": "2bc29df0e58d287fefaaba2fafb7d3a0cbd22031f2c5fac6c22d2e7899a583a1",
@@ -165989,6 +166185,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-17T20:15:56.460Z"
+    },
+    "myswitzerland:8436e1f336f746d4b07f64b72cbae1f0::52507816ac7112853a20e0f68baf9964ce7c3cb8f6d10404cd4bdd69ed74c1c0": {
+      "id": "myswitzerland:8436e1f336f746d4b07f64b72cbae1f0",
+      "sourceDescriptionHash": "52507816ac7112853a20e0f68baf9964ce7c3cb8f6d10404cd4bdd69ed74c1c0",
+      "description": "L’appuntamento ricorrente a Salgesch riguarda il gipeto e il suo ambiente alpino. Mette in relazione la storia del paesaggio con la fauna e la flora del luogo.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento ricorrente a Salgesch riguarda il gipeto e il suo ambiente alpino. Mette in relazione la storia del paesaggio con la fauna e la flora del luogo.",
+        "en": "This recurring event in Salgesch focuses on the bearded vulture and its alpine surroundings. It connects the area's landscape history with its animal and plant life.",
+        "de": "Die wiederkehrende Veranstaltung in Salgesch nimmt den Bartgeier und seinen alpinen Lebensraum in den Blick. Dabei werden Landschaftsgeschichte sowie Tier- und Pflanzenwelt als miteinander verbunden dargestellt.",
+        "fr": "Ce rendez-vous récurrent à Salgesch s’intéresse au gypaète barbu et à son milieu alpin. Il relie l’histoire du paysage à la faune et à la flore du lieu."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T14:24:56.721Z"
     },
     "myswitzerland:843c2cdf13c7405fb1bad207b0ca8c94::8b3d5769f9564de1acd81d09ecc47a18bcfa70f71217475704ff05c6974fac2a": {
       "id": "myswitzerland:843c2cdf13c7405fb1bad207b0ca8c94",
@@ -245894,6 +246104,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:A1nTLCK::498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49": {
+      "id": "guidle:A1nTLCK",
+      "sourceDescriptionHash": "498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-27T14:18:46.806Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:A1rg1tG::203fe66eda2b051f469e447927ef89e0162e4923dfa3c8b478039e47640b794a": {
       "id": "guidle:A1rg1tG",
       "sourceDescriptionHash": "203fe66eda2b051f469e447927ef89e0162e4923dfa3c8b478039e47640b794a",
@@ -246794,6 +247013,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:ACU3yrE::498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49": {
+      "id": "guidle:ACU3yrE",
+      "sourceDescriptionHash": "498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-27T14:22:18.698Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:ACvAEZT::59dbeecd93d145b3f02cbcc9dc17ac2165ccfb3c60b41d27dda39bd003a98ee1": {
       "id": "guidle:ACvAEZT",
       "sourceDescriptionHash": "59dbeecd93d145b3f02cbcc9dc17ac2165ccfb3c60b41d27dda39bd003a98ee1",
@@ -247097,6 +247325,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T18:37:06.584Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AFGecki::6b9aba25b5a6fb812aead72bd872c26ad9839c86fbb9752769e57fe0158d8c5f": {
+      "id": "guidle:AFGecki",
+      "sourceDescriptionHash": "6b9aba25b5a6fb812aead72bd872c26ad9839c86fbb9752769e57fe0158d8c5f",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-27T14:24:08.270Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247802,6 +248039,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:ALgjPjZ::3f0486656f9dc1112620e82633f9ac435586e219f93dc66a0bdc2b7b895bdb21": {
+      "id": "guidle:ALgjPjZ",
+      "sourceDescriptionHash": "3f0486656f9dc1112620e82633f9ac435586e219f93dc66a0bdc2b7b895bdb21",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-27T14:27:06.214Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:ALidmCm::d01018827587b633dccd6a757d821770e6938223435df936afcf82eaedc8f99c": {
       "id": "guidle:ALidmCm",
       "sourceDescriptionHash": "d01018827587b633dccd6a757d821770e6938223435df936afcf82eaedc8f99c",
@@ -248189,6 +248435,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:Ap1CAmc::cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd": {
+      "id": "guidle:Ap1CAmc",
+      "sourceDescriptionHash": "cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-27T14:20:38.214Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AP59dxs::5b9a47a70e838dfd1159e7fcedcb5146c57a96e51eb3e49c0852dbdcdbc98f3b": {
       "id": "guidle:AP59dxs",
       "sourceDescriptionHash": "5b9a47a70e838dfd1159e7fcedcb5146c57a96e51eb3e49c0852dbdcdbc98f3b",
@@ -248213,6 +248468,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-29T23:19:49.412Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:APctSS6::cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd": {
+      "id": "guidle:APctSS6",
+      "sourceDescriptionHash": "cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-27T14:26:02.051Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248339,6 +248603,15 @@
       "code": "new-date-or-price",
       "rejectedRuns": 2,
       "lastAttemptAt": "2026-12-14T22:25:34.010Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AQ5uxHH::e9583b45b643145a003d2857f3151459001f670bbd019c453167b4583f96be5a": {
+      "id": "guidle:AQ5uxHH",
+      "sourceDescriptionHash": "e9583b45b643145a003d2857f3151459001f670bbd019c453167b4583f96be5a",
+      "code": "source-ngram-8",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-27T14:20:21.415Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248900,6 +249173,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:Aum1dtV::16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e": {
+      "id": "guidle:Aum1dtV",
+      "sourceDescriptionHash": "16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-27T14:23:16.241Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:AUqE1n8::32d9c1afdbffe38e17f72694f01a4fe719c222a1769349b63d96955814589237": {
       "id": "guidle:AUqE1n8",
       "sourceDescriptionHash": "32d9c1afdbffe38e17f72694f01a4fe719c222a1769349b63d96955814589237",
@@ -249158,6 +249440,15 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T18:40:12.170Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AwaG6py::168b662289c3458940335a89fcaef3a621a8740ef5ede0a87be761e95c52f2a7": {
+      "id": "guidle:AwaG6py",
+      "sourceDescriptionHash": "168b662289c3458940335a89fcaef3a621a8740ef5ede0a87be761e95c52f2a7",
+      "code": "new-number",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-27T14:19:15.788Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
