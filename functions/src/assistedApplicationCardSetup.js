@@ -132,7 +132,7 @@ async function capOpenAuthorization(firestore, orderRef, checkoutId, quoted, tex
  * 'pending', amountCents }`, or `status: 'authorized'` when the card is already registered. `amountCents` is
  * what the card will be charged.
  */
-export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
+export async function handleCreateAssistedApplicationCardSetup(req, deps = {}, bodyOverrides = {}) {
   const {
     db = defaultDb,
     verify = verifyCaller,
@@ -148,7 +148,7 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
   const decoded = await verify(req);
   if (!decoded) return reply(401, { ok: false, error: 'unauthenticated' });
   const userId = String(decoded.uid || '');
-  const body = req.body || {};
+  const body = { ...(req.body || {}), ...bodyOverrides };
   const orderId = String(body.orderId ?? '').trim();
   const textVersion = String(body.acceptedTextVersion ?? '').trim();
   const locale = String(body.locale ?? '').trim();
@@ -443,12 +443,13 @@ export async function handleVerifyAssistedApplicationCardSetup(req, deps = {}) {
   if (typeof body.expectedCheckoutId !== 'string' || !body.expectedCheckoutId.trim()) {
     return reply(400, { ok: false, error: 'invalid_request' });
   }
-  return handleCreateAssistedApplicationCardSetup({
-    ...req,
-    // This endpoint only observes provider state. The explicit retry action is
-    // accepted by the create endpoint, never from a status-check request body.
-    body: { ...body, verifyPaymentStatus: true, retryTerminalCheckout: false },
-  }, deps);
+  // Keep the Express request object intact: authentication and headers use
+  // methods inherited from express.request. Only normalized internal mode
+  // overrides are passed separately, and this endpoint cannot create retries.
+  return handleCreateAssistedApplicationCardSetup(req, deps, {
+    verifyPaymentStatus: true,
+    retryTerminalCheckout: false,
+  });
 }
 
 /** The verdict on a card-registration checkout: only a PAID one with an active mandate and a token authorizes. */
