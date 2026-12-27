@@ -114,6 +114,7 @@ describe('publication-safety-vitest.yml', () => {
   it('runs publication, content, persisted-data, and portal privacy safety tests', () => {
     const run = String(SAFETY_STEP.run ?? '');
     const job = DOC.jobs['publication-safety'];
+    const install = job.steps.find((step: any) => step.id === 'install');
     const dataset = job.steps.find((step: any) => step.id === 'dataset');
     expect(new Set(VITEST_PUBLICATION_SAFETY_TESTS).size).toBe(VITEST_PUBLICATION_SAFETY_TESTS.length);
     expect(VITEST_PUBLICATION_SAFETY_TESTS.length).toBeGreaterThanOrEqual(46);
@@ -137,6 +138,9 @@ describe('publication-safety-vitest.yml', () => {
     expect(String(dataset.run)).toContain('node scripts/migrate-all-known-job-slugs-canton-aware.mjs');
     expect(dataset['continue-on-error']).toBe(true);
     expect(String(SAFETY_STEP.if)).toContain("steps.dataset.outcome == 'success'");
+    expect(job['timeout-minutes']).toBeGreaterThanOrEqual(
+      install['timeout-minutes'] + dataset['timeout-minutes'] + SAFETY_STEP['timeout-minutes'] + 10,
+    );
   });
 
   it('opens a deduplicated issue for red tests and closes it after recovery', () => {

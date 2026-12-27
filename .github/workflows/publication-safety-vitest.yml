@@ -172,7 +172,7 @@ jobs:
   publication-safety:
     name: Publication, data retention, and privacy tests
     runs-on: ubuntu-latest
-    timeout-minutes: 210
+    timeout-minutes: 240
     steps:
       - name: Checkout
         uses: actions/checkout@v7
