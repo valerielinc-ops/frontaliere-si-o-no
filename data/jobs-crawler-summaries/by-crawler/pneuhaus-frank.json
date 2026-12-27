@@ -1,0 +1,98 @@
+{
+  "key": "pneuhaus-frank",
+  "label": "Pneuhaus Frank",
+  "generatedAt": "2026-12-26T22:18:54.362Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "pneuhaus-frank",
+    "seedUrls": [
+      "https://careers.jobeagle.io/de/companies/pneuhausfrank/62264359-1c14-41d9-bede-43d9c2269868?utm_source=careerpage&amp;utm_campaign=pneuhausfrank"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://careers.jobeagle.io/de/companies/pneuhausfrank/62264359-1c14-41d9-bede-43d9c2269868?utm_source=careerpage&amp;utm_campaign=pneuhausfrank"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 6252,
+  "avgDurationMs": 6252,
+  "durationHistory": [
+    6252
+  ],
+  "newJobs": [
+    {
+      "id": "pneuhaus-frank-d1653d9c6f7e",
+      "slug": "reifenpraktiker-pneumonteur-60-100-sursee-lu-pneuhaus-frank-ch",
+      "company": "Pneuhaus Frank",
+      "companyKey": "pneuhaus-frank",
+      "companyDomain": "careers.jobeagle.io",
+      "title": "Reifenpraktiker/Pneumonteur 60 - 100%",
+      "location": "Sursee, LU",
+      "canton": "LU",
+      "url": "https://careers.jobeagle.io/de/companies/pneuhausfrank/62264359-1c14-41d9-bede-43d9c2269868",
+      "source": "Pneuhaus Frank Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-26T22:18:50.747Z",
+      "addressLocality": "Sursee",
+      "addressRegion": "LU",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6210",
+      "streetAddress": "Moosgasse 30",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-04",
+      "postedDate": "2026-08-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://careers.jobeagle.io/de/companies/pneuhausfrank/62264359-1c14-41d9-bede-43d9c2269868",
+      "needsRetranslation": true,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-25T22:18:50.747Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-26T22:18:50.747Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+}

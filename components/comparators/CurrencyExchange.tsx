@@ -24,7 +24,12 @@ import {
 } from '@/services/exchangePartners';
 import { resolveGoHref, partnerDisclosureKey, type AffiliateLinkAttribution } from '@/services/affiliateService';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
+import { WhenNear } from '@/components/shared/WhenNear';
 import ExchangeComparison from '@/components/comparators/ExchangeComparison';
+
+// recharts misura nel DOM un'etichetta per punto per collocare le linee verticali,
+// anche con vertical={false}: ogni misura ricalcola il layout di tutta la pagina.
+const noVerticalLines = (): number[] => [];
 
 // Lazy-load Recharts to avoid 386KB vendor-charts blocking main thread (TBT fix)
 const LazyExchangeChart = lazyRetry(() =>
@@ -47,8 +52,8 @@ const LazyExchangeChart = lazyRetry(() =>
  <stop offset="95%" stopColor={CHART_DATA_COLORS.indigo} stopOpacity={0} />
  </linearGradient>
  </defs>
- <CartesianGrid strokeDasharray="3 3" opacity={0.3} stroke={chart.grid} />
- <XAxis dataKey="date" tick={{ fontSize: 10, fill: chart.tick }} tickFormatter={(v) => { const d = new Date(v); return `${d.getDate()}/${d.getMonth()+1}`; }} interval="preserveStartEnd" />
+ <CartesianGrid vertical={false} verticalCoordinatesGenerator={noVerticalLines} strokeDasharray="3 3" opacity={0.3} stroke={chart.grid} />
+ <XAxis dataKey="date" tick={{ fontSize: 10, fill: chart.tick }} tickFormatter={(v) => { const d = new Date(v); return `${d.getDate()}/${d.getMonth()+1}`; }} interval={Math.max(0, Math.ceil(data.length / 6) - 1)} />
  <YAxis domain={['auto', 'auto']} tick={{ fontSize: 11, fill: chart.tick }} tickFormatter={(v: number) => v.toFixed(3)} />
  <Tooltip
  formatter={(value: number) => [`${value.toFixed(4)} EUR`, '1 CHF']}
@@ -461,6 +466,8 @@ const CurrencyExchange: React.FC = () => {
  ))}
  </div>
  </div>
+ {/* Il grafico sta lontano dal primo schermo: recharts si scarica e si disegna solo per chi ci arriva. */}
+ <WhenNear height="280px">
  {historyLoading ? (
  <div className="h-[280px] flex items-center justify-center text-muted">
  <RefreshCw size={24} className="animate-spin" />
@@ -476,6 +483,7 @@ const CurrencyExchange: React.FC = () => {
  {t('currency.no_data_available')}
  </div>
  )}
+ </WhenNear>
  {historyData.length > 1 && (
  <div className="flex justify-between mt-3 text-xs text-muted min-h-[20px]">
  <span>Min: {Math.min(...historyData.map(d => d.rate)).toFixed(4)}</span>

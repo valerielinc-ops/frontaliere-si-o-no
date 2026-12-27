@@ -1,7 +1,7 @@
 {
   "key": "franklin-university",
   "label": "Franklin University Switzerland",
-  "generatedAt": "2026-12-26T10:49:27.677Z",
+  "generatedAt": "2026-12-26T22:45:52.695Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 11277,
-  "avgDurationMs": 11277,
+  "durationMs": 16070,
+  "avgDurationMs": 16070,
   "durationHistory": [
-    11277
+    16070
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -53,7 +53,7 @@
       "applyUrl": "https://www.fus.edu/about-franklin/job-opportunities#para_4679",
       "source": "Franklin University Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:49:17.705Z",
+      "crawledAt": "2026-12-26T22:45:38.075Z",
       "firstSeenAt": "2026-10-20T09:27:01.136Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -61,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sorengo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:49:17.705Z",
+      "validThrough": "2027-01-25T22:45:38.075Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -98,7 +98,7 @@
       "applyUrl": "https://www.fus.edu/about-franklin/job-opportunities#para_4678",
       "source": "Franklin University Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:49:17.404Z",
+      "crawledAt": "2026-12-26T22:45:37.774Z",
       "firstSeenAt": "2026-10-20T09:27:00.226Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -106,7 +106,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sorengo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:49:17.404Z",
+      "validThrough": "2027-01-25T22:45:37.774Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -143,7 +143,7 @@
       "applyUrl": "https://www.fus.edu/about-franklin/job-opportunities#para_4677",
       "source": "Franklin University Switzerland Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:49:17.102Z",
+      "crawledAt": "2026-12-26T22:45:37.469Z",
       "firstSeenAt": "2026-10-20T09:26:59.923Z",
       "salaryMin": 47000,
       "salaryMax": 75500,
@@ -151,7 +151,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sorengo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:49:17.102Z",
+      "validThrough": "2027-01-25T22:45:37.469Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -162,5 +162,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

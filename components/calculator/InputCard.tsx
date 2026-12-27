@@ -951,7 +951,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  <InfoTooltip text={t('input.healthInsuranceTooltip')} />
  </label>
  <div className="relative group">
- <input type="number" inputMode="numeric" value={inputs.healthInsuranceCHF || ''} onChange={(e) => handleChange('healthInsuranceCHF', Number(e.target.value))} aria-label={t('input.healthInsurance') || 'Cassa malati CHF'} className="w-full pl-3 pr-10 py-3 bg-surface-alt border border-edge rounded-xl focus-visible:ring-4 focus-visible:ring-accent-subtle focus-visible:border-accent outline-none transition-[color,border-color,box-shadow] font-bold text-strong text-base h-11" placeholder="0" />
+ <input type="number" step="0.1" inputMode="decimal" value={inputs.healthInsuranceCHF || ''} onChange={(e) => handleChange('healthInsuranceCHF', Number(e.target.value))} aria-label={t('input.healthInsurance') || 'Cassa malati CHF'} className="w-full pl-3 pr-10 py-3 bg-surface-alt border border-edge rounded-xl focus-visible:ring-4 focus-visible:ring-accent-subtle focus-visible:border-accent outline-none transition-[color,border-color,box-shadow] font-bold text-strong text-base h-11" placeholder="0" />
  <span className="absolute right-3 top-3.5 text-subtle font-bold text-xs">CHF</span>
  </div>
  </div>

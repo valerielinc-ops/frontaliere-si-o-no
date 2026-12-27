@@ -1,17 +1,10 @@
 import { cantonAtPhrase, cantonPlacePhrase } from '../../services/cantonList';
 import {
   JOB_CARD_ICON_SYMBOLS,
-  renderJobCardHtml,
   type JobCardJob,
   type JobCardLocale,
 } from "./jobCardHtml";
-import { infeedAdGridBlockHtml } from "../lib/adSlotHtml";
-import { shouldPlaceInfeedAd } from "../../services/adsenseSlots";
-import {
-  isInfeedAdExperimentActiveFromEnv,
-  isInfeedAdExperimentSurface,
-  resolveInfeedAdVariant,
-} from "../../services/adExperiment";
+import { renderJobCardsWithInfeedAds } from "./jobCardsWithInfeedAds";
 
 export const CANTON_LISTING_GRID_START = "<!--JOBS_FAST_LANE_LIST_START-->";
 export const CANTON_LISTING_GRID_END = "<!--JOBS_FAST_LANE_LIST_END-->";
@@ -39,26 +32,12 @@ export function renderCantonJobListingGrid(options: {
   const { locale, canton, display, jobs } = options;
   if (jobs.length === 0)
     return `${CANTON_LISTING_GRID_START}${CANTON_LISTING_GRID_END}`;
-  const adExperimentActive =
-    options.adExperimentActive ??
-    isInfeedAdExperimentActiveFromEnv(process.env);
-  const cards = jobs
-    .map(({ job, href }, index) => {
-      const card = renderJobCardHtml(job, { href, locale });
-      const variant = isInfeedAdExperimentSurface(canton)
-        ? resolveInfeedAdVariant(canton, { active: adExperimentActive })
-        : undefined;
-      const ad =
-        index + 1 < jobs.length &&
-        shouldPlaceInfeedAd(index + 1, {
-          canton,
-          adExperimentActive,
-        })
-          ? infeedAdGridBlockHtml({ experimentVariant: variant })
-          : "";
-      return card + ad;
-    })
-    .join("");
+  const cards = renderJobCardsWithInfeedAds({
+    locale,
+    canton,
+    jobs,
+    adExperimentActive: options.adExperimentActive,
+  });
   return (
     `${CANTON_LISTING_GRID_START}` +
     `<h2 class="s-iEVPhz">${escapeHtml(HEADING[locale](display))}</h2>` +

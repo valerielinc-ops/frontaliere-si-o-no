@@ -130,7 +130,7 @@ describe('PasteLinkApplicationPage: the price on screen', () => {
     const { container } = render(<PasteLinkApplicationPage />);
     await screen.findByTestId('paste-link-input');
     expect(container.querySelector('video')).toBeNull();
-    expect(amountOf(container.textContent)).toContain('jobBoard.pasteLink.lede 3,99 €');
+    expect(amountOf(container.textContent)).toContain('jobBoard.pasteLink.currentPrice 3,99 €');
   });
 
   it.each([
@@ -149,6 +149,18 @@ describe('PasteLinkApplicationPage: the price on screen', () => {
 });
 
 describe('PasteLinkApplicationPage: the link survives the sign-in', () => {
+  it('offers sign-in before the field and retains a link already entered', async () => {
+    const onRequireAuth = vi.fn();
+    render(<PasteLinkApplicationPage onRequireAuth={onRequireAuth} />);
+    const input = await screen.findByTestId('paste-link-input');
+    const signIn = screen.getByRole('button', { name: 'jobBoard.pasteLink.signInCta' });
+    expect(signIn.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.change(input, { target: { value: LINK } });
+    fireEvent.click(signIn);
+    expect(onRequireAuth).toHaveBeenCalledOnce();
+    expect(readPendingPasteLink()).toBe(LINK);
+  });
+
   it('keeps the link, asks to sign in, and checks by itself once signed in', async () => {
     previewMock.mockResolvedValue(accepted);
     const onRequireAuth = vi.fn();

@@ -5,7 +5,7 @@
  * by NavigationContext. This context carries the remaining app-specific
  * state that tab content components need without prop drilling.
  */
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, type Dispatch, type SetStateAction } from 'react';
 import type { SimulationInputs, SimulationResult } from '@/types';
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import type { SeoLandingId, BlogArticleId, GlossaryTermId, BorderCrossingId } from '@/services/router';
@@ -16,6 +16,8 @@ export interface TabContentState {
  // Calculator
  inputs: SimulationInputs;
  setInputs: (inputs: SimulationInputs) => void;
+ /** Per i cambi senza un gesto della persona: nessun evento di conversione. */
+ setInputsAutomatic: Dispatch<SetStateAction<SimulationInputs>>;
  result: SimulationResult | null;
  isResultStale: boolean;
  handleCalculate: () => void;

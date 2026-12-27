@@ -1,7 +1,7 @@
 {
   "key": "fondazione-san-gottardo",
   "label": "Fondazione San Gottardo",
-  "generatedAt": "2026-12-26T10:20:46.571Z",
+  "generatedAt": "2026-12-26T22:13:17.040Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 17143,
-  "avgDurationMs": 17143,
+  "durationMs": 12496,
+  "avgDurationMs": 12496,
   "durationHistory": [
-    17143
+    12496
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -43,7 +43,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/107-10-12-2026-concorso-vegliatrice-tore",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T10:20:31.985Z",
+      "crawledAt": "2026-12-26T22:13:06.956Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:20:31.985Z",
+      "validThrough": "2027-03-15T22:13:06.956Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -89,7 +89,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/106-03-12-2026-concorso-cuoco-a-souschef",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T10:20:31.110Z",
+      "crawledAt": "2026-12-26T22:13:06.203Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:20:31.110Z",
+      "validThrough": "2027-03-03T22:13:06.203Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -135,7 +135,7 @@
       "url": "https://www.fsangottardo.ch/lavoro",
       "source": "Fondazione San Gottardo Dedicated Parser (Internship Opportunity)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T10:20:30.193Z",
+      "crawledAt": "2026-12-26T22:13:05.003Z",
       "category": "Altro",
       "contract": "internship",
       "employmentType": "INTERN",
@@ -153,7 +153,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:20:30.193Z",
+      "validThrough": "2027-01-25T22:13:05.003Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -164,5 +164,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

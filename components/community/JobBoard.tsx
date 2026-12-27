@@ -24,7 +24,6 @@ import { staticHubAnswer, staticHubHead } from '@/services/staticHubAnswer';
 import { applyCanonicalHref, clearSpaNoindex } from '@/services/seo/staticHeadAuthority';
 import {
   INITIAL_LARGEST_CONTENTFUL_PAINT_TIMEOUT_MS,
-  JOB_BOARD_STATIC_CONTENT_SELECTOR,
   shouldWaitForJobBoardLcp,
   waitForInitialPaintOpportunity,
 } from '@/services/initialPaintBootstrap';
@@ -104,6 +103,11 @@ import {
 } from '@/services/jobsService';
 import { normalizeSearchText, buildStemmedHaystack, stemSearchToken } from '@/services/textUtils';
 import { professionSynonymText } from '@/services/professionSynonyms';
+import { findJobSearchCorrection } from '@/services/jobSearchTypo';
+import JobListingHints from '@/components/community/JobListingHints';
+import { groupIdenticalListings } from '@/services/jobListGrouping';
+import { jobSectorFamily, jobSectorFamilyLabel, jobSectorOptions } from '@/services/jobSectorFamily';
+import { jobListUrlParams, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
 import {
  addJobSearchLocationTokens,
  addJobBoardAutocompleteSuggestions,
@@ -193,7 +197,8 @@ import EmployerHubCta from '@/components/community/EmployerHubCta';
 import { fetchEmployerHubCounts } from '@/hooks/useEmployerHub';
 import PopularSearchChips from '@/components/community/PopularSearchChips';
 import EmployerBrandHub from '@/components/jobs/EmployerBrandHub';
-import { getEmployerBrandBySlug } from '@/services/employerBrands';
+import { useEmployerBrand } from '@/hooks/useEmployerBrand';
+import { EMPLOYER_BRAND_NAMES } from '@/services/employerBrandKeys';
 // NOT a static `import … from '@/data/job-popularity.json'`: Rollup inlines a
 // static JSON import into this chunk, which put 3.6 MB of a 4.1 MB JobBoard.js
 // on the modulepreloaded critical path of /cerca-lavoro-ticino/ (#5001).
@@ -394,7 +399,7 @@ import {
  type AssistedApplicationPaymentOption,
  type PayOnSubmissionBlock,
 } from '@/services/assistedApplicationPaymentOptions';
-import { readReviewToken } from '@/services/assistedApplicationReviewService';
+import { readReviewToken } from '@/services/assistedApplicationReviewToken';
 import { useNewsletterAutologinInFlight } from '@/hooks/useNewsletterAutologinInFlight';
 import { useJobAlertEligibility } from '@/hooks/useJobAlertEligibility';
 import {
@@ -874,6 +879,10 @@ interface JobBoardFilterParams {
 interface JobBoardProps {
  /** Called after authoritative listing content commits over an external static snapshot. */
  onInitialContentReady?: () => void;
+ /** The URL, or a list to put back, asks for what the static snapshot cannot show. */
+ onBoardRequested?: () => void;
+ /** The static snapshot of this page has given way to the board. */
+ snapshotReleased?: boolean;
  onPostJob?: () => void;
  initialJobSlug?: string;
  /** Query changes must also invalidate the memoized job-detail view. */
@@ -2485,6 +2494,9 @@ function queryMatchesJob(job: JobListing, query: string, locale: Locale): boolea
  return queryTokens.every((token) => haystack.includes(token));
 }
 
+const TICINO_QUICK_LOCATIONS = ['Lugano', 'Mendrisio', 'Bellinzona', 'Locarno', 'Chiasso']
+  .map((label) => ({ value: label.toLowerCase(), label }));
+
 /** Date-range facet → lookback window. Module-level because both the strict
  * tier and the build-seed tier derive their cutoff from it; inline copies would
  * be the same literal in two places. */
@@ -2559,8 +2571,10 @@ interface JobCardProps {
  saved: boolean;
  /** Toggle save/unsave for this job. */
  onToggleSave: (job: JobListing) => void;
+ /** Other publishers of the same ad, grouped into this card. */
+ alsoFrom?: readonly string[];
 }
-const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, locale, t, onSelect, linkRef, saved, onToggleSave }: JobCardProps) => (
+const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, locale, t, onSelect, linkRef, saved, onToggleSave, alsoFrom }: JobCardProps) => (
  <article
  key={job.id}
  className={`relative rounded-xl border p-3 sm:p-4 transition-colors min-h-[72px] ${
@@ -2628,6 +2642,11 @@ const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, lo
  <span className="text-accent font-semibold">+{((job as any).copies as Array<unknown>).length - 3}</span>
  )}
  </div>
+ )}
+ {alsoFrom && (
+  <p data-testid="job-card-also-from" className="mt-1 text-xs text-muted">
+   {t('jobBoard.sameAdAlsoFrom', { count: String(alsoFrom.length), companies: alsoFrom.join(', ') })}
+  </p>
  )}
  {salary && (
  <span className="mt-1 inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-success">
@@ -2859,6 +2878,8 @@ function isUnifiedCheckoutStartTrigger(value: unknown): boolean {
 
 const JobBoard: React.FC<JobBoardProps> = ({
  onInitialContentReady,
+ onBoardRequested,
+ snapshotReleased = false,
  onPostJob,
  initialJobSlug,
  locationSearch,
@@ -3120,13 +3141,20 @@ const JobBoard: React.FC<JobBoardProps> = ({
   catalogInteractionReleaseCancelRef.current = null;
  }, []);
  useEffect(() => {
-  const interactionSurface = `#main-content, ${JOB_BOARD_STATIC_CONTENT_SELECTOR}`;
+  if (snapshotReleased) noteJobBoardInteraction();
+ }, [snapshotReleased, noteJobBoardInteraction]);
+ useEffect(() => {
+  // Not the static snapshot: who scrolls or taps it is reading it, and putting
+  // the board (another, shorter list) in its place lost where they were.
+  const interactionSurface = '#main-content';
   const interactionControl = 'input, select, textarea, nav button, [role="group"] button, [data-job-board-filter-control]';
   const onIntent = (event: Event): void => {
    if (!event.isTrusted) return;
    const target = event.target;
    const activeElement = document.activeElement;
    const targetElement = target instanceof Element ? target : null;
+   // Il riquadro fisso degli avvisi sta dentro #main-content ma non è la bacheca.
+   if (targetElement?.closest('[data-bottom-prompt]')) return;
    const activeBoardControl = activeElement instanceof Element
     && activeElement.closest(interactionSurface)
     && activeElement.closest(interactionControl);
@@ -3420,8 +3448,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const [selectedCategory, setSelectedCategory] = useState<JobCategory | 'all'>('all');
  const [selectedContract, setSelectedContract] = useState<ContractType | 'all'>('all');
  const [selectedCompany, setSelectedCompany] = useState<string>('all');
- const [selectedDateRange, setSelectedDateRange] = useState<DateRange>('all');
- const [selectedLocation, setSelectedLocation] = useState<string>('all');
+ const [selectedDateRange, setSelectedDateRange] = useState<DateRange>(() => readJobListUrlState().dateRange);
+ const [selectedLocation, setSelectedLocation] = useState<string>(() => readJobListUrlState().location);
+ const [sortMode, setSortMode] = useState<JobListSort>(() => readJobListUrlState().sort);
  const [selectedSector, setSelectedSector] = useState<string>('all');
  const [showNewOnly, setShowNewOnly] = useState(false);
  // INP: defer the filter atoms that feed the heavy job-filtering memos, exactly
@@ -4216,6 +4245,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // reserved prefix is not a search landing either.
  const next = (isBridgePage || isSeededExpiredDetail ? null : parseJobRouteSearchFilter(initialJobSlug, jobs)) || readSearchQueryFromUrl();
  const nextPage = readPageFromUrl();
+ const restored = readJobListUrlState();
+ setSelectedLocation(restored.location);
+ setSelectedDateRange(restored.dateRange);
+ setSortMode(restored.sort);
  applySearchQuery((prev) => (prev === next ? prev : next));
  setPage(nextPage);
  // Query changes are refreshed exactly once by the deferred-filter effect
@@ -4569,6 +4602,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return { value, label };
  });
  }, [jobs]);
+ // Quick location chips follow the canton on screen.
+ const quickLocations = (initialFilterCanton || getDefaultCantonForVisit()) === 'TI'
+  ? TICINO_QUICK_LOCATIONS
+  : uniqueLocalities.slice(0, TICINO_QUICK_LOCATIONS.length);
 
  // City landing slugs use locale-independent keys (for example `basel` and
  // `geneve`). Prefer the spelling already present in the job data; the slug
@@ -4602,22 +4639,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ? [selectedBoardAlertLocation]
    : [];
 
- const uniqueSectors = useMemo(() => {
- const counts = new Map<string, number>();
- for (const job of jobs) {
- const sec = (job.sector || '').trim();
- if (sec) {
- const key = sec.toLowerCase();
- counts.set(key, (counts.get(key) || 0) + 1);
- }
- }
- return Array.from(counts.entries())
- .sort((a, b) => b[1] - a[1])
- .map(([key]) => {
- const job = jobs.find(j => (j.sector || '').toLowerCase() === key);
- return job?.sector || key;
- });
- }, [jobs]);
+ const uniqueSectors = useMemo(() => jobSectorOptions(jobs, locale), [jobs, locale]);
+ const selectedSectorFamily = selectedSector === 'all' ? null : jobSectorFamily(selectedSector);
+ const selectedSectorName = selectedSectorFamily ? jobSectorFamilyLabel(selectedSectorFamily, locale) : '';
 
  const editorialLandingDescriptor = useMemo(
  () => resolveEditorialJobLandingDescriptor(initialJobSlug || ''),
@@ -4708,7 +4732,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    : sanitizeHouseAdContextLabel(t(`jobBoard.filter.${selectedCategory}`).replace(/^[^\p{L}\p{N}]+/u, ''), 40);
   const sectorLabel = selectedSector === 'all'
    ? undefined
-   : sanitizeHouseAdContextLabel(uniqueSectors.find((sector) => sector.toLowerCase() === selectedSector) || selectedSector, 40);
+   : sanitizeHouseAdContextLabel(selectedSectorName, 40);
   const place = sanitizeHouseAdContextLabel(filteredLocality || cantonLabel, 36);
   return {
    source: 'job_filter',
@@ -4857,6 +4881,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Trigger: single-job-detail view, logged-in user with email, feature flag on,
  // localStorage gating allows it, AND no existing alert covers this category.
  const isJobDetailView = selectedJob !== null;
+ // A job page keeps its own address: only the list writes its filters there.
+ useEffect(() => {
+  if (isJobDetailView) return;
+  syncQueryParamsToUrl(jobListUrlParams({ location: selectedLocation, dateRange: selectedDateRange, sort: sortMode }));
+ }, [isJobDetailView, selectedLocation, selectedDateRange, sortMode]);
  const candidateProposalId = selectedJob ? candidateProposalIdFromSearch(locationSearch || '') : null;
  const candidateProposalJobPanel = selectedJob && candidateProposalId && (
   <Suspense fallback={null}>
@@ -5164,8 +5193,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  const boardFilterAlertSectorLabel = useMemo(() => {
  if (selectedSector === 'all') return '';
- return uniqueSectors.find((sector) => sector.toLowerCase() === selectedSector) || selectedSector;
- }, [selectedSector, uniqueSectors]);
+ return selectedSectorName;
+ }, [selectedSector, selectedSectorName]);
 
  const boardFilterAlertContext = selectedCategory !== 'all'
  ? 'category'
@@ -5727,12 +5756,22 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Fast query match using pre-built index — avoids re-normalising haystacks.
  // The matcher runs once per job, so cache the normalized/stemmed query tokens
  // by query string instead of rebuilding the same array for every job.
- const indexedQueryTokenCache = useMemo(() => new Map<string, string[]>(), [searchIndex]);
+ // One-typo tolerance, only when the query as typed matches nothing in the index.
+ const searchCorrection = useMemo(() => {
+   if (searchIndex.jobs !== sortedJobs || searchIndex.locale !== locale) return null;
+   return findJobSearchCorrection(deferredSearchQuery, searchIndex.map, function* () {
+     for (const job of searchIndex.jobs ?? []) {
+       const title = sanitizeJobTitle(localizedJobDisplayTitle(job, locale));
+       yield `${title} ${professionSynonymText(title)}`;
+     }
+   });
+ }, [deferredSearchQuery, searchIndex, sortedJobs, locale]);
+ const indexedQueryTokenCache = useMemo(() => new Map<string, string[]>(), [searchIndex, searchCorrection]);
  const indexedQueryMatch = useCallback(
  (job: JobListing, query: string): boolean => {
  let queryTokens = indexedQueryTokenCache.get(query);
  if (!queryTokens) {
-  queryTokens = normalizeSearchText(query).split(' ').filter(Boolean).map(stemSearchToken);
+  queryTokens = normalizeSearchText(query).split(' ').filter(Boolean).map((word) => stemSearchToken(searchCorrection?.get(word) ?? word));
   indexedQueryTokenCache.set(query, queryTokens);
  }
  if (queryTokens.length === 0) return true;
@@ -5744,7 +5783,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // stem is treated as a prefix, not a closed token.
  return queryTokens.every((token) => haystack.includes(` ${token}`));
  },
- [indexedQueryTokenCache, searchIndex],
+ [indexedQueryTokenCache, searchIndex, searchCorrection],
  );
 
  /**
@@ -5797,7 +5836,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  if (deferredSelectedContract !== 'all' && job.contract !== deferredSelectedContract) return false;
  if (deferredSelectedCompany !== 'all' && job.company.toLowerCase() !== deferredSelectedCompany) return false;
  if (deferredSelectedLocation !== 'all' && normalizeLocalityKey(job.addressLocality || '') !== deferredSelectedLocation) return false;
- if (deferredSelectedSector !== 'all' && (job.sector || '').toLowerCase() !== deferredSelectedSector) return false;
+ if (deferredSelectedSector !== 'all' && jobSectorFamily(job.sector) !== jobSectorFamily(deferredSelectedSector)) return false;
  if (!isJobWithinDateRange(job, cutoff)) return false;
  if (deferredShowNewOnly && !isJobNewAt(job, now)) return false;
  // "Salvati" view (#4466): same mechanics as the new-only pill — an
@@ -6456,9 +6495,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
  });
  const returnVisitNewJobs = returnVisitNewJobsDerivation.value;
  const returnVisitResultsPending = deferredShowSinceLastVisitOnly && returnVisitNewJobsDerivation.pending;
+ const deferredSortMode = useDeferredValue(sortMode);
  const filteredJobs = useMemo(
-  () => deferredShowSinceLastVisitOnly ? returnVisitNewJobs : preReturnVisitFilteredJobs,
-  [deferredShowSinceLastVisitOnly, preReturnVisitFilteredJobs, returnVisitNewJobs],
+() => {
+ const list = deferredShowSinceLastVisitOnly ? returnVisitNewJobs : preReturnVisitFilteredJobs;
+ if (deferredSortMode === 'relevance') return list;
+ return orderFeaturedFirstJobs(sortJobList(list, deferredSortMode, (job, sort) => {
+  if (sort === 'date') {
+   const { postedAt, firstSeenAt } = cachedJobDates(job);
+   return postedAt || firstSeenAt;
+  }
+  // Only CHF figures compare; the others go last.
+  return job.currency === 'EUR' ? 0 : ((Number(job.salaryMin) || 0) + (Number(job.salaryMax) || Number(job.salaryMin) || 0)) / 2;
+ }));
+},
+[deferredShowSinceLastVisitOnly, preReturnVisitFilteredJobs, returnVisitNewJobs, deferredSortMode],
  );
 
  // Count only the pre-return-filter result set, so the action's number and its
@@ -6647,13 +6698,20 @@ const JobBoard: React.FC<JobBoardProps> = ({
  useEffect(() => {
   if (filterAwaitsCatalog) noteJobBoardInteraction();
  }, [filterAwaitsCatalog, noteJobBoardInteraction]);
+ // Curated employer brand (EOC, …) by canonical slug, null for the other
+ // companies. Its copy loads on demand: until then the results stay resolving,
+ // so the static snapshot is not released under a hero still to come.
+ const { brand: employerBrand, pending: employerBrandPending } = useEmployerBrand(companySlugFilter);
  const resultsResolving = (
   (jobsLoading
    || resultDerivationPending
    || fallbackResultsResolving
    || filterAwaitsCatalog)
    && !clusterSeedApplies
- ) || returnVisitResultsPending;
+ ) || returnVisitResultsPending || employerBrandPending
+ // Asked for before the catalog landed: the first page would give the count,
+ // the map and the menus of 50 jobs.
+ || (snapshotReleased && fullLoadPending);
  const initialContentReadyRef = useRef(false);
  useLayoutEffect(() => {
  // The slim first page is enough to paint the SPA, but not enough to release
@@ -6754,13 +6812,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  && companyBroadeningFallbackJobs.length > 0;
  }, [companySlugFilter, strictFilteredJobs.length, orFallbackInCantonJobs.length, crossCantonFallbackJobs.length, companyBroadeningFallbackJobs.length]);
 
- // Resolve the curated employer brand (EOC, …) by canonical slug.
- // Falls back to null for companies without a curated hub page.
- const employerBrand = useMemo(
- () => (companySlugFilter ? getEmployerBrandBySlug(companySlugFilter) : null),
- [companySlugFilter],
- );
-
  // All jobs for this employer, ignoring the secondary filters (search,
  // category, contract…). The curated hub shows an unfiltered count so the
  // page remains useful even when the user narrows the list afterwards.
@@ -6791,8 +6842,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // use the same job that supplies the canonical follow key.
  const companyDisplayName = useMemo(() => {
  if (!companySlugFilter) return null;
- return companyFollowJob?.company ?? employerBrand?.name ?? null;
- }, [companyFollowJob, companySlugFilter, employerBrand]);
+ return companyFollowJob?.company ?? EMPLOYER_BRAND_NAMES.get(companySlugFilter) ?? null;
+ }, [companyFollowJob, companySlugFilter]);
 
  // Resolve the display name of the location when a location slug filter is active
  const locationDisplayName = useMemo(() => {
@@ -7063,7 +7114,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // above, so the page set here is not reset to 1.
  useEffect(() => {
   const saved = pendingListReturnRef.current;
-  if (!saved || !authResolved || isJobDetailView || jobsLoading) return;
+  if (!saved || !authResolved || isJobDetailView || jobsLoading || employerBrandPending
+   || (snapshotReleased && fullLoadPending)) return;
   if (selectedCategory !== saved.category || selectedContract !== saved.contract || selectedCompany !== saved.company
    || selectedDateRange !== saved.dateRange || selectedLocation !== saved.location || selectedSector !== saved.sector
    || showNewOnly !== saved.newOnly || showSinceLastVisitOnly !== saved.sinceLastVisitOnly || showSavedOnly !== saved.savedOnly
@@ -7086,7 +7138,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
   setMobileJobLimit(saved.mobileJobLimit);
   syncQueryParamsToUrl({ page: saved.page > 1 ? String(saved.page) : null });
   restoreScrollPosition(saved.scrollY);
- }, [authResolved, isJobDetailView, jobsLoading, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
+ }, [authResolved, isJobDetailView, jobsLoading, employerBrandPending, snapshotReleased, fullLoadPending, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
+
+ // The served listing is unfiltered and by date: a filtered or sorted URL, or a
+ // list to put back where the reader left it, can only be answered by the board.
+ useEffect(() => {
+  if (activeFilterCount > 0 || salaryRangeFilter.min !== null || sortMode !== 'relevance' || pendingListReturnRef.current) {
+   onBoardRequested?.();
+  }
+ }, [activeFilterCount, salaryRangeFilter.min, sortMode, onBoardRequested]);
 
  // Sync search query to URL (?q=) and track in GA4
  useEffect(() => {
@@ -7134,18 +7194,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
  [filteredJobs, trendingJobs, enablePersonalization],
  );
 
- const totalPages = Math.max(1, Math.ceil(filteredJobs.length / pageSize));
+ // The same ad from several agencies takes one card.
+ const listing = useMemo(() => groupIdenticalListings(filteredJobs), [filteredJobs]);
+ const listedJobs = listing.jobs;
+ const totalPages = Math.max(1, Math.ceil(listedJobs.length / pageSize));
  const currentPage = Math.min(page, totalPages);
 
  const pagedJobs = useMemo(() => {
  const start = (currentPage - 1) * pageSize;
- return filteredJobs.slice(start, start + pageSize);
- }, [filteredJobs, currentPage]);
+ return listedJobs.slice(start, start + pageSize);
+ }, [listedJobs, currentPage]);
 
  // Mobile: accumulate jobs via load-more; Desktop: use pagedJobs
- const mobileJobs = useMemo(() => filteredJobs.slice(0, mobileJobLimit), [filteredJobs, mobileJobLimit]);
+ const mobileJobs = useMemo(() => listedJobs.slice(0, mobileJobLimit), [listedJobs, mobileJobLimit]);
  const displayJobs = isMobile ? mobileJobs : pagedJobs;
- const hasMoreMobileJobs = isMobile && mobileJobLimit < filteredJobs.length;
+ const hasMoreMobileJobs = isMobile && mobileJobLimit < listedJobs.length;
 
  const loadMoreMobile = useCallback(() => {
  setMobileJobLimit((prev) => prev + 10);
@@ -7164,7 +7227,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  );
  io.observe(el);
  return () => io.disconnect();
- }, [isMobile, hasMoreMobileJobs, loadMoreMobile]);
+ // employerBrandPending: its skeleton unmounts the sentinel.
+ }, [isMobile, hasMoreMobileJobs, loadMoreMobile, employerBrandPending]);
 
  // INP: computeSimilarJobs re-scores + sorts the full loaded pool (up to
  // ~12k on the Switzerland-wide aggregator) every time a job card is opened.
@@ -7500,7 +7564,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  : searchHeadingQuery
  ? t('jobBoard.searchPageTitle', { query: searchHeadingQuery })
  : selectedSector !== 'all'
- ? `${selectedSector} — ${t('jobBoard.title', cantonI18n)}`
+ ? `${jobSectorFamilyLabel(jobSectorFamily(selectedSector), locale)} — ${t('jobBoard.title', cantonI18n)}`
  : selectedLocation !== 'all'
  ? `${selectedLocation} — ${t('jobBoard.title', cantonI18n)}`
  : t('jobBoard.title', cantonI18n);
@@ -7863,10 +7927,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [authResolved, selectedJob?.id, hasAccess, jobGate.ready, gateVariant, gateExperimentId, newsletterAutologinInFlight]);
 
  useEffect(() => {
- // Wait for auth to resolve before rendering GIS buttons.
- // This ensures onAuthStateChanged listener is active, so when GIS
- // signs in via handleOneTapResponse → signInWithCredential, the
- // useAuth hook captures the state change and updates the UI.
+ // Wait for auth to resolve before rendering GIS buttons: a stored session
+ // must not flash them. For an anonymous visitor the listener may not be
+ // active yet; handleOneTapResponse starts it when GIS signs in.
  if (!authResolved) return;
 
  let cancelled = false;
@@ -8077,7 +8140,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }
  }, [authResolved, onJobRouteChange, locale, enablePersonalization, behaviorData, userProfile, jobMatchProfile]);
 
- const renderJobCard = (job: JobListing) => (
+ const renderJobCard = (job: JobListing, alsoFrom?: readonly string[]) => (
  <JobCard
  key={buildListingDedupKey(job)}
  job={job}
@@ -8092,6 +8155,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  linkRef={jobLinkRef}
  saved={savedJobIds.has(job.id)}
  onToggleSave={handleToggleSaveFromList}
+ alsoFrom={alsoFrom}
  />
  );
 
@@ -9693,6 +9757,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  if (selectedJob.currency === 'EUR') { setSalaryEstimates(null); return; }
  const minRaw = Number(selectedJob.salaryMin) || Number(selectedJob.baseSalary?.value?.minValue);
  const maxRaw = Number(selectedJob.salaryMax) || Number(selectedJob.baseSalary?.value?.maxValue);
+ // Without a salary there is nothing to estimate: do not fetch the tax tables.
+ if (!(minRaw > 0)) { setSalaryEstimates(null); return; }
  let cancelled = false;
  import('@/services/jobNetEstimate').then(({ estimateJobNetSalary }) => {
  if (cancelled) return;
@@ -10577,6 +10643,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }
  }
  // Close the outer jobsLoading guard after the nested loading branches.
+ }
+
+ // Same skeleton the company page shows while jobs load: the plain listing
+ // hero must not paint first and then be swapped for the curated one.
+ if (employerBrandPending) {
+ return (
+ <JobBoardRailShell isDesktopLg={isDesktopLg} adContext={houseAdContext}>
+ <SkeletonJobBoard />
+ </JobBoardRailShell>
+ );
  }
 
  const authPendingNoticeJsx = authNotice?.kind === 'pending' ? (
@@ -11686,6 +11762,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {gateContractKey && <span className="inline-flex items-center gap-1"><Clock size={14} />{t(gateContractKey)}</span>}
  <span className={`inline-flex items-center gap-1${gateIsNew ? ' font-semibold text-accent' : ''}`}><Calendar size={14} />{gatePosted}</span>
  </div>
+ <JobListingHints job={selectedJob} locale={locale as Locale} beforeSignIn />
  </div>
 
  {/* Save toggle, same node and same corner as the unlocked header. It was
@@ -12701,6 +12778,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </JobDetailMetaPill>
  )}
  </JobDetailMetadataRow>
+ <JobListingHints job={selectedJob} locale={locale as Locale} />
 
  {/* The employer's evergreen hub. `jobsSeoPagesPlugin` already emits this
      link into the STATIC job page, so a crawler saw it and the reader lost
@@ -13327,7 +13405,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  )}
 
  {/* ─── Search & Filters ─── */}
- <div className="space-y-3">
+ <div id="job-board-search" tabIndex={-1} className="space-y-3 scroll-mt-20 focus:outline-none">
  {/* Hero search bar */}
  <div className="relative group">
  <div className="absolute inset-0 bg-gradient-to-r from-info-strong/20 via-success-strong/20 to-info-strong/20 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-300" />
@@ -13434,11 +13512,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  { id: 'today', group: 'date', icon: Clock, label: t('jobBoard.quickFilters.today'), active: selectedDateRange === '24h', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedDateRange((prev) => (prev === '24h' ? 'all' : '24h')); } },
  { id: '3days', group: 'date', icon: Clock, label: t('jobBoard.quickFilters.3days'), active: selectedDateRange === '3d', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedDateRange((prev) => (prev === '3d' ? 'all' : '3d')); } },
  { id: '7days', group: 'date', icon: Clock, label: t('jobBoard.quickFilters.7days'), active: selectedDateRange === '7d', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedDateRange((prev) => (prev === '7d' ? 'all' : '7d')); } },
- { id: 'lugano', group: 'location', icon: MapPin, label: 'Lugano', active: selectedLocation === 'lugano', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'lugano' ? 'all' : 'lugano')); } },
- { id: 'mendrisio', group: 'location', icon: MapPin, label: 'Mendrisio', active: selectedLocation === 'mendrisio', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'mendrisio' ? 'all' : 'mendrisio')); } },
- { id: 'bellinzona', group: 'location', icon: MapPin, label: 'Bellinzona', active: selectedLocation === 'bellinzona', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'bellinzona' ? 'all' : 'bellinzona')); } },
- { id: 'locarno', group: 'location', icon: MapPin, label: 'Locarno', active: selectedLocation === 'locarno', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'locarno' ? 'all' : 'locarno')); } },
- { id: 'chiasso', group: 'location', icon: MapPin, label: 'Chiasso', active: selectedLocation === 'chiasso', action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === 'chiasso' ? 'all' : 'chiasso')); } },
+ ...quickLocations.map(({ value, label }) => ({ id: value, group: 'location' as const, icon: MapPin, label, active: selectedLocation === value, action: () => { jobBoardSearchResumeInteractionRef.current = true; setSelectedLocation((prev) => (prev === value ? 'all' : value)); } })),
  ]} />
  </div>
  </div>
@@ -13576,7 +13650,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  <div className="relative">
  <select
- value={selectedSector}
+ value={selectedSectorFamily ? uniqueSectors.find((sec) => sec.family === selectedSectorFamily)?.value ?? 'all' : 'all'}
  onChange={(e) => { jobBoardSearchResumeInteractionRef.current = true; setSelectedSector(e.target.value); }}
  className={`w-full appearance-none pl-3 pr-8 py-2.5 min-h-[44px] text-sm rounded-xl border transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-transparent truncate ${
  selectedSector !== 'all'
@@ -13587,9 +13661,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  >
  <option value="all">{t('jobBoard.filter.allSectors')}</option>
  {uniqueSectors.map((sec) => (
- <option key={sec} value={sec.toLowerCase()}>
- {sec}
- </option>
+  <option key={sec.family} value={sec.value}>
+   {sec.label}
+  </option>
  ))}
  </select>
  <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" />
@@ -13811,11 +13885,32 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {resultsResolving
  ? t('jobBoard.loadingResults')
  : isMobile && filteredJobs.length > 0
- ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(filteredJobs.length) })
+ ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(listedJobs.length) })
  : t('jobBoard.resultsCount', { count: String(filteredJobs.length) })}
  </p>
+ <label className="flex items-center gap-2 text-xs sm:text-sm text-muted sm:ml-auto">
+  {t('jobBoard.sort.label')}
+  <select
+   value={sortMode}
+   onChange={(e) => { setSortMode(e.target.value as JobListSort); setPage(1); setMobileJobLimit(10); }}
+   className="min-h-[44px] rounded-xl border border-edge bg-surface px-2 text-sm text-heading focus-visible:ring-2 focus-visible:ring-accent"
+  >
+   <option value="relevance">{t('jobBoard.sort.relevance')}</option>
+   <option value="date">{t('jobBoard.sort.date')}</option>
+   <option value="salary">{t('jobBoard.sort.salary')}</option>
+  </select>
+ </label>
  {!isMobile && renderPagination()}
  </div>
+
+ {searchCorrection && !resultsResolving && (
+  <p data-testid="job-board-search-corrected" className="text-xs sm:text-sm text-body">
+   {t('jobBoard.search.corrected', {
+    query: deferredSearchQuery.trim(),
+    corrected: normalizeSearchText(deferredSearchQuery).split(' ').map((word) => searchCorrection.get(word) ?? word).join(' '),
+   })}
+  </p>
+ )}
 
  {salaryRangeFilter.min !== null && (
  <div className="flex items-center gap-2 text-xs text-muted -mt-1 mb-1">
@@ -13831,7 +13926,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  )}
 
- <div className="space-y-3 min-h-[600px]">
+ <div id="job-board-results" tabIndex={-1} className="space-y-3 min-h-[600px] scroll-mt-20 focus:outline-none">
  {/* While the authoritative results are still resolving (provisional
  first-page count or in-flight fallback pools), hide the count banners
  and provisional cards — the skeleton below stands in their place. */}
@@ -13946,7 +14041,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }) && pos < displayJobs.length;
  return (
  <React.Fragment key={job.id || job.slug || idx}>
- {renderJobCard(job)}
+ {renderJobCard(job, listing.alsoFrom.get(job.id))}
  {showAd && renderInfeedAd(`main-${idx}`, adExperimentVariant)}
  {!resultsResolving && pos === utilitiesAfterPosition && postFirstResultsUtilities}
  </React.Fragment>
@@ -14051,6 +14146,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </Suspense>
  )}
 
+ {/* `visible`: the board is mounted hidden while the static snapshot is on
+ screen, and a fixed prompt would take the popup slot without being seen. */}
+ <div className="contents visible">
  {enableJobAlerts && (
  <Suspense fallback={null}>
  <JobAlertStickyBanner
@@ -14065,10 +14163,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  />
  </Suspense>
  )}
+ {savedJobsNudgeJsx}
+ </div>
 
  {jobDetailPromptJsx}
  {jobViewersActivityPromptJsx}
- {savedJobsNudgeJsx}
 
  {authGateModalJsx}
 

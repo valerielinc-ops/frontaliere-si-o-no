@@ -3,8 +3,8 @@
 // The client re-emits a bounded summary of a not-good CLS/INP as a
 // `ui_interaction` event (page = web_vitals, section = cls|inp, component =
 // the bucket of the element that moved, action = load state / interaction
-// type, details = `cwv:<section>:<component>:<action>:<selector>|ac<N>|cc<M>`).
-// Those parameters are registered
+// type, details = `cwv:<section>:<component>:<action>:<selector>|ac<N>|cc<M>`,
+// plus the optional INP tokens listed at parseDetails). Those parameters are registered
 // GA4 dimensions, so the Data API can say WHICH element shifts — the input
 // every sweep on the field CLS regression (issues 8868 and 9815) lacked.
 //
@@ -188,7 +188,8 @@ export function parseAttributionRows(data) {
  * `details` is either the historical `<selector>|ac<N>|cc<M>` or the current
  * `cwv:<section>:<component>:<action>:<selector>|ac<N>|cc<M>`. `ac`/`cc` are
  * the Auto Ads containers present and collapsed. INP rows may end with
- * `|ph<in|pr|pd>` (longest phase) and `|ls<l|i|d|c>` (load state).
+ * `|ph<in|pr|pd>` (longest phase), `|ls<l|i|d|c>` (load state) and
+ * `|js<name>` (file or host of the longest script).
  */
 export function parseDetails(details) {
   const [selector = '', ...rest] = String(details ?? '').split('|');
@@ -209,6 +210,7 @@ export function parseDetails(details) {
     cc: pick('cc'),
     phase: code(/^ph(in|pr|pd)$/u),
     loadState: code(/^ls([lidc])$/u),
+    script: code(/^js([\w-]{1,16})$/u),
   };
 }
 
@@ -257,6 +259,7 @@ export function parseValuedSelectorRows(data) {
       cc: parsed.cc,
       phase: parsed.phase,
       loadState: parsed.loadState,
+      script: parsed.script,
       value: embedded.section === ATTRIBUTION_SECTIONS[0] ? raw / 1000 : raw,
       device,
       count,
@@ -413,6 +416,29 @@ export function inpPhasesByTemplate(rows, limit = 20) {
     inpP75: weightedQuantile(observations, 0.75),
     count: observations.reduce((sum, o) => sum + o.count, 0),
   })).sort((a, b) => b.count - a.count || b.inpP75 - a.inpP75 || a.template.localeCompare(b.template)).slice(0, limit);
+}
+
+/**
+ * longest script x template x device, p75, events and how many of them have an `unknown` target.
+ * Rows without a script token (older ones, browsers without long animation frames) are left out.
+ */
+export function inpScriptsByTemplate(rows, limit = 20) {
+  const grouped = new Map();
+  for (const row of rows) {
+    if (row.section !== ATTRIBUTION_SECTIONS[1] || !row.script) continue;
+    const group = { script: row.script, template: templateOfPath(row.path), device: row.device };
+    const key = Object.values(group).join('\u0000');
+    if (!grouped.has(key)) grouped.set(key, { ...group, observations: [], unknownCount: 0 });
+    const entry = grouped.get(key);
+    entry.observations.push({ value: row.value, count: row.count });
+    if (!row.selector || row.selector === 'unknown') entry.unknownCount += row.count;
+  }
+  return [...grouped.values()].map(({ observations, ...group }) => ({
+    ...group,
+    inpP75: weightedQuantile(observations, 0.75),
+    count: observations.reduce((sum, o) => sum + o.count, 0),
+  })).sort((a, b) => b.count - a.count || b.inpP75 - a.inpP75 || a.script.localeCompare(b.script)
+    || a.template.localeCompare(b.template)).slice(0, limit);
 }
 
 /** Slowest INP targets, now carrying their own p75, count and GA4 device. */

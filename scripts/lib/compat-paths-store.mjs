@@ -486,17 +486,39 @@ async function* streamLegacyCompatPaths(file) {
   }
 }
 
+function* trackingCompatPaths(tracking) {
+  for (const slug in tracking) {
+    if (!Object.hasOwn(tracking, slug)) continue;
+    for (const locale of ['it', 'en', 'de', 'fr']) {
+      const value = tracking[slug]?.[locale];
+      if (value) yield value;
+    }
+  }
+}
+
+export function prepareCompatPathsForTracking(tracking, options) {
+  return prepareCompatPaths(trackingCompatPaths(tracking), options);
+}
+
 /**
- * Prepare the miner's additive tracking-path merge without building a global
- * compat-path array or Set. The prepared shard files live in an OS temp dir;
- * callers commit them only after their other write prerequisites succeed.
+ * Stage a compat update without materializing the entire accumulator.
+ * @param {Iterable<unknown>} incomingPaths
+ * @param {{
+ *   rootDir?: string,
+ *   dryRun?: boolean,
+ *   lastUpdated?: string,
+ *   keepPath?: (value: string) => boolean,
+ *   normalizeExistingPath?: (value: string) => string,
+ * }} [options]
  */
-export async function prepareCompatPathsForTracking(
-  tracking,
+export async function prepareCompatPaths(
+  incomingPaths,
   {
     rootDir = process.cwd(),
     dryRun = false,
     lastUpdated = new Date().toISOString().split('T')[0],
+    keepPath,
+    normalizeExistingPath = (value) => value,
   } = {},
 ) {
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'compat-paths-miner-'));
@@ -519,23 +541,17 @@ export async function prepareCompatPathsForTracking(
     // Bucket tracking paths once on disk. The stream high-water marks bound
     // pending writes; this avoids rescanning/hashing every tracking path once
     // for each of the 16 shards and avoids a global in-memory bucket array.
-    for (const slug in tracking) {
-      if (!Object.hasOwn(tracking, slug)) continue;
-      const localePaths = tracking[slug];
-      for (const locale of ['it', 'en', 'de', 'fr']) {
-        const value = localePaths?.[locale];
-        if (!value) continue;
-        if (typeof value !== 'string') {
-          if (!nonStringTrackingPaths.has(value)) {
-            nonStringTrackingPaths.add(value);
-            compatAdded++;
-          }
-          continue;
+    for (const value of incomingPaths) {
+      if (typeof value !== 'string') {
+        if (!nonStringTrackingPaths.has(value)) {
+          nonStringTrackingPaths.add(value);
+          compatAdded++;
         }
-        const shardIndex = compatShardIndex(value);
-        const stream = incomingStreams[shardIndex];
-        if (!stream.write(`${JSON.stringify(value)}\n`)) await once(stream, 'drain');
+        continue;
       }
+      const shardIndex = compatShardIndex(value);
+      const stream = incomingStreams[shardIndex];
+      if (!stream.write(`${JSON.stringify(value)}\n`)) await once(stream, 'drain');
     }
     for (const stream of incomingStreams) stream.end();
     await Promise.all(incomingStreams.map((stream) => finished(stream)));
@@ -544,8 +560,9 @@ export async function prepareCompatPathsForTracking(
     // the staged union tied to the exact shard contents that passed strict
     // ownership/manifest validation, without a second raceable store read.
     store = await forEachCompatPathsStrict(rootDir, async (value) => {
-      const stream = existingStreams[compatShardIndex(value)];
-      if (!stream.write(`${JSON.stringify(value)}\n`)) await once(stream, 'drain');
+      const normalized = normalizeExistingPath(value);
+      const stream = existingStreams[compatShardIndex(normalized)];
+      if (!stream.write(`${JSON.stringify(normalized)}\n`)) await once(stream, 'drain');
     }, {
       allowStaleManifest: !dryRun,
       repairExactCrossShardDuplicates: !dryRun,
@@ -572,6 +589,7 @@ export async function prepareCompatPathsForTracking(
       const slashPaths = [];
       let nonSlashPaths = 0;
       for (const value of paths) {
+        if (keepPath && !keepPath(value)) continue;
         if (value.startsWith('/')) slashPaths.push(value);
         else nonSlashPaths++;
       }
@@ -610,25 +628,31 @@ export async function prepareCompatPathsForTracking(
     filteredPaths,
     temporaryBytes,
     changed: store.changed,
-    commit(committedLastUpdated = lastUpdated) {
+    needsRepair: store.changed || store.duplicatesRemoved > 0,
+    previousMetadata: store.meta,
+    readPreparedShard(index) {
+      return JSON.parse(fs.readFileSync(path.join(stageDir, shardFileName(index)), 'utf-8')).paths;
+    },
+    commit(committedLastUpdated = lastUpdated, source = store.meta.source, destination = rootDir) {
       if (dryRun || committed) return;
-      const dir = path.resolve(rootDir, COMPAT_SHARD_DIR);
+      const dir = path.resolve(destination, COMPAT_SHARD_DIR);
       fs.mkdirSync(dir, { recursive: true });
       for (let shardIndex = 0; shardIndex < COMPAT_SHARD_COUNT; shardIndex++) {
         const content = fs.readFileSync(path.join(stageDir, shardFileName(shardIndex)), 'utf-8');
-        writeShardFileIfChanged(compatShardFile(shardIndex, rootDir), content);
+        writeShardFileIfChanged(compatShardFile(shardIndex, destination), content);
       }
       writeFileAtomic(
-        compatManifestFile(rootDir),
+        compatManifestFile(destination),
         JSON.stringify({
           ...store.meta,
+          source,
           lastUpdated: committedLastUpdated,
           shardCount: COMPAT_SHARD_COUNT,
           totalPaths,
         }, null, 2) + '\n',
       );
       try {
-        const legacy = path.resolve(rootDir, COMPAT_LEGACY_FILE);
+        const legacy = path.resolve(destination, COMPAT_LEGACY_FILE);
         if (fs.existsSync(legacy)) fs.rmSync(legacy);
       } catch {
         /* best-effort, matching writeCompatPaths */

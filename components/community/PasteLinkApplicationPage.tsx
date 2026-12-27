@@ -334,11 +334,36 @@ export default function PasteLinkApplicationPage({
         <div className={posting ? 'min-w-0' : 'min-w-0 max-w-2xl'}>
           <header>
             <h1 className={`text-balance font-display font-bold text-heading ${posting ? 'text-xl' : 'text-3xl leading-tight sm:text-4xl'}`}>{t('jobBoard.pasteLink.title')}</h1>
-            {!posting && <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-subtle">{t('jobBoard.pasteLink.lede', { price: priceLabel })}</p>}
+            {!posting && (
+              <div className="mt-3 max-w-[60ch] space-y-1 text-base leading-relaxed text-subtle">
+                <p>{t('jobBoard.pasteLink.flow')}</p>
+                <p>{t('jobBoard.pasteLink.currentPrice', { price: priceLabel })}</p>
+                <p>{t('jobBoard.pasteLink.retention')}</p>
+              </div>
+            )}
           </header>
 
           {!posting && (
             <form onSubmit={submit} className="mt-6" noValidate>
+              {!signedIn && !needsSignIn && (
+                <div className="mb-4 text-sm text-body">
+                  <p>{t('jobBoard.pasteLink.signInBeforePaste')}</p>
+                  <button
+                    type="button"
+                    disabled={authLoading}
+                    className="min-h-11 font-semibold text-accent underline"
+                    onClick={() => {
+                      if (link.trim()) {
+                        savePendingPasteLink(link.trim());
+                        awaitingSignInRef.current = true;
+                      }
+                      onRequireAuth?.();
+                    }}
+                  >
+                    {t('jobBoard.pasteLink.signInCta')}
+                  </button>
+                </div>
+              )}
               <label htmlFor="paste-link-input" className="block text-sm font-semibold text-heading">{t('jobBoard.pasteLink.linkLabel')}</label>
               <div className="mt-2 flex min-h-[52px] min-w-0 items-center gap-1 rounded-stripe border border-edge bg-surface p-1 has-[input:focus]:ring-2 has-[input:focus]:ring-accent">
                 <input

@@ -252,6 +252,13 @@ describe('chiusura di import del runner: sul repository', () => {
     expect(SHARED_DATA_DIRS).toContain('data/jobs-crawler-adapters/');
   });
 
+  it('materializza il gazetteer dei titoli nello sparse checkout del crawler', () => {
+    const gazetteer = 'data/swiss-municipality-map.json';
+    const result = groupClosure({ group: '01', treeList: [gazetteer], root: REPO });
+    expect(result.paths).toContain(gazetteer);
+    expect(result.sparse).toContain(`/${gazetteer}`);
+  });
+
   it('il gruppo 24 prende il suo codice e i suoi dati, non l\'albero del progetto', () => {
     const result = groupClosure({ group: '24', treeList: tracked, root: REPO });
     const paths = new Set(result.paths);

@@ -1,19 +1,20 @@
 {
   "key": "prada",
   "label": "Prada Group",
-  "generatedAt": "2026-12-26T10:19:11.447Z",
+  "generatedAt": "2026-12-26T22:15:05.992Z",
   "total": 2,
   "parsed": 2,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 11313,
-  "avgDurationMs": 11313,
+  "durationMs": 11303,
+  "avgDurationMs": 11303,
   "durationHistory": [
-    11313
+    11303
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "prada-086561db229f",
       "slug": "rm-purchasing-intern-prada-group-bellinzona",
@@ -39,26 +40,24 @@
       "url": "https://jobs.1913group.com/job/Novara-RM-Purchasing-Intern/1452618933/",
       "source": "Prada Group Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T10:19:00.341Z",
-      "needsRetranslation": true,
+      "crawledAt": "2026-12-26T22:14:54.728Z",
+      "firstSeenAt": "2026-11-27T09:18:34.723Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
       "salarySource": "estimated",
       "applyUrl": "https://jobs.1913group.com/job/Novara-RM-Purchasing-Intern/1452618933/",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T10:19:00.341Z",
+      "validThrough": "2027-02-25T22:14:54.728Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-27T09:18:34.723Z",
-      "_qualityScore": 89,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -86,14 +85,14 @@
       "url": "https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/",
       "source": "Prada Group Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:19:00.206Z",
+      "crawledAt": "2026-12-26T22:14:54.542Z",
       "firstSeenAt": "2026-10-28T20:17:18.740Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
       "salarySource": "estimated",
       "applyUrl": "https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T10:19:00.206Z",
+      "validThrough": "2027-01-26T22:14:54.542Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -104,5 +103,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

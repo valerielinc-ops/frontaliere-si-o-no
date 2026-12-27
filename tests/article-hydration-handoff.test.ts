@@ -161,8 +161,16 @@ describe('frontaliere article first-render work', () => {
     expect(appSource).toContain('keepJobBoardOutsideRoot: keepJobBoardSnapshotOutsideRoot');
     expect(appSource).toContain('staticSnapshotOwnsBody = articleStaticFallback || cantonTopicStaticFallback || jobBoardStaticFallback');
     expect(appSource).toContain('fallback={staticSnapshotOwnsBody ? null : <StaticPagePending fallback={<LazyFallback />} />}');
-    expect(appSource).toContain('{!jobBoardStaticFallback && <SafeLazy boundary="job-save-mount"><JobSaveMount /></SafeLazy>}');
+    // Not at first paint on the snapshot: only after the reader has acted on it.
+    expect(appSource).toContain('{(!jobBoardStaticFallback || jobBoardSnapshotEngaged) && <SafeLazy boundary="job-save-mount"><JobSaveMount /></SafeLazy>}');
+    expect(appSource).toContain("const [jobBoardSnapshotEngaged, setJobBoardSnapshotEngaged] = useState(false);");
+    expect(appSource).toContain("const events = ['pointerdown', 'wheel', 'keydown'] as const;");
     expect(jobBoardSource).toContain('onInitialContentReady?.()');
+    // Unasked, the board takes the page only at the top; asked, from anywhere.
+    expect(appSource).toContain('if (mayReleaseJobBoardSnapshotUnasked(window.scrollY)) setJobBoardSnapshotReadyPath(contextualPath);');
+    expect(appSource).toContain('onBoardRequested={openJobBoardFromSnapshot}');
+    expect(appSource).toContain('snapshotReleased={jobBoardSnapshotReadyPath === contextualPath}');
+    expect(appSource).toContain('{jobBoardStaticFallback && <JobBoardSnapshotActions onOpen={openJobBoardFromSnapshot}');
   });
 
   it('keeps every bare canton and aggregate snapshot outside #root (#17215)', () => {

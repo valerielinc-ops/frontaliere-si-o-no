@@ -1,7 +1,7 @@
 /** Pagina del cambio CHF/EUR: fonte vera per ogni provenienza del tasso, e solo operatori che esistono ancora. */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, waitFor, within } from '@testing-library/react';
 import CurrencyExchange from '@/components/comparators/CurrencyExchange';
 import { resolveSnapshotRate } from '../scripts/lib/exchange-rate-provider.mjs';
 import itCore from '@/services/locales/it-core';
@@ -99,6 +99,32 @@ describe.each(['it', 'en', 'de', 'fr'])('pagina del cambio (%s)', (locale) => {
     expect(names).toContain('UBS');
     expect(names.join(' ')).not.toMatch(/Credit Suisse/);
     expect(TEXTS[locale]['fuelPrices.sourceFirestore']).not.toMatch(/firestore/i);
+  });
+});
+
+describe('grafico della serie storica', () => {
+  it('lontano dallo schermo riserva il posto e non monta il grafico; fonte e min/max ci sono già', async () => {
+    // La pagina ha altri osservatori (annuncio, pannelli in fondo): si fanno scattare tutti.
+    const observers: IntersectionObserverCallback[] = [];
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(callback: IntersectionObserverCallback) { observers.push(callback); }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() { return []; }
+    });
+    state.locale = 'it';
+    const view = render(<CurrencyExchange />);
+    await within(view.container).findByTestId('exchange-history-source');
+    expect(view.container.textContent).toContain('Min: 1.0760');
+    expect(view.container.textContent).toContain('Max: 1.0777');
+    expect(within(view.container).queryByRole('img', { name: 'Grafico tasso di cambio CHF/EUR' })).toBeNull();
+    expect(view.container.querySelector('div[aria-hidden="true"][style*="height: 280px"]')).toBeTruthy();
+
+    act(() => {
+      for (const reach of observers) reach([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
+    });
+    expect(within(view.container).getByRole('img', { name: 'Grafico tasso di cambio CHF/EUR' })).toBeTruthy();
   });
 });
 

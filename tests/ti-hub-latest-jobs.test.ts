@@ -15,6 +15,7 @@ import {
   CANTON_LISTING_GRID_START,
   replaceCantonJobListingGrid,
 } from '../build-plugins/shared/cantonJobListingGrid';
+import { renderJobCardsWithInfeedAds } from '../build-plugins/shared/jobCardsWithInfeedAds';
 import { patchTiHubFile, tiHubIndexPath, tiHubLatestJobsPlugin } from '../build-plugins/tiHubLatestJobsPlugin';
 import {
   _resetJobsSeoPagesSignalForTests,
@@ -98,11 +99,32 @@ describe('renderTiHubLatestJobsBlock', () => {
     // Data area order (AGENTS.md landing order): tiles → CTA → listing.
     expect(html.indexOf('data-stat-tile-grid')).toBeLessThan(html.indexOf('data-primary-cta'));
     expect(html.indexOf('data-primary-cta')).toBeLessThan(html.indexOf('data-listing-grid'));
-    expect(html).toContain('class="space-y-3 min-h-[600px] my-6 [content-visibility:auto] [contain-intrinsic-size:auto_1800px]"');
+    expect(html).toContain('class="space-y-3 min-h-[600px] my-6 [content-visibility:auto] [contain-intrinsic-size:auto_2900px]"');
     expect(html).not.toContain('sm:grid-cols-2');
     expect(html).not.toContain('lg:grid-cols-3');
     expect(html).toContain('[content-visibility:auto]');
-    expect(html).toContain('[contain-intrinsic-size:auto_1800px]');
+    expect(html).toContain('[contain-intrinsic-size:auto_2900px]');
+  });
+
+  it('places the in-feed ads of the app after cards 3, 6 and 9, never after the last one', () => {
+    const withAds = (count: number) => {
+      const jobs = Array.from({ length: count }, (_, i) => job(i + 1));
+      const cardsHtml = renderJobCardsWithInfeedAds({ locale: 'it', canton: 'TI', jobs, adExperimentActive: false });
+      return renderTiHubLatestJobsBlock({ ...base, locale: 'it', jobs, cardsHtml });
+    };
+    const adPositions = (html: string) => html.split('class="ft-infeed-ad')
+      .slice(0, -1)
+      .map((_, i, parts) => parts.slice(0, i + 1).join('').split('<article').length - 1);
+
+    expect(adPositions(withAds(TI_HUB_LATEST_JOBS_LIMIT))).toEqual([3, 6, 9]);
+    expect(adPositions(withAds(3))).toEqual([]);
+    // The patcher cuts the block at its first </section>: the ads must not add one.
+    expect(withAds(TI_HUB_LATEST_JOBS_LIMIT).match(/<\/section>/g)).toHaveLength(1);
+  });
+
+  it('keeps the ad markup out of the module the client imports', () => {
+    const source = fs.readFileSync(path.resolve(__dirname, '../build-plugins/shared/tiHubLatestJobs.ts'), 'utf8');
+    expect(source).not.toMatch(/from '[^']*(adSlotHtml|jobCardsWithInfeedAds)'/);
   });
 
   it('shows one localized date for the newest source-reported posting among the rendered cards', () => {

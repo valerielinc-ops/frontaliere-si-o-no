@@ -96,6 +96,8 @@ describe('jobDataNormalization', () => {
     ['', 'Responsabile del progetto', null],
     ['', 'Elettromeccanico', null],
     ['other', 'Contract Manager', null],
+    ['apprenticeship', 'Elettromeccanico', 'internship'],
+    ['', 'Apprenticeship Manager', null],
   ] as const)('declares from source %s and title %s: %s', (source, title, expected) => {
     expect(declaredJobContract(source, title)).toBe(expected);
   });

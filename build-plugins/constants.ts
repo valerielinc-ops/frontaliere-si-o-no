@@ -626,6 +626,8 @@ export const THIRD_PARTY_DOCUMENT_GUARD_JS = fs.readFileSync(new NodeURL('../ser
 const thirdPartyDocumentGuardCall = (retry?: string) => `if((${THIRD_PARTY_DOCUMENT_GUARD_JS})((${TELEMETRY_SANITIZER_JS}),window,document,false${retry ? `,${retry}` : ''}))return;`;
 export const THIRD_PARTY_DOCUMENT_GUARD_CALL = thirdPartyDocumentGuardCall();
 export const META_PIXEL_ID = '1090503593451766';
+// `autoConfig: false` must precede `init`: the automatic click and page-metadata events ran Meta code
+// on every tap (66-164 ms on phones). Only the explicit `track` calls are sent (owner decision, 2026-12-26).
 export const META_PIXEL_LOADER_CONTENT = `(function initializeMetaPixel(){
   var sensitive = (${THIRD_PARTY_DOCUMENT_GUARD_JS});
   var sanitize = (${TELEMETRY_SANITIZER_JS});
@@ -687,6 +689,7 @@ export const META_PIXEL_LOADER_CONTENT = `(function initializeMetaPixel(){
         else (b.head || b.documentElement).appendChild(t);
       }
       if (!f.__ftMetaPixelInitialized) {
+        n('set', 'autoConfig', false, '${META_PIXEL_ID}');
         n('init', '${META_PIXEL_ID}');
         f.__ftMetaPixelInitialized = true;
       }

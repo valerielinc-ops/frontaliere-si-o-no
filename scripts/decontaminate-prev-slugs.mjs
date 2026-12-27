@@ -137,14 +137,14 @@ function removePlannedSlugs(job, plans) {
   }
 }
 
-function collectRedirectPlans(jobs, owners, { sourceEntry = null, ownerEntry = null } = {}) {
+function collectRedirectPlans(jobs, owners, { sourceEntry, ownerEntry, hashes }) {
   const plans = [];
   for (const job of jobs) {
     if (!job || typeof job !== 'object') continue;
     for (const [locale, slugs] of Object.entries(job.previousSlugsByLocale || {})) {
       if (!Array.isArray(slugs)) continue;
       for (const slug of slugs) {
-        const { targetJob, redirected } = resolveRecoveryTarget(job, slug, owners);
+        const { targetJob, redirected } = resolveRecoveryTarget(job, slug, owners, hashes.get(job));
         if (!redirected) continue;
         plans.push({
           sourceEntry,
@@ -158,7 +158,7 @@ function collectRedirectPlans(jobs, owners, { sourceEntry = null, ownerEntry = n
     }
     if (Array.isArray(job.previousSlugs)) {
       for (const slug of job.previousSlugs) {
-        const { targetJob, redirected } = resolveRecoveryTarget(job, slug, owners);
+        const { targetJob, redirected } = resolveRecoveryTarget(job, slug, owners, hashes.get(job));
         if (!redirected) continue;
         plans.push({
           sourceEntry,
@@ -200,7 +200,7 @@ function collectRedirectPlans(jobs, owners, { sourceEntry = null, ownerEntry = n
  * written is dropped before the claimant loses the route.
  *
  * @param {{filePath:string|null, slice:{jobs:object[]}}[]} entries complete owner namespace
- * @param {{sourceEntries?:object[], ownedEntries?:object[]|null, apply?:boolean, writeSlice?:Function}} [options]
+ * @param {{sourceEntries?:object[], ownedEntries?:object[]|null, apply?:boolean, writeSlice?:Function, getSlugHash?:Function}} [options]
  * @returns {{moved:number, emptyLocaleBucketsPruned:number, affected:object[], skipped:string[]}}
  */
 export function decontaminateEntries(entries, {
@@ -208,6 +208,7 @@ export function decontaminateEntries(entries, {
   ownedEntries = null,
   apply = APPLY,
   writeSlice = (filePath, slice) => writeJsonAtomic(filePath, slice),
+  getSlugHash = stableSlugHash,
 } = {}) {
   const validEntries = (Array.isArray(entries) ? entries : [])
     .filter((entry) => Array.isArray(entry?.slice?.jobs));
@@ -220,34 +221,34 @@ export function decontaminateEntries(entries, {
     ? new Set(ownedEntries.filter((entry) => validSet.has(entry)))
     : sourceSet;
   const ownerEntry = new WeakMap();
-  const globalOwners = new Map();
+  const hashes = new WeakMap();
+  const globallyUnique = new Map();
+  const ambiguous = new Set();
 
   for (const entry of validEntries) {
     for (const job of entry.slice.jobs) {
       if (!job || typeof job !== 'object') continue;
-      ownerEntry.set(job, entry);
-      const hash = stableSlugHash(job);
-      if (!hash) continue;
-      if (!globalOwners.has(hash)) globalOwners.set(hash, []);
-      globalOwners.get(hash).push(job);
+      const hash = getSlugHash(job);
+      hashes.set(job, hash);
+      if (!hash || ambiguous.has(hash)) continue;
+      if (globallyUnique.has(hash)) {
+        globallyUnique.delete(hash);
+        ambiguous.add(hash);
+      } else {
+        globallyUnique.set(hash, job);
+        ownerEntry.set(job, entry);
+      }
     }
   }
 
-  const globallyUnique = new Map(
-    [...globalOwners].filter(([, jobs]) => jobs.length === 1).map(([hash, jobs]) => [hash, jobs[0]]),
-  );
   const plans = [];
   const stats = new Map(validEntries.map((entry) => [entry, { moved: 0, emptyLocaleBucketsPruned: 0 }]));
 
   for (const entry of validEntries) {
     if (!sourceSet.has(entry)) continue;
-    const owners = new Map(globallyUnique);
-    // `globallyUnique` is the complete owner index for every entry in this
-    // pass. Do not re-add hashes that it excluded as globally ambiguous from
-    // a per-slice uniqueness map: another crawler can own the same hash, and
-    // the local slice cannot prove which job owns the historical route.
-
-    const entryPlans = collectRedirectPlans(entry.slice.jobs, owners, { sourceEntry: entry, ownerEntry });
+    // This index is shared by the whole fleet pass. A hash that was ambiguous
+    // across slices stays ambiguous even when one claimant is scanned alone.
+    const entryPlans = collectRedirectPlans(entry.slice.jobs, globallyUnique, { sourceEntry: entry, ownerEntry, hashes });
     for (const plan of entryPlans) {
       // A redirect between two slices the caller does not own is not its to
       // carry out: the next fleet pass, or either owner's writer, does it.
@@ -444,28 +445,61 @@ export function decontaminateJobs(jobs) {
  * uses a unique owner only and leaves ambiguous hashes untouched.
  */
 export function processFiles(filePaths, options = {}) {
-  const payloadKinds = new Map();
-  const entries = filePaths.map((filePath) => {
+  const readSlice = (filePath) => {
     const payload = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    if (Array.isArray(payload)) {
-      payloadKinds.set(filePath, 'array');
-      return { filePath, slice: { jobs: payload } };
-    }
-    payloadKinds.set(filePath, 'object');
-    return { filePath, slice: payload };
-  }).filter((entry) => Array.isArray(entry.slice?.jobs));
+    const arrayPayload = Array.isArray(payload);
+    return { slice: arrayPayload ? { jobs: payload } : payload, arrayPayload };
+  };
+  const stamps = new Map();
+  const entries = [];
+  const routingFields = [
+    'id', 'url', 'slug', 'slugByLocale', 'expiredAt', 'previousSlugs', 'previousSlugsByLocale',
+    'company', 'companyKey', 'sourceReference', 'title', 'location', 'postalCode', 'streetAddress',
+  ];
+  const historyFields = ['previousSlugs', 'previousSlugsByLocale'];
+  for (const filePath of filePaths) {
+    const stamp = sliceFileStamp(filePath);
+    const { slice } = readSlice(filePath);
+    if (!Array.isArray(slice?.jobs)) continue;
+    const routeRows = slice.jobs.map((job) => {
+      if (!job || typeof job !== 'object') return job;
+      const route = { hash: stableSlugHash(job) };
+      for (const field of routingFields) {
+        if (Object.hasOwn(job, field)) route[field] = job[field];
+      }
+      // The repost comparison needs the original body only when both jobs
+      // have an explicit source reference. Other text never enters the index.
+      if (typeof job.sourceReference === 'string' && job.sourceReference.trim()) {
+        route.description = job.description;
+      }
+      return route;
+    });
+    // Detach retained strings from the full parsed JSON before reading the
+    // next shard. Neither localized bodies nor unrelated metadata stay live.
+    entries.push({ filePath, slice: { jobs: structuredClone(routeRows) } });
+    stamps.set(filePath, stamp);
+  }
 
-  // Active slices are object payloads; expired slices are raw job arrays. The
-  // ownership helper works on one normalized in-memory shape, then this writer
-  // restores the on-disk shape so the maintenance pass never rewrites an
-  // expired archive into an active-slice envelope.
-  const writeSlice = typeof options.writeSlice === 'function'
-    ? options.writeSlice
-    : (filePath, slice) => writeJsonAtomic(
-      filePath,
-      payloadKinds.get(filePath) === 'array' ? slice.jobs : slice,
-    );
-  return decontaminateEntries(entries, { ...options, writeSlice });
+  const writeSlice = (filePath, routeSlice, context) => {
+    const stamp = stamps.get(filePath);
+    if (stamp === null || sliceFileStamp(filePath) !== stamp) return false;
+    const { slice, arrayPayload } = readSlice(filePath);
+    if (sliceFileStamp(filePath) !== stamp || slice?.jobs?.length !== routeSlice.jobs.length) return false;
+    for (const [index, route] of routeSlice.jobs.entries()) {
+      if (!route || typeof route !== 'object') continue;
+      const job = slice.jobs[index];
+      for (const field of historyFields) {
+        if (Object.hasOwn(route, field)) job[field] = route[field];
+        else delete job[field];
+      }
+    }
+    const result = typeof options.writeSlice === 'function'
+      ? options.writeSlice(filePath, slice, context)
+      : writeJsonAtomic(filePath, arrayPayload ? slice.jobs : slice);
+    if (result !== false) stamps.set(filePath, sliceFileStamp(filePath));
+    return result;
+  };
+  return decontaminateEntries(entries, { ...options, getSlugHash: (job) => job.hash, writeSlice });
 }
 
 /**

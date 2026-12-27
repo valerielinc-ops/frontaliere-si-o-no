@@ -233,6 +233,34 @@ export function removeOwnedStaticSnapshot(snapshot: Element): void {
   ownedStaticSnapshotContainer(snapshot).remove();
 }
 
+/**
+ * Whether the app may put its job board in the place of the static listing
+ * without being asked. Only at the top of the page: the two lists differ, so
+ * further down the reader would lose what they were reading.
+ */
+export function mayReleaseJobBoardSnapshotUnasked(scrollY: number): boolean {
+  return scrollY <= 100;
+}
+
+/**
+ * Parameters of the pages served on the listing's own address and drawn by the
+ * app in its place (paid order, review before sending, spontaneous
+ * application, concierge, job alert form): the static listing would hide them.
+ */
+const JOB_LISTING_OVERLAY_PARAMS = [
+  'assisted_application_order_id',
+  'assisted_application_review',
+  'spontanea',
+  'application_concierge',
+  'application_concierge_service_id',
+  'alert',
+];
+
+export function asksForMoreThanJobListing(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return JOB_LISTING_OVERLAY_PARAMS.some((name) => params.has(name));
+}
+
 /** How long {@link afterRootCrossfade} waits for `#root` before releasing anyway. */
 export const ROOT_CROSSFADE_WAIT_MS = 10_000;
 

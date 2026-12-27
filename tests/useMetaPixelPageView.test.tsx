@@ -100,6 +100,11 @@ describe('useMetaPixelPageView', () => {
 
     expect(document.querySelector(`script[src="${META_PIXEL_SRC}"]`)).not.toBeNull();
     expect(pixelQueue()).toContainEqual(['init', META_PIXEL_ID]);
+    // Automatic events off BEFORE init, or Meta keeps running its own code on every tap.
+    const calls = pixelQueue().map((call) => JSON.stringify(call));
+    const autoConfigAt = calls.indexOf(JSON.stringify(['set', 'autoConfig', false, META_PIXEL_ID]));
+    expect(autoConfigAt).toBeGreaterThanOrEqual(0);
+    expect(autoConfigAt).toBeLessThan(calls.indexOf(JSON.stringify(['init', META_PIXEL_ID])));
     expect(pixelQueue()).toContainEqual(['track', 'PageView']);
     expect(pixelQueue().filter((call) => call[0] === 'track' && call[1] === 'ViewContent')).toHaveLength(0);
 
@@ -158,6 +163,7 @@ describe('useMetaPixelPageView', () => {
     renderHook(() => useMetaPixelPageView());
 
     expect(queue.filter((call) => call[0] === 'track' && call[1] === 'PageView')).toHaveLength(1);
+    expect(queue.filter((call) => call[0] === 'init' || call[0] === 'set')).toEqual([['init', META_PIXEL_ID]]);
   });
 
   it('suppresses PageViews for credential-bearing documents and keeps the document blocked', () => {

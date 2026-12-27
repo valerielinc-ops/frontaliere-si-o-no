@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * One-shot, ADD-ONLY recovery of the postings whose address the site still
- * serves but that no archived record proves, so their page cannot name them.
+ * One-shot recovery of the postings whose address the site still serves but
+ * that no archived record proves, so their page cannot name them.
  *
  * The history backfill cannot do it: it reconciles a whole crawler slice and
  * refuses it for any conflict already in there (56 crawlers tried, 54 refused,
@@ -12,6 +12,9 @@
  *   - one row already is that same posting (same source URL or same id within
  *     the crawler, never a similar title): it APPENDS the slug to that row's
  *     `previousSlugsByLocale`, and changes nothing else in it.
+ * It takes one thing away: an address it gives back leaves the old slugs of the
+ * other archived rows (rows of another posting that never served it), so that
+ * one row only names each address.
  * The build's own owner index proves that each address gets the posting's page
  * and that no other address of the site changes page.
  *
@@ -74,6 +77,7 @@ import { expiredRowBytes, listExpiredSliceFiles, readExpiredSliceShards, writeEx
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { stablePostingIdentities } from './lib/job-identity.mjs';
 import { iterateJsonArrayFile } from './lib/read-large-json.mjs';
+import { removePreviousSlugRoutes } from './lib/slug-history-journal.mjs';
 import { denylistKey, loadGuardDenylist } from './lib/slug-preservation-guard.mjs';
 import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
 import { isUnknownEmployer } from './lib/unknown-employer.mjs';
@@ -248,6 +252,35 @@ export function onlyRoutesAdded(before: Row, after: Row, routes: readonly string
   });
 }
 
+const oldSlugs = (row: Row): string[] => [
+  ...(row.previousSlugs ?? []), ...(Object.values(row.previousSlugsByLocale ?? {}).flat() as string[]),
+];
+
+/** The addresses given to a row (`slugs`), and the rows that receive them (`crawler|rowKey` -> their own). */
+export interface Given { slugs: ReadonlySet<string>; receivers: ReadonlyMap<string, ReadonlySet<string>> }
+
+export function givenBy(rows: ReadonlyArray<{ slugs: readonly string[] }>, aliases: ReadonlyArray<{ crawler: string; row: string; slugs: readonly string[] }>): Given {
+  return {
+    slugs: new Set([...rows, ...aliases].flatMap(({ slugs }) => slugs)),
+    receivers: new Map(aliases.map(({ crawler, row, slugs }) => [`${crawler}|${row}`, new Set(slugs)])),
+  };
+}
+
+/**
+ * `row` without the given addresses among its old slugs; `row` itself when it
+ * lists none. It keeps the ones it is receiving and the ones it carries as its own.
+ */
+export function withoutGiven(row: Row, crawler: string, given: Given): Row {
+  const listed = oldSlugs(row).filter((slug) => given.slugs.has(slug));
+  if (listed.length === 0) return row;
+  const kept = new Set<string>([row.slug, ...Object.values(currentSlugs(row)), ...(given.receivers.get(`${crawler}|${rowKey(row)}`) ?? [])]);
+  const stale = listed.filter((slug) => !kept.has(slug));
+  if (stale.length === 0) return row;
+  const next: Row = structuredClone(row);
+  removePreviousSlugRoutes(next, stale, { source: 'recover-unowned', reason: 'the address has a row of its own' });
+  return next;
+}
+
 // ── what the build serves ───────────────────────────────────────────────────
 
 const SEARCH_SLUG = /^(?:search|ricerca|suche|recherche)-/u;
@@ -304,6 +337,14 @@ function* activeRows(root: string): Generator<{ row: Row; crawler: string }> {
   }
 }
 
+function* archivedRows(root: string): Generator<{ row: Row; crawler: string }> {
+  const dir = path.join(root, EXPIRED);
+  for (const name of listSliceFileNames(dir)) {
+    const crawler = expiredSliceKeyOf(name) as string;
+    for (const row of sliceRows(dir, name)) yield { row, crawler };
+  }
+}
+
 function readActiveSlugs(root: string): ActiveSlugs {
   const current = new Map<string, number>();
   const previous = new Set<string>();
@@ -320,8 +361,8 @@ function readActiveSlugs(root: string): ActiveSlugs {
 
 /** crawler -> row (`rowKey`) -> `locale:slug` to append to its previous slugs. */
 type RouteAdditions = ReadonlyMap<string, ReadonlyMap<string, readonly string[]>>;
-interface Additions { rows: ReadonlyMap<string, () => Iterable<Row>>; routes: RouteAdditions }
-const NOTHING: Additions = { rows: new Map(), routes: new Map() };
+interface Additions { rows: ReadonlyMap<string, () => Iterable<Row>>; routes: RouteAdditions; given: Given }
+const NOTHING: Additions = { rows: new Map(), routes: new Map(), given: givenBy([], []) };
 interface Outcome { state: string; byAdded: string; owner: string }
 interface Evaluation { unresolved: Map<string, string>; outcomes: Map<string, Outcome>; pages: Map<string, number> }
 
@@ -350,7 +391,8 @@ function evaluate(
     for (const name of files) {
       const key = expiredSliceKeyOf(name) as string;
       const routes = added.routes.get(key);
-      for (const row of sliceRows(dir, name)) {
+      for (const source of sliceRows(dir, name)) {
+        const row = withoutGiven(source, key, added.given);
         const extra = routes?.get(rowKey(row));
         yield extra ? withRoutes(row, 'archived', extra) ?? row : row;
       }
@@ -638,6 +680,7 @@ function additionsOf(rows: readonly NewRow[], aliases: readonly Alias[]): Additi
   return {
     rows: new Map([...byCrawler].map(([key, list]) => [key, function* parse() { for (const row of list) yield JSON.parse(row) as Row; }])),
     routes,
+    given: givenBy(rows, aliases),
   };
 }
 
@@ -834,6 +877,9 @@ export function runApply(root: string, out: string, write: boolean): void {
   const allRows = readLines<NewRow>(path.join(out, 'chosen.jsonl'));
   const allAliases = readLines<Alias>(path.join(out, 'aliases.jsonl'));
   const changing = new Set(allAliases.filter(({ state }) => state === 'archived').map(({ row }) => row));
+  // So can the address of a row that loses one of its old slugs.
+  const offered = givenBy(allRows, allAliases);
+  for (const { row, crawler } of archivedRows(root)) if (withoutGiven(row, crawler, offered) !== row) changing.add(rowKey(row));
   const before = evaluate(root, registry, active, NOTHING, new Set(), changing);
   const free = (slugs: readonly string[]): boolean => slugs.every((slug) => /^[-N]+$/u.test(before.unresolved.get(slug) ?? ''));
   // The crawlers may have run since the plan: a posting that came back, or a slug someone owns by now, needs nothing.
@@ -916,17 +962,21 @@ export function writeAdditions(root: string, rows: readonly NewRow[], aliases: r
     return next;
   };
 
+  const given = givenBy(rows, aliases);
+  const losing = new Set<string>();
+  for (const { row, crawler } of archivedRows(root)) if (withoutGiven(row, crawler, given) !== row) losing.add(crawler);
+
   const staging = path.join(root, 'data/jobs/.recover-staging');
   fs.rmSync(staging, { recursive: true, force: true });
   try {
     for (const dir of [ACTIVE, EXPIRED]) fs.mkdirSync(path.join(staging, dir), { recursive: true });
     const [from, dir] = [path.join(root, EXPIRED), path.join(staging, EXPIRED)];
-    for (const crawler of new Set([...rows, ...aliases.filter(({ state }) => state === 'archived')].map((item) => item.crawler))) {
+    for (const crawler of new Set([...[...rows, ...aliases.filter(({ state }) => state === 'archived')].map((item) => item.crawler), ...losing])) {
       const added = rows.filter((row) => row.crawler === crawler).map(({ entry }) => entry);
       const names = (listExpiredSliceFiles(crawler, { dir: from }) as Array<{ name: string }>).map(({ name }) => name);
       for (const name of names) fs.copyFileSync(path.join(from, name), path.join(dir, name));
       const shards = readExpiredSliceShards(crawler, { dir }) as Array<{ rows: Row[]; index: number }>;
-      const existing = append(shards.flatMap((shard) => shard.rows), 'archived', crawler);
+      const existing = append(shards.flatMap((shard) => shard.rows).map((row) => withoutGiven(row, crawler, given)), 'archived', crawler);
       // `shards` tells the writer which file holds each row.
       writeExpiredSliceRows(crawler, [...existing, ...added], { dir, existing: shards });
       const written = readExpiredSliceShards(crawler, { dir }).flatMap((shard: { rows: Row[] }) => shard.rows);

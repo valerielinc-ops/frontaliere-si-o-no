@@ -1,7 +1,7 @@
 {
   "key": "cordenpharma",
   "label": "CordenPharma",
-  "generatedAt": "2026-12-26T10:19:15.931Z",
+  "generatedAt": "2026-12-26T22:12:00.343Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 12854,
-  "avgDurationMs": 12854,
+  "durationMs": 12277,
+  "avgDurationMs": 12277,
   "durationHistory": [
-    12854
+    12277
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://career.cordenpharma.com/de/p/ettingen/jobs/21043/reinigungsfachkraft-90-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:04.755Z",
+      "crawledAt": "2026-12-26T22:11:49.689Z",
       "addressLocality": "Ettingen",
       "addressRegion": "BL",
       "streetAddress": "Brühlstrasse 50",
@@ -61,7 +61,7 @@
       "salaryMax": 87800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T10:19:04.755Z",
+      "validThrough": "2027-02-24T22:11:49.689Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://career.cordenpharma.com/de/p/ettingen/jobs/21024/anlagenfuhrer-mwd-3-schicht-ettingen-schweiz",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:04.368Z",
+      "crawledAt": "2026-12-26T22:11:49.320Z",
       "addressLocality": "Ettingen",
       "addressRegion": "BL",
       "streetAddress": "Brühlstrasse 50",
@@ -106,7 +106,7 @@
       "salaryMax": 97500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T10:19:04.368Z",
+      "validThrough": "2027-02-08T22:11:49.320Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://career.cordenpharma.com/de/p/liestal/jobs/21050/senior-expert-analytical-development-team-leader-analytical-support-process-development-100-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:04.003Z",
+      "crawledAt": "2026-12-26T22:11:48.948Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "streetAddress": "Eichenweg 1 A",
@@ -152,7 +152,7 @@
       "salaryMax": 174000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T10:19:04.003Z",
+      "validThrough": "2027-02-25T22:11:48.948Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -174,7 +174,7 @@
       "url": "https://career.cordenpharma.com/de/p/liestal/jobs/20999/lernender-chemie-und-pharmatechnologe-efz-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:03.645Z",
+      "crawledAt": "2026-12-26T22:11:48.593Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "streetAddress": "Eichenweg 1 A",
@@ -197,7 +197,7 @@
       "salaryMax": 16800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T10:19:03.645Z",
+      "validThrough": "2027-01-25T22:11:48.593Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -219,7 +219,7 @@
       "url": "https://career.cordenpharma.com/de/p/liestal/jobs/20922/analytical-project-leader-apl-100-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:03.242Z",
+      "crawledAt": "2026-12-26T22:11:48.227Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "streetAddress": "Eichenweg 1 A",
@@ -242,7 +242,7 @@
       "salaryMax": 135500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T10:19:03.242Z",
+      "validThrough": "2027-01-25T22:11:48.227Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -253,5 +253,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

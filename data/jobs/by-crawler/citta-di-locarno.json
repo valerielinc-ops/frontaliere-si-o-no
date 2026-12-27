@@ -1,7 +1,7 @@
 {
   "crawlerKey": "citta-di-locarno",
-  "assembledAt": "2026-12-25T10:53:19.951Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-26T22:28:42.994Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "citta-di-locarno-addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
@@ -51,7 +51,7 @@
       "applyUrl": "https://locarno.pi-asp.de/bewerber-web/?company=100-FIRMA-ID&tenant=&lang=I#position,id=869095e2-21d8-4a95-8fc7-925bbf0afc30,popup=y",
       "source": "Locarno Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-25T10:53:14.605Z",
+      "crawledAt": "2026-12-26T22:28:39.077Z",
       "previousSlugs": [
         "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno"
       ],
@@ -68,7 +68,7 @@
       },
       "firstSeenAt": "2026-12-15T05:40:38.629Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T10:53:14.605Z",
+      "validThrough": "2027-03-11T22:28:39.077Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 21800,
       "salaryMax": 35000,

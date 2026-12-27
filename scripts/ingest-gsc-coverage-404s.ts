@@ -67,9 +67,7 @@ import {
 import { readAllKnownJobSlugs } from './lib/all-known-job-slugs-store.mjs';
 import { assertCompatFloor, COMPAT_PATHS_SANITY_FLOOR } from './lib/compat-paths-floor-guard.mjs';
 import {
-  readCompatPathsStrict,
-  readCompatPathsStrictWithManifestRepair,
-  writeCompatPaths,
+  prepareCompatPaths,
 } from './lib/compat-paths-store.mjs';
 import { gscOrphanPathKey, isAllowedGscOrphanUrl } from './lib/gsc-orphan-snapshot.mjs';
 
@@ -283,7 +281,7 @@ function readPaths(file: string): string[] {
   }
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const csvs = findCsvFiles();
   if (csvs.length === 0) {
     console.log('[ingest-gsc-coverage] No Coverage CSV files found — nothing to do.');
@@ -350,59 +348,54 @@ function main(): void {
       `(+${coverageUnion.length - prevCoverage.length})`,
   );
 
-  // Optionally merge into the accumulator (floor-guarded).
-  let prevCompat: string[] = [];
-  let compatUnion: string[] = [];
-  if (ALSO_COMPAT) {
-    const compatData = !DRY_RUN
-      ? readCompatPathsStrictWithManifestRepair(ROOT).data
-      : readCompatPathsStrict(ROOT);
-    prevCompat = compatData.paths.map((p) => String(p));
-    // Use coverageUnion (full accumulated coverage set) not just `seen` (current CSV batch):
-    // on subsequent runs without new CSVs the existing 999 coverage paths would otherwise
-    // be silently skipped, leaving TI paths without rich soft-landings.
-    compatUnion = Array.from(new Set([...prevCompat.map(normalizePath), ...coverageUnion])).sort();
-    assertCompatFloor(prevCompat.length, compatUnion.length, { floor: COMPAT_PATHS_SANITY_FLOOR });
-    console.log(
-      `[ingest-gsc-coverage] compat accumulator: ${prevCompat.length} → ${compatUnion.length} ` +
-        `(+${compatUnion.length - prevCompat.length})`,
-    );
-  }
+  // Include the full bounded GSC cohort so previously imported records can
+  // still recover a rich landing page on a run with no new CSV rows.
+  const prepared = ALSO_COMPAT ? await prepareCompatPaths(coverageUnion, {
+    rootDir: ROOT,
+    dryRun: DRY_RUN,
+    normalizeExistingPath: normalizePath,
+  }) : null;
+  try {
+    if (prepared) {
+      const { previousTotalPaths, totalPaths } = prepared;
+      assertCompatFloor(previousTotalPaths, totalPaths, { floor: COMPAT_PATHS_SANITY_FLOOR });
+      console.log(
+        `[ingest-gsc-coverage] compat accumulator: ${previousTotalPaths} → ${totalPaths} `
+          + `(+${totalPaths - previousTotalPaths})`,
+      );
+    }
 
-  if (DRY_RUN) {
-    console.log('[ingest-gsc-coverage] --dry-run: no files written.');
-    return;
-  }
+    if (DRY_RUN) {
+      console.log('[ingest-gsc-coverage] --dry-run: no files written.');
+      return;
+    }
 
-  const today = new Date().toISOString().slice(0, 10);
-  fs.writeFileSync(
-    COVERAGE_OUT,
-    JSON.stringify(
-      {
-        paths: coverageUnion,
-        unresolved,
-        population: {
-          sourceBacked: coverageUnion.length,
-          unresolved: unresolved.length,
-          observedRows: totalRows,
+    const today = new Date().toISOString().slice(0, 10);
+    fs.writeFileSync(
+      COVERAGE_OUT,
+      JSON.stringify(
+        {
+          paths: coverageUnion,
+          unresolved,
+          population: {
+            sourceBacked: coverageUnion.length,
+            unresolved: unresolved.length,
+            observedRows: totalRows,
+          },
+          source: 'gsc-coverage-drilldown',
+          lastUpdated: today,
         },
-        source: 'gsc-coverage-drilldown',
-        lastUpdated: today,
-      },
-      null,
-      2,
-    ) + '\n',
-  );
-  let wrote = 'data/gsc-coverage-404s.json';
-  if (ALSO_COMPAT) {
-    // Preserve any extra metadata keys on the compat store (source/lastUpdated).
-    const existing = readCompatPathsStrict(ROOT);
-    const { paths: _ignored, ...compatMeta } = existing as Record<string, unknown> & { paths?: unknown };
-    if (!compatMeta.source) compatMeta.source = 'gsc-export+url-inspection';
-    writeCompatPaths({ ...compatMeta, paths: compatUnion, lastUpdated: today }, ROOT);
-    wrote += ' + data/seo-404-compat/';
+        null,
+        2,
+      ) + '\n',
+    );
+    if (prepared) {
+      prepared.commit(today, prepared.previousMetadata.source || 'gsc-export+url-inspection');
+    }
+    console.log(`[ingest-gsc-coverage] wrote data/gsc-coverage-404s.json${prepared ? ' + data/seo-404-compat/' : ''}`);
+  } finally {
+    prepared?.cleanup();
   }
-  console.log(`[ingest-gsc-coverage] wrote ${wrote}`);
 }
 
 if (process.argv[1] && (() => {
@@ -412,5 +405,8 @@ if (process.argv[1] && (() => {
     return false;
   }
 })()) {
-  main();
+  main().catch((error) => {
+    console.error(`[ingest-gsc-coverage] ${error.message || error}`);
+    process.exitCode = 1;
+  });
 }

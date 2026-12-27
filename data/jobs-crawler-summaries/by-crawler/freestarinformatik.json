@@ -1,7 +1,7 @@
 {
   "key": "freestarinformatik",
   "label": "Freestar-Informatik AG",
-  "generatedAt": "2026-12-26T16:42:48.054Z",
+  "generatedAt": "2026-12-26T22:41:37.893Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 39005,
-  "avgDurationMs": 39005,
+  "durationMs": 10620,
+  "avgDurationMs": 10620,
   "durationHistory": [
-    39005
+    10620
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://freestarinformatik.hr4you.org/job/view/464/service-desk-mitarbeiter-in-a-100-ref-2554?page_lang=de",
       "source": "Freestar-Informatik AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T16:42:05.655Z",
+      "crawledAt": "2026-12-26T22:41:28.479Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T16:42:05.655Z",
+      "validThrough": "2027-02-04T22:41:28.479Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -72,5 +72,5 @@
       }
     }
   ],
-  "codeCommit": "253b92ec95880795bc48924b7131e4382ef9e520"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

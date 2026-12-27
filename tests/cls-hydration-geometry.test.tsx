@@ -41,6 +41,9 @@ describe('Google / LinkedIn sign-in controls keep one box from first paint', () 
   const surfaces: Array<[string, string[]]> = [
     ['components/community/JobBoard.tsx', ['modalGoogleButtonRef', 'inlineGoogleButtonRef']],
     ['components/community/NewsletterPopup.tsx', ['googleButtonRef']],
+    ['components/shared/SocialSignInButtons.tsx', ['googleButtonRef']],
+    ['components/shared/LeadMagnetCTA.tsx', ['googleButtonRef']],
+    ['components/pages/UserProfile.tsx', ['googleButtonRef']],
   ];
 
   for (const [file, refs] of surfaces) {

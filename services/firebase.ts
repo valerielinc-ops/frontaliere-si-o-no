@@ -151,6 +151,8 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  CLARITY_PROJECT_ID: 'vqi1r9wejc',
  // FRO-353: Feature flag for Job Alerts (default off until testing complete)
  ENABLE_JOB_ALERTS: 'false',
+ // Workload, languages and experience next to the job data; off until the jobgate-v7 readout.
+ JOB_GATE_FACTS: 'false',
  // Personalization: personalized job sorting based on behavior + profile data
  ENABLE_JOB_PERSONALIZATION: 'false',
  // Candidatura spontanea: off until the owner switches it on in Remote Config; the server reads the same key.

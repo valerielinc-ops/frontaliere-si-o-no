@@ -518,6 +518,28 @@ describe('source-detail fidelity checks', () => {
     expect(extractSourceLocationObservation(html, 'https://jobs.example.test/v2/offene-stellen/tecnico/uuid').location).toBe('Bern, Bern');
   });
 
+  it('prefers the verified jobs.admin.ch header workplace over its administrative JSON-LD address', () => {
+    const jsonLd = '<script type="application/ld+json">{"@type":"JobPosting","title":"Role","jobLocation":{"address":{"addressLocality":"Bern","addressRegion":"Bern","addressCountry":"Schweiz","postalCode":"3003"}}}</script>';
+    const pageUrl = 'https://jobs.admin.ch/offene-stellen/role/uuid';
+    const zugPage = `<main id="home"><section><h1>Role</h1><p class="meta">Zug, Schweiz (und Homeoffice) | 80-100% |</p></section></main>${jsonLd}`;
+
+    expect(extractSourceLocationObservation(zugPage, pageUrl)).toEqual({
+      location: 'Zug',
+      evidence: 'job-summary',
+    });
+    expect(classifySourceLocationEvidence(zugPage, pageUrl)).toBe('job-summary');
+
+    const foreignWorkplaces = `<main id="home"><section><h1>Role</h1><p class="meta">Einsatzorte: Niamey, N&#39;Djamena, Bujumbura, Damaskus und Kiew | 100-100% |</p></section></main>${jsonLd}`;
+    expect(extractSourceLocationObservation(foreignWorkplaces, pageUrl)).toEqual({
+      location: '',
+      evidence: 'generic',
+    });
+
+    // Without the verified portal header, keep the existing authoritative
+    // JSON-LD path instead of guessing from generic page text.
+    expect(extractSourceLocationObservation(jsonLd, pageUrl).location).toBe('Bern, Bern');
+  });
+
   it('accepts the inline SBB start-marker summary before the headquarters JSON-LD', () => {
     const html = `<html><head>
       <meta name="twitter:description" content="Olten, ab sofort oder nach Vereinbarung, 60-100%">

@@ -813,6 +813,8 @@ const CONTRACT_WORDS: ReadonlyArray<readonly [DeclaredContractType, RegExp]> = [
 /** Values that mean a contract only in the source field: in a title they name a role. */
 const SOURCE_ONLY_CONTRACT: Readonly<Record<string, DeclaredContractType>> = {
  permanent: 'permanent', temp: 'temporary', contract: 'contract', contracting: 'contract', contractor: 'contract',
+ // Il valore canonico che la scheda annuncio traduce «Apprendistato».
+ apprenticeship: 'internship',
 };
 
 /**

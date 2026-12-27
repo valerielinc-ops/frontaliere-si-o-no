@@ -14,7 +14,8 @@
 
 import { isAnalyticsGranted } from '@/services/consentService';
 import { deriveAnalyticsPageContext } from '@/services/analyticsPageContext';
-import { buildCwvAttributionEvent, INTERACTION_EVENT_TYPES, recordInteraction } from '@/services/webVitalsAttribution';
+import { buildCwvAttributionEvent, installInteractionRecorder } from '@/services/webVitalsAttribution';
+import { buildTtfbDiagEvent } from '@/services/ttfbDiag';
 
 // Session-level sampling: all CWV metrics for a session are included or excluded
 // together so p75 calculations remain consistent across metrics.
@@ -102,10 +103,10 @@ function sendToGA4(metric: WebVitalMetric) {
  const metricValue = Math.round(metric.name === 'CLS' ? metric.value * 1000 : metric.value);
  // The `largest_shift_*` / `inp_*` parameters above are not registered GA4
  // dimensions (the property is at 50 of 50), so the Data API cannot read them.
- // A poor CLS/INP is re-emitted as `ui_interaction` on already-registered
- // dimensions. Built before the `analytics` import resolves, so it describes
- // the DOM at report time.
- const cwvAttribution = buildCwvAttributionEvent(metric);
+ // A poor CLS/INP (or a slow TTFB) is re-emitted as `ui_interaction` on
+ // already-registered dimensions. Built before the `analytics` import resolves,
+ // so it describes the DOM at report time.
+ const cwvAttribution = buildCwvAttributionEvent(metric) ?? buildTtfbDiagEvent(metric);
 
  import('@/services/analytics').then(({ Analytics }) => {
  // Typed, non-optional call. This was `(Analytics as any).log?.(…)`, and
@@ -175,10 +176,9 @@ export function initWebVitals() {
  // Remember the target of recent interactions at the time they happen: when
  // the INP report arrives the node is often gone (list re-render on click).
  // Passive + capture, O(1) body (see recordInteraction): must not add INP.
+ // useUIState installs it earlier; this call covers any other caller.
  try {
- for (const type of INTERACTION_EVENT_TYPES) {
- document.addEventListener(type, (event) => recordInteraction(event, location.pathname), { capture: true, passive: true });
- }
+ installInteractionRecorder();
  } catch {
  // No document (non-browser): nothing to record.
  }

@@ -1,83 +1,8 @@
 {
   "crawlerKey": "grotto-ca-nostra",
-  "assembledAt": "2026-12-26T09:17:27.031Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-26T21:08:52.225Z",
+  "runId": "179831881829971980",
   "jobs": [
-    {
-      "id": "grotto-ca-nostra-cdd1c4d24862de6e",
-      "slug": "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino",
-      "slugByLocale": {
-        "it": "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino",
-        "en": "rank-chief-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
-        "de": "rangchef-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
-        "fr": "grade-chief-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino"
-      },
-      "company": "Grotto Ca’ Nostra / Ristorante Cento",
-      "companyKey": "grotto-ca-nostra",
-      "companyDomain": "ca-nostra.ch",
-      "title": "Chef de rang",
-      "titleByLocale": {
-        "it": "Chef de rang",
-        "en": "Rank Chief",
-        "de": "Rangchef",
-        "fr": "Grade Chief"
-      },
-      "description": "• Contratto annuale o stagionale, con possibilità di collaborazione continuativa\n\n• Un ambiente di lavoro dinamico, con opportunità di crescita professionale\n\n• Cinque settimane di ferie all’anno\n\n• Orari flessibili, da concordare in base al ruolo e alle esigenze di servizio\n\n• 10% di sconto nei nostri ristoranti\nCerchiamo persone affidabili, puntuali e organizzate, con almeno un anno di esperienza continuativa nella stessa struttura. Apprezziamo la capacità di lavorare in squadra, il rispetto per i colleghi e la cura dei dettagli, anche nei momenti di maggiore affluenza.",
-      "descriptionByLocale": {
-        "it": "• Contratto annuale o stagionale, con possibilità di collaborazione continuativa\n\n• Un ambiente di lavoro dinamico, con opportunità di crescita professionale\n\n• Cinque settimane di ferie all’anno\n\n• Orari flessibili, da concordare in base al ruolo e alle esigenze di servizio\n\n• 10% di sconto nei nostri ristoranti\nCerchiamo persone affidabili, puntuali e organizzate, con almeno un anno di esperienza continuativa nella stessa struttura. Apprezziamo la capacità di lavorare in squadra, il rispetto per i colleghi e la cura dei dettagli, anche nei momenti di maggiore affluenza.",
-        "en": "• Annual or seasonal contract, with possibility of continuous collaboration\n\n• A dynamic working environment, with opportunities for professional growth\n\n• Five weeks of holidays per year\n\n• Flexible hours, to be agreed according to the role and needs of service\n\n• 10% discount in our restaurants\nWe are looking for reliable, timely and organized people, with at least one year of continuous experience in the same structure. We appreciate the ability to work on a team, respect for colleagues and attention to details, even in moments of greater affluence.",
-        "de": "• Jahres- oder Saisonvertrag, mit der Möglichkeit einer kontinuierlichen Zusammenarbeit\n\n• Ein dynamisches Arbeitsumfeld mit Möglichkeiten für berufliches Wachstum\n\n• Fünf Wochen Urlaub pro Jahr\n\n• Flexible Arbeitszeiten, die entsprechend der Rolle und den Bedürfnissen des Dienstes vereinbart werden\n\n• 10% Rabatt in unseren Restaurants\nWir suchen zuverlässige, zeitnahe und organisierte Menschen mit mindestens einem Jahr kontinuierlicher Erfahrung in der gleichen Struktur. Wir schätzen die Fähigkeit, im Team zu arbeiten, den Respekt vor Kollegen und die Aufmerksamkeit für Details, auch in Momenten größeren Wohlstands.",
-        "fr": "• Contrat annuel ou saisonnier, avec possibilité de collaboration continue\n\n• Un environnement de travail dynamique, avec des possibilités de croissance professionnelle\n\n• Cinq semaines de vacances par an\n\n• Horaires flexibles, à convenir en fonction du rôle et des besoins du service\n\n• 10% de réduction dans nos restaurants\nNous cherchons des personnes fiables, opportunes et organisées, avec au moins une année d'expérience continue dans la même structure. Nous apprécions la capacité de travailler en équipe, le respect des collègues et l'attention aux détails, même dans des moments de plus grande richesse."
-      },
-      "location": "Brione sopra Minusio / Magadino",
-      "canton": "TI",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "country": "CH",
-      "url": "https://ca-nostra.ch/lavora-con-noi/?jobid=5c0ecfb35b6f36e8#:~:text=Chef%20de%20rang",
-      "applyUrl": "https://ca-nostra.ch/lavora-con-noi/?jobid=5c0ecfb35b6f36e8#:~:text=Chef%20de%20rang",
-      "source": "grotto-ca-nostra-dedicated-crawler",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-26T09:17:17.956Z",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T09:17:17.956Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
-        ],
-        "de": [
-          "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
-        ],
-        "fr": [
-          "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T09:15:16.150Z",
-      "category": "hospitality",
-      "experienceLevel": "junior",
-      "salaryMin": 55000,
-      "salaryMax": 68500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 55000,
-          "maxValue": 68500,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "postalCode": "6645",
-      "addressLocality": "Brione sopra Minusio / Magadino",
-      "streetAddress": "Brione sopra Minusio / Magadino",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "grotto-ca-nostra-7c028891ff2b87be",
       "slug": "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino",
@@ -113,11 +38,11 @@
       "applyUrl": "https://ca-nostra.ch/lavora-con-noi/?jobid=f0cdaca1b490035b#:~:text=Barista%20%2F%20cameriere",
       "source": "grotto-ca-nostra-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T09:17:17.956Z",
+      "crawledAt": "2026-12-26T21:08:41.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T09:17:17.956Z",
+      "validThrough": "2027-03-19T21:08:41.500Z",
       "previousSlugsByLocale": {
         "en": [
           "barista-cameriere-grotto-ca-nostra-brione-sopra-minusio-magadino"
@@ -188,11 +113,11 @@
       "applyUrl": "https://ca-nostra.ch/lavora-con-noi/?jobid=684edf4a7161bd6c#:~:text=Runner%20(servizio%20piatti)%2C%20part%2Dtime",
       "source": "grotto-ca-nostra-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T09:17:17.956Z",
+      "crawledAt": "2026-12-26T21:08:41.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T09:17:17.956Z",
+      "validThrough": "2027-03-19T21:08:41.500Z",
       "previousSlugs": [
         "runner-servizio-piatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
       ],
@@ -266,11 +191,11 @@
       "applyUrl": "https://ca-nostra.ch/lavora-con-noi/?jobid=dabeddd63ce66302#:~:text=Chef%20garde%2Dmanger",
       "source": "grotto-ca-nostra-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T09:17:17.956Z",
+      "crawledAt": "2026-12-26T21:08:41.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T09:17:17.956Z",
+      "validThrough": "2027-03-19T21:08:41.500Z",
       "previousSlugsByLocale": {
         "de": [
           "chef-garde-manger-grotto-ca-nostra-brione-sopra-minusio-magadino"
@@ -338,11 +263,11 @@
       "applyUrl": "https://ca-nostra.ch/lavora-con-noi/?jobid=a6998f82f57028fc#:~:text=Pizzaiolo",
       "source": "grotto-ca-nostra-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T09:17:17.956Z",
+      "crawledAt": "2026-12-26T21:08:41.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T09:17:17.956Z",
+      "validThrough": "2027-03-19T21:08:41.500Z",
       "previousSlugsByLocale": {
         "en": [
           "pizzaiolo-grotto-ca-nostra-brione-sopra-minusio-magadino"
@@ -410,11 +335,11 @@
       "applyUrl": "https://ca-nostra.ch/lavora-con-noi/?jobid=c3b185025233253d#:~:text=Lavapiatti%2C%20part%2Dtime",
       "source": "grotto-ca-nostra-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T09:17:17.956Z",
+      "crawledAt": "2026-12-26T21:08:41.500Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T09:17:17.956Z",
+      "validThrough": "2027-03-19T21:08:41.500Z",
       "previousSlugsByLocale": {
         "de": [
           "lavapiatti-part-time-grotto-ca-nostra-brione-sopra-minusio-magadino"
@@ -424,6 +349,81 @@
         ]
       },
       "firstSeenAt": "2026-12-19T09:15:16.151Z",
+      "category": "hospitality",
+      "experienceLevel": "junior",
+      "salaryMin": 55000,
+      "salaryMax": 68500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 55000,
+          "maxValue": 68500,
+          "unitText": "YEAR"
+        }
+      },
+      "employmentType": "FULL_TIME",
+      "postalCode": "6645",
+      "addressLocality": "Brione sopra Minusio / Magadino",
+      "streetAddress": "Brione sopra Minusio / Magadino",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "grotto-ca-nostra-cdd1c4d24862de6e",
+      "slug": "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino",
+      "slugByLocale": {
+        "it": "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino",
+        "en": "rank-chief-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
+        "de": "rangchef-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino",
+        "fr": "grade-chief-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio-magadino"
+      },
+      "company": "Grotto Ca’ Nostra / Ristorante Cento",
+      "companyKey": "grotto-ca-nostra",
+      "companyDomain": "ca-nostra.ch",
+      "title": "Chef de rang",
+      "titleByLocale": {
+        "it": "Chef de rang",
+        "en": "Rank Chief",
+        "de": "Rangchef",
+        "fr": "Grade Chief"
+      },
+      "description": "• Contratto annuale o stagionale, con possibilità di collaborazione continuativa\n\n• Un ambiente di lavoro dinamico, con opportunità di crescita professionale\n\n• Cinque settimane di ferie all’anno\n\n• Orari flessibili, da concordare in base al ruolo e alle esigenze di servizio\n\n• 10% di sconto nei nostri ristoranti\nCerchiamo persone affidabili, puntuali e organizzate, con almeno un anno di esperienza continuativa nella stessa struttura. Apprezziamo la capacità di lavorare in squadra, il rispetto per i colleghi e la cura dei dettagli, anche nei momenti di maggiore affluenza.",
+      "descriptionByLocale": {
+        "it": "• Contratto annuale o stagionale, con possibilità di collaborazione continuativa\n\n• Un ambiente di lavoro dinamico, con opportunità di crescita professionale\n\n• Cinque settimane di ferie all’anno\n\n• Orari flessibili, da concordare in base al ruolo e alle esigenze di servizio\n\n• 10% di sconto nei nostri ristoranti\nCerchiamo persone affidabili, puntuali e organizzate, con almeno un anno di esperienza continuativa nella stessa struttura. Apprezziamo la capacità di lavorare in squadra, il rispetto per i colleghi e la cura dei dettagli, anche nei momenti di maggiore affluenza.",
+        "en": "• Annual or seasonal contract, with possibility of continuous collaboration\n\n• A dynamic working environment, with opportunities for professional growth\n\n• Five weeks of holidays per year\n\n• Flexible hours, to be agreed according to the role and needs of service\n\n• 10% discount in our restaurants\nWe are looking for reliable, timely and organized people, with at least one year of continuous experience in the same structure. We appreciate the ability to work on a team, respect for colleagues and attention to details, even in moments of greater affluence.",
+        "de": "• Jahres- oder Saisonvertrag, mit der Möglichkeit einer kontinuierlichen Zusammenarbeit\n\n• Ein dynamisches Arbeitsumfeld mit Möglichkeiten für berufliches Wachstum\n\n• Fünf Wochen Urlaub pro Jahr\n\n• Flexible Arbeitszeiten, die entsprechend der Rolle und den Bedürfnissen des Dienstes vereinbart werden\n\n• 10% Rabatt in unseren Restaurants\nWir suchen zuverlässige, zeitnahe und organisierte Menschen mit mindestens einem Jahr kontinuierlicher Erfahrung in der gleichen Struktur. Wir schätzen die Fähigkeit, im Team zu arbeiten, den Respekt vor Kollegen und die Aufmerksamkeit für Details, auch in Momenten größeren Wohlstands.",
+        "fr": "• Contrat annuel ou saisonnier, avec possibilité de collaboration continue\n\n• Un environnement de travail dynamique, avec des possibilités de croissance professionnelle\n\n• Cinq semaines de vacances par an\n\n• Horaires flexibles, à convenir en fonction du rôle et des besoins du service\n\n• 10% de réduction dans nos restaurants\nNous cherchons des personnes fiables, opportunes et organisées, avec au moins une année d'expérience continue dans la même structure. Nous apprécions la capacité de travailler en équipe, le respect des collègues et l'attention aux détails, même dans des moments de plus grande richesse."
+      },
+      "location": "Brione sopra Minusio / Magadino",
+      "canton": "TI",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "country": "CH",
+      "url": "https://ca-nostra.ch/lavora-con-noi/?jobid=5c0ecfb35b6f36e8#:~:text=Chef%20de%20rang",
+      "applyUrl": "https://ca-nostra.ch/lavora-con-noi/?jobid=5c0ecfb35b6f36e8#:~:text=Chef%20de%20rang",
+      "source": "grotto-ca-nostra-dedicated-crawler",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-26T21:08:41.499Z",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "validThrough": "2027-03-19T21:08:41.499Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "de": [
+          "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ],
+        "fr": [
+          "chef-de-rang-grotto-ca-nostra-brione-sopra-minusio-magadino"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T09:15:16.150Z",
       "category": "hospitality",
       "experienceLevel": "junior",
       "salaryMin": 55000,

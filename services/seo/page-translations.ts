@@ -268,8 +268,8 @@ export const WEB_PAGE_TRANSLATIONS: BasicLocaleMap = {
  },
  "Statistiche frontalieri e osservatorio lavoro Ticino 2026": {
  en: { name: "Cross-Border Worker Statistics and Ticino Job Observatory 2026", description: "Statistical data on cross-border workers and Ticino job board observatory with companies, locations and offer trends" },
- de: { name: "Grenzgaengerstatistiken und Tessiner Arbeitsmarktbeobachtung 2026", description: "Statistische Daten zu Grenzgaengern und Beobachtungsstelle der Tessiner Stellenboerse mit Unternehmen, Standorten und Stellentrends" },
- fr: { name: "Statistiques des frontaliers et observatoire du travail Tessin 2026", description: "Donnees statistiques sur les frontaliers et observatoire de la plateforme d'emploi du Tessin avec entreprises, localites et tendances des offres" }
+ de: { name: "Grenzgängerstatistiken und Tessiner Arbeitsmarktbeobachtung 2026", description: "Statistische Daten zu Grenzgängern und Beobachtungsstelle der Tessiner Stellenbörse mit Unternehmen, Standorten und Stellentrends" },
+ fr: { name: "Statistiques des frontaliers et observatoire du travail Tessin 2026", description: "Données statistiques sur les frontaliers et observatoire de la plateforme d'emploi du Tessin avec entreprises, localités et tendances des offres" }
  },
  "Aiutaci a Migliorare - Segnalazioni e Suggerimenti": {
  en: { name: "Help Us Improve - Reports and Suggestions", description: "Report bugs and suggest features for the Switzerland-Italy cross-border worker tax simulator on GitHub" },

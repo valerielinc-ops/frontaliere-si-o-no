@@ -20,6 +20,16 @@ const ALIAS_PHRASES_BY_PROFESSION_ID = new Map(
   PROFESSION_TAXONOMY.map((entry) => [entry.id, entry.aliases]),
 );
 
+/**
+ * Trades the taxonomy has no entry for. They only add searchable text to a
+ * matching title: a taxonomy entry would also create SEO targets and keywords.
+ */
+const SEARCH_ONLY_TRADES = [
+  ['elettromeccanico', 'elettromeccanica', 'elektromechaniker', 'elektromechanikerin', 'electromecanicien', 'electromecanicienne', 'electromechanic'],
+  ['fabbro', 'schlosser', 'schlosserin', 'serrurier', 'serruriere', 'locksmith'],
+  ['carrozziere', 'carrosseriespengler', 'carrosseriespenglerin', 'carrossier', 'carrossiere', 'panel beater'],
+];
+
 const PROFESSION_ID_CACHE = new Map();
 const PROFESSION_ID_CACHE_MAX = 2048;
 
@@ -40,7 +50,10 @@ function cachedMatchProfession(text) {
  */
 export function professionSynonymText(title) {
   const id = cachedMatchProfession(String(title || ''));
-  return id ? (ALIAS_TEXT_BY_PROFESSION_ID.get(id) ?? '') : '';
+  if (id) return ALIAS_TEXT_BY_PROFESSION_ID.get(id) ?? '';
+  const words = ` ${normalizeText(String(title || ''))} `;
+  const group = SEARCH_ONLY_TRADES.find((aliases) => aliases.some((alias) => words.includes(` ${alias} `)));
+  return group ? group.join(' ') : '';
 }
 
 function isPlausibleProfessionToken(keyword) {

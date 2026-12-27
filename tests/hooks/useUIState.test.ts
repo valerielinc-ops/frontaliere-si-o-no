@@ -41,12 +41,19 @@ vi.mock('@/services/webVitals', () => ({
   initWebVitals: vi.fn(),
 }));
 
+vi.mock('@/services/webVitalsAttribution', () => ({
+  installInteractionRecorder: vi.fn(),
+}));
+
 vi.mock('@/services/clarity', () => ({
   initClarity: vi.fn(),
 }));
 
 import { useUIState } from '@/hooks/useUIState';
+import { flushAfterNextPaintForTests } from '@/services/afterNextPaint';
 import { Analytics, unlockAchievement } from '@/services/analyticsProxy';
+import { initWebVitals } from '@/services/webVitals';
+import { installInteractionRecorder } from '@/services/webVitalsAttribution';
 
 describe('useUIState', () => {
   beforeEach(() => {
@@ -83,6 +90,13 @@ describe('useUIState', () => {
 
     expect(result.current.isDarkMode).toBe(true);
     expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+
+  it('installs the interaction recorder at mount, without waiting for analytics consent', async () => {
+    renderHook(() => useUIState('calculator'));
+
+    await vi.waitFor(() => expect(installInteractionRecorder).toHaveBeenCalled());
+    expect(initWebVitals).not.toHaveBeenCalled();
   });
 
   describe('toggleTheme', () => {
@@ -186,6 +200,33 @@ describe('useUIState', () => {
       } finally {
         if (protoDescriptor) Object.defineProperty(History.prototype, 'pushState', protoDescriptor);
       }
+    });
+  });
+
+  describe('deferred home widgets', () => {
+    afterEach(() => { vi.useRealTimers(); });
+
+    it('lets the first tap paint before showing them', () => {
+      const { result } = renderHook(() => useUIState('calculator'));
+
+      act(() => {
+        window.dispatchEvent(new Event('pointerdown'));
+        window.dispatchEvent(new Event('touchstart'));
+      });
+      expect(result.current.showDeferredHomeWidgets).toBe(false);
+
+      act(() => flushAfterNextPaintForTests());
+      expect(result.current.showDeferredHomeWidgets).toBe(true);
+    });
+
+    it('shows them after 7 s without any interaction', () => {
+      vi.useFakeTimers();
+      const { result } = renderHook(() => useUIState('calculator'));
+
+      act(() => { vi.advanceTimersByTime(7000); });
+      act(() => flushAfterNextPaintForTests());
+
+      expect(result.current.showDeferredHomeWidgets).toBe(true);
     });
   });
 });

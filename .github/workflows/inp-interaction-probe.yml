@@ -1,20 +1,28 @@
 name: INP interaction probe (live)
 
 # Measures INP per interaction on production with scripts/perf/
-# inp-interaction-probe.mjs: job-board «Lugano» chip, calculator 75k preset and
-# the consent dialog's accept button, Pixel 5 + CPU 4x, cold page per run.
-# It reads production, writes nothing, opens no issue and gates nothing; the
-# table lands in the job summary and the JSON in an artifact.
+# inp-interaction-probe.mjs: the first tap on a job listing, its «Lugano» chip,
+# the calculator 75k preset and the consent dialog's accept button (not offered
+# to these runners), then what scrolling two job listings costs. Pixel 5 +
+# CPU 4x, cold page per run. It reads production, writes nothing and opens no
+# issue; the tables land in the job summary and the JSON in an artifact.
 #
 # On a PR that touches the probe it runs against production as it is, which is
 # the "before" of that PR; dispatch it on main after the deploy for the "after".
+# The scroll limits fail the run only when `enforce` is ticked: a PR would
+# otherwise be judged on the production it is about to fix.
 on:
   workflow_dispatch:
     inputs:
       runs:
-        description: 'Cold runs per interaction'
+        description: 'Cold runs per scenario'
         required: false
         default: '3'
+      enforce:
+        description: 'Fail the run when a scroll limit is exceeded'
+        type: boolean
+        required: false
+        default: false
   pull_request:
     paths:
       - 'scripts/perf/inp-interaction-probe.mjs'
@@ -31,7 +39,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    # 2 interactions x 3 runs at ~30 s each, plus npm/Chromium installation.
+    # 4 pages x 3 runs at ~30 s each, plus npm/Chromium installation.
     # The install includes apt dependencies and can exceed 25 minutes on a
     # cold shared runner; leave enough headroom for the measurement itself.
     timeout-minutes: 40
@@ -77,11 +85,14 @@ jobs:
       - name: Probe
         env:
           RUNS: ${{ github.event.inputs.runs || '3' }}
+          ENFORCE: ${{ github.event.inputs.enforce || 'false' }}
         run: |
           set -euo pipefail
           case "$RUNS" in ''|*[!0-9]*) echo "runs must be a number" >&2; exit 2 ;; esac
+          probe_args=(--runs "$RUNS" --out "$RUNNER_TEMP/probe/out")
+          if [ "$ENFORCE" = "true" ]; then probe_args+=(--enforce); fi
           cd "$RUNNER_TEMP/probe"
-          node inp-interaction-probe.mjs --runs "$RUNS" --out "$RUNNER_TEMP/probe/out"
+          node inp-interaction-probe.mjs "${probe_args[@]}"
 
       - name: Upload
         if: always()

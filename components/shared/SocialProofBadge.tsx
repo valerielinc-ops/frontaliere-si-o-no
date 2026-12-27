@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react';
 import { Users } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
+import { readPublicDocument } from '@/services/firestorePublicRead';
 
 const LS_KEY = 'simulations_count_cache';
 const LS_TTL_MS = 60 * 60 * 1000; // 1 hour
@@ -48,19 +49,12 @@ const SocialProofBadge: React.FC<SocialProofBadgeProps> = ({ fullWidth = false }
  }
 
  const fetchCount = async () => {
- try {
- const { getFirestore, doc, getDoc } = await import('firebase/firestore');
- const { getApp } = await import('@/services/firebase');
- const db = getFirestore(await getApp());
- const snap = await getDoc(doc(db, 'counters', 'simulations'));
- if (snap.exists()) {
- const total = snap.data()?.total || 0;
+ // REST, without the SDK. No value (missing, denied, offline): the badge just won't show
+ const total = Number((await readPublicDocument('counters/simulations'))?.total) || 0;
+ if (total > 0) {
  cachedCount = total;
  setLocalCount(total);
  setCount(total);
- }
- } catch {
- // Silently fail — badge just won't show
  }
  };
  fetchCount();

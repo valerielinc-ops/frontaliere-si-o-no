@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, Suspense, useDeferredValue } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, Suspense, startTransition, useDeferredValue } from 'react';
 import { createPortal } from 'react-dom';
 import { lazyRetry } from '@/services/lazyRetry';
 // Analytics proxy: lazy, fire-and-forget, deferred to user interaction (FRO-367)
@@ -258,7 +258,9 @@ import {
   shouldKeepStaticFallbackOutsideRoot,
   STATIC_SNAPSHOT_OWNER_ATTR,
   claimStaticSnapshot,
+  mayReleaseJobBoardSnapshotUnasked,
 } from '@/services/staticFallbackHandoff';
+import JobBoardSnapshotActions, { type JobBoardSnapshotTarget } from '@/components/community/JobBoardSnapshotActions';
 import { shouldWaitForJobBoardLcp } from '@/services/initialPaintBootstrap';
 import { NavigationContext } from '@/services/NavigationContext';
 import type { NavigationContextType } from '@/services/NavigationContext';
@@ -266,6 +268,8 @@ import type { UserProfileData } from '@/components/pages/UserProfile';
 import type { ContactPrefill } from '@/components/pages/ContactPage';
 import { SubTabNav } from '@/components/navigation/SubTabNav';
 import { MobileMenuButton, MobileMenuPanel, setMobileMenuOpen } from '@/components/navigation/MobileMenu';
+import { PendingTab } from '@/components/navigation/PendingTab';
+import { runAfterNextPaint } from '@/services/afterNextPaint';
 import { MobileMenuLinks } from '@/components/navigation/MobileMenuLinks';
 import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
 import { runWhenCalculatorIdle } from '@/services/calculatorQuiet';
@@ -493,7 +497,9 @@ const App: React.FC = () => {
        true,
        { keepJobBoardOutsideRoot: keepJobBoardSnapshotOutsideRoot },
      )) return;
-   afterRootCrossfade(() => setJobBoardSnapshotReadyPath(contextualPath));
+   afterRootCrossfade(() => {
+     if (mayReleaseJobBoardSnapshotUnasked(window.scrollY)) setJobBoardSnapshotReadyPath(contextualPath);
+   });
  }, [contextualPath, keepJobBoardSnapshotOutsideRoot]);
  const cantonTopicRouteKey = blogSection.startsWith('canton-') && cantonTopic
    ? `${blogSection}:${cantonTopic}:${locale}`
@@ -530,6 +536,26 @@ const App: React.FC = () => {
  // that line jumped below the article at the swap). Cold frontaliere articles
  // stay in staticOverlay mode and skip this duplicate main entirely.
  const staticSnapshotOwnsBody = articleStaticFallback || cantonTopicStaticFallback || jobBoardStaticFallback;
+ // The release the reader asked for, from wherever they are on the page: with a
+ // control above the listing (`target` is where to take them) or with the URL.
+ const snapshotTargetRef = useRef<JobBoardSnapshotTarget | null>(null);
+ const openJobBoardFromSnapshot = useCallback((target?: JobBoardSnapshotTarget) => {
+   if (!jobBoardStaticFallback) return;
+   snapshotTargetRef.current = target ?? null;
+   afterRootCrossfade(() => startTransition(() => setJobBoardSnapshotReadyPath(contextualPath)));
+ }, [contextualPath, jobBoardStaticFallback]);
+ // Who is reading the static listing gets what the app adds to its cards once
+ // they act on the page: not before, to leave the first paint alone.
+ const [jobBoardSnapshotEngaged, setJobBoardSnapshotEngaged] = useState(false);
+ useEffect(() => {
+   if (!jobBoardStaticFallback || jobBoardSnapshotEngaged) return;
+   const events = ['pointerdown', 'wheel', 'keydown'] as const;
+   const engage = () => setJobBoardSnapshotEngaged(true);
+   for (const type of events) document.addEventListener(type, engage, { capture: true, passive: true });
+   return () => {
+     for (const type of events) document.removeEventListener(type, engage, { capture: true });
+   };
+ }, [jobBoardStaticFallback, jobBoardSnapshotEngaged]);
  const contextualConversion = useMemo(
   () => getContextualConversionContext(contextualPath, locale),
   [contextualPath, locale],
@@ -724,6 +750,21 @@ const App: React.FC = () => {
    };
  }, [activeTab, jobBoardSnapshotShouldDelayRemoval, staticSnapshotOwnsBody, staticOverlay]);
 
+ // After the handoff above: the board is in the flow, take the reader to it. The
+ // focus goes to the block, not to the search field, so no keyboard covers it.
+ useLayoutEffect(() => {
+   const target = snapshotTargetRef.current;
+   if (!target || jobBoardStaticFallback) return;
+   snapshotTargetRef.current = null;
+   const block = document.getElementById(`job-board-${target}`);
+   if (!block) {
+     window.scrollTo({ top: 0, behavior: 'instant' });
+     return;
+   }
+   block.scrollIntoView({ block: 'start', behavior: 'instant' });
+   block.focus({ preventScroll: true });
+ }, [jobBoardStaticFallback]);
+
  // Expired soft-landings use the same outside-#root contract as the other
  // static SEO pages, but keep a dedicated marker because their body is an
  // article nested inside the static main. Keep the matching initial body
@@ -790,7 +831,12 @@ const App: React.FC = () => {
  // defaults to false on RC failure so links stay SHOWN.
  const killSwitches = useKillSwitches();
 
- const { inputs, setInputs, applyProfileInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(activeTab, seoLanding);
+ const { inputs, setInputs, setInputsAutomatic, applyProfileInputs, result, setResult, handleCalculate, urlHydrated } = useSimulationState(
+ activeTab,
+ seoLanding,
+ // The result is on screen in the calculator and prefills the renovation comparator.
+ activeTab === 'calculator' || (activeTab === 'confronti' && confrontiSubTab === 'renovation'),
+ );
  const deferredResult = useDeferredValue(result);
  // The deferred value is useful after an existing result changes, but it must
  // not hide the first result forever when the transition is starved by other
@@ -800,9 +846,19 @@ const App: React.FC = () => {
  const isResultStale = deferredResult !== result && deferredResult !== null;
 
  // Wrap the hook's handleTabChange to also close the mobile menu
+ const pendingTabRef = useRef<ActiveTab | null>(null);
  const handleTabChange = useCallback((tab: ActiveTab) => {
  setMobileMenuOpen(false);
- navHandleTabChange(tab);
+ // Address, view and scroll still change together, but after the tap has been
+ // painted: in the click itself the new section rendered and laid out before
+ // the browser could show anything. Two quick taps: the last one wins.
+ pendingTabRef.current = tab;
+ runAfterNextPaint(() => {
+  const next = pendingTabRef.current;
+  if (!next) return;
+  pendingTabRef.current = null;
+  navHandleTabChange(next);
+ });
  }, [navHandleTabChange]);
 
  const [scopedUserProfile, setScopedUserProfile] = useState<{ uid: string | null; profile: UserProfileData | null }>({ uid: null, profile: null });
@@ -824,7 +880,7 @@ const App: React.FC = () => {
  const previousPrefill = profileAppliedInputsRef.current;
  if (previousPrefill && previousPrefill.uid !== nextUid) {
   profileAppliedInputsRef.current = null;
-  setInputs(prev => {
+  setInputsAutomatic(prev => {
    const next = { ...prev };
    for (const key of Object.keys(previousPrefill.values) as Array<keyof SimulationInputs>) {
     if (Object.is(prev[key], previousPrefill.values[key])) {
@@ -2508,7 +2564,7 @@ const App: React.FC = () => {
 
  // FRO-367: TabContentContext passes app-level state to lazy tab components.
  const tabContentValue = useMemo<TabContentState>(() => ({
- inputs, setInputs, result: visibleResult, isResultStale, handleCalculate,
+ inputs, setInputs, setInputsAutomatic, result: visibleResult, isResultStale, handleCalculate,
  showDeferredHomeWidgets, seoLanding, setSeoLanding,
  userProfile, authUser, authLoading, isPrivilegedAdmin,
  googleSignIn, facebookSignIn,
@@ -3456,6 +3512,8 @@ const App: React.FC = () => {
  initialFilterCanton={typeof window !== 'undefined' ? (parsePath(window.location.pathname).route.jobBoardCanton ?? null) : null}
  onFilterParamsConsumed={() => setJobBoardFilterParams(null)}
  onInitialContentReady={markJobBoardSnapshotReady}
+ onBoardRequested={openJobBoardFromSnapshot}
+ snapshotReleased={jobBoardSnapshotReadyPath === contextualPath}
  isLoggedIn={!!authUser}
  authUser={authUser}
  authLoading={authLoading}
@@ -4527,6 +4585,8 @@ const App: React.FC = () => {
  className={hideSiteNavigation ? 'hidden' : 'mobile-bottom-nav fixed bottom-0 inset-x-0 z-50 md:hidden bg-surface/95 border-t border-edge/50 pb-[env(safe-area-inset-bottom,0px)]'}
  style={{ '--mobile-nav-ad-clearance': `${autoAdOverlayClearance}px` } as React.CSSProperties}
  >
+ {/* The tapped entry lights up at once; the section follows after the paint. */}
+ <PendingTab activeTab={activeTab}>{(shownTab, press) => (
  <div className="grid grid-cols-6 h-14">
  {([
  { tab: 'job-board' as const, icon: Briefcase, label: jobsNavLabel },
@@ -4536,12 +4596,12 @@ const App: React.FC = () => {
  { tab: 'guida' as const, icon: BookOpen, label: t('nav.guida.mobile') },
  { tab: 'vita' as const, icon: Home, label: t('nav.vita.mobile') },
  ] as const).map(({ tab, icon: Icon, label }) => {
- const isActive = activeTab === tab;
+ const isActive = shownTab === tab;
  return (
  <a
  key={tab}
  href={buildPath({ activeTab: tab })}
- onClick={(e) => { e.preventDefault(); handleTabChange(tab); }}
+ onClick={(e) => { e.preventDefault(); press(tab); handleTabChange(tab); }}
  className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 transition-colors no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 ${
  isActive ? 'text-accent' : 'text-tab-inactive-text'
  }`}
@@ -4555,6 +4615,7 @@ const App: React.FC = () => {
  );
  })}
  </div>
+ )}</PendingTab>
  </nav>
 
  <SafeLazy boundary="newsletter-popup"><NewsletterPopup deferGoogleButtonUntilIntent={isArticleDetailForAuth} /></SafeLazy>
@@ -4564,8 +4625,10 @@ const App: React.FC = () => {
  {/* The bare job-board snapshot is the temporary mobile LCP surface. Its
      cards are replaced by JobBoard's authoritative cards, which already own
      their save buttons; loading the static-card island here would scan and
-     portal every snapshot card before that handoff and compete with LCP. */}
- {!jobBoardStaticFallback && <SafeLazy boundary="job-save-mount"><JobSaveMount /></SafeLazy>}
+     portal every snapshot card before that handoff and compete with LCP.
+     A reader who stays on the snapshot gets it from their first action. */}
+ {(!jobBoardStaticFallback || jobBoardSnapshotEngaged) && <SafeLazy boundary="job-save-mount"><JobSaveMount /></SafeLazy>}
+ {jobBoardStaticFallback && <JobBoardSnapshotActions onOpen={openJobBoardFromSnapshot} clearance={autoAdOverlayClearance} />}
  {showWhatsNew && (
  <SafeLazy boundary="whats-new-modal">
  <WhatsNewModal
@@ -4577,7 +4640,7 @@ const App: React.FC = () => {
  <SafeLazy boundary="job-search-floating-button">
  <JobSearchFloatingButton />
  </SafeLazy>
- {!jobBoardStaticFallback && !isLikelyBot() && !isLikelySearchCrawler() && (
+ {(!jobBoardStaticFallback || jobBoardSnapshotEngaged) && !isLikelyBot() && !isLikelySearchCrawler() && (
   <SafeLazy boundary="native-application-offer">
    <AdBlockGate />
   </SafeLazy>

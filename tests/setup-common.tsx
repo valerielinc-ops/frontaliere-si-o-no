@@ -9,15 +9,18 @@ const HAS_DOM = typeof window !== 'undefined' && typeof document !== 'undefined'
 
 // A component test that leaves `fetch` unstubbed must never reach production:
 // on 2026-12-23 one of them wrote 657 fake «Candidati» clicks through the real
-// recordApplicationIntent function. Tests that stub `fetch` are not affected.
-const PRODUCTION_FUNCTIONS = /^https:\/\/[^/]+\.(?:cloudfunctions\.net|run\.app)(?:[/:?]|$)/i;
+// recordApplicationIntent function. Firestore is guarded too: the public view
+// counters write to it over REST, and its rules accept anonymous writes, so a
+// mounted job page would count a view for a fixture. Tests that stub `fetch`
+// are not affected.
+const PRODUCTION_BACKEND = /^https:\/\/(?:firestore\.googleapis\.com|[^/]+\.(?:cloudfunctions\.net|run\.app))(?:[/:?]|$)/i;
 const guarded = Symbol.for('frontaliere.test-fetch-guard');
 type GuardedFetch = typeof fetch & { [guarded]?: true };
 if (typeof globalThis.fetch === 'function' && !(globalThis.fetch as GuardedFetch)[guarded]) {
   const realFetch = globalThis.fetch;
   const guardedFetch: GuardedFetch = async (input, init) => {
     const url = String(input instanceof Request ? input.url : input);
-    if (PRODUCTION_FUNCTIONS.test(url)) throw new TypeError(`blocked in tests: ${url}`);
+    if (PRODUCTION_BACKEND.test(url)) throw new TypeError(`blocked in tests: ${url}`);
     return realFetch(input, init);
   };
   guardedFetch[guarded] = true;
