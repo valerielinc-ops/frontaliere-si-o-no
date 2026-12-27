@@ -888,6 +888,7 @@ async function readCurrentOfficialIndexHtml(wantedRefs, delayMs, fetchCurrentOff
 async function fetchCurrentOfficialAdTexts(wantedRefs, delayMs, publicationByRef, {
   fetchCurrentOfficialIndexPage,
   attemptedOfficialDetails,
+  listedOfficialRefs,
 } = {}) {
   if (!wantedRefs.size) return new Map();
 
@@ -905,6 +906,7 @@ async function fetchCurrentOfficialAdTexts(wantedRefs, delayMs, publicationByRef
 
   const links = parseCurrentOfficialJobLinks(indexHtml, wantedRefs);
   if (links.size === 0) return new Map();
+  for (const ref of links.keys()) listedOfficialRefs.add(ref);
   return readCurrentOfficialAdPages(links, delayMs, publicationByRef, attemptedOfficialDetails, 'rendered-official-index', wantedRefs.size);
 }
 
@@ -954,7 +956,7 @@ async function readCurrentOfficialAdPages(links, delayMs, publicationByRef, atte
  * @returns {Promise<{ listed: Set<string>, texts: Map<string, string> } | null>} `listed` = the wanted references the
  *   index carries; null when the index is unavailable, lists none of them or no listed page yields a text
  */
-export async function fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef, attemptedOfficialDetails = new Set() } = {}) {
+export async function fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef, attemptedOfficialDetails = new Set(), listedOfficialRefs = new Set() } = {}) {
   if (!wantedRefs.size) return null;
   let results;
   try {
@@ -978,6 +980,7 @@ export async function fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicatio
     console.warn('  ⚠️ Current official search index lists none of the wanted references.');
     return null;
   }
+  for (const ref of links.keys()) listedOfficialRefs.add(ref);
   const texts = await readCurrentOfficialAdPages(links, delayMs, publicationByRef, attemptedOfficialDetails, 'current-json-index', wantedRefs.size);
   return texts.size > 0 ? { listed: new Set(links.keys()), texts } : null;
 }
@@ -1010,6 +1013,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
   fetchCurrentOfficialIndexPage,
   preferCurrentIndex = false,
   attemptedOfficialDetails = new Set(),
+  listedOfficialRefs = new Set(),
 } = {}) {
   const byRef = new Map();
   const mergeByRef = (source) => {
@@ -1036,7 +1040,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
       refsToFill,
       delayMs,
       publicationByRef,
-      { fetchCurrentOfficialIndexPage, attemptedOfficialDetails },
+      { fetchCurrentOfficialIndexPage, attemptedOfficialDetails, listedOfficialRefs },
     );
     mergeByRef(currentOfficial);
     refsToFill = missingRefs();
@@ -1067,7 +1071,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
     return byRef.size > 0 ? byRef : null;
   };
   if (preferCurrentIndex) {
-    const current = await fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef, attemptedOfficialDetails });
+    const current = await fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef, attemptedOfficialDetails, listedOfficialRefs });
     if (current) {
       mergeByRef(current.texts);
       if (missingRefs().size === 0) return byRef;
@@ -1172,7 +1176,7 @@ async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationB
  * Fetch all Stadt Zürich jobs from the public jobs2web listing.
  * Returns an array of ParsedJob objects (source-locale only, German).
  */
-export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCurrentOfficialIndexPage, requireResolvedRefs = false } = {}) {
+export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCurrentOfficialIndexPage, requireListedOfficialDetails = false } = {}) {
   console.log('🔍 Fetching Stadt Zürich (municipal administration) jobs');
   console.log(`   Source: ${SEARCH_BASE}\n`);
 
@@ -1221,6 +1225,7 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
   const jobs = [];
   const publicationByRef = new Map();
   const wantedRefs = new Set(rows.map((row) => String(row.ref || '')).filter(Boolean));
+  const listedOfficialRefs = new Set();
   const officialTexts = await fetchOfficialAdTexts(
     wantedRefs,
     Math.min(delayMs, 300),
@@ -1228,14 +1233,15 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
       publicationByRef,
       detailRows: rows,
       preferCurrentIndex: true,
+      listedOfficialRefs,
       fetchCurrentDetailPage,
       fetchCurrentOfficialIndexPage,
     },
   );
-  if (requireResolvedRefs) {
-    const unresolved = [...wantedRefs].filter((ref) => !meetsSourceBodyFloor(officialTexts.get(ref)));
+  if (requireListedOfficialDetails) {
+    const unresolved = [...listedOfficialRefs].filter((ref) => !meetsSourceBodyFloor(officialTexts.get(ref)));
     if (unresolved.length > 0) {
-      throw new Error(`Stadt Zürich detail snapshot incomplete: ${unresolved.length}/${wantedRefs.size} unresolved references`);
+      throw new Error(`Stadt Zürich detail snapshot incomplete: ${unresolved.length}/${listedOfficialRefs.size} listed official references unresolved`);
     }
   }
   let withoutText = 0;

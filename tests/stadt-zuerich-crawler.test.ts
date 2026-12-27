@@ -303,6 +303,7 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
   it('publishes the tile with its official ad and skips the one without, never inventing text', async () => {
     mockPortal({ indexOk: true });
     const jobs = await fetchAllStadtZuerichJobs({
+      requireListedOfficialDetails: true,
       // The legacy index is intentionally partial; keep the missing tile's
       // final browser-backed fallback deterministic and offline.
       fetchCurrentDetailPage: async () => ({ html: '', descriptionHtml: '' }),
@@ -407,10 +408,10 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     });
 
     await expect(fetchAllStadtZuerichJobs({
-      requireResolvedRefs: true,
+      requireListedOfficialDetails: true,
       fetchCurrentOfficialIndexPage: async () => '<a href="/jobs/de/gsz-99999.html">same detail</a>',
       fetchCurrentDetailPage: async () => '',
-    })).rejects.toThrow('1/2 unresolved references');
+    })).rejects.toThrow('1/2 listed official references unresolved');
 
     const attempts = fetchMock.mock.calls.filter(([url]) => String(url).endsWith('/jobs/de/gsz-99999.html'));
     expect(attempts).toHaveLength(1);

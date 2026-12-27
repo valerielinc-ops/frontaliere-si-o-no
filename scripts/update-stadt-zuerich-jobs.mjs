@@ -26,7 +26,7 @@ runStandardCrawlerPipeline({
   companyKey: STADT_ZUERICH_KEY,
   companyLabel: STADT_ZUERICH_COMPANY_NAME,
   root: ROOT,
-  fetchJobs: () => fetchAllStadtZuerichJobs({ requireResolvedRefs: true }),
+  fetchJobs: () => fetchAllStadtZuerichJobs({ requireListedOfficialDetails: true }),
   isCompanyJob: isStadtZuerichJob,
   isTrustedDomain,
   defaultSourceLang: 'de',
