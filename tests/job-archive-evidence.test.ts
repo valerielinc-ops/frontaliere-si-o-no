@@ -87,7 +87,7 @@ describe('recorded versus URL-inferred job identity', () => {
     } finally { overflow.close(); }
 
     const rendererStart = source.indexOf('const buildHistoricalArchiveHtml = (');
-    const rendererEnd = source.indexOf('// Iterate the large registry directly', rendererStart);
+    const rendererEnd = source.indexOf('const blockedCantonOwners =', rendererStart);
     expect(rendererStart).toBeGreaterThan(-1);
     expect(rendererEnd).toBeGreaterThan(rendererStart);
     const rendererCode = ts.transpileModule(
@@ -150,7 +150,9 @@ describe('recorded versus URL-inferred job identity', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     const normal = source.slice(source.indexOf('const hasRealTitle = hasRecordedJobIdentity(ejData)'));
     const safetyStart = source.indexOf('const buildOpenVacanciesHtml =');
-    const safety = source.slice(safetyStart, source.indexOf('for (const slug in tracking)', safetyStart));
+    const safetyEnd = source.indexOf('const blockedCantonOwners =', safetyStart);
+    expect(safetyEnd).toBeGreaterThan(safetyStart);
+    const safety = source.slice(safetyStart, safetyEnd);
     const execute = (code: string, bindings: Record<string, unknown>) => {
       const js = ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
       return new Function(...Object.keys(bindings), js)(...Object.values(bindings));
