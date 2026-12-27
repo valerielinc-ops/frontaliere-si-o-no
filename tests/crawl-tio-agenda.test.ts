@@ -4,10 +4,15 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   extractTioDetailMetadata,
+  enrichEventsWithPrice,
+  resolveTioDates,
+  scanTioDays,
+  shouldRefreshTioDetail,
   mergeTioEventsById,
   parseTioEventIds,
   selectTioEventsByIds,
 } from '../scripts/crawl-tio-agenda.mjs';
+import { eventRouteForHistory } from '../scripts/lib/events-retention.mjs';
 import { mergeEventsIntoSlice } from '../scripts/lib/crawl-checkpoint.mjs';
 
 describe('Tio targeted event refresh', () => {
@@ -115,5 +120,60 @@ describe('Tio targeted event refresh', () => {
         { '@type': 'PerformingGroup', name: 'Vision String Quartet' },
       ],
     });
+  });
+});
+
+describe('Tio schedule and scan', () => {
+  const panel = (dates: string) => `<div class="info"><p><strong>Info Evento</strong></p><p>Per tutti</p><p>${dates}<br> dalle 20.30</p></div>`;
+  const range = panel('da Sabato 30 Maggio 2026 <br> a Mercoledì 30 Dicembre 2026');
+  const event = { id: 'tio-agenda:123', title: 'Mostra di prova', comune: 'Lugano', canton: 'TI', url: 'https://www.tio.ch/agenda/day/20261227/123', startDate: '2026-12-27' };
+
+  it('reads both schedules from the Info Evento panel and rejects invalid dates', () => {
+    expect(extractTioDetailMetadata(range)).toEqual({ scheduleStart: '2026-05-30', scheduleEnd: '2026-12-30' });
+    expect(extractTioDetailMetadata(panel('Venerdì 15 Gennaio 2027'))).toEqual({ scheduleStart: '2027-01-15', scheduleEnd: '2027-01-15' });
+    expect(extractTioDetailMetadata(panel('Lunedì 31 Febbraio 2027'))).toEqual({});
+  });
+
+  it('keeps the same route on successive scans and honors an authoritative reschedule', async () => {
+    const outputs = [];
+    for (const day of ['2026-12-27', '2026-12-28', '2026-12-29']) {
+      const result = await enrichEventsWithPrice([{ ...event, startDate: day, crawledAt: day }], async () => range);
+      expect(result[0]).toMatchObject({ startDate: '2026-05-30', endDate: '2026-12-30' });
+      expect(result.detailAttemptCount).toBe(1);
+      expect(result[0].recurring).toBeUndefined();
+      outputs.push(eventRouteForHistory(result[0]));
+    }
+    expect(outputs[0]).toMatchObject({ slug: expect.stringContaining('2026-05-30') });
+    expect(outputs[1]).toEqual(outputs[0]);
+    expect(outputs[2]).toEqual(outputs[0]);
+    const changed = await enrichEventsWithPrice([event], async () => panel('Venerdì 15 Gennaio 2027'), new Map([[event.id, event]]));
+    expect(changed[0]).toMatchObject({ startDate: '2027-01-15', endDate: '2027-01-15' });
+  });
+
+  it('uses only non-stale archive dates when the panel cannot be read', () => {
+    const observed = { ...event, endDate: '2026-12-29' };
+    const old = { ...event, startDate: '2026-12-15', endDate: '2026-12-26' };
+    expect(resolveTioDates(observed, {}, old, '2026-12-27')).toEqual({ startDate: '2026-12-15', endDate: '2026-12-29' });
+    expect(resolveTioDates(observed, {}, { ...old, endDate: '2026-12-25' }, '2026-12-27')).toEqual({});
+    expect(resolveTioDates(observed, extractTioDetailMetadata(range), { ...old, endDate: '2027-01-02' }, '2026-12-31'))
+      .toEqual({ startDate: '2026-05-30', endDate: '2026-12-30' });
+  });
+
+  it('stops on empty days after day 60 and defaults to a maximum of 180 days', async () => {
+    for (const [html, expected] of [['<main></main>', 60], [null, 180]] as const) {
+      let calls = 0;
+      await scanTioDays(new Date('2026-12-27'), undefined, async () => {
+        calls += 1;
+        return html;
+      });
+      expect(calls).toBe(expected);
+    }
+  });
+
+  it('refreshes a detail daily or weekly according to its known start date', () => {
+    const previous = { ...event, startDate: '2027-02-25', crawledAt: '2026-12-26T08:00:00Z' };
+    expect(shouldRefreshTioDetail(event, previous, '2026-12-27T08:00:00Z')).toBe(false);
+    expect(shouldRefreshTioDetail(event, previous, '2027-01-02T08:00:00Z')).toBe(true);
+    expect(shouldRefreshTioDetail(event, { ...previous, startDate: '2027-01-17' }, '2026-12-27T08:00:00Z')).toBe(true);
   });
 });

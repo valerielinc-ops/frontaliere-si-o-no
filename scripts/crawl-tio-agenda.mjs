@@ -72,7 +72,9 @@ const SOURCE = EVENT_SOURCES['tio-agenda'];
 const DAY_URL = (compact) => `https://www.tio.ch/agenda/day/${compact}`;
 const USER_AGENT = 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch)';
 const FETCH_TIMEOUT_MS = 20000;
-const POLITE_DELAY_MS = 600;
+const POLITE_DELAY_MS = 1000;
+const DAY_MS = 86400000;
+const DEFAULT_DAYS = 180;
 // Politeness delay between per-event flyer-image mirror fetches (a distinct
 // host, biglietteria.ch, from the tio.ch day pages above) — short since
 // mirrorEventImage is idempotent (skips the network call for any id already
@@ -81,13 +83,6 @@ const POLITE_DELAY_MS = 600;
 // "already mirrored" fact across runs), so a steady-state re-crawl only pays
 // this for genuinely new events.
 const IMAGE_MIRROR_DELAY_MS = 150;
-// Politeness delay between per-event detail-page fetches (price extraction —
-// same tio.ch host as the day pages, so same order of magnitude delay). Not
-// idempotent/cached like the image mirror: price can change run to run, so
-// every event is re-fetched every crawl. At ~136 events/run this adds ~80s,
-// well inside the 35min crawl-events.yml budget.
-const PRICE_FETCH_DELAY_MS = 600;
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function compactDay(date) {
@@ -99,9 +94,13 @@ async function fetchHtml(url) {
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
     const res = await fetch(url, { headers: { 'user-agent': USER_AGENT }, signal: controller.signal });
+    if ([403, 429].includes(res.status) || res.headers.get('cf-mitigated') === 'challenge') {
+      throw new Error(`Tio denied the crawl (HTTP ${res.status})`);
+    }
     if (!res.ok) return null;
     return await res.text();
-  } catch {
+  } catch (error) {
+    if (error.message.startsWith('Tio denied')) throw error;
     return null;
   } finally {
     clearTimeout(timer);
@@ -171,9 +170,15 @@ export function mergeTioEventsById(existingEvents, refreshedEvents) {
   return { events, changedEvents };
 }
 
-function loadExistingTioEvents() {
+function loadExistingTioEvents({ optional = false } = {}) {
   const slicePath = path.join(EVENTS_SLICE_DIR, `${SOURCE.key}.json`);
-  const parsed = JSON.parse(readFileSync(slicePath, 'utf8'));
+  let parsed;
+  try {
+    parsed = JSON.parse(readFileSync(slicePath, 'utf8'));
+  } catch (error) {
+    if (optional && error.code === 'ENOENT') return [];
+    throw error;
+  }
   if (!Array.isArray(parsed?.events)) throw new Error(`[tio-agenda] invalid source slice: ${slicePath}`);
   return parsed.events;
 }
@@ -317,6 +322,55 @@ export function extractTioPrice(html) {
   return undefined;
 }
 
+const ITALIAN_MONTHS = 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' ');
+const ITALIAN_DATE = `(?:lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)\\s+(\\d{1,2})\\s+(${ITALIAN_MONTHS.join('|')})\\s+(\\d{4})\\b`;
+const TIO_DATE_RANGE = new RegExp(`^da\\s+${ITALIAN_DATE}\\s+a\\s+${ITALIAN_DATE}`, 'iu');
+const TIO_DATE_SINGLE = new RegExp(`^${ITALIAN_DATE}`, 'iu');
+
+function tioDate(day, month, year) {
+  const monthNumber = ITALIAN_MONTHS.indexOf(month.toLowerCase()) + 1;
+  const iso = `${year}-${String(monthNumber).padStart(2, '0')}-${day.padStart(2, '0')}`;
+  const date = new Date(iso);
+  return Number.isFinite(date.getTime()) && isoDay(date) === iso ? iso : undefined;
+}
+
+function extractTioSchedule(doc) {
+  for (const panel of doc.querySelectorAll('.info')) {
+    if (text(panel.querySelector('p strong')).toLowerCase() !== 'info evento') continue;
+    for (const paragraph of panel.querySelectorAll('p')) {
+      const lines = paragraph.cloneNode(true);
+      for (const br of lines.querySelectorAll('br')) br.replaceWith(' ');
+      const value = text(lines);
+      const range = TIO_DATE_RANGE.exec(value);
+      const match = range || TIO_DATE_SINGLE.exec(value);
+      if (!match) continue;
+      const scheduleStart = tioDate(...match.slice(1, 4));
+      const scheduleEnd = range ? tioDate(...range.slice(4, 7)) : scheduleStart;
+      if (scheduleStart && scheduleEnd && scheduleStart <= scheduleEnd) return { scheduleStart, scheduleEnd };
+    }
+  }
+  return {};
+}
+
+export function resolveTioDates(event, metadata, previous, today) {
+  if (metadata.scheduleStart) return { startDate: metadata.scheduleStart, endDate: metadata.scheduleEnd };
+  const yesterday = isoDay(new Date(Date.parse(today) - DAY_MS));
+  if (previous?.id !== event.id || !previous.startDate ||
+      (previous.endDate || previous.startDate) < yesterday) return {};
+  return {
+    startDate: [event.startDate, previous.startDate].sort()[0],
+    endDate: [event.endDate || event.startDate, previous.endDate || previous.startDate].sort().at(-1),
+  };
+}
+
+export function shouldRefreshTioDetail(event, previous, crawledAt) {
+  if (!previous) return true;
+  const leadDays = (Date.parse(previous.startDate || event.startDate) - Date.parse(crawledAt.slice(0, 10))) / DAY_MS;
+  const interval = leadDays <= 21 ? 1 : 7;
+  const elapsed = (Date.parse(crawledAt.slice(0, 10)) - Date.parse(previous.crawledAt?.slice(0, 10))) / DAY_MS;
+  return !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= interval;
+}
+
 /**
  * Extract optional metadata from a Tio detail page without guessing fields
  * that are not published by the source. The event column contains the source
@@ -358,6 +412,7 @@ export function extractTioDetailMetadata(html) {
   const sourcePeople = extractEventPeopleFromText(descriptionText, { includePerformer: 'explicit' });
   const titlePeople = extractEventPeopleFromTitle(titleText);
   return {
+    ...extractTioSchedule(doc),
     ...(descriptionText.length >= 30 ? { description: descriptionText } : {}),
     ...(Object.keys(address).length ? { address } : {}),
     ...(values[0] ? { venue: values[0] } : {}),
@@ -377,26 +432,28 @@ export function extractTioDetailMetadata(html) {
  * eventLd() supplies the deterministic structured-data fallback while the
  * visible price line remains hidden by its confidence gate.
  *
- * Not idempotent/cached like `mirrorEventImages` — every event is re-fetched
- * every run since price can change. A fetch failure (network/timeout) just
+ * The caller selects which details are due. A fetch failure (network/timeout) just
  * leaves `price` unset, same soft-fail convention as `fetchHtml` callers
  * elsewhere in this file.
  *
  * Returns a NEW array (does not mutate `events`). `fetchFn` is injectable so
  * tests can verify parsing without a live network call.
  */
-export async function enrichEventsWithPrice(events, fetchFn = fetchHtml) {
+export async function enrichEventsWithPrice(events, fetchFn = fetchHtml, existingById = new Map()) {
   const out = [];
   const detailFailureIds = [];
+  let detailAttemptCount = 0;
   for (const ev of events) {
+    if (ev.url) detailAttemptCount += 1;
     const html = ev.url ? await fetchFn(ev.url) : null;
     const metadata = html ? extractTioDetailMetadata(html) : {};
-    if (!html || Object.keys(metadata).length === 0) detailFailureIds.push(ev.id);
+    if (ev.url && (!html || Object.keys(metadata).length === 0)) detailFailureIds.push(ev.id);
     const detailComune = metadata.address?.locality
       ? resolveComune({ venue: metadata.address.locality, title: '', region: '' }).comune
       : undefined;
     const next = {
       ...ev,
+      ...resolveTioDates(ev, metadata, existingById.get(ev.id), ev.crawledAt?.slice(0, 10) || isoDay(new Date())),
       ...(metadata.description ? { description: metadata.description } : {}),
       ...(metadata.address ? { address: metadata.address } : {}),
       ...(metadata.venue ? { venue: metadata.venue } : {}),
@@ -406,14 +463,14 @@ export async function enrichEventsWithPrice(events, fetchFn = fetchHtml) {
       ...(detailComune ? { comune: detailComune, comuneMatch: 'exact' } : {}),
     };
     out.push(fillEventPeopleDefaults(next, SOURCE));
-    if (fetchFn === fetchHtml) await sleep(PRICE_FETCH_DELAY_MS);
+    if (fetchFn === fetchHtml) await sleep(POLITE_DELAY_MS);
   }
   Object.defineProperty(out, 'detailFailureIds', {
     value: detailFailureIds,
     enumerable: false,
   });
   Object.defineProperty(out, 'detailAttemptCount', {
-    value: events.length,
+    value: detailAttemptCount,
     enumerable: false,
   });
   return out;
@@ -560,50 +617,55 @@ export async function enrichEventsWithTranslations(
   return out;
 }
 
+export async function scanTioDays(today, days = DEFAULT_DAYS, fetchFn = fetchHtml) {
+  const byId = new Map();
+  let pagesOk = 0;
+  let pagesFail = 0;
+  let consecutiveEmpty = 0;
+  for (let i = 0; i < days; i += 1) {
+    if (i > 0 && fetchFn === fetchHtml) await sleep(POLITE_DELAY_MS);
+    const compact = compactDay(new Date(today.getTime() + i * DAY_MS));
+    const html = await fetchFn(DAY_URL(compact));
+    if (!html) {
+      pagesFail += 1;
+      consecutiveEmpty = 0;
+      continue;
+    }
+    pagesOk += 1;
+    const events = parseDayHtml(html, compact);
+    consecutiveEmpty = events.length ? 0 : consecutiveEmpty + 1;
+    for (const event of events) {
+      const existing = byId.get(event.id);
+      if (existing) existing.endDate = event.startDate;
+      else byId.set(event.id, event);
+    }
+    if (i + 1 >= 60 && consecutiveEmpty >= 30) break;
+  }
+  return { events: [...byId.values()], pagesOk, pagesFail };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
   const daysIdx = args.indexOf('--days');
-  const days = daysIdx >= 0 ? Math.max(1, Number.parseInt(args[daysIdx + 1] || '21', 10)) : 21;
+  const days = daysIdx >= 0 ? Number.parseInt(args[daysIdx + 1], 10) : DEFAULT_DAYS;
+  if (!Number.isInteger(days) || days < 1) throw new Error('--days must be a positive number');
   const requestedIds = parseTioEventIds(args);
-
   const crawledAt = new Date().toISOString();
   const today = new Date(`${isoDay(new Date())}T00:00:00Z`);
-  const byId = new Map();
-  let pagesOk = 0;
-  let pagesFail = 0;
+  const existingTioEvents = loadExistingTioEvents({ optional: requestedIds.length === 0 });
+  const existingById = new Map(existingTioEvents.map((event) => [event.id, event]));
 
   let events;
-  let existingTioEvents;
+  let pagesOk = 0;
+  let pagesFail = 0;
   if (requestedIds.length) {
-    existingTioEvents = loadExistingTioEvents();
-    events = selectTioEventsByIds(existingTioEvents, requestedIds)
-      .map((event) => ({ ...event, crawledAt }));
+    events = selectTioEventsByIds(existingTioEvents, requestedIds);
     console.log(`[tio-agenda] targeted refresh of ${events.length} existing event(s)`);
   } else {
-    for (let i = 0; i < days; i += 1) {
-      const date = new Date(today.getTime() + i * 86400000);
-      const compact = compactDay(date);
-      const html = await fetchHtml(DAY_URL(compact));
-      if (!html) {
-        pagesFail += 1;
-        continue;
-      }
-      pagesOk += 1;
-      for (const ev of parseDayHtml(html, compact)) {
-        // Multi-day events recur on each day page; keep the earliest start and
-        // extend endDate so we emit one record per event, not one per day.
-        const existing = byId.get(ev.id);
-        if (existing) {
-          existing.endDate = ev.startDate;
-        } else {
-          byId.set(ev.id, { ...ev, crawledAt });
-        }
-      }
-      if (i < days - 1) await sleep(POLITE_DELAY_MS);
-    }
-    events = [...byId.values()];
+    ({ events, pagesOk, pagesFail } = await scanTioDays(today, days));
   }
+  events = events.map((event) => ({ ...event, crawledAt }));
 
   const resolved = events.filter((e) => e.comune).length;
   const byMethod = events.reduce((acc, e) => {
@@ -637,9 +699,17 @@ async function main() {
   // Per-event detail fetch: attach source description/address/price metadata
   // BEFORE mirroring images or writing the slice — see
   // `enrichEventsWithPrice` above.
-  const pricedEvents = await enrichEventsWithPrice(events);
+  const dueEvents = requestedIds.length
+    ? events
+    : events.filter((event) => shouldRefreshTioDetail(event, existingById.get(event.id), crawledAt));
+  if (!dueEvents.length) {
+    console.log('[tio-agenda] no details due; existing slice left untouched');
+    return;
+  }
+  if (!requestedIds.length) await sleep(POLITE_DELAY_MS);
+  const pricedEvents = await enrichEventsWithPrice(dueEvents, undefined, existingById);
   const detailFailureIds = pricedEvents.detailFailureIds || [];
-  const detailAttemptCount = pricedEvents.detailAttemptCount ?? events.length;
+  const detailAttemptCount = pricedEvents.detailAttemptCount;
   const withPrice = pricedEvents.filter((e) => e.price).length;
   const withDescription = pricedEvents.filter((e) => e.description).length;
   const withAddress = pricedEvents.filter((e) => e.address).length;
