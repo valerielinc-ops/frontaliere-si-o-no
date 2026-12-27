@@ -445,7 +445,9 @@ export async function handleVerifyAssistedApplicationCardSetup(req, deps = {}) {
   }
   return handleCreateAssistedApplicationCardSetup({
     ...req,
-    body: { ...body, verifyPaymentStatus: true },
+    // This endpoint only observes provider state. The explicit retry action is
+    // accepted by the create endpoint, never from a status-check request body.
+    body: { ...body, verifyPaymentStatus: true, retryTerminalCheckout: false },
   }, deps);
 }
 

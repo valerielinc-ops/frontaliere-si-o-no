@@ -233,6 +233,29 @@ describe('createAssistedApplicationCardSetup', () => {
     expect(sumup.created).toHaveLength(1);
   });
 
+  it('does not let the verification endpoint create a replacement when the body asks to retry EXPIRED', async () => {
+    const { call, deps, sumup } = setup();
+    await call();
+    sumup.checkouts.get('setup-1').status = 'EXPIRED';
+
+    const result = await handleVerifyAssistedApplicationCardSetup({
+      method: 'POST', get: () => 'Mozilla/5.0',
+      body: {
+        orderId: ORDER, acceptedTextVersion: 'v1', locale: 'it',
+        expectedCheckoutId: 'setup-1', retryTerminalCheckout: true,
+      },
+    }, deps);
+
+    expect(result).toMatchObject({
+      status: 200, body: {
+        ok: true, orderId: ORDER, checkoutId: 'setup-1', status: 'terminal',
+        recoveryState: 'terminal', terminalStatus: 'EXPIRED',
+      },
+    });
+    expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(1);
+    expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1)]);
+  });
+
   it.each(['FAILED', 'EXPIRED'])('confirms terminal status %s before an explicit retry', async (status) => {
     const { call, sumup } = setup();
     await call();
