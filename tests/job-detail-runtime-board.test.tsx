@@ -14,8 +14,10 @@ const gate = vi.hoisted(() => {
   return { open: () => open(), opened };
 });
 vi.mock('@/services/jobs/jobDetailRuntime', async (importOriginal) => {
+  // Loaded before the gate: after it, only the gate stands between the view and the file.
+  const actual = await importOriginal();
   await gate.opened;
-  return importOriginal();
+  return actual;
 });
 
 vi.mock('@/components/shared/AdSenseBanner', async (importOriginal) => ({

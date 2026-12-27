@@ -173,7 +173,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  const isCrawlerVisitor = isCrawlerVisitorAgent(navigator.userAgent || '');
  const alreadySignedIn = isCrawlerVisitor || hasAccessProp || !!readBestEffortLocalStorage(JOB_EMAIL_ACCESS_KEY);
  // Postal code and border crossings: only the signed-in view shows them.
- const { runtime: jobDetailRuntime, pending: jobDetailRuntimePending } = useJobDetailRuntime(alreadySignedIn);
+ const { placeRuntime: jobPlaceRuntime, pending: jobDetailRuntimePending } = useJobDetailRuntime(alreadySignedIn ? job.slug : null);
   const jobGate = useJobGateExperiment(shouldBypassJobGateExperiment() || alreadySignedIn);
   const gateVariant = jobGate.enrolled ? jobGate.arm : headlineVariant;
   const gateExperimentId = jobGate.enrolled ? JOBGATE_EXPERIMENT_ID : AUTHGATE_HEADLINE_EXPERIMENT_ID;
@@ -732,7 +732,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  // ── Logged-in view: 2-column layout matching active job detail ──
 
  if (alreadySignedIn) {
- const locationSnapshot = jobDetailRuntime?.getJobLocationSnapshot({
+ const locationSnapshot = jobPlaceRuntime?.getJobLocationSnapshot({
  location: job.location,
  addressLocality: job.addressLocality,
  postalCode: job.postalCode,
@@ -836,7 +836,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
 
  {/* ── Sidebar (4 cols, desktop only) ── */}
  <aside className="hidden lg:block lg:col-span-4">
- {/* Painted once postal code and crossings are in: cards that are not visible yet cannot jump. */}
+ {/* Painted once postal code and crossings are in (bounded wait): cards that are not visible yet cannot jump. */}
  <div className={`sticky top-20 space-y-4${jobDetailRuntimePending ? ' invisible' : ''}`}>
  {/* Snapshot annuncio */}
  {(jobLocation || expiredDate || jobContract || jobPosted || (locationSnapshot?.crossings && locationSnapshot.crossings.length > 0)) && (
