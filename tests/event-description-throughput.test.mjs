@@ -11,6 +11,7 @@ import {
   classifyCodexFailure,
   compareQueueAttemptPriority,
   exponentialBackoffMs,
+  isParkedUnchangedRejection,
   mergeRewriteCaches,
   partitionQueue,
   queueStateForEvent,
@@ -268,6 +269,35 @@ test('rejection memory contains only safe fields and follows cooldown and parkin
   assert.equal(third.promptVersion, EVENT_DESCRIPTION_PROMPT_VERSION);
 });
 
+test('parked unchanged fallback is skipped until policy or prompt changes', () => {
+  const sourceHash = sourceDescriptionHash({ description: 'Synthetic source with no additional supported wording.' });
+  const event = { id: 'event-parked-unchanged', sourceDescriptionHash: sourceHash };
+  const memory = {};
+  recordRejectionMemory(memory, event, 'new-name', { now: new Date('2026-10-07T00:00:00.000Z') });
+  recordRejectionMemory(memory, event, 'new-name', { now: new Date('2026-10-07T01:00:00.000Z') });
+  recordRejectionMemory(memory, event, 'new-name', { now: new Date('2026-10-07T03:00:00.000Z') });
+  const parkedUnchanged = recordRejectionMemory(memory, event, 'parked-unchanged', {
+    now: new Date('2026-10-07T04:00:00.000Z'),
+  });
+
+  assert.equal(rejectionStatus(parkedUnchanged, { id: event.id, sourceHash, now: new Date('2026-10-07T05:00:00.000Z') }), 'parked');
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, { id: event.id, sourceHash }), true);
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, {
+    id: event.id,
+    sourceHash,
+    policyVersion: `${EVENT_DESCRIPTION_POLICY_VERSION}-next`,
+  }), false);
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, {
+    id: event.id,
+    sourceHash,
+    promptVersion: `${EVENT_DESCRIPTION_PROMPT_VERSION}-next`,
+  }), false);
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, {
+    id: event.id,
+    sourceHash: sourceDescriptionHash({ description: 'Changed synthetic source.' }),
+  }), false);
+});
+
 test('input-budget skips do not consume definitive rejection memory', () => {
   assert.equal(shouldPersistRejectionMemory({ definitive: true, code: 'input-budget' }), false);
   assert.equal(shouldPersistRejectionMemory({ definitive: true, code: 'new-name' }), true);
@@ -286,11 +316,20 @@ test('selection ranks never-attempted events ahead of retries and reports queue 
   recordRejectionMemory(memory, { id: 'event-2', sourceDescriptionHash: hashes[2] }, 'new-name', { now: new Date('2026-10-06T03:00:00.000Z') });
   recordRejectionMemory(memory, { id: 'event-3', sourceDescriptionHash: hashes[3] }, 'new-name', { now: new Date('2026-10-06T23:30:00.000Z') });
   const cache = { entries: {}, rejections: memory };
+  const sourceRecords = [
+    { id: 'event-0', sourceDescriptionHash: hashes[0] },
+    { id: 'event-1', sourceDescription: '' },
+    { id: 'event-2', sourceDescriptionHash: sourceDescriptionHash({ description: 'Different source prose.' }) },
+    { id: 'event-3', sourceDescriptionHash: hashes[3] },
+  ];
   assert.equal(queueStateForEvent(dataset.events[0], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'new');
   assert.equal(queueStateForEvent(dataset.events[1], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'retryable');
   assert.equal(queueStateForEvent(dataset.events[2], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'parked');
   assert.equal(queueStateForEvent(dataset.events[3], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'waiting');
-  assert.deepEqual(summarizeRewriteQueue(dataset, cache, { now: new Date('2026-10-07T00:00:00.000Z') }), {
+  assert.deepEqual(summarizeRewriteQueue(dataset, cache, {
+    now: new Date('2026-10-07T00:00:00.000Z'),
+    sourceRecords,
+  }), {
     pending: 5,
     toAttempt: 3,
     neverAttempted: 2,
@@ -298,6 +337,8 @@ test('selection ranks never-attempted events ahead of retries and reports queue 
     waitingRetry: 1,
     parked: 1,
     accepted: 0,
+    pendingWithoutInputText: 2,
+    pendingWithMismatchedSourceFingerprint: 1,
     workable: 4,
   });
 });

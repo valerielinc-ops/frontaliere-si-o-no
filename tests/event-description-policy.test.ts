@@ -7,6 +7,7 @@ import {
   factsForPrompt,
   isValidRewriteCacheEntry,
   isDescriptionSupportedByEventFacts,
+  publishedDescriptionsMatchRewriteCacheEntry,
   rewriteCacheKey,
   sanitizeEventForPublication,
   sourceDescriptionHash,
@@ -54,7 +55,13 @@ describe('event description publication policy', () => {
       },
     };
     expect(sanitizeEventForPublication(rewritten).sourceDescriptionHash).toBe(sourceHash);
-    expect(sanitizeEventForPublication({ ...rewritten, descriptionRewriteValidated: true }).descriptionRewriteValidated).toBeUndefined();
+    const sanitizedRewrite = sanitizeEventForPublication({
+      ...rewritten,
+      descriptionRewriteValidated: true,
+      descriptionNamesVerified: true,
+    });
+    expect(sanitizedRewrite.descriptionRewriteValidated).toBeUndefined();
+    expect(sanitizedRewrite.descriptionNamesVerified).toBeUndefined();
   });
 
   it('applies a rewrite only for the exact event id and source hash', () => {
@@ -106,6 +113,97 @@ describe('event description publication policy', () => {
     expect(isValidRewriteCacheEntry(entry, { id: event.id, sourceHash: hash })).toBe(true);
     expect(applyDescriptionRewrite(event, { entries: { [rewriteCacheKey(event.id, hash)]: entry } }).descriptionRewriteValidated).toBeUndefined();
     expect(isDescriptionSupportedByEventFacts(descriptions.it, event)).toBe(false);
+  });
+
+  it('marks only a current-prompt cache hit with source-verified names', () => {
+    const event = {
+      ...EVENT,
+      description: 'La fonte annuncia un incontro con la relatrice Anna Winter. Il museo ospita appuntamenti culturali.',
+      descriptionByLocale: undefined,
+    };
+    const hash = sourceDescriptionHash(event)!;
+    const descriptions = {
+      it: 'Anna Winter interviene durante l’evento. La scheda riporta le informazioni locali dichiarate.',
+      en: 'Anna Winter takes part in the event. The listing keeps the declared local details.',
+      de: 'Anna Winter wirkt bei der Veranstaltung mit. Der Eintrag führt die bestätigten örtlichen Angaben auf.',
+      fr: 'Anna Winter participe à l’événement. La fiche reprend les informations locales déclarées.',
+    };
+    const entry = {
+      id: event.id,
+      sourceDescriptionHash: hash,
+      description: descriptions.it,
+      descriptionByLocale: descriptions,
+      model: EVENT_DESCRIPTION_REWRITE_MODEL,
+      promptVersion: EVENT_DESCRIPTION_PROMPT_VERSION,
+      rewrittenAt: '2026-10-06T08:00:00.000Z',
+    };
+    const cache = { entries: { [rewriteCacheKey(event.id, hash)]: entry } };
+    const applied = applyDescriptionRewrite(event, cache);
+
+    expect(applied).toMatchObject({
+      descriptionRewriteValidated: true,
+      descriptionNamesVerified: true,
+    });
+    expect(publishedDescriptionsMatchRewriteCacheEntry(applied, entry)).toBe(true);
+    expect(isDescriptionSupportedByEventFacts(applied.description, applied)).toBe(true);
+    expect(applyDescriptionRewrite({ ...event, sourceDescriptionHash: '0'.repeat(64) }, cache).descriptionRewriteValidated).toBeUndefined();
+
+    const alteredName = {
+      ...applied,
+      description: applied.description.replace('Anna Winter', 'Anna Sommer'),
+    };
+    expect(isDescriptionSupportedByEventFacts(alteredName.description, alteredName)).toBe(true);
+    expect(publishedDescriptionsMatchRewriteCacheEntry(alteredName, entry)).toBe(false);
+
+    for (const locale of Object.keys(descriptions)) {
+      const alteredLocale = {
+        ...applied,
+        descriptionByLocale: {
+          ...applied.descriptionByLocale,
+          [locale]: `${applied.descriptionByLocale[locale]} altered`,
+        },
+      };
+      expect(publishedDescriptionsMatchRewriteCacheEntry(alteredLocale, entry)).toBe(false);
+    }
+    const normalizedBundle = {
+      ...applied,
+      description: `\u00a0${descriptions.it.replaceAll(' ', '\u00a0')}\n`,
+      descriptionByLocale: Object.fromEntries(Object.entries(descriptions).map(([locale, text]) => [
+        locale,
+        `\u00a0${text.replaceAll(' ', '\u00a0')}\n`,
+      ])),
+    };
+    expect(publishedDescriptionsMatchRewriteCacheEntry(normalizedBundle, entry)).toBe(true);
+
+    const sourceOnlyFallback = applyDescriptionRewrite({ ...event, descriptionByLocale: undefined }, {
+      entries: {
+        [rewriteCacheKey(event.id, hash)]: {
+          ...entry,
+          descriptionByLocale: { ...descriptions, fr: '' },
+        },
+      },
+    });
+    expect(sourceOnlyFallback.description).toBeUndefined();
+    expect(sourceOnlyFallback.descriptionByLocale).toBeUndefined();
+    expect(sourceOnlyFallback.descriptionRewriteValidated).toBeUndefined();
+    expect(sourceOnlyFallback.descriptionNamesVerified).toBeUndefined();
+
+    for (const promptVersion of ['event-description-rewrite-v1', 'event-description-rewrite-v2']) {
+      const legacyEntry = { ...entry, promptVersion };
+      const legacy = applyDescriptionRewrite(event, { entries: { [rewriteCacheKey(event.id, hash)]: legacyEntry } });
+      expect(legacy.descriptionRewriteValidated).toBe(true);
+      expect(legacy.descriptionNamesVerified).toBeUndefined();
+      expect(isDescriptionSupportedByEventFacts(legacy.description, legacy)).toBe(false);
+    }
+  });
+
+  it('invalidates cached fact support when source name verification changes', () => {
+    const event = { ...EVENT, descriptionNamesVerified: false };
+    const description = 'Anna Winter interviene durante l’evento. La scheda riporta le informazioni locali dichiarate.';
+
+    expect(isDescriptionSupportedByEventFacts(description, event)).toBe(false);
+    event.descriptionNamesVerified = true;
+    expect(isDescriptionSupportedByEventFacts(description, event)).toBe(true);
   });
 
   it('invalidates event-fact validation when the event facts change', () => {
@@ -174,6 +272,24 @@ describe('event description rewrite validator', () => {
   it('rejects new numbers and new multi-word names', () => {
     expect(validateRewriteDescription('L\'evento si svolge nel 2027. Il programma è aperto al pubblico.', { sourceTexts: source, factTexts: facts })).toEqual({ ok: false, code: 'new-number' });
     expect(validateRewriteDescription('La mostra ospita Palazzo Nuovo. L\'appuntamento si svolge al museo.', { sourceTexts: source, factTexts: facts })).toMatchObject({ ok: false, code: 'new-name' });
+  });
+
+  it('allows source-verified names without relaxing numeric or admission-price checks', () => {
+    expect(validateRewriteDescription('La mostra ospita Palazzo Nuovo. L’appuntamento si svolge al museo.', {
+      sourceTexts: source,
+      factTexts: facts,
+      namesVerifiedAtSource: true,
+    }).ok).toBe(true);
+    expect(validateRewriteDescription('L’evento cita Palazzo Nuovo nel 2027. Il programma è aperto al pubblico.', {
+      sourceTexts: source,
+      factTexts: facts,
+      namesVerifiedAtSource: true,
+    })).toMatchObject({ ok: false, code: 'new-number' });
+    expect(validateRewriteDescription('L’ingresso è gratuito. La visita si svolge al Museo civico.', {
+      sourceTexts: source,
+      factTexts: facts,
+      namesVerifiedAtSource: true,
+    })).toMatchObject({ ok: false, code: 'new-date-or-price' });
   });
 
   it('rejects prose shorter than the structured-data minimum', () => {

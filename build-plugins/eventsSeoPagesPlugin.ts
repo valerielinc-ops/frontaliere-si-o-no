@@ -220,6 +220,8 @@ interface SiteEvent {
   sourceDescriptionHash?: string;
   /** True only when the assembler applied an exact, structurally valid rewrite-cache entry. */
   descriptionRewriteValidated?: boolean;
+  /** True only when a current-prompt rewrite verified its names against the matching source description. */
+  descriptionNamesVerified?: boolean;
   /** Routes emitted by an earlier crawl/build for this stable event id. */
   previousRoutes?: Array<{ canton?: string; comune?: string; slug: string }>;
   // OpenAgenda (Licence Ouverte 2.0): the agenda the record was read from and

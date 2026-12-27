@@ -3,9 +3,11 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
+  EVENT_DESCRIPTION_PROMPT_VERSION,
   isValidRewriteCacheEntry,
   isValidSourceDescriptionHash,
   loadEventDescriptionRewriteCache,
+  publishedDescriptionsMatchRewriteCacheEntry,
   rewriteCacheKey,
 } from '../lib/event-description-policy.mjs';
 import {
@@ -49,6 +51,9 @@ function checkSliceFiles() {
       if (event.descriptionRewriteValidated !== undefined) {
         errors.push(fail('rewrite-marker-in-source-slice', { file, id: event.id }));
       }
+      if (event.descriptionNamesVerified !== undefined) {
+        errors.push(fail('name-verification-marker-in-source-slice', { file, id: event.id }));
+      }
     }
   }
   return errors;
@@ -84,6 +89,15 @@ function checkDatasets(cache, validByKey) {
       if (!event.description && event.descriptionRewriteValidated !== undefined) {
         errors.push(fail('rewrite-marker-without-description', { file: path.relative(ROOT, filePath), id: event.id }));
       }
+      if (event.descriptionNamesVerified !== undefined && event.descriptionNamesVerified !== true) {
+        errors.push(fail('invalid-name-verification-marker', { file: path.relative(ROOT, filePath), id: event.id }));
+      }
+      if (!event.description && event.descriptionNamesVerified !== undefined) {
+        errors.push(fail('name-verification-marker-without-description', { file: path.relative(ROOT, filePath), id: event.id }));
+      }
+      if (event.descriptionNamesVerified === true && event.descriptionRewriteValidated !== true) {
+        errors.push(fail('name-verification-marker-without-rewrite-marker', { file: path.relative(ROOT, filePath), id: event.id }));
+      }
       if (event.descriptionByLocale && !event.description) {
         errors.push(fail('locale-description-without-default', { file: path.relative(ROOT, filePath), id: event.id }));
       }
@@ -91,8 +105,13 @@ function checkDatasets(cache, validByKey) {
         const hash = event.sourceDescriptionHash;
         const key = isValidSourceDescriptionHash(hash) ? rewriteCacheKey(event.id, hash) : '';
         const entry = key ? cache.entries?.[key] : undefined;
-        if (!key || !validateCachedEntryMemo(validByKey, entry, key, event.id, hash)) {
+        const validEntry = key && validateCachedEntryMemo(validByKey, entry, key, event.id, hash);
+        if (!validEntry) {
           errors.push(fail('description-without-valid-rewrite-cache', { file: path.relative(ROOT, filePath), id: event.id }));
+        } else if (event.descriptionNamesVerified === true && entry?.promptVersion !== EVENT_DESCRIPTION_PROMPT_VERSION) {
+          errors.push(fail('name-verification-marker-with-legacy-prompt', { file: path.relative(ROOT, filePath), id: event.id }));
+        } else if (event.descriptionNamesVerified === true && !publishedDescriptionsMatchRewriteCacheEntry(event, entry)) {
+          errors.push(fail('name-verification-marker-cache-bundle-mismatch', { file: path.relative(ROOT, filePath), id: event.id }));
         }
       }
     }
@@ -105,6 +124,9 @@ function checkRewriteCache(cache, validByKey) {
   for (const [key, entry] of Object.entries(cache.entries || {})) {
     if (Object.keys(entry || {}).some((field) => RAW_SOURCE_FIELDS.includes(field))) {
       errors.push(fail('raw-source-field-in-rewrite-cache', { key }));
+    }
+    if (entry?.descriptionNamesVerified !== undefined) {
+      errors.push(fail('name-verification-marker-in-rewrite-cache', { key }));
     }
     if (key !== rewriteCacheKey(entry?.id, entry?.sourceDescriptionHash)) {
       errors.push(fail('rewrite-cache-key-mismatch', { key }));

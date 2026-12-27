@@ -137,6 +137,24 @@ export function rejectionStatus(
   return nowMs >= lastAttemptMs + rejectionWaitMs(entry.rejectedRuns) ? 'retryable' : 'waiting';
 }
 
+/** A parked fallback with no new supported wording stays parked for this policy/prompt. */
+export function isParkedUnchangedRejection(
+  entry,
+  {
+    id,
+    sourceHash,
+    policyVersion = EVENT_DESCRIPTION_POLICY_VERSION,
+    promptVersion = EVENT_DESCRIPTION_PROMPT_VERSION,
+  } = {},
+) {
+  return Boolean(
+    isValidRejectionMemoryEntry(entry, { id, sourceHash })
+      && entry.code === 'parked-unchanged'
+      && entry.policyVersion === policyVersion
+      && entry.promptVersion === promptVersion,
+  );
+}
+
 /** Input-budget skips never reached the provider and must not consume retry memory. */
 export function shouldPersistRejectionMemory({ definitive = false, code = '' } = {}) {
   return Boolean(definitive) && code !== 'input-budget';
@@ -186,7 +204,21 @@ export function queueStateForEvent(event, cache, { now = new Date() } = {}) {
   });
 }
 
-export function summarizeRewriteQueue(dataset, cache, { now = new Date() } = {}) {
+export function summarizeRewriteQueue(dataset, cache, { now = new Date(), sourceRecords = [] } = {}) {
+  const inputHashesById = new Map();
+  for (const record of sourceRecords || []) {
+    if (!record?.id) continue;
+    const hash = typeof record.sourceDescriptionHash === 'string' && record.sourceDescriptionHash
+      ? record.sourceDescriptionHash
+      : sourceDescriptionHash({
+        description: record.sourceDescription,
+        descriptionByLocale: record.sourceDescriptionByLocale,
+      });
+    if (!hash) continue;
+    const hashes = inputHashesById.get(record.id) || new Set();
+    hashes.add(hash);
+    inputHashesById.set(record.id, hashes);
+  }
   const counts = {
     pending: 0,
     toAttempt: 0,
@@ -195,6 +227,8 @@ export function summarizeRewriteQueue(dataset, cache, { now = new Date() } = {})
     waitingRetry: 0,
     parked: 0,
     accepted: 0,
+    pendingWithoutInputText: 0,
+    pendingWithMismatchedSourceFingerprint: 0,
   };
   for (const event of dataset?.events || []) {
     const state = queueStateForEvent(event, cache, { now });
@@ -211,6 +245,12 @@ export function summarizeRewriteQueue(dataset, cache, { now = new Date() } = {})
     } else if (state === 'waiting' || state === 'parked') {
       counts.pending += 1;
       counts[state === 'waiting' ? 'waitingRetry' : 'parked'] += 1;
+    }
+    if (state !== 'not-candidate' && state !== 'accepted') {
+      const inputHashes = inputHashesById.get(event.id);
+      const currentHash = event.sourceDescriptionHash || sourceDescriptionHash(event);
+      if (!inputHashes?.size) counts.pendingWithoutInputText += 1;
+      else if (!inputHashes.has(currentHash)) counts.pendingWithMismatchedSourceFingerprint += 1;
     }
   }
   return { ...counts, workable: counts.toAttempt + counts.waitingRetry };
