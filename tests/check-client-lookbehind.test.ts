@@ -90,7 +90,7 @@ describe('check-client-lookbehind — tree invariant', () => {
     const closure = clientImportClosure();
     expect(closure).toContain('build-plugins/shared/jobPostingSchema.ts');
     expect(closure).toContain('build-plugins/shared/safeTruncate.ts');
-    expect(closure).toContain('build-plugins/shared/job-title-normalization.mjs');
+    expect(closure).not.toContain('build-plugins/shared/job-title-normalization.mjs');
     expect(closure).not.toContain('scripts/lib/job-title-normalization.mjs');
   });
 

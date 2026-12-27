@@ -10,12 +10,10 @@
  * copies (jobsSeoPagesPlugin.stripLiteralMarkdownFromTitle, jobCardHtml, and
  * relatedSearchClustersPlugin) — and a fix applied to one copy (the orphan-`**`
  * nuke) was missing from another that renders onto the SAME scanned pages,
- * re-tripping the gate. The narrative-title extractor is a pure helper shared
- * with the Node assembler; all display scrubbing remains idempotent and safe
- * to call from any build plugin.
+ * re-tripping the gate. Job-title cleanup uses the browser-safe fallback from
+ * literalMarkdown and stays safe to call from any build plugin.
  */
-import { extractNarrativeJobTitle } from './job-title-normalization.mjs';
-import { stripJobTitleMarkdown, stripLiteralMarkdown, stripWholeMarkdownBoldWrapper } from './literalMarkdown';
+import { sanitizeBrowserJobTitle } from './literalMarkdown';
 
 export { stripLiteralMarkdown, stripWholeMarkdownBoldWrapper } from './literalMarkdown';
 
@@ -29,10 +27,5 @@ export { stripLiteralMarkdown, stripWholeMarkdownBoldWrapper } from './literalMa
  * markers.
  */
 export function sanitizeJobTitleForDisplay(value: string): string {
-  if (!value) return value;
-  const source = String(value);
-  const whole = stripWholeMarkdownBoldWrapper(source);
-  const narrative = extractNarrativeJobTitle(source);
-  const candidate = narrative || (whole !== source ? whole : source);
-  return stripJobTitleMarkdown(candidate);
+  return sanitizeBrowserJobTitle(value);
 }

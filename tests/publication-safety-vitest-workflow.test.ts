@@ -6,13 +6,13 @@ import YAML from 'yaml';
 import {
   getVitestSlowTestExclusions,
   VITEST_PUBLICATION_SAFETY_TESTS,
-  VITEST_SLOW_TEST_EXCLUSIONS,
 } from '../scripts/ci/vitest-slow-test-exclusions.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const WORKFLOW = readFileSync(resolve(ROOT, '.github/workflows/publication-safety-vitest.yml'), 'utf8');
 const DOC = YAML.parse(WORKFLOW) as Record<string, any>;
 const SAFETY_STEP = DOC.jobs['publication-safety'].steps.find((step: any) => step.id === 'publication-tests');
+const DEFAULT_SLOW_TEST_EXCLUSIONS = getVitestSlowTestExclusions({ publicationSafetyMode: false });
 
 const REQUIRED_PUBLICATION_SOURCES = [
   'scripts/assemble-jobs-dataset.mjs',
@@ -164,15 +164,15 @@ describe('publication-safety-vitest.yml', () => {
     expect(VITEST_PUBLICATION_SAFETY_TESTS.length).toBeGreaterThanOrEqual(46);
     for (const file of VITEST_PUBLICATION_SAFETY_TESTS) {
       expect(run).toContain(file);
-      expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);
+      expect(DEFAULT_SLOW_TEST_EXCLUSIONS).toContain(file);
     }
     for (const file of REQUIRED_PUBLICATION_TESTS) {
       expect(VITEST_PUBLICATION_SAFETY_TESTS).toContain(file);
-      expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);
+      expect(DEFAULT_SLOW_TEST_EXCLUSIONS).toContain(file);
     }
     for (const file of ADDITIONAL_DATA_PUBLICATION_TESTS) {
       expect(VITEST_PUBLICATION_SAFETY_TESTS).toContain(file);
-      expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain(file);
+      expect(DEFAULT_SLOW_TEST_EXCLUSIONS).toContain(file);
     }
     expect(SAFETY_STEP['continue-on-error']).toBe(true);
     expect(SAFETY_STEP['timeout-minutes']).toBeLessThan(job['timeout-minutes']);
@@ -207,10 +207,9 @@ describe('publication-safety-vitest.yml', () => {
 
   it('keeps related slow publication/data tests available to this lane only', () => {
     const safetyModeExclusions = getVitestSlowTestExclusions({ publicationSafetyMode: true });
-    const defaultExclusions = getVitestSlowTestExclusions({ publicationSafetyMode: false });
     for (const file of VITEST_PUBLICATION_SAFETY_TESTS) {
       expect(safetyModeExclusions).not.toContain(file);
+      expect(DEFAULT_SLOW_TEST_EXCLUSIONS).toContain(file);
     }
-    expect(defaultExclusions).toEqual(VITEST_SLOW_TEST_EXCLUSIONS);
   });
 });
