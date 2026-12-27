@@ -1678,6 +1678,33 @@ describe('Coop-family source-detail contract (#5253)', () => {
       .rejects.toThrow(/HTTP 403/);
   });
 
+  it('does not carry an external redirect deadline into a scheduled Coop hop', async () => {
+    vi.useFakeTimers();
+    try {
+      const job = {
+        id: 'stable', companyKey: 'fust',
+        url: 'https://jobs.fust.ch/offene-stellen/one/11111111-1111-4111-8111-111111111111',
+        title: 'Verkäuferin Verkäufer', description: 'listing fallback',
+        location: 'Fallback Hauptsitz', canton: 'TI', sourceLang: 'de',
+      };
+      const coopUrl = 'https://jobs.coopjobs.ch/offene-stellen/one/22222222-2222-4222-8222-222222222222';
+      let coopSignalAborted: boolean | undefined;
+      const fetchImpl = async (input: string | URL, init?: RequestInit) => {
+        if (String(input).includes('jobs.fust.ch')) {
+          await vi.advanceTimersByTimeAsync(20_000);
+          return new Response(null, { status: 302, headers: { Location: coopUrl } });
+        }
+        coopSignalAborted = init?.signal?.aborted;
+        return new Response(null, { status: 410 });
+      };
+
+      await enrichCoopSourceBackedJobs([job], { fetchImpl, timeoutMs: 20_000 });
+      expect(coopSignalAborted).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('keeps the listing fallback when a Volg detail request exhausts transient retries (#8117)', async () => {
     const [companyKey, url] = cases[3];
     const job = {

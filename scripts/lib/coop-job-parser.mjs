@@ -1342,7 +1342,10 @@ export async function enrichCoopSourceBackedJobs(jobs, {
   });
   const usesPlatformScheduler = (url) => new URL(url).hostname === 'jobs.coopjobs.ch';
   const requestDetail = (url, options) => usesPlatformScheduler(url)
-    ? platformFetch(url, options)
+    // A timer from the start of an external redirect chain can expire while
+    // the scheduler waits for Coop's shared cooldown. The scheduler creates a
+    // fresh timeout after that wait for each actual Coop hop.
+    ? platformFetch(url, { ...options, signal: undefined })
     : fetchImpl(url, { ...options, signal: options.signal ?? AbortSignal.timeout(timeoutMs) });
   const workerCount = Math.min(Math.max(1, concurrency), Math.max(1, input.length));
   let firstUnexpectedError;
