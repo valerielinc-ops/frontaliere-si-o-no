@@ -805,6 +805,8 @@ const frCore: Record<string, string> = {
  'jobBoard.contract.fixedTerm': 'Durée déterminée',
  'jobBoard.resultsCount': '{count} offres trouvées',
  'jobBoard.loadingResults': 'Chargement des offres…',
+ 'jobBoard.catalog.failed': 'Impossible de charger toutes les offres.',
+ 'jobBoard.catalog.retry': 'Réessayer',
  'jobBoard.loading.aria': 'Chargement des offres d\'emploi',
  'jobBoard.loading.step1': 'Nous cherchons les meilleures offres en Suisse…',
  'jobBoard.loading.step2': 'Nous comparons les salaires nets pour frontaliers…',

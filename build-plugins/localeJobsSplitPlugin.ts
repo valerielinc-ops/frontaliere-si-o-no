@@ -10,6 +10,9 @@ import {
  firstPageIndexFileName,
  type JobEntry,
 } from './shared/slimJobIndex';
+import { encodeJobBoardCatalog } from './shared/jobBoardCatalogEncoder';
+import { jobBoardCatalogFileName } from '../services/jobBoardCatalog';
+import { JOB_POPULARITY_MIN_VIEWS } from './adminDataPlugin';
 // Relative import (no `@/` alias): this file is in the vite.config plugin
 // graph, where alias VALUE imports fail at config load time.
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
@@ -151,11 +154,41 @@ const DETAIL_FIELDS = new Set([
 ]);
 
 
+function readJobPopularity(rootDir: string): Record<string, unknown> {
+ try {
+  const parsed: unknown = JSON.parse(fs.readFileSync(path.resolve(rootDir, 'data', 'job-popularity.json'), 'utf-8'));
+  if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed as Record<string, unknown>;
+  console.warn('[locale-jobs-split] job-popularity.json is not a slug map: publishing empty popularity files');
+ } catch (error) {
+  // An enhancement of the recommendation strip: never worth a failed build.
+  console.warn(`[locale-jobs-split] job-popularity.json not read: ${error instanceof Error ? error.message : String(error)}`);
+ }
+ return {};
+}
+
+/**
+ * Views of one locale's live jobs, the only ones the board can rank or show:
+ * the full map is nine tenths expired and other-locale slugs.
+ */
+export function activeJobPopularity(
+ slimJobs: ReadonlyArray<Record<string, unknown>>,
+ popularity: Record<string, unknown>,
+): Record<string, number> {
+ const out: Record<string, number> = {};
+ for (const { slug } of slimJobs) {
+  if (typeof slug !== 'string') continue;
+  const views = popularity[slug];
+  if (typeof views === 'number' && views >= JOB_POPULARITY_MIN_VIEWS) out[slug] = views;
+ }
+ return out;
+}
+
 /**
  * Generates locale-specific job JSON files at build time.
  *
  * Reads `data/jobs.json` and emits, for each locale, the slim listing index
- * `dist/data/jobs-{locale}-index.json` (+ first-page slim slice), plus a shared
+ * `dist/data/jobs-{locale}-index.json` (+ first-page slim slice), its compact
+ * browser copy `jobs-{locale}-board.json`, `job-popularity-{locale}.json`, plus a shared
  * `jobs-slug-map.json` and per-job `job-detail/{id}.json` files. Records are
  * flattened from *ByLocale to base fields for the locale. The full
  * `jobs-{locale}.json` monolith is intentionally NOT emitted — its descriptions
@@ -169,6 +202,7 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  function generateFiles(outDir: string): number {
  if (!fs.existsSync(dataJobsPath)) return 0;
  const atsFormSnapshots = readATSFormSnapshotIndex(rootDir);
+ const popularity = readJobPopularity(rootDir);
 
  // Strip fixture-data records (e.g. "Fixture Corp SA" seed) so they cannot
  // leak into dist/data/jobs-*.json or dist/data/job-detail/*.json.
@@ -250,6 +284,18 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  fs.writeFileSync(
  path.resolve(dataDir, `jobs-${locale}-index.json`),
  JSON.stringify(slimJobs),
+ 'utf-8',
+ );
+ // The same jobs for the browser, in a fraction of the bytes. The index above
+ // stays as it is for its other readers.
+ fs.writeFileSync(
+ path.resolve(dataDir, jobBoardCatalogFileName(locale)),
+ JSON.stringify(encodeJobBoardCatalog(slimJobs)),
+ 'utf-8',
+ );
+ fs.writeFileSync(
+ path.resolve(dataDir, `job-popularity-${locale}.json`),
+ JSON.stringify(activeJobPopularity(slimJobs, popularity)),
  'utf-8',
  );
  // First-page slim asset: the first N records of the slim index (same
@@ -408,7 +454,7 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
    const distDir = path.resolve(rootDir, 'dist');
    const count = generateFiles(distDir);
    if (count > 0) {
-    console.log(`[locale-jobs-split] Generated 4 slim index files + 4 first-page slim files + ${CANTON_SHARD_KEYS.length * LOCALES.length} canton shards + slug map (+ sharded slug map) + ${count} detail files (${count} jobs)`);
+    console.log(`[locale-jobs-split] Generated 4 slim index files + 4 compact catalogues + 4 popularity maps + 4 first-page slim files + ${CANTON_SHARD_KEYS.length * LOCALES.length} canton shards + slug map (+ sharded slug map) + ${count} detail files (${count} jobs)`);
    }
   } catch (error) {
    outcome = { ok: false, error };
