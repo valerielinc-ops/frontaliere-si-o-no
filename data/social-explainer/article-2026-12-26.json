@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "kind": "article",
+  "slotDay": "2026-12-26",
+  "builtAt": "2026-12-27T08:31:39.187Z",
+  "script": {
+    "version": 1,
+    "id": "article-2026-12-26",
+    "kind": "article",
+    "day": "2026-12-26",
+    "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/atti-cooperazione-ticino/",
+    "sourceLabel": "frontaliereticino.ch · AFC: atti sulla cooperazione fiscale con l'Italia",
+    "scenes": [
+      {
+        "type": "hook",
+        "show": {
+          "kicker": "FISCO SVIZZERA-ITALIA",
+          "title": "Atti fiscali tra Svizzera e Italia: 1976 o 2020?"
+        },
+        "say": "Atti fiscali tra Svizzera e Italia: 1976 o 2020?"
+      },
+      {
+        "type": "number",
+        "say": "L’elenco comprende i comuni entro 20 km dal confine tra Svizzera e Italia.",
+        "show": {
+          "label": "Comuni nella zona di confine",
+          "value": 20,
+          "unit": "km"
+        }
+      },
+      {
+        "type": "compare",
+        "say": "L’Accordo del 2020 riguarda l’imposizione dei lavoratori frontalieri. La Convenzione è del 1976.",
+        "show": {
+          "title": "Due atti distinti",
+          "left": {
+            "label": "Convenzione",
+            "value": 1976,
+            "unit": "anno"
+          },
+          "right": {
+            "label": "Accordo",
+            "value": 2020,
+            "unit": "anno"
+          }
+        }
+      },
+      {
+        "type": "document",
+        "say": "La Convenzione è entrata in vigore il 27 marzo 1979. È accompagnata da un protocollo addizionale.",
+        "show": {
+          "title": "Convenzione",
+          "lines": [
+            "9 marzo 1976",
+            "Entrata in vigore 27 marzo 1979",
+            "Protocollo addizionale"
+          ]
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Salva questo video e seguimi: qui trovi i riferimenti fiscali legati ai frontalieri.",
+        "show": {
+          "text": "Atti fiscali e frontalieri"
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Per la procedura amichevole, la Convenzione richiama l’articolo 26, paragrafo 3. L’Accordo richiama gli articoli 2 e 6.",
+        "show": {
+          "title": "Riferimenti per la procedura",
+          "items": [
+            "Convenzione articolo 26, paragrafo 3",
+            "Accordo articoli 2 e 6"
+          ]
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, sono atti distinti: la Convenzione del 1976 riguarda le doppie imposizioni. L’Accordo del 2020 riguarda l’imposizione dei lavoratori frontalieri.",
+        "show": {
+          "title": "In breve",
+          "rows": [
+            {
+              "badge": "Convenzione",
+              "text": "Doppie imposizioni"
+            },
+            {
+              "badge": "Accordo",
+              "text": "Imposizione dei frontalieri"
+            },
+            {
+              "badge": "Elenco",
+              "text": "Comuni entro 20 km dal confine"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi cerca riferimenti fiscali tra Svizzera e Italia. Leggi l’articolo completo sul sito, link in bio.",
+        "show": {
+          "question": "Mandalo a chi cerca riferimenti fiscali",
+          "cta": "Articolo completo link in bio"
+        }
+      }
+    ],
+    "summary": "La Convenzione e l’Accordo sui frontalieri, i riferimenti per la procedura amichevole e l’elenco dei comuni entro 20 km.",
+    "searchKeyword": "Atti fiscali tra Svizzera e Italia: 1976 o 2020?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "confronto-it-ch",
+    "hashtags": [
+      "#frontalieri",
+      "#Svizzera",
+      "#Italia"
+    ]
+  },
+  "ledgerItems": [
+    {
+      "id": "atti-cooperazione-ticino",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/atti-cooperazione-ticino/",
+      "views": 7
+    }
+  ],
+  "lines": [],
+  "video": {
+    "bytes": 11677804,
+    "sha256": "cb49d9d8e06f4261b612f9c0cb546b86ad055653605c18160886be9335057b97",
+    "durationMs": 57266,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "question",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "Atti fiscali tra Svizzera e Italia: 1976 o 2020?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "confronto-it-ch",
+    "theme": "attuale",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "meaning": {
+    "calls": 12,
+    "claims": [
+      {
+        "n": 1,
+        "scene": 1,
+        "channel": "card",
+        "text": "Atti fiscali tra Svizzera e Italia: 1976 o 2020?",
+        "verdetto": "sostenuta",
+        "citazione": "Per orientarsi tra le norme sui frontalieri, distingue la Convenzione del 9 marzo 1976 dall’Accordo del 23 dicembre 2020.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 2,
+        "scene": 2,
+        "channel": "voce",
+        "text": "L’elenco comprende i comuni entro 20 km dal confine tra Svizzera e Italia.",
+        "verdetto": "sostenuta",
+        "citazione": "La sezione sulla cooperazione amministrativa include anche un documento sui comuni situati entro 20 km dal confine tra i due Stati.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 3,
+        "scene": 2,
+        "channel": "card",
+        "text": "Comuni nella zona di confine: 20 km",
+        "verdetto": "sostenuta",
+        "citazione": "La sezione sulla cooperazione amministrativa include anche un documento sui comuni situati entro 20 km dal confine tra i due Stati.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 4,
+        "scene": 3,
+        "channel": "voce",
+        "text": "L’Accordo del 2020 riguarda l’imposizione dei lavoratori frontalieri.",
+        "verdetto": "sostenuta",
+        "citazione": "L’intesa del 2020 è invece dedicata all’imposizione dei lavoratori frontalieri.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 5,
+        "scene": 3,
+        "channel": "voce",
+        "text": "La Convenzione è del 1976.",
+        "verdetto": "sostenuta",
+        "citazione": "Per orientarsi tra le norme sui frontalieri, distingue la Convenzione del 9 marzo 1976 dall’Accordo del 23 dicembre 2020.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 6,
+        "scene": 3,
+        "channel": "card",
+        "text": "Due atti distinti: Convenzione 1976 anno contro Accordo 2020 anno",
+        "verdetto": "sostenuta",
+        "citazione": "I riferimenti non vanno confusi: la pagina AFC colloca la Convenzione e l’Accordo in titoli distinti",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 7,
+        "scene": 4,
+        "channel": "voce",
+        "text": "La Convenzione è entrata in vigore il 27 marzo 1979.",
+        "verdetto": "sostenuta",
+        "citazione": "Il testo del 1976, che la pagina segnala come entrato in vigore il 27 marzo 1979, riguarda l’eliminazione della doppia imposizione e altre questioni relative alle imposte sul reddito e sul patrimonio tra Svizzera e Italia; è accompagnato da un protocollo addizionale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 8,
+        "scene": 4,
+        "channel": "voce",
+        "text": "È accompagnata da un protocollo addizionale.",
+        "verdetto": "sostenuta",
+        "citazione": "Il testo del 1976, che la pagina segnala come entrato in vigore il 27 marzo 1979, riguarda l’eliminazione della doppia imposizione e altre questioni relative alle imposte sul reddito e sul patrimonio tra Svizzera e Italia; è accompagnato da un protocollo addizionale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 9,
+        "scene": 4,
+        "channel": "card",
+        "text": "Convenzione: 9 marzo 1976 Entrata in vigore 27 marzo 1979 Protocollo addizionale",
+        "verdetto": "sostenuta",
+        "citazione": "Il testo del 1976, che la pagina segnala come entrato in vigore il 27 marzo 1979, riguarda l’eliminazione della doppia imposizione e altre questioni relative alle imposte sul reddito e sul patrimonio tra Svizzera e Italia; è accompagnato da un protocollo addizionale.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 10,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Per la procedura amichevole, la Convenzione richiama l’articolo 26, paragrafo 3.",
+        "verdetto": "sostenuta",
+        "citazione": "La procedura è collegata alla Convenzione del 9 marzo 1976, all’articolo 26, paragrafo 3, e all’Accordo del 23 dicembre 2020, agli articoli 2 e 6.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 11,
+        "scene": 6,
+        "channel": "voce",
+        "text": "L’Accordo richiama gli articoli 2 e 6.",
+        "verdetto": "sostenuta",
+        "citazione": "La procedura è collegata alla Convenzione del 9 marzo 1976, all’articolo 26, paragrafo 3, e all’Accordo del 23 dicembre 2020, agli articoli 2 e 6.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 12,
+        "scene": 6,
+        "channel": "card",
+        "text": "Convenzione articolo 26, paragrafo 3",
+        "verdetto": "sostenuta",
+        "citazione": "La procedura è collegata alla Convenzione del 9 marzo 1976, all’articolo 26, paragrafo 3, e all’Accordo del 23 dicembre 2020, agli articoli 2 e 6.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 13,
+        "scene": 6,
+        "channel": "card",
+        "text": "Accordo articoli 2 e 6",
+        "verdetto": "sostenuta",
+        "citazione": "La procedura è collegata alla Convenzione del 9 marzo 1976, all’articolo 26, paragrafo 3, e all’Accordo del 23 dicembre 2020, agli articoli 2 e 6.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 14,
+        "scene": 7,
+        "channel": "voce",
+        "text": "In breve, sono atti distinti: la Convenzione del 1976 riguarda le doppie imposizioni.",
+        "verdetto": "sostenuta",
+        "citazione": "La Convenzione riguarda le doppie imposizioni e altre questioni in materia di imposte sul reddito e sul patrimonio; l’Accordo è relativo all’imposizione dei lavoratori frontalieri.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 15,
+        "scene": 7,
+        "channel": "voce",
+        "text": "L’Accordo del 2020 riguarda l’imposizione dei lavoratori frontalieri.",
+        "verdetto": "sostenuta",
+        "citazione": "L’intesa del 2020 è invece dedicata all’imposizione dei lavoratori frontalieri.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 16,
+        "scene": 7,
+        "channel": "card",
+        "text": "Convenzione: Doppie imposizioni",
+        "verdetto": "sostenuta",
+        "citazione": "La Convenzione riguarda le doppie imposizioni e altre questioni in materia di imposte sul reddito e sul patrimonio; l’Accordo è relativo all’imposizione dei lavoratori frontalieri.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 17,
+        "scene": 7,
+        "channel": "card",
+        "text": "Accordo: Imposizione dei frontalieri",
+        "verdetto": "sostenuta",
+        "citazione": "L’intesa del 2020 è invece dedicata all’imposizione dei lavoratori frontalieri.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 18,
+        "scene": 7,
+        "channel": "card",
+        "text": "Elenco: Comuni entro 20 km dal confine",
+        "verdetto": "sostenuta",
+        "citazione": "Nella sezione «Cooperazione amministrativa» sono consultabili la procedura di amichevole composizione e un documento che individua i comuni entro 20 km dal confine.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      }
+    ],
+    "hooks": [
+      {
+        "g": 0,
+        "text": "Atti fiscali tra Svizzera e Italia: 1976 o 2020?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Per orientarsi tra le norme sui frontalieri, distingue la Convenzione del 9 marzo 1976 dall’Accordo del 23 dicembre 2020.",
+        "concretezza": 3,
+        "posta": 1,
+        "sorpresa": 1,
+        "punti": 5
+      },
+      {
+        "g": 1,
+        "text": "È falso confondere Convenzione e Accordo?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "I riferimenti non vanno confusi: la pagina AFC colloca la Convenzione e l’Accordo in titoli distinti",
+        "concretezza": 2,
+        "posta": 1,
+        "sorpresa": 2,
+        "punti": 5
+      },
+      {
+        "g": 2,
+        "text": "20 km: quali comuni indica l’elenco?",
+        "verdetto": "non sostenuta",
+        "ok": false,
+        "citazione": "Nella sezione «Cooperazione amministrativa» sono consultabili la procedura di amichevole composizione e un documento che individua i comuni entro 20 km dal confine.",
+        "concretezza": 3,
+        "posta": 1,
+        "sorpresa": 1,
+        "punti": 5
+      }
+    ],
+    "hookChoice": {
+      "writer": 0,
+      "final": 0,
+      "swapped": false
+    },
+    "freshness": {
+      "verdetto": "attuale",
+      "motivo": "L’articolo descrive atti e riferimenti documentali presentati come validi, non una scadenza o un evento già trascorso.",
+      "citazione": "L’intesa del 2020 è invece dedicata all’imposizione dei lavoratori frontalieri."
+    },
+    "modelCalls": 12
+  },
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-26.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-26-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-26.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-26-0.jpg"
+    }
+  }
+}
