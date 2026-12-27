@@ -107,25 +107,30 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-24T21:28:43.184Z",
     "previousSlugs": [
-      "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau",
       "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-2",
-      "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-3f71zv"
+      "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-3f71zv",
+      "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau",
+      "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-35a93973"
     ],
     "previousSlugsByLocale": {
       "it": [
         "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-2",
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-35a93973",
         "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau"
       ],
       "en": [
         "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-2",
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-35a93973",
         "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau"
       ],
       "de": [
-        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau",
-        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-3f71zv"
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-35a93973",
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-3f71zv",
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau"
       ],
       "fr": [
         "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-2",
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-35a93973",
         "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau"
       ]
     },
@@ -161,7 +166,21 @@
         "path": "/fr/trouver-emploi-argovie/assistente-psicologo-assistente-psicologo-ambulatorium-aarau-psychiatrische-dienste-aargau-pdag-aarau-1ff1e0",
         "canton": "AG"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-35a93973": "AG"
+      },
+      "en": {
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-35a93973": "AG"
+      },
+      "de": {
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-35a93973": "AG"
+      },
+      "fr": {
+        "assistenzpsychologin-assistenzpsychologe-ambulatorium-aarau-pdag-aarau-35a93973": "AG"
+      }
+    }
   },
   {
     "id": "pdag-7a9bf6373dcf",
