@@ -163,11 +163,30 @@ describe('tripwire — una regressione VERA continua a scattare', () => {
     const args = readFileSync(marker, 'utf-8');
     expect(args).toContain('previousSlugs writer regression detected');
     // Il corpo riporta il residuo reale (12), non il conteggio pre-backfill (40).
-    expect(args).toContain('**12** previousSlugs entries');
-    expect(args).toContain('started from 40 recoverable');
+    expect(args).toContain('**12** previousSlugs candidates');
+    expect(args).toContain('started from 40 candidates');
     // Nomina il commit dietro lo slug ANCORA mancante, non quello già guarito.
     expect(args).toContain('deadbeef');
     expect(args).not.toContain('cafebabe');
+  });
+
+  it('attributes the alert only to candidates left after publication proof', () => {
+    const { dir, marker } = sandbox();
+    writeFileSync('/tmp/prev-slug-recovery/unresolved-post.json', JSON.stringify([
+      { file: 'b.json', jobId: 'j2', slugs: ['unknown-route'] },
+    ]));
+    writeFileSync('/tmp/prev-slug-recovery/events-post.jsonl', [
+      { file: 'a.json', jobId: 'j1', lost: ['still-lost-slug'], commit: 'verified' },
+      { file: 'b.json', jobId: 'j2', lost: ['unknown-route'], commit: 'unresolved' },
+    ].map((event) => JSON.stringify(event)).join('\n') + '\n');
+    const r = runTripwire(
+      { PRE_LOST: '40', POST_LOST: '4', PUBLICATION_PROOF: 'true', THRESHOLD: '3', TOTAL: '80', WINDOW: '24 hours ago' },
+      dir,
+    );
+    expect(r.status).toBe(0);
+    const args = readFileSync(marker, 'utf-8');
+    expect(args).toContain('`unresolved` (1 unhealed)');
+    expect(args).not.toContain('`verified` (1 unhealed)');
   });
 
   it('ri-scan senza conteggio (step saltato/crash) → fallback sul PRE, il segnale non si perde', () => {

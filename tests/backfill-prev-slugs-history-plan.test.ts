@@ -239,7 +239,7 @@ describe('previousSlugs Git recovery plan', () => {
         jobs: [{ ...current, slugByLocale: { [locale]: RITTMEYER_SLUG } }],
       }],
     });
-    const events = [{ commit: '3'.repeat(10), jobId: 'stale-id', lost: [RITTMEYER_SLUG] }];
+    const events = [{ file: FILE, commit: '3'.repeat(10), jobId: 'stale-id', lost: [RITTMEYER_SLUG] }];
     const [item] = await describeRecoveryNoopRoutes(planned, events, async (commit: string) => {
       expect(commit).toBe(events[0].commit);
       return [{ ...parent, id: 'unrelated' }, parent];
@@ -280,6 +280,93 @@ describe('previousSlugs Git recovery plan', () => {
       status: 'multiple_historical_routes',
       unmatchedPaths: expect.arrayContaining([`/cerca-lavoro-berna/${RITTMEYER_SLUG}`]),
     });
+    expect(item.publishedRouteProof).toBeUndefined();
+  });
+
+  it('records every exact historical locale route and independently derives its expected destinations', async () => {
+    const parent = {
+      id: 'stale-id',
+      url: RITTMEYER_URL,
+      canton: 'BE',
+      slug: 'stale-master',
+      previousSlugsByLocale: { it: [RITTMEYER_SLUG], fr: [RITTMEYER_SLUG] },
+    };
+    const current = {
+      ...parent,
+      id: 'current',
+      canton: 'TI',
+      slug: 'canonical-it',
+      slugByLocale: { fr: 'canonical-fr' },
+      previousSlugsByLocale: { it: [RITTMEYER_SLUG] },
+    };
+    const planned = plan({
+      currentJobs: [current],
+      revisions: [{
+        commit: '2'.repeat(40),
+        jobs: [{ ...current, slugByLocale: { it: RITTMEYER_SLUG } }],
+      }],
+    });
+    const commit = '3'.repeat(10);
+    const events = [FILE, 'previous-slice.json'].map((file) => ({
+      file, commit, jobId: parent.id, lost: [RITTMEYER_SLUG],
+    }));
+    const [item] = await describeRecoveryNoopRoutes(planned, events, async (_commit: string, file: string) => (
+      [file === FILE ? parent : { ...parent, canton: 'TI' }]
+    ));
+    expect(item.publishedRouteProof).toEqual({
+      ownerId: 'current',
+      events: [events[1], events[0]].map(({ file }) => ({ file, commit })),
+      routes: [
+        {
+          source: `/cerca-lavoro-berna/${RITTMEYER_SLUG}/`,
+          targets: ['/cerca-lavoro-ticino/canonical-it/', `/cerca-lavoro-ticino/${RITTMEYER_SLUG}/`],
+        },
+        {
+          source: `/cerca-lavoro-ticino/${RITTMEYER_SLUG}/`,
+          targets: ['/cerca-lavoro-ticino/canonical-it/', `/cerca-lavoro-ticino/${RITTMEYER_SLUG}/`],
+        },
+        {
+          source: `/fr/trouver-emploi-berne/${RITTMEYER_SLUG}/`,
+          targets: ['/fr/trouver-emploi-tessin/canonical-fr/'],
+        },
+        {
+          source: `/fr/trouver-emploi-tessin/${RITTMEYER_SLUG}/`,
+          targets: ['/fr/trouver-emploi-tessin/canonical-fr/'],
+        },
+      ],
+    });
+
+    const [incomplete] = await describeRecoveryNoopRoutes(planned, events, async (_commit: string, file: string) => (
+      [file === FILE ? parent : { ...parent, canton: '' }]
+    ));
+    expect(incomplete.localeRouteEvidence.status).toBe('incomplete_historical_paths');
+    expect(incomplete.publishedRouteProof).toBeUndefined();
+
+    const withoutIdentity = plan({
+      currentJobs: [current],
+      revisions: [{
+        commit: '2'.repeat(40),
+        jobs: [
+          { ...current, slugByLocale: { it: RITTMEYER_SLUG } },
+          { id: 'unknown-posting', slugByLocale: { it: RITTMEYER_SLUG } },
+        ],
+      }],
+    });
+    const [unknown] = await describeRecoveryNoopRoutes(withoutIdentity, events, async () => [parent]);
+    expect(unknown.decision).toBe('noop');
+    expect(unknown.publishedRouteProof).toBeUndefined();
+
+    for (const targetJob of [
+      { ...current, id: 'invalid id' },
+      { ...current, id: undefined, slug: undefined },
+    ]) {
+      const [invalidOwner] = await describeRecoveryNoopRoutes(
+        [{ ...planned[0], targetJob }],
+        events,
+        async () => [parent],
+      );
+      expect(invalidOwner.publishedRouteProof).toBeUndefined();
+    }
   });
 
   it('keeps the address unresolved when one loss event has no unique historical claimant', async () => {
