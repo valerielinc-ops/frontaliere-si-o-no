@@ -3649,9 +3649,10 @@ async function main({ availability } = {}) {
 
   jobAlertMetrics.enter('profiles');
   jobAlertMetrics.set('alertsLoaded', funnelIn.archive);
-  // 2b. Newsletter cooldown: skip users who received a newsletter in the last 36 hours
+  // 2b. Read newsletter sends from the last 36 hours for the cooldown gate.
   // SKIP_NEWSLETTER_COOLDOWN=1 bypasses this check (for manual test sends)
   const NEWSLETTER_COOLDOWN_MS = process.env.SKIP_NEWSLETTER_COOLDOWN === '1' ? 0 : 36 * 60 * 60 * 1000;
+  const dailySkipsNewsletterCooldown = process.env.JOB_ALERT_DAILY_SKIPS_NEWSLETTER_COOLDOWN === 'on';
   const now = Date.now();
   const alertEmails = [...new Set(alerts.map((a) => a.email.toLowerCase()))];
   const newsletterCooldownSet = new Set();
@@ -3952,16 +3953,25 @@ async function main({ availability } = {}) {
   if (autologinDisabledSet.size > 0) {
     console.log(`   🔒 Autologin opt-out: ${autologinDisabledSet.size} subscriber(s) will receive email without autologin token`);
   }
+  let dailyCooldownBypasses = 0;
   if (newsletterCooldownSet.size > 0) {
     const before = alerts.length;
     alerts = alerts.filter((a) => {
       if (!newsletterCooldownSet.has(a.email.toLowerCase())) return true;
+      if (dailySkipsNewsletterCooldown && a.cadenceIntervalDays === 1 && !reactivationCandidates.has(a)) {
+        dailyCooldownBypasses++;
+        return true;
+      }
       logDetail(`   📬 rinviato (newsletter inviata da poco) — alert ${a.id}`);
       reactivationCandidates.delete(a);
       return false;
     });
     funnelIn.cooldown = before - alerts.length;
     console.log(`   📬 Newsletter cooldown (36h): ${before - alerts.length} alerts deferred (newsletter sent recently)`);
+  }
+
+  if (dailySkipsNewsletterCooldown) {
+    console.log(`   📬 Newsletter cooldown (36h): ${dailyCooldownBypasses} daily alerts bypassed`);
   }
 
   // 2b-bis. Bring back the alerts whose owner came back to the site (#5705,
