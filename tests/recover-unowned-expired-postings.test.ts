@@ -9,6 +9,7 @@ import {
   KnownPostings,
   archivedRow,
   assertOnlyAdded,
+  changedPages,
   givenBy,
   lastActivity,
   namesEmployer,
@@ -132,6 +133,21 @@ describe('the address given back leaves the old slugs of the other rows', () => 
     const own = { ...other, slug: 'metzger-acme-bern' };
     expect(withoutGiven(own, 'acme', givenBy([{ slugs }], []))).toBe(own);
   });
+});
+
+it('counts a given address as changed when a row served it in one language only', () => {
+  const before = {
+    pages: new Map([['one-locale', 1], ['free', 2], ['other', 3]]),
+    // One letter a language, `it en de fr`: the row losing the slug served it in German alone.
+    outcomes: new Map([
+      ['one-locale', { state: 'XXOX', byAdded: '', owner: 'origin' }],
+      ['free', { state: 'NNNN', byAdded: '', owner: '' }],
+    ]),
+  };
+  const after = { pages: new Map([['one-locale', 10], ['free', 20], ['other', 3]]) };
+
+  expect(changedPages(before, after, new Set(['one-locale', 'free']))).toEqual(['one-locale']);
+  expect(changedPages(before, after, new Set())).toEqual(['one-locale', 'free']);
 });
 
 describe('the slug appended to the row that is the posting', () => {
@@ -328,6 +344,18 @@ it('gives lost postings their page back from the git history, and changes nothin
     result: { 'own page in every language': 1, 'page of its archived posting': 1, 'redirected to the open posting': 1 },
     otherPagesChanged: 0,
   });
+
+  // A row that by now serves the address in one language alone keeps it: nothing is taken from it.
+  const oneLocale = posting('koch-owner-bern', { expiredAt: daysAgo(5), previousSlugsByLocale: { de: [lost.slug] } });
+  const written = [archive, open].map((file) => fs.readFileSync(file, 'utf8'));
+  fs.writeFileSync(archive, before[0]);
+  fs.writeFileSync(other, `${JSON.stringify([oneLocale], null, 2)}\n`);
+  const served = fs.readFileSync(other, 'utf8');
+  runApply(root, out, true);
+  expect(fs.readFileSync(other, 'utf8')).toBe(served);
+  expect(readReport('applied.json')).toMatchObject({ rows: { rows: 0, noLongerNeeded: 1 }, otherPagesChanged: 0 });
+  fs.writeFileSync(archive, written[0]);
+  fs.writeFileSync(other, `${JSON.stringify([{ ...stale, previousSlugs: ['nur-hier'], previousSlugsByLocale: { it: ['nur-hier'] } }], null, 2)}\n`);
 
   // A second run finds nothing left to do.
   runApply(root, out, true);
