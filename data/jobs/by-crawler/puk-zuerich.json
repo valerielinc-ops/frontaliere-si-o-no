@@ -1,7 +1,7 @@
 {
   "crawlerKey": "puk-zuerich",
-  "assembledAt": "2026-12-25T22:16:39.780Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-27T09:03:27.664Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "puk-zuerich-ce573901194d",
@@ -35,7 +35,7 @@
       "url": "https://apply.refline.ch/163206/2867/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:26.673Z",
+      "crawledAt": "2026-12-27T09:03:11.918Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -99,7 +99,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:16:26.673Z",
+      "validThrough": "2027-03-24T09:03:11.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://apply.refline.ch/163206/1987/pub/10/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:26.343Z",
+      "crawledAt": "2026-12-27T09:03:11.013Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -287,7 +287,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:26.343Z",
+      "validThrough": "2027-01-26T09:03:11.013Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -322,7 +322,7 @@
       "url": "https://apply.refline.ch/163206/2858/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:25.678Z",
+      "crawledAt": "2026-12-27T09:03:10.350Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -379,7 +379,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:16:25.678Z",
+      "validThrough": "2027-03-15T09:03:10.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -414,7 +414,7 @@
       "url": "https://apply.refline.ch/163206/2750/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:25.346Z",
+      "crawledAt": "2026-12-27T09:03:10.017Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -472,7 +472,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:25.346Z",
+      "validThrough": "2027-01-26T09:03:10.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -507,7 +507,7 @@
       "url": "https://apply.refline.ch/163206/2805/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:25.008Z",
+      "crawledAt": "2026-12-27T09:03:09.686Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -567,7 +567,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:25.008Z",
+      "validThrough": "2027-01-26T09:03:09.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -602,7 +602,7 @@
       "url": "https://apply.refline.ch/163206/2842/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:24.676Z",
+      "crawledAt": "2026-12-27T09:03:09.352Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -661,7 +661,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:16:24.676Z",
+      "validThrough": "2027-02-25T09:03:09.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -696,7 +696,7 @@
       "url": "https://apply.refline.ch/163206/2837/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:24.346Z",
+      "crawledAt": "2026-12-27T09:03:09.017Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -761,7 +761,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:16:24.346Z",
+      "validThrough": "2027-02-18T09:03:09.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -795,7 +795,7 @@
       "url": "https://apply.refline.ch/163206/2839/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:24.016Z",
+      "crawledAt": "2026-12-27T09:03:08.684Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -859,7 +859,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:16:24.016Z",
+      "validThrough": "2027-02-23T09:03:08.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -893,7 +893,7 @@
       "url": "https://apply.refline.ch/163206/2834/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:23.685Z",
+      "crawledAt": "2026-12-27T09:03:08.352Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -952,7 +952,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:16:23.685Z",
+      "validThrough": "2027-02-12T09:03:08.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -986,7 +986,7 @@
       "url": "https://apply.refline.ch/163206/2060/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:23.356Z",
+      "crawledAt": "2026-12-27T09:03:08.020Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1047,7 +1047,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:23.356Z",
+      "validThrough": "2027-01-26T09:03:08.020Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1082,7 +1082,7 @@
       "url": "https://apply.refline.ch/163206/2496/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:23.028Z",
+      "crawledAt": "2026-12-27T09:03:07.689Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1141,7 +1141,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:23.028Z",
+      "validThrough": "2027-01-26T09:03:07.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1175,7 +1175,7 @@
       "url": "https://apply.refline.ch/163206/2862/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:22.698Z",
+      "crawledAt": "2026-12-27T09:03:07.358Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1231,7 +1231,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:16:22.698Z",
+      "validThrough": "2027-03-18T09:03:07.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1266,7 +1266,7 @@
       "url": "https://apply.refline.ch/163206/2560/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:22.368Z",
+      "crawledAt": "2026-12-27T09:03:07.025Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1346,7 +1346,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:22.368Z",
+      "validThrough": "2027-01-26T09:03:07.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1380,7 +1380,7 @@
       "url": "https://apply.refline.ch/163206/2769/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:21.917Z",
+      "crawledAt": "2026-12-27T09:03:06.694Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1437,7 +1437,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:21.917Z",
+      "validThrough": "2027-01-26T09:03:06.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1471,7 +1471,7 @@
       "url": "https://apply.refline.ch/163206/2851/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:20.776Z",
+      "crawledAt": "2026-12-27T09:03:06.363Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1532,7 +1532,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:16:20.776Z",
+      "validThrough": "2027-03-02T09:03:06.363Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1567,7 +1567,7 @@
       "url": "https://apply.refline.ch/163206/2783/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:20.447Z",
+      "crawledAt": "2026-12-27T09:03:06.031Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1625,7 +1625,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:20.447Z",
+      "validThrough": "2027-01-26T09:03:06.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1660,7 +1660,7 @@
       "url": "https://apply.refline.ch/163206/2810/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:20.116Z",
+      "crawledAt": "2026-12-27T09:03:05.696Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1724,7 +1724,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:16:20.116Z",
+      "validThrough": "2027-01-27T09:03:05.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1759,7 +1759,7 @@
       "url": "https://apply.refline.ch/163206/2720/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:19.787Z",
+      "crawledAt": "2026-12-27T09:03:05.362Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1825,7 +1825,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:19.787Z",
+      "validThrough": "2027-01-26T09:03:05.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1860,7 +1860,7 @@
       "url": "https://apply.refline.ch/163206/2809/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:19.457Z",
+      "crawledAt": "2026-12-27T09:03:05.032Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1924,7 +1924,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:16:19.457Z",
+      "validThrough": "2027-01-27T09:03:05.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1959,7 +1959,7 @@
       "url": "https://apply.refline.ch/163206/2741/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:19.127Z",
+      "crawledAt": "2026-12-27T09:03:04.700Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2012,7 +2012,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:19.127Z",
+      "validThrough": "2027-01-26T09:03:04.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2047,7 +2047,7 @@
       "url": "https://apply.refline.ch/163206/2692/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:18.797Z",
+      "crawledAt": "2026-12-27T09:03:04.368Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2100,7 +2100,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:18.797Z",
+      "validThrough": "2027-01-26T09:03:04.368Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2134,7 +2134,7 @@
       "url": "https://apply.refline.ch/163206/2712/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:17.516Z",
+      "crawledAt": "2026-12-27T09:03:03.378Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2191,7 +2191,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:17.516Z",
+      "validThrough": "2027-01-26T09:03:03.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2226,7 +2226,7 @@
       "url": "https://apply.refline.ch/163206/2516/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:17.165Z",
+      "crawledAt": "2026-12-27T09:03:03.044Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2282,7 +2282,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:17.165Z",
+      "validThrough": "2027-01-26T09:03:03.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2317,7 +2317,7 @@
       "url": "https://apply.refline.ch/163206/2681/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:16.743Z",
+      "crawledAt": "2026-12-27T09:03:02.715Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2373,7 +2373,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:16.743Z",
+      "validThrough": "2027-01-26T09:03:02.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2408,7 +2408,7 @@
       "url": "https://apply.refline.ch/163206/2792/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:16.416Z",
+      "crawledAt": "2026-12-27T09:03:02.385Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2469,7 +2469,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:16.416Z",
+      "validThrough": "2027-01-26T09:03:02.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2504,7 +2504,7 @@
       "url": "https://apply.refline.ch/163206/2828/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:16.084Z",
+      "crawledAt": "2026-12-27T09:03:01.943Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2559,7 +2559,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:16:16.084Z",
+      "validThrough": "2027-02-10T09:03:01.943Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2594,7 +2594,7 @@
       "url": "https://apply.refline.ch/163206/2845/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:15.752Z",
+      "crawledAt": "2026-12-27T09:03:00.987Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2650,7 +2650,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:16:15.752Z",
+      "validThrough": "2027-02-26T09:03:00.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2685,7 +2685,7 @@
       "url": "https://apply.refline.ch/163206/2800/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:15.424Z",
+      "crawledAt": "2026-12-27T09:03:00.656Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2738,7 +2738,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:15.424Z",
+      "validThrough": "2027-01-26T09:03:00.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2773,7 +2773,7 @@
       "url": "https://apply.refline.ch/163206/2855/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:15.092Z",
+      "crawledAt": "2026-12-27T09:03:00.326Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2830,7 +2830,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:16:15.092Z",
+      "validThrough": "2027-03-09T09:03:00.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2865,7 +2865,7 @@
       "url": "https://apply.refline.ch/163206/2807/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:14.764Z",
+      "crawledAt": "2026-12-27T09:02:59.996Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2923,7 +2923,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:14.764Z",
+      "validThrough": "2027-01-26T09:02:59.996Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2958,7 +2958,7 @@
       "url": "https://apply.refline.ch/163206/2866/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:14.435Z",
+      "crawledAt": "2026-12-27T09:02:59.666Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3018,7 +3018,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:16:14.435Z",
+      "validThrough": "2027-03-24T09:02:59.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3053,7 +3053,7 @@
       "url": "https://apply.refline.ch/163206/2743/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:14.104Z",
+      "crawledAt": "2026-12-27T09:02:59.335Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3106,7 +3106,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:14.104Z",
+      "validThrough": "2027-01-26T09:02:59.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3140,7 +3140,7 @@
       "url": "https://apply.refline.ch/163206/2742/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:13.773Z",
+      "crawledAt": "2026-12-27T09:02:59.006Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3193,7 +3193,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:13.773Z",
+      "validThrough": "2027-01-26T09:02:59.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3228,7 +3228,7 @@
       "url": "https://apply.refline.ch/163206/2796/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:13.443Z",
+      "crawledAt": "2026-12-27T09:02:58.676Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3281,7 +3281,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:13.443Z",
+      "validThrough": "2027-01-26T09:02:58.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3316,7 +3316,7 @@
       "url": "https://apply.refline.ch/163206/2745/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:13.104Z",
+      "crawledAt": "2026-12-27T09:02:58.345Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3369,7 +3369,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:13.104Z",
+      "validThrough": "2027-01-26T09:02:58.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3403,7 +3403,7 @@
       "url": "https://apply.refline.ch/163206/2744/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:12.773Z",
+      "crawledAt": "2026-12-27T09:02:58.017Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3456,7 +3456,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:12.773Z",
+      "validThrough": "2027-01-26T09:02:58.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3490,7 +3490,7 @@
       "url": "https://apply.refline.ch/163206/2797/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:12.445Z",
+      "crawledAt": "2026-12-27T09:02:57.676Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3550,7 +3550,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:12.445Z",
+      "validThrough": "2027-01-26T09:02:57.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3585,7 +3585,7 @@
       "url": "https://apply.refline.ch/163206/2853/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:11.920Z",
+      "crawledAt": "2026-12-27T09:02:57.346Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3645,7 +3645,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:16:11.920Z",
+      "validThrough": "2027-03-04T09:02:57.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3680,7 +3680,7 @@
       "url": "https://apply.refline.ch/163206/2827/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:10.962Z",
+      "crawledAt": "2026-12-27T09:02:57.016Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3735,7 +3735,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:16:10.962Z",
+      "validThrough": "2027-02-09T09:02:57.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3769,7 +3769,7 @@
       "url": "https://apply.refline.ch/163206/2856/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:10.631Z",
+      "crawledAt": "2026-12-27T09:02:56.685Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3826,7 +3826,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:16:10.631Z",
+      "validThrough": "2027-03-09T09:02:56.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3861,7 +3861,7 @@
       "url": "https://apply.refline.ch/163206/2825/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:10.292Z",
+      "crawledAt": "2026-12-27T09:02:56.354Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3925,7 +3925,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:16:10.292Z",
+      "validThrough": "2027-02-09T09:02:56.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3960,7 +3960,7 @@
       "url": "https://apply.refline.ch/163206/2838/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:09.962Z",
+      "crawledAt": "2026-12-27T09:02:56.022Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4015,7 +4015,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:16:09.962Z",
+      "validThrough": "2027-02-22T09:02:56.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4050,7 +4050,7 @@
       "url": "https://apply.refline.ch/163206/2786/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:09.628Z",
+      "crawledAt": "2026-12-27T09:02:55.692Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4107,7 +4107,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:09.628Z",
+      "validThrough": "2027-01-26T09:02:55.692Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4142,7 +4142,7 @@
       "url": "https://apply.refline.ch/163206/2820/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:09.298Z",
+      "crawledAt": "2026-12-27T09:02:55.361Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4202,7 +4202,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:16:09.298Z",
+      "validThrough": "2027-02-03T09:02:55.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4237,7 +4237,7 @@
       "url": "https://apply.refline.ch/163206/2819/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:08.969Z",
+      "crawledAt": "2026-12-27T09:02:55.029Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4297,7 +4297,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:16:08.969Z",
+      "validThrough": "2027-02-03T09:02:55.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4332,7 +4332,7 @@
       "url": "https://apply.refline.ch/163206/2802/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:08.640Z",
+      "crawledAt": "2026-12-27T09:02:54.700Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4409,7 +4409,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:08.640Z",
+      "validThrough": "2027-01-26T09:02:54.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4444,7 +4444,7 @@
       "url": "https://apply.refline.ch/163206/2728/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:08.309Z",
+      "crawledAt": "2026-12-27T09:02:54.369Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4505,7 +4505,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:08.309Z",
+      "validThrough": "2027-01-26T09:02:54.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4540,7 +4540,7 @@
       "url": "https://apply.refline.ch/163206/2581/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:07.978Z",
+      "crawledAt": "2026-12-27T09:02:54.036Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4600,7 +4600,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:07.978Z",
+      "validThrough": "2027-01-26T09:02:54.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4635,7 +4635,7 @@
       "url": "https://apply.refline.ch/163206/2715/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:07.647Z",
+      "crawledAt": "2026-12-27T09:02:53.705Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4688,7 +4688,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:07.647Z",
+      "validThrough": "2027-01-26T09:02:53.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4723,7 +4723,7 @@
       "url": "https://apply.refline.ch/163206/2829/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:07.317Z",
+      "crawledAt": "2026-12-27T09:02:53.374Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4778,7 +4778,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:16:07.317Z",
+      "validThrough": "2027-02-10T09:02:53.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4813,7 +4813,7 @@
       "url": "https://apply.refline.ch/163206/2710/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:06.986Z",
+      "crawledAt": "2026-12-27T09:02:53.040Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4866,7 +4866,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:06.986Z",
+      "validThrough": "2027-01-26T09:02:53.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4901,7 +4901,7 @@
       "url": "https://apply.refline.ch/163206/2861/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:06.653Z",
+      "crawledAt": "2026-12-27T09:02:52.703Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4959,7 +4959,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:16:06.653Z",
+      "validThrough": "2027-03-18T09:02:52.703Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4994,7 +4994,7 @@
       "url": "https://apply.refline.ch/163206/2854/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:06.324Z",
+      "crawledAt": "2026-12-27T09:02:52.365Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5049,7 +5049,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:16:06.324Z",
+      "validThrough": "2027-03-08T09:02:52.365Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5084,7 +5084,7 @@
       "url": "https://apply.refline.ch/163206/2790/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:05.994Z",
+      "crawledAt": "2026-12-27T09:02:50.708Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5147,7 +5147,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:05.994Z",
+      "validThrough": "2027-01-26T09:02:50.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5182,7 +5182,7 @@
       "url": "https://apply.refline.ch/163206/1832/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:05.666Z",
+      "crawledAt": "2026-12-27T09:02:50.377Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5244,7 +5244,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:05.666Z",
+      "validThrough": "2027-01-26T09:02:50.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5279,7 +5279,7 @@
       "url": "https://apply.refline.ch/163206/2832/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:05.336Z",
+      "crawledAt": "2026-12-27T09:02:50.044Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5338,7 +5338,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:16:05.336Z",
+      "validThrough": "2027-02-11T09:02:50.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5373,7 +5373,7 @@
       "url": "https://apply.refline.ch/163206/2823/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:05.007Z",
+      "crawledAt": "2026-12-27T09:02:49.714Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5428,7 +5428,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:16:05.007Z",
+      "validThrough": "2027-02-08T09:02:49.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5463,7 +5463,7 @@
       "url": "https://apply.refline.ch/163206/2831/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:04.679Z",
+      "crawledAt": "2026-12-27T09:02:49.383Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5524,7 +5524,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:16:04.679Z",
+      "validThrough": "2027-02-11T09:02:49.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5559,7 +5559,7 @@
       "url": "https://apply.refline.ch/163206/2279/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:04.349Z",
+      "crawledAt": "2026-12-27T09:02:49.053Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5622,7 +5622,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:04.349Z",
+      "validThrough": "2027-01-26T09:02:49.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5657,7 +5657,7 @@
       "url": "https://apply.refline.ch/163206/2763/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:04.017Z",
+      "crawledAt": "2026-12-27T09:02:48.722Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5718,7 +5718,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:04.017Z",
+      "validThrough": "2027-01-26T09:02:48.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5753,7 +5753,7 @@
       "url": "https://apply.refline.ch/163206/2626/pub/7/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:03.686Z",
+      "crawledAt": "2026-12-27T09:02:48.384Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5815,7 +5815,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:03.686Z",
+      "validThrough": "2027-01-26T09:02:48.384Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5850,7 +5850,7 @@
       "url": "https://apply.refline.ch/163206/2460/pub/5/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:03.355Z",
+      "crawledAt": "2026-12-27T09:02:48.000Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5908,7 +5908,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:03.355Z",
+      "validThrough": "2027-01-26T09:02:48.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5943,7 +5943,7 @@
       "url": "https://apply.refline.ch/163206/2738/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:03.026Z",
+      "crawledAt": "2026-12-27T09:02:47.669Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6003,7 +6003,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:03.026Z",
+      "validThrough": "2027-01-26T09:02:47.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6038,7 +6038,7 @@
       "url": "https://apply.refline.ch/163206/2811/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:02.696Z",
+      "crawledAt": "2026-12-27T09:02:47.339Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6098,7 +6098,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:16:02.696Z",
+      "validThrough": "2027-01-27T09:02:47.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6133,7 +6133,7 @@
       "url": "https://apply.refline.ch/163206/2824/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:02.361Z",
+      "crawledAt": "2026-12-27T09:02:47.005Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6192,7 +6192,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:16:02.361Z",
+      "validThrough": "2027-02-08T09:02:47.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6227,7 +6227,7 @@
       "url": "https://apply.refline.ch/163206/2859/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:01.921Z",
+      "crawledAt": "2026-12-27T09:02:46.676Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6284,7 +6284,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:16:01.921Z",
+      "validThrough": "2027-03-18T09:02:46.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6318,7 +6318,7 @@
       "url": "https://apply.refline.ch/163206/2860/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:00.834Z",
+      "crawledAt": "2026-12-27T09:02:46.344Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6373,7 +6373,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:16:00.834Z",
+      "validThrough": "2027-03-18T09:02:46.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6408,7 +6408,7 @@
       "url": "https://apply.refline.ch/163206/2175/pub/13/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:00.503Z",
+      "crawledAt": "2026-12-27T09:02:46.013Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6472,7 +6472,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:00.503Z",
+      "validThrough": "2027-01-26T09:02:46.013Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6507,7 +6507,7 @@
       "url": "https://apply.refline.ch/163206/2766/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:16:00.172Z",
+      "crawledAt": "2026-12-27T09:02:45.681Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6588,7 +6588,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:16:00.172Z",
+      "validThrough": "2027-01-26T09:02:45.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6623,7 +6623,7 @@
       "url": "https://apply.refline.ch/163206/2793/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:59.836Z",
+      "crawledAt": "2026-12-27T09:02:45.351Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6680,7 +6680,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:15:59.836Z",
+      "validThrough": "2027-01-26T09:02:45.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6714,7 +6714,7 @@
       "url": "https://apply.refline.ch/163206/2863/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:59.505Z",
+      "crawledAt": "2026-12-27T09:02:45.019Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6774,7 +6774,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:15:59.505Z",
+      "validThrough": "2027-03-19T09:02:45.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6809,7 +6809,7 @@
       "url": "https://apply.refline.ch/163206/2806/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:59.168Z",
+      "crawledAt": "2026-12-27T09:02:44.687Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6869,7 +6869,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:15:59.168Z",
+      "validThrough": "2027-01-26T09:02:44.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6904,7 +6904,7 @@
       "url": "https://apply.refline.ch/163206/2815/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:58.838Z",
+      "crawledAt": "2026-12-27T09:02:44.355Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6957,7 +6957,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:15:58.838Z",
+      "validThrough": "2027-02-01T09:02:44.355Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6992,7 +6992,7 @@
       "url": "https://apply.refline.ch/163206/0081/pub/8/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:58.507Z",
+      "crawledAt": "2026-12-27T09:02:44.025Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7054,7 +7054,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:15:58.507Z",
+      "validThrough": "2027-01-26T09:02:44.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7088,7 +7088,7 @@
       "url": "https://apply.refline.ch/163206/2816/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:58.175Z",
+      "crawledAt": "2026-12-27T09:02:43.694Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7167,7 +7167,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:15:58.175Z",
+      "validThrough": "2027-02-02T09:02:43.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7201,7 +7201,7 @@
       "url": "https://apply.refline.ch/163206/2784/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:57.841Z",
+      "crawledAt": "2026-12-27T09:02:43.361Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7266,7 +7266,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:15:57.841Z",
+      "validThrough": "2027-01-26T09:02:43.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7300,7 +7300,7 @@
       "url": "https://apply.refline.ch/163206/2657/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:57.508Z",
+      "crawledAt": "2026-12-27T09:02:43.029Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7353,7 +7353,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:15:57.508Z",
+      "validThrough": "2027-01-26T09:02:43.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7387,7 +7387,7 @@
       "url": "https://apply.refline.ch/163206/2526/pub/3/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:57.178Z",
+      "crawledAt": "2026-12-27T09:02:42.696Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7451,7 +7451,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:15:57.178Z",
+      "validThrough": "2027-01-26T09:02:42.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7485,7 +7485,7 @@
       "url": "https://apply.refline.ch/163206/2719/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:56.849Z",
+      "crawledAt": "2026-12-27T09:02:42.364Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7545,7 +7545,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:15:56.849Z",
+      "validThrough": "2027-01-26T09:02:42.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7579,7 +7579,7 @@
       "url": "https://apply.refline.ch/163206/1385/pub/14/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:56.520Z",
+      "crawledAt": "2026-12-27T09:02:41.927Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7636,7 +7636,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:15:56.520Z",
+      "validThrough": "2027-01-26T09:02:41.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7670,7 +7670,7 @@
       "url": "https://apply.refline.ch/163206/2794/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:15:55.525Z",
+      "crawledAt": "2026-12-27T09:02:40.123Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7726,7 +7726,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:15:55.525Z",
+      "validThrough": "2027-01-26T09:02:40.123Z",
       "validThroughSource": "last-observed-window"
     }
   ]
