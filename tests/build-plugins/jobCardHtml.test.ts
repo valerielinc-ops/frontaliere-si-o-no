@@ -246,7 +246,7 @@ describe('jobCardHtml — renderJobCardHtml', () => {
     }
   });
 
-  it('escapes user-supplied strings to prevent XSS', () => {
+  it('strips title markup and escapes user-supplied company text', () => {
     const evil: JobCardJob = {
       ...baseJob,
       title: '<script>alert(1)</script>',
@@ -254,7 +254,7 @@ describe('jobCardHtml — renderJobCardHtml', () => {
     };
     const html = renderJobCardHtml(evil, { href: '/x/', locale: 'it' });
     expect(html).not.toContain('<script>alert(1)</script>');
-    expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+    expect(html).toContain('alert(1)');
     expect(html).toContain('Evil &amp; Co &quot;Pwn&quot;');
   });
 

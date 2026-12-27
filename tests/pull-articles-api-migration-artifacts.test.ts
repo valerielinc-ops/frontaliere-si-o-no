@@ -602,6 +602,57 @@ describe('pull-articles-api: sitemap/slug-map source parity', () => {
     expect(readPub(dir, 'sitemap-blog.xml')).toBe(blogSitemap);
   });
 
+  it('reinstates a published slug omitted upstream when the local registry agrees exactly', async () => {
+    routes = baseRoutes(PUBLISHED_SLUGS_A_B);
+    const dir = makeCheckout({
+      localBlogSlugs: {
+        a: { it: 'a', en: 'a-en', de: 'a-de', fr: 'a-fr' },
+        b: { it: 'b', en: 'b-en', de: 'b-de', fr: 'b-fr' },
+      },
+      localBlogBodies: { b: ['it', 'en', 'de', 'fr'] },
+    });
+
+    const result = await run(dir);
+
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('sitemap-blog.xml: re-listing b — in the slug registry but absent upstream');
+    expect(readPub(dir, 'sitemap-blog.xml')).toContain('https://frontaliereticino.ch/articoli-frontaliere/b/');
+  });
+
+  it('sitemaps-only writes the checked sitemap set and leaves other artifacts alone', async () => {
+    routes = baseRoutes(PUBLISHED_SLUGS_A_B);
+    const dir = makeCheckout({
+      localBlogSlugs: {
+        a: { it: 'a', en: 'a-en', de: 'a-de', fr: 'a-fr' },
+        b: { it: 'b', en: 'b-en', de: 'b-de', fr: 'b-fr' },
+      },
+      localBlogBodies: { b: ['it', 'en', 'de', 'fr'] },
+    });
+    fs.writeFileSync(path.join(dir, 'public', 'rss.xml'), 'keep the current feed');
+
+    const result = await run(dir, ['--sitemaps-only']);
+
+    expect(result.code).toBe(0);
+    expect(readPub(dir, 'sitemap-blog.xml')).toContain('https://frontaliereticino.ch/articoli-frontaliere/b/');
+    expect(readPub(dir, 'rss.xml')).toBe('keep the current feed');
+  });
+
+  it('still refuses an upstream omission when the local slug for that id disagrees', async () => {
+    routes = baseRoutes(PUBLISHED_SLUGS_A_B);
+    const dir = makeCheckout({
+      localBlogSlugs: {
+        a: { it: 'a', en: 'a-en', de: 'a-de', fr: 'a-fr' },
+        b: { it: 'different', en: 'b-en', de: 'b-de', fr: 'b-fr' },
+      },
+    });
+
+    const result = await run(dir);
+
+    expect(result.code).not.toBe(0);
+    expect(result.out).toContain('b (b) absent from the sitemap');
+    expect(readPub(dir, 'sitemap-blog.xml')).toBe(blogSitemap);
+  });
+
   it('allows a slug omitted by the corpus canonical-override rule', async () => {
     routes = baseRoutes(PUBLISHED_SLUGS_A_B);
     const dir = makeCheckout({ frontaliereShadowedSlugs: ['b'] });
