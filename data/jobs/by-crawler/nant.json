@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nant",
-  "assembledAt": "2026-12-27T09:02:34.459Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-27T21:02:29.522Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "nant-2049772af472",
@@ -34,7 +34,7 @@
       "url": "https://app.beehire.com/invite/62T5zjL5K",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:02:24.315Z",
+      "crawledAt": "2026-12-27T21:02:18.354Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:02:24.315Z",
+      "validThrough": "2027-01-26T21:02:18.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://app.beehire.com/invite/pBmWNTB_c",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:02:24.315Z",
+      "crawledAt": "2026-12-27T21:02:18.354Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T09:02:24.315Z",
+      "validThrough": "2027-02-25T21:02:18.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://app.beehire.com/invite/ERrUfAGgv",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:02:24.314Z",
+      "crawledAt": "2026-12-27T21:02:18.353Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -256,7 +256,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:02:24.314Z",
+      "validThrough": "2027-01-26T21:02:18.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +291,7 @@
       "url": "https://app.beehire.com/invite/bIZr6lj9a",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:02:24.314Z",
+      "crawledAt": "2026-12-27T21:02:18.353Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -341,7 +341,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:02:24.314Z",
+      "validThrough": "2027-01-26T21:02:18.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -376,7 +376,7 @@
       "url": "https://app.beehire.com/invite/5MO3-bBGS",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:02:24.313Z",
+      "crawledAt": "2026-12-27T21:02:18.352Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -457,7 +457,7 @@
       },
       "streetAddress": "Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:02:24.313Z",
+      "validThrough": "2027-03-15T21:02:18.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -492,7 +492,7 @@
       "url": "https://app.beehire.com/invite/vOH7Zsw7M",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:02:24.313Z",
+      "crawledAt": "2026-12-27T21:02:18.352Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -544,91 +544,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:02:24.313Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "nant-c82ac3ec3d61",
-      "slug": "infermiere-a-al-100-uta-fondation-de-nant-montreux",
-      "slugByLocale": {
-        "it": "infermiere-a-al-100-uta-fondation-de-nant-montreux",
-        "en": "nurse-at-100-fte-fondation-de-nant-montreux",
-        "de": "krankenpfleger-in-mit-100-vollzeitaquivalent-fondation-de-nant-montreux",
-        "fr": "infirmier-ere-a-100-uta-nant-montreux"
-      },
-      "company": "Fondation de Nant",
-      "companyKey": "nant",
-      "companyDomain": "nant.ch",
-      "title": "Infirmier·ère à 100% UTA",
-      "titleByLocale": {
-        "it": "Infermiere/a al 100% UTA",
-        "en": "Nurse at 100% FTE",
-        "de": "Krankenpfleger/in mit 100 % Vollzeitäquivalent",
-        "fr": "Infirmier·ère à 100% UTA"
-      },
-      "description": "Afin de compléter son équipe de l’Unité de Traitement des Addictions (UTA) de Montreux, la Fondation de Nant met au concours un poste d’\n\nInfirmier·ère à 100%\n LA MISSION\n \n• Votre mission principale sera d’accompagner les patients dans leur processus de rétablissement en collaboration avec les membres de l’équipe pluridisciplinaire de l’UTA : entretiens médico-infirmiers, entretiens infirmiers, remise des traitements médicamenteux et de stupéfiants, accompagnement au sein de la communauté (CSR, médecins), collaboration avec le réseau, des soins psycho-corporels ou encore actions de prévention et de promotion de la santé.\n\nNOUS OFFRONS\n L’unité de traitement des addictions fait partie du Service de Psychiatrie et de Psychothérapie de l’ Adulte de la Fondation de Nant, institution privée reconnue d’intérêt public, chargée par l’Etat d’organiser et de dispenser des soins psychiatriques dans la région de l’Est vaudois. L’UTA a pour mission d’accueillir , d’orienter et de proposer un traitement à toute personne concernée par un problème d’addiction . Médecins, psychologues et infirmiers travaillent conjointement en tenant compte de l’entourage et de l’environnement du patient. \n• Nous proposons des traitements sur mesure , qui vont des soins ambulatoires, aux séjours hospitaliers, en passant par les consultations à l’hôpital (Nant et HRC) et les sevrages. Nous menons également des actions de prévention auprès des consommateurs de psychotropes. Au sein de cette équipe pluridisciplinaire , vous aurez l’occasion d’avoir une activité diversifiée permettant à une population précarisée de pouvoir se réinsérer sur le plan social et/ou professionnel . Vous pourrez bénéficier également de formation continue dans le domaine des addictions et de l’évaluation clinique.\n NOUS CHERCHONS\n Un·e infirmier·ère avec une bonne expérience en psychiatrie détenteur·trice d’un diplôme en soins infirmiers reconnu par la Croix-Rouge suisse. Nous recherchons quelqu’un ayant une expérience ou alors un fort intérêt pour le domaine des addictions et de la santé communautaire. Il est également important d’avoir un bon sens de l’organisation , une autonomie dans son travail, ainsi qu’une bonne gestion des imprévus et du stress . Avoir une bonne capacité d’analyse et de coordination interdisciplinaire est essentiel pour travailler dans ce milieu, ainsi que de bonnes capacités relationnelles , de communication et de négociation . Finalement, la personne que nous recherchons doit impérativement être au bénéfice d’un permis de conduire.\n\nEntrée en fonction :\n 1er mars 2027\n\nDélai de postulation :\n 6 janvier 2027\n\nConditions d’engagement :\n Selon la Convention Collective de Travail dans le secteur parapublic vaudois.\n\nLieu de travail :\n Montreux\n\nRenseignements auprès de :\n Nicolas Joost, ICUS, UTA, tél : 021 965 76 68\n Morgane Wirthner, Infirmière cheffe SPPA, tél : 021 965 70 03\n\nDans la mesure où toutes nos candidatures sont traitées de manière électronique, nous vous remercions de postuler exclusivement par internet, en nous adressant, au minimum, un curriculum vitae accompagné d’une lettre de motivation\n\nPlus d’information sur www.nant.ch\n\nFondation de Nant — Établissement psychiatrique au cœur du canton de Vaud, sites de Corsier-sur-Vevey et SPAUL (Lausanne).",
-      "descriptionByLocale": {
-        "it": "Afin de compléter son équipe de l’Unité de Traitement des Addictions (UTA) de Montreux, la Fondation de Nant met au concours un poste d’\n\nInfirmier·ère à 100%\nLA MISSION\n\n• Votre mission principale sera d’accompagner les patients dans leur processus de rétablissement en collaboration avec les membres de l’équipe pluridisciplinaire de l’UTA : entretiens médico-infirmiers, entretiens infirmiers, remise des traitements médicamenteux et de stupéfiants, accompagnement au sein de la communauté (CSR, médecins), collaboration avec le réseau, des soins psycho-corporels ou encore actions de prévention et de promotion de la santé.\n\nNOUS OFFRONS\nL’unité de traitement des addictions fait partie du Service de Psychiatrie et de Psychothérapie de l’ Adulte de la Fondation de Nant, institution privée reconnue d’intérêt public, chargée par l’Etat d’organiser et de dispenser des soins psychiatriques dans la région de l’Est vaudois. L’UTA a pour mission d’accueillir , d’orienter et de proposer un traitement à toute personne concernée par un problème d’addiction . Médecins, psychologues et infirmiers travaillent conjointement en tenant compte de l’entourage et de l’environnement du patient.\n• Nous proposons des traitements sur mesure , qui vont des soins ambulatoires, aux séjours hospitaliers, en passant par les consultations à l’hôpital (Nant et HRC) et les sevrages. Nous menons également des actions de prévention auprès des consommateurs de psychotropes. Au sein de cette équipe pluridisciplinaire , vous aurez l’occasion d’avoir une activité diversifiée permettant à une population précarisée de pouvoir se réinsérer sur le plan social et/ou professionnel . Vous pourrez bénéficier également de formation continue dans le domaine des addictions et de l’évaluation clinique.\nNOUS CHERCHONS\nUn·e infirmier·ère avec une bonne expérience en psychiatrie détenteur·trice d’un diplôme en soins infirmiers reconnu par la Croix-Rouge suisse. Nous recherchons quelqu’un ayant une expérience ou alors un fort intérêt pour le domaine des addictions et de la santé communautaire. Il est également important d’avoir un bon sens de l’organisation , une autonomie dans son travail, ainsi qu’une bonne gestion des imprévus et du stress . Avoir une bonne capacité d’analyse et de coordination interdisciplinaire est essentiel pour travailler dans ce milieu, ainsi que de bonnes capacités relationnelles , de communication et de négociation . Finalement, la personne que nous recherchons doit impérativement être au bénéfice d’un permis de conduire.\n\nEntrée en fonction :\n1er mars 2027\n\nDélai de postulation :\n4 janvier 2027\n\nConditions d’engagement :\nSelon la Convention Collective de Travail dans le secteur parapublic vaudois.\n\nLieu de travail :\nMontreux\n\nRenseignements auprès de :\nNicolas Joost, ICUS, UTA, tél : 021 965 76 68\nMorgane Wirthner, Infirmière cheffe SPPA, tél : 021 965 70 03\n\nDans la mesure où toutes nos candidatures sont traitées de manière électronique, nous vous remercions de postuler exclusivement par internet, en nous adressant, au minimum, un curriculum vitae accompagné d’une lettre de motivation\n\nPlus d’information sur www.nant.ch\n\nFondation de Nant — Établissement psychiatrique au cœur du canton de Vaud, sites de Corsier-sur-Vevey et SPAUL (Lausanne).",
-        "en": "Afin de compléter son équipe de l’Unité de Traitement des Addictions (UTA) de Montreux, la Fondation de Nant met au concours un poste d’\n\nInfirmier·ère à 100%\nLA MISSION\n\n• Votre mission principale sera d’accompagner les patients dans leur processus de rétablissement en collaboration avec les membres de l’équipe pluridisciplinaire de l’UTA : entretiens médico-infirmiers, entretiens infirmiers, remise des traitements médicamenteux et de stupéfiants, accompagnement au sein de la communauté (CSR, médecins), collaboration avec le réseau, des soins psycho-corporels ou encore actions de prévention et de promotion de la santé.\n\nNOUS OFFRONS\nL’unité de traitement des addictions fait partie du Service de Psychiatrie et de Psychothérapie de l’ Adulte de la Fondation de Nant, institution privée reconnue d’intérêt public, chargée par l’Etat d’organiser et de dispenser des soins psychiatriques dans la région de l’Est vaudois. L’UTA a pour mission d’accueillir , d’orienter et de proposer un traitement à toute personne concernée par un problème d’addiction . Médecins, psychologues et infirmiers travaillent conjointement en tenant compte de l’entourage et de l’environnement du patient.\n• Nous proposons des traitements sur mesure , qui vont des soins ambulatoires, aux séjours hospitaliers, en passant par les consultations à l’hôpital (Nant et HRC) et les sevrages. Nous menons également des actions de prévention auprès des consommateurs de psychotropes. Au sein de cette équipe pluridisciplinaire , vous aurez l’occasion d’avoir une activité diversifiée permettant à une population précarisée de pouvoir se réinsérer sur le plan social et/ou professionnel . Vous pourrez bénéficier également de formation continue dans le domaine des addictions et de l’évaluation clinique.\nNOUS CHERCHONS\nUn·e infirmier·ère avec une bonne expérience en psychiatrie détenteur·trice d’un diplôme en soins infirmiers reconnu par la Croix-Rouge suisse. Nous recherchons quelqu’un ayant une expérience ou alors un fort intérêt pour le domaine des addictions et de la santé communautaire. Il est également important d’avoir un bon sens de l’organisation , une autonomie dans son travail, ainsi qu’une bonne gestion des imprévus et du stress . Avoir une bonne capacité d’analyse et de coordination interdisciplinaire est essentiel pour travailler dans ce milieu, ainsi que de bonnes capacités relationnelles , de communication et de négociation . Finalement, la personne que nous recherchons doit impérativement être au bénéfice d’un permis de conduire.\n\nEntrée en fonction :\n1er mars 2027\n\nDélai de postulation :\n4 janvier 2027\n\nConditions d’engagement :\nSelon la Convention Collective de Travail dans le secteur parapublic vaudois.\n\nLieu de travail :\nMontreux\n\nRenseignements auprès de :\nNicolas Joost, ICUS, UTA, tél : 021 965 76 68\nMorgane Wirthner, Infirmière cheffe SPPA, tél : 021 965 70 03\n\nDans la mesure où toutes nos candidatures sont traitées de manière électronique, nous vous remercions de postuler exclusivement par internet, en nous adressant, au minimum, un curriculum vitae accompagné d’une lettre de motivation\n\nPlus d’information sur www.nant.ch\n\nFondation de Nant — Établissement psychiatrique au cœur du canton de Vaud, sites de Corsier-sur-Vevey et SPAUL (Lausanne).",
-        "de": "Um sein Team der Addiction Treatment Unit (UTA) in Montreux zu vervollständigen, stellt die Nant Foundation im Wettbewerb eine Position von\n\n100% Krankenschwester\n\nDIE EINLEITUNG\nIhre Hauptaufgabe besteht darin, Patienten in ihrem Genesungsprozess in Zusammenarbeit mit Mitgliedern des multidisziplinären Teams der UTA zu unterstützen: medizinische und Pflegeinterviews, Pflegeinterviews, Bereitstellung von Medikamenten und medikamentösen Behandlungen, Unterstützung der Gemeinschaft (CSR, Ärzte), Zusammenarbeit mit dem Netzwerk, psycho-körperliche Versorgung sowie Prävention und Gesundheitsförderung.\n\nWIR ANGEBOT\nDie Suchtbehandlungseinheit ist Teil des Erwachsenenpsychiatrie- und Psychotherapiedienstes der Nant-Stiftung, einer privaten Einrichtung, die im öffentlichen Interesse anerkannt ist und vom Staat beauftragt wird, psychiatrische Versorgung in der östlichen Waadtregion zu organisieren und bereitzustellen. Die Mission der UTA ist es, jede Person, die von einem Suchtproblem betroffen ist, willkommen zu heißen, zu führen und zu behandeln. Ärzte, Psychologen und Krankenschwestern arbeiten unter Berücksichtigung der Umgebung und Umgebung des Patienten zusammen.\n• Wir bieten maßgeschneiderte Behandlungen an, die von der ambulanten Versorgung bis hin zu Krankenhausaufenthalten, Krankenhausberatungen (Nant und HRC) und Entwöhnung reichen. Wir führen auch vorbeugende Maßnahmen mit psychotropen Nutzern durch. Innerhalb dieses multidisziplinären Teams haben Sie die Möglichkeit, eine vielfältige Aktivität zu haben, die es einer prekären Bevölkerung ermöglicht, sozial und / oder beruflich wieder integriert zu werden. Sie können auch von einer fortbildung in sucht und klinischer bewertung profitieren.\n\nWIR SEHEN\nEine Krankenschwester mit guter Erfahrung in der Psychiatrie mit einem vom Schweizerischen Roten Kreuz anerkannten Diplom in Krankenpflege. Wir suchen jemanden mit erfahrung oder einem starken interesse an sucht und gemeinschaftsgesundheit. Es ist auch wichtig, ein gutes Gespür für Organisation, Autonomie in seiner Arbeit sowie ein gutes Management von unvorhergesehenen Ereignissen und Stress zu haben. Eine gute Kapazität für interdisziplinäre Analyse und Koordination ist unerlässlich, um in diesem Umfeld zu arbeiten, sowie gute Beziehungs-, Kommunikations- und Verhandlungsfähigkeiten. Schließlich muss die Person, die wir suchen, einen Führerschein haben.\n\nAmtsantritt:\n1. März 2027\n\nSendezeit:\n4. Januar 2027\n\nEinsatzbedingungen:\nGemäß dem Kollektivarbeitsübereinkommen im halböffentlichen Sektor von Voodoo.\n\nArbeitsort:\nMontreux\n\nInformationen aus:\nNicolas Joost, ICUS, UTA, Tel.: 021 965 76 68\nMorgane Wirthner, Chief Nurse SPPA, Tel.: 021 965 70 03\n\nSoweit alle unsere Bewerbungen elektronisch bearbeitet werden, danken wir Ihnen für Ihre Bewerbung ausschließlich über das Internet, indem Sie uns mindestens einen Lebenslauf mit Anschreiben zusenden.\n\nMehr Informationen auf www.nant.ch\n\nNant Foundation — Psychiatrische Einrichtung im Herzen des Kantons Waadt, Standorte Corsier-sur-Vevey und SPAUL (Lausanne).",
-        "fr": "Afin de compléter son équipe de l’Unité de Traitement des Addictions (UTA) de Montreux, la Fondation de Nant met au concours un poste d’\n\nInfirmier·ère à 100%\n\nLA MISSION\nVotre mission principale sera d’accompagner les patients dans leur processus de rétablissement en collaboration avec les membres de l’équipe pluridisciplinaire de l’UTA : entretiens médico-infirmiers, entretiens infirmiers, remise des traitements médicamenteux et de stupéfiants, accompagnement au sein de la communauté (CSR, médecins), collaboration avec le réseau, des soins psycho-corporels ou encore actions de prévention et de promotion de la santé.\n\nNOUS OFFRONS\nL’unité de traitement des addictions fait partie du Service de Psychiatrie et de Psychothérapie de l’ Adulte de la Fondation de Nant, institution privée reconnue d’intérêt public, chargée par l’Etat d’organiser et de dispenser des soins psychiatriques dans la région de l’Est vaudois. L’UTA a pour mission d’accueillir , d’orienter et de proposer un traitement à toute personne concernée par un problème d’addiction . Médecins, psychologues et infirmiers travaillent conjointement en tenant compte de l’entourage et de l’environnement du patient. \n• Nous proposons des traitements sur mesure , qui vont des soins ambulatoires, aux séjours hospitaliers, en passant par les consultations à l’hôpital (Nant et HRC) et les sevrages. Nous menons également des actions de prévention auprès des consommateurs de psychotropes. Au sein de cette équipe pluridisciplinaire , vous aurez l’occasion d’avoir une activité diversifiée permettant à une population précarisée de pouvoir se réinsérer sur le plan social et/ou professionnel . Vous pourrez bénéficier également de formation continue dans le domaine des addictions et de l’évaluation clinique.\n\nNOUS CHERCHONS\nUn·e infirmier·ère avec une bonne expérience en psychiatrie détenteur·trice d’un diplôme en soins infirmiers reconnu par la Croix-Rouge suisse. Nous recherchons quelqu’un ayant une expérience ou alors un fort intérêt pour le domaine des addictions et de la santé communautaire. Il est également important d’avoir un bon sens de l’organisation , une autonomie dans son travail, ainsi qu’une bonne gestion des imprévus et du stress . Avoir une bonne capacité d’analyse et de coordination interdisciplinaire est essentiel pour travailler dans ce milieu, ainsi que de bonnes capacités relationnelles , de communication et de négociation . Finalement, la personne que nous recherchons doit impérativement être au bénéfice d’un permis de conduire.\n\nEntrée en fonction :\n1er mars 2027\n\nDélai de postulation :\n6 janvier 2027\n\nConditions d’engagement :\nSelon la Convention Collective de Travail dans le secteur parapublic vaudois.\n\nLieu de travail :\nMontreux\n\nRenseignements auprès de :\nNicolas Joost, ICUS, UTA, tél : 021 965 76 68\nMorgane Wirthner, Infirmière cheffe SPPA, tél : 021 965 70 03\n\nDans la mesure où toutes nos candidatures sont traitées de manière électronique, nous vous remercions de postuler exclusivement par internet, en nous adressant, au minimum, un curriculum vitae accompagné d’une lettre de motivation\n\nPlus d’information sur www.nant.ch\n\nFondation de Nant — Établissement psychiatrique au cœur du canton de Vaud, sites de Corsier-sur-Vevey et SPAUL (Lausanne)."
-      },
-      "location": "Montreux",
-      "canton": "VD",
-      "url": "https://app.beehire.com/invite/Cc_-2JTB2",
-      "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:02:24.312Z",
-      "addressLocality": "Montreux",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1820",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Santé mentale / Psychiatrie",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://app.beehire.com/invite/Cc_-2JTB2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "careerSiteUrl": "https://nant.ch/carrieres/",
-      "previousSlugs": [
-        "infirmier-ere-a-100-uta-nant-montreux"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-a-100-uta-nant-montreux"
-        ],
-        "en": [
-          "infirmier-ere-a-100-uta-nant-montreux"
-        ],
-        "de": [
-          "infirmier-ere-a-100-uta-nant-montreux"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T23:36:34.416Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Montreux",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:02:24.312Z",
+      "validThrough": "2027-01-26T21:02:18.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -663,7 +579,7 @@
       "url": "https://app.beehire.com/invite/9E-PEBJCF",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:02:24.312Z",
+      "crawledAt": "2026-12-27T21:02:18.351Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -713,7 +629,91 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:02:24.312Z",
+      "validThrough": "2027-03-19T21:02:18.351Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "nant-c82ac3ec3d61",
+      "slug": "infermiere-a-al-100-uta-fondation-de-nant-montreux",
+      "slugByLocale": {
+        "it": "infermiere-a-al-100-uta-fondation-de-nant-montreux",
+        "en": "nurse-at-100-fte-fondation-de-nant-montreux",
+        "de": "krankenpfleger-in-mit-100-vollzeitaquivalent-fondation-de-nant-montreux",
+        "fr": "infirmier-ere-a-100-uta-nant-montreux"
+      },
+      "company": "Fondation de Nant",
+      "companyKey": "nant",
+      "companyDomain": "nant.ch",
+      "title": "Infirmier·ère à 100% UTA",
+      "titleByLocale": {
+        "it": "Infermiere/a al 100% UTA",
+        "en": "Nurse at 100% FTE",
+        "de": "Krankenpfleger/in mit 100 % Vollzeitäquivalent",
+        "fr": "Infirmier·ère à 100% UTA"
+      },
+      "description": "Afin de compléter son équipe de l’Unité de Traitement des Addictions (UTA) de Montreux, la Fondation de Nant met au concours un poste d’\n\nInfirmier·ère à 100%\n LA MISSION\n \n• Votre mission principale sera d’accompagner les patients dans leur processus de rétablissement en collaboration avec les membres de l’équipe pluridisciplinaire de l’UTA : entretiens médico-infirmiers, entretiens infirmiers, remise des traitements médicamenteux et de stupéfiants, accompagnement au sein de la communauté (CSR, médecins), collaboration avec le réseau, des soins psycho-corporels ou encore actions de prévention et de promotion de la santé.\n\nNOUS OFFRONS\n L’unité de traitement des addictions fait partie du Service de Psychiatrie et de Psychothérapie de l’ Adulte de la Fondation de Nant, institution privée reconnue d’intérêt public, chargée par l’Etat d’organiser et de dispenser des soins psychiatriques dans la région de l’Est vaudois. L’UTA a pour mission d’accueillir , d’orienter et de proposer un traitement à toute personne concernée par un problème d’addiction . Médecins, psychologues et infirmiers travaillent conjointement en tenant compte de l’entourage et de l’environnement du patient. \n• Nous proposons des traitements sur mesure , qui vont des soins ambulatoires, aux séjours hospitaliers, en passant par les consultations à l’hôpital (Nant et HRC) et les sevrages. Nous menons également des actions de prévention auprès des consommateurs de psychotropes. Au sein de cette équipe pluridisciplinaire , vous aurez l’occasion d’avoir une activité diversifiée permettant à une population précarisée de pouvoir se réinsérer sur le plan social et/ou professionnel . Vous pourrez bénéficier également de formation continue dans le domaine des addictions et de l’évaluation clinique.\n NOUS CHERCHONS\n Un·e infirmier·ère avec une bonne expérience en psychiatrie détenteur·trice d’un diplôme en soins infirmiers reconnu par la Croix-Rouge suisse. Nous recherchons quelqu’un ayant une expérience ou alors un fort intérêt pour le domaine des addictions et de la santé communautaire. Il est également important d’avoir un bon sens de l’organisation , une autonomie dans son travail, ainsi qu’une bonne gestion des imprévus et du stress . Avoir une bonne capacité d’analyse et de coordination interdisciplinaire est essentiel pour travailler dans ce milieu, ainsi que de bonnes capacités relationnelles , de communication et de négociation . Finalement, la personne que nous recherchons doit impérativement être au bénéfice d’un permis de conduire.\n\nEntrée en fonction :\n 1er mars 2027\n\nDélai de postulation :\n 6 janvier 2027\n\nConditions d’engagement :\n Selon la Convention Collective de Travail dans le secteur parapublic vaudois.\n\nLieu de travail :\n Montreux\n\nRenseignements auprès de :\n Nicolas Joost, ICUS, UTA, tél : 021 965 76 68\n Morgane Wirthner, Infirmière cheffe SPPA, tél : 021 965 70 03\n\nDans la mesure où toutes nos candidatures sont traitées de manière électronique, nous vous remercions de postuler exclusivement par internet, en nous adressant, au minimum, un curriculum vitae accompagné d’une lettre de motivation\n\nPlus d’information sur www.nant.ch\n\nFondation de Nant — Établissement psychiatrique au cœur du canton de Vaud, sites de Corsier-sur-Vevey et SPAUL (Lausanne).",
+      "descriptionByLocale": {
+        "it": "Afin de compléter son équipe de l’Unité de Traitement des Addictions (UTA) de Montreux, la Fondation de Nant met au concours un poste d’\n\nInfirmier·ère à 100%\nLA MISSION\n\n• Votre mission principale sera d’accompagner les patients dans leur processus de rétablissement en collaboration avec les membres de l’équipe pluridisciplinaire de l’UTA : entretiens médico-infirmiers, entretiens infirmiers, remise des traitements médicamenteux et de stupéfiants, accompagnement au sein de la communauté (CSR, médecins), collaboration avec le réseau, des soins psycho-corporels ou encore actions de prévention et de promotion de la santé.\n\nNOUS OFFRONS\nL’unité de traitement des addictions fait partie du Service de Psychiatrie et de Psychothérapie de l’ Adulte de la Fondation de Nant, institution privée reconnue d’intérêt public, chargée par l’Etat d’organiser et de dispenser des soins psychiatriques dans la région de l’Est vaudois. L’UTA a pour mission d’accueillir , d’orienter et de proposer un traitement à toute personne concernée par un problème d’addiction . Médecins, psychologues et infirmiers travaillent conjointement en tenant compte de l’entourage et de l’environnement du patient.\n• Nous proposons des traitements sur mesure , qui vont des soins ambulatoires, aux séjours hospitaliers, en passant par les consultations à l’hôpital (Nant et HRC) et les sevrages. Nous menons également des actions de prévention auprès des consommateurs de psychotropes. Au sein de cette équipe pluridisciplinaire , vous aurez l’occasion d’avoir une activité diversifiée permettant à une population précarisée de pouvoir se réinsérer sur le plan social et/ou professionnel . Vous pourrez bénéficier également de formation continue dans le domaine des addictions et de l’évaluation clinique.\nNOUS CHERCHONS\nUn·e infirmier·ère avec une bonne expérience en psychiatrie détenteur·trice d’un diplôme en soins infirmiers reconnu par la Croix-Rouge suisse. Nous recherchons quelqu’un ayant une expérience ou alors un fort intérêt pour le domaine des addictions et de la santé communautaire. Il est également important d’avoir un bon sens de l’organisation , une autonomie dans son travail, ainsi qu’une bonne gestion des imprévus et du stress . Avoir une bonne capacité d’analyse et de coordination interdisciplinaire est essentiel pour travailler dans ce milieu, ainsi que de bonnes capacités relationnelles , de communication et de négociation . Finalement, la personne que nous recherchons doit impérativement être au bénéfice d’un permis de conduire.\n\nEntrée en fonction :\n1er mars 2027\n\nDélai de postulation :\n4 janvier 2027\n\nConditions d’engagement :\nSelon la Convention Collective de Travail dans le secteur parapublic vaudois.\n\nLieu de travail :\nMontreux\n\nRenseignements auprès de :\nNicolas Joost, ICUS, UTA, tél : 021 965 76 68\nMorgane Wirthner, Infirmière cheffe SPPA, tél : 021 965 70 03\n\nDans la mesure où toutes nos candidatures sont traitées de manière électronique, nous vous remercions de postuler exclusivement par internet, en nous adressant, au minimum, un curriculum vitae accompagné d’une lettre de motivation\n\nPlus d’information sur www.nant.ch\n\nFondation de Nant — Établissement psychiatrique au cœur du canton de Vaud, sites de Corsier-sur-Vevey et SPAUL (Lausanne).",
+        "en": "Afin de compléter son équipe de l’Unité de Traitement des Addictions (UTA) de Montreux, la Fondation de Nant met au concours un poste d’\n\nInfirmier·ère à 100%\nLA MISSION\n\n• Votre mission principale sera d’accompagner les patients dans leur processus de rétablissement en collaboration avec les membres de l’équipe pluridisciplinaire de l’UTA : entretiens médico-infirmiers, entretiens infirmiers, remise des traitements médicamenteux et de stupéfiants, accompagnement au sein de la communauté (CSR, médecins), collaboration avec le réseau, des soins psycho-corporels ou encore actions de prévention et de promotion de la santé.\n\nNOUS OFFRONS\nL’unité de traitement des addictions fait partie du Service de Psychiatrie et de Psychothérapie de l’ Adulte de la Fondation de Nant, institution privée reconnue d’intérêt public, chargée par l’Etat d’organiser et de dispenser des soins psychiatriques dans la région de l’Est vaudois. L’UTA a pour mission d’accueillir , d’orienter et de proposer un traitement à toute personne concernée par un problème d’addiction . Médecins, psychologues et infirmiers travaillent conjointement en tenant compte de l’entourage et de l’environnement du patient.\n• Nous proposons des traitements sur mesure , qui vont des soins ambulatoires, aux séjours hospitaliers, en passant par les consultations à l’hôpital (Nant et HRC) et les sevrages. Nous menons également des actions de prévention auprès des consommateurs de psychotropes. Au sein de cette équipe pluridisciplinaire , vous aurez l’occasion d’avoir une activité diversifiée permettant à une population précarisée de pouvoir se réinsérer sur le plan social et/ou professionnel . Vous pourrez bénéficier également de formation continue dans le domaine des addictions et de l’évaluation clinique.\nNOUS CHERCHONS\nUn·e infirmier·ère avec une bonne expérience en psychiatrie détenteur·trice d’un diplôme en soins infirmiers reconnu par la Croix-Rouge suisse. Nous recherchons quelqu’un ayant une expérience ou alors un fort intérêt pour le domaine des addictions et de la santé communautaire. Il est également important d’avoir un bon sens de l’organisation , une autonomie dans son travail, ainsi qu’une bonne gestion des imprévus et du stress . Avoir une bonne capacité d’analyse et de coordination interdisciplinaire est essentiel pour travailler dans ce milieu, ainsi que de bonnes capacités relationnelles , de communication et de négociation . Finalement, la personne que nous recherchons doit impérativement être au bénéfice d’un permis de conduire.\n\nEntrée en fonction :\n1er mars 2027\n\nDélai de postulation :\n4 janvier 2027\n\nConditions d’engagement :\nSelon la Convention Collective de Travail dans le secteur parapublic vaudois.\n\nLieu de travail :\nMontreux\n\nRenseignements auprès de :\nNicolas Joost, ICUS, UTA, tél : 021 965 76 68\nMorgane Wirthner, Infirmière cheffe SPPA, tél : 021 965 70 03\n\nDans la mesure où toutes nos candidatures sont traitées de manière électronique, nous vous remercions de postuler exclusivement par internet, en nous adressant, au minimum, un curriculum vitae accompagné d’une lettre de motivation\n\nPlus d’information sur www.nant.ch\n\nFondation de Nant — Établissement psychiatrique au cœur du canton de Vaud, sites de Corsier-sur-Vevey et SPAUL (Lausanne).",
+        "de": "Um sein Team der Addiction Treatment Unit (UTA) in Montreux zu vervollständigen, stellt die Nant Foundation im Wettbewerb eine Position von\n\n100% Krankenschwester\n\nDIE EINLEITUNG\nIhre Hauptaufgabe besteht darin, Patienten in ihrem Genesungsprozess in Zusammenarbeit mit Mitgliedern des multidisziplinären Teams der UTA zu unterstützen: medizinische und Pflegeinterviews, Pflegeinterviews, Bereitstellung von Medikamenten und medikamentösen Behandlungen, Unterstützung der Gemeinschaft (CSR, Ärzte), Zusammenarbeit mit dem Netzwerk, psycho-körperliche Versorgung sowie Prävention und Gesundheitsförderung.\n\nWIR ANGEBOT\nDie Suchtbehandlungseinheit ist Teil des Erwachsenenpsychiatrie- und Psychotherapiedienstes der Nant-Stiftung, einer privaten Einrichtung, die im öffentlichen Interesse anerkannt ist und vom Staat beauftragt wird, psychiatrische Versorgung in der östlichen Waadtregion zu organisieren und bereitzustellen. Die Mission der UTA ist es, jede Person, die von einem Suchtproblem betroffen ist, willkommen zu heißen, zu führen und zu behandeln. Ärzte, Psychologen und Krankenschwestern arbeiten unter Berücksichtigung der Umgebung und Umgebung des Patienten zusammen.\n• Wir bieten maßgeschneiderte Behandlungen an, die von der ambulanten Versorgung bis hin zu Krankenhausaufenthalten, Krankenhausberatungen (Nant und HRC) und Entwöhnung reichen. Wir führen auch vorbeugende Maßnahmen mit psychotropen Nutzern durch. Innerhalb dieses multidisziplinären Teams haben Sie die Möglichkeit, eine vielfältige Aktivität zu haben, die es einer prekären Bevölkerung ermöglicht, sozial und / oder beruflich wieder integriert zu werden. Sie können auch von einer fortbildung in sucht und klinischer bewertung profitieren.\n\nWIR SEHEN\nEine Krankenschwester mit guter Erfahrung in der Psychiatrie mit einem vom Schweizerischen Roten Kreuz anerkannten Diplom in Krankenpflege. Wir suchen jemanden mit erfahrung oder einem starken interesse an sucht und gemeinschaftsgesundheit. Es ist auch wichtig, ein gutes Gespür für Organisation, Autonomie in seiner Arbeit sowie ein gutes Management von unvorhergesehenen Ereignissen und Stress zu haben. Eine gute Kapazität für interdisziplinäre Analyse und Koordination ist unerlässlich, um in diesem Umfeld zu arbeiten, sowie gute Beziehungs-, Kommunikations- und Verhandlungsfähigkeiten. Schließlich muss die Person, die wir suchen, einen Führerschein haben.\n\nAmtsantritt:\n1. März 2027\n\nSendezeit:\n4. Januar 2027\n\nEinsatzbedingungen:\nGemäß dem Kollektivarbeitsübereinkommen im halböffentlichen Sektor von Voodoo.\n\nArbeitsort:\nMontreux\n\nInformationen aus:\nNicolas Joost, ICUS, UTA, Tel.: 021 965 76 68\nMorgane Wirthner, Chief Nurse SPPA, Tel.: 021 965 70 03\n\nSoweit alle unsere Bewerbungen elektronisch bearbeitet werden, danken wir Ihnen für Ihre Bewerbung ausschließlich über das Internet, indem Sie uns mindestens einen Lebenslauf mit Anschreiben zusenden.\n\nMehr Informationen auf www.nant.ch\n\nNant Foundation — Psychiatrische Einrichtung im Herzen des Kantons Waadt, Standorte Corsier-sur-Vevey und SPAUL (Lausanne).",
+        "fr": "Afin de compléter son équipe de l’Unité de Traitement des Addictions (UTA) de Montreux, la Fondation de Nant met au concours un poste d’\n\nInfirmier·ère à 100%\n\nLA MISSION\nVotre mission principale sera d’accompagner les patients dans leur processus de rétablissement en collaboration avec les membres de l’équipe pluridisciplinaire de l’UTA : entretiens médico-infirmiers, entretiens infirmiers, remise des traitements médicamenteux et de stupéfiants, accompagnement au sein de la communauté (CSR, médecins), collaboration avec le réseau, des soins psycho-corporels ou encore actions de prévention et de promotion de la santé.\n\nNOUS OFFRONS\nL’unité de traitement des addictions fait partie du Service de Psychiatrie et de Psychothérapie de l’ Adulte de la Fondation de Nant, institution privée reconnue d’intérêt public, chargée par l’Etat d’organiser et de dispenser des soins psychiatriques dans la région de l’Est vaudois. L’UTA a pour mission d’accueillir , d’orienter et de proposer un traitement à toute personne concernée par un problème d’addiction . Médecins, psychologues et infirmiers travaillent conjointement en tenant compte de l’entourage et de l’environnement du patient. \n• Nous proposons des traitements sur mesure , qui vont des soins ambulatoires, aux séjours hospitaliers, en passant par les consultations à l’hôpital (Nant et HRC) et les sevrages. Nous menons également des actions de prévention auprès des consommateurs de psychotropes. Au sein de cette équipe pluridisciplinaire , vous aurez l’occasion d’avoir une activité diversifiée permettant à une population précarisée de pouvoir se réinsérer sur le plan social et/ou professionnel . Vous pourrez bénéficier également de formation continue dans le domaine des addictions et de l’évaluation clinique.\n\nNOUS CHERCHONS\nUn·e infirmier·ère avec une bonne expérience en psychiatrie détenteur·trice d’un diplôme en soins infirmiers reconnu par la Croix-Rouge suisse. Nous recherchons quelqu’un ayant une expérience ou alors un fort intérêt pour le domaine des addictions et de la santé communautaire. Il est également important d’avoir un bon sens de l’organisation , une autonomie dans son travail, ainsi qu’une bonne gestion des imprévus et du stress . Avoir une bonne capacité d’analyse et de coordination interdisciplinaire est essentiel pour travailler dans ce milieu, ainsi que de bonnes capacités relationnelles , de communication et de négociation . Finalement, la personne que nous recherchons doit impérativement être au bénéfice d’un permis de conduire.\n\nEntrée en fonction :\n1er mars 2027\n\nDélai de postulation :\n6 janvier 2027\n\nConditions d’engagement :\nSelon la Convention Collective de Travail dans le secteur parapublic vaudois.\n\nLieu de travail :\nMontreux\n\nRenseignements auprès de :\nNicolas Joost, ICUS, UTA, tél : 021 965 76 68\nMorgane Wirthner, Infirmière cheffe SPPA, tél : 021 965 70 03\n\nDans la mesure où toutes nos candidatures sont traitées de manière électronique, nous vous remercions de postuler exclusivement par internet, en nous adressant, au minimum, un curriculum vitae accompagné d’une lettre de motivation\n\nPlus d’information sur www.nant.ch\n\nFondation de Nant — Établissement psychiatrique au cœur du canton de Vaud, sites de Corsier-sur-Vevey et SPAUL (Lausanne)."
+      },
+      "location": "Montreux",
+      "canton": "VD",
+      "url": "https://app.beehire.com/invite/Cc_-2JTB2",
+      "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T21:02:18.350Z",
+      "addressLocality": "Montreux",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1820",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Santé mentale / Psychiatrie",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://app.beehire.com/invite/Cc_-2JTB2",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "careerSiteUrl": "https://nant.ch/carrieres/",
+      "previousSlugs": [
+        "infirmier-ere-a-100-uta-nant-montreux"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-a-100-uta-nant-montreux"
+        ],
+        "en": [
+          "infirmier-ere-a-100-uta-nant-montreux"
+        ],
+        "de": [
+          "infirmier-ere-a-100-uta-nant-montreux"
+        ]
+      },
+      "firstSeenAt": "2026-12-18T23:36:34.416Z",
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Montreux",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-19T21:02:18.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -747,7 +747,7 @@
       "url": "https://app.beehire.com/invite/K0ouINldK",
       "source": "Fondation de Nant Dedicated Parser (Beehire JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:02:24.310Z",
+      "crawledAt": "2026-12-27T21:02:18.348Z",
       "addressLocality": "Corsier-sur-Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -797,7 +797,7 @@
       },
       "streetAddress": "Corsier-sur-Vevey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:02:24.310Z",
+      "validThrough": "2027-03-24T21:02:18.348Z",
       "validThroughSource": "last-observed-window"
     }
   ]
