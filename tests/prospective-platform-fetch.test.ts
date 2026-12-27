@@ -1,8 +1,11 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from 'vitest';
-import { prospectivePlatformFetch } from '../scripts/lib/prospective-platform-fetch.mjs';
+import * as platform from '../scripts/lib/prospective-platform-fetch.mjs';
+import { enrichCoopSourceBackedJobs } from '../scripts/lib/coop-job-parser.mjs';
 import { enrichProspectiveJobsFromDetailPages } from '../scripts/lib/prospective-ch-job-parser-common.mjs';
 import { fetchProspectiveTenantJobs } from '../scripts/update-prospective-tenant-jobs.mjs';
+
+const { prospectivePlatformFetch } = platform;
 
 function clock() {
   let time = Date.now();
@@ -55,6 +58,30 @@ it('stops shared detail enrichment after three 429s and keeps listing text', asy
   expect(source).toHaveBeenCalledTimes(3);
   expect(result.fallback).toEqual({ 'http-429': 1 });
   expect(job.description).toBe('Testo elenco');
+});
+
+it('applies the shared 429 budget to each Coop retailer detail redirect hop', async () => {
+  const time = clock();
+  const claimedUrl = 'https://jobs.coopjobs.ch/fixture-jumbo';
+  const redirectedUrl = 'https://jobs.coopjobs.ch/fixture-detail';
+  const requests: { url: string; time: number }[] = [];
+  const request = vi.fn(async (input: string) => {
+    requests.push({ url: input, time: time.now() });
+    if (input === claimedUrl) {
+      return new Response(null, { status: 302, headers: { Location: redirectedUrl } });
+    }
+    return new Response(null, { status: 429, headers: { 'Retry-After': '8' } });
+  });
+  const scheduler = vi.spyOn(platform, 'prospectivePlatformFetch')
+    .mockImplementation((fetchImpl, options) => prospectivePlatformFetch(fetchImpl, { ...options, ...time }));
+  const listing = { url: claimedUrl, description: 'Original listing' };
+  await expect(enrichCoopSourceBackedJobs([listing], { fetchImpl: request, allowedHosts: ['jobs.coopjobs.ch'] }))
+    .rejects.toMatchObject({ status: 429, retryExhausted: true });
+  expect(scheduler).toHaveBeenCalledOnce();
+  expect(requests.map(({ url }) => url)).toEqual([claimedUrl, redirectedUrl, redirectedUrl, redirectedUrl]);
+  expect(requests.slice(1).map((request, index) => request.time - requests[index].time))
+    .toEqual([2500, 8000, 8000]);
+  expect(listing.description).toBe('Original listing');
 });
 
 for (const scenario of ['listing 429', 'detail 429', 'listing 503 then 200']) {
