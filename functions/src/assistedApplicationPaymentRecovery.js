@@ -8,7 +8,7 @@ import { hasUnpaidSubmissionDecline, unpaidWithdrawalBlocksPayment } from './ass
  * explicitly expired checkout, then sends one idempotent digest per user.
  */
 
-import { matchesSumUpCheckoutReference } from './sumupCheckoutReference.js';
+import { matchesSumUpCheckoutReference, parseSumUpCheckoutReference, SUMUP_REFERENCE_KINDS } from './sumupCheckoutReference.js';
 import { FieldValue } from 'firebase-admin/firestore';
 import { createHash } from 'node:crypto';
 import { db as defaultDb, getStripe, verifyCaller } from './stripePublisherCore.js';
@@ -379,7 +379,14 @@ async function renewStripeCheckout({ db, orderId, order, stripe, nowMs }) {
   }
 }
 
-async function renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp = createSumUpAssistedApplicationCheckout }) {
+async function renewSumUpCheckout({
+  db,
+  orderId,
+  order,
+  nowMs,
+  createSumUp = createSumUpAssistedApplicationCheckout,
+  retrieveSumUp = retrieveSumUpCheckout,
+}) {
   const reservation = await reserveCheckoutRenewal({ db, orderId, order, nowMs });
   if (reservation.status !== 'reserved') return reservation;
   try {
@@ -391,6 +398,17 @@ async function renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp = cre
     });
     const checkoutId = boundedString(checkout?.id, 200);
     if (!checkoutId) throw new Error('sumup_recovery_checkout_missing');
+    const verifiedCheckout = await retrieveSumUp(checkoutId);
+    const verifiedReference = parseSumUpCheckoutReference(verifiedCheckout?.checkout_reference);
+    const expectedAmount = assistedApplicationExpectedAmountCents(order);
+    if (verifiedCheckout?.id !== checkoutId || verifiedReference?.kind !== SUMUP_REFERENCE_KINDS.PAYMENT
+      || verifiedReference.entityId !== orderId || verifiedReference.attempt !== reservation.checkoutAttempt
+      || typeof verifiedCheckout?.amount !== 'number' || !Number.isFinite(verifiedCheckout.amount)
+      || Math.round(verifiedCheckout.amount * 100) !== expectedAmount
+      || String(verifiedCheckout?.currency || '').toLowerCase() !== ASSISTED_APPLICATION_CURRENCY
+      || String(verifiedCheckout?.status || '').toUpperCase() !== 'PENDING') {
+      throw new Error('sumup_recovery_checkout_mismatch');
+    }
     const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
     return await db.runTransaction(async (transaction) => {
       const snapshot = await transaction.get(ref);
@@ -436,6 +454,8 @@ export async function inspectPendingAssistedApplicationPayment({
   applySumUp = applyAssistedApplicationSumUpCheckout,
   applyStripe = handleAssistedApplicationWebhookEvent,
   remindableOnly = false,
+  verifyPaymentStatus = false,
+  retryTerminalCheckout = false,
 } = {}) {
   const current = (await db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId).get()).data();
   if (unpaidWithdrawalBlocksPayment(current || order)) return { status: 'withdrawal_in_progress' };
@@ -449,6 +469,11 @@ export async function inspectPendingAssistedApplicationPayment({
     if (boundedString(checkout?.id, 200) !== checkoutId || !matchesSumUpCheckoutReference(checkout?.checkout_reference, orderId)) {
       return { status: 'error', reason: 'sumup_checkout_mismatch' };
     }
+    if (verifyPaymentStatus && (typeof checkout?.amount !== 'number' || !Number.isFinite(checkout.amount)
+      || Math.round(checkout.amount * 100) !== assistedApplicationExpectedAmountCents(order)
+      || String(checkout?.currency || '').toLowerCase() !== ASSISTED_APPLICATION_CURRENCY)) {
+      return { status: 'error', reason: 'sumup_checkout_mismatch' };
+    }
     const status = String(checkout?.status || '').toUpperCase();
     if (status === 'PAID') {
       const result = await applySumUp(checkout, { db: () => db, ts: FieldValue.serverTimestamp(), fromPaymentRecovery: true });
@@ -459,18 +484,58 @@ export async function inspectPendingAssistedApplicationPayment({
     // `sumupTransactionId` is an attempt a callback already recorded, possibly on an earlier checkout.
     const attempted = status === 'FAILED'
       || (Array.isArray(checkout?.transactions) && checkout.transactions.length > 0)
-      || Boolean(order.sumupTransactionId);
+      || Boolean(order.sumupTransactionId)
+      || (order.paymentAttemptStartedCheckoutId === checkoutId && Boolean(order.paymentAttemptStartedAt));
     // A renewed checkout starts with no transactions: keep the proof on the order before that can happen.
     if (attempted && isIntentUnrecorded(order)) {
       await db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId)
         .set({ paymentAttemptSeenAt: new Date(nowMs) }, { merge: true });
     }
     if (remindableOnly && !attempted && needsAttemptCheck(order)) return { status: 'no_attempt' };
-    if (status === 'PENDING' || status === 'OPEN') return { status: 'open' };
+    if (status === 'PENDING') {
+      // A never-submitted checkout is safe to show. Once the client persisted a pre-submit marker,
+      // PENDING may mean a live challenge even if SumUp has not returned a transaction yet. The provider
+      // request may have overlapped the marker write, so make the retryable decision from the latest order
+      // snapshot in a transaction; Firestore retries the read if a marker commits concurrently.
+      if (verifyPaymentStatus) {
+        const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
+        return db.runTransaction(async (transaction) => {
+          const snapshot = await transaction.get(ref);
+          const latest = snapshot.exists ? snapshot.data() || {} : {};
+          if (latest.paymentStatus === 'paid') return { status: 'paid' };
+          if (unpaidWithdrawalBlocksPayment(latest)) return { status: 'withdrawal_in_progress' };
+          if (latest.paymentStatus === 'refunded' || latest.checkoutSessionStatus === 'creating'
+            || paymentProviderFor(latest) !== SUMUP_PAYMENT_PROVIDER || checkoutIdFor(latest) !== checkoutId) {
+            return { status: 'in_progress' };
+          }
+          const latestAttempted = (Array.isArray(checkout?.transactions) && checkout.transactions.length > 0)
+            || Boolean(latest.sumupTransactionId)
+            || (latest.paymentAttemptStartedCheckoutId === checkoutId && Boolean(latest.paymentAttemptStartedAt));
+          if (latestAttempted && isIntentUnrecorded(latest)) {
+            transaction.set(ref, { paymentAttemptSeenAt: new Date(nowMs) }, { merge: true });
+          }
+          return latestAttempted ? { status: 'pending' } : { status: 'retryable', checkoutId };
+        });
+      }
+      return { status: 'open' };
+    }
+    if (status === 'OPEN') {
+      // `OPEN` is not a documented SumUp checkout state. Older callers keep their
+      // historical behavior; the safety path treats it as unconfirmed.
+      return verifyPaymentStatus
+        ? { status: 'waiting_provider', reason: 'sumup_status_unrecognized' }
+        : { status: 'open' };
+    }
     if (status === 'FAILED') {
+      if (verifyPaymentStatus) {
+        // FAILED reports the latest failed attempt, not a provider guarantee that the checkout
+        // cannot still accept processing. Never create a replacement from this state.
+        return { status: 'terminal', checkoutId, terminalStatus: status };
+      }
       // FAILED is the latest processing attempt, not an expired checkout.
       // Reuse it, restoring the ledger only if it is still the verified one.
       const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
+      const retryableResult = { status: 'open' };
       return db.runTransaction(async (transaction) => {
         const snapshot = await transaction.get(ref);
         const current = snapshot.exists ? snapshot.data() || {} : {};
@@ -479,14 +544,20 @@ export async function inspectPendingAssistedApplicationPayment({
         if (current.paymentProvider !== SUMUP_PAYMENT_PROVIDER || current.sumupCheckoutId !== checkoutId
           || current.paymentStatus === 'refunded' || current.checkoutSessionStatus === 'creating') return { status: 'in_progress' };
         // A failed charge keeps its state: the same checkout is offered again for the candidate's next card.
-        if (isFailedChargeOrder(current)) return { status: 'open' };
+        if (isFailedChargeOrder(current)) return retryableResult;
         transaction.set(ref, { paymentStatus: 'pending', submissionStatus: 'awaiting_payment',
           checkoutSessionStatus: 'open', paymentFailureReason: null, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
-        return { status: 'open' };
+        return retryableResult;
       });
     }
     if (status === 'EXPIRED') {
-      return renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp });
+      if (verifyPaymentStatus) {
+        if (retryTerminalCheckout) {
+          return renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp, retrieveSumUp });
+        }
+        return { status: 'terminal', checkoutId, terminalStatus: status };
+      }
+      return renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp, retrieveSumUp });
     }
     return { status: 'waiting_provider', reason: `sumup_status_${status.toLowerCase() || 'unknown'}` };
   }
@@ -829,9 +900,74 @@ export async function handleResumeAssistedApplicationPayment(
     return { status: 409, body: { ok: false, error: 'job_unavailable' } };
   }
 
-  const result = await inspectPayment({ db, orderId, order, nowMs });
+  if (req.body?.markPaymentAttemptStarted === true) {
+    const expectedCheckoutId = boundedString(req.body?.expectedCheckoutId, 200);
+    if (!expectedCheckoutId || paymentProviderFor(order) !== SUMUP_PAYMENT_PROVIDER
+      || checkoutIdFor(order) !== expectedCheckoutId) {
+      return { status: 409, body: { ok: false, error: 'payment_processing' } };
+    }
+    const providerCheck = await inspectPayment({ db, orderId, order, nowMs, verifyPaymentStatus: true });
+    if (providerCheck.status !== 'retryable' || providerCheck.checkoutId !== expectedCheckoutId) {
+      return { status: 409, body: { ok: false, error: 'payment_processing' } };
+    }
+    const marked = await db.runTransaction(async (transaction) => {
+      const latestSnapshot = await transaction.get(ref);
+      const latest = latestSnapshot.exists ? latestSnapshot.data() || {} : {};
+      const latestFailedCharge = isFailedChargeOrder(latest) && Boolean(latest.sumupCheckoutId);
+      if (latest.paymentProvider !== SUMUP_PAYMENT_PROVIDER || latest.sumupCheckoutId !== expectedCheckoutId
+        || latest.checkoutSessionStatus === 'creating' || (!isPendingPaymentOrder(latest) && !latestFailedCharge)
+        || (latest.paymentAttemptStartedCheckoutId === expectedCheckoutId && latest.paymentAttemptStartedAt)) return false;
+      transaction.set(ref, {
+        paymentAttemptStartedAt: FieldValue.serverTimestamp(),
+        paymentAttemptStartedCheckoutId: expectedCheckoutId,
+        updatedAt: FieldValue.serverTimestamp(),
+      }, { merge: true });
+      return true;
+    });
+    return marked
+      ? { status: 200, body: { ok: true, orderId, checkoutId: expectedCheckoutId, attemptRecorded: true } }
+      : { status: 409, body: { ok: false, error: 'payment_processing' } };
+  }
+
+  const verifyPaymentStatus = req.body?.verifyPaymentStatus === true;
+  const retryTerminalCheckout = req.body?.retryTerminalCheckout === true;
+  if (retryTerminalCheckout && (!verifyPaymentStatus || paymentProviderFor(order) !== SUMUP_PAYMENT_PROVIDER
+    || boundedString(req.body?.expectedCheckoutId, 200) !== checkoutIdFor(order))) {
+    return { status: 409, body: { ok: false, error: 'payment_processing' } };
+  }
+  const result = await inspectPayment({ db, orderId, order, nowMs, verifyPaymentStatus, retryTerminalCheckout });
   if (result.status === 'paid') {
     return { status: 200, body: { ok: true, status: 'paid', orderId, url: buildOrderPageUrl(order, orderId) } };
+  }
+  if (verifyPaymentStatus && paymentProviderFor(order) === SUMUP_PAYMENT_PROVIDER) {
+    // An older inspector or a mock may still label a side-effecting replacement as a status result.
+    // Refuse to present it as verified until the client used the explicit retry action.
+    if (result.status === 'renewed' && !retryTerminalCheckout) {
+      return { status: 409, body: { ok: false, error: 'payment_processing' } };
+    }
+    if (result.status === 'pending') {
+      return { status: 200, body: {
+        ok: true, status: 'pending', paymentProvider: SUMUP_PAYMENT_PROVIDER, orderId, recoveryState: 'pending',
+      } };
+    }
+    if (result.status === 'retryable' && result.checkoutId) {
+      return { status: 200, body: {
+        ok: true, status: 'open', paymentProvider: SUMUP_PAYMENT_PROVIDER, orderId,
+        checkoutId: result.checkoutId, amountCents: assistedApplicationExpectedAmountCents(order), recoveryState: 'retryable',
+      } };
+    }
+    if (result.status === 'terminal' && result.checkoutId === checkoutIdFor(order)
+      && ['FAILED', 'EXPIRED'].includes(result.terminalStatus)) {
+      return { status: 200, body: {
+        ok: true, status: 'terminal', paymentProvider: SUMUP_PAYMENT_PROVIDER, orderId,
+        checkoutId: result.checkoutId, recoveryState: 'terminal', terminalStatus: result.terminalStatus,
+      } };
+    }
+    // A mock, older backend, unknown provider state, or any result that cannot
+    // prove the existing checkout is safe must not hand its ID back for submit.
+    if (result.status === 'open') {
+      return { status: 409, body: { ok: false, error: 'payment_processing' } };
+    }
   }
   // The amount of this order, shown by the order page. A page built before the price change shows its own lower
   // figure instead, so it gets no payment form for a dearer order. A failed charge is named by the order itself.
@@ -848,7 +984,10 @@ export async function handleResumeAssistedApplicationPayment(
   }
   if (result.status === 'renewed') {
     if (paymentProviderFor(order) === SUMUP_PAYMENT_PROVIDER) {
-      return { status: 200, body: { ok: true, status: 'open', paymentProvider: SUMUP_PAYMENT_PROVIDER, checkoutId: result.checkoutId, orderId, amountCents } };
+      return { status: 200, body: {
+        ok: true, status: 'open', paymentProvider: SUMUP_PAYMENT_PROVIDER, checkoutId: result.checkoutId, orderId, amountCents,
+        ...(verifyPaymentStatus && retryTerminalCheckout ? { recoveryState: 'retryable' } : {}),
+      } };
     }
     if (result.session?.url) return { status: 200, body: { ok: true, status: 'open', paymentProvider: 'stripe', url: result.session.url, orderId, amountCents } };
   }

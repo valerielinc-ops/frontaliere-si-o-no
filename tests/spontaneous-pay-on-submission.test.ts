@@ -51,7 +51,18 @@ function cardSetup(others: Record<string, any>) {
   const sumup: any = {
     createCustomer: vi.fn(async () => ({ created: true })),
     createSetupCheckout: vi.fn(async () => ({ id: 'setup-1' })),
-    retrieveCheckout: vi.fn(),
+    retrieveCheckout: vi.fn(async (checkoutId: string) => {
+      expect(checkoutId).toBe('setup-1');
+      const [{ checkoutReference, customerId }] = sumup.createSetupCheckout.mock.calls[0];
+      return {
+        id: checkoutId,
+        checkout_reference: checkoutReference,
+        customer_id: customerId,
+        status: 'PENDING',
+        amount: 0,
+        currency: 'EUR',
+      };
+    }),
     deactivateCard: vi.fn(),
   };
   return {
