@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { fingerprintJob, mergeAndDeduplicate } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { __testables as sharedCrawler } from '../scripts/lib/shared-jobs-crawler.mjs';
 import {
   assertAbbAdapterParity,
   ensureAdapterSeedUrls as ensureAbb,
@@ -29,6 +31,7 @@ import {
   buildJyskCrawlerEnv,
   ensureAdapterSeedUrls as ensureJysk,
   fetchJyskJobUrls,
+  jyskCrawlSeeds,
 } from '../scripts/update-jysk-jobs.mjs';
 import {
   assertRaiffeisenAdapterParity,
@@ -327,7 +330,7 @@ describe('JYSK SSR discovery invariants', () => {
       blocked: { state: 'unknown', reason: 'blocked-429' },
     };
     const read: string[] = [];
-    const { kept, closed } = await splitClosedJyskJobs(jobs, [jobs[0].url], {
+    const { kept, closed, live } = await splitClosedJyskJobs(jobs, [jobs[0].url], {
       wait: async () => {},
       probe: async (job: { url: string }) => {
         const name = job.url.split('/').pop()!;
@@ -338,12 +341,85 @@ describe('JYSK SSR discovery invariants', () => {
     expect(closed).toEqual([jobs[1]]);
     expect(kept).toEqual([jobs[0], jobs[2], jobs[3], jobs[4]]);
     expect(read).toEqual(['gone', 'open', 'blocked']);
+    expect(jyskCrawlSeeds([jobs[0].url], live)).toEqual([jobs[0].url, jobs[2].url]);
+  });
+
+  it('probes an exact unlisted URL once and does not refresh an unproven posting', async () => {
+    const open = { id: 'existing-id', url: 'https://jobs.de.jysk.ch/offene-stellen/open' };
+    const unknown = { url: 'https://jobs.de.jysk.ch/offene-stellen/unknown' };
+    const foreign = { url: 'https://example.ch/offene-stellen/other' };
+    const probed: string[] = [];
+    const result = await splitClosedJyskJobs([open, { ...open }, unknown, foreign], [], {
+      wait: async () => {},
+      probe: async (job: { url: string }) => {
+        probed.push(job.url);
+        return job.url === open.url
+          ? { state: 'open', reason: 'posting-on-page' }
+          : { state: 'unknown', reason: 'vacancy-not-shown' };
+      },
+    });
+    expect(probed).toEqual([open.url, unknown.url]);
+    expect(result.closed).toEqual([]);
+    expect(result.kept).toHaveLength(4);
+    expect(result.live[0]).toBe(open);
+    expect(jyskCrawlSeeds([], result.live)).toEqual([open.url]);
   });
 
   it('routes detail-page fetches through the host-scoped clean egress by default', () => {
     expect(buildJyskCrawlerEnv({}).JOBS_CRAWLER_FETCH_PROXY).toBe('jobs.de.jysk.ch');
     expect(buildJyskCrawlerEnv({ JOBS_CRAWLER_FETCH_PROXY: 'custom.example' }).JOBS_CRAWLER_FETCH_PROXY)
       .toBe('custom.example');
+  });
+
+  it('refreshes a proven unlisted JYSK posting through the shared parser and merge', async () => {
+    const url = 'https://jobs.de.jysk.ch/offene-stellen/verkauf-limmattal';
+    const title = 'Verkäufer für die Region Limmattal';
+    const description = 'Wir suchen eine erfahrene Fachperson für Verkauf, Lager und Beratung in unserer Filiale. Sie unterstützen die Kunden und arbeiten mit dem Team zusammen.';
+    const existing = {
+      id: 'company-existing', companyKey: 'jysk', company: 'JYSK', title, description, url,
+      canton: 'JU', location: 'Limmattal', source: 'Company Careers Crawler',
+      crawledAt: new Date(Date.now() - 86_400_000).toISOString(),
+      slug: 'addetto-vendite-limmattal',
+      slugByLocale: { it: 'addetto-vendite-limmattal', de: 'verkauf-limmattal' },
+      previousSlugsByLocale: { de: ['verkauf-region-limmattal'] },
+    };
+    const proof = await splitClosedJyskJobs([existing], [], {
+      wait: async () => {},
+      probe: async () => ({ state: 'open', reason: 'posting-on-page' }),
+    });
+    const [seedUrl] = jyskCrawlSeeds([], proof.live);
+    const { job, reason } = sharedCrawler.toJobFromJsonLd({
+      '@type': 'JobPosting', title, description, url,
+      hiringOrganization: { name: 'JYSK' },
+      jobLocation: { address: { addressLocality: 'Spreitenbach', postalCode: '8957', addressCountry: 'Switzerland' } },
+    }, 'JYSK', seedUrl, { isSeedDetail: true });
+    expect(reason).toBeNull();
+    const registryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'jysk-unlisted-registry-'));
+    const registryPath = path.join(registryRoot, 'registry.json');
+    fs.writeFileSync(registryPath, JSON.stringify({
+      [fingerprintJob(existing)]: { canonicalSlug: existing.slug, slugByLocale: existing.slugByLocale },
+    }));
+    const originalRegistryPath = process.env.SLUG_REGISTRY_PATH_OVERRIDE;
+    let result;
+    try {
+      process.env.SLUG_REGISTRY_PATH_OVERRIDE = registryPath;
+      result = mergeAndDeduplicate([existing], [{ ...job, companyKey: 'jysk' }], {
+        minQualityScore: 0, minDescriptionChars: 0,
+      }, { scopeCompanyKeys: ['jysk'] });
+    } finally {
+      if (originalRegistryPath === undefined) delete process.env.SLUG_REGISTRY_PATH_OVERRIDE;
+      else process.env.SLUG_REGISTRY_PATH_OVERRIDE = originalRegistryPath;
+      fs.rmSync(registryRoot, { recursive: true, force: true });
+    }
+    expect(result.inserted).toBe(0);
+    expect(result.refreshed).toBe(1);
+    expect(result.merged).toEqual([expect.objectContaining({
+      id: existing.id, url, canton: 'AG', location: 'Spreitenbach', slug: existing.slug,
+      slugByLocale: existing.slugByLocale,
+      previousSlugsByLocale: expect.objectContaining({
+        de: expect.arrayContaining(existing.previousSlugsByLocale.de),
+      }),
+    })]);
   });
 
   it('retries transient transport failures while preserving discovery guards', async () => {
