@@ -69,7 +69,7 @@ describe('open Spitex postings and the addresses of closed ones', () => {
         ownership.observeArchive(row as never, slug);
       }
     }
-    const foreignClosedPaths = new Set<string>();
+    const foreignClosedRouteKeys = new Set<string>();
     for (const job of active) {
       const own = townToken(job.location);
       const currentSlugs = new Set(current(job));
@@ -82,7 +82,7 @@ describe('open Spitex postings and the addresses of closed ones', () => {
             for (const claim of jobDetailOwnershipRouteClaimsFor(closed, { expired: true })) {
               if (claim.slug === slug && claim.resolved && claim.path
                 && ownership.ownsObservedArchive(claim.path, closed)) {
-                foreignClosedPaths.add(claim.path);
+                foreignClosedRouteKeys.add(`${claim.locale}:${claim.slug}`);
               }
             }
           }
@@ -95,6 +95,6 @@ describe('open Spitex postings and the addresses of closed ones', () => {
       admitPreviousJobAlias: ownership.admitRendered,
       admitsHistoricalAlias: (locale, slug, target) => ownership.admitWorkerDestination(locale, slug, target),
     });
-    expect(plan.bridgePaths.filter(({ path }) => foreignClosedPaths.has(path))).toEqual([]);
+    expect(plan.bridgePaths.filter(({ locale, slug }) => foreignClosedRouteKeys.has(`${locale}:${slug}`))).toEqual([]);
   });
 });

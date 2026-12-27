@@ -107,6 +107,12 @@ export function createPreviousJobAliasOwnership(
   const normalizedTarget = (path: string) => path.replace(/\/+$/, '');
   const candidateKey = (job: ActiveJobSlugMapRow, locale: string): string =>
     JSON.stringify([String(job.id || job.slug || ''), localizedActiveJobSlug(job, locale)]);
+  const conflictsWithStandingPlace = (locale: JobCanonLocale, slug: string, job: unknown): boolean => {
+    const claimantPlace = postingPlace(job);
+    return Boolean(claimantPlace)
+      && [...(standingPlacesByAlias.get(workerKey(locale, slug)) ?? [])]
+        .some((archivedPlace) => archivedPlace !== claimantPlace);
+  };
 
   // Every closed record passes here, whether or not the archive index keeps the
   // slug: an address another advertisement used is never redirected.
@@ -205,11 +211,8 @@ export function createPreviousJobAliasOwnership(
   const admitRendered: AdmitPreviousJobAlias = (locale, canton, slug, job) => {
     const path = buildCanonicalJobDetailPath(locale, canton, slug);
     const aliasKey = workerKey(locale, slug);
-    const claimantPlace = postingPlace(job);
     // Check the canton-blind alias before the exact active path: the archive's
     // current route can stand in another canton than this claimant's bridge.
-    const standingAtDifferentPlace = Boolean(claimantPlace)
-      && [...(standingPlacesByAlias.get(aliasKey) ?? [])].some((archivedPlace) => archivedPlace !== claimantPlace);
     const reject = (): false => {
       const paths = rejected.get(slug) ?? new Set<string>();
       paths.add(path);
@@ -217,7 +220,7 @@ export function createPreviousJobAliasOwnership(
       rejectedWorkerKeys.add(aliasKey);
       return false;
     };
-    if (standingAtDifferentPlace) return reject();
+    if (conflictsWithStandingPlace(locale, slug, job)) return reject();
     if (!archives.has(path)) return true;
     const owner = archives.get(path);
     const claimant = owner && primaryPosting(job);
@@ -239,6 +242,11 @@ export function createPreviousJobAliasOwnership(
   };
 
   const admitWorker: AdmitPreviousJobAlias = (locale, canton, slug, job) => {
+    const key = workerKey(locale, slug);
+    if (conflictsWithStandingPlace(locale, slug, job)) {
+      rejectedWorkerKeys.add(key);
+      return false;
+    }
     const path = buildCanonicalJobDetailPath(locale, canton, slug);
     return !archives.has(path) || admitted.get(path)?.has(candidateKey(job, locale)) === true;
   };
