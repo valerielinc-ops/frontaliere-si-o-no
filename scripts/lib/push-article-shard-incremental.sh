@@ -311,7 +311,7 @@ collect_remote_newer_paths() {
     history_unavailable "the shard history is unreadable"
     return 1
   }
-  while IFS= read -r commit; do
+  while IFS= read -r -u 9 commit; do
     [ -n "$commit" ] || continue
     trailer="$(git -C "$stage" show -s --format='%(trailers:key=Content-Rev,valueonly)' "$commit" 2>/dev/null)" || {
       history_unavailable "cannot inspect shard commit $commit"
@@ -334,11 +334,11 @@ collect_remote_newer_paths() {
       history_unavailable "cannot list the paths of shard commit $commit"
       return 1
     fi
-    while IFS= read -r changed_path; do
+    while IFS= read -r -u 8 changed_path; do
       [ -n "$changed_path" ] || continue
       append_remote_newer_path "$changed_path"
-    done <<< "$changed_paths"
-  done <<< "$commits"
+    done 8<<< "$changed_paths"
+  done 9<<< "$commits"
 }
 
 write_push_summary() {

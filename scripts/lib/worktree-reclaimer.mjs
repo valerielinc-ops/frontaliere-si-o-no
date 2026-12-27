@@ -333,7 +333,7 @@ function createCommitSnapshot({ repoPath, pathname, head, branch, detached, chan
         : git(pathname, ['hash-object', '-w', '--no-filters', '--', entry.path], { env });
       git(pathname, ['update-index', '--add', '--cacheinfo', `${entry.mode},${oid},${entry.path}`], { env });
     }
-    const tree = git(pathname, ['write-tree'], { env });
+    const tree = git(pathname, ['write-tree', '--missing-ok'], { env });
     const label = branch || safeName(pathname);
     const message = `Snapshot worktree ${label} ${dateStamp(now)}\n`;
     const commit = git(pathname, ['commit-tree', tree, '-p', head], { env, input: message });

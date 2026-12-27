@@ -89,5 +89,11 @@ export async function launchChromium(launchOptions = {}) {
   }
 }
 
+/** Launch Chromium without installing a browser, for explicitly read-only probes. */
+export async function launchChromiumReadOnly(launchOptions = {}) {
+  const chromium = await getChromium();
+  return chromium.launch(launchOptions);
+}
+
 // Exposed for testing the error-classifier in isolation.
 export const __test = { isMissingBrowserError };

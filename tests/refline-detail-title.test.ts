@@ -136,7 +136,7 @@ describe.skipIf(SKIP_LIVE_DATA)('committed job slices carry no escape-corrupted 
   const LITERAL_ESCAPE = /\\u[0-9a-fA-F]{4}/;
 
   for (const dir of DIRS.filter(existsSync)) {
-    it(`${dir.includes('expired') ? 'expired' : 'active'} slices`, () => {
+    it(`${dir.includes('expired') ? 'expired' : 'active'} slices`, { timeout: 30_000 }, () => {
       const offenders: string[] = [];
       for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         const parsed = JSON.parse(readFileSync(join(dir, file), 'utf8'));

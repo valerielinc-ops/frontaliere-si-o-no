@@ -719,12 +719,12 @@ if [ "$GROUP_BATCH" = true ]; then
     echo "❌ crawler group batch: invalid or unreadable commit descriptors"
     exit 1
   fi
-  while IFS= read -r -d '' path_item; do
-    IFS= read -r -d '' snapshot_operation || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
-    IFS= read -r -d '' snapshot_state || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
-    IFS= read -r -d '' snapshot_mode || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
-    IFS= read -r -d '' snapshot_base_blob || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
-    IFS= read -r -d '' snapshot_blob || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
+  while IFS= read -r -d '' -u 9 path_item; do
+    IFS= read -r -d '' -u 9 snapshot_operation || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
+    IFS= read -r -d '' -u 9 snapshot_state || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
+    IFS= read -r -d '' -u 9 snapshot_mode || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
+    IFS= read -r -d '' -u 9 snapshot_base_blob || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
+    IFS= read -r -d '' -u 9 snapshot_blob || { echo "❌ crawler group batch: truncated snapshot record"; exit 1; }
     append_resolved_file "$path_item"
     _BATCH_SNAPSHOT_OPERATION["$path_item"]="$snapshot_operation"
     _BATCH_SNAPSHOT_STATE["$path_item"]="$snapshot_state"
@@ -732,7 +732,7 @@ if [ "$GROUP_BATCH" = true ]; then
     _BATCH_SNAPSHOT_BASE_BLOB["$path_item"]="$snapshot_base_blob"
     _BATCH_SNAPSHOT_BLOB["$path_item"]="$snapshot_blob"
     [ "$snapshot_operation" = "unchanged" ] || BATCH_HAS_CHANGES=true
-  done < "$_batch_snapshots_file"
+  done 9< "$_batch_snapshots_file"
   # Observability for #7060: report, per path class, how many descriptors in
   # THIS run reached each non-"unchanged" snapshot operation. "unchanged" is
   # excluded — it is the expected steady state and not signal for either open
@@ -2480,7 +2480,7 @@ grouped_ownership_view_refresh() {
       echo "❌ grouped-isolated: could not compare ownership snapshot with current origin/main"
       return 1
     fi
-    while IFS= read -r -d '' file; do
+    while IFS= read -r -d '' -u 9 file; do
       [[ "$file" =~ ^data/jobs/by-crawler/[^/]+\.json$ ]] || continue
       changed_paths+=("$file")
       rm -f -- "$GROUPED_OWNERSHIP_VIEW_DIR/snapshot/$file"
@@ -2492,7 +2492,7 @@ grouped_ownership_view_refresh() {
       if git ls-tree -r --name-only "$remote_sha" -- "$file" 2>/dev/null | grep -Fxq "$file"; then
         present_paths+=("$file")
       fi
-    done < "$changed_file_list"
+    done 9< "$changed_file_list"
     if [ "${#present_paths[@]}" -gt 0 ]; then
       if ! run_bounded "$GIT_COMMIT_DATA_OWNERSHIP_VIEW_TIMEOUT_SECONDS" "extract changed crawler ownership slices" \
         bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/extract-tree-paths.sh" \

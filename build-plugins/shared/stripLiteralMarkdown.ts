@@ -14,7 +14,7 @@
  * with the Node assembler; all display scrubbing remains idempotent and safe
  * to call from any build plugin.
  */
-import { extractNarrativeJobTitle } from '../../scripts/lib/job-title-normalization.mjs';
+import { extractNarrativeJobTitle } from './job-title-normalization.mjs';
 import { stripJobTitleMarkdown, stripLiteralMarkdown, stripWholeMarkdownBoldWrapper } from './literalMarkdown';
 
 export { stripLiteralMarkdown, stripWholeMarkdownBoldWrapper } from './literalMarkdown';

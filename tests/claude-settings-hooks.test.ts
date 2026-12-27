@@ -31,8 +31,7 @@ function write(path: string, body: string) {
 }
 function run(command: string, dir: string, marker: string) {
   execFileSync('sh', ['-c', command], {
-    input: '{}',
-    stdio: ['pipe', 'pipe', 'pipe'],
+    stdio: ['ignore', 'pipe', 'pipe'],
     env: { ...process.env, CLAUDE_PROJECT_DIR: dir, MARKER: marker },
   });
 }

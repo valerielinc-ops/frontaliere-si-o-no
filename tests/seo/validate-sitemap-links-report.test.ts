@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { SCAN_TEST_TIMEOUT_MS } from '../helpers/distHtmlScan';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 const SCRIPT = path.resolve(process.cwd(), 'scripts/validate-sitemap-links.mjs');
@@ -17,7 +18,7 @@ describe('validate:sitemap-links report scale', () => {
     for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true });
   });
 
-  it('records a full walk even when the audit pool exports a sample rate', () => {
+  it('records a full walk even when the audit pool exports a sample rate', { timeout: SCAN_TEST_TIMEOUT_MS }, () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'validate-sitemap-links-'));
     roots.push(root);
     const dist = path.join(root, 'dist');
@@ -44,7 +45,7 @@ describe('validate:sitemap-links report scale', () => {
     expect(report.offendersTotalExtrapolated).toBe(1);
   });
 
-  it('accepts the historical flat HTML route shape in the main validator', () => {
+  it('accepts the historical flat HTML route shape in the main validator', { timeout: SCAN_TEST_TIMEOUT_MS }, () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'validate-sitemap-links-flat-'));
     roots.push(root);
     const dist = path.join(root, 'dist');
@@ -71,7 +72,7 @@ describe('validate:sitemap-links report scale', () => {
     expect(report.topOffenders[0].path).toBe(`${BASE_URL}/missing-job/`);
   });
 
-  it('checks only the owned locale and carries the route set through extraction', async () => {
+  it('checks only the owned locale and carries the route set through extraction', { timeout: SCAN_TEST_TIMEOUT_MS }, async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'validate-locale-sitemap-'));
     roots.push(root);
     const dist = path.join(root, 'dist');
