@@ -13,6 +13,9 @@ import {
 import { sectionTreePhysicalPath } from "./lib/ticino-tree-fanout.mjs";
 import { purgeCdnAssets } from "./lib/cdn-shell-assets.mjs";
 import { readJsonFile } from "./lib/read-large-json.mjs";
+import { planJobCantonRelocations } from "./lib/job-canton-relocation-plan.mjs";
+import { hasExactCanonicalHref } from "../build-plugins/shared/headLinkPatterns.ts";
+import { sourcePostingUrlHref } from "./lib/job-identity.mjs";
 import { positiveIntFromEnv } from "./lib/int-from-env.mjs";
 import { isFixtureJob } from "./lib/fixture-data-filter.mjs";
 import { activeJobLivenessExclusionReason } from "./lib/active-job-liveness.mjs";
@@ -226,8 +229,9 @@ async function getLiveBuildId() {
   return buildId;
 }
 
-async function fetchLiveText(url, { allowMissing = false } = {}) {
+async function fetchLiveText(url, { allowMissing = false, redirect = "follow" } = {}) {
   const response = await fetch(url, {
+    redirect,
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     headers: buildFastLaneRequestHeaders(
       "text/html,application/xml,text/plain;q=0.9,*/*;q=0.5",
@@ -341,6 +345,23 @@ function extractJobPosting(html) {
     }
   }
   return null;
+}
+
+export async function cantonHandoffIsLive(routes, readExactPage) {
+  const bridges = await Promise.all(routes.map(async ({ source, target }) => {
+    const destination = BASE_URL + target;
+    const page = await readExactPage(source);
+    return Boolean(page && hasExactCanonicalHref(page, destination)
+      && page.includes(`location.replace(${JSON.stringify(destination)} + window.location.search + window.location.hash)`));
+  }));
+  if (!bridges.length || bridges.some((confirmed) => !confirmed)) return false;
+  const targets = new Map(routes.map(({ target, ownerId }) => [target, ownerId]));
+  const destinations = await Promise.all([...targets].map(async ([target, ownerId]) => {
+    const page = await readExactPage(target);
+    return Boolean(page && hasExactCanonicalHref(page, BASE_URL + target)
+      && extractJobPosting(page)?.identifier?.value === ownerId);
+  }));
+  return destinations.every(Boolean);
 }
 
 function extractLink(html, rel) {
@@ -2433,6 +2454,39 @@ export async function runJobsFastPublish({
     pathsForJob,
   });
   const discoveredCount = discovered.length;
+  const cantonRelocationFile = path.join(rootDir, "data/job-canton-relocations.json");
+  const cantonMoves = fs.existsSync(cantonRelocationFile) ? readJsonFile(cantonRelocationFile) : [];
+  if (!Array.isArray(cantonMoves)) throw new Error("[jobs-fast] Expected an array of canton relocations");
+  const waitingForCantonHandoff = new Set();
+  if (cantonMoves.length > 0) {
+    const plan = planJobCantonRelocations({ moves: cantonMoves, activeJobs: validJobs });
+    const plannedRoutes = Map.groupBy(plan.active, ({ ownerId }) => ownerId);
+    const rejectedOwners = new Set(plan.rejected.map(({ ownerId }) => ownerId));
+    const rejectedSources = new Set(cantonMoves
+      .filter(({ ownerId }) => rejectedOwners.has(ownerId))
+      .map(({ sourcePostingUrl }) => sourcePostingUrlHref(sourcePostingUrl)));
+    for (const job of validJobs) {
+      const id = stableJobId(job);
+      if (rejectedOwners.has(id) || rejectedSources.has(sourcePostingUrlHref(job.url))) {
+        waitingForCantonHandoff.add(id);
+      }
+    }
+    const pending = new Set(discovered.map(({ id }) => id));
+    for (const [ownerId, routes] of plannedRoutes) {
+      // Non-pending movers are excluded from the synthetic parity sample.
+      if (!pending.has(ownerId)) {
+        waitingForCantonHandoff.add(ownerId);
+        continue;
+      }
+      const isLive = await cantonHandoffIsLive(routes, (route) =>
+        fetchLiveText(BASE_URL + route, { allowMissing: true, redirect: "manual" }).catch(() => null)
+      );
+      if (!isLive) waitingForCantonHandoff.add(ownerId);
+    }
+    if (waitingForCantonHandoff.size) {
+      console.log(`[jobs-fast] offers waiting for the full canton release: ${[...waitingForCantonHandoff].join(", ")}`);
+    }
+  }
   const discoveredIds = new Set(discovered.map((record) => record.id));
   const pendingIds = new Set(discoveredIds);
   const discoveredPagePlan = buildFastLaneExpectedPagePlan(
@@ -2476,6 +2530,7 @@ export async function runJobsFastPublish({
     );
   }
   const publishableDiscovered = discovered.filter((candidate) => {
+    if (waitingForCantonHandoff.has(candidate.id)) return false;
     const pageCount =
       (discoveredPagePlan.pagesById.get(candidate.id) || []).length;
     return (
@@ -2538,7 +2593,7 @@ export async function runJobsFastPublish({
   if (dryRun) {
     paritySample = await selectLiveParitySample(
       validJobs,
-      pendingIds,
+      new Set([...pendingIds, ...waitingForCantonHandoff]),
       pagePlanHelpers,
       fullBuildPathOwners,
     );
