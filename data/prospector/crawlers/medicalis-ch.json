@@ -1,0 +1,23 @@
+{
+  "companyKey": "medicalis-ch",
+  "companyName": "Medicalis SA",
+  "companyHost": "medicalis.ch",
+  "verifiedEmployerDomain": "medicalis.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.medicalis.ch/emploi/3231456933-infirmiere-en-cdi-ems-a-neuchatel-fr/"
+  ],
+  "detailTemplate": "/emploi/3231456933-infirmiere-en-cdi-ems-a-neuchatel-fr/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Infirmière en CDI - EMS à Neuchatel "
+  ],
+  "canton": "GE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-27T13:52:15.278Z",
+  "candidateKey": "medicalis@geneve"
+}

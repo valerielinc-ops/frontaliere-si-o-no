@@ -1,0 +1,26 @@
+{
+  "companyKey": "l-agence-ch",
+  "companyName": "L-Agence SA",
+  "companyHost": "l-agence.ch",
+  "verifiedEmployerDomain": "l-agence.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://l-agence.ch/emplois"
+  ],
+  "detailTemplate": "/emplois/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Temporaire · Aigle Constructeur métallique CFC ou avec expérience Aigle · Publiée le 09.12 Voir l’offre →",
+    "Fixe · Aigle Automaticien CFC ou avec expérience Aigle · Publiée le 09.12 Voir l’offre →",
+    "Fixe · Monthey Assistant·e administratif·ve Monthey · Publiée le 09.12 Voir l’offre →",
+    "Temporaire, mission longue · Monthey Menuisier pour travaux d’atelier CFC ou avec expérience Monthey · Publiée le 09.12 Voir l’offre →"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-27T13:51:15.288Z",
+  "candidateKey": "l-agence@monthey"
+}

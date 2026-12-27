@@ -1,0 +1,27 @@
+{
+  "companyKey": "stellen-profis-ch",
+  "companyName": "Stellenprofis Zürich AG",
+  "companyHost": "stellen-profis.ch",
+  "verifiedEmployerDomain": "stellen-profis.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.stellen-profis.ch/jobs/anlagen-und-apparatebauer"
+  ],
+  "detailTemplate": "/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 40,
+  "sampleTitles": [
+    "<path d=\"M24.9383 13.3749L18.614 7.00742C16.9249 5.32173 14.6361 4.375 12.2498 4.375C9.86344 4.375 7.5746 5.32173 5.88554 7.007",
+    "<path d=\"M24.9383 13.3749L18.614 7.00742C16.9249 5.32173 14.6361 4.375 12.2498 4.375C9.86344 4.375 7.5746 5.32173 5.88554 7.007",
+    "<path d=\"M24.9383 13.3749L18.614 7.00742C16.9249 5.32173 14.6361 4.375 12.2498 4.375C9.86344 4.375 7.5746 5.32173 5.88554 7.007",
+    "<path d=\"M24.9383 13.3749L18.614 7.00742C16.9249 5.32173 14.6361 4.375 12.2498 4.375C9.86344 4.375 7.5746 5.32173 5.88554 7.007",
+    "<path d=\"M24.9383 13.3749L18.614 7.00742C16.9249 5.32173 14.6361 4.375 12.2498 4.375C9.86344 4.375 7.5746 5.32173 5.88554 7.007"
+  ],
+  "canton": "AG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-27T14:02:58.062Z",
+  "candidateKey": "stellenprofis-zurich@zurich"
+}
