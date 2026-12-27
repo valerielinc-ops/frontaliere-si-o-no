@@ -69,17 +69,22 @@ function stemsOf(text: string): string[] {
   return stems;
 }
 
-const contentStems = (phrase: string): string[] =>
-  normalizeSearchText(phrase).split(' ').filter((word) => word && !STOPWORDS.has(word)).map(stem);
+const contentWords = (phrase: string): string[] =>
+  normalizeSearchText(phrase).split(' ').filter((word) => word && !STOPWORDS.has(word));
+const contentStems = (phrase: string): string[] => contentWords(phrase).map(stem);
 
-/** A way of saying one idea: every one of its words must be found. */
-interface Phrase { words: string[]; weight: number }
+/**
+ * A way of saying one idea: every one of its words must be found. `typed` holds
+ * the words as written, for the words the visitor typed.
+ */
+interface Phrase { words: string[]; weight: number; typed?: string[] }
 
 const GROUPS = SYNONYM_GROUPS.map((group) => group.map(contentStems));
 
 /** Split a query into ideas, each with the phrases that satisfy it. */
 function queryIdeas(query: string): Phrase[][] {
-  const words = contentStems(query);
+  const typedWords = contentWords(query);
+  const words = typedWords.map(stem);
   const ideas: Phrase[][] = [];
   for (let i = 0; i < words.length;) {
     let best: { group: string[][]; length: number } | null = null;
@@ -93,12 +98,12 @@ function queryIdeas(query: string): Phrase[][] {
     if (best) {
       const typed = words.slice(i, i + best.length);
       ideas.push([
-        { words: typed, weight: 1 },
+        { words: typed, weight: 1, typed: typedWords.slice(i, i + best.length) },
         ...best.group.filter((phrase) => phrase.join(' ') !== typed.join(' ')).map((phrase) => ({ words: phrase, weight: 0.8 })),
       ]);
       i += best.length;
     } else {
-      ideas.push([{ words: [words[i]], weight: 1 }]);
+      ideas.push([{ words: [words[i]], weight: 1, typed: [typedWords[i]] }]);
       i += 1;
     }
   }
@@ -106,20 +111,21 @@ function queryIdeas(query: string): Phrase[][] {
 }
 
 /** 1 for the same word, less for a longer word that starts with or contains it. */
-function wordQuality(word: string, tokens: readonly string[]): number {
+function wordQuality(word: string, tokens: readonly string[], typed: string): number {
   let best = 0;
   for (const token of tokens) {
     if (token === word) return 1;
     // Short words ("g", "cv") count only when whole.
     if (word.length >= 3 && token.startsWith(word)) best = Math.max(best, 0.6);
-    // German compounds: "grenzubergang" inside a longer word.
-    else if (word.length >= 6 && token.includes(word)) best = Math.max(best, 0.4);
+    // German compounds: "grenzubergang" inside a longer word. The word as typed:
+    // the stem of "lettera" is inside "newsletter", the word is not.
+    else if (word.length >= 6 && token.includes(typed)) best = Math.max(best, 0.4);
   }
   return best;
 }
 
 const phraseQuality = (phrase: Phrase, tokens: readonly string[]): number =>
-  phrase.weight * Math.min(...phrase.words.map((word) => wordQuality(word, tokens)));
+  phrase.weight * Math.min(...phrase.words.map((word, i) => wordQuality(word, tokens, phrase.typed?.[i] ?? word)));
 
 const KIND_BOOST: Record<SearchKind, number> = { tool: 10, guide: 10, place: 8, glossary: 3, article: 0 };
 

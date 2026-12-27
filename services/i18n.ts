@@ -789,7 +789,9 @@ export function getCantonI18nParams(cantonCode: string = 'TI'): Record<string, s
 
 export function useTranslation() {
  const [locale] = useLocale();
- return { t, locale, setLocale };
+ // `t` non cambia mai identità: chi memorizza testo tradotto deve avere
+ // `revision` fra le dipendenze, che sale quando arrivano altri dizionari.
+ return { t, locale, setLocale, revision: getLocaleTick() };
 }
 
 // ─── Locale Labels ───────────────────────────────────────────

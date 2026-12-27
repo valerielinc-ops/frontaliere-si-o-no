@@ -95,7 +95,7 @@ const KpiCard = ({ title, value, subtext, icon: Icon, colorClass }: any) => (
 );
 
 const ComparisonChartBase: React.FC<Props> = ({ result, inputs, isDarkMode, isFocusMode }) => {
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const chart = useChartColors(isDarkMode ?? false);
  const [activeTab, setActiveTab] = useState<'overview' | 'breakdown' | 'projection' | 'breakeven'>('overview');
  const [analysisMode, setAnalysisMode] = useState<'NET' | 'TAX'>('NET');
@@ -198,7 +198,7 @@ const ComparisonChartBase: React.FC<Props> = ({ result, inputs, isDarkMode, isFo
  } catch {
  return [];
  }
- }, [inputs, ticinoWithholdingTaxYear, analysisMode]);
+ }, [inputs, ticinoWithholdingTaxYear, analysisMode, translationRevision]);
 
  // KPI Calculations
  const effectiveTaxRateCH = ((chResident.taxes / chResident.grossIncome) * 100).toFixed(1);

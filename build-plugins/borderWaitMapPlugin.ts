@@ -912,6 +912,7 @@ export function renderPage(opts: {
     jsonLdScripts: [breadcrumbLd, mapLd, faqLd],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'guida', activeSubTab: 'border' },
   });
 
   return { urlPath, html, wordCount };

@@ -7,6 +7,7 @@ const JOB_BOARD_SOURCE = fs.readFileSync(path.join(ROOT, 'components/community/J
 
 describe('job-board catalog loading after the first listing paint', () => {
   it('schedules the authoritative shard after the first-page paint, independently of interaction', () => {
+    // Except the national one on a phone under the static listing: see below.
     const runStart = JOB_BOARD_SOURCE.indexOf('const run = async (): Promise<void> => {');
     const runEnd = JOB_BOARD_SOURCE.indexOf('// On a seeded detail page', runStart);
     const run = JOB_BOARD_SOURCE.slice(runStart, runEnd);
@@ -36,6 +37,15 @@ describe('job-board catalog loading after the first listing paint', () => {
     expect(JOB_BOARD_SOURCE).not.toContain('navigator.userActivation?.hasBeenActive');
     expect(JOB_BOARD_SOURCE).not.toContain("'pointerdown', 'keydown', 'wheel', 'touchstart', 'focusin'");
     expect(JOB_BOARD_SOURCE).toContain('if (jobBoardInteractionSeenRef.current)');
+  });
+
+  it('holds only the national catalog, and only while the static listing owns the page', () => {
+    const app = fs.readFileSync(path.join(ROOT, 'App.tsx'), 'utf8');
+    expect(app).toContain('snapshotOwnsBody={jobBoardStaticFallback}');
+    expect(JOB_BOARD_SOURCE).toContain('const catalogAwaitsReader = snapshotOwnsBody && deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved;');
+    expect(JOB_BOARD_SOURCE).toContain('if (targetCanton === AGGREGATE_CANTON_CODE && catalogAwaitsReaderRef.current) await waitForCatalogDemand();');
+    // A dependency of the load effect would restart the whole load.
+    expect(JOB_BOARD_SOURCE).toContain('}, [locale, initialFilterCanton, catalogAttempt]);');
   });
 
   it('releases the catalog after the triggering input has a paint opportunity', () => {

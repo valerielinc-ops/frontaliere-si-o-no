@@ -533,7 +533,7 @@ export const SEO_ARTICLE_SHELL_RESERVE_CSS =
  * for why the layer matters.
  */
 export const TAILWIND_THEME_TOKENS_RESERVE_CSS =
-  ':root{--aspect-video:16/9;--container-2xl:42rem;--container-3xl:48rem;--container-4xl:56rem;--container-5xl:64rem;--container-6xl:72rem;--container-7xl:80rem;--font-display:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;--font-weight-bold:700;--font-weight-light:300;--font-weight-medium:500;--font-weight-normal:400;--font-weight-semibold:600;--leading-relaxed:1.625;--leading-snug:1.375;--leading-tight:1.25;--spacing:.25rem;--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-3xl:1.875rem;--text-3xl--line-height:1.2;--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--text-9xl:8rem;--text-9xl--line-height:1;--text-base:1rem;--text-base--line-height:1.5;--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--tracking-tight:-.025em;--tracking-wide:.025em;--tracking-wider:.05em}';
+  ':root{--aspect-video:16/9;--container-2xl:42rem;--container-3xl:48rem;--container-4xl:56rem;--container-5xl:64rem;--container-6xl:72rem;--container-7xl:80rem;--font-display:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;--font-sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;--font-weight-bold:700;--font-weight-light:300;--font-weight-medium:500;--font-weight-normal:400;--font-weight-semibold:600;--leading-relaxed:1.625;--leading-snug:1.375;--leading-tight:1.25;--spacing:.25rem;--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-3xl:1.875rem;--text-3xl--line-height:1.2;--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--text-9xl:8rem;--text-9xl--line-height:1;--text-base:1rem;--text-base--line-height:1.5;--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--tracking-tight:-.025em;--tracking-wide:.025em;--tracking-wider:.05em}';
 
 /**
  * Tailwind PREFLIGHT subset, mirrored from the ASYNC `index.css` `@layer base`
@@ -582,6 +582,35 @@ export const TAILWIND_PREFLIGHT_RESERVE_CSS =
   'ol,ul,menu{list-style:none}' +
   'img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}' +
   'img,video{max-width:100%;height:auto}';
+
+/**
+ * The `.hn-*` classes of the served hub sub-nav (shared/hubChrome.ts): same
+ * geometry and colours as the bar the app mounts, from the first paint. In
+ * `@layer base`, so the `@apply` rules of `index.css` take over when they land.
+ * The colour tokens come from CRITICAL_SEMANTIC_TOKENS_CSS, dark ones included.
+ */
+export const HUB_SUBNAV_CRITICAL_CSS =
+  '.hn{border-top:1px solid var(--color-edge);background-color:var(--color-surface);font-family:var(--font-sans)}' +
+  '.hn-w{max-width:var(--container-7xl);margin-inline:auto;padding:.5rem 1rem}' +
+  '.hn-r{position:relative}' +
+  '.hn-r::after{content:"";pointer-events:none;position:absolute;inset-block:0;right:0;width:2rem;background:linear-gradient(to left in oklab,var(--color-surface),transparent)}' +
+  '.hn-l{display:flex;gap:.375rem;overflow-x:auto;padding:.25rem 2rem .25rem 0;scrollbar-width:none}' +
+  '.hn-l::-webkit-scrollbar{display:none}' +
+  '.hn-a{display:flex;flex-shrink:0;align-items:center;gap:.5rem;min-height:44px;padding:.5rem .75rem;border-radius:.75rem;font-size:var(--text-sm);line-height:var(--text-sm--line-height);font-weight:600;text-decoration:none;color:var(--color-tab-inactive-text)}' +
+  '.hn-a:where([aria-current]){color:var(--color-tab-active-text);background-color:var(--color-tab-active-bg);box-shadow:0 0 0 2px var(--color-tab-active-border)}' +
+  '.hn-a svg{flex-shrink:0;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+  '.hn-a span{line-height:var(--leading-tight);text-align:center;white-space:nowrap}' +
+  '@media(min-width:40rem){.hn-w{padding-inline:1.5rem}}' +
+  '@media(min-width:48rem){' +
+    '.hn-w{padding-block:.75rem}' +
+    '.hn-r{position:static}' +
+    '.hn-r::after{display:none}' +
+    '.hn-l{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));overflow-x:visible;padding-right:0}' +
+    '.hn-a{flex-direction:column;flex-shrink:1;gap:.125rem;min-height:0;padding:.375rem .25rem}' +
+    '.hn-a svg{width:18px;height:18px}' +
+    '.hn-a span{width:100%;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}' +
+  '}' +
+  '@media(min-width:64rem){.hn-w{padding-inline:2rem}}';
 
 /**
  * `seo-static.css` applies this body stack to static pages. Keep the same
@@ -721,6 +750,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
   '.h-auto{height:auto}' +
   '.h-full{height:100%}' +
   '.min-h-11{min-height:calc(var(--spacing)*11)}' +
+  '.min-h-14{min-height:calc(var(--spacing)*14)}' +
   '.min-h-\\[44px\\]{min-height:44px}' +
   '.w-1\\.5{width:calc(var(--spacing)*1.5)}' +
   '.w-2\\.5{width:calc(var(--spacing)*2.5)}' +
@@ -783,6 +813,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
   '.p-5{padding:calc(var(--spacing)*5)}' +
   '.p-6{padding:calc(var(--spacing)*6)}' +
   '.px-1{padding-inline:calc(var(--spacing)*1)}' +
+  '.px-2{padding-inline:calc(var(--spacing)*2)}' +
   '.px-2\\.5{padding-inline:calc(var(--spacing)*2.5)}' +
   '.px-3{padding-inline:calc(var(--spacing)*3)}' +
   '.px-3\\.5{padding-inline:calc(var(--spacing)*3.5)}' +
@@ -810,6 +841,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
   '.text-left{text-align:left}' +
   '.text-right{text-align:right}' +
   '.font-display{font-family:var(--font-display)}' +
+  '.font-sans{font-family:var(--font-sans)}' +
   '.text-2xl{font-size:var(--text-2xl);line-height:var(--text-2xl--line-height)}' +
   '.text-3xl{font-size:var(--text-3xl);line-height:var(--text-3xl--line-height)}' +
   '.text-4xl{font-size:var(--text-4xl);line-height:var(--text-4xl--line-height)}' +
@@ -896,6 +928,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
     '.sm\\:p-7{padding:calc(var(--spacing)*7)}' +
     '.sm\\:p-8{padding:calc(var(--spacing)*8)}' +
     '.sm\\:p-10{padding:calc(var(--spacing)*10)}' +
+    '.sm\\:px-3{padding-inline:calc(var(--spacing)*3)}' +
     '.sm\\:px-6{padding-inline:calc(var(--spacing)*6)}' +
     '.sm\\:text-2xl{font-size:var(--text-2xl);line-height:var(--text-2xl--line-height)}' +
     '.sm\\:text-3xl{font-size:var(--text-3xl);line-height:var(--text-3xl--line-height)}' +
@@ -917,6 +950,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
   '@media(min-width:48rem){' +
     '.md\\:static{position:static}' +
     '.md\\:line-clamp-2{-webkit-line-clamp:2;-webkit-box-orient:vertical;display:-webkit-box;overflow:hidden}' +
+    '.md\\:flex{display:flex}' +
     '.md\\:grid{display:grid}' +
     '.md\\:hidden{display:none}' +
     '.md\\:h-\\[18px\\]{height:18px}' +
@@ -926,7 +960,9 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
     '.md\\:shrink{flex-shrink:1}' +
     '.md\\:grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}' +
     '.md\\:flex-col{flex-direction:column}' +
+    '.md\\:justify-start{justify-content:flex-start}' +
     '.md\\:gap-0\\.5{gap:calc(var(--spacing)*.5)}' +
+    '.md\\:gap-1\\.5{gap:calc(var(--spacing)*1.5)}' +
     '.md\\:overflow-x-visible{overflow-x:visible}' +
     '.md\\:px-1{padding-inline:calc(var(--spacing)*1)}' +
     '.md\\:py-1\\.5{padding-block:calc(var(--spacing)*1.5)}' +
@@ -997,7 +1033,7 @@ export const CRITICAL_CSS =
   // copies retained here: they stabilize UA and utility-driven geometry before
   // the real stylesheet arrives. The whole-sheet mirror remains async; the
   // targeted reserves above complete the first-paint geometry contract.
-  `@layer base{${TAILWIND_THEME_TOKENS_RESERVE_CSS}${TAILWIND_PREFLIGHT_RESERVE_CSS}${TAILWIND_UTILITY_RESERVE_CSS}}` +
+  `@layer base{${TAILWIND_THEME_TOKENS_RESERVE_CSS}${TAILWIND_PREFLIGHT_RESERVE_CSS}${TAILWIND_UTILITY_RESERVE_CSS}${HUB_SUBNAV_CRITICAL_CSS}}` +
   SEO_STATIC_BODY_FONT_RESERVE_CSS +
   CRITICAL_SEMANTIC_TOKENS_CSS +
   CRITICAL_DARK_MODE_RULES_CSS +

@@ -2538,6 +2538,20 @@ input[type=number] { -moz-appearance: textfield; }
   .ev-faq-q { @apply cursor-pointer font-semibold text-heading; }
   .ev-faq-a { @apply mt-2 text-sm leading-6 text-body; }
 
+  /* Static hub sub-nav (build-plugins/shared/hubChrome.ts): the utilities of
+     <SubTabNav> under short names. criticalCss.ts holds the first-paint copy. */
+  .hn { @apply border-t border-edge bg-surface font-sans; }
+  .hn-w { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-3; }
+  .hn-r { @apply relative md:static; }
+  .hn-r::after { content: ''; @apply pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-surface to-transparent md:hidden; }
+  .hn-l { @apply flex md:grid md:grid-cols-8 gap-1.5 overflow-x-auto md:overflow-x-visible pr-8 md:pr-0 py-1; scrollbar-width: none; }
+  .hn-l::-webkit-scrollbar { display: none; }
+  .hn-a { @apply flex items-center md:flex-col gap-2 md:gap-0.5 px-3 md:px-1 py-2 md:py-1.5 min-h-[44px] md:min-h-0 rounded-xl text-sm font-semibold transition-[color,background-color,border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 shrink-0 md:shrink; }
+  .hn-a:where(:not([aria-current])) { @apply text-tab-inactive-text hover:bg-tab-hover-bg; }
+  .hn-a:where([aria-current]) { @apply bg-tab-active-bg text-tab-active-text ring-2 ring-tab-active-border; }
+  .hn-a svg { @apply shrink-0 w-4 h-4 md:w-[18px] md:h-[18px]; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hn-a span { @apply leading-tight text-center whitespace-nowrap md:whitespace-normal md:w-full md:line-clamp-2; }
+
   /* Event detail page (renderEventDetailPage / renderLocationCard) */
   .ev-wrap3 { @apply mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8; }
   .ev-crumb { @apply mb-4 text-sm text-muted; }

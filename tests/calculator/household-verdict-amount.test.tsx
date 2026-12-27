@@ -83,17 +83,28 @@ describe('nucleo familiare e altro genitore', () => {
     expect(withOtherParentDefault(DEFAULT_INPUTS)).toBe(DEFAULT_INPUTS);
   });
 
-  it('se l’altro genitore lavora in Italia non somma l’assegno svizzero', () => {
+  it('se l’altro genitore lavora in Italia conta l’assegno alla famiglia, non alla busta paga', () => {
     const working = { ...family, spouseWorks: true };
-    const inItaly = calculateSimulation(withOtherParentDefault(working));
-    const inSwitzerland = calculateSimulation({ ...working, otherParentWork: 'CH' });
-    expect(inItaly.itResident.familyAllowance).toBe(0);
-    expect(inItaly.itResident.breakdown.some((item) => item.pending)).toBe(true);
-    expect(inItaly.itResident.details.notes).toContain('calc.notes.familyAllowanceDifferential');
-    expect(inSwitzerland.itResident.familyAllowance).toBeGreaterThan(0);
-    // Chi abita in Svizzera non e' toccato; senza risposta il motore resta com'era.
-    expect(inItaly.chResident.familyAllowance).toBe(inSwitzerland.chResident.familyAllowance);
-    expect(calculateSimulation(working).itResident.familyAllowance).toBe(inSwitzerland.itResident.familyAllowance);
+    for (const frontierWorkerType of ['NEW', 'OLD'] as const) {
+      const profile = { ...working, frontierWorkerType };
+      const inItaly = calculateSimulation(withOtherParentDefault(profile));
+      const inSwitzerland = calculateSimulation({ ...profile, otherParentWork: 'CH' });
+      const { itResident } = inItaly;
+      // Prudente: meno dell'importo svizzero (ritenuta massima tolta) e mai sopra il caso CH.
+      expect(itResident.familyAllowance).toBeGreaterThan(0.6 * inItaly.chResident.familyAllowance);
+      expect(itResident.familyAllowance).toBeLessThan(inItaly.chResident.familyAllowance);
+      expect(itResident.netIncomeAnnual).toBeLessThanOrEqual(inSwitzerland.itResident.netIncomeAnnual);
+      expect(inSwitzerland.itResident.netIncomeAnnual - itResident.netIncomeAnnual).toBeLessThan(600);
+      // Le righe tornano col netto, e la busta svizzera non contiene l'assegno.
+      const rows = itResident.breakdown.filter((item) => item.label !== 'calc.netAnnualIncome' && item.label !== 'calc.grossIncome');
+      expect(itResident.grossIncome + rows.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(itResident.netIncomeAnnual, 6);
+      expect(itResident.swissNetIncomeMonthlyCHF! * inItaly.monthsBasis)
+        .toBeLessThan(inSwitzerland.itResident.swissNetIncomeMonthlyCHF! * inItaly.monthsBasis);
+      expect(itResident.details.notes).toContain('calc.notes.familyAllowanceHousehold');
+      // Chi abita in Svizzera non e' toccato; senza risposta il motore resta com'era.
+      expect(inItaly.chResident.familyAllowance).toBe(inSwitzerland.chResident.familyAllowance);
+      expect(calculateSimulation(profile).itResident.familyAllowance).toBe(inSwitzerland.itResident.familyAllowance);
+    }
   });
 
   it('il link condiviso conserva la risposta e il nucleo, anche se torna a 1', () => {
@@ -135,6 +146,24 @@ describe('importi e verdetto', () => {
     expect(screen.getByRole('status').textContent).toBe('85000.5');
     fireEvent.blur(input);
     expect(input.value).toBe(formatAmount(85000.5));
+  });
+
+  // Entrando con il Tab il browser seleziona tutto; il passaggio al testo senza
+  // punti perdeva la selezione e «85000» si accodava a «75000» (1.000.000).
+  it('entrando da tastiera il contenuto resta selezionato, con un clic no', () => {
+    const Field = () => {
+      const [value, setValue] = useState(75_000);
+      return <AmountInput aria-label="salario" value={value} onValueChange={setValue} />;
+    };
+    render(<Field />);
+    const input = screen.getByLabelText('salario') as HTMLInputElement;
+    act(() => input.focus());
+    expect([input.value, input.selectionStart, input.selectionEnd]).toEqual(['75000', 0, 5]);
+
+    act(() => input.blur());
+    fireEvent.pointerDown(input);
+    act(() => input.focus());
+    expect(input.selectionStart).toBe(input.selectionEnd);
   });
 
   it('nessun vincitore senza stipendio o senza affitto in Svizzera', () => {

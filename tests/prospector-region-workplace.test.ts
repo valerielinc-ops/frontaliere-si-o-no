@@ -72,6 +72,50 @@ describe('an ad that names an area instead of a town', () => {
     expect(resolveLabel('Arbeitsort - Zürich - Oerlikon').geography).toMatchObject({ canton: 'ZH' });
   });
 
+  // 2026-12-27: «Project Manager/in New York City», «Arbeitsort - Ausland»,
+  // was published on the employer's Luzern address.
+  it.each([
+    'Ausland',
+    'im Ausland',
+    'Estero',
+    'Konstanz, Deutschland',
+    '78462 Konstanz, Deutschland',
+    'Landstrasse 1, 9490 Vaduz, Liechtenstein',
+  ])('never places «%s» on the employer address', (workplace) => {
+    expect(resolveLabel(`Arbeitsort - ${workplace}`))
+      .toMatchObject({ geography: null, explicitlyForeign: true, hasDeclaredLocation: true });
+  });
+
+  it.each([
+    'Coop, Gwattstrasse 15, 8808 Pfäffikon SZ',
+    'Denner AG, Filiale 580 Bremgarten, Zugerstrasse 3, 5620 Bremgarten AG',
+    '8767 Elm GL',
+    'Zürich und Konstanz, Deutschland',
+    'Basel, Grenze zu Deutschland',
+    'Deutschland, Schweiz',
+  ])('does not read «%s» as abroad', (workplace) => {
+    expect(resolveLabel(`Arbeitsort - ${workplace}`).explicitlyForeign).toBe(false);
+  });
+
+  it.each([
+    ['Zürich', 'Ausland'],
+    ['Ausland', 'Zürich'],
+    ['Zürich', 'Konstanz, Deutschland'],
+    ['Zürich', 'Deutschland'],
+  ])('keeps the Swiss workplace of an ad that lists «%s» and «%s»', (first, second) => {
+    expect(resolveLabel(`Arbeitsort - ${first}\nArbeitsort - ${second}`))
+      .toMatchObject({ geography: { location: 'Zürich', canton: 'ZH' }, explicitlyForeign: false });
+  });
+
+  it('does not let a German town with a Swiss namesake outweigh an abroad line', () => {
+    expect(resolveLabel('Arbeitsort - Rheinfelden, Deutschland\nArbeitsort - Ausland'))
+      .toMatchObject({ geography: null, explicitlyForeign: true });
+  });
+
+  it('does not disown an ad with a Swiss street address beside an abroad line', () => {
+    expect(resolveLabel('Arbeitsort - 8000 Zürich\nArbeitsort - Ausland').explicitlyForeign).toBe(false);
+  });
+
   it('does the same for a region written in a structured field', () => {
     expect(resolveDetailOrListingSwissGeography(
       {}, { location: 'Ostschweiz' }, { officialEmployerSiteLocation: employer },
@@ -103,6 +147,15 @@ describe('the second geography check of a spec parser', () => {
     expect(parserPlacement(fields)).toMatchObject({ location: fields.location, canton: fields.canton });
   });
 
+  it('refuses a runtime verdict on a row that carries a foreign country', () => {
+    const row = { location: 'Region Aargau', canton: 'AG', locationEvidence: { source: 'offer' } };
+    expect(resolveSpecRowSwissGeography({ ...row, addressCountry: 'DE' })).toBeNull();
+    expect(resolveSpecRowSwissGeography({ ...row, country: 'Deutschland' })).toBeNull();
+    for (const addressCountry of ['CH', 'Schweiz', 'Suisse', 'Svizzera', 'Switzerland', '']) {
+      expect(resolveSpecRowSwissGeography({ ...row, addressCountry })).toMatchObject({ canton: 'AG' });
+    }
+  });
+
   it('judges a row without a runtime verdict as before', () => {
     const row = { location: 'Region Aargau', addressLocality: 'Region Aargau', addressRegion: 'AG' };
     expect(resolveSourceBackedSwissGeography(row)).toBeNull();
@@ -123,7 +176,8 @@ describe('the second geography check of a spec parser', () => {
     const diverging = files.filter((file) => {
       const source = fs.readFileSync(file, 'utf8');
       return /\brunSpecInProduction\b/.test(source)
-        && /\bresolveSourceBackedSwissGeography\(\s*listing\b/.test(source);
+        // The row as it is, or a copy that keeps the row's own `location`.
+        && /\bresolveSourceBackedSwissGeography\(\s*(?:listing\b|\{\s*\.\.\.listing\b(?![^}]*\blocation:))/.test(source);
     });
     expect(diverging.map((file) => path.basename(file))).toEqual([]);
   });

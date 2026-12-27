@@ -122,6 +122,32 @@ describe('declared brand relabel', () => {
     expect(result.refreshed).toBeGreaterThanOrEqual(2);
   });
 
+  it('keeps a slug that already carries the label, unless the caller asks for the title-derived one', () => {
+    const labels = new Map([['ipersonal', 'MediPersonal']]);
+    // The registry pin of a posting whose title later gained its workload.
+    const pinned = 'fachmann-frau-gesundheit-efz-medipersonal-region-evilard-be';
+    const row = () => ({
+      companyKey: 'ipersonal',
+      company: 'MediPersonal',
+      sourceLang: 'de',
+      titleByLocale: { de: 'Fachmann/frau Gesundheit EFZ 80-100 %' },
+      location: 'Region Evilard (BE)',
+      slug: pinned,
+      slugByLocale: { de: pinned },
+    });
+
+    const active = row();
+    expect(refreshDeclaredBrandSlugs([active], labels).refreshed).toBe(0);
+    expect(active.slugByLocale.de).toBe(pinned);
+    expect(active.slug).toBe(pinned);
+
+    const archived = row();
+    refreshDeclaredBrandSlugs([archived], labels, { keepBrandedSlugs: false });
+    expect(archived.slugByLocale.de).toBe(
+      'fachmann-frau-gesundheit-efz-80-100-medipersonal-region-evilard-be',
+    );
+  });
+
   it('syncs the flat slug only to its validated pre-refresh locale owner', () => {
     const labels = new Map([['ipersonal', 'IPERSONAL']]);
     const job = {

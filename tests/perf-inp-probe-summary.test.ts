@@ -177,11 +177,13 @@ describe('scroll probe summary', () => {
 });
 
 describe('inp probe workflow', () => {
- it('enforces the scroll limits only on request, never on a pull request', () => {
+ it('enforces the scroll limits on the schedule and on request, never on a pull request', () => {
  const workflow = YAML.parse(readFileSync('.github/workflows/inp-interaction-probe.yml', 'utf8'));
  const step = workflow.jobs.probe.steps.find((s: { name: string }) => s.name === 'Probe');
- // A pull_request event carries no inputs, so ENFORCE falls back to 'false'.
- expect(step.env.ENFORCE).toBe("${{ github.event.inputs.enforce || 'false' }}");
+ // Nothing else runs the probe on its own.
+ expect(workflow.on.schedule).toEqual([{ cron: '20 5 * * 4' }]);
+ // A pull_request event is not the schedule and carries no inputs, so ENFORCE falls back to 'false'.
+ expect(step.env.ENFORCE).toBe("${{ github.event_name == 'schedule' || github.event.inputs.enforce || 'false' }}");
  expect(workflow.on.workflow_dispatch.inputs.enforce.default).toBe(false);
  const enforcing = step.run.split('\n').filter((line: string) => line.includes('--enforce'));
  expect(enforcing).toEqual(['if [ "$ENFORCE" = "true" ]; then probe_args+=(--enforce); fi']);
