@@ -231,6 +231,18 @@ describe('section shard push gate', () => {
     expect([commits(), published().job]).toEqual(['1', 'c']);
   }, 120_000);
 
+  it('says so when it replaces a shard it could not clone', () => {
+    const warning = 'the published tree could not be cloned — replacing it without comparing the file counts';
+    const first = push(FIRST);
+    expect(first.output).not.toContain(warning);
+    expect(push({ ...FIRST, job: active('b') }).output).not.toContain(warning);
+    // No published count to compare with: the shrink guard has nothing to say.
+    const orphan = push({ job: active('c') }, { gitShim: failing('*" clone "*', 99) });
+    expect(orphan.status, orphan.output).toBe(0);
+    expect(orphan.output).toContain(`::warning::uri-en shard: ${warning}`);
+    expect(Object.keys(published()).sort()).toEqual(['', 'job']);
+  }, 120_000);
+
   it.each(['delta', 'full'])('never replaces a commit it did not see while the branch cannot be read (%s)', (mode) => {
     seed();
     const { theirs, lands } = otherWriter();

@@ -248,6 +248,7 @@ main_push_gate() {
     read -r tip _ < "$tip_file" || true
     main_tip="$tip"
     main_lease=''
+    if [ -n "$tip" ] && [ -z "$base" ]; then echo "::warning::$section-$loc shard: the published tree could not be cloned — replacing it without comparing the file counts"; fi
   elif [ -n "$base" ] && GIT_NO_LAZY_FETCH=1 git -C "$dir" cat-file -e "$base^{commit}" 2>/dev/null; then
     main_tip="$base"
     main_lease="$base"
@@ -258,8 +259,9 @@ main_push_gate() {
 }
 
 # publish_main <commit|resumable|pat|flatten> <label or message> [seed]
-# Every push of this script to main. Returns the push's own code; a second try
-# that would replace a commit it did not see ends the shard.
+# Every push of this script to main. Returns the push's own code. When the branch
+# could not be read before the first try or the second, the second ends the shard
+# rather than replace a commit that arrived in between.
 publish_main() {
   local kind="$1" text="$2" object="${3:-HEAD}" label="$section-$loc shard" checked="$main_lease" checked_tip="$main_tip" tree rc=0
   tree="$(git -C "$stage" rev-parse --verify "$object^{tree}")" || return 1
