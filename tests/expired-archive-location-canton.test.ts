@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { unambiguousArchivedCanton, withInferredCanton } from '../build-plugins/shared/archivedRecordCanton';
+import { archivedPostalLocationCorrection, unambiguousArchivedCanton, withInferredCanton } from '../build-plugins/shared/archivedRecordCanton';
+import { buildArchivedJobPosting } from '../build-plugins/shared/archivedJobPosting';
 import type { ExpiredArchiveRecordWithIdentity } from '../build-plugins/shared/expiredArchiveOwner';
 import { verifiedExpiredArchiveRoute } from '../build-plugins/shared/expiredArchiveOwner';
 import { resolveExpiredRouteForEmission } from '../build-plugins/shared/expiredArchiveRoute';
@@ -31,6 +32,45 @@ const row = (location: string, city: string, extra: Record<string, unknown> = {}
 const claims = (job: Row) => jobDetailOwnershipRouteClaimsFor(job, { expired: true })
   .filter((claim) => claim.locale === 'de');
 const emission = (job: Row) => resolveExpiredRouteForEmission(job, 'de', String(job.slugByLocale?.de));
+
+describe('archive content with a written postcode', () => {
+  it('corrects an archived Biel address while retaining the Wallis URL', () => {
+    const job = row('2503 Biel', 'biel', {
+      canton: 'VS', postalCode: '3989', addressLocality: 'Vallese', salaryCurrency: 'CHF',
+    });
+    const route = emission(job);
+    expect(route).toMatchObject({ kind: 'resolved', path: '/de/jobs-im-wallis/metzger-coop-biel/' });
+    const address = archivedPostalLocationCorrection(job);
+    expect(address).toEqual({ canton: 'BE', postalCode: '2503', locality: 'Biel' });
+    const schema = buildArchivedJobPosting({
+      title: 'Metzger 100%',
+      company: 'Coop',
+      expiredAt: '2026-12-22T00:00:00.000Z',
+      addressRegion: address?.canton,
+      addressLocality: address?.locality,
+      postalCode: address?.postalCode,
+    }, 'Closed vacancy', {
+      locale: 'de',
+      url: 'https://frontaliereticino.ch/de/jobs-im-wallis/metzger-coop-biel/',
+      now: new Date('2026-12-27T00:00:00.000Z'),
+    });
+    expect(schema?.jobLocation).toMatchObject({
+      address: { addressRegion: 'BE', postalCode: '2503', addressLocality: 'Biel/Bienne' },
+    });
+    expect(emission(job)).toEqual(route);
+  });
+
+  it.each([
+    { location: 'Biel' },
+    { location: '3989 Biel' },
+    { location: '2503 Biel / Sion' },
+    { country: 'FR' },
+    { streetAddress: 'Rue de la Gare 1' },
+    { canton: 'BE' },
+  ])('does not apply a correction with conflicting or insufficient evidence: %j', (fields) => {
+    expect(archivedPostalLocationCorrection({ location: '2503 Biel', canton: 'VS', ...fields })).toBeNull();
+  });
+});
 
 /** `slug` names no locale of its own, so a posting owns its leaf in all four. */
 const inAllLocales = (canton: 'VS' | 'SG', slug: string, id: string): Record<string, string> => Object.fromEntries(
