@@ -24,8 +24,16 @@ describe('Gasthof zum Schützen crawler parser', () => {
       expect(isGasthofschuetzenChJob({ company: 'Gasthof zum Schützen' })).toBe(true);
     });
 
-    it('matches by URL domain', () => {
-      expect(isGasthofschuetzenChJob({ url: 'https://hotelcareer.ch/jobs/123' })).toBe(true);
+    it('matches by the employer-specific Hotelcareer path', () => {
+      expect(isGasthofschuetzenChJob({
+        url: 'https://hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678',
+      })).toBe(true);
+    });
+
+    it('does not match a different Hotelcareer employer by domain alone', () => {
+      expect(isGasthofschuetzenChJob({
+        url: 'https://www.hotelcareer.ch/jobs/other-employer-123',
+      })).toBe(false);
     });
 
     it('rejects unrelated jobs', () => {

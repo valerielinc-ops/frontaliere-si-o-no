@@ -32,6 +32,7 @@ export const GASTHOFSCHUETZEN_CH_COMPANY_NAME = 'Gasthof zum Schützen';
 export const GASTHOFSCHUETZEN_CH_COMPANY_DOMAIN = 'hotelcareer.ch';
 
 const CAREER_URL = 'https://www.hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678';
+const GASTHOFSCHUETZEN_EMPLOYER_PATH = decodeURIComponent(new URL(CAREER_URL).pathname).toLowerCase();
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -41,6 +42,18 @@ function normalize(value = '') {
 
 function normalizeSpace(s = '') {
   return String(s || '').replace(/\s+/g, ' ').trim();
+}
+
+function isGasthofschuetzenEmployerUrl(rawUrl = '') {
+  try {
+    const url = new URL(rawUrl);
+    if (!isTrustedDomain(url.href)) return false;
+    const pathname = decodeURIComponent(url.pathname).replace(/\/+$/, '').toLowerCase();
+    return pathname === GASTHOFSCHUETZEN_EMPLOYER_PATH
+      || pathname.startsWith(`${GASTHOFSCHUETZEN_EMPLOYER_PATH}/`);
+  } catch {
+    return false;
+  }
 }
 
 /* ── Company Matchers ──────────────────────────────────────── */
@@ -56,13 +69,12 @@ export function isGasthofschuetzenChJob(job) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   const company = normalize(job?.company || '');
-  const url = normalize(job?.url || '');
 
   return (
     key === GASTHOFSCHUETZEN_CH_KEY ||
     key.startsWith('gasthofschuetzen-ch-') ||
     company.includes('gasthof zum schützen') ||
-    url.includes('hotelcareer.ch')
+    isGasthofschuetzenEmployerUrl(job?.url || '')
   );
 }
 
