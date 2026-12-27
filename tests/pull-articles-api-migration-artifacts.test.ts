@@ -635,6 +635,31 @@ describe('pull-articles-api: sitemap/slug-map source parity', () => {
     expect(readPub(dir, 'rss.xml')).toBe('keep the current feed');
   });
 
+  it('sitemaps-only check validates the sitemap surface without requiring unrelated artifacts', async () => {
+    routes = baseRoutes();
+    const manifest = JSON.parse(routes['manifest.json'] as string);
+    delete manifest.files[BLOG_CREDITS_PATH];
+    delete manifest.files[CANTON_ARTICLES_PATH];
+    delete manifest.counts.cantonArticles;
+    manifest.files[DISCOVERY_ARTICLES_PATH] = Buffer.byteLength('{"unrelated":true}');
+    manifest.counts.discoveryArticles = 0;
+    routes['manifest.json'] = JSON.stringify(manifest);
+    delete routes[BLOG_CREDITS_PATH];
+    delete routes[CANTON_ARTICLES_PATH];
+    delete routes[DISCOVERY_ARTICLES_PATH];
+    const dir = makeCheckout();
+    const before = readPub(dir, 'sitemap-blog.xml');
+
+    const result = await run(dir, ['--sitemaps-only', '--check']);
+
+    expect(result.code).toBe(0);
+    expect(result.out).toContain('--check: validated 3 sitemaps, wrote nothing');
+    expect(result.out).not.toContain(CANTON_ARTICLES_PATH);
+    expect(result.out).not.toContain(BLOG_CREDITS_PATH);
+    expect(result.out).not.toContain(DISCOVERY_ARTICLES_PATH);
+    expect(readPub(dir, 'sitemap-blog.xml')).toBe(before);
+  });
+
   it('refuses to rewrite sitemaps when the checkout lacks the index exclusions ledger', async () => {
     routes = baseRoutes(PUBLISHED_SLUGS_A_B);
     const dir = makeCheckout({

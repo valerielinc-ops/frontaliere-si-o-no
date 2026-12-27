@@ -85,6 +85,8 @@ const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const CHECK_ONLY = process.argv.includes('--check');
 const SITEMAPS_ONLY = process.argv.includes('--sitemaps-only');
+const SITEMAP_SURFACE_CHECK_ONLY = CHECK_ONLY && SITEMAPS_ONLY;
+// The read-only sitemap check must not depend on unrelated published indexes.
 const BLOG_CREDITS_ARTIFACT = 'data/image-credits-blog.json';
 const SLUGS_ARTIFACT = 'slugs.json';
 const BLOG_GENERATED_EVIDENCE_SNAPSHOT = path.join(ROOT, 'data/published-blog-generated-image-evidence.json');
@@ -911,158 +913,165 @@ if (publishedSlugs.commit !== manifest.commit) {
 
 const staged = new Map();
 
-// Canton article registries are published as a JSON artifact because their
-// source stays in the corpus/R2 boundary rather than in this checkout. Keep
-// the manifest commit and byte count as the transport contract before the
-// cover-ledger sync consumes the article/image pairs.
-const cantonArticleCount = manifest.counts?.cantonArticles;
-const cantonArticlesBytes = manifest.files?.[PUBLISHED_CANTON_ARTICLES_ARTIFACT];
-if (!Number.isSafeInteger(cantonArticleCount) || cantonArticleCount < 0) {
-  fail(`manifest is missing a valid canton article count for ${PUBLISHED_CANTON_ARTICLES_ARTIFACT} — refusing`);
-}
-if (!Number.isSafeInteger(cantonArticlesBytes) || cantonArticlesBytes <= 0) {
-  fail(`manifest is missing a valid byte count for ${PUBLISHED_CANTON_ARTICLES_ARTIFACT} — refusing`);
-}
-let cantonArticlesRaw;
-try {
-  cantonArticlesRaw = await get(PUBLISHED_CANTON_ARTICLES_ARTIFACT);
-} catch (err) {
-  fail(`${PUBLISHED_CANTON_ARTICLES_ARTIFACT} unavailable: ${err.message}`);
-}
-if (Buffer.byteLength(cantonArticlesRaw, 'utf8') !== cantonArticlesBytes) {
-  failSnapshotMismatch(`${PUBLISHED_CANTON_ARTICLES_ARTIFACT} byte count differs from manifest — refusing`);
-}
-try {
-  parsePublishedCantonArticles(cantonArticlesRaw, {
-    label: PUBLISHED_CANTON_ARTICLES_ARTIFACT,
-    expectedCommit: manifest.commit,
-    expectedCount: cantonArticleCount,
-  });
-} catch (err) {
-  fail(`${err.message}`);
-}
-staged.set(path.join(ROOT, PUBLISHED_CANTON_ARTICLES_PATH), cantonArticlesRaw);
-log(`${PUBLISHED_CANTON_ARTICLES_ARTIFACT}: validated ${cantonArticleCount} articles`);
-
-// The public blog index carries the generated-image registry alongside the
-// reader-facing credit records. Keep that evidence pinned to the same manifest
-// commit and byte count as the article registry; the later cover-ledger sync
-// must never promote an inferred cover from a stale or truncated response.
-const creditsBytes = manifest.files?.[BLOG_CREDITS_ARTIFACT];
-if (!Number.isSafeInteger(creditsBytes) || creditsBytes <= 0) {
-  fail(`manifest is missing a valid byte count for ${BLOG_CREDITS_ARTIFACT} — refusing`);
-}
-
-let creditsRaw;
-try {
-  creditsRaw = await get(BLOG_CREDITS_ARTIFACT);
-} catch (err) {
-  fail(`${BLOG_CREDITS_ARTIFACT} unavailable: ${err.message}`);
-}
-if (Buffer.byteLength(creditsRaw, 'utf8') !== creditsBytes) {
-  failSnapshotMismatch(`${BLOG_CREDITS_ARTIFACT} byte count differs from manifest — refusing`);
-}
-
-let credits;
-try {
-  credits = JSON.parse(creditsRaw);
-} catch (err) {
-  fail(`${BLOG_CREDITS_ARTIFACT} is not valid JSON: ${err.message}`);
-}
-if (!credits || typeof credits !== 'object' || Array.isArray(credits)) {
-  fail(`${BLOG_CREDITS_ARTIFACT} has an invalid JSON contract — refusing`);
-}
-if (typeof credits.commit !== 'string') {
-  fail(`${BLOG_CREDITS_ARTIFACT} has an invalid JSON contract — refusing`);
-}
-if (credits.schema !== 1 || credits.section !== 'blog'
-  || !credits.generated || typeof credits.generated !== 'object' || Array.isArray(credits.generated)) {
-  fail(`${BLOG_CREDITS_ARTIFACT} does not match the pinned blog-index contract — refusing`);
-}
-if (credits.commit !== manifest.commit) {
-  failSnapshotMismatch(`${BLOG_CREDITS_ARTIFACT} does not match the pinned blog-index contract — refusing`);
-}
-const blogGeneratedRegistry = JSON.parse(fs.readFileSync(BLOG_GENERATED_IMAGE_REGISTRY, 'utf-8'));
-const blogGeneratedRegistryValidation = validateGeneratedImageRegistry(blogGeneratedRegistry, {
-  scope: 'article-hero',
-  allowLegacyVision: true,
-});
-if (!blogGeneratedRegistryValidation.valid) {
-  fail(`${BLOG_GENERATED_IMAGE_REGISTRY} is invalid: ${blogGeneratedRegistryValidation.errors.join('; ')}`);
-}
-const sharedGeneratedRegistry = fs.existsSync(SHARED_GENERATED_IMAGE_REGISTRY)
-  ? JSON.parse(fs.readFileSync(SHARED_GENERATED_IMAGE_REGISTRY, 'utf-8'))
-  : null;
-if (sharedGeneratedRegistry) {
-  const sharedGeneratedRegistryValidation = validateGeneratedImageRegistry(sharedGeneratedRegistry, {
-    allowLegacyVision: true,
-  });
-  if (!sharedGeneratedRegistryValidation.valid) {
-    fail(`${SHARED_GENERATED_IMAGE_REGISTRY} is invalid: ${sharedGeneratedRegistryValidation.errors.join('; ')}`);
+if (!SITEMAP_SURFACE_CHECK_ONLY) {
+  // Canton article registries are published as a JSON artifact because their
+  // source stays in the corpus/R2 boundary rather than in this checkout. Keep
+  // the manifest commit and byte count as the transport contract before the
+  // cover-ledger sync consumes the article/image pairs.
+  const cantonArticleCount = manifest.counts?.cantonArticles;
+  const cantonArticlesBytes = manifest.files?.[PUBLISHED_CANTON_ARTICLES_ARTIFACT];
+  if (!Number.isSafeInteger(cantonArticleCount) || cantonArticleCount < 0) {
+    fail(`manifest is missing a valid canton article count for ${PUBLISHED_CANTON_ARTICLES_ARTIFACT} — refusing`);
   }
-}
-for (const [imageUrl, record] of Object.entries(credits.generated)) {
-  const validation = validatePublishedBlogImageEvidence(imageUrl, record, {
-    legacyVisionRegistry: blogGeneratedRegistry,
-    legacyVisionRegistries: {
-      'article-hero': blogGeneratedRegistry,
-      place: sharedGeneratedRegistry,
-    },
-  });
-  const errors = [...validation.errors];
-  if (errors.length > 0) {
-    fail(`${BLOG_CREDITS_ARTIFACT} has invalid article image evidence for ${imageUrl}: ${errors.join('; ')}`);
+  if (!Number.isSafeInteger(cantonArticlesBytes) || cantonArticlesBytes <= 0) {
+    fail(`manifest is missing a valid byte count for ${PUBLISHED_CANTON_ARTICLES_ARTIFACT} — refusing`);
   }
-}
-staged.set(BLOG_GENERATED_EVIDENCE_SNAPSHOT, `${JSON.stringify({
-  schema: 1,
-  commit: credits.commit,
-  generated: credits.generated,
-}, null, 2)}\n`);
-log(`${BLOG_CREDITS_ARTIFACT}: validated ${Object.keys(credits.generated).length} article image evidence records`);
-
-// Discovery articles are optional until the corpus publisher starts emitting
-// the artifact. Once it is declared, the count, byte size, release pin, schema,
-// and freshness are all mandatory before the batch can write anything.
-const discoveryBytes = manifest.files?.[DISCOVERY_ARTICLES_ARTIFACT];
-const discoveryCount = manifest.counts?.discoveryArticles;
-const discoveryArtifactAbsent = discoveryBytes === undefined && discoveryCount === undefined;
-if (discoveryArtifactAbsent) {
-  log(`${DISCOVERY_ARTICLES_ARTIFACT}: not published yet — current newsletter behavior remains active`);
-} else {
-  if (!Number.isSafeInteger(discoveryBytes) || discoveryBytes <= 0) {
-    fail(`manifest is missing a valid byte count for ${DISCOVERY_ARTICLES_ARTIFACT} — refusing`);
-  }
-  if (!Number.isSafeInteger(discoveryCount) || discoveryCount < 0) {
-    fail(`manifest is missing a valid discoveryArticles count for ${DISCOVERY_ARTICLES_ARTIFACT} — refusing`);
-  }
-  let discoveryRaw;
+  let cantonArticlesRaw;
   try {
-    discoveryRaw = await get(DISCOVERY_ARTICLES_ARTIFACT);
+    cantonArticlesRaw = await get(PUBLISHED_CANTON_ARTICLES_ARTIFACT);
   } catch (err) {
-    fail(`${DISCOVERY_ARTICLES_ARTIFACT} unavailable: ${err.message}`);
+    fail(`${PUBLISHED_CANTON_ARTICLES_ARTIFACT} unavailable: ${err.message}`);
+  }
+  if (Buffer.byteLength(cantonArticlesRaw, 'utf8') !== cantonArticlesBytes) {
+    failSnapshotMismatch(`${PUBLISHED_CANTON_ARTICLES_ARTIFACT} byte count differs from manifest — refusing`);
   }
   try {
-    parseDiscoveryArticleIndex(discoveryRaw, {
-      expectedBytes: discoveryBytes,
-      expectedCount: discoveryCount,
+    parsePublishedCantonArticles(cantonArticlesRaw, {
+      label: PUBLISHED_CANTON_ARTICLES_ARTIFACT,
       expectedCommit: manifest.commit,
+      expectedCount: cantonArticleCount,
     });
   } catch (err) {
-    fail(err.message);
+    fail(`${err.message}`);
   }
-  staged.set(DISCOVERY_ARTICLES_PATH, discoveryRaw);
-  // Keep the exact API pin beside the pulled index. The newsletter can use
-  // this pair as a last-known-good snapshot if the live API is briefly down;
-  // the index alone cannot establish that its count/bytes came from a trusted
-  // manifest release.
-  staged.set(DISCOVERY_ARTICLES_MANIFEST_PATH, `${JSON.stringify({
+  staged.set(path.join(ROOT, PUBLISHED_CANTON_ARTICLES_PATH), cantonArticlesRaw);
+  log(`${PUBLISHED_CANTON_ARTICLES_ARTIFACT}: validated ${cantonArticleCount} articles`);
+}
+
+if (!SITEMAP_SURFACE_CHECK_ONLY) {
+// The public blog index   carries the generated-image registry alongside the
+  // reader-facing credit records. Keep that evidence pinned to the same manifest
+  // commit and byte count as the article registry; the later cover-ledger sync
+  // must never promote an inferred cover from a stale or truncated response.
+  const creditsBytes = manifest.files?.[BLOG_CREDITS_ARTIFACT];
+  if (!Number.isSafeInteger(creditsBytes) || creditsBytes <= 0) {
+    fail(`manifest is missing a valid byte count for ${BLOG_CREDITS_ARTIFACT} — refusing`);
+  }
+
+  let creditsRaw;
+  try {
+    creditsRaw = await get(BLOG_CREDITS_ARTIFACT);
+  } catch (err) {
+    fail(`${BLOG_CREDITS_ARTIFACT} unavailable: ${err.message}`);
+  }
+  if (Buffer.byteLength(creditsRaw, 'utf8') !== creditsBytes) {
+    failSnapshotMismatch(`${BLOG_CREDITS_ARTIFACT} byte count differs from manifest — refusing`);
+  }
+
+  let credits;
+  try {
+    credits = JSON.parse(creditsRaw);
+  } catch (err) {
+    fail(`${BLOG_CREDITS_ARTIFACT} is not valid JSON: ${err.message}`);
+  }
+  if (!credits || typeof credits !== 'object' || Array.isArray(credits)) {
+    fail(`${BLOG_CREDITS_ARTIFACT} has an invalid JSON contract — refusing`);
+  }
+  if (typeof credits.commit !== 'string') {
+    fail(`${BLOG_CREDITS_ARTIFACT} has an invalid JSON contract — refusing`);
+  }
+  if (credits.schema !== 1 || credits.section !== 'blog'
+    || !credits.generated || typeof credits.generated !== 'object' || Array.isArray(credits.generated)) {
+    fail(`${BLOG_CREDITS_ARTIFACT} does not match the pinned blog-index contract — refusing`);
+  }
+  if (credits.commit !== manifest.commit) {
+    failSnapshotMismatch(`${BLOG_CREDITS_ARTIFACT} does not match the pinned blog-index contract — refusing`);
+  }
+  const blogGeneratedRegistry = JSON.parse(fs.readFileSync(BLOG_GENERATED_IMAGE_REGISTRY, 'utf-8'));
+  const blogGeneratedRegistryValidation = validateGeneratedImageRegistry(blogGeneratedRegistry, {
+    scope: 'article-hero',
+    allowLegacyVision: true,
+  });
+  if (!blogGeneratedRegistryValidation.valid) {
+    fail(`${BLOG_GENERATED_IMAGE_REGISTRY} is invalid: ${blogGeneratedRegistryValidation.errors.join('; ')}`);
+  }
+  const sharedGeneratedRegistry = fs.existsSync(SHARED_GENERATED_IMAGE_REGISTRY)
+    ? JSON.parse(fs.readFileSync(SHARED_GENERATED_IMAGE_REGISTRY, 'utf-8'))
+    : null;
+  if (sharedGeneratedRegistry) {
+    const sharedGeneratedRegistryValidation = validateGeneratedImageRegistry(sharedGeneratedRegistry, {
+      allowLegacyVision: true,
+    });
+    if (!sharedGeneratedRegistryValidation.valid) {
+      fail(`${SHARED_GENERATED_IMAGE_REGISTRY} is invalid: ${sharedGeneratedRegistryValidation.errors.join('; ')}`);
+    }
+  }
+  for (const [imageUrl, record] of Object.entries(credits.generated)) {
+    const validation = validatePublishedBlogImageEvidence(imageUrl, record, {
+      legacyVisionRegistry: blogGeneratedRegistry,
+      legacyVisionRegistries: {
+        'article-hero': blogGeneratedRegistry,
+        place: sharedGeneratedRegistry,
+      },
+    });
+    const errors = [...validation.errors];
+    if (errors.length > 0) {
+      fail(`${BLOG_CREDITS_ARTIFACT} has invalid article image evidence for ${imageUrl}: ${errors.join('; ')}`);
+    }
+  }
+  staged.set(BLOG_GENERATED_EVIDENCE_SNAPSHOT, `${JSON.stringify({
     schema: 1,
-    commit: manifest.commit,
-    files: { [DISCOVERY_ARTICLES_ARTIFACT]: discoveryBytes },
-    counts: { discoveryArticles: discoveryCount },
+    commit: credits.commit,
+    generated: credits.generated,
   }, null, 2)}\n`);
-  log(`${DISCOVERY_ARTICLES_ARTIFACT}: validated ${discoveryCount} published discovery articles`);
+  log(`${BLOG_CREDITS_ARTIFACT}: validated ${Object.keys(credits.generated).length} article image evidence records`);
+}
+
+let discoveryArtifactAbsent = true;
+if (!SITEMAP_SURFACE_CHECK_ONLY) {
+  // Discovery articles are optional until the corpus publisher starts emitting
+  // the artifact. Once it is declared, the count, byte size, release pin, schema,
+  // and freshness are all mandatory before the batch can write anything.
+  const discoveryBytes = manifest.files?.[DISCOVERY_ARTICLES_ARTIFACT];
+  const discoveryCount = manifest.counts?.discoveryArticles;
+  discoveryArtifactAbsent = discoveryBytes === undefined && discoveryCount === undefined;
+  if (discoveryArtifactAbsent) {
+    log(`${DISCOVERY_ARTICLES_ARTIFACT}: not published yet — current newsletter behavior remains active`);
+  } else {
+    if (!Number.isSafeInteger(discoveryBytes) || discoveryBytes <= 0) {
+      fail(`manifest is missing a valid byte count for ${DISCOVERY_ARTICLES_ARTIFACT} — refusing`);
+    }
+    if (!Number.isSafeInteger(discoveryCount) || discoveryCount < 0) {
+      fail(`manifest is missing a valid discoveryArticles count for ${DISCOVERY_ARTICLES_ARTIFACT} — refusing`);
+    }
+    let discoveryRaw;
+    try {
+      discoveryRaw = await get(DISCOVERY_ARTICLES_ARTIFACT);
+    } catch (err) {
+      fail(`${DISCOVERY_ARTICLES_ARTIFACT} unavailable: ${err.message}`);
+    }
+    try {
+      parseDiscoveryArticleIndex(discoveryRaw, {
+        expectedBytes: discoveryBytes,
+        expectedCount: discoveryCount,
+        expectedCommit: manifest.commit,
+      });
+    } catch (err) {
+      fail(err.message);
+    }
+    staged.set(DISCOVERY_ARTICLES_PATH, discoveryRaw);
+    // Keep the exact API pin beside the pulled index. The newsletter can use
+    // this pair as a last-known-good snapshot if the live API is briefly down;
+    // the index alone cannot establish that its count/bytes came from a trusted
+    // manifest release.
+    staged.set(DISCOVERY_ARTICLES_MANIFEST_PATH, `${JSON.stringify({
+      schema: 1,
+      commit: manifest.commit,
+      files: { [DISCOVERY_ARTICLES_ARTIFACT]: discoveryBytes },
+      counts: { discoveryArticles: discoveryCount },
+    }, null, 2)}\n`);
+    log(`${DISCOVERY_ARTICLES_ARTIFACT}: validated ${discoveryCount} published discovery articles`);
+  }
 }
 
 // Site publication must project the editorial index ledger even in a sparse
