@@ -1,16 +1,16 @@
 {
   "crawlerKey": "flexsis-ch",
-  "assembledAt": "2026-12-26T22:12:20.302Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T10:52:57.509Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "flexsis-ch-0fcc94439d4c",
       "slug": "technician-civil-engineer-direzione-del-lavoro-cost-gestione-flexsis-sa-lausanne",
       "slugByLocale": {
-        "fr": "technicien-ne-ingenieur-e-civil-e-direction-de-travaux-gestion-des-couts-lausanne-flexsis",
         "it": "technician-civil-engineer-direzione-del-lavoro-cost-gestione-flexsis-sa-lausanne",
         "en": "technician-civil-engineer-directorate-of-work-cost-management-flexsis-sa-lausanne",
-        "de": "techniker-zivilmotor-direktorat-der-arbeit-kostenverwaltung-flexsis-sa-lausanne"
+        "de": "techniker-zivilmotor-direktorat-der-arbeit-kostenverwaltung-flexsis-sa-lausanne",
+        "fr": "technicien-ne-ingenieur-e-civil-e-direction-de-travaux-gestion-des-couts-lausanne-flexsis"
       },
       "company": "Flexsis SA",
       "companyKey": "flexsis-ch",
@@ -34,7 +34,7 @@
       "url": "https://www.flexsis.ch/emploi/3615362835-technicienne-ingenieure-civile-direction-de-travaux-gestion-des-couts-h-f-fr",
       "source": "Flexsis SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:12:17.206Z",
+      "crawledAt": "2026-12-27T10:52:48.552Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -53,9 +53,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.flexsis.ch/emploi/3615362835-technicienne-ingenieure-civile-direction-de-travaux-gestion-des-couts-h-f-fr",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -70,7 +68,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:12:17.206Z",
+      "validThrough": "2027-01-26T10:52:48.552Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T22:12:17.206Z",
       "previousSlugsByLocale": {
@@ -83,7 +81,10 @@
         "de": [
           "technicien-ne-ingenieur-e-civil-e-direction-de-travaux-gestion-des-couts-lausanne-flexsis"
         ]
-      }
+      },
+      "previousSlugs": [
+        "technicien-ne-ingenieur-e-civil-e-direction-de-travaux-gestion-des-couts-lausanne-flexsis"
+      ]
     }
   ]
 }
