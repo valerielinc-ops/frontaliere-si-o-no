@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CAREER_ROUTE_IDS } from '../../build-plugins/careerLandingsData';
 import {
   CAREER_LANDING_TOPICS,
   MAX_RELEVANT_ARTICLE_LINKS,
@@ -75,7 +76,7 @@ describe('selectRelevantArticles', () => {
       groups: PROFESSION_LANDING_TOPICS.muratore.groups,
     });
     expect(sel[0].article.id).toBe('cantiere');
-    expect(Object.keys(CAREER_LANDING_TOPICS)).toHaveLength(4);
+    expect(Object.keys(CAREER_LANDING_TOPICS).sort()).toEqual([...CAREER_ROUTE_IDS].sort());
   });
 });
 
