@@ -375,7 +375,7 @@ describe('AssistedApplicationCardPanel', () => {
       expect(props.onResponse).toHaveBeenCalledWith('timeout', { reason: 'no_response' });
     });
 
-    it('restarts the response timeout after SumUp opens the bank authentication screen', async () => {
+    it('keeps submit locked throughout 3-D Secure and releases it after a terminal callback', async () => {
       const { props } = renderPanel();
       await formOnScreen();
       vi.useFakeTimers();
@@ -383,16 +383,22 @@ describe('AssistedApplicationCardPanel', () => {
       fireEvent.click(button);
       act(() => vi.advanceTimersByTime(30_000));
       act(() => mount.mock.calls[0][0].onResponse('auth-screen', {}));
-      act(() => vi.advanceTimersByTime(59_999));
+      act(() => vi.advanceTimersByTime(120_000));
 
       expect(screen.queryByTestId('assisted-application-card-error')).toBeNull();
       expect(button).toBeDisabled();
+      expect(props.onResponse).not.toHaveBeenCalledWith('timeout', { reason: 'no_response' });
 
-      act(() => vi.advanceTimersByTime(1));
+      // Exercise the handler guard too, as if a queued click arrived while the challenge is active.
+      (button as HTMLButtonElement).disabled = false;
+      fireEvent.click(button);
+      expect(submit).toHaveBeenCalledTimes(1);
 
+      act(() => mount.mock.calls[0][0].onResponse('fail', { error_code: 'CANCELLED' }));
       expect(button).toBeEnabled();
-      expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorNoResponse');
-      expect(props.onResponse).toHaveBeenCalledWith('timeout', { reason: 'no_response' });
+      expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorCancelled');
+      fireEvent.click(button);
+      expect(submit).toHaveBeenCalledTimes(2);
     });
   });
 });
