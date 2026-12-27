@@ -1,7 +1,7 @@
 {
   "key": "fornoni",
   "label": "Fornoni Elettrodomestici",
-  "generatedAt": "2026-12-26T21:31:44.284Z",
+  "generatedAt": "2026-12-27T09:10:20.143Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 5321,
-  "avgDurationMs": 5321,
+  "durationMs": 4765,
+  "avgDurationMs": 4765,
   "durationHistory": [
-    5321
+    4765
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://fornoni.ch/it/lavora-con-noi/?jobid=dbe3a5bb709cbb02#:~:text=Tecnico%20di%20Elettrodomestici",
       "source": "fornoni-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T21:31:40.835Z",
+      "crawledAt": "2026-12-27T09:10:16.419Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:31:40.835Z",
+      "validThrough": "2027-03-21T09:10:16.419Z",
       "firstSeenAt": "2026-12-20T09:23:55.105Z",
       "category": "engineering",
       "experienceLevel": "mid",
@@ -69,5 +69,5 @@
       }
     }
   ],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }

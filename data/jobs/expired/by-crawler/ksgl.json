@@ -2153,7 +2153,8 @@
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-aba20a29",
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-722b545f",
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-c6c828e1",
-        "oberarztin-oberarzt-padiatrie-ksgl-glarus"
+        "oberarztin-oberarzt-padiatrie-ksgl-glarus",
+        "medico-senior-medico-senior-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df"
       ],
       "en": [
         "senior-physician-in-pediatrics-kantonsspital-glarus-ksgl-glarus",
@@ -2226,7 +2227,8 @@
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-aba20a29",
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-722b545f",
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-c6c828e1",
-        "oberarztin-oberarzt-padiatrie-ksgl-glarus"
+        "oberarztin-oberarzt-padiatrie-ksgl-glarus",
+        "senior-physician-senior-physician-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df"
       ],
       "fr": [
         "meddecin-specialiste-en-pediatrie-kantonsspital-glarus-ksgl-glarus",
@@ -2299,7 +2301,8 @@
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-aba20a29",
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-722b545f",
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-c6c828e1",
-        "oberarztin-oberarzt-padiatrie-ksgl-glarus"
+        "oberarztin-oberarzt-padiatrie-ksgl-glarus",
+        "medecin-superieur-medecin-superieur-pediatre-kantonsspital-glarus-ksgl-glarus-4286df"
       ],
       "de": [
         "oberarztin-oberarzt-padiatrie-ksgl-glarus-1374eb68",
@@ -2385,16 +2388,45 @@
       },
       "en": {
         "senior-physician-in-pediatrics-kantonsspital-glarus-ksgl-glarus": "GL",
-        "oberarztin-oberarzt-padiatrie-ksgl-glarus": "GL"
+        "oberarztin-oberarzt-padiatrie-ksgl-glarus": "GL",
+        "senior-physician-senior-physician-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df": "GL"
       },
       "de": {
         "oberarztin-oberarzt-padiatrie-ksgl-glarus": "GL"
       },
       "fr": {
         "meddecin-specialiste-en-pediatrie-kantonsspital-glarus-ksgl-glarus": "GL",
-        "oberarztin-oberarzt-padiatrie-ksgl-glarus": "GL"
+        "oberarztin-oberarzt-padiatrie-ksgl-glarus": "GL",
+        "medecin-superieur-medecin-superieur-pediatre-kantonsspital-glarus-ksgl-glarus-4286df": "GL"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "medico-senior-medico-senior-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df",
+        "path": "/cerca-lavoro-ticino/medico-senior-medico-senior-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "medico-senior-medico-senior-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df",
+        "path": "/en/find-jobs-glarus/medico-senior-medico-senior-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df",
+        "canton": "GL"
+      },
+      {
+        "locale": "de",
+        "slug": "medico-senior-medico-senior-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df",
+        "path": "/de/jobs-in-glarus/medico-senior-medico-senior-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df",
+        "canton": "GL"
+      },
+      {
+        "locale": "fr",
+        "slug": "medico-senior-medico-senior-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df",
+        "path": "/fr/trouver-emploi-glaris/medico-senior-medico-senior-pediatrics-kantonsspital-glarus-ksgl-glarus-4286df",
+        "canton": "GL"
+      }
+    ],
+    "id": "ksgl-51cbe286a843"
   },
   {
     "slug": "apprendistato-come-un-commerciante-commerciante-efz-kantonsspital-glarus-ksgl-glarus",
