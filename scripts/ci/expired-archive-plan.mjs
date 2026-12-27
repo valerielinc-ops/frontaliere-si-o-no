@@ -12,6 +12,7 @@ import {
   SHARD_ARCHIVE_RUN_FILE,
   SHARD_FAST_PAGES_FILE,
 } from '../lib/expired-archive-lane.mjs';
+import { expiredPageCodeDigest } from '../lib/expired-archive-render-code.mjs';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 
 /**
@@ -133,11 +134,11 @@ const assumeOnline = (run) => ({
   version: EXPIRED_ARCHIVE_PLAN_VERSION, mode: 'reuse', reason: 'bench, taken as online everywhere', run, scopes: allJobShards().map(({ scope }) => scope).sort(), rewritten: [],
 });
 
-async function plan() {
+async function plan(code) {
   const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repository, GITHUB_API_URL: api = 'https://api.github.com' } = process.env;
   if (!token || !repository) throw new Error('GITHUB_TOKEN and GITHUB_REPOSITORY are required');
   const artifactsByLocale = await Promise.all(EXPIRED_ARCHIVE_LOCALES.map(async (locale) => {
-    const text = await request(`${api}/repos/${repository}/actions/artifacts?per_page=50&name=${expiredLedgerArtifactName(locale)}`, {
+    const text = await request(`${api}/repos/${repository}/actions/artifacts?per_page=50&name=${expiredLedgerArtifactName(code, locale)}`, {
       headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' },
     });
     return JSON.parse(text ?? '{}').artifacts ?? [];
@@ -156,9 +157,17 @@ async function main() {
   const out = option('out');
   const assumed = option('assume-online');
   if (!out || (assumed !== undefined && !isRunId(assumed))) throw new Error('usage: expired-archive-plan.mjs --out=<file> [--assume-online=<run id>]');
+  let code;
+  try {
+    code = expiredPageCodeDigest(process.cwd());
+  } catch (error) {
+    // Nothing to tell this ledger from one of other pages: as with the lane off.
+    console.warn(`::warning::[expired-archive] every page is rendered, no ledger: ${error?.message || error}`);
+    return;
+  }
   let chosen;
   try {
-    chosen = assumed ? assumeOnline(assumed) : await plan();
+    chosen = assumed ? assumeOnline(assumed) : await plan(code);
   } catch (error) {
     // Not knowing what is online, render it all: slower, never wrong.
     console.warn(`::warning::[expired-archive] no plan: ${error?.message || error}`);
@@ -172,7 +181,7 @@ async function main() {
   }
   fs.writeFileSync(out, `${JSON.stringify(chosen)}\n`);
   console.log(`[expired-archive] ${chosen.mode}: ${chosen.reason}${chosen.mode === 'reuse' ? `, run ${chosen.run}, ${chosen.rewritten.length} pages replaced since` : ''}`);
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${chosen.mode}\nrun=${chosen.run ?? ''}\nledger=${expiredLedgerArtifactName('')}\n`);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${chosen.mode}\nrun=${chosen.run ?? ''}\nledger=${expiredLedgerArtifactName(code, '')}\n`);
 }
 
 if (isInvokedDirectly(import.meta.url)) {

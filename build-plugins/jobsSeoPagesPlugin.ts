@@ -16243,10 +16243,9 @@ ${staticAnalyticsHtml}
      || gscDemand.hasImpressions(localeList.map((locale) => `/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/')))
      || paths.some(([locale, pagePath]) => gscDemand.impressedRoutePaths!(locale, demandRouteSlug(pagePath)).length > 0),
     hasTraffic: (locale, pagePath, slug) => trafficFilter.hasTrafficEvidence(expiredTrafficPaths(locale, pagePath, slug).prose),
-    // Open jobs come before the sweep, which goes by date of publication: a posting closed
+    // A page that only leads to another claims nothing. Open jobs come before the sweep, which goes by date of publication: a posting closed
     // since the ledger and older than this one has no page yet. Rendered too, for nothing.
-    isJobPage: (pagePath) => claimedJobPaths.has(localePathClaimKey(pagePath))
-     && !bridgeClaimedPaths.has(pagePath) && !bridgeClaimedPaths.has(pagePath.replace(/\/$/, '')),
+    isJobPage: (pagePath) => claimedJobPaths.has(localePathClaimKey(pagePath)),
    });
   }
  }
@@ -16597,6 +16596,8 @@ ${staticAnalyticsHtml}
  // These values depend only on the slug, not on the locale. Computing
  // them once per slug instead of 4× saves ~50μs/iter × 58k = ~2-3 s
  // of redundant work across the expired-soft-landing build phase.
+ // Until END, a change renders every expired page once: expired-archive-render-code.mjs.
+ // BEGIN expired page
  const hasRealTitle = hasRecordedJobIdentity(ejData) || gscInfo?.recordedIdentity === true;
  // Texts below that come from this record alone are the same on all the
  // addresses of the posting. Another source on the page: nothing is shared.
@@ -17502,6 +17503,7 @@ ${staticAnalyticsHtml}
   }
   softLandingFullCount++;
  }
+ // END expired page
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reuseFinish);
  jobsSeoReuse?.finish(softLandingReuse, softLandingHtml);
  expiredSweepTiming.renderMs += performance.now() - renderStartedAt;

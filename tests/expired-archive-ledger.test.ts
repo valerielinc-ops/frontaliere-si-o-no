@@ -22,7 +22,7 @@ afterEach(() => { fs.rmSync(root, { recursive: true, force: true }); });
 
 type Task = {
   slug: string; record?: string; route?: string; owners?: string | null; orphan?: unknown; status?: number[]; paths?: Partial<Record<ExpiredLedgerLocale, string>>;
-  noindex?: boolean; hreflang?: boolean; titled?: boolean; expiredAt?: string; redirect?: string; sitemap?: number; archive?: number;
+  noindex?: boolean; hreflang?: boolean; titled?: boolean; expiredAt?: string; redirect?: string; sitemap?: number; archive?: number; traffic?: number; links?: string[];
 };
 type Build = { previous?: string; taken?: string[]; active?: string[]; locales?: ExpiredLedgerLocale[]; builtAt?: number; minMatch?: number; inputs?: string };
 
@@ -45,6 +45,8 @@ function build(name: string, tasks: Task[], { previous, taken = [], active = [],
     task.redirects[1] = rest.redirect ?? 0;
     task.sitemap = rest.sitemap ?? 0;
     task.archive = rest.archive ?? 0;
+    task.traffic = rest.traffic ?? 0;
+    task.links = rest.links ?? ['/en/x/open/'];
     ledger.finish(task, {
       paths: paths ?? named, noindex: rest.noindex ?? true, hreflang: rest.hreflang ?? false,
       titled: rest.titled ?? true, expiredAt: rest.expiredAt ?? '2026-01-01',
@@ -120,6 +122,8 @@ describe('expired archive ledger', () => {
     ['redirect', { slug: 'b', redirect: '/en/z/' }],
     ['sitemap', { slug: 'b', sitemap: 2 }],
     ['archive', { slug: 'b', archive: 2 }],
+    ['traffic', { slug: 'b', traffic: 2 }],
+    ['links', { slug: 'b', links: ['/en/x/other/'] }],
   ])('names %s alone when only that would have been read wrong', (category, changed) => {
     const first = build('one', [{ slug: 'a' }, { slug: 'b' }]);
     const second = build('two', [{ slug: 'a' }, changed], { previous: first.file });

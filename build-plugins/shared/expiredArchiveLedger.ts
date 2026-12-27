@@ -269,7 +269,7 @@ export class ExpiredLedgerIndex {
   }
 
   /** Categories in which `current` differs from the stored result. */
-  differences(row: number, current: CommonRow, [sitemap, archive, written]: LegRow): string[] {
+  differences(row: number, current: CommonRow, [sitemap, archive, written, traffic]: LegRow, links: readonly string[]): string[] {
     const [, , , , , status, paths, flags, expiredAt, redirects] = current;
     const out: string[] = [];
     const words = resultWords(paths, expiredAt, redirects);
@@ -288,6 +288,9 @@ export class ExpiredLedgerIndex {
     if ((this.leg[row] & localeBits) !== sitemap) out.push('sitemap');
     if (this.leg[row] >> EXPIRED_LEDGER_LOCALES.length !== archive) out.push('archive');
     if ((this.pages[row] & localeBits) !== written) out.push('written');
+    if (this.flags[row] >> EXPIRED_LEDGER_LOCALES.length !== traffic) out.push('traffic');
+    const before = this.linksOf(this.linkIds[row]);
+    if (before.length !== links.length || before.some((link, index) => link !== links[index])) out.push('links');
     return out;
   }
 
@@ -634,7 +637,7 @@ export class ExpiredArchiveLedger {
     this.reusable++;
     this.reusableMs += elapsed;
     this.reusablePages += ownPages;
-    const differences = this.previous.differences(task.row, common, leg);
+    const differences = this.previous.differences(task.row, common, leg, task.links);
     if (differences.length > 0) this.wrongTasks++;
     for (const category of differences) {
       const entry = this.wrong.get(category) ?? { count: 0, examples: [] };

@@ -132,8 +132,8 @@ describe('choice of the build', () => {
     const all = (artifacts: object[]) => completeLedgers([artifacts, artifacts, artifacts, artifacts] as never).map(({ run }: { run: string }) => run);
     expect(all([artifact(1), artifact(2, 'branch'), artifact(3, 'main', true)])).toEqual(['1']);
     expect(completeLedgers([[artifact(1)], [artifact(1)], [artifact(1)], []] as never)).toEqual([]);
-    // The name asked for has the revision in it: raised, there is no ledger yet and every page is rendered.
-    expect(expiredLedgerArtifactName('de')).toBe(`expired-archive-ledger-r${EXPIRED_ARCHIVE_REVISION}-de`);
+    // The name asked for has the revision and the code in it: changed, there is no ledger yet and every page is rendered.
+    expect(expiredLedgerArtifactName('abc', 'de')).toBe(`expired-archive-ledger-r${EXPIRED_ARCHIVE_REVISION}-abc-de`);
     expect(chooseArchivePlan({ ledgers: [], shards: [], now: new Date() } as never)).toMatchObject({ mode: 'complete' });
   });
 
@@ -157,7 +157,7 @@ describe('a run started again', () => {
       expect(log).toContain('[expired-archive] complete');
       return fs.existsSync(output) ? fs.readFileSync(output, 'utf8') : '';
     };
-    expect(choose('1')).toMatch(/^mode=complete\nrun=\nledger=expired-archive-ledger-r\d+-\n$/);
+    expect(choose('1')).toMatch(/^mode=complete\nrun=\nledger=expired-archive-ledger-r\d+-[0-9a-f]{12}-\n$/);
     expect(choose('2')).toBe('');
   });
 });

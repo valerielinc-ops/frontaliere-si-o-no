@@ -35,6 +35,31 @@ it('renders again a page whose searches or visits changed, in any language', asy
   expect(counts.keptWithOtherText).toBeGreaterThan(0);
 }, 900_000);
 
+// The former addresses of open jobs have a section to themselves: Ticino.
+const LOCALES = ['it', 'en', 'de', 'fr'];
+const inTicino = (leaf: string, former: string) => ({
+  canton: 'TI', location: 'Lugano', addressLocality: 'Lugano', postalCode: '6900', slug: `it-${leaf}`,
+  slugByLocale: Object.fromEntries(LOCALES.map((locale) => [locale, `${locale}-${leaf}`])),
+  previousSlugsByLocale: Object.fromEntries(LOCALES.map((locale) => [locale, [`${locale}-${former}`]])),
+});
+const ticino = (omega: object): Sweep => ({
+  registryCanton: { alfa: 'TI', bravo: 'TI' },
+  fields: { ...Object.fromEntries(['alfa', 'bravo', 'psi'].map((name) => [name, inTicino(`${name}-lugano`, `${name}-alt`)])), omega },
+  open: ['omega', 'psi'],
+});
+
+it('renders again the pages that link a job whose address in Ticino is a former one', async () => {
+  const reference = await complete(ticino(inTicino('omega-lugano', 'omega-alt')));
+  const change = ticino(inTicino('omega-neu', 'omega-lugano'));
+  const today = await complete(change);
+  const short = await shortBuild(reference, {}, change);
+  clean(union(today, short, reference).problems);
+  const linking = Object.keys(reference.tree).filter((file) => file.startsWith('de/jobs-im-tessin/') && reference.tree[file].includes('ft-expired-page') && reference.tree[file].includes('/de-omega-lugano/'));
+  expect(linking.length).toBeGreaterThan(3);
+  expect(rowsOf(short, 'W')).toEqual(expect.arrayContaining(linking));
+  expect(short.archive).toMatch(/ link=[1-9]/);
+}, 900_000);
+
 it.each<[string, Sweep]>([
   ['is gone', { open: ['psi'] }],
   ['is only a hop to a new one', { open: ['omega', 'psi'], moved: ['omega'] }],

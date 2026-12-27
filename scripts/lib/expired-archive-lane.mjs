@@ -10,17 +10,18 @@ import fs from 'node:fs';
 
 /**
  * Raise it, in a PR, to have the next build render every expired-job page: no
- * ledger carries the new number yet. Needed whenever they look or read
- * differently (tests/expired-archive-revision.test.ts notices), and enough by
- * itself when the pages online are to be replaced for any other reason.
+ * ledger carries the new number yet. Most changes of the code that writes them
+ * do it by themselves (expired-archive-render-code.mjs); for the others
+ * tests/expired-archive-revision.test.ts asks for it. Enough by itself when the
+ * pages online are to be replaced for any other reason.
  */
 export const EXPIRED_ARCHIVE_REVISION = 1;
 
 export const EXPIRED_ARCHIVE_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
 export const EXPIRED_ARCHIVE_PLAN_VERSION = 1;
 
-/** Artifact with the ledger of one language of a complete build. */
-export const expiredLedgerArtifactName = (locale) => `expired-archive-ledger-r${EXPIRED_ARCHIVE_REVISION}-${locale}`;
+/** Artifact with the ledger of one language of a complete build, made by `code` (expiredPageCodeDigest). */
+export const expiredLedgerArtifactName = (code, locale) => `expired-archive-ledger-r${EXPIRED_ARCHIVE_REVISION}-${code}-${locale}`;
 
 /**
  * In a shard: run ids of the last complete build published there and of the one

@@ -40,6 +40,8 @@ export type Sweep = {
   undescribed?: string[];
   /** Of `names`, those in data/expired-jobs.json, whose addresses in one language get copies in the others. */
   assembled?: string[];
+  /** Other fields of a posting, archived or open. */
+  fields?: Record<string, object>;
   /** Section of a posting's addresses in the registry, when it is not the record's. */
   registryCanton?: Record<string, string>;
   /** Posting whose German page the registry also gives to another posting. */
@@ -80,7 +82,7 @@ function posting(name: string) {
   };
 }
 
-export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], moved = [], closed = [], shared = [], impressed = [], visited = [], broken = false, missing = false, edited = [], undescribed = [], assembled = [], registryCanton = {}, borrowed = {}, cap = '0', env = {}, previousManifest, lean = false, then }: Sweep) {
+export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], moved = [], closed = [], shared = [], impressed = [], visited = [], broken = false, missing = false, edited = [], undescribed = [], assembled = [], fields = {}, registryCanton = {}, borrowed = {}, cap = '0', env = {}, previousManifest, lean = false, then }: Sweep) {
   const site = fs.mkdtempSync(path.join(root, 'site-'));
   const data = path.join(site, 'data');
   const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
@@ -102,7 +104,7 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
     const records = [...names, 'fresh'].map((name) => {
       const record = posting(name);
       const description = undescribed.includes(name) ? '' : `${record.description}${edited.includes(name) ? ' Teilzeit möglich.' : ''}`;
-      return { name, row: { ...record, description, ...(closed.includes(name) ? { datePosted: daysAgo(10) } : {}), expiredAt: daysAgo(closed.includes(name) ? 1 : name === 'fresh' ? 5 : 120) } };
+      return { name, row: { ...record, description, ...(closed.includes(name) ? { datePosted: daysAgo(10) } : {}), expiredAt: daysAgo(closed.includes(name) ? 1 : name === 'fresh' ? 5 : 120), ...fields[name] } };
     });
     for (const { name, row } of records) {
       if (shared.includes(name)) for (const loc of LOCALES) if (loc !== 'it') row.previousSlugsByLocale[loc].push(row.slugByLocale.it);
@@ -117,7 +119,7 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
         previousSlugsByLocale: Object.fromEntries(LOCALES.map((loc) => [loc, [first.slugByLocale[loc]]])),
       } : first;
       // Long enough for the sitemap: the archived postings then suggest it.
-      return { ...job, description: `${job.description} ${'Sie bearbeiten Anträge, beraten Kundinnen und Kunden und führen Akten. '.repeat(8)}`, postedDate: daysAgo(1), crawledAt: daysAgo(0), addressLocality: 'Bern', postalCode: '3011' };
+      return { ...job, description: `${job.description} ${'Sie bearbeiten Anträge, beraten Kundinnen und Kunden und führen Akten. '.repeat(8)}`, postedDate: daysAgo(1), crawledAt: daysAgo(0), addressLocality: 'Bern', postalCode: '3011', ...fields[name] };
     })));
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify(records.filter(({ name }) => assembled.includes(name)).map(({ row }) => row)));
     fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(records.filter(({ name }) => !assembled.includes(name)).map(({ row }) => row)));
