@@ -1,7 +1,7 @@
 {
   "key": "barockjob",
   "label": "Barock Job AG",
-  "generatedAt": "2026-12-26T22:42:25.974Z",
+  "generatedAt": "2026-12-27T11:06:22.323Z",
   "total": 1,
   "discovered": 25,
   "parsed": 25,
@@ -135,18 +135,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 36865,
-  "avgDurationMs": 36865,
+  "unchangedCount": 0,
+  "durationMs": 41448,
+  "avgDurationMs": 41448,
   "durationHistory": [
-    36865
+    41448
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "barockjob-2d00a72cdeec",
       "slug": "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
@@ -159,14 +157,14 @@
       "url": "https://barockjob.ch/jobs/2026/11/23/carrosserie-maler-lackierer-in",
       "source": "Barock Job AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:42:17.207Z",
+      "crawledAt": "2026-12-27T11:06:08.847Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4500",
       "streetAddress": "Solothurn",
-      "category": "engineering",
+      "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -178,11 +176,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://barockjob.ch/jobs/2026/11/23/carrosserie-maler-lackierer-in",
       "firstSeenAt": "2026-11-17T21:46:58.341Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:42:17.207Z",
+      "validThrough": "2027-01-26T11:06:08.847Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -193,5 +191,7 @@
       }
     }
   ],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }
