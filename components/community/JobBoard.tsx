@@ -7185,7 +7185,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
    || activeFilterCount > 0
    || salaryRangeFilter.min !== null
    || sortMode !== 'relevance'
-   || page > 1 || pendingListReturnRef.current) {
+   || page > 1
+   || pendingListReturnRef.current) {
    onBoardRequested?.();
   }
  }, [deferredSearchQuery, activeFilterCount, salaryRangeFilter.min, sortMode, page, onBoardRequested]);

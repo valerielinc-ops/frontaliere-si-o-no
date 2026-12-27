@@ -168,7 +168,7 @@ describe('frontaliere article first-render work', () => {
     expect(appSource).toContain("const [jobBoardSnapshotEngaged, setJobBoardSnapshotEngaged] = useState(false);");
     expect(appSource).toContain("const events = ['pointerdown', 'wheel', 'keydown'] as const;");
     expect(jobBoardSource).toContain('onInitialContentReady();');
-    expect(jobBoardSource).toContain('|| page > 1 || pendingListReturnRef.current');
+    expect(jobBoardSource).toMatch(/\|\|\s*page\s*>\s*1\s*\|\|\s*pendingListReturnRef\.current\b/);
     expect(appSource).toContain('onBoardRequested={openJobBoardFromSnapshot}');
     expect(appSource).toContain('snapshotReleased={jobBoardSnapshotReadyPath === contextualPath}');
     expect(appSource).toContain('{jobBoardStaticFallback && <JobBoardSnapshotActions onOpen={openJobBoardFromSnapshot}');
