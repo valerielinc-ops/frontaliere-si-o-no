@@ -107,7 +107,7 @@ import { findJobSearchCorrection } from '@/services/jobSearchTypo';
 import JobListingHints from '@/components/community/JobListingHints';
 import { groupIdenticalListings } from '@/services/jobListGrouping';
 import { jobSectorFamily, jobSectorFamilyLabel, jobSectorOptions } from '@/services/jobSectorFamily';
-import { jobListUrlParams, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
+import { jobListUrlParams, parseJobListSearchQuery, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
 import {
  addJobSearchLocationTokens,
  addJobBoardAutocompleteSuggestions,
@@ -2164,8 +2164,7 @@ export function shouldRestoreJobBoardListState(
 function readSearchQueryFromUrl(): string {
  if (typeof window === 'undefined') return '';
  try {
- const params = new URLSearchParams(window.location.search || '');
- return String(params.get('q') || '').trim();
+ return parseJobListSearchQuery(new URLSearchParams(window.location.search));
  } catch {
  return '';
  }

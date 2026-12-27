@@ -125,6 +125,7 @@ describe('JobBoardSnapshotActions', () => {
   });
 
   it.each([
+    '?q=nurse',
     '?assisted_application_order_id=ordine-esempio',
     '?assisted_application_review=ar1.esempio',
     '?spontanea=canale-esempio',
@@ -139,8 +140,8 @@ describe('JobBoardSnapshotActions', () => {
     expect(onOpen.mock.calls).toEqual([[]]);
   });
 
-  it('asks for nothing when the URL only says where the reader comes from', () => {
-    window.history.replaceState({}, '', `${LIST}?utm_source=newsletter`);
+  it.each(['?utm_source=newsletter', '?q=', '?q=%20%20'])('keeps the static listing for %s', (search) => {
+    window.history.replaceState({}, '', `${LIST}${search}`);
     mountSnapshot(3000);
     const onOpen = vi.fn();
     render(<JobBoardSnapshotActions onOpen={onOpen} clearance={0} />);

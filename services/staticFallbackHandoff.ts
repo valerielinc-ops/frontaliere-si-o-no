@@ -28,6 +28,7 @@
  */
 import type { AppRoute, ParseResult } from './router';
 import type { ArticleSection } from './articleSections';
+import { parseJobListSearchQuery } from './jobListUrlState';
 
 export type StaticFallbackKind = 'article' | 'canton-topic' | 'job-board' | 'generic';
 
@@ -249,7 +250,10 @@ const JOB_LISTING_OVERLAY_PARAMS = [
 
 export function asksForMoreThanJobListing(search: string): boolean {
   const params = new URLSearchParams(search);
-  return JOB_LISTING_OVERLAY_PARAMS.some((name) => params.has(name));
+  // The served list has no search applied. A non-empty query is explicit
+  // intent even before the SPA has mounted or loaded its catalogue.
+  return parseJobListSearchQuery(params) !== ''
+    || JOB_LISTING_OVERLAY_PARAMS.some((name) => params.has(name));
 }
 
 /** How long {@link afterRootCrossfade} waits for `#root` before releasing anyway. */
