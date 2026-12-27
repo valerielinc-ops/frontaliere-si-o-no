@@ -478,8 +478,6 @@ const ARTICLES_INDEX_RX = /\/(articoli-frontaliere|frontier-articles|grenzgaenge
 const SVIZZERA_ARTICLES_INDEX_RX = /\/(articoli-svizzera|swiss-articles|schweiz-artikel|articles-suisse)\/?$/;
 
 const STATIC_OVERLAY_HUB_CHROME: Record<string, StaticOverlayHubChrome> = {
- '/guida-frontaliere/lamal-frontalieri/': { hubKey: 'confronti', activeSubTab: 'health' },
- '/guida-frontaliere/tassa-salute-frontalieri/': { hubKey: 'confronti', activeSubTab: 'health' },
  '/vita-in-ticino/outlet-svizzera-fox-town-mendrisio/': { hubKey: 'vita', activeSubTab: 'living-ch' },
  '/vita-in-ticino/ponti-2026-ticino/': { hubKey: 'vita', activeSubTab: 'living-ch' },
  '/vita-in-ticino/vacanze-scolastiche-ticino-2026/': { hubKey: 'vita', activeSubTab: 'living-ch' },
@@ -499,10 +497,12 @@ const STATIC_OVERLAY_HUB_CHROME: Record<string, StaticOverlayHubChrome> = {
  '/fr/trouver-emploi-tessin/': { hubKey: 'job-board', activeSubTab: 'jobs' },
 };
 
-function lookupStaticOverlayHubChrome(canonicalPath: string): StaticOverlayHubChrome | null {
+export function lookupStaticOverlayHubChrome(canonicalPath: string): StaticOverlayHubChrome | null {
  const normalized = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
  const explicit = STATIC_OVERLAY_HUB_CHROME[normalized];
  if (explicit) return explicit;
+ // The guide dossiers are guida routes: the app draws that bar above them.
+ if (isGuideDossierStaticArticlePath(normalized)) return { hubKey: 'guida', activeSubTab: 'first-day' };
  // Every /calcola-stipendio/* scenario page (and locale equivalents) renders
  // through `buildSalaryLandingBody` as a staticOverlay route — emit the body
  // OUTSIDE `#root` so React hydration keeps the SEO-landing template visible.
@@ -6628,11 +6628,6 @@ ${staticHubMainHtml}${isJobBoardHub ? '' : railGridClose}
  <div id="footer-root"></div>`
  : isBareArticleIndex
    ? `${rootShell(hasSpaBundle)}
- ${railGridOpen}
- <main class="seo-static-content">${rootHtml}</main>${railGridClose}
- <div id="footer-root"></div>`
-   : isGuideDossierStaticArticlePath(canonicalPath)
-     ? `${rootShell(hasSpaBundle)}
  ${railGridOpen}
  <main class="seo-static-content">${rootHtml}</main>${railGridClose}
  <div id="footer-root"></div>`

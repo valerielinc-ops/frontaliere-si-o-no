@@ -37,8 +37,8 @@ import { buildRootHubPath } from '../borderWaitData';
 
 export type HubLocale = 'it' | 'en' | 'de' | 'fr';
 
-/** Identifier for a hub — matches the 6 top-level SPA tabs. */
-export type HubKey = 'calculator' | 'confronti' | 'fisco' | 'guida' | 'vita' | 'stats' | 'job-board';
+/** Identifier for a hub — matches the SPA tabs that draw a second bar, plus `job-board`. */
+export type HubKey = 'calculator' | 'confronti' | 'fisco' | 'guida' | 'vita' | 'stats' | 'job-board' | 'blog';
 
 /** Hero variants mirror the big coloured hero strips on SPA hubs. */
 export type HubHeroVariant = 'green' | 'blue' | 'purple';
@@ -68,6 +68,8 @@ interface HubSlugs {
   readonly vita: string;
   readonly stats: string;
   readonly jobBoard: string;
+  readonly blog: string;
+  readonly blogCh: string;
   // confronti sub-tab slugs
   readonly exchange: string;
   readonly banks: string;
@@ -95,6 +97,24 @@ interface HubSlugs {
   readonly mortgageComparison: string;
   readonly fuelPrices: string;
   readonly healthPremiums: string;
+  // fisco sub-tab slugs
+  readonly taxReturnBase: string;
+  readonly withholdingRates: string;
+  readonly calendar: string;
+  readonly holidays: string;
+  readonly ristorni: string;
+  readonly pension: string;
+  readonly pillar3: string;
+  readonly taxCredit: string;
+  // vita sub-tab slugs
+  readonly livingChBase: string;
+  readonly livingIt: string;
+  readonly companies: string;
+  readonly schools: string;
+  readonly nursery: string;
+  readonly places: string;
+  readonly transport: string;
+  readonly municipalities: string;
   // calculator sub-tab slugs (mirror services/router.ts table)
   readonly calculatorBase: string;
   readonly calcWhatif: string;
@@ -117,6 +137,8 @@ function hubSlugsFor(locale: HubLocale): HubSlugs {
     vita: t.vita,
     stats: t.stats,
     jobBoard: t.jobBoard, // cathedral-allow: TI hub-chrome registry key
+    blog: t.blog,
+    blogCh: t.blogCh,
     exchange: t.exchange,
     banks: t.banks,
     health: t.health,
@@ -141,6 +163,23 @@ function hubSlugsFor(locale: HubLocale): HubSlugs {
     mortgageComparison: t.mortgageComparison,
     fuelPrices: t.fuelPrices,
     healthPremiums: t.healthPremiums,
+    // The first fisco and vita tabs are the hub root, like the calculator one.
+    taxReturnBase: '',
+    withholdingRates: t.withholdingRates,
+    calendar: t.calendar,
+    holidays: t.holidays,
+    ristorni: t.ristorni,
+    pension: t.pension,
+    pillar3: t.pillar3,
+    taxCredit: t.taxCredit,
+    livingChBase: '',
+    livingIt: t.livingIT,
+    companies: t.companies,
+    schools: t.schools,
+    nursery: t.nursery,
+    places: t.places,
+    transport: t.transport,
+    municipalities: t.municipalities,
     // calculatorBase has no SLUG_TABLES equivalent — it's the calculator hub's
     // own landing (no sub-slug), always empty.
     calculatorBase: '',
@@ -191,6 +230,27 @@ interface HubLabels {
   readonly unemploymentStats: string;
   readonly mortgageComparison: string;
   readonly fuelPrices: string;
+  // fisco
+  readonly taxReturnBase: string;
+  readonly withholdingRates: string;
+  readonly calendar: string;
+  readonly holidays: string;
+  readonly ristorni: string;
+  readonly pension: string;
+  readonly pillar3: string;
+  readonly taxCredit: string;
+  // vita
+  readonly livingChBase: string;
+  readonly livingIt: string;
+  readonly companies: string;
+  readonly schools: string;
+  readonly nursery: string;
+  readonly places: string;
+  readonly transport: string;
+  readonly municipalities: string;
+  // article sections
+  readonly blog: string;
+  readonly blogCh: string;
   // calculator
   readonly calculatorBase: string;
   readonly calcWhatif: string;
@@ -229,13 +289,31 @@ const HUB_LABELS: Record<HubLocale, HubLabels> = {
     mortgageComparison: 'Mutui',
     fuelPrices: 'Carburanti',
     calculatorBase: 'Calcolatore',
-    calcWhatif: 'Cosa cambia se',
+    calcWhatif: '✨ Cosa cambia se...',
     calcPayslip: 'Busta Paga',
     calcRal: 'RAL Netta',
     calcBonus: 'Calcolo Bonus',
     calcParentalLeave: 'Congedo Genitoriale',
     calcResidency: 'Cambio Residenza',
     calcSalaryQuiz: 'Quiz Stipendio',
+    taxReturnBase: 'Dichiarazione',
+    withholdingRates: 'Aliquote Fonte',
+    calendar: 'Scadenze Fiscali',
+    holidays: 'Festività Ticino 2026',
+    ristorni: 'Ristorni',
+    pension: 'Pensione',
+    pillar3: '3° Pilastro',
+    taxCredit: 'Credito Imposta',
+    livingChBase: 'Vivere in CH',
+    livingIt: 'Vivere in IT',
+    companies: 'Aziende Ticino',
+    schools: 'Scuole in Ticino',
+    nursery: 'Asili Nido',
+    places: 'Posti da Visitare',
+    transport: 'Costi Trasporto',
+    municipalities: 'Comuni Frontalieri',
+    blog: 'Frontalieri',
+    blogCh: 'Svizzera',
   },
   en: {
     exchange: 'Currency Exchange',
@@ -263,13 +341,31 @@ const HUB_LABELS: Record<HubLocale, HubLabels> = {
     mortgageComparison: 'Mortgages',
     fuelPrices: 'Fuel prices',
     calculatorBase: 'Calculator',
-    calcWhatif: 'What if',
+    calcWhatif: '✨ What if...',
     calcPayslip: 'Payslip',
     calcRal: 'Net Salary',
     calcBonus: 'Bonus Calc',
     calcParentalLeave: 'Parental Leave',
     calcResidency: 'Move Simulator',
     calcSalaryQuiz: 'Salary Quiz',
+    taxReturnBase: 'Tax Return',
+    withholdingRates: 'Tax Rates',
+    calendar: 'Tax Deadlines',
+    holidays: 'Ticino Holidays 2026',
+    ristorni: 'Ristorni',
+    pension: 'Pension',
+    pillar3: '3rd Pillar',
+    taxCredit: 'Tax Credit',
+    livingChBase: 'Living in CH',
+    livingIt: 'Living in IT',
+    companies: 'Ticino Companies',
+    schools: 'Schools in Ticino',
+    nursery: 'Nurseries',
+    places: 'Places to Visit',
+    transport: 'Transport Costs',
+    municipalities: 'Border Municipalities',
+    blog: 'Cross-border',
+    blogCh: 'Switzerland',
   },
   de: {
     exchange: 'Währungstausch',
@@ -297,13 +393,31 @@ const HUB_LABELS: Record<HubLocale, HubLabels> = {
     mortgageComparison: 'Hypotheken',
     fuelPrices: 'Spritpreise',
     calculatorBase: 'Rechner',
-    calcWhatif: 'Was wäre wenn',
+    calcWhatif: '✨ Was wäre wenn...',
     calcPayslip: 'Lohnabrechnung',
     calcRal: 'Nettogehalt',
     calcBonus: 'Bonus-Rechner',
     calcParentalLeave: 'Elternzeit',
     calcResidency: 'Umzugssimulator',
     calcSalaryQuiz: 'Gehaltsquiz',
+    taxReturnBase: 'Steuererklärung',
+    withholdingRates: 'Steuersaetze',
+    calendar: 'Steuerfristen',
+    holidays: 'Feiertage Tessin 2026',
+    ristorni: 'Ristorni',
+    pension: 'Rente',
+    pillar3: '3. Säule',
+    taxCredit: 'Steuergutschrift',
+    livingChBase: 'Leben in CH',
+    livingIt: 'Leben in IT',
+    companies: 'Tessiner Firmen',
+    schools: 'Schulen im Tessin',
+    nursery: 'Kinderkrippen',
+    places: 'Sehenswürdigkeiten',
+    transport: 'Transportkosten',
+    municipalities: 'Grenzgemeinden',
+    blog: 'Grenzgänger',
+    blogCh: 'Schweiz',
   },
   fr: {
     exchange: 'Change Devise',
@@ -331,13 +445,31 @@ const HUB_LABELS: Record<HubLocale, HubLabels> = {
     mortgageComparison: 'Hypothèques',
     fuelPrices: 'Carburants',
     calculatorBase: 'Calculateur',
-    calcWhatif: 'Et si',
+    calcWhatif: '✨ Et si...',
     calcPayslip: 'Fiche de paie',
     calcRal: 'Salaire Net',
     calcBonus: 'Calcul Bonus',
     calcParentalLeave: 'Congé Parental',
     calcResidency: 'Simulateur Déménagement',
     calcSalaryQuiz: 'Quiz Salaire',
+    taxReturnBase: 'Déclaration',
+    withholdingRates: 'Taux source',
+    calendar: 'Échéances fiscales',
+    holidays: 'Jours fériés Tessin 2026',
+    ristorni: 'Ristorni',
+    pension: 'Retraite',
+    pillar3: '3ème Pilier',
+    taxCredit: "Crédit d'impôt",
+    livingChBase: 'Vivre en CH',
+    livingIt: 'Vivre en IT',
+    companies: 'Entreprises tessinoises',
+    schools: 'Écoles au Tessin',
+    nursery: 'Crèches',
+    places: 'Lieux à visiter',
+    transport: 'Coûts Transport',
+    municipalities: 'Communes frontalières',
+    blog: 'Frontaliers',
+    blogCh: 'Suisse',
   },
 };
 
@@ -385,6 +517,19 @@ const ICON_SVG: Record<string, string> = {
   calcParentalLeave: '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
   calcResidency: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   calcSalaryQuiz: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  // fisco
+  withholdingRates: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/>',
+  ristorni: '<path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/>',
+  pension: '<path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/>',
+  taxCredit: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+  // vita
+  livingIt: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+  companies: '<path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
+  schools: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+  nursery: '<path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M18 5v16"/><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/><path d="M6 5v16"/><circle cx="12" cy="9" r="2"/>',
+  places: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+  transport: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
 };
 
 function renderIcon(key: string): string {
@@ -401,7 +546,7 @@ interface SubTabSpec {
   readonly slugKey: keyof HubSlugs;
 }
 
-/** Maps each SPA hub to its canonical 8 sub-tabs. Mirrors App.tsx lines ~1935-2055. */
+/** Maps each SPA hub to its canonical 8 sub-tabs. Mirrors the `<SubTabNav>` lists in App.tsx. */
 const HUB_SUB_TABS: Record<HubKey, readonly SubTabSpec[]> = {
   // calculator sub-tabs mirror App.tsx 1957-1973 (SubTabNav for activeTab==='calculator').
   // The first tab `calculator` is the hub root (`/calcola-stipendio/`) — its slugKey
@@ -417,7 +562,16 @@ const HUB_SUB_TABS: Record<HubKey, readonly SubTabSpec[]> = {
     { key: 'residency', iconKey: 'calcResidency', labelKey: 'calcResidency', slugKey: 'calcResidency' },
     { key: 'salary-quiz', iconKey: 'calcSalaryQuiz', labelKey: 'calcSalaryQuiz', slugKey: 'calcSalaryQuiz' },
   ],
-  fisco: [],
+  fisco: [
+    { key: 'tax-return', iconKey: 'calcPayslip', labelKey: 'taxReturnBase', slugKey: 'taxReturnBase' },
+    { key: 'withholding-rates', iconKey: 'withholdingRates', labelKey: 'withholdingRates', slugKey: 'withholdingRates' },
+    { key: 'calendar', iconKey: 'calendar', labelKey: 'calendar', slugKey: 'calendar' },
+    { key: 'holidays', iconKey: 'health', labelKey: 'holidays', slugKey: 'holidays' },
+    { key: 'ristorni', iconKey: 'ristorni', labelKey: 'ristorni', slugKey: 'ristorni' },
+    { key: 'pension', iconKey: 'pension', labelKey: 'pension', slugKey: 'pension' },
+    { key: 'pillar3', iconKey: 'calcSalaryQuiz', labelKey: 'pillar3', slugKey: 'pillar3' },
+    { key: 'tax-credit', iconKey: 'taxCredit', labelKey: 'taxCredit', slugKey: 'taxCredit' },
+  ],
   confronti: [
     { key: 'exchange', iconKey: 'exchange', labelKey: 'exchange', slugKey: 'exchange' },
     { key: 'banks', iconKey: 'banks', labelKey: 'banks', slugKey: 'banks' },
@@ -438,7 +592,16 @@ const HUB_SUB_TABS: Record<HubKey, readonly SubTabSpec[]> = {
     { key: 'permit-compare', iconKey: 'permitCompare', labelKey: 'permitCompare', slugKey: 'permitCompare' },
     { key: 'border-map', iconKey: 'borderMap', labelKey: 'borderMap', slugKey: 'borderMap' },
   ],
-  vita: [],
+  vita: [
+    { key: 'living-ch', iconKey: 'calcResidency', labelKey: 'livingChBase', slugKey: 'livingChBase' },
+    { key: 'living-it', iconKey: 'livingIt', labelKey: 'livingIt', slugKey: 'livingIt' },
+    { key: 'companies', iconKey: 'companies', labelKey: 'companies', slugKey: 'companies' },
+    { key: 'schools', iconKey: 'schools', labelKey: 'schools', slugKey: 'schools' },
+    { key: 'nursery', iconKey: 'nursery', labelKey: 'nursery', slugKey: 'nursery' },
+    { key: 'places', iconKey: 'places', labelKey: 'places', slugKey: 'places' },
+    { key: 'transport', iconKey: 'transport', labelKey: 'transport', slugKey: 'transport' },
+    { key: 'municipalities', iconKey: 'livability', labelKey: 'municipalities', slugKey: 'municipalities' },
+  ],
   stats: [
     { key: 'overview', iconKey: 'statsOverview', labelKey: 'statsOverview', slugKey: 'stats' },
     { key: 'livability', iconKey: 'livability', labelKey: 'livability', slugKey: 'livability' },
@@ -452,8 +615,11 @@ const HUB_SUB_TABS: Record<HubKey, readonly SubTabSpec[]> = {
   // `job-board` has no sub-nav in the SPA (it is not one of the 6 top tabs
   // that render a SubTabNav). Plugins mapped here (weeklyEmployers,
   // orphanQueryLanding) render the `confronti` sub-nav with `jobs` active,
-  // so users retain a consistent navigational anchor back into the hub tree.
+  // so users retain a consistent navigational anchor back into the hub tree;
+  // App.tsx keeps that served bar on screen.
   'job-board': [],
+  // Article pages have their own bar, see renderArticleSectionNav.
+  blog: [],
 };
 
 /** Fallback hub → SPA hub for sub-nav purposes (`job-board` borrows confronti). */
@@ -465,6 +631,7 @@ const HUB_FALLBACK: Record<HubKey, HubKey> = {
   vita: 'vita',
   stats: 'stats',
   'job-board': 'confronti',
+  blog: 'blog',
 };
 
 // ── URL builders ───────────────────────────────────────────────
@@ -489,6 +656,8 @@ function hubBaseKey(hub: HubKey): keyof HubSlugs {
       return 'stats';
     case 'job-board':
       return 'jobBoard';
+    case 'blog':
+      return 'blog';
   }
 }
 
@@ -545,6 +714,9 @@ function renderSubTabNav(hub: HubKey, activeKey: string, locale: HubLocale): str
   if (!items || items.length === 0) return '';
 
   const labels = HUB_LABELS[locale];
+  // The app draws no bar of its own on the job board: this one stays for good,
+  // and as tabs with no script for the arrows it would let Tab reach one link.
+  const asTabs = hub !== 'job-board';
   const tabsHtml = items
     .map((spec) => {
       const isActive = spec.key === activeKey;
@@ -554,23 +726,52 @@ function renderSubTabNav(hub: HubKey, activeKey: string, locale: HubLocale): str
         ? 'bg-tab-active-bg text-tab-active-text ring-2 ring-tab-active-border'
         : 'text-tab-inactive-text hover:bg-tab-hover-bg';
       const cls = `flex items-center md:flex-col gap-2 md:gap-0.5 px-3 md:px-1 py-2 md:py-1.5 min-h-[44px] md:min-h-0 rounded-xl text-sm font-semibold transition-[color,background-color,border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 shrink-0 md:shrink ${activeClasses}`;
-      const activeAttrs = isActive
-        ? 'aria-selected="true" data-subtab-active="true" aria-current="page" tabindex="0"'
-        : 'aria-selected="false" tabindex="-1"';
-      return `<a href="${esc(href)}" role="tab" ${activeAttrs} class="${cls}" data-subtab-key="${esc(spec.key)}">
+      const tabAttrs = asTabs ? ` role="tab" aria-selected="${isActive}" tabindex="${isActive ? 0 : -1}"` : '';
+      const activeAttrs = isActive ? ' data-subtab-active="true" aria-current="page"' : '';
+      return `<a href="${esc(href)}"${tabAttrs}${activeAttrs} class="${cls}" data-subtab-key="${esc(spec.key)}">
   ${renderIcon(spec.iconKey)}
   <span class="leading-tight text-center whitespace-nowrap md:whitespace-normal md:w-full md:line-clamp-2">${esc(label)}</span>
 </a>`;
     })
     .join('\n  ');
 
-  return `<nav class="seo-hub-subnav border-t border-edge bg-surface" aria-label="Hub navigation" data-hub="${esc(hub)}">
+  // font-sans: the app mounts the bar in its own font; in the static body font a
+  // label stays on one line that then wraps (fisco on desktop, +17px).
+  return `<nav class="seo-hub-subnav border-t border-edge bg-surface font-sans" aria-label="Hub navigation" data-hub="${esc(hub)}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-3">
     <div class="relative md:static">
-      <div role="tablist" class="flex md:grid md:grid-cols-8 gap-1.5 overflow-x-auto md:overflow-x-visible scrollbar-hide pr-8 md:pr-0 py-1">
+      <div${asTabs ? ' role="tablist"' : ''} class="flex md:grid md:grid-cols-8 gap-1.5 overflow-x-auto md:overflow-x-visible scrollbar-hide pr-8 md:pr-0 py-1">
         ${tabsHtml}
       </div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-surface to-transparent md:hidden"></div>
+    </div>
+  </div>
+</nav>`;
+}
+
+// ── Article section nav server renderer ────────────────────────
+
+/**
+ * First paint of `<ArticleSectionNav>` (components/navigation/ArticleSectionNav.tsx):
+ * the two section links. The canton button arrives with the app, in the same row.
+ */
+function renderArticleSectionNav(activeSection: string, locale: HubLocale): string {
+  const slugs = HUB_SLUGS[locale];
+  const labels = HUB_LABELS[locale];
+  const links = ([['frontaliere', 'blog'], ['svizzera', 'blogCh']] as const)
+    .map(([section, key]) => {
+      const isActive = section === activeSection;
+      const activeClasses = isActive
+        ? 'bg-tab-active-bg text-tab-active-text ring-2 ring-tab-active-border'
+        : 'text-tab-inactive-text hover:bg-tab-hover-bg';
+      return `<a href="${esc(`${localePrefix(locale)}/${slugs[key]}/`)}"${isActive ? ' aria-current="page"' : ''} data-article-section="${section}" class="inline-flex min-h-11 min-w-0 items-center justify-center rounded-xl px-2 text-sm font-semibold leading-tight transition-[color,background-color,border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:px-3 truncate ${activeClasses}"><span class="truncate">${esc(labels[key])}</span></a>`;
+    })
+    .join('\n      ');
+
+  return `<nav class="seo-hub-subnav relative z-40 border-t border-edge bg-surface font-sans" aria-label="Hub navigation" data-hub="frontaliere">
+  <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+    <div class="grid min-h-14 grid-cols-3 items-center gap-1 md:flex md:justify-start md:gap-1.5">
+      ${links}
     </div>
   </div>
 </nav>`;
@@ -621,7 +822,9 @@ export interface HubChromeSplit {
  */
 export function renderHubChromeSplit(opts: RenderHubChromeOpts): HubChromeSplit {
   const { hubKey, activeSubTab, locale, hero, innerHtml } = opts;
-  const subnavHtml = renderSubTabNav(hubKey, activeSubTab, locale);
+  const subnavHtml = hubKey === 'blog'
+    ? renderArticleSectionNav(activeSubTab, locale)
+    : renderSubTabNav(hubKey, activeSubTab, locale);
   const heroHtml = hero ? renderHero(hero) : '';
   return {
     subnavHtml,

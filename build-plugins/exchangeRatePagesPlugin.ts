@@ -1237,6 +1237,7 @@ ${endOfContentMultiplexHtml({ indexable, contentHtml })}
     ogLocale: LOCALE_OG[locale],
     robots: 'index,follow',
     distDir,
+    hubChrome: { hubKey: 'confronti', activeSubTab: 'exchange' },
   });
 
   return { relPath: canonicalPath, html };
@@ -1413,6 +1414,7 @@ ${endOfContentMultiplexHtml({ indexable, contentHtml })}
     ogLocale: LOCALE_OG[locale],
     robots: 'index,follow',
     distDir,
+    hubChrome: { hubKey: 'confronti', activeSubTab: 'exchange' },
   });
 
   return { relPath: canonicalPath, html };

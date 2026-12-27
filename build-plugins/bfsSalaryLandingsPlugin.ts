@@ -567,6 +567,7 @@ function renderCommon(opts: {
     jsonLdScripts: [JSON.stringify(breadcrumbLd), JSON.stringify(articleLd), JSON.stringify(faqLd)],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'stats', activeSubTab: 'salary-compare' },
   });
 
   return { urlPath, html, wordCount };

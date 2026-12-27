@@ -533,7 +533,7 @@ export const SEO_ARTICLE_SHELL_RESERVE_CSS =
  * for why the layer matters.
  */
 export const TAILWIND_THEME_TOKENS_RESERVE_CSS =
-  ':root{--aspect-video:16/9;--container-2xl:42rem;--container-3xl:48rem;--container-4xl:56rem;--container-5xl:64rem;--container-6xl:72rem;--container-7xl:80rem;--font-display:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;--font-weight-bold:700;--font-weight-light:300;--font-weight-medium:500;--font-weight-normal:400;--font-weight-semibold:600;--leading-relaxed:1.625;--leading-snug:1.375;--leading-tight:1.25;--spacing:.25rem;--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-3xl:1.875rem;--text-3xl--line-height:1.2;--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--text-9xl:8rem;--text-9xl--line-height:1;--text-base:1rem;--text-base--line-height:1.5;--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--tracking-tight:-.025em;--tracking-wide:.025em;--tracking-wider:.05em}';
+  ':root{--aspect-video:16/9;--container-2xl:42rem;--container-3xl:48rem;--container-4xl:56rem;--container-5xl:64rem;--container-6xl:72rem;--container-7xl:80rem;--font-display:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;--font-sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;--font-weight-bold:700;--font-weight-light:300;--font-weight-medium:500;--font-weight-normal:400;--font-weight-semibold:600;--leading-relaxed:1.625;--leading-snug:1.375;--leading-tight:1.25;--spacing:.25rem;--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-3xl:1.875rem;--text-3xl--line-height:1.2;--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--text-9xl:8rem;--text-9xl--line-height:1;--text-base:1rem;--text-base--line-height:1.5;--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--tracking-tight:-.025em;--tracking-wide:.025em;--tracking-wider:.05em}';
 
 /**
  * Tailwind PREFLIGHT subset, mirrored from the ASYNC `index.css` `@layer base`
@@ -721,6 +721,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
   '.h-auto{height:auto}' +
   '.h-full{height:100%}' +
   '.min-h-11{min-height:calc(var(--spacing)*11)}' +
+  '.min-h-14{min-height:calc(var(--spacing)*14)}' +
   '.min-h-\\[44px\\]{min-height:44px}' +
   '.w-1\\.5{width:calc(var(--spacing)*1.5)}' +
   '.w-2\\.5{width:calc(var(--spacing)*2.5)}' +
@@ -783,6 +784,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
   '.p-5{padding:calc(var(--spacing)*5)}' +
   '.p-6{padding:calc(var(--spacing)*6)}' +
   '.px-1{padding-inline:calc(var(--spacing)*1)}' +
+  '.px-2{padding-inline:calc(var(--spacing)*2)}' +
   '.px-2\\.5{padding-inline:calc(var(--spacing)*2.5)}' +
   '.px-3{padding-inline:calc(var(--spacing)*3)}' +
   '.px-3\\.5{padding-inline:calc(var(--spacing)*3.5)}' +
@@ -810,6 +812,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
   '.text-left{text-align:left}' +
   '.text-right{text-align:right}' +
   '.font-display{font-family:var(--font-display)}' +
+  '.font-sans{font-family:var(--font-sans)}' +
   '.text-2xl{font-size:var(--text-2xl);line-height:var(--text-2xl--line-height)}' +
   '.text-3xl{font-size:var(--text-3xl);line-height:var(--text-3xl--line-height)}' +
   '.text-4xl{font-size:var(--text-4xl);line-height:var(--text-4xl--line-height)}' +
@@ -896,6 +899,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
     '.sm\\:p-7{padding:calc(var(--spacing)*7)}' +
     '.sm\\:p-8{padding:calc(var(--spacing)*8)}' +
     '.sm\\:p-10{padding:calc(var(--spacing)*10)}' +
+    '.sm\\:px-3{padding-inline:calc(var(--spacing)*3)}' +
     '.sm\\:px-6{padding-inline:calc(var(--spacing)*6)}' +
     '.sm\\:text-2xl{font-size:var(--text-2xl);line-height:var(--text-2xl--line-height)}' +
     '.sm\\:text-3xl{font-size:var(--text-3xl);line-height:var(--text-3xl--line-height)}' +
@@ -917,6 +921,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
   '@media(min-width:48rem){' +
     '.md\\:static{position:static}' +
     '.md\\:line-clamp-2{-webkit-line-clamp:2;-webkit-box-orient:vertical;display:-webkit-box;overflow:hidden}' +
+    '.md\\:flex{display:flex}' +
     '.md\\:grid{display:grid}' +
     '.md\\:hidden{display:none}' +
     '.md\\:h-\\[18px\\]{height:18px}' +
@@ -926,7 +931,9 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
     '.md\\:shrink{flex-shrink:1}' +
     '.md\\:grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}' +
     '.md\\:flex-col{flex-direction:column}' +
+    '.md\\:justify-start{justify-content:flex-start}' +
     '.md\\:gap-0\\.5{gap:calc(var(--spacing)*.5)}' +
+    '.md\\:gap-1\\.5{gap:calc(var(--spacing)*1.5)}' +
     '.md\\:overflow-x-visible{overflow-x:visible}' +
     '.md\\:px-1{padding-inline:calc(var(--spacing)*1)}' +
     '.md\\:py-1\\.5{padding-block:calc(var(--spacing)*1.5)}' +

@@ -1486,5 +1486,6 @@ export function generateArticleHtml(
     jsonLdScripts: [articleSchema, faqSchema, breadcrumbSchema],
     bodyHtml: pageBody,
     distDir,
+    hubChrome: { hubKey: 'guida', activeSubTab: 'first-day' },
   });
 }

@@ -1024,6 +1024,7 @@ function renderPage(opts: {
     ],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'stats', activeSubTab: 'salary-compare' },
   });
 
   return { urlPath, html, wordCount };

@@ -558,6 +558,7 @@ function renderPage(opts: RenderOpts): RenderResult {
     jsonLdScripts: [breadcrumbLd, faqLd, articleLd, webAppLd],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'calculator', activeSubTab: 'calculator' },
   });
 
   return { html, wordCount };
