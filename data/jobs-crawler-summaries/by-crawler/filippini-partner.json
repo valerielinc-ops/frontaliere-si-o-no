@@ -1,7 +1,7 @@
 {
   "key": "filippini-partner",
   "label": "Filippini & Partner",
-  "generatedAt": "2026-12-27T10:18:09.989Z",
+  "generatedAt": "2026-12-27T22:22:04.363Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 6251,
-  "avgDurationMs": 6251,
+  "durationMs": 6191,
+  "avgDurationMs": 6191,
   "durationHistory": [
-    6251
+    6191
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://filippini-ing.ch/jobs/specialista-in-trasformazione-digitale/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-27T10:18:06.721Z",
+      "crawledAt": "2026-12-27T22:22:01.106Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:18:06.721Z",
+      "validThrough": "2027-03-19T22:22:01.106Z",
       "firstSeenAt": "2026-12-19T21:34:28.046Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
@@ -83,11 +83,11 @@
       "applyUrl": "https://filippini-ing.ch/jobs/ingegnere-civile/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-27T10:18:05.949Z",
+      "crawledAt": "2026-12-27T22:22:00.285Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:18:05.949Z",
+      "validThrough": "2027-03-19T22:22:00.285Z",
       "firstSeenAt": "2026-12-19T21:34:27.056Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -110,5 +110,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
 }
