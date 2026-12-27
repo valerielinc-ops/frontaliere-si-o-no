@@ -19,6 +19,14 @@
  * never removed here (same rule as `identicalPostingKey` in
  * `identical-posting-dedupe.mjs`).
  *
+ * A full workplace does not tell two vacancies of one employer apart either:
+ * FFS lists several at its Bern head office under one title, and each weekly
+ * pass removed some 500 adverts that the next crawl brought back, their
+ * addresses redirected to a twin meanwhile (#23573). Two adverts that one
+ * source numbers differently AND describes differently are distinct, whatever
+ * else they share. With the same text, or none to compare, the full workplace
+ * still proves a repost.
+ *
  * The newest `crawledAt` wins, as before.
  */
 import { mergeUrlKey } from './job-url-key.mjs';
@@ -58,6 +66,32 @@ export function housekeepingDuplicateKeys(job) {
   return keys;
 }
 
+/** The number the source gives an advert, with the host that gives it; null when the URL has none. */
+function sourceAdvert(job) {
+  const url = String(job?.url || '');
+  const id = mergeUrlKey(url);
+  // `url:` is the whole address, not a number: two languages of one page differ there too.
+  if (!id || id.startsWith('url:')) return null;
+  try {
+    return { host: new URL(url).host.toLowerCase().replace(/^www\./, ''), id };
+  } catch {
+    return null;
+  }
+}
+
+function textOf(job) {
+  return normalized(String(job?.description || '').replace(/<[^>]+>/g, ' '));
+}
+
+/** Two vacancies of one source: its numbers differ and so do the texts. */
+export function areDistinctSourceAdverts(a, b) {
+  const first = sourceAdvert(a);
+  const second = sourceAdvert(b);
+  if (!first || !second || first.host !== second.host || first.id === second.id) return false;
+  const texts = [textOf(a), textOf(b)];
+  return Boolean(texts[0] && texts[1]) && texts[0] !== texts[1];
+}
+
 function crawledAtMs(job) {
   return job?.crawledAt ? new Date(job.crawledAt).getTime() : 0;
 }
@@ -72,27 +106,32 @@ function crawledAtMs(job) {
  * @returns {{ kept: T[], removed: Array<{ loser: T, retained: T, duplicateKey: string }> }}
  */
 export function dropHousekeepingDuplicatePostings(jobs = []) {
-  const retainedByKey = new Map();
+  // A key holds one group per vacancy: distinct adverts share title and workplace.
+  const groupsByKey = new Map();
   const kept = [];
   const removed = [];
   for (const job of jobs) {
     const keys = housekeepingDuplicateKeys(job);
-    const prev = keys.map((key) => retainedByKey.get(key)).find(Boolean);
-    if (!prev) {
-      for (const key of keys) retainedByKey.set(key, job);
+    const group = keys.flatMap((key) => groupsByKey.get(key) ?? [])
+      .find(({ members }) => !members.some((member) => areDistinctSourceAdverts(member, job)));
+    const target = group ?? { retained: job, members: [] };
+    target.members.push(job);
+    for (const key of keys) {
+      const groups = groupsByKey.get(key) ?? [];
+      if (!groups.includes(target)) groupsByKey.set(key, [...groups, target]);
+    }
+    if (!group) {
       kept.push(job);
       continue;
     }
-    let retained = prev;
     let loser = job;
-    if (crawledAtMs(job) > crawledAtMs(prev)) {
-      const idx = kept.indexOf(prev);
+    if (crawledAtMs(job) > crawledAtMs(group.retained)) {
+      loser = group.retained;
+      const idx = kept.indexOf(loser);
       if (idx !== -1) kept[idx] = job;
-      retained = job;
-      loser = prev;
+      group.retained = job;
     }
-    for (const key of [...housekeepingDuplicateKeys(prev), ...keys]) retainedByKey.set(key, retained);
-    removed.push({ loser, retained, duplicateKey: titleCompanyLocationKey(loser) });
+    removed.push({ loser, retained: group.retained, duplicateKey: titleCompanyLocationKey(loser) });
   }
   return { kept, removed };
 }

@@ -16220,7 +16220,8 @@
         "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-dcd6dd42",
         "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-19463aa8",
         "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-a4dbfe03",
-        "fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten"
+        "fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten",
+        "fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten"
       ],
       "de": [
         "fachfrau-mann-gesundheit-efz-spitex-ch-untersiggenthal-6a5514b8",
@@ -16383,7 +16384,8 @@
         "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-c2fdf1b9",
         "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-ebb027bc",
         "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-95f4194a",
-        "fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten"
+        "fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten",
+        "fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten"
       ]
     },
     "postalCode": "5620",
@@ -21552,9 +21554,7 @@
         "professional-health-efz-60-80-spitex-zimmerberg-ag-thalwil-c78876ff",
         "sante-professionnelle-efz-60-80-spitex-zimmerberg-ag-thalwil-cd0630c9",
         "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-62b31aa0",
-        "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-66686148",
-        "fachfrau-mann-gesundheit-efz-60-80-spitex-ch-thalwil",
-        "fachfrau-mann-gesundheit-cfc-60-80-spitex-zimmerberg-ag-thalwil"
+        "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-66686148"
       ],
       "en": [
         "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-62b31aa0",
@@ -21611,8 +21611,7 @@
         "professional-health-efz-60-80-spitex-zimmerberg-ag-thalwil-c78876ff",
         "sante-professionnelle-efz-60-80-spitex-zimmerberg-ag-thalwil-cd0630c9",
         "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-aade1e89",
-        "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-7d43d6dc",
-        "fachfrau-mann-gesundheit-efz-60-80-spitex-ch-thalwil"
+        "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-7d43d6dc"
       ]
     },
     "postalCode": "8802",
@@ -21666,12 +21665,8 @@
       "fachfrau-mann-gesundheit-efz-spitex-ch-untersiggenthal-697546cd",
       "fachfrau-mann-gesundheit-efz-60-80-spitex-ch-kilchberg-9be768fb",
       "specialista-sanitario-efz-60-80-spitex-zimmerberg-ag-kilchberg",
-      "fachfrau-mann-gesundheit-efz-60-80-spitex-ch-thalwil",
-      "fachfrau-mann-gesundheit-cfc-60-80-spitex-zimmerberg-ag-thalwil",
       "health-specialist-efz-60-80-spitex-zimmerberg-ag-kilchberg",
-      "specialiste-de-la-sante-efz-60-80-spitex-zimmerberg-ag-kilchberg",
-      "professional-health-efz-60-80-spitex-zimmerberg-ag-thalwil",
-      "sante-professionnelle-efz-60-80-spitex-zimmerberg-ag-thalwil"
+      "specialiste-de-la-sante-efz-60-80-spitex-zimmerberg-ag-kilchberg"
     ],
     "canton": "ZH"
   },
@@ -31711,6 +31706,59 @@
     "salaryMax": 75000,
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR"
+  },
+  {
+    "id": "spitex-ch-cf035b405b9b",
+    "slug": "fachfrau-mann-gesundheit-cfc-60-80-spitex-zimmerberg-ag-thalwil",
+    "title": "Fachfrau/-mann Gesundheit EFZ 60-80%",
+    "titleByLocale": {
+      "it": "Fachfrau/-mann Gesundheit CFC 60-80%",
+      "en": "Professional Health EFZ 60-80 %",
+      "de": "Fachfrau/-mann Gesundheit EFZ 60-80%",
+      "fr": "Santé professionnelle EFZ 60-80 %"
+    },
+    "company": "Spitex Zimmerberg AG",
+    "companyKey": "spitex-ch",
+    "location": "Thalwil",
+    "addressLocality": "Thalwil",
+    "descriptionByLocale": {
+      "it": "Descrizione Spitex Zimmerberg AG è un'organizzazione no-profit responsabile per la cura, la consulenza, la cura e il sostegno di persone di età diverse che dipendono dall'assistenza esterna a causa delle restrizioni sanitarie.\n• Offriamo agli abitanti di Adliswil, Thalwil, Kilchberg, Rüschlikon e Langnau am Albis una vita autodeterminata nel loro ambiente abituale. Spitex Zimmerberg AG ha circa 160 dipendenti, distribuiti in quattro sedi, rendendolo una delle più grandi organizzazioni Spitex nel cantone di Zurigo. Ti stiamo cercando! Per sostenere i nostri team stiamo cercando un accordo Mansioni - assistenza di base e di trattamento in semplici situazioni di cliente in un ambiente stabile - predisposizione di sistemi di assistenza orientati alle esigenze e alle situazioni in seguito alla pianificazione delle cure in tutti i settori delle attività di vita quotidiana (ATL) - Attività amministrative autonome e delegate - Utilizzare in situazioni complesse con il supporto del professionista della cura - coinvolgimento orientato alla situazione dei parenti nella cura e nella cura - raccolta dati (documentazione clienti, report di assistenza, rilevamento delle prestazioni)\n• Requisiti - una formazione completa come specialista sanitario EFZ - esperienza professionale nella cura e nella cura delle persone di tutte le età e nella gestione delle famiglie - lavoro professionale, indipendente - Competenza sociale, resilienza - Flessibilità, soprattutto per quanto riguarda i tempi operativi - buon vantaggio dell'applicazione RAI-HC della conoscenza del PC - Pronti per sera e weekend - Passaporto Kat. B Cosa? - Vacanza: 27 giorni (da 50 anni 32 giorni) - BVG: scelta flessibile tra i piani precauzionali «Mini» e «Maxi» (AXA) - Versatilità: attività responsabile, varia e indipendente - Ambiente di lavoro: Un ambiente dinamico e in crescita con un team motivato e collegiale - ulteriore sviluppo: sostegno alla formazione e ulteriori vantaggi interessanti - Occasioni: Due volte all'anno Contatto Per domande, signora Tamina Segginger, responsabile dell'istruzione | Stv. Capo della cura e della cura, al numero 044 711 99 11. Basta applicare direttamente tramite il nostro modulo online",
+      "en": "Descrizione Spitex Zimmerberg AG is a non-profit organization responsible for the care, advice, care and support of people from different ages who are dependent on external assistance due to health restrictions.\n• We offer the inhabitants of Adliswil, Thalwil, Kilchberg, Rüschlikon and Langnau am Albis a self-determined life in their usual environment. Spitex Zimmerberg AG has about 160 employees, spread over four locations, making it one of the largest Spitex organizations in the canton of Zurich. We're looking for you! To support our teams we are looking for an agreement Mansioni - basic and treatment care in simple customer situations in a stable environment - provision of needs- and situation-oriented care arrangements following care planning in all areas of daily life activities (ATL) - Self-employed and delegated administrative activities - Use in complex customer situations with the support of the care professional - situation-oriented involvement of relatives in care and care - Data collection (customer documentation, care reports, performance detection)\n• Requisiti - a completed training as a specialist health EFZ - professional experience in the care and care of people of all ages and in household management - professional, independent working - Social competence, resilience - Flexibility, especially with regard to operating times - good PC knowledge RAI-HC application advantage - Ready for evening and weekend rates - Passport Kat. B\n• Cosa offriamo - Holiday: 27 days (from 50 years 32 days) - BVG: Flexible choice between the precautionary plans «Mini» and «Maxi» (AXA) - Versatility: A responsible, varied and independent activity - Working environment: A dynamic, growing environment with a motivated and collegial team - further development: support for further training and further attractive advantages - Occasions: Two times a year Contatto For questions, Ms. Tamina Segginger, responsible for education | Stv. Head of care and care, under number 044 711 99 11. Simply apply directly via our online form",
+      "de": "Spitex Zimmerberg AG ist als Non-Profit Organisation verantwortlich für die Pflege, Beratung, Betreuung und Unterstützung von Menschen verschiedener Altersgruppen, die aufgrund gesundheitlicher Einschränkungen auf externe Hilfe angewiesen sind. Wir ermöglichen den Einwohnerinnen und Einwohnern von Adliswil, Thalwil, Kilchberg, Rüschlikon und Langnau am Albis ein selbstbestimmtes Leben in ihrem gewohnten Umfeld. Spitex Zimmerberg AG hat rund 160 Mitarbeitende, verteilt auf vier Standorte und ist damit eine der grössten Spitex-Organisationen im Kanton Zürich. Wir suchen dich! Zur Unterstützung unserer Teams suchen wir per sofort oder nach Vereinbarung Fachfrau/-mann Gesundheit EFZ 60-80% Deine \n• Aufgaben Grund- und Behandlungspflege in einfachen Kundensituationen in stabilem Umfeld Erbringung von bedarfs- und situationsgerechten Pflegeverrichtun­gen nach der Pflegeplanung in allen Bereichen der Aktivitäten des täglichen Lebens (ATL) Eigenständige und delegierte Tätigkeiten im Bereich Administration Einsatz in komplexen Kundensituationen mit Unterstützung der Pflegefachperson durchführen Situationsgerechter Miteinbezug von Angehörigen in die Pflege und Betreuung Datenerfassung (Kundendokumentation, Pflegeberichte, Leistungs­erfassung) Anforderungsprofil eine abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit EFZ Berufserfahrung in der Pflege und Betreuung von Menschen aller Altersstufen sowie in der Haushaltführung professionelle, selbständige Arbeitsweise Sozialkompetenz, Belastbarkeit Flexibilität, insbesondere bezüglich Einsatzzeiten gute PC Kenntnisse RAI-HC Anwendung von Vorteil Bereitschaft für Abend- und Wochenendeinsätze Fahrausweis Kat. B \n• Das bieten wir dir Ferien: 27 Tage Ferien (ab 50 Jahren 32 Tage) BVG: Flexible Wahl zwischen den Vorsorgeplänen «Mini» und «Maxi» (AXA) Vielseitigkeit: Eine verantwortungsvolle, abwechslungsreiche und selbstständige Tätigkeit Arbeitsumfeld: Ein dynamisches, wachsendes Umfeld mit einem motivierten und kollegialen Team Weiterentwicklung: Unterstützung bei Weiterbildungen und weitere attraktive Vorteile Anlässe: Zweimal jährlich grosses Mitarbeiterfest Für Fragen steht dir Frau Tamina Segginger, Bildungsverantwortliche | Stv. Leitung Pflege und Betreuung , unter der Nummer 044 711 99 11 gerne zur Verfügung. Bewirb dich jetzt ganz einfach direkt über unser Online-Formular",
+      "fr": "Descrizione Spitex Zimmerberg AG est une organisation à but non lucratif responsable des soins, des conseils, des soins et du soutien des personnes de différents âges qui dépendent de l'aide extérieure en raison de restrictions de santé.\n• Nous offrons aux habitants d'Adliswil, Thalwil, Kilchberg, Rüschlikon et Langnau am Albis une vie autonome dans leur environnement habituel. Spitex Zimmerberg AG compte environ 160 employés répartis sur quatre sites, ce qui en fait l'une des plus grandes organisations Spitex du canton de Zurich. On vous cherche ! Pour soutenir nos équipes, nous cherchons un accord Mansioni - soins de base et de traitement dans des situations clientes simples dans un environnement stable - mise en place d ' arrangements de soins axés sur les besoins et la situation après la planification des soins dans tous les domaines de la vie quotidienne (ATL) - Activités indépendantes et activités administratives déléguées - Utilisation dans des situations client complexes avec le soutien du professionnel de soins - l'implication des parents dans les soins et les soins - Collecte de données (documentation du client, rapports de soins, détection des performances)\n• Requisiti - une formation complète en tant que spécialiste de la santé EFZ - expérience professionnelle dans les soins et soins aux personnes de tous âges et dans la gestion des ménages - travail professionnel, indépendant - Compétence sociale, résilience - Flexibilité, notamment en ce qui concerne les temps de fonctionnement - bonne connaissance PC RAI-HC avantage d'application - Prêt pour le soir et le week-end - Passeport Kat. B\n• Cosa offriamo - Jours fériés: 27 jours (à partir de 50 ans 32 jours) - BVG: Choix flexible entre les plans de précaution «Mini» et «Maxi» (AXA) - La polyvalence : une activité responsable, variée et indépendante - Environnement de travail : Un environnement dynamique et croissant avec une équipe motivée et collégiale - développement ultérieur: soutien à la formation continue et autres avantages intéressants - Occasions : Deux fois par an Contatto Pour les questions, Mme Tamina Segginger, responsable de l'éducation, Chef des soins, sous le numéro 044 711 99 11. Simplement appliquer directement via notre formulaire en ligne"
+    },
+    "slugByLocale": {
+      "it": "fachfrau-mann-gesundheit-cfc-60-80-spitex-zimmerberg-ag-thalwil",
+      "en": "professional-health-efz-60-80-spitex-zimmerberg-ag-thalwil",
+      "de": "fachfrau-mann-gesundheit-efz-60-80-spitex-ch-thalwil",
+      "fr": "sante-professionnelle-efz-60-80-spitex-zimmerberg-ag-thalwil"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-06-02T14:50:24.294Z",
+    "previousSlugs": [
+      "fachfrau-mann-gesundheit-efz-60-80-spitex-ch-thalwil",
+      "fachfrau-mann-gesundheit-cfc-60-80-spitex-zimmerberg-ag-thalwil",
+      "professional-health-efz-60-80-spitex-zimmerberg-ag-thalwil",
+      "sante-professionnelle-efz-60-80-spitex-zimmerberg-ag-thalwil"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "fachfrau-mann-gesundheit-efz-60-80-spitex-ch-thalwil"
+      ],
+      "en": [
+        "fachfrau-mann-gesundheit-efz-60-80-spitex-ch-thalwil"
+      ],
+      "fr": [
+        "fachfrau-mann-gesundheit-efz-60-80-spitex-ch-thalwil"
+      ]
+    },
+    "postalCode": "8800",
+    "salaryMin": 51500,
+    "salaryMax": 88000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "canton": "ZH",
+    "sourceIdentity": "url:https://www.spitexjobs.ch/job/fachfrau-mann-gesundheit-efz-60-80-prozent/j982455"
   },
   {
     "slug": "specialista-salute-professionale-dipartimento-di-difetti-regiospitex-limmattal-schlieren",

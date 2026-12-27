@@ -75,3 +75,47 @@ describe('cleanup-jobs step 3: duplicates need a proof from the source (parser-q
     expect(housekeepingDuplicateKeys({ url: 'https://example.ch/job/1', postalCode: '6900', streetAddress: 'Via Nassa 1' })).toEqual([]);
   });
 });
+
+describe('one source, two numbers, two texts (#23573)', () => {
+  // Invented adverts: one employer, one title, one head office.
+  const advert = (id: string, description: string, extra: Record<string, unknown> = {}) => ({
+    url: `https://careers.example-rail.test/jobs/example-planner/${id}`,
+    title: 'Example Planner', company: 'Example Rail AG', location: 'Bern',
+    postalCode: '3000', streetAddress: 'Example Street 1', description, crawledAt: daysAgo(2), ...extra,
+  });
+  const north = advert('1327d90d-0000-4000-8000-000000000001', 'Plans the invented northern depot.');
+  const south = advert('5f104c39-0000-4000-8000-000000000002', 'Plans the invented southern depot.');
+
+  it('keeps both, although title and full workplace match', () => {
+    expect(dropHousekeepingDuplicatePostings([north, south])).toEqual({ kept: [north, south], removed: [] });
+  });
+
+  it('still removes a repost that carries the same text under a new number', () => {
+    const repost = advert('794198a8-0000-4000-8000-000000000003', '<p>Plans the invented  northern depot.</p>', { crawledAt: daysAgo(1) });
+    const { kept, removed } = dropHousekeepingDuplicatePostings([north, south, repost]);
+
+    expect(kept).toEqual([repost, south]);
+    expect(removed.map(({ loser, retained }) => [loser, retained])).toEqual([[north, repost]]);
+  });
+
+  it('still removes the copy another source publishes of one of them', () => {
+    const portal = advert('99', 'The same vacancy on a job board.', {
+      url: 'https://board.example-jobs.test/offers/1234567', crawledAt: daysAgo(5),
+    });
+    const { kept, removed } = dropHousekeepingDuplicatePostings([north, south, portal]);
+
+    expect(kept).toEqual([north, south]);
+    expect(removed.map(({ loser, retained }) => [loser, retained])).toEqual([[portal, north]]);
+  });
+
+  it('does not let another source bridge two distinct adverts into one', () => {
+    const portal = advert('98', 'The same vacancy on a job board.', {
+      url: 'https://board.example-jobs.test/offers/7654321', crawledAt: daysAgo(1),
+    });
+    const { kept, removed } = dropHousekeepingDuplicatePostings([north, portal, south]);
+
+    // The newer board copy stands for the northern advert; the southern one stays.
+    expect(kept).toEqual([portal, south]);
+    expect(removed.map(({ loser }) => loser)).toEqual([north]);
+  });
+});
