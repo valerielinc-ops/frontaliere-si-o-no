@@ -227,11 +227,14 @@ describe('L3 Job Quality → Apply', () => {
       newCount: 0,
       newJobs: [],
     })}\n`);
+    const issues: Array<{ title: string; description: string; reason: string; loopTitles: string[] }> = [];
     const result = await runL3({
       now: NOW,
       summaryDir: source.summaryDir,
       outcomePath: source.outcomePath,
       reportDir: source.dir,
+      issue: true,
+      createIssueImpl: async (payload) => { issues.push(payload); },
       logger: { log() {} },
     });
 
@@ -262,6 +265,16 @@ describe('L3 Job Quality → Apply', () => {
     });
     expect(result.observation).toMatchObject({ numerator: null, denominator: null });
     expect(result.decision.decision).toBe('candidate');
+
+    expect(issues).toHaveLength(1);
+    expect(issues[0]).toMatchObject({
+      title: 'L3 Job Quality: apply handoff cannot be trusted',
+      loopTitles: ['L3 Job Quality: apply handoff cannot be trusted'],
+      reason: expect.stringMatching(/^Aggiornamento delle sorgenti incompleto; handoff osservato/),
+    });
+    expect(issues[0].description).toContain('Invalid jobs: 0');
+    expect(issues[0].description).toContain('Handoff outcome: observed');
+    expect(issues[0].description).not.toContain('quarantena runner-local');
 
     const recorded = recordLoopEvidence({ loopId: 'L3', reportDir: source.dir, now: NOW });
     expect(recorded.health).toMatchObject({
@@ -565,7 +578,11 @@ describe('L3 Job Quality → Apply', () => {
       .toMatchObject({ ok: false, issued: true, actionsWritten: true, quarantineWritten: true });
     expect(JSON.parse(fs.readFileSync(path.join(reportDir, 'l3-outcome.json'), 'utf8')))
       .toMatchObject({ loopId: 'L3', safeToAct: false, handoffIsNotApplication: true, publishedDataUntouched: true });
-    expect(issues).toHaveLength(1);
+    expect(issues).toEqual([expect.objectContaining({
+      title: 'L3 Job Quality: apply handoff cannot be trusted',
+      description: expect.stringContaining('quarantena runner-local'),
+      reason: expect.stringContaining('esito canonico dell’handoff: partial'),
+    })]);
   });
 
   it('keeps a missing summary directory unmeasurable with null metrics', async () => {
