@@ -234,7 +234,7 @@ describe('live upcoming-event sitemap discovery', () => {
       [main2]: urlset([eventD]),
     });
     expect(await readLiveSitemap()).toEqual([eventA, eventB, eventC, eventD]);
-    expect(fetchMock.mock.calls.flat()).toEqual([sitemapIndex, main, zurich, zurich2, main2]);
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([sitemapIndex, main, zurich, zurich2, main2]);
   });
 
   it.each([undefined, '<html>maintenance</html>', '<urlset><url><loc>https://example.test/</loc></url>'])(
@@ -252,7 +252,7 @@ describe('live upcoming-event sitemap discovery', () => {
   it('keeps the explicit single-sitemap URL override', async () => {
     const fetchMock = mockSitemaps({ [zurich]: urlset([eventB]) });
     expect(await readLiveSitemap({ 'sitemap-url': zurich })).toEqual([eventB]);
-    expect(fetchMock.mock.calls.flat()).toEqual([zurich]);
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([zurich]);
   });
 });
 
