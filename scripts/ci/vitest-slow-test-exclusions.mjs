@@ -8,6 +8,7 @@
  * excluded.
  */
 export const VITEST_PUBLICATION_SAFETY_TESTS = Object.freeze([
+  'tests/git-commit-data-attempt-timings.test.ts',
   'tests/prune-merged-worktrees-corpus-e2e.test.ts',
   'tests/prune-merged-worktrees-expiry-e2e.test.ts',
   'tests/prune-merged-worktrees-proofs-e2e.test.ts',

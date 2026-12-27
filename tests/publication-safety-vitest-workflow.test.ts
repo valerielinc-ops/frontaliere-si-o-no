@@ -45,6 +45,7 @@ const REQUIRED_PUBLICATION_SOURCES = [
   'scripts/lib/push-article-shard-incremental.sh',
   'scripts/lib/main-push-guard.mjs',
   'scripts/lib/workday-wave-store.mjs',
+  'scripts/lib/git-commit-data.sh',
   'scripts/prune-merged-worktrees.mjs',
   'scripts/lib/branch-purge-policy.mjs',
   'scripts/lib/gh-exec-buffer.mjs',
@@ -72,6 +73,7 @@ const REQUIRED_PUBLICATION_TESTS = [
 ];
 
 const ADDITIONAL_DATA_PUBLICATION_TESTS = [
+  'tests/git-commit-data-attempt-timings.test.ts',
   'tests/prune-merged-worktrees-corpus-e2e.test.ts',
   'tests/prune-merged-worktrees-expiry-e2e.test.ts',
   'tests/prune-merged-worktrees-proofs-e2e.test.ts',
