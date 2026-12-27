@@ -233,7 +233,7 @@ describe('createAssistedApplicationCardSetup', () => {
     expect(sumup.created).toHaveLength(1);
   });
 
-  it.each(['FAILED', 'EXPIRED'])('confirms terminal status %s without creating a replacement until an explicit retry', async (status) => {
+  it.each(['FAILED', 'EXPIRED'])('confirms terminal status %s before an explicit retry', async (status) => {
     const { call, sumup } = setup();
     await call();
     sumup.checkouts.get('setup-1').status = status;
@@ -246,10 +246,67 @@ describe('createAssistedApplicationCardSetup', () => {
     expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1)]);
 
     const explicitRetry = await call({ retryTerminalCheckout: true, expectedCheckoutId: 'setup-1' });
-    expect(explicitRetry.body).toMatchObject({
-      ok: true, checkoutId: 'setup-2', orderId: ORDER, status: 'pending', recoveryState: 'retryable',
+    if (status === 'FAILED') {
+      expect(explicitRetry.body).toMatchObject({
+        ok: true, checkoutId: 'setup-1', orderId: ORDER, status: 'terminal', terminalStatus: 'FAILED',
+      });
+      expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1)]);
+    } else {
+      expect(explicitRetry.body).toMatchObject({
+        ok: true, checkoutId: 'setup-2', orderId: ORDER, status: 'pending', recoveryState: 'retryable',
+      });
+      expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1), sumUpSetupCheckoutReference(ORDER, 2)]);
+    }
+  });
+
+  it('keeps PENDING status-check locked when a pre-submit marker commits during provider retrieval', async () => {
+    const { call, sumup } = setup();
+    await call();
+    const retrieve = sumup.client.retrieveCheckout.getMockImplementation()!;
+    let announceRetrieve!: () => void;
+    let releaseRetrieve!: () => void;
+    const retrieveStarted = new Promise<void>((resolve) => { announceRetrieve = resolve; });
+    const retrieveGate = new Promise<void>((resolve) => { releaseRetrieve = resolve; });
+    let count = 0;
+    sumup.client.retrieveCheckout.mockImplementation(async (id: string) => {
+      count += 1;
+      if (count === 1) {
+        announceRetrieve();
+        await retrieveGate;
+      }
+      return retrieve(id);
     });
-    expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1), sumUpSetupCheckoutReference(ORDER, 2)]);
+
+    const statusCheck = call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-1' });
+    await retrieveStarted;
+    const marker = await call({ markPaymentAttemptStarted: true, expectedCheckoutId: 'setup-1' });
+    expect(marker.body).toMatchObject({ attemptRecorded: true, checkoutId: 'setup-1' });
+    releaseRetrieve();
+
+    expect((await statusCheck).body).toMatchObject({ recoveryState: 'pending', checkoutId: 'setup-1' });
+    expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(1);
+  });
+
+  it('serializes simultaneous setup pre-submit marker acquisitions', async () => {
+    const { call, deps, memory, sumup } = setup();
+    await call();
+    let transactionTail = Promise.resolve();
+    const serializedDb = {
+      collection: (name: string) => memory.db.collection(name),
+      runTransaction: (callback: (transaction: any) => Promise<unknown>) => {
+        const result = transactionTail.then(() => memory.db.runTransaction(callback));
+        transactionTail = result.then(() => undefined, () => undefined);
+        return result;
+      },
+    };
+    deps.db = () => serializedDb as any;
+    const markerBody = { markPaymentAttemptStarted: true, expectedCheckoutId: 'setup-1' };
+
+    const results = await Promise.all([call(markerBody), call(markerBody)]);
+
+    expect(results.filter((result) => result.status === 200)).toHaveLength(1);
+    expect(results.filter((result) => result.status === 409)).toHaveLength(1);
+    expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(1);
   });
 
   it('rejects an explicit setup retry when its checkout ID no longer matches', async () => {
@@ -351,6 +408,29 @@ describe('createAssistedApplicationCardSetup', () => {
     });
     expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1)]);
     expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(2);
+  });
+
+  it('recovers an explicit expired-checkout retry from its same reserved setup reference after a lost response', async () => {
+    const { call, memory, sumup } = setup();
+    await call();
+    sumup.checkouts.get('setup-1').status = 'EXPIRED';
+    const create = sumup.client.createSetupCheckout.getMockImplementation()!;
+    sumup.client.createSetupCheckout.mockImplementationOnce(async (input: any) => {
+      await create(input);
+      throw Object.assign(new Error('lost response'), { status: 503 });
+    });
+    const retry = { retryTerminalCheckout: true, expectedCheckoutId: 'setup-1' };
+
+    expect((await call(retry)).status).toBe(502);
+    expect(memory.read(`assisted_applications/${ORDER}`)!.cardSetup).toMatchObject({
+      checkoutId: null, attempt: 2, status: 'creating', previousCheckoutId: 'setup-1',
+    });
+    expect(await call(retry)).toMatchObject({ status: 200, body: { ok: true, checkoutId: 'setup-2', orderId: ORDER } });
+    expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1), sumUpSetupCheckoutReference(ORDER, 2)]);
+    expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(3);
+    expect(memory.read(`assisted_applications/${ORDER}`)!.cardSetup).toMatchObject({
+      checkoutId: 'setup-2', attempt: 2, status: 'pending',
+    });
   });
 
   it('logs the failed step with only the error name and status (never IDs, message, token or customer)', async () => {

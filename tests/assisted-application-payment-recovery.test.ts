@@ -361,7 +361,7 @@ describe('assisted-application payment recovery policy', () => {
     expect(create).not.toHaveBeenCalled();
   });
 
-  it('reports FAILED without creating during verification, then renews only on an explicit retry', async () => {
+  it('keeps FAILED terminal in the verified path and never creates a replacement checkout', async () => {
     const order = pendingOrder('order-sumup-failed', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
     const create = vi.fn(async () => ({ id: 'sumup-replacement' }));
     const retrieveSumUp = vi.fn(async (checkoutId: string) => checkoutId === 'sumup-same'
@@ -391,9 +391,47 @@ describe('assisted-application payment recovery policy', () => {
       verifyPaymentStatus: true, retryTerminalCheckout: true,
       retrieveSumUp: retryLookup, createSumUp: retryCreate,
     } as any);
-    expect(retried).toEqual({ status: 'renewed', checkoutId: 'sumup-replacement' });
-    expect(retryCreate).toHaveBeenCalledOnce();
-    expect(retryLookup).toHaveBeenNthCalledWith(2, 'sumup-replacement');
+    expect(retried).toEqual({ status: 'terminal', checkoutId: 'sumup-same', terminalStatus: 'FAILED' });
+    expect(retryCreate).not.toHaveBeenCalled();
+    expect(retryLookup).toHaveBeenCalledOnce();
+    expect(retriedDb.store.assisted_applications[retriedOrder.orderId].sumupCheckoutId).toBe('sumup-same');
+  });
+
+  it('keeps a PENDING checkout locked when the pre-submit marker commits during SumUp retrieval', async () => {
+    const order = pendingOrder('order-sumup-marker-race', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+    let announceRetrieve!: () => void;
+    let releaseRetrieve!: () => void;
+    const retrieveStarted = new Promise<void>((resolve) => { announceRetrieve = resolve; });
+    const retrieveGate = new Promise<void>((resolve) => { releaseRetrieve = resolve; });
+    let count = 0;
+    const retrieveSumUp = vi.fn(async (checkoutId: string) => {
+      count += 1;
+      if (count === 1) {
+        announceRetrieve();
+        await retrieveGate;
+      }
+      return { id: checkoutId, checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'PENDING', transactions: [] };
+    });
+    const inspectPayment = (options: any) => recovery.inspectPendingAssistedApplicationPayment({
+      ...options, retrieveSumUp,
+    });
+
+    const statusCheck = inspectPayment({ db, orderId: order.orderId, order, verifyPaymentStatus: true });
+    await retrieveStarted;
+    const marked = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: {
+        orderId: order.orderId, quotedPriceEurCents: 399,
+        markPaymentAttemptStarted: true, expectedCheckoutId: 'sumup-same',
+      },
+    }, { db: db as any, postingClosed: mocks.postingClosedForOrder, inspectPayment });
+    expect(marked).toMatchObject({ status: 200, body: { attemptRecorded: true, checkoutId: 'sumup-same' } });
+    releaseRetrieve();
+
+    expect(await statusCheck).toEqual({ status: 'pending' });
+    expect(db.store.assisted_applications[order.orderId]).toMatchObject({
+      paymentAttemptStartedCheckoutId: 'sumup-same', paymentAttemptStartedAt: expect.anything(),
+    });
   });
 
   it('serializes simultaneous explicit retries after the same terminal checkout', async () => {
@@ -443,7 +481,7 @@ describe('assisted-application payment recovery policy', () => {
       verifyPaymentStatus: true,
       retryTerminalCheckout: true,
       retrieveSumUp: vi.fn(async (checkoutId: string) => checkoutId === 'sumup-same'
-        ? { id: checkoutId, checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'FAILED' }
+        ? { id: checkoutId, checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'EXPIRED' }
         : { id: checkoutId, checkout_reference: `${order.orderId}~sumup~2`, amount: 1.99, currency: 'EUR', status: 'PENDING', ...patch }),
       createSumUp: vi.fn(async () => ({ id: 'sumup-replacement' })),
     } as any);
@@ -587,6 +625,38 @@ describe('assisted-application payment recovery policy', () => {
       db: db as any, postingClosed: mocks.postingClosedForOrder, inspectPayment,
     });
     expect(duplicate).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
+    expect(inspectPayment).toHaveBeenCalledTimes(2);
+  });
+
+  it('serializes simultaneous payment pre-submit marker acquisitions', async () => {
+    const order = pendingOrder('order-attempt-marker-race', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const baseDb = makeDb({ assisted_applications: { [order.orderId]: order } });
+    let transactionTail = Promise.resolve();
+    const db = {
+      collection: (name: string) => baseDb.collection(name),
+      runTransaction: (callback: (transaction: any) => Promise<unknown>) => {
+        const result = transactionTail.then(() => baseDb.runTransaction(callback));
+        transactionTail = result.then(() => undefined, () => undefined);
+        return result;
+      },
+      store: baseDb.store,
+    };
+    const inspectPayment = vi.fn(async () => ({ status: 'retryable' as const, checkoutId: 'sumup-same' }));
+    const req = {
+      method: 'POST', body: {
+        orderId: order.orderId, quotedPriceEurCents: 399,
+        markPaymentAttemptStarted: true, expectedCheckoutId: 'sumup-same',
+      },
+    };
+    const options = { db: db as any, postingClosed: mocks.postingClosedForOrder, inspectPayment };
+
+    const results = await Promise.all([
+      recovery.handleResumeAssistedApplicationPayment(req, options),
+      recovery.handleResumeAssistedApplicationPayment(req, options),
+    ]);
+
+    expect(results.filter((result) => result.status === 200)).toHaveLength(1);
+    expect(results.filter((result) => result.status === 409)).toHaveLength(1);
     expect(inspectPayment).toHaveBeenCalledTimes(2);
   });
 

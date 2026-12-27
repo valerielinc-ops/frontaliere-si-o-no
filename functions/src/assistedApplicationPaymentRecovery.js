@@ -494,9 +494,30 @@ export async function inspectPendingAssistedApplicationPayment({
     if (remindableOnly && !attempted && needsAttemptCheck(order)) return { status: 'no_attempt' };
     if (status === 'PENDING') {
       // A never-submitted checkout is safe to show. Once the client persisted a pre-submit marker,
-      // PENDING may mean a live challenge even if SumUp has not returned a transaction yet.
-      if (verifyPaymentStatus && !attempted) return { status: 'retryable', checkoutId };
-      return verifyPaymentStatus ? { status: 'pending' } : { status: 'open' };
+      // PENDING may mean a live challenge even if SumUp has not returned a transaction yet. The provider
+      // request may have overlapped the marker write, so make the retryable decision from the latest order
+      // snapshot in a transaction; Firestore retries the read if a marker commits concurrently.
+      if (verifyPaymentStatus) {
+        const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
+        return db.runTransaction(async (transaction) => {
+          const snapshot = await transaction.get(ref);
+          const latest = snapshot.exists ? snapshot.data() || {} : {};
+          if (latest.paymentStatus === 'paid') return { status: 'paid' };
+          if (unpaidWithdrawalBlocksPayment(latest)) return { status: 'withdrawal_in_progress' };
+          if (latest.paymentStatus === 'refunded' || latest.checkoutSessionStatus === 'creating'
+            || paymentProviderFor(latest) !== SUMUP_PAYMENT_PROVIDER || checkoutIdFor(latest) !== checkoutId) {
+            return { status: 'in_progress' };
+          }
+          const latestAttempted = (Array.isArray(checkout?.transactions) && checkout.transactions.length > 0)
+            || Boolean(latest.sumupTransactionId)
+            || (latest.paymentAttemptStartedCheckoutId === checkoutId && Boolean(latest.paymentAttemptStartedAt));
+          if (latestAttempted && isIntentUnrecorded(latest)) {
+            transaction.set(ref, { paymentAttemptSeenAt: new Date(nowMs) }, { merge: true });
+          }
+          return latestAttempted ? { status: 'pending' } : { status: 'retryable', checkoutId };
+        });
+      }
+      return { status: 'open' };
     }
     if (status === 'OPEN') {
       // `OPEN` is not a documented SumUp checkout state. Older callers keep their
@@ -507,19 +528,14 @@ export async function inspectPendingAssistedApplicationPayment({
     }
     if (status === 'FAILED') {
       if (verifyPaymentStatus) {
-        // Status checks only report a confirmed terminal result. Creating the next checkout is a
-        // separate, explicit action so duplicate status polls cannot reserve multiple attempts.
-        if (retryTerminalCheckout) {
-          return renewSumUpCheckout({ db, orderId, order, nowMs, createSumUp, retrieveSumUp });
-        }
+        // FAILED reports the latest failed attempt, not a provider guarantee that the checkout
+        // cannot still accept processing. Never create a replacement from this state.
         return { status: 'terminal', checkoutId, terminalStatus: status };
       }
       // FAILED is the latest processing attempt, not an expired checkout.
       // Reuse it, restoring the ledger only if it is still the verified one.
       const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
-      const retryableResult = verifyPaymentStatus
-        ? { status: 'retryable', checkoutId }
-        : { status: 'open' };
+      const retryableResult = { status: 'open' };
       return db.runTransaction(async (transaction) => {
         const snapshot = await transaction.get(ref);
         const current = snapshot.exists ? snapshot.data() || {} : {};

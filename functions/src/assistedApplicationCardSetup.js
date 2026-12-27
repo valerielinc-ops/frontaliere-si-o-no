@@ -239,7 +239,28 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
           ? reply(200, { ok: true, orderId, checkoutId: existing.checkoutId, status: 'pending', attemptRecorded: true })
           : reply(409, { ok: false, error: 'payment_processing' });
       }
-      const attemptStarted = existing.submissionStartedCheckoutId === existing.checkoutId && Boolean(existing.submissionStartedAt);
+      // The provider lookup may take long enough for another request to persist its
+      // pre-submit marker. Decide retryable vs pending from the latest document in a
+      // transaction so a stale snapshot cannot reopen a live 3DS challenge.
+      const recoveryState = await firestore.runTransaction(async (transaction) => {
+        const current = await transaction.get(orderRef);
+        const data = current.exists ? current.data() || {} : {};
+        const currentSetup = data.cardSetup || {};
+        if (data.userId !== userId || currentSetup.checkoutId !== existing.checkoutId
+          || Number(currentSetup.attempt) !== Number(existing.attempt)) return { kind: 'changed' };
+        if (currentSetup.status === 'authorized' || data.paymentStatus === 'authorized') {
+          return { kind: 'authorized', amountCents: authorizedAmountCents(data) };
+        }
+        if (currentSetup.status !== 'pending') return { kind: 'changed' };
+        const attemptStarted = currentSetup.submissionStartedCheckoutId === existing.checkoutId
+          && Boolean(currentSetup.submissionStartedAt);
+        return { kind: attemptStarted ? 'pending' : 'retryable', amountCents: authorizedAmountCents(data) };
+      });
+      if (recoveryState.kind === 'changed') return reply(409, { ok: false, error: 'payment_processing' });
+      if (recoveryState.kind === 'authorized') {
+        return reply(200, { ok: true, orderId, status: 'authorized', amountCents: recoveryState.amountCents });
+      }
+      const attemptStarted = recoveryState.kind === 'pending';
       if (attemptStarted && !verifyPaymentStatus) {
         return reply(200, {
           ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId: existing.checkoutId, orderId,
@@ -248,8 +269,8 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
       }
       return reply(200, {
         ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId: existing.checkoutId, orderId,
-        status: 'pending', amountCents,
-        ...(verifyPaymentStatus ? { recoveryState: attemptStarted ? 'pending' : 'retryable' } : {}),
+        status: 'pending', amountCents: recoveryState.amountCents ?? amountCents,
+        ...(verifyPaymentStatus ? { recoveryState: recoveryState.kind } : {}),
       });
     }
     if (status === 'PAID') {
@@ -263,9 +284,27 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
       if (!['FAILED', 'EXPIRED'].includes(status)) {
         return reply(409, { ok: false, error: 'payment_processing' });
       }
+      const latest = await firestore.runTransaction(async (transaction) => {
+        const current = await transaction.get(orderRef);
+        const data = current.exists ? current.data() || {} : {};
+        const currentSetup = data.cardSetup || {};
+        if (data.userId !== userId || currentSetup.checkoutId !== existing.checkoutId
+          || Number(currentSetup.attempt) !== Number(existing.attempt) || currentSetup.status === 'creating') {
+          return { kind: 'changed' };
+        }
+        if (currentSetup.status === 'authorized' || data.paymentStatus === 'authorized') {
+          return { kind: 'authorized', amountCents: authorizedAmountCents(data) };
+        }
+        return { kind: 'terminal' };
+      });
+      if (latest.kind === 'changed') return reply(409, { ok: false, error: 'payment_processing' });
+      if (latest.kind === 'authorized') {
+        return reply(200, { ok: true, orderId, status: 'authorized', amountCents: latest.amountCents });
+      }
       // A status check only confirms the checkout already on screen. A separate, explicit create request may
-      // open the next attempt after this verified terminal result.
-      if (!retryTerminalCheckout) {
+      // open the next attempt only after SumUp says the checkout expired. FAILED describes an attempt and
+      // does not fence provider processing, so it must never authorize a replacement checkout.
+      if (!retryTerminalCheckout || status === 'FAILED') {
         return reply(200, {
           ok: true, orderId, checkoutId: existing.checkoutId, status: 'terminal', recoveryState: 'terminal', terminalStatus: status,
         });
@@ -277,7 +316,15 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
     if (verifyPaymentStatus) return reply(409, { ok: false, error: 'payment_processing' });
     attempt = (Number(existing.attempt) || 0) + 1;
   } else if (verifyPaymentStatus) {
-    return reply(409, { ok: false, error: 'payment_processing' });
+    // A response to the replacement create may have been lost while its unique
+    // reservation remained in Firestore. An explicit retry tied to the prior
+    // checkout can reuse that same attempt/reference and publish only after the
+    // provider checkout is re-read and the reservation is atomically matched.
+    const recoveringReservation = retryTerminalCheckout && existing?.status === 'creating'
+      && Boolean(existing.reservationId) && expectedCheckoutId
+      && existing.previousCheckoutId === expectedCheckoutId;
+    if (!recoveringReservation) return reply(409, { ok: false, error: 'payment_processing' });
+    attempt = Number(existing.attempt);
   }
 
   const standing = await payOnSubmissionStanding(firestore, userId, orderId);
@@ -303,6 +350,7 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
     // This lets an explicit retry recover the unknown create without permitting a second checkout.
     if (currentAttempt === attempt && data.cardSetup?.status === 'creating') {
       if (typeof data.cardSetup?.reservationId !== 'string' || !data.cardSetup.reservationId) return false;
+      if (retryTerminalCheckout && data.cardSetup.previousCheckoutId !== expectedCheckoutId) return false;
       reservationId = data.cardSetup.reservationId;
     }
     // A concurrent request of the same attempt may have promised less: that promise stands.
@@ -313,6 +361,9 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
         attempt,
         status: 'creating',
         reservationId,
+        previousCheckoutId: currentAttempt === attempt && data.cardSetup?.status === 'creating'
+          ? data.cardSetup.previousCheckoutId || null
+          : (typeof data.cardSetup?.checkoutId === 'string' ? data.cardSetup.checkoutId : null),
         startedAt: currentAttempt === attempt && data.cardSetup?.status === 'creating'
           ? data.cardSetup.startedAt : Date.now(),
       },
