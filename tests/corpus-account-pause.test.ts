@@ -526,7 +526,7 @@ describe('corpus account pause switch', () => {
           if (!originStep) continue;
           const isDetachedVitestGate = relativePath === '.github/workflows/tests.yml'
             && jobId === 'vitest'
-            && key === 'id:detached_tests';
+            && key === 'id:detached_tests#0';
           const currentConditionInput = isDetachedVitestGate
             ? String(currentStep.if ?? '').replace(/\s*&&\s*steps\.corpus\.outcome\s*==\s*'success'/u, '')
             : currentStep.if;
