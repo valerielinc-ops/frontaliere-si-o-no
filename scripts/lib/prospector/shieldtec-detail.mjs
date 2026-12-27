@@ -13,6 +13,7 @@ import { isExplicitlyForeign } from './location-evidence.mjs';
 const HEADER_LINE_RX = /<div class="elementor-shortcode">([^<]*\|[^<]*)<\/div>/gi;
 const TITLE_RX = /<title>([^<]+)<\/title>/i;
 const SITE_SUFFIX_RX = /\s+[-–—|]\s+Shieldtec\s*$/i;
+const ABROAD_SUFFIX_RX = /^(?:(?:im )?ausland|estero|(?:à l['’])?[ée]tranger|abroad)$/i;
 const SWISS_COUNTRY_RX = /^(?:CH|Schweiz|Switzerland|Suisse|Svizzera|Svizra)$/i;
 
 /**
@@ -31,7 +32,9 @@ function readWorkplace(place = '') {
   }
   // `FR` is Fribourg or France: an unknown town there stays unread, not abroad.
   if (canton) return null;
-  return isExplicitlyForeign(place) ? { locality, swiss: false, canton: '', country: suffix } : null;
+  return ABROAD_SUFFIX_RX.test(suffix) || isExplicitlyForeign(place)
+    ? { locality, swiss: false, canton: '', country: suffix }
+    : null;
 }
 
 /**

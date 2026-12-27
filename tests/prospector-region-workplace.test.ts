@@ -107,6 +107,11 @@ describe('an ad that names an area instead of a town', () => {
       .toMatchObject({ geography: { location: 'Zürich', canton: 'ZH' }, explicitlyForeign: false });
   });
 
+  it('does not let a German town with a Swiss namesake outweigh an abroad line', () => {
+    expect(resolveLabel('Arbeitsort - Rheinfelden, Deutschland\nArbeitsort - Ausland'))
+      .toMatchObject({ geography: null, explicitlyForeign: true });
+  });
+
   it('does not disown an ad with a Swiss street address beside an abroad line', () => {
     expect(resolveLabel('Arbeitsort - 8000 Zürich\nArbeitsort - Ausland').explicitlyForeign).toBe(false);
   });

@@ -902,13 +902,16 @@ const isSwissPlace = (part) => isSwissMultiCantonArea(part)
  * and none of its parts is a Swiss place (`Konstanz, Deutschland`). Country
  * names only: the canton code of `5734 Reinach AG` reads like a country code.
  */
-function endsAbroad(value) {
-  const parts = workplaceParts(value);
-  const country = parts.at(-1) || '';
+const namesForeignCountryLast = (value) => {
+  const country = workplaceParts(value).at(-1) || '';
   return /^\p{L}[\p{L} .'’-]{3,}$/u.test(country)
     && hasOnlyExplicitForeignCountry(country)
-    && hasOnlyExplicitForeignCountry(value)
-    && !parts.slice(0, -1).some(isSwissPlace);
+    && hasOnlyExplicitForeignCountry(value);
+};
+
+function endsAbroad(value) {
+  return namesForeignCountryLast(value)
+    && !workplaceParts(value).slice(0, -1).some(isSwissPlace);
 }
 
 const declaredSeveralCantons = (declaredRegion) => ({
@@ -945,7 +948,9 @@ function labelledWorkplaceDecision(...descriptions) {
       const unread = /[\d,|]/.test(value);
       const abroad = ABROAD_VALUE_RX.test(value) || (unread && endsAbroad(value));
       if (unread && !abroad) {
-        unreadSwissLine ||= workplaceParts(value).some(isSwissPlace);
+        // `Rheinfelden, Deutschland` shares its town name with Switzerland but
+        // is no Swiss workplace: it must not outweigh an abroad line.
+        unreadSwissLine ||= !namesForeignCountryLast(value) && workplaceParts(value).some(isSwissPlace);
         continue;
       }
       const decision = abroad
