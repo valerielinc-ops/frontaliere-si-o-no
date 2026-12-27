@@ -84,7 +84,7 @@ async function assertUniqueZipMember(file,name) {
 async function assertUniqueOrdinaryTarMembers(file,names) {
   if (!names.length) return;
   const selected = new Set(names);
-  await readArchiveOutput('tar',['-t','-v','-f','-'],file,true,async output=>{
+  await readArchiveOutput('tar',['-t','-v','-f','/dev/fd/3'],file,false,async output=>{
     const lines=createInterface({input:output,crlfDelay:Infinity});
     const unseen=new Set(names);
     for await (const line of lines) {
