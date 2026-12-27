@@ -8609,7 +8609,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  type="button"
  onClick={() => goToPage(p)}
  className={`${btnBase} ${btnSize} ${p === currentPage ? btnActive : btnIdle}`}
- aria-label={`${t('jobBoard.pagination.page') || 'Page'} ${p}`}
+ aria-label={t('jobBoard.pagination.page', { page: p })}
  aria-current={p === currentPage ? 'page' : undefined}
  >
  {p}
