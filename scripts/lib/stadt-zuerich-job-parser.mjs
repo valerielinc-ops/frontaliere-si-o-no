@@ -818,7 +818,7 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
   }
 
   logDetailCoverage('successfactors-direct', wantedRefs.size, byRef.size, attempts, failureClass);
-  return byRef;
+  return { texts: byRef, budgetExhausted: failureClass === 'attempt-budget' };
 }
 
 async function readCurrentOfficialIndexHtml(wantedRefs, delayMs, fetchCurrentOfficialIndexPage) {
@@ -1029,9 +1029,11 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
   );
   const recoverReferenceBoundFallbacks = async ({ includeSuccessFactors = true } = {}) => {
     let refsToFill = missingRefs();
+    let successFactorsBudgetExhausted = false;
     if (includeSuccessFactors) {
       const successFactors = await fetchSuccessFactorsAdTextsByReference(refsToFill, delayMs, publicationByRef);
-      mergeByRef(successFactors);
+      mergeByRef(successFactors.texts);
+      successFactorsBudgetExhausted = successFactors.budgetExhausted;
       refsToFill = missingRefs();
     }
     if (wantedRefs.size > 0 && refsToFill.size === 0) return byRef;
@@ -1065,7 +1067,12 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
         if (err?.code === 'ZURICH_DETAIL_BUDGET' || byRef.size === 0) throw err;
         console.warn(`  ⚠️ Current portal detail fallback yielded no additional vacancy text — ${err?.message || err}`);
       }
-      return byRef;
+    }
+
+    if (successFactorsBudgetExhausted && byRef.size > 0 && missingRefs().size > 0) {
+      throw Object.assign(new Error(
+        'Stadt Zürich SuccessFactors attempt budget exhausted with unresolved vacancy text',
+      ), { code: 'ZURICH_DETAIL_BUDGET' });
     }
 
     return byRef.size > 0 ? byRef : null;

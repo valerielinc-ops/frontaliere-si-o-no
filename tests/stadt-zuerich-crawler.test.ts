@@ -417,6 +417,24 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     expect(attempts).toHaveLength(1);
   }, 20_000);
 
+  it('withholds a partial SuccessFactors snapshot when an untried detail has no fallback', async () => {
+    const refs = Array.from({ length: 25 }, (_, index) => String(61000 + index));
+    const fetchMock = mockPortal({
+      indexOk: false,
+      listingHtml: refs.map((ref, index) => tile(String(2100 + index), 'Test posting', ref)).join(''),
+      successFactorsRefs: refs,
+    });
+    const fetchCurrentDetailPage = vi.fn(async () => '');
+
+    await expect(fetchAllStadtZuerichJobs({
+      fetchCurrentOfficialIndexPage: async () => '',
+      fetchCurrentDetailPage,
+    })).rejects.toMatchObject({ code: 'ZURICH_DETAIL_BUDGET' });
+    const attempts = fetchMock.mock.calls.filter(([url]) => String(url).startsWith('https://career2.successfactors.eu/'));
+    expect(attempts).toHaveLength(24);
+    expect(fetchCurrentDetailPage).toHaveBeenCalledTimes(1);
+  }, 30_000);
+
   it('withholds a partial snapshot when the rendered detail attempt limit is exhausted', async () => {
     const extraTiles = Array.from({ length: 25 }, (_, index) =>
       tile(String(2100 + index), 'Test posting', String(61000 + index)));
