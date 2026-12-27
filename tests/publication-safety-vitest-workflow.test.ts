@@ -77,6 +77,7 @@ const ADDITIONAL_DATA_PUBLICATION_TESTS = [
   'tests/worktree-prune-proofs.test.ts',
   'tests/article-breadcrumbs.test.tsx',
   'tests/assisted-application-portal-posting-closed.test.ts',
+  'tests/assisted-application-order-active.test.ts',
   'tests/information-gain-families-floor.test.ts',
   'tests/employer-profile-hub-links.test.ts',
   'tests/og-pages-visible-excerpt.test.ts',

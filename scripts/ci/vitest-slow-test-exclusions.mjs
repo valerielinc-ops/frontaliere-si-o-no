@@ -15,6 +15,7 @@ export const VITEST_PUBLICATION_SAFETY_TESTS = Object.freeze([
   'tests/worktree-prune-proofs.test.ts',
   'tests/article-breadcrumbs.test.tsx',
   'tests/assisted-application-portal-posting-closed.test.ts',
+  'tests/assisted-application-order-active.test.ts',
   'tests/information-gain-families-floor.test.ts',
   'tests/employer-profile-hub-links.test.ts',
   'tests/og-pages-visible-excerpt.test.ts',
@@ -110,6 +111,7 @@ export const VITEST_PUBLICATION_SAFETY_TESTS = Object.freeze([
 const ALL_SLOW_TEST_EXCLUSIONS = Object.freeze([
   'tests/article-breadcrumbs.test.tsx',
   'tests/assisted-application-portal-posting-closed.test.ts',
+  'tests/assisted-application-order-active.test.ts',
   'tests/information-gain-families-floor.test.ts',
   'tests/employer-profile-hub-links.test.ts',
   'tests/og-pages-visible-excerpt.test.ts',
