@@ -103,11 +103,13 @@ const SECTION_KEYWORDS: Record<string, string[]> = {
 };
 
 const NotFoundSuggestions: React.FC<NotFoundSuggestionsProps> = ({ path, onNavigate }) => {
- const { t, revision: translationRevision } = useTranslation();
+ const { t } = useTranslation();
  const contentType = detectContentType(path);
  const keywords = useMemo(() => extractKeywords(path), [path]);
 
- const suggestions = useMemo(() => {
+ // Not memoized: `t` keeps the same identity while the locale chunk arrives or
+ // the language changes, so a memo froze the titles of the first render.
+ const suggestions = (() => {
  const index = buildSuggestionIndex(t);
 
  // Score each suggestion against keywords
@@ -139,7 +141,7 @@ const NotFoundSuggestions: React.FC<NotFoundSuggestionsProps> = ({ path, onNavig
  }
 
  return top;
- }, [keywords, contentType, t, translationRevision]);
+ })();
 
  const contextMessage = contentType === 'job'
  ? t('notFound.jobExpired')
