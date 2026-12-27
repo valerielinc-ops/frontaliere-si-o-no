@@ -946,6 +946,14 @@ export const BORDER_WAIT_LOCALE_PREFIX: Record<BorderWaitLocale, string> = {
   fr: '/fr',
 };
 
+/** Localized path segments for the Ticino crossings map. */
+export const BORDER_WAIT_MAP_SECTION: Record<BorderWaitLocale, string> = {
+  it: 'guida-frontaliere/mappa-live-valichi',
+  en: 'cross-border-guide/live-border-crossings-map',
+  de: 'grenzgaenger-ratgeber/live-grenzuebergaenge-karte',
+  fr: 'guide-frontalier/carte-live-passages-frontaliers',
+};
+
 /** Top-level section slug per locale. */
 export const BORDER_WAIT_SECTION: Record<BorderWaitLocale, string> = {
   it: BORDER_WAIT_SECTION_BY_LOCALE.it,
@@ -1074,6 +1082,11 @@ export function isTicinoCrossing(crossing: BorderCrossingSlug): boolean {
 function joinPath(parts: string[]): string {
   const nonEmpty = parts.map((p) => String(p).replace(/^\/+|\/+$/g, '')).filter((p) => p.length > 0);
   return '/' + nonEmpty.join('/') + '/';
+}
+
+/** Build the canonical localized path for the Ticino crossings map. */
+export function buildBorderWaitMapPath(locale: BorderWaitLocale): string {
+  return joinPath([BORDER_WAIT_LOCALE_PREFIX[locale], BORDER_WAIT_MAP_SECTION[locale]]);
 }
 
 /** Build the canonical path for a per-crossing "today" page. */
