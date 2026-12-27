@@ -33,7 +33,11 @@ import { LOCALES, stableSlugHash } from './lib/dedicated-crawler-common.mjs';
 import { resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { createCatFileBatch } from './lib/git-cat-file-batch.mjs';
 import { sourcePostingUrlHref } from './lib/job-identity.mjs';
-import { jobDetailOwnershipRouteClaimsFor } from './lib/published-slug-stability.mjs';
+import { activeJobPersistedSlugForLocale } from './lib/active-job-route-slug.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from './lib/published-slug-stability.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -494,6 +498,7 @@ export function planSliceSlugRecovery({
       targetJobId: resolveJobDiffKey(targetJob),
       locale,
       evidenceKind: activeEvidence.length > 0 ? 'active' : 'previous',
+      completeActiveEvidence: activeEvidence.length > 0 && evidenceWithIdentity.length === activeEvidence.length,
       sourceIdentities: [...matchedIdentities].sort(),
       revisions: [...new Set(evidenceWithIdentity.map((item) => item.commit))].sort(),
       targetJob,
@@ -514,9 +519,34 @@ export function planSliceSlugRecovery({
   return planned;
 }
 
+function recoveryRoutePath(value) {
+  return `${value.replace(/\/+$/, '')}/`;
+}
+
+function expectedPublishedRoutes(item, historicalRoutes, currentClaims) {
+  const targetsByLocale = new Map();
+  const routes = [];
+  for (const [source, locale] of [...historicalRoutes].sort(([left], [right]) => left.localeCompare(right))) {
+    if (!targetsByLocale.has(locale)) {
+      const sameSlug = currentClaims.filter((claim) => (
+        claim.slug === item.slug && claim.locale === locale && claim.resolved && claim.path
+      )).map((claim) => recoveryRoutePath(claim.path));
+      const canonicalSlug = activeJobPersistedSlugForLocale(item.targetJob, locale);
+      const canonicalPath = jobDetailOwnershipPathsFor(locale, canonicalSlug, item.targetJob)?.paths[0];
+      const targets = new Set(sameSlug);
+      if (canonicalPath) targets.add(recoveryRoutePath(canonicalPath));
+      if (targets.size === 0) return null;
+      targetsByLocale.set(locale, [...targets].sort());
+    }
+    routes.push({ source, targets: targetsByLocale.get(locale) });
+  }
+  return routes;
+}
+
 /**
  * Compare record-derived paths at the actual loss boundary. A match describes
- * the records only: this input has no published owner or redirect evidence.
+ * the records only. A complete proof input records exact paths and expected
+ * destinations for a later check against the current publication.
  */
 export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJobs) {
   const eventsByRequest = new Map();
@@ -540,26 +570,39 @@ export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJo
     const events = eventsByRequest.get(requestKey(item.inputJobId, item.slug)) || new Map();
     const historicalPaths = new Set();
     const historicalLocales = new Set();
+    const historicalRoutes = new Map();
     let incomplete = false;
+    let exactRoutesComplete = events.size > 0;
     for (const [parentKey, { file, commit }] of events) {
+      if (!file || !commit) exactRoutesComplete = false;
       if (!parents.has(parentKey)) {
         parents.set(parentKey, (await loadParentJobs(commit, file)).filter((job) => noopJobIds.has(resolveJobDiffKey(job))));
       }
       const claimants = parents.get(parentKey).filter((job) => resolveJobDiffKey(job) === item.inputJobId);
       if (claimants.length !== 1) {
         incomplete = true;
+        exactRoutesComplete = false;
         continue;
       }
       const claims = jobDetailOwnershipRouteClaimsFor(claimants[0], { expired: false })
         .filter((claim) => claim.slug === item.slug);
-      for (const claim of claims) historicalLocales.add(claim.locale);
+      if (claims.length === 0) exactRoutesComplete = false;
+      for (const claim of claims) {
+        historicalLocales.add(claim.locale);
+        if (claim.resolved && claim.path) {
+          historicalRoutes.set(recoveryRoutePath(claim.path), claim.locale);
+        } else {
+          exactRoutesComplete = false;
+        }
+      }
       const selected = claims.filter((claim) => claim.locale === item.locale);
       if (!selected.length || selected.some((claim) => !claim.resolved || !claim.path)) incomplete = true;
       for (const claim of selected) {
         if (claim.resolved && claim.path) historicalPaths.add(claim.path);
       }
     }
-    const currentPaths = new Set(jobDetailOwnershipRouteClaimsFor(item.targetJob, { expired: false })
+    const currentClaims = jobDetailOwnershipRouteClaimsFor(item.targetJob, { expired: false });
+    const currentPaths = new Set(currentClaims
       .filter((claim) => claim.slug === item.slug && claim.locale === item.locale && claim.resolved && claim.path)
       .map((claim) => claim.path));
     const unmatchedPaths = [...historicalPaths].filter((routePath) => !currentPaths.has(routePath)).sort();
@@ -571,8 +614,25 @@ export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJo
       else if (unmatchedPaths.length) status = 'different_record_path';
       else status = 'matching_record_path';
     }
+    // The active renderer uses this identifier in JobPosting JSON-LD.
+    const rawOwner = item.targetJob?.id || item.targetJob?.slug;
+    const ownerId = typeof rawOwner === 'string' || typeof rawOwner === 'number'
+      ? String(rawOwner)
+      : '';
+    const routes = item.completeActiveEvidence && exactRoutesComplete && historicalPaths.size > 0
+      && /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(ownerId)
+      ? expectedPublishedRoutes(item, historicalRoutes, currentClaims)
+      : null;
+    const publishedRouteProof = routes?.length ? {
+      ownerId,
+      events: [...events.values()]
+        .map(({ file, commit }) => ({ file, commit }))
+        .sort((left, right) => left.file.localeCompare(right.file) || left.commit.localeCompare(right.commit)),
+      routes,
+    } : null;
     described.push({
       ...item,
+      ...(publishedRouteProof ? { publishedRouteProof } : {}),
       localeRouteEvidence: {
         status,
         historicalPaths: [...historicalPaths].sort(),
@@ -587,7 +647,8 @@ export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJo
 
 /** Deterministic, mutation-free JSON payload for artifacts and review. */
 export function createRecoveryPlanReport(items) {
-  const serializable = (Array.isArray(items) ? items : []).map(({ targetJob: _targetJob, ...item }) => item);
+  const serializable = (Array.isArray(items) ? items : [])
+    .map(({ targetJob: _targetJob, completeActiveEvidence: _completeActiveEvidence, ...item }) => item);
   serializable.sort((left, right) => (
     left.file.localeCompare(right.file)
       || left.inputJobId.localeCompare(right.inputJobId)
