@@ -46,6 +46,12 @@ function sumStats(stats, key) {
   return stats.reduce((total, shard) => total + (Number(shard[key]) || 0), 0);
 }
 
+// Every shard sees the full source export, so these dataset-wide diagnostics
+// are repeated in each shard stats file and must not be added together.
+function maxStats(stats, key) {
+  return stats.reduce((maximum, shard) => Math.max(maximum, Number(shard[key]) || 0), 0);
+}
+
 function mergeCounterMaps(stats, key) {
   return stats.reduce((all, item) => {
     for (const [name, count] of Object.entries(item[key] || {})) all[name] = (all[name] || 0) + (Number(count) || 0);
@@ -143,6 +149,8 @@ function mergeStats(statsFiles, plan, mergedCache, datasetPath, recentStatsFiles
     retryable: queueState.retryable,
     waitingRetry: queueState.waitingRetry,
     parked: queueState.parked,
+    pendingWithoutInputText: maxStats(stats, 'pendingWithoutInputText'),
+    pendingWithMismatchedSourceFingerprint: maxStats(stats, 'pendingWithMismatchedSourceFingerprint'),
     queueRemaining: queueState.workable,
     acceptedPerDay,
     recentSuccessfulRuns: recentRuns.length,
