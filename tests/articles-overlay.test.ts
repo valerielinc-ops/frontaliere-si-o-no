@@ -389,19 +389,25 @@ describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
   const recent = { total: 16, articles: [row('nuovo'), row('b0')] };
   const full = { total: 17, articles: [row('nuovo'), row('b0'), row('fuori-finestra')] };
 
-  type FullReply = { status: number } | { body: unknown };
+  type FullReply = { status: number } | { body: unknown } | { hangs: true };
 
   const stub = (
     manifestCount: number,
     opts: { window?: unknown; rotated?: FullReply; bare?: FullReply } = {},
   ) => {
-    const fn = vi.fn((u: string) => {
+    const fn = vi.fn((u: string, init?: RequestInit) => {
       const url = String(u);
       const reply: FullReply = url.includes('/manifest.json')
         ? { body: { counts: { swissArticles: manifestCount } } }
         : url.includes('-full')
           ? (url.includes('?v=') ? opts.rotated : opts.bare) ?? { body: full }
           : { body: opts.window ?? recent };
+      // Never answers: only the caller's abort settles it.
+      if ('hangs' in reply) {
+        return new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+        });
+      }
       return Promise.resolve(('status' in reply
         ? { ok: false, status: reply.status }
         : { ok: true, json: () => Promise.resolve(reply.body) }) as unknown as Response);
@@ -439,6 +445,22 @@ describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
     const fn = stub(17);
     await overlay();
     expect(fullReads(fn)).toEqual([expect.stringMatching(/-full\.json\?v=\d+$/)]);
+  });
+
+  // Repeating a read the line was too slow for doubled the wait for the window's
+  // rows, which the two parallel reads of before never did.
+  it('does not repeat a read cut off by the timeout: the window shows after one wait', async () => {
+    vi.useFakeTimers();
+    try {
+      const fn = stub(17, { rotated: { hangs: true }, bare: { hangs: true } });
+      let out: string[] | undefined;
+      void overlay().then((rows) => { out = rows.map((a) => a.id); });
+      await vi.advanceTimersByTimeAsync(4000);
+      expect(out).toEqual(['nuovo', 'b0']);
+      expect(fullReads(fn)).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it.each([

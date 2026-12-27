@@ -1807,8 +1807,9 @@ function BlogArticlesContent({
 
  // Listing fields only — the cross-link sidebar's relevance ranking
  // (getRelatedJobsForArticle) never reads descriptions. The shared loader reads
- // the compact catalogue, falls back to the slim index and reuses the copy the
- // job board already holds.
+ // the compact catalogue and falls back to the slim index. Its copy is shared
+ // with the national job board only, while in flight and for 60 s after it
+ // arrives; canton boards read their own shards.
  //
  // DEFERRED TO IDLE (issue #5001 punto 3). "Slim" is relative: measured
  // 2026-08-06 the index is 3,4 MB transferred / 27,8 MB decoded, and this
