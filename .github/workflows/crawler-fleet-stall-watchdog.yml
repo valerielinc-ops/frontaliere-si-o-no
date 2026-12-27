@@ -101,6 +101,7 @@ jobs:
         run: node scripts/load-rc-env.mjs
 
       - name: Scan crawler fleet delivery
+        id: fleet
         env:
           GH_TOKEN: ${{ env.GITHUB_PAT || secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -113,6 +114,19 @@ jobs:
           if [ -n "${STALL_HOURS_INPUT:-}" ]; then ARGS+=(--stall-hours "$STALL_HOURS_INPUT"); fi
           if [ "${DRY_RUN_INPUT:-}" = "true" ]; then ARGS+=(--dry-run); fi
           node scripts/ci/scan-crawler-fleet-stall.mjs ${ARGS[@]+"${ARGS[@]}"}
+
+      - name: Check job supply
+        if: ${{ !cancelled() && (steps.fleet.outcome == 'success' || steps.fleet.outcome == 'failure') }}
+        env:
+          GH_TOKEN: ${{ env.GITHUB_PAT || secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          DRY_RUN_INPUT: ${{ github.event.inputs.dry_run }}
+        run: |
+          if [ "${DRY_RUN_INPUT:-}" = "true" ]; then
+            node scripts/ci/check-job-supply.mjs --dry-run
+          else
+            node scripts/ci/check-job-supply.mjs
+          fi
 
       - name: Cleanup Firebase credentials
         if: always()
