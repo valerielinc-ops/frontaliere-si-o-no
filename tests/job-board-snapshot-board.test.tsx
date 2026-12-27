@@ -3,7 +3,7 @@
  * nothing while the reader only reads, the page when the URL needs it.
  */
 import React from 'react';
-import { cleanup, render, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/components/shared/AdSenseBanner', async (importOriginal) => ({
@@ -148,6 +148,26 @@ describe('the board under the static listing', () => {
     ]);
     render(board());
     await waitFor(() => expect(onBoardRequested).toHaveBeenCalled(), { timeout: 8000 });
+  });
+
+  // Page 2 then Back has to give page 1 of the same search, not the page that
+  // came before the search.
+  it('keeps the search when Back leaves page 2', async () => {
+    vi.stubGlobal('innerWidth', 1280);
+    window.history.pushState({}, '', `${LIST}?q=addetto`);
+    const view = render(board(true));
+    const pageButton = (n: number) => view.container.querySelector<HTMLButtonElement>(
+      `nav button[aria-label$=" ${n}"]`,
+    );
+    await waitFor(() => expect(pageButton(2)).not.toBeNull(), { timeout: 8000 });
+
+    fireEvent.click(pageButton(2) as HTMLButtonElement);
+    await waitFor(() => expect(window.location.search).toContain('page=2'));
+
+    window.history.back();
+    await waitFor(() => expect(window.location.search).toBe('?q=addetto'));
+    await waitFor(() => expect(pageButton(1)?.getAttribute('aria-current')).toBe('page'));
+    expect(view.container.querySelector<HTMLInputElement>('#job-board-search input')?.value).toBe('addetto');
   });
 
   // The controls of the static listing take the reader to these two blocks: a

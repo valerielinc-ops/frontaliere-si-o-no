@@ -8541,7 +8541,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const goToPage = (p: number) => {
  setPage(p);
  setAdRefreshKey((k) => k + 1);
- syncQueryParamsToUrl({ page: p > 1 ? String(p) : null });
+ // A page change is a history entry: Back returns to the previous page of
+ // this list, not to the page before the search.
+ syncQueryParamsToUrl({ page: p > 1 ? String(p) : null }, 'push');
  window.scrollTo({ top: 0, behavior: 'smooth' });
  };
 
