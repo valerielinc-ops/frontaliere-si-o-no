@@ -111,6 +111,32 @@ jobs:
       - name: Migrate canton-aware tracking
         run: node scripts/migrate-all-known-job-slugs-canton-aware.mjs
 
+      - name: Test published article sitemap release validator
+        run: npx vitest run tests/ci/published-article-sitemap-release.test.ts
+
+      # Read one coherent, SHA-256-verified publication snapshot. Keep it under
+      # runner.temp: the live sitemap test consumes the published slug map but
+      # this gate never refreshes the retired local mirror or writes public/.
+      - name: Prepare verified published article sitemap snapshot
+        id: published_article_sitemaps
+        run: >-
+          node scripts/ci/prepare-published-article-sitemap-release.mjs
+          --output-dir "$RUNNER_TEMP/published-article-sitemap-release"
+
+      # Reuse the publisher's completeness/exclusion contract in read-only
+      # mode. A publication move is a skipped sync there, so fail closed here.
+      - name: Validate pinned published article sitemaps
+        id: published_article_sitemap_check
+        env:
+          ARTICLES_SYNC_COMMIT: ${{ steps.published_article_sitemaps.outputs.commit }}
+        run: node scripts/pull-articles-api.mjs --sitemaps-only --check
+
+      - name: Reject skipped published sitemap validation
+        if: steps.published_article_sitemap_check.outputs.skipped == 'true'
+        run: |
+          echo "::error::the published article API moved during the pinned sitemap validation"
+          exit 1
+
       # L'elenco arriva dal registro e finisce sulla riga di comando, non in
       # una env letta da `vitest.config.ts`: toccare quella config farebbe
       # perdere al runner related la selezione per diff su OGNI PR futura che
@@ -120,6 +146,9 @@ jobs:
         id: vitest
         env:
           NODE_OPTIONS: --max-old-space-size=8192
+          PUBLISHED_ARTICLE_SITEMAP_RELEASE_DIR: ${{ runner.temp }}/published-article-sitemap-release
+          PUBLISHED_ARTICLE_SITEMAP_RELEASE_COMMIT: ${{ steps.published_article_sitemaps.outputs.commit }}
+          PUBLISHED_ARTICLE_SITEMAP_RELEASE_REQUIRED: 'true'
         run: |
           set -euo pipefail
           node scripts/ci/live-data-test-guard.mjs --monitor-files > live-data-files.txt

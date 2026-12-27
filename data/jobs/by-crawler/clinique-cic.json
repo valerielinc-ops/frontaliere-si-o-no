@@ -269,12 +269,12 @@
     },
     {
       "id": "clinique-cic-490ede516cb4",
-      "slug": "brancadrier-clinique-cic-clarens",
+      "slug": "branch-clinique-cic-saxon-clarens-clarens",
       "slugByLocale": {
         "fr": "brancadrier-clinique-cic-clarens",
-        "it": "brancadrier-clinique-cic-clarens",
+        "it": "branch-clinique-cic-saxon-clarens-clarens",
         "en": "brancadrier-clinique-cic-clarens",
-        "de": "brancadrier-clinique-cic-clarens"
+        "de": "zweigstelle-clinique-cic-saxon-clarens-clarens"
       },
       "company": "Clinique CIC (Saxon & Clarens)",
       "companyKey": "clinique-cic",
@@ -339,7 +339,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T10:17:56.160Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:17:56.160Z"
+      "firstSeenAt": "2026-12-27T10:17:56.160Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "brancadrier-clinique-cic-clarens"
+        ],
+        "de": [
+          "brancadrier-clinique-cic-clarens"
+        ]
+      }
     },
     {
       "id": "clinique-cic-8152519953b2",

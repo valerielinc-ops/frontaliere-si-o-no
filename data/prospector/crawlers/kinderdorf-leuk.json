@@ -1,0 +1,26 @@
+{
+  "companyKey": "kinderdorf-leuk",
+  "companyName": "Kinderdorf Leuk",
+  "companyHost": "kinderdorf-leuk.jobs.personio.de",
+  "verifiedEmployerDomain": "kinderdorf-leuk.ch",
+  "platform": "personio.de",
+  "mode": "template",
+  "seedUrls": [
+    "https://kinderdorf-leuk.jobs.personio.de/"
+  ],
+  "detailTemplate": "/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Ausbildungspraktikum Sozialpädagogik Herbst 2027 (09.08. - 28.01.2028) <path d=\"M",
+    "Jahrespraktikum Sozialpädagogik <path d=\"M10.0005 3.5752C12.7755 3.57541 15.0249",
+    "Spontanbewerbung <path d=\"M10.0005 3.5752C12.7755 3.57541 15.0249 5.82549 15.0249",
+    "Psychomotoriktherapeut:in <path d=\"M10.0005 3.5752C12.7755 3.57541 15.0249 5.8254"
+  ],
+  "canton": "VS",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-27T13:51:08.013Z",
+  "candidateKey": "kinderdorf-leuk"
+}

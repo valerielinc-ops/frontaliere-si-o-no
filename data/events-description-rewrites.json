@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-27T15:33:31.929Z",
+  "generatedAt": "2026-12-27T16:15:56.096Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -76236,6 +76236,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-13T16:28:41.344Z"
     },
+    "guidle:Ap1CAmc::cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd": {
+      "id": "guidle:Ap1CAmc",
+      "sourceDescriptionHash": "cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd",
+      "description": "A Losanna, l’appuntamento riguarda una prova ICDL in ambito informatico. I moduli disponibili affrontano l’uso del computer, la comunicazione online, i testi, i fogli di calcolo, le presentazioni e la digitazione, con diversi livelli di competenza.",
+      "descriptionByLocale": {
+        "it": "A Losanna, l’appuntamento riguarda una prova ICDL in ambito informatico. I moduli disponibili affrontano l’uso del computer, la comunicazione online, i testi, i fogli di calcolo, le presentazioni e la digitazione, con diversi livelli di competenza.",
+        "en": "The Lausanne event is an ICDL assessment focused on practical computing skills. Available modules cover computer use, online communication, word processing, spreadsheets, presentations and keyboard proficiency at several levels.",
+        "de": "In Lausanne steht eine ICDL-Prüfung zu praktischen Computerkenntnissen im Mittelpunkt. Die wählbaren Themen umfassen Computergrundlagen, Online-Kommunikation, Textverarbeitung, Tabellen, Präsentationen und Tastaturfertigkeit auf unterschiedlichen Niveaus.",
+        "fr": "À Lausanne, il s’agit d’une évaluation ICDL portant sur des compétences informatiques pratiques. Les modules couvrent l’usage de l’ordinateur, la communication en ligne, les documents texte, les tableurs, les présentations et la maîtrise du clavier, à plusieurs niveaux."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T16:05:36.930Z"
+    },
     "guidle:AP2PUtq::57311c0efd79e066fe001d8155cc95412f2e0349be018b3f23487b7d2d626f83": {
       "id": "guidle:AP2PUtq",
       "sourceDescriptionHash": "57311c0efd79e066fe001d8155cc95412f2e0349be018b3f23487b7d2d626f83",
@@ -78993,6 +79007,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T11:44:38.325Z"
+    },
+    "guidle:AQ5uxHH::e9583b45b643145a003d2857f3151459001f670bbd019c453167b4583f96be5a": {
+      "id": "guidle:AQ5uxHH",
+      "sourceDescriptionHash": "e9583b45b643145a003d2857f3151459001f670bbd019c453167b4583f96be5a",
+      "description": "Il pacchetto riunisce quattro esami ICDL Base dedicati alle competenze informatiche fondamentali. I moduli riguardano le basi del computer e della navigazione online, oltre all’uso di Word ed Excel.",
+      "descriptionByLocale": {
+        "it": "Il pacchetto riunisce quattro esami ICDL Base dedicati alle competenze informatiche fondamentali. I moduli riguardano le basi del computer e della navigazione online, oltre all’uso di Word ed Excel.",
+        "en": "This package groups four ICDL Base examinations focused on foundational digital skills. Its modules cover computer and online essentials, as well as Word and Excel.",
+        "de": "Das Paket bündelt vier ICDL-Base-Modulprüfungen zu grundlegenden digitalen Kompetenzen. Die Themen reichen von Computer- und Online-Grundlagen bis zur Arbeit mit Word und Excel.",
+        "fr": "Ce forfait rassemble quatre examens ICDL Base portant sur des compétences numériques essentielles. Les modules abordent les bases de l’informatique et d’Internet, ainsi que Word et Excel."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T16:08:00.782Z"
     },
     "guidle:Aq5Uy8T::62df4466a1b39e2e0ea70b8cb211088dc4c27988ecbf17e311901993201c8727": {
       "id": "guidle:Aq5Uy8T",
@@ -95065,6 +95093,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T07:30:01.396Z"
+    },
+    "guidle:AwaG6py::168b662289c3458940335a89fcaef3a621a8740ef5ede0a87be761e95c52f2a7": {
+      "id": "guidle:AwaG6py",
+      "sourceDescriptionHash": "168b662289c3458940335a89fcaef3a621a8740ef5ede0a87be761e95c52f2a7",
+      "description": "George si esibisce in quartetto all’Eventlokal Hirsern, a Ursenbach. L’intrattenimento è accompagnato da un menu.",
+      "descriptionByLocale": {
+        "it": "George si esibisce in quartetto all’Eventlokal Hirsern, a Ursenbach. L’intrattenimento è accompagnato da un menu.",
+        "en": "George performs with a quartet at Eventlokal Hirsern in Ursenbach. The entertainment is accompanied by a menu.",
+        "de": "George tritt in Quartettbesetzung im Eventlokal Hirsern in Ursenbach auf. Zur Unterhaltung gehört auch ein Menü.",
+        "fr": "George se produit en quartet à l’Eventlokal Hirsern, à Ursenbach. Le programme de divertissement est accompagné d’un menu."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-27T16:07:40.847Z"
     },
     "guidle:AWAhWyd::bedac0ba367d93035fdf3154f6c73e1a0e3976f72cf157fffc6a8f600b7288db": {
       "id": "guidle:AWAhWyd",
@@ -246261,9 +246303,9 @@
     "guidle:A1nTLCK::498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49": {
       "id": "guidle:A1nTLCK",
       "sourceDescriptionHash": "498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-27T14:18:46.806Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-27T16:05:32.027Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247143,9 +247185,9 @@
     "guidle:ACU3yrE::498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49": {
       "id": "guidle:ACU3yrE",
       "sourceDescriptionHash": "498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-27T14:22:18.698Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-27T16:06:53.960Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247450,8 +247492,8 @@
       "id": "guidle:AFGecki",
       "sourceDescriptionHash": "6b9aba25b5a6fb812aead72bd872c26ad9839c86fbb9752769e57fe0158d8c5f",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-27T14:24:08.270Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-27T16:06:45.363Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248125,8 +248167,8 @@
       "id": "guidle:ALgjPjZ",
       "sourceDescriptionHash": "3f0486656f9dc1112620e82633f9ac435586e219f93dc66a0bdc2b7b895bdb21",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-27T14:27:06.214Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-27T16:11:13.734Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248508,15 +248550,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:Ap1CAmc::cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd": {
-      "id": "guidle:Ap1CAmc",
-      "sourceDescriptionHash": "cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-27T14:20:38.214Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AP59dxs::5b9a47a70e838dfd1159e7fcedcb5146c57a96e51eb3e49c0852dbdcdbc98f3b": {
       "id": "guidle:AP59dxs",
       "sourceDescriptionHash": "5b9a47a70e838dfd1159e7fcedcb5146c57a96e51eb3e49c0852dbdcdbc98f3b",
@@ -248548,8 +248581,8 @@
       "id": "guidle:APctSS6",
       "sourceDescriptionHash": "cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-27T14:26:02.051Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-27T16:09:54.652Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248667,15 +248700,6 @@
       "code": "new-date-or-price",
       "rejectedRuns": 2,
       "lastAttemptAt": "2026-12-14T22:25:34.010Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AQ5uxHH::e9583b45b643145a003d2857f3151459001f670bbd019c453167b4583f96be5a": {
-      "id": "guidle:AQ5uxHH",
-      "sourceDescriptionHash": "e9583b45b643145a003d2857f3151459001f670bbd019c453167b4583f96be5a",
-      "code": "source-ngram-8",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-27T14:20:21.415Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249240,9 +249264,9 @@
     "guidle:Aum1dtV::16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e": {
       "id": "guidle:Aum1dtV",
       "sourceDescriptionHash": "16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-27T14:23:16.241Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-27T16:05:54.463Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249504,15 +249528,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-12-03T18:40:12.170Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AwaG6py::168b662289c3458940335a89fcaef3a621a8740ef5ede0a87be761e95c52f2a7": {
-      "id": "guidle:AwaG6py",
-      "sourceDescriptionHash": "168b662289c3458940335a89fcaef3a621a8740ef5ede0a87be761e95c52f2a7",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-27T14:19:15.788Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },

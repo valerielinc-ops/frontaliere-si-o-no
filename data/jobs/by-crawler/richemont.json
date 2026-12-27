@@ -468,8 +468,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.597Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-444a2d7e7065",
@@ -553,8 +552,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.596Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-1d7bddcd7d58",
@@ -642,8 +640,7 @@
       "streetAddress": "Le Locle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.596Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-12daec45e9f9",
@@ -739,8 +736,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.595Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-34ae4675dc35",
@@ -920,8 +916,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.594Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-df810ac075d9",
@@ -1184,8 +1179,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.592Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-c037ff652bfc",
@@ -1621,8 +1615,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.586Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-267fded64812",
@@ -1876,8 +1869,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.583Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-39b950a43765",
@@ -2144,12 +2136,12 @@
     },
     {
       "id": "richemont-25bc8543228e",
-      "slug": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds",
+      "slug": "procedure-di-formazione-procadrans-la-chaux-de-fonds",
       "slugByLocale": {
         "fr": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds",
         "en": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds",
-        "it": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds",
-        "de": "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds"
+        "it": "procedure-di-formazione-procadrans-la-chaux-de-fonds",
+        "de": "trainee-progress-verfahren-procadrans-la-chaux-de-fonds"
       },
       "company": "ProCadrans",
       "companyKey": "richemont",
@@ -2216,14 +2208,14 @@
           "progress-initiatives-trainee-procadrans-la-chaux-de-fonds",
           "trainee-progress-procedures-procadrans-la-chaux-de-fonds-142a0c",
           "trainee-progress-procedures-procadrans-la-chaux-de-fonds",
-          "procedure-di-formazione-procadrans-la-chaux-de-fonds"
+          "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds"
         ],
         "en": [
           "procedure-di-formazione-procadrans-la-chaux-de-fonds"
         ],
         "de": [
           "procedure-di-formazione-procadrans-la-chaux-de-fonds",
-          "trainee-progress-verfahren-procadrans-la-chaux-de-fonds"
+          "stagiaire-demarches-de-progres-richemont-la-chaux-de-fonds"
         ],
         "fr": [
           "procedure-di-formazione-procadrans-la-chaux-de-fonds",
@@ -2603,8 +2595,7 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.574Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-63d626fd017c",
@@ -2873,8 +2864,7 @@
       "streetAddress": "Le Sentier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.567Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-33a02b79f670",
@@ -2955,8 +2945,7 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.566Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-ccf1d1522b76",
@@ -3240,8 +3229,7 @@
       "streetAddress": "Couvet",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.564Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-f2eed6985704",
@@ -3420,8 +3408,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.563Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-0d93fa4604fa",
@@ -3509,8 +3496,7 @@
       "streetAddress": "Le Sentier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.562Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-7ae73387ab71",
@@ -4092,8 +4078,7 @@
       "streetAddress": "Le Crêt-Du-Locle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.557Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-70b2ad2c4f20",
@@ -4796,8 +4781,7 @@
       "streetAddress": "Buttes",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.549Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-94c216994a2e",
@@ -5032,8 +5016,7 @@
       "streetAddress": "Bellevue",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.547Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-c63b44d13a6e",
@@ -5215,8 +5198,7 @@
       "streetAddress": "Le Locle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.545Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-b4850eed8770",
@@ -5300,8 +5282,7 @@
       "streetAddress": "Le Brassus",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.543Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-d5bc1707b708",
@@ -5385,8 +5366,7 @@
       "streetAddress": "Buttes",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.542Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-3c40bce03d73",
@@ -6229,8 +6209,7 @@
       "streetAddress": "La Chaux-De-Fonds",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.533Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-b8bbd8cfc7c0",
@@ -6468,8 +6447,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.529Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-b8d28245a415",
@@ -6693,8 +6671,7 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.527Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-85329e00bcd6",
@@ -6780,8 +6757,7 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.526Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-2f021827f884",
@@ -7035,8 +7011,7 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T09:10:07.525Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-4921b1aef586",
@@ -7795,8 +7770,7 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.518Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-e81d76b08cf4",
@@ -7964,8 +7938,7 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T09:10:07.517Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-d31d627a2a43",
@@ -8470,8 +8443,7 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T09:10:07.512Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-3905ed9fd1b2",
@@ -8807,8 +8779,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T09:10:07.504Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-fbb06803eb05",
@@ -8962,8 +8933,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T09:10:07.502Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-1b1b91dbd3cf",
@@ -9221,8 +9191,7 @@
       "streetAddress": "Le Crêt-Du-Locle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T09:10:07.499Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-946478fdbf5a",
@@ -9306,8 +9275,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T09:10:07.499Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-77ede74ef8cb",
@@ -9481,8 +9449,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T09:10:07.496Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-5b5114b8c9c1",
@@ -9653,8 +9620,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T09:10:07.495Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-32aaafe80a27",
@@ -9839,8 +9805,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T09:10:07.493Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-130163d46897",
@@ -10181,8 +10146,7 @@
       "streetAddress": "Le Sentier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:10:07.485Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-3e51456135cb",
@@ -10688,8 +10652,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.470Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-1629357eb6c9",
@@ -11031,8 +10994,7 @@
       "streetAddress": "Les Breuleux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:10:07.467Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-39c62eede96d",
@@ -11292,8 +11254,7 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:10:07.465Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-a1a03b96510c",
@@ -11380,8 +11341,7 @@
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:10:07.464Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-0a37148c8ddb",
@@ -11468,8 +11428,7 @@
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:10:07.464Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-45e9850ad67a",
@@ -11553,8 +11512,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:10:07.463Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-86811112587b",
@@ -11647,8 +11605,7 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.462Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-62f3b66980a8",
@@ -11735,8 +11692,7 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T09:10:07.462Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-293732525ff1",
@@ -11820,8 +11776,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:10:07.461Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-5065cb957023",
@@ -12076,8 +12031,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T09:10:07.459Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-34a5926400cd",
@@ -12164,8 +12118,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:10:07.458Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-95b096c2fe41",
@@ -12333,8 +12286,7 @@
       "streetAddress": "Glovelier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T09:10:07.455Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-404db39cbb62",
@@ -13357,8 +13309,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T09:10:07.446Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-20feec2a62d4",
@@ -13445,8 +13396,7 @@
       "streetAddress": "Les Breuleux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T09:10:07.445Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-21fe87c05e2f",
@@ -13533,8 +13483,7 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T09:10:07.444Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-0f23a918fcdf",
@@ -13702,8 +13651,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T09:10:07.441Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-b92efe9b5e8d",
@@ -13850,8 +13798,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T09:10:07.437Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-02f5829c2043",
@@ -13932,8 +13879,7 @@
       "streetAddress": "Villars Sur Glane",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T09:10:07.436Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-3d81d545996e",
@@ -14017,8 +13963,7 @@
       "streetAddress": "Glovelier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T09:10:07.435Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-9b0e6caefeb8",
@@ -14867,8 +14812,7 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:10:07.426Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-243dd8d64594",
@@ -15224,8 +15168,7 @@
       "streetAddress": "rue André-De-Garrini 3",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T09:10:07.419Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-a22f7baf96c9",
@@ -15394,8 +15337,7 @@
       "streetAddress": "Buttes",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:10:07.418Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-1f94a02ec8a1",
@@ -15566,8 +15508,7 @@
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:10:07.415Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-8360380f9313",
@@ -15651,8 +15592,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:10:07.413Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-808aeba8ea93",
@@ -15736,8 +15676,7 @@
       "streetAddress": "Plan-Les-Ouates",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T09:10:07.412Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-d421921ca79c",
@@ -16073,8 +16012,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T09:10:07.405Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-91d561804759",
@@ -16161,8 +16099,7 @@
       "streetAddress": "Meyrin",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T09:10:07.404Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-ca848224f131",
@@ -16317,8 +16254,7 @@
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T09:10:07.402Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-c38dd0ff1aac",
@@ -16582,8 +16518,7 @@
       "streetAddress": "Bellevue",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:10:07.396Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-624889cc6985",
@@ -16667,8 +16602,7 @@
       "streetAddress": "Le Brassus",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T09:10:07.390Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "richemont-cce81eee9a16",

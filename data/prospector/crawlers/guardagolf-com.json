@@ -1,0 +1,24 @@
+{
+  "companyKey": "guardagolf-com",
+  "companyName": "FIVE",
+  "companyHost": "hosco.com",
+  "verifiedEmployerDomain": "guardagolf.com",
+  "platform": "hosco.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.hosco.com/fr/emplois?keywords=Guarda%20Golf%20Hotel%20"
+  ],
+  "detailTemplate": "/fr/emplois/sport-hotel-hermitage-spa/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Recepcionista",
+    "Encargado/a de almacén"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-27T13:51:17.112Z",
+  "candidateKey": "guardagolf.com"
+}

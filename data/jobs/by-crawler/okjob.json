@@ -71,8 +71,7 @@
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:45:49.398Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "okjob-5f7fbb6e4253",
@@ -139,7 +138,6 @@
         ]
       },
       "firstSeenAt": "2026-12-26T09:03:12.897Z",
-      "needsRetranslation": true,
       "salaryMin": 56000,
       "salaryMax": 82000,
       "salarySource": "estimated",
@@ -222,7 +220,6 @@
         ]
       },
       "firstSeenAt": "2026-12-25T09:42:07.940Z",
-      "needsRetranslation": true,
       "salaryMin": 56000,
       "salaryMax": 82000,
       "salarySource": "estimated",
@@ -625,7 +622,6 @@
         ]
       },
       "firstSeenAt": "2026-12-24T21:42:17.417Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -874,7 +870,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-24T09:22:58.132Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1134,7 +1129,6 @@
         ]
       },
       "firstSeenAt": "2026-12-24T09:22:58.132Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1489,8 +1483,7 @@
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:45:49.388Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "okjob-c18f0b3c90b4",
@@ -1816,7 +1809,6 @@
         ]
       },
       "firstSeenAt": "2026-12-25T21:36:14.914Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1922,9 +1914,9 @@
       "slug": "meccanico-veicoli-pesanti-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c",
       "slugByLocale": {
         "it": "meccanico-veicoli-pesanti-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c",
-        "en": "meccanico-veicoli-pesanti-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c",
-        "de": "meccanico-veicoli-pesanti-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c",
-        "fr": "meccanico-veicoli-pesanti-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c"
+        "en": "heavy-duty-vehicles-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c",
+        "de": "schwerlastfahrzeuge-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c",
+        "fr": "vehicules-utilitaires-lourds-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c"
       },
       "slugDisambiguator": "a4827f1c",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -1987,7 +1979,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:45:49.397Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:45:49.397Z"
+      "firstSeenAt": "2026-12-27T09:45:49.397Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "meccanico-veicoli-pesanti-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c"
+        ],
+        "de": [
+          "meccanico-veicoli-pesanti-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c"
+        ],
+        "fr": [
+          "meccanico-veicoli-pesanti-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-a4827f1c"
+        ]
+      }
     },
     {
       "id": "okjob-56a12ce5a9cc",
@@ -2238,9 +2241,9 @@
       "slug": "lattonieri-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a",
       "slugByLocale": {
         "it": "lattonieri-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a",
-        "en": "lattonieri-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a",
-        "de": "lattonieri-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a",
-        "fr": "lattonieri-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a"
+        "en": "sheet-metal-workers-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a",
+        "de": "spengler-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a",
+        "fr": "ferblantiers-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a"
       },
       "slugDisambiguator": "4513f21a",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -2286,7 +2289,6 @@
       "requirementsByLocale": {
         "it": []
       },
-      "needsRetranslation": true,
       "salaryMin": 56000,
       "salaryMax": 82000,
       "salarySource": "estimated",
@@ -2304,7 +2306,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:45:49.396Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:45:49.396Z"
+      "firstSeenAt": "2026-12-27T09:45:49.396Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "lattonieri-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a"
+        ],
+        "de": [
+          "lattonieri-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a"
+        ],
+        "fr": [
+          "lattonieri-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-4513f21a"
+        ]
+      }
     }
   ]
 }

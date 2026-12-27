@@ -157,7 +157,7 @@ import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, saf
 import { hasRecordedJobIdentity } from './shared/jobArchiveEvidence';
 import { assertNoRetiredJobTitle } from './shared/retiredJobTitleGate';
 import { landingRoute, UnresolvedJobLandings, type UnresolvedJobLanding } from './shared/unresolvedJobLanding';
-import { withInferredCanton } from './shared/archivedRecordCanton';
+import { archivedPostalLocationCorrection, withInferredCanton } from './shared/archivedRecordCanton';
 import { CanonicalFallbackPool, type CanonicalFallbackEntry, type CanonicalFallbackTuple } from './shared/canonicalFallbackPool';
 import { SlugPartIndex } from './shared/slugPartIndex';
 import { ExpiredRecordMemo } from './shared/expiredRecordMemo';
@@ -16504,7 +16504,12 @@ ${staticAnalyticsHtml}
  });
  const jobLocation = String(hasRealTitle ? ejData?.location || ejData?.addressLocality || gscInfo?.location || slugInfo?.location || '' : '');
  // A partial record (or URL-derived place) cannot establish a job's canton.
- const jobCanton = hasRealTitle ? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation }) : AGGREGATE_KEY;
+ const correctedAddress = hasRealTitle && ejData ? archivedPostalLocationCorrection(ejData) : null;
+ const jobCanton = hasRealTitle
+  ? correctedAddress?.canton ?? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation })
+  : AGGREGATE_KEY;
+ const archivedPostalCode = correctedAddress?.postalCode || ejData?.postalCode;
+ const archivedAddressLocality = correctedAddress?.locality || ejData?.addressLocality;
  const jobSector = String(ejData?.sector || '');
  const jobContract = String(ejData?.contract || '');
  const jobDatePosted = expiredRecordMemo.get(memoRecord, 'datePosted',
@@ -16810,8 +16815,8 @@ ${staticAnalyticsHtml}
  if (hasRealTitle && jobSalaryMax !== undefined) expiredDataObj.salaryMax = jobSalaryMax;
  if (hasRealTitle && jobSalaryMin !== undefined) expiredDataObj.currency = jobSalaryCurrency;
  if (hasRealTitle && jobSalaryMin !== undefined && jobSalarySource) expiredDataObj.salarySource = jobSalarySource;
- if (hasRealTitle && ejData?.postalCode) expiredDataObj.postalCode = ejData.postalCode;
- if (hasRealTitle && ejData?.addressLocality) expiredDataObj.addressLocality = ejData.addressLocality;
+ if (hasRealTitle && archivedPostalCode) expiredDataObj.postalCode = archivedPostalCode;
+ if (hasRealTitle && archivedAddressLocality) expiredDataObj.addressLocality = archivedAddressLocality;
  if (gscInfo?.queries) {
    expiredDataObj.gscQueries = gscInfo.queries;
    expiredDataObj.gscImpressions = gscInfo.totalImpressions;
@@ -17046,7 +17051,7 @@ ${staticAnalyticsHtml}
    action: __slAction,
    demandIndexable: expiredDemandIndexable,
    expiredPayloadJson: expiredWindowData,
-   postalCode: ejData?.postalCode || slugInfo?.postalCode || '',
+   postalCode: archivedPostalCode || slugInfo?.postalCode || '',
    hreflangHtml: hreflangLinks,
    derivedFromUnhashedSource: Boolean(gscInfo) || Boolean(slugInfo),
    // Rendered outside the payload: the H1/breadcrumb title of a route without a
@@ -17098,9 +17103,9 @@ ${staticAnalyticsHtml}
    companyWebsite: hasRealTitle ? ejData?.companyWebsite : undefined,
    companyDomain: hasRealTitle ? ejData?.companyDomain : undefined,
    companyLogoUrl: hasRealTitle ? ejData?.companyLogoUrl : undefined,
-   addressLocality: hasRealTitle ? jobLocation || undefined : undefined,
+   addressLocality: hasRealTitle ? correctedAddress?.locality || jobLocation || undefined : undefined,
    addressRegion: hasRealTitle ? jobCanton || undefined : undefined,
-   postalCode: hasRealTitle ? ejData?.postalCode || slugInfo?.postalCode : undefined,
+   postalCode: hasRealTitle ? archivedPostalCode || slugInfo?.postalCode : undefined,
    streetAddress: hasRealTitle ? ejData?.streetAddress : undefined,
    postingDateSource: hasRealTitle ? ejData?.postingDateSource : 'unknown',
    datePosted: hasRealTitle ? ejData?.datePosted : undefined,
