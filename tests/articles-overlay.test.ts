@@ -421,10 +421,23 @@ describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
   const overlay = (bundledCount = 15, ids: ReadonlySet<string> = bundledIds) =>
     fetchArticleOverlay('svizzera', 'it', bundledCount, undefined, ids);
 
-  it('reads no full index when the manifest is not ahead and bundle plus new rows reach the recent total', async () => {
-    const fn = stub(15);
+  it('reads the full index when recent rows can replace deleted bundle ids at an unchanged manifest count', async () => {
+    const complete = { total: 15, articles: [row('nuovo'), row('fuori-finestra')] };
+    const fn = stub(15, {
+      window: { total: 16, articles: [row('nuovo'), row('b0')] },
+      rotated: { body: complete },
+      bare: { body: complete },
+    });
     const out = await overlay();
-    expect(out.map((a) => a.id)).toEqual(['nuovo', 'b0']);
+    expect(out.map((a) => a.id)).toEqual(['nuovo', 'b0', 'fuori-finestra']);
+    expect(fullReads(fn)).toHaveLength(2);
+  });
+
+  it('keeps the fast path when the recent window only repeats bundle ids', async () => {
+    const window = { total: 15, articles: [row('b0'), row('b1')] };
+    const fn = stub(15, { window });
+    const out = await overlay();
+    expect(out.map((a) => a.id)).toEqual(['b0', 'b1']);
     expect(fullReads(fn)).toEqual([]);
   });
 

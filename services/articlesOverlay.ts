@@ -272,12 +272,22 @@ export async function fetchArticleOverlay(
   // `recent.total` alone cannot prove that every published row is present.
   const manifestSaysGap = typeof bundledCount === 'number' && publishedCount !== null
     && publishedCount > bundledCount;
+  // A new row in the recent window can replace a bundled row the corpus has
+  // removed. If the manifest total has not moved past this bundle, the scalar
+  // count cannot rule out that replacement hiding another row outside the
+  // window, so verify against the complete index.
+  const replacementMayHideGap = typeof bundledCount === 'number'
+    && freshInWindow !== null && freshInWindow > 0
+    && (publishedCount === null || publishedCount <= bundledCount);
 
-  if (countSaysGap || dateSaysGap || manifestSaysGap) {
+  if (countSaysGap || dateSaysGap || manifestSaysGap || replacementMayHideGap) {
     const full = await fetchFullIndex(`/data/blog-index-${section}-${locale}-full.json`);
     // Still fail-open: a missing or malformed full index leaves the window's
     // entries in place rather than dropping the overlay altogether.
-    if (full && full.articles.length > recent.articles.length) return full.articles;
+    if (full) {
+      const merged = mergeIndexes([recent, full]);
+      if (merged && merged.articles.length > recent.articles.length) return merged.articles;
+    }
   }
   return recent.articles;
 }
