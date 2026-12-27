@@ -53,7 +53,7 @@ describe('2027/28 Ticino school competitions', () => {
     }
 
     const cached = new JSDOM(before.html, { runScripts: 'outside-only' });
-    const cachedDocument = cached.window.document;
+    const cachedDocument: Document = cached.window.document;
     expect(cachedDocument.querySelector('time')?.getAttribute('datetime')).toBe(SCHOOL_COMPETITIONS_DEADLINE);
     expect(cachedDocument.title).toContain(copy.openTitle);
 
