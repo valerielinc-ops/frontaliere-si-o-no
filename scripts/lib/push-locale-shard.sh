@@ -185,7 +185,7 @@ push_shard() {
   # existing orphan self-heal.
   #
   # The full overlay remains the fallback for first push, invalid/missing
-  # manifests, history-cap compaction, clone failure, integrity/shrink guard
+  # manifests, history-cap compaction, integrity/shrink guard
   # failure, or a delta self-heal request.
   (
     set -e
@@ -205,6 +205,7 @@ push_shard() {
     dcount=0
     prev_n=0
     delta_applied=0
+    first_push_lease=''
     delta_requested=0
     delta_sidecar=''
     current_manifest=''
@@ -385,9 +386,9 @@ push_shard() {
       fi
       echo "$loc shard: deploy key missing — reading the current tree over HTTPS before the PAT fallback"
     fi
-    if git clone -q --depth 1 --filter=blob:none --no-checkout \
+    if git clone -q --depth 1 --filter=blob:none --no-checkout --branch main \
          "$clone_repo" "$stage" 2>/dev/null \
-       && [ -d "$stage/.git" ]; then
+       && git -C "$stage" rev-parse --verify HEAD^{commit} >/dev/null 2>&1; then
       # A listed-but-unreadable marker is not a zero: flatten the staged
       # payload to the same orphan path used at the history cap, so a failed
       # lazy-fetch cannot bypass SHARD_HISTORY_CAP.
@@ -422,12 +423,15 @@ push_shard() {
         incremental=1
       fi
     else
-      if [ "$missing_deploy_key" = 1 ]; then
-        echo "::error::$loc shard: HTTPS read failed while the deploy key is missing — refusing to publish without the remote shrink baseline" >&2
+      if ! published_main="$(shard_git_read "$clone_repo" ls-remote "$clone_repo" refs/heads/main)" \
+          || [ -n "$published_main" ]; then
+        echo "::error::$loc shard: could not clone published main or prove it absent — refusing to publish without the remote shrink baseline" >&2
         exit 1
       fi
-      echo "$loc shard: no prior clone (first push / transient) — full orphan push"
+      echo "$loc shard: confirmed main is absent — preparing first publication"
+      rm -rf "$stage"; mkdir -p "$stage"
       shard_orphan_init "$stage"
+      first_push_lease=absent
     fi
     : > "$stage/.nojekyll"                                  # serve every path verbatim
     printf 'origin-%s.frontaliereticino.ch' "$loc" > "$stage/CNAME"  # shard custom domain
@@ -563,8 +567,11 @@ push_shard() {
     else
       _sha="${GITHUB_SHA:-local}"; _sha="${_sha:0:8}"
       git commit -qm "locale shard $loc ${_sha} (run ${GITHUB_RUN_ID:-local})"
-      # Full overlay: force-push the fresh commit as before. `-f` is harmless
-      # on a cloned tip and required on the orphan path, so use it for both.
+      # The first publication may create main only if it is still absent.
+      push_ref=main
+      if [ -n "$first_push_lease" ]; then
+        push_ref="$(git rev-parse HEAD):refs/heads/main"
+      fi
       _push_ok=0
       _push_rc=0
       _push_attempted=0
@@ -573,12 +580,12 @@ push_shard() {
       if [ "$_tree_rc" -eq 0 ]; then
         _push_attempted=1
         if [ "$missing_deploy_key" = 1 ]; then
-          if shard_pat_push "$stage" "$SHARD_REPO" "main" "$loc shard" 1 "deploy-key missing"; then
+          if shard_pat_push "$stage" "$SHARD_REPO" "$push_ref" "$loc shard" 1 "deploy-key missing" "$first_push_lease"; then
             _push_ok=1
           else
             _push_rc=$?
           fi
-        elif shard_push_with_retry "$stage" "$SHARD_REPO" "main" "$loc shard"; then
+        elif shard_push_with_retry "$stage" "$SHARD_REPO" "$push_ref" "$loc shard" "$first_push_lease"; then
           _push_ok=1
         else
           _push_rc=$?
