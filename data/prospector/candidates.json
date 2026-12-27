@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-27T15:43:24.401Z",
+  "updatedAt": "2026-12-27T15:44:15.357Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -417279,12 +417279,12 @@
     },
     "convalere@liestal": {
       "key": "convalere@liestal",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-05T07:47:48.805Z",
-      "updatedAt": "2026-12-27T14:12:39.129Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Convalere AG",
       "city": "Liestal",
       "zip": "4410",
@@ -418021,7 +418021,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "convalere@pratteln": {
       "key": "convalere@pratteln",
@@ -680562,12 +680564,12 @@
     },
     "gasthof-zum-schutzen@aarau": {
       "key": "gasthof-zum-schutzen@aarau",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:25:27.645Z",
-      "updatedAt": "2026-12-27T14:10:27.271Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Gasthof zum Schützen",
       "city": "Aarau",
       "zip": "5000",
@@ -680953,7 +680955,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "gasthof-zur-fennern.ch": {
       "key": "gasthof-zur-fennern.ch",
@@ -692625,12 +692629,12 @@
     },
     "gemeindeverwaltung-politische-gemeinde-wattwil@wattwil": {
       "key": "gemeindeverwaltung-politische-gemeinde-wattwil@wattwil",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:54.563Z",
-      "updatedAt": "2026-12-26T13:57:56.003Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Gemeindeverwaltung, Politische Gemeinde Wattwil",
       "city": "Wattwil",
       "zip": "9630",
@@ -692942,7 +692946,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "gemeindeverwaltung-politische-gemeinde-widnau@widnau": {
       "key": "gemeindeverwaltung-politische-gemeinde-widnau@widnau",
@@ -769746,13 +769752,13 @@
     },
     "hany@jona": {
       "key": "hany@jona",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco",
         "osm"
       ],
       "firstSeenAt": "2026-08-21T18:31:01.515Z",
-      "updatedAt": "2026-12-26T13:58:45.492Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Häny AG",
       "city": "Jona",
       "zip": "8645",
@@ -770160,7 +770166,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "hanz.ch": {
       "key": "hanz.ch",
@@ -1176691,12 +1176699,12 @@
     },
     "monnin@sonceboz-sombeval": {
       "key": "monnin@sonceboz-sombeval",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-23T08:42:04.456Z",
-      "updatedAt": "2026-12-26T13:58:15.307Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "MONNIN SA",
       "city": "Sonceboz-Sombeval",
       "zip": "2605",
@@ -1177099,7 +1177107,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "monny-tjte@morgins": {
       "key": "monny-tjte@morgins",
@@ -1301246,12 +1301256,12 @@
     },
     "pataki@wallisellen": {
       "key": "pataki@wallisellen",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-23T08:48:45.601Z",
-      "updatedAt": "2026-12-27T10:30:11.350Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Pataki GmbH",
       "city": "Wallisellen",
       "zip": "8304",
@@ -1301726,7 +1301736,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "patanehome.com": {
       "key": "patanehome.com",
@@ -1669607,12 +1669619,12 @@
     },
     "storz-medical@tagerwilen": {
       "key": "storz-medical@tagerwilen",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:30:18.598Z",
-      "updatedAt": "2026-12-25T14:00:40.010Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Storz Medical AG",
       "city": "Tägerwilen",
       "zip": "8274",
@@ -1670286,7 +1670298,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "storztherapie.ch": {
       "key": "storztherapie.ch",
@@ -1707558,12 +1707572,12 @@
     },
     "talmatch@zurich": {
       "key": "talmatch@zurich",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:54.568Z",
-      "updatedAt": "2026-12-25T13:59:36.619Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Talmatch GmbH",
       "city": "Zürich",
       "zip": "8003",
@@ -1708310,7 +1708324,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "talmuseum-sagenwelt-lauterbrunnen.ch": {
       "key": "talmuseum-sagenwelt-lauterbrunnen.ch",
@@ -2476610,12 +2476626,12 @@
     },
     "im-sibold@brugg-ag": {
       "key": "im-sibold@brugg-ag",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-11-17T12:01:41.314Z",
-      "updatedAt": "2026-12-26T13:58:32.997Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "IM Sibold GmbH",
       "secoEmployerName": "IM Sibold GmbH",
       "secoEmployerClassification": "direct",
@@ -2477322,7 +2477338,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "beyonder@gebenstorf": {
       "key": "beyonder@gebenstorf",
@@ -2595702,12 +2595720,12 @@
     },
     "vistoria@zurich": {
       "key": "vistoria@zurich",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-05T12:09:29.643Z",
-      "updatedAt": "2026-12-27T14:10:15.342Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Vistoria Group",
       "secoEmployerName": "Vistoria Group",
       "secoEmployerClassification": "direct",
@@ -2596002,7 +2596020,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "teufen.ch": {
       "key": "teufen.ch",
@@ -2615447,12 +2615467,12 @@
     },
     "imt-information-management-technology@buchs-sg": {
       "key": "imt-information-management-technology@buchs-sg",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-10T18:27:57.475Z",
-      "updatedAt": "2026-12-26T13:57:15.991Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "IMT Information Management Technology AG",
       "secoEmployerName": "IMT Information Management Technology AG",
       "secoEmployerClassification": "direct",
@@ -2616097,7 +2616117,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "heim-bohrtechnik@altstatten-sg": {
       "key": "heim-bohrtechnik@altstatten-sg",
@@ -2641212,12 +2641234,12 @@
     },
     "pflegeleben@bachenbulach": {
       "key": "pflegeleben@bachenbulach",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-16T14:34:55.303Z",
-      "updatedAt": "2026-12-27T10:29:59.194Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "PflegeLeben AG",
       "secoEmployerName": "PflegeLeben AG",
       "secoEmployerClassification": "direct",
@@ -2641596,7 +2641618,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "bundesamt-fur-kommunikation-bakom": {
       "key": "bundesamt-fur-kommunikation-bakom",
@@ -2685700,12 +2685724,12 @@
     },
     "sigma@martigny": {
       "key": "sigma@martigny",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-24T10:34:47.895Z",
-      "updatedAt": "2026-12-27T10:30:09.914Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Sigma Suisse SA",
       "secoEmployerName": "Sigma Suisse SA",
       "secoEmployerClassification": "direct",
@@ -2686474,7 +2686498,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "sanitarplus@gamsen": {
       "key": "sanitarplus@gamsen",
@@ -2703026,12 +2703052,12 @@
     },
     "vistoria@glattbrugg": {
       "key": "vistoria@glattbrugg",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-26T10:13:57.083Z",
-      "updatedAt": "2026-12-27T14:10:11.127Z",
+      "updatedAt": "2026-12-27T15:44:15.309Z",
       "name": "Vistoria Group",
       "secoEmployerName": "Vistoria Group",
       "secoEmployerClassification": "direct",
@@ -2703317,7 +2703343,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23688",
+      "promotionBranch": "prospector/promote-2026-12-27"
     },
     "callista": {
       "key": "callista",
