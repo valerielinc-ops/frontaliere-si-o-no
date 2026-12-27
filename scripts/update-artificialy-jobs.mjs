@@ -620,7 +620,7 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isTargetJob) : [];
-  writeJobsCrawlerSlice(COMPANY_KEY, _sliceJobs);
+  writeJobsCrawlerSlice(COMPANY_KEY, _sliceJobs, { observedJobs: selected.items });
   writeSummaryCrawlerSlice({
     key: COMPANY_KEY,
     label: 'Artificialy',

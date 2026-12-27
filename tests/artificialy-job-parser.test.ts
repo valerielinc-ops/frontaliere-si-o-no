@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { stampObservedCrawledAt } from '../scripts/assemble-jobs-dataset.mjs';
 import {
   dropArtificialyFabricatedText,
   fetchArtificialyCareerPage,
@@ -361,7 +362,11 @@ describe('Artificialy JazzHR fallback', () => {
   });
 
   it('quarantines cross-provider title matches and preserves legacy offers on an idempotent ATS update', () => {
-    const legacy = { id: 'legacy-ai', title: 'AI Engineer', url: 'https://www.linkedin.com/jobs/view/4462149285/' };
+    const priorObservation = '2026-12-22T09:02:35.233Z';
+    const legacy = {
+      id: 'legacy-ai', title: 'AI Engineer', url: 'https://www.linkedin.com/jobs/view/4462149285/',
+      crawledAt: priorObservation,
+    };
     const cloud = { id: 'legacy-cloud', title: 'Cloud Engineer', url: 'https://www.linkedin.com/jobs/view/4462150298/' };
     const redundant = { title: 'AI Engineer', url: `${TENANT}AtsEngineer1/ai-engineer` };
     const finance = { id: artificialyJazzHrStableId('TestOpaque1'), title: 'Finance Lead', url: postingUrl };
@@ -377,6 +382,10 @@ describe('Artificialy JazzHR fallback', () => {
     expect(second.mergedTarget.map(({ id, url }) => ({ id, url }))).toEqual([
       { id: finance.id, url: renamed.url }, { id: legacy.id, url: legacy.url }, { id: cloud.id, url: cloud.url },
     ]);
+    const observation = new Date('2026-12-27T21:07:34.139Z');
+    expect(stampObservedCrawledAt(second.mergedTarget, [renamed], observation)).toBe(1);
+    expect(second.mergedTarget[0].crawledAt).toBe(observation.toISOString());
+    expect(second.mergedTarget[1].crawledAt).toBe(priorObservation);
     expect(artificialyJazzHrStableId('testopaque1')).not.toBe(finance.id);
   });
 });
