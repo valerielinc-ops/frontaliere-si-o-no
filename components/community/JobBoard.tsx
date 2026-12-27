@@ -8858,9 +8858,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
   // visitor who already saw the paid choice before the Offerwall and took the
   // free path gets no second paid offer (owner decision 2026-10-03).
   if (offerwallPaidFallbackEnabled && shouldOfferPaidFallback(reason) && !info?.paidOfferShown) {
+   const resumedJobId = assistedResumeJobRef.current;
    if (!invalidateAssistedCheckout()) return;
    setRewardedApplicationJob(null);
-   const resumedJobId = assistedResumeJobRef.current;
    // Not a close: an offer reopened after the sign-in still asks for its order.
    assistedResumeJobRef.current = resumedJobId;
    setAssistedOfferSource('offerwall_fallback');
