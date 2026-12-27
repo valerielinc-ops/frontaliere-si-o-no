@@ -357,7 +357,6 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   // archiveIdentity() -> a small number. Shared with `inferred`, whose claims
   // and owners move here in adoptInferred().
   private identityNumbers = new Map<number, number>();
-  private identityKeys: number[] = [];
   // Small, optional plans for downstream route consumers. Values are supplied
   // only for selected owners and must not retain archive rows.
   private selectedMetadata = new Map<string, unknown>();
@@ -911,28 +910,6 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     const route = path.replace(/^\/+|\/+$/g, '');
     const claim = this.pathScopedOwners.get(route);
     return Boolean(claim);
-  }
-
-  /**
-   * The posting that `path` belongs to, when another one could own it: by exact
-   * address or, if the address ends in another slug, by that slug. A name that
-   * is the same at every build, '' when nobody claims it.
-   */
-  addressOwner(path: string, slug: string): string {
-    const route = path.replace(/^\/+|\/+$/g, '');
-    const exact = this.pathScopedOwners.get(route);
-    if (exact) return `${this.identityKey(exact.identity)}${exact.ambiguous ? '?' : ''}`;
-    const leaf = route.slice(route.lastIndexOf('/') + 1);
-    if (leaf === slug) return '';
-    if (this.pathScopedSlugs.has(leaf)) return '*';
-    const claim = this.claims.get(leaf);
-    return claim ? `${this.identityKey(claim.identity)}${claim.verified ? '' : '?'}` : '';
-  }
-
-  /** The archiveIdentity() behind one of our small numbers. */
-  private identityKey(identity: number): number {
-    if (this.identityKeys.length !== this.identityNumbers.size) this.identityKeys = [...this.identityNumbers.keys()];
-    return this.identityKeys[identity];
   }
 
   isPathScoped(job: T): boolean {
