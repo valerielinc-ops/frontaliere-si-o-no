@@ -21,6 +21,7 @@ on:
       - 'build-plugins/sitemapAliasPlugin.ts'
       - 'scripts/backfill-expired-from-history.mjs'
       - 'scripts/assemble-jobs-dataset.mjs'
+      - 'scripts/migrate-all-known-job-slugs-canton-aware.mjs'
       - 'scripts/assisted-application/**'
       - 'scripts/create-article.mjs'
       - 'functions/src/lib/applicationConsent.js'
@@ -185,9 +186,19 @@ jobs:
         timeout-minutes: 20
         uses: ./.github/actions/ci-npm-setup
 
+      - name: Assemble and migrate the publication dataset
+        id: dataset
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          node scripts/assemble-jobs-dataset.mjs --stats
+          node scripts/migrate-all-known-job-slugs-canton-aware.mjs
+
       - name: Run publication safety Vitest files
         id: publication-tests
-        if: steps.install.outcome == 'success'
+        if: steps.install.outcome == 'success' && steps.dataset.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 180
         env:
@@ -268,10 +279,11 @@ jobs:
             --reporter=dot --hookTimeout=60000 2>&1 | tee "$RUNNER_TEMP/publication-safety-vitest.log"
 
       - name: Open or update an issue when safety tests fail
-        if: github.ref == 'refs/heads/main' && always() && (steps.install.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
+        if: github.ref == 'refs/heads/main' && always() && (steps.install.outcome == 'failure' || steps.dataset.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          DATASET_OUTCOME: ${{ steps.dataset.outcome }}
           TEST_OUTCOME: ${{ steps.publication-tests.outcome }}
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -279,6 +291,7 @@ jobs:
           description="## Publication and data safety Vitest failure
 
           **Dependency setup:** ${INSTALL_OUTCOME}
+          **Publication dataset:** ${DATASET_OUTCOME}
           **Test suite:** ${TEST_OUTCOME}
           **Trigger:** ${GITHUB_EVENT_NAME}
           **Run:** ${RUN_URL}
