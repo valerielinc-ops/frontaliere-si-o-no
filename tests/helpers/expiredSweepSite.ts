@@ -21,8 +21,16 @@ export type Sweep = {
   names?: string[];
   /** Postings of the archive that are open again. */
   open?: string[];
+  /** Of `open`, those published again under other addresses: the ones of `posting` are former ones. */
+  moved?: string[];
+  /** Of `names`, those closed since yesterday, and published after the others. */
+  closed?: string[];
+  /** Of `names`, those with their Italian slug in every language once: the German posting took the Italian page. */
+  shared?: string[];
   /** Addresses with impressions in Search Console. */
   impressed?: string[];
+  /** Addresses with visits, but no impressions. */
+  visited?: string[];
   /** An archive file that is not JSON, next to the good one. */
   broken?: boolean;
   /** A checkout without the archive of the crawlers. */
@@ -72,7 +80,7 @@ function posting(name: string) {
   };
 }
 
-export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], impressed = [], broken = false, missing = false, edited = [], undescribed = [], assembled = [], registryCanton = {}, borrowed = {}, cap = '0', env = {}, previousManifest, lean = false, then }: Sweep) {
+export async function sweep(root: string, { ledger, previous, locale = 'de', names = ['alfa', 'bravo'], open = [], moved = [], closed = [], shared = [], impressed = [], visited = [], broken = false, missing = false, edited = [], undescribed = [], assembled = [], registryCanton = {}, borrowed = {}, cap = '0', env = {}, previousManifest, lean = false, then }: Sweep) {
   const site = fs.mkdtempSync(path.join(root, 'site-'));
   const data = path.join(site, 'data');
   const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
@@ -89,26 +97,42 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
     fs.writeFileSync(path.join(data, 'evidence-index.json'), JSON.stringify({
       windowDays: 90,
       gsc: { pages: Object.fromEntries([...Array.from({ length: GSC_DEMAND_MIN_IMPRESSED_PATHS }, (_, i) => `/impressed-${i}/`), ...impressed].map((page) => [page, 1])) },
+      ga4: { pages: Object.fromEntries(visited.map((page) => [page, 1])) },
     }));
     const records = [...names, 'fresh'].map((name) => {
       const record = posting(name);
       const description = undescribed.includes(name) ? '' : `${record.description}${edited.includes(name) ? ' Teilzeit möglich.' : ''}`;
-      return { name, row: { ...record, description, expiredAt: daysAgo(name === 'fresh' ? 5 : 120) } };
+      return { name, row: { ...record, description, ...(closed.includes(name) ? { datePosted: daysAgo(10) } : {}), expiredAt: daysAgo(closed.includes(name) ? 1 : name === 'fresh' ? 5 : 120) } };
     });
+    for (const { name, row } of records) {
+      if (shared.includes(name)) for (const loc of LOCALES) if (loc !== 'it') row.previousSlugsByLocale[loc].push(row.slugByLocale.it);
+    }
     const rows = records.map(({ row }) => row);
     fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify(open.map((name) => {
-      const { sourceIdentity: _, ...job } = posting(name);
-      return { ...job, postedDate: daysAgo(1), crawledAt: daysAgo(0), addressLocality: 'Bern', postalCode: '3011' };
+      const { sourceIdentity: _, ...first } = posting(name);
+      const job = moved.includes(name) ? {
+        ...first,
+        slug: `${first.slug}-neu`,
+        slugByLocale: Object.fromEntries(LOCALES.map((loc) => [loc, `${first.slugByLocale[loc]}-neu`])),
+        previousSlugsByLocale: Object.fromEntries(LOCALES.map((loc) => [loc, [first.slugByLocale[loc]]])),
+      } : first;
+      // Long enough for the sitemap: the archived postings then suggest it.
+      return { ...job, description: `${job.description} ${'Sie bearbeiten Anträge, beraten Kundinnen und Kunden und führen Akten. '.repeat(8)}`, postedDate: daysAgo(1), crawledAt: daysAgo(0), addressLocality: 'Bern', postalCode: '3011' };
     })));
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify(records.filter(({ name }) => assembled.includes(name)).map(({ row }) => row)));
     fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(records.filter(({ name }) => !assembled.includes(name)).map(({ row }) => row)));
     if (broken) fs.writeFileSync(path.join(slices, 'torn.json'), '[{');
     if (missing) fs.rmSync(slices, { recursive: true });
-    writeAllKnownJobSlugs(Object.fromEntries(records.flatMap(({ name, row }) => LOCALES.flatMap((loc) => (
+    const registry: Record<string, Record<string, string>> = Object.fromEntries(records.flatMap(({ name, row }) => LOCALES.flatMap((loc) => (
       [row.slugByLocale[loc], ...row.previousSlugsByLocale[loc]].map((slug: string) => [slug, {
         [loc]: buildCanonicalJobDetailPath(loc, registryCanton[name] ?? 'BE', loc === 'de' && borrowed[name] ? posting(borrowed[name]).slugByLocale.de : slug),
       }])
-    )))), site);
+    ))));
+    for (const { it: italian, de: german } of shared.map((name) => posting(name).slugByLocale)) {
+      registry[italian] = Object.fromEntries(LOCALES.map((loc) => [loc, buildCanonicalJobDetailPath(loc, 'BE', italian)]));
+      registry[german].it = registry[italian].it;
+    }
+    writeAllKnownJobSlugs(registry, site);
     if (previousManifest) {
       fs.mkdirSync(path.join(site, '.cache', 'incremental-manifest-prev'), { recursive: true });
       fs.copyFileSync(previousManifest, path.join(site, '.cache', 'incremental-manifest-prev', `${locale}.jsonl`));

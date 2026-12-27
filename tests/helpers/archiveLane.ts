@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, expect } from 'vitest';
 
+import { collectPageFacts } from '../../scripts/ci/archive-page-facts.mjs';
 import { checkArchiveUnion } from '../../scripts/ci/archive-union-check.mjs';
 import { sweep, type Sweep } from './expiredSweepSite';
 
@@ -37,6 +38,7 @@ export function shortBuild(reference: Built, plan: object = {}, options: Sweep =
 
 export const union = (today: Built, short: Built, reference: Built, sameData = false) => checkArchiveUnion({
   complete: hashes(today.tree), short: hashes(short.tree), published: hashes(reference.tree), retained: new Set(rowsOf(short, 'R')), sameData,
+  completeFacts: collectPageFacts(Object.entries(today.tree)), publishedFacts: collectPageFacts(Object.entries(reference.tree)),
 });
 export const clean = (problems: Record<string, string[]>) => expect(problems).toEqual(Object.fromEntries(Object.keys(problems).map((name) => [name, []])));
 

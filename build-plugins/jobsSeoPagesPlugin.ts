@@ -11,7 +11,7 @@ import {
   syncAuthoritativeJobSitemapIndex,
 } from '../scripts/lib/sitemap-shard.mjs';
 import { buildArchivedJobPosting, resolveArchivedEmployer, type ArchivedEmployer } from './shared/archivedJobPosting';
-import { renderExpiredRelatedJobsHtml, type ExpiredRelatedJobsHtml } from './shared/expiredRelatedJobsHtml';
+import { relatedJobPaths, renderExpiredRelatedJobsHtml, type ExpiredRelatedJobsHtml } from './shared/expiredRelatedJobsHtml';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
@@ -15663,6 +15663,20 @@ ${staticAnalyticsHtml}
    hasDemand: trafficFilter.hasTrafficEvidence([relPath]),
   });
  };
+ // Addresses whose visits (GSC/GA4, 90 days) give an expired page its prose and
+ // ads: its own path, the legacy mirror of every language, the Italian one always.
+ const legacyJobSection = Object.fromEntries(localeList.map((loc) => [
+  loc, `/${localePrefix[loc]}/${sectionByLocale[loc]}/`.replace(/\/+/g, '/'),
+ ])) as Record<JobSeoLocale, string>;
+ const expiredTrafficPaths = (locale: JobSeoLocale, relPath: string, slug: string): { candidates: string[]; prose: string[] } => {
+  const legacyOf = (loc: JobSeoLocale): string => legacyJobSection[loc] + slug;
+  const candidates = [relPath];
+  if (locale !== 'it' && legacyOf(locale) !== relPath) candidates.push(legacyOf(locale));
+  for (const other of localeList) {
+   if (other !== locale && !candidates.includes(legacyOf(other))) candidates.push(legacyOf(other));
+  }
+  return { candidates, prose: candidates.includes(legacyOf('it')) ? candidates : [...candidates, legacyOf('it')] };
+ };
  const landingBodyHtml = (landing: UnresolvedJobLanding): string =>
   `<div class="ft-expired-shell"><header class="ft-expired-intro"><h1 data-job-landing="${landing.canton ?? ''}">${esc(landing.heading)}</h1></header>\n${landing.sectionsHtml}</div>`;
  // No late archive reader needs the full active records after this projection.
@@ -16178,6 +16192,9 @@ ${staticAnalyticsHtml}
  expiredSweepTiming = newExpiredSweepTiming();
  expiredSweepClock = new ExpiredSweepClock();
  const sweepStartCounters = expiredSweepTiming;
+ // What every expired page reads besides its record: the tables of the renderer
+ // (cantons, postal codes, roles: about once a month) and the year in the footer.
+ const expiredLedgerInputs = `${jobsSeoRenderDataDigest}/${currentYear}`;
  // Shadow ledger: records what the sweep decides and, with the file of an
  // earlier build, checks what could have been read from it. Changes no output.
  const expiredLedger = expiredLedgerEnabled
@@ -16187,6 +16204,7 @@ ${staticAnalyticsHtml}
    minMatch: process.env.EXPIRED_ARCHIVE_LEDGER_MIN_MATCH ? Number(process.env.EXPIRED_ARCHIVE_LEDGER_MIN_MATCH) : undefined,
    ownedLocales: EXPIRED_LEDGER_LOCALES.filter((locale) => shouldEmitLocale(locale)),
    builtAt: Date.now(),
+   inputs: expiredLedgerInputs,
   })
   : null;
  // Archive lane: with the ledger of the last complete build, leave the pages
@@ -16210,6 +16228,7 @@ ${staticAnalyticsHtml}
     previousManifest: (locale) => previousManifestFile(rootDir, locale),
     ownedLocales: EXPIRED_LEDGER_LOCALES.filter((locale) => shouldEmitLocale(locale)),
     builtAt: Date.now(),
+    inputs: expiredLedgerInputs,
     mustRender: (pagePath, locale) => isRetiredJobRoutePath(pagePath)
      || offensiveAliasesAwaitingTarget.has(withSlash(pagePath))
      // The page is copied into another one later in this build.
@@ -16223,6 +16242,11 @@ ${staticAnalyticsHtml}
      || gscDemand.hasImpressions(paths.map(([, pagePath]) => pagePath))
      || gscDemand.hasImpressions(localeList.map((locale) => `/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/')))
      || paths.some(([locale, pagePath]) => gscDemand.impressedRoutePaths!(locale, demandRouteSlug(pagePath)).length > 0),
+    hasTraffic: (locale, pagePath, slug) => trafficFilter.hasTrafficEvidence(expiredTrafficPaths(locale, pagePath, slug).prose),
+    // Open jobs come before the sweep, which goes by date of publication: a posting closed
+    // since the ledger and older than this one has no page yet. Rendered too, for nothing.
+    isJobPage: (pagePath) => claimedJobPaths.has(localePathClaimKey(pagePath))
+     && !bridgeClaimedPaths.has(pagePath) && !bridgeClaimedPaths.has(pagePath.replace(/\/$/, '')),
    });
   }
  }
@@ -16925,23 +16949,10 @@ ${staticAnalyticsHtml}
  // signal; preserve it so real traffic retains the supplemental prose and ads.
  // PR #743 lesson: non-IT locale legacy paths remain valid traffic candidates
  // because old requests are redirected by the edge.
- const __slCandidatePaths: string[] = [relPath];
- if (locale !== 'it') {
- const __slLegacyRel = `/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/');
- if (__slLegacyRel !== relPath) __slCandidatePaths.push(__slLegacyRel);
- }
- for (const __slOtherLocale of localeList) {
- if (__slOtherLocale === locale) continue;
- const __slOtherPath = `/${localePrefix[__slOtherLocale]}/${sectionByLocale[__slOtherLocale]}/${slug}`.replace(/\/+/g, '/');
- if (!__slCandidatePaths.includes(__slOtherPath)) __slCandidatePaths.push(__slOtherPath);
- }
  // Prose gate = candidate set ∪ { IT legacy mirror }. For non-IT locales the IT
- // mirror is already present (added by the other-locale loop above), so the append
- // is a no-op there; for an IT-locale canton-aware page it is the missing signal.
- const __slItLegacyMirror = `/${localePrefix.it}/${sectionByLocale.it}/${slug}`.replace(/\/+/g, '/');
- const __slProsePaths: string[] = __slCandidatePaths.includes(__slItLegacyMirror)
- ? __slCandidatePaths
- : [...__slCandidatePaths, __slItLegacyMirror];
+ // mirror is already present, so the append is a no-op there; for an IT-locale
+ // canton-aware page it is the missing signal.
+ const { candidates: __slCandidatePaths, prose: __slProsePaths } = expiredTrafficPaths(locale, relPath, slug);
  const __slKeepProse = trafficFilter.hasTrafficEvidence(__slProsePaths);
  // Description and facts of this job, the same for the static page and the edge record.
  const composeExpiredCore = (): readonly string[] => landing ? [landing.sectionsHtml] : expiredRecordMemo.get(memoRecord, `core:${locale}`, () => composeExpiredJobCoreParts({
@@ -17504,7 +17515,11 @@ ${staticAnalyticsHtml}
  const wroteSoftLanding = writeSoftLandingPage(relPath.slice(1), softLandingHtml, skipForExpiredJobEdge, locale);
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.pageRecords);
  if (wroteSoftLanding) {
-  if (expiredLedgerTask) expiredLedgerTask.written |= 1 << ledgerLocale;
+  if (expiredLedgerTask) {
+   expiredLedgerTask.written |= 1 << ledgerLocale;
+   if (__slKeepProse) expiredLedgerTask.traffic |= 1 << ledgerLocale;
+   if (!landing) expiredLedgerTask.links.push(...relatedJobPaths(expiredRelatedJobs.html, BASE_URL));
+  }
   if (canRecordOffensiveAliasTarget) recordOffensiveAliasTarget(relPath, slug, ejData);
   if (!expiredRobotsTag.includes('noindex')) expiredIndexableLocales.add(locale);
   if (expiredArchiveOverflowOwned) {

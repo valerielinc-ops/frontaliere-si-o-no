@@ -88,3 +88,8 @@ export function renderExpiredRelatedJobsHtml<T extends ExpiredRelatedJob>(option
       : '',
   };
 }
+
+/** Site paths of the jobs a rendered list links, as the archive ledger keeps them. */
+export function relatedJobPaths(html: string, baseUrl: string): string[] {
+  return [...html.matchAll(/<a href="([^"]+)"/g)].map(([, href]) => (href.startsWith(baseUrl) ? href.slice(baseUrl.length) : href));
+}

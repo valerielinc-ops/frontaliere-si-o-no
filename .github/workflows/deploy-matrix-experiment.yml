@@ -1151,6 +1151,9 @@ jobs:
         # plain variant benches it cost ~5.5 min of sha256 over 1.5M files.
         if: inputs.compare_monolith == true || inputs.compare_variants == true
         run: node scripts/ci/dist-hash-manifest.mjs dist "/tmp/manifest-${{ matrix.locale }}.txt"
+      - name: Facts of the expired-job pages (archive lane)
+        if: inputs.compare_variants == true && contains(inputs.variants, 'EXPIRED_ARCHIVE_')
+        run: node scripts/ci/archive-page-facts.mjs dist "/tmp/page-facts-${{ matrix.locale }}.tsv"
 
       - name: Upload expired ledger
         if: env.EXPIRED_ARCHIVE_LEDGER == '1'
@@ -1254,7 +1257,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: variant-manifest-${{ matrix.locale }}-${{ matrix.variant }}
-          path: /tmp/manifest-${{ matrix.locale }}.txt
+          path: |
+            /tmp/manifest-${{ matrix.locale }}.txt
+            /tmp/page-facts-${{ matrix.locale }}.tsv
           retention-days: 7
       # A manifest says WHICH files differ; these copies say HOW. Paths are
       # kept inside dist/ (no absolute, no `..`) and capped at 200.
@@ -1719,7 +1724,9 @@ jobs:
             node scripts/ci/archive-union-check.mjs \
               --complete="$dir/complete/manifest-$locale.txt" --short="$dir/short/manifest-$locale.txt" \
               --published="$dir/published/manifest-$locale.txt" \
-              --list="$dir/list/expired-archive-lists/$locale.txt" "${same[@]}" || status=1
+              --list="$dir/list/expired-archive-lists/$locale.txt" \
+              --complete-facts="$dir/complete/page-facts-$locale.tsv" \
+              --published-facts="$dir/published/page-facts-$locale.tsv" "${same[@]}" || status=1
             rm -rf "$dir"
           done < <(jq -r '.[] | . as $row | (.env_json | fromjson | .EXPIRED_ARCHIVE_REUSE_FROM // empty) as $from | [$row.locale, $row.variant, $from] | @tsv' <<< "$MATRIX")
           exit "$status"

@@ -393,7 +393,8 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
         fs.writeFileSync(path.join(artifacts, run, name, file), text);
       }
     };
-    const pages = (rows: Record<string, string>) => ({ 'manifest-it.txt': Object.entries(rows).map(([file, seed]) => `${hash(seed)}  ${file}\n`).join('') });
+    const facts = (digest: string) => ({ 'page-facts-it.tsv': `page\tb/index.html\t${digest}\ta/index.html\nend\t1\n` });
+    const pages = (rows: Record<string, string>) => ({ 'manifest-it.txt': Object.entries(rows).map(([file, seed]) => `${hash(seed)}  ${file}\n`).join(''), ...facts('same') });
     // `gh run download <run> --name <name> --dir <dir>` from a folder.
     fs.mkdirSync(path.join(cwd, 'bin'));
     fs.writeFileSync(path.join(cwd, 'bin', 'gh'), '#!/bin/bash\ncp -R "$ARTIFACTS/$3/$5/." "$7/"\n', { mode: 0o755 });
@@ -415,6 +416,9 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       const later = union([base, short]);
       expect([later.status, later.stdout]).toEqual([0, expect.stringMatching(/EQUAL .*keptWithOtherText=1/)]);
       expect(later.stdout).not.toContain('--same-data');
+      upload('200', 'variant-manifest-it-base', facts('other'));
+      const altered = union([base, short]);
+      expect([altered.status, altered.stdout]).toEqual([1, expect.stringContaining('more than its suggested jobs is different today, first 1: b/index.html')]);
       upload('200', 'variant-manifest-it-base', pages({ 'a/index.html': 'a', 'b/index.html': 'c', 'c/index.html': 'd' }));
       const lost = union([base, short]);
       expect([lost.status, lost.stdout]).toEqual([1, expect.stringContaining('neither written nor kept, first 1: c/index.html')]);

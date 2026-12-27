@@ -7,6 +7,7 @@ import path from 'node:path';
 import yaml from 'js-yaml';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { archivePageFacts, collectPageFacts, readPageFacts, writePageFacts } from '../scripts/ci/archive-page-facts.mjs';
 import { checkArchiveUnion } from '../scripts/ci/archive-union-check.mjs';
 import { chooseArchivePlan, completeLedgers, jobShards, readShard } from '../scripts/ci/expired-archive-plan.mjs';
 import { EXPIRED_ARCHIVE_REVISION, expiredLedgerArtifactName, parseArchiveSignature, parseExpiredArchivePlan } from '../scripts/lib/expired-archive-lane.mjs';
@@ -18,8 +19,14 @@ afterEach(() => { fs.rmSync(root, { recursive: true, force: true }); });
 describe('union check', () => {
   it('names every way a short build can differ from a complete one', () => {
     const tree = (files: string) => new Map(files.split(' ').filter(Boolean).map((file) => [file.split(':')[0], file.split(':')[1] ?? '1']));
-    const check = (short: string, kept: string[], { complete: all = 'a b c', published = 'a b c', sameData = false } = {}) => {
-      const { problems } = checkArchiveUnion({ complete: tree(all), short: tree(short), published: tree(published), retained: new Set(kept), sameData });
+    type Side = { digest?: string; links?: string[]; moved?: string[] } | null;
+    const facts = (kept: string[], side: Side = {}) => ({
+      pages: new Map(side ? kept.map((file) => [file, { digest: side.digest ?? '1', links: side.links ?? [] }]) : []), moved: new Set(side?.moved),
+    });
+    const check = (short: string, kept: string[], { complete: all = 'a b c', published = 'a b c', sameData = false, today = {} as Side, online = {} as Side } = {}) => {
+      const { problems } = checkArchiveUnion({
+        complete: tree(all), short: tree(short), published: tree(published), retained: new Set(kept), sameData, completeFacts: facts(kept, today), publishedFacts: facts(kept, online),
+      });
       return Object.entries(problems).filter(([, files]) => (files as string[]).length > 0).map(([name]) => name);
     };
     expect(check('a b', ['c'])).toEqual([]);
@@ -31,6 +38,39 @@ describe('union check', () => {
     expect(check('a b', ['c', 'd'], { published: 'a b c d' })).toEqual(['lingering']);
     expect(check('a b', ['c'], { published: 'a b c:2' })).toEqual([]);
     expect(check('a b', ['c'], { published: 'a b c:2', sameData: true })).toEqual(['stale']);
+    // Other bytes are the suggested jobs, and only them; each still has its page.
+    const later = { published: 'a b c:2' };
+    expect(check('a b', ['c'], { ...later, online: { digest: '2' } })).toEqual(['altered']);
+    expect(check('a b', ['c'], { ...later, online: { links: ['a', 'b'] } })).toEqual([]);
+    expect(check('a b', ['c'], { ...later, online: { links: ['a', 'gone'] } })).toEqual(['broken']);
+    expect(check('a b', ['c'], { ...later, online: { links: ['a'] }, today: { moved: ['a'] } })).toEqual(['broken']);
+    expect(check('a b', ['c'], { ...later, online: null })).toEqual(['unread']);
+  });
+
+  it('tells the suggested jobs of a page from the rest of it', () => {
+    const job = (slug: string) => `<li><a href="https://frontaliereticino.ch/de/x/${slug}/" data-job-id="${slug}">${slug}</a> — Bern</li>`;
+    const page = ({ robots = 'noindex', slugs = ['a'], ads = '' }) => `<head><meta name="robots" content="${robots}">${ads}</head><article class="ft-expired-page"><h1>x</h1>\n${slugs.length > 0 ? `<section><h2>Weitere Stellen bei B</h2><ul>${slugs.map(job).join('')}</ul></section>\n` : ''}<section><h2>Stellen</h2></section></article>`;
+    const read = (html: string) => archivePageFacts(html) as { digest: string; links: string[] };
+    expect(read(page({})).links).toEqual(['de/x/a/index.html']);
+    // Minified pages leave out the quotes.
+    expect(read(page({ slugs: ['b', 'c'] }).replaceAll('/" data', '/ data').replaceAll('href="', 'href=')).links).toEqual(['de/x/b/index.html', 'de/x/c/index.html']);
+    expect(read(page({ slugs: ['b', 'c'] })).digest).toBe(read(page({})).digest);
+    expect(read(page({ slugs: [] })).digest).toBe(read(page({})).digest);
+    for (const other of [{ robots: 'index' }, { ads: '<script src="/assets/adsense-loader.js"></script>' }]) expect(read(page(other)).digest).not.toBe(read(page({})).digest);
+    expect(archivePageFacts('<script>window.__BRIDGE_TARGET_SLUG__="a"</script>')).toBe('moved');
+    expect(archivePageFacts('<h1>x</h1>')).toBeNull();
+    // The file says the same; a torn one is refused.
+    const dist = path.join(root, 'dist');
+    const files = { 'a/index.html': page({}), 'b/index.html': page({ slugs: ['b', 'c'] }), 'c/index.html': page({}), 'd/index.html': page({ slugs: [] }), 'e/index.html': '<meta http-equiv="refresh" content="0">' };
+    for (const [file, html] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true });
+      fs.writeFileSync(path.join(dist, file), html);
+    }
+    const out = path.join(root, 'facts.tsv');
+    expect(writePageFacts(dist, out)).toEqual({ page: 4, moved: 1 });
+    expect(readPageFacts(out)).toEqual(collectPageFacts(Object.entries(files)));
+    fs.writeFileSync(out, fs.readFileSync(out, 'utf8').split('\n').slice(1).join('\n'));
+    expect(() => readPageFacts(out)).toThrow(/incomplete/);
   });
 });
 

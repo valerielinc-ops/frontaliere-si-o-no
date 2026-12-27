@@ -24,15 +24,15 @@ type Task = {
   slug: string; record?: string; route?: string; owners?: string | null; orphan?: unknown; status?: number[]; paths?: Partial<Record<ExpiredLedgerLocale, string>>;
   noindex?: boolean; hreflang?: boolean; titled?: boolean; expiredAt?: string; redirect?: string; sitemap?: number; archive?: number;
 };
-type Build = { previous?: string; taken?: string[]; active?: string[]; locales?: ExpiredLedgerLocale[]; builtAt?: number; minMatch?: number };
+type Build = { previous?: string; taken?: string[]; active?: string[]; locales?: ExpiredLedgerLocale[]; builtAt?: number; minMatch?: number; inputs?: string };
 
 /** One build: `taken` are the paths held when each task starts. */
-function build(name: string, tasks: Task[], { previous, taken = [], active = [], locales = ['en'], builtAt = 1_000, minMatch }: Build = {}) {
+function build(name: string, tasks: Task[], { previous, taken = [], active = [], locales = ['en'], builtAt = 1_000, minMatch, inputs = 'tables/2026' }: Build = {}) {
   const lines: string[] = [];
   const warnings: string[] = [];
   const file = path.join(root, `${name}.jsonl`);
   const ledger = ExpiredArchiveLedger.open({
-    file, previousFile: previous, minMatch, ownedLocales: locales, builtAt, log: (line) => lines.push(line), warn: (line) => warnings.push(line),
+    file, previousFile: previous, minMatch, ownedLocales: locales, builtAt, inputs, log: (line) => lines.push(line), warn: (line) => warnings.push(line),
   })!;
   for (const { slug, record = 'a'.repeat(16), route, owners = '', orphan, status = [0, STATUS.won, 0, 0], paths, ...rest } of tasks) {
     const named = { en: route ?? `/en/x/${slug}/` };
@@ -178,7 +178,8 @@ describe('expired archive ledger', () => {
       [[header, first, second], {}, /missing footer/],
       [[header, first, footer], {}, /1 rows, footer says 2/],
       [[header, first, second.replace('/b/', '/c/').replace('"b"', '"c"'), footer], {}, /digest mismatch/],
-      [[header.replace('"version":4', '"version":1'), first, second, footer], {}, /version 1, expected 4/],
+      [[header.replace('"version":5', '"version":1'), first, second, footer], {}, /version 1, expected 5/],
+      [[header, first, second, footer], { inputs: 'tables/2027' }, /shared inputs tables\/2026, now tables\/2027/],
       [[header, first, second, footer.replace('"rows":2', '"rows":2000000000')], {}, /cannot fit/],
       [[header, first, second, footer], { locales: ['de'] }, /written for en, expected de/],
       [[header, first, second, footer], { builtAt: 999 }, /invalid date/],

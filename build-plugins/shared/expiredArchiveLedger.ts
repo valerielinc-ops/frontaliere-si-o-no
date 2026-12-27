@@ -15,15 +15,16 @@ import { ACTIVE_JOB_PAGE_LOCALES, type ActiveJobPageLocale } from './activeJobPa
  * One line per sweep task, `[common, leg]`. `common` is the same in the four
  * language legs of a build (the sweep claims every language's paths in every
  * leg), so its digest, printed at the end, proves it across the legs. `leg` is
- * what only this leg decides (sitemap, archive index) or did (pages written).
+ * what only this leg decides (sitemap, archive index) or did (pages written,
+ * and what they took from outside their record: visits, open jobs they link).
  *
  * The text of the pages is NOT compared: every page also lists open jobs, which
  * change at each build, so its bytes would always differ. A page read from the
- * ledger keeps yesterday's text until the archive lane renders it again.
+ * ledger keeps yesterday's list until the archive lane renders it again.
  */
 export const EXPIRED_LEDGER_LOCALES = ACTIVE_JOB_PAGE_LOCALES;
 export type ExpiredLedgerLocale = ActiveJobPageLocale;
-export const EXPIRED_LEDGER_VERSION = 4;
+export const EXPIRED_LEDGER_VERSION = 5;
 /**
  * Share of this build's rows an earlier ledger must know before a comparison
  * counts. The only default: a bench leg may ask for more, never by editing it.
@@ -68,8 +69,13 @@ export type CommonRow = [
   status: string, paths: 0 | Array<0 | string>, flags: number, expiredAt: string,
   redirects: 0 | Array<0 | string>,
 ];
-/** Bits by language: in the sitemap, in the archive index, page written to dist. */
-export type LegRow = [sitemap: number, archive: number, written: number];
+/**
+ * Bits by language: in the sitemap, in the archive index, page written to dist,
+ * written with the extras of an address with visits. `links`: the job addresses
+ * those pages list. Few lists serve all the pages: each is written out once, on
+ * the first row that has it, and is its number (from 1) on the others; 0, none.
+ */
+export type LegRow = [sitemap: number, archive: number, written: number, traffic: number, links: number | string[]];
 
 export function expiredLedgerDigest(value: string | Buffer): string {
   return createHash('sha1').update(value).digest('hex').slice(0, 16);
@@ -115,6 +121,7 @@ export class ExpiredLedgerIndex {
   private readonly keys: Uint32Array;
   private readonly inputs: Uint32Array;
   private readonly status: Uint16Array;
+  /** Flags (low bits) and pages written for an address with visits (high bits). */
   private readonly flags: Uint8Array;
   private readonly leg: Uint8Array;
   /** Pages written (low bits) and redirects (high bits), by language. */
@@ -125,10 +132,12 @@ export class ExpiredLedgerIndex {
   private readonly pathIds: Uint32Array;
   private readonly pathTable: string[] = [];
   private readonly pathTableIds = new Map<string, number>();
+  private readonly linkIds: Uint32Array;
+  private readonly linkLists: string[][] = [];
   private used = 0;
 
   /** Throws on anything but an intact file of this version, for these locales, not from the future. */
-  static load(file: string, expected: { locales: string; builtAt: number }): ExpiredLedgerIndex {
+  static load(file: string, expected: { locales: string; builtAt: number; inputs?: string }): ExpiredLedgerIndex {
     const footer = readFooter(file);
     let index: ExpiredLedgerIndex | undefined;
     const digest = createHash('sha256');
@@ -140,6 +149,7 @@ export class ExpiredLedgerIndex {
         if (header?.type !== 'header') throw new Error('missing header');
         if (header.version !== EXPIRED_LEDGER_VERSION) throw new Error(`version ${header.version}, expected ${EXPIRED_LEDGER_VERSION}`);
         if (header.locales !== expected.locales) throw new Error(`written for ${header.locales}, expected ${expected.locales}`);
+        if ((header.inputs ?? '') !== (expected.inputs ?? '')) throw new Error(`shared inputs ${header.inputs}, now ${expected.inputs}`);
         if (!Number.isFinite(header.builtAt) || header.builtAt > expected.builtAt) throw new Error(`invalid date ${header.builtAt}`);
         index = new ExpiredLedgerIndex(footer.rows, header.builtAt, footer.common);
       } else {
@@ -166,6 +176,7 @@ export class ExpiredLedgerIndex {
     this.results = new Uint32Array(rows * 6);
     this.seen = new Uint8Array(rows);
     this.pathIds = new Uint32Array(rows * 4);
+    this.linkIds = new Uint32Array(rows);
   }
 
   private slotOf(high: number, low: number): number {
@@ -179,7 +190,7 @@ export class ExpiredLedgerIndex {
     return slot;
   }
 
-  private add(common: CommonRow, [sitemap, archive, written]: LegRow): void {
+  private add(common: CommonRow, [sitemap, archive, written, traffic, links]: LegRow): void {
     const [slug, scope, record, routes, orphan, status, paths, flags, expiredAt, redirects] = common;
     const row = this.used;
     if (row >= this.rows) throw new Error('more rows than the footer says');
@@ -198,7 +209,9 @@ export class ExpiredLedgerIndex {
     }
     this.inputs.set([...wordsOf(record), ...wordsOf(routes), ...wordsOf(orphan)], row * 6);
     this.status[row] = packStatus(status);
-    this.flags[row] = flags;
+    this.flags[row] = legBits(flags, traffic);
+    this.linkIds[row] = typeof links === 'number' ? links : this.linkLists.push(links);
+    if (this.linkIds[row] > this.linkLists.length) throw new Error(`unknown list of links ${links}`);
     this.leg[row] = legBits(sitemap, archive);
     this.pages[row] = legBits(written, redirectBits(redirects));
     this.results.set(resultWords(paths, expiredAt, redirects), row * 6);
@@ -235,6 +248,12 @@ export class ExpiredLedgerIndex {
     return same(4, orphan) ? null : 'orphan';
   }
 
+  /** Rendered from a record with a title; without one the page is a list of open jobs. */
+  isTitled(row: number): boolean { return (this.flags[row] & FLAG_TITLED) !== 0; }
+  hadTraffic(row: number, localeIndex: number): boolean { return ((this.flags[row] >> (EXPIRED_LEDGER_LOCALES.length + localeIndex)) & 1) !== 0; }
+  /** Number of the list of job addresses its pages link; 0, none. */
+  linkListOf(row: number): number { return this.linkIds[row]; }
+  linksOf(list: number): readonly string[] { return list === 0 ? [] : this.linkLists[list - 1]; }
   isNoindex(row: number): boolean { return (this.flags[row] & FLAG_NOINDEX) !== 0; }
   hasFilteredTerm(row: number): boolean { return (this.flags[row] & FLAG_TERM) !== 0; }
   /** In this leg's sitemap or archive index? */
@@ -346,6 +365,8 @@ export type ExpiredLedgerTask = {
   sitemap: number;
   archive: number;
   written: number;
+  traffic: number;
+  links: string[];
   row: number;
   reusable: boolean;
   startedAt: number;
@@ -390,6 +411,8 @@ export function newExpiredLedgerTask(input: ExpiredLedgerInput): ExpiredLedgerTa
     sitemap: 0,
     archive: 0,
     written: 0,
+    traffic: 0,
+    links: [],
     row: -1,
     reusable: false,
     startedAt: 0,
@@ -439,6 +462,8 @@ export type ExpiredLedgerOptions = {
   minMatch?: number;
   ownedLocales: readonly ExpiredLedgerLocale[];
   builtAt: number;
+  /** What every page reads besides its own record: another value, another ledger. */
+  inputs?: string;
   log?: (line: string) => void;
   warn?: (line: string) => void;
 };
@@ -480,6 +505,7 @@ export class ExpiredArchiveLedger {
   private readonly previous: ExpiredLedgerIndex | null = null;
   private readonly loadMs: number = 0;
   private readonly recomputed = Object.fromEntries(RECOMPUTE_REASONS.map((reason) => [reason, 0])) as Record<RecomputeReason, number>;
+  private readonly linkLists = new Map<string, number>();
   private readonly wrong = new Map<string, { count: number; examples: string[] }>();
   private reusable = 0;
   private reusablePages = 0;
@@ -507,7 +533,7 @@ export class ExpiredArchiveLedger {
     if (options.previousFile) {
       const startedAt = performance.now();
       try {
-        this.previous = ExpiredLedgerIndex.load(options.previousFile, { locales: this.locales, builtAt: options.builtAt });
+        this.previous = ExpiredLedgerIndex.load(options.previousFile, { locales: this.locales, builtAt: options.builtAt, inputs: options.inputs });
       } catch (error) {
         // Without a readable ledger everything is computed, as with none.
         this.rejected = messageOf(error);
@@ -515,7 +541,7 @@ export class ExpiredArchiveLedger {
       this.loadMs = performance.now() - startedAt;
     }
     this.fd = fs.openSync(this.temp, 'w');
-    this.write(JSON.stringify({ type: 'header', version: EXPIRED_LEDGER_VERSION, locales: this.locales, builtAt: options.builtAt }));
+    this.write(JSON.stringify({ type: 'header', version: EXPIRED_LEDGER_VERSION, locales: this.locales, builtAt: options.builtAt, inputs: options.inputs }));
   }
 
   private log(line: string): void {
@@ -597,7 +623,7 @@ export class ExpiredArchiveLedger {
     ];
     const line = JSON.stringify(common);
     this.common.update(line);
-    const leg: LegRow = [task.sitemap, task.archive, task.written];
+    const leg: LegRow = [task.sitemap, task.archive, task.written, task.traffic, this.linkList(task.links)];
     this.write(`[${line},${JSON.stringify(leg)}]`);
     this.rows++;
     const ownPages = EXPIRED_LEDGER_LOCALES.filter((locale, index) => (
@@ -616,6 +642,14 @@ export class ExpiredArchiveLedger {
       if (entry.examples.length < 3) entry.examples.push(task.slug);
       this.wrong.set(category, entry);
     }
+  }
+
+  private linkList(links: string[]): number | string[] {
+    if (links.length === 0) return 0;
+    const key = links.join('\n');
+    const known = this.linkLists.get(key);
+    if (known === undefined) this.linkLists.set(key, this.linkLists.size + 1);
+    return known ?? links;
   }
 
   /** Never throws: a ledger that could not be written is only reported. */

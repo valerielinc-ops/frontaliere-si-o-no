@@ -25,8 +25,10 @@ import {
  * kept only when the ledger of the last complete build proves its result cannot
  * have changed (matchExpiredInputs, matchExpiredOwners), every page it owns here
  * was written by that build, is online in a section that build reached, was not
- * replaced since, and nothing else in this build reads it. Anything else is
- * rendered, as without the lane.
+ * replaced since, and nothing else in this build reads it. What a page takes from
+ * outside its record is checked too: searches and visits must not have changed
+ * what it is, and the jobs it links must still have their page. Only which jobs
+ * it suggests may be behind. Anything else is rendered, as without the lane.
  */
 export type KeptPage = { locale: ExpiredLedgerLocale; path: string; redirects: boolean };
 
@@ -37,17 +39,27 @@ export type ExpiredArchiveReuseOptions = {
   ledgerFile: string;
   ownedLocales: readonly ExpiredLedgerLocale[];
   builtAt: number;
+  /** As the ledger's: tables behind every page, year. */
+  inputs?: string;
   /** Manifest of the build before this one, which may still be publishing. */
   previousManifest: (locale: ExpiredLedgerLocale) => string;
   /** Pages the rest of the build needs in dist. */
   mustRender: (path: string, locale: ExpiredLedgerLocale) => boolean;
-  /** Could a job at these addresses be indexable today? The ledger only says it was not. */
+  /**
+   * Could a job with these addresses be indexable today? The ledger only says it
+   * was not. One search in any language is enough, also at an address whose page
+   * belongs to another posting: `paths` has them all.
+   */
   hasDemand: (slug: string, paths: ReadonlyArray<readonly [ExpiredLedgerLocale, string]>) => boolean;
+  /** Would this page be written with the extras of an address with visits? */
+  hasTraffic: (locale: ExpiredLedgerLocale, path: string, slug: string) => boolean;
+  /** Does this build have a page of an open or archived job at the address, not a mere hop to another? */
+  isJobPage: (path: string) => boolean;
   log?: (line: string) => void;
   warn?: (line: string) => void;
 };
 
-const KEEP_REASONS = [...RECOMPUTE_REASONS, 'listed', 'demand', 'term', 'unwritten', 'section', 'rewritten', 'needed'] as const;
+const KEEP_REASONS = [...RECOMPUTE_REASONS, 'listed', 'demand', 'traffic', 'link', 'untitled', 'term', 'unwritten', 'section', 'rewritten', 'needed'] as const;
 type KeepReason = (typeof KEEP_REASONS)[number];
 
 type ReusePlan = { run: string; scopes: string[]; rewritten: string[] };
@@ -132,6 +144,8 @@ export class ExpiredArchiveReuse {
   keptPages = 0;
   private readonly previous: ExpiredLedgerIndex;
   private readonly keptRows: Uint8Array;
+  /** Lists of links with a page behind each: in one build an address is never freed. */
+  private readonly liveLinks = new Set<number>([0]);
   /** Languages whose archive lost more postings than a night explains. */
   private readonly doubtful = new Set<string>();
   private readonly scopes: ReadonlySet<string>;
@@ -157,7 +171,7 @@ export class ExpiredArchiveReuse {
     this.run = plan.run;
     this.scopes = new Set(plan.scopes);
     this.rewritten = new Set(plan.rewritten);
-    this.previous = ExpiredLedgerIndex.load(options.ledgerFile, { locales: options.ownedLocales.join('+'), builtAt: options.builtAt });
+    this.previous = ExpiredLedgerIndex.load(options.ledgerFile, { locales: options.ownedLocales.join('+'), builtAt: options.builtAt, inputs: options.inputs });
     this.keptRows = new Uint8Array(this.previous.rows);
   }
 
@@ -187,7 +201,14 @@ export class ExpiredArchiveReuse {
     // The checks after a publication read every listed page from the build's own files.
     if (this.previous.isListed(row)) return 'listed';
     if (this.previous.hasFilteredTerm(row)) return 'term';
+    // A list of open jobs, heading included.
+    if (!this.previous.isTitled(row)) return 'untitled';
+    const addresses: Array<readonly [ExpiredLedgerLocale, string]> = [];
+    let trafficChanged = false;
     for (const [index, locale] of EXPIRED_LEDGER_LOCALES.entries()) {
+      for (const address of new Set([input.named[locale], this.previous.pathOf(row, index, input.slug, input.named)])) {
+        if (address) addresses.push([locale, address]);
+      }
       if (this.previous.statusOf(row, index) !== EXPIRED_LEDGER_STATUS.won) continue;
       const pagePath = this.previous.pathOf(row, index, input.slug, input.named)!;
       if (this.options.mustRender(pagePath, locale)) return 'needed';
@@ -197,8 +218,15 @@ export class ExpiredArchiveReuse {
       const page = trimmed(pagePath);
       if (!this.scopes.has(page.slice(0, page.lastIndexOf('/')))) return 'section';
       if (this.rewritten.has(page)) return 'rewritten';
+      trafficChanged ||= this.options.hasTraffic(locale, pagePath, input.slug) !== this.previous.hadTraffic(row, index);
     }
-    return this.options.hasDemand(input.slug, pages.map(({ locale, path: pagePath }) => [locale, pagePath] as const)) ? 'demand' : null;
+    if (this.options.hasDemand(input.slug, addresses)) return 'demand';
+    if (trafficChanged) return 'traffic';
+    const list = this.previous.linkListOf(row);
+    if (this.liveLinks.has(list)) return null;
+    if (!this.previous.linksOf(list).every(this.options.isJobPage)) return 'link';
+    this.liveLinks.add(list);
+    return null;
   }
 
   /**
