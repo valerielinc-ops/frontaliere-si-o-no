@@ -290,4 +290,54 @@ export function stripPersonEmails(text, lang = 'de') {
   });
 }
 
+const PHONE_PLACEHOLDER = {
+  de: 'die im Originalinserat genannte Telefonnummer',
+  en: 'the phone number given in the original posting',
+  fr: 'le numéro de téléphone indiqué dans l’annonce d’origine',
+  it: 'il numero di telefono indicato nell’annuncio originale',
+};
+const CONTACT_NAME = `${PERSON_WORD}[ \t]+${PERSON_WORD}`;
+const CONTACT_ROLE = '(?:Geschäftsleitung|Geschäftsführer(?:in)?|Leitung|Leiter(?:in)?|Teamleitung|Bereichsleitung|Pflegedienstleitung|Verantwortliche|HR|Personalverantwortliche|responsable|directeur|directrice|responsabile|[Mm]anager)';
+const CONTACT_INTRO = '(?:Frau|Herrn?|Mme|Monsieur|Madame|Signor[ae]?|Ms\\.?|Mr\\.?|[Kk]ontaktperson|[Aa]nsprechperson|[Aa]uskunft gibt|[Aa]uskünfte erteilt|[Ff]ragen beantwortet|[Vv]otre contact|[Cc]ontact person)';
+const CONTACT_SEPARATORS = '[ \t,;:()|/–-]{0,12}';
+const CONTACT_PHONE_LABEL = `(?:${PHONE_LABEL}|[Pp]hone|[Dd]irektwahl|[Mm]obil)(?!\\p{L})\\.?`;
+const CONTACT_PHONE_PREFIX_RX = new RegExp(
+  `(?<![\\p{L}])(?:${CONTACT_INTRO}${CONTACT_SEPARATORS}(?<introduced>${CONTACT_NAME})|`
+    + `(?<named>${CONTACT_NAME})[ \t]*[,(/–-][ \t]*${CONTACT_ROLE}(?:[ \t]+[\\p{L}-]+){0,3})`
+    + `${CONTACT_SEPARATORS}(?:\\r?\\n[ \t]*)?${CONTACT_PHONE_LABEL}[ \t:.-]{0,8}$`,
+  'u',
+);
+const ORGANIZATION_CUE_RX = /\b(?:Spitex|Stiftung|Verein|Zentrale|Empfang|Sekretariat|Geschäftsstelle|Büro|Accueil|Secrétariat|Reception|Office)\b/iu;
+
+/** Replace only a phone immediately attributed to a named person. */
+export function stripPersonPhones(text, lang = 'de') {
+  if (typeof text !== 'string' || !text) return text;
+  const placeholder = PHONE_PLACEHOLDER[lang] || PHONE_PLACEHOLDER.de;
+  return text.replace(SWISS_PHONE_RX, (phone, offset) => {
+    // Inspect only the local contact clause. In particular a blank line
+    // between a contact and a switchboard ends the attribution.
+    const prefix = text.slice(Math.max(0, offset - 140), offset);
+    const contact = CONTACT_PHONE_PREFIX_RX.exec(prefix);
+    if (!contact || ORGANIZATION_CUE_RX.test(contact[0])) return phone;
+    return /\s$/u.test(prefix) ? placeholder : ` ${placeholder}`;
+  });
+}
+
+export function stripPersonalJobContacts(text, lang = 'de') {
+  return stripPersonEmails(stripPersonPhones(text, lang), lang);
+}
+
+/** A prepareExistingJobs step for crawlers opting in to contact redaction. */
+export function stripStoredPersonalJobContacts(jobs) {
+  for (const job of jobs) {
+    if (typeof job.description === 'string') {
+      job.description = stripPersonalJobContacts(job.description, job.sourceLang);
+    }
+    for (const [locale, text] of Object.entries(job.descriptionByLocale || {})) {
+      if (typeof text === 'string') job.descriptionByLocale[locale] = stripPersonalJobContacts(text, locale);
+    }
+  }
+  return jobs;
+}
+
 export default stripContactPII;
