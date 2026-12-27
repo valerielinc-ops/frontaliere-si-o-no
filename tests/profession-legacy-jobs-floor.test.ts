@@ -215,6 +215,7 @@ describe('emitProfessionLandingPages — sparse inventory', () => {
       tiWaiter(4, { title: 'Cameriere dello storico', company: 'Datore storico TI', expiredAt: new Date(NOW - DAY).toISOString() }),
       tiWaiter(5, { company: 'Datore storico GR', canton: 'GR', expiredAt: new Date(NOW - DAY).toISOString() }),
       tiWaiter(6, { company: 'Datore storico remoto', expiredAt: new Date(NOW - 90 * DAY).toISOString() }),
+      tiWaiter(7, { company: 'Datore con sede ignota', canton: undefined, location: '', expiredAt: new Date(NOW - DAY).toISOString() }),
     ]);
     try {
       const distDir = np.join(rootDir, 'dist');
@@ -228,6 +229,7 @@ describe('emitProfessionLandingPages — sparse inventory', () => {
       expect(index).not.toContain('Cameriere dello storico');
       expect(index).not.toContain('Datore storico GR');
       expect(index).not.toContain('Datore storico remoto');
+      expect(index).not.toContain('Datore con sede ignota');
       const ld = index!.match(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/g)?.join(' ');
       expect(ld).toContain('cameriere-ticino-1');
       expect(ld).not.toContain('cameriere-grigioni');

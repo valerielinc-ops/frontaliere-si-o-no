@@ -41,7 +41,7 @@ import {
   isCityOnlyProfessionId,
   type ProfessionCityId,
 } from './professionCityRoles';
-import { resolveJobCanton } from './shared/cantonSection';
+import { resolveJobCanton, resolveKnownJobCanton } from './shared/cantonSection';
 import { realSalaryMedianChf, reportedSalarySummary, type ReportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
 import { resolveJobMunicipality } from './shared/municipalityResolver';
@@ -627,7 +627,8 @@ export function aggregateRecentTicinoProfessionEmployers(
   withinDays: number,
   now: number,
 ): Partial<Record<ProfessionId, string[]>> {
-  const recentTi = loadRecentTicinoArchive(rootDir, withinDays, now) ?? [];
+  const recentTi = (loadRecentTicinoArchive(rootDir, withinDays, now) ?? [])
+    .filter((job) => resolveKnownJobCanton(job) === 'TI');
   const out: Partial<Record<ProfessionId, string[]>> = {};
   for (const id of ids) {
     const names = new Set<string>();

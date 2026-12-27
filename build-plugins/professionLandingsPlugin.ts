@@ -98,7 +98,7 @@ import {
   PROFESSION_FLOOR_GRACE_DAYS,
 } from './shared/professionJobsFloor';
 import { getCantonDisplayName } from './shared/cantonDisplay';
-import { resolveJobCanton } from './shared/cantonSection';
+import { resolveKnownJobCanton } from './shared/cantonSection';
 import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import {
@@ -857,7 +857,7 @@ export async function emitProfessionLandingPages(opts: {
       const outsideTicino = Object.entries(cantonSnapshots)
         .filter(([canton]) => canton !== 'TI')
         .flatMap(([, professions]) => professions[id].featured.flatMap((job) => {
-          const canton = resolveJobCanton({
+          const canton = resolveKnownJobCanton({
             canton: job.canton ?? undefined,
             location: job.location ?? undefined,
           });
