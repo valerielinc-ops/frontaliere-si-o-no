@@ -255,6 +255,33 @@ describe('previousSlugs Git recovery plan', () => {
     }
   });
 
+  it('includes loss events for the same job and slug from different slices in the same commit', async () => {
+    const job = {
+      id: 'stale-id',
+      url: RITTMEYER_URL,
+      canton: 'TI',
+      slug: 'master',
+      previousSlugsByLocale: { it: [RITTMEYER_SLUG] },
+    };
+    const planned = plan({
+      currentJobs: [job],
+      revisions: [{ commit: '2'.repeat(40), jobs: [job] }],
+    });
+    const events = [FILE, 'previous-slice.json'].map((file) => ({
+      commit: '3'.repeat(10),
+      file,
+      jobId: job.id,
+      lost: [RITTMEYER_SLUG],
+    }));
+    const [item] = await describeRecoveryNoopRoutes(planned, events, async (_commit: string, file: string) => (
+      file === FILE ? [job] : [{ ...job, canton: 'BE' }]
+    ));
+    expect(item.localeRouteEvidence).toMatchObject({
+      status: 'multiple_historical_routes',
+      unmatchedPaths: expect.arrayContaining([`/cerca-lavoro-berna/${RITTMEYER_SLUG}`]),
+    });
+  });
+
   it('keeps the address unresolved when one loss event has no unique historical claimant', async () => {
     const job = {
       id: 'stale-id',

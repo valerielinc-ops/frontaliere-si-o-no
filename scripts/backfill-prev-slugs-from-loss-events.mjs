@@ -524,8 +524,8 @@ export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJo
   for (const event of lossEvents) {
     for (const slug of event.lost) {
       const key = requestKey(event.jobId, slug);
-      if (!eventsByRequest.has(key)) eventsByRequest.set(key, new Set());
-      eventsByRequest.get(key).add(event.commit);
+      if (!eventsByRequest.has(key)) eventsByRequest.set(key, new Map());
+      eventsByRequest.get(key).set(JSON.stringify([event.file, event.commit]), event);
     }
   }
 
@@ -537,15 +537,15 @@ export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJo
       described.push(item);
       continue;
     }
-    const commits = eventsByRequest.get(requestKey(item.inputJobId, item.slug)) || new Set();
+    const events = eventsByRequest.get(requestKey(item.inputJobId, item.slug)) || new Map();
     const historicalPaths = new Set();
     const historicalLocales = new Set();
     let incomplete = false;
-    for (const commit of commits) {
-      if (!parents.has(commit)) {
-        parents.set(commit, (await loadParentJobs(commit)).filter((job) => noopJobIds.has(resolveJobDiffKey(job))));
+    for (const [parentKey, { file, commit }] of events) {
+      if (!parents.has(parentKey)) {
+        parents.set(parentKey, (await loadParentJobs(commit, file)).filter((job) => noopJobIds.has(resolveJobDiffKey(job))));
       }
-      const claimants = parents.get(commit).filter((job) => resolveJobDiffKey(job) === item.inputJobId);
+      const claimants = parents.get(parentKey).filter((job) => resolveJobDiffKey(job) === item.inputJobId);
       if (claimants.length !== 1) {
         incomplete = true;
         continue;
@@ -815,16 +815,19 @@ async function main() {
     filesByName.get(entry.file).push(entry);
   }
 
-  const lossEventsByFile = new Map();
+  const requestedJobIds = new Set(rawRecoverList.map((entry) => entry.jobId));
+  const lossEventsByJob = new Map();
   if (EVENTS) {
     for (const line of fs.readFileSync(EVENTS, 'utf8').split('\n').filter((line) => line.trim())) {
       const event = JSON.parse(line);
-      if (!filesByName.has(event.file)) continue;
-      if (!/^[0-9a-f]{10,40}$/.test(event.commit) || !Array.isArray(event.lost)) {
+      if (!requestedJobIds.has(event.jobId)) continue;
+      if (typeof event.file !== 'string' || path.basename(event.file) !== event.file
+        || !event.file.endsWith('.json') || /[\r\n]/.test(event.file)
+        || !/^[0-9a-f]{10,40}$/.test(event.commit) || !Array.isArray(event.lost)) {
         throw new Error(`Invalid loss event for ${event.file}`);
       }
-      if (!lossEventsByFile.has(event.file)) lossEventsByFile.set(event.file, []);
-      lossEventsByFile.get(event.file).push(event);
+      if (!lossEventsByJob.has(event.jobId)) lossEventsByJob.set(event.jobId, []);
+      lossEventsByJob.get(event.jobId).push(event);
     }
   }
 
@@ -880,9 +883,10 @@ async function main() {
       });
       const reportedPlan = await describeRecoveryNoopRoutes(
         filePlan,
-        lossEventsByFile.get(file) || [],
-        async (commit) => {
-          const content = await catFile.get(`${commit}^:${path.relative(ROOT, filePath)}`);
+        [...new Set(entries.map((entry) => entry.jobId))].flatMap((jobId) => lossEventsByJob.get(jobId) || []),
+        async (commit, eventFile) => {
+          const historicalFile = path.join(BY_CRAWLER_DIR, eventFile);
+          const content = await catFile.get(`${commit}^:${path.relative(ROOT, historicalFile)}`);
           if (content == null) return [];
           const parent = JSON.parse(content);
           return Array.isArray(parent?.jobs) ? parent.jobs : [];
