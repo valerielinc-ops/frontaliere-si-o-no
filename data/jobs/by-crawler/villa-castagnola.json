@@ -1,7 +1,7 @@
 {
   "crawlerKey": "villa-castagnola",
-  "assembledAt": "2026-12-26T21:10:33.654Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T21:12:46.973Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "villa-castagnola-9c099a1ceac5602e",
@@ -38,11 +38,11 @@
       "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=cc822222db47349f#:~:text=Concierge%20notturno%20%2F%20Night%20Auditor%2050%25",
       "source": "villa-castagnola-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T21:10:30.673Z",
+      "crawledAt": "2026-12-27T21:12:42.062Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:10:30.673Z",
+      "validThrough": "2027-03-20T21:12:42.062Z",
       "previousSlugsByLocale": {
         "de": [
           "concierge-notturno-night-auditor-50-villa-castagnola-lugano"
@@ -74,6 +74,70 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "villa-castagnola-0146f927e7f8633f",
+      "slug": "estetista-massaggiatrice-villa-castagnola-lugano",
+      "slugByLocale": {
+        "it": "estetista-massaggiatrice-villa-castagnola-lugano",
+        "en": "estetista-massaggiatrice-villa-castagnola-lugano",
+        "de": "estetista-massaggiatrice-villa-castagnola-lugano",
+        "fr": "estetista-massaggiatrice-villa-castagnola-lugano"
+      },
+      "company": "Grand Hotel Villa Castagnola",
+      "companyKey": "villa-castagnola",
+      "companyDomain": "villacastagnola.com",
+      "title": "Estetista / Massaggiatrice",
+      "titleByLocale": {
+        "it": "Estetista / Massaggiatrice",
+        "en": "Estetista / Massaggiatrice",
+        "de": "Estetista / Massaggiatrice",
+        "fr": "Estetista / Massaggiatrice"
+      },
+      "description": "Siamo alla ricerca di un'estetista/massaggiatrice qualificata da inserire nel nostro Clarins Beauty Corner .\n\nRequisiti:\n\n• Diploma di estetista e comprovata esperienza nel settore.\n\n• Ottima conoscenza dei trattamenti viso, corpo e massaggi.\n\n• Professionalità, empatia e attenzione al cliente.\n\n• Predisposizione al lavoro in un ambiente alberghiero di lusso.\n\n• Conoscenza delle lingue straniere gradita.\n\nEntrata in servizio: data da concordare",
+      "descriptionByLocale": {
+        "it": "Siamo alla ricerca di un'estetista/massaggiatrice qualificata da inserire nel nostro Clarins Beauty Corner .\n\nRequisiti:\n\n• Diploma di estetista e comprovata esperienza nel settore.\n\n• Ottima conoscenza dei trattamenti viso, corpo e massaggi.\n\n• Professionalità, empatia e attenzione al cliente.\n\n• Predisposizione al lavoro in un ambiente alberghiero di lusso.\n\n• Conoscenza delle lingue straniere gradita.\n\nEntrata in servizio: data da concordare",
+        "en": "Siamo alla ricerca di un'estetista/massaggiatrice qualificata da inserire nel nostro Clarins Beauty Corner .\n\nRequisiti:\n\n• Diploma di estetista e comprovata esperienza nel settore.\n\n• Ottima conoscenza dei trattamenti viso, corpo e massaggi.\n\n• Professionalità, empatia e attenzione al cliente.\n\n• Predisposizione al lavoro in un ambiente alberghiero di lusso.\n\n• Conoscenza delle lingue straniere gradita.\n\nEntrata in servizio: data da concordare",
+        "de": "Siamo alla ricerca di un'estetista/massaggiatrice qualificata da inserire nel nostro Clarins Beauty Corner .\n\nRequisiti:\n\n• Diploma di estetista e comprovata esperienza nel settore.\n\n• Ottima conoscenza dei trattamenti viso, corpo e massaggi.\n\n• Professionalità, empatia e attenzione al cliente.\n\n• Predisposizione al lavoro in un ambiente alberghiero di lusso.\n\n• Conoscenza delle lingue straniere gradita.\n\nEntrata in servizio: data da concordare",
+        "fr": "Siamo alla ricerca di un'estetista/massaggiatrice qualificata da inserire nel nostro Clarins Beauty Corner .\n\nRequisiti:\n\n• Diploma di estetista e comprovata esperienza nel settore.\n\n• Ottima conoscenza dei trattamenti viso, corpo e massaggi.\n\n• Professionalità, empatia e attenzione al cliente.\n\n• Predisposizione al lavoro in un ambiente alberghiero di lusso.\n\n• Conoscenza delle lingue straniere gradita.\n\nEntrata in servizio: data da concordare"
+      },
+      "location": "Lugano",
+      "canton": "TI",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "country": "CH",
+      "url": "https://www.villacastagnola.com/lavora-con-noi?jobid=b2eebba30d42eb7b#:~:text=Estetista%20%2F%20Massaggiatrice",
+      "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=b2eebba30d42eb7b#:~:text=Estetista%20%2F%20Massaggiatrice",
+      "source": "villa-castagnola-dedicated-crawler",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-27T21:12:42.062Z",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "validThrough": "2027-03-27T21:12:42.062Z",
+      "needsRetranslation": true,
+      "experienceLevel": "mid",
+      "salaryMin": 49500,
+      "salaryMax": 74500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 49500,
+          "maxValue": 74500,
+          "unitText": "YEAR"
+        }
+      },
+      "employmentType": "FULL_TIME",
+      "postalCode": "6900",
+      "addressLocality": "Lugano",
+      "streetAddress": "Lugano",
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-27T21:12:42.062Z"
     }
   ]
 }
