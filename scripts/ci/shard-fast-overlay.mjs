@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { SHARD_ARCHIVE_RUN_FILE, SHARD_FAST_PAGES_FILE } from "../lib/expired-archive-lane.mjs";
+import { recordFastAdded, SHARD_FAST_ADDED_FILE } from "../lib/shard-fast-added.mjs";
 import { sectionTreePhysicalPath } from "../lib/ticino-tree-fanout.mjs";
 import { isInvokedDirectly } from "../lib/is-invoked-directly.mjs";
 
@@ -196,6 +197,7 @@ export function applyFastShardOverlay(options) {
     );
   }
   const targets = new Set();
+  const canonicalByTarget = new Map();
   const entries = [];
   for (const file of files) {
     if (
@@ -218,6 +220,7 @@ export function applyFastShardOverlay(options) {
     if (targets.has(relative))
       throw new Error(`[shard-fast-overlay] duplicate target path ${relative}`);
     targets.add(relative);
+    canonicalByTarget.set(relative, file.relative);
     const oid = git(stage, ["hash-object", "-w", "--", file.absolute]).trim();
     entries.push({ mode: "100644", oid, relative });
   }
@@ -228,6 +231,9 @@ export function applyFastShardOverlay(options) {
     ["diff", "--cached", "--name-only", "-z", "HEAD"],
     { encoding: null },
   ).reduce((count, byte) => count + (byte === 0 ? 1 : 0), 0);
+  const added = git(stage, [
+    "diff", "--cached", "--no-renames", "--diff-filter=A", "--name-only", "-z", "HEAD", "--", sectionRoot,
+  ]).split("\0").filter(Boolean).map((target) => canonicalByTarget.get(target));
   let tree = git(stage, ["write-tree", "--missing-ok"]).trim();
   let fileCount = countTreeFiles(stage, tree, sectionRoot);
   if (fileCount < previousCount) {
@@ -248,6 +254,12 @@ export function applyFastShardOverlay(options) {
       const known = (rootFile(stage, SHARD_FAST_PAGES_FILE) ?? "").split("\n").filter(Boolean);
       const pages = new Set([...known, ...files.map((file) => file.relative).filter((file) => file.endsWith(".html"))]);
       metadata.push([SHARD_FAST_PAGES_FILE, [...pages].sort().map((file) => `${file}\n`).join("")]);
+    }
+    // The next full publication must not delete the pages no build has yet.
+    if (added.length > 0) {
+      metadata.push([SHARD_FAST_ADDED_FILE, recordFastAdded(
+        rootFile(stage, SHARD_FAST_ADDED_FILE), added, Math.floor(Date.now() / 1000),
+      )]);
     }
     for (const [relative, value] of metadata) {
       const oid = git(stage, ["hash-object", "-w", "--stdin"], {
