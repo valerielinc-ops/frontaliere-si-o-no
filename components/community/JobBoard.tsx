@@ -7178,13 +7178,18 @@ const JobBoard: React.FC<JobBoardProps> = ({
   restoreScrollPosition(saved.scrollY);
  }, [authResolved, isJobDetailView, jobsLoading, employerBrandPending, snapshotReleased, fullLoadPending, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
 
- // The snapshot is the first unfiltered page in date order. Filters, sort,
- // pagination and a saved position need the live board.
+ // The snapshot is the first unfiltered page in date order. Searches, filters,
+ // sort, pagination and a saved position need the live board.
  useEffect(() => {
-  if (activeFilterCount > 0 || salaryRangeFilter.min !== null || sortMode !== 'relevance' || page > 1 || pendingListReturnRef.current) {
+  if (deferredSearchQuery.trim()
+   || activeFilterCount > 0
+   || salaryRangeFilter.min !== null
+   || sortMode !== 'relevance'
+   || page > 1
+   || pendingListReturnRef.current) {
    onBoardRequested?.();
   }
- }, [activeFilterCount, salaryRangeFilter.min, sortMode, page, onBoardRequested]);
+ }, [deferredSearchQuery, activeFilterCount, salaryRangeFilter.min, sortMode, page, onBoardRequested]);
 
  // Sync search query to URL (?q=) and track in GA4
  useEffect(() => {

@@ -180,7 +180,13 @@ describe('the national catalogue under the static listing', () => {
   const NATIONAL = '/cerca-lavoro-svizzera/';
 
   // By default App releases the board the moment the listing gives way.
-  const national = (owns: boolean, canton = '_AGGREGATE_', enablePersonalization = false, released = !owns) => (
+  const national = (
+    owns: boolean,
+    canton = '_AGGREGATE_',
+    enablePersonalization = false,
+    released = !owns,
+    requestBoard: () => void = onBoardRequested,
+  ) => (
     <NavigationContext.Provider value={navigation}>
       <React.Suspense fallback={null}>
         <JobBoard
@@ -188,7 +194,7 @@ describe('the national catalogue under the static listing', () => {
           authLoading={false}
           isLoggedIn={false}
           authUser={null}
-          onBoardRequested={onBoardRequested}
+          onBoardRequested={requestBoard}
           snapshotOwnsBody={owns}
           snapshotReleased={released}
           enablePersonalization={enablePersonalization}
@@ -236,6 +242,26 @@ describe('the national catalogue under the static listing', () => {
     window.history.replaceState({}, '', `${NATIONAL}?q=addetto`);
     render(national(true));
     await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalled(), { timeout: 8000 });
+  });
+
+  it('releases the static listing on direct navigation with ?q=nurse', async () => {
+    window.history.replaceState({}, '', `${NATIONAL}?q=nurse`);
+    fetchJobsForCanton.mockImplementation(() => new Promise(() => {}));
+
+    function SnapshotListing() {
+      const [released, setReleased] = React.useState(false);
+      const requestBoard = React.useCallback(() => setReleased(true), []);
+      return (
+        <>
+          {!released && <div data-testid="static-listing" />}
+          {national(!released, '_AGGREGATE_', false, released, requestBoard)}
+        </>
+      );
+    }
+
+    const view = render(<SnapshotListing />);
+    await waitFor(() => expect(view.queryByTestId('static-listing')).toBeNull());
+    expect(view.container.querySelector('#job-board-results [aria-busy="true"]')).not.toBeNull();
   });
 
   it.each(['?localita=Mendrisio', '?periodo=30d'])(
