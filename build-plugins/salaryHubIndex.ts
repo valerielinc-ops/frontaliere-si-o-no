@@ -661,6 +661,7 @@ export function buildScenarioIndexHtml(opts: ScenarioIndexPageOpts): string {
     jsonLdScripts: [breadcrumbLd, itemListLd, faqLd],
     bodyHtml,
     distDir: opts.distDir,
+    hubChrome: { hubKey: 'calculator', activeSubTab: 'calculator' },
   });
 }
 

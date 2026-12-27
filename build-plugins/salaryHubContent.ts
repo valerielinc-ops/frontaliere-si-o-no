@@ -1195,5 +1195,6 @@ export function generatePageHtml(
     ],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'calculator', activeSubTab: 'calculator' },
   });
 }

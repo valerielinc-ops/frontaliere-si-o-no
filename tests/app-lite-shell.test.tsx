@@ -266,6 +266,26 @@ describe('App lite-shell (staticOverlay) rendering', () => {
     ).toBe(true);
   });
 
+  it('job board static page: keeps the served hub bar, the app draws none', () => {
+    const staticSubnav = document.createElement('nav');
+    staticSubnav.className = 'seo-hub-subnav border-t border-edge bg-surface';
+    staticSubnav.setAttribute('data-hub', 'job-board');
+    const staticMain = document.createElement('main');
+    staticMain.className = 'seo-static-content';
+    staticMain.innerHTML = '<h1>Static SEO Content</h1>';
+    document.body.append(staticSubnav, staticMain);
+
+    mockParsePath.mockImplementation(() => ({
+      route: { activeTab: 'job-board' as const, staticOverlay: true },
+      locale: 'it' as const,
+    }));
+
+    render(<App />);
+
+    expect(staticSubnav.isConnected, 'removing it pulls the whole page up').toBe(true);
+    expect(document.querySelectorAll('nav.seo-hub-subnav')).toHaveLength(1);
+  });
+
   it('full-shell with static fallback: SPA renders <main> AND hides seo-static-content', () => {
     // The build emits a static SEO body for some URLs that ALSO resolve to a
     // real SPA route (e.g. /calcola-stipendio/confronta-retribuzione-ral →

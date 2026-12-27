@@ -72,6 +72,7 @@ import { isArticleLocaleEmitted } from '../packages/articles/engine/shared/artic
 import { readArticleExcerpts, readArticleSlugs, readBlogUrlSlugs } from './shared/articleReaders';
 import { parseArticleRegistryEntries } from './shared/articleRegistryEntries';
 import { WriteCollector } from './batchWrite';
+import { isArchivedPageOutput } from './sharedWriteRegistry';
 import { SECTOR_HUB_KEYS, SECTOR_HUB_SLUG, buildSectorHubPath, type SectorHubKey } from './jobSectorLanding';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { LOGO_IMG_ONERROR } from './shared/companyLogoResolver';
@@ -961,6 +962,11 @@ function plainJobPageFile(np: typeof npT, distRoot: string, plain: string): stri
   return `${distRoot}${np.sep}${plain.split('/').join(np.sep)}${np.sep}index.html`;
 }
 
+/** On disk, or an archive page this build leaves to its published copy. */
+function isJobPageOnline(fs: typeof fsT, pageFile: string): boolean {
+  return isArchivedPageOutput(pageFile) || fs.existsSync(pageFile);
+}
+
 export function hasEmittedJobDetailPage(
   fs: typeof fsT,
   np: typeof npT,
@@ -978,11 +984,11 @@ export function hasEmittedJobDetailPage(
       if (memo) {
         const known = memo.get(pageFile);
         if (known !== undefined) return known;
-        const exists = fs.existsSync(pageFile);
+        const exists = isJobPageOnline(fs, pageFile);
         memo.set(pageFile, exists);
         return exists;
       }
-      return fs.existsSync(pageFile);
+      return isJobPageOnline(fs, pageFile);
     }
   }
   try {
@@ -996,7 +1002,7 @@ export function hasEmittedJobDetailPage(
     if (!pageFile.startsWith(`${distRoot}${np.sep}`)) return false;
     // The output for a sibling locale is produced by its own matrix build.
     if (!inspectForeignLocales && !shouldEmitLocale(localeOfDistPath(pageFile, distRoot))) return true;
-    return fs.existsSync(pageFile);
+    return isJobPageOnline(fs, pageFile);
   } catch {
     return false;
   }
@@ -1048,7 +1054,9 @@ async function primeJobDetailExistenceMemo(
       if (plain === null) continue;
       const pageFile = plainJobPageFile(np, distRoot, plain);
       if (!INSPECT_FOREIGN_JOB_LOCALES && !shouldEmitLocale(localeOfDistPath(pageFile, distRoot))) continue;
-      if (!memo.has(pageFile)) pending.add(pageFile);
+      if (memo.has(pageFile)) continue;
+      if (isArchivedPageOutput(pageFile)) memo.set(pageFile, true);
+      else pending.add(pageFile);
     }
   }
   const files = pending.values();

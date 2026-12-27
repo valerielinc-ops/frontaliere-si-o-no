@@ -123,6 +123,7 @@ jobs:
           # and no created_at in the log — so the 2026-08-31 incident, where
           # that same command shape returned runs from a month earlier, left
           # nothing to diagnose it with (#7394, #7395, #7396, #7397).
+          whole-site: 'true'
           output-dir: /tmp/pages
           github-token: ${{ github.token }}
 

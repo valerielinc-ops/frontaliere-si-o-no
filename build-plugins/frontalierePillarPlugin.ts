@@ -236,7 +236,7 @@ ${sourcesHtml}
     jsonLdScripts: [breadcrumbLd, faqLd, articleLd],
     bodyHtml: bodyHtmlWithAd,
     distDir,
-    hubChrome: { hubKey: 'guida', activeSubTab: 'pillar' },
+    hubChrome: { hubKey: 'guida', activeSubTab: 'first-day' },
   });
 
   return { urlPath, html, wordCount };
