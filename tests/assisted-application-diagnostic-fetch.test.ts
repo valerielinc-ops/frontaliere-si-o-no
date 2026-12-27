@@ -27,6 +27,7 @@ describe('streamed portal fetch diagnostics', () => {
     expect(report).toHaveBeenCalledWith({
       location: { host: 'jobs.example', path: '/graphql' }, method: 'GET', status: 200,
       errors: [{ code: 'INVALID_URL', message: 'Invalid profile token=[redacted]' }],
+      attempt: 0,
     });
     expect(JSON.stringify(report.mock.calls)).not.toContain('private');
   });

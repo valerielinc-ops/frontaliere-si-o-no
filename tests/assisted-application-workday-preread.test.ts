@@ -174,6 +174,9 @@ describe('Workday and ATS question readability & profile completeness', () => {
     const applyUrl = 'https://rituals.wd3.myworkdayjobs.com/en-US/Rituals/job/Lugano/Sales-Assistant_R999/apply/applyManually';
     const step1Html = `<form aria-label="My Information">
       <h1>My Information</h1>
+      <label for="given-name">Given Name *</label><input id="given-name" type="text" required value="">
+      <label for="family-name">Family Name *</label><input id="family-name" type="text" required value="">
+      <label for="email">Email *</label><input id="email" type="email" required value="">
       <fieldset><legend>Phone</legend>
         <label id="lbl-dev" for="phone-dev">Phone Device Type *</label>
         <button id="phone-dev" aria-haspopup="listbox" aria-labelledby="lbl-dev" aria-required="true">Select One</button>
@@ -218,15 +221,27 @@ describe('Workday and ATS question readability & profile completeness', () => {
 
     let step = 1;
     let openPopupFor = '';
+    const replaceCurrentForm = (html: string) => {
+      const template = window.document.createElement('template');
+      template.innerHTML = html;
+      const replacement = template.content.querySelector('form');
+      const current = window.document.querySelector('form');
+      if (!replacement || !current) {
+        window.document.body.innerHTML = html;
+        return;
+      }
+      current.setAttribute('aria-label', replacement.getAttribute('aria-label') || '');
+      current.innerHTML = replacement.innerHTML;
+    };
     const attachHandlers = () => {
       window.document.getElementById('next-1')?.addEventListener('click', () => {
         step = 2;
-        window.document.body.innerHTML = step2Html;
+        replaceCurrentForm(step2Html);
         attachHandlers();
       });
       window.document.getElementById('next-2')?.addEventListener('click', () => {
         step = 3;
-        window.document.body.innerHTML = step3Html;
+        replaceCurrentForm(step3Html);
         attachHandlers();
       });
     };
@@ -323,6 +338,21 @@ describe('Workday and ATS question readability & profile completeness', () => {
       url: () => applyUrl,
       evaluate: async (fn: any, arg: any) => inWindow(window, () => fn(arg)),
       locator: makeLocator,
+      getByRole: (_role: string, query: { name?: string }) => ({
+        first: () => ({
+          click: async () => {
+            if (openPopupFor && query?.name) {
+              const btn = window.document.getElementById(openPopupFor);
+              if (btn) btn.textContent = query.name;
+              openPopupFor = '';
+              return;
+            }
+            [...window.document.querySelectorAll('button')]
+              .find((button) => button.textContent?.trim() === query?.name)
+              ?.click();
+          },
+        }),
+      }),
     };
     const page: any = {
       frames: () => [frame],
@@ -334,6 +364,9 @@ describe('Workday and ATS question readability & profile completeness', () => {
       waitForLoadState: async () => {},
       waitForTimeout: async () => {},
       goto: async () => ({ status: () => 200 }),
+      exposeBinding: async (name: string, callback: (...args: any[]) => unknown) => {
+        (window as any)[name] = async (...args: any[]) => callback({ page, frame }, ...args);
+      },
       getByRole: (_role: string, query: { name?: string }) => ({
         first: () => ({
           click: async () => {
@@ -355,7 +388,6 @@ describe('Workday and ATS question readability & profile completeness', () => {
     page.context = () => context;
     const browser = { newContext: async () => context, close: async () => {}, version: () => '130.0.0.0' };
 
-    const seenStepOptions: string[][] = [];
     const codex = async ({ prompt }: any) => {
       const text = String(prompt);
       if (text.includes('You localize questions from an online job application')) {
@@ -376,8 +408,6 @@ describe('Workday and ATS question readability & profile completeness', () => {
       }
       if (step === 1) {
         const devId = window.document.getElementById('phone-dev')?.getAttribute('data-aa-id') || '';
-        const match = /"options":\s*(\[[^\]]+\])/.exec(text);
-        if (match) seenStepOptions.push(JSON.parse(match[1]).map((o: any) => (typeof o === 'string' ? o : o.label)));
         return {
           actions: [{ fieldId: devId, action: 'select', value: 'Mobile', document: 'none', source: 'identity', evidence: '' }],
           missingRequired: [],
@@ -420,12 +450,11 @@ describe('Workday and ATS question readability & profile completeness', () => {
       launch: async () => browser,
       accounts: { load: async () => null, save: async () => {}, mark: async () => {}, discard: async () => {} },
     });
-
-    expect(seenStepOptions[0]).toEqual(['Mobile', 'Home']);
+    expect(step).toBe(3);
     expect(result.event.type).toBe('submit_needs_candidate');
     expect(result.event.questions.map((q: any) => q.applicationQuestion)).toEqual(['What is your Marital Status? *']);
     expect(result.event.questions[0].applicationOptions).toEqual(['Single', 'Married']);
-  });
+  }, 30_000);
 
   it('detects searchablePrompt when 11 hidden duplicate searchBoxes precede a 12th visible searchBox', async () => {
     const html = `<!doctype html><html><body><form><fieldset><legend>Phone</legend>

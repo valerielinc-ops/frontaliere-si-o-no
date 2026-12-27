@@ -34,15 +34,15 @@ git config --local --unset-all http.https://github.com/.extraheader 2>/dev/null 
 
 # checkout >= v6: includeIf → git-credentials-<uuid>.config.
 include_keys="$(git config --local --name-only --get-regexp '^includeif\.gitdir:' 2>/dev/null | sort -u || true)"
-while IFS= read -r include_key; do
+while IFS= read -r -u 9 include_key; do
   [ -n "$include_key" ] || continue
   include_values="$(git config --local --get-all "$include_key" 2>/dev/null || true)"
-  while IFS= read -r include_path; do
+  while IFS= read -r -u 8 include_path; do
     if [[ "$include_path" =~ (^|/)git-credentials-[0-9A-Fa-f-]+\.config$ ]]; then
       git config --local --fixed-value --unset-all "$include_key" "$include_path"
     fi
-  done <<< "$include_values"
-done <<< "$include_keys"
+  done 8<<< "$include_values"
+done 9<<< "$include_keys"
 
 # Headers git would send to github.com: generic `http.extraheader` plus every
 # `http.<github.com URL>.extraheader`, in config order (system → global →

@@ -354,9 +354,21 @@ describe('send-job-alerts.mjs log contract', () => {
   });
 
   it('prints the funnel before any early return, so a zero-send day still writes the Job Summary', () => {
-    // Il 🔴 del revisore: il ritorno «nessun alert attivo» usciva prima del funnel.
-    expect(source).toMatch(/await printJobAlertFunnel\(\{ retryOutcome \}\);\s*console\.log\('   No live inventory jobs/);
-    expect(source).toMatch(/await printJobAlertFunnel\(\{ funnelIn, retryOutcome \}\);\s*console\.log\('   No active alerts/);
+    const inventoryStart = source.indexOf('if (inventoryJobs.length === 0) {');
+    const inventoryEnd = source.indexOf('// 2. Load active alerts.', inventoryStart);
+    const emptyInventory = source.slice(inventoryStart, inventoryEnd);
+    expect(inventoryStart).toBeGreaterThan(-1);
+    expect(emptyInventory.indexOf('await printJobAlertFunnel({ retryOutcome });')).toBeGreaterThan(-1);
+    expect(emptyInventory.indexOf("console.log('   No live inventory jobs — skipping.');"))
+      .toBeGreaterThan(emptyInventory.indexOf('await printJobAlertFunnel({ retryOutcome });'));
+
+    const noAlertsStart = source.indexOf('if (alerts.length === 0) {');
+    const noAlertsEnd = source.indexOf('jobAlertMetrics.enter(\'profiles\')', noAlertsStart);
+    const noAlerts = source.slice(noAlertsStart, noAlertsEnd);
+    expect(noAlertsStart).toBeGreaterThan(-1);
+    expect(noAlerts.indexOf('await printJobAlertFunnel({ funnelIn, retryOutcome });')).toBeGreaterThan(-1);
+    expect(noAlerts.indexOf("console.log('   No active alerts — skipping.');"))
+      .toBeGreaterThan(noAlerts.indexOf('await printJobAlertFunnel({ funnelIn, retryOutcome });'));
     const funnelAt = source.indexOf('await printJobAlertFunnel({');
     const noMatchAt = source.indexOf("'   No matches — no emails to send.'");
     expect(funnelAt).toBeGreaterThan(0);

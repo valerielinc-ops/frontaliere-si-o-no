@@ -139,6 +139,7 @@ describe('a fieldless, bound posting page: its sole application link is the entr
       job: { company: 'Example Staffing', title: "Operaio a addetto a all'assemblaggio manuale" },
       allowSingleExternalApplicationEntry: true,
       selectedPostingIsApplicationUrl: true,
+      postingEntry: true,
       postingMatch: 'match',
     };
     const searchFields = [

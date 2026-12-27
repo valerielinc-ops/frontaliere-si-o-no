@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// @manual-tool — run against an explicitly selected rendered video or audio; ASR inputs and credentials are not a repository-wide CI fixture.
 // Rilancia il controllo dei numeri detti su un video GIÀ costruito (senza ricostruirlo) o su un audio manomesso.
 //   node scripts/social-video/tools/check-numbers.mjs --work=<cartella work del video> [--audio=<file>] [--no-second-opinion]
 // Con --audio trascrive quel file con Parakeet (motore primario) e, solo se manca un numero, con Whisper (secondo parere) e con la

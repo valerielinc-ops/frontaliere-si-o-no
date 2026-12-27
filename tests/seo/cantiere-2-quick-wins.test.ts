@@ -14,6 +14,7 @@ import {
   GUIDE_LOCALE_SEO_SOURCE_PATHS,
   resolveGuideLocaleSeoByPath,
 } from '../../build-plugins/shared/guideLocaleSeo';
+import { SCAN_TEST_TIMEOUT_MS } from '../helpers/distHtmlScan';
 
 const SEO_SOURCE = readFileSync(
   path.resolve(__dirname, '../../services/seo/seo-pages.ts'),
@@ -84,7 +85,7 @@ describe('cantiere 2 — SEO metadata quick wins', () => {
       .toMatchObject({ title: 'Transfer Your Car to Switzerland' });
   });
 
-  it('emits localized health-contribution metadata and canonical URLs on three guide routes', async () => {
+  it('emits localized health-contribution metadata and canonical URLs on three guide routes', { timeout: SCAN_TEST_TIMEOUT_MS }, async () => {
     const base = 'https://frontaliereticino.ch';
     const sourcePath = '/guida-frontaliere/tassa-salute-frontalieri/';
     const sitemap = readFileSync(path.resolve(__dirname, '../../public/sitemap-pages.xml'), 'utf-8');

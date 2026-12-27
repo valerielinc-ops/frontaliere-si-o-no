@@ -125,6 +125,8 @@ beforeAll(() => {
     GIT_COMMITTER_NAME: 'fixture',
     GIT_COMMITTER_EMAIL: 'fixture@example.invalid',
     FAKE_LSOF_CWDS: '',
+    // Keep the fixture on expiry behaviour regardless of host disk pressure.
+    PRUNE_RECLAIM_MIN_FREE_BYTES: '1',
   };
 
   origin = path.join(root, 'origin.git');

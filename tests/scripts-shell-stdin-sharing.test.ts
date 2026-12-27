@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { scanFiles, stripShellComments } from '../scripts/lib/stdin-sharing-loop-scan.mjs';
+import { scanFiles, scanLoops, stripShellComments } from '../scripts/lib/stdin-sharing-loop-scan.mjs';
 
 /**
  * #7777 — the standing watch for the #7392–#7505 class outside `.github`.
@@ -44,6 +44,21 @@ function codeOnly(file: string): string {
 }
 
 describe('scripts/** shell loops never share their stdin with the body', () => {
+  it('does not pair a process-substitution loop with the next file-fed loop', () => {
+    const source = [
+      'while IFS= read -r changed; do',
+      '  git diff --name-only "$changed"',
+      'done < <(git show "$sha")',
+      'while IFS= read -r -u 9 file; do',
+      '  git cat-file blob "$file"',
+      'done 9< "$listing"',
+    ].join('\n');
+
+    expect(scanLoops(source)).toMatchObject([
+      { head: 'while IFS= read -r -u 9 file; do', fd: '9', isolated: true },
+    ]);
+  });
+
   it('#7777 — no file-fed while-read runs a stdin consumer on fd 0', () => {
     const files = allScriptShellFiles();
     // The perimeter itself is an assertion: a walk that stops finding files

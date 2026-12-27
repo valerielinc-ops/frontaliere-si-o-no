@@ -12,15 +12,15 @@ const { submitViaPortal, isAgentRecoverableAuthStop } = portal as any;
 const realNow = Date.now;
 afterEach(() => { Date.now = realNow; });
 
-const URL = 'https://career74.sapsf.eu/career?career_ns=job_application';
+const URL = 'https://career74.sapsf.eu/talentcommunity/apply/1234';
 
-function inWindow<T>(window: any, run: () => T): T {
+async function inWindow<T>(window: any, run: () => T | Promise<T>): Promise<T> {
   const names = ['window', 'document', 'location', 'CSS', 'getComputedStyle'];
   const saved = names.map((name) => Object.getOwnPropertyDescriptor(globalThis, name));
   const values = [window, window.document, window.location, { escape: (value: string) => value }, window.getComputedStyle.bind(window)];
   names.forEach((name, index) => Object.defineProperty(globalThis, name, { configurable: true, writable: true, value: values[index] }));
   try {
-    return run();
+    return await run();
   } finally {
     names.forEach((name, index) => {
       const descriptor = saved[index];
@@ -349,8 +349,11 @@ describe('the agentic fallback on the account page', { timeout: 120_000 }, () =>
     const { window } = new JSDOM('<label for="privacy">I accept</label><input type="checkbox" id="privacy">');
     const element = window.document.getElementById('privacy')!;
     let clicks = 0;
-    const page = { locator: () => ({ evaluate: async (fn: (el: Element) => unknown) => fn(element), click: async () => { clicks += 1; } }) };
-    const result = await runAction(page as any, { action: 'click', ref: 'e1' }, {}, { reservedButtons: [/accept/i] });
+    const page = {
+      url: () => URL,
+      locator: () => ({ evaluate: async (fn: (el: Element) => unknown) => inWindow(window, () => fn(element)), click: async () => { clicks += 1; } }),
+    };
+    const result = await inWindow(window, () => runAction(page as any, { action: 'click', ref: 'e1' }, {}, { reservedButtons: [/accept/i] }));
     expect(result).toEqual({ ok: false, error: 'account_action_reserved' });
     expect(clicks).toBe(0);
   });

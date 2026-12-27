@@ -195,7 +195,8 @@ describe('expired sweep: disk-backed archive records', () => {
 
     for (const options of [
       { env: { ...env, BUILD_STOP_AFTER: 'jobs-seo-pages' } },
-      { env: { ...env, JOBS_SEO_SAMPLE: '0.5' } },
+      // Sampling is permitted only in the benchmark lane, including on main.
+      { env: { ...env, JOBS_SEO_SAMPLE: '0.5', BUILD_BENCH: '1' } },
       { env, edgeSections: 'berna' },
       { env, broken: 'jobs/expired/by-crawler/other.json' },
       { env, broken: 'expired-jobs.json' },

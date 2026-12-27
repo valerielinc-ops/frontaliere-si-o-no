@@ -2934,6 +2934,7 @@ describe('Zoho Recruit checkboxes, Consent Preference, and CAPTCHA question guar
       postingUrl,
       allowSingleExternalApplicationEntry: true,
       selectedPostingIsApplicationUrl: true,
+      postingEntry: true,
       job: { company: 'Adecco', title: 'Operaio a addetto a all\'assemblaggio manuale' },
     };
     const entries = applicationEntryControls(snapshot as any, context as any);

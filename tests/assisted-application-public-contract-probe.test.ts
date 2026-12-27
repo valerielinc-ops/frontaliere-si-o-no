@@ -10,7 +10,7 @@ const browserLauncher = vi.hoisted(() => ({
   installingLaunch: vi.fn(async () => { throw new Error('installer must not run'); }),
 }));
 vi.mock('../scripts/lib/ensure-chromium.mjs', () => ({
-  getChromium: async () => ({ launch: browserLauncher.launch }),
+  launchChromiumReadOnly: browserLauncher.launch,
   launchChromium: browserLauncher.installingLaunch,
 }));
 

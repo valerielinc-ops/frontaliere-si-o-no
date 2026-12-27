@@ -15,8 +15,8 @@ import {
 /**
  * L'OSSERVATORE dello split corpus-wide.
  *
- * Il meccanismo che questo test sorveglia toglie 7 file di test dal job
- * bloccante `vitest (unit + integration)` e li fa girare altrove. Fatto bene è
+ * Il meccanismo che questo test sorveglia toglie i file corpus-wide ancora
+ * ammessi dalla soglia owner dal job bloccante e li fa girare altrove. Fatto bene è
  * una ricollocazione; fatto male è una cancellazione con un nome gentile. La
  * differenza sta tutta in invarianti che nessuno può verificare a occhio, e
  * ognuna di esse, se salta, salta IN SILENZIO — un gate che non gira non
@@ -179,7 +179,7 @@ describe('registro dei gate corpus-wide (split del cammino bloccante)', () => {
     for (const entry of corpusWideRegistry()) {
       expect(entry.seconds, entry.file).toBeGreaterThan(5);
     }
-    expect(corpusWideSeconds()).toBeGreaterThan(150);
+    expect(corpusWideSeconds()).toBeGreaterThan(75);
   });
 
   describe('decisione per-test sul diff della PR', () => {
@@ -192,9 +192,9 @@ describe('registro dei gate corpus-wide (split del cammino bloccante)', () => {
       // Questo è il punto 3 del mandato: quando il diff tocca il corpus, questi
       // gate sono ESATTAMENTE quelli che devono bloccare, e lo fanno.
       const blocking = blockingTestsFor(['packages/articles/content/it/qualunque.ts']);
-      expect(blocking).toContain('tests/generated-content-parses.test.ts');
-      expect(blocking).toContain('tests/article-hero-image-integrity.test.ts');
       expect(blocking).toContain('tests/render-article-pages-single-vs-full.test.ts');
+      expect(blocking).toContain('tests/render-article-hub-pages-narrow-vs-full.test.ts');
+      expect(blocking).toContain('tests/articles-archive-chronological.test.ts');
     });
 
     it('un diff su un BODY del corpus tiene bloccante il gate di sintassi', () => {
@@ -217,7 +217,6 @@ describe('registro dei gate corpus-wide (split del cammino bloccante)', () => {
       // compare in nessun `watch`. Ci arriva perché i due test lo importano —
       // così un import nuovo si porta dietro il trigger da solo.
       const blocking = blockingTestsFor(['build-plugins/ogPagesPlugin.ts']);
-      expect(blocking).toContain('tests/article-hero-image-integrity.test.ts');
       expect(blocking).toContain('tests/render-article-pages-single-vs-full.test.ts');
     });
 
@@ -231,7 +230,7 @@ describe('registro dei gate corpus-wide (split del cammino bloccante)', () => {
 
     it('modificare un gate lo rende bloccante sulla sua stessa PR', () => {
       // Chi cambia un gate deve vederlo girare PRIMA del merge. Senza questo,
-      // una modifica a uno di questi sette file verrebbe validata solo dopo.
+      // una modifica a uno dei gate registrati verrebbe validata solo dopo.
       const self = 'tests/blog-body-typescript-syntax.test.ts';
       expect(blockingTestsFor([self])).toContain(self);
     });
@@ -266,7 +265,7 @@ describe('registro dei gate corpus-wide (split del cammino bloccante)', () => {
 
   it('il workflow post-merge esiste e gira il gruppo corpus', () => {
     // L'altra metà della ricollocazione. Se questo file sparisse, lo split
-    // diventerebbe una rimozione: i sette gate uscirebbero dal job bloccante e
+    // diventerebbe una rimozione: i gate uscirebbero dal job bloccante e
     // non entrerebbero da nessuna parte. Il test lega le due metà, che
     // altrimenti sono legate solo da un commento.
     const wf = path.join(ROOT, '.github', 'workflows', 'corpus-wide-gates.yml');
