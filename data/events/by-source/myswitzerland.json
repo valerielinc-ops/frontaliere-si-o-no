@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-26T12:14:56.544Z",
+  "assembledAt": "2026-12-27T12:21:31.454Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -285619,17 +285619,25 @@
       "startDate": "2027-05-09",
       "endDate": "2027-05-09",
       "category": "Event",
-      "comune": "Beringen",
+      "venue": "Sciaffusa",
+      "comune": "Schaffhausen",
       "canton": "SH",
       "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/slowup-sciaffusa-hegau/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
       "geo": {
-        "lat": 47.7009364,
-        "lng": 8.568004
+        "lat": 47.69567,
+        "lng": 8.6335207
       },
       "recurring": false,
-      "sourceDescriptionHash": "cf5a92a799af13566cbfff7479d2a3fd193cb3ff25893359a2769135989f3c08"
+      "sourceDescriptionHash": "cf5a92a799af13566cbfff7479d2a3fd193cb3ff25893359a2769135989f3c08",
+      "previousRoutes": [
+        {
+          "canton": "SH",
+          "comune": "Beringen",
+          "slug": "slowup-sciaffusa-hegau-2027-05-09"
+        }
+      ]
     },
     {
       "id": "myswitzerland:829c61b3b5a94f3a9a516a51d615121f",
@@ -294202,6 +294210,297 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "1a2f67253de9280990981e103647c7b6f587777ad4b999119bc3d9c9c17258ad"
+    },
+    {
+      "id": "myswitzerland:8436e1f336f746d4b07f64b72cbae1f0",
+      "title": "Bearded vulture and alpine habitat",
+      "titleByLocale": {
+        "it": "Bearded vulture and alpine habitat",
+        "en": "Bearded vulture and alpine habitat",
+        "de": "Bartgeier und der alpine Lebensraum",
+        "fr": "Gypaète barbu et l'habitat alpin"
+      },
+      "startDate": "2026-12-23",
+      "endDate": "2027-11-10",
+      "category": "Event",
+      "venue": "Salgesch",
+      "comune": "Salgesch",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/bearded-vulture-and-alpine-habitat/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3116051,
+        "lng": 7.5698436
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "52507816ac7112853a20e0f68baf9964ce7c3cb8f6d10404cd4bdd69ed74c1c0"
+    },
+    {
+      "id": "myswitzerland:83c704e4cbff44c2baef2cbca87a101b",
+      "title": "Fête d’hiver Ô Jardin : une matinée au grand air pour toute la famille",
+      "titleByLocale": {
+        "it": "Fête d’hiver Ô Jardin : une matinée au grand air pour toute la famille",
+        "en": "Fête d’hiver Ô Jardin : une matinée au grand air pour toute la famille",
+        "de": "Fête d’hiver Ô Jardin : une matinée au grand air pour toute la famille",
+        "fr": "Fête d’hiver Ô Jardin : une matinée au grand air pour toute la famille"
+      },
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-30",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/fete-dhiver-o-jardin-une-matinee-au-grand-air-pour-toute-la-famille/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2127345,
+        "lng": 7.3158156
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c68e727a2fd1df40e14ffa23fb0b2fe342e3839675e648f3e532e1978d06aacb"
+    },
+    {
+      "id": "myswitzerland:83bf959b6c784413933fbcf5c4f2d5b2",
+      "title": "Vernissage",
+      "titleByLocale": {
+        "it": "Vernissage",
+        "en": "Vernissage",
+        "de": "Vernissage",
+        "fr": "Vernissage"
+      },
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-29",
+      "category": "Event",
+      "venue": "Aarau",
+      "comune": "Aarau",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/vernissage-2/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3904621,
+        "lng": 8.0451976
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Poesie"
+      },
+      "sourceDescriptionHash": "59d70dc826f71885c1ee931520d61804aa64485bbef103042dd37dce8f6ff8ad"
+    },
+    {
+      "id": "myswitzerland:83ae4f6e59eb4b188a2e5e54cb495e2f",
+      "title": "Snowquake",
+      "titleByLocale": {
+        "it": "Snowquake",
+        "en": "Snowquake",
+        "de": "Schneebeben",
+        "fr": "Séisme de neige"
+      },
+      "startDate": "2026-12-19",
+      "endDate": "2027-04-03",
+      "category": "Event",
+      "venue": "Samnaun",
+      "comune": "Samnaun",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/snowquake/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.978653,
+        "lng": 10.373037
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "eee7caa0dc9304ce295c284b1fb8c26fdf8cb5adf51e5e5d473cd9c961161ba3"
+    },
+    {
+      "id": "myswitzerland:839c1e7d39ac4edda9b279fa0ccac741",
+      "title": "Worn Wear - Lenzerheide",
+      "titleByLocale": {
+        "it": "Worn Wear - Lenzerheide",
+        "en": "Worn Wear - Lenzerheide",
+        "de": "Worn Wear - Lenzerheide",
+        "fr": "Worn Wear - Lenzerheide"
+      },
+      "startDate": "2027-02-19",
+      "endDate": "2027-02-20",
+      "category": "Event",
+      "venue": "Lenzerheide",
+      "comune": "Vaz/Obervaz",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/worn-wear-lenzerheide/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7260018,
+        "lng": 9.5577484
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "f858cbf1c5df709eafc281bd73cc20a02d1ae1666d6e0bad2880b76039aa035e"
+    },
+    {
+      "id": "myswitzerland:8379538595054a08a0e756615f12d971",
+      "title": "Kotlettschiessen in Surcuolm",
+      "titleByLocale": {
+        "it": "Kotlettschiessen in Surcuolm",
+        "en": "Kotlettschiessen in Surcuolm",
+        "de": "Kotlettschiessen in Surcuolm",
+        "fr": "Kotlettschiessen in Surcuolm"
+      },
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-02",
+      "category": "Event",
+      "venue": "Surcuolm",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/kotlettschiessen-in-surcuolm/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7625985,
+        "lng": 9.1455109
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "64b0ddcc1db31f3b9e990346cd4e8319de056a39f6a8509cd32d855ef8b93995"
+    },
+    {
+      "id": "myswitzerland:835924ba6daf4e0cb904a128126fd468",
+      "title": "Strickfilm",
+      "titleByLocale": {
+        "it": "Strickfilm",
+        "en": "Strickfilm",
+        "de": "Strickfilm",
+        "fr": "Strickfilm"
+      },
+      "startDate": "2027-01-06",
+      "endDate": "2027-01-06",
+      "category": "Event",
+      "venue": "Solothurn",
+      "comune": "Solothurn",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/strickfilm/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2043434,
+        "lng": 7.5364496
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "436c957468c32ef8f4b47142be78a4a8be5b4439d676c76b3a56bc69434c4878"
+    },
+    {
+      "id": "myswitzerland:83410b2639d147bc8b62a152734f6768",
+      "title": "Lantern Trail",
+      "titleByLocale": {
+        "it": "Lantern Trail",
+        "en": "Lantern Trail",
+        "de": "Laternenweg",
+        "fr": "Sentier des lanternes"
+      },
+      "startDate": "2026-12-11",
+      "endDate": "2027-02-13",
+      "category": "Event",
+      "venue": "Kiental",
+      "comune": "Reichenbach im Kandertal",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/kiental-valley-lantern-trail/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.587985,
+        "lng": 7.723396
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "e3c5d3f9083fd8e29c16e81ff48f5e27978d95f81921b47c6926e703301b85c0"
+    },
+    {
+      "id": "myswitzerland:82e7c295b2e84336a8fa71a6a64ccda2",
+      "title": "Alphorntage",
+      "titleByLocale": {
+        "it": "Alphorntage",
+        "en": "Alphorntage",
+        "de": "Alphorntage",
+        "fr": "Alphorntage"
+      },
+      "startDate": "2027-08-25",
+      "endDate": "2027-08-28",
+      "category": "Event",
+      "venue": "Kandersteg",
+      "comune": "Kandersteg",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/alphorntage/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4960033,
+        "lng": 7.6745885
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "195889a7196061aa2d8022059afc509e638b0219a5397c6667bd0eed99a24773"
+    },
+    {
+      "id": "myswitzerland:82dcfc50f9bf47f49b432b4b71eaa658",
+      "title": "The voice: a mystery of strings and wind instruments II",
+      "titleByLocale": {
+        "it": "The voice: a mystery of strings and wind instruments II",
+        "en": "The voice: a mystery of strings and wind instruments II",
+        "de": "Die Stimme, ein Geheimnis zwischen Saiten und Atem II",
+        "fr": "La voix, un mystère à cordes et à vent II"
+      },
+      "startDate": "2027-05-15",
+      "endDate": "2027-05-15",
+      "category": "Event",
+      "venue": "Sion / Sitten",
+      "comune": "Sion",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/the-voice-a-mystery-of-strings-and-wind-instruments-ii/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.2283929,
+        "lng": 7.3624633
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Céline Eliseev"
+        },
+        {
+          "name": "Saison"
+        },
+        {
+          "name": "Musikwissenschaftlerin Céline Eliseev"
+        }
+      ],
+      "sourceDescriptionHash": "743efff38aeb0d77c3a880d7e14e5b4bb25586f9f4ff292ccc9377510314d4c0"
+    },
+    {
+      "id": "myswitzerland:82d36f516a1a435eb58daaef34b7ac78",
+      "title": "Fiera di Chaindon, Reconvilier",
+      "titleByLocale": {
+        "it": "Fiera di Chaindon, Reconvilier",
+        "en": "Agricultural fare of Chaindon",
+        "de": "Foire de Chaindon",
+        "fr": "Foire de Chaindon"
+      },
+      "startDate": "2027-09-05",
+      "endDate": "2027-09-06",
+      "category": "Event",
+      "venue": "Reconvilier",
+      "comune": "Reconvilier",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/fiera-di-chaindon-reconvilier/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2359944,
+        "lng": 7.223121
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Händlern"
+      },
+      "sourceDescriptionHash": "2c12c31baa300d86eb8055626b28367fb56d4f1c3320a06f625c8c3aa1241949"
     }
   ]
 }
