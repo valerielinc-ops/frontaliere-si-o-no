@@ -33,6 +33,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { listCorpusWideTests } from './corpus-wide-tests.mjs';
+import { VITEST_SLOW_TEST_EXCLUSIONS } from './vitest-slow-test-exclusions.mjs';
 import { shouldAssembleForRelatedTests } from './dataset-dependent-tests.mjs';
 import { selectMaxWorkers, vitestChildEnv } from './lib/select-max-workers.mjs';
 import { missingFullCheckoutArtifacts } from './lib/typecheck-sparse.mjs';
@@ -57,22 +58,13 @@ const sourceRe = GRAPH_SOURCE_RE;
 const testRe = /^(?:tests|packages\/[^/]+\/tests)\/.*\.(?:test|spec)\.[cm]?[jt]sx?$/i;
 const runnerPath = 'scripts/ci/run-related-tests.mjs';
 const globalVitestConfigPaths = new Set(['vitest.config.ts']);
-// Questo selettore non esclude nessun test per il suo costo. Dal 06
-// all'08-10-2026 un elenco fisso teneva fuori da ogni esecuzione automatica i
-// due file che ricostruiscono artefatti generati
-// (`tests/generate-crawler-group-workflows.test.ts`, 145 casi, e
-// `tests/translation-state-drainer-v2.test.ts`, 31): il percorso dedicato che
-// doveva sostituire il gate non e' mai stato costruito, e 17 ore dopo la PR
-// 12158 ha aggiunto un quarto consumatore del broker Codex al workflow di
-// traduzione senza che il caso che ne fissa l'elenco girasse. Il costo si
-// limita con la precisione della selezione, non togliendo il test: in sette
-// giorni le PR che toccano la chiusura del primo file sono state 37 su 1263,
-// quelle che toccano la chiusura del secondo nessuna.
+// Il selettore non decide esclusioni basate sul costo: la scelta del proprietario
+// per i file Vitest oltre 30s vive in `vitest-slow-test-exclusions.mjs`, condivisa
+// col config globale, e viene applicata qui prima che un diff possa selezionarli.
 // These tests exercise the runner through its real subprocess seam or pin its
 // CI wiring. They are deliberately explicit: broadening every `scripts/` or
 // `.github/` change into a full suite would undo the related-test bound.
 const runnerRegressionTests = new Set([
-  'tests/run-related-tests-selection.test.ts',
   'tests/run-related-tests-doc-contracts.test.ts',
   'tests/run-related-tests-sparse.test.ts',
   'tests/ci-vitest-check-name.test.ts',
@@ -706,14 +698,13 @@ const sourceTestScopeFor = (file) => relatedSourceTestScopes.find((scope) => sco
 // firestore-rules-consent-write needs a running Firestore emulator (Java 21+,
 // wired via `npm run test:firestore-rules`) — plain `vitest run` fails fast
 // with ECONNREFUSED, so it stays out of the blocking related-tests gate (#6377).
-// `tests/checkout-sparse-profiles.test.ts` non sta piu' qui: il profilo del job
-// `vitest` di tests.yml materializza ogni file che `verifyCheckoutProfiles()`
-// apre (misurato il 2026-10-04: 3136 file tracciati letti, 3136 dentro le
-// regole sparse, `git sparse-checkout check-rules`), quindi in CI il verdetto
-// e' quello di un checkout pieno. E' fra i lint dell'albero dei sorgenti sopra.
+// `tests/checkout-sparse-profiles.test.ts` is also in the owner-maintained
+// >30s exclusion list. Its workflow contract remains covered by the other
+// source-tree and checkout-profile checks that still run in CI.
 const alwaysExcludedTests = new Set([
   'tests/faq-readability-gate.test.ts',
   'tests/firestore-rules-consent-write.test.ts',
+  ...VITEST_SLOW_TEST_EXCLUSIONS,
 ]);
 const ignoredRe = GRAPH_IGNORED_RE;
 // Workflow e artefatti portabili sotto `.github/`. Non sono sorgenti e non

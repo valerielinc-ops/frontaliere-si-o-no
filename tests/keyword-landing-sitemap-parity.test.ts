@@ -97,7 +97,7 @@ describe('keyword landing pages: sitemap registry and emitter share one source o
     for (const gate of [
       'if (!kwEligibleLocales.has(locale)) continue;',
       'if (editorialSearchSlugsByLocale.get(locale)?.has(kwFullSlug)) continue;',
-      'if (activeJobDirs.has(kwRelDir)) continue;',
+      'if (activeJobDirs.has(kwRelDir) || pagePathClaims.has(locale, kwCanonicalPath)) continue;',
     ]) {
       expect(
         EMIT_BLOCK.includes(gate),
@@ -109,26 +109,30 @@ describe('keyword landing pages: sitemap registry and emitter share one source o
 
   it('the sitemap block derives ONE set, from the emitter record for shard-owned locales', () => {
     expect(
-      /const kwSitemapLocales = new Set</.test(SITEMAP_BLOCK),
+      /const kwSitemapLocales = indexableLocalePageSet\(/.test(SITEMAP_BLOCK),
       'the sitemap block must build a single `kwSitemapLocales` set that decides <loc>, '
         + 'alternates and x-default together',
     ).toBe(true);
     expect(
-      /if \(shouldEmitLocale\(l\)\) \{\s*if \(!kwEmittedLocales\.has\(l\)\) continue;/.test(SITEMAP_BLOCK),
-      'for a locale THIS shard renders, `kwSitemapLocales` must be gated on `kwEmittedLocales` — '
-        + 'not on the floor and not on a dist existence stat. A stat cannot tell a page this '
-        + 'plugin wrote from a page another emitter wrote at the same path, which is precisely '
-        + 'how a non-self-canonical mirror URL entered sitemap-jobs.xml',
+      /if \(shouldEmitLocale\(locale\)\) return kwEmittedLocales\.has\(locale\);/.test(SITEMAP_BLOCK),
+      'locales owned by this shard must use the record of pages this emitter actually wrote',
+    ).toBe(true);
+    expect(
+      /if \(!kwDemandIndexable \|\| !kwPageLocales\.has\(locale\)\) return false;/.test(SITEMAP_BLOCK),
+      'the sitemap set must stay within the shard-stable page set and demand-indexable pages',
+    ).toBe(true);
+    expect(
+      /const kwPageLocales = indexableLocalePageSet\(/.test(SITEMAP_BLOCK),
+      'the shard-stable locale set must be computed before the sitemap set',
     ).toBe(true);
   });
 
-  it('keeps the dist existence stat only for locales another shard renders', () => {
+  it('checks sibling-shard ownership from the index, without a dist existence stat', () => {
     expect(
-      /\} else if \(l !== 'it'\) \{/.test(SITEMAP_BLOCK),
-      "the existence stat must sit in the `else` branch (another shard renders `l`) and keep the "
-        + '`it` exemption — on a non-IT shard the IT page is written elsewhere and a stat there '
-        + 'false-negatives',
+      /return !activeJobDirs\.has\(pathKey\) && !keywordActiveJobCollision\(locale, slug\);/.test(SITEMAP_BLOCK),
+      'locales rendered by another shard must use the shard ownership index and stable job collision check',
     ).toBe(true);
+    expect(SITEMAP_BLOCK).not.toMatch(/existsSync/);
   });
 
   it('advertises alternates from the same set as the <loc> entries (reciprocity)', () => {

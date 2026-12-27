@@ -186,7 +186,12 @@ function verifiedLanding(after, { successFactorsLanding = false } = {}) {
  * `created` (it moved on).
  */
 export function registrationOutcome(after) {
-  if (authPageKind(after) === 'create' || hasExistingAccountPrompt(after)) return 'refused';
+  const pageKind = authPageKind(after);
+  // A masked, standalone code control is the verification step even when the
+  // portal repeats its generic "already have an account" sign-in prompt on
+  // that page. A code field inside a live account-creation form stays refused.
+  if (codeField(after) && pageKind !== 'create') return 'verify';
+  if (pageKind === 'create' || hasExistingAccountPrompt(after)) return 'refused';
   if (VERIFY_PAGE_RE.test(accountResponseText(after)) || codeField(after)) return 'verify';
   // The sign-in page is where a portal sends a new account (Workday, with a notice of its own): its notice
   // is no refusal. The sign-in that follows says whether the account is there.

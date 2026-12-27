@@ -63,7 +63,7 @@ function fixture() {
     return control;
   };
   const page = Object.assign(events, {
-    url: () => 'https://www.fachkraft.ch/bewerbung-handwerker/',
+    url: () => 'https://www.fachkraft.ch/bewerbung-handwerker/?job-id=21673-DEMO',
     locator,
     frames: () => [{ locator }],
     getByText: () => ({ first: () => ({ isVisible: async () => false }) }),
@@ -134,11 +134,22 @@ describe('LBWP upload receipt', () => {
     const f = fixture();
     const title = 'Montage Techniker';
     const url = f.page.url();
-    const text = title + '. Fachkraft. Bewerbung absenden.';
-    state.snapshot = {
-      url, title, heading: title, text, fields: [{ ...fields[0], inputType: 'file', formId: 'bewerbung', frame: 0 }],
+    const postingUrl = 'https://www.fachkraft.ch/stellen/montage-techniker-21673/';
+    const postingText = 'fachkraft.ch GmbH. ' + title + '. Wir suchen eine erfahrene Fachperson für Montage, Wartung und Inbetriebnahme technischer Anlagen im Kanton Tessin. Jetzt bewerben.';
+    const postingHtml = `
+      <section class="ff-detail-page">
+        <div class="ff-detail__job-internal-job-id"><strong>Referenz</strong><p>21673</p></div>
+        <ul class="ff-sidebar__actions"><li><a href="${url}"><span>Jetzt bewerben!</span></a></li></ul>
+      </section>`;
+    const formSnapshot = {
+      url, title, heading: title, text: `${title}. Bewerbung absenden.`, fields: [{ ...fields[0], inputType: 'file', formId: 'bewerbung', frame: 0 }],
       buttons: [{ id: 'submit', text: 'Absenden', formId: 'bewerbung', frame: 0 }], errors: [], captcha: false, passwordVisible: false,
     };
+    state.snapshot = {
+      url: postingUrl, title, heading: title, text: postingText, fields: [],
+      buttons: [{ id: 'apply', text: 'Jetzt bewerben!', href: url }], links: [], errors: [], captcha: false, passwordVisible: false,
+    };
+    let activeUrl = postingUrl;
     const cv = f.slot('cv');
     const selected = vi.fn(() => {
       f.httpOk();
@@ -155,22 +166,28 @@ describe('LBWP upload receipt', () => {
     const onBeforeSubmit = vi.fn(async () => {});
     const locate = f.page.locator;
     const page = Object.assign(f.page, {
+      url: () => activeUrl,
       evaluate: async (fn: Function) => {
         if (String(fn).includes('navigator.userAgent')) return 'Chrome';
         if (String(fn).includes("querySelectorAll('h1,")) return [title];
-        return String(fn).includes('document.body') ? text : false;
+        return String(fn).includes('document.body') ? state.snapshot?.text : false;
       },
       frames: () => [page],
       mainFrame: () => page,
       title: async () => title,
-      goto: async () => ({ status: () => 200 }),
+      goto: async (target: string) => {
+        activeUrl = target;
+        state.snapshot = target === url ? formSnapshot : state.snapshot;
+        return { status: () => 200 };
+      },
+      content: async () => postingHtml,
       waitForLoadState: async () => {},
       getByRole: () => ({ count: async () => 0, filter: () => ({ first: () => ({ waitFor: async () => { throw new Error('not visible'); } }) }) }),
       screenshot: async () => Buffer.from('fixture'),
       locator: (selector: string) => selector === '[data-aa-id="submit"]' ? { first: () => ({ click }) } : locate(selector),
     });
     const browser = { newContext: async () => ({ route: async () => {}, waitForEvent: async () => null, newPage: async () => page, close: async () => {} }), close: async () => {}, version: () => '151' };
-    const result = await submitViaPortal({ applyUrl: url, postingUrl: url, channelType: 'employer_site', job: { title, company: 'Fachkraft' },
+    const result = await submitViaPortal({ applyUrl: url, postingUrl, channelType: 'employer_site', job: { title, company: 'fachkraft.ch GmbH' },
       language: 'de', candidate: { identity: {}, profile: {} }, files, codex: vi.fn(), launch: async () => browser, onBeforeSubmit });
     expect(selected).toHaveBeenCalledOnce();
     expect(cv.input.closest('.file-uploaded')).toBeNull();

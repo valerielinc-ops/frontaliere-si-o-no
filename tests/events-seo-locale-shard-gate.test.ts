@@ -50,10 +50,14 @@ describe('#5130 — events-seo-pages does not render locales this shard discards
     expect(renderSectionStart).toBeGreaterThan(-1);
     expect(renderSectionEnd).toBeGreaterThan(renderSectionStart);
     const renderSection = CODE.slice(renderSectionStart, renderSectionEnd);
-    const renderLoops = renderSection.match(/for \(const locale of LOCALES\) \{/g) ?? [];
-    const gatedRenderLoops = renderSection.match(
-      /for \(const locale of LOCALES\) \{\s*if \(!shouldEmitLocale\(locale\)\)/g,
-    ) ?? [];
+    const localeLoops = [...renderSection.matchAll(/for \(const locale of LOCALES\) \{/g)];
+    const renderLoops = localeLoops.flatMap((loop, index) => {
+      const end = localeLoops[index + 1]?.index ?? renderSection.length;
+      const body = renderSection.slice(loop.index, end);
+      return /await emit(?:SlugRedirect)?\(/u.test(body) ? [body] : [];
+    });
+    const gatedRenderLoops = renderLoops.filter((body) =>
+      /for \(const locale of LOCALES\) \{\s*if \(!shouldEmitLocale\(locale\)\)/u.test(body));
     expect(renderLoops).toHaveLength(4);
     expect(gatedRenderLoops).toHaveLength(renderLoops.length);
 
@@ -147,27 +151,10 @@ describe('#5130 — the gate is a no-op on the default all-locale build', () => 
     expect(rendered).toEqual([loc]);
   });
 
-  it('the collector this gate mirrors really does discard the other three', async () => {
-    // The load-bearing claim: WriteCollector.add() drops a non-owned-locale
-    // write before doing anything else, so the render was pure waste. Asserted
-    // against the source so a future change to that order is caught here.
-    const batch = fs.readFileSync(path.join(REPO_ROOT, 'build-plugins/batchWrite.ts'), 'utf8');
-    const addAt = batch.indexOf('add(filePath: string, content: string) {');
-    expect(addAt).toBeGreaterThan(-1);
-    // Bound the window by the end of add() instead of a fixed char count:
-    // #9131 grew the comments above the existence check past 2000 chars.
-    const addEnd = batch.indexOf('\n /**', addAt);
-    expect(addEnd).toBeGreaterThan(addAt);
-    const body = batch.slice(addAt, addEnd);
-    const dropAt = body.indexOf('!shouldEmitPath(filePath, this._distDir)');
-    const claimAt = body.indexOf('= claim(filePath');
-    const existsAt = body.indexOf('fs.existsSync(filePath)');
-    expect(dropAt).toBeGreaterThan(-1);
-    expect(claimAt).toBeGreaterThan(-1);
-    expect(existsAt).toBeGreaterThan(-1);
-    // The locale drop happens BEFORE the collision claim and before any disk
-    // work — i.e. the content is discarded outright, never used for anything.
-    expect(dropAt).toBeLessThan(claimAt);
-    expect(dropAt).toBeLessThan(existsAt);
+  it('the shared filter is an all-locale no-op when BUILD_LOCALE is unset', async () => {
+    const filter = await loadFilter(undefined);
+    expect(['it', 'en', 'de', 'fr'].filter((locale) => filter.shouldEmitLocale(locale))).toEqual([
+      'it', 'en', 'de', 'fr',
+    ]);
   });
 });

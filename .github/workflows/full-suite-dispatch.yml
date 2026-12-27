@@ -1,7 +1,8 @@
 name: full-suite dispatch
 
-# Suite Vitest COMPLETA in un checkout PIENO, solo su richiesta (issue #9740,
-# FU-2026-09-18-013).
+# Suite Vitest in un checkout PIENO, solo su richiesta (issue #9740,
+# FU-2026-09-18-013). Il config globale esclude i file sopra la soglia owner
+# di 30s; gli altri selector usano la stessa lista.
 #
 # ─── PERCHÉ ESISTE ─────────────────────────────────────────────────────────
 #
@@ -26,9 +27,11 @@ name: full-suite dispatch
 # su main. Il pool di job dell'account (40 su GitHub Pro dal 2026-09-30, 20 sul
 # piano Free prima) è condiviso con auto-merge, review e pr-body-contract; una
 # suite intera a ogni push lo occuperebbe per una misura che serve solo a
-# richiesta. Si lancia a mano, dopo il merge:
+# richiesta. Si lancia a mano. `source_ref` decide quale codice misurare
+# (predefinito `main`); il ref del workflow può quindi restare una PR con un
+# timeout più ampio senza cambiare il codice Vitest misurato:
 #
-#   gh workflow run full-suite-dispatch.yml --ref main --repo valerielinc-ops/frontaliere-si-o-no
+#   gh workflow run full-suite-dispatch.yml --ref <workflow-ref> -f source_ref=main
 #
 # Nessuna issue automatica sul rosso: questa run è una MISURA, e il suo esito
 # atteso oggi è rosso (file rossi già noti). Le riparazioni si scorporano dal
@@ -36,6 +39,12 @@ name: full-suite dispatch
 
 on:
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Git ref whose Vitest suite should be measured
+        required: true
+        default: main
+        type: string
 
 # Sola lettura: niente issue, niente commenti, niente scrittura sul repo. Il
 # report esce come artifact e come riepilogo della run.
@@ -45,7 +54,7 @@ permissions:
 # Una sola run per ref. `cancel-in-progress: false`: una misura cancellata a
 # metà non risponde alla domanda, la distrugge.
 concurrency:
-  group: full-suite-dispatch-${{ github.ref }}
+  group: full-suite-dispatch-${{ inputs.source_ref || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -54,9 +63,9 @@ jobs:
     runs-on: ubuntu-latest
     # Tetto del job: checkout + npm ci + assemble + suite. La misura #12130 ha
     # raggiunto il limite suite di 40m dopo 17m di preparazione, senza produrre
-    # il report. Un job da 90m lascia fino a 30m per setup, preparazione e
-    # riepilogo/upload oltre al tetto suite di 60m.
-    timeout-minutes: 90
+    # il report; la run completa del 2026-12-26 ha poi raggiunto il tetto suite
+    # di 60m. Il nuovo tetto lascia 30m oltre i 180m riservati a Vitest.
+    timeout-minutes: 210
     steps:
       # Checkout PIENO: niente `sparse-checkout`. È il requisito di correttezza
       # di questa misura — i test leggono `data/`, `public/`,
@@ -71,6 +80,7 @@ jobs:
       # non regge `git log -- <path>`.
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.source_ref || github.ref }}
           fetch-depth: 0
           filter: blob:none
 
@@ -120,14 +130,14 @@ jobs:
       - name: vitest run (suite completa)
         id: suite
         # Nessuna env di selezione o tolleranza (`VITEST_CORPUS_GROUP`,
-        # `VITEST_DATASET_GROUP`, `VITEST_SKIP_*`), nessun `--bail`, nessun
-        # `continue-on-error`: gira tutta la suite riproducibile, mentre i
-        # test che ricostruiscono dati/artifact generati restano targettizzati.
+        # `VITEST_DATASET_GROUP`, `VITEST_SKIP_*`), nessun `--exclude`, nessun
+        # `--bail`, nessun `continue-on-error`: il config applica solo la lista
+        # owner dei file oltre soglia, condivisa con gli altri selector Vitest.
         # Il comando completo gira dentro `firebase emulators:exec`, così
         # l'emulator viene avviato e ripulito anche quando Vitest è rosso.
         # L'exit code viene catturato prima di stampare il log per non
         # trasformare un failure di Vitest in un successo di `tee`.
-        timeout-minutes: 60
+        timeout-minutes: 180
         run: |
           set -o pipefail
           set +e
@@ -135,8 +145,6 @@ jobs:
             --only firestore \
             --project frontaliereticino-rules-test \
             "npm test -- --reporter=default --reporter=json --outputFile=full-suite-report.json \
-              --exclude tests/generate-crawler-group-workflows.test.ts \
-              --exclude tests/translation-state-drainer-v2.test.ts \
               > full-suite-vitest.log 2>&1"
           status=$?
           cat full-suite-vitest.log
@@ -147,10 +155,11 @@ jobs:
         # `always()`: il riepilogo serve proprio quando la suite è rossa. Se il
         # report manca (timeout, crash) lo step lo dice ed esce 1.
         if: always()
-        run: node scripts/ci/full-suite-red-files.mjs \
-          --report full-suite-report.json \
-          --out full-suite-red-files.txt \
-          --metrics-out full-suite-performance.json
+        run: |
+          node scripts/ci/full-suite-red-files.mjs \
+            --report full-suite-report.json \
+            --out full-suite-red-files.txt \
+            --metrics-out full-suite-performance.json
 
       - name: Upload full-suite report
         if: always()

@@ -2,8 +2,8 @@
 /**
  * Contratto di `.github/workflows/full-suite-dispatch.yml` (issue #9740,
  * FU-2026-09-18-013): l'unico runner che esegue la suite Vitest riproducibile in
- * un checkout PIENO. I test che ricostruiscono artifact generati sono esclusi
- * e restano eseguibili in modo mirato. Ogni asserzione tiene fermo un modo
+ * un checkout PIENO, salvo i file oltre il limite owner di 30s condivisi col
+ * config Vitest. Ogni asserzione tiene fermo un modo
  * concreto in cui la misura
  * smetterebbe di misurare in silenzio: un trigger automatico (costo CI
  * permanente), uno sparse-checkout (file rossi per assenza), una env di
@@ -21,11 +21,15 @@ import {
   renderStepSummary,
   summarizeVitestReport,
 } from '../scripts/ci/full-suite-red-files.mjs';
+import { VITEST_SLOW_TEST_EXCLUSIONS } from '../scripts/ci/vitest-slow-test-exclusions.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const WORKFLOW_PATH = join(ROOT, '.github/workflows/full-suite-dispatch.yml');
 const RAW = readFileSync(WORKFLOW_PATH, 'utf8');
 const DOC = YAML.parse(RAW) as Record<string, any>;
+const VITEST_CONFIG = readFileSync(join(ROOT, 'vitest.config.ts'), 'utf8');
+const RELATED_RUNNER = readFileSync(join(ROOT, 'scripts/ci/run-related-tests.mjs'), 'utf8');
+const LIVE_DATA_GUARD = readFileSync(join(ROOT, 'scripts/ci/live-data-test-guard.mjs'), 'utf8');
 // Il file spiega nei commenti cosa NON fa (`continue-on-error`, `VITEST_*`):
 // le asserzioni testuali guardano solo le righe di configurazione.
 const CODE = RAW.split('\n').filter((line) => !/^\s*#/.test(line)).join('\n');
@@ -62,6 +66,16 @@ describe('full-suite-dispatch.yml: trigger, permessi, limiti', () => {
     expect(triggers).toEqual(['workflow_dispatch']);
   });
 
+  it('può misurare il codice di main usando una ref workflow aggiornata', () => {
+    const on = DOC.on ?? DOC[true as unknown as string];
+    expect(on.workflow_dispatch.inputs.source_ref).toMatchObject({
+      required: true, default: 'main', type: 'string',
+    });
+    const checkout = steps.find((step) => step.uses?.startsWith('actions/checkout@'));
+    expect(checkout?.with?.ref).toBe('${{ inputs.source_ref || github.ref }}');
+    expect(String(DOC.concurrency?.group)).toContain('inputs.source_ref');
+  });
+
   it('permessi limitati a `contents: read`, a livello workflow e senza override di job', () => {
     expect(DOC.permissions).toEqual({ contents: 'read' });
     expect(job.permissions).toBeUndefined();
@@ -78,9 +92,9 @@ describe('full-suite-dispatch.yml: trigger, permessi, limiti', () => {
     expect(DOC.concurrency?.['cancel-in-progress']).toBe(false);
   });
 
-  it('riserva 60 minuti alla suite e 30 al setup/riepilogo del report #12130', () => {
-    expect(job['timeout-minutes']).toBe(90);
-    expect(testStep['timeout-minutes']).toBe(60);
+  it('riserva 180 minuti alla suite completa e 30 a setup/riepilogo', () => {
+    expect(job['timeout-minutes']).toBe(210);
+    expect(testStep['timeout-minutes']).toBe(180);
     expect(job['timeout-minutes'] - testStep['timeout-minutes']).toBeGreaterThanOrEqual(30);
   });
 });
@@ -148,10 +162,18 @@ describe('full-suite-dispatch.yml: la suite è intera e il rosso resta rosso', (
     expect(run).toMatch(/npm test -- --reporter=default --reporter=json --outputFile=full-suite-report\.json/);
   });
 
-  it('esclude i test che ricostruiscono dati generati dal percorso completo', () => {
+  it('usa la stessa lista owner per escludere i file Vitest sopra 30s', () => {
     const run = String(testStep.run ?? '');
-    expect(run).toContain('--exclude tests/generate-crawler-group-workflows.test.ts');
-    expect(run).toContain('--exclude tests/translation-state-drainer-v2.test.ts');
+    expect(run).not.toContain('--exclude');
+    expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain('tests/translation-state-drainer-v2.test.ts');
+    expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain('tests/run-related-tests-selection.test.ts');
+    expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain('tests/generated-content-parses.test.ts');
+    expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain('tests/live-data-test-guard.test.ts');
+    expect(VITEST_SLOW_TEST_EXCLUSIONS).toContain('tests/generate-crawler-group-workflows.test.ts');
+    expect(VITEST_CONFIG).toContain('...VITEST_SLOW_TEST_EXCLUSIONS');
+    expect(RELATED_RUNNER).toContain('...VITEST_SLOW_TEST_EXCLUSIONS');
+    expect(LIVE_DATA_GUARD).toContain('new Set(VITEST_SLOW_TEST_EXCLUSIONS)');
+    expect(LIVE_DATA_GUARD).toContain('!slow.has(file)');
   });
 
   it('nessuna env di selezione o tolleranza, nessun --bail, nessun continue-on-error', () => {
@@ -176,6 +198,8 @@ describe('full-suite-dispatch.yml: la suite è intera e il rosso resta rosso', (
     expect(summaryIndex).toBeGreaterThan(testIndex);
     expect(uploadIndex).toBeGreaterThan(summaryIndex);
     expect(steps[summaryIndex].if).toBe('always()');
+    expect(String(steps[summaryIndex].run)).toMatch(/full-suite-red-files\.mjs \\\n\s+--report full-suite-report\.json/);
+    expect(String(steps[summaryIndex].run)).not.toContain('\\ --report');
     expect(steps[uploadIndex].if).toBe('always()');
     expect(String(steps[summaryIndex].run)).toContain('--metrics-out full-suite-performance.json');
     const uploaded = String(steps[uploadIndex].with?.path ?? '');

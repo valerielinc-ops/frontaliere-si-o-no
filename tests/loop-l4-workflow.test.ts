@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import YAML from 'yaml';
-import { exportL4 } from '../scripts/ci/export-loop-outcomes.mjs';
+import { exportL4, L4_DELIVERY_CONTRACT_VERSION } from '../scripts/ci/export-loop-outcomes.mjs';
 
 const NOW = new Date('2026-09-12T12:00:00.000Z');
 const ROOT = 'projects/test/databases/(default)/documents';
@@ -37,9 +37,10 @@ function fixture() {
         sent_at: '2026-09-03T09:00:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-03T09:00:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-03T08:59:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         scheduled_for: '2026-09-03T08:45:00.000Z',
         send_time_source: 'personal',
         delivered_at: '2026-09-03T09:01:00.000Z',
@@ -51,9 +52,10 @@ function fixture() {
         sent_at: '2026-09-01T09:00:00.000Z',
         consent_checked: true,
         consent_allowed: true,
+        provider_attempt_started_at: '2026-09-01T09:00:00.000Z',
         consent_basis: 'explicit-alert',
         consent_checked_at: '2026-09-01T08:59:00.000Z',
-        outcome_contract_version: 1,
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
         delivered_at: '2026-09-01T09:01:00.000Z',
       }),
       // La collection group contiene anche consegne newsletter, ignorate dal
@@ -91,6 +93,12 @@ function timestampFilter(query: Record<string, any>) {
 
 function fakeRestClient(data: ReturnType<typeof fixture>, calls: Array<Record<string, any>>) {
   return {
+    async readDocument() {
+      return { data: {
+        outcome_contract_version: L4_DELIVERY_CONTRACT_VERSION,
+        provider_attempt_started_at: '2026-09-01T00:00:00.000Z',
+      } };
+    },
     async runQuery(query: Record<string, any>) {
       calls.push(query);
       const source = data[query.collectionId as keyof typeof data] || [];

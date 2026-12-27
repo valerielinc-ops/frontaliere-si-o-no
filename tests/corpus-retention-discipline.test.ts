@@ -311,25 +311,27 @@ describe('corpus retention discipline (#5330)', () => {
       .toBeLessThanOrEqual(512);
 
     const helper = source.indexOf('const cacheCanonicalCleaned =');
-    const prepass = source.indexOf('const precomputeCanonicalFallbackWorkerBatch = async');
+    const dispatch = source.indexOf('const dispatchCanonicalFallbackBatch =');
+    const loadBatch = source.indexOf('const loadCanonicalFallbackBatch = async');
     const activeLoop = source.indexOf(
       'for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++)',
-      prepass,
+      loadBatch,
     );
-    const merge = source.indexOf('const tStartMerge = Date.now();');
     expect(helper, 'bounded canonical cache helper disappeared').toBeGreaterThan(-1);
-    expect(prepass, 'canonical fallback worker batch disappeared').toBeGreaterThan(helper);
-    expect(activeLoop, 'active-job batches are not rendered incrementally').toBeGreaterThan(prepass);
-    expect(merge, 'canonical worker merge disappeared').toBeGreaterThan(prepass);
-    const workerBatch = source.slice(prepass, activeLoop);
-    expect(workerBatch).toContain('for (const job of batchJobs)');
-    expect(workerBatch).not.toContain('for (const job of validJobs)');
-    expect(workerBatch).toContain('canonicalCleanedCache.clear();');
-    expect(workerBatch).toContain('const chunks: Array<typeof tuples> = Array.from({ length: workerCount }, () => []);');
-    expect(source.slice(merge, merge + 900)).toContain('cacheCanonicalCleaned(entry.key, entry.cleaned);');
-    expect(source.slice(merge, merge + 900)).not.toContain('canonicalCleanedCache.set(entry.key, entry.cleaned);');
-    expect(source.slice(activeLoop, activeLoop + 700))
-      .toContain('activeJobsToRender.slice(activeJobIndex, activeJobIndex + CANONICAL_FALLBACK_JOB_BATCH_SIZE)');
+    expect(dispatch, 'canonical fallback batch dispatcher disappeared').toBeGreaterThan(helper);
+    expect(loadBatch, 'canonical fallback batch loader disappeared').toBeGreaterThan(dispatch);
+    expect(activeLoop, 'active-job batches are not rendered incrementally').toBeGreaterThan(loadBatch);
+    const dispatchedBatch = source.slice(dispatch, loadBatch);
+    expect(dispatchedBatch).toContain('activeJobsToRender.slice(firstJob, firstJob + CANONICAL_FALLBACK_JOB_BATCH_SIZE)');
+    expect(dispatchedBatch).not.toContain('for (const job of validJobs)');
+    expect(dispatchedBatch).toContain('canonicalFallbackPool.clean(tuples)');
+    const loadedBatch = source.slice(loadBatch, activeLoop);
+    expect(loadedBatch).toContain('canonicalFallbackNext = dispatchCanonicalFallbackBatch(firstJob + CANONICAL_FALLBACK_JOB_BATCH_SIZE);');
+    expect(loadedBatch).toContain('canonicalCleanedCache.clear();');
+    expect(source.slice(activeLoop, activeLoop + 180)).toContain('activeJobIndex % CANONICAL_FALLBACK_JOB_BATCH_SIZE === 0');
+    const activeLoopBody = source.slice(activeLoop, activeLoop + 700);
+    expect(activeLoopBody).toContain('const job = activeJobsToRender[activeJobIndex];');
+    expect(activeLoopBody).not.toContain('activeJobsToRender.slice(activeJobIndex,');
   });
 
   it('keeps the retention probe opt-in and limited to one candidate', () => {

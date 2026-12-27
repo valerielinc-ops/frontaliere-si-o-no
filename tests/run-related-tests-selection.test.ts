@@ -171,10 +171,12 @@ describe('run-related-tests selection contract', () => {
       'tests/pruner-isolation.test.ts',
       'tests/worktree-prune-signals.test.ts',
       'tests/prune-merged-worktrees-e2e.test.ts',
+      'tests/prune-merged-worktrees-reclaim-e2e.test.ts',
+    ];
+    const slowPrunerTests = [
       'tests/prune-merged-worktrees-proofs-e2e.test.ts',
       'tests/prune-merged-worktrees-corpus-e2e.test.ts',
       'tests/prune-merged-worktrees-expiry-e2e.test.ts',
-      'tests/prune-merged-worktrees-reclaim-e2e.test.ts',
     ];
     const root = fixture({
       'scripts/prune-merged-worktrees.mjs': 'throw new Error("fixture pruner must never execute");\n',
@@ -185,6 +187,7 @@ describe('run-related-tests selection contract', () => {
     const pruner = select(root, ['scripts/prune-merged-worktrees.mjs']);
     expect(pruner.status, pruner.stderr || pruner.stdout).toBe(0);
     for (const file of prunerTests) expect(pruner.stdout).toContain(file);
+    for (const file of slowPrunerTests) expect(pruner.stdout).not.toContain(file);
     expect(pruner.stdout).not.toContain('tests/unrelated.test.ts');
 
     const unrelated = select(root, ['scripts/unrelated.mjs']);

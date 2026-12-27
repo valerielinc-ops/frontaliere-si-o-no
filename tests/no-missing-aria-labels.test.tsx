@@ -29,13 +29,24 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 /**
- * Find anchor elements whose *only* child content is an icon (JSX-tag starting
- * with a capital letter + self-closing, or an inline <svg>). If such an anchor
- * has no aria-label / aria-labelledby / title, it's a violation.
+ * Find anchor elements whose *only* child content is a self-closing component
+ * imported from a known icon package, or an inline <svg>. If such an anchor has
+ * no aria-label / aria-labelledby / title, it's a violation.
  */
 function findIconOnlyAnchors(src: string): Array<{ match: string; line: number }> {
   const violations: Array<{ match: string; line: number }> = [];
-  // Match <a ...>(whitespace)<Icon .../>(whitespace)</a> or <a ...><svg.../></svg></a>
+  const iconComponents = new Set<string>();
+  const iconImport = /import\s*\{([^}]+)\}\s*from\s*['"](?:lucide-react|react-icons\/[^'"]+|@heroicons\/react\/[^'"]+|@tabler\/icons-react|@phosphor-icons\/react)['"]/g;
+  let iconImportMatch: RegExpExecArray | null;
+  while ((iconImportMatch = iconImport.exec(src)) !== null) {
+    for (const binding of iconImportMatch[1].split(',')) {
+      const parts = binding.trim().replace(/^type\s+/, '').split(/\s+as\s+/);
+      const localName = parts.at(-1)?.trim();
+      if (localName) iconComponents.add(localName);
+    }
+  }
+
+  // Match <a ...>(whitespace)<ImportedIcon .../>(whitespace)</a> or an inline SVG.
   const anchorRegex = /<a\b([^>]*)>([\s\S]*?)<\/a>/g;
   let match: RegExpExecArray | null;
 
@@ -45,9 +56,9 @@ function findIconOnlyAnchors(src: string): Array<{ match: string; line: number }
 
     // Is the inner content "icon only"? (single self-closing capital-letter tag
     // or a <svg>...</svg> block with nothing else)
+    const componentChild = /^<([A-Z][A-Za-z0-9]*)\s*[^>]*\/>$/.exec(trimmedInner);
     const iconOnly =
-      /^<[A-Z][A-Za-z0-9]*\s[^>]*\/>$/.test(trimmedInner) ||
-      /^<[A-Z][A-Za-z0-9]*\s*\/>$/.test(trimmedInner) ||
+      (componentChild !== null && iconComponents.has(componentChild[1])) ||
       /^<svg[\s\S]*<\/svg>$/.test(trimmedInner);
 
     if (!iconOnly) continue;

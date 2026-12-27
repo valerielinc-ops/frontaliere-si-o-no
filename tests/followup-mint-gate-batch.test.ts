@@ -578,7 +578,7 @@ const fs = require('node:fs');
 const args = process.argv.slice(2);
 const issues = ${JSON.stringify(issues)};
 fs.appendFileSync(process.env.CALL_LOG, JSON.stringify(args) + '\\n');
-if (args[0] === 'api') process.stdout.write(JSON.stringify([issues.map(({ number, title }) => ({ number, title }))]));
+if (args[0] === 'api') process.stdout.write(JSON.stringify([issues.map(({ number, title }) => ({ number, title, state: 'open', created_at: new Date().toISOString() }))]));
 else if (args[0] === 'issue' && args[1] === 'view') {
   const issue = issues.find(({ number }) => String(number) === args[2]);
   process.stdout.write(JSON.stringify(issue || null));

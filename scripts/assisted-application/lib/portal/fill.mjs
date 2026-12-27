@@ -156,10 +156,13 @@ async function setChoice(locator, checked, observation = null) {
     const current = await locator.isChecked({ timeout: 2000 }).catch(() => null);
     if (current !== checked) throw new Error('choice_not_registered');
   };
+  let lastActionReturned = false;
   const attempt = async (method, action) => {
     if (observation) observation.method = method;
+    lastActionReturned = false;
     try {
       await action();
+      lastActionReturned = true;
       observation?.attempts.push({ method, outcome: 'returned' });
     } catch (error) {
       observation?.attempts.push({ method, outcome: 'threw' });
@@ -174,22 +177,23 @@ async function setChoice(locator, checked, observation = null) {
       await verifyChoice();
       return;
     } catch {
+      if (lastActionReturned) throw new Error('choice_not_registered');
       // If the visible label is no longer actionable after a redraw, retain
       // the native paths below so the action can still fail closed.
     }
   }
   try {
-    await attempt('native', async () => {
-      await locator.setChecked(checked, { timeout: ACTION_TIMEOUT_MS });
-      await verifyChoice();
-    });
+    await attempt('native', () => locator.setChecked(checked, { timeout: ACTION_TIMEOUT_MS }));
+    await verifyChoice();
+    return;
   } catch {
+    if (lastActionReturned) throw new Error('choice_not_registered');
     try {
-      await attempt('forced', async () => {
-        await locator.setChecked(checked, { force: true, timeout: ACTION_TIMEOUT_MS });
-        await verifyChoice();
-      });
+      await attempt('forced', () => locator.setChecked(checked, { force: true, timeout: ACTION_TIMEOUT_MS }));
+      await verifyChoice();
+      return;
     } catch (error) {
+      if (lastActionReturned) throw new Error('choice_not_registered');
       const current = await locator.isChecked({ timeout: 2000 }).catch(() => !checked);
       if (current === checked) return;
       await clickChoiceLabel(locator, observation, attempt, error);

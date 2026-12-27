@@ -107,7 +107,7 @@ describe('git-commit-data.sh legacy staging of standard directories', () => {
       expect(existsSync(join(h.repoDir, 'data/jobs-crawler-summaries/by-crawler'))).toBe(false);
       runLegacyScript(h, [extra]);
 
-      expect(git(h.originDir, 'show', `main:${extra}`)).toBe('["local"]');
+      expect(JSON.parse(git(h.originDir, 'show', `main:${extra}`))).toEqual(['local']);
       expect(originFiles(h)).toEqual([extra, 'remote-only.txt']);
     } finally {
       cleanup(h);
@@ -129,7 +129,7 @@ describe('git-commit-data.sh legacy staging of standard directories', () => {
 
       runLegacyScript(h, [extra]);
 
-      expect(git(h.originDir, 'show', `main:${extra}`)).toBe('["local"]');
+      expect(JSON.parse(git(h.originDir, 'show', `main:${extra}`))).toEqual(['local']);
       expect(originFiles(h)).toEqual([extra, 'remote-only.txt']);
     } finally {
       cleanup(h);
@@ -150,7 +150,7 @@ describe('git-commit-data.sh legacy staging of standard directories', () => {
 
       runLegacyScript(h, [extra]);
 
-      expect(git(h.originDir, 'show', `main:${extra}`)).toBe('["local"]');
+      expect(JSON.parse(git(h.originDir, 'show', `main:${extra}`))).toEqual(['local']);
       expect(originFiles(h)).toEqual([extra, 'remote-only.txt']);
     } finally {
       cleanup(h);

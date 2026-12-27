@@ -3270,6 +3270,9 @@ function brassRingControlMatchesSelectedVacancy(control, context = {}) {
 }
 
 export function applicationEntryControls(snapshot = {}, context = {}) {
+  const explicitForeignMenuEntry = [...(Array.isArray(snapshot.buttons) ? snapshot.buttons : []),
+    ...(Array.isArray(snapshot.links) ? snapshot.links : [])].some((control) => control?.menuItem === true
+      && !applicationEntryIdentityMatchesPosting(control, context));
   const rejectEntry = (control) => {
     if (messagingApplicationEntry(control)) return true;
     const target = softgardenClickThroughUrl(control?.href, snapshot.url);
@@ -3430,13 +3433,14 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
       && !['hidden', 'submit', 'button', 'reset', 'image'].includes(String(field?.inputType || '').toLowerCase())
       && !isUnownedSearchToolbarField(field));
   const detailRouteEntryAllowed = isFieldlessJobDetailRoute(context.postingUrl)
-    || context.selectedPostingIsApplicationUrl === true;
+    || (context.selectedPostingIsApplicationUrl === true && context.postingEntry === true);
   if (context.allowSingleExternalApplicationEntry === true
     && posting && current
     && current.origin === posting.origin
     && current.pathname === posting.pathname
     && current.search === posting.search
     && detailRouteEntryAllowed
+    && Array.isArray(snapshot.fields)
     && nonSearchFields.length === 0
     && !(Array.isArray(snapshot.dialogs) && snapshot.dialogs.length)
     && scriptEntries.length >= 1 && scriptEntries.length === allEntries.length
@@ -3462,6 +3466,10 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
   // heading may name only the role: it must not name another posting or
   // employer.
   const ownEntries = allEntries.filter((control) => !(control.menuItem === true && socialApplicationEntry(control)));
+  // A toggle is only a way to reveal an entry, never proof that the hidden
+  // entry belongs to the selected posting. Once the open menu exposes a
+  // conflicting requisition id, do not fall back to its title-matching toggle.
+  if (explicitForeignMenuEntry && !ownEntries.some((control) => control.menuItem === true)) return [];
   const disclosureEntries = ownEntries.filter((control) => (control.popup === true || control.menuItem === true)
     && !control.formId && (Number(control.frame) || 0) === 0
     && (!control.href || samePortalRoute(control.href, context.postingUrl, context.postingUrl))

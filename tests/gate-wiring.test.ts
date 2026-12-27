@@ -7,6 +7,7 @@ import {
   unsetTestSwitches,
   listCarriers,
   MANUAL_MARKER,
+  findSkippedTestSwitches,
 } from '../scripts/ci/gate-wiring-inventory.mjs';
 
 /**
@@ -86,6 +87,19 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const BASELINE = JSON.parse(
   fs.readFileSync(path.join(REPO_ROOT, 'tests', 'gate-wiring-baseline.json'), 'utf-8'),
 ) as { orphanGates: string[]; unsetTestSwitches: Record<string, string[]> };
+
+describe('rilevamento degli interruttori di skip', () => {
+  it('ignora fixture string e flag locali, ma segue i veri process.env che spengono un test', () => {
+    const source = `
+      const OPENSSL = hasOpenssl();
+      describe.skipIf(!OPENSSL)('optional dependency', () => {});
+      it.skipIf(process.env.REAL_SKIP !== '1')('opt in', () => {});
+      if (process.env.REAL_EARLY_EXIT !== '1' || !distExists) return;
+      const fixture = "if (args[0] && process.env.REFRESH_FIXTURE_OPEN_PR !== '0') return";
+    `;
+    expect(findSkippedTestSwitches(source)).toEqual(['REAL_EARLY_EXIT', 'REAL_SKIP']);
+  });
+});
 
 describe('ogni cancello dichiarato è agganciato a qualcosa che gira', () => {
   it('nessun cancello orfano oltre la baseline a scalare', () => {

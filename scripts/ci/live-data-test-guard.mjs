@@ -38,6 +38,7 @@ import path from 'node:path';
 import ts from 'typescript';
 import { fileURLToPath } from 'node:url';
 import { listCorpusWideTests } from './corpus-wide-tests.mjs';
+import { VITEST_SLOW_TEST_EXCLUSIONS } from './vitest-slow-test-exclusions.mjs';
 import {
   listDatasetDependentTests,
   listDatasetIndependentTests,
@@ -1128,7 +1129,7 @@ export function listLiveDataTestsForCi() {
 /**
  * Cosa gira nel monitor post-merge: l'inventario MENO i gate corpus-wide.
  *
- * I sei corpus-wide hanno gia' un indirizzo (`corpus-wide-gates.yml`) e quel
+ * I gate corpus-wide registrati hanno gia' un indirizzo (`corpus-wide-gates.yml`) e quel
  * workflow e' `workflow_dispatch` per una decisione del proprietario scritta
  * nel suo header — «il corpus è di proprietà di
  * nanakokyobashi-rgb/frontaliere-articles […] non deve più consumare CI su main
@@ -1139,6 +1140,7 @@ export function listLiveDataTestsForCi() {
  */
 export function listLiveDataMonitorTests() {
   const corpus = new Set(listCorpusWideTests());
+  const slow = new Set(VITEST_SLOW_TEST_EXCLUSIONS);
   // I file MISTI vanno inclusi, e non e' un dettaglio: nel gate delle PR i
   // loro casi vivi non girano perche' `SKIP_LIVE_DATA` li salta, e se non
   // girassero nemmeno qui non girerebbero in NESSUN posto — il taglio per test
@@ -1149,7 +1151,9 @@ export function listLiveDataMonitorTests() {
     ...listLiveDataTestsForCi(),
     ...LIVE_DATA_PARTIAL_TESTS.map((e) => e.file),
   ]);
-  return [...files].filter((file) => !corpus.has(file)).sort();
+  // The workflow passes these paths directly to `vitest run`, so apply the
+  // owner ceiling here as well as in the global Vitest config.
+  return [...files].filter((file) => !corpus.has(file) && !slow.has(file)).sort();
 }
 
 /** Il complemento del gruppo monitor: tutto cio' che quel giro NON esegue. */
