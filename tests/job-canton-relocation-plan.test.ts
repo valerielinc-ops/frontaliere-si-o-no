@@ -12,7 +12,10 @@ const claims = (job: typeof old) => jobDetailOwnershipRouteClaimsFor(job, { expi
   .map(({ locale, path }) => ({ locale, path: `${path.replace(/\/+$/, '')}/` }));
 const newPaths = new Set(claims(moved).map(({ path }) => path));
 const sources = claims(old).filter(({ path }) => !newPaths.has(path));
-const move = { ownerId: old.id, sourcePostingUrl: old.url, fromCanton: 'JU', toCanton: 'AG', sources };
+const move = {
+  ownerId: old.id, sourcePostingUrl: old.url, fromCanton: 'JU', toCanton: 'AG', sources,
+  historicalSlugs: { slug: old.slug, slugByLocale: old.slugByLocale, previousSlugsByLocale: old.previousSlugsByLocale },
+};
 const plan = (activeJobs: typeof old[], archivedJobs: typeof old[] = []) => (
   planJobCantonRelocations({ moves: [move], activeJobs, archivedJobs })
 );
@@ -31,6 +34,16 @@ describe('exact canton relocation plan', () => {
     expect(result.active).toContainEqual({
       ownerId: old.id, locale: 'fr', source: '/fr/trouver-emploi-jura/vacancy-old-fr/',
       target: '/fr/trouver-emploi-argovie/vacancy-fr/',
+    });
+  });
+
+  it('keeps the exact historical sources when the crawler derives a new master slug', () => {
+    const result = plan([{ ...moved, slug: 'vacancy-spreitenbach' }]);
+    expect(result.rejected).toEqual([]);
+    expect(result.active.map(({ source }) => source)).toEqual(sources.map(({ path }) => path));
+    expect(result.active).toContainEqual({
+      ownerId: old.id, locale: 'it', source: '/cerca-lavoro-giura/vacancy-a/',
+      target: '/cerca-lavoro-argovia/vacancy-a/',
     });
   });
 

@@ -13,13 +13,14 @@ const claimsFor = (job, expired) => jobDetailOwnershipRouteClaimsFor(job, { expi
   .map((claim) => withSlash(claim.path));
 
 function validateMove(move) {
-  const { ownerId, sourcePostingUrl, fromCanton, toCanton, sources } = move ?? {};
+  const { ownerId, sourcePostingUrl, fromCanton, toCanton, sources, historicalSlugs } = move ?? {};
   const posting = sourcePostingUrlHref(sourcePostingUrl);
   const canton = /^[A-Z]{2}$/;
   if (typeof ownerId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(ownerId) || !posting
     || !canton.test(fromCanton) || !canton.test(toCanton) || fromCanton === toCanton
     || !pathsFor('it', 'test-vacancy', { canton: toCanton }).length
-    || !Array.isArray(sources) || !sources.length) {
+    || !Array.isArray(sources) || !sources.length
+    || typeof historicalSlugs?.slug !== 'string' || !historicalSlugs.slug.trim()) {
     throw new Error(`Invalid canton relocation for ${ownerId || '(unknown owner)'}`);
   }
   for (const { locale, path } of sources) {
@@ -29,7 +30,13 @@ function validateMove(move) {
       throw new Error(`Invalid canton relocation source for ${ownerId}`);
     }
   }
-  return { ownerId, posting, fromCanton, toCanton, sources };
+  const historical = {
+    slug: historicalSlugs.slug,
+    slugByLocale: historicalSlugs.slugByLocale,
+    previousSlugs: historicalSlugs.previousSlugs,
+    previousSlugsByLocale: historicalSlugs.previousSlugsByLocale,
+  };
+  return { ownerId, posting, fromCanton, toCanton, sources, historical };
 }
 
 /** Derive exact old-root bridges from explicitly attested canton moves. */
@@ -49,7 +56,7 @@ export function planJobCantonRelocations({ moves, activeJobs, archivedJobs = [] 
   const result = { active: [], dormant: [], rejected: [] };
   const pending = [];
   const watched = new Set(seenSources);
-  for (const { ownerId, posting, fromCanton, toCanton, sources } of validated) {
+  for (const { ownerId, posting, fromCanton, toCanton, sources, historical } of validated) {
     const matches = activeJobs.filter((job) => (
       ownerOf(job) === ownerId || sourcePostingUrlHref(job?.url) === posting
     ));
@@ -70,8 +77,10 @@ export function planJobCantonRelocations({ moves, activeJobs, archivedJobs = [] 
       result.dormant.push(ownerId);
       continue;
     }
-    const oldClaims = new Set(claimsFor({ ...owner, canton: fromCanton }, false));
-    const newClaims = new Set(claimsFor({ ...owner, canton: toCanton }, false));
+    const oldClaims = new Set(claimsFor({ ...historical, canton: fromCanton }, false));
+    // Use the same historical slug set in both cantons to exclude shared
+    // compatibility mirrors regardless of subsequent master slug changes.
+    const newClaims = new Set(claimsFor({ ...historical, canton: toCanton }, false));
     const disappearing = new Set([...oldClaims].filter((path) => !newClaims.has(path)));
     if (sources.length !== disappearing.size || sources.some(({ path }) => !disappearing.has(path))) {
       result.rejected.push({ ownerId, reason: 'source_not_claimed_by_posting' });

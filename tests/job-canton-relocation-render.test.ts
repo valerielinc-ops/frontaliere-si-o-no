@@ -60,6 +60,7 @@ it('renders exact JU bridges to the same localized AG posting while retaining th
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([archived]));
     fs.writeFileSync(path.join(data, 'job-canton-relocations.json'), JSON.stringify([{
       ownerId: job.id, sourcePostingUrl: job.url, fromCanton: 'JU', toCanton: 'AG', sources,
+      historicalSlugs: { slug: job.slug, slugByLocale: job.slugByLocale, previousSlugsByLocale: job.previousSlugsByLocale },
     }]));
     writeAllKnownJobSlugs({ [archived.slug]: archiveRoutes }, root);
     vi.stubEnv('BUILD_LOCALE', '');
