@@ -159,13 +159,14 @@ export function push(pages: Pages, { retained, written, dropped, list, declared,
   const layoutStage = path.join(run, 'stage.mjs');
   fs.writeFileSync(layoutStage, `
 import { execFileSync } from 'node:child_process';
+import { intFromEnv } from '${ROOT}/scripts/lib/int-from-env.mjs';
 const args = process.argv.slice(2);
 const get = (name) => args[args.indexOf(name) + 1];
 const fanned = ${JSON.stringify(fanned)}.includes(get('--section'));
 if (fanned && get('--mode') === 'filesystem') {
   execFileSync(process.execPath, ['${ROOT}/scripts/lib/ticino-tree-fanout.mjs', 'fanout', get('--stage') + '/' + get('--sub')]);
 }
-console.log(JSON.stringify({ decision: fanned ? 'already' : 'keep', moved: Number(process.env.TEST_LAYOUT_MOVED || 0), sections: ${JSON.stringify(fanned)} }));
+console.log(JSON.stringify({ decision: fanned ? 'already' : 'keep', moved: intFromEnv('TEST_LAYOUT_MOVED', 0), sections: ${JSON.stringify(fanned)} }));
 `);
   const temp = path.join(run, 'temp');
   fs.mkdirSync(temp);
