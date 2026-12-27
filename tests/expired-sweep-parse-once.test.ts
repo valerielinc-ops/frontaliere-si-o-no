@@ -58,7 +58,7 @@ function readTree(dir: string, base = dir, tree: Record<string, string> = {}): R
 }
 
 /** Run the jobs SEO plugin over disk-backed records only; `budget` undefined = the default. */
-async function sweep(budget?: string, { edgeSections, env = {}, broken }: { edgeSections?: string; env?: Record<string, string>; broken?: string } = {}) {
+async function sweep(budget?: string, { edgeSections, broken }: { edgeSections?: string; broken?: string[] } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-sweep-parse-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -91,7 +91,7 @@ async function sweep(budget?: string, { edgeSections, env = {}, broken }: { edge
     fs.writeFileSync(path.join(data, 'jobs.json'), '[]');
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
     fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(rows));
-    if (broken) fs.writeFileSync(path.join(data, broken), '[{"id":');
+    for (const file of broken ?? []) fs.writeFileSync(path.join(data, file), '[{"id":');
     const tracking: Record<string, Partial<Record<Locale, string>>> = {};
     for (const row of rows) for (const locale of LOCALES) for (const slug of [row.slugByLocale[locale], ...row.previousSlugsByLocale[locale]]) {
       tracking[slug] = { [locale]: buildCanonicalJobDetailPath(locale, 'BE', slug) };
@@ -101,13 +101,6 @@ async function sweep(budget?: string, { edgeSections, env = {}, broken }: { edge
     vi.stubEnv('BUILD_LOCALE', 'de');
     vi.stubEnv('EXPIRED_SLICE_AUGMENT_CAP', '0');
     if (budget !== undefined) vi.stubEnv('EXPIRED_SWEEP_PARSED_BYTES', budget);
-    for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value);
-    if (env.INCREMENTAL_MANIFEST) {
-      // The manifest fingerprints the renderer: sources and assets of the repo.
-      for (const name of ['build-plugins', 'index.css', 'vite.config.ts']) fs.symlinkSync(path.resolve(name), path.join(root, name));
-      fs.mkdirSync(path.join(root, 'public/assets'), { recursive: true });
-      for (const name of ['assets/seo-static.css', 'assets/bridge.css', 'assets/logo.svg', 'favicon.ico', 'favicon.svg']) fs.writeFileSync(path.join(root, 'public', name), name);
-    }
     const { ExpiredSliceOverflow } = await import('../build-plugins/shared/expiredSliceOverflow');
     // Every alias of a record now gets the same object: a reader that changed
     // it would change the next page, so here it throws instead.
@@ -121,12 +114,12 @@ async function sweep(budget?: string, { edgeSections, env = {}, broken }: { edge
     await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
     (localeJobsSplitPlugin(root).closeBundle as () => void)();
     await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
-    const profile = log.mock.calls.map(([line]) => String(line)).find((line) => line.startsWith('[profile] expired-sweep '));
-    const manifest = path.join(root, '.cache/incremental-manifest/de.jsonl');
+    const lines = log.mock.calls.map(([line]) => String(line));
+    const profile = lines.find((line) => line.startsWith('[profile] expired-sweep '));
     return {
       parses: Number(profile?.match(/ records=(\d+)$/)?.[1]),
       tree: readTree(dist),
-      footer: fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8').trimEnd().split('\n').pop()!) : null,
+      unread: lines.filter((line) => line.startsWith('::warning::') && line.includes('archive files that could not be read')),
     };
   } finally {
     vi.useRealTimers();
@@ -181,27 +174,10 @@ describe('expired sweep: disk-backed archive records', () => {
     expectSameBytes(idle.tree, alone.tree);
   }, 600_000);
 
-  // scripts/ci/shard-retained.mjs lets pages go on this word alone.
-  it('tells the publisher how many archive pages it rendered, only when it rendered them all', async () => {
-    const env = { INCREMENTAL_MANIFEST: '1' };
-    const full = await sweep(undefined, { env });
-    const section = buildCanonicalJobDetailPath('de', 'BE', 'x').split('/').filter(Boolean).slice(0, 2).join('/');
-    // No job is open here: every page of a posting in dist is an archive page.
-    const pages = Object.keys(full.tree).filter((file) => file.startsWith(`${section}/`) && NAMES.some((name) => file.includes(`-${name}-bern/`))).length;
-    expect(pages).toBeGreaterThanOrEqual(NAMES.length * (1 + ALIASES));
-    expect(full.footer.counts.byKind['expired-soft-landing']).toBe(pages);
-    expect(full.footer.archive).toEqual({ rendered: true, pages: { [section]: pages } });
-
-    for (const options of [
-      { env: { ...env, BUILD_STOP_AFTER: 'jobs-seo-pages' } },
-      { env: { ...env, JOBS_SEO_SAMPLE: '0.5' } },
-      { env, edgeSections: 'berna' },
-      { env, broken: 'jobs/expired/by-crawler/other.json' },
-      { env, broken: 'expired-jobs.json' },
-    ]) {
-      const partial = await sweep(undefined, options);
-      expect(partial.footer.counts).toBeDefined();
-      expect(partial.footer).not.toHaveProperty('archive');
-    }
+  it('names the archive files it could not read and renders the others', async () => {
+    const result = await sweep(undefined, { broken: ['expired-jobs.json', 'jobs/expired/by-crawler/other.json'] });
+    expect(result.unread).toEqual([expect.stringMatching(/: expired-jobs\.json, .*other\.json$/)]);
+    expect(result.parses).toBe(NAMES.length);
+    expect((await sweep()).unread).toEqual([]);
   }, 600_000);
 });

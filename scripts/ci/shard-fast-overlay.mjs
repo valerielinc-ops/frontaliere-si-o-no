@@ -247,13 +247,6 @@ export function applyFastShardOverlay(options) {
       [".shard-deploys", `${nextDeployCount}`],
       [".shard-source", sourceSha],
     ];
-    // A build may have kept some of these addresses: tell the next one which
-    // pages are no longer the ones it knows (scripts/ci/shard-retained.mjs).
-    if (rootFile(stage, ".shard-carried") !== null) {
-      const known = (rootFile(stage, ".shard-fast-pages") ?? "").split("\n").filter(Boolean);
-      const pages = new Set([...known, ...files.map((file) => file.relative).filter((file) => file.endsWith(".html"))]);
-      metadata.push([".shard-fast-pages", [...pages].sort().map((file) => `${file}\n`).join("")]);
-    }
     // The next full publication must not delete the pages no build has yet.
     if (added.length > 0) {
       metadata.push([SHARD_FAST_ADDED_FILE, recordFastAdded(
