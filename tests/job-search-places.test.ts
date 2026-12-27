@@ -8,7 +8,8 @@ describe('parseQueryPlace', () => {
     ['Elektriker Zürich', ['ZH']],
     ['comptable à Genève', ['GE']],
     ['cuoco san gallo', ['SG']],
-    ['nurse in basel', ['BS', 'BL']],
+    ['nurse in basel', ['BL', 'BS']],
+    ['infermiere st gallen', ['SG']],
   ])('reads the canton of «%s»', (query, cantons) => {
     expect(parseQueryPlace(query)?.cantons).toEqual(cantons);
   });
@@ -17,6 +18,14 @@ describe('parseQueryPlace', () => {
     expect(parseQueryPlace('elettromeccanico a zurigo')).toMatchObject({
       roleTokens: ['elettromeccanic'], placeTokens: ['zurig'],
     });
+  });
+
+  it('keeps the whole of a two-word canton name out of the role', () => {
+    expect(parseQueryPlace('cuoco san gallo')).toMatchObject({ roleTokens: ['cuoc'], placeTokens: ['san', 'gall'] });
+  });
+
+  it.each(['infermiere valle di blenio', 'muratore bernina'])('sees no canton in «%s»', (query) => {
+    expect(parseQueryPlace(query)).toBeNull();
   });
 
   it.each(['elettromeccanico', 'zurigo', 'canton zurigo', ''])('has nothing to say about «%s»', (query) => {
