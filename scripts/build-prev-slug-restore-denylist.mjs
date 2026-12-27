@@ -95,15 +95,42 @@ export const OTHER_TOWN_COMMIT = '40d1c9749580456742dbaaa37109c5572d53c094';
 export const OTHER_TOWN_HELD_AT = '3f73545367569a46eeb3d9c9d920d01659252cc6';
 
 /**
- * Same class as #23609, put back by #23614 on a posting of another town: the
- * two addresses of one Bremgarten advert. They leave together: the build writes
- * no archive page for a slug still in an open posting's history, so taking only
- * the first one leaves the EN and FR pages of the second without any.
+ * Same class as #23609, put back by #23614 on postings of another town. The
+ * two languages of an advert leave together: the build writes no archive page
+ * for a slug still in an open posting's history, so taking only some of them
+ * leaves the rest without any.
  */
-export const OTHER_TOWN_EXPLICIT = [
-  'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten',
-  'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten',
-].map((slug) => ({ file: 'spitex-ch.json', jobId: 'spitex-ch-a07022ffebfa', slug, reason: 'other-town' }));
+export const OTHER_TOWN_EXPLICIT = Object.entries({
+  // Open posting in Schlieren.
+  'spitex-ch-034a40157d62': [
+    'fachfrau-fachmann-gesundheit-fachbereich-psychiatrie-60-80-spitex-ch-dietlikon',
+    'specialist-health-department-psychiatry-60-80-spitex-glattal-dietlikon',
+    'specialista-salute-psichiatria-60-80-spitex-glattal-dietlikon',
+    'specialiste-departement-de-la-sante-psychiatrie-60-80-spitex-glattal-dietlikon',
+  ],
+  // Open posting in Untersiggenthal.
+  'spitex-ch-a07022ffebfa': [
+    'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten',
+    'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten-ddfa5c4c',
+    'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten-e19bd9ab',
+    'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten-ea316b9e',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-06c2db03',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-562ae9d9',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-b46029c1',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-cdcc7d5b',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-59ec8420',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-78924ffb',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-c52a44a8',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-e0f3b37b',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-09f5f374',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-11025f20',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-5881dbf9',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-d4f2be0e',
+  ],
+}).flatMap(([jobId, slugs]) => slugs.map((slug) => ({ file: 'spitex-ch.json', jobId, slug, reason: 'other-town' })));
 
 // Shallow-clone guard: on a clone whose history doesn't reach the pinned
 // decontamination commits, gitShowJson would fail-open (null) and the
