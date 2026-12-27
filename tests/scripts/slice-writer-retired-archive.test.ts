@@ -27,6 +27,12 @@ import {
   retiredSliceRows,
 } from '../../scripts/assemble-jobs-dataset.mjs';
 import { localeRouteKeys } from '../../scripts/lib/expired-jobs-archive.mjs';
+import {
+  ARTIFICIALY_JAZZHR_LISTING,
+  artificialyJazzHrStableId,
+  confirmArtificialyJazzHrRetirements,
+} from '../../scripts/lib/artificialy-jazzhr.mjs';
+import { mergeArtificialySourceRows } from '../../scripts/update-artificialy-jobs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -89,8 +95,8 @@ function findFiles(name: string, under: string): string[] {
 }
 
 /** The expired slice the writer persisted, found under the temporary root. */
-function expiredSlice(): Job[] {
-  const files = findFiles(`${KEY}.json`, tmpRoot).filter((file) => file.includes(`${path.sep}expired${path.sep}`));
+function expiredSlice(key = KEY): Job[] {
+  const files = findFiles(`${key}.json`, tmpRoot).filter((file) => file.includes(`${path.sep}expired${path.sep}`));
   if (files.length === 0) return [];
   expect(files).toHaveLength(1);
   return JSON.parse(fs.readFileSync(files[0], 'utf8'));
@@ -102,9 +108,11 @@ function expiredSlice(): Job[] {
  * file on disk no longer holds the rows the merge dropped.
  * `proof`: the housekeeping path of writeJobsCrawlerSliceVerified.
  */
-function runWriter(fresh: Job[], { seeded = false, proof }: { seeded?: boolean; proof?: Job[] } = {}) {
+function runWriter(fresh: Job[], {
+  seeded = false, proof, key = KEY, exactProof,
+}: { seeded?: boolean; proof?: Job[]; key?: string; exactProof?: Job[] } = {}) {
   fs.writeFileSync(path.join(tmpRoot, 'fresh.json'), JSON.stringify(fresh));
-  fs.writeFileSync(path.join(tmpRoot, 'proof.json'), JSON.stringify(proof ?? []));
+  fs.writeFileSync(path.join(tmpRoot, 'proof.json'), JSON.stringify(exactProof ?? proof ?? []));
   fs.writeFileSync(path.join(tmpRoot, 'write-slice.mjs'), [
     "import fs from 'node:fs';",
     "import { writeJobsCrawlerSlice, writeJobsCrawlerSliceVerified } from './scripts/assemble-jobs-dataset.mjs';",
@@ -112,9 +120,14 @@ function runWriter(fresh: Job[], { seeded = false, proof }: { seeded?: boolean; 
     "const fresh = JSON.parse(fs.readFileSync('fresh.json', 'utf8'));",
     "const proof = JSON.parse(fs.readFileSync('proof.json', 'utf8'));",
     seeded ? `seedCrawlerSlicesFromDataJobs(process.cwd(), ['${KEY}'], 'fresh.json');` : '',
-    proof
-      ? `await writeJobsCrawlerSliceVerified('${KEY}', fresh, { housekeepingProof: proof.map((job) => ({ job, reason: 'thin-source', definitive: true })) });`
-      : `writeJobsCrawlerSlice('${KEY}', fresh);`,
+    exactProof
+      ? `await writeJobsCrawlerSliceVerified('${key}', fresh, {
+          housekeepingProof: proof, observedJobs: [],
+          validate: async (jobs) => jobs.map(() => ({ valid: true, reason: 'no-exact-jazzhr-closure' })),
+        });`
+      : proof
+      ? `await writeJobsCrawlerSliceVerified('${key}', fresh, { housekeepingProof: proof.map((job) => ({ job, reason: 'thin-source', definitive: true })) });`
+      : `writeJobsCrawlerSlice('${key}', fresh);`,
   ].join('\n'));
   const env: Record<string, string> = {};
   for (const [key, value] of Object.entries(process.env)) {
@@ -124,7 +137,7 @@ function runWriter(fresh: Job[], { seeded = false, proof }: { seeded?: boolean; 
   }
   // The housekeeping sidecar is bound to a run: give the child a fake one,
   // written under the temporary root.
-  const runEnv: Record<string, string> = proof
+  const runEnv: Record<string, string> = proof || exactProof
     ? { GITHUB_SHA: 'a'.repeat(40), GITHUB_RUN_ID: '1', GITHUB_RUN_ATTEMPT: '1', RUNNER_TEMP: tmpRoot }
     : {};
   const result = spawnSync(process.execPath, ['write-slice.mjs'], {
@@ -288,4 +301,36 @@ describe('retiredSliceRows()', () => {
     expect(retiredSliceRows(null, [posting(1)])).toEqual([]);
     expect(retiredSliceRows([], [posting(1)])).toEqual([]);
   });
+});
+
+it('archives only the closed Artificialy JazzHR posting through the verified writer', async () => {
+  const key = 'artificialy';
+  const previous = [
+    posting(1, {
+      id: artificialyJazzHrStableId('ClosedRole1'), companyKey: key, company: 'Artificialy',
+      url: `${ARTIFICIALY_JAZZHR_LISTING}ClosedRole1/role`,
+    }),
+    posting(2, {
+      id: artificialyJazzHrStableId('ListedRole1'), companyKey: key, company: 'Artificialy',
+      url: `${ARTIFICIALY_JAZZHR_LISTING}ListedRole1/role`,
+    }),
+    posting(3, {
+      id: 'legacy-role', companyKey: key, company: 'Artificialy',
+      url: 'https://www.linkedin.com/jobs/view/4462149285/',
+    }),
+  ];
+  runWriter(previous, { key });
+  const slice = path.join(tmpRoot, 'data', 'jobs', 'by-crawler', `${key}.json`);
+  const stored = JSON.parse(fs.readFileSync(slice, 'utf8')).jobs as Job[];
+  const proof = await confirmArtificialyJazzHrRetirements(stored, {
+    fetchReceipt: { listingCompletion: 'complete' }, listedPostingIds: ['ListedRole1'],
+  }, { fetchImpl: async () => new Response('Not Found', { status: 404 }) });
+  expect(proof).toHaveLength(1);
+
+  runWriter(mergeArtificialySourceRows(stored, [], proof).mergedTarget, { key, exactProof: proof });
+  const remaining = JSON.parse(fs.readFileSync(slice, 'utf8')).jobs as Job[];
+  expect(remaining.map(({ id }) => id).sort()).toEqual(stored.filter(({ id }) => id !== proof[0].job.id).map(({ id }) => id).sort());
+  expect(expiredSlice(key)).toEqual([expect.objectContaining({
+    id: proof[0].job.id, slug: proof[0].job.slug, title: proof[0].job.title,
+  })]);
 });

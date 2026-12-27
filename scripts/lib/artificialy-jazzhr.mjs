@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { parseBoardJobDetail, parseBoardListings } from './board-job-parser.mjs';
+import { BOARD_LISTING_FULL_PAGE_SIZE, parseBoardJobDetail, parseBoardListings } from './board-job-parser.mjs';
 import {
   createCrawlerFetchReceipt,
   finalizeCrawlerFetchReceipt,
@@ -8,7 +8,7 @@ import {
 import { extractApplytojobListingCandidates } from './prospector/platform-extractors.mjs';
 import { fetchFollowingValidatedRedirectsWithUrl } from './prospector/public-fetch-policy.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { inferArtificialyCanton, isArtificialySwissRelevant } from './artificialy-job-parser.mjs';
+import { inferArtificialyCanton, isArtificialyCloudflareBlockedPage, isArtificialySwissRelevant } from './artificialy-job-parser.mjs';
 
 const ATS_ORIGIN = 'https://artificialy.applytojob.com';
 export const ARTIFICIALY_JAZZHR_LISTING = `${ATS_ORIGIN}/apply/`;
@@ -33,6 +33,7 @@ export async function fetchArtificialyJazzHrListings({ fetchImpl } = {}) {
   const receipt = createCrawlerFetchReceipt({ companyKey: 'artificialy', seedUrls: [ARTIFICIALY_JAZZHR_LISTING] });
   receipt.listingCompletion = 'incomplete';
   let discovered = 0;
+  let listedPostingIds = [];
   let phase = 'listing';
   const read = async (url, validateUrl) => {
     const { response, effectiveUrl } = await fetchFollowingValidatedRedirectsWithUrl(url, {
@@ -47,6 +48,7 @@ export async function fetchArtificialyJazzHrListings({ fetchImpl } = {}) {
   const finish = (items, fetchOutcome, abortKind, fetchDetail = '') => ({
     items,
     discovered,
+    listedPostingIds,
     parsed: items.length,
     fetchOutcome,
     abortKind,
@@ -76,6 +78,7 @@ export async function fetchArtificialyJazzHrListings({ fetchImpl } = {}) {
     ) {
       return finish([], 'selector_miss', 'no-jobs-parsed', 'Artificialy JazzHR tenant listing completeness unproven');
     }
+    listedPostingIds = postingIds;
     receipt.listingCompletion = 'complete';
     phase = 'detail';
     const items = [];
@@ -105,4 +108,55 @@ export async function fetchArtificialyJazzHrListings({ fetchImpl } = {}) {
   } catch (error) {
     return finish([], 'connection_error', 'connection-level-fetch', error.message);
   }
+}
+
+/** Only direct terminal status on an absent, uniquely owned posting can retire it. */
+export async function confirmArtificialyJazzHrRetirements(priorJobs, crawl, { fetchImpl } = {}) {
+  if (crawl.fetchReceipt?.listingCompletion !== 'complete' || !crawl.listedPostingIds?.length) return [];
+  const listed = new Set(crawl.listedPostingIds);
+  if (listed.size !== crawl.listedPostingIds.length || [...listed].some((id) => !/^[A-Za-z0-9_-]{6,64}$/.test(id))) return [];
+  const priorCounts = new Map();
+  const ownerIdCounts = new Map();
+  for (const job of priorJobs) {
+    const postingId = artificialyJazzHrPostingId(job.url);
+    if (postingId) priorCounts.set(postingId, (priorCounts.get(postingId) || 0) + 1);
+    ownerIdCounts.set(job.id, (ownerIdCounts.get(job.id) || 0) + 1);
+  }
+
+  const candidates = priorJobs.filter((job) => {
+    const postingId = artificialyJazzHrPostingId(job.url);
+    return postingId && !listed.has(postingId) && priorCounts.get(postingId) === 1
+      && ownerIdCounts.get(job.id) === 1 && job.companyKey === 'artificialy'
+      && job.id === artificialyJazzHrStableId(postingId) && job.slug
+      && !/[?#]/.test(job.url) && new URL(job.url).href === job.url;
+  });
+  // A larger historical drop than the tenant's single-page proof warrants a review.
+  if (candidates.length >= BOARD_LISTING_FULL_PAGE_SIZE) return [];
+  const proof = [];
+  for (const job of candidates) {
+    const postingId = artificialyJazzHrPostingId(job.url);
+    try {
+      const { response } = await fetchFollowingValidatedRedirectsWithUrl(job.url, {
+        fetchImpl,
+        maxRedirects: 0,
+        validateUrl: (url) => {
+          if (url !== job.url) throw new Error('Unexpected Artificialy JazzHR retirement destination');
+        },
+        requestOptions: { signal: AbortSignal.timeout(12_000) },
+      });
+      if (response.status !== 404 && response.status !== 410) {
+        await response.body?.cancel?.();
+        continue;
+      }
+      const html = await response.text();
+      const detail = parseBoardJobDetail(html);
+      if (response.headers?.get('cf-mitigated') === 'challenge' || isArtificialyCloudflareBlockedPage(html)
+        || (detail.canonicalUrl && artificialyJazzHrPostingId(detail.canonicalUrl) !== postingId)
+        || (detail.title && meetsSourceBodyFloor(detail.description))) continue;
+      proof.push({ definitive: true, job, reason: `jazzhr-exact-http-${response.status}`, status: response.status });
+    } catch {
+      // A transport or identity failure leaves the prior row active.
+    }
+  }
+  return proof;
 }

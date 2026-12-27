@@ -13,6 +13,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   ARTIFICIALY_JAZZHR_LISTING,
   artificialyJazzHrStableId,
+  confirmArtificialyJazzHrRetirements,
   fetchArtificialyJazzHrListings,
 } from '../scripts/lib/artificialy-jazzhr.mjs';
 import {
@@ -293,7 +294,7 @@ describe('dropArtificialyFabricatedText', () => {
   });
 });
 
-describe('Artificialy JazzHR fallback', () => {
+describe('Artificialy JazzHR source', () => {
   const TENANT = ARTIFICIALY_JAZZHR_LISTING;
   const postingUrl = `${TENANT}TestOpaque1/finance-lead`;
   const board = (href = postingUrl) => `
@@ -315,6 +316,7 @@ describe('Artificialy JazzHR fallback', () => {
     const result = await fetchArtificialyJazzHrListings({ fetchImpl });
 
     expect(result.items).toEqual([expect.objectContaining({ applyUrl: postingUrl, location: 'Lugano' })]);
+    expect(result.listedPostingIds).toEqual(['TestOpaque1']);
     expect(result.fetchReceipt).toMatchObject({
       seedUrls: [TENANT], listingCompletion: 'complete', listingTerminalStatus: 200,
       httpStatuses: [{ url: TENANT, status: 200 }, { url: postingUrl, status: 200 }],
@@ -349,16 +351,69 @@ describe('Artificialy JazzHR fallback', () => {
     },
   );
 
-  it('keeps a usable primary discovery and only invokes JazzHR as a fallback', async () => {
-    const legacy = { items: [{ title: 'Legacy job' }] };
-    const fallback = { items: [{ title: 'ATS job' }] };
-    const fetchLegacy = vi.fn().mockResolvedValueOnce(legacy).mockResolvedValueOnce({ items: [] });
-    const fetchJazzHr = vi.fn().mockResolvedValue(fallback);
+  it('polls both sources even when the legacy listing succeeds and isolates failures', async () => {
+    const legacy = { items: [{ title: 'Legacy job' }], discovered: 1, parsed: 1, fetchReceipt: { seedUrls: ['https://www.artificialy.com/company'] } };
+    const ats = { items: [{ title: 'ATS job' }], discovered: 1, parsed: 1, fetchReceipt: { seedUrls: [TENANT] } };
+    const fetchLegacy = vi.fn().mockResolvedValueOnce(legacy).mockRejectedValueOnce(new Error('legacy unavailable'));
+    const fetchJazzHr = vi.fn().mockResolvedValue(ats);
 
-    await expect(fetchArtificialySourceListings({ fetchLegacy, fetchJazzHr })).resolves.toBe(legacy);
-    expect(fetchJazzHr).not.toHaveBeenCalled();
-    await expect(fetchArtificialySourceListings({ fetchLegacy, fetchJazzHr })).resolves.toBe(fallback);
-    expect(fetchJazzHr).toHaveBeenCalledTimes(1);
+    await expect(fetchArtificialySourceListings({ fetchLegacy, fetchJazzHr })).resolves.toMatchObject({
+      items: [...legacy.items, ...ats.items], discovered: 2, parsed: 2,
+      sourceFetchReceipts: { legacy: legacy.fetchReceipt, jazzHr: ats.fetchReceipt },
+    });
+    await expect(fetchArtificialySourceListings({ fetchLegacy, fetchJazzHr })).resolves.toMatchObject({
+      items: ats.items, sourceFetchReceipts: { legacy: { fetchOutcome: 'connection_error' }, jazzHr: ats.fetchReceipt },
+    });
+    expect(fetchJazzHr).toHaveBeenCalledTimes(2);
+  });
+
+  it('retires only uniquely owned exact IDs absent from a complete raw listing', async () => {
+    const liveCrawl = await fetchArtificialyJazzHrListings({
+      fetchImpl: async (url) => new Response(url === TENANT ? board() : detail('Thin body.')),
+    });
+    expect(liveCrawl.items).toEqual([]);
+    expect(liveCrawl.listedPostingIds).toEqual(['TestOpaque1']);
+
+    const prior = (postingId: string) => ({
+      id: artificialyJazzHrStableId(postingId), companyKey: 'artificialy',
+      slug: postingId.toLowerCase(), url: `${TENANT}${postingId}/synthetic-role`,
+    });
+    const listed = prior('TestOpaque1');
+    const gone = prior('testopaque1');
+    const blocked = prior('Blocked123');
+    const limited = prior('Limited123');
+    const redirected = prior('Redirect123');
+    const wrongCanonical = prior('WrongCanon1');
+    const empty = prior('EmptyRole1');
+    const ambiguous = prior('Ambiguous1');
+    const legacy = { ...prior('LegacyRole1'), url: 'https://www.linkedin.com/jobs/view/4462149285/' };
+    const wrongOwner = { ...prior('WrongOwner1'), companyKey: 'different-company' };
+    const notStoredAtsId = { ...prior('WrongStable1'), id: 'legacy-id' };
+    const existing = [listed, gone, blocked, limited, redirected, wrongCanonical, empty, ambiguous,
+      { ...ambiguous, slug: 'second-claim' }, legacy, wrongOwner, notStoredAtsId];
+    const responses = new Map([
+      [gone.url, () => new Response('Gone', { status: 410 })],
+      [blocked.url, () => new Response('Forbidden', { status: 403 })],
+      [limited.url, () => new Response('Rate limited', { status: 429 })],
+      [redirected.url, () => new Response(null, { status: 302, headers: { location: gone.url } })],
+      [wrongCanonical.url, () => new Response(detail(), { status: 404 })],
+      [empty.url, () => new Response('')],
+    ]);
+    const fetchImpl = vi.fn(async (url: string) => {
+      const response = responses.get(url);
+      if (!response) throw new Error(`Unexpected request ${url}`);
+      return response();
+    });
+
+    const closed = await confirmArtificialyJazzHrRetirements(existing, liveCrawl, { fetchImpl });
+    expect(closed).toEqual([{ definitive: true, job: gone, reason: 'jazzhr-exact-http-410', status: 410 }]);
+    expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual([...responses.keys()]);
+    expect(mergeArtificialySourceRows(existing, [], closed).mergedTarget).toEqual(existing.filter((job) => job !== gone));
+
+    fetchImpl.mockClear();
+    const incomplete = await fetchArtificialyJazzHrListings({ fetchImpl: async () => new Response('<title>Artificialy - Career Page</title>') });
+    await expect(confirmArtificialyJazzHrRetirements(existing, incomplete, { fetchImpl })).resolves.toEqual([]);
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it('quarantines cross-provider title matches and preserves legacy offers on an idempotent ATS update', () => {
