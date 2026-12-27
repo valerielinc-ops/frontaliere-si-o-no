@@ -288,7 +288,7 @@ const enComparatori: Record<string, string> = {
  'transport.trainAltTip2': 'You can work/read during the trip',
  'transport.trainAltTip3': 'Affordable monthly passes (Tilo, SBB)',
  'transport.taxDeductions': 'Tax deductions',
- 'transport.taxTip1': 'In Italy the home-to-work trip is not deductible from employment income (art. 51 TUIR)',
+ 'transport.taxTip1': 'Italy (2026 rules): the home-to-work trip is not deductible from income (art. 51 TUIR); passes for local, regional and interregional public transport give a 19% tax credit on up to €250 of spending (art. 15 TUIR): check whether your cross-border pass qualifies',
  'transport.taxTip2': 'Swiss tax at source: work expenses, commuting included, are already in the tariff as a flat amount (art. 85 DFTA)',
  'transport.taxTip3': 'Commuting is deductible only under ordinary assessment in Switzerland: for federal tax up to CHF 3,300 a year (art. 26 DFTA)',
  'transport.taxSources': 'Sources: Swiss Federal Direct Tax Act (Fedlex) and Italian income tax code (Normattiva)',

@@ -288,7 +288,7 @@ const frComparatori: Record<string, string> = {
  'transport.trainAltTip2': 'Vous pouvez travailler/lire pendant le trajet',
  'transport.trainAltTip3': 'Abonnements mensuels avantageux (Tilo, CFF)',
  'transport.taxDeductions': 'Déductions fiscales',
- 'transport.taxTip1': 'En Italie, le trajet domicile-travail n’est pas déductible du revenu salarié (art. 51 TUIR)',
+ 'transport.taxTip1': 'Italie (règles 2026) : le trajet domicile-travail n’est pas déductible du revenu (art. 51 TUIR) ; les abonnements de transport public local, régional et interrégional donnent une réduction d’impôt de 19 % sur 250 € de dépenses au maximum (art. 15 TUIR) : vérifiez si votre abonnement transfrontalier est concerné',
  'transport.taxTip2': 'Impôt à la source suisse : les frais professionnels, trajet compris, figurent déjà dans le barème sous forme de forfait (art. 85 LIFD)',
  'transport.taxTip3': 'Le trajet n’est déductible qu’en taxation ordinaire en Suisse : pour l’impôt fédéral jusqu’à CHF 3 300 par an (art. 26 LIFD)',
  'transport.taxSources': 'Sources : loi fédérale sur l’impôt fédéral direct (Fedlex) et code italien de l’impôt sur le revenu (Normattiva)',

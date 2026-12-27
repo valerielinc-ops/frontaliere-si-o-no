@@ -298,7 +298,7 @@ const translations: Record<string, string> = {
  'transport.trainAltTip2': 'Puoi lavorare/leggere durante il viaggio',
  'transport.trainAltTip3': 'Abbonamenti mensili convenienti (Tilo, SBB)',
  'transport.taxDeductions': 'Deduzioni fiscali',
- 'transport.taxTip1': 'In Italia il tragitto casa-lavoro non si deduce dal reddito da lavoro dipendente (art. 51 TUIR)',
+ 'transport.taxTip1': 'Italia (regole 2026): il tragitto casa-lavoro non si deduce dal reddito (art. 51 TUIR); per gli abbonamenti al trasporto pubblico locale, regionale e interregionale spetta una detrazione del 19% fino a 250 € di spesa (art. 15 TUIR): verifica se il tuo abbonamento transfrontaliero rientra',
  'transport.taxTip2': 'Imposta alla fonte svizzera: le spese professionali, trasporto compreso, sono già nella tariffa come importo forfettario (art. 85 LIFD)',
  'transport.taxTip3': 'Solo con la tassazione ordinaria in Svizzera il trasporto si deduce: per l’imposta federale fino a CHF 3.300 l’anno (art. 26 LIFD)',
  'transport.taxSources': 'Fonti: legge federale sull’imposta federale diretta (Fedlex) e testo unico delle imposte sui redditi (Normattiva)',

@@ -20,7 +20,7 @@ const CHF_TO_EUR = carFuel ? 1 / carFuel.chfPerEur : DEFAULT_EXCHANGE_RATE;
 const toPrice = (value: number): number => Math.round(value * 1000) / 1000;
 
 const LIFD_URL = 'https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/it';
-const TUIR_URL = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art51';
+const TUIR_URL = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art15!vig=2026-12-31';
 
 const EBIKE_PURCHASE_EUR = 2500;
 const EBIKE_AMORTISATION_MONTHS = 60;

@@ -288,7 +288,7 @@ const deComparatori: Record<string, string> = {
  'transport.trainAltTip2': 'Sie können während der Fahrt arbeiten/lesen',
  'transport.trainAltTip3': 'Günstige Monatsabos (Tilo, SBB)',
  'transport.taxDeductions': 'Steuerabzüge',
- 'transport.taxTip1': 'In Italien ist der Arbeitsweg nicht vom Lohneinkommen abziehbar (Art. 51 TUIR)',
+ 'transport.taxTip1': 'Italien (Regeln 2026): Der Arbeitsweg ist nicht vom Einkommen abziehbar (Art. 51 TUIR); für Abonnemente des lokalen, regionalen und überregionalen öffentlichen Verkehrs gibt es 19 % Steuerabzug auf Ausgaben bis 250 € (Art. 15 TUIR): prüfen Sie, ob Ihr grenzüberschreitendes Abo dazu zählt',
  'transport.taxTip2': 'Schweizer Quellensteuer: Berufskosten samt Arbeitsweg sind im Tarif bereits pauschal berücksichtigt (Art. 85 DBG)',
  'transport.taxTip3': 'Nur bei ordentlicher Veranlagung in der Schweiz ist der Arbeitsweg abziehbar: bei der Bundessteuer bis CHF 3300 pro Jahr (Art. 26 DBG)',
  'transport.taxSources': 'Quellen: Bundesgesetz über die direkte Bundessteuer (Fedlex) und italienisches Einkommensteuergesetz (Normattiva)',
