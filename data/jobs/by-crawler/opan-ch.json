@@ -1,16 +1,16 @@
 {
   "crawlerKey": "opan-ch",
-  "assembledAt": "2026-12-26T22:17:15.095Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T11:09:19.919Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "opan-ch-1d7c8cb67168",
-      "slug": "ingegnere-senior-per-la-missione-bamo-per-progetti-infrastrutturali-opan-concept-sa-neuchatel-ne",
+      "slug": "ingegnere-senior-per-la-missione-bamo-per-progetti-infrastrutturali-opan-concept-sa-neuchatel",
       "slugByLocale": {
         "fr": "ingenieur-e-senior-e-pour-mission-de-bamo-pour-les-projets-d-infrastructures-neuchatel-ne",
-        "it": "ingegnere-senior-per-la-missione-bamo-per-progetti-infrastrutturali-opan-concept-sa-neuchatel-ne",
-        "en": "senior-engineer-for-bamo-mission-for-infrastructure-projects-opan-concept-sa-neuchatel-ne",
-        "de": "senior-engineer-fur-bamo-mission-fur-infrastrukturprojekte-opan-concept-sa-neuchatel-ne"
+        "it": "ingegnere-senior-per-la-missione-bamo-per-progetti-infrastrutturali-opan-concept-sa-neuchatel",
+        "en": "senior-engineer-for-bamo-mission-for-infrastructure-projects-opan-concept-sa-neuchatel",
+        "de": "senior-engineer-fur-bamo-mission-fur-infrastrukturprojekte-opan-concept-sa-neuchatel"
       },
       "company": "OPAN concept SA",
       "companyKey": "opan-ch",
@@ -34,7 +34,7 @@
       "url": "https://opan.ch/job/ingenieure-seniore-pour-mission-de-bamo-pour-les-projets-dinfrastructures-6",
       "source": "OPAN concept SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:17:11.086Z",
+      "crawledAt": "2026-12-27T11:09:10.988Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -53,9 +53,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://opan.ch/job/ingenieure-seniore-pour-mission-de-bamo-pour-les-projets-dinfrastructures-6",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 119000,
       "salaryMax": 174500,
       "salarySource": "estimated",
@@ -70,29 +68,38 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:17:11.086Z",
+      "validThrough": "2027-01-26T11:09:10.988Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T22:17:11.086Z",
       "previousSlugsByLocale": {
         "it": [
-          "ingenieur-e-senior-e-pour-mission-de-bamo-pour-les-projets-d-infrastructures-neuchatel-ne"
+          "ingenieur-e-senior-e-pour-mission-de-bamo-pour-les-projets-d-infrastructures-neuchatel-ne",
+          "ingegnere-senior-per-la-missione-bamo-per-progetti-infrastrutturali-opan-concept-sa-neuchatel-ne"
         ],
         "en": [
-          "ingenieur-e-senior-e-pour-mission-de-bamo-pour-les-projets-d-infrastructures-neuchatel-ne"
+          "ingenieur-e-senior-e-pour-mission-de-bamo-pour-les-projets-d-infrastructures-neuchatel-ne",
+          "senior-engineer-for-bamo-mission-for-infrastructure-projects-opan-concept-sa-neuchatel-ne"
         ],
         "de": [
-          "ingenieur-e-senior-e-pour-mission-de-bamo-pour-les-projets-d-infrastructures-neuchatel-ne"
+          "ingenieur-e-senior-e-pour-mission-de-bamo-pour-les-projets-d-infrastructures-neuchatel-ne",
+          "senior-engineer-fur-bamo-mission-fur-infrastrukturprojekte-opan-concept-sa-neuchatel-ne"
         ]
-      }
+      },
+      "previousSlugs": [
+        "ingenieur-e-senior-e-pour-mission-de-bamo-pour-les-projets-d-infrastructures-neuchatel-ne",
+        "ingegnere-senior-per-la-missione-bamo-per-progetti-infrastrutturali-opan-concept-sa-neuchatel-ne",
+        "senior-engineer-for-bamo-mission-for-infrastructure-projects-opan-concept-sa-neuchatel-ne",
+        "senior-engineer-fur-bamo-mission-fur-infrastrukturprojekte-opan-concept-sa-neuchatel-ne"
+      ]
     },
     {
       "id": "opan-ch-dbd8e786b952",
-      "slug": "progettista-di-ingegneria-civile-opan-concept-sa-neuchatel-ne",
+      "slug": "progettista-di-ingegneria-civile-opan-concept-sa-neuchatel",
       "slugByLocale": {
         "fr": "dessinateur-trice-en-genie-civil-neuchatel-ne-opan-ch-ch",
-        "it": "progettista-di-ingegneria-civile-opan-concept-sa-neuchatel-ne",
-        "en": "civil-engineering-designer-opan-concept-sa-neuchatel-ne",
-        "de": "bauingenieurwesen-opan-concept-sa-neuchatel-ne"
+        "it": "progettista-di-ingegneria-civile-opan-concept-sa-neuchatel",
+        "en": "civil-engineering-designer-opan-concept-sa-neuchatel",
+        "de": "bauingenieurwesen-opan-concept-sa-neuchatel"
       },
       "company": "OPAN concept SA",
       "companyKey": "opan-ch",
@@ -116,7 +123,7 @@
       "url": "https://opan.ch/job/dessinateur%c2%b7trice-en-genie-civil",
       "source": "OPAN concept SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:17:11.084Z",
+      "crawledAt": "2026-12-27T11:09:10.987Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -135,9 +142,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://opan.ch/job/dessinateur%c2%b7trice-en-genie-civil",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 68500,
       "salaryMax": 100000,
       "salarySource": "estimated",
@@ -152,20 +157,29 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:17:11.084Z",
+      "validThrough": "2027-03-03T11:09:10.987Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T22:17:11.084Z",
       "previousSlugsByLocale": {
         "it": [
-          "dessinateur-trice-en-genie-civil-neuchatel-ne-opan-ch-ch"
+          "dessinateur-trice-en-genie-civil-neuchatel-ne-opan-ch-ch",
+          "progettista-di-ingegneria-civile-opan-concept-sa-neuchatel-ne"
         ],
         "en": [
-          "dessinateur-trice-en-genie-civil-neuchatel-ne-opan-ch-ch"
+          "dessinateur-trice-en-genie-civil-neuchatel-ne-opan-ch-ch",
+          "civil-engineering-designer-opan-concept-sa-neuchatel-ne"
         ],
         "de": [
-          "dessinateur-trice-en-genie-civil-neuchatel-ne-opan-ch-ch"
+          "dessinateur-trice-en-genie-civil-neuchatel-ne-opan-ch-ch",
+          "bauingenieurwesen-opan-concept-sa-neuchatel-ne"
         ]
-      }
+      },
+      "previousSlugs": [
+        "dessinateur-trice-en-genie-civil-neuchatel-ne-opan-ch-ch",
+        "progettista-di-ingegneria-civile-opan-concept-sa-neuchatel-ne",
+        "civil-engineering-designer-opan-concept-sa-neuchatel-ne",
+        "bauingenieurwesen-opan-concept-sa-neuchatel-ne"
+      ]
     }
   ]
 }
