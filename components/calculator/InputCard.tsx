@@ -761,7 +761,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  <ChevronDown size={14} className="absolute right-3 top-4 text-muted pointer-events-none" />
  </div>
  {effectiveOtherParentWork(inputs) === 'IT' && (
- <p className="text-xs text-subtle leading-relaxed">{t('calc.notes.familyAllowanceDifferential')}</p>
+ <p className="text-xs text-subtle leading-relaxed">{t('calc.notes.familyAllowanceHousehold')}</p>
  )}
  </div>
  )}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_INPUTS } from '../constants';
 import { compareJob, readOfferPrefill, type ComparedJob, type OfferTaxProfile } from '../services/offerComparison';
+import { calculateSimulation } from '../services/calculationService';
 
 const job: ComparedJob = {
   country: 'IT', canton: 'TI', company: '', salary: 0,
@@ -42,6 +43,10 @@ describe('offer comparison', () => {
     const twoIncomes = compareJob({ ...ch, salary: 80_000 }, { ...family, spouseWorks: true }, 1.1, 6, null);
     expect(oneIncome.allowancePending).toBe(false);
     expect(twoIncomes.allowancePending).toBe(true);
+    // L'assegno resta fuori dal confronto fra offerte: il netto italiano non ha l'assegno unico.
+    const simulated = calculateSimulation({ ...DEFAULT_INPUTS, ...family, spouseWorks: true, otherParentWork: 'IT', annualIncomeCHF: 80_000, customExchangeRate: 1.1, ticinoWithholdingTaxYear: 2026 });
+    expect(simulated.itResident.familyAllowance).toBeGreaterThan(0);
+    expect(twoIncomes.netEUR).toBeCloseTo((simulated.itResident.netIncomeAnnual - simulated.itResident.familyAllowance) / simulated.monthsBasis * 1.1, 6);
     expect(twoIncomes.netEUR!).toBeLessThan(oneIncome.netEUR!);
   });
 
