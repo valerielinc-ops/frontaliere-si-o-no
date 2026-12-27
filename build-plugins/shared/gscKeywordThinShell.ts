@@ -51,6 +51,8 @@ interface ThinBodyOpts {
    * interpolated query token.
    */
   companies?: string[];
+  /** Narrow introductory copy for keyword pages scoped to Ticino. */
+  scope?: 'ticino' | 'switzerland';
 }
 
 const PROSE: Record<string, (q: string, listingUrl: string) => string> = {
@@ -62,6 +64,13 @@ const PROSE: Record<string, (q: string, listingUrl: string) => string> = {
     `Unser Job Board indiziert täglich tausende offene Stellen bei Schweizer Unternehmen. Um alle verfügbaren Angebote zu durchsuchen — auch jene, die zu "${q}" passen — öffnen Sie das <a href="${l}">vollständige Job Board</a> mit Filtern nach Kanton, Branche, Vertragsart, Lohnband und Arbeitsort. Die Angebote werden täglich von Arbeitgebern aus Tessin, Graubünden, Zürich, Bern, Basel, Waadt und weiteren Kantonen aktualisiert. Jedes Inserat zeigt Lohn, Vertragsart, Arbeitsort und einen direkten Link zur Webseite des Arbeitgebers.`,
   fr: (q, l) =>
     `Notre job board indexe quotidiennement des milliers de postes ouverts auprès d'entreprises suisses. Pour parcourir toutes les offres disponibles — y compris celles qui correspondent à "${q}" — ouvrez le <a href="${l}">job board complet</a> avec des filtres par canton, secteur, type de contrat, fourchette salariale et lieu. Les offres sont mises à jour quotidiennement par des employeurs au Tessin, dans les Grisons, à Zurich, Berne, Bâle, Vaud et d'autres cantons. Chaque annonce affiche le salaire, le type de contrat, le lieu de travail et un lien direct vers le site de l'employeur.`,
+};
+
+const TICINO_PROSE: Record<string, (q: string, listingUrl: string) => string> = {
+  it: (q, l) => `Questa pagina riassume le offerte abbinate a "${q}" nel Canton Ticino. Per vedere i risultati aggiornati e gli annunci negli altri cantoni svizzeri, apri la <a href="${l}">job board</a> e imposta i filtri disponibili. Gli annunci riportano la sede di lavoro, le informazioni contrattuali pubblicate e il collegamento diretto alla candidatura del datore di lavoro.`,
+  en: (q, l) => `This page summarises openings matching "${q}" in Ticino. To see updated results and listings in other Swiss cantons, open the <a href="${l}">job board</a> and use its available filters. Listings show their work location, the published contract details and a direct link to the employer's application page.`,
+  de: (q, l) => `Diese Seite fasst Stellen im Tessin zusammen, die zu "${q}" passen. Aktuelle Ergebnisse und Angebote aus anderen Schweizer Kantonen finden Sie im <a href="${l}">Job Board</a> mit den verfügbaren Filtern. Die Inserate zeigen Arbeitsort, veröffentlichte Vertragsangaben und den direkten Link zur Bewerbung beim Arbeitgeber.`,
+  fr: (q, l) => `Cette page résume les offres au Tessin correspondant à "${q}". Pour consulter les résultats actualisés et les annonces des autres cantons suisses, ouvrez le <a href="${l}">job board</a> et utilisez ses filtres. Les annonces indiquent le lieu de travail, les informations contractuelles publiées et le lien direct vers la candidature auprès de l'employeur.`,
 };
 
 // Splices real per-URL job facts into the thin paragraph as an extra
@@ -99,7 +108,8 @@ const FACTS: Record<string, (count: number, companies: string[]) => string> = {
  * static-overlay hider catches it for JS-enabled users.
  */
 export function buildGscKeywordThinBody(opts: ThinBodyOpts): string {
-  const proseFn = PROSE[opts.locale] || PROSE.it;
+  const proseTable = opts.scope === 'ticino' ? TICINO_PROSE : PROSE;
+  const proseFn = proseTable[opts.locale] || proseTable.it;
   const prose = proseFn(opts.query, opts.listingUrl);
   const companies = (opts.companies || []).slice(0, 3);
   const factsFn = FACTS[opts.locale] || FACTS.it;

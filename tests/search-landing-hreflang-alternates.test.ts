@@ -408,7 +408,8 @@ describe('search-landing emitters route every hreflang block through the shared 
     expect(src).toMatch(/const hasOwnEligibleLocale = hasSearchLandingEligibleLocale\(matchingJobsByLocale\);/);
     expect(src).toMatch(/if \(!hasOwnEligibleLocale\) continue;/);
     expect(src).toMatch(/if \(matchingJobs\.length < GSC_SEARCH_LANDING_MIN_JOBS\) continue;/);
-    expect(src).toMatch(/if \(matchingJobs\.length < GSC_SEARCH_LANDING_MIN_JOBS\) return;/);
+    expect(src).toMatch(/const allMatchingJobs = validJobs\.filter\(filterFn\);/);
+    expect(src).toMatch(/if \(allMatchingJobs\.length < GSC_SEARCH_LANDING_MIN_JOBS\) return;/);
     expect(src).toMatch(/if \(hasOwnEligibleLocale && ssDemandIndexable\)/);
     expect(src).toMatch(/if \(!_eligibleLocales\.has\(locale\)\) return false;/);
   });
