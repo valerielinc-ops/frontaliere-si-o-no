@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kellerhals-carrard",
-  "assembledAt": "2026-12-26T21:37:45.308Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T09:46:25.040Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "kellerhals-carrard-d2e5eaa39e3e",
@@ -34,7 +34,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2949840",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:37:36.271Z",
+      "crawledAt": "2026-12-27T09:46:14.025Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:37:36.271Z",
+      "validThrough": "2027-03-23T09:46:14.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2949798",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:37:36.150Z",
+      "crawledAt": "2026-12-27T09:46:13.917Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:37:36.150Z",
+      "validThrough": "2027-03-23T09:46:13.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2945538",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:37:36.044Z",
+      "crawledAt": "2026-12-27T09:46:13.804Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -250,7 +250,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:37:36.044Z",
+      "validThrough": "2027-03-23T09:46:13.804Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -284,7 +284,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2915925",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:37:35.926Z",
+      "crawledAt": "2026-12-27T09:46:13.656Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -330,7 +330,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:37:35.926Z",
+      "validThrough": "2027-03-01T09:46:13.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,7 +364,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2868809",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:37:35.786Z",
+      "crawledAt": "2026-12-27T09:46:13.522Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -413,7 +413,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:37:35.786Z",
+      "validThrough": "2027-01-28T09:46:13.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -447,7 +447,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2807915",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:37:35.658Z",
+      "crawledAt": "2026-12-27T09:46:13.382Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -494,6 +494,7 @@
           "Possibilité de rédiger une thèse de doctorat en parallèle"
         ]
       },
+      "needsRetranslation": false,
       "previousSlugs": [
         "research-assistant-research-assistant-50-kellerhals-carrard-basel",
         "assistant-de-recherche-assistant-de-recherche-50-kellerhals-carrard-basel",
@@ -530,7 +531,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:37:35.658Z",
+      "validThrough": "2027-01-26T09:46:13.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -564,7 +565,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2626236",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T21:37:35.516Z",
+      "crawledAt": "2026-12-27T09:46:13.224Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -599,7 +600,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:37:35.516Z",
+      "validThrough": "2027-01-26T09:46:13.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -633,7 +634,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2437629",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:37:35.402Z",
+      "crawledAt": "2026-12-27T09:46:13.101Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -698,7 +699,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:37:35.402Z",
+      "validThrough": "2027-01-26T09:46:13.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -732,7 +733,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2397991",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:37:35.288Z",
+      "crawledAt": "2026-12-27T09:46:12.933Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -781,7 +782,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:37:35.288Z",
+      "validThrough": "2027-01-26T09:46:12.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -815,7 +816,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2303862",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:37:34.987Z",
+      "crawledAt": "2026-12-27T09:46:12.643Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -880,7 +881,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:37:34.987Z",
+      "validThrough": "2027-01-26T09:46:12.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -914,7 +915,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2303637",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:37:34.833Z",
+      "crawledAt": "2026-12-27T09:46:12.495Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -964,7 +965,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:37:34.833Z",
+      "validThrough": "2027-01-26T09:46:12.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -998,7 +999,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2301974",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:37:34.713Z",
+      "crawledAt": "2026-12-27T09:46:12.387Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1054,7 +1055,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:37:34.713Z",
+      "validThrough": "2027-01-26T09:46:12.387Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1088,7 +1089,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2293818",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:37:34.570Z",
+      "crawledAt": "2026-12-27T09:46:12.238Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1157,7 +1158,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:37:34.570Z",
+      "validThrough": "2027-01-26T09:46:12.238Z",
       "validThroughSource": "last-observed-window"
     }
   ]
