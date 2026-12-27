@@ -25,7 +25,10 @@ on:
       - 'scripts/create-article.mjs'
       - 'functions/src/lib/applicationConsent.js'
       - 'scripts/ci/expired-archive-*.mjs'
+      - 'scripts/ci/host-heartbeat.sh'
+      - 'scripts/ci/prepare-fleet-ledger-migration.mjs'
       - 'scripts/ci/crawler-group-launcher.mjs'
+      - 'scripts/ci/crawler-wave-plan.mjs'
       - 'scripts/ci/check-cron-count-literals.mjs'
       - 'scripts/ci/apply-checkout-profiles.mjs'
       - 'scripts/ci/checkout-profile-analyzer.mjs'
@@ -40,57 +43,98 @@ on:
       - 'scripts/lib/expired-archive-lane.mjs'
       - 'scripts/lib/expired-jobs-archive.mjs'
       - 'scripts/lib/crawler-generation-*.mjs'
+      - 'scripts/crawler-generation-barrier-shadow.mjs'
       - 'scripts/crawler-group-generation-finalizer.mjs'
+      - 'scripts/dev/bench-post-walk-incremental-memory.mjs'
       - 'scripts/generate-crawler-group-workflows.mjs'
       - 'scripts/lib/deploy-*.sh'
       - 'scripts/lib/crawler-retranslation-baseline.mjs'
       - 'scripts/lib/dedicated-crawler-common.mjs'
       - 'scripts/lib/drop-fabricated-description.mjs'
       - 'scripts/lib/git-commit-data.sh'
+      - 'scripts/lib/all-known-job-slugs-store.mjs'
+      - 'scripts/lib/compat-path-safety.mjs'
+      - 'scripts/lib/crawler-generation-contract.mjs'
+      - 'scripts/lib/crawler-wave-schedule.mjs'
+      - 'scripts/lib/expired-job-edge-dataset.mjs'
+      - 'scripts/lib/html-attr.mjs'
+      - 'scripts/lib/lindenhofgruppe-job-parser.mjs'
+      - 'scripts/lib/loop-fleet-ledger-index.mjs'
+      - 'scripts/lib/main-push-guard.mjs'
       - 'scripts/lib/old-history-guard.mjs'
       - 'scripts/lib/open-data-refresh-pr.sh'
       - 'scripts/lib/prompt-placeholder-guard.mjs'
       - 'scripts/lib/published-slug-stability.mjs'
+      - 'scripts/lib/push-article-shard-incremental.sh'
       - 'scripts/lib/push-section-shard.sh'
+      - 'scripts/lib/related-search-output-limit.mjs'
+      - 'scripts/lib/residential-page-store.mjs'
       - 'scripts/lib/section-tree-layout-registry.mjs'
       - 'scripts/lib/section-tree-layout-stage.mjs'
       - 'scripts/lib/shard-git-helpers.sh'
+      - 'scripts/lib/spital-uster-job-parser.mjs'
       - 'scripts/lib/source-comments.mjs'
       - 'scripts/lib/ticino-tree-fanout.sh'
+      - 'scripts/lib/unispital-basel-job-parser.mjs'
       - 'scripts/lib/unescape-ts-string.mjs'
+      - 'scripts/lib/usz-job-parser.mjs'
       - 'scripts/lib/weisse-arena-job-parser.mjs'
+      - 'scripts/lib/workday-wave-store.mjs'
+      - 'scripts/residential/**'
+      - 'scripts/snapshot-border-wait-history.mjs'
       - 'scripts/update-volg-jobs.mjs'
       - 'scripts/update-weisse-arena-jobs.mjs'
       - 'tests/backfill-expired-route-preservation.test.ts'
       - 'tests/article-fabrication-guard.test.ts'
       - 'tests/article-hero-image-integrity.test.ts'
       - 'tests/article-news-title-invariant.test.ts'
+      - 'tests/article-prompt-placeholder-robots.test.ts'
+      - 'tests/article-shard-monotonic-push.test.ts'
       - 'tests/assisted-application-privacy-preflight.test.ts'
       - 'tests/border-wait-og-webcam.test.ts'
       - 'tests/border-wait-pages.test.ts'
+      - 'tests/border-wait-snapshot-script.test.ts'
+      - 'tests/bridge-locale-emit-filter.test.ts'
+      - 'tests/build-plugins/expired-own-slug-served-routes.test.ts'
+      - 'tests/build-plugins/expired-sitemap-current-address-render.test.ts'
       - 'tests/build-plugins/job-board-hub-output.test.ts'
       - 'tests/build-plugins/job-canon-active-owner-render.test.ts'
       - 'tests/check-cron-count-literals.test.ts'
       - 'tests/checkout-sparse-profiles.test.ts'
+      - 'tests/crawler-generation-barrier-shadow.test.ts'
+      - 'tests/crawler-group-early-commit.test.ts'
       - 'tests/crawler-group-generation-finalizer.test.ts'
       - 'tests/deploy-cdn-ordering-gate.test.ts'
+      - 'tests/deploy-host-heartbeat.test.ts'
       - 'tests/events-derived-dataset-reconcile.test.ts'
       - 'tests/evergreen-pool-consumption.test.ts'
+      - 'tests/expired-archive-ledger.test.ts'
       - 'tests/expired-archive-lane.test.ts'
+      - 'tests/expired-archive-revision.test.ts'
+      - 'tests/expired-sweep-parse-once.test.ts'
+      - 'tests/expired-sweep-route-claims-cost.test.ts'
       - 'tests/fleet-ledger-maintenance.test.ts'
       - 'tests/generate-crawler-group-workflows.test.ts'
       - 'tests/generated-content-parses.test.ts'
       - 'tests/git-commit-data-append-only-sets.test.ts'
       - 'tests/git-commit-data-grouped-isolation.test.ts'
+      - 'tests/git-commit-data-job-slice-ceiling.test.ts'
       - 'tests/job-stats-history-store.test.ts'
+      - 'tests/legacy-redirects-shard-ownership.test.ts'
       - 'tests/live-data-test-guard.test.ts'
+      - 'tests/mid-plugins-equivalence.test.ts'
       - 'tests/old-history-guard.test.ts'
       - 'tests/open-data-refresh-checkout.test.ts'
+      - 'tests/post-walk-incremental-memory.test.ts'
+      - 'tests/prepare-fleet-ledger-migration.test.ts'
       - 'tests/pharmacy-directory-pages.test.ts'
+      - 'tests/profession-city-demand-protection.test.ts'
       - 'tests/profession-city-floor.test.ts'
+      - 'tests/prospective-custom-publication.test.ts'
       - 'tests/public-admin-canton-pages.test.ts'
       - 'tests/public-employer-hub.test.ts'
       - 'tests/r2-calls-bounded.test.ts'
+      - 'tests/render-article-pages-single-vs-full.test.ts'
       - 'tests/run-related-tests-selection.test.ts'
       - 'tests/search-console-compat.test.ts'
       - 'tests/scripts/prompt-placeholder-guard.test.ts'
@@ -101,12 +145,15 @@ on:
       - 'tests/shard-git-helpers.test.ts'
       - 'tests/shard-retained-pages.test.ts'
       - 'tests/sitemap-jobs-dist-truth.test.ts'
+      - 'tests/tests-push-main-data-filter.test.ts'
       - 'tests/translation-schedule-run-v2.test.ts'
       - 'tests/translation-state-drainer-v2.test.ts'
       - 'tests/translation-state-store-v2.test.ts'
       - 'tests/technical-operations-audit.test.ts'
+      - 'tests/ti-sector-hub-canton-scope.test.ts'
       - 'tests/volg-crawler.test.ts'
       - 'tests/weisse-arena-crawler.test.ts'
+      - 'tests/workday-wave-store.test.ts'
       - 'vitest.config.ts'
       - 'scripts/ci/vitest-slow-test-exclusions.mjs'
       - 'tests/publication-safety-vitest-workflow.test.ts'
@@ -151,33 +198,54 @@ jobs:
             tests/article-fabrication-guard.test.ts \
             tests/article-hero-image-integrity.test.ts \
             tests/article-news-title-invariant.test.ts \
+            tests/article-prompt-placeholder-robots.test.ts \
+            tests/article-shard-monotonic-push.test.ts \
             tests/assisted-application-privacy-preflight.test.ts \
             tests/backfill-expired-route-preservation.test.ts \
             tests/border-wait-og-webcam.test.ts \
             tests/border-wait-pages.test.ts \
+            tests/border-wait-snapshot-script.test.ts \
+            tests/bridge-locale-emit-filter.test.ts \
+            tests/build-plugins/expired-own-slug-served-routes.test.ts \
+            tests/build-plugins/expired-sitemap-current-address-render.test.ts \
             tests/build-plugins/job-board-hub-output.test.ts \
             tests/build-plugins/job-canon-active-owner-render.test.ts \
             tests/check-cron-count-literals.test.ts \
             tests/checkout-sparse-profiles.test.ts \
+            tests/crawler-generation-barrier-shadow.test.ts \
+            tests/crawler-group-early-commit.test.ts \
             tests/crawler-group-generation-finalizer.test.ts \
             tests/deploy-cdn-ordering-gate.test.ts \
+            tests/deploy-host-heartbeat.test.ts \
             tests/events-derived-dataset-reconcile.test.ts \
             tests/evergreen-pool-consumption.test.ts \
+            tests/expired-archive-ledger.test.ts \
             tests/expired-archive-lane.test.ts \
+            tests/expired-archive-revision.test.ts \
+            tests/expired-sweep-parse-once.test.ts \
+            tests/expired-sweep-route-claims-cost.test.ts \
             tests/fleet-ledger-maintenance.test.ts \
             tests/generate-crawler-group-workflows.test.ts \
             tests/generated-content-parses.test.ts \
             tests/git-commit-data-append-only-sets.test.ts \
             tests/git-commit-data-grouped-isolation.test.ts \
+            tests/git-commit-data-job-slice-ceiling.test.ts \
             tests/job-stats-history-store.test.ts \
+            tests/legacy-redirects-shard-ownership.test.ts \
             tests/live-data-test-guard.test.ts \
+            tests/mid-plugins-equivalence.test.ts \
             tests/old-history-guard.test.ts \
             tests/open-data-refresh-checkout.test.ts \
+            tests/post-walk-incremental-memory.test.ts \
+            tests/prepare-fleet-ledger-migration.test.ts \
             tests/pharmacy-directory-pages.test.ts \
+            tests/profession-city-demand-protection.test.ts \
             tests/profession-city-floor.test.ts \
+            tests/prospective-custom-publication.test.ts \
             tests/public-admin-canton-pages.test.ts \
             tests/public-employer-hub.test.ts \
             tests/r2-calls-bounded.test.ts \
+            tests/render-article-pages-single-vs-full.test.ts \
             tests/run-related-tests-selection.test.ts \
             tests/search-console-compat.test.ts \
             tests/scripts/prompt-placeholder-guard.test.ts \
@@ -188,13 +256,16 @@ jobs:
             tests/shard-git-helpers.test.ts \
             tests/shard-retained-pages.test.ts \
             tests/sitemap-jobs-dist-truth.test.ts \
+            tests/tests-push-main-data-filter.test.ts \
             tests/technical-operations-audit.test.ts \
+            tests/ti-sector-hub-canton-scope.test.ts \
             tests/translation-schedule-run-v2.test.ts \
             tests/translation-state-drainer-v2.test.ts \
             tests/translation-state-store-v2.test.ts \
             tests/volg-crawler.test.ts \
             tests/weisse-arena-crawler.test.ts \
-            --reporter=dot 2>&1 | tee "$RUNNER_TEMP/publication-safety-vitest.log"
+            tests/workday-wave-store.test.ts \
+            --reporter=dot --hookTimeout=60000 2>&1 | tee "$RUNNER_TEMP/publication-safety-vitest.log"
 
       - name: Open or update an issue when safety tests fail
         if: always() && (steps.install.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
