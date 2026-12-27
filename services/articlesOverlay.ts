@@ -110,9 +110,11 @@ interface OverlayIndex {
   oldest: string | null;
 }
 
-/** One fetch of a published index URL. `null` on any problem. */
-async function fetchIndexUrl(url: string): Promise<OverlayIndex | null> {
-  const controller = new AbortController();
+/**
+ * One fetch of a published index URL. `null` on any problem. Only the timeout
+ * aborts `controller`, so a caller that passes its own can tell it apart.
+ */
+async function fetchIndexUrl(url: string, controller = new AbortController()): Promise<OverlayIndex | null> {
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(url, { signal: controller.signal });
@@ -202,6 +204,23 @@ async function fetchPublishedArticleCount(section: OverlaySection): Promise<numb
 }
 
 /**
+ * The complete index, read once. The rotating URL first; the bare one only when
+ * that read fails or is behind `expectedTotal`, because the file is megabytes.
+ * A read cut off by the timeout is not repeated: on the slow line that caused it
+ * a second one would mostly keep the window's rows waiting twice as long.
+ */
+async function fetchFullIndex(path: string, expectedTotal: number): Promise<OverlayIndex | null> {
+  const bareUrl = cdnDataUrl(path);
+  const deadline = new AbortController();
+  const rotated = await fetchIndexUrl(cdnFreshUrl(bareUrl), deadline);
+  if (rotated && rotated.total >= expectedTotal) return rotated;
+  if (!rotated && deadline.signal.aborted) return null;
+  const bare = await fetchIndexUrl(bareUrl);
+  if (!rotated || !bare) return rotated ?? bare;
+  return bare.articles.length > rotated.articles.length ? bare : rotated;
+}
+
+/**
  * Fetch the overlay for one section+locale. Resolves to `[]` on any problem.
  *
  * `bundledCount` — how many articles this build shipped — turns the published
@@ -218,12 +237,17 @@ async function fetchPublishedArticleCount(section: OverlaySection): Promise<numb
  * bundle, even if the recent index has already published that newer total but
  * is still missing one of its rows. Omit `bundledCount` to keep the old
  * behaviour.
+ *
+ * `bundledIds` lets both counts see what the window already covers: without it
+ * one article newer than the bundle downloads the complete index, although the
+ * window already carries it.
  */
 export async function fetchArticleOverlay(
   section: OverlaySection,
   locale: Locale,
   bundledCount?: number,
   bundledNewest?: string,
+  bundledIds?: ReadonlySet<string>,
 ): Promise<OverlayArticle[]> {
   const [recent, publishedCount] = await Promise.all([
     fetchIndex(`/data/blog-index-${section}-${locale}.json`),
@@ -240,19 +264,26 @@ export async function fetchArticleOverlay(
   // window's oldest entry, the window starts after the bundle ends and there
   // is provably something in between, whatever the counts say. `oldest` is
   // published for exactly this.
-  const countSaysGap =
-    typeof bundledCount === 'number' && bundledCount + recent.articles.length < recent.total;
+  const freshInWindow = bundledIds
+    ? recent.articles.filter((article) => !bundledIds.has(article.id)).length
+    : null;
+  const countSaysGap = typeof bundledCount === 'number'
+    && bundledCount + (freshInWindow ?? recent.articles.length) < recent.total;
   const dateSaysGap =
     typeof bundledNewest === 'string' && recent.oldest !== null && bundledNewest < recent.oldest;
   // The recent index can report the publisher's current total while still
   // missing a row during a cross-surface handoff. Compare the manifest with
-  // the client bundle before accepting that result; `recent.total` alone
-  // cannot prove that every published row is present in the recent index.
-  const manifestSaysGap =
-    typeof bundledCount === 'number' && publishedCount !== null && publishedCount > bundledCount;
+  // the client bundle plus the window's new rows before accepting that result;
+  // `recent.total` alone cannot prove that every published row is present in
+  // the recent index.
+  const manifestSaysGap = typeof bundledCount === 'number' && publishedCount !== null
+    && publishedCount > bundledCount + (freshInWindow ?? 0);
 
   if (countSaysGap || dateSaysGap || manifestSaysGap) {
-    const full = await fetchIndex(`/data/blog-index-${section}-${locale}-full.json`);
+    const full = await fetchFullIndex(
+      `/data/blog-index-${section}-${locale}-full.json`,
+      Math.max(recent.total, publishedCount ?? 0),
+    );
     // Still fail-open: a missing or malformed full index leaves the window's
     // entries in place rather than dropping the overlay altogether.
     if (full && full.articles.length > recent.articles.length) return full.articles;

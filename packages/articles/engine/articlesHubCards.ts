@@ -151,16 +151,18 @@ function stripHubMarkdown(value: string): string {
 const ROOT_BLOG_IMAGE = /^(?:https:\/\/(?:cdn\.)?frontaliereticino\.ch)?\/images\/blog\/([^/?#\s]+)\.(?:webp|png|jpe?g|avif)$/i;
 
 /**
- * `srcset` over the two files that already exist per hero: nothing is encoded
- * at build time. The thumbnail URL is absolute on the CDN, where the deploy
- * offloads it. A missing thumbnail would leave a broken card (the browser does
- * not fall back to `src` by itself), hence the `onerror`.
+ * `srcset` with the 480w thumbnail alone: nothing is encoded at build time, and
+ * a high-density phone offered the 1200w file as well takes it for every card.
+ * `src` stays the 1200w hero, for crawlers and as the fallback. The thumbnail
+ * URL is absolute on the CDN, where the deploy offloads it. A missing thumbnail
+ * would leave a broken card (the browser does not fall back to `src` by itself),
+ * hence the `onerror`.
  */
 function cardSrcSetAttrs(image: string): string {
   const base = ROOT_BLOG_IMAGE.exec(image)?.[1];
   if (!base) return '';
   // Grid: one column, two from 640px, three from 1024px inside a 56rem shell.
-  return ` srcset="${CDN_BLOG_BASE}/thumbnails/${base}-480w.webp 480w, ${image} 1200w"`
+  return ` srcset="${CDN_BLOG_BASE}/thumbnails/${base}-480w.webp 480w"`
     + ' sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"'
     + ` onerror="this.onerror=null;this.removeAttribute('srcset')"`;
 }
@@ -280,6 +282,21 @@ export function renderArticleHubGridBlock(cardsHtml: string, headingLocale: stri
 const TRAILING_EMPTY_SKELETON = /<div style="[^"]*"><\/div>$/;
 
 /**
+ * The head of a refreshed landing is the live copy's, not this render's: an
+ * image preload written for a card of an older grid stays there and downloads at
+ * high priority a picture the page no longer shows. Only the hero's preload is
+ * kept. No hero found → nothing is touched.
+ */
+function dropStaleCardPreloads(html: string): string {
+  const hero = /<img class="s-zYpvpO" src="([^"]+)"/.exec(html)?.[1];
+  if (!hero) return html;
+  return html.replace(
+    /\s*<link rel="preload" as="image"[^>]*\bhref="([^"]+)"[^>]*>/g,
+    (tag, href: string) => (href.includes('/images/blog/') && href !== hero ? '' : tag),
+  );
+}
+
+/**
  * Put the grid on a landing page — refreshing it when present, CREATING it
  * when it is not.
  *
@@ -317,13 +334,16 @@ export function ensureArticleHubCards(
   // Marker present → this is a refresh, and an unbalanced grid must still
   // refuse rather than fall through to the insert path (which would leave the
   // broken grid in place AND add a second one).
-  if (html.includes(GRID_OPEN)) return replaceArticleHubCards(html, cardsHtml);
+  if (html.includes(GRID_OPEN)) {
+    const refreshed = replaceArticleHubCards(html, cardsHtml);
+    return refreshed === null ? null : dropStaleCardPreloads(refreshed);
+  }
 
   const at = html.lastIndexOf(ARTICLE_HUB_SHELL_NAV_OPEN);
   if (at === -1) return null;
 
   const head = html.slice(0, at).replace(TRAILING_EMPTY_SKELETON, '');
-  return head + renderArticleHubGridBlock(cardsHtml, headingLocale) + html.slice(at);
+  return dropStaleCardPreloads(head + renderArticleHubGridBlock(cardsHtml, headingLocale) + html.slice(at));
 }
 
 /**
