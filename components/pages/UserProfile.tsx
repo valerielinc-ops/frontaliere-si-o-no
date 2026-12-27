@@ -35,7 +35,7 @@ import { useTranslation, type Locale, setLocale as setGlobalLocale, getLocale, L
 import { buildPath, ensureJobSlugMapLoaded, getApplicationConciergePath } from '@/services/router';
 import { fetchApplicationConciergeServices, type ApplicationConciergeService } from '@/services/applicationConciergeService';
 import { loadSavedJobs, SAVED_JOBS_CHANGED_EVENT, type SavedJobEntry } from '@/services/savedJobsService';
-import { fetchAllJobs } from '@/services/jobsService';
+import { fetchActiveJobIds } from '@/services/jobsService';
 import SubscriptionPreferencesController from '@/components/preferences/SubscriptionPreferencesController';
 import ResidenceLocationInput from '@/components/community/ResidenceLocationInput';
 import { useAuth, getUserDisplayName, getUserPhotoURL, promptOneTap, renderGoogleButtonWithReadiness, cancelOneTap, deleteCurrentUser, signInWithFacebook, reAuthFacebook, getLinkedProviders, getAuthEmail, consumeFacebookProfilePrefill, eagerAuth, signInWithLinkedIn } from '@/services/authService';
@@ -662,16 +662,15 @@ const UserProfile: React.FC = () => {
    let cancelled = false;
    (async () => {
      try {
-       const all = await fetchAllJobs(locale as Locale);
+       const ids = await fetchActiveJobIds();
        if (cancelled) return;
- const activeIds = all.map((j) => j.id).filter((id): id is string => typeof id === 'string');
- setActiveSavedJobIds(new Set(activeIds));
+       setActiveSavedJobIds(ids);
      } catch {
        // best-effort: no expired badges rather than a broken section.
      }
    })();
    return () => { cancelled = true; };
- }, [savedJobs.length, locale]);
+ }, [savedJobs.length]);
  // The "my applications" links resolve their canton section from the job slug
  // map (buildPath → getJobMetaForSlug). Ensure it is loaded so an applied
  // non-TI job links to /cerca-lavoro-<canton>/… instead of the legacy TI

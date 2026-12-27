@@ -841,6 +841,8 @@ const translations: Record<string, string> = {
  'jobBoard.contract.fixedTerm': 'Tempo determinato',
  'jobBoard.resultsCount': '{count} offerte trovate',
  'jobBoard.loadingResults': 'Caricamento offerte…',
+ 'jobBoard.catalog.failed': 'Non siamo riusciti a caricare tutti gli annunci: ne vedi solo una parte.',
+ 'jobBoard.catalog.retry': 'Riprova',
  'jobBoard.loading.aria': 'Caricamento delle offerte in corso',
  'jobBoard.loading.step1': 'Cerchiamo le offerte migliori in Svizzera…',
  'jobBoard.loading.step2': 'Confrontiamo gli stipendi netti per frontalieri…',

@@ -21,9 +21,11 @@
 // anything the page paints with. The map's entire job is to rank a 4-card strip
 // that renders below the fold and only when 3+ matches exist.
 //
-// Fetching it instead moves it off the critical path (the file is copied to
-// dist/data/ by build-plugins/adminDataPlugin.ts, which drops the single-view
-// entries, then served from the CDN by the deploy's `cp -r dist/data` + offload).
+// Fetching it instead moves it off the critical path. The browser reads one file
+// per locale holding only that locale's live jobs, written to dist/data/ by
+// build-plugins/localeJobsSplitPlugin.ts and served from the CDN by the deploy's
+// `cp -r dist/data` + offload. The complete map is still published by
+// build-plugins/adminDataPlugin.ts for chunks already in a browser's cache.
 //
 // FAIL-SOFT: every failure path resolves to `{}`. getTrendingByLocation()
 // returns [] for an empty map and TrendingSection only renders at 3+ jobs, so a
@@ -43,13 +45,15 @@
 import { cdnDataUrl } from './cdnDataBase';
 
 /** Same-origin path; cdnDataUrl() resolves it to the CDN when offloaded. */
-export const JOB_POPULARITY_DATA_URL = '/data/job-popularity.json';
+export function jobPopularityDataUrl(locale: string): string {
+  return `/data/job-popularity-${locale}.json`;
+}
 
 /** Stable identity for "not loaded yet" — reused so React memo deps don't churn. */
 export const EMPTY_JOB_POPULARITY: Record<string, number> = Object.freeze({});
 
-let cached: Record<string, number> | null = null;
-let inFlight: Promise<Record<string, number>> | null = null;
+const cached = new Map<string, Record<string, number>>();
+const inFlight = new Map<string, Promise<Record<string, number>>>();
 
 /**
  * Keep only finite positive view counts.
@@ -81,35 +85,39 @@ function sanitize(raw: Record<string, unknown>): Record<string, number> {
 }
 
 /**
- * Load the popularity map. Cached after the first successful load; concurrent
- * callers share one request. Never throws.
+ * Load one locale's popularity map. Cached after the first successful load;
+ * concurrent callers share one request. Never throws.
  */
-export async function loadJobPopularity(): Promise<Record<string, number>> {
-  if (cached) return cached;
-  if (inFlight) return inFlight;
+export async function loadJobPopularity(locale: string): Promise<Record<string, number>> {
+  const loaded = cached.get(locale);
+  if (loaded) return loaded;
+  const pending = inFlight.get(locale);
+  if (pending) return pending;
 
-  inFlight = (async (): Promise<Record<string, number>> => {
+  const request = (async (): Promise<Record<string, number>> => {
     try {
-      const res = await fetch(cdnDataUrl(JOB_POPULARITY_DATA_URL));
+      const res = await fetch(cdnDataUrl(jobPopularityDataUrl(locale)));
       if (!res.ok) return {};
       const data: unknown = await res.json();
       // Guard the shape: a 200 serving an HTML error page (or the array shape of
       // a different data file) must not be handed to the scorer as a map.
       if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
-      cached = sanitize(data as Record<string, unknown>);
-      return cached;
+      const map = sanitize(data as Record<string, unknown>);
+      cached.set(locale, map);
+      return map;
     } catch {
       return {};
     } finally {
-      inFlight = null;
+      inFlight.delete(locale);
     }
   })();
 
-  return inFlight;
+  inFlight.set(locale, request);
+  return request;
 }
 
 /** Test-only: drop the module-level cache between cases. */
 export function __resetJobPopularityCache(): void {
-  cached = null;
-  inFlight = null;
+  cached.clear();
+  inFlight.clear();
 }

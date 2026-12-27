@@ -805,6 +805,8 @@ const deCore: Record<string, string> = {
  'jobBoard.contract.fixedTerm': 'Befristet',
  'jobBoard.resultsCount': '{count} Angebote gefunden',
  'jobBoard.loadingResults': 'Angebote werden geladen…',
+ 'jobBoard.catalog.failed': 'Nicht alle Stellenanzeigen konnten geladen werden: Sie sehen nur einen Teil davon.',
+ 'jobBoard.catalog.retry': 'Erneut versuchen',
  'jobBoard.loading.aria': 'Stellenangebote werden geladen',
  'jobBoard.loading.step1': 'Wir suchen die besten Stellen in der Schweiz…',
  'jobBoard.loading.step2': 'Wir vergleichen Nettolöhne für Grenzgänger…',
