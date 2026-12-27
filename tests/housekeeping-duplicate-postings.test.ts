@@ -119,3 +119,83 @@ describe('one source, two numbers, two texts (#23573)', () => {
     expect(removed.map(({ loser }) => loser)).toEqual([north]);
   });
 });
+
+describe('a source that renumbers its adverts at every crawl (#23573)', () => {
+  // Invented advert, restamped night after night: new number, date, counter, punctuation.
+  const copy = (night: number) => ({
+    url: `https://careers.example-rail.test/jobs/example-clerk/${String(7000000 + night)}`,
+    title: 'Example Clerk', company: 'Example Rail AG', location: 'Bern',
+    postalCode: '3000', streetAddress: 'Example Street 1', crawledAt: daysAgo(30 - night),
+    description: `<p>Online since ${night} ${night < 15 ? 'November' : 'December'} 2026 &ndash; ${night * 17} views${night % 2 ? '!' : '.'}</p>`
+      + `<p>Updated ${String(night).padStart(2, '0')}.12.2026 at 0${night % 10}:15, ${night} applications.</p>`
+      + '<p>Keeps the invented ledgers, workload 80%.</p>',
+  });
+
+  it('keeps the newest copy only, however many nights have passed', () => {
+    const nights = Array.from({ length: 30 }, (_, night) => copy(night + 1));
+    const { kept, removed } = dropHousekeepingDuplicatePostings(nights);
+
+    expect(kept).toEqual([nights.at(-1)]);
+    expect(removed).toHaveLength(29);
+  });
+
+  it('still keeps two adverts whose words differ', () => {
+    // Built once: `crawledAt` reads the clock at every call.
+    const first = copy(1);
+    const other = { ...first, url: copy(2).url, description: 'Keeps the invented timetables, reference 9.' };
+
+    expect(dropHousekeepingDuplicatePostings([first, other]).kept).toEqual([first, other]);
+  });
+
+  it.each([
+    ['the workload', 'Workload 60%.', 'Workload 100%.'],
+    ['the school cycle', 'Teacher for Zyklus 1.', 'Teacher for Zyklus 2.'],
+    ['the language level', 'German at level B2.', 'German at level C1.'],
+    ['the salary', 'Pay CHF 525.55 per week.', 'Pay CHF 1’384.71 per week.'],
+  ])('still keeps two adverts that differ only in %s', (_label, one, two) => {
+    const first = { ...copy(1), description: one };
+    const second = { ...first, url: copy(2).url, description: two };
+
+    expect(dropHousekeepingDuplicatePostings([first, second]).kept).toEqual([first, second]);
+  });
+
+  it.each([
+    ['dates', 'Online since Monday, 2 November 2026.', 'Online since Tuesday, 3 November 2026.'],
+    ['numeric dates and times', 'Stand 2026-11-02T08:00:00Z, 11.11.26.', 'Stand 2026-12-03T21:45:10Z, 15.12.2026.'],
+    ['ages and counters', '3 days ago, Views: 41, vor 2 Tagen.', '4 days ago, Views: 977, vor 5 Tagen.'],
+  ])('reads two restamped copies as one: %s', (_label, one, two) => {
+    const first = { ...copy(1), description: `Keeps the invented ledgers. ${one}` };
+    const second = { ...first, url: copy(2).url, description: `Keeps the invented ledgers. ${two}` };
+
+    expect(dropHousekeepingDuplicatePostings([first, second]).kept).toHaveLength(1);
+  });
+});
+
+describe('advert numbers shorter than the shared URL key reads (#23573)', () => {
+  const advert = (url: string, description: string) => ({
+    url, description, title: 'Example Teacher', company: 'Example Canton', location: 'Geneva',
+    postalCode: '1200', streetAddress: 'Example Street 2', crawledAt: daysAgo(1),
+  });
+  const base = 'https://jobs.example-canton.test';
+
+  it.each([
+    ['a path segment', `${base}/offers/1001`, `${base}/offers/1002`],
+    ['a slug suffix', `${base}/detail/example-teacher-1884`, `${base}/detail/example-teacher-1885`],
+    ['a query parameter', `${base}/detail?jobid=1001`, `${base}/detail?jobid=1002`],
+  ])('tells two adverts apart by %s', (_label, first, second) => {
+    const pair = [advert(first, 'Teaches the invented morning class.'), advert(second, 'Teaches the invented evening class.')];
+
+    expect(dropHousekeepingDuplicatePostings(pair).kept).toEqual(pair);
+  });
+
+  it('still merges two languages of one number, and pages without any number', () => {
+    for (const [first, second] of [
+      [`${base}/de/offers/1001`, `${base}/fr/offres/1001`],
+      [`${base}/de/example-teacher`, `${base}/fr/example-teacher`],
+    ]) {
+      const pair = [advert(first, 'Unterrichtet die erfundene Klasse.'), advert(second, 'Enseigne la classe inventée.')];
+
+      expect(dropHousekeepingDuplicatePostings(pair).kept).toHaveLength(1);
+    }
+  });
+});

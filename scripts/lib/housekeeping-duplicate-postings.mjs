@@ -24,8 +24,9 @@
  * pass removed some 500 adverts that the next crawl brought back, their
  * addresses redirected to a twin meanwhile (#23573). Two adverts that one
  * source numbers differently AND describes differently are distinct, whatever
- * else they share. With the same text, or none to compare, the full workplace
- * still proves a repost.
+ * else they share. With the same words and numbers, or none to compare, the full
+ * workplace still proves a repost: punctuation, dates, times and counters do not
+ * count.
  *
  * The newest `crawledAt` wins, as before.
  */
@@ -66,21 +67,77 @@ export function housekeepingDuplicateKeys(job) {
   return keys;
 }
 
+/**
+ * A number under the six digits the shared URL key asks for (`…/offres/2544`,
+ * `…-im-service-1884`, `?jobid=1001`). Read here only: that key is persisted.
+ */
+function shortAdvertNumber({ pathname, search }) {
+  const number = pathname.replace(/\/+$/, '').match(/[/_-](\d{3,5})$/)?.[1]
+    ?? search.match(/[?&][\w-]*(?:id|job|nr)=(\d{3,5})(?:&|$)/i)?.[1];
+  return number ? `num:${number}` : null;
+}
+
 /** The number the source gives an advert, with the host that gives it; null when the URL has none. */
 function sourceAdvert(job) {
   const url = String(job?.url || '');
-  const id = mergeUrlKey(url);
-  // `url:` is the whole address, not a number: two languages of one page differ there too.
-  if (!id || id.startsWith('url:')) return null;
+  const key = mergeUrlKey(url);
+  if (!key) return null;
   try {
-    return { host: new URL(url).host.toLowerCase().replace(/^www\./, ''), id };
+    const parsed = new URL(url);
+    // `url:` is the whole address, not a number: two languages of one page differ there too.
+    const id = key.startsWith('url:') ? shortAdvertNumber(parsed) : key;
+    return id ? { host: parsed.host.toLowerCase().replace(/^www\./, ''), id } : null;
   } catch {
     return null;
   }
 }
 
+// Matched on lower-case text without accents.
+const MONTH = '(?:january|february|march|april|may|june|july|august|september|october|november|december'
+  + '|januar|janner|februar|marz|mai|juni|juli|oktober|dezember'
+  + '|janvier|fevrier|mars|avril|juin|juillet|aout|septembre|octobre|novembre|decembre'
+  + '|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|dicembre'
+  + '|jan|feb|mar|apr|jun|jul|aug|sept?|oct|okt|nov|dec|dez)\\b\\.?';
+const WEEKDAY = '(?:\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday'
+  + '|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag'
+  + '|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche'
+  + '|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\\b,?\\s*(?:(?:den|le|il|the)\\s+)?)?';
+const COUNTED = '(?:views?|aufrufe|klicks?|clicks?|visualizzazioni|vues|consultations|applications?|applicants'
+  + '|bewerbungen|bewerber|candidatures?|candidati)';
+const DAY = '\\d{1,2}(?:\\.|er|st|nd|rd|th)?';
+
+/**
+ * What a crawl restamps on an unchanged advert: dates, times of day, ages and
+ * view or application counters. Every other number is content: a workload, a
+ * school cycle, a language level or a salary tells two vacancies apart.
+ */
+const CRAWL_STAMPS = [
+  `${WEEKDAY}\\b\\d{4}-\\d{2}-\\d{2}(?:t[\\d:.]+(?:z|[+-]\\d{2}:?\\d{2})?)?`,
+  `${WEEKDAY}\\b\\d{1,2}[./]\\d{1,2}[./](?:20)?\\d{2}\\b`,
+  `${WEEKDAY}\\b${DAY}\\s*${MONTH}(?:\\s+\\d{4}\\b)?`,
+  `${WEEKDAY}\\b${MONTH}\\s+(?:\\d{1,2}(?:st|nd|rd|th)?\\b,?\\s*)?\\d{4}\\b`,
+  '\\b\\d{1,2}:\\d{2}(?::\\d{2})?\\b',
+  '\\b(?:vor|il y a)\\s+\\d+\\s+(?:tagen?|stunden?|jours?|heures?)\\b',
+  '\\b\\d+\\s+(?:days? ago|hours? ago|giorni fa|ore fa)\\b',
+  `\\b\\d[\\d'’.,]*\\s*${COUNTED}\\b`,
+  `\\b${COUNTED}\\s*:\\s*\\d[\\d'’.,]*`,
+].map((source) => new RegExp(source, 'g'));
+
+/**
+ * The words and numbers of the text, without punctuation and crawl stamps. A
+ * source that also renumbers its adverts at every crawl would otherwise leave
+ * one more copy each night.
+ */
 function textOf(job) {
-  return normalized(String(job?.description || '').replace(/<[^>]+>/g, ' '));
+  const text = String(job?.description || '')
+    .replace(/<[^>]*>|&#?\w+;/g, ' ')
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase();
+  return CRAWL_STAMPS.reduce((rest, stamp) => rest.replace(stamp, ' '), text)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .join(' ');
 }
 
 /** Two vacancies of one source: its numbers differ and so do the texts. */
