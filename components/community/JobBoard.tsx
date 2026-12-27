@@ -5953,11 +5953,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // with the statically-emitted slug landing.
  const orFallbackMinScore = useMemo<number>(() => {
  const stripped = stripSearchQueryBoilerplate(deferredSearchQuery.trim());
- const contentTokens = normalizeSearchText(stripped)
+ const contentTokens = (queryPlace?.roleTokens ?? normalizeSearchText(stripped)
  .split(' ')
  .filter(Boolean)
- .map(stemSearchToken)
- .filter((t) => !searchLocationTokens.has(t) && !queryPlace?.placeTokens.includes(t));
+ .map(stemSearchToken))
+ .filter((t) => !searchLocationTokens.has(t));
  return contentTokens.length >= 2 ? 2 : 1;
  }, [deferredSearchQuery, searchLocationTokens, queryPlace]);
 
@@ -6055,8 +6055,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
 
   if (!passingNonSearchFilters(job, accumulator.now, accumulator.cutoff)) return;
-  // In the page's own canton only jobs in the named place count.
-  if (queryPlace && !queryPlace.includes(job)) return;
+  // In the page's own canton only jobs in the named place count, plus an
+  // employer the whole query names (it is excluded from the broadened tiers).
+  if (queryPlace && !queryPlace.includes(job) && !queryPlace.namesEmployer(job)) return;
   if (queryMatches) {
    accumulator.strict.push(job);
    addFeaturedFirstJob(accumulator.ordered, job);

@@ -51,6 +51,8 @@ const pool = vi.hoisted(() => {
       make('esempio-ginevra', 'GE', 'Carouge', mention),
       make('esempio-argovia', 'AG', 'Baden', plain),
       make('esempio-zurigo', 'ZH', 'Zürich', plain),
+      // A Ticino job of an employer carrying the canton's name.
+      { ...make('esempio-datore', 'TI', 'Lugano', plain), company: 'Zurigo Officina SA' },
     ],
   };
 });
@@ -89,19 +91,32 @@ afterEach(() => {
 
 const listed = (container: HTMLElement) => [...new Set(
   [...container.querySelectorAll('#job-board-results article a[href*="esempio-"]')]
-    .map((link) => /esempio-(ticino|ginevra|argovia|zurigo)/.exec(link.getAttribute('href') || '')?.[1]),
+    .map((link) => /esempio-(ticino|ginevra|argovia|zurigo|datore)/.exec(link.getAttribute('href') || '')?.[1]),
 )];
 
 describe('a canton named in the search', () => {
-  it('lists the job in that canton first, then its neighbours, and no job of the page canton', async () => {
-    window.history.replaceState({}, '', '/cerca-lavoro-ticino/?q=elettromeccanico+zurigo');
-    const view = render(
+  const search = (query: string) => {
+    window.history.replaceState({}, '', `/cerca-lavoro-ticino/?q=${query}`);
+    return render(
       <NavigationContext.Provider value={navigation}>
         <React.Suspense fallback={null}>
           <JobBoard initialFilterCanton="TI" authLoading={false} isLoggedIn={false} authUser={null} snapshotReleased />
         </React.Suspense>
       </NavigationContext.Provider>,
     );
-    await waitFor(() => expect(listed(view.container)).toEqual(['zurigo', 'argovia', 'ginevra']), { timeout: 8000 });
+  };
+
+  it.each(['elettromeccanico+zurigo', 'elettromeccanico+vicino+a+zurigo', 'elettromeccanico+bei+zurigo'])(
+    'lists for «%s» the job in that canton first, then its neighbours, and no job of the page canton',
+    async (query) => {
+      const view = search(query);
+      await waitFor(() => expect(listed(view.container)).toEqual(['zurigo', 'argovia', 'ginevra']), { timeout: 8000 });
+    },
+  );
+
+  it('keeps the page-canton job of an employer the whole query names', async () => {
+    const view = search('officina+zurigo');
+    await waitFor(() => expect(listed(view.container)).toContain('datore'), { timeout: 8000 });
+    expect(listed(view.container)).not.toContain('ticino');
   });
 });

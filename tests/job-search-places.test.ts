@@ -32,11 +32,42 @@ describe('parseQueryPlace', () => {
     expect(parseQueryPlace(query)).toBeNull();
   });
 
-  it('matches the canton of the job, its town or an employer carrying the name', () => {
-    const place = parseQueryPlace('assicurazioni zurigo');
+  it.each([
+    ['contabile bei Zürich', 'Zürich'],
+    ['contabile a Zurigo', 'Zurigo'],
+    ['contabile nei dintorni di Zurigo', 'Zurigo'],
+    ['contabile vicino alla zona di Zurigo', 'Zurigo'],
+    ['Buchhalter in der Nähe von Zürich', 'Zürich'],
+    ['Buchhalter im Raum um Zürich', 'Zürich'],
+    ['Buchhalter an der Grenze zu Zürich', 'Zürich'],
+    ['accountant in the area of Zurich', 'Zurich'],
+    ['accountant near to Zurich', 'Zurich'],
+    ['comptable près de Zurich', 'Zurich'],
+    ['comptable dans les environs de Zurich', 'Zurich'],
+  ])('never takes a linking word of «%s» as part of the place', (query, town) => {
+    const place = parseQueryPlace(query);
+    expect(place?.placeTokens).toHaveLength(1);
+    expect(place?.includes({ addressLocality: town })).toBe(true);
+  });
+
+  it.each([
+    'contabile bei Zürich', 'contabile nei dintorni di Zurigo', 'Buchhalter in der Nähe von Zürich',
+    'comptable près de Zurich', 'accountant around Zurich',
+  ])('keeps the linking words of «%s» out of the role', (query) => {
+    expect(parseQueryPlace(query)?.roleTokens).toHaveLength(1);
+  });
+
+  it('matches the canton of the job or its town, never the name of the employer', () => {
+    const place = parseQueryPlace('contabile Zürich');
     expect(place?.includes({ canton: 'ZH', location: 'Winterthur' })).toBe(true);
-    expect(place?.includes({ canton: 'TI', location: 'Lugano', company: 'Zurigo Assicurazioni' })).toBe(true);
-    expect(place?.includes({ canton: 'TI', location: 'Lugano', company: 'Esempio SA' })).toBe(false);
+    expect(place?.includes({ location: 'Zürich' })).toBe(true);
+    expect(place?.includes({ canton: 'BE', location: 'Bern', company: 'Zurich Insurance' } as never)).toBe(false);
+  });
+
+  it('knows when the whole query is the name of the employer', () => {
+    const company = 'Zurich Insurance';
+    expect(parseQueryPlace('zurich insurance')?.namesEmployer({ company })).toBe(true);
+    expect(parseQueryPlace('contabile Zürich')?.namesEmployer({ company })).toBe(false);
   });
 });
 

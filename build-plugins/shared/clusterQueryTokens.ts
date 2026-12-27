@@ -138,6 +138,11 @@ export type ClusterTokenClass =
   | { readonly kind: 'context' }
   | { readonly kind: 'canton'; readonly codes: readonly string[] };
 
+/** Whether a word only ties two others together ("per", "bei", "de"). */
+export function isClusterConnective(word: string): boolean {
+  return CONNECTIVES.has(normalizeWord(word));
+}
+
 /** Classify ONE token (raw or stemmed); null = ordinary content word. */
 export function classifyClusterToken(token: string): ClusterTokenClass | null {
   const t = normalizeWord(token);
