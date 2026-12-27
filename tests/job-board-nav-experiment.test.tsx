@@ -59,6 +59,13 @@ const pool = vi.hoisted(() => {
   return { jobs: Array.from({ length: 8 }, (_, index) => make(index + 1)) };
 });
 
+const loadRuntime = vi.hoisted(() => vi.fn(async () => ({})));
+vi.mock('@/hooks/useJobDetailRuntime', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/hooks/useJobDetailRuntime')>()),
+  // Only the board's own preload goes through this export.
+  loadJobDetailRuntime: loadRuntime,
+}));
+
 vi.mock('@/services/jobsService', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/jobsService')>()),
   fetchJobsForCanton: vi.fn(async () => pool.jobs.map((job) => ({ ...job }))),
@@ -137,6 +144,7 @@ beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   leaveForJobPage.mockReset();
+  loadRuntime.mockClear();
   rc.values = {};
   pageExists = true;
   linksInView = true;
@@ -185,6 +193,7 @@ describe('test off', () => {
     expect(headCalls()).toHaveLength(0);
     expect(parked()).toBeNull();
     expect(leaveForJobPage).not.toHaveBeenCalled();
+    expect(loadRuntime).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -198,6 +207,7 @@ describe('`document` arm, list', () => {
     expect(leaveForJobPage).not.toHaveBeenCalled();
     expect(parked()).toMatchObject({ listUrl: `${LIST}?q=addetto`, query: 'addetto', page: 1 });
     expect(parked().jobPaths).toContain(new URL(link.href).pathname.replace(/\/$/, ''));
+    expect(loadRuntime).not.toHaveBeenCalled();
   });
 
   it('leaves a modified click to the browser too', async () => {
@@ -213,6 +223,7 @@ describe('`document` arm, list', () => {
     expect(tap(jobLinks(container)[0])).toBe(false);
     await waitFor(() => expect(onJobRouteChange).toHaveBeenCalledTimes(1));
     expect(leaveForJobPage).not.toHaveBeenCalled();
+    expect(loadRuntime).toHaveBeenCalled();
   });
 
   it('asks before loading the page of a link not asked about yet', async () => {
@@ -224,6 +235,8 @@ describe('`document` arm, list', () => {
       expect(leaveForJobPage).toHaveBeenCalled();
     }, { timeout: 8000 });
     expect(headCalls().length).toBeGreaterThan(0);
+    // The app took the click over and still loaded a new document: nothing to preload here.
+    expect(loadRuntime).not.toHaveBeenCalled();
   });
 
   it('still follows the link when session storage is denied', async () => {
