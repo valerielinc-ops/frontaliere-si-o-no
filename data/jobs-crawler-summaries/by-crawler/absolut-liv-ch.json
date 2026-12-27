@@ -1,10 +1,10 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-26T22:47:57.457Z",
+  "generatedAt": "2026-12-27T11:08:17.786Z",
   "total": 1,
-  "discovered": 99,
-  "parsed": 92,
+  "discovered": 97,
+  "parsed": 90,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "absolut-liv-ch",
@@ -12,7 +12,7 @@
       "https://absolut-liv.ch/jobs"
     ],
     "phase": "detail",
-    "pages": 103,
+    "pages": 101,
     "httpStatuses": [
       {
         "status": 200,
@@ -224,7 +224,7 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 1,
-  "detailCandidates": 99,
+  "detailCandidates": 97,
   "detailGone": 0,
   "detailRejected": 6,
   "listedUnpublishedCount": 2,
@@ -232,17 +232,65 @@
   "resurrectedJobs": 2,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
-  "updatedCount": 1,
-  "removedCount": 0,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 124716,
-  "avgDurationMs": 124716,
+  "durationMs": 115152,
+  "avgDurationMs": 115152,
   "durationHistory": [
-    124716
+    115152
   ],
-  "newJobs": [],
-  "updatedJobs": [
+  "newJobs": [
+    {
+      "id": "absolut-liv-ch-b46188353866",
+      "slug": "junior-digital-manager-in-region-baden-region-baden-absolut-liv-ch-ch",
+      "company": "absolutLIV AG",
+      "companyKey": "absolut-liv-ch",
+      "companyDomain": "absolut-liv.ch",
+      "title": "Junior Digital Manager*in, Region Baden",
+      "location": "Region Baden",
+      "canton": "AG",
+      "url": "https://absolut-liv.ch/jobs/2240-100209-1-1",
+      "source": "absolutLIV AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-27T11:08:13.639Z",
+      "addressLocality": "Region Baden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5400",
+      "streetAddress": "Region Baden",
+      "category": "sales",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "junior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-18",
+      "postedDate": "2026-11-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://absolut-liv.ch/jobs/2240-100209-1-1",
+      "needsRetranslation": true,
+      "salaryMin": 57000,
+      "salaryMax": 89000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-16T11:08:13.639Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-27T11:08:13.639Z",
+      "_qualityScore": 84,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [
     {
       "id": "absolut-liv-ch-1d7c8acf4930",
       "slug": "bau-projektassistent-in-60-80-absolutliv-ag-region-aarau",
@@ -273,7 +321,6 @@
       "postedDate": "2026-11-18",
       "postingDateSource": "reported",
       "applyUrl": "https://absolut-liv.ch/jobs/2240-100054-11-1",
-      "needsRetranslation": true,
       "salaryMin": 56000,
       "salaryMax": 82000,
       "salarySource": "estimated",
@@ -281,16 +328,15 @@
       "validThrough": "2027-02-16T22:47:45.908Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-25T11:08:00.682Z",
-      "_qualityScore": 84,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }
