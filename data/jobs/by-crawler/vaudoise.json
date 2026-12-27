@@ -1,92 +1,8 @@
 {
   "crawlerKey": "vaudoise",
-  "assembledAt": "2026-12-26T22:27:26.676Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T22:27:54.658Z",
+  "runId": "179840527129973421",
   "jobs": [
-    {
-      "id": "vaudoise-32e8b58bf0d2",
-      "slug": "data-ingegnere-confirme-h-f-x-100-vaudoise-assurances-lausanne",
-      "slugByLocale": {
-        "it": "data-ingegnere-confirme-h-f-x-100-vaudoise-assurances-lausanne",
-        "en": "data-engineer-confirmed-m-f-x-100-vaudoise-assurances-lausanne",
-        "de": "data-ingenieur-confirme-h-f-x-100-vaudoise-assurances-lausanne",
-        "fr": "data-engineer-confirme-h-f-x-100-vaudoise-ch"
-      },
-      "company": "Vaudoise Assurances",
-      "companyKey": "vaudoise",
-      "companyDomain": "vaudoise.ch",
-      "title": "Data engineer confirmé (h/f/x) - 100%",
-      "titleByLocale": {
-        "it": "Data Ingegnere confirmé (h/f/x) - 100%",
-        "en": "Data engineer confirmed (m/f/x) - 100%",
-        "de": "Data Ingenieur confirmé (h/f/x) - 100%",
-        "fr": "Data engineer confirmé (h/f/x) - 100%"
-      },
-      "description": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Afin de renforcer notre Division Produits et Souscription et notre service Pricing , nous recherchons un/e Data Engineer confirmé (h/f/x). La donnée est au cœur de nos activités et constitue un levier essentiel pour mieux comprendre nos portefeuilles, développer nos modèles de tarification et accompagner les décisions métier. Dans ce rôle, vous travaillerez de concert avec les actuaires Pricing ainsi qu’avec les différents acteurs business P&C, afin de comprendre leurs enjeux et de mettre à leur disposition des données et des solutions adaptées à leurs besoins. Vous contribuerez également activement à l’évolution de notre environnement Data, notamment autour de Databricks, appelé à prendre une place centrale dans notre futur écosystème. Les diverses missions qui vous attendent :\n• Comprendre les besoins Data des actuaires Pricing et des différents métiers P&C et les traduire en solutions concrètes et pérennes.\n• Développer, maintenir et faire évoluer les données et outils Data nécessaires au Pricing et aux activités opérationnelles et l'élaboration de statistiques pour le département P&C.\n• Concevoir et développer des flux de données, incluant extraction, leur transformation, leur enrichissement et la mise à disposition des équipes métiers.\n• Contribuer activement à la transition vers Databricks et au développement de nos nouvelles solutions Data P&C.\n• Collaborer avec les équipes Data et IT pour permettre une mise à disposition efficace et fiable des données.\n• Participer à la validation métier des données mise à disposition par les équipes Data (HUB, couche Silver, cubes, etc..).\n• Participer à la conception de solutions d’analyse et de reporting répondant aux besoins métier.\n• Veiller à la qualité, la robustesse et la maintenabilité des solutions développées et appliquer les bonnes pratiques de développement et de CI/CD.\n• Identifier et proposer des améliorations et automatisations permettant de simplifier et d’optimiser l’utilisation des données.\n• Favoriser les synergies et le partage de bonnes pratiques Data. Ce qui vous rend unique\n• Formation supérieure HES, université ou équivalent.\n• Expérience confirmée en Data engineering, en gestion de la donnée ou le développement de solutions Data.\n• Expérience confirmée en structuration, transformation des données, ainsi que des bases de données et de SQL.\n• Expérience avec des plateformes Data modernes (ex. Databricks), un atout.\n• Expériences en Python et Power BI, un atout.\n• Parfaite maîtrise du français, niveau professionnel en anglais (B2) ; l’allemand constitue un atout. Vous êtes également pragmatique, curieux, ayant l’envie d’évoluer dans le domaine des assurances, doté d’un esprit entreprenant et orienté solutions ; alors vous êtes la personne qu’il nous faut ! Nous vous offrons\n• Un environnement de travail sain dans une entreprise mutualiste certifiée \"Great Place to Work\"\n• Des avantages sociaux multiples, dont la flexibilité dans l'organisation du travail\n• Un travail au sein d'une équipe dynamique et passionnée\n• Des valeurs humaines centrées sur le bien-être des collaborateurs Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes).",
-      "descriptionByLocale": {
-        "it": "Un datore di lavoro forte e preesistente, Vaudoise è uno dei principali assicuratori in Svizzera. Fedele alla sua natura cooperativa e ai suoi valori, incoraggia la creazione di un ambiente di lavoro sano, inclusivo e stimolante, ideale per sviluppare il tuo talento. Al fine di rafforzare la nostra divisione Prodotti e Abbonamento e il nostro servizio di prezzi, stiamo cercando un confermato (m/f/x) Data Engineer. I dati sono al centro della nostra attività ed è una leva chiave per comprendere meglio i nostri portafogli, sviluppare i nostri modelli di prezzi e sostenere le decisioni aziendali. In questo ruolo, lavorerai con Actuaries Pricing e i vari operatori aziendali P&C per capire le loro partecipazioni e fornire loro dati e soluzioni su misura per le loro esigenze. Contribuirai anche attivamente all'evoluzione del nostro ambiente dati, in particolare intorno a Databricks, che si prevede di prendere un posto centrale nel nostro futuro ecosistema. Le varie missioni che vi aspettano:\n• Comprendere le esigenze dei dati delle professioni Actuaries e P&C e tradurli in soluzioni concrete e sostenibili.\n• Sviluppare, mantenere e sviluppare strumenti dati e dati per P&C e attività operative e sviluppo statistico.\n• Progettare e sviluppare flussi di dati, tra cui estrazione, elaborazione, arricchimento e fornitura di team aziendali.\n• Contribuire attivamente alla transizione a Databricks e allo sviluppo delle nostre nuove soluzioni Data P&C.\n• Lavora con i team Data e IT per garantire una disponibilità efficiente e affidabile dei dati.\n• Partecipa alla validazione professionale dei dati resi disponibili dai team Data (HUB, Silver layer, cubes, ecc.).\n• Partecipa alla progettazione di soluzioni analitiche e di reporting per soddisfare le esigenze aziendali.\n• Assicurare la qualità, la robustezza e la manutenzione di soluzioni sviluppate e applicare buone pratiche di sviluppo e IC/CD.\n• Identificare e proporre miglioramenti e automazione per semplificare e ottimizzare l'utilizzo dei dati.\n• Promuovere sinergie e condivisione di buone pratiche dati. Cosa ti rende unico\n• Istruzione superiore HES, università o equivalente.\n• Esperienza confermata nell'ingegneria dei dati, nella gestione dei dati o nello sviluppo di soluzioni di dati.\n• Esperienza confermata nella strutturazione, trasformazione dei dati, database e SQL.\n• Esperienza con le moderne piattaforme Data (ad esempio Databricks), un bene.\n• Esperienze in Python e Power BI, una risorsa.\n• Perfetta padronanza del francese, livello professionale in inglese (B2); tedesco è un bene. Sei anche pragmatico, curioso, desideroso di evolvere nel campo dell'assicurazione, dotato di uno spirito imprenditoriale e soluzioni orientate; Allora tu sei la persona di cui abbiamo bisogno! Vi offriamo\n• Un ambiente di lavoro sano in una società mutualista certificata \"Great Place to Work\"\n• Prestazioni sociali multiple, compresa la flessibilità nell'organizzazione del lavoro\n• Lavorare in un team dinamico e appassionato\n• Valori umani focalizzati sul benessere dei dipendenti Non vediamo l'ora di ricevere il tuo pacchetto completo di applicazioni digitalmente (con curriculum vitae, lettera di copertura, copie di certificati di lavoro e diplomi).",
-        "en": "A strong and forward-looking employer, Vaudoise is one of the leading insurers in Switzerland. True to its cooperative nature and values, it encourages the creation of a healthy, inclusive and inspiring work environment, ideal for developing your talent. In order to strengthen our Products and Subscription Division and our Pricing service, we are looking for a confirmed (m/f/x) Data Engineer. Data is at the heart of our business and is a key lever to better understand our portfolios, develop our pricing models and support business decisions. In this role, you will work with Actuaries Pricing and the various P&C business players to understand their stakes and provide them with data and solutions tailored to their needs. You will also actively contribute to the evolution of our Data environment, particularly around Databricks, which is expected to take a central place in our future ecosystem. The various missions that await you:\n• Understand the data needs of Actuaries and P&C professions and translate them into concrete and sustainable solutions.\n• Develop, maintain and develop data and data tools for P&C and operational activities and statistical development.\n• Design and develop data flows, including extraction, processing, enrichment and provision of business teams.\n• Actively contribute to the transition to Databricks and the development of our new Data P&C solutions.\n• Work with Data and IT teams to ensure efficient and reliable data availability.\n• Participate in the professional validation of data made available by Data teams (HUB, Silver layer, cubes, etc.).\n• Participate in the design of analytical and reporting solutions to meet business needs.\n• Ensure the quality, robustness and maintenance of developed solutions and apply good development and IC/CD practices.\n• Identify and propose improvements and automations to simplify and optimize the use of data.\n• Promoting synergies and sharing of good practices Data. What makes you unique\n• Higher education HES, university or equivalent.\n• Experience confirmed in data engineering, data management or data solution development.\n• Experience confirmed in structuring, data transformation, databases and SQL.\n• Experience with modern Data platforms (e.g. Databricks), an asset.\n• Experiences in Python and Power BI, an asset.\n• Perfect mastery of French, professional level in English (B2); German is an asset. You are also pragmatic, curious, eager to evolve in the field of insurance, endowed with an entrepreneurial spirit and oriented solutions; Then you are the person we need! We offer you\n• A healthy working environment in a mutualist company certified \"Great Place to Work\"\n• Multiple social benefits, including flexibility in work organisation\n• Working in a dynamic and passionate team\n• Human values focused on the well-being of employees We look forward to receiving your complete application package digitally (with curriculum vitae, cover letter, copies of work certificates and diplomas).",
-        "de": "Als starker und vorausschauender Arbeitgeber ist Vaudoise einer der führenden Versicherer in der Schweiz. Getreu seiner kooperativen Natur und seinen Werten fördert es die Schaffung einer gesunden, integrativen und inspirierenden Arbeitsumgebung, die ideal ist, um Ihre Talente zu entwickeln. Um unsere Produkt- und Abonnementabteilung und unseren Preisservice zu stärken, suchen wir einen bestätigten (m/w/x) Data Engineer. Daten stehen im Mittelpunkt unseres Geschäfts und sind ein wichtiger Hebel, um unsere Portfolios besser zu verstehen, unsere Preismodelle zu entwickeln und Geschäftsentscheidungen zu unterstützen. In dieser Rolle arbeiten Sie mit Actuaries Pricing und den verschiedenen P&C-Unternehmen zusammen, um ihre Einsätze zu verstehen und ihnen Daten und Lösungen zur Verfügung zu stellen, die auf ihre Bedürfnisse zugeschnitten sind. Sie werden auch aktiv zur Entwicklung unserer Datenumgebung beitragen, insbesondere rund um Databricks, das voraussichtlich einen zentralen Platz in unserem zukünftigen Ökosystem einnehmen wird. Die verschiedenen Missionen, die euch erwarten:\n• Verstehen Sie die Datenbedürfnisse von Versicherungsmathematikern und P&C-Berufen und übersetzen Sie sie in konkrete und nachhaltige Lösungen.\n• Entwicklung, Pflege und Entwicklung von Daten und Daten-Tools für P&C und operative Aktivitäten und statistische Entwicklung.\n• Konzipieren und Entwickeln von Datenflüssen, einschließlich Extraktion, Verarbeitung, Anreicherung und Bereitstellung von Geschäftsteams.\n• Tragen Sie aktiv zum Übergang zu Databricks und zur Entwicklung unserer neuen Data P&C-Lösungen bei.\n• Arbeiten Sie mit Daten- und IT-Teams zusammen, um eine effiziente und zuverlässige Datenverfügbarkeit sicherzustellen.\n• Beteiligen Sie sich an der professionellen Validierung von Daten, die von Datenteams zur Verfügung gestellt werden (HUB, Silver Layer, Cubes usw.).\n• Beteiligen Sie sich an der Gestaltung von Analyse- und Berichtslösungen, um die Geschäftsanforderungen zu erfüllen.\n• Gewährleistung der Qualität, Robustheit und Wartung der entwickelten Lösungen und Anwendung guter Entwicklungs- und IC/CD-Praktiken.\n• Identifizieren und Vorschlagen von Verbesserungen und Automatisierungen zur Vereinfachung und Optimierung der Datennutzung.\n• Förderung von Synergien und Austausch bewährter Verfahren Daten. Was dich einzigartig macht\n• Hochschulbildung HES, Universität oder gleichwertig.\n• Erfahrung in Data Engineering, Data Management oder Data Solution Development bestätigt.\n• Erfahrung in Strukturierung, Datentransformation, Datenbanken und SQL bestätigt.\n• Erfahrung mit modernen Datenplattformen (z.B. Databricks), einem Asset.\n• Erfahrungen in Python und Power BI, einem Asset.\n• Perfekte Beherrschung des Französischen, professionelles Niveau in Englisch (B2); Deutsch ist ein Gewinn. Sie sind auch pragmatisch, neugierig, eifrig, sich im Versicherungsbereich weiterzuentwickeln, mit Unternehmergeist und orientierten Lösungen ausgestattet; Dann bist du die Person, die wir brauchen! Wir bieten Ihnen\n• Ein gesundes Arbeitsumfeld in einem mutualistischen Unternehmen zertifiziert \"Great Place to Work\"\n• Mehrere Sozialleistungen, einschließlich Flexibilität in der Arbeitsorganisation\n• Arbeiten in einem dynamischen und leidenschaftlichen Team\n• Menschliche Werte mit Fokus auf das Wohlbefinden der Mitarbeiter Wir freuen uns auf Ihr komplettes Bewerbungspaket digital (mit Lebenslauf, Anschreiben, Kopien von Arbeitszertifikaten und Diplomen).",
-        "fr": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Afin de renforcer notre Division Produits et Souscription et notre service Pricing , nous recherchons un/e Data Engineer confirmé (h/f/x). La donnée est au cœur de nos activités et constitue un levier essentiel pour mieux comprendre nos portefeuilles, développer nos modèles de tarification et accompagner les décisions métier. Dans ce rôle, vous travaillerez de concert avec les actuaires Pricing ainsi qu’avec les différents acteurs business P&C, afin de comprendre leurs enjeux et de mettre à leur disposition des données et des solutions adaptées à leurs besoins. Vous contribuerez également activement à l’évolution de notre environnement Data, notamment autour de Databricks, appelé à prendre une place centrale dans notre futur écosystème. Les diverses missions qui vous attendent :\n• Comprendre les besoins Data des actuaires Pricing et des différents métiers P&C et les traduire en solutions concrètes et pérennes.\n• Développer, maintenir et faire évoluer les données et outils Data nécessaires au Pricing et aux activités opérationnelles et l'élaboration de statistiques pour le département P&C.\n• Concevoir et développer des flux de données, incluant extraction, leur transformation, leur enrichissement et la mise à disposition des équipes métiers.\n• Contribuer activement à la transition vers Databricks et au développement de nos nouvelles solutions Data P&C.\n• Collaborer avec les équipes Data et IT pour permettre une mise à disposition efficace et fiable des données.\n• Participer à la validation métier des données mise à disposition par les équipes Data (HUB, couche Silver, cubes, etc..).\n• Participer à la conception de solutions d’analyse et de reporting répondant aux besoins métier.\n• Veiller à la qualité, la robustesse et la maintenabilité des solutions développées et appliquer les bonnes pratiques de développement et de CI/CD.\n• Identifier et proposer des améliorations et automatisations permettant de simplifier et d’optimiser l’utilisation des données.\n• Favoriser les synergies et le partage de bonnes pratiques Data. Ce qui vous rend unique\n• Formation supérieure HES, université ou équivalent.\n• Expérience confirmée en Data engineering, en gestion de la donnée ou le développement de solutions Data.\n• Expérience confirmée en structuration, transformation des données, ainsi que des bases de données et de SQL.\n• Expérience avec des plateformes Data modernes (ex. Databricks), un atout.\n• Expériences en Python et Power BI, un atout.\n• Parfaite maîtrise du français, niveau professionnel en anglais (B2) ; l’allemand constitue un atout. Vous êtes également pragmatique, curieux, ayant l’envie d’évoluer dans le domaine des assurances, doté d’un esprit entreprenant et orienté solutions ; alors vous êtes la personne qu’il nous faut ! Nous vous offrons\n• Un environnement de travail sain dans une entreprise mutualiste certifiée \"Great Place to Work\"\n• Des avantages sociaux multiples, dont la flexibilité dans l'organisation du travail\n• Un travail au sein d'une équipe dynamique et passionnée\n• Des valeurs humaines centrées sur le bien-être des collaborateurs Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes)."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://vaudoise.softgarden.io/job/68667023/Data-engineer-confirm%C3%A9-h-f-x-100-?jobDbPVId=291724656&l=it",
-      "source": "Vaudoise Assurances Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:13.613Z",
-      "addressLocality": "Lausanne",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10T17:34:39.884+01:00",
-      "postedDate": "2026-11-10T17:34:39.884+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://vaudoise.softgarden.io/job/68667023/Data-engineer-confirm%C3%A9-h-f-x-100-?jobDbPVId=291724656&l=it",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "jobCategory": "Informatica e tecnologia",
-      "previousSlugs": [
-        "data-engineer-confirme-h-f-x-100-vaudoise-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "data-engineer-confirme-h-f-x-100-vaudoise-ch"
-        ],
-        "en": [
-          "data-engineer-confirme-h-f-x-100-vaudoise-ch"
-        ],
-        "de": [
-          "data-engineer-confirme-h-f-x-100-vaudoise-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-10T21:28:52.806Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:27:13.613Z",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "vaudoise-0b2c4e22fd7a",
       "slug": "responsabile-servizi-cassa-malattia-m-w-d-80-100-vaudoise-assurances-berne",
@@ -118,7 +34,7 @@
       "url": "https://vaudoise.softgarden.io/job/60801417/Sachbearbeiter-in-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=291940861&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:13.448Z",
+      "crawledAt": "2026-12-27T22:27:37.198Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -168,7 +84,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:27:13.448Z",
+      "validThrough": "2027-02-25T22:27:37.198Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +118,7 @@
       "url": "https://vaudoise.softgarden.io/job/53100444/Sachbearbeiter-in-Leistungen-Animalia-Hunde-und-Katzenversicherungen-m-w-d-80-100-?jobDbPVId=292123796&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:13.278Z",
+      "crawledAt": "2026-12-27T22:27:37.038Z",
       "addressLocality": "Suisse",
       "addressCountry": "CH",
       "country": "CH",
@@ -253,7 +169,7 @@
       "addressRegion": "VD",
       "streetAddress": "Suisse",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:13.278Z",
+      "validThrough": "2027-01-26T22:27:37.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -287,7 +203,7 @@
       "url": "https://vaudoise.softgarden.io/job/68932881/Actuaire-Vie-%E2%80%93-Pricing-et-D%C3%A9veloppement-de-Produits-FR-DE-ENG-h-f-x-%E2%80%93100-?jobDbPVId=292199747&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:13.110Z",
+      "crawledAt": "2026-12-27T22:27:36.873Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -337,7 +253,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:27:13.110Z",
+      "validThrough": "2027-02-22T22:27:36.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -371,7 +287,7 @@
       "url": "https://vaudoise.softgarden.io/job/67087090/Apprenti-employ%C3%A9-de-commerce-en-assurances-priv%C3%A9es-h-f-x-pour-notre-Agence-de-la-Broye-%C3%A0-Payerne?jobDbPVId=292404102&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:12.942Z",
+      "crawledAt": "2026-12-27T22:27:36.716Z",
       "addressLocality": "Payerne",
       "addressCountry": "CH",
       "country": "CH",
@@ -421,7 +337,7 @@
       "addressRegion": "VD",
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:12.942Z",
+      "validThrough": "2027-01-26T22:27:36.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +371,7 @@
       "url": "https://vaudoise.softgarden.io/job/67822787/Mitarbeiter-in-Kundensupport-m-w-d-80-?jobDbPVId=292404117&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:12.777Z",
+      "crawledAt": "2026-12-27T22:27:36.551Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -511,7 +427,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:12.777Z",
+      "validThrough": "2027-01-26T22:27:36.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -545,7 +461,7 @@
       "url": "https://vaudoise.softgarden.io/job/67854862/Business-Analyst-Senior-h-f-x-80-100-?jobDbPVId=292638972&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:12.615Z",
+      "crawledAt": "2026-12-27T22:27:36.386Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -589,7 +505,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:12.615Z",
+      "validThrough": "2027-01-26T22:27:36.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -623,7 +539,7 @@
       "url": "https://vaudoise.softgarden.io/job/63140024/Sp%C3%A9cialiste-prestations-cas-complexes-LAA-fran%C3%A7ais-allemand-h-f-x-80-?jobDbPVId=292693897&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:12.452Z",
+      "crawledAt": "2026-12-27T22:27:36.225Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -673,7 +589,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:12.452Z",
+      "validThrough": "2027-01-26T22:27:36.225Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +623,7 @@
       "url": "https://vaudoise.softgarden.io/job/68560997/Comptable-h-f-x-80-100-?jobDbPVId=292694022&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:12.286Z",
+      "crawledAt": "2026-12-27T22:27:36.059Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -757,7 +673,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:27:12.286Z",
+      "validThrough": "2027-02-03T22:27:36.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -791,7 +707,7 @@
       "url": "https://vaudoise.softgarden.io/job/68834320/Sp%C3%A9cialiste-M%C3%A9tier-Prestations-Accident-Perte-de-gain-maladie-FR-DE-100-?jobDbPVId=292781137&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:12.123Z",
+      "crawledAt": "2026-12-27T22:27:35.895Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -848,7 +764,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:27:12.123Z",
+      "validThrough": "2027-02-17T22:27:35.895Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -882,7 +798,7 @@
       "url": "https://vaudoise.softgarden.io/job/68201501/Spezialist-in-Leistungen-Krankentaggeld-m-w-d-60-100-?jobDbPVId=292800422&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:11.957Z",
+      "crawledAt": "2026-12-27T22:27:35.735Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -939,7 +855,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:11.957Z",
+      "validThrough": "2027-01-26T22:27:35.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -964,7 +880,7 @@
       "description": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Rejoignez le domaine Vente et Distribution et développez des solutions stratégiques utilisées au quotidien par nos conseillers, partenaires et clients. Votre travail contribuera directement à l’évolution du parcours de vente et à l’amélioration de l’expérience client. Dans le cadre de notre transformation numérique, nous recherchons un·e développeur·se senior full stack & technical lead pour participer au développement de notre portail interne & Externe mais aussi à nos outils CRM. Vous évoluerez dans un environnement collaboratif, aux côtés d’un Product Owner et de Business Analysts, avec une forte autonomie et un impact concret sur un outil clé pour le développement commercial de la Vaudoise. Les missions qui vous attendent :\n• Concevoir et implémenter des solutions robustes, maintenables et évolutives\n• Prendre des décisions d’architecture et en garantir la cohérence dans le temps\n• Participer activement au développement (backends .NET / frontends Angular)\n• Concevoir et opérer des solutions cloud-native sur Azure\n• Modéliser et Implémenter une couche de sécurité d’accès à la donnée\n• Contribuer à l’amélioration continue des pratiques d’ingénierie : qualité de code, automatisation et d’observabilité\n• Accompagner les équipes dans les bonnes pratiques et le partage de connaissances Votre profil :\n• Solide expérience en développement .NET / C#\n• Bonne maîtrise du frontend avec Angular\n• Excellente maîtrise de l’environnement Azure (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n• Bonne compréhension des architectures modernes (API, event-driven, cloud-native)\n• Maîtrise des principes SOLID et des design patterns\n• Une expérience sur les solutions Dynamics 365 et la Power Platform serait un plus\n• Une première Expérience sur l’implémentation, la validation et la compliance de fonctionnalité IA serait un plus\n• Langues : Français courant, anglais (niveau B2 minimum) Vous faites preuve d’un esprit analytique et d’une grande rigueur technique, appréciez les environnements complexes, collaborez naturellement avec des équipes pluridisciplinaires et aimez transmettre vos connaissances. Nous vous offrons:\n• Un environnement de travail sain au sein d’une entreprise mutualiste certifiée Great Place to Work\n• Des conditions attractives et des avantages sociaux compétitifs\n• Une flexibilité dans l’organisation du travail\n• Un cadre stimulant favorisant le développement des compétences et l’amélioration continue Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes), en mettant également en avant ce qui vous motive dans le développement, vos réalisations marquantes ainsi que vos éventuelles contributions personnelles (GitHub, blog, communauté, etc.).",
       "descriptionByLocale": {
         "it": "Descrizione\nDatore di lavoro solido e orientato al futuro, Vaudoise è una delle principali compagnie di assicurazioni in Svizzera. Fedele alla sua natura cooperativa e ai suoi valori, promuove la creazione di un ambiente di lavoro sano, inclusivo e stimolante, ideale per far crescere il tuo talento. Entra a far parte del settore Vendite e Distribuzione e sviluppa soluzioni strategiche utilizzate quotidianamente dai nostri consulenti, partner e clienti. Il tuo lavoro contribuirà direttamente all'evoluzione del percorso di vendita e al miglioramento dell'esperienza del cliente. Nell'ambito della nostra trasformazione digitale, siamo alla ricerca di uno sviluppatore senior full stack & technical lead che partecipi allo sviluppo del nostro portale interno ed esterno, nonché dei nostri strumenti CRM. Lavorerai in un ambiente collaborativo, al fianco di un Product Owner e di Business Analyst, con un elevato grado di autonomia e un impatto concreto su uno strumento chiave per lo sviluppo commerciale de La Vaudoise.\n\nMissioni\n- Progettare e implementare soluzioni robuste, manutenibili e scalabili\n- Prendere decisioni in materia di architettura e garantirne la coerenza nel tempo\n- Partecipare attivamente allo sviluppo (backend .NET / frontend Angular)\n- Progettare e gestire soluzioni cloud-native su Azure\n- Modellare e implementare un livello di sicurezza per l’accesso ai dati\n- Contribuire al miglioramento continuo delle pratiche di ingegneria: qualità del codice, automazione e osservabilità\n- Supportare i team nelle buone pratiche e nella condivisione delle conoscenze\n\nProfilo ricercato\n- Solida esperienza nello sviluppo .NET / C#\n- Buona padronanza del frontend con Angular\n- Ottima padronanza dell'ambiente Azure (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n- Buona conoscenza delle architetture moderne (API, event-driven, cloud-native)\n- Padronanza dei principi SOLID e dei design pattern\n- Costituirebbe un plus l'esperienza con le soluzioni Dynamics 365 e Power Platform\n- Una prima esperienza nell'implementazione, nella convalida e nella conformità delle funzionalità di IA costituirebbe un vantaggio\n- Lingue: francese corrente, inglese (livello minimo B2)\n- Hai una mentalità analitica e un elevato rigore tecnico, apprezzi gli ambienti complessi, collabori naturalmente con team multidisciplinari e ti piace trasmettere le tue conoscenze.\n\nCosa​​offriamo\n- Un ambiente di lavoro sano all'interno di una società mutua certificata Great Place to Work\n- Condizioni attraenti e vantaggi sociali competitivi\n- Flessibilità nell'organizzazione del lavoro\n- Un ambiente stimolante che favorisce lo sviluppo delle competenze e il miglioramento continuo\n\nContatto\nSaremo lieti di ricevere in formato digitale il tuo dossier di candidatura completo (con curriculum vitae, lettera di presentazione, copia di certificati di lavoro e diplomi), evidenziando anche ciò che ti motiva nello sviluppo, i tuoi risultati significativi nonché i tuoi eventuali contributi personali (GitHub, blog, community, ecc.).",
-        "en": "A strong and forward-looking employer, Vaudoise is one of the leading insurers in Switzerland. Trusting in its cooperative nature and values, Vaudoise encourages the creation of a healthy, inclusive and inspiring working environment, ideal for developing your talent. Join the Sales and Distribution sector and develop strategic solutions used daily by our advisors, partners and customers. Your work will contribute directly to the evolution of the sales path and to the improvement of the customer experience.\n\nAs part of our digital transformation, we are looking for a senior developer full-100 & technical-Relt to participate in the development of our internal & external portal and our CRM tools. You will evolve in a collaborative environment, alongside a Product-Tin and Business-Ask, with a strong autonomy and a concrete impact on a key tool for the commercial development of the Vaudoise.\n\nThe missions that await you: • Design and implement robust, sustainable and scalable solutions • Make architectural decisions and ensure consistency over time • Participate actively in development (.NET backends / Angular frontends) • Design and operate cloud-native solutions on Azure • Model and implement a security layer d, access to data • Contribute to continuous improvement of engineering practices: code quality, automation and d,observability • Support teams in good practices and knowledge sharing\n\nYour profile: • Strong experience in development.NET / C# • Good mastery of the frontend with Angular • Excellent mastery of the Azure environment (App Services, Bus Service, Key Vault, Circ, CI/CD...) • Good understanding of modern architectures (API, event-Swiss, cloud-native) • Mastery of SOLID principles and chronical design • An experience on the 365 and Power Platform solutions would be a plus • A first experience on implementation, validation and IA functionality compliance would be a plus • Languages: English, French (minimum B2 level)\n\nYou have an analytical mind and a technical rigor, appreciate complex environments, naturally collaborate with multidisciplinary teams and like to pass on your knowledge.\n\nWe offer you: • A healthy working environment within a company with a Great Place to Work certificate • Anticipated conditions and competitive social benefits • Flexibility in the organisation of work • A stimulating framework for skills development and continuous improvement We look forward to receiving your complete application package by digital means (with curriculum vitae, cover letter, copies of work certificates and diplomas), also highlighting what motivates you in the development, your achievements\n\nand your personal contributions (GitHub, blog, community, etc.).",
+        "en": "A strong and forward-looking employer, Vaudoise is one of the leading insurers in Switzerland. Trusting in its cooperative nature and values, Vaudoise encourages the creation of a healthy, inclusive and inspiring working environment, ideal for developing your talent. Join the Sales and Distribution sector and develop strategic solutions used daily by our advisors, partners and customers. Your work will contribute directly to the evolution of the sales path and to the improvement of the customer experience.\n\nAs part of our digital transformation, we are looking for a senior developer full-100 & technical-Relt to participate in the development of our internal & external portal and our CRM tools. You will evolve in a collaborative environment, alongside a Product-Tin and Business-Ask, with a strong autonomy and a concrete impact on a key tool for the commercial development of the Vaudoise.\n\nThe missions that await you:\n• Design and implement robust, sustainable and scalable solutions\n• Make architectural decisions and ensure consistency over time\n• Participate actively in development (.NET backends / Angular frontends)\n• Design and operate cloud-native solutions on Azure\n• Model and implement a security layer d, access to data\n• Contribute to continuous improvement of engineering practices: code quality, automation and d,observability\n• Support teams in good practices and knowledge sharing\n\nYour profile:\n• Strong experience in development.NET / C#\n• Good mastery of the frontend with Angular\n• Excellent mastery of the Azure environment (App Services, Bus Service, Key Vault, Circ, CI/CD...)\n• Good understanding of modern architectures (API, event-Swiss, cloud-native)\n• Mastery of SOLID principles and chronical design\n• An experience on the 365 and Power Platform solutions would be a plus\n• A first experience on implementation, validation and IA functionality compliance would be a plus\n• Languages: English, French (minimum B2 level)\n\nYou have an analytical mind and a technical rigor, appreciate complex environments, naturally collaborate with multidisciplinary teams and like to pass on your knowledge.\n\nWe offer you:\n• A healthy working environment within a company with a Great Place to Work certificate\n• Anticipated conditions and competitive social benefits\n• Flexibility in the organisation of work\n• A stimulating framework for skills development and continuous improvement We look forward to receiving your complete application package by digital means (with curriculum vitae, cover letter, copies of work certificates and diplomas), also highlighting what motivates you in the development, your achievements\n\nand your personal contributions (GitHub, blog, community, etc.).",
         "de": "Beschreibung\nDie Vaudoise ist ein solider und zukunftsorientierter Arbeitgeber und einer der führenden Versicherer in der Schweiz. Getreu ihrem genossenschaftlichen Charakter und ihren Werten fördert sie die Schaffung eines gesunden, integrativen und inspirierenden Arbeitsumfelds, das ideal ist, um Ihr Talent zu entfalten. Werden Sie Teil des Bereichs Vertrieb und Distribution und entwickeln Sie strategische Lösungen, die von unseren Beratern, Partnern und Kunden täglich genutzt werden. Ihre Arbeit wird direkt zur Weiterentwicklung des Verkaufsprozesses und zur Verbesserung des Kundenerlebnisses beitragen. Im Rahmen unserer digitalen Transformation suchen wir eine·n Senior Full-Stack-Entwickler·in & Technical Lead, der/die an der Entwicklung unseres internen und externen Portals sowie unserer CRM-Tools mitwirkt. Sie werden in einem kollaborativen Umfeld zusammen mit einem Product Owner und Business Analysts arbeiten, mit einem hohen Mass an Eigenverantwortung und konkreter Wirkung auf ein Schlüsselinstrument für die Geschäftsentwicklung der Vaudoise.\n\nAufträge\n- Entwicklung und Implementierung robuster, wartungsfreundlicher und skalierbarer Lösungen\n- Architektur-Entscheidungen treffen und deren Konsistenz im Laufe der Zeit sicherstellen\n- Aktive Beteiligung an der Entwicklung (Backends .NET / Frontends Angular)\n- Cloud-native Lösungen auf Azure entwerfen und betreiben\n- Modellierung und Implementierung einer Sicherheitsstufe für den Datenzugriff\n- Beitrag zur kontinuierlichen Verbesserung der Engineering-Praktiken: Codequalität, Automatisierung und Beobachtbarkeit\n- Begleitung der Teams bei Best Practices und beim Wissensaustausch\n\nAnforderungen???\n- Fundierte Erfahrung in der .NET-/C#-Entwicklung\n- Gute Kenntnisse im Frontend mit Angular\n- Ausgezeichnete Kenntnisse der Azure-Umgebung (App Services, Service Bus, Key Vault, Storage, CI/CD usw.)\n- Gutes Verständnis moderner Architekturen (API, ereignisgesteuert, Cloud-nativ)\n- Beherrschung der SOLID-Prinzipien und Design Patterns\n- Erfahrung mit Dynamics 365-Lösungen und der Power Platform wäre von Vorteil\n- Erste Erfahrungen mit der Implementierung, Validierung und Compliance von KI-Funktionen wären von Vorteil.\n- Sprachen: Fließend Französisch, Englisch (mindestens Niveau B2)\n- Sie verfügen über eine analytische Denkweise und eine hohe technische Präzision, schätzen komplexe Umgebungen, arbeiten auf natürliche Weise mit multidisziplinären Teams zusammen und vermitteln gerne Ihr Wissen.\n\nWas wir bieten\n- Ein gesundes Arbeitsumfeld in einem „Great Place to Work“-zertifizierten Gegenseitigkeitsunternehmen\n- Attraktive Bedingungen und Wettbewerbsvorteile\n- Flexibilität bei der Arbeitsorganisation\n- Ein anregender Rahmen, der die Kompetenzentwicklung und kontinuierliche Verbesserung fördert\n\nKontakt\nWir freuen uns auf Ihre vollständige Bewerbungsmappe in digitaler Form (mit Lebenslauf, Anschreiben, Kopie der Arbeitszeugnisse und Diplome), in der auch hervorgehoben wird, was Sie in der Entwicklung motiviert, welche bedeutenden Erfolge Sie erzielt haben sowie welche möglichen persönlichen Beiträge Sie leisten (GitHub, Blog, Community, etc.).",
         "fr": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Rejoignez le domaine Vente et Distribution et développez des solutions stratégiques utilisées au quotidien par nos conseillers, partenaires et clients. Votre travail contribuera directement à l’évolution du parcours de vente et à l’amélioration de l’expérience client. Dans le cadre de notre transformation numérique, nous recherchons un·e développeur·se senior full stack & technical lead pour participer au développement de notre portail interne & Externe mais aussi à nos outils CRM. Vous évoluerez dans un environnement collaboratif, aux côtés d’un Product Owner et de Business Analysts, avec une forte autonomie et un impact concret sur un outil clé pour le développement commercial de la Vaudoise. Les missions qui vous attendent :\n• Concevoir et implémenter des solutions robustes, maintenables et évolutives\n• Prendre des décisions d’architecture et en garantir la cohérence dans le temps\n• Participer activement au développement (backends .NET / frontends Angular)\n• Concevoir et opérer des solutions cloud-native sur Azure\n• Modéliser et Implémenter une couche de sécurité d’accès à la donnée\n• Contribuer à l’amélioration continue des pratiques d’ingénierie : qualité de code, automatisation et d’observabilité\n• Accompagner les équipes dans les bonnes pratiques et le partage de connaissances Votre profil :\n• Solide expérience en développement .NET / C#\n• Bonne maîtrise du frontend avec Angular\n• Excellente maîtrise de l’environnement Azure (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n• Bonne compréhension des architectures modernes (API, event-driven, cloud-native)\n• Maîtrise des principes SOLID et des design patterns\n• Une expérience sur les solutions Dynamics 365 et la Power Platform serait un plus\n• Une première Expérience sur l’implémentation, la validation et la compliance de fonctionnalité IA serait un plus\n• Langues : Français courant, anglais (niveau B2 minimum) Vous faites preuve d’un esprit analytique et d’une grande rigueur technique, appréciez les environnements complexes, collaborez naturellement avec des équipes pluridisciplinaires et aimez transmettre vos connaissances. Nous vous offrons:\n• Un environnement de travail sain au sein d’une entreprise mutualiste certifiée Great Place to Work\n• Des conditions attractives et des avantages sociaux compétitifs\n• Une flexibilité dans l’organisation du travail\n• Un cadre stimulant favorisant le développement des compétences et l’amélioration continue Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes), en mettant également en avant ce qui vous motive dans le développement, vos réalisations marquantes ainsi que vos éventuelles contributions personnelles (GitHub, blog, communauté, etc.)."
       },
@@ -973,7 +889,7 @@
       "url": "https://vaudoise.softgarden.io/job/67898452/Senior-Full-Stack-Engineer-Technical-Lead-.NET-Angular-Azure-h-f-x-80-100-?jobDbPVId=292815007&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:11.787Z",
+      "crawledAt": "2026-12-27T22:27:35.568Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1052,9 +968,8 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:11.787Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-26T22:27:35.568Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "vaudoise-4b06614470f4",
@@ -1087,7 +1002,7 @@
       "url": "https://vaudoise.softgarden.io/job/69283247/Mitarbeiter-in-Support-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=293064347&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:11.622Z",
+      "crawledAt": "2026-12-27T22:27:35.409Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1159,7 +1074,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:27:11.622Z",
+      "validThrough": "2027-03-10T22:27:35.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1193,7 +1108,7 @@
       "url": "https://vaudoise.softgarden.io/job/65923194/Senior-Sachbearbeiter-in-Leistungen-Unfall-m-w-d-80%E2%80%93100-?jobDbPVId=293179662&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:11.458Z",
+      "crawledAt": "2026-12-27T22:27:35.249Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1243,7 +1158,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:11.458Z",
+      "validThrough": "2027-01-26T22:27:35.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1277,7 +1192,7 @@
       "url": "https://vaudoise.softgarden.io/job/56620544/Versicherungs-und-Vorsorgeberater-in-m-w-d-100-?jobDbPVId=293179682&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:11.291Z",
+      "crawledAt": "2026-12-27T22:27:35.081Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1323,7 +1238,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:11.291Z",
+      "validThrough": "2027-01-26T22:27:35.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1357,7 +1272,7 @@
       "url": "https://vaudoise.softgarden.io/job/68663223/Apprenti-employ%C3%A9-de-commerce-Service-Administration-h-f-x-?jobDbPVId=293281192&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:11.126Z",
+      "crawledAt": "2026-12-27T22:27:34.918Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1407,7 +1322,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:27:11.126Z",
+      "validThrough": "2027-02-08T22:27:34.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1441,7 +1356,7 @@
       "url": "https://vaudoise.softgarden.io/job/61638467/Conseiller-Conseill%C3%A8re-h-f-x-100-?jobDbPVId=293352637&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:10.964Z",
+      "crawledAt": "2026-12-27T22:27:34.751Z",
       "addressLocality": "Fribourg",
       "addressCountry": "CH",
       "country": "CH",
@@ -1495,7 +1410,7 @@
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:10.964Z",
+      "validThrough": "2027-01-26T22:27:34.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1529,7 +1444,7 @@
       "url": "https://vaudoise.softgarden.io/job/68148426/Juriste-pr%C3%A9voyance-et-LBA-h-f-x-80-100-?jobDbPVId=293483757&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:10.793Z",
+      "crawledAt": "2026-12-27T22:27:34.591Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1588,7 +1503,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:10.793Z",
+      "validThrough": "2027-01-26T22:27:34.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1622,7 +1537,7 @@
       "url": "https://vaudoise.softgarden.io/job/64831661/Gruppenleiter-in-autoexpert-in-Deutschschweiz-m-w-d-80-100-?jobDbPVId=293597858&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:10.630Z",
+      "crawledAt": "2026-12-27T22:27:34.430Z",
       "addressLocality": "Suisse",
       "addressCountry": "CH",
       "country": "CH",
@@ -1672,7 +1587,7 @@
       "addressRegion": "VD",
       "streetAddress": "Suisse",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:10.630Z",
+      "validThrough": "2027-01-26T22:27:34.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1706,7 +1621,7 @@
       "url": "https://vaudoise.softgarden.io/job/68764920/Stagiaire-universitaire-HES-Projets-strat%C3%A9giques-RH-h-f-x-%E2%80%93100-?jobDbPVId=293721248&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:10.457Z",
+      "crawledAt": "2026-12-27T22:27:34.261Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1756,7 +1671,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:27:10.457Z",
+      "validThrough": "2027-02-14T22:27:34.261Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1790,7 +1705,7 @@
       "url": "https://vaudoise.softgarden.io/job/46867204/Chef-Cheffe-de-groupe-des-Architectes-Solutions-IT-h-f-x-80-100-?jobDbPVId=293860783&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:10.290Z",
+      "crawledAt": "2026-12-27T22:27:34.099Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1845,7 +1760,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:10.290Z",
+      "validThrough": "2027-01-26T22:27:34.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1879,7 +1794,7 @@
       "url": "https://vaudoise.softgarden.io/job/67419112/Gruppenleiter-in-Underwriting-Sach-und-Technische-Versicherungen-FR-DE-m-w-d-100-?jobDbPVId=293860818&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:10.123Z",
+      "crawledAt": "2026-12-27T22:27:33.938Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1929,7 +1844,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:10.123Z",
+      "validThrough": "2027-01-26T22:27:33.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1963,7 +1878,7 @@
       "url": "https://vaudoise.softgarden.io/job/68541807/Chef-Cheffe-de-groupe-Assurance-animali%C3%A8re-h-f-x-FR-DE-80-100-?jobDbPVId=293860833&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:09.957Z",
+      "crawledAt": "2026-12-27T22:27:33.774Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2013,7 +1928,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:27:09.957Z",
+      "validThrough": "2027-02-02T22:27:33.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2047,7 +1962,7 @@
       "url": "https://vaudoise.softgarden.io/job/68561077/Ing%C3%A9nieur-Ing%C3%A9nieure-Syst%C3%A8me-h-f-x-80-100-?jobDbPVId=293860838&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:09.788Z",
+      "crawledAt": "2026-12-27T22:27:33.609Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2097,7 +2012,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:27:09.788Z",
+      "validThrough": "2027-02-03T22:27:33.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2131,7 +2046,7 @@
       "url": "https://vaudoise.softgarden.io/job/69484513/Ing%C3%A9nieur-Ing%C3%A9nieure-DevOps-%E2%80%93-Cloud-Enablement?jobDbPVId=293921923&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:09.619Z",
+      "crawledAt": "2026-12-27T22:27:33.446Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2175,7 +2090,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:27:09.619Z",
+      "validThrough": "2027-03-17T22:27:33.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2209,7 +2124,7 @@
       "url": "https://vaudoise.softgarden.io/job/69498958/Gruppenleiter-in-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=294034063&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:09.454Z",
+      "crawledAt": "2026-12-27T22:27:33.284Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2259,7 +2174,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:27:09.454Z",
+      "validThrough": "2027-03-18T22:27:33.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2293,7 +2208,7 @@
       "url": "https://vaudoise.softgarden.io/job/64140823/Sp%C3%A9cialiste-Prestations-Accident-h-f-x-80-100-?jobDbPVId=294105288&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:09.283Z",
+      "crawledAt": "2026-12-27T22:27:33.122Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2343,7 +2258,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:09.283Z",
+      "validThrough": "2027-01-26T22:27:33.122Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2377,7 +2292,7 @@
       "url": "https://vaudoise.softgarden.io/job/67853347/Responsable-Portfolio-Management-Office-h-f-x-80-100-?jobDbPVId=294105323&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:09.116Z",
+      "crawledAt": "2026-12-27T22:27:32.956Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2421,7 +2336,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:27:09.116Z",
+      "validThrough": "2027-02-18T22:27:32.956Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2455,7 +2370,7 @@
       "url": "https://vaudoise.softgarden.io/job/67528837/Dienststellenleiter-in-Deutschschweiz-Leistungen-Unfall-m-w-d-80-100-?jobDbPVId=294105388&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:08.948Z",
+      "crawledAt": "2026-12-27T22:27:32.778Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2505,7 +2420,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:08.948Z",
+      "validThrough": "2027-01-26T22:27:32.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2539,7 +2454,7 @@
       "url": "https://vaudoise.softgarden.io/job/69184272/Gestionnaire-sp%C3%A9cialis%C3%A9-en-Vie-individuelle-FR-DE-h-f-x-60-80-?jobDbPVId=294169733&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:08.782Z",
+      "crawledAt": "2026-12-27T22:27:32.609Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2589,7 +2504,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:27:08.782Z",
+      "validThrough": "2027-03-04T22:27:32.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2623,7 +2538,7 @@
       "url": "https://vaudoise.softgarden.io/job/67980877/Stagiaire-3+1-Division-principale-Produits-Souscription?jobDbPVId=294243788&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:08.611Z",
+      "crawledAt": "2026-12-27T22:27:32.439Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2673,7 +2588,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:27:08.611Z",
+      "validThrough": "2027-03-21T22:27:32.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2707,7 +2622,7 @@
       "url": "https://vaudoise.softgarden.io/job/69575058/Conseiller-Conseill%C3%A8re-Courtiers-h-f-x-100-?jobDbPVId=294348278&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:08.438Z",
+      "crawledAt": "2026-12-27T22:27:32.276Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2757,7 +2672,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:27:08.438Z",
+      "validThrough": "2027-03-22T22:27:32.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2791,7 +2706,7 @@
       "url": "https://vaudoise.softgarden.io/job/68327528/Mitarbeiter-in-Schaden-m-w-d-80-100-?jobDbPVId=294349338&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:08.269Z",
+      "crawledAt": "2026-12-27T22:27:32.102Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2848,7 +2763,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:08.269Z",
+      "validThrough": "2027-01-26T22:27:32.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2882,7 +2797,7 @@
       "url": "https://vaudoise.softgarden.io/job/69579813/KV-Lehrstelle-EFZ-bei-der-Vaudoise-Versicherungen-In-Z%C3%BCrich-%E2%80%93-Lehrbeginn-August-2027?jobDbPVId=294367323&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:27:08.095Z",
+      "crawledAt": "2026-12-27T22:27:31.936Z",
       "addressLocality": "Zürich,",
       "addressCountry": "CH",
       "country": "CH",
@@ -2932,7 +2847,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich,",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:27:08.095Z",
+      "validThrough": "2027-03-23T22:27:31.936Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2966,7 +2881,7 @@
       "url": "https://vaudoise.softgarden.io/job/67561682/Gestionnaire-de-cas-complexes-LAA-bilingue-fran%C3%A7ais-italien-80-100-h-f-x-?jobDbPVId=294451303&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:07.927Z",
+      "crawledAt": "2026-12-27T22:27:31.759Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3018,7 +2933,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:27:07.927Z",
+      "validThrough": "2027-01-26T22:27:31.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3052,7 +2967,7 @@
       "url": "https://vaudoise.softgarden.io/job/68923121/Chef%C2%B7fe-de-groupe-Testing-80-100-?jobDbPVId=294502188&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:27:07.750Z",
+      "crawledAt": "2026-12-27T22:27:31.587Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3108,7 +3023,96 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:27:07.750Z",
+      "validThrough": "2027-02-22T22:27:31.587Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "vaudoise-32e8b58bf0d2",
+      "slug": "data-ingegnere-confirme-h-f-x-100-vaudoise-assurances-lausanne",
+      "slugByLocale": {
+        "it": "data-ingegnere-confirme-h-f-x-100-vaudoise-assurances-lausanne",
+        "en": "data-engineer-confirmed-m-f-x-100-vaudoise-assurances-lausanne",
+        "de": "data-ingenieur-confirme-h-f-x-100-vaudoise-assurances-lausanne",
+        "fr": "data-engineer-confirme-h-f-x-100-vaudoise-ch"
+      },
+      "company": "Vaudoise Assurances",
+      "companyKey": "vaudoise",
+      "companyDomain": "vaudoise.ch",
+      "title": "Data engineer confirmé (h/f/x) - 100%",
+      "titleByLocale": {
+        "it": "Data Ingegnere confirmé (h/f/x) - 100%",
+        "en": "Data engineer confirmed (m/f/x) - 100%",
+        "de": "Data Ingenieur confirmé (h/f/x) - 100%",
+        "fr": "Data engineer confirmé (h/f/x) - 100%"
+      },
+      "description": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Afin de renforcer notre Division Produits et Souscription et notre service Pricing , nous recherchons un/e Data Engineer confirmé (h/f/x). La donnée est au cœur de nos activités et constitue un levier essentiel pour mieux comprendre nos portefeuilles, développer nos modèles de tarification et accompagner les décisions métier. Dans ce rôle, vous travaillerez de concert avec les actuaires Pricing ainsi qu’avec les différents acteurs business P&C, afin de comprendre leurs enjeux et de mettre à leur disposition des données et des solutions adaptées à leurs besoins. Vous contribuerez également activement à l’évolution de notre environnement Data, notamment autour de Databricks, appelé à prendre une place centrale dans notre futur écosystème. Les diverses missions qui vous attendent :\n• Comprendre les besoins Data des actuaires Pricing et des différents métiers P&C et les traduire en solutions concrètes et pérennes.\n• Développer, maintenir et faire évoluer les données et outils Data nécessaires au Pricing et aux activités opérationnelles et l'élaboration de statistiques pour le département P&C.\n• Concevoir et développer des flux de données, incluant extraction, leur transformation, leur enrichissement et la mise à disposition des équipes métiers.\n• Contribuer activement à la transition vers Databricks et au développement de nos nouvelles solutions Data P&C.\n• Collaborer avec les équipes Data et IT pour permettre une mise à disposition efficace et fiable des données.\n• Participer à la validation métier des données mise à disposition par les équipes Data (HUB, couche Silver, cubes, etc..).\n• Participer à la conception de solutions d’analyse et de reporting répondant aux besoins métier.\n• Veiller à la qualité, la robustesse et la maintenabilité des solutions développées et appliquer les bonnes pratiques de développement et de CI/CD.\n• Identifier et proposer des améliorations et automatisations permettant de simplifier et d’optimiser l’utilisation des données.\n• Favoriser les synergies et le partage de bonnes pratiques Data. Ce qui vous rend unique\n• Formation supérieure HES, université ou équivalent.\n• Expérience confirmée en Data engineering, en gestion de la donnée ou le développement de solutions Data.\n• Expérience confirmée en structuration, transformation des données, ainsi que des bases de données et de SQL.\n• Expérience avec des plateformes Data modernes (ex. Databricks), un atout.\n• Expériences en Python et Power BI, un atout.\n• Parfaite maîtrise du français, niveau professionnel en anglais (B2) ; l’allemand constitue un atout. Vous êtes également pragmatique, curieux, ayant l’envie d’évoluer dans le domaine des assurances, doté d’un esprit entreprenant et orienté solutions ; alors vous êtes la personne qu’il nous faut ! Nous vous offrons\n• Un environnement de travail sain dans une entreprise mutualiste certifiée \"Great Place to Work\"\n• Des avantages sociaux multiples, dont la flexibilité dans l'organisation du travail\n• Un travail au sein d'une équipe dynamique et passionnée\n• Des valeurs humaines centrées sur le bien-être des collaborateurs Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes).",
+      "descriptionByLocale": {
+        "it": "Un datore di lavoro forte e preesistente, Vaudoise è uno dei principali assicuratori in Svizzera. Fedele alla sua natura cooperativa e ai suoi valori, incoraggia la creazione di un ambiente di lavoro sano, inclusivo e stimolante, ideale per sviluppare il tuo talento. Al fine di rafforzare la nostra divisione Prodotti e Abbonamento e il nostro servizio di prezzi, stiamo cercando un confermato (m/f/x) Data Engineer. I dati sono al centro della nostra attività ed è una leva chiave per comprendere meglio i nostri portafogli, sviluppare i nostri modelli di prezzi e sostenere le decisioni aziendali. In questo ruolo, lavorerai con Actuaries Pricing e i vari operatori aziendali P&C per capire le loro partecipazioni e fornire loro dati e soluzioni su misura per le loro esigenze. Contribuirai anche attivamente all'evoluzione del nostro ambiente dati, in particolare intorno a Databricks, che si prevede di prendere un posto centrale nel nostro futuro ecosistema. Le varie missioni che vi aspettano:\n• Comprendere le esigenze dei dati delle professioni Actuaries e P&C e tradurli in soluzioni concrete e sostenibili.\n• Sviluppare, mantenere e sviluppare strumenti dati e dati per P&C e attività operative e sviluppo statistico.\n• Progettare e sviluppare flussi di dati, tra cui estrazione, elaborazione, arricchimento e fornitura di team aziendali.\n• Contribuire attivamente alla transizione a Databricks e allo sviluppo delle nostre nuove soluzioni Data P&C.\n• Lavora con i team Data e IT per garantire una disponibilità efficiente e affidabile dei dati.\n• Partecipa alla validazione professionale dei dati resi disponibili dai team Data (HUB, Silver layer, cubes, ecc.).\n• Partecipa alla progettazione di soluzioni analitiche e di reporting per soddisfare le esigenze aziendali.\n• Assicurare la qualità, la robustezza e la manutenzione di soluzioni sviluppate e applicare buone pratiche di sviluppo e IC/CD.\n• Identificare e proporre miglioramenti e automazione per semplificare e ottimizzare l'utilizzo dei dati.\n• Promuovere sinergie e condivisione di buone pratiche dati. Cosa ti rende unico\n• Istruzione superiore HES, università o equivalente.\n• Esperienza confermata nell'ingegneria dei dati, nella gestione dei dati o nello sviluppo di soluzioni di dati.\n• Esperienza confermata nella strutturazione, trasformazione dei dati, database e SQL.\n• Esperienza con le moderne piattaforme Data (ad esempio Databricks), un bene.\n• Esperienze in Python e Power BI, una risorsa.\n• Perfetta padronanza del francese, livello professionale in inglese (B2); tedesco è un bene. Sei anche pragmatico, curioso, desideroso di evolvere nel campo dell'assicurazione, dotato di uno spirito imprenditoriale e soluzioni orientate; Allora tu sei la persona di cui abbiamo bisogno! Vi offriamo\n• Un ambiente di lavoro sano in una società mutualista certificata \"Great Place to Work\"\n• Prestazioni sociali multiple, compresa la flessibilità nell'organizzazione del lavoro\n• Lavorare in un team dinamico e appassionato\n• Valori umani focalizzati sul benessere dei dipendenti Non vediamo l'ora di ricevere il tuo pacchetto completo di applicazioni digitalmente (con curriculum vitae, lettera di copertura, copie di certificati di lavoro e diplomi).",
+        "en": "A strong and forward-looking employer, Vaudoise is one of the leading insurers in Switzerland. True to its cooperative nature and values, it encourages the creation of a healthy, inclusive and inspiring work environment, ideal for developing your talent. In order to strengthen our Products and Subscription Division and our Pricing service, we are looking for a confirmed (m/f/x) Data Engineer. Data is at the heart of our business and is a key lever to better understand our portfolios, develop our pricing models and support business decisions. In this role, you will work with Actuaries Pricing and the various P&C business players to understand their stakes and provide them with data and solutions tailored to their needs. You will also actively contribute to the evolution of our Data environment, particularly around Databricks, which is expected to take a central place in our future ecosystem. The various missions that await you:\n• Understand the data needs of Actuaries and P&C professions and translate them into concrete and sustainable solutions.\n• Develop, maintain and develop data and data tools for P&C and operational activities and statistical development.\n• Design and develop data flows, including extraction, processing, enrichment and provision of business teams.\n• Actively contribute to the transition to Databricks and the development of our new Data P&C solutions.\n• Work with Data and IT teams to ensure efficient and reliable data availability.\n• Participate in the professional validation of data made available by Data teams (HUB, Silver layer, cubes, etc.).\n• Participate in the design of analytical and reporting solutions to meet business needs.\n• Ensure the quality, robustness and maintenance of developed solutions and apply good development and IC/CD practices.\n• Identify and propose improvements and automations to simplify and optimize the use of data.\n• Promoting synergies and sharing of good practices Data. What makes you unique\n• Higher education HES, university or equivalent.\n• Experience confirmed in data engineering, data management or data solution development.\n• Experience confirmed in structuring, data transformation, databases and SQL.\n• Experience with modern Data platforms (e.g. Databricks), an asset.\n• Experiences in Python and Power BI, an asset.\n• Perfect mastery of French, professional level in English (B2); German is an asset. You are also pragmatic, curious, eager to evolve in the field of insurance, endowed with an entrepreneurial spirit and oriented solutions; Then you are the person we need! We offer you\n• A healthy working environment in a mutualist company certified \"Great Place to Work\"\n• Multiple social benefits, including flexibility in work organisation\n• Working in a dynamic and passionate team\n• Human values focused on the well-being of employees We look forward to receiving your complete application package digitally (with curriculum vitae, cover letter, copies of work certificates and diplomas).",
+        "de": "Als starker und vorausschauender Arbeitgeber ist Vaudoise einer der führenden Versicherer in der Schweiz. Getreu seiner kooperativen Natur und seinen Werten fördert es die Schaffung einer gesunden, integrativen und inspirierenden Arbeitsumgebung, die ideal ist, um Ihre Talente zu entwickeln. Um unsere Produkt- und Abonnementabteilung und unseren Preisservice zu stärken, suchen wir einen bestätigten (m/w/x) Data Engineer. Daten stehen im Mittelpunkt unseres Geschäfts und sind ein wichtiger Hebel, um unsere Portfolios besser zu verstehen, unsere Preismodelle zu entwickeln und Geschäftsentscheidungen zu unterstützen. In dieser Rolle arbeiten Sie mit Actuaries Pricing und den verschiedenen P&C-Unternehmen zusammen, um ihre Einsätze zu verstehen und ihnen Daten und Lösungen zur Verfügung zu stellen, die auf ihre Bedürfnisse zugeschnitten sind. Sie werden auch aktiv zur Entwicklung unserer Datenumgebung beitragen, insbesondere rund um Databricks, das voraussichtlich einen zentralen Platz in unserem zukünftigen Ökosystem einnehmen wird. Die verschiedenen Missionen, die euch erwarten:\n• Verstehen Sie die Datenbedürfnisse von Versicherungsmathematikern und P&C-Berufen und übersetzen Sie sie in konkrete und nachhaltige Lösungen.\n• Entwicklung, Pflege und Entwicklung von Daten und Daten-Tools für P&C und operative Aktivitäten und statistische Entwicklung.\n• Konzipieren und Entwickeln von Datenflüssen, einschließlich Extraktion, Verarbeitung, Anreicherung und Bereitstellung von Geschäftsteams.\n• Tragen Sie aktiv zum Übergang zu Databricks und zur Entwicklung unserer neuen Data P&C-Lösungen bei.\n• Arbeiten Sie mit Daten- und IT-Teams zusammen, um eine effiziente und zuverlässige Datenverfügbarkeit sicherzustellen.\n• Beteiligen Sie sich an der professionellen Validierung von Daten, die von Datenteams zur Verfügung gestellt werden (HUB, Silver Layer, Cubes usw.).\n• Beteiligen Sie sich an der Gestaltung von Analyse- und Berichtslösungen, um die Geschäftsanforderungen zu erfüllen.\n• Gewährleistung der Qualität, Robustheit und Wartung der entwickelten Lösungen und Anwendung guter Entwicklungs- und IC/CD-Praktiken.\n• Identifizieren und Vorschlagen von Verbesserungen und Automatisierungen zur Vereinfachung und Optimierung der Datennutzung.\n• Förderung von Synergien und Austausch bewährter Verfahren Daten. Was dich einzigartig macht\n• Hochschulbildung HES, Universität oder gleichwertig.\n• Erfahrung in Data Engineering, Data Management oder Data Solution Development bestätigt.\n• Erfahrung in Strukturierung, Datentransformation, Datenbanken und SQL bestätigt.\n• Erfahrung mit modernen Datenplattformen (z.B. Databricks), einem Asset.\n• Erfahrungen in Python und Power BI, einem Asset.\n• Perfekte Beherrschung des Französischen, professionelles Niveau in Englisch (B2); Deutsch ist ein Gewinn. Sie sind auch pragmatisch, neugierig, eifrig, sich im Versicherungsbereich weiterzuentwickeln, mit Unternehmergeist und orientierten Lösungen ausgestattet; Dann bist du die Person, die wir brauchen! Wir bieten Ihnen\n• Ein gesundes Arbeitsumfeld in einem mutualistischen Unternehmen zertifiziert \"Great Place to Work\"\n• Mehrere Sozialleistungen, einschließlich Flexibilität in der Arbeitsorganisation\n• Arbeiten in einem dynamischen und leidenschaftlichen Team\n• Menschliche Werte mit Fokus auf das Wohlbefinden der Mitarbeiter Wir freuen uns auf Ihr komplettes Bewerbungspaket digital (mit Lebenslauf, Anschreiben, Kopien von Arbeitszertifikaten und Diplomen).",
+        "fr": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Afin de renforcer notre Division Produits et Souscription et notre service Pricing , nous recherchons un/e Data Engineer confirmé (h/f/x). La donnée est au cœur de nos activités et constitue un levier essentiel pour mieux comprendre nos portefeuilles, développer nos modèles de tarification et accompagner les décisions métier. Dans ce rôle, vous travaillerez de concert avec les actuaires Pricing ainsi qu’avec les différents acteurs business P&C, afin de comprendre leurs enjeux et de mettre à leur disposition des données et des solutions adaptées à leurs besoins. Vous contribuerez également activement à l’évolution de notre environnement Data, notamment autour de Databricks, appelé à prendre une place centrale dans notre futur écosystème. Les diverses missions qui vous attendent :\n• Comprendre les besoins Data des actuaires Pricing et des différents métiers P&C et les traduire en solutions concrètes et pérennes.\n• Développer, maintenir et faire évoluer les données et outils Data nécessaires au Pricing et aux activités opérationnelles et l'élaboration de statistiques pour le département P&C.\n• Concevoir et développer des flux de données, incluant extraction, leur transformation, leur enrichissement et la mise à disposition des équipes métiers.\n• Contribuer activement à la transition vers Databricks et au développement de nos nouvelles solutions Data P&C.\n• Collaborer avec les équipes Data et IT pour permettre une mise à disposition efficace et fiable des données.\n• Participer à la validation métier des données mise à disposition par les équipes Data (HUB, couche Silver, cubes, etc..).\n• Participer à la conception de solutions d’analyse et de reporting répondant aux besoins métier.\n• Veiller à la qualité, la robustesse et la maintenabilité des solutions développées et appliquer les bonnes pratiques de développement et de CI/CD.\n• Identifier et proposer des améliorations et automatisations permettant de simplifier et d’optimiser l’utilisation des données.\n• Favoriser les synergies et le partage de bonnes pratiques Data. Ce qui vous rend unique\n• Formation supérieure HES, université ou équivalent.\n• Expérience confirmée en Data engineering, en gestion de la donnée ou le développement de solutions Data.\n• Expérience confirmée en structuration, transformation des données, ainsi que des bases de données et de SQL.\n• Expérience avec des plateformes Data modernes (ex. Databricks), un atout.\n• Expériences en Python et Power BI, un atout.\n• Parfaite maîtrise du français, niveau professionnel en anglais (B2) ; l’allemand constitue un atout. Vous êtes également pragmatique, curieux, ayant l’envie d’évoluer dans le domaine des assurances, doté d’un esprit entreprenant et orienté solutions ; alors vous êtes la personne qu’il nous faut ! Nous vous offrons\n• Un environnement de travail sain dans une entreprise mutualiste certifiée \"Great Place to Work\"\n• Des avantages sociaux multiples, dont la flexibilité dans l'organisation du travail\n• Un travail au sein d'une équipe dynamique et passionnée\n• Des valeurs humaines centrées sur le bien-être des collaborateurs Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes)."
+      },
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://vaudoise.softgarden.io/job/68667023/Data-engineer-confirm%C3%A9-h-f-x-100-?jobDbPVId=294588951&l=it",
+      "source": "Vaudoise Assurances Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T22:27:31.421Z",
+      "addressLocality": "Lausanne",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-10T17:34:39.884+01:00",
+      "postedDate": "2026-11-10T17:34:39.884+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://vaudoise.softgarden.io/job/68667023/Data-engineer-confirm%C3%A9-h-f-x-100-?jobDbPVId=294588951&l=it",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "jobCategory": "Informatica e tecnologia",
+      "previousSlugs": [
+        "data-engineer-confirme-h-f-x-100-vaudoise-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "data-engineer-confirme-h-f-x-100-vaudoise-ch"
+        ],
+        "en": [
+          "data-engineer-confirme-h-f-x-100-vaudoise-ch",
+          "data-ingegnere-confirme-h-f-x-100-vaudoise-assurances-lausanne"
+        ],
+        "de": [
+          "data-engineer-confirme-h-f-x-100-vaudoise-ch",
+          "data-ingegnere-confirme-h-f-x-100-vaudoise-assurances-lausanne"
+        ],
+        "fr": [
+          "data-ingegnere-confirme-h-f-x-100-vaudoise-assurances-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-11-10T21:28:52.806Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1003",
+      "addressRegion": "VD",
+      "streetAddress": "Lausanne",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-08T22:27:31.421Z",
       "validThroughSource": "last-observed-window"
     }
   ]
