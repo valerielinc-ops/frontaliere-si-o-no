@@ -2745,7 +2745,7 @@ jobs:
 
       - name: Start detached test & typecheck pipeline
         id: detached_tests
-        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' && !cancelled() }}
+        if: ${{ steps.body_contract.outcome != 'failure' && steps.ledger_scope.outputs.ledger_only != 'true' && steps.corpus.outcome == 'success' && !cancelled() }}
         env:
           ASSEMBLE_REQUIRED: ${{ steps.assemble.outputs.required || 'true' }}
           ASSEMBLE_TEST_SNAPSHOT_RESTORED: ${{ steps.hourly_snapshot_restore.outputs.restored || 'false' }}
