@@ -24,7 +24,7 @@ import { buildArticleScript } from './social-explainer-script-article.mjs';
 import { buildJobScript, describeJob } from './social-explainer-script-job.mjs';
 import { buildBorderScript } from './social-explainer-script-border.mjs';
 import { validateScriptFacts } from './social-explainer-facts.mjs';
-import { VIDEO_LIMITS, scriptWordCount, validateScriptStructure } from './social-explainer-script.mjs';
+import { ARTICLE_WORDS, VIDEO_LIMITS, scriptWordCount, validateScriptStructure } from './social-explainer-script.mjs';
 import { videoProblems, voiceProviderProblem } from './social-explainer-voice-guard.mjs';
 import {
   EXPLAINER_VARIANT,
@@ -144,6 +144,7 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
     attempts: result.attempts,
     meaning: result.meaning,
     sourceText: result.source.text,
+    rewriteLongDuration: result.rewriteLongDuration,
     allowedNumbers: [],
     ledgerItems: [{ id: pick.slug, url: `${SITE_URL}${pick.path}/`, views: pick.views }],
     lines: [],
@@ -295,6 +296,18 @@ function longDurationProblem(durationMs) {
     : `durata profilo long fuori intervallo ${min}–${max} s`;
 }
 
+/** An estimate from actual aligned Cedar audio, with one second of margin at either end. */
+export function cedarLongRewriteRange(words, seconds) {
+  const { min: minSeconds, max: maxSeconds } = VIDEO_LIMITS.longProfile.durationSec;
+  if (!Number.isSafeInteger(words) || !Number.isFinite(seconds) || seconds <= maxSeconds) return null;
+  const wordsPerSecond = words / seconds;
+  const min = Math.max(ARTICLE_WORDS.min, Math.ceil(wordsPerSecond * (minSeconds + 1)));
+  const max = Math.min(words - 1, Math.floor(wordsPerSecond * (maxSeconds - 1)));
+  if (min > max) return null;
+  const target = Math.min(max, Math.max(min, Math.round(wordsPerSecond * ((minSeconds + maxSeconds) / 2))));
+  return { min, max, target };
+}
+
 async function buildKindVideo({ ctx, outRoot }) {
   const { base, kind, slotDay, built, deps, live, log } = ctx;
   const outDir = path.join(outRoot, `${kind}-${slotDay}${deps.outSuffix ?? ''}`);
@@ -312,15 +325,31 @@ async function buildKindVideo({ ctx, outRoot }) {
       return stop({ ...base, status: 'failed', reason, errors: kitCheck.errors });
     }
     // the kit reads the voice provider (SOCIAL_EXPLAINER_VOICE_PROVIDER) from the SAME environment the guard checked
-    const build = () => kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log, ...(deps.env ? { env: deps.env } : {}) });
+    const build = (longWordRange) => kit.buildExplainer(built.script, {
+      outDir, synthesize: kit.synthesizeExplainerVoice, log,
+      ...(deps.env ? { env: deps.env } : {}),
+      ...(longWordRange ? { longWordRange } : {}),
+    });
     let shorter;
     try {
       video = await build();
       // the kit allows a second more than a story does
       shorter = (deps.storyMode ?? 'off') === 'off' ? null : shorterScript(built, video.durationMs / 1000);
     } catch (error) {
-      shorter = shorterScript(built, onlyDurationFailed(error));
-      if (!shorter) throw error;
+      const range = built.script.profile === 'long' && error.code === 'CEDAR_LONG_DURATION'
+        ? cedarLongRewriteRange(scriptWordCount(built.script), error.durationSec)
+        : null;
+      if (range && built.rewriteLongDuration) {
+        log(`✂️  ${kind}-${slotDay}: Cedar long ${error.durationSec.toFixed(2)} s, riscrivo per ${range.min}–${range.max} parole`);
+        const rewritten = await built.rewriteLongDuration({ range, seconds: error.durationSec });
+        const check = kit.validateExplainerScript?.(rewritten.script, { longWordRange: range });
+        if (check?.ok === false) throw new Error('il kit video rifiuta il copione riscritto');
+        Object.assign(built, rewritten);
+        video = await build(range);
+      } else {
+        shorter = shorterScript(built, onlyDurationFailed(error));
+        if (!shorter) throw error;
+      }
     }
     if (shorter) {
       log(`✂️  ${kind}-${slotDay}: troppo lungo, rimonto con ${scriptWordCount(shorter)} parole invece di ${scriptWordCount(built.script)}`);
