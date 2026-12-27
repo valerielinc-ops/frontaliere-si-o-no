@@ -28,6 +28,7 @@ type ArchivedPlace = {
   location?: unknown;
   addressLocality?: unknown;
   postalCode?: unknown;
+  streetAddress?: unknown;
   country?: unknown;
   countryCode?: unknown;
   addressCountry?: unknown;
@@ -194,6 +195,21 @@ function provenPlace(job: ArchivedPlace): ProvenPlace | null {
 /** The single canton the recorded place proves, or `null` when it is unknown, ambiguous or foreign. */
 export function unambiguousArchivedCanton(job: ArchivedPlace): string | null {
   return provenPlace(job)?.canton ?? null;
+}
+
+/**
+ * Verify the postcode written in the location line for page content. Older
+ * archive rows may carry a constructed address from a different canton.
+ * Route ownership still uses the original archive row.
+ */
+export function archivedPostalLocationCorrection(job: ArchivedPlace) {
+  const writtenPostalCode = /^(?:CH[- ]?)?(\d{4})\s+/i.exec(String(job.location ?? '').trim())?.[1];
+  const recordedCanton = String(job.canton ?? '').trim().toUpperCase();
+  if (!writtenPostalCode || !recordedCanton || job.streetAddress) return null;
+
+  const place = provenPlace({ ...job, postalCode: writtenPostalCode });
+  if (!place || place.canton === recordedCanton) return null;
+  return { canton: place.canton, postalCode: writtenPostalCode, locality: place.city };
 }
 
 const CANTON_SLUGS = cantonSlugFile.cantons as Record<string, Record<string, string> | undefined>;
