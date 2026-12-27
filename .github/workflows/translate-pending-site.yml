@@ -1092,6 +1092,34 @@ jobs:
           LOCAL_MT_BULK_OUTCOME: ${{ steps.local_mt_bulk.outcome }}
           LOCAL_MT_MOPUP_OUTCOME: ${{ steps.local_mt_mopup.outcome }}
         run: node scripts/ci/check-local-mt-outcome.mjs
+      - name: Capture translation failure diagnostics
+        if: always()
+        env:
+          REPAIR_STALE_DESCRIPTIONS_OUTCOME: ${{ steps.repair_stale_descriptions.outcome }}
+          LOCAL_MT_BULK_OUTCOME: ${{ steps.local_mt_bulk.outcome }}
+          ARGOS_COMMIT_OUTCOME: ${{ steps.commit_argos_translations.outcome }}
+          LOCAL_MT_MOPUP_OUTCOME: ${{ steps.local_mt_mopup.outcome }}
+          TRANSLATION_COMMIT_OUTCOME: ${{ steps.commit_translations.outcome }}
+          TITLE_FIX_OUTCOME: ${{ steps.commit_title_fixes.outcome }}
+          DESCRIPTION_FIX_OUTCOME: ${{ steps.commit_description_fixes.outcome }}
+          SLUG_REGENERATION_OUTCOME: ${{ steps.commit_slug_regeneration.outcome }}
+        run: |
+          diagnostics_path="$RUNNER_TEMP/translate-pending-diagnostics.log"
+          {
+            printf 'Translation phase outcomes:\n'
+            printf 'repair_stale_descriptions=%s\n' "$REPAIR_STALE_DESCRIPTIONS_OUTCOME"
+            printf 'local_mt_bulk=%s\n' "$LOCAL_MT_BULK_OUTCOME"
+            printf 'commit_argos_translations=%s\n' "$ARGOS_COMMIT_OUTCOME"
+            printf 'local_mt_mopup=%s\n' "$LOCAL_MT_MOPUP_OUTCOME"
+            printf 'commit_translations=%s\n' "$TRANSLATION_COMMIT_OUTCOME"
+            printf 'commit_title_fixes=%s\n' "$TITLE_FIX_OUTCOME"
+            printf 'commit_description_fixes=%s\n' "$DESCRIPTION_FIX_OUTCOME"
+            printf 'commit_slug_regeneration=%s\n' "$SLUG_REGENERATION_OUTCOME"
+            if [ -r "$RUNNER_TEMP/local-mt-outcome.jsonl" ]; then
+              printf '\nLocal MT outcome ledger (last 40 rows):\n'
+              tail -n 40 "$RUNNER_TEMP/local-mt-outcome.jsonl"
+            fi
+          } > "$diagnostics_path"
       - name: Report failure to GitHub Issues
         if: always() && (failure() || steps.repair_stale_descriptions.outcome == 'failure') && (steps.site_checkout_primary.outcome == 'success' || steps.site_checkout_retry.outcome == 'success') && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
         uses: ./.github/actions/report-failure
@@ -1102,6 +1130,7 @@ jobs:
           repo: ${{ github.repository }}
           workflow-name: Translate Pending Jobs (Valerie)
           workflow-file: .github/workflows/translate-pending-site.yml
+          diag-file: ${{ runner.temp }}/translate-pending-diagnostics.log
           priority: "2"
           labels: Bug
           context: "La pipeline di traduzione è a fasi (fetch → translate → verify → commit): lo step fallito qui sopra dice a quale fase si è fermata, e i job non tradotti restano in coda per il prossimo cron. Prepass descrizioni stale: ${{ steps.repair_stale_descriptions.outcome }} (max bounded: ${{ steps.repair_stale_descriptions.outputs.max }})."
