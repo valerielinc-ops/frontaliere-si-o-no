@@ -2887,6 +2887,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   const unionSlugs = readArticleArchiveUnionSlugs(fs, np, rootDir, section);
   // A page exists only with its slug AND its body (`isArticleLocaleEmitted`).
   const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, section);
+  const resolveArchiveRoute = createArticleArchiveRouteResolver(fs, np, rootDir, section);
 
   for (const locale of locales ?? HUB_LOCALES) {
     const basePath = archiveBases[locale];
@@ -2924,7 +2925,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
       const excerpt = rawExcerpt && rawExcerpt.length > 140
         ? rawExcerpt.slice(0, 137).trimEnd() + '…'
         : rawExcerpt;
-      items.push({ href: `${prefix}/${blogSection}/${urlSlug}/`, label, excerpt, id: slug });
+      items.push({ href: resolveArchiveRoute(`${prefix}/${blogSection}/${urlSlug}/`), label, excerpt, id: slug });
     }
 
     // Newest first. `masterSlugs` is a Set filled from the meta chunk and the
@@ -3036,6 +3037,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
 // emitter, and would become a vacuous self-comparison if both sides ran the
 // same code. The test IS the guard on the narrowing.
 import {
+  createArticleArchiveRouteResolver,
   renderArticleHubPages as renderPackageArticleHubPages,
   type RenderArticleHubPagesOptions,
   type RenderArticleHubPagesResult,
