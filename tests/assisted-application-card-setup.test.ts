@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
+import express from 'express';
 
 vi.mock('firebase-admin/firestore', () => {
   class DeleteTransform {}
@@ -91,6 +92,14 @@ function setup(orders: Record<string, any> = {}, { flag = true, user = USER }: {
     body: { orderId: ORDER, acceptedTextVersion: 'v1', locale: 'it', ...body },
   }, deps);
   return { memory, sumup, deps, call };
+}
+
+function expressRequest(body: Record<string, unknown>) {
+  return Object.assign(Object.create(express.request), {
+    method: 'POST',
+    headers: { 'user-agent': 'Mozilla/5.0' },
+    body,
+  });
 }
 
 const customerId = sumUpCustomerIdFor(USER);
@@ -231,6 +240,48 @@ describe('createAssistedApplicationCardSetup', () => {
     expect(result).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
     expect(sumup.client.retrieveCheckout).toHaveBeenCalledTimes(2);
     expect(sumup.created).toHaveLength(1);
+  });
+
+  it('preserves Express request methods and returns unauthenticated for an anonymous verification request', async () => {
+    const { deps, sumup } = setup();
+    const request = expressRequest({
+      orderId: ORDER, acceptedTextVersion: 'v1', locale: 'it', expectedCheckoutId: 'setup-1',
+    });
+    deps.verify = vi.fn(async (received: any) => {
+      expect(received).toBe(request);
+      expect(received.get('user-agent')).toBe('Mozilla/5.0');
+      expect(received.get('authorization')).toBeUndefined();
+      return null;
+    });
+
+    const result = await handleVerifyAssistedApplicationCardSetup(request, deps);
+
+    expect(result).toEqual({ status: 401, body: { ok: false, error: 'unauthenticated' } });
+    expect(sumup.client.retrieveCheckout).not.toHaveBeenCalled();
+    expect(sumup.client.createSetupCheckout).not.toHaveBeenCalled();
+  });
+
+  it('preserves Express request methods for an authorized synthetic verification without creating a checkout', async () => {
+    const { call, deps, sumup } = setup();
+    await call();
+    const request = expressRequest({
+      orderId: ORDER, acceptedTextVersion: 'v1', locale: 'it',
+      expectedCheckoutId: 'setup-1', retryTerminalCheckout: true,
+    });
+    deps.verify = vi.fn(async (received: any) => {
+      expect(received).toBe(request);
+      expect(received.get('user-agent')).toBe('Mozilla/5.0');
+      expect(received.get('authorization')).toBeUndefined();
+      return { uid: USER };
+    });
+
+    const result = await handleVerifyAssistedApplicationCardSetup(request, deps);
+
+    expect(result).toMatchObject({
+      status: 200, body: { ok: true, checkoutId: 'setup-1', status: 'pending', recoveryState: 'retryable' },
+    });
+    expect(sumup.client.retrieveCheckout).toHaveBeenCalledWith('setup-1');
+    expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(1);
   });
 
   it('does not let the verification endpoint create a replacement when the body asks to retry EXPIRED', async () => {
