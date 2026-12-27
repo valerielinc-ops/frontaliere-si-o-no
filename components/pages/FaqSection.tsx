@@ -23,7 +23,7 @@ const FAQ_CATEGORIES: FaqCategory[] = [
 const QUESTIONS_PER_CATEGORY = 8;
 
 const FaqSection: React.FC = () => {
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const [searchTerm, setSearchTerm] = useState('');
  const [expandedQuestion, setExpandedQuestion] = useState<string | null>(null);
  const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -36,7 +36,7 @@ const FaqSection: React.FC = () => {
  question: t(`faq.questions.${cat.key}.q${i + 1}`),
  answer: t(`faq.questions.${cat.key}.a${i + 1}`),
  }))
- ), [t]);
+ ), [t, translationRevision]);
 
  // Inject FAQPage JSON-LD structured data for SEO
  useEffect(() => {

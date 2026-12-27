@@ -138,7 +138,7 @@ const STORAGE_KEY = 'frontaliere_firstday_checklist';
 // ─── Component ───────────────────────────────────────────────────────────
 
 const FirstDayGuide: React.FC = () => {
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const { user } = useAuth();
  const nav = useNavigation();
  const [completedSteps, setCompletedSteps] = useState<Set<string>>(() => {
@@ -174,7 +174,7 @@ const FirstDayGuide: React.FC = () => {
  hints['find_job'] = t('firstDay.hint.fromMunicipality', { municipality: profile.municipality });
  }
  return hints;
- }, [profile, t]);
+ }, [profile, t, translationRevision]);
 
 
  // HowTo JSON-LD: la checklist E' la procedura del primo giorno, quindi lo

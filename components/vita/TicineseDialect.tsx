@@ -185,7 +185,7 @@ const CATEGORY_ICONS: Record<DialectCategory, string> = {
 };
 
 const TicineseDialect: React.FC = () => {
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const dialectReady = useTranslationNamespace('dialect');
  const [searchTerm, setSearchTerm] = useState('');
  const [selectedCategory, setSelectedCategory] = useState<DialectCategory | 'all'>('all');
@@ -241,7 +241,7 @@ const TicineseDialect: React.FC = () => {
  const meaning = termField(entry, 'meaning').toLowerCase();
  return phrase.includes(term) || italian.includes(term) || meaning.includes(term) || entry.key.toLowerCase().includes(term);
  });
- }, [searchTerm, selectedCategory, locale]);
+ }, [searchTerm, selectedCategory, locale, translationRevision]);
 
  const generateQuiz = () => {
  const pool = DIALECT_ENTRIES.filter(e => termField(e, 'italian') && termField(e, 'phrase'));

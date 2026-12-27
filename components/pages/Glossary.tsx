@@ -106,7 +106,7 @@ interface GlossaryProps {
 }
 
 const Glossary: React.FC<GlossaryProps> = ({ initialEntry }) => {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const [searchTerm, setSearchTerm] = useState('');
  const [selectedCategory, setSelectedCategory] = useState<string>('all');
  const [expandedEntry, setExpandedEntry] = useState<string | null>(null);
@@ -134,7 +134,7 @@ const Glossary: React.FC<GlossaryProps> = ({ initialEntry }) => {
  }
  return true;
  });
- }, [searchTerm, selectedCategory, t]);
+ }, [searchTerm, selectedCategory, t, translationRevision]);
 
  // Inject DefinedTermSet JSON-LD for SEO
  useGlossaryStructuredData(GLOSSARY_ENTRIES, t, locale);

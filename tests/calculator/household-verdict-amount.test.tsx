@@ -148,6 +148,24 @@ describe('importi e verdetto', () => {
     expect(input.value).toBe(formatAmount(85000.5));
   });
 
+  // Entrando con il Tab il browser seleziona tutto; il passaggio al testo senza
+  // punti perdeva la selezione e «85000» si accodava a «75000» (1.000.000).
+  it('entrando da tastiera il contenuto resta selezionato, con un clic no', () => {
+    const Field = () => {
+      const [value, setValue] = useState(75_000);
+      return <AmountInput aria-label="salario" value={value} onValueChange={setValue} />;
+    };
+    render(<Field />);
+    const input = screen.getByLabelText('salario') as HTMLInputElement;
+    act(() => input.focus());
+    expect([input.value, input.selectionStart, input.selectionEnd]).toEqual(['75000', 0, 5]);
+
+    act(() => input.blur());
+    fireEvent.pointerDown(input);
+    act(() => input.focus());
+    expect(input.selectionStart).toBe(input.selectionEnd);
+  });
+
   it('nessun vincitore senza stipendio o senza affitto in Svizzera', () => {
     const rent = [{ id: '1', label: 'expenses.ch.rentPreset', amount: 1800, frequency: 'MONTHLY' as const }];
     expect(verdictState({ annualIncomeCHF: 0, expensesCH: rent })).toBe('noSalary');

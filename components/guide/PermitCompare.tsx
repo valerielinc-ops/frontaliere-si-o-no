@@ -251,7 +251,7 @@ function compare_simple_net(grossCHF: number, muni: Municipality, swissCity: typ
 }
 
 export default function PermitCompare({ userProfile }: { userProfile?: UserProfileData | null }) {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const { rate: exchangeRate } = useExchangeRate();
  const [grossSalary, setGrossSalary] = useState(100000);
  const [wizardStep, setWizardStep] = useState(1);
@@ -401,7 +401,7 @@ export default function PermitCompare({ userProfile }: { userProfile?: UserProfi
  { id: 'residence-certificate', title: t('permitCompare.docs.templateResidenceTitle'), description: t('permitCompare.docs.templateResidenceDesc') },
  { id: 'caf-delegation', title: t('permitCompare.docs.templateDelegationTitle'), description: t('permitCompare.docs.templateDelegationDesc') },
  ],
- [t]
+ [t, translationRevision]
  );
 
  const officialResources = useMemo(
@@ -413,7 +413,7 @@ export default function PermitCompare({ userProfile }: { userProfile?: UserProfi
  { label: t('permitCompare.docs.linkInps'), url: 'https://www.inps.it/it/it/inps-comunica/dossier/la-naspi/naspi-per-lavoratori-migranti.html' },
  { label: t('permitCompare.docs.linkFaq'), url: 'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/informazioni-sullimposte-alla-fonte' },
  ],
- [t]
+ [t, translationRevision]
  );
 
  const rows: { label: string; gVal: number; bVal: number }[] = [
