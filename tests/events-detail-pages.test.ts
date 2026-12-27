@@ -2686,6 +2686,7 @@ describe('event detail links and locality presentation', () => {
     expect(after.html).toContain('Salle, Sion, Valais');
     expect(after.html).not.toContain('Salle, Sion, Sion');
     expect(after.html).toContain('à Sion, en Valais');
+    expect(after.html).not.toContain('à Valais');
     expect(after.html).toContain('4 juillet 2026');
     expect(after.html).not.toContain('de type Événements');
     expect(after.html).toContain('Tous les événements en Valais');

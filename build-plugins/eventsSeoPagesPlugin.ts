@@ -4606,10 +4606,20 @@ export function renderEventDetailPage(params: {
   const cantonPhrase = distinctCanton ? cantonPlacePhrase(distinctCanton, locale) : '';
   const locationPhrase = [localityPhrase, cantonPhrase].filter(Boolean).join(', ');
   const navigationPlace = comune === OTHER_EVENTS_COMUNE_KEY ? cantonLabel : displayComune;
-  const allEventsLabel = comune === OTHER_EVENTS_COMUNE_KEY && canton !== 'TI'
-    ? [({ it: 'Tutti gli eventi', en: 'All events', de: 'Alle Veranstaltungen', fr: 'Tous les événements' })[locale],
-      canton === UNRESOLVED_CANTON_KEY ? '' : cantonPlacePhrase(cantonLabel, locale)].filter(Boolean).join(' ')
-    : dc.allInComune(navigationPlace);
+  const navigationPhrase = comune === OTHER_EVENTS_COMUNE_KEY
+    ? canton === UNRESOLVED_CANTON_KEY ? '' : cantonPlacePhrase(cantonLabel, locale)
+    : cityAtPhrase(navigationPlace, locale);
+  const navigationSuffix = navigationPhrase ? ` ${navigationPhrase}` : '';
+  const navigationCopy = {
+    it: ['Tutti gli eventi', 'Altri eventi', 'Dove trovo gli altri eventi?', 'Il calendario a cui rimanda questa pagina raccoglie gli altri appuntamenti della zona.'],
+    en: ['All events', 'More events', 'Where can I find other events?', 'Follow the link to the calendar for other events in the area.'],
+    de: ['Alle Veranstaltungen', 'Weitere Veranstaltungen', 'Wo finde ich weitere Veranstaltungen?', 'Im verlinkten Kalender finden Sie weitere Veranstaltungen aus der Umgebung.'],
+    fr: ['Tous les événements', 'Autres événements', 'Où trouver d’autres événements ?', 'Le lien vers l’agenda permet de consulter les autres événements dans la région.'],
+  }[locale];
+  const allEventsLabel = canton === 'TI' ? dc.allInComune(navigationPlace) : navigationCopy[0] + navigationSuffix;
+  const moreEventsLabel = canton === 'TI' ? dc.moreTitle(displayComune) : navigationCopy[1] + navigationSuffix;
+  const faqQ2 = canton === 'TI' ? dc.faqQ2(navigationPlace) : navigationCopy[2];
+  const faqA2 = canton === 'TI' ? dc.faqA2(navigationPlace) : navigationCopy[3];
   const when = humanDateRange(event.startDate, event.endDate, locale, true);
   const dateToken = eventDateToken(event.startDate, event.endDate, locale);
   const heading = eventDetailHeading(title, dateToken, displayComune);
@@ -4702,14 +4712,14 @@ export function renderEventDetailPage(params: {
     ${renderFaq(
       [
         { q: dc.faqQ1(title), a: faqA1 },
-        { q: dc.faqQ2(navigationPlace), a: dc.faqA2(navigationPlace) },
+        { q: faqQ2, a: faqA2 },
       ],
       copy.faqTitle,
     )}
     ${
       others.length > 0
         ? `<section class="mt-8">
-      <h2 class="ev-h2b">${esc(dc.moreTitle(displayComune))}</h2>
+      <h2 class="ev-h2b">${esc(moreEventsLabel)}</h2>
       <div class="mt-4">${renderEventList(others, locale, detailHref)}</div>
     </section>`
         : ''
@@ -4754,7 +4764,7 @@ export function renderEventDetailPage(params: {
     '@type': 'FAQPage',
     mainEntity: [
       { '@type': 'Question', name: dc.faqQ1(title), acceptedAnswer: { '@type': 'Answer', text: faqA1 } },
-      { '@type': 'Question', name: dc.faqQ2(navigationPlace), acceptedAnswer: { '@type': 'Answer', text: dc.faqA2(navigationPlace) } },
+      { '@type': 'Question', name: faqQ2, acceptedAnswer: { '@type': 'Answer', text: faqA2 } },
     ],
   });
 
