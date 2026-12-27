@@ -8,6 +8,7 @@ import {
   resolveTioDates,
   scanTioDays,
   shouldRefreshTioDetail,
+  mergeTioObservedEvents,
   mergeTioEventsById,
   parseTioEventIds,
   selectTioEventsByIds,
@@ -159,15 +160,19 @@ describe('Tio schedule and scan', () => {
       .toEqual({ startDate: '2026-05-30', endDate: '2026-12-30' });
   });
 
-  it('stops on empty days after day 60 and defaults to a maximum of 180 days', async () => {
-    for (const [html, expected] of [['<main></main>', 60], [null, 180]] as const) {
-      let calls = 0;
-      await scanTioDays(new Date('2026-12-27'), undefined, async () => {
-        calls += 1;
-        return html;
-      });
-      expect(calls).toBe(expected);
-    }
+  it('scans all 180 days and finds an event after a 30-day empty stretch', async () => {
+    let calls = 0;
+    const result = await scanTioDays(new Date('2026-12-27T00:00:00Z'), undefined, async (url) => {
+      calls += 1;
+      if (url.endsWith('/20270327')) {
+        return '<div class="agenda-event"><a href="/agenda/day/20270327/123"><span class="card-title">Mostra di prova</span></a></div>';
+      }
+      return '<main></main>';
+    });
+
+    expect(calls).toBe(180);
+    expect(result.pagesOk).toBe(180);
+    expect(result.events).toMatchObject([{ id: 'tio-agenda:123', startDate: '2027-03-27' }]);
   });
 
   it('refreshes a detail daily or weekly according to its known start date', () => {
@@ -175,5 +180,40 @@ describe('Tio schedule and scan', () => {
     expect(shouldRefreshTioDetail(event, previous, '2026-12-27T08:00:00Z')).toBe(false);
     expect(shouldRefreshTioDetail(event, previous, '2027-01-02T08:00:00Z')).toBe(true);
     expect(shouldRefreshTioDetail(event, { ...previous, startDate: '2027-01-17' }, '2026-12-27T08:00:00Z')).toBe(true);
+  });
+
+  it('writes fresh day-list fields for non-due events without resetting the detail refresh clock', () => {
+    const previous = {
+      ...event,
+      title: 'Titolo precedente',
+      startDate: '2027-02-25',
+      description: 'Descrizione dettagliata conservata',
+      imageUrl: '/images/events/tio-agenda-123.jpg',
+      crawledAt: '2026-12-20T08:00:00Z',
+    };
+    const observed = {
+      ...event,
+      title: 'Titolo aggiornato',
+      startDate: '2027-02-26',
+      imageUrl: 'https://www.tio.ch/images/source.jpg',
+      crawledAt: '2026-12-28T08:00:00Z',
+    };
+    const [merged] = mergeTioObservedEvents([observed], [], new Map([[event.id, previous]]));
+
+    expect(merged).toMatchObject({
+      title: 'Titolo aggiornato',
+      startDate: '2027-02-26',
+      description: 'Descrizione dettagliata conservata',
+      imageUrl: '/images/events/tio-agenda-123.jpg',
+      crawledAt: previous.crawledAt,
+    });
+    expect(shouldRefreshTioDetail(merged, merged, '2026-12-28T08:00:00Z')).toBe(true);
+
+    const noPreviousImage = mergeTioObservedEvents(
+      [{ ...observed, id: 'tio-agenda:456' }],
+      [],
+      new Map([['tio-agenda:456', { id: 'tio-agenda:456', crawledAt: previous.crawledAt }]]),
+    )[0];
+    expect(noPreviousImage.imageUrl).toBeUndefined();
   });
 });

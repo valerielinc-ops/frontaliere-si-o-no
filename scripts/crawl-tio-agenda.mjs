@@ -371,6 +371,28 @@ export function shouldRefreshTioDetail(event, previous, crawledAt) {
   return !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= interval;
 }
 
+export function mergeTioObservedEvents(observedEvents, detailedEvents, existingById = new Map()) {
+  const detailedById = new Map(detailedEvents.map((event) => [event.id, event]));
+  return observedEvents.map((observed) => {
+    const previous = existingById.get(observed.id);
+    const detailed = detailedById.get(observed.id);
+    const merged = { ...(previous || {}), ...observed, ...(detailed || {}) };
+    // `crawledAt` also clocks detail refreshes. New listing fields must not
+    // postpone an event's next scheduled detail fetch.
+    if (!detailed) {
+      if (previous?.crawledAt !== undefined) merged.crawledAt = previous.crawledAt;
+      if (previous && Object.prototype.hasOwnProperty.call(previous, 'imageUrl')) {
+        merged.imageUrl = previous.imageUrl;
+      } else {
+        // A non-due listing image is still a source URL. Keep the existing
+        // mirrored asset, or omit it until this event's detail refresh.
+        delete merged.imageUrl;
+      }
+    }
+    return merged;
+  });
+}
+
 /**
  * Extract optional metadata from a Tio detail page without guessing fields
  * that are not published by the source. The event column contains the source
@@ -621,25 +643,21 @@ export async function scanTioDays(today, days = DEFAULT_DAYS, fetchFn = fetchHtm
   const byId = new Map();
   let pagesOk = 0;
   let pagesFail = 0;
-  let consecutiveEmpty = 0;
   for (let i = 0; i < days; i += 1) {
     if (i > 0 && fetchFn === fetchHtml) await sleep(POLITE_DELAY_MS);
     const compact = compactDay(new Date(today.getTime() + i * DAY_MS));
     const html = await fetchFn(DAY_URL(compact));
     if (!html) {
       pagesFail += 1;
-      consecutiveEmpty = 0;
       continue;
     }
     pagesOk += 1;
     const events = parseDayHtml(html, compact);
-    consecutiveEmpty = events.length ? 0 : consecutiveEmpty + 1;
     for (const event of events) {
       const existing = byId.get(event.id);
       if (existing) existing.endDate = event.startDate;
       else byId.set(event.id, event);
     }
-    if (i + 1 >= 60 && consecutiveEmpty >= 30) break;
   }
   return { events: [...byId.values()], pagesOk, pagesFail };
 }
@@ -702,26 +720,25 @@ async function main() {
   const dueEvents = requestedIds.length
     ? events
     : events.filter((event) => shouldRefreshTioDetail(event, existingById.get(event.id), crawledAt));
-  if (!dueEvents.length) {
-    console.log('[tio-agenda] no details due; existing slice left untouched');
-    return;
-  }
-  if (!requestedIds.length) await sleep(POLITE_DELAY_MS);
-  const pricedEvents = await enrichEventsWithPrice(dueEvents, undefined, existingById);
+  if (dueEvents.length && !requestedIds.length) await sleep(POLITE_DELAY_MS);
+  const pricedEvents = dueEvents.length
+    ? await enrichEventsWithPrice(dueEvents, undefined, existingById)
+    : [];
   const detailFailureIds = pricedEvents.detailFailureIds || [];
-  const detailAttemptCount = pricedEvents.detailAttemptCount;
+  const detailAttemptCount = pricedEvents.detailAttemptCount ?? 0;
+  const mirroredDueEvents = await mirrorEventImages(pricedEvents);
+  const scannedEventsWithDetails = mergeTioObservedEvents(events, mirroredDueEvents, existingById);
   const withPrice = pricedEvents.filter((e) => e.price).length;
   const withDescription = pricedEvents.filter((e) => e.description).length;
   const withAddress = pricedEvents.filter((e) => e.address).length;
   console.log(
-    `[tio-agenda] detail metadata resolved: description ${withDescription}/${pricedEvents.length}, ` +
-      `address ${withAddress}/${pricedEvents.length}, price ${withPrice}/${pricedEvents.length}`,
+    `[tio-agenda] detail metadata resolved: description ${withDescription}/${dueEvents.length}, ` +
+      `address ${withAddress}/${dueEvents.length}, price ${withPrice}/${dueEvents.length}`,
   );
 
-  // No-hotlink policy (events-utils.mjs mirrorEventImage): replace every raw
-  // tio.ch/biglietteria.ch flyer URL with our own mirrored copy (or drop it)
-  // BEFORE it reaches the dry-run preview or the written slice.
-  const mirroredEvents = await mirrorEventImages(pricedEvents);
+  // Due detail rows were mirrored above. Non-due observations retain their
+  // previous site-local image URL and never publish a raw source image URL.
+  const mirroredEvents = scannedEventsWithDetails;
 
   // Geo + title-translation enrichment (tio-agenda cards carry neither, see
   // enrichEventsWithGeo/enrichEventsWithTranslations above) — disk-cached so
