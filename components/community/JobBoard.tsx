@@ -3816,6 +3816,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // deferred search keystroke (trackSearch refreshes behaviorData).
  const [scheduledPersonalScores, setScheduledPersonalScores] = useState<{
  scores: Map<JobListing, PersonalScore>;
+ /** The list these scores were computed on. */
+ jobs: typeof jobs;
  personalization: boolean;
  applicationIntent: boolean;
  } | null>(null);
@@ -3836,7 +3838,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    personalizationEnabled: enablePersonalization,
   },
  ), scores => startTransition(() => setScheduledPersonalScores({
-  scores, personalization: enablePersonalization, applicationIntent: enableApplicationIntentRanking,
+  scores, jobs, personalization: enablePersonalization, applicationIntent: enableApplicationIntentRanking,
  })));
  }, [enablePersonalization, enableApplicationIntentRanking, deferredBehaviorData, jobs, deferredUserProfile, deferredJobMatchProfile]);
  const matchedJobCount = useMemo(() => {
@@ -3863,11 +3865,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Analytics: track personalization state
  // Matches counted on the first page alone, while the catalogue is held, are not
  // the matches of the board. A cold start does not depend on it.
- const matchesAwaitCatalog = catalogHeld && fullLoadPending;
+ // The catalogue lands one render before its scores: until then the count is
+ // still the first page's.
+ const matchesAwaitCatalog = catalogHeld && (fullLoadPending || scheduledPersonalScores?.jobs !== jobs);
  useEffect(() => {
  if (!enablePersonalization || !behaviorData || !isPersonalizationActive || matchesAwaitCatalog) return;
  Analytics.trackSelectContent('personalization_active', 'job_board');
  Analytics.trackJobMatchImpression(matchedJobCount);
+ // Counted once on the catalogue: from here a new list is an ordinary one.
+ if (catalogHeld) setCatalogHeld(false);
  }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount, matchesAwaitCatalog]);
  useEffect(() => {
  if (!enablePersonalization || !behaviorData || isPersonalizationActive) return;

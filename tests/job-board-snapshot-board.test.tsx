@@ -186,7 +186,8 @@ describe('the board under the static listing', () => {
 describe('the national catalogue under the static listing', () => {
   const NATIONAL = '/cerca-lavoro-svizzera/';
 
-  const national = (owns: boolean, canton = '_AGGREGATE_', enablePersonalization = false) => (
+  // By default App releases the board the moment the listing gives way.
+  const national = (owns: boolean, canton = '_AGGREGATE_', enablePersonalization = false, released = !owns) => (
     <NavigationContext.Provider value={navigation}>
       <React.Suspense fallback={null}>
         <JobBoard
@@ -196,7 +197,7 @@ describe('the national catalogue under the static listing', () => {
           authUser={null}
           onBoardRequested={onBoardRequested}
           snapshotOwnsBody={owns}
-          snapshotReleased={!owns}
+          snapshotReleased={released}
           enablePersonalization={enablePersonalization}
         />
       </React.Suspense>
@@ -289,7 +290,10 @@ describe('the national catalogue under the static listing', () => {
       viewedOne();
       let deliver = () => {};
       fetchJobsForCanton.mockImplementation(() => new Promise((resolve) => {
-        deliver = () => resolve(pool.jobs.map((job) => ({ ...job })));
+        // More than the first page holds: the count must be the catalogue's.
+        deliver = () => resolve([...pool.jobs, ...pool.jobs.slice(0, 2).map((job) => ({
+          ...job, id: `${job.id}-bis`, slug: `${job.slug}-bis`, slugByLocale: { it: `${job.slug}-bis` }, url: `${job.url}-bis`,
+        }))].map((job) => ({ ...job })));
       }));
       const view = render(national(true, '_AGGREGATE_', true));
       await settled(view.container);
@@ -302,7 +306,10 @@ describe('the national catalogue under the static listing', () => {
       expect(tracked.impression).not.toHaveBeenCalled();
 
       deliver();
-      await waitFor(() => expect(selected()).toContain('personalization_active'), { timeout: 8000 });
+      await waitFor(() => expect(tracked.impression).toHaveBeenCalled(), { timeout: 8000 });
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      expect(tracked.impression.mock.calls).toEqual([[16]]);
+      expect(selected()).toContain('personalization_active');
     });
 
     it('record a cold start once, held catalogue or not', async () => {
@@ -323,7 +330,7 @@ describe('the national catalogue under the static listing', () => {
     ['on the Ticino listing', true, 393, 'TI'],
   ])('is still loaded in the background %s', async (_case, owns, width, canton) => {
     vi.stubGlobal('innerWidth', width);
-    render(national(owns, canton));
+    render(national(owns, canton, false, false));
     await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalledTimes(1), { timeout: 8000 });
   });
 });
