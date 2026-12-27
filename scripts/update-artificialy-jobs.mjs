@@ -61,6 +61,11 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
+import {
+  artificialyJazzHrPostingId,
+  artificialyJazzHrStableId,
+  fetchArtificialyJazzHrListings,
+} from './lib/artificialy-jazzhr.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -195,7 +200,7 @@ function isTargetJob(job = {}) {
 function isTrustedDomain(rawUrl = '') {
   try {
     const host = new URL(rawUrl).hostname.toLowerCase();
-    return host.endsWith('artificialy.com') || host.endsWith('linkedin.com');
+    return host.endsWith('artificialy.com') || host.endsWith('linkedin.com') || Boolean(artificialyJazzHrPostingId(rawUrl));
   } catch {
     return false;
   }
@@ -345,12 +350,22 @@ async function fetchAllListings() {
   };
 }
 
+export async function fetchArtificialySourceListings({
+  fetchLegacy = fetchAllListings,
+  fetchJazzHr = fetchArtificialyJazzHrListings,
+} = {}) {
+  const legacy = await fetchLegacy();
+  return legacy.items.length > 0 ? legacy : fetchJazzHr();
+}
+
 function buildArtificialyJob(row) {
   const sourceLang = detectLang(`${row.title} ${row.description}`, 'it');
   const localized = buildArtificialyLocalizedContent({ ...row, sourceLang });
   const canton = inferArtificialyCanton(row);
   const detailUrl = row.applyUrl || `${CAREER_URLS[0]}`;
+  const jazzHrId = artificialyJazzHrPostingId(detailUrl);
   return {
+    ...(jazzHrId ? { id: artificialyJazzHrStableId(jazzHrId) } : {}),
     title: localized.titleByLocale.it,
     slug: localized.slugByLocale.it,
     url: detailUrl,
@@ -399,16 +414,34 @@ export function dropArtificialyFabricatedText(job) {
 }
 
 function jobMatchKey(job = {}) {
-  return extractStableJobId(job.url) || String(job.slug || '').trim().toLowerCase();
+  const jazzHrId = artificialyJazzHrPostingId(job.url);
+  return jazzHrId
+    ? `jazzhr:${jazzHrId}`
+    : extractStableJobId(job.url) || String(job.slug || '').trim().toLowerCase();
 }
 
-function mergeJobs(discoveredJobs) {
-  const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
-  const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
-  const targetExisting = existing.filter(isTargetJob);
-  const fossils = targetExisting.filter((job) => dropArtificialyFabricatedText(job)).length;
-  if (fossils > 0) console.log(`  🧹 Removed the former invented description from ${fossils} stored Artificialy job(s); they will be retranslated`);
-  const beforeSnapshot = snapshotJobSlugs(targetExisting);
+/** Matching role names flag ambiguity across sources. They never move identity or history. */
+export function selectArtificialySourceUpserts(existing, discovered) {
+  const titles = (job) => [job.title, ...Object.values(job.titleByLocale || {})]
+    .map((title) => String(title || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const priorKeys = new Set(existing.map(jobMatchKey));
+  const items = [];
+  let quarantined = 0;
+  for (const job of discovered) {
+    const fromJazzHr = Boolean(artificialyJazzHrPostingId(job.url));
+    const names = new Set(titles(job));
+    const ambiguous = !priorKeys.has(jobMatchKey(job)) && [...existing, ...discovered].some((other) => (
+      Boolean(artificialyJazzHrPostingId(other.url)) !== fromJazzHr
+      && titles(other).some((name) => names.has(name))
+    ));
+    if (ambiguous) quarantined += 1;
+    else items.push(job);
+  }
+  return { items, quarantined };
+}
+
+export function mergeArtificialySourceRows(targetExisting, discoveredJobs) {
   const existingByKey = new Map(targetExisting.map((job) => [jobMatchKey(job), job]));
 
   let added = 0;
@@ -432,6 +465,19 @@ function mergeJobs(discoveredJobs) {
     return merged;
   });
 
+  // Neither provider's absence can close an offer from another provider.
+  const observedKeys = new Set(mergedTarget.map(jobMatchKey));
+  mergedTarget.push(...targetExisting.filter((job) => !observedKeys.has(jobMatchKey(job))));
+  return { mergedTarget, added, updated };
+}
+
+function mergeJobs(discoveredJobs, existing) {
+  const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
+  const targetExisting = existing.filter(isTargetJob);
+  const fossils = targetExisting.filter((job) => dropArtificialyFabricatedText(job)).length;
+  if (fossils > 0) console.log(`  🧹 Removed the former invented description from ${fossils} stored Artificialy job(s); they will be retranslated`);
+  const beforeSnapshot = snapshotJobSlugs(targetExisting);
+  const { mergedTarget, added, updated } = mergeArtificialySourceRows(targetExisting, discoveredJobs);
   const allJobs = [...nonTargetJobs, ...mergedTarget];
   writeJson(DATA_JOBS, allJobs);
   writeJson(PUBLIC_JOBS, allJobs);
@@ -442,7 +488,7 @@ function mergeJobs(discoveredJobs) {
   writeCrawlChangeSummaryToGH(diff, 'Artificialy');
   writeJobsSummary(mergedTarget, 'Artificialy');
   printPublishedJobUrls(mergedTarget, 'Artificialy');
-  return { total: mergedTarget.length, added, updated, diff };
+  return { total: mergedTarget.length, added, updated, diff, mergedTarget };
 }
 
 function updateAdapterConfig(jobs) {
@@ -505,11 +551,12 @@ async function main() {
   console.log('===============================================');
   console.log(`  URLs: ${CAREER_URLS.join(', ')}\n`);
 
-  const crawl = await fetchAllListings();
+  const crawl = await fetchArtificialySourceListings();
   counts.discovered = crawl.discovered;
   counts.parsed = crawl.parsed;
   counts.lastFetchOutcome = crawl.fetchOutcome;
   counts.abortKind = crawl.abortKind;
+  counts.fetchReceipt = crawl.fetchReceipt;
   const listings = crawl.items;
   if (listings.length === 0) {
     console.log('No Artificialy Swiss-located jobs found — skipping merge.');
@@ -540,10 +587,21 @@ async function main() {
     return;
   }
 
-  const jobs = listings.map(buildArtificialyJob);
+  const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
+  const selected = selectArtificialySourceUpserts(existing.filter(isTargetJob), listings.map(buildArtificialyJob));
+  if (selected.quarantined > 0) {
+    const reason = `${selected.quarantined} cross-source vacancy match(es) quarantined without exact posting proof`;
+    console.warn(`  ⚠️ ${reason}`);
+    if (counts.fetchReceipt) counts.fetchReceipt.fetchDetail = reason;
+  }
+  if (selected.items.length === 0) {
+    counts.abortKind = 'no-jobs-parsed';
+    await cleanStoredJobsOnSoftExit();
+    return;
+  }
 
-  const { total, added, updated, diff} = mergeJobs(jobs);
-  updateAdapterConfig(jobs);
+  const { total, added, updated, diff, mergedTarget } = mergeJobs(selected.items, existing);
+  updateAdapterConfig(mergedTarget);
 
   console.log('\nRunning locale fill for Artificialy jobs...');
   await translateMissingJobLocales({
@@ -572,6 +630,7 @@ async function main() {
     parsed: counts.parsed,
     written: _sliceJobs.length,
     lastFetchOutcome: counts.lastFetchOutcome || 'ok',
+    fetchReceipt: counts.fetchReceipt,
     abortKind: null,
     newCount: diff.newJobs.length,
     updatedCount: diff.updatedJobs.length,

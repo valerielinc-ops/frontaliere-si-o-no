@@ -3,9 +3,17 @@ import {
   dropArtificialyFabricatedText,
   fetchArtificialyCareerPage,
   fetchArtificialyDetailHtml,
+  fetchArtificialySourceListings,
   filterArtificialyListingsWithIndexableSourceBody,
+  mergeArtificialySourceRows,
+  selectArtificialySourceUpserts,
 } from '../scripts/update-artificialy-jobs.mjs';
 import { describe, expect, it, vi } from 'vitest';
+import {
+  ARTIFICIALY_JAZZHR_LISTING,
+  artificialyJazzHrStableId,
+  fetchArtificialyJazzHrListings,
+} from '../scripts/lib/artificialy-jazzhr.mjs';
 import {
   buildArtificialyLocalizedContent,
   isArtificialyCloudflareBlockedPage,
@@ -281,5 +289,94 @@ describe('dropArtificialyFabricatedText', () => {
     const job: any = { sourceLang: 'en', description: 'Build reliable platform services.', descriptionByLocale: { en: 'Build reliable platform services.', it: 'Traduzione.' } };
     expect(dropArtificialyFabricatedText(job)).toBe(false);
     expect(job.descriptionByLocale.it).toBe('Traduzione.');
+  });
+});
+
+describe('Artificialy JazzHR fallback', () => {
+  const TENANT = ARTIFICIALY_JAZZHR_LISTING;
+  const postingUrl = `${TENANT}TestOpaque1/finance-lead`;
+  const board = (href = postingUrl) => `
+    <title>Artificialy - Career Page</title>
+    <ul class="list-group"><li class="list-group-item">
+      <h3 class="list-group-item-heading"><a href="${href}">Finance Lead</a></h3>
+      <ul class="list-group-item-text"><li>Lugano, Switzerland</li></ul>
+    </li></ul>`;
+  const detail = (body = SOURCE_BODY, canonical = postingUrl) => `
+    <link rel="canonical" href="${canonical}">
+    <div class="job-header"><h2>Finance Lead</h2></div>
+    <script type="application/ld+json">{
+      "@type":"JobPosting","jobLocation":{"address":{"addressLocality":"Lugano"}}
+    }</script>
+    <div id="job-description">${body}</div>`;
+
+  it('attests a complete exact-tenant source and publishes only proven detail candidates', async () => {
+    const fetchImpl = vi.fn(async (url: string) => new Response(url === TENANT ? board() : detail()));
+    const result = await fetchArtificialyJazzHrListings({ fetchImpl });
+
+    expect(result.items).toEqual([expect.objectContaining({ applyUrl: postingUrl, location: 'Lugano' })]);
+    expect(result.fetchReceipt).toMatchObject({
+      seedUrls: [TENANT], listingCompletion: 'complete', listingTerminalStatus: 200,
+      httpStatuses: [{ url: TENANT, status: 200 }, { url: postingUrl, status: 200 }],
+    });
+    expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual([TENANT, postingUrl]);
+  });
+
+  it.each(['foreign link', 'foreign redirect', 'short detail', 'incomplete listing'] as const)(
+    'publishes no ATS rows on %s',
+    async (scenario) => {
+      const foreign = 'https://other-company.applytojob.com/apply/TestOpaque1/finance-lead';
+      const fetchImpl = vi.fn(async (url: string) => {
+        if (url !== TENANT) {
+          return scenario === 'foreign redirect'
+            ? new Response(null, { status: 302, headers: { location: foreign } })
+            : new Response(detail('Apply today.'));
+        }
+        if (scenario === 'foreign link') return new Response(board(foreign));
+        if (scenario === 'incomplete listing') {
+          return new Response(board() + '<a rel="next" href="?page=2">Next</a>');
+        }
+        return new Response(board());
+      });
+      const result = await fetchArtificialyJazzHrListings({ fetchImpl });
+
+      expect(result.items).toEqual([]);
+      expect(result.abortKind).toBeTruthy();
+      expect(result.fetchReceipt.listingCompletion).toBe(
+        scenario === 'foreign redirect' || scenario === 'short detail' ? 'complete' : 'incomplete',
+      );
+      expect(fetchImpl.mock.calls.map(([url]) => url)).not.toContain(foreign);
+    },
+  );
+
+  it('keeps a usable primary discovery and only invokes JazzHR as a fallback', async () => {
+    const legacy = { items: [{ title: 'Legacy job' }] };
+    const fallback = { items: [{ title: 'ATS job' }] };
+    const fetchLegacy = vi.fn().mockResolvedValueOnce(legacy).mockResolvedValueOnce({ items: [] });
+    const fetchJazzHr = vi.fn().mockResolvedValue(fallback);
+
+    await expect(fetchArtificialySourceListings({ fetchLegacy, fetchJazzHr })).resolves.toBe(legacy);
+    expect(fetchJazzHr).not.toHaveBeenCalled();
+    await expect(fetchArtificialySourceListings({ fetchLegacy, fetchJazzHr })).resolves.toBe(fallback);
+    expect(fetchJazzHr).toHaveBeenCalledTimes(1);
+  });
+
+  it('quarantines cross-provider title matches and preserves legacy offers on an idempotent ATS update', () => {
+    const legacy = { id: 'legacy-ai', title: 'AI Engineer', url: 'https://www.linkedin.com/jobs/view/4462149285/' };
+    const cloud = { id: 'legacy-cloud', title: 'Cloud Engineer', url: 'https://www.linkedin.com/jobs/view/4462150298/' };
+    const redundant = { title: 'AI Engineer', url: `${TENANT}AtsEngineer1/ai-engineer` };
+    const finance = { id: artificialyJazzHrStableId('TestOpaque1'), title: 'Finance Lead', url: postingUrl };
+    const selected = selectArtificialySourceUpserts([legacy, cloud], [redundant, finance]);
+
+    expect(selected).toEqual({ items: [finance], quarantined: 1 });
+    const first = mergeArtificialySourceRows([legacy, cloud], selected.items);
+    const renamed = { ...finance, url: `${TENANT}TestOpaque1/finance-director` };
+    const second = mergeArtificialySourceRows(first.mergedTarget, [renamed]);
+
+    expect(first).toMatchObject({ added: 1, updated: 0 });
+    expect(second).toMatchObject({ added: 0, updated: 1 });
+    expect(second.mergedTarget.map(({ id, url }) => ({ id, url }))).toEqual([
+      { id: finance.id, url: renamed.url }, { id: legacy.id, url: legacy.url }, { id: cloud.id, url: cloud.url },
+    ]);
+    expect(artificialyJazzHrStableId('testopaque1')).not.toBe(finance.id);
   });
 });
