@@ -1431,6 +1431,7 @@ jobs:
           # signs with its run id; a short one reads the last ledger online.
           EXPIRED_ARCHIVE_LEDGER: ${{ needs.prep.outputs.archive_mode == 'complete' && '1' || '' }}
           EXPIRED_ARCHIVE_RUN: ${{ needs.prep.outputs.archive_mode == 'complete' && github.run_id || '' }}
+          EXPIRED_ARCHIVE_CODE: ${{ needs.prep.outputs.archive_ledger }}
           EXPIRED_ARCHIVE_PLAN: ${{ needs.prep.outputs.archive_mode == 'reuse' && format('{0}/expired-archive-plan/plan.json', runner.temp) || '' }}
           EXPIRED_ARCHIVE_LEDGER_PREVIOUS: ${{ needs.prep.outputs.archive_mode == 'reuse' && format('{0}/expired-archive-ledger/{1}.jsonl', runner.temp, matrix.locale) || '' }}
           # Lower the bounded collection cadence during the large expired-page sweep.

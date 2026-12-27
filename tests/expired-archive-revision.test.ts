@@ -76,6 +76,9 @@ describe('digest of the code that writes them', () => {
 
   it.each<[string, string, (source: string) => string]>([
     ['the text in the plugin', plugin, (source) => source.replace('Scopri tutte le <a href', 'Vedi le <a href')],
+    ['the name of a canton in it', plugin, (source) => source.replace("BS: { it: 'Basilea Città'", "BS: { it: 'Basilea'")],
+    ['the pay in it', plugin, (source) => source.replace('export function formatActiveJobSalaryText(', '$&other: void, ')],
+    ['the questions in it', plugin, (source) => source.replace('const getExpiredFaqHtml = (', '$&other: void, ')],
     ['the labels of the facts', 'build-plugins/shared/expiredJobCoreHtml.ts', (source) => source.replace("salary: 'Gehalt'", "salary: 'Lohn'")],
     ['the pay of apprentices', 'scripts/lib/training-pay.mjs', (source) => `${source}\nexport const other = 1;\n`],
   ])('changes with %s', (_, file, edit) => {
@@ -85,6 +88,7 @@ describe('digest of the code that writes them', () => {
   it.each<[string, string, (source: string) => string]>([
     ['a comment', 'build-plugins/shared/expiredJobCoreHtml.ts', (source) => `// A note.\n${source}`],
     ['the rest of the plugin', plugin, (source) => `${source}\nexport const other = 1;\n`],
+    ['a page of an open job', plugin, (source) => source.replace('const activeCanonicalJobHref = (', '$&other: void, ')],
     ['the suggested jobs', 'build-plugins/shared/expiredRelatedJobsHtml.ts', (source) => `${source}\nexport const other = 1;\n`],
   ])('stays the same with %s', (_, file, edit) => {
     expect(edited(file, edit)).toBe(now);

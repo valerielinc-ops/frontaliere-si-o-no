@@ -73,6 +73,9 @@ describe('archive lane in the jobs SEO build', () => {
     await whole(shortBuild(reference, {}, { previousManifest: undefined }), /every page is rendered/);
     const outside = await sweep(laneRoot(), { env: { INCREMENTAL_MANIFEST: '1' } });
     await whole(shortBuild(reference, {}, { previousManifest: outside.manifest }), /did not use the archive lane/);
+    // A change of the pages taken back: the ledger is good again, what is online is of the change.
+    const between = await complete({ env: { EXPIRED_ARCHIVE_RUN: '101', EXPIRED_ARCHIVE_CODE: 'b' } });
+    await whole(shortBuild(reference, {}, { previousManifest: between.manifest, env: { EXPIRED_ARCHIVE_CODE: 'a' } }), /are made by b, now a/);
     // A section the plan leaves out is rendered whole, and the build says so.
     const { pages } = footerOf(reference.manifest).archive;
     const left = await whole(shortBuild(reference, { scopes: ['de/another-section'] }), /section=[1-9]/);

@@ -60,6 +60,26 @@ it('renders again the pages that link a job whose address in Ticino is a former 
   expect(short.archive).toMatch(/ link=[1-9]/);
 }, 900_000);
 
+it('does not take for a page an address that an archived posting only claims', async () => {
+  // Omega has a new address. The former one is also in the archive since today, as
+  // rho: the registry leads there from an older slug, so rho claims it in the sweep
+  // and then finds the hop of omega there. Neither writes a page.
+  const site = (omega: object, archived: string[]): Sweep => {
+    const names = ['alfa', 'bravo', 'charlie', ...archived];
+    return {
+      names, open: ['omega', 'psi'], borrowed: { rho: 'rho' }, registryCanton: Object.fromEntries(names.map((name) => [name, 'TI'])),
+      fields: { ...Object.fromEntries(['alfa', 'bravo', 'charlie', 'psi'].map((name) => [name, inTicino(`${name}-lugano`, `${name}-alt`)])), rho: inTicino('omega-lugano', 'rho-alt'), omega },
+    };
+  };
+  const reference = await complete(site(inTicino('omega-lugano', 'omega-alt'), []));
+  const change = site(inTicino('omega-neu', 'omega-lugano'), ['rho']);
+  const today = await complete(change);
+  expect(today.tree).not.toHaveProperty(['de/jobs-im-tessin/de-omega-lugano/index.html']);
+  const short = await shortBuild(reference, {}, change);
+  clean(union(today, short, reference).problems);
+  expect(short.archive).toMatch(/ link=[1-9]/);
+}, 900_000);
+
 it.each<[string, Sweep]>([
   ['is gone', { open: ['psi'] }],
   ['is only a hop to a new one', { open: ['omega', 'psi'], moved: ['omega'] }],

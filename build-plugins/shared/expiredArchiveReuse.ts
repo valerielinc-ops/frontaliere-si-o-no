@@ -41,6 +41,8 @@ export type ExpiredArchiveReuseOptions = {
   builtAt: number;
   /** As the ledger's: tables behind every page, year. */
   inputs?: string;
+  /** What writes the pages, as the builds before this one say it in their manifest. */
+  code?: string;
   /** Manifest of the build before this one, which may still be publishing. */
   previousManifest: (locale: ExpiredLedgerLocale) => string;
   /** Pages the rest of the build needs in dist. */
@@ -98,15 +100,17 @@ export function matchedOrphanTargets(rootDir: string): Map<string, Set<string>> 
  * yet. The archive pages of a complete build are left out: it wrote all of them,
  * and the ones it changed are recognised by its own ledger from the next build.
  */
-async function pagesOfPreviousBuild(file: string): Promise<string[]> {
+async function pagesOfPreviousBuild(file: string, code: string | undefined): Promise<string[]> {
   const pages: string[] = [];
   const archive: string[] = [];
   const { footer } = await streamIncrementalManifest(file, (entry: { path: string; kind: string }) => {
     (entry.kind === ARCHIVE_KIND ? archive : pages).push(trimmed(entry.path));
   }, { validateUniquePaths: false });
-  const { rendered, run } = (footer as { archive?: { rendered?: boolean; run?: string } }).archive ?? {};
+  const { rendered, run, code: before } = (footer as { archive?: { rendered?: boolean; run?: string; code?: string } }).archive ?? {};
   // Outside the lane: its publication unsigns the shards this plan relies on.
   if (!run) throw new Error('the build before this one did not use the archive lane');
+  // A change taken back: the ledger is of this code again, the pages online are not.
+  if (before !== code) throw new Error(`the pages of the build before this one are made by ${before}, now ${code}`);
   return rendered ? pages : pages.concat(archive);
 }
 
@@ -159,7 +163,7 @@ export class ExpiredArchiveReuse {
       if (plan.mode !== 'reuse') return null;
       const { rewritten, ...rest } = plan as ReusePlan;
       let replaced = rewritten.map(trimmed);
-      for (const locale of options.ownedLocales) replaced = replaced.concat(await pagesOfPreviousBuild(options.previousManifest(locale)));
+      for (const locale of options.ownedLocales) replaced = replaced.concat(await pagesOfPreviousBuild(options.previousManifest(locale), options.code));
       return new ExpiredArchiveReuse(options, { ...rest, rewritten: replaced });
     } catch (error) {
       (options.warn ?? console.warn)(`::warning::[expired-archive] ${options.ownedLocales.join('+')}: every page is rendered, the ledger cannot be used: ${error instanceof Error ? error.message : error}`);

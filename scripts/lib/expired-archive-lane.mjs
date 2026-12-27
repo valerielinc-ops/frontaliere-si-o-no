@@ -20,8 +20,9 @@ export const EXPIRED_ARCHIVE_REVISION = 1;
 export const EXPIRED_ARCHIVE_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
 export const EXPIRED_ARCHIVE_PLAN_VERSION = 1;
 
+export const EXPIRED_LEDGER_ARTIFACT_PREFIX = 'expired-archive-ledger-';
 /** Artifact with the ledger of one language of a complete build, made by `code` (expiredPageCodeDigest). */
-export const expiredLedgerArtifactName = (code, locale) => `expired-archive-ledger-r${EXPIRED_ARCHIVE_REVISION}-${code}-${locale}`;
+export const expiredLedgerArtifactName = (code, locale) => `${EXPIRED_LEDGER_ARTIFACT_PREFIX}r${EXPIRED_ARCHIVE_REVISION}-${code}-${locale}`;
 
 /**
  * In a shard: run ids of the last complete build published there and of the one

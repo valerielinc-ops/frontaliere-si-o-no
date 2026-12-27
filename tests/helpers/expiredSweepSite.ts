@@ -127,7 +127,7 @@ export async function sweep(root: string, { ledger, previous, locale = 'de', nam
     if (missing) fs.rmSync(slices, { recursive: true });
     const registry: Record<string, Record<string, string>> = Object.fromEntries(records.flatMap(({ name, row }) => LOCALES.flatMap((loc) => (
       [row.slugByLocale[loc], ...row.previousSlugsByLocale[loc]].map((slug: string) => [slug, {
-        [loc]: buildCanonicalJobDetailPath(loc, registryCanton[name] ?? 'BE', loc === 'de' && borrowed[name] ? posting(borrowed[name]).slugByLocale.de : slug),
+        [loc]: buildCanonicalJobDetailPath(loc, registryCanton[name] ?? 'BE', loc === 'de' && borrowed[name] ? { ...posting(borrowed[name]), ...fields[borrowed[name]] }.slugByLocale.de : slug),
       }])
     ))));
     for (const { it: italian, de: german } of shared.map((name) => posting(name).slugByLocale)) {

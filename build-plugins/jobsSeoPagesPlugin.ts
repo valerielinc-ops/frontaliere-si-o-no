@@ -14112,6 +14112,8 @@ ${staticAnalyticsHtml}
  const expiredLedgerEnabled = process.env.EXPIRED_ARCHIVE_LEDGER === '1' && !options.fastLane && !options.fastLaneSitemapOnly;
  // A build that writes the ledger says which run it is: later ones may use it.
  const expiredArchiveOwnRun = expiredLedgerEnabled ? process.env.EXPIRED_ARCHIVE_RUN ?? '' : '';
+ // Name of the ledger, with the digest of the code that writes these pages.
+ const expiredArchiveCode = process.env.EXPIRED_ARCHIVE_CODE || undefined;
  const expiredArchivePlanFile = options.fastLane || options.fastLaneSitemapOnly ? '' : process.env.EXPIRED_ARCHIVE_PLAN ?? '';
  const archiveOverflow = new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>(undefined, expiredLedgerEnabled || expiredArchivePlanFile ? expiredLedgerDigest : undefined);
  expiredSliceOverflow = archiveOverflow;
@@ -16229,6 +16231,7 @@ ${staticAnalyticsHtml}
     ownedLocales: EXPIRED_LEDGER_LOCALES.filter((locale) => shouldEmitLocale(locale)),
     builtAt: Date.now(),
     inputs: expiredLedgerInputs,
+    code: expiredArchiveCode,
     mustRender: (pagePath, locale) => isRetiredJobRoutePath(pagePath)
      || offensiveAliasesAwaitingTarget.has(withSlash(pagePath))
      // The page is copied into another one later in this build.
@@ -16243,9 +16246,11 @@ ${staticAnalyticsHtml}
      || gscDemand.hasImpressions(localeList.map((locale) => `/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/')))
      || paths.some(([locale, pagePath]) => gscDemand.impressedRoutePaths!(locale, demandRouteSlug(pagePath)).length > 0),
     hasTraffic: (locale, pagePath, slug) => trafficFilter.hasTrafficEvidence(expiredTrafficPaths(locale, pagePath, slug).prose),
-    // A page that only leads to another claims nothing. Open jobs come before the sweep, which goes by date of publication: a posting closed
-    // since the ledger and older than this one has no page yet. Rendered too, for nothing.
-    isJobPage: (pagePath) => claimedJobPaths.has(localePathClaimKey(pagePath)),
+    // Claimed is not written: an archived posting claims its address, then finds the hop from a former address of an open job
+    // there and stays out. Open jobs come before the sweep, which goes by date of publication: a posting closed since the
+    // ledger and older than this one has no page yet. Rendered too, for nothing.
+    isJobPage: (pagePath) => claimedJobPaths.has(localePathClaimKey(pagePath))
+     && !bridgeClaimedPaths.has(pagePath) && !bridgeClaimedPaths.has(pagePath.replace(/\/$/, '')),
    });
   }
  }
@@ -17706,7 +17711,7 @@ ${staticAnalyticsHtml}
  if (incrementalManifests && !expiredReuse && archiveIsWhole) {
   for (const manifest of incrementalManifests.values()) {
    const note = renderedArchive.note(manifest.locale);
-   manifest.setPublicationNotes({ archive: { ...note, ...(expiredArchiveOwnRun ? { run: expiredArchiveOwnRun } : {}) } });
+   manifest.setPublicationNotes({ archive: { ...note, ...(expiredArchiveOwnRun ? { run: expiredArchiveOwnRun, code: expiredArchiveCode } : {}) } });
    console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m archive rendered in full for ${manifest.locale}: ${Object.values(note.pages).reduce((sum, pages) => sum + pages, 0)} pages in ${Object.keys(note.pages).length} sections, ${manifest.counts().byKind['expired-soft-landing']} in the manifest`);
   }
  }
@@ -19455,7 +19460,7 @@ if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPat
     const locale = manifest.locale;
     if (expiredReuse) {
      const sections = archiveIsWhole ? expiredReuse.renderedSections(locale, renderedArchive.note(locale).pages) : {};
-     manifest.setPublicationNotes({ retained: expiredArchiveLists!.get(locale), archive: { rendered: false, run: expiredReuse.run, sections } });
+     manifest.setPublicationNotes({ retained: expiredArchiveLists!.get(locale), archive: { rendered: false, run: expiredReuse.run, code: expiredArchiveCode, sections } });
     }
     jobsSeoReuse?.prune(locale, manifest);
     const manifestPath = manifest.write(rootDir);

@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { archivePageFacts, collectPageFacts, readPageFacts, writePageFacts } from '../scripts/ci/archive-page-facts.mjs';
 import { checkArchiveUnion } from '../scripts/ci/archive-union-check.mjs';
-import { chooseArchivePlan, completeLedgers, jobShards, readShard } from '../scripts/ci/expired-archive-plan.mjs';
+import { chooseArchivePlan, completeLedgers, jobShards, otherLedgerRuns, readShard } from '../scripts/ci/expired-archive-plan.mjs';
 import { EXPIRED_ARCHIVE_REVISION, expiredLedgerArtifactName, parseArchiveSignature, parseExpiredArchivePlan } from '../scripts/lib/expired-archive-lane.mjs';
 
 let root: string;
@@ -82,7 +82,8 @@ describe('choice of the build', () => {
   const ledger = (run: string, now: number, hours: number) => ({ run, createdAt: now - hours * HOUR });
 
   it('uses the ledger that is online on most shards, never one that is not', () => {
-    const plan = chooseArchivePlan({ ledgers: [ledger('100', noon, 9)], shards: shards([['100'], ['100', '90'], ['200', '100'], []]), now: noon });
+    const plan = chooseArchivePlan({ ledgers: [ledger('100', noon, 9)], shards: shards([['100'], ['100', '90'], ['100'], ['200', '100'], []]), now: noon });
+    // The fourth has pages of a later build whose ledger is not among these.
     expect(plan).toMatchObject({ mode: 'reuse', run: '100', scopes: ['de/s0', 'de/s1', 'de/s2'], rewritten: ['de/s0/a'] });
     expect(parseExpiredArchivePlan(JSON.stringify(plan))).toMatchObject({ mode: 'reuse', run: '100' });
     // One shard behind costs the pages of that shard, not the newer ledger.
@@ -125,6 +126,36 @@ describe('choice of the build', () => {
     expect([mode(noon, 20), mode(noon, 35), mode(noon, 37)]).toEqual(['reuse', 'reuse', 'complete']);
     expect([mode(night, 15), mode(night, 17)]).toEqual(['reuse', 'complete']);
     expect(chooseArchivePlan({ ledgers: [], shards: online, now: noon })).toMatchObject({ mode: 'complete', reason: 'no ledger of a complete build' });
+  });
+
+  it('does not go back to a ledger that a build of other code came after', async () => {
+    const [mine, other] = [ledger('100', noon, 9), '101'];
+    // Taken back before the other build is online, and after.
+    for (const signed of [['100', '90'], ['101', '100']]) {
+      const online = shards([signed, signed, signed]);
+      expect(chooseArchivePlan({ ledgers: [mine], others: [other], shards: online, now: noon })).toMatchObject({ mode: 'complete', reason: 'the last complete build is of other code' });
+      expect(chooseArchivePlan({ ledgers: [mine], others: ['99'], shards: shards([['100', '99']]), now: noon })).toMatchObject({ mode: 'reuse', run: '100' });
+    }
+    // Its ledger is not listed any more: the shards still have its number.
+    expect(chooseArchivePlan({ ledgers: [mine], shards: shards([['101', '100'], ['101', '100'], ['100']]), now: noon })).toMatchObject({ mode: 'complete', reason: expect.stringContaining('1 shards of 3') });
+    // A complete build after the return is good, also where the other is still signed.
+    expect(chooseArchivePlan({ ledgers: [mine, ledger('102', noon, 2)], others: [other], shards: shards([['102', '101'], ['102', '101']]), now: noon })).toMatchObject({ mode: 'reuse', run: '102' });
+
+    const asked: string[] = [];
+    const names: Record<string, string[]> = { 99: ['expired-archive-ledger-r1-old-de'], 101: [...Array(100).fill('jobs-master-1'), 'expired-archive-ledger-r1-old-de'], 102: ['expired-archive-plan'] };
+    const getJson = async (route: string) => {
+      asked.push(route);
+      const run = /^actions\/runs\/(\d+)\/artifacts\?per_page=100&page=(\d+)$/.exec(route);
+      if (!run) return { workflow_runs: [102, 101, 100, 99].map((id) => ({ id })) };
+      const from = (Number(run[2]) - 1) * 100;
+      return { total_count: names[run[1]].length, artifacts: names[run[1]].slice(from, from + 100).map((name) => ({ name })) };
+    };
+    expect(await otherLedgerRuns({ ledgers: [mine], code: 'abc', now: noon }, getJson)).toEqual(['101']);
+    expect(asked).toHaveLength(4);
+    // Of this code, but not in every language: not one of the ledgers, nor of other code.
+    names[101] = ['expired-archive-ledger-r1-abc-de'];
+    expect(await otherLedgerRuns({ ledgers: [mine], code: 'abc', now: noon }, getJson)).toEqual([]);
+    expect(await otherLedgerRuns({ ledgers: [ledger('100', noon, 40)], code: 'abc', now: noon }, getJson)).toEqual([]);
   });
 
   it('counts a ledger only with its four languages, from main', () => {
@@ -184,8 +215,8 @@ describe('deploy workflows', () => {
     // Without a choice every variable of the lane is empty, and so is every step.
     const build = deploy.find(({ id }) => id === 'build_step')!;
     const lane = Object.entries(build.env!).filter(([name]) => name.startsWith('EXPIRED_ARCHIVE_'));
-    expect(lane.map(([name]) => name).sort()).toEqual(['EXPIRED_ARCHIVE_LEDGER', 'EXPIRED_ARCHIVE_LEDGER_PREVIOUS', 'EXPIRED_ARCHIVE_PLAN', 'EXPIRED_ARCHIVE_RUN']);
-    for (const [, value] of lane) expect(value).toMatch(/^\$\{\{ needs\.prep\.outputs\.archive_mode == '(?:complete|reuse)' && .+ \|\| '' \}\}$/);
+    expect(lane.map(([name]) => name).sort()).toEqual(['EXPIRED_ARCHIVE_CODE', 'EXPIRED_ARCHIVE_LEDGER', 'EXPIRED_ARCHIVE_LEDGER_PREVIOUS', 'EXPIRED_ARCHIVE_PLAN', 'EXPIRED_ARCHIVE_RUN']);
+    for (const [name, value] of lane) if (name !== 'EXPIRED_ARCHIVE_CODE') expect(value).toMatch(/^\$\{\{ needs\.prep\.outputs\.archive_mode == '(?:complete|reuse)' && .+ \|\| '' \}\}$/);
     const uses = deploy.filter((step) => /expired-archive|archive_ledger/.test(JSON.stringify(step.with ?? {})) && !/publication evidence/.test(step.name ?? ''));
     expect(uses.length).toBe(6);
     for (const step of uses) expect(step.if).toMatch(/archive_mode == '|steps\.archive_lane\.outputs\.mode == 'reuse'|steps\.upload-archive-(?:plan|ledger)\.outcome == 'failure'/);

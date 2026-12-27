@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {
   EXPIRED_ARCHIVE_LOCALES,
   EXPIRED_ARCHIVE_PLAN_VERSION,
+  EXPIRED_LEDGER_ARTIFACT_PREFIX,
   expiredLedgerArtifactName,
   isRunId,
   parseArchiveSignature,
@@ -57,21 +58,27 @@ export function jobShards(slugs, ...ownerMaps) {
 
 /**
  * `ledgers`: [{ run, createdAt }] of the runs with a ledger in all languages.
+ * `others`: runs with a ledger of other code. A change taken back makes an old
+ * ledger good again by name, but the pages online are those of the change.
  * `shards`: [{ scope, runs, rewritten }], no runs when the shard is unsigned.
  */
-export function chooseArchivePlan({ ledgers, shards, now }) {
+export function chooseArchivePlan({ ledgers, others = [], shards, now }) {
   const complete = (reason) => ({ version: EXPIRED_ARCHIVE_PLAN_VERSION, mode: 'complete', reason });
   const ageHours = ({ createdAt }) => (now - createdAt) / HOUR;
   const newestFirst = [...ledgers].sort((left, right) => Number(BigInt(right.run) - BigInt(left.run)));
   if (newestFirst.length === 0) return complete('no ledger of a complete build');
+  const isAfter = (run, other) => BigInt(run) > BigInt(other);
+  const usable = newestFirst.filter(({ run }) => !others.some((other) => isAfter(other, run)));
+  if (usable.length === 0) return complete('the last complete build is of other code');
+  const own = new Set(ledgers.map(({ run }) => run));
   const swissHour = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Zurich' }).format(now));
   if (NIGHT_HOURS.includes(swissHour) && ageHours(newestFirst[0]) > NIGHTLY_AGE_HOURS) {
     return complete(`nightly: the last ledger is ${ageHours(newestFirst[0]).toFixed(1)} h old`);
   }
   let best = null;
-  for (const ledger of newestFirst) {
+  for (const ledger of usable) {
     if (ageHours(ledger) > MAX_AGE_HOURS) continue;
-    const online = shards.filter(({ runs }) => runs.includes(ledger.run));
+    const online = shards.filter(({ runs }) => runs.includes(ledger.run) && runs.every((run) => own.has(run) || !isAfter(run, ledger.run)));
     if (!best || online.length > best.online.length) best = { ledger, online };
     if (online.length * 100 >= shards.length * NEWEST_ONLINE_PCT) break;
   }
@@ -99,6 +106,25 @@ export function completeLedgers(artifactsByLocale) {
   }
   return [...runs.values()].filter(({ locales, run, createdAt }) => locales === artifactsByLocale.length && isRunId(run) && Number.isFinite(createdAt))
     .map(({ run, createdAt }) => ({ run, createdAt }));
+}
+
+/** Runs on main after the oldest usable ledger that left one of other code. */
+export async function otherLedgerRuns({ ledgers, code, now }, getJson) {
+  const recent = ledgers.filter(({ createdAt }) => now - createdAt <= MAX_AGE_HOURS * HOUR).map(({ run }) => BigInt(run));
+  if (recent.length === 0) return [];
+  const oldest = recent.reduce((left, right) => (left < right ? left : right));
+  const { workflow_runs: runs } = await getJson('actions/workflows/deploy.yml/runs?branch=main&per_page=100');
+  const others = [];
+  for (const { id } of runs) {
+    if (BigInt(id) <= oldest || ledgers.some(({ run }) => run === String(id))) continue;
+    for (let page = 1, left = 1; left > 0; page++) {
+      const { artifacts, total_count: total } = await getJson(`actions/runs/${id}/artifacts?per_page=100&page=${page}`);
+      const isOther = ({ name }) => name.startsWith(EXPIRED_LEDGER_ARTIFACT_PREFIX) && !name.startsWith(expiredLedgerArtifactName(code, ''));
+      if (artifacts.some(isOther)) others.push(String(id));
+      left = artifacts.length === 0 || artifacts.some(isOther) ? 0 : total - page * 100;
+    }
+  }
+  return others;
 }
 
 async function request(url, { headers = {}, fetchImpl = fetch, attempts = 3 } = {}) {
@@ -137,16 +163,20 @@ const assumeOnline = (run) => ({
 async function plan(code) {
   const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repository, GITHUB_API_URL: api = 'https://api.github.com' } = process.env;
   if (!token || !repository) throw new Error('GITHUB_TOKEN and GITHUB_REPOSITORY are required');
-  const artifactsByLocale = await Promise.all(EXPIRED_ARCHIVE_LOCALES.map(async (locale) => {
-    const text = await request(`${api}/repos/${repository}/actions/artifacts?per_page=50&name=${expiredLedgerArtifactName(code, locale)}`, {
-      headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' },
-    });
-    return JSON.parse(text ?? '{}').artifacts ?? [];
-  }));
+  const getJson = async (route) => {
+    const text = await request(`${api}/repos/${repository}/${route}`, { headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' } });
+    if (text === null) throw new Error(`${route}: not found`);
+    return JSON.parse(text);
+  };
+  const artifactsByLocale = await Promise.all(EXPIRED_ARCHIVE_LOCALES.map(async (locale) => (
+    await getJson(`actions/artifacts?per_page=50&name=${expiredLedgerArtifactName(code, locale)}`)).artifacts));
+  const now = Date.now();
+  const ledgers = completeLedgers(artifactsByLocale);
+  const others = await otherLedgerRuns({ ledgers, code, now }, getJson);
   const shards = [];
   const pending = allJobShards();
   while (pending.length > 0) shards.push(...await Promise.all(pending.splice(0, 16).map((shard) => readShard(shard))));
-  const chosen = chooseArchivePlan({ ledgers: completeLedgers(artifactsByLocale), shards, now: Date.now() });
+  const chosen = chooseArchivePlan({ ledgers, others, shards, now });
   const skipped = shards.filter(({ scope }) => chosen.mode === 'reuse' && !chosen.scopes.includes(scope));
   if (skipped.length > 0) console.warn(`::warning::[expired-archive] rendered in full, the complete build is not online there: ${skipped.map(({ scope }) => scope).join(' ')}`);
   return chosen;
