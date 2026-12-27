@@ -1,71 +1,20 @@
 #!/usr/bin/env node
-/**
- * Fondation Soins Lausanne job parser — jobup.ch search SERP (clean-IP Jina
- * proxy) with a STRICT employer filter.
- *
- * Fondation Soins Lausanne (FSL) is one of AVASAD's (Association Vaudoise
- * d'Aide et de Soins à Domicile) regional foundations, providing home-based
- * nursing/care ("aide et soins à domicile") within the city of Lausanne (its
- * territory is city-scoped, unlike sister foundations such as APROMAD, ASPMAD,
- * ASANTE SANA, APREMADOL, ABSMAD that cover the rest of canton Vaud).
- *
- * SOURCE MIGRATION (issue #4168): the previous source, the shared AVASAD portal
- * `cms-vaud.ch`, is DEAD for automated fetches — it 403s the GitHub Actions
- * egress IP AND stays 403 even routed through the clean-IP Jina proxy, so it can
- * no longer be crawled. FSL's real, current openings are published on jobup.ch
- * (JobCloud/TX network). We fetch the jobup search results page (SERP) for the
- * employer term via the shared Jina Reader proxy with `X-Return-Format: html`
- * (jobup.ch itself WAF-blocks datacenter IPs; Jina's clean IP pool clears it),
- * then parse the `data-cy="serp-item-{uuid}"` job cards it renders.
- *
- * STRICT EMPLOYER FILTER (mandatory): the jobup term search for "Fondation Soins
- * Lausanne" is relevance-ranked and surfaces jobs from OTHER employers on the
- * same page — most notably "Fondation de Vernand" (a DIFFERENT foundation), plus
- * the AVASAD umbrella itself, Clinique de La Source, Fondation Le Relais, etc.
- * We keep ONLY cards whose employer, normalized (trim + case-insensitive) as an
- * EXACT string, equals "Fondation Soins Lausanne". No fuzzy / substring match —
- * "Fondation de Vernand" and every other employer are dropped. Verified live
- * (2026-07): 12 genuine FSL cards among 20 on page 1; 8 other employers filtered.
- *
- * jobup SERP card markup (per result):
- *   <a data-cy="job-link" ... href="/fr/emplois/detail/{uuid}/">
- *     <div data-cy="serp-item-{uuid}">…</div>
- *     <span class="… fw_bold textStyle_body2 …">{TITLE}</span>
- *     …"Lieu de travail":<p>{CITY}</p> "Taux d'activité":<p>{RATE}</p>
- *        "Type de contrat":<p>{CONTRACT}</p>…
- *     <p class="… c_gray.700 fw_bold">{EMPLOYER}</p>
- *   </a>
- *
- * Rich descriptions are enriched per kept card from the jobup.ch detail page's
- * schema.org JobPosting JSON-LD via the SHARED helper
- * `fetchJobupDetailDescription` (reused from jobup-ch-feed-common.mjs). If detail
- * enrichment is unavailable or under the common 50-word floor, the posting gets
- * no description (issue 5253: no text of the crawler's own in its place).
- *
- * @outsourced-ats-confirmed: not a bypassed direct source — the SOURCE
- * MIGRATION note above already documents that FSL's actual previous direct
- * source (cms-vaud.ch) is unreachable (403, including through the clean-IP
- * Jina proxy) and that jobup.ch is FSL's real, current publishing channel,
- * verified live 2026-07 with a strict per-employer filter to avoid pulling in
- * other foundations' postings from the same search page.
- */
+/** CMS Vaud lists FSL vacancies and links to their original Jobup requisitions. */
 import { createHash } from 'node:crypto';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify } from './crawler-template.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
-import { fetchViaJinaWithRetry } from './jina-proxy.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { createSourceRecordQuarantine } from './source-record-quarantine.mjs';
 import {
   fetchJobupDetailDescription,
   isJobupDetailNotFoundError,
-  filterJobupCardsByEmployer,
-  parseJobupSearchCards,
   detectEmploymentTypeFromOccupation,
 } from './jobup-ch-feed-common.mjs';
 import {
+  decodeEntities,
   normalizeSpace,
   detectHealthcareCategory,
   detectHealthcareExperienceLevel,
@@ -78,9 +27,8 @@ export const FONDATION_SOINS_LAUSANNE_KEY = 'fondation-soins-lausanne';
 export const FONDATION_SOINS_LAUSANNE_COMPANY_NAME = 'Fondation Soins Lausanne';
 export const FONDATION_SOINS_LAUSANNE_COMPANY_DOMAIN = 'fondationsoinslausanne.ch';
 
-// jobup.ch employer term search. Relevance-ranked; the strict filter below drops
-// every non-FSL employer the query also surfaces (see file header).
-const SEARCH_URL = 'https://www.jobup.ch/fr/emplois/?term=Fondation%20Soins%20Lausanne';
+const LISTING_URL = 'https://www.cms-vaud.ch/offres-d-emploi/?job&employer=fondation%20soins%20lausanne';
+const MAX_LISTING_PAGES = 10;
 
 const HQ = getCompanyDefaults(FONDATION_SOINS_LAUSANNE_KEY) || {
   city: 'Lausanne',
@@ -89,29 +37,66 @@ const HQ = getCompanyDefaults(FONDATION_SOINS_LAUSANNE_KEY) || {
   addressRegion: 'VD',
 };
 
-/* ── SERP card parser ──────────────────────────────────────── */
-
-// Keep the exported FSL names stable for its tests and callers while the
-// selector/parser itself lives in the shared JobUp module.
-export const parseJobupSerpCards = parseJobupSearchCards;
-
-/**
- * STRICT employer filter: keep only cards whose employer is EXACTLY
- * "Fondation Soins Lausanne" (trim + case-insensitive). Excludes
- * "Fondation de Vernand" and every other employer the term search surfaces.
- * No fuzzy / substring matching.
- */
-export function filterFondationSoinsLausanneCards(cards = []) {
-  return filterJobupCardsByEmployer(cards, FONDATION_SOINS_LAUSANNE_COMPANY_NAME);
+function visibleText(html) {
+  return normalizeSpace(decodeEntities(html.replace(/<[^>]*>/g, ' ')));
 }
 
-/* ── Field helpers ─────────────────────────────────────────── */
+function parseListingPage(html) {
+  const summary = html.match(/class="filters-result-info"[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '';
+  const count = visibleText(summary).match(/^(\d+) r[ée]sultat\(s\) pour\s*:\s*CMS de Lausanne - FSL$/i);
+  if (!count) throw new Error('CMS Vaud listing missing the Fondation Soins Lausanne result count');
 
-function parseCityFromCard(location = '') {
-  // "Lausanne" / "Lausanne 10" / "Lausanne, Lausanne" → "Lausanne".
-  const first = String(location || '').split(',')[0] || '';
-  const city = normalizeSpace(first.replace(/\s+\d+$/, ''));
-  return city || HQ.city;
+  const cards = [];
+  for (const [, article] of html.matchAll(/<article class="job-item"[^>]*>([\s\S]*?)<\/article>/gi)) {
+    const [, detailUrl, rawTitle] = article.match(
+      /<a\b[^>]*href="(https:\/\/www\.jobup\.ch\/fr\/emplois\/detail\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\/)"[^>]*>([\s\S]*?)<\/a>/i,
+    ) || [];
+    const [location, employer] = [...article.matchAll(/<span>([\s\S]*?)<\/span>/gi)]
+      .map(([, field]) => visibleText(field));
+    const title = visibleText(rawTitle || '').replace(/\s+-\s+Fondation Soins Lausanne$/i, '');
+    if (!detailUrl || !title || !location || employer?.toLowerCase() !== FONDATION_SOINS_LAUSANNE_COMPANY_NAME.toLowerCase()) {
+      throw new Error('CMS Vaud listing contains a job card without verifiable FSL identity');
+    }
+    cards.push({ url: detailUrl.toLowerCase(), title, location });
+  }
+
+  const pagination = html.match(/<nav class="pagination"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
+  const nextPath = pagination.match(/<a class="next page-numbers" href="https:\/\/www\.cms-vaud\.ch(\/offres-d-emploi\/page\/\d+\/)(?:\?[^"]*)?"/i)?.[1];
+  const next = nextPath ? new URL(LISTING_URL) : null;
+  if (next) next.pathname = nextPath;
+  return { total: Number(count[1]), cards, next };
+}
+
+async function fetchOfficialListingCards() {
+  const cardsByUrl = new Map();
+  const visited = new Set();
+  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 40000;
+  let next = new URL(LISTING_URL);
+  let total;
+  while (next) {
+    if (visited.has(next.href) || visited.size >= MAX_LISTING_PAGES) {
+      throw new Error('CMS Vaud listing pagination did not finish');
+    }
+    visited.add(next.href);
+    const response = await fetch(next.href, { redirect: 'error', signal: AbortSignal.timeout(timeoutMs) });
+    if (!response.ok) {
+      throw Object.assign(new Error('CMS Vaud listing returned HTTP ' + response.status), { status: response.status });
+    }
+    const page = parseListingPage(await response.text());
+    if (total !== undefined && page.total !== total) throw new Error('CMS Vaud listing count changed during collection');
+    total = page.total;
+    for (const card of page.cards) cardsByUrl.set(card.url, card);
+    next = page.next;
+  }
+  if (cardsByUrl.size !== total) {
+    throw new Error('CMS Vaud listing incomplete: ' + cardsByUrl.size + '/' + total + ' unique FSL requisitions');
+  }
+  return [...cardsByUrl.values()];
+}
+
+function parseCityFromCard(location) {
+  const city = location.replace(/^\d{4}\s+/, '').replace(/\s+Région lausannoise$/i, '').replace(/\s+\d+$/, '');
+  return normalizeSpace(city) || HQ.city;
 }
 
 function employmentTypeFromCard(workRate = '', title = '') {
@@ -159,43 +144,9 @@ export function isTrustedDomain(rawUrl = '') {
 
 /* ── Fetch helpers ─────────────────────────────────────────── */
 
-async function fetchSerpHtml() {
-  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 40000;
-  // jobup.ch WAF-blocks datacenter IPs → always go through the clean-IP Jina
-  // proxy (HTML return format), retried across Jina's IP pool.
-  const res = await fetchViaJinaWithRetry(SEARCH_URL, { timeoutMs, format: 'html' });
-  if (!res || !res.ok) {
-    const reason = res?.headers?.get?.('x-jina-retry-reason') || `HTTP ${res?.status}`;
-    console.warn(`  ⚠️ jobup SERP fetch via Jina not usable (${reason})`);
-    return '';
-  }
-  return await res.text();
-}
-
-/* ── Public API ────────────────────────────────────────────── */
-
 export async function fetchAllFondationSoinsLausanneJobs() {
-  console.log(`🏥 Fetching ${FONDATION_SOINS_LAUSANNE_COMPANY_NAME} jobs`);
-  console.log(`   Source: ${SEARCH_URL}\n`);
-
-  let html = '';
-  try {
-    html = await fetchSerpHtml();
-  } catch (err) {
-    console.warn(`  ⚠️ jobup SERP fetch failed: ${err?.message || err}`);
-    // A fetch failure is not an empty listing: let the crawler pipeline
-    // classify it (connection-level soft exit or HTTP error) instead of
-    // publishing a cause-less no-jobs-parsed abort.
-    throw err;
-  }
-  if (!html) return [];
-
-  const allCards = parseJobupSerpCards(html);
-  const cards = filterFondationSoinsLausanneCards(allCards);
-  const dropped = allCards.length - cards.length;
-  console.log(
-    `  ✓ ${allCards.length} jobup card(s) parsed → ${cards.length} kept as "${FONDATION_SOINS_LAUSANNE_COMPANY_NAME}" (${dropped} other-employer card(s) filtered out)`,
-  );
+  console.log('Fetching ' + FONDATION_SOINS_LAUSANNE_COMPANY_NAME + ' jobs from ' + LISTING_URL);
+  const cards = await fetchOfficialListingCards();
   if (!cards.length) return [];
 
   const jobs = [];
@@ -214,12 +165,14 @@ export async function fetchAllFondationSoinsLausanneJobs() {
     // Description from the jobup detail JSON-LD (shared helper), and only that
     // (issue 5253): no French text of the crawler's own in its place.
     let detailDescription = '';
+    let title = card.title;
     let rawPostedDate = '';
     let officiallyUnavailable = false;
     try {
-      const detail = await fetchJobupDetailDescription(card.url, { includePostingDate: true });
+      const detail = await fetchJobupDetailDescription(card.url, { includePostingDate: true, includeTitle: true });
       if (detail && typeof detail === 'object') {
         detailDescription = detail.description;
+        title = detail.title || title;
         rawPostedDate = detail.rawPostedDate;
       }
     } catch (err) {
@@ -242,10 +195,11 @@ export async function fetchAllFondationSoinsLausanneJobs() {
     // from the title alone ("Infirmier terrain (H/F)" reads as German): the
     // stored body the merge keeps, and the slug, sit in the `fr` slot.
     const sourceLang = description ? detectLang(description, 'fr') : 'fr';
-    const slug = slugify(`${card.title} ${FONDATION_SOINS_LAUSANNE_KEY} ${city}`);
+    const slug = slugify(`${title} ${FONDATION_SOINS_LAUSANNE_KEY} ${city}`);
     const urlHash = createHash('sha1').update(card.url).digest('hex').slice(0, 12);
-    const employmentType = employmentTypeFromCard(card.workRate, card.title);
-    const contract = contractFromCard(card.contract);
+    const workRate = card.title.match(/\d{1,3}(?:\s*[–-]\s*\d{1,3})?\s*%/)?.[0] || '';
+    const employmentType = employmentTypeFromCard(workRate, title);
+    const contract = contractFromCard(card.title);
 
     jobs.push({
       id: `${FONDATION_SOINS_LAUSANNE_KEY}-${urlHash}`,
@@ -254,8 +208,8 @@ export async function fetchAllFondationSoinsLausanneJobs() {
       company: FONDATION_SOINS_LAUSANNE_COMPANY_NAME,
       companyKey: FONDATION_SOINS_LAUSANNE_KEY,
       companyDomain: FONDATION_SOINS_LAUSANNE_COMPANY_DOMAIN,
-      title: card.title,
-      titleByLocale: { [sourceLang]: card.title },
+      title,
+      titleByLocale: { [sourceLang]: title },
       description,
       descriptionByLocale: { [sourceLang]: description },
       // Newly-discovered jobs ship with source-locale-only fields. The shared
@@ -266,7 +220,7 @@ export async function fetchAllFondationSoinsLausanneJobs() {
       location: city,
       canton,
       url: card.url,
-      source: 'Fondation Soins Lausanne Dedicated Parser (jobup.ch search SERP + strict employer filter)',
+      source: 'Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)',
       sourceLang,
       crawledAt: new Date().toISOString(),
       addressLocality: city,
@@ -274,10 +228,10 @@ export async function fetchAllFondationSoinsLausanneJobs() {
       addressCountry: 'CH',
       country: 'CH',
       postalCode,
-      category: detectHealthcareCategory(`${card.title} ${description}`),
+      category: detectHealthcareCategory(`${title} ${description}`),
       contract,
       employmentType,
-      experienceLevel: detectHealthcareExperienceLevel(card.title),
+      experienceLevel: detectHealthcareExperienceLevel(title),
       sector: 'Sanità / Ospedali',
       currency: 'CHF',
       featured: false,
@@ -285,7 +239,7 @@ export async function fetchAllFondationSoinsLausanneJobs() {
       applyUrl: card.url,
       requirements: [],
       requirementsByLocale: { [sourceLang]: [] },
-      careerSiteUrl: SEARCH_URL,
+      careerSiteUrl: LISTING_URL,
     });
   }
 
