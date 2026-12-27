@@ -17,7 +17,7 @@ import { stripHtml } from './crawler-template.mjs';
 import { buildSlug as buildCanonicalSlug } from './regenerate-slugs-helpers.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import {
-  resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
   sourceBackedSwissGeographyFields,
 } from './prospector/location-evidence.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -132,7 +132,7 @@ export function buildPantrChJobFromListing(listing) {
   const sourceCountry = canonicalChCountry(listing.addressCountry, listing.country);
   if (!sourceCountry) return null;
   const sourceEvidence = { ...listing, addressCountry: sourceCountry, country: sourceCountry };
-  const geography = sourceBackedSwissGeographyFields(sourceEvidence, resolveSourceBackedSwissGeography({
+  const geography = sourceBackedSwissGeographyFields(sourceEvidence, resolveSpecRowSwissGeography({
     ...listing,
     addressLocality: listing.addressLocality,
     addressRegion: listing.addressRegion,

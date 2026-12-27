@@ -26,6 +26,18 @@ describe('elprom crawler parser', () => {
       });
     });
 
+    it('keeps the verdict of the spec runtime on a row that names a region', () => {
+      const row = {
+        location: 'Region Aargau',
+        canton: 'AG',
+        addressRegion: 'LU',
+        addressCountry: 'CH',
+        locationEvidence: { source: 'offer', url: 'https://example.ch/job/1' },
+      };
+      expect(resolveElpromGeography(row)).toMatchObject({ location: 'Region Aargau', canton: 'AG' });
+      expect(resolveElpromGeography({ ...row, addressCountry: undefined })).toBeNull();
+    });
+
     it('rejects foreign, missing, ambiguous and conflicting source geography', () => {
       expect(resolveElpromGeography({
         location: 'Wallisellen, Zürich', addressRegion: 'Zürich', addressCountry: 'Luxembourg',

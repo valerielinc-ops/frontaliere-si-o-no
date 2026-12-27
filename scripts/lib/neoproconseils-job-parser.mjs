@@ -17,7 +17,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import {
-  resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
   sourceBackedSwissGeographyFields,
 } from './prospector/location-evidence.mjs';
 import { canonicalChCountry } from './ch-country-guard.mjs';
@@ -131,7 +131,7 @@ export function buildNeoproconseilsJobFromListing(listing) {
   const sourceCountry = canonicalChCountry(listing.addressCountry, listing.country);
   if (!sourceCountry) return null;
   const sourceEvidence = { ...listing, addressCountry: sourceCountry, country: sourceCountry };
-  const geography = sourceBackedSwissGeographyFields(sourceEvidence, resolveSourceBackedSwissGeography({
+  const geography = sourceBackedSwissGeographyFields(sourceEvidence, resolveSpecRowSwissGeography({
     ...listing,
     addressLocality: listing.addressLocality,
     addressRegion: listing.addressRegion,
