@@ -45,6 +45,18 @@ describe('old address claimed by an archived copy of the same advertisement', ()
     expect(admitted([copy('8228829'), copy('7000001', { title: 'Infirmier(ère)' })])).toBe(false);
   });
 
+  it('blocks a moved same-identity alias from the native and Worker routes across cantons', () => {
+    const standing = copy('8228829', { canton: 'ZH', location: 'Dietlikon', slugByLocale: { de: old } });
+    const moved = copy('8228829', { canton: 'AG', location: 'Untersiggenthal' });
+    const ownership = createPreviousJobAliasOwnership(new Set([old]), undefined, new Set(), new Set(), [moved]);
+    ownership.observeArchive(standing as never, old);
+    const target = buildCanonicalJobDetailPath('de', 'AG', moved.slugByLocale.de);
+
+    expect(ownership.admitRendered('de', 'AG', old, moved as never)).toBe(false);
+    expect(ownership.admitWorkerDestination('de', old, target)).toBe(false);
+    expect(ownership.admitCrossLocaleDestination('de', old, target)).toBe(false);
+  });
+
   it.each([
     ['as its localized slug', { slugByLocale: { de: old } }],
     ['with no localized slug to tell', { slugByLocale: {}, slug: old }],
