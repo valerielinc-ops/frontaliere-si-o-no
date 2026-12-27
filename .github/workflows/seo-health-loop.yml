@@ -139,6 +139,8 @@ jobs:
       - name: Validate compatibility invariant
         id: compat_validation
         if: steps.compat_reconcile.outcome == 'success' && inputs.dry_run != true && inputs.dry_run != 'true'
+        env:
+          VITEST_PUBLICATION_SAFETY_MODE: '1'
         run: npx vitest run tests/search-console-compat.test.ts --reporter=dot
 
       - name: Save health state before compat push

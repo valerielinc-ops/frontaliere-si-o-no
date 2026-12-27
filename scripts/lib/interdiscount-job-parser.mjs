@@ -49,6 +49,9 @@ const API_BASE = 'https://ohws.prospective.ch/public/v1/medium/1000103';
  */
 const COMPANY_FILTER_ID = '1114048';
 const API_LIMIT = 100;
+// Prospective has returned the complete 243-row catalog at this limit.
+// One response avoids offsets shifting between requests.
+const API_SINGLE_SNAPSHOT_LIMIT = 250;
 const COOP_DETAIL_UUID_RE = /\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i;
 
 /* ── Helpers ───────────────────────────────────────────────── */
@@ -219,6 +222,8 @@ async function callApi(url) {
 class InterdiscountListingOverlapError extends Error {}
 
 async function fetchJobListings(options) {
+  const complete = await fetchJobListingsSnapshot(options, { singleResponse: true });
+  if (complete) return complete;
   try {
     return await fetchJobListingsSnapshot(options);
   } catch (error) {
@@ -236,7 +241,8 @@ async function fetchJobListings(options) {
  * that many unique source records have been read. Repeated identities, empty
  * pages and short pages before the declared total fail closed.
  */
-async function fetchJobListingsSnapshot({ fetchPage } = {}) {
+async function fetchJobListingsSnapshot({ fetchPage } = {}, { singleResponse = false } = {}) {
+  const limit = singleResponse ? API_SINGLE_SNAPSHOT_LIMIT : API_LIMIT;
   const uniqueListings = new Map();
   let declaredTotal = null;
   let pageCount = 0;
@@ -246,7 +252,7 @@ async function fetchJobListingsSnapshot({ fetchPage } = {}) {
     const params = new URLSearchParams({
       lang: 'de',
       offset: String(offset),
-      limit: String(API_LIMIT),
+      limit: String(limit),
     });
     // Company filter: Interdiscount
     params.append('f', `70:${COMPANY_FILTER_ID}`);
@@ -273,9 +279,13 @@ async function fetchJobListingsSnapshot({ fetchPage } = {}) {
     if (total !== declaredTotal) {
       throw new Error(`[interdiscount] listing page at offset ${offset} changed total from ${declaredTotal} to ${total}.`);
     }
-    if (items.length > API_LIMIT || items.length > declaredTotal) {
+    if (items.length > limit || items.length > declaredTotal) {
       throw new Error(`[interdiscount] listing page at offset ${offset} returned ${items.length} rows for total=${declaredTotal}.`);
     }
+
+    // A larger catalog or server-side cap still uses the verified paginator.
+    // Discard the probe; it never contributes partial results.
+    if (singleResponse && items.length > 0 && items.length < declaredTotal) return null;
 
     pageCount += 1;
     console.log(`  📦 Got ${items.length} rows (${uniqueListings.size}/${declaredTotal} unique before this page)`);
@@ -304,10 +314,10 @@ async function fetchJobListingsSnapshot({ fetchPage } = {}) {
       throw new Error(`[interdiscount] listing pagination read ${uniqueListings.size} unique records for total=${declaredTotal}.`);
     }
     if (uniqueListings.size === declaredTotal) break;
-    if (items.length < API_LIMIT) {
+    if (items.length < limit) {
       throw new Error(`[interdiscount] listing pagination incomplete: read ${uniqueListings.size}/${declaredTotal} unique records from a short page.`);
     }
-    offset += API_LIMIT;
+    offset += limit;
     await new Promise((r) => setTimeout(r, 300));
   }
 
