@@ -11,8 +11,11 @@ const mocks = vi.hoisted(() => ({
   checkout: vi.fn(),
   restore: vi.fn(async () => null),
   track: vi.fn(),
+  markPaymentAttempt: vi.fn(async () => true),
   choiceProps: null as null | Record<string, any>,
   paidChosen: (() => false) as () => boolean,
+  rewardedProps: null as null | Record<string, any>,
+  deferRewardedChoiceVisible: false,
 }));
 
 const job = vi.hoisted(() => ({
@@ -63,19 +66,38 @@ vi.mock('@/services/assistedApplicationCheckout', async (importOriginal) => ({
   warmAssistedApplicationCheckout: vi.fn(),
 }));
 
+vi.mock('@/services/assistedApplicationPaymentRecovery', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/services/assistedApplicationPaymentRecovery')>()),
+  markAssistedApplicationPaymentAttempt: mocks.markPaymentAttempt,
+}));
+
 // The offer's own behaviour has its tests; here only what JobBoard hands it matters.
 vi.mock('@/components/community/RewardedApplicationOffer', () => ({
   default: (props: Record<string, any>) => {
     mocks.choiceProps = props.paidChoice;
     mocks.paidChosen = props.paidChosen;
-    React.useEffect(() => { props.paidChoice?.onChoiceVisible?.(); });
-    return <div data-testid="rewarded-offer">{props.paidChoice?.paymentWidget}</div>;
+    mocks.rewardedProps = props;
+    React.useEffect(() => {
+      if (!mocks.deferRewardedChoiceVisible) props.paidChoice?.onChoiceVisible?.();
+    });
+    return (
+      <div data-testid="rewarded-offer">
+        {props.paidChoice?.paymentWidget}
+        <button type="button" data-testid="offerwall-unavailable" onClick={() => props.onUnavailable?.('offerwall_not_shown')}>
+          offerwall unavailable
+        </button>
+      </div>
+    );
   },
 }));
 vi.mock('@/components/community/AssistedApplicationCardPanel', () => ({
   default: (props: Record<string, any>) => (
     <div data-testid="card-panel" data-checkout={props.checkoutId || ''}>
-      <button type="button" data-testid="card-submit" onClick={() => props.onSubmitStart?.()}>pay</button>
+      <button type="button" data-testid="card-submit" onClick={async () => props.onSubmitStart?.({
+        option: props.option,
+        checkoutId: props.checkoutId || '',
+        widgetResetKey: props.widgetResetKey || 0,
+      })}>pay</button>
       <button type="button" data-testid="wallet-pay" onClick={() => props.onResponse?.('sent')}>wallet</button>
     </div>
   ),
@@ -128,10 +150,14 @@ beforeEach(() => {
   window.history.replaceState({}, '', `/cerca-lavoro-ticino/${job.slug}/`);
   mocks.checkout.mockReset();
   mocks.checkout.mockResolvedValue({ ok: true, paymentProvider: 'sumup', checkoutId: 'checkout-1', orderId: 'order-1' });
+  mocks.markPaymentAttempt.mockReset();
+  mocks.markPaymentAttempt.mockResolvedValue(true);
   mocks.restore.mockReset();
   mocks.restore.mockResolvedValue(null);
   mocks.track.mockClear();
   mocks.choiceProps = null;
+  mocks.rewardedProps = null;
+  mocks.deferRewardedChoiceVisible = false;
 });
 afterEach(() => {
   cleanup();
@@ -187,6 +213,32 @@ describe('single-screen offer without an account', () => {
     expect(eventParams('assisted_application_choose_paid')).toHaveLength(1);
     expect(mocks.checkout).toHaveBeenCalledTimes(1);
     expect(onRequireAuth).not.toHaveBeenCalled();
+  });
+
+  it('keeps the authenticated sign-in resume when an Offerwall failure opens the paid fallback', async () => {
+    mocks.deferRewardedChoiceVisible = true;
+    let finishSignIn: (user: unknown) => void = () => {};
+    const onGoogleAuthRequired = vi.fn(() => new Promise((resolve) => { finishSignIn = resolve; }));
+    const view = render(board({ authUser: null, onRequireAuth: vi.fn(), onGoogleAuthRequired }));
+    await openOffer();
+
+    fireEvent.click(screen.getByTestId('assisted-application-sign-in'));
+    await act(async () => { finishSignIn(account); });
+    mocks.restore.mockResolvedValue(account as never);
+    view.rerender(board({ authUser: account, onRequireAuth: vi.fn(), onGoogleAuthRequired }));
+    await screen.findByTestId('rewarded-offer');
+    await settle();
+
+    // The login effect has restored the same job, but the delayed Offerwall callback arrives
+    // before its paid-choice visibility callback starts a checkout.
+    expect(mocks.checkout).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('offerwall-unavailable'));
+    await settle();
+
+    expect(mocks.checkout).toHaveBeenCalledTimes(1);
+    expect(mocks.checkout.mock.calls[0][0]).toMatchObject({ jobId: job.id, checkoutInitiation: 'explicit' });
+    expect(events()).toContain('checkout_resumed');
+    expect(eventParams('assisted_application_choose_paid')).toHaveLength(1);
   });
 
   it('opens Google within the tap on the other pay buttons too, before any wait', async () => {
@@ -251,6 +303,7 @@ describe('single-screen offer with an account', () => {
     fireEvent.click(screen.getByTestId('card-submit'));
     await settle();
     expect(mocks.paidChosen()).toBe(true);
+    expect(mocks.markPaymentAttempt).toHaveBeenCalledWith('order-1', 'checkout-1', 'now', 'it', account);
     // The same request, promoted: same identity, so the same order and the same form.
     expect(mocks.checkout).toHaveBeenCalledTimes(2);
     expect(mocks.checkout.mock.calls[1][0]).toEqual({ ...automatic, checkoutInitiation: 'explicit' });

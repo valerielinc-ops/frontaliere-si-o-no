@@ -447,10 +447,21 @@ const slice = (from: string, to: string) => {
   return JOB_BOARD_SOURCE.slice(start, end);
 };
 
-function boardHandoff() {
+function boardHandoff(options: {
+  resumedJobId?: string | null;
+  submissionLocked?: boolean;
+  recoveryStatus?: 'idle' | 'checking' | 'pending';
+} = {}) {
   const page = { open: vi.fn(), location: { assign: vi.fn() } };
   const trackJobApplyHandoff = vi.fn();
   const setRewardedApplicationJob = vi.fn();
+  const assistedResumeJobRef = { current: options.resumedJobId ?? null };
+  const invalidateAssistedCheckout = vi.fn(() => {
+    assistedResumeJobRef.current = null;
+    return true;
+  });
+  const sumUpPaymentSubmissionLockRef = { current: options.submissionLocked ?? false };
+  const sumUpPaymentRecoveryStatusRef = { current: options.recoveryStatus ?? 'idle' as const };
   const deps = {
     window: page,
     buildReferralUrl: () => EMPLOYER_URL,
@@ -464,6 +475,9 @@ function boardHandoff() {
     t: (key: string) => key,
     rewardedApplicationJob: { id: 'job-1', slug: 'job-1' },
     rewardedApplicationOpenCardOnly: false,
+    assistedResumeJobRef,
+    sumUpPaymentSubmissionLockRef,
+    sumUpPaymentRecoveryStatusRef,
     rewardedDirectHandoffReasonRef: { current: null },
     rewardedExitCountedRef: { current: false },
     setRewardedApplicationJob,
@@ -471,7 +485,7 @@ function boardHandoff() {
     hasTransientUserActivation,
     offerwallPaidFallbackEnabled: true,
     shouldOfferPaidFallback: () => true,
-    invalidateAssistedCheckout: vi.fn(),
+    invalidateAssistedCheckout,
     setAssistedOfferSource: vi.fn(),
     setAssistedApplicationJob: vi.fn(),
     ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
@@ -487,7 +501,19 @@ function boardHandoff() {
     ...Object.values(deps),
   ) as { onContinue: () => Promise<boolean>; onUnavailable: (reason: string) => Promise<boolean | 'needs_click'> | undefined };
   const exits = () => tracked('external_apply_redirected');
-  return { handlers, page, exits, trackJobApplyHandoff, setRewardedApplicationJob };
+  return {
+    handlers,
+    page,
+    exits,
+    trackJobApplyHandoff,
+    setRewardedApplicationJob,
+    assistedResumeJobRef,
+    invalidateAssistedCheckout,
+    sumUpPaymentSubmissionLockRef,
+    sumUpPaymentRecoveryStatusRef,
+    setAssistedApplicationJob: deps.setAssistedApplicationJob,
+    setAssistedOfferSource: deps.setAssistedOfferSource,
+  };
 }
 
 describe('RewardedApplicationOffer with the board hand-off — Offerwall not shown after the free click', () => {
@@ -564,6 +590,37 @@ describe('RewardedApplicationOffer with the board hand-off — Offerwall not sho
     expect(board.page.open).toHaveBeenCalledTimes(2);
     expect(board.exits()).toHaveLength(1);
     expect(board.trackJobApplyHandoff).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the sign-in resume ID when an Offerwall failure switches to the paid fallback', () => {
+    // The sign-in resume effect set this ref before the Offerwall reported its delayed failure.
+    const board = boardHandoff({ resumedJobId: 'job-1' });
+
+    expect(board.handlers.onUnavailable('offerwall_not_shown')).toBeUndefined();
+
+    // invalidateAssistedCheckout clears the ref; the fallback restores the ID so its next checkout
+    // remains the explicit order the candidate asked for before signing in.
+    expect(board.invalidateAssistedCheckout).toHaveBeenCalledTimes(1);
+    expect(board.assistedResumeJobRef.current).toBe('job-1');
+    expect(board.setRewardedApplicationJob).toHaveBeenCalledExactlyOnceWith(null);
+    expect(board.setAssistedOfferSource).toHaveBeenCalledExactlyOnceWith('offerwall_fallback');
+    expect(board.setAssistedApplicationJob).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ id: 'job-1' }),
+    );
+  });
+
+  it('does not clear or replace an uncertain payment when the Offerwall reports unavailable', () => {
+    const board = boardHandoff({
+      resumedJobId: 'job-1',
+      submissionLocked: true,
+      recoveryStatus: 'pending',
+    });
+
+    expect(board.handlers.onUnavailable('offerwall_not_shown')).toBeUndefined();
+
+    expect(board.invalidateAssistedCheckout).not.toHaveBeenCalled();
+    expect(board.assistedResumeJobRef.current).toBe('job-1');
+    expect(board.setAssistedApplicationJob).not.toHaveBeenCalled();
   });
 });
 
