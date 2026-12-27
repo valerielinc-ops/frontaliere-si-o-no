@@ -236,31 +236,44 @@ mark_jobs_fast_history_cap_recovery() {
   return 0
 }
 
+# refuse_unread <what>
+# Without the published tree there is no file count to compare with, so nothing
+# would stop a partial build from replacing a whole shard. Leave it as it is: the
+# next publication tries again. Call as `refuse_unread <what>; exit 1`.
+refuse_unread() {
+  echo "::error::$section-$loc shard: $1 — refusing to replace it; the pages online stay as they are" >&2
+  printf '%s' "$1" > "${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc" 2>/dev/null || true
+}
+
 # main_push_gate <dir>
 # The one check before anything reaches main, whichever way the tree was built.
-# It reads the commit online now (`main_tip`). When that cannot be read, the push
-# may only replace the commit this publication read at the start: `main_lease`
+# It reads the commit online now (`main_tip`). A shard is replaced only by a
+# publication that read it at the start: with no such commit, only a branch that
+# is certainly missing may be written (first push). When the branch cannot be
+# read now, the push may only replace the commit read at the start: `main_lease`
 # holds it. Otherwise `main_lease` is empty and the push is the ordinary one.
 main_push_gate() {
-  local dir="$1" tip='' base="${delta_base_sha:-$remote_base_sha}"
+  local dir="$1" tip='' unread='' base="${delta_base_sha:-$remote_base_sha}"
   local tip_file="$RUNNER_TEMP/shard-tip-$section-$loc.txt"
   if shard_git_read "$clone_repo" ls-remote "$clone_repo" refs/heads/main > "$tip_file"; then
     read -r tip _ < "$tip_file" || true
     main_tip="$tip"
     main_lease=''
-    if [ -n "$tip" ] && [ -z "$base" ]; then echo "::warning::$section-$loc shard: the published tree could not be cloned — replacing it without comparing the file counts"; fi
-  elif [ -n "$base" ] && GIT_NO_LAZY_FETCH=1 git -C "$dir" cat-file -e "$base^{commit}" 2>/dev/null; then
+    if [ -n "$tip" ] && [ -z "$base" ]; then unread='the published tree could not be read'; fi
+  elif [ -n "$base" ]; then
     main_tip="$base"
     main_lease="$base"
   else
-    echo "::warning::$section-$loc shard: the published branch cannot be read — publishing all the same"
+    unread='the published branch could not be read'
   fi
   rm -f "$tip_file"
+  if [ -n "$unread" ]; then refuse_unread "$unread"; return 1; fi
 }
 
 # publish_main <commit|resumable|pat|flatten> <label or message> [seed]
-# Every push of this script to main. Returns the push's own code. When the branch
-# could not be read before the first try or the second, the second ends the shard
+# Every push of this script to main. Returns the push's own code; a refusal of
+# the gate ends the shard, so no retry can go around it. When the branch could
+# not be read before the first try or the second, the second ends the shard too
 # rather than replace a commit that arrived in between.
 publish_main() {
   local kind="$1" text="$2" object="${3:-HEAD}" label="$section-$loc shard" checked="$main_lease" checked_tip="$main_tip" tree rc=0
@@ -272,7 +285,7 @@ publish_main() {
     [ "$rc" -eq 0 ] || return "$rc"
     _push_attempted=1
   fi
-  main_push_gate "$stage"
+  main_push_gate "$stage" || exit 1
   if [ -n "$main_lease" ] && [ "$kind" != resumable ]; then
     object="$(git -C "$stage" rev-parse --verify "$object")" || return 1
   fi
@@ -666,7 +679,7 @@ push_section_shard() {
         fi
         echo "$section-$loc shard: deploy key missing — reading the current tree over HTTPS before the PAT fallback"
       fi
-      if git clone -q --depth 1 --filter=blob:none --no-checkout \
+      if shard_git_read "$clone_repo" clone -q --depth 1 --filter=blob:none --no-checkout \
            "$clone_repo" "$stage" 2>/dev/null \
          && [ -d "$stage/.git" ]; then
         if git -C "$stage" rev-parse -q --verify HEAD >/dev/null 2>&1; then
@@ -688,11 +701,16 @@ push_section_shard() {
         # checks — --no-checkout NEVER materializes a working-tree file, so a
         # `[ -f "$stage/.shard-deploys" ]` check here was always false (see
         # scripts/lib/shard-git-helpers.sh header for the full incident).
-        # A listed-but-unreadable marker is not a zero: flatten the staged
-        # payload to the same orphan path used at the history cap, so a failed
-        # lazy-fetch cannot bypass SHARD_HISTORY_CAP.
-        if ! dcount="$(shard_read_counter "$stage" .shard-deploys)" \
-          || ! prev_n="$(shard_read_counter "$stage" .shard-filecount)"; then
+        # A listed-but-unreadable marker is not a zero. Without the file count
+        # the shrink guard has nothing to compare with: leave the shard alone.
+        # Without the deploy counter, flatten the staged payload to the same
+        # orphan path used at the history cap, so a failed lazy-fetch cannot
+        # bypass SHARD_HISTORY_CAP.
+        if ! prev_n="$(shard_read_counter "$stage" .shard-filecount)"; then
+          refuse_unread 'the published file count could not be read'
+          exit 1
+        fi
+        if ! dcount="$(shard_read_counter "$stage" .shard-deploys)"; then
           # With a missing deploy key, an existing HEAD is the only
           # trustworthy proof that this is not a first publish. Never turn an
           # unreadable remote baseline into an orphan seed: the PAT fallback
@@ -710,7 +728,6 @@ push_section_shard() {
           rm -rf "$stage"; mkdir -p "$stage"
           shard_orphan_init "$stage"
           dcount=0
-          prev_n=0
         # The fast overlay may take the last slot (dcount reaches the cap): the
         # threshold that stops it must be the one that makes a full push flatten.
         elif [ "${SHARD_FAST_OVERLAY_ONLY:-}" = 1 ] \
@@ -740,7 +757,9 @@ push_section_shard() {
           echo "::error::$section-$loc shard: fast overlay could not read the existing remote; refusing first-push/orphan fallback" >&2
           exit 1
         fi
-        echo "$section-$loc shard: no prior clone (first push / transient) — full orphan push"
+        echo "$section-$loc shard: no prior clone — full orphan push, only if nothing is published yet"
+        # A delta that read the shard before falling back vouches for nothing here.
+        delta_base_sha=''
         shard_orphan_init "$stage"
       fi
       shard_phase clone-previous

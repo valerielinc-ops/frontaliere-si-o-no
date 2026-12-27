@@ -224,23 +224,60 @@ describe('section shard push gate', () => {
     const blind = push({ ...FIRST, job: active('b') }, { gitShim: noBranch });
     expect(blind.status, blind.output).toBe(0);
     expect([commits(), published().job]).toEqual(['2', 'b']);
-    // Not even the clone: nothing to compare with, and the push goes as ever.
-    const offline = push({ ...FIRST, job: active('c') }, { gitShim: failing('*" clone "*|*" ls-remote "*', 99) });
-    expect(offline.status, offline.output).toBe(0);
-    expect(offline.output).toContain('::warning::uri-en shard: the published branch cannot be read — publishing all the same');
+    // At the cap the stage no longer holds that commit.
+    const flat = push({ ...FIRST, job: active('c') }, { gitShim: noBranch, env: { SHARD_HISTORY_CAP: '1' } });
+    expect(flat.status, flat.output).toBe(0);
     expect([commits(), published().job]).toEqual(['1', 'c']);
   }, 120_000);
 
-  it('says so when it replaces a shard it could not clone', () => {
-    const warning = 'the published tree could not be cloned — replacing it without comparing the file counts';
-    const first = push(FIRST);
-    expect(first.output).not.toContain(warning);
-    expect(push({ ...FIRST, job: active('b') }).output).not.toContain(warning);
-    // No published count to compare with: the shrink guard has nothing to say.
-    const orphan = push({ job: active('c') }, { gitShim: failing('*" clone "*', 99) });
-    expect(orphan.status, orphan.output).toBe(0);
-    expect(orphan.output).toContain(`::warning::uri-en shard: ${warning}`);
-    expect(Object.keys(published()).sort()).toEqual(['', 'job']);
+  /** Smaller than what is online: with the count read, the shrink guard would stop it. */
+  const PARTIAL: Pages = { job: active('partial build') };
+  const noClone = failing('*" clone "*', 99);
+  const offline = failing('*" clone "*|*" ls-remote "*', 99);
+  /** The delta clones the shard, cannot write its index, and the overlay cannot clone it again. */
+  const lostHalfway = (real: string, run: string) => `case " $* " in *" update-index "*) exit 128;; *" clone "*)
+  if [ -e '${run}/cloned' ]; then echo 'fatal: early EOF' >&2; exit 128; fi; : > '${run}/cloned';; esac`;
+
+  it.each([
+    ['no clone', noClone, 'delta', 'the published tree could not be read'],
+    ['no clone', noClone, 'full', 'the published tree could not be read'],
+    ['no clone after the delta one', lostHalfway, 'delta', 'the published tree could not be read'],
+    ['no clone and no branch', offline, 'delta', 'the published branch could not be read'],
+    ['no clone and no branch', offline, 'full', 'the published branch could not be read'],
+    ['no file count', failing('*"HEAD:.shard-filecount"*', 99), 'delta', 'the published file count could not be read'],
+    ['no file count', failing('*"HEAD:.shard-filecount"*', 99), 'full', 'the published file count could not be read'],
+  ] as const)('leaves alone a shard it could not read: %s, %#', (_, gitShim, mode, why) => {
+    const before = seed();
+    // A complete build is refused too, whatever its manifest says.
+    for (const pages of [PARTIAL, { ...FIRST, job: active('b') }]) {
+      const result = push(pages, { mode, gitShim, env: { SHARD_PUSH_VERIFY: '0' }, footer: { archive: { rendered: true, pages: { [scope]: 3 } } } });
+      expect(result.output).toContain(`::error::uri-en shard: ${why} — refusing to replace it`);
+      expect([result.status, result.pushed, result.reason]).toEqual([1, false, why]);
+      expect(head()).toBe(before);
+    }
+  }, 180_000);
+
+  it('leaves alone a shard it cannot read over HTTPS either', () => {
+    const before = seed();
+    const result = push(PARTIAL, { sshError: 'git@github.com: Permission denied (publickey).', gitShim: noClone });
+    expect([result.status, result.pushed, result.reason]).toEqual([1, false, 'the published tree could not be read']);
+    expect(head()).toBe(before);
+  }, 120_000);
+
+  it('clones again after a passing failure', () => {
+    seed();
+    const result = push({ ...FIRST, job: active('b') }, { mode: 'full', gitShim: failing('*" clone "*', 2), env: { SHARD_PUSH_VERIFY: '0' } });
+    expect(result.status, result.output).toBe(0);
+    expect([commits(), published().job]).toEqual(['2', 'b']);
+  }, 120_000);
+
+  it('publishes a new shard only when the branch is certainly missing', () => {
+    const unsure = push(FIRST, { gitShim: noBranch });
+    expect([unsure.status, unsure.pushed, unsure.reason]).toEqual([1, false, 'the published branch could not be read']);
+    expect(() => head()).toThrow();
+    const first = push(FIRST, { gitShim: noClone });
+    expect(first.status, first.output).toBe(0);
+    expect([commits(), published().job]).toEqual(['1', 'open job']);
   }, 120_000);
 
   it.each(['delta', 'full'])('never replaces a commit it did not see while the branch cannot be read (%s)', (mode) => {
