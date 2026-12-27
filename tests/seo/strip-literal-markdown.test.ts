@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extractNarrativeJobTitle } from '../../scripts/lib/job-title-normalization.mjs';
+import { extractNarrativeJobTitle } from '../../build-plugins/shared/job-title-normalization.mjs';
 import { sanitizeJobTitleForDisplay, stripLiteralMarkdown, stripWholeMarkdownBoldWrapper } from '../../build-plugins/shared/stripLiteralMarkdown';
 
 // Pins the funnel-critical contract of the single shared helper that scrubs

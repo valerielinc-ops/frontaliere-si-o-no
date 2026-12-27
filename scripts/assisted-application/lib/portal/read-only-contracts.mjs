@@ -1,7 +1,7 @@
 /** Read a public guest form without candidate data or any mutating browser request. */
 import { cookielessTelemetryProtocol, officialConsentGeoLoader, derivedConsentPublicReads, officialConsentUiAssets, observationalBeaconQuerySender, matchesObservationalTelemetry, officialConsentSvgGetter, consentPublicLogo } from './public-consent-bootstrap.mjs';
 import { nativeControlEvidenceInPage, snapshotWithNativeControlEvidence, observeNativeControlContractInPage, installNativeGroupIdentityInPage } from './native-control-contract.mjs';
-import { getChromium } from '../../../lib/ensure-chromium.mjs';
+import { launchChromiumReadOnly } from '../../../lib/ensure-chromium.mjs';
 import { extractFields } from './fields.mjs';
 import { hasApplicationSurface, hasReadOnlyVacancyEvidence } from './portal.mjs';
 import { publicAssetSources, literalScriptAssetUrls, matchesScriptAsset, isPublicJavaScriptResponse, hasSafePublicScriptQuery } from './read-only-asset-contracts.mjs';
@@ -173,11 +173,10 @@ export async function readOnlyPortalContracts({ applyUrl, job, channelType = '',
     const allowedXhrScripts = new Set(assets.loaders);
     // The initial GET and package import spend the same deadline. A missing
     // binary is unknown; this read-only probe never starts an installer.
-    const chromium = launch ? null : await getChromium();
     const remainingMs = Math.floor(timeoutMs - (performance.now() - startedAt));
     if (signal.aborted || remainingMs <= 0) return unknown('transient_probe_failure');
     browser = launch ? await launch({ timeoutMs: remainingMs })
-      : await chromium.launch({ headless: true, timeout: remainingMs });
+      : await launchChromiumReadOnly({ headless: true, timeout: remainingMs });
     if (signal.aborted) return unknown('transient_probe_failure');
     context = await browser.newContext({ javaScriptEnabled: true, offline: true, serviceWorkers: 'block', acceptDownloads: false });
     if (guestSession) await context.addCookies([guestSession.browserCookie]);

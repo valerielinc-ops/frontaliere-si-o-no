@@ -135,7 +135,7 @@ import { startHeapPhase } from './lib/heap-phase-monitor.mjs';
 import { hydrateWorkdayCooldown, workdayCooldownSummaryField } from './lib/workday-rate-limit-cooldown.mjs';
 import { alignSummaryWithPublishedSlice, publishedSliceFor, recordPublishedSlice } from './lib/crawler-summary-partition.mjs';
 import { decontaminateEntries, decontaminateJobs, readFleetForSingleOwner } from './decontaminate-prev-slugs.mjs';
-import { extractNarrativeJobTitle } from './lib/job-title-normalization.mjs';
+import { extractNarrativeJobTitle } from '../build-plugins/shared/job-title-normalization.mjs';
 import { migrateLegacyCantonPins } from './lib/job-canton-pin-migration.mjs';
 import {
   applyTranslationHold,

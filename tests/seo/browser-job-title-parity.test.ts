@@ -2,7 +2,7 @@
  * `sanitizeBrowserJobTitle()` (lookbehind-free, feeds the JobPosting JSON-LD
  * via `jobPostingSchema.ts`) must reach the same decision as
  * `sanitizeJobTitleForDisplay()` (the visible H1, backed by
- * `scripts/lib/job-title-normalization.mjs`). Follow-up FU-2026-09-24-033 of
+ * `build-plugins/shared/job-title-normalization.mjs`). Follow-up FU-2026-09-24-033 of
  * bucket #9609: the browser copy used a looser prefix (optional colon, no word
  * boundary) and cut real titles such as `Translation Specialist **Project
  * Manager**` down to `Project Manager` in the structured data only. Issue

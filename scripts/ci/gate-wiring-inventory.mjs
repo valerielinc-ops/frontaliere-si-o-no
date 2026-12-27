@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import ts from 'typescript';
 /**
  * gate-wiring-inventory.mjs — quali cancelli sono AGGANCIATI a qualcosa che gira.
  *
@@ -246,8 +247,86 @@ export function orphanGateFiles(root = REPO_ROOT) {
  * opposta (`X === '1'` ⇒ skip) è un opt-OUT, e assente significa che il test
  * gira: segnalarla sarebbe un falso allarme.
  */
-const SKIP_SWITCH_RE =
-  /process\.env\.([A-Z][A-Z0-9_]{2,})\s*!==\s*['"][^'"]*['"]|(?:skipIf|runIf)\(\s*!\s*(?:process\.env\.)?([A-Z][A-Z0-9_]{2,})\b/g;
+function directEnvironmentName(node) {
+  while (ts.isParenthesizedExpression(node)) node = node.expression;
+  if (!ts.isPropertyAccessExpression(node) || !/^[A-Z][A-Z0-9_]{2,}$/u.test(node.name.text)) return null;
+  const env = node.expression;
+  if (!ts.isPropertyAccessExpression(env) || env.name.text !== 'env') return null;
+  return ts.isIdentifier(env.expression) && env.expression.text === 'process' ? node.name.text : null;
+}
+
+function environmentComparisonName(node) {
+  while (ts.isParenthesizedExpression(node)) node = node.expression;
+  if (!ts.isBinaryExpression(node)) return null;
+  const unequal = node.operatorToken.kind === ts.SyntaxKind.ExclamationEqualsEqualsToken
+    || node.operatorToken.kind === ts.SyntaxKind.ExclamationEqualsToken;
+  if (!unequal) return null;
+  const rightIsString = ts.isStringLiteral(node.right) || ts.isNoSubstitutionTemplateLiteral(node.right);
+  if (rightIsString) return directEnvironmentName(node.left);
+  const leftIsString = ts.isStringLiteral(node.left) || ts.isNoSubstitutionTemplateLiteral(node.left);
+  return leftIsString ? directEnvironmentName(node.right) : null;
+}
+
+function findEnvironmentComparisons(node, names) {
+  const name = environmentComparisonName(node);
+  if (name) names.add(name);
+  ts.forEachChild(node, (child) => findEnvironmentComparisons(child, names));
+}
+
+function containsEarlyExit(node) {
+  let found = false;
+  function visit(current) {
+    if (ts.isReturnStatement(current) || ts.isThrowStatement(current)) {
+      found = true;
+      return;
+    }
+    ts.forEachChild(current, visit);
+  }
+  visit(node);
+  return found;
+}
+
+/** Find only real test skip guards; generated shell/JS fixtures are string nodes. */
+export function findSkippedTestSwitches(source, fileName = 'test.ts') {
+  // Most test files do not contain environment-controlled skips. Keep the AST
+  // pass for the small candidate set only; the inventory scans every test file
+  // and a full TypeScript parse per file makes this guard itself take longer
+  // than the tests it protects.
+  const hasNegatedEnvironmentSkip = /\.\s*skipIf\s*\(\s*!\s*process\s*\.\s*env\s*\./u.test(source);
+  const hasEnvironmentInequality = /process\s*\.\s*env\s*\.\s*[A-Z][A-Z0-9_]{2,}\s*!={1,2}\s*['"`]/u.test(source);
+  if (!hasNegatedEnvironmentSkip && !hasEnvironmentInequality) return [];
+
+  const scriptKind = fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+  const sourceFile = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, scriptKind);
+  const names = new Set();
+
+  function visit(node) {
+    if (ts.isCallExpression(node)
+      && ts.isPropertyAccessExpression(node.expression)
+      && node.expression.name.text === 'skipIf') {
+      const condition = node.arguments[0];
+      if (condition) {
+        let unwrapped = condition;
+        while (ts.isParenthesizedExpression(unwrapped)) unwrapped = unwrapped.expression;
+        if (ts.isPrefixUnaryExpression(unwrapped) && unwrapped.operator === ts.SyntaxKind.ExclamationToken) {
+          const name = directEnvironmentName(unwrapped.operand);
+          if (name) names.add(name);
+        } else {
+          const name = environmentComparisonName(unwrapped);
+          if (name) names.add(name);
+        }
+      }
+    }
+
+    if (ts.isIfStatement(node) && containsEarlyExit(node.thenStatement)) {
+      findEnvironmentComparisons(node.expression, names);
+    }
+    ts.forEachChild(node, visit);
+  }
+
+  visit(sourceFile);
+  return [...names].sort();
+}
 
 export function unsetTestSwitches(root = REPO_ROOT) {
   const { carriers, text, pkg } = wiredFiles(root);
@@ -261,8 +340,7 @@ export function unsetTestSwitches(root = REPO_ROOT) {
   for (const f of carriers) {
     if (!f.startsWith('tests/')) continue;
     const t = text.get(f) ?? '';
-    for (const m of t.matchAll(SKIP_SWITCH_RE)) {
-      const name = m[1] ?? m[2];
+    for (const name of findSkippedTestSwitches(t, f)) {
       if (!name || new RegExp(`\\b${name}\\b`).test(setters)) continue;
       if (!found.has(name)) found.set(name, new Set());
       found.get(name).add(f);

@@ -92,6 +92,10 @@ function normalizeIfWhenPauseIsFalse(value: unknown): string {
   let expression = String(value ?? 'success()').trim();
   expression = expression
     .replace(/steps\.corpus_pause\.outcome\s*==\s*'success'/gu, 'true')
+    // L5 evidence is recorded only after its runner-local outcome artifact is
+    // validated. This is independent of the corpus pause and preserves the
+    // existing condition whenever that pause resolves to false.
+    .replace(/\s*&&\s*steps\.validate_l\d+_outcome\.outcome\s*==\s*'success'/gu, '')
     .replace(/steps\.corpus_pause\.outputs\.paused\s*!=\s*'true'/gu, 'true')
     .replace(/steps\.corpus_pause\.outputs\.paused\s*==\s*'false'/gu, 'true')
     .replace(/steps\.corpus_pause\.outputs\.paused\s*==\s*'true'/gu, 'false')

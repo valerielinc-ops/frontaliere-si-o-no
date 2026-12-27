@@ -34,7 +34,7 @@ fi
 mkdir -p "$dest"
 listed=0
 written=0
-while IFS= read -r -d '' record; do
+while IFS= read -r -d '' -u 9 record; do
   meta="${record%%$'\t'*}"
   file="${record#*$'\t'}"
   read -r mode type oid <<< "$meta"
@@ -46,7 +46,7 @@ while IFS= read -r -d '' record; do
   mkdir -p "$dest/$(dirname "$file")"
   git cat-file blob "$oid" > "$dest/$file"
   written=$((written + 1))
-done < "$listing"
+done 9< "$listing"
 
 if [ "$written" -ne "$listed" ]; then
   echo "extract-tree-paths: $written files written out of $listed listed: ownership view refused" >&2

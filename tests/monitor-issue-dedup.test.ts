@@ -75,6 +75,11 @@ const RAW_CREATE_ALLOWED: Record<string, string> = {
   //    stable across runs inside the dedup window.
   'discover-404s-via-cloudflare.yml':
     'label-state machine (pending→confirmed→auto-close) that rewrites the title on promotion; deduped by label, with an early exit before create',
+  // Readiness has one all-state exact-title upsert and updates the existing
+  // issue's body plus open/closed state. The only raw create follows a complete
+  // miss, so the workflow preserves that state machine without title dedup.
+  'assisted-application-question-recovery.yml':
+    'all-state exact-title upsert owns readiness body and open/closed transitions; create only follows a complete miss',
 };
 
 function workflowFiles(): string[] {

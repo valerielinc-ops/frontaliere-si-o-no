@@ -38,6 +38,7 @@ import {
   findInventoryEntriesWithoutLiveRead,
   codeOnlyShape,
 } from '../scripts/ci/live-data-test-guard.mjs';
+import { VITEST_SLOW_TEST_EXCLUSIONS } from '../scripts/ci/vitest-slow-test-exclusions.mjs';
 
 describe('nessun test NUOVO puo` leggere dati vivi', () => {
   it('non ci sono test fuori inventario che leggono radici dati vive', () => {
@@ -478,10 +479,18 @@ describe('il censimento 2026-09-19 regge le proprie premesse', () => {
     // il taglio per test sarebbe una cancellazione con un altro nome.
     const monitor = new Set(listLiveDataMonitorTests());
     const corpus = new Set(listCorpusWideTests());
+    const slow = new Set(VITEST_SLOW_TEST_EXCLUSIONS);
     const missing = LIVE_DATA_PARTIAL_TESTS
       .map((e) => e.file)
-      .filter((f) => !corpus.has(f) && !monitor.has(f));
+      .filter((f) => !corpus.has(f) && !monitor.has(f) && !slow.has(f));
     expect(missing, `file MISTI che non girano da nessuna parte: ${missing.join(', ')}`).toEqual([]);
+  });
+
+  it('il monitor non seleziona i file esclusi dal limite owner di Vitest', () => {
+    const monitor = new Set(listLiveDataMonitorTests());
+    for (const file of VITEST_SLOW_TEST_EXCLUSIONS) {
+      expect(monitor.has(file), `${file} deve restare fuori dal monitor Vitest`).toBe(false);
+    }
   });
 
   it('ogni file MISTO usa davvero l`interruttore per-test', () => {

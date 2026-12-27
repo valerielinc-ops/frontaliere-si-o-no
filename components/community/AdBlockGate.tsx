@@ -329,7 +329,7 @@ const AdBlockGate: React.FC = () => {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[2147483647] flex items-center justify-center bg-slate-950/65 px-3 py-3 backdrop-blur-[2px] sm:px-5"
+      className="fixed inset-0 z-[2147483647] flex items-center justify-center bg-black/65 px-3 py-3 backdrop-blur-[2px] sm:px-5"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) closeOffer('backdrop');

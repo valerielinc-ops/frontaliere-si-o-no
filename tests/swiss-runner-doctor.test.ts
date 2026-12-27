@@ -183,7 +183,10 @@ describe('doctor: output', () => {
     expect(typeof json.checkedAtIso).toBe('string');
 
     const healthyOut: string[] = [];
-    expect(await main([], { write: (text: string) => healthyOut.push(text), probes: probesWith(), env: { SWISS_RUNNER_SITE: '/fixture/site' } })).toBe(0);
+    const healthyCliProbes = probesWith({
+      signal: { runnerIdKnown: true, at: Date.now() - 60_000 },
+    });
+    expect(await main([], { write: (text: string) => healthyOut.push(text), probes: healthyCliProbes, env: { SWISS_RUNNER_SITE: '/fixture/site' } })).toBe(0);
     expect(healthyOut.join('')).toMatch(/^Nessun blocco\./);
   });
 

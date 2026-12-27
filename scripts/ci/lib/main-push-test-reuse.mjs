@@ -6,11 +6,9 @@ export const TESTED_MERGE_TREE_ANNOTATION_TITLE = 'CI tested merge tree';
 const exactTestPolicyPaths = new Set([
   'package.json',
   'tests/agents-related-tests-recipe.test.ts',
-  'tests/checkout-sparse-profiles.test.ts',
   'tests/ci-vitest-check-name.test.ts',
   'tests/dataset-test-partition.test.ts',
   'tests/run-related-tests-doc-contracts.test.ts',
-  'tests/run-related-tests-selection.test.ts',
   'tests/run-related-tests-sparse.test.ts',
   'tests/scripts/main-push-test-reuse.test.ts',
   'tests/scripts/select-max-workers.test.ts',

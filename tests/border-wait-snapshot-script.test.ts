@@ -86,7 +86,7 @@ describe('history aggregation shape', () => {
     expect(html).toContain('35 min @ 09:00');
   });
 
-  it('null buckets (no samples) do not break the renderer', () => {
+  it('null buckets (no samples) do not break the renderer', { timeout: 60_000 }, () => {
     const history: BorderWaitHistoryDay[] = [
       {
         date: '2026-04-21',

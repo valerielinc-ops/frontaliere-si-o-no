@@ -1672,7 +1672,7 @@ _editorial_checkout_pages_base() {
 _editorial_pages_commit() {
   local message="$1" parent="${2:-}" tree oid date
   [[ "${DEPLOY_BUILD_ID:-}" =~ ^[0-9]{13}$ ]] || return 1
-  tree="$(git write-tree)" || return 1
+  tree="$(git write-tree --missing-ok)" || return 1
   date="$((10#$DEPLOY_BUILD_ID / 1000)) +0000"
   local -a parents=()
   if [ -n "$parent" ]; then parents=(-p "$parent"); fi

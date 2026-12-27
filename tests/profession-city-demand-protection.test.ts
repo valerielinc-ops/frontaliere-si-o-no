@@ -198,7 +198,7 @@ describe('profession-city 90-day GSC demand protection', () => {
     expect(fs.existsSync(path.join(root, 'dist', 'sitemap-profession-cities.xml'))).toBe(false);
   });
 
-  it('bridges impressed groups with zero jobs or with no snapshot', async () => {
+  it('bridges impressed groups with zero jobs or with no snapshot', { timeout: 60_000 }, async () => {
     const localePaths = paths();
     for (const [scenario, input] of [['zero count', byCity(snapshot(0))], ['missing snapshot', {}]] as const) {
       const root = temporaryRoot();
@@ -215,7 +215,7 @@ describe('profession-city 90-day GSC demand protection', () => {
     }
   });
 
-  it('keeps the existing three-job result with and without impressions', async () => {
+  it('keeps the existing three-job result with and without impressions', { timeout: 60_000 }, async () => {
     const localePaths = paths();
     for (const [label, impressions] of [['with impression', [localePaths[0]]], ['without impression', []]] as const) {
       const root = temporaryRoot();

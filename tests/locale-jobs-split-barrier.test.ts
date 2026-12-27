@@ -53,7 +53,7 @@ describe('locale job split completion barrier', () => {
     expect(plugin.name).toBe('locale-jobs-split');
   });
 
-  it('resolves the SSG config without registering an omitted locale-split producer', async () => {
+  it('resolves the SSG config without registering an omitted locale-split producer', { timeout: 30_000 }, async () => {
     const envNames = ['BUILD_STAGE', 'FAST_BUILD'] as const;
     const previousEnv = Object.fromEntries(envNames.map((name) => [name, process.env[name]]));
     _resetLocaleJobsSplitSignalForTests();

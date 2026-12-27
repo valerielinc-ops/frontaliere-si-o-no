@@ -79,8 +79,10 @@ describe('promotions yield to Google overlays without suppressing ads', () => {
   expect(hook).not.toContain('maxHeight');
   expect(rewarded).toContain(`const cardClass = 'max-h-[${APPLICATION_OFFER_CARD_ROOM}] `);
   const assisted = readFileSync(resolve(process.cwd(), 'components/community/AssistedApplicationOffer.tsx'), 'utf8');
-  expect(assisted).toContain(` max-h-[${APPLICATION_OFFER_CARD_ROOM}] `);
-  expect(assisted).toContain(` sm:max-h-[min(90dvh,42rem,${APPLICATION_OFFER_CARD_ROOM})] `);
+  const assistedCardRoom = 'calc(100dvh_-_1.5rem_-_var(--offer-ad-inset,0px))';
+  expect(assisted).toContain(` max-h-[${assistedCardRoom}] `);
+  expect(assisted).toContain(` sm:max-h-[min(90dvh,40rem,${assistedCardRoom})]`);
+  expect(assisted).toContain(` lg:max-h-[min(90dvh,42rem,${assistedCardRoom})]`);
  });
  it('keeps Auto Ads selectors out of modal suppression CSS and JS', () => {
   const css = readFileSync(resolve(process.cwd(), 'index.css'), 'utf8');
