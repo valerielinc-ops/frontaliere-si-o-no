@@ -7,6 +7,7 @@ import {
   isValidRewriteCacheEntry,
   isValidSourceDescriptionHash,
   loadEventDescriptionRewriteCache,
+  publishedDescriptionsMatchRewriteCacheEntry,
   rewriteCacheKey,
 } from '../lib/event-description-policy.mjs';
 import {
@@ -109,6 +110,8 @@ function checkDatasets(cache, validByKey) {
           errors.push(fail('description-without-valid-rewrite-cache', { file: path.relative(ROOT, filePath), id: event.id }));
         } else if (event.descriptionNamesVerified === true && entry?.promptVersion !== EVENT_DESCRIPTION_PROMPT_VERSION) {
           errors.push(fail('name-verification-marker-with-legacy-prompt', { file: path.relative(ROOT, filePath), id: event.id }));
+        } else if (event.descriptionNamesVerified === true && !publishedDescriptionsMatchRewriteCacheEntry(event, entry)) {
+          errors.push(fail('name-verification-marker-cache-bundle-mismatch', { file: path.relative(ROOT, filePath), id: event.id }));
         }
       }
     }

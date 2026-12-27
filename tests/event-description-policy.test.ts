@@ -7,6 +7,7 @@ import {
   factsForPrompt,
   isValidRewriteCacheEntry,
   isDescriptionSupportedByEventFacts,
+  publishedDescriptionsMatchRewriteCacheEntry,
   rewriteCacheKey,
   sanitizeEventForPublication,
   sourceDescriptionHash,
@@ -143,8 +144,36 @@ describe('event description publication policy', () => {
       descriptionRewriteValidated: true,
       descriptionNamesVerified: true,
     });
+    expect(publishedDescriptionsMatchRewriteCacheEntry(applied, entry)).toBe(true);
     expect(isDescriptionSupportedByEventFacts(applied.description, applied)).toBe(true);
     expect(applyDescriptionRewrite({ ...event, sourceDescriptionHash: '0'.repeat(64) }, cache).descriptionRewriteValidated).toBeUndefined();
+
+    const alteredName = {
+      ...applied,
+      description: applied.description.replace('Anna Winter', 'Anna Sommer'),
+    };
+    expect(isDescriptionSupportedByEventFacts(alteredName.description, alteredName)).toBe(true);
+    expect(publishedDescriptionsMatchRewriteCacheEntry(alteredName, entry)).toBe(false);
+
+    for (const locale of Object.keys(descriptions)) {
+      const alteredLocale = {
+        ...applied,
+        descriptionByLocale: {
+          ...applied.descriptionByLocale,
+          [locale]: `${applied.descriptionByLocale[locale]} altered`,
+        },
+      };
+      expect(publishedDescriptionsMatchRewriteCacheEntry(alteredLocale, entry)).toBe(false);
+    }
+    const normalizedBundle = {
+      ...applied,
+      description: `\u00a0${descriptions.it.replaceAll(' ', '\u00a0')}\n`,
+      descriptionByLocale: Object.fromEntries(Object.entries(descriptions).map(([locale, text]) => [
+        locale,
+        `\u00a0${text.replaceAll(' ', '\u00a0')}\n`,
+      ])),
+    };
+    expect(publishedDescriptionsMatchRewriteCacheEntry(normalizedBundle, entry)).toBe(true);
 
     for (const promptVersion of ['event-description-rewrite-v1', 'event-description-rewrite-v2']) {
       const legacyEntry = { ...entry, promptVersion };

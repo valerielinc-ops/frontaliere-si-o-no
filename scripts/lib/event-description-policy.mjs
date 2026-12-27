@@ -428,6 +428,17 @@ function cacheEntryDescriptions(entry) {
   return normalized;
 }
 
+/** Confirm a published marker still describes the exact normalized cache bundle. */
+export function publishedDescriptionsMatchRewriteCacheEntry(event, entry) {
+  const descriptions = cacheEntryDescriptions(entry);
+  const byLocale = event?.descriptionByLocale;
+  if (!descriptions || !byLocale || typeof byLocale !== 'object') return false;
+  if (normalizeDescriptionText(event.description) !== descriptions.it) return false;
+  return EVENT_DESCRIPTION_LOCALES.every((locale) => (
+    normalizeDescriptionText(byLocale[locale]) === descriptions[locale]
+  ));
+}
+
 export function isValidRewriteCacheEntry(entry, { id, sourceHash } = {}) {
   if (!entry || entry.id !== id || !isValidSourceDescriptionHash(sourceHash) || entry.sourceDescriptionHash !== sourceHash) return false;
   // Earlier prompt versions changed generation and retry guidance, not the source hash or
