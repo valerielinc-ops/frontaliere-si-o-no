@@ -160,7 +160,7 @@ describe('the board under the static listing', () => {
     window.history.pushState({}, '', `${LIST}?q=addetto`);
     const view = render(board(true));
     const pageButton = (n: number) => view.container.querySelector<HTMLButtonElement>(
-      `nav button[aria-label$=" ${n}"]`,
+      `nav button[aria-label="Pagina ${n}"]`,
     );
     await waitFor(() => expect(pageButton(2)).not.toBeNull(), { timeout: 8000 });
 
