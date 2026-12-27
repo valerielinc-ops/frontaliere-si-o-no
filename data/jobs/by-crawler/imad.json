@@ -1,7 +1,7 @@
 {
   "crawlerKey": "imad",
-  "assembledAt": "2026-12-26T09:51:36.465Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-25T21:37:04.608Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "imad-e6fc63396c9c",
@@ -35,7 +35,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000161238992-assc-a-domicile-pool-centralise-longue-duree-pcld-a-80-ou-100-en-cdi",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.598Z",
+      "crawledAt": "2026-12-25T21:36:53.219Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -85,7 +85,92 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:51:24.598Z",
+      "validThrough": "2027-02-10T21:36:53.219Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "imad-7f9756b34cc7",
+      "slug": "apprentice-cfc-conto-imad-geneva",
+      "slugByLocale": {
+        "it": "apprentice-cfc-conto-imad-geneva",
+        "en": "apprentice-cfc-accounting-imad-geneva",
+        "de": "lehrling-cfc-buchhaltung-imad-geneva",
+        "fr": "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+      },
+      "company": "imad",
+      "companyKey": "imad",
+      "companyDomain": "imad-ge.ch",
+      "title": "Apprenti employé de commerce - CFC (au service comptabilité)",
+      "titleByLocale": {
+        "it": "Apprentice - CFC (conto)",
+        "en": "Apprentice - CFC (accounting)",
+        "de": "Lehrling - CFC (Buchhaltung)",
+        "fr": "Apprenti employé de commerce - CFC (au service comptabilité)"
+      },
+      "description": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\n Le service comptabilité de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\n Vos missions et responsabilités\n En tant qu’ apprenti.e au sein du service comptabilité vous allez apprendre à :\n\n• Traiter la correspondance (distribution, rédaction de courriers et d'e-mails, classement et archivage) ;\n\n• Participer à la gestion de la comptabilité fournisseurs (traitement et suivi des factures)\n\n• Effectuer la saisie et le contrôle de pièces comptables ;\n\n• Contribuer à la facturation et au suivi administratif de certains dossiers ;\n\n• Vérifier et réconcilier des comptes comptables ;\n\n• Mettre à jour et maintenir différentes bases de données ;\n\n• Participer à l'organisation de séances, réunions et événements internes ;\n\n• Rédiger des procès-verbaux et divers documents administratifs ;\n\n• Collaborer avec différents services de l'institution dans le cadre de votre formation.\n Nous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un accompagnement favorisant votre réussite\n\n• Une immersion dans un environnement de travail dynamique et bienveillant ;\n\n• Une opportunité de découvrir plusieurs activités et processus au sein de l'institution ;\n\n• Une participation à l’abonnement Unireso.\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.1.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction: Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier  (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse)\n Nous vous prions de noter qu’aucun dossier papier ne sera accepté\n Nous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.",
+      "descriptionByLocale": {
+        "it": "Come società di formazione, IMAD è coinvolto nella formazione dei professionisti di domani.\nIl reparto contabile della gestione amministrativa e finanziaria è alla ricerca di un apprendista dinamico, che ha un senso di contatto ed è confortevole con strumenti informatici.\nLe vostre missioni e responsabilità\nCome apprendista nel reparto contabilità imparerai a:\n\n• Corrispondenza di processo (distribuzione, scrittura e-mail, archiviazione e archiviazione);\n\n• Partecipazione alla gestione della contabilità del fornitore (elaborazione e monitoraggio delle fatture)\n\n• Entrare e controllare i registri contabili;\n\n• Contribuire alla fatturazione e al monitoraggio amministrativo di alcuni file;\n\n• Verificare e conciliare i conti contabili;\n\n• Aggiornare e mantenere diversi database;\n\n• Partecipare all'organizzazione di incontri, incontri ed eventi interni;\n\n• Scrivere minuti e vari documenti amministrativi;\n\n• Collabora con diversi dipartimenti dell'istituto come parte della tua formazione.\nVi offriamo\n\n• Formazione di qualità durante i 3 anni di apprendimento\n\n• Supporto per il tuo successo\n\n• immersione in un ambiente di lavoro dinamico e curato;\n\n• Un'opportunità per scoprire diverse attività e processi all'interno dell'istituzione;\n\n• Partecipazione all'abbonamento Unireso.\n\n• Istruzione obbligatoria completata\n\n• Buon comando del francese (spoken)\n\n• Facile da contattare con gli altri\n\n• Accesso con software di ufficio (Alloggio ed Excel)\n\n• Senso organizzativo\n\n• Interessi nel lavoro di squadra\n\n• Buona adattabilità\n\n• Termine ultimo per l'applicazione: 17.1.2027 (ma non ritardare di raccogliere i documenti necessari e applicare!)\n\n• Entrata in ufficio: Ritorno a scuola 2027\n\n• Si prega di allegare al file (in formato PDF o WORD):\n\n• Una lettera di copertura\n\n• Un CV\n\n• I tuoi ultimi tre proiettili scolastici\n\n• Qualsiasi valutazione degli stage e/o dei certificati di lavoro\n\n• I risultati dei test attitudinali (se hai superato)\n\n• Una copia del documento di identità (e il permesso di soggiorno valido se non hai la nazionalità svizzera)\nSi prega di notare che non saranno accettati file di carta\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.",
+        "en": "As a training company, IMAD is involved in the training of tomorrow's professionals.\nThe accounting department of the administrative and financial management is looking for a dynamic apprentice, who has a sense of contact and is comfortable with computer tools.\nYour missions and responsibilities\nAs an apprentice in the accounting department you will learn to:\n\n• Process correspondence (distribution, writing mail and e-mail, filing and archiving);\n\n• Participate in the management of vendor accounting (processing and tracking of invoices)\n\n• Entering and checking accounting records;\n\n• Contribute to the invoicing and administrative monitoring of certain files;\n\n• Verify and reconcile accounting accounts;\n\n• Update and maintain different databases;\n\n• Participate in the organization of internal meetings, meetings and events;\n\n• Write minutes and various administrative documents;\n\n• Collaborate with different departments of the institution as part of your training.\nWe offer you\n\n• Quality coaching during the 3 years of learning\n\n• Support for your success\n\n• Immersion in a dynamic and caring work environment;\n\n• An opportunity to discover several activities and processes within the institution;\n\n• Participation in the Unireso subscription.\n\n• Compulsory education completed\n\n• Good command of French (spoken)\n\n• Easy to get in touch with others\n\n• Access with office software (Word and Excel)\n\n• Organizational sense\n\n• Interest in teamwork\n\n• Good adaptability\n\n• Deadline for application: 17.1.2027 (but don't delay to gather the necessary documents and apply!)\n\n• Entry into office: Return to school 2027\n\n• Please attach to your file (in PDF or WORD format):\n\n• A cover letter\n\n• A CV\n\n• Your last three school bulletins\n\n• Any evaluation of internships and/or work certificates\n\n• The results of aptitude tests (if you have passed)\n\n• A copy of your identity document (and your valid residence permit if you do not have the Swiss Nationality)\nPlease note that no paper files will be accepted\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.",
+        "de": "Als Ausbildungsbetrieb ist IMAD in die Ausbildung der Fachkräfte von morgen eingebunden.\nDie Buchhaltungsabteilung des Verwaltungs- und Finanzmanagements sucht einen dynamischen Lehrling, der ein Gefühl des Kontakts hat und sich mit Computertools wohlfühlt.\nIhre Missionen und Verantwortlichkeiten\nAls Auszubildender in der Buchhaltung lernen Sie:\n\n• Prozesskorrespondenz (Verteilung, Verfassen von Post und E-Mail, Ablegen und Archivieren);\n\n• Beteiligen Sie sich an der Verwaltung der Lieferantenbuchhaltung (Verarbeitung und Nachverfolgung von Rechnungen)\n\n• Eingabe und Überprüfung von Buchführungsunterlagen;\n\n• Beitrag zur Rechnungsstellung und administrativen Überwachung bestimmter Dateien;\n\n• Überprüfung und Abgleich der Buchführungskonten;\n\n• Aktualisierung und Pflege verschiedener Datenbanken;\n\n• an der Organisation von internen Meetings, Meetings und Veranstaltungen teilnehmen;\n\n• Schreiben Sie Protokolle und verschiedene Verwaltungsdokumente;\n\n• Arbeiten Sie mit verschiedenen Abteilungen der Institution als Teil Ihrer Ausbildung zusammen.\nWir bieten Ihnen\n\n• Qualitätscoaching während der 3 Jahre des Lernens\n\n• Unterstützung für Ihren Erfolg\n\n• Eintauchen in eine dynamische und fürsorgliche Arbeitsumgebung;\n\n• Eine Gelegenheit, mehrere Aktivitäten und Prozesse innerhalb der Institution zu entdecken;\n\n• Teilnahme am Unireso Abonnement.\n\n• Schulpflicht abgeschlossen\n\n• Gutes Französisch (gesprochen)\n\n• Einfach mit anderen in Kontakt zu treten\n\n• Zugriff mit Office-Software (Word und Excel)\n\n• Organisatorischer Sinn\n\n• Interesse an Teamwork\n\n• Gute Anpassungsfähigkeit\n\n• Bewerbungsfrist: 17.1.2027 (aber zögern Sie nicht, die erforderlichen Dokumente zu sammeln und sich zu bewerben!)\n\n• Amtsantritt: Rückkehr in die Schule 2027\n\n• Bitte fügen Sie Ihrer Datei bei (im PDF- oder WORD-Format):\n\n• Ein Anschreiben\n\n• A CV\n\n• Deine letzten drei Schulbulletins\n\n• Bewertung von Praktika und/oder Arbeitszertifikaten\n\n• Die Ergebnisse der Eignungstests (wenn Sie bestanden haben)\n\n• Eine Kopie Ihres Ausweises (und Ihres gültigen Aufenthaltstitels, wenn Sie nicht die Schweizer Staatsangehörigkeit besitzen)\nBitte beachten Sie, dass keine Papierakten akzeptiert werden\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.",
+        "fr": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\nLe service comptabilité de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\nVos missions et responsabilités\nEn tant qu’ apprenti.e au sein du service comptabilité vous allez apprendre à :\n\n• Traiter la correspondance (distribution, rédaction de courriers et d'e-mails, classement et archivage) ;\n\n• Participer à la gestion de la comptabilité fournisseurs (traitement et suivi des factures)\n\n• Effectuer la saisie et le contrôle de pièces comptables ;\n\n• Contribuer à la facturation et au suivi administratif de certains dossiers ;\n\n• Vérifier et réconcilier des comptes comptables ;\n\n• Mettre à jour et maintenir différentes bases de données ;\n\n• Participer à l'organisation de séances, réunions et événements internes ;\n\n• Rédiger des procès-verbaux et divers documents administratifs ;\n\n• Collaborer avec différents services de l'institution dans le cadre de votre formation.\nNous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un accompagnement favorisant votre réussite\n\n• Une immersion dans un environnement de travail dynamique et bienveillant ;\n\n• Une opportunité de découvrir plusieurs activités et processus au sein de l'institution ;\n\n• Une participation à l’abonnement Unireso.\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.1.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction: Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse)\nNous vous prions de noter qu’aucun dossier papier ne sera accepté\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/imad/744000164487584-apprenti-employe-de-commerce-cfc-au-service-comptabilite-",
+      "source": "imad Dedicated Parser (SmartRecruiters API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T21:36:53.218Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "INTERN",
+      "experienceLevel": "intern",
+      "sector": "Sanità / Cure a domicilio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01T07:19:58.000Z",
+      "postedDate": "2026-12-01T07:19:58.000Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000164487584-apprenti-employe-de-commerce-cfc-au-service-comptabilite-?oga=true",
+      "jobReqId": "744000164487584",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        ],
+        "en": [
+          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        ],
+        "de": [
+          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:55:11.858Z",
+      "salaryMin": 10000,
+      "salaryMax": 18200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 10000,
+          "maxValue": 18200,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1204",
+      "streetAddress": "Geneva",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T21:36:53.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +204,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000161239599-assc-en-soins-a-domicile-a-80-ou-100-en-cdi",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.597Z",
+      "crawledAt": "2026-12-25T21:36:53.218Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -169,92 +254,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:51:24.597Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "imad-be13bb1f5e80",
-      "slug": "apprentice-cfc-servizio-fatturazione-imad-geneva",
-      "slugByLocale": {
-        "it": "apprentice-cfc-servizio-fatturazione-imad-geneva",
-        "en": "apprentice-cfc-invoicing-service-imad-geneva",
-        "de": "lehrling-cfc-rechnungsdienst-imad-geneva",
-        "fr": "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
-      },
-      "company": "imad",
-      "companyKey": "imad",
-      "companyDomain": "imad-ge.ch",
-      "title": "Apprenti employé de commerce - CFC (au service facturation)",
-      "titleByLocale": {
-        "it": "Apprentice - CFC (servizio fatturazione)",
-        "en": "Apprentice - CFC (invoicing service)",
-        "de": "Lehrling - CFC (Rechnungsdienst)",
-        "fr": "Apprenti employé de commerce - CFC (au service facturation)"
-      },
-      "description": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\n Le service facturation de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\n Vos missions et responsabilités\n En tant qu’ apprenti.e au sein du service facturation , vous assurez la saisie d’écritures comptables, la facturation clients, le suivi des encaissements, la gestion des factures impayées, la gestion de la réponse téléphonique, le traitement du courrier, le classement, l’archivage de dossiers ainsi que des tâches administratives variées.\n Nous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un travail varié\n\n• Une participation à l’abonnement Unireso\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.01.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction : Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse).\n Nous vous prions de noter qu’aucun dossier papier ne sera accepté\n Nous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.",
-      "descriptionByLocale": {
-        "it": "Come società di formazione, IMAD è coinvolto nella formazione dei professionisti di domani.\nIl dipartimento di fatturazione della gestione amministrativa e finanziaria sta cercando un apprendista dinamico, che ha un senso di contatto ed è confortevole con strumenti informatici.\nLe vostre missioni e responsabilità\nIn qualità di apprendista all'interno del servizio di fatturazione, assicura l'ingresso di voci contabili, fatturazione clienti, il monitoraggio delle ricevute, la gestione delle fatture non pagate, la gestione della risposta telefonica, il trattamento della posta, il deposito, l'archiviazione dei file e vari compiti amministrativi.\nVi offriamo\n\n• Formazione di qualità durante i 3 anni di apprendimento\n\n• Una varietà di lavoro\n\n• Partecipazione all'abbonamento Unireso\n\n• Istruzione obbligatoria completata\n\n• Buon comando del francese (spoken)\n\n• Facile da contattare con gli altri\n\n• Accesso con software di ufficio (Alloggio ed Excel)\n\n• Senso organizzativo\n\n• Interessi nel lavoro di squadra\n\n• Buona adattabilità\n\n• Scadenza per le domande: 17.01.2027 (ma non ritardare di raccogliere i documenti necessari e applicare!)\n\n• Entrata in ufficio: Ritorno a scuola 2027\n\n• Si prega di allegare al file (in formato PDF o WORD):\n\n• Una lettera di copertura\n\n• Un CV\n\n• I tuoi ultimi tre proiettili scolastici\n\n• Qualsiasi valutazione degli stage e/o dei certificati di lavoro\n\n• I risultati dei test attitudinali (se hai superato)\n\n• Una copia del documento di identità (e il permesso di soggiorno valido se non hai la nazionalità svizzera).\nSi prega di notare che non saranno accettati file di carta\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.",
-        "en": "As a training company, IMAD is involved in the training of tomorrow's professionals.\nThe invoicing department of the administrative and financial management is looking for a dynamic apprentice, who has a sense of contact and is comfortable with computer tools.\nYour missions and responsibilities\nAs an apprentice within the billing service, you ensure the entry of accounting entries, customer billing, the tracking of receipts, the management of unpaid invoices, the management of telephone response, the processing of mail, the filing, the archiving of files and various administrative tasks.\nWe offer you\n\n• Quality coaching during the 3 years of learning\n\n• A variety of work\n\n• Participation in the Unireso subscription\n\n• Compulsory education completed\n\n• Good command of French (spoken)\n\n• Easy to get in touch with others\n\n• Access with office software (Word and Excel)\n\n• Organizational sense\n\n• Interest in teamwork\n\n• Good adaptability\n\n• Deadline for applications: 17.01.2027 (but don't delay to collect the necessary documents and apply!)\n\n• Entry into office : Return to school 2027\n\n• Please attach to your file (in PDF or WORD format):\n\n• A cover letter\n\n• A CV\n\n• Your last three school bulletins\n\n• Any evaluation of internships and/or work certificates\n\n• The results of aptitude tests (if you have passed)\n\n• A copy of your identity document (and your valid residence permit if you do not have the Swiss Nationality).\nPlease note that no paper files will be accepted\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.",
-        "de": "Als Ausbildungsbetrieb ist IMAD in die Ausbildung der Fachkräfte von morgen eingebunden.\nDie Rechnungsabteilung des Verwaltungs- und Finanzmanagements sucht einen dynamischen Auszubildenden, der ein Gefühl des Kontakts hat und sich mit Computertools wohlfühlt.\nIhre Missionen und Verantwortlichkeiten\nAls Lehrling im Abrechnungsservice stellen Sie die Eingabe von Buchhaltungseinträgen, die Kundenabrechnung, die Nachverfolgung von Quittungen, die Verwaltung unbezahlter Rechnungen, die Verwaltung der Telefonantwort, die Bearbeitung von Post, die Einreichung, die Archivierung von Dateien und verschiedene administrative Aufgaben sicher.\nWir bieten Ihnen\n\n• Qualitätscoaching während der 3 Jahre des Lernens\n\n• Vielfältige Arbeit\n\n• Teilnahme am Unireso-Abonnement\n\n• Schulpflicht abgeschlossen\n\n• Gutes Französisch (gesprochen)\n\n• Einfach mit anderen in Kontakt zu treten\n\n• Zugriff mit Office-Software (Word und Excel)\n\n• Organisatorischer Sinn\n\n• Interesse an Teamwork\n\n• Gute Anpassungsfähigkeit\n\n• Bewerbungsfrist: 17.01.2027 (aber zögern Sie nicht, die erforderlichen Unterlagen zu sammeln und sich zu bewerben!)\n\n• Eintritt ins Amt: Rückkehr in die Schule 2027\n\n• Bitte fügen Sie Ihrer Datei bei (im PDF- oder WORD-Format):\n\n• Ein Anschreiben\n\n• A CV\n\n• Deine letzten drei Schulbulletins\n\n• Bewertung von Praktika und/oder Arbeitszertifikaten\n\n• Die Ergebnisse der Eignungstests (wenn Sie bestanden haben)\n\n• Eine Kopie Ihres Ausweises (und Ihres gültigen Aufenthaltstitels, wenn Sie nicht die Schweizer Staatsangehörigkeit besitzen).\nBitte beachten Sie, dass keine Papierakten akzeptiert werden\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.",
-        "fr": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\nLe service facturation de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\nVos missions et responsabilités\nEn tant qu’ apprenti.e au sein du service facturation , vous assurez la saisie d’écritures comptables, la facturation clients, le suivi des encaissements, la gestion des factures impayées, la gestion de la réponse téléphonique, le traitement du courrier, le classement, l’archivage de dossiers ainsi que des tâches administratives variées.\nNous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un travail varié\n\n• Une participation à l’abonnement Unireso\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.01.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction : Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse).\nNous vous prions de noter qu’aucun dossier papier ne sera accepté\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/imad/744000164486345-apprenti-employe-de-commerce-cfc-au-service-facturation-",
-      "source": "imad Dedicated Parser (SmartRecruiters API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.596Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "INTERN",
-      "experienceLevel": "intern",
-      "sector": "Sanità / Cure a domicilio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-01T07:20:42.791Z",
-      "postedDate": "2026-12-01T07:20:42.791Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000164486345-apprenti-employe-de-commerce-cfc-au-service-facturation-?oga=true",
-      "jobReqId": "744000164486345",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
-        ],
-        "en": [
-          "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
-        ],
-        "de": [
-          "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T14:55:11.863Z",
-      "salaryMin": 10000,
-      "salaryMax": 18200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 10000,
-          "maxValue": 18200,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1204",
-      "streetAddress": "Geneva",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:51:24.596Z",
+      "validThrough": "2027-02-10T21:36:53.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000161240759-infirmier-ere-referent-e-a-domicile-a-80-ou-100-en-cdi-au-sein-de-l-equipe-centralisee-pour-des-missions-de-remplacement-de-longue-duree-de-6-a-15-mois-avec-la-responsabilite-d-un-portefeuille-de-dossiers-patients",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.596Z",
+      "crawledAt": "2026-12-25T21:36:53.217Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -341,75 +341,75 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:51:24.596Z",
+      "validThrough": "2027-02-10T21:36:53.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "imad-7f9756b34cc7",
-      "slug": "apprentice-cfc-conto-imad-geneva",
+      "id": "imad-be13bb1f5e80",
+      "slug": "apprentice-cfc-servizio-fatturazione-imad-geneva",
       "slugByLocale": {
-        "it": "apprentice-cfc-conto-imad-geneva",
-        "en": "apprentice-cfc-accounting-imad-geneva",
-        "de": "lehrling-cfc-buchhaltung-imad-geneva",
-        "fr": "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        "it": "apprentice-cfc-servizio-fatturazione-imad-geneva",
+        "en": "apprentice-cfc-invoicing-service-imad-geneva",
+        "de": "lehrling-cfc-rechnungsdienst-imad-geneva",
+        "fr": "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
       },
       "company": "imad",
       "companyKey": "imad",
       "companyDomain": "imad-ge.ch",
-      "title": "Apprenti employé de commerce - CFC (au service comptabilité)",
+      "title": "Apprenti employé de commerce - CFC (au service facturation)",
       "titleByLocale": {
-        "it": "Apprentice - CFC (conto)",
-        "en": "Apprentice - CFC (accounting)",
-        "de": "Lehrling - CFC (Buchhaltung)",
-        "fr": "Apprenti employé de commerce - CFC (au service comptabilité)"
+        "it": "Apprentice - CFC (servizio fatturazione)",
+        "en": "Apprentice - CFC (invoicing service)",
+        "de": "Lehrling - CFC (Rechnungsdienst)",
+        "fr": "Apprenti employé de commerce - CFC (au service facturation)"
       },
-      "description": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\n Le service comptabilité de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\n Vos missions et responsabilités\n En tant qu’ apprenti.e au sein du service comptabilité vous allez apprendre à :\n\n• Traiter la correspondance (distribution, rédaction de courriers et d'e-mails, classement et archivage) ;\n\n• Participer à la gestion de la comptabilité fournisseurs (traitement et suivi des factures)\n\n• Effectuer la saisie et le contrôle de pièces comptables ;\n\n• Contribuer à la facturation et au suivi administratif de certains dossiers ;\n\n• Vérifier et réconcilier des comptes comptables ;\n\n• Mettre à jour et maintenir différentes bases de données ;\n\n• Participer à l'organisation de séances, réunions et événements internes ;\n\n• Rédiger des procès-verbaux et divers documents administratifs ;\n\n• Collaborer avec différents services de l'institution dans le cadre de votre formation.\n Nous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un accompagnement favorisant votre réussite\n\n• Une immersion dans un environnement de travail dynamique et bienveillant ;\n\n• Une opportunité de découvrir plusieurs activités et processus au sein de l'institution ;\n\n• Une participation à l’abonnement Unireso.\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.1.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction: Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier  (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse)\n Nous vous prions de noter qu’aucun dossier papier ne sera accepté\n Nous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.",
+      "description": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\n Le service facturation de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\n Vos missions et responsabilités\n En tant qu’ apprenti.e au sein du service facturation , vous assurez la saisie d’écritures comptables, la facturation clients, le suivi des encaissements, la gestion des factures impayées, la gestion de la réponse téléphonique, le traitement du courrier, le classement, l’archivage de dossiers ainsi que des tâches administratives variées.\n Nous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un travail varié\n\n• Une participation à l’abonnement Unireso\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.01.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction : Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse).\n Nous vous prions de noter qu’aucun dossier papier ne sera accepté\n Nous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.",
       "descriptionByLocale": {
-        "it": "Come società di formazione, IMAD è coinvolto nella formazione dei professionisti di domani.\nIl reparto contabile della gestione amministrativa e finanziaria è alla ricerca di un apprendista dinamico, che ha un senso di contatto ed è confortevole con strumenti informatici.\nLe vostre missioni e responsabilità\nCome apprendista nel reparto contabilità imparerai a:\n\n• Corrispondenza di processo (distribuzione, scrittura e-mail, archiviazione e archiviazione);\n\n• Partecipazione alla gestione della contabilità del fornitore (elaborazione e monitoraggio delle fatture)\n\n• Entrare e controllare i registri contabili;\n\n• Contribuire alla fatturazione e al monitoraggio amministrativo di alcuni file;\n\n• Verificare e conciliare i conti contabili;\n\n• Aggiornare e mantenere diversi database;\n\n• Partecipare all'organizzazione di incontri, incontri ed eventi interni;\n\n• Scrivere minuti e vari documenti amministrativi;\n\n• Collabora con diversi dipartimenti dell'istituto come parte della tua formazione.\nVi offriamo\n\n• Formazione di qualità durante i 3 anni di apprendimento\n\n• Supporto per il tuo successo\n\n• immersione in un ambiente di lavoro dinamico e curato;\n\n• Un'opportunità per scoprire diverse attività e processi all'interno dell'istituzione;\n\n• Partecipazione all'abbonamento Unireso.\n\n• Istruzione obbligatoria completata\n\n• Buon comando del francese (spoken)\n\n• Facile da contattare con gli altri\n\n• Accesso con software di ufficio (Alloggio ed Excel)\n\n• Senso organizzativo\n\n• Interessi nel lavoro di squadra\n\n• Buona adattabilità\n\n• Termine ultimo per l'applicazione: 17.1.2027 (ma non ritardare di raccogliere i documenti necessari e applicare!)\n\n• Entrata in ufficio: Ritorno a scuola 2027\n\n• Si prega di allegare al file (in formato PDF o WORD):\n\n• Una lettera di copertura\n\n• Un CV\n\n• I tuoi ultimi tre proiettili scolastici\n\n• Qualsiasi valutazione degli stage e/o dei certificati di lavoro\n\n• I risultati dei test attitudinali (se hai superato)\n\n• Una copia del documento di identità (e il permesso di soggiorno valido se non hai la nazionalità svizzera)\nSi prega di notare che non saranno accettati file di carta\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.",
-        "en": "As a training company, IMAD is involved in the training of tomorrow's professionals.\nThe accounting department of the administrative and financial management is looking for a dynamic apprentice, who has a sense of contact and is comfortable with computer tools.\nYour missions and responsibilities\nAs an apprentice in the accounting department you will learn to:\n\n• Process correspondence (distribution, writing mail and e-mail, filing and archiving);\n\n• Participate in the management of vendor accounting (processing and tracking of invoices)\n\n• Entering and checking accounting records;\n\n• Contribute to the invoicing and administrative monitoring of certain files;\n\n• Verify and reconcile accounting accounts;\n\n• Update and maintain different databases;\n\n• Participate in the organization of internal meetings, meetings and events;\n\n• Write minutes and various administrative documents;\n\n• Collaborate with different departments of the institution as part of your training.\nWe offer you\n\n• Quality coaching during the 3 years of learning\n\n• Support for your success\n\n• Immersion in a dynamic and caring work environment;\n\n• An opportunity to discover several activities and processes within the institution;\n\n• Participation in the Unireso subscription.\n\n• Compulsory education completed\n\n• Good command of French (spoken)\n\n• Easy to get in touch with others\n\n• Access with office software (Word and Excel)\n\n• Organizational sense\n\n• Interest in teamwork\n\n• Good adaptability\n\n• Deadline for application: 17.1.2027 (but don't delay to gather the necessary documents and apply!)\n\n• Entry into office: Return to school 2027\n\n• Please attach to your file (in PDF or WORD format):\n\n• A cover letter\n\n• A CV\n\n• Your last three school bulletins\n\n• Any evaluation of internships and/or work certificates\n\n• The results of aptitude tests (if you have passed)\n\n• A copy of your identity document (and your valid residence permit if you do not have the Swiss Nationality)\nPlease note that no paper files will be accepted\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.",
-        "de": "Als Ausbildungsbetrieb ist IMAD in die Ausbildung der Fachkräfte von morgen eingebunden.\nDie Buchhaltungsabteilung des Verwaltungs- und Finanzmanagements sucht einen dynamischen Lehrling, der ein Gefühl des Kontakts hat und sich mit Computertools wohlfühlt.\nIhre Missionen und Verantwortlichkeiten\nAls Auszubildender in der Buchhaltung lernen Sie:\n\n• Prozesskorrespondenz (Verteilung, Verfassen von Post und E-Mail, Ablegen und Archivieren);\n\n• Beteiligen Sie sich an der Verwaltung der Lieferantenbuchhaltung (Verarbeitung und Nachverfolgung von Rechnungen)\n\n• Eingabe und Überprüfung von Buchführungsunterlagen;\n\n• Beitrag zur Rechnungsstellung und administrativen Überwachung bestimmter Dateien;\n\n• Überprüfung und Abgleich der Buchführungskonten;\n\n• Aktualisierung und Pflege verschiedener Datenbanken;\n\n• an der Organisation von internen Meetings, Meetings und Veranstaltungen teilnehmen;\n\n• Schreiben Sie Protokolle und verschiedene Verwaltungsdokumente;\n\n• Arbeiten Sie mit verschiedenen Abteilungen der Institution als Teil Ihrer Ausbildung zusammen.\nWir bieten Ihnen\n\n• Qualitätscoaching während der 3 Jahre des Lernens\n\n• Unterstützung für Ihren Erfolg\n\n• Eintauchen in eine dynamische und fürsorgliche Arbeitsumgebung;\n\n• Eine Gelegenheit, mehrere Aktivitäten und Prozesse innerhalb der Institution zu entdecken;\n\n• Teilnahme am Unireso Abonnement.\n\n• Schulpflicht abgeschlossen\n\n• Gutes Französisch (gesprochen)\n\n• Einfach mit anderen in Kontakt zu treten\n\n• Zugriff mit Office-Software (Word und Excel)\n\n• Organisatorischer Sinn\n\n• Interesse an Teamwork\n\n• Gute Anpassungsfähigkeit\n\n• Bewerbungsfrist: 17.1.2027 (aber zögern Sie nicht, die erforderlichen Dokumente zu sammeln und sich zu bewerben!)\n\n• Amtsantritt: Rückkehr in die Schule 2027\n\n• Bitte fügen Sie Ihrer Datei bei (im PDF- oder WORD-Format):\n\n• Ein Anschreiben\n\n• A CV\n\n• Deine letzten drei Schulbulletins\n\n• Bewertung von Praktika und/oder Arbeitszertifikaten\n\n• Die Ergebnisse der Eignungstests (wenn Sie bestanden haben)\n\n• Eine Kopie Ihres Ausweises (und Ihres gültigen Aufenthaltstitels, wenn Sie nicht die Schweizer Staatsangehörigkeit besitzen)\nBitte beachten Sie, dass keine Papierakten akzeptiert werden\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.",
-        "fr": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\nLe service comptabilité de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\nVos missions et responsabilités\nEn tant qu’ apprenti.e au sein du service comptabilité vous allez apprendre à :\n\n• Traiter la correspondance (distribution, rédaction de courriers et d'e-mails, classement et archivage) ;\n\n• Participer à la gestion de la comptabilité fournisseurs (traitement et suivi des factures)\n\n• Effectuer la saisie et le contrôle de pièces comptables ;\n\n• Contribuer à la facturation et au suivi administratif de certains dossiers ;\n\n• Vérifier et réconcilier des comptes comptables ;\n\n• Mettre à jour et maintenir différentes bases de données ;\n\n• Participer à l'organisation de séances, réunions et événements internes ;\n\n• Rédiger des procès-verbaux et divers documents administratifs ;\n\n• Collaborer avec différents services de l'institution dans le cadre de votre formation.\nNous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un accompagnement favorisant votre réussite\n\n• Une immersion dans un environnement de travail dynamique et bienveillant ;\n\n• Une opportunité de découvrir plusieurs activités et processus au sein de l'institution ;\n\n• Une participation à l’abonnement Unireso.\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.1.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction: Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse)\nNous vous prions de noter qu’aucun dossier papier ne sera accepté\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier."
+        "it": "Come società di formazione, IMAD è coinvolto nella formazione dei professionisti di domani.\nIl dipartimento di fatturazione della gestione amministrativa e finanziaria sta cercando un apprendista dinamico, che ha un senso di contatto ed è confortevole con strumenti informatici.\nLe vostre missioni e responsabilità\nIn qualità di apprendista all'interno del servizio di fatturazione, assicura l'ingresso di voci contabili, fatturazione clienti, il monitoraggio delle ricevute, la gestione delle fatture non pagate, la gestione della risposta telefonica, il trattamento della posta, il deposito, l'archiviazione dei file e vari compiti amministrativi.\nVi offriamo\n\n• Formazione di qualità durante i 3 anni di apprendimento\n\n• Una varietà di lavoro\n\n• Partecipazione all'abbonamento Unireso\n\n• Istruzione obbligatoria completata\n\n• Buon comando del francese (spoken)\n\n• Facile da contattare con gli altri\n\n• Accesso con software di ufficio (Alloggio ed Excel)\n\n• Senso organizzativo\n\n• Interessi nel lavoro di squadra\n\n• Buona adattabilità\n\n• Scadenza per le domande: 17.01.2027 (ma non ritardare di raccogliere i documenti necessari e applicare!)\n\n• Entrata in ufficio: Ritorno a scuola 2027\n\n• Si prega di allegare al file (in formato PDF o WORD):\n\n• Una lettera di copertura\n\n• Un CV\n\n• I tuoi ultimi tre proiettili scolastici\n\n• Qualsiasi valutazione degli stage e/o dei certificati di lavoro\n\n• I risultati dei test attitudinali (se hai superato)\n\n• Una copia del documento di identità (e il permesso di soggiorno valido se non hai la nazionalità svizzera).\nSi prega di notare che non saranno accettati file di carta\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.",
+        "en": "As a training company, IMAD is involved in the training of tomorrow's professionals.\nThe invoicing department of the administrative and financial management is looking for a dynamic apprentice, who has a sense of contact and is comfortable with computer tools.\nYour missions and responsibilities\nAs an apprentice within the billing service, you ensure the entry of accounting entries, customer billing, the tracking of receipts, the management of unpaid invoices, the management of telephone response, the processing of mail, the filing, the archiving of files and various administrative tasks.\nWe offer you\n\n• Quality coaching during the 3 years of learning\n\n• A variety of work\n\n• Participation in the Unireso subscription\n\n• Compulsory education completed\n\n• Good command of French (spoken)\n\n• Easy to get in touch with others\n\n• Access with office software (Word and Excel)\n\n• Organizational sense\n\n• Interest in teamwork\n\n• Good adaptability\n\n• Deadline for applications: 17.01.2027 (but don't delay to collect the necessary documents and apply!)\n\n• Entry into office : Return to school 2027\n\n• Please attach to your file (in PDF or WORD format):\n\n• A cover letter\n\n• A CV\n\n• Your last three school bulletins\n\n• Any evaluation of internships and/or work certificates\n\n• The results of aptitude tests (if you have passed)\n\n• A copy of your identity document (and your valid residence permit if you do not have the Swiss Nationality).\nPlease note that no paper files will be accepted\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.",
+        "de": "Als Ausbildungsbetrieb ist IMAD in die Ausbildung der Fachkräfte von morgen eingebunden.\nDie Rechnungsabteilung des Verwaltungs- und Finanzmanagements sucht einen dynamischen Auszubildenden, der ein Gefühl des Kontakts hat und sich mit Computertools wohlfühlt.\nIhre Missionen und Verantwortlichkeiten\nAls Lehrling im Abrechnungsservice stellen Sie die Eingabe von Buchhaltungseinträgen, die Kundenabrechnung, die Nachverfolgung von Quittungen, die Verwaltung unbezahlter Rechnungen, die Verwaltung der Telefonantwort, die Bearbeitung von Post, die Einreichung, die Archivierung von Dateien und verschiedene administrative Aufgaben sicher.\nWir bieten Ihnen\n\n• Qualitätscoaching während der 3 Jahre des Lernens\n\n• Vielfältige Arbeit\n\n• Teilnahme am Unireso-Abonnement\n\n• Schulpflicht abgeschlossen\n\n• Gutes Französisch (gesprochen)\n\n• Einfach mit anderen in Kontakt zu treten\n\n• Zugriff mit Office-Software (Word und Excel)\n\n• Organisatorischer Sinn\n\n• Interesse an Teamwork\n\n• Gute Anpassungsfähigkeit\n\n• Bewerbungsfrist: 17.01.2027 (aber zögern Sie nicht, die erforderlichen Unterlagen zu sammeln und sich zu bewerben!)\n\n• Eintritt ins Amt: Rückkehr in die Schule 2027\n\n• Bitte fügen Sie Ihrer Datei bei (im PDF- oder WORD-Format):\n\n• Ein Anschreiben\n\n• A CV\n\n• Deine letzten drei Schulbulletins\n\n• Bewertung von Praktika und/oder Arbeitszertifikaten\n\n• Die Ergebnisse der Eignungstests (wenn Sie bestanden haben)\n\n• Eine Kopie Ihres Ausweises (und Ihres gültigen Aufenthaltstitels, wenn Sie nicht die Schweizer Staatsangehörigkeit besitzen).\nBitte beachten Sie, dass keine Papierakten akzeptiert werden\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.",
+        "fr": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\nLe service facturation de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\nVos missions et responsabilités\nEn tant qu’ apprenti.e au sein du service facturation , vous assurez la saisie d’écritures comptables, la facturation clients, le suivi des encaissements, la gestion des factures impayées, la gestion de la réponse téléphonique, le traitement du courrier, le classement, l’archivage de dossiers ainsi que des tâches administratives variées.\nNous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un travail varié\n\n• Une participation à l’abonnement Unireso\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.01.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction : Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse).\nNous vous prions de noter qu’aucun dossier papier ne sera accepté\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier."
       },
       "needsRetranslation": false,
       "location": "Geneva",
       "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/imad/744000164487584-apprenti-employe-de-commerce-cfc-au-service-comptabilite-",
+      "url": "https://jobs.smartrecruiters.com/imad/744000164486345-apprenti-employe-de-commerce-cfc-au-service-facturation-",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.595Z",
+      "crawledAt": "2026-12-25T21:36:53.214Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Amministrazione",
+      "category": "Sanità",
       "contract": "full-time",
       "employmentType": "INTERN",
       "experienceLevel": "intern",
       "sector": "Sanità / Cure a domicilio",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-01T07:19:58.000Z",
-      "postedDate": "2026-12-01T07:19:58.000Z",
+      "datePosted": "2026-12-01T07:20:42.791Z",
+      "postedDate": "2026-12-01T07:20:42.791Z",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000164487584-apprenti-employe-de-commerce-cfc-au-service-comptabilite-?oga=true",
-      "jobReqId": "744000164487584",
+      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000164486345-apprenti-employe-de-commerce-cfc-au-service-facturation-?oga=true",
+      "jobReqId": "744000164486345",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+          "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
         ],
         "en": [
-          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+          "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
         ],
         "de": [
-          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+          "apprenti-employe-de-commerce-cfc-au-service-facturation-imad-geneva"
         ]
       },
-      "firstSeenAt": "2026-12-02T14:55:11.858Z",
+      "firstSeenAt": "2026-12-02T14:55:11.863Z",
       "salaryMin": 10000,
       "salaryMax": 18200,
       "salarySource": "estimated",
@@ -426,7 +426,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:51:24.595Z",
+      "validThrough": "2027-01-24T21:36:53.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +460,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000162697294-apprenties-et-apprentis-assistante-et-assistant-en-soins-et-sante-communautaire-assc-cfc",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.595Z",
+      "crawledAt": "2026-12-25T21:36:53.214Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -512,359 +512,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:51:24.595Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "imad-d065ded7af80",
-      "slug": "coordinatore-sociale-nell-iepa-edificio-della-riva-destra-100-con-contratti-a-tempo-determinato-percorso-sociale",
-      "slugByLocale": {
-        "it": "coordinatore-sociale-nell-iepa-edificio-della-riva-destra-100-con-contratti-a-tempo-determinato-percorso-sociale",
-        "en": "social-coordinator-in-iepa-right-bank-building-100-on-permanent-contract-desired-social-career-path-imad-geneva",
-        "de": "sozialkoordinator-im-iepa-gebaude-am-rechten-ufer-100-mit-unbefristetem-vertrag-gewunschter-sozialer-karriereweg-imad",
-        "fr": "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
-      },
-      "company": "imad",
-      "companyKey": "imad",
-      "companyDomain": "imad-ge.ch",
-      "title": "Coordinateur.trice sociale.e en IEPA (immeuble rive droite) / à 100% / en CDI (Parcours social souhaité)",
-      "titleByLocale": {
-        "it": "Coordinatore sociale nell'IEPA (edificio della riva destra) / 100% / con contratti a tempo determinato (percorso sociale desiderato)",
-        "en": "Social coordinator in IEPA (right bank building) / 100% / on permanent contract (desired social career path)",
-        "de": "Sozialkoordinator im IEPA (Gebäude am rechten Ufer) / 100 % / mit unbefristetem Vertrag (gewünschter sozialer Karriereweg)",
-        "fr": "Coordinateur.trice sociale.e en IEPA (immeuble rive droite) / à 100% / en CDI (Parcours social souhaité)"
-      },
-      "description": "Les immeubles avec encadrement pour personnes âgées (IEPA) regroupent des logements indépendants, dont les personnes âgées sont locataires à part entière, ainsi que des locaux communs pour différentes activités d'animation, leur permettant de rester autonome dans un environnement sécurisé.\n Vos missions et responsabilités\n\n• Veiller à la sécurité et au bien-être des locataires en prenant les dispositions nécessaires\n\n• Organiser la vie collective au sein de l’immeuble et assurer des prestations d’animation\n\n• Apporter une aide sociale et administrative aux locataires qui le demandent (ex : assurer l’accès des locataires aux droits sociaux, les aider dans leur gestion financière, ainsi que dans le traitement du courrier et des sollicitations de partenaires internes ou externes à l'IMAD, etc.)\n\n• Proposer des prestations spécifiques au maintien à domicile et contribuer à la prise en charge interdisciplinaire des locataires à travers une coordination avec différents partenaires\n\n• Travailler en étroite collaboration avec les responsables d’équipe des IEPA et assurer la gestion administrative de la gérance sociale en conformité avec les procédures de l'IMAD\n\n• Garantir le suivi et le partenariat avec les fondations propriétaires d’immeubles, les mandataires (régies, entreprises) dans le cadre défini entre les différents partenaires\n\n• Assurer des gardes durant les week-ends et les jours fériés.\n\n• Bachelor HES-SO en travail social ou diplôme reconnu équivalent par la Conférence Suisse des hautes écoles spécialisées et des hautes écoles supérieures de travail social (SASSA)\n\n• Expérience de 3 à 5 ans dans milieu social ou dans le domaine des soins (expérience en gériatrie ou psychiatrie requise)\n\n• Aptitude à travailler de manière autonome ET mobilité sur le Canton\n\n• Connaissance du réseau social / santé genevois\n\n• Aisance dans la relation avec les personnes âgées\n\n• Rigueur administrative et qualités d’organisation\n\n• Bonne maîtrise des outils informatiques standards.\n\n• Délai de postulation : 3.1.2027\n\n• Entrée en fonction  : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes et vos certificats de travail.\n\nNous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.\n Ce que nous offrons\n >> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\n Celles et ceux qui font l’IMAD\n >> \"cliquez ici pour rencontrer nos collaborateurs\"",
-      "descriptionByLocale": {
-        "it": "Gli edifici con supervisione per anziani (IEPA) riuniscono alloggi indipendenti, di cui gli anziani sono inquilini a pieno titolo, nonché locali comuni per varie attività di intrattenimento, consentendo loro di rimanere indipendenti in un ambiente sicuro.\nLe tue missioni e responsabilità\n\n• Garantire la sicurezza e il benessere degli inquilini adottando le misure necessarie\n\n• Organizzare la vita collettiva all'interno dell'edificio e fornire servizi di intrattenimento\n\n• Fornire assistenza sociale e amministrativa agli inquilini che lo richiedono (ad esempio garantendo l'accesso degli inquilini ai diritti sociali, aiutandoli nella gestione finanziaria, nonché nell'elaborazione della posta e delle richieste dei partner interni o esterni all'IMAD, ecc.)\n\n• Offrire servizi specifici per il supporto domiciliare e contribuire alla cura interdisciplinare degli inquilini attraverso il coordinamento con diversi partner\n\n• Lavorare in stretta collaborazione con i team leader IEPA e garantire la gestione amministrativa della gestione sociale in conformità con le procedure IMAD\n\n• Garantire il monitoraggio e la partnership con le fondazioni proprietarie di edifici, agenti (agenzie di gestione, società) nell'ambito definito tra i diversi partner\n\n• Fornire servizio di guardia durante i fine settimana e i giorni festivi.\n\n• HES-SO Bachelor in servizio sociale o diploma riconosciuto equivalente dalla Conferenza svizzera delle scuole universitarie specializzate e delle scuole superiori di servizio sociale (SASSA)\n\n• Da 3 a 5 anni di esperienza in ambito sociale o in ambito sanitario (è richiesta esperienza in geriatria o psichiatria)\n\n• Capacità di lavorare in autonomia E mobilità nel Cantone\n\n• Conoscenza della rete socio-sanitaria ginevrina\n\n• Comodità nei rapporti con gli anziani\n\n• Rigore amministrativo e qualità organizzative\n\n• Buona padronanza degli strumenti informatici standard.\n\n• Termine per la presentazione delle domande: 3.1.2027\n\n• Ingresso in carica: da concordare\n\n• Si prega di allegare al file:\n• un curriculum vitae aggiornato,\n\n• una lettera di presentazione,\n\n• una copia dei tuoi diplomi e certificati di lavoro.\n\nConsideriamo solo i file di candidatura completi\nGarantiamo la totale riservatezza nell'elaborazione del tuo file.\nCosa offriamo\n>> \"clicca qui per scoprire i vantaggi per i dipendenti IMAD\"\nColoro che fanno IMAD\n>> \"clicca qui per incontrare i nostri colleghi\"",
-        "en": "Buildings with supervision for the elderly (IEPA) bring together independent housing, of which the elderly are full tenants, as well as common premises for various entertainment activities, allowing them to remain independent in a secure environment.\nYour missions and responsibilities\n\n• Ensure the safety and well-being of tenants by taking the necessary measures\n\n• Organize collective life within the building and provide entertainment services\n\n• Provide social and administrative assistance to tenants who request it (e.g. ensuring tenants' access to social rights, helping them in their financial management, as well as in processing mail and requests from partners internal or external to IMAD, etc.)\n\n• Offer specific services for home support and contribute to the interdisciplinary care of tenants through coordination with different partners\n\n• Work in close collaboration with IEPA team leaders and ensure the administrative management of social management in accordance with IMAD procedures\n\n• Guarantee monitoring and partnership with foundations that own buildings, agents (management agencies, companies) within the framework defined between the different partners\n\n• Provide on-call duty during weekends and public holidays.\n\n• HES-SO Bachelor in social work or diploma recognized as equivalent by the Swiss Conference of Universities of Specialized Education and Higher Schools of Social Work (SASSA)\n\n• 3 to 5 years of experience in a social environment or in the healthcare field (experience in geriatrics or psychiatry required)\n\n• Ability to work independently AND mobility in the Canton\n\n• Knowledge of the Geneva social/health network\n\n• Comfort in relationships with older people\n\n• Administrative rigor and organizational qualities\n\n• Good command of standard IT tools.\n\n• Application deadline: 3.1.2027\n\n• Entry into office: to be agreed\n\n• Please attach to your file:\n• an up-to-date curriculum vitae,\n\n• a cover letter,\n\n• a copy of your diplomas and work certificates.\n\nWe only consider complete application files\nWe guarantee total confidentiality in the processing of your file.\nWhat we offer\n>> \"click here to find out about the benefits for IMAD employees\"\nThose who do IMAD\n>> \"click here to meet our colleagues\"",
-        "de": "Gebäude mit Betreuung für ältere Menschen (IEPA) vereinen unabhängige Wohnungen, deren Vollmieter ältere Menschen sind, sowie gemeinsame Räumlichkeiten für verschiedene Unterhaltungsaktivitäten, die es ihnen ermöglichen, in einer sicheren Umgebung unabhängig zu bleiben.\nIhre Aufgaben und Verantwortlichkeiten\n\n• Sorgen Sie für die Sicherheit und das Wohlergehen der Mieter, indem Sie die erforderlichen Maßnahmen ergreifen\n\n• Organisieren Sie das gemeinsame Leben im Gebäude und bieten Sie Unterhaltungsdienste an\n\n• Bereitstellung sozialer und administrativer Unterstützung für Mieter, die dies wünschen (z. B. Gewährleistung des Zugangs der Mieter zu sozialen Rechten, Unterstützung bei der Finanzverwaltung sowie bei der Bearbeitung von Post und Anfragen von Partnern innerhalb oder außerhalb von IMAD usw.)\n\n• Bieten Sie spezifische Dienstleistungen zur häuslichen Betreuung an und tragen Sie durch die Abstimmung mit verschiedenen Partnern zur interdisziplinären Betreuung der Mieter bei\n\n• Arbeiten Sie eng mit den IEPA-Teamleitern zusammen und stellen Sie die administrative Verwaltung des Sozialmanagements gemäß den IMAD-Verfahren sicher\n\n• Gewährleistung der Überwachung und Zusammenarbeit mit Stiftungen, die Eigentümer von Gebäuden sind, sowie mit Vertretern (Verwaltungsagenturen, Unternehmen) innerhalb des zwischen den verschiedenen Partnern festgelegten Rahmens\n\n• Bieten Sie an Wochenenden und Feiertagen Rufbereitschaft an.\n\n• HES-SO Bachelor in Sozialer Arbeit oder von der Schweizerischen Konferenz der Fachhochschulen und Höheren Fachschulen für Soziale Arbeit (SASSA) als gleichwertig anerkanntes Diplom\n\n• 3 bis 5 Jahre Erfahrung im sozialen Umfeld oder im Gesundheitswesen (Erfahrung in der Geriatrie oder Psychiatrie erforderlich)\n\n• Fähigkeit zur eigenständigen Arbeit UND Mobilität innerhalb des Kantons\n\n• Kenntnis des Genfer Sozial-/Gesundheitsnetzwerks\n\n• Trost in Beziehungen mit älteren Menschen\n\n• Administrative Strenge und organisatorische Qualitäten\n\n• Gute Beherrschung der gängigen IT-Tools.\n\n• Bewerbungsschluss: 3.1.2027\n\n• Amtsantritt: nach Absprache\n\n• Bitte fügen Sie Ihrer Datei Folgendes bei:\n• ein aktueller Lebenslauf,\n\n• ein Anschreiben,\n\n• eine Kopie Ihrer Diplome und Arbeitszeugnisse.\n\nWir berücksichtigen ausschließlich vollständige Bewerbungsunterlagen\nWir garantieren absolute Vertraulichkeit bei der Bearbeitung Ihrer Akte.\nWas wir bieten\n>> „Klicken Sie hier, um mehr über die Vorteile für IMAD-Mitarbeiter zu erfahren“\nDiejenigen, die IMAD machen\n>> „Klicken Sie hier, um unsere Kollegen zu treffen“",
-        "fr": "Les immeubles avec encadrement pour personnes âgées (IEPA) regroupent des logements indépendants, dont les personnes âgées sont locataires à part entière, ainsi que des locaux communs pour différentes activités d'animation, leur permettant de rester autonome dans un environnement sécurisé.\nVos missions et responsabilités\n\n• Veiller à la sécurité et au bien-être des locataires en prenant les dispositions nécessaires\n\n• Organiser la vie collective au sein de l’immeuble et assurer des prestations d’animation\n\n• Apporter une aide sociale et administrative aux locataires qui le demandent (ex : assurer l’accès des locataires aux droits sociaux, les aider dans leur gestion financière, ainsi que dans le traitement du courrier et des sollicitations de partenaires internes ou externes à l'IMAD, etc.)\n\n• Proposer des prestations spécifiques au maintien à domicile et contribuer à la prise en charge interdisciplinaire des locataires à travers une coordination avec différents partenaires\n\n• Travailler en étroite collaboration avec les responsables d’équipe des IEPA et assurer la gestion administrative de la gérance sociale en conformité avec les procédures de l'IMAD\n\n• Garantir le suivi et le partenariat avec les fondations propriétaires d’immeubles, les mandataires (régies, entreprises) dans le cadre défini entre les différents partenaires\n\n• Assurer des gardes durant les week-ends et les jours fériés.\n\n• Bachelor HES-SO en travail social ou diplôme reconnu équivalent par la Conférence Suisse des hautes écoles spécialisées et des hautes écoles supérieures de travail social (SASSA)\n\n• Expérience de 3 à 5 ans dans milieu social ou dans le domaine des soins (expérience en gériatrie ou psychiatrie requise)\n\n• Aptitude à travailler de manière autonome ET mobilité sur le Canton\n\n• Connaissance du réseau social / santé genevois\n\n• Aisance dans la relation avec les personnes âgées\n\n• Rigueur administrative et qualités d’organisation\n\n• Bonne maîtrise des outils informatiques standards.\n\n• Délai de postulation : 3.1.2027\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes et vos certificats de travail.\n\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier.\nCe que nous offrons\n>> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\nCelles et ceux qui font l’IMAD\n>> \"cliquez ici pour rencontrer nos collaborateurs\""
-      },
-      "needsRetranslation": false,
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/imad/744000166237788-coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social-souhaite-",
-      "source": "imad Dedicated Parser (SmartRecruiters API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.594Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Cure a domicilio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09T14:18:15.726Z",
-      "postedDate": "2026-12-09T14:18:15.726Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000166237788-coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social-souhaite-?oga=true",
-      "jobReqId": "744000166237788",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Da 3 a 5 anni di esperienza in ambito sociale o in ambito sanitario (è richiesta esperienza in geriatria o psichiatria)"
-        ]
-      },
-      "previousSlugs": [
-        "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
-        ],
-        "en": [
-          "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
-        ],
-        "de": [
-          "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
-        ]
-      },
-      "firstSeenAt": "2026-10-15T09:28:03.264Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1204",
-      "streetAddress": "Geneva",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:51:24.594Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "imad-cc7534e4e6d5",
-      "slug": "responsabile-del-team-multidisciplinare-del-pool-e-dell-emd-notturno-chad-al-100-a-tempo-indeterminato-imad-geneva",
-      "slugByLocale": {
-        "it": "responsabile-del-team-multidisciplinare-del-pool-e-dell-emd-notturno-chad-al-100-a-tempo-indeterminato-imad-geneva",
-        "en": "multidisciplinary-team-leader-for-the-pool-and-the-night-time-emd-chad-full-time-permanent-contract-imad-geneva",
-        "de": "leiter-des-multidisziplinaren-teams-des-pools-und-der-nacht-emd-chad-100-unbefristeter-vertrag-imad-geneva",
-        "fr": "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
-      },
-      "company": "imad",
-      "companyKey": "imad",
-      "companyDomain": "imad-ge.ch",
-      "title": "Responsable d’équipe pluridisciplinaire du Pool et de l'EMD de nuit / CHAD / à 100 % / en CDI",
-      "titleByLocale": {
-        "it": "Responsabile del team multidisciplinare del Pool e dell'EMD notturno / CHAD / al 100% / a tempo indeterminato",
-        "en": "Multidisciplinary Team Leader for the Pool and the Night-time EMD / CHAD / full-time / permanent contract",
-        "de": "Leiter des multidisziplinären Teams des Pools und der Nacht-EMD / CHAD / 100 % / unbefristeter Vertrag",
-        "fr": "Responsable d’équipe pluridisciplinaire du Pool et de l'EMD de nuit / CHAD / à 100 % / en CDI"
-      },
-      "description": "La direction du centre de l’hospitalisation à domicile ( CHAD ) regroupe les équipes du Pool de remplacement, de l’hospitalisation à domicile (HAD), de maintien à domicile de nuit (EMD de nuit), de soins pédiatriques et répit aux familles, de la liaison, de la ligne d’accueil des demandes (LAD), de Cogeria, de santé mentale et psychiatrie, d’interprofessionnelle spécialisée en oncologie, de consultation de soins palliatifs domicile (CoSPA Dom), et du Pool centralisé longue durée (PCLD).\n Vos missions et responsabilités\n\n• Promouvoir une orientation clientèle dans toutes les actions entreprises au travers d'une approche de prise en charge pluridisciplinaire et garantir l'octroi de prestations de qualité aux clients IMAD\n\n• Assurer l'application des procédures de fonctionnement définies par la direction et les les équipes concernées\n\n• Gérer le personnel dans le respect des principes et des règles de la politique des ressources humaines définie par l'institution, conformément à l’esprit et au contenu de la loi B505 et de son règlement d’application\n\n• Assurer dans la gestion quotidienne le bon fonctionnement des équipes d’intervention, en coordination avec les autres membres de la direction et en interaction avec les centres de maintien à domicile (CMD)\n\n• Sur délégation du directeur et dans le cadre des politiques définies par l’institution, diriger et coordonner les activités des équipes où il est nécessaire d’intervenir, assurer l’adéquation des réponses aux besoins d’aide, de soins, et d’encadrement ainsi que la qualité des prestations fournies aux clients, garantir et développer les synergies dans le réseau de soins avec l’ensemble des partenaires, participer aux projets institutionnels et à leur mise en œuvre.\n\n• Bachelor en soins infirmiers avec au minimum 5 ans de pratique professionnelle\n\n• Expérience managériale réussie et aptitude à gérer une équipe pluridisciplinaire de 15 à 50 personnes\n\n• Excellent sens de la communication et de la négociation, bonne intelligence relationnelle\n\n• Intérêt pour la mobilité entre différents lieux dans le canton et pour la diversité des équipes gérées\n\n• Grande capacité d’adaptation, esprit d’analyse et de synthèse\n\n• Aisance dans les statistiques et dans l’analyse des tableaux de bords de pilotage\n\n• Bonne connaissance du fonctionnement de imad est un grand atout\n\n• Connaissance du réseau sanitaire et social genevois\n\n• Capacité et intérêt pour la gestion de projet.\n\n• Délai de postulation: 17.01.2027\n\n• Entrée en fonction: à convenir\n\n• Veuillez svp joindre à votre dossier:\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes et vos certificats de travail.\n\nNous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.\n Ce que nous offrons\n >> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\n Celles et ceux qui font l’IMAD\n >> \"cliquez ici pour rencontrer nos collaborateurs\"",
-      "descriptionByLocale": {
-        "it": "La gestione del Centro Ospedale Casa ( CHAD ) comprende i team della Sostituzione Piscina, Home Hospitalization (HAD), Night Home Care (Night Home Care EOD), Paediatric Care and Respite to Families, Liaison, Application Reception Line (LAD), Cogeria, Mental Health and Psychiatry, Interprofessional Specialist in Oncology, Home Palliative Care Consultation (CoSPA Dom Pool), e Central TermLD).\nLe vostre missioni e responsabilità\n\n• Promuovere l'orientamento del cliente in tutte le azioni intraprese attraverso un approccio di gestione multidisciplinare e garantire servizi di qualità ai clienti IMAD\n\n• Assicurare l'applicazione delle procedure operative definite dalla direzione e dai team interessati\n\n• Gestire il personale secondo i principi e le regole della politica delle risorse umane dell'istituzione, in conformità con lo spirito e il contenuto di B505 e le sue norme di attuazione\n\n• Fornire la gestione quotidiana dei team di risposta, in coordinamento con gli altri membri della gestione e in interazione con i centri di assistenza domestica (CMD)\n\n• Dopo la delegazione del Direttore e nell'ambito delle politiche definite dall'istituzione, dirigere e coordinare le attività dei team in cui è necessario intervenire, garantire l'adeguatezza delle risposte alle esigenze di assistenza, assistenza e supervisione, nonché la qualità dei servizi forniti ai clienti, garantire e sviluppare sinergie nella rete di assistenza con tutti i partner, partecipare a progetti istituzionali e la loro attuazione.\n\n• Bachelor of Nursing con almeno 5 anni di pratica professionale\n\n• Esperienza manageriale di successo e capacità di gestire un team multidisciplinare di 15 a 50 persone\n\n• Eccellente senso di comunicazione e negoziazione, buona intelligenza relazionale\n\n• Interessi di mobilità tra diversi luoghi del cantone e la diversità dei team gestiti\n\n• Alta adattabilità, analisi e sintesi\n\n• Adeguatezza nelle statistiche e nell'analisi delle dashboard dello sterzo\n\n• Buona conoscenza del funzionamento di imad è un grande bene\n\n• Conoscenza della salute e della rete sociale di Ginevra\n\n• Capacità e interesse nella gestione dei progetti.\n\n• Termine ultimo per l'applicazione: 17.01.2027\n\n• Entrata in ufficio: da concordare\n\n• Si prega di allegare al file:\n• un curriculum vitae aggiornato,\n\n• una lettera di copertura,\n\n• una copia dei vostri diplomi e certificati di lavoro.\n\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.\nCosa offriamo\n> \"cliccate qui per conoscere i vantaggi collaborativi di IMAD\"\nColoro che fanno IMAD\n> \"cliccate qui per incontrare i nostri dipendenti\"",
-        "en": "The management of the Home Hospital Centre ( CHAD ) includes the teams of the Replacement Pool, Home Hospitalization (HAD), Night Home Care (Night Home Care EOD), Paediatric Care and Respite to Families, Liaison, Application Reception Line (LAD), Cogeria, Mental Health and Psychiatry, Interprofessional Specialist in Oncology, Home Palliative Care Consultation (CoSPA Dom), and the Central Long Term Pool (PCLD).\nYour missions and responsibilities\n\n• Promote customer orientation in all actions undertaken through a multidisciplinary management approach and ensure quality services to IMAD clients\n\n• Ensure the application of the operating procedures defined by the management and the teams concerned\n\n• Managing staff in accordance with the principles and rules of the institution's human resources policy, in accordance with the spirit and content of B505 and its implementing regulations\n\n• Provide day-to-day management of response teams, in coordination with other management members and in interaction with home support centres (CMDs)\n\n• Upon delegation by the Director and within the framework of the policies defined by the institution, direct and coordinate the activities of the teams where it is necessary to intervene, ensure the adequacy of the responses to the needs of assistance, care, and supervision, as well as the quality of the services provided to clients, ensure and develop synergies in the care network with all partners, participate in institutional projects and their implementation.\n\n• Bachelor of Nursing with at least 5 years of professional practice\n\n• Successful managerial experience and ability to manage a multidisciplinary team of 15 to 50 people\n\n• Excellent sense of communication and negotiation, good relational intelligence\n\n• Interest in mobility between different places in the canton and diversity of teams managed\n\n• High adaptability, analysis and synthesis\n\n• Adequacy in statistics and analysis of steering dashboards\n\n• Good knowledge of the operation of imad is a great asset\n\n• Knowledge of the Geneva health and social network\n\n• Capacity and interest in project management.\n\n• Deadline for application: 17.01.2027\n\n• Entry into office: to be agreed\n\n• Please attach to your file:\n• an updated curriculum vitae,\n\n• a cover letter,\n\n• a copy of your diplomas and work certificates.\n\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.\nWhat We Offer\n>> \"click here to know the collaborative benefits of IMAD\"\nThose who do IMAD\n>> \"click here to meet our employees\"",
-        "de": "Das Management des Home Hospital Centre (CHAD) umfasst die Teams des Replacement Pool, Home Hospitalization (HAD), Night Home Care (Night Home Care EOD), Paediatric Care and Respite to Families, Liaison, Application Reception Line (LAD), Cogeria, Mental Health and Psychiatry, Interprofessional Specialist in Oncology, Home Palliative Care Consultation (CoSPA Dom) und der Central Long Term Pool (PCLD).\nIhre Missionen und Verantwortlichkeiten\n\n• Förderung der Kundenorientierung bei allen Maßnahmen durch einen multidisziplinären Managementansatz und Sicherstellung qualitativ hochwertiger Dienstleistungen für IMAD-Kunden\n\n• Gewährleistung der Anwendung der vom Management und den betroffenen Teams festgelegten Betriebsverfahren\n\n• Leitung des Personals gemäß den Grundsätzen und Vorschriften der Personalpolitik des Organs gemäß Geist und Inhalt von B505 und seinen Durchführungsbestimmungen\n\n• Bereitstellung des täglichen Managements von Reaktionsteams in Abstimmung mit anderen Managementmitgliedern und in Interaktion mit Home Support Centern (CMDs)\n\n• Nach der Delegation durch den Direktor und im Rahmen der von der Institution festgelegten Strategien leiten und koordinieren die Aktivitäten der Teams, wo es notwendig ist, zu intervenieren, die Angemessenheit der Antworten auf die Bedürfnisse der Unterstützung, Betreuung und Aufsicht sowie die Qualität der Dienstleistungen für die Kunden zu gewährleisten und Synergien im Pflegenetz mit allen Partnern zu entwickeln, an institutionellen Projekten und deren Umsetzung teilzunehmen.\n\n• Bachelor of Nursing mit mindestens 5 Jahren Berufspraxis\n\n• Erfolgreiche Führungserfahrung und Fähigkeit, ein multidisziplinäres Team von 15 bis 50 Personen zu leiten\n\n• Ausgezeichneter Sinn für Kommunikation und Verhandlung, gute relationale Intelligenz\n\n• Interesse an Mobilität zwischen verschiedenen Orten im Kanton und Vielfalt der geführten Teams\n\n• Hohe Anpassungsfähigkeit, Analyse und Synthese\n\n• Angemessenheit der Statistiken und der Analyse der Lenkarmaturenbretter\n\n• Gute Kenntnisse der Operation von Imad ist ein großes Kapital\n\n• Kenntnisse des Genfer Gesundheits- und Sozialnetzwerks\n\n• Kapazität und Interesse am Projektmanagement.\n\n• Antragsfrist: 17.01.2027\n\n• Amtsantritt: noch zu vereinbaren\n\n• Bitte fügen Sie Ihrer Datei bei:\n• einen aktualisierten Lebenslauf,\n\n• ein Anschreiben,\n\n• eine Kopie Ihrer Diplome und Arbeitszertifikate.\n\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.\nWas wir anbieten\n>> \"Klicken Sie hier, um die kollaborativen Vorteile von IMAD zu erfahren\"\nDiejenigen, die imad tun\n>> \"Klicken Sie hier, um unsere Mitarbeiter zu treffen\"",
-        "fr": "La direction du centre de l’hospitalisation à domicile ( CHAD ) regroupe les équipes du Pool de remplacement, de l’hospitalisation à domicile (HAD), de maintien à domicile de nuit (EMD de nuit), de soins pédiatriques et répit aux familles, de la liaison, de la ligne d’accueil des demandes (LAD), de Cogeria, de santé mentale et psychiatrie, d’interprofessionnelle spécialisée en oncologie, de consultation de soins palliatifs domicile (CoSPA Dom), et du Pool centralisé longue durée (PCLD).\nVos missions et responsabilités\n\n• Promouvoir une orientation clientèle dans toutes les actions entreprises au travers d'une approche de prise en charge pluridisciplinaire et garantir l'octroi de prestations de qualité aux clients IMAD\n\n• Assurer l'application des procédures de fonctionnement définies par la direction et les les équipes concernées\n\n• Gérer le personnel dans le respect des principes et des règles de la politique des ressources humaines définie par l'institution, conformément à l’esprit et au contenu de la loi B505 et de son règlement d’application\n\n• Assurer dans la gestion quotidienne le bon fonctionnement des équipes d’intervention, en coordination avec les autres membres de la direction et en interaction avec les centres de maintien à domicile (CMD)\n\n• Sur délégation du directeur et dans le cadre des politiques définies par l’institution, diriger et coordonner les activités des équipes où il est nécessaire d’intervenir, assurer l’adéquation des réponses aux besoins d’aide, de soins, et d’encadrement ainsi que la qualité des prestations fournies aux clients, garantir et développer les synergies dans le réseau de soins avec l’ensemble des partenaires, participer aux projets institutionnels et à leur mise en œuvre.\n\n• Bachelor en soins infirmiers avec au minimum 5 ans de pratique professionnelle\n\n• Expérience managériale réussie et aptitude à gérer une équipe pluridisciplinaire de 15 à 50 personnes\n\n• Excellent sens de la communication et de la négociation, bonne intelligence relationnelle\n\n• Intérêt pour la mobilité entre différents lieux dans le canton et pour la diversité des équipes gérées\n\n• Grande capacité d’adaptation, esprit d’analyse et de synthèse\n\n• Aisance dans les statistiques et dans l’analyse des tableaux de bords de pilotage\n\n• Bonne connaissance du fonctionnement de imad est un grand atout\n\n• Connaissance du réseau sanitaire et social genevois\n\n• Capacité et intérêt pour la gestion de projet.\n\n• Délai de postulation: 17.01.2027\n\n• Entrée en fonction: à convenir\n\n• Veuillez svp joindre à votre dossier:\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes et vos certificats de travail.\n\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier.\nCe que nous offrons\n>> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\nCelles et ceux qui font l’IMAD\n>> \"cliquez ici pour rencontrer nos collaborateurs\""
-      },
-      "needsRetranslation": false,
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/imad/744000167899008-responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi",
-      "source": "imad Dedicated Parser (SmartRecruiters API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.593Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Cure a domicilio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T14:28:28.901Z",
-      "postedDate": "2026-12-18T14:28:28.901Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000167899008-responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi?oga=true",
-      "jobReqId": "744000167899008",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
-        ],
-        "en": [
-          "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
-        ],
-        "de": [
-          "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T23:38:34.065Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1204",
-      "streetAddress": "Geneva",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:51:24.593Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "imad-bbf321e0afeb",
-      "slug": "infermiere-di-riferimento-nell-assistenza-domiciliare-80-o-100-a-tempo-indeterminato-imad-geneva",
-      "slugByLocale": {
-        "it": "infermiere-di-riferimento-nell-assistenza-domiciliare-80-o-100-a-tempo-indeterminato-imad-geneva",
-        "en": "referral-nurse-in-home-care-80-or-100-permanent-imad-geneva",
-        "de": "uberweisungsschwester-in-der-hauslichen-pflege-80-oder-100-unbefristet-imad-geneva",
-        "fr": "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
-      },
-      "company": "imad",
-      "companyKey": "imad",
-      "companyDomain": "imad-ge.ch",
-      "title": "Infirmier.ère référent.e en soins à domicile / à 80 ou 100% / en CDI",
-      "titleByLocale": {
-        "it": "Infermiere di riferimento nell'assistenza domiciliare / 80 o 100% / a tempo indeterminato",
-        "en": "Referral nurse in home care / 80 or 100% / permanent",
-        "de": "Überweisungsschwester in der häuslichen Pflege / 80 oder 100 % / unbefristet",
-        "fr": "Infirmier.ère référent.e en soins à domicile / à 80 ou 100% / en CDI"
-      },
-      "description": "L’infirmier.ère intervient au domicile des patients, auprès de toute la population, toutes catégories d’âges confondues, nécessitant des soins infirmiers. La spécificité du travail à domicile est liée à l’imprévisibilité du contexte, à la nature et la variété des situations rencontrées tant sur le plan socio-économique et environnemental que psycho-physique. Les prestations s’effectuent de manière autonome, dans le respect des habitudes de vie, des croyances, des valeurs, de la culture, de l’autonomie et de l’intégrité du patient.\n Vos missions et responsabilités\n\n• Exercer un rôle de référent de situation dans le cadre du modèle des équipes de maintien à domicile et agir conformément aux principes du code déontologique professionnel infirmier\n\n• Dispenser de manière autonome et/ou sur délégation médicale des soins infirmiers personnalisés complets, de nature préventive, curative, éducative et palliative à des patients de tous âges à domicile\n\n• Organiser les démarches médico-sociales, la coordination et la collaboration avec tous les intervenants de la situation d’un patient donné, en mobilisant les ressources à disposition et en encadrant des soins effectués ou délégués aux ASSC\n\n• Travailler en interdisciplinarité et en interprofessionnalité, en respectant la mission et les objectifs institutionnels\n\n• Participer à des activités de formation et de recherche.\n\n• Bachelor en soins infirmiers ou formation jugée équivalente\n\n• Minimum deux ans d’expérience professionnelle\n\n• Connaissance du réseau de soins genevois\n\n• Aptitude au travail en autonomie ainsi qu’en équipe interdisciplinaire\n\n• Excellente capacité d’adaptation et de délégation\n\n• Sens des responsabilités et orientation solution\n\n• Mobilité indispensable (vélo en ville / marche à pied / voiture / TPG).\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes\n\n• vos certificats de travail\n\n• Nous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.\n Ce que nous offrons\n >> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\n Celles et ceux qui font l’IMAD\n >> \"cliquez ici pour rencontrer nos collaborateurs\"",
-      "descriptionByLocale": {
-        "it": "L'infermiera lavora a domicilio dei pazienti, con l'intera popolazione, di tutte le categorie di età combinate, che necessitano di cure infermieristiche. La specificità del lavoro da casa è legata all’imprevedibilità del contesto, alla natura e alla varietà delle situazioni incontrate sia a livello socio-economico che ambientale oltre che psico-fisico. Le prestazioni vengono svolte in autonomia, nel rispetto delle abitudini di vita, delle convinzioni, dei valori, della cultura, dell'autonomia e dell'integrità del paziente.\nLe tue missioni e responsabilità\n\n• Svolgere il ruolo di coordinatore delle situazioni all'interno del modello del team di assistenza domiciliare e agire in conformità con i principi del codice etico dell'infermieristica professionale\n\n• Autonomamente e/o medicamente delegato, fornisce cure infermieristiche personalizzate e completa, di natura preventiva, curativa, educativa e palliativa a pazienti di tutte le età a casa\n\n• Organizzare procedure medico-sociali, coordinamento e collaborazione con tutti gli stakeholder nella situazione di un paziente determinato, mobilitando le risorse disponibili e supervisionando le cure fornite o delegate all'ASSC\n\n• Lavorare in interdisciplinarità e collaborazione interprofessionale, rispettando la missione e gli obiettivi istituzionali\n\n• Partecipare ad attività di formazione e ricerca.\n\n• Laurea in infermieristica o formazione equivalente\n\n• Minimo due anni di esperienza professionale\n\n• Conoscenza della rete sanitaria di Ginevra\n\n• Capacità di lavorare in modo indipendente così come in un team interdisciplinare\n\n• Eccellente adattabilità e delega\n\n• Senso di responsabilità e orientamento alla soluzione\n\n• La mobilità è essenziale (ciclismo in città / a piedi / auto / TPG).\n\n• Ingresso in carica: da concordare\n\n• Si prega di allegare al file:\n• un curriculum vitae aggiornato,\n\n• una lettera di presentazione,\n\n• una copia dei tuoi diplomi\n\n• i tuoi certificati di lavoro\n\n• Consideriamo solo i file di candidatura completi\nGarantiamo la totale riservatezza nell'elaborazione del tuo file.\nCosa offriamo\n>> \"clicca qui per scoprire i benefit per i dipendenti IMAD\"\nColoro che fanno l'IMAD\n>> \"clicca qui per incontrare i nostri colleghi\"",
-        "en": "The nurse works in patients' homes, with the entire population, all age categories combined, requiring nursing care. The specificity of working from home is linked to the unpredictability of the context, to the nature and variety of situations encountered both on a socio-economic and environmental as well as psycho-physical level. The services are carried out independently, respecting the lifestyle habits, beliefs, values, culture, autonomy and integrity of the patient.\nYour missions and responsibilities\n\n• Serve as a situation coordinator within the home care team model and act in accordance with the principles of the professional nursing code of ethics\n\n• Independently and/or medically delegated provide comprehensive personalized nursing care of preventive, curative, educational, and palliative nature to patients of all ages at home\n\n• Organize medico-social procedures, coordination, and collaboration with all stakeholders in a given patient's situation, mobilizing available resources and supervising care provided or delegated to the ASSC\n\n• Work in interdisciplinarity and interprofessional collaboration, respecting the institutional mission and objectives\n\n• Participate in training and research activities.\n\n• Bachelor of nursing or equivalent training\n\n• Minimum two years of professional experience\n\n• Knowledge of the Geneva healthcare network\n\n• Ability to work independently as well as in an interdisciplinary team\n\n• Excellent adaptability and delegation\n\n• Sense of responsibility and solution orientation\n\n• Essential mobility (cycling in town / walking / car / TPG).\n\n• Entry into office: to be agreed\n\n• Please attach to your file:\n• an up-to-date curriculum vitae,\n\n• a cover letter,\n\n• a copy of your diplomas\n\n• your work certificates\n\n• We only consider complete application files\nWe guarantee you complete confidentiality in handling your file.\nWhat we offer\n>> \"click here to learn about IMAD employee benefits\"\nThose who make the IMAD\n>> \"click here to meet our colleagues\"",
-        "de": "Die Krankenschwester arbeitet in den Häusern der Patienten, wobei die gesamte Bevölkerung aller Altersgruppen pflegebedürftig ist. Die Besonderheit der Arbeit von zu Hause aus hängt mit der Unvorhersehbarkeit des Kontexts sowie der Art und Vielfalt der Situationen zusammen, denen man sowohl auf sozioökonomischer und ökologischer als auch auf psychophysischer Ebene begegnet. Die Leistungen werden unabhängig und unter Berücksichtigung der Lebensgewohnheiten, Überzeugungen, Werte, Kultur, Autonomie und Integrität des Patienten durchgeführt.\nIhre Aufgaben und Verantwortlichkeiten\n\n• Fungieren Sie als Situationskoordinator im Modell des häuslichen Pflegeteams und handeln Sie im Einklang mit den Prinzipien des professionellen Verhaltenskodex für Pflege\n\n• Unabhängig und/oder medizinisch delegiert bieten umfassende, personalisierte Pflegeversorgung präventiver, kurativer, pädagogischer und palliativer Natur für Patienten jeden Alters zu Hause\n\n• Organisieren Sie medizinisch-soziale Verfahren, Koordination und Zusammenarbeit mit allen Beteiligten in der jeweiligen Patientensituation, mobilisieren Sie verfügbare Ressourcen und überwachen Sie die Versorgung, die dem ASSC erbracht oder übertragen wird\n\n• Arbeit in Interdisziplinarität und interberuflicher Zusammenarbeit unter Respekt vor institutioneller Mission und Zielen\n\n• An Schulungs- und Forschungsaktivitäten teilnehmen.\n\n• Bachelor of Nursing oder eine gleichwertige Ausbildung\n\n• Mindestens zwei Jahre Berufserfahrung\n\n• Kenntnis des Genfer Gesundheitsnetzwerks\n\n• Fähigkeit, sowohl unabhängig als auch in einem interdisziplinären Team zu arbeiten\n\n• Ausgezeichnete Anpassungsfähigkeit und Delegation\n\n• Verantwortungsbewusstsein und Lösungsorientierung\n\n• Grundlegende Mobilität (Radfahren in der Stadt / Gehen / Auto / TPG).\n\n• Amtsantritt: nach Absprache\n\n• Bitte fügen Sie Ihrer Datei Folgendes bei:\n• ein aktueller Lebenslauf,\n\n• ein Anschreiben,\n\n• eine Kopie Ihrer Diplome\n\n• Ihre Arbeitszeugnisse\n\n• Wir berücksichtigen ausschließlich vollständige Bewerbungsunterlagen\nWir garantieren absolute Vertraulichkeit bei der Bearbeitung Ihrer Akte.\nWas wir bieten\n>> „Klicken Sie hier, um mehr über die Vorteile für IMAD-Mitarbeiter zu erfahren“\nDiejenigen, die IMAD machen\n>> „Klicken Sie hier, um unsere Kollegen zu treffen“",
-        "fr": "L’infirmier.ère intervient au domicile des patients, auprès de toute la population, toutes catégories d’âges confondues, nécessitant des soins infirmiers. La spécificité du travail à domicile est liée à l’imprévisibilité du contexte, à la nature et la variété des situations rencontrées tant sur le plan socio-économique et environnemental que psycho-physique. Les prestations s’effectuent de manière autonome, dans le respect des habitudes de vie, des croyances, des valeurs, de la culture, de l’autonomie et de l’intégrité du patient.\nVos missions et responsabilités\n\n• Exercer un rôle de référent de situation dans le cadre du modèle des équipes de maintien à domicile et agir conformément aux principes du code déontologique professionnel infirmier\n\n• Dispenser de manière autonome et/ou sur délégation médicale des soins infirmiers personnalisés complets, de nature préventive, curative, éducative et palliative à des patients de tous âges à domicile\n\n• Organiser les démarches médico-sociales, la coordination et la collaboration avec tous les intervenants de la situation d’un patient donné, en mobilisant les ressources à disposition et en encadrant des soins effectués ou délégués aux ASSC\n\n• Travailler en interdisciplinarité et en interprofessionnalité, en respectant la mission et les objectifs institutionnels\n\n• Participer à des activités de formation et de recherche.\n\n• Bachelor en soins infirmiers ou formation jugée équivalente\n\n• Minimum deux ans d’expérience professionnelle\n\n• Connaissance du réseau de soins genevois\n\n• Aptitude au travail en autonomie ainsi qu’en équipe interdisciplinaire\n\n• Excellente capacité d’adaptation et de délégation\n\n• Sens des responsabilités et orientation solution\n\n• Mobilité indispensable (vélo en ville / marche à pied / voiture / TPG).\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes\n\n• vos certificats de travail\n\n• Nous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier.\nCe que nous offrons\n>> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\nCelles et ceux qui font l’IMAD\n>> \"cliquez ici pour rencontrer nos collaborateurs\""
-      },
-      "needsRetranslation": false,
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/imad/744000166967899-infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi",
-      "source": "imad Dedicated Parser (SmartRecruiters API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.590Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Cure a domicilio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-14T14:48:22.867Z",
-      "postedDate": "2026-12-14T14:48:22.867Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000166967899-infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi?oga=true",
-      "jobReqId": "744000166967899",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Laurea in infermieristica o formazione equivalente",
-          "Minimo due anni di esperienza professionale"
-        ],
-        "en": [
-          "Minimum two years of professional experience",
-          "Excellent adaptability and delegation"
-        ]
-      },
-      "previousSlugs": [
-        "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
-        ],
-        "en": [
-          "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
-        ],
-        "de": [
-          "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
-        ]
-      },
-      "firstSeenAt": "2026-11-12T21:36:19.636Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1204",
-      "streetAddress": "Geneva",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:51:24.590Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "imad-7af4ace51c08",
-      "slug": "responsabile-di-team-multidisciplinare-per-l-assistenza-domiciliare-a-tempo-pieno-a-tempo-indeterminato-imad-geneva",
-      "slugByLocale": {
-        "it": "responsabile-di-team-multidisciplinare-per-l-assistenza-domiciliare-a-tempo-pieno-a-tempo-indeterminato-imad-geneva",
-        "en": "multidisciplinary-team-leader-for-home-care-full-time-permanent-contract-imad-geneva",
-        "de": "leiter-eines-multidisziplinaren-teams-fur-hausliche-pflege-100-festanstellung-imad-geneva",
-        "fr": "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
-      },
-      "company": "imad",
-      "companyKey": "imad",
-      "companyDomain": "imad-ge.ch",
-      "title": "Responsable d'équipe pluridisciplinaire de maintien à domicile / à 100% / en CDI",
-      "titleByLocale": {
-        "it": "Responsabile di team multidisciplinare per l'assistenza domiciliare / a tempo pieno / a tempo indeterminato",
-        "en": "Multidisciplinary Team Leader for Home Care / Full-time / Permanent contract",
-        "de": "Leiter eines multidisziplinären Teams für häusliche Pflege / 100 % / Festanstellung",
-        "fr": "Responsable d'équipe pluridisciplinaire de maintien à domicile / à 100% / en CDI"
-      },
-      "description": "La direction des opérations (DOP) regroupe notamment quatre centres de maintien à domicile (CMD), le Centre des pratiques interprofessionnelles et des pôles cliniques (CPIPC), le Centre de l'hospitalisation à domicile (CHAD) ainsi que l'Unité recherche et développement et la Direction santé digitale et organisation métier.\n Rattachés hiérarchiquement à ses différentes directions, les responsables d’équipe pluridisciplinaire ont sous leur responsabilité directe de trente à cinquante collaborateurs et les clients IMAD répartis selon leurs lieux de domicile et/ou la spécificité de l’équipe.\n Vos missions et responsabilités\n\n• Promouvoir une orientation clientèle dans toutes les actions entreprises, grâce à une approche de prise en charge pluridisciplinaire\n\n• Par délégation du directeur du centre de maintien à domicile (CMD) et dans le cadre des politiques définies par l’institution, diriger et coordonner les activités d'une équipe au sein d’une antenne\n\n• Garantir la qualité des prestations délivrées à la clientèle IMAD\n\n• Assurer l'application des procédures de fonctionnement de l'équipe de l'antenne, telles que définies par l’institution\n\n• Gérer le personnel dans le respect des principes et des règles de la politique des ressources humaines définie par l'institution, conformément à la loi B 5 05 et son règlement d'application\n\n• Assurer dans la gestion quotidienne le bon fonctionnement de l'antenne de maintien à domicile, en coordination avec les membres de la direction du CMD et en interaction avec les équipes en charge des prestations centralisées\n\n• Participer aux projets institutionnels et à leur mise en œuvre.\n\n• Bachelor HES-SO en soins infirmiers ou formation jugée équivalente avec au minimum 5 ans de pratique professionnelle\n\n• Formation post grade en management est un atout\n\n• Expérience managériale réussie et aptitude à gérer une équipe pluridisciplinaire de 30 à 50 personnes\n\n• Aisance dans les statistiques et dans l’analyse des tableaux de bords de pilotage\n\n• Excellent sens de la communication et de la négociation, bonne intelligence relationnelle\n\n• Grande capacité d’adaptation, esprit d’analyse et de synthèse\n\n• Bonne connaissance du fonctionnement de l'IMAD est un atout\n\n• Connaissance du réseau sanitaire et social genevois\n\n• Capacité et intérêt pour la gestion de projet.\n\n• Délai de postulation : 10.01.2027\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour\n\n• une lettre de motivation\n\n• une copie de vos diplômes et vos certificats de travail\n\nNous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.\n Ce que nous offrons\n >> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\n Celles et ceux qui font l’IMAD\n >> \"cliquez ici pour rencontrer nos collaborateurs\"",
-      "descriptionByLocale": {
-        "it": "La Direzione delle Operazioni (DOP) comprende quattro centri di assistenza domestica (CMD), il Centro per le Pratiche Interprofessionali e i Punti Clinici (CPIPC), il Centro per l'Ospitalizzazione domestica (CHAD), l'Unità di Ricerca e Sviluppo e la Direzione Digital Health and Business Organization.\nCollegati gerarchicamente ai suoi vari direttori, i team manager multidisciplinari hanno sotto la loro responsabilità diretta tra trenta e cinquanta dipendenti e clienti IMAD divisi in base al loro luogo di residenza e/o alla specificità del team.\nLe vostre missioni e responsabilità\n\n• Promuovere l'orientamento del cliente in tutte le azioni intraprese, attraverso un approccio multidisciplinare della gestione\n\n• Per delega del Direttore del Centro di assistenza domestica (CMD) e nell'ambito delle politiche definite dall'istituzione, guidare e coordinare le attività di un team all'interno di un'antenna\n\n• Garantire la qualità dei servizi clienti IMAD\n\n• Assicurare l'applicazione delle procedure operative del team antenna come definito dall'istituzione\n\n• Gestione del personale secondo i principi e le regole della politica delle risorse umane definita dall'istituzione in conformità con la legge B 5 05 e le sue norme di attuazione\n\n• Assicurare il corretto funzionamento dell'antenna di supporto domestico nella gestione quotidiana, in coordinamento con la gestione CMD e in interazione con i team di servizi centralizzati\n\n• Partecipano a progetti istituzionali e alla loro attuazione.\n\n• HES-SO Bachelor of Infermieristica o formazione equivalente con un minimo di 5 anni di pratica professionale\n\n• Formazione post-laurea nella gestione è un bene\n\n• Esperienza manageriale di successo e capacità di gestire un team multidisciplinare di 30 a 50 persone\n\n• Adeguatezza nelle statistiche e nell'analisi delle dashboard dello sterzo\n\n• Eccellente senso di comunicazione e negoziazione, buona intelligenza relazionale\n\n• Alta adattabilità, analisi e sintesi\n\n• Buona conoscenza di come funziona IMAD è un bene\n\n• Conoscenza della salute e della rete sociale di Ginevra\n\n• Capacità e interesse nella gestione dei progetti.\n\n• Termine ultimo per l'applicazione: 10.01.2027\n\n• Entrata in ufficio: da concordare\n\n• Si prega di allegare al file:\n• un curriculum vitae aggiornato\n\n• una lettera di copertura\n\n• copia dei diplomi e certificati di lavoro\n\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.\nCosa offriamo\n> \"cliccate qui per conoscere i vantaggi collaborativi di IMAD\"\nColoro che fanno IMAD\n> \"cliccate qui per incontrare i nostri dipendenti\"",
-        "en": "The Directorate of Operations (DOP) includes four home care centres (CMD), the Centre for Interprofessional Practices and Clinical Points (CPIPC), the Centre for Home Hospitalization (CHAD), the Research and Development Unit and the Digital Health and Business Organization Directorate.\nLinked hierarchically to its various directorates, multidisciplinary team managers have under their direct responsibility between thirty and fifty employees and IMAD clients divided according to their place of residence and/or the specificity of the team.\nYour missions and responsibilities\n\n• Promote customer orientation in all actions undertaken, through a multidisciplinary approach of management\n\n• By delegation from the Director of the Home Care Centre (CMD) and within the framework of the policies defined by the institution, lead and coordinate the activities of a team within an antenna\n\n• Ensuring the quality of IMAD customer services\n\n• Ensure the application of the operating procedures of the antenna team as defined by the institution\n\n• Managing staff in accordance with the principles and rules of the human resources policy defined by the institution in accordance with Law B 5 05 and its implementing regulations\n\n• Ensure the proper functioning of the home support antenna in daily management, in coordination with CMD management and in interaction with centralized services teams\n\n• Participate in institutional projects and their implementation.\n\n• HES-SO Bachelor of Nursing or equivalent training with a minimum of 5 years of professional practice\n\n• Post-graduate training in management is an asset\n\n• Successful managerial experience and ability to manage a multidisciplinary team of 30 to 50 people\n\n• Adequacy in statistics and analysis of steering dashboards\n\n• Excellent sense of communication and negotiation, good relational intelligence\n\n• High adaptability, analysis and synthesis\n\n• Good knowledge of how IMAD works is an asset\n\n• Knowledge of the Geneva health and social network\n\n• Capacity and interest in project management.\n\n• Deadline for application: 10.01.2027\n\n• Entry into office: to be agreed\n\n• Please attach to your file:\n• an updated curriculum vitae\n\n• a cover letter\n\n• a copy of your diplomas and work certificates\n\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.\nWhat We Offer\n>> \"click here to know the collaborative benefits of IMAD\"\nThose who do IMAD\n>> \"click here to meet our employees\"",
-        "de": "Die Direktion für Operationen (DOP) umfasst vier häusliche Pflegezentren (CMD), das Zentrum für interprofessionelle Praktiken und klinische Punkte (CPIPC), das Zentrum für häusliche Hospitalisierung (CHAD), die Forschungs- und Entwicklungsabteilung und die Direktion für digitale Gesundheit und Unternehmensorganisation.\nMultidisziplinäre Teammanager, die hierarchisch mit ihren verschiedenen Direktionen verbunden sind, haben unter ihrer direkten Verantwortung zwischen dreißig und fünfzig Mitarbeiter und IMAD-Kunden, die nach ihrem Wohnort und / oder der Spezifität des Teams aufgeteilt sind.\nIhre Missionen und Verantwortlichkeiten\n\n• Förderung der Kundenorientierung bei allen durchgeführten Maßnahmen durch einen multidisziplinären Managementansatz\n\n• Durch Delegation des Direktors des Home Care Centre (CMD) und im Rahmen der von der Institution festgelegten Richtlinien, leiten und koordinieren Sie die Aktivitäten eines Teams innerhalb einer Antenne\n\n• Sicherstellung der Qualität des IMAD-Kundenservice\n\n• Gewährleistung der Anwendung der von der Einrichtung festgelegten Betriebsverfahren des Antennenteams\n\n• Leitung des Personals gemäß den Grundsätzen und Regeln der Personalpolitik, die das Organ gemäß Gesetz B 5 05 und seinen Durchführungsbestimmungen festgelegt hat\n\n• Gewährleistung des ordnungsgemäßen Funktionierens der Heimantenne im täglichen Management, in Abstimmung mit dem CMD-Management und in Interaktion mit zentralisierten Serviceteams\n\n• Teilnahme an institutionellen Projekten und deren Umsetzung.\n\n• HES-SO Bachelor of Nursing oder gleichwertige Ausbildung mit mindestens 5 Jahren Berufspraxis\n\n• Postgraduierten-Training in Management ist ein Asset\n\n• Erfolgreiche Führungserfahrung und Fähigkeit, ein multidisziplinäres Team von 30 bis 50 Personen zu leiten\n\n• Angemessenheit der Statistiken und der Analyse der Lenkarmaturenbretter\n\n• Ausgezeichneter Sinn für Kommunikation und Verhandlung, gute relationale Intelligenz\n\n• Hohe Anpassungsfähigkeit, Analyse und Synthese\n\n• Gute Kenntnisse darüber, wie IMAD funktioniert, sind ein Vorteil\n\n• Kenntnisse des Genfer Gesundheits- und Sozialnetzwerks\n\n• Kapazität und Interesse am Projektmanagement.\n\n• Antragsfrist: 10.01.2027\n\n• Amtsantritt: noch zu vereinbaren\n\n• Bitte fügen Sie Ihrer Datei bei:\n• aktualisierter Lebenslauf\n\n• ein Anschreiben\n\n• eine Kopie Ihrer Diplome und Arbeitszertifikate\n\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.\nWas wir anbieten\n>> \"Klicken Sie hier, um die kollaborativen Vorteile von IMAD zu erfahren\"\nDiejenigen, die imad tun\n>> \"Klicken Sie hier, um unsere Mitarbeiter zu treffen\"",
-        "fr": "La direction des opérations (DOP) regroupe notamment quatre centres de maintien à domicile (CMD), le Centre des pratiques interprofessionnelles et des pôles cliniques (CPIPC), le Centre de l'hospitalisation à domicile (CHAD) ainsi que l'Unité recherche et développement et la Direction santé digitale et organisation métier.\nRattachés hiérarchiquement à ses différentes directions, les responsables d’équipe pluridisciplinaire ont sous leur responsabilité directe de trente à cinquante collaborateurs et les clients IMAD répartis selon leurs lieux de domicile et/ou la spécificité de l’équipe.\nVos missions et responsabilités\n\n• Promouvoir une orientation clientèle dans toutes les actions entreprises, grâce à une approche de prise en charge pluridisciplinaire\n\n• Par délégation du directeur du centre de maintien à domicile (CMD) et dans le cadre des politiques définies par l’institution, diriger et coordonner les activités d'une équipe au sein d’une antenne\n\n• Garantir la qualité des prestations délivrées à la clientèle IMAD\n\n• Assurer l'application des procédures de fonctionnement de l'équipe de l'antenne, telles que définies par l’institution\n\n• Gérer le personnel dans le respect des principes et des règles de la politique des ressources humaines définie par l'institution, conformément à la loi B 5 05 et son règlement d'application\n\n• Assurer dans la gestion quotidienne le bon fonctionnement de l'antenne de maintien à domicile, en coordination avec les membres de la direction du CMD et en interaction avec les équipes en charge des prestations centralisées\n\n• Participer aux projets institutionnels et à leur mise en œuvre.\n\n• Bachelor HES-SO en soins infirmiers ou formation jugée équivalente avec au minimum 5 ans de pratique professionnelle\n\n• Formation post grade en management est un atout\n\n• Expérience managériale réussie et aptitude à gérer une équipe pluridisciplinaire de 30 à 50 personnes\n\n• Aisance dans les statistiques et dans l’analyse des tableaux de bords de pilotage\n\n• Excellent sens de la communication et de la négociation, bonne intelligence relationnelle\n\n• Grande capacité d’adaptation, esprit d’analyse et de synthèse\n\n• Bonne connaissance du fonctionnement de l'IMAD est un atout\n\n• Connaissance du réseau sanitaire et social genevois\n\n• Capacité et intérêt pour la gestion de projet.\n\n• Délai de postulation : 10.01.2027\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour\n\n• une lettre de motivation\n\n• une copie de vos diplômes et vos certificats de travail\n\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier.\nCe que nous offrons\n>> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\nCelles et ceux qui font l’IMAD\n>> \"cliquez ici pour rencontrer nos collaborateurs\""
-      },
-      "needsRetranslation": false,
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/imad/744000167604744-responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi",
-      "source": "imad Dedicated Parser (SmartRecruiters API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.589Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Cure a domicilio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-17T07:56:41.755Z",
-      "postedDate": "2026-12-17T07:56:41.755Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000167604744-responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi?oga=true",
-      "jobReqId": "744000167604744",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
-        ],
-        "en": [
-          "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
-        ],
-        "de": [
-          "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
-        ]
-      },
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1204",
-      "streetAddress": "Geneva",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:51:24.589Z",
+      "validThrough": "2027-01-24T21:36:53.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -899,7 +547,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000167099578-auxiliaire-de-sante-a-domicile-de-60-a-100-en-cdi",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:51:24.587Z",
+      "crawledAt": "2026-12-25T21:36:53.213Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -971,7 +619,359 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:51:24.587Z",
+      "validThrough": "2027-03-15T21:36:53.213Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "imad-7af4ace51c08",
+      "slug": "responsabile-di-team-multidisciplinare-per-l-assistenza-domiciliare-a-tempo-pieno-a-tempo-indeterminato-imad-geneva",
+      "slugByLocale": {
+        "it": "responsabile-di-team-multidisciplinare-per-l-assistenza-domiciliare-a-tempo-pieno-a-tempo-indeterminato-imad-geneva",
+        "en": "multidisciplinary-team-leader-for-home-care-full-time-permanent-contract-imad-geneva",
+        "de": "leiter-eines-multidisziplinaren-teams-fur-hausliche-pflege-100-festanstellung-imad-geneva",
+        "fr": "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
+      },
+      "company": "imad",
+      "companyKey": "imad",
+      "companyDomain": "imad-ge.ch",
+      "title": "Responsable d'équipe pluridisciplinaire de maintien à domicile / à 100% / en CDI",
+      "titleByLocale": {
+        "it": "Responsabile di team multidisciplinare per l'assistenza domiciliare / a tempo pieno / a tempo indeterminato",
+        "en": "Multidisciplinary Team Leader for Home Care / Full-time / Permanent contract",
+        "de": "Leiter eines multidisziplinären Teams für häusliche Pflege / 100 % / Festanstellung",
+        "fr": "Responsable d'équipe pluridisciplinaire de maintien à domicile / à 100% / en CDI"
+      },
+      "description": "La direction des opérations (DOP) regroupe notamment quatre centres de maintien à domicile (CMD), le Centre des pratiques interprofessionnelles et des pôles cliniques (CPIPC), le Centre de l'hospitalisation à domicile (CHAD) ainsi que l'Unité recherche et développement et la Direction santé digitale et organisation métier.\n Rattachés hiérarchiquement à ses différentes directions, les responsables d’équipe pluridisciplinaire ont sous leur responsabilité directe de trente à cinquante collaborateurs et les clients IMAD répartis selon leurs lieux de domicile et/ou la spécificité de l’équipe.\n Vos missions et responsabilités\n\n• Promouvoir une orientation clientèle dans toutes les actions entreprises, grâce à une approche de prise en charge pluridisciplinaire\n\n• Par délégation du directeur du centre de maintien à domicile (CMD) et dans le cadre des politiques définies par l’institution, diriger et coordonner les activités d'une équipe au sein d’une antenne\n\n• Garantir la qualité des prestations délivrées à la clientèle IMAD\n\n• Assurer l'application des procédures de fonctionnement de l'équipe de l'antenne, telles que définies par l’institution\n\n• Gérer le personnel dans le respect des principes et des règles de la politique des ressources humaines définie par l'institution, conformément à la loi B 5 05 et son règlement d'application\n\n• Assurer dans la gestion quotidienne le bon fonctionnement de l'antenne de maintien à domicile, en coordination avec les membres de la direction du CMD et en interaction avec les équipes en charge des prestations centralisées\n\n• Participer aux projets institutionnels et à leur mise en œuvre.\n\n• Bachelor HES-SO en soins infirmiers ou formation jugée équivalente avec au minimum 5 ans de pratique professionnelle\n\n• Formation post grade en management est un atout\n\n• Expérience managériale réussie et aptitude à gérer une équipe pluridisciplinaire de 30 à 50 personnes\n\n• Aisance dans les statistiques et dans l’analyse des tableaux de bords de pilotage\n\n• Excellent sens de la communication et de la négociation, bonne intelligence relationnelle\n\n• Grande capacité d’adaptation, esprit d’analyse et de synthèse\n\n• Bonne connaissance du fonctionnement de l'IMAD est un atout\n\n• Connaissance du réseau sanitaire et social genevois\n\n• Capacité et intérêt pour la gestion de projet.\n\n• Délai de postulation : 10.01.2027\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour\n\n• une lettre de motivation\n\n• une copie de vos diplômes et vos certificats de travail\n\nNous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.\n Ce que nous offrons\n >> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\n Celles et ceux qui font l’IMAD\n >> \"cliquez ici pour rencontrer nos collaborateurs\"",
+      "descriptionByLocale": {
+        "it": "La Direzione delle Operazioni (DOP) comprende quattro centri di assistenza domestica (CMD), il Centro per le Pratiche Interprofessionali e i Punti Clinici (CPIPC), il Centro per l'Ospitalizzazione domestica (CHAD), l'Unità di Ricerca e Sviluppo e la Direzione Digital Health and Business Organization.\nCollegati gerarchicamente ai suoi vari direttori, i team manager multidisciplinari hanno sotto la loro responsabilità diretta tra trenta e cinquanta dipendenti e clienti IMAD divisi in base al loro luogo di residenza e/o alla specificità del team.\nLe vostre missioni e responsabilità\n\n• Promuovere l'orientamento del cliente in tutte le azioni intraprese, attraverso un approccio multidisciplinare della gestione\n\n• Per delega del Direttore del Centro di assistenza domestica (CMD) e nell'ambito delle politiche definite dall'istituzione, guidare e coordinare le attività di un team all'interno di un'antenna\n\n• Garantire la qualità dei servizi clienti IMAD\n\n• Assicurare l'applicazione delle procedure operative del team antenna come definito dall'istituzione\n\n• Gestione del personale secondo i principi e le regole della politica delle risorse umane definita dall'istituzione in conformità con la legge B 5 05 e le sue norme di attuazione\n\n• Assicurare il corretto funzionamento dell'antenna di supporto domestico nella gestione quotidiana, in coordinamento con la gestione CMD e in interazione con i team di servizi centralizzati\n\n• Partecipano a progetti istituzionali e alla loro attuazione.\n\n• HES-SO Bachelor of Infermieristica o formazione equivalente con un minimo di 5 anni di pratica professionale\n\n• Formazione post-laurea nella gestione è un bene\n\n• Esperienza manageriale di successo e capacità di gestire un team multidisciplinare di 30 a 50 persone\n\n• Adeguatezza nelle statistiche e nell'analisi delle dashboard dello sterzo\n\n• Eccellente senso di comunicazione e negoziazione, buona intelligenza relazionale\n\n• Alta adattabilità, analisi e sintesi\n\n• Buona conoscenza di come funziona IMAD è un bene\n\n• Conoscenza della salute e della rete sociale di Ginevra\n\n• Capacità e interesse nella gestione dei progetti.\n\n• Termine ultimo per l'applicazione: 10.01.2027\n\n• Entrata in ufficio: da concordare\n\n• Si prega di allegare al file:\n• un curriculum vitae aggiornato\n\n• una lettera di copertura\n\n• copia dei diplomi e certificati di lavoro\n\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.\nCosa offriamo\n> \"cliccate qui per conoscere i vantaggi collaborativi di IMAD\"\nColoro che fanno IMAD\n> \"cliccate qui per incontrare i nostri dipendenti\"",
+        "en": "The Directorate of Operations (DOP) includes four home care centres (CMD), the Centre for Interprofessional Practices and Clinical Points (CPIPC), the Centre for Home Hospitalization (CHAD), the Research and Development Unit and the Digital Health and Business Organization Directorate.\nLinked hierarchically to its various directorates, multidisciplinary team managers have under their direct responsibility between thirty and fifty employees and IMAD clients divided according to their place of residence and/or the specificity of the team.\nYour missions and responsibilities\n\n• Promote customer orientation in all actions undertaken, through a multidisciplinary approach of management\n\n• By delegation from the Director of the Home Care Centre (CMD) and within the framework of the policies defined by the institution, lead and coordinate the activities of a team within an antenna\n\n• Ensuring the quality of IMAD customer services\n\n• Ensure the application of the operating procedures of the antenna team as defined by the institution\n\n• Managing staff in accordance with the principles and rules of the human resources policy defined by the institution in accordance with Law B 5 05 and its implementing regulations\n\n• Ensure the proper functioning of the home support antenna in daily management, in coordination with CMD management and in interaction with centralized services teams\n\n• Participate in institutional projects and their implementation.\n\n• HES-SO Bachelor of Nursing or equivalent training with a minimum of 5 years of professional practice\n\n• Post-graduate training in management is an asset\n\n• Successful managerial experience and ability to manage a multidisciplinary team of 30 to 50 people\n\n• Adequacy in statistics and analysis of steering dashboards\n\n• Excellent sense of communication and negotiation, good relational intelligence\n\n• High adaptability, analysis and synthesis\n\n• Good knowledge of how IMAD works is an asset\n\n• Knowledge of the Geneva health and social network\n\n• Capacity and interest in project management.\n\n• Deadline for application: 10.01.2027\n\n• Entry into office: to be agreed\n\n• Please attach to your file:\n• an updated curriculum vitae\n\n• a cover letter\n\n• a copy of your diplomas and work certificates\n\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.\nWhat We Offer\n>> \"click here to know the collaborative benefits of IMAD\"\nThose who do IMAD\n>> \"click here to meet our employees\"",
+        "de": "Die Direktion für Operationen (DOP) umfasst vier häusliche Pflegezentren (CMD), das Zentrum für interprofessionelle Praktiken und klinische Punkte (CPIPC), das Zentrum für häusliche Hospitalisierung (CHAD), die Forschungs- und Entwicklungsabteilung und die Direktion für digitale Gesundheit und Unternehmensorganisation.\nMultidisziplinäre Teammanager, die hierarchisch mit ihren verschiedenen Direktionen verbunden sind, haben unter ihrer direkten Verantwortung zwischen dreißig und fünfzig Mitarbeiter und IMAD-Kunden, die nach ihrem Wohnort und / oder der Spezifität des Teams aufgeteilt sind.\nIhre Missionen und Verantwortlichkeiten\n\n• Förderung der Kundenorientierung bei allen durchgeführten Maßnahmen durch einen multidisziplinären Managementansatz\n\n• Durch Delegation des Direktors des Home Care Centre (CMD) und im Rahmen der von der Institution festgelegten Richtlinien, leiten und koordinieren Sie die Aktivitäten eines Teams innerhalb einer Antenne\n\n• Sicherstellung der Qualität des IMAD-Kundenservice\n\n• Gewährleistung der Anwendung der von der Einrichtung festgelegten Betriebsverfahren des Antennenteams\n\n• Leitung des Personals gemäß den Grundsätzen und Regeln der Personalpolitik, die das Organ gemäß Gesetz B 5 05 und seinen Durchführungsbestimmungen festgelegt hat\n\n• Gewährleistung des ordnungsgemäßen Funktionierens der Heimantenne im täglichen Management, in Abstimmung mit dem CMD-Management und in Interaktion mit zentralisierten Serviceteams\n\n• Teilnahme an institutionellen Projekten und deren Umsetzung.\n\n• HES-SO Bachelor of Nursing oder gleichwertige Ausbildung mit mindestens 5 Jahren Berufspraxis\n\n• Postgraduierten-Training in Management ist ein Asset\n\n• Erfolgreiche Führungserfahrung und Fähigkeit, ein multidisziplinäres Team von 30 bis 50 Personen zu leiten\n\n• Angemessenheit der Statistiken und der Analyse der Lenkarmaturenbretter\n\n• Ausgezeichneter Sinn für Kommunikation und Verhandlung, gute relationale Intelligenz\n\n• Hohe Anpassungsfähigkeit, Analyse und Synthese\n\n• Gute Kenntnisse darüber, wie IMAD funktioniert, sind ein Vorteil\n\n• Kenntnisse des Genfer Gesundheits- und Sozialnetzwerks\n\n• Kapazität und Interesse am Projektmanagement.\n\n• Antragsfrist: 10.01.2027\n\n• Amtsantritt: noch zu vereinbaren\n\n• Bitte fügen Sie Ihrer Datei bei:\n• aktualisierter Lebenslauf\n\n• ein Anschreiben\n\n• eine Kopie Ihrer Diplome und Arbeitszertifikate\n\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.\nWas wir anbieten\n>> \"Klicken Sie hier, um die kollaborativen Vorteile von IMAD zu erfahren\"\nDiejenigen, die imad tun\n>> \"Klicken Sie hier, um unsere Mitarbeiter zu treffen\"",
+        "fr": "La direction des opérations (DOP) regroupe notamment quatre centres de maintien à domicile (CMD), le Centre des pratiques interprofessionnelles et des pôles cliniques (CPIPC), le Centre de l'hospitalisation à domicile (CHAD) ainsi que l'Unité recherche et développement et la Direction santé digitale et organisation métier.\nRattachés hiérarchiquement à ses différentes directions, les responsables d’équipe pluridisciplinaire ont sous leur responsabilité directe de trente à cinquante collaborateurs et les clients IMAD répartis selon leurs lieux de domicile et/ou la spécificité de l’équipe.\nVos missions et responsabilités\n\n• Promouvoir une orientation clientèle dans toutes les actions entreprises, grâce à une approche de prise en charge pluridisciplinaire\n\n• Par délégation du directeur du centre de maintien à domicile (CMD) et dans le cadre des politiques définies par l’institution, diriger et coordonner les activités d'une équipe au sein d’une antenne\n\n• Garantir la qualité des prestations délivrées à la clientèle IMAD\n\n• Assurer l'application des procédures de fonctionnement de l'équipe de l'antenne, telles que définies par l’institution\n\n• Gérer le personnel dans le respect des principes et des règles de la politique des ressources humaines définie par l'institution, conformément à la loi B 5 05 et son règlement d'application\n\n• Assurer dans la gestion quotidienne le bon fonctionnement de l'antenne de maintien à domicile, en coordination avec les membres de la direction du CMD et en interaction avec les équipes en charge des prestations centralisées\n\n• Participer aux projets institutionnels et à leur mise en œuvre.\n\n• Bachelor HES-SO en soins infirmiers ou formation jugée équivalente avec au minimum 5 ans de pratique professionnelle\n\n• Formation post grade en management est un atout\n\n• Expérience managériale réussie et aptitude à gérer une équipe pluridisciplinaire de 30 à 50 personnes\n\n• Aisance dans les statistiques et dans l’analyse des tableaux de bords de pilotage\n\n• Excellent sens de la communication et de la négociation, bonne intelligence relationnelle\n\n• Grande capacité d’adaptation, esprit d’analyse et de synthèse\n\n• Bonne connaissance du fonctionnement de l'IMAD est un atout\n\n• Connaissance du réseau sanitaire et social genevois\n\n• Capacité et intérêt pour la gestion de projet.\n\n• Délai de postulation : 10.01.2027\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour\n\n• une lettre de motivation\n\n• une copie de vos diplômes et vos certificats de travail\n\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier.\nCe que nous offrons\n>> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\nCelles et ceux qui font l’IMAD\n>> \"cliquez ici pour rencontrer nos collaborateurs\""
+      },
+      "needsRetranslation": false,
+      "location": "Geneva",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/imad/744000167604744-responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi",
+      "source": "imad Dedicated Parser (SmartRecruiters API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T21:36:53.212Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Cure a domicilio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-17T07:56:41.755Z",
+      "postedDate": "2026-12-17T07:56:41.755Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000167604744-responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi?oga=true",
+      "jobReqId": "744000167604744",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
+        ],
+        "en": [
+          "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
+        ],
+        "de": [
+          "responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi-imad-geneva"
+        ]
+      },
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1204",
+      "streetAddress": "Geneva",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-17T21:36:53.212Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "imad-d065ded7af80",
+      "slug": "coordinatore-sociale-nell-iepa-edificio-della-riva-destra-100-con-contratti-a-tempo-determinato-percorso-sociale",
+      "slugByLocale": {
+        "it": "coordinatore-sociale-nell-iepa-edificio-della-riva-destra-100-con-contratti-a-tempo-determinato-percorso-sociale",
+        "en": "social-coordinator-in-iepa-right-bank-building-100-on-permanent-contract-desired-social-career-path-imad-geneva",
+        "de": "sozialkoordinator-im-iepa-gebaude-am-rechten-ufer-100-mit-unbefristetem-vertrag-gewunschter-sozialer-karriereweg-imad",
+        "fr": "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
+      },
+      "company": "imad",
+      "companyKey": "imad",
+      "companyDomain": "imad-ge.ch",
+      "title": "Coordinateur.trice sociale.e en IEPA (immeuble rive droite) / à 100% / en CDI (Parcours social souhaité)",
+      "titleByLocale": {
+        "it": "Coordinatore sociale nell'IEPA (edificio della riva destra) / 100% / con contratti a tempo determinato (percorso sociale desiderato)",
+        "en": "Social coordinator in IEPA (right bank building) / 100% / on permanent contract (desired social career path)",
+        "de": "Sozialkoordinator im IEPA (Gebäude am rechten Ufer) / 100 % / mit unbefristetem Vertrag (gewünschter sozialer Karriereweg)",
+        "fr": "Coordinateur.trice sociale.e en IEPA (immeuble rive droite) / à 100% / en CDI (Parcours social souhaité)"
+      },
+      "description": "Les immeubles avec encadrement pour personnes âgées (IEPA) regroupent des logements indépendants, dont les personnes âgées sont locataires à part entière, ainsi que des locaux communs pour différentes activités d'animation, leur permettant de rester autonome dans un environnement sécurisé.\n Vos missions et responsabilités\n\n• Veiller à la sécurité et au bien-être des locataires en prenant les dispositions nécessaires\n\n• Organiser la vie collective au sein de l’immeuble et assurer des prestations d’animation\n\n• Apporter une aide sociale et administrative aux locataires qui le demandent (ex : assurer l’accès des locataires aux droits sociaux, les aider dans leur gestion financière, ainsi que dans le traitement du courrier et des sollicitations de partenaires internes ou externes à l'IMAD, etc.)\n\n• Proposer des prestations spécifiques au maintien à domicile et contribuer à la prise en charge interdisciplinaire des locataires à travers une coordination avec différents partenaires\n\n• Travailler en étroite collaboration avec les responsables d’équipe des IEPA et assurer la gestion administrative de la gérance sociale en conformité avec les procédures de l'IMAD\n\n• Garantir le suivi et le partenariat avec les fondations propriétaires d’immeubles, les mandataires (régies, entreprises) dans le cadre défini entre les différents partenaires\n\n• Assurer des gardes durant les week-ends et les jours fériés.\n\n• Bachelor HES-SO en travail social ou diplôme reconnu équivalent par la Conférence Suisse des hautes écoles spécialisées et des hautes écoles supérieures de travail social (SASSA)\n\n• Expérience de 3 à 5 ans dans milieu social ou dans le domaine des soins (expérience en gériatrie ou psychiatrie requise)\n\n• Aptitude à travailler de manière autonome ET mobilité sur le Canton\n\n• Connaissance du réseau social / santé genevois\n\n• Aisance dans la relation avec les personnes âgées\n\n• Rigueur administrative et qualités d’organisation\n\n• Bonne maîtrise des outils informatiques standards.\n\n• Délai de postulation : 3.1.2027\n\n• Entrée en fonction  : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes et vos certificats de travail.\n\nNous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.\n Ce que nous offrons\n >> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\n Celles et ceux qui font l’IMAD\n >> \"cliquez ici pour rencontrer nos collaborateurs\"",
+      "descriptionByLocale": {
+        "it": "Gli edifici con supervisione per anziani (IEPA) riuniscono alloggi indipendenti, di cui gli anziani sono inquilini a pieno titolo, nonché locali comuni per varie attività di intrattenimento, consentendo loro di rimanere indipendenti in un ambiente sicuro.\nLe tue missioni e responsabilità\n\n• Garantire la sicurezza e il benessere degli inquilini adottando le misure necessarie\n\n• Organizzare la vita collettiva all'interno dell'edificio e fornire servizi di intrattenimento\n\n• Fornire assistenza sociale e amministrativa agli inquilini che lo richiedono (ad esempio garantendo l'accesso degli inquilini ai diritti sociali, aiutandoli nella gestione finanziaria, nonché nell'elaborazione della posta e delle richieste dei partner interni o esterni all'IMAD, ecc.)\n\n• Offrire servizi specifici per il supporto domiciliare e contribuire alla cura interdisciplinare degli inquilini attraverso il coordinamento con diversi partner\n\n• Lavorare in stretta collaborazione con i team leader IEPA e garantire la gestione amministrativa della gestione sociale in conformità con le procedure IMAD\n\n• Garantire il monitoraggio e la partnership con le fondazioni proprietarie di edifici, agenti (agenzie di gestione, società) nell'ambito definito tra i diversi partner\n\n• Fornire servizio di guardia durante i fine settimana e i giorni festivi.\n\n• HES-SO Bachelor in servizio sociale o diploma riconosciuto equivalente dalla Conferenza svizzera delle scuole universitarie specializzate e delle scuole superiori di servizio sociale (SASSA)\n\n• Da 3 a 5 anni di esperienza in ambito sociale o in ambito sanitario (è richiesta esperienza in geriatria o psichiatria)\n\n• Capacità di lavorare in autonomia E mobilità nel Cantone\n\n• Conoscenza della rete socio-sanitaria ginevrina\n\n• Comodità nei rapporti con gli anziani\n\n• Rigore amministrativo e qualità organizzative\n\n• Buona padronanza degli strumenti informatici standard.\n\n• Termine per la presentazione delle domande: 3.1.2027\n\n• Ingresso in carica: da concordare\n\n• Si prega di allegare al file:\n• un curriculum vitae aggiornato,\n\n• una lettera di presentazione,\n\n• una copia dei tuoi diplomi e certificati di lavoro.\n\nConsideriamo solo i file di candidatura completi\nGarantiamo la totale riservatezza nell'elaborazione del tuo file.\nCosa offriamo\n>> \"clicca qui per scoprire i vantaggi per i dipendenti IMAD\"\nColoro che fanno IMAD\n>> \"clicca qui per incontrare i nostri colleghi\"",
+        "en": "Buildings with supervision for the elderly (IEPA) bring together independent housing, of which the elderly are full tenants, as well as common premises for various entertainment activities, allowing them to remain independent in a secure environment.\nYour missions and responsibilities\n\n• Ensure the safety and well-being of tenants by taking the necessary measures\n\n• Organize collective life within the building and provide entertainment services\n\n• Provide social and administrative assistance to tenants who request it (e.g. ensuring tenants' access to social rights, helping them in their financial management, as well as in processing mail and requests from partners internal or external to IMAD, etc.)\n\n• Offer specific services for home support and contribute to the interdisciplinary care of tenants through coordination with different partners\n\n• Work in close collaboration with IEPA team leaders and ensure the administrative management of social management in accordance with IMAD procedures\n\n• Guarantee monitoring and partnership with foundations that own buildings, agents (management agencies, companies) within the framework defined between the different partners\n\n• Provide on-call duty during weekends and public holidays.\n\n• HES-SO Bachelor in social work or diploma recognized as equivalent by the Swiss Conference of Universities of Specialized Education and Higher Schools of Social Work (SASSA)\n\n• 3 to 5 years of experience in a social environment or in the healthcare field (experience in geriatrics or psychiatry required)\n\n• Ability to work independently AND mobility in the Canton\n\n• Knowledge of the Geneva social/health network\n\n• Comfort in relationships with older people\n\n• Administrative rigor and organizational qualities\n\n• Good command of standard IT tools.\n\n• Application deadline: 3.1.2027\n\n• Entry into office: to be agreed\n\n• Please attach to your file:\n• an up-to-date curriculum vitae,\n\n• a cover letter,\n\n• a copy of your diplomas and work certificates.\n\nWe only consider complete application files\nWe guarantee total confidentiality in the processing of your file.\nWhat we offer\n>> \"click here to find out about the benefits for IMAD employees\"\nThose who do IMAD\n>> \"click here to meet our colleagues\"",
+        "de": "Gebäude mit Betreuung für ältere Menschen (IEPA) vereinen unabhängige Wohnungen, deren Vollmieter ältere Menschen sind, sowie gemeinsame Räumlichkeiten für verschiedene Unterhaltungsaktivitäten, die es ihnen ermöglichen, in einer sicheren Umgebung unabhängig zu bleiben.\nIhre Aufgaben und Verantwortlichkeiten\n\n• Sorgen Sie für die Sicherheit und das Wohlergehen der Mieter, indem Sie die erforderlichen Maßnahmen ergreifen\n\n• Organisieren Sie das gemeinsame Leben im Gebäude und bieten Sie Unterhaltungsdienste an\n\n• Bereitstellung sozialer und administrativer Unterstützung für Mieter, die dies wünschen (z. B. Gewährleistung des Zugangs der Mieter zu sozialen Rechten, Unterstützung bei der Finanzverwaltung sowie bei der Bearbeitung von Post und Anfragen von Partnern innerhalb oder außerhalb von IMAD usw.)\n\n• Bieten Sie spezifische Dienstleistungen zur häuslichen Betreuung an und tragen Sie durch die Abstimmung mit verschiedenen Partnern zur interdisziplinären Betreuung der Mieter bei\n\n• Arbeiten Sie eng mit den IEPA-Teamleitern zusammen und stellen Sie die administrative Verwaltung des Sozialmanagements gemäß den IMAD-Verfahren sicher\n\n• Gewährleistung der Überwachung und Zusammenarbeit mit Stiftungen, die Eigentümer von Gebäuden sind, sowie mit Vertretern (Verwaltungsagenturen, Unternehmen) innerhalb des zwischen den verschiedenen Partnern festgelegten Rahmens\n\n• Bieten Sie an Wochenenden und Feiertagen Rufbereitschaft an.\n\n• HES-SO Bachelor in Sozialer Arbeit oder von der Schweizerischen Konferenz der Fachhochschulen und Höheren Fachschulen für Soziale Arbeit (SASSA) als gleichwertig anerkanntes Diplom\n\n• 3 bis 5 Jahre Erfahrung im sozialen Umfeld oder im Gesundheitswesen (Erfahrung in der Geriatrie oder Psychiatrie erforderlich)\n\n• Fähigkeit zur eigenständigen Arbeit UND Mobilität innerhalb des Kantons\n\n• Kenntnis des Genfer Sozial-/Gesundheitsnetzwerks\n\n• Trost in Beziehungen mit älteren Menschen\n\n• Administrative Strenge und organisatorische Qualitäten\n\n• Gute Beherrschung der gängigen IT-Tools.\n\n• Bewerbungsschluss: 3.1.2027\n\n• Amtsantritt: nach Absprache\n\n• Bitte fügen Sie Ihrer Datei Folgendes bei:\n• ein aktueller Lebenslauf,\n\n• ein Anschreiben,\n\n• eine Kopie Ihrer Diplome und Arbeitszeugnisse.\n\nWir berücksichtigen ausschließlich vollständige Bewerbungsunterlagen\nWir garantieren absolute Vertraulichkeit bei der Bearbeitung Ihrer Akte.\nWas wir bieten\n>> „Klicken Sie hier, um mehr über die Vorteile für IMAD-Mitarbeiter zu erfahren“\nDiejenigen, die IMAD machen\n>> „Klicken Sie hier, um unsere Kollegen zu treffen“",
+        "fr": "Les immeubles avec encadrement pour personnes âgées (IEPA) regroupent des logements indépendants, dont les personnes âgées sont locataires à part entière, ainsi que des locaux communs pour différentes activités d'animation, leur permettant de rester autonome dans un environnement sécurisé.\nVos missions et responsabilités\n\n• Veiller à la sécurité et au bien-être des locataires en prenant les dispositions nécessaires\n\n• Organiser la vie collective au sein de l’immeuble et assurer des prestations d’animation\n\n• Apporter une aide sociale et administrative aux locataires qui le demandent (ex : assurer l’accès des locataires aux droits sociaux, les aider dans leur gestion financière, ainsi que dans le traitement du courrier et des sollicitations de partenaires internes ou externes à l'IMAD, etc.)\n\n• Proposer des prestations spécifiques au maintien à domicile et contribuer à la prise en charge interdisciplinaire des locataires à travers une coordination avec différents partenaires\n\n• Travailler en étroite collaboration avec les responsables d’équipe des IEPA et assurer la gestion administrative de la gérance sociale en conformité avec les procédures de l'IMAD\n\n• Garantir le suivi et le partenariat avec les fondations propriétaires d’immeubles, les mandataires (régies, entreprises) dans le cadre défini entre les différents partenaires\n\n• Assurer des gardes durant les week-ends et les jours fériés.\n\n• Bachelor HES-SO en travail social ou diplôme reconnu équivalent par la Conférence Suisse des hautes écoles spécialisées et des hautes écoles supérieures de travail social (SASSA)\n\n• Expérience de 3 à 5 ans dans milieu social ou dans le domaine des soins (expérience en gériatrie ou psychiatrie requise)\n\n• Aptitude à travailler de manière autonome ET mobilité sur le Canton\n\n• Connaissance du réseau social / santé genevois\n\n• Aisance dans la relation avec les personnes âgées\n\n• Rigueur administrative et qualités d’organisation\n\n• Bonne maîtrise des outils informatiques standards.\n\n• Délai de postulation : 3.1.2027\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes et vos certificats de travail.\n\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier.\nCe que nous offrons\n>> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\nCelles et ceux qui font l’IMAD\n>> \"cliquez ici pour rencontrer nos collaborateurs\""
+      },
+      "needsRetranslation": false,
+      "location": "Geneva",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/imad/744000166237788-coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social-souhaite-",
+      "source": "imad Dedicated Parser (SmartRecruiters API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T21:36:53.211Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Cure a domicilio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-09T14:18:15.726Z",
+      "postedDate": "2026-12-09T14:18:15.726Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000166237788-coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social-souhaite-?oga=true",
+      "jobReqId": "744000166237788",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Da 3 a 5 anni di esperienza in ambito sociale o in ambito sanitario (è richiesta esperienza in geriatria o psichiatria)"
+        ]
+      },
+      "previousSlugs": [
+        "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
+        ],
+        "en": [
+          "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
+        ],
+        "de": [
+          "coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social"
+        ]
+      },
+      "firstSeenAt": "2026-10-15T09:28:03.264Z",
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1204",
+      "streetAddress": "Geneva",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-09T21:36:53.211Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "imad-bbf321e0afeb",
+      "slug": "infermiere-di-riferimento-nell-assistenza-domiciliare-80-o-100-a-tempo-indeterminato-imad-geneva",
+      "slugByLocale": {
+        "it": "infermiere-di-riferimento-nell-assistenza-domiciliare-80-o-100-a-tempo-indeterminato-imad-geneva",
+        "en": "referral-nurse-in-home-care-80-or-100-permanent-imad-geneva",
+        "de": "uberweisungsschwester-in-der-hauslichen-pflege-80-oder-100-unbefristet-imad-geneva",
+        "fr": "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
+      },
+      "company": "imad",
+      "companyKey": "imad",
+      "companyDomain": "imad-ge.ch",
+      "title": "Infirmier.ère référent.e en soins à domicile / à 80 ou 100% / en CDI",
+      "titleByLocale": {
+        "it": "Infermiere di riferimento nell'assistenza domiciliare / 80 o 100% / a tempo indeterminato",
+        "en": "Referral nurse in home care / 80 or 100% / permanent",
+        "de": "Überweisungsschwester in der häuslichen Pflege / 80 oder 100 % / unbefristet",
+        "fr": "Infirmier.ère référent.e en soins à domicile / à 80 ou 100% / en CDI"
+      },
+      "description": "L’infirmier.ère intervient au domicile des patients, auprès de toute la population, toutes catégories d’âges confondues, nécessitant des soins infirmiers. La spécificité du travail à domicile est liée à l’imprévisibilité du contexte, à la nature et la variété des situations rencontrées tant sur le plan socio-économique et environnemental que psycho-physique. Les prestations s’effectuent de manière autonome, dans le respect des habitudes de vie, des croyances, des valeurs, de la culture, de l’autonomie et de l’intégrité du patient.\n Vos missions et responsabilités\n\n• Exercer un rôle de référent de situation dans le cadre du modèle des équipes de maintien à domicile et agir conformément aux principes du code déontologique professionnel infirmier\n\n• Dispenser de manière autonome et/ou sur délégation médicale des soins infirmiers personnalisés complets, de nature préventive, curative, éducative et palliative à des patients de tous âges à domicile\n\n• Organiser les démarches médico-sociales, la coordination et la collaboration avec tous les intervenants de la situation d’un patient donné, en mobilisant les ressources à disposition et en encadrant des soins effectués ou délégués aux ASSC\n\n• Travailler en interdisciplinarité et en interprofessionnalité, en respectant la mission et les objectifs institutionnels\n\n• Participer à des activités de formation et de recherche.\n\n• Bachelor en soins infirmiers ou formation jugée équivalente\n\n• Minimum deux ans d’expérience professionnelle\n\n• Connaissance du réseau de soins genevois\n\n• Aptitude au travail en autonomie ainsi qu’en équipe interdisciplinaire\n\n• Excellente capacité d’adaptation et de délégation\n\n• Sens des responsabilités et orientation solution\n\n• Mobilité indispensable (vélo en ville / marche à pied / voiture / TPG).\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes\n\n• vos certificats de travail\n\n• Nous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.\n Ce que nous offrons\n >> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\n Celles et ceux qui font l’IMAD\n >> \"cliquez ici pour rencontrer nos collaborateurs\"",
+      "descriptionByLocale": {
+        "it": "L'infermiera lavora a domicilio dei pazienti, con l'intera popolazione, di tutte le categorie di età combinate, che necessitano di cure infermieristiche. La specificità del lavoro da casa è legata all’imprevedibilità del contesto, alla natura e alla varietà delle situazioni incontrate sia a livello socio-economico che ambientale oltre che psico-fisico. Le prestazioni vengono svolte in autonomia, nel rispetto delle abitudini di vita, delle convinzioni, dei valori, della cultura, dell'autonomia e dell'integrità del paziente.\nLe tue missioni e responsabilità\n\n• Svolgere il ruolo di coordinatore delle situazioni all'interno del modello del team di assistenza domiciliare e agire in conformità con i principi del codice etico dell'infermieristica professionale\n\n• Autonomamente e/o medicamente delegato, fornisce cure infermieristiche personalizzate e completa, di natura preventiva, curativa, educativa e palliativa a pazienti di tutte le età a casa\n\n• Organizzare procedure medico-sociali, coordinamento e collaborazione con tutti gli stakeholder nella situazione di un paziente determinato, mobilitando le risorse disponibili e supervisionando le cure fornite o delegate all'ASSC\n\n• Lavorare in interdisciplinarità e collaborazione interprofessionale, rispettando la missione e gli obiettivi istituzionali\n\n• Partecipare ad attività di formazione e ricerca.\n\n• Laurea in infermieristica o formazione equivalente\n\n• Minimo due anni di esperienza professionale\n\n• Conoscenza della rete sanitaria di Ginevra\n\n• Capacità di lavorare in modo indipendente così come in un team interdisciplinare\n\n• Eccellente adattabilità e delega\n\n• Senso di responsabilità e orientamento alla soluzione\n\n• La mobilità è essenziale (ciclismo in città / a piedi / auto / TPG).\n\n• Ingresso in carica: da concordare\n\n• Si prega di allegare al file:\n• un curriculum vitae aggiornato,\n\n• una lettera di presentazione,\n\n• una copia dei tuoi diplomi\n\n• i tuoi certificati di lavoro\n\n• Consideriamo solo i file di candidatura completi\nGarantiamo la totale riservatezza nell'elaborazione del tuo file.\nCosa offriamo\n>> \"clicca qui per scoprire i benefit per i dipendenti IMAD\"\nColoro che fanno l'IMAD\n>> \"clicca qui per incontrare i nostri colleghi\"",
+        "en": "The nurse works in patients' homes, with the entire population, all age categories combined, requiring nursing care. The specificity of working from home is linked to the unpredictability of the context, to the nature and variety of situations encountered both on a socio-economic and environmental as well as psycho-physical level. The services are carried out independently, respecting the lifestyle habits, beliefs, values, culture, autonomy and integrity of the patient.\nYour missions and responsibilities\n\n• Serve as a situation coordinator within the home care team model and act in accordance with the principles of the professional nursing code of ethics\n\n• Independently and/or medically delegated provide comprehensive personalized nursing care of preventive, curative, educational, and palliative nature to patients of all ages at home\n\n• Organize medico-social procedures, coordination, and collaboration with all stakeholders in a given patient's situation, mobilizing available resources and supervising care provided or delegated to the ASSC\n\n• Work in interdisciplinarity and interprofessional collaboration, respecting the institutional mission and objectives\n\n• Participate in training and research activities.\n\n• Bachelor of nursing or equivalent training\n\n• Minimum two years of professional experience\n\n• Knowledge of the Geneva healthcare network\n\n• Ability to work independently as well as in an interdisciplinary team\n\n• Excellent adaptability and delegation\n\n• Sense of responsibility and solution orientation\n\n• Essential mobility (cycling in town / walking / car / TPG).\n\n• Entry into office: to be agreed\n\n• Please attach to your file:\n• an up-to-date curriculum vitae,\n\n• a cover letter,\n\n• a copy of your diplomas\n\n• your work certificates\n\n• We only consider complete application files\nWe guarantee you complete confidentiality in handling your file.\nWhat we offer\n>> \"click here to learn about IMAD employee benefits\"\nThose who make the IMAD\n>> \"click here to meet our colleagues\"",
+        "de": "Die Krankenschwester arbeitet in den Häusern der Patienten, wobei die gesamte Bevölkerung aller Altersgruppen pflegebedürftig ist. Die Besonderheit der Arbeit von zu Hause aus hängt mit der Unvorhersehbarkeit des Kontexts sowie der Art und Vielfalt der Situationen zusammen, denen man sowohl auf sozioökonomischer und ökologischer als auch auf psychophysischer Ebene begegnet. Die Leistungen werden unabhängig und unter Berücksichtigung der Lebensgewohnheiten, Überzeugungen, Werte, Kultur, Autonomie und Integrität des Patienten durchgeführt.\nIhre Aufgaben und Verantwortlichkeiten\n\n• Fungieren Sie als Situationskoordinator im Modell des häuslichen Pflegeteams und handeln Sie im Einklang mit den Prinzipien des professionellen Verhaltenskodex für Pflege\n\n• Unabhängig und/oder medizinisch delegiert bieten umfassende, personalisierte Pflegeversorgung präventiver, kurativer, pädagogischer und palliativer Natur für Patienten jeden Alters zu Hause\n\n• Organisieren Sie medizinisch-soziale Verfahren, Koordination und Zusammenarbeit mit allen Beteiligten in der jeweiligen Patientensituation, mobilisieren Sie verfügbare Ressourcen und überwachen Sie die Versorgung, die dem ASSC erbracht oder übertragen wird\n\n• Arbeit in Interdisziplinarität und interberuflicher Zusammenarbeit unter Respekt vor institutioneller Mission und Zielen\n\n• An Schulungs- und Forschungsaktivitäten teilnehmen.\n\n• Bachelor of Nursing oder eine gleichwertige Ausbildung\n\n• Mindestens zwei Jahre Berufserfahrung\n\n• Kenntnis des Genfer Gesundheitsnetzwerks\n\n• Fähigkeit, sowohl unabhängig als auch in einem interdisziplinären Team zu arbeiten\n\n• Ausgezeichnete Anpassungsfähigkeit und Delegation\n\n• Verantwortungsbewusstsein und Lösungsorientierung\n\n• Grundlegende Mobilität (Radfahren in der Stadt / Gehen / Auto / TPG).\n\n• Amtsantritt: nach Absprache\n\n• Bitte fügen Sie Ihrer Datei Folgendes bei:\n• ein aktueller Lebenslauf,\n\n• ein Anschreiben,\n\n• eine Kopie Ihrer Diplome\n\n• Ihre Arbeitszeugnisse\n\n• Wir berücksichtigen ausschließlich vollständige Bewerbungsunterlagen\nWir garantieren absolute Vertraulichkeit bei der Bearbeitung Ihrer Akte.\nWas wir bieten\n>> „Klicken Sie hier, um mehr über die Vorteile für IMAD-Mitarbeiter zu erfahren“\nDiejenigen, die IMAD machen\n>> „Klicken Sie hier, um unsere Kollegen zu treffen“",
+        "fr": "L’infirmier.ère intervient au domicile des patients, auprès de toute la population, toutes catégories d’âges confondues, nécessitant des soins infirmiers. La spécificité du travail à domicile est liée à l’imprévisibilité du contexte, à la nature et la variété des situations rencontrées tant sur le plan socio-économique et environnemental que psycho-physique. Les prestations s’effectuent de manière autonome, dans le respect des habitudes de vie, des croyances, des valeurs, de la culture, de l’autonomie et de l’intégrité du patient.\nVos missions et responsabilités\n\n• Exercer un rôle de référent de situation dans le cadre du modèle des équipes de maintien à domicile et agir conformément aux principes du code déontologique professionnel infirmier\n\n• Dispenser de manière autonome et/ou sur délégation médicale des soins infirmiers personnalisés complets, de nature préventive, curative, éducative et palliative à des patients de tous âges à domicile\n\n• Organiser les démarches médico-sociales, la coordination et la collaboration avec tous les intervenants de la situation d’un patient donné, en mobilisant les ressources à disposition et en encadrant des soins effectués ou délégués aux ASSC\n\n• Travailler en interdisciplinarité et en interprofessionnalité, en respectant la mission et les objectifs institutionnels\n\n• Participer à des activités de formation et de recherche.\n\n• Bachelor en soins infirmiers ou formation jugée équivalente\n\n• Minimum deux ans d’expérience professionnelle\n\n• Connaissance du réseau de soins genevois\n\n• Aptitude au travail en autonomie ainsi qu’en équipe interdisciplinaire\n\n• Excellente capacité d’adaptation et de délégation\n\n• Sens des responsabilités et orientation solution\n\n• Mobilité indispensable (vélo en ville / marche à pied / voiture / TPG).\n\n• Entrée en fonction : à convenir\n\n• Veuillez svp joindre à votre dossier :\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes\n\n• vos certificats de travail\n\n• Nous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier.\nCe que nous offrons\n>> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\nCelles et ceux qui font l’IMAD\n>> \"cliquez ici pour rencontrer nos collaborateurs\""
+      },
+      "needsRetranslation": false,
+      "location": "Geneva",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/imad/744000166967899-infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi",
+      "source": "imad Dedicated Parser (SmartRecruiters API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T21:36:53.210Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Cure a domicilio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14T14:48:22.867Z",
+      "postedDate": "2026-12-14T14:48:22.867Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000166967899-infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi?oga=true",
+      "jobReqId": "744000166967899",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Laurea in infermieristica o formazione equivalente",
+          "Minimo due anni di esperienza professionale"
+        ],
+        "en": [
+          "Minimum two years of professional experience",
+          "Excellent adaptability and delegation"
+        ]
+      },
+      "previousSlugs": [
+        "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
+        ],
+        "en": [
+          "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
+        ],
+        "de": [
+          "infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi-imad-geneva"
+        ]
+      },
+      "firstSeenAt": "2026-11-12T21:36:19.636Z",
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1204",
+      "streetAddress": "Geneva",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-14T21:36:53.210Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "imad-cc7534e4e6d5",
+      "slug": "responsabile-del-team-multidisciplinare-del-pool-e-dell-emd-notturno-chad-al-100-a-tempo-indeterminato-imad-geneva",
+      "slugByLocale": {
+        "it": "responsabile-del-team-multidisciplinare-del-pool-e-dell-emd-notturno-chad-al-100-a-tempo-indeterminato-imad-geneva",
+        "en": "multidisciplinary-team-leader-for-the-pool-and-the-night-time-emd-chad-full-time-permanent-contract-imad-geneva",
+        "de": "leiter-des-multidisziplinaren-teams-des-pools-und-der-nacht-emd-chad-100-unbefristeter-vertrag-imad-geneva",
+        "fr": "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
+      },
+      "company": "imad",
+      "companyKey": "imad",
+      "companyDomain": "imad-ge.ch",
+      "title": "Responsable d’équipe pluridisciplinaire du Pool et de l'EMD de nuit / CHAD / à 100 % / en CDI",
+      "titleByLocale": {
+        "it": "Responsabile del team multidisciplinare del Pool e dell'EMD notturno / CHAD / al 100% / a tempo indeterminato",
+        "en": "Multidisciplinary Team Leader for the Pool and the Night-time EMD / CHAD / full-time / permanent contract",
+        "de": "Leiter des multidisziplinären Teams des Pools und der Nacht-EMD / CHAD / 100 % / unbefristeter Vertrag",
+        "fr": "Responsable d’équipe pluridisciplinaire du Pool et de l'EMD de nuit / CHAD / à 100 % / en CDI"
+      },
+      "description": "La direction du centre de l’hospitalisation à domicile ( CHAD ) regroupe les équipes du Pool de remplacement, de l’hospitalisation à domicile (HAD), de maintien à domicile de nuit (EMD de nuit), de soins pédiatriques et répit aux familles, de la liaison, de la ligne d’accueil des demandes (LAD), de Cogeria, de santé mentale et psychiatrie, d’interprofessionnelle spécialisée en oncologie, de consultation de soins palliatifs domicile (CoSPA Dom), et du Pool centralisé longue durée (PCLD).\n Vos missions et responsabilités\n\n• Promouvoir une orientation clientèle dans toutes les actions entreprises au travers d'une approche de prise en charge pluridisciplinaire et garantir l'octroi de prestations de qualité aux clients IMAD\n\n• Assurer l'application des procédures de fonctionnement définies par la direction et les les équipes concernées\n\n• Gérer le personnel dans le respect des principes et des règles de la politique des ressources humaines définie par l'institution, conformément à l’esprit et au contenu de la loi B505 et de son règlement d’application\n\n• Assurer dans la gestion quotidienne le bon fonctionnement des équipes d’intervention, en coordination avec les autres membres de la direction et en interaction avec les centres de maintien à domicile (CMD)\n\n• Sur délégation du directeur et dans le cadre des politiques définies par l’institution, diriger et coordonner les activités des équipes où il est nécessaire d’intervenir, assurer l’adéquation des réponses aux besoins d’aide, de soins, et d’encadrement ainsi que la qualité des prestations fournies aux clients, garantir et développer les synergies dans le réseau de soins avec l’ensemble des partenaires, participer aux projets institutionnels et à leur mise en œuvre.\n\n• Bachelor en soins infirmiers avec au minimum 5 ans de pratique professionnelle\n\n• Expérience managériale réussie et aptitude à gérer une équipe pluridisciplinaire de 15 à 50 personnes\n\n• Excellent sens de la communication et de la négociation, bonne intelligence relationnelle\n\n• Intérêt pour la mobilité entre différents lieux dans le canton et pour la diversité des équipes gérées\n\n• Grande capacité d’adaptation, esprit d’analyse et de synthèse\n\n• Aisance dans les statistiques et dans l’analyse des tableaux de bords de pilotage\n\n• Bonne connaissance du fonctionnement de imad est un grand atout\n\n• Connaissance du réseau sanitaire et social genevois\n\n• Capacité et intérêt pour la gestion de projet.\n\n• Délai de postulation: 17.01.2027\n\n• Entrée en fonction: à convenir\n\n• Veuillez svp joindre à votre dossier:\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes et vos certificats de travail.\n\nNous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.\n Ce que nous offrons\n >> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\n Celles et ceux qui font l’IMAD\n >> \"cliquez ici pour rencontrer nos collaborateurs\"",
+      "descriptionByLocale": {
+        "it": "La gestione del Centro Ospedale Casa ( CHAD ) comprende i team della Sostituzione Piscina, Home Hospitalization (HAD), Night Home Care (Night Home Care EOD), Paediatric Care and Respite to Families, Liaison, Application Reception Line (LAD), Cogeria, Mental Health and Psychiatry, Interprofessional Specialist in Oncology, Home Palliative Care Consultation (CoSPA Dom Pool), e Central TermLD).\nLe vostre missioni e responsabilità\n\n• Promuovere l'orientamento del cliente in tutte le azioni intraprese attraverso un approccio di gestione multidisciplinare e garantire servizi di qualità ai clienti IMAD\n\n• Assicurare l'applicazione delle procedure operative definite dalla direzione e dai team interessati\n\n• Gestire il personale secondo i principi e le regole della politica delle risorse umane dell'istituzione, in conformità con lo spirito e il contenuto di B505 e le sue norme di attuazione\n\n• Fornire la gestione quotidiana dei team di risposta, in coordinamento con gli altri membri della gestione e in interazione con i centri di assistenza domestica (CMD)\n\n• Dopo la delegazione del Direttore e nell'ambito delle politiche definite dall'istituzione, dirigere e coordinare le attività dei team in cui è necessario intervenire, garantire l'adeguatezza delle risposte alle esigenze di assistenza, assistenza e supervisione, nonché la qualità dei servizi forniti ai clienti, garantire e sviluppare sinergie nella rete di assistenza con tutti i partner, partecipare a progetti istituzionali e la loro attuazione.\n\n• Bachelor of Nursing con almeno 5 anni di pratica professionale\n\n• Esperienza manageriale di successo e capacità di gestire un team multidisciplinare di 15 a 50 persone\n\n• Eccellente senso di comunicazione e negoziazione, buona intelligenza relazionale\n\n• Interessi di mobilità tra diversi luoghi del cantone e la diversità dei team gestiti\n\n• Alta adattabilità, analisi e sintesi\n\n• Adeguatezza nelle statistiche e nell'analisi delle dashboard dello sterzo\n\n• Buona conoscenza del funzionamento di imad è un grande bene\n\n• Conoscenza della salute e della rete sociale di Ginevra\n\n• Capacità e interesse nella gestione dei progetti.\n\n• Termine ultimo per l'applicazione: 17.01.2027\n\n• Entrata in ufficio: da concordare\n\n• Si prega di allegare al file:\n• un curriculum vitae aggiornato,\n\n• una lettera di copertura,\n\n• una copia dei vostri diplomi e certificati di lavoro.\n\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.\nCosa offriamo\n> \"cliccate qui per conoscere i vantaggi collaborativi di IMAD\"\nColoro che fanno IMAD\n> \"cliccate qui per incontrare i nostri dipendenti\"",
+        "en": "The management of the Home Hospital Centre ( CHAD ) includes the teams of the Replacement Pool, Home Hospitalization (HAD), Night Home Care (Night Home Care EOD), Paediatric Care and Respite to Families, Liaison, Application Reception Line (LAD), Cogeria, Mental Health and Psychiatry, Interprofessional Specialist in Oncology, Home Palliative Care Consultation (CoSPA Dom), and the Central Long Term Pool (PCLD).\nYour missions and responsibilities\n\n• Promote customer orientation in all actions undertaken through a multidisciplinary management approach and ensure quality services to IMAD clients\n\n• Ensure the application of the operating procedures defined by the management and the teams concerned\n\n• Managing staff in accordance with the principles and rules of the institution's human resources policy, in accordance with the spirit and content of B505 and its implementing regulations\n\n• Provide day-to-day management of response teams, in coordination with other management members and in interaction with home support centres (CMDs)\n\n• Upon delegation by the Director and within the framework of the policies defined by the institution, direct and coordinate the activities of the teams where it is necessary to intervene, ensure the adequacy of the responses to the needs of assistance, care, and supervision, as well as the quality of the services provided to clients, ensure and develop synergies in the care network with all partners, participate in institutional projects and their implementation.\n\n• Bachelor of Nursing with at least 5 years of professional practice\n\n• Successful managerial experience and ability to manage a multidisciplinary team of 15 to 50 people\n\n• Excellent sense of communication and negotiation, good relational intelligence\n\n• Interest in mobility between different places in the canton and diversity of teams managed\n\n• High adaptability, analysis and synthesis\n\n• Adequacy in statistics and analysis of steering dashboards\n\n• Good knowledge of the operation of imad is a great asset\n\n• Knowledge of the Geneva health and social network\n\n• Capacity and interest in project management.\n\n• Deadline for application: 17.01.2027\n\n• Entry into office: to be agreed\n\n• Please attach to your file:\n• an updated curriculum vitae,\n\n• a cover letter,\n\n• a copy of your diplomas and work certificates.\n\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.\nWhat We Offer\n>> \"click here to know the collaborative benefits of IMAD\"\nThose who do IMAD\n>> \"click here to meet our employees\"",
+        "de": "Das Management des Home Hospital Centre (CHAD) umfasst die Teams des Replacement Pool, Home Hospitalization (HAD), Night Home Care (Night Home Care EOD), Paediatric Care and Respite to Families, Liaison, Application Reception Line (LAD), Cogeria, Mental Health and Psychiatry, Interprofessional Specialist in Oncology, Home Palliative Care Consultation (CoSPA Dom) und der Central Long Term Pool (PCLD).\nIhre Missionen und Verantwortlichkeiten\n\n• Förderung der Kundenorientierung bei allen Maßnahmen durch einen multidisziplinären Managementansatz und Sicherstellung qualitativ hochwertiger Dienstleistungen für IMAD-Kunden\n\n• Gewährleistung der Anwendung der vom Management und den betroffenen Teams festgelegten Betriebsverfahren\n\n• Leitung des Personals gemäß den Grundsätzen und Vorschriften der Personalpolitik des Organs gemäß Geist und Inhalt von B505 und seinen Durchführungsbestimmungen\n\n• Bereitstellung des täglichen Managements von Reaktionsteams in Abstimmung mit anderen Managementmitgliedern und in Interaktion mit Home Support Centern (CMDs)\n\n• Nach der Delegation durch den Direktor und im Rahmen der von der Institution festgelegten Strategien leiten und koordinieren die Aktivitäten der Teams, wo es notwendig ist, zu intervenieren, die Angemessenheit der Antworten auf die Bedürfnisse der Unterstützung, Betreuung und Aufsicht sowie die Qualität der Dienstleistungen für die Kunden zu gewährleisten und Synergien im Pflegenetz mit allen Partnern zu entwickeln, an institutionellen Projekten und deren Umsetzung teilzunehmen.\n\n• Bachelor of Nursing mit mindestens 5 Jahren Berufspraxis\n\n• Erfolgreiche Führungserfahrung und Fähigkeit, ein multidisziplinäres Team von 15 bis 50 Personen zu leiten\n\n• Ausgezeichneter Sinn für Kommunikation und Verhandlung, gute relationale Intelligenz\n\n• Interesse an Mobilität zwischen verschiedenen Orten im Kanton und Vielfalt der geführten Teams\n\n• Hohe Anpassungsfähigkeit, Analyse und Synthese\n\n• Angemessenheit der Statistiken und der Analyse der Lenkarmaturenbretter\n\n• Gute Kenntnisse der Operation von Imad ist ein großes Kapital\n\n• Kenntnisse des Genfer Gesundheits- und Sozialnetzwerks\n\n• Kapazität und Interesse am Projektmanagement.\n\n• Antragsfrist: 17.01.2027\n\n• Amtsantritt: noch zu vereinbaren\n\n• Bitte fügen Sie Ihrer Datei bei:\n• einen aktualisierten Lebenslauf,\n\n• ein Anschreiben,\n\n• eine Kopie Ihrer Diplome und Arbeitszertifikate.\n\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.\nWas wir anbieten\n>> \"Klicken Sie hier, um die kollaborativen Vorteile von IMAD zu erfahren\"\nDiejenigen, die imad tun\n>> \"Klicken Sie hier, um unsere Mitarbeiter zu treffen\"",
+        "fr": "La direction du centre de l’hospitalisation à domicile ( CHAD ) regroupe les équipes du Pool de remplacement, de l’hospitalisation à domicile (HAD), de maintien à domicile de nuit (EMD de nuit), de soins pédiatriques et répit aux familles, de la liaison, de la ligne d’accueil des demandes (LAD), de Cogeria, de santé mentale et psychiatrie, d’interprofessionnelle spécialisée en oncologie, de consultation de soins palliatifs domicile (CoSPA Dom), et du Pool centralisé longue durée (PCLD).\nVos missions et responsabilités\n\n• Promouvoir une orientation clientèle dans toutes les actions entreprises au travers d'une approche de prise en charge pluridisciplinaire et garantir l'octroi de prestations de qualité aux clients IMAD\n\n• Assurer l'application des procédures de fonctionnement définies par la direction et les les équipes concernées\n\n• Gérer le personnel dans le respect des principes et des règles de la politique des ressources humaines définie par l'institution, conformément à l’esprit et au contenu de la loi B505 et de son règlement d’application\n\n• Assurer dans la gestion quotidienne le bon fonctionnement des équipes d’intervention, en coordination avec les autres membres de la direction et en interaction avec les centres de maintien à domicile (CMD)\n\n• Sur délégation du directeur et dans le cadre des politiques définies par l’institution, diriger et coordonner les activités des équipes où il est nécessaire d’intervenir, assurer l’adéquation des réponses aux besoins d’aide, de soins, et d’encadrement ainsi que la qualité des prestations fournies aux clients, garantir et développer les synergies dans le réseau de soins avec l’ensemble des partenaires, participer aux projets institutionnels et à leur mise en œuvre.\n\n• Bachelor en soins infirmiers avec au minimum 5 ans de pratique professionnelle\n\n• Expérience managériale réussie et aptitude à gérer une équipe pluridisciplinaire de 15 à 50 personnes\n\n• Excellent sens de la communication et de la négociation, bonne intelligence relationnelle\n\n• Intérêt pour la mobilité entre différents lieux dans le canton et pour la diversité des équipes gérées\n\n• Grande capacité d’adaptation, esprit d’analyse et de synthèse\n\n• Aisance dans les statistiques et dans l’analyse des tableaux de bords de pilotage\n\n• Bonne connaissance du fonctionnement de imad est un grand atout\n\n• Connaissance du réseau sanitaire et social genevois\n\n• Capacité et intérêt pour la gestion de projet.\n\n• Délai de postulation: 17.01.2027\n\n• Entrée en fonction: à convenir\n\n• Veuillez svp joindre à votre dossier:\n• un curriculum vitae à jour,\n\n• une lettre de motivation,\n\n• une copie de vos diplômes et vos certificats de travail.\n\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier.\nCe que nous offrons\n>> \"cliquez ici pour connaître les avantages collaboratrices et collaborateurs de l'IMAD\"\nCelles et ceux qui font l’IMAD\n>> \"cliquez ici pour rencontrer nos collaborateurs\""
+      },
+      "needsRetranslation": false,
+      "location": "Geneva",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/imad/744000167899008-responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi",
+      "source": "imad Dedicated Parser (SmartRecruiters API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T21:36:53.207Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Cure a domicilio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:28:28.901Z",
+      "postedDate": "2026-12-18T14:28:28.901Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000167899008-responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi?oga=true",
+      "jobReqId": "744000167899008",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
+        ],
+        "en": [
+          "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
+        ],
+        "de": [
+          "responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi-imad"
+        ]
+      },
+      "firstSeenAt": "2026-12-18T23:38:34.065Z",
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1204",
+      "streetAddress": "Geneva",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T21:36:53.207Z",
       "validThroughSource": "last-observed-window"
     }
   ]

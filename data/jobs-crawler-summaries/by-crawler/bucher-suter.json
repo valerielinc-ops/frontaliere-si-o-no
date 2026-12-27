@@ -1,7 +1,7 @@
 {
   "key": "bucher-suter",
   "label": "Bucher + Suter AG",
-  "generatedAt": "2026-12-26T09:37:10.900Z",
+  "generatedAt": "2026-12-25T21:39:34.061Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 8549,
-  "avgDurationMs": 8549,
+  "durationMs": 5516,
+  "avgDurationMs": 5516,
   "durationHistory": [
-    8549
+    5516
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://www.bucher-suter.com/jobs/ai-solutions-consultant/",
       "source": "Bucher + Suter AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:37:03.793Z",
+      "crawledAt": "2026-12-25T21:39:30.733Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salaryMax": 165000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T09:37:03.793Z",
+      "validThrough": "2027-03-22T21:39:30.733Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -73,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

@@ -1,7 +1,7 @@
 {
   "key": "engadin-tourismus",
   "label": "Engadin Tourismus AG",
-  "generatedAt": "2026-12-26T10:36:31.104Z",
+  "generatedAt": "2026-12-25T22:47:52.322Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -15,16 +15,75 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
+  "removedCount": 1,
   "unchangedCount": 1,
-  "durationMs": 10953,
-  "avgDurationMs": 10953,
+  "durationMs": 11623,
+  "avgDurationMs": 11623,
   "durationHistory": [
-    10953
+    11623
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
+  "removedJobs": [
+    {
+      "id": "engadin-tourismus-eed9351c5a30",
+      "slug": "impiegato-a-finanza-e-contabilita-60-100-engadin-tourismus-ag-st-moritz",
+      "company": "Engadin Tourismus AG",
+      "companyKey": "engadin-tourismus",
+      "companyDomain": "engadintourismus.ch",
+      "title": "Mitarbeiter/in Finanz- & Rechnungswesen (60–100%)",
+      "location": "St. Moritz",
+      "canton": "GR",
+      "addressLocality": "St. Moritz",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7500",
+      "category": "finance",
+      "sector": "Turismo",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "MID",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/mitarbeiter-in-finanz-rechnungswesen-60-100",
+      "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/mitarbeiter-in-finanz-rechnungswesen-60-100",
+      "source": "Engadin Tourismus Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T11:10:48.312Z",
+      "firstSeenAt": "2026-12-19T00:14:40.051Z",
+      "salaryMin": 80500,
+      "salaryMax": 171500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Engadin Tourismus AG",
+        "streetAddress": "Via Maistra 1",
+        "postalCode": "7500",
+        "addressLocality": "St. Moritz",
+        "addressRegion": "GR",
+        "checkedAt": "2026-10-31T20:48:51.295Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Via Maistra 1",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-19T11:10:48.312Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T22:50:59.943Z",
+      "_qualityScore": 91,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 25,
+        "completeness": 23
+      }
+    }
+  ],
   "unchangedJobs": [
     {
       "id": "engadin-tourismus-3966941d4320",
@@ -53,7 +112,7 @@
       "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/lead-digital-100-m-w-d",
       "source": "Engadin Tourismus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:36:19.737Z",
+      "crawledAt": "2026-12-25T22:47:41.173Z",
       "firstSeenAt": "2026-12-19T00:14:39.344Z",
       "salaryMin": 92000,
       "salaryMax": 159000,
@@ -72,7 +131,7 @@
       },
       "streetAddress": "Via Maistra 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T10:36:19.737Z",
+      "validThrough": "2027-03-19T22:47:41.173Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -83,5 +142,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

@@ -1,7 +1,7 @@
 {
   "key": "technic-emplois",
   "label": "Technic Emplois SA",
-  "generatedAt": "2026-12-26T16:30:52.769Z",
+  "generatedAt": "2026-12-25T22:52:51.234Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 2,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 36043,
-  "avgDurationMs": 36043,
+  "unchangedCount": 2,
+  "durationMs": 27136,
+  "avgDurationMs": 27136,
   "durationHistory": [
-    36043
+    27136
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "technic-emplois-54a9443aa3c5",
       "slug": "apparecchi-elettrici-geneva-technic-emplois-sa-geneve-eec0b924a1",
@@ -40,7 +42,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/426c0c67-a18e-4237-899a-70ad1bc65474/",
       "source": "Technic Emplois SA (Jobup employer search)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T16:30:38.568Z",
+      "crawledAt": "2026-12-25T22:52:37.968Z",
       "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -54,14 +56,13 @@
       "postedAt": "2026-12-24T02:02:56+01:00",
       "applyUrl": "https://www.jobup.ch/fr/emplois/detail/426c0c67-a18e-4237-899a-70ad1bc65474/",
       "firstSeenAt": "2026-10-16T21:32:31.560Z",
-      "needsRetranslation": true,
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T16:30:38.568Z",
+      "validThrough": "2027-03-14T22:52:37.968Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -87,7 +88,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/f54fcd50-ad06-4db3-81a7-dff139e95e0e/",
       "source": "Technic Emplois SA (Jobup employer search)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T16:30:37.667Z",
+      "crawledAt": "2026-12-25T22:52:36.643Z",
       "category": "Tecnica",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -107,7 +108,7 @@
       "postalCode": "1003",
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T16:30:37.667Z",
+      "validThrough": "2027-03-14T22:52:36.643Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -118,7 +119,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "d7aafae2c7463932903e8ec21469720ec54a9c7f"
+  "codeCommit": "04722f803580952326cae43971cf15091fbea077"
 }

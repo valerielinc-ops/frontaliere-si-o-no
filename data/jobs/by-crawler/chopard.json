@@ -1,78 +1,8 @@
 {
   "crawlerKey": "chopard",
-  "assembledAt": "2026-12-26T09:10:04.599Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-25T22:09:11.798Z",
+  "runId": "179823241829970540",
   "jobs": [
-    {
-      "id": "chopard-cc64eb02f9cf",
-      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
-      "slugByLocale": {
-        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
-        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
-        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
-        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Constructeur Mouvements (H/F/D)",
-      "titleByLocale": {
-        "it": "Constructeur Mouvements (f/m/d)",
-        "en": "Manufacturer Movements (M/F/D)",
-        "de": "Hersteller Uhrwerke (M/W/D)",
-        "fr": "Constructeur Mouvements (H/F/D)"
-      },
-      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
-      "descriptionByLocale": {
-        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
-        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
-        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
-        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
-      },
-      "location": "Fleurier",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.333Z",
-      "addressLocality": "Fleurier",
-      "addressRegion": "Genève",
-      "streetAddress": "Fleurier",
-      "postalCode": "",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06",
-      "postedDate": "2026-10-06",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "jobReqId": "2644",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-10-07T09:23:31.807Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:09:54.333Z",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "chopard-cbc25eff9178",
       "slug": "assistente-esecutivo-di-comunicazione-m-f-chopard-meyrin",
@@ -104,7 +34,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2607?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.333Z",
+      "crawledAt": "2026-12-25T22:08:59.355Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -160,7 +90,77 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:09:54.333Z",
+      "validThrough": "2027-01-24T22:08:59.355Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-cc64eb02f9cf",
+      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
+      "slugByLocale": {
+        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
+        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
+        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
+        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Constructeur Mouvements (H/F/D)",
+      "titleByLocale": {
+        "it": "Constructeur Mouvements (f/m/d)",
+        "en": "Manufacturer Movements (M/F/D)",
+        "de": "Hersteller Uhrwerke (M/W/D)",
+        "fr": "Constructeur Mouvements (H/F/D)"
+      },
+      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
+      "descriptionByLocale": {
+        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
+        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
+        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
+        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
+      },
+      "location": "Fleurier",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:08:59.354Z",
+      "addressLocality": "Fleurier",
+      "addressRegion": "Genève",
+      "streetAddress": "Fleurier",
+      "postalCode": "",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-06",
+      "postedDate": "2026-10-06",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
+      "jobReqId": "2644",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-10-07T09:23:31.807Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-24T22:08:59.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +194,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.331Z",
+      "crawledAt": "2026-12-25T22:08:59.353Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -244,7 +244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:09:54.331Z",
+      "validThrough": "2027-01-24T22:08:59.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +278,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.331Z",
+      "crawledAt": "2026-12-25T22:08:59.353Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -328,7 +328,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:09:54.331Z",
+      "validThrough": "2027-01-24T22:08:59.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -362,7 +362,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.328Z",
+      "crawledAt": "2026-12-25T22:08:59.350Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -406,7 +406,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:09:54.328Z",
+      "validThrough": "2027-01-25T22:08:59.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -440,7 +440,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.328Z",
+      "crawledAt": "2026-12-25T22:08:59.350Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -490,175 +490,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T09:09:54.328Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-83b93e3059a0",
-      "slug": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
-      "slugByLocale": {
-        "it": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
-        "en": "technical-manager-security-systems-deployment-shop-m-f-chopard-meyrin",
-        "de": "technischer-manager-sicherheitssysteme-deployment-shop-m-w-chopard-meyrin",
-        "fr": "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)",
-      "titleByLocale": {
-        "it": "Gestione tecnica Sistemi di sicurezza e Distribuzione Negozio (M/F)",
-        "en": "Technical Manager Security Systems & Deployment Shop (M/F)",
-        "de": "Technischer Manager Sicherheitssysteme & Deployment Shop (M/W)",
-        "fr": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)"
-      },
-      "description": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté.",
-      "descriptionByLocale": {
-        "it": "La vostra missione legata alla Direzione delle Infrastrutture IT, svolgete un ruolo centrale nel funzionamento, nell'evoluzione e nella sicurezza dei sistemi di sicurezza del Gruppo. Un vero e proprio riferimento tecnico, supporta i team di sicurezza, IT e trade nella definizione e distribuzione di soluzioni di sicurezza fisica ad alte prestazioni e innovative. Gestisci anche gli aspetti tecnici delle aperture, ristrutturazioni e delocalizzazioni internazionali, garantendo al contempo il rispetto degli standard del Gruppo.\n• Assicurare la manutenzione, le prestazioni e l'evoluzione dei sistemi di sicurezza del Gruppo (controllo accessi, videosorveglianza, intrusione, allarmi e supervisione). Per agire come riferimento tecnico per i partner di sicurezza, IT e esterni, fornendo soluzioni su misura per problemi operativi e di sicurezza. Pilota e coordina progetti tecnici relativi a aperture internazionali, ristrutturazioni, ampliamenti, delocalizzazioni e chiusure di negozi. Assicurare l'integrazione dei sistemi di sicurezza con le infrastrutture IT e il rispetto degli standard di sicurezza informatica del Gruppo. Coordinare fornitori, integratori e fornitori in tutto il ciclo di vita dei progetti, dall'analisi delle esigenze all'implementazione. Partecipare al supporto e alla continuità delle operazioni di videosorveglianza, contribuire alla risoluzione di incidenti complessi e garantire una continua supervisione tecnologica delle soluzioni di sicurezza.",
-        "en": "Your mission Attached to the IT Infrastructure Directorate, you play a central role in the operation, evolution and security of the Group's security systems. A true technical reference, you support the Security, IT and trade teams in the definition and deployment of high-performance and innovative physical security solutions. You also manage the technical aspects of international shop openings, renovations and relocations, while ensuring compliance with Group standards.\n• Your major responsibilities Ensure the maintenance, performance and evolution of the Group's security systems (access control, video surveillance, intrusion, alarms and supervision). To act as a technical reference for Security, IT and external partners by providing solutions tailored to operational and security issues. Pilot and coordinate technical projects related to international openings, renovations, extensions, relocations and closures of shops. Ensure the integration of security systems with IT infrastructures and compliance with the Group's cybersecurity standards. Coordinate providers, integrators and suppliers throughout the life cycle of projects, from needs analysis to implementation. Participate in the support and continuity of CCTV operations, contribute to the resolution of complex incidents and ensure ongoing technological oversight of security solutions.",
-        "de": "Ihre Mission Verbunden mit der Direktion IT Infrastruktur spielen Sie eine zentrale Rolle beim Betrieb, der Weiterentwicklung und der Sicherheit der Sicherheitssysteme des Konzerns. Als echte technische Referenz unterstützen Sie die Sicherheits-, IT- und Handelsteams bei der Definition und dem Einsatz von leistungsstarken und innovativen physischen Sicherheitslösungen. Sie verwalten auch die technischen Aspekte internationaler Shop-Eröffnungen, Renovierungen und Umzüge und stellen gleichzeitig die Einhaltung der Gruppenstandards sicher.\n• Ihre Hauptverantwortung Sicherstellen der Wartung, Leistung und Weiterentwicklung der Sicherheitssysteme der Gruppe (Zugriffskontrolle, Videoüberwachung, Eindringen, Alarme und Überwachung). Als technische Referenz für Security, IT und externe Partner durch die Bereitstellung von Lösungen zugeschnitten auf Betriebs- und Sicherheitsfragen. Pilotprojekte und Koordinierung technischer Projekte im Zusammenhang mit internationalen Öffnungen, Renovierungen, Erweiterungen, Umzügen und Schließungen von Geschäften. Gewährleistung der Integration von Sicherheitssystemen in IT-Infrastrukturen und der Einhaltung der Cybersicherheitsstandards der Gruppe. Koordinieren Sie Anbieter, Integratoren und Lieferanten während des gesamten Lebenszyklus von Projekten, von der Bedarfsanalyse bis zur Umsetzung. Beteiligen Sie sich an der Unterstützung und Kontinuität des CCTV-Betriebs, tragen Sie zur Behebung komplexer Vorfälle bei und gewährleisten Sie die fortlaufende technologische Überwachung von Sicherheitslösungen.",
-        "fr": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté."
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.327Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Commerciale",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-09",
-      "postedDate": "2026-11-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
-      "jobReqId": "2693",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-        ],
-        "en": [
-          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-        ],
-        "de": [
-          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-11-09T21:16:36.798Z",
-      "salaryMin": 72500,
-      "salaryMax": 113500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 113500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T09:09:54.327Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-2b823eca6ecf",
-      "slug": "decorateur-angleur-f-m-d-chopard-fleurier-7b1acae33b",
-      "slugByLocale": {
-        "it": "decorateur-angleur-f-m-d-chopard-fleurier-7b1acae33b",
-        "en": "decorator-angler-m-f-d-chopard-fleurier",
-        "de": "dekorateur-angler-m-w-d-chopard-fleurier",
-        "fr": "decorateur-angleur-h-f-d-chopard-fleurier"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Décorateur Angleur (H/F/D)",
-      "titleByLocale": {
-        "it": "Décorateur Angleur (f/m/d)",
-        "en": "Decorator Angler (M/F/D)",
-        "de": "Dekorateur Angler (M/W/D)",
-        "fr": "Décorateur Angleur (H/F/D)"
-      },
-      "description": "CHRONOMETRIE FERDINAND BERTHOUD réalise des garde-temps d’exception en séries très limitées, inspirés des créations de celui qui fut horloger-mécanicien du roi et de la marine de France. Notre volonté est d’aller toujours plus loin dans la performance de nos calibres maison, en associant histoire et technologie d’avant-garde, bienfacture et savoir-faire traditionnel. A ce titre, nous recherchons pour notre atelier Décoration à Fleurier un Décorateur / Angleur (F/H/D) \n• Votre mission Assurer le processus de décoration et d’anglage main traditionnel sur les pièces de nos mouvements manufacturés Ferdinand Berthoud, dans le respect des délais, de la qualité et des normes de sécurité. \n• Vos responsabilités majeures Réaliser l’anglage et le polissage des angles, l’étirage des pourtours, le polissage des moulures. Réaliser l’adoucissage, le trait tiré, le microbillage, le poli bloqué. Réaliser toute autre décoration développée à l’interne. Assurer l’autocontrôle. Réaliser ces opérations sur des mouvements Manufacturés Ferdinand Berthoud.",
-      "descriptionByLocale": {
-        "it": "CHRONOMETRIE FERDINAND BERTHOUD crea orologi eccezionali in serie molto limitate, ispirati alle creazioni dell'uomo che fu orologiaio-meccanico per il re e per la marina francese. Il nostro obiettivo è andare sempre oltre nella performance dei nostri calibri interni, combinando storia e tecnologia all'avanguardia, maestria artigianale e know-how tradizionale. A tal proposito, cerchiamo un Decoratore / Pescatore per il nostro laboratorio di decorazione a Fleurier (M/F/D)\n• La tua missione: garantire la decorazione tradizionale e il processo di pesca a mano sulle parti dei nostri movimenti prodotti da Ferdinand Berthoud, rispettando scadenze, qualità e standard di sicurezza.\n• Le tue principali responsabilità Eseguire la lavorazione e la lucidatura degli angoli, l'allungamento dei bordi e la lucidatura della stampa. Eseguire levigatura, tratto tracciato, microbilizzazione e lucidatura a blocchi. Eseguire qualsiasi altra decorazione sviluppata internamente. Garantire autocontrollo. Eseguire queste operazioni sui movimenti prodotti da Ferdinand Berthoud.",
-        "en": "CHRONOMETRIE FERDINAND BERTHOUD made exceptional timepieces in very limited series, inspired by the creations of the watchmaker-mechanic of the king and the navy of France. Our will is to go ever further in the performance of our home calibers, combining history and avant-garde technology, well-billing and traditional know-how. As such, we are looking for our decoration workshop in Fleurier a Decorator / Angleur (M/F/D)\n• Your mission To ensure the traditional hand-decoration and angling process on the parts of our Ferdinand Berthoud manufactured movements, within the deadlines, quality and safety standards.\n• Your major responsibilities Achieve angle and polishing of corners, stretching of corners, polishing of mouldings. Make softening, trait drawn, microboiling, polished blocked. Make any other interior decoration. Ensure self-control. Carry out these operations on manufactured Ferdinand Berthoud movements.",
-        "de": "CHRONOMETRIE FERDINAND BERTHOUD machte außergewöhnliche Uhren in sehr limitierten Serien, inspiriert von den Kreationen des Uhrmachers und der Marine von Frankreich. Unser Wille ist es, in der Leistung unserer Heimkaliber immer weiter zu gehen und Geschichte und avantgardistische Technologie, gut abrechnendes und traditionelles Know-how zu kombinieren. Als solche suchen wir unsere Dekorationswerkstatt in Fleurier a Decorator / Angleur (M/W/D)\n• Deine Mission Um den traditionellen Handdekorations- und Angelprozess an den Teilen unserer Ferdinand Berthoud Uhrwerke innerhalb der Fristen, Qualität und Sicherheitsstandards zu gewährleisten.\n• Ihre Hauptaufgaben Erreichen Winkel und Polieren von Ecken, Dehnen von Ecken, Polieren von Formteilen. Machen Sie Erweichung, Merkmal gezeichnet, Mikrosieden, poliert blockiert. Machen Sie eine andere Innendekoration. Gewährleistung der Selbstkontrolle. Führen Sie diese Operationen an hergestellten Ferdinand Berthoud-Bewegungen durch.",
-        "fr": "CHRONOMETRIE FERDINAND BERTHOUD réalise des garde-temps d’exception en séries très limitées, inspirés des créations de celui qui fut horloger-mécanicien du roi et de la marine de France. Notre volonté est d’aller toujours plus loin dans la performance de nos calibres maison, en associant histoire et technologie d’avant-garde, bienfacture et savoir-faire traditionnel. A ce titre, nous recherchons pour notre atelier Décoration à Fleurier un Décorateur / Angleur (F/H/D) \n• Votre mission Assurer le processus de décoration et d’anglage main traditionnel sur les pièces de nos mouvements manufacturés Ferdinand Berthoud, dans le respect des délais, de la qualité et des normes de sécurité. \n• Vos responsabilités majeures Réaliser l’anglage et le polissage des angles, l’étirage des pourtours, le polissage des moulures. Réaliser l’adoucissage, le trait tiré, le microbillage, le poli bloqué. Réaliser toute autre décoration développée à l’interne. Assurer l’autocontrôle. Réaliser ces opérations sur des mouvements Manufacturés Ferdinand Berthoud."
-      },
-      "location": "Fleurier",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.326Z",
-      "addressLocality": "Fleurier",
-      "addressRegion": "Genève",
-      "streetAddress": "Fleurier",
-      "postalCode": "",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-24",
-      "postedDate": "2026-11-24",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
-      "jobReqId": "2713",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "decorateur-angleur-h-f-d-chopard-fleurier"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "decorateur-angleur-h-f-d-chopard-fleurier"
-        ],
-        "en": [
-          "decorateur-angleur-h-f-d-chopard-fleurier"
-        ],
-        "de": [
-          "decorateur-angleur-h-f-d-chopard-fleurier"
-        ]
-      },
-      "firstSeenAt": "2026-07-10T22:09:12.285Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:09:54.326Z",
+      "validThrough": "2027-01-24T22:08:59.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +524,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.326Z",
+      "crawledAt": "2026-12-25T22:08:59.349Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -742,7 +574,175 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T09:09:54.326Z",
+      "validThrough": "2027-02-21T22:08:59.349Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-83b93e3059a0",
+      "slug": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
+      "slugByLocale": {
+        "it": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
+        "en": "technical-manager-security-systems-deployment-shop-m-f-chopard-meyrin",
+        "de": "technischer-manager-sicherheitssysteme-deployment-shop-m-w-chopard-meyrin",
+        "fr": "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)",
+      "titleByLocale": {
+        "it": "Gestione tecnica Sistemi di sicurezza e Distribuzione Negozio (M/F)",
+        "en": "Technical Manager Security Systems & Deployment Shop (M/F)",
+        "de": "Technischer Manager Sicherheitssysteme & Deployment Shop (M/W)",
+        "fr": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)"
+      },
+      "description": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté.",
+      "descriptionByLocale": {
+        "it": "La vostra missione legata alla Direzione delle Infrastrutture IT, svolgete un ruolo centrale nel funzionamento, nell'evoluzione e nella sicurezza dei sistemi di sicurezza del Gruppo. Un vero e proprio riferimento tecnico, supporta i team di sicurezza, IT e trade nella definizione e distribuzione di soluzioni di sicurezza fisica ad alte prestazioni e innovative. Gestisci anche gli aspetti tecnici delle aperture, ristrutturazioni e delocalizzazioni internazionali, garantendo al contempo il rispetto degli standard del Gruppo.\n• Assicurare la manutenzione, le prestazioni e l'evoluzione dei sistemi di sicurezza del Gruppo (controllo accessi, videosorveglianza, intrusione, allarmi e supervisione). Per agire come riferimento tecnico per i partner di sicurezza, IT e esterni, fornendo soluzioni su misura per problemi operativi e di sicurezza. Pilota e coordina progetti tecnici relativi a aperture internazionali, ristrutturazioni, ampliamenti, delocalizzazioni e chiusure di negozi. Assicurare l'integrazione dei sistemi di sicurezza con le infrastrutture IT e il rispetto degli standard di sicurezza informatica del Gruppo. Coordinare fornitori, integratori e fornitori in tutto il ciclo di vita dei progetti, dall'analisi delle esigenze all'implementazione. Partecipare al supporto e alla continuità delle operazioni di videosorveglianza, contribuire alla risoluzione di incidenti complessi e garantire una continua supervisione tecnologica delle soluzioni di sicurezza.",
+        "en": "Your mission Attached to the IT Infrastructure Directorate, you play a central role in the operation, evolution and security of the Group's security systems. A true technical reference, you support the Security, IT and trade teams in the definition and deployment of high-performance and innovative physical security solutions. You also manage the technical aspects of international shop openings, renovations and relocations, while ensuring compliance with Group standards.\n• Your major responsibilities Ensure the maintenance, performance and evolution of the Group's security systems (access control, video surveillance, intrusion, alarms and supervision). To act as a technical reference for Security, IT and external partners by providing solutions tailored to operational and security issues. Pilot and coordinate technical projects related to international openings, renovations, extensions, relocations and closures of shops. Ensure the integration of security systems with IT infrastructures and compliance with the Group's cybersecurity standards. Coordinate providers, integrators and suppliers throughout the life cycle of projects, from needs analysis to implementation. Participate in the support and continuity of CCTV operations, contribute to the resolution of complex incidents and ensure ongoing technological oversight of security solutions.",
+        "de": "Ihre Mission Verbunden mit der Direktion IT Infrastruktur spielen Sie eine zentrale Rolle beim Betrieb, der Weiterentwicklung und der Sicherheit der Sicherheitssysteme des Konzerns. Als echte technische Referenz unterstützen Sie die Sicherheits-, IT- und Handelsteams bei der Definition und dem Einsatz von leistungsstarken und innovativen physischen Sicherheitslösungen. Sie verwalten auch die technischen Aspekte internationaler Shop-Eröffnungen, Renovierungen und Umzüge und stellen gleichzeitig die Einhaltung der Gruppenstandards sicher.\n• Ihre Hauptverantwortung Sicherstellen der Wartung, Leistung und Weiterentwicklung der Sicherheitssysteme der Gruppe (Zugriffskontrolle, Videoüberwachung, Eindringen, Alarme und Überwachung). Als technische Referenz für Security, IT und externe Partner durch die Bereitstellung von Lösungen zugeschnitten auf Betriebs- und Sicherheitsfragen. Pilotprojekte und Koordinierung technischer Projekte im Zusammenhang mit internationalen Öffnungen, Renovierungen, Erweiterungen, Umzügen und Schließungen von Geschäften. Gewährleistung der Integration von Sicherheitssystemen in IT-Infrastrukturen und der Einhaltung der Cybersicherheitsstandards der Gruppe. Koordinieren Sie Anbieter, Integratoren und Lieferanten während des gesamten Lebenszyklus von Projekten, von der Bedarfsanalyse bis zur Umsetzung. Beteiligen Sie sich an der Unterstützung und Kontinuität des CCTV-Betriebs, tragen Sie zur Behebung komplexer Vorfälle bei und gewährleisten Sie die fortlaufende technologische Überwachung von Sicherheitslösungen.",
+        "fr": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté."
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:08:59.349Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Commerciale",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-09",
+      "postedDate": "2026-11-09",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
+      "jobReqId": "2693",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+        ],
+        "en": [
+          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+        ],
+        "de": [
+          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-11-09T21:16:36.798Z",
+      "salaryMin": 72500,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 72500,
+          "maxValue": 113500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-07T22:08:59.349Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-2b823eca6ecf",
+      "slug": "decorateur-angleur-f-m-d-chopard-fleurier-7b1acae33b",
+      "slugByLocale": {
+        "it": "decorateur-angleur-f-m-d-chopard-fleurier-7b1acae33b",
+        "en": "decorator-angler-m-f-d-chopard-fleurier",
+        "de": "dekorateur-angler-m-w-d-chopard-fleurier",
+        "fr": "decorateur-angleur-h-f-d-chopard-fleurier"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Décorateur Angleur (H/F/D)",
+      "titleByLocale": {
+        "it": "Décorateur Angleur (f/m/d)",
+        "en": "Decorator Angler (M/F/D)",
+        "de": "Dekorateur Angler (M/W/D)",
+        "fr": "Décorateur Angleur (H/F/D)"
+      },
+      "description": "CHRONOMETRIE FERDINAND BERTHOUD réalise des garde-temps d’exception en séries très limitées, inspirés des créations de celui qui fut horloger-mécanicien du roi et de la marine de France. Notre volonté est d’aller toujours plus loin dans la performance de nos calibres maison, en associant histoire et technologie d’avant-garde, bienfacture et savoir-faire traditionnel. A ce titre, nous recherchons pour notre atelier Décoration à Fleurier un Décorateur / Angleur (F/H/D) \n• Votre mission Assurer le processus de décoration et d’anglage main traditionnel sur les pièces de nos mouvements manufacturés Ferdinand Berthoud, dans le respect des délais, de la qualité et des normes de sécurité. \n• Vos responsabilités majeures Réaliser l’anglage et le polissage des angles, l’étirage des pourtours, le polissage des moulures. Réaliser l’adoucissage, le trait tiré, le microbillage, le poli bloqué. Réaliser toute autre décoration développée à l’interne. Assurer l’autocontrôle. Réaliser ces opérations sur des mouvements Manufacturés Ferdinand Berthoud.",
+      "descriptionByLocale": {
+        "it": "CHRONOMETRIE FERDINAND BERTHOUD crea orologi eccezionali in serie molto limitate, ispirati alle creazioni dell'uomo che fu orologiaio-meccanico per il re e per la marina francese. Il nostro obiettivo è andare sempre oltre nella performance dei nostri calibri interni, combinando storia e tecnologia all'avanguardia, maestria artigianale e know-how tradizionale. A tal proposito, cerchiamo un Decoratore / Pescatore per il nostro laboratorio di decorazione a Fleurier (M/F/D)\n• La tua missione: garantire la decorazione tradizionale e il processo di pesca a mano sulle parti dei nostri movimenti prodotti da Ferdinand Berthoud, rispettando scadenze, qualità e standard di sicurezza.\n• Le tue principali responsabilità Eseguire la lavorazione e la lucidatura degli angoli, l'allungamento dei bordi e la lucidatura della stampa. Eseguire levigatura, tratto tracciato, microbilizzazione e lucidatura a blocchi. Eseguire qualsiasi altra decorazione sviluppata internamente. Garantire autocontrollo. Eseguire queste operazioni sui movimenti prodotti da Ferdinand Berthoud.",
+        "en": "CHRONOMETRIE FERDINAND BERTHOUD made exceptional timepieces in very limited series, inspired by the creations of the watchmaker-mechanic of the king and the navy of France. Our will is to go ever further in the performance of our home calibers, combining history and avant-garde technology, well-billing and traditional know-how. As such, we are looking for our decoration workshop in Fleurier a Decorator / Angleur (M/F/D)\n• Your mission To ensure the traditional hand-decoration and angling process on the parts of our Ferdinand Berthoud manufactured movements, within the deadlines, quality and safety standards.\n• Your major responsibilities Achieve angle and polishing of corners, stretching of corners, polishing of mouldings. Make softening, trait drawn, microboiling, polished blocked. Make any other interior decoration. Ensure self-control. Carry out these operations on manufactured Ferdinand Berthoud movements.",
+        "de": "CHRONOMETRIE FERDINAND BERTHOUD machte außergewöhnliche Uhren in sehr limitierten Serien, inspiriert von den Kreationen des Uhrmachers und der Marine von Frankreich. Unser Wille ist es, in der Leistung unserer Heimkaliber immer weiter zu gehen und Geschichte und avantgardistische Technologie, gut abrechnendes und traditionelles Know-how zu kombinieren. Als solche suchen wir unsere Dekorationswerkstatt in Fleurier a Decorator / Angleur (M/W/D)\n• Deine Mission Um den traditionellen Handdekorations- und Angelprozess an den Teilen unserer Ferdinand Berthoud Uhrwerke innerhalb der Fristen, Qualität und Sicherheitsstandards zu gewährleisten.\n• Ihre Hauptaufgaben Erreichen Winkel und Polieren von Ecken, Dehnen von Ecken, Polieren von Formteilen. Machen Sie Erweichung, Merkmal gezeichnet, Mikrosieden, poliert blockiert. Machen Sie eine andere Innendekoration. Gewährleistung der Selbstkontrolle. Führen Sie diese Operationen an hergestellten Ferdinand Berthoud-Bewegungen durch.",
+        "fr": "CHRONOMETRIE FERDINAND BERTHOUD réalise des garde-temps d’exception en séries très limitées, inspirés des créations de celui qui fut horloger-mécanicien du roi et de la marine de France. Notre volonté est d’aller toujours plus loin dans la performance de nos calibres maison, en associant histoire et technologie d’avant-garde, bienfacture et savoir-faire traditionnel. A ce titre, nous recherchons pour notre atelier Décoration à Fleurier un Décorateur / Angleur (F/H/D) \n• Votre mission Assurer le processus de décoration et d’anglage main traditionnel sur les pièces de nos mouvements manufacturés Ferdinand Berthoud, dans le respect des délais, de la qualité et des normes de sécurité. \n• Vos responsabilités majeures Réaliser l’anglage et le polissage des angles, l’étirage des pourtours, le polissage des moulures. Réaliser l’adoucissage, le trait tiré, le microbillage, le poli bloqué. Réaliser toute autre décoration développée à l’interne. Assurer l’autocontrôle. Réaliser ces opérations sur des mouvements Manufacturés Ferdinand Berthoud."
+      },
+      "location": "Fleurier",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:08:59.348Z",
+      "addressLocality": "Fleurier",
+      "addressRegion": "Genève",
+      "streetAddress": "Fleurier",
+      "postalCode": "",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-24",
+      "postedDate": "2026-11-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
+      "jobReqId": "2713",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "decorateur-angleur-h-f-d-chopard-fleurier"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "decorateur-angleur-h-f-d-chopard-fleurier"
+        ],
+        "en": [
+          "decorateur-angleur-h-f-d-chopard-fleurier"
+        ],
+        "de": [
+          "decorateur-angleur-h-f-d-chopard-fleurier"
+        ]
+      },
+      "firstSeenAt": "2026-07-10T22:09:12.285Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-22T22:08:59.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -776,7 +776,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2769?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.323Z",
+      "crawledAt": "2026-12-25T22:08:59.345Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -857,7 +857,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T09:09:54.323Z",
+      "validThrough": "2027-03-09T22:08:59.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +891,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T09:09:54.322Z",
+      "crawledAt": "2026-12-25T22:08:59.344Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -941,7 +941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T09:09:54.322Z",
+      "validThrough": "2027-03-17T22:08:59.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2767?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.320Z",
+      "crawledAt": "2026-12-25T22:08:59.343Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1022,7 +1022,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:09:54.320Z",
+      "validThrough": "2027-03-18T22:08:59.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1056,7 +1056,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2772?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T09:09:54.318Z",
+      "crawledAt": "2026-12-25T22:08:59.340Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1103,7 +1103,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:09:54.318Z",
+      "validThrough": "2027-03-18T22:08:59.340Z",
       "validThroughSource": "last-observed-window"
     }
   ]

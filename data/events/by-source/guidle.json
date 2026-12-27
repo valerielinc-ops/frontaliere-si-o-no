@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "guidle",
   "sourceName": "Guidle",
-  "assembledAt": "2026-12-26T12:02:50.812Z",
+  "assembledAt": "2026-12-25T12:41:05.493Z",
   "events": [
     {
       "id": "guidle:AJdd68h",
@@ -284211,7 +284211,7 @@
         "it": "K-Pop Live",
         "en": "K-Pop Live",
         "de": "K-Pop Live",
-        "fr": "K-Pop en direct"
+        "fr": "K-Pop Live"
       },
       "startDate": "2027-10-02",
       "endDate": "2027-10-02",
@@ -284238,16 +284238,16 @@
         "lng": 6.6281543
       },
       "recurring": false,
-      "sourceDescriptionHash": "beead2bb32d390d6ae6c315f2dde2b86dd53bcb6921aee3f7295981713955e81"
+      "sourceDescriptionHash": "34f7a9e13dc73c864b81982340082325387280fe13c355cce851d842a6ab5880"
     },
     {
       "id": "guidle:A8yDgTb",
       "title": "Adventsfunkeln in Rheinfelden",
       "titleByLocale": {
         "it": "Adventsfunkeln in Rheinfelden",
-        "en": "Advent funkeln in Rheinfelden",
+        "en": "Adventsfunkeln in Rheinfelden",
         "de": "Adventsfunkeln in Rheinfelden",
-        "fr": "Adventsfunkeln à Rheinfelden"
+        "fr": "Adventsfunkeln in Rheinfelden"
       },
       "startDate": "2027-11-26",
       "endDate": "2027-11-26",
@@ -284262,16 +284262,16 @@
         "lng": 7.7930685
       },
       "recurring": false,
-      "sourceDescriptionHash": "423f102f9dd85e341a20b07a49f5d709b5fff950bdee963aead3242bf1884c66"
+      "sourceDescriptionHash": "3b30124a9776b835526ac1e25dbacd97b283f8c587cedcc044231a8500c244b6"
     },
     {
       "id": "guidle:APQw8Gf",
       "title": "Spielabend und Spielnacht",
       "titleByLocale": {
         "it": "Spielabend und Spielnacht",
-        "en": "Games Evening and Games Night",
-        "de": "Spieleabend und Spieleabend",
-        "fr": "Soirée jeux et nuit jeux"
+        "en": "Spielabend und Spielnacht",
+        "de": "Spielabend und Spielnacht",
+        "fr": "Spielabend und Spielnacht"
       },
       "startDate": "2027-08-20",
       "endDate": "2027-08-20",
@@ -284292,16 +284292,16 @@
         "lng": 7.49074
       },
       "recurring": false,
-      "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52"
+      "sourceDescriptionHash": "7a8c334af6a386a5e8ee7ef167597f077112de4daa93b450b0357628d886af34"
     },
     {
       "id": "guidle:AbbYtNc",
       "title": "Spielabend und Spielnacht",
       "titleByLocale": {
         "it": "Spielabend und Spielnacht",
-        "en": "Games Evening and Games Night",
-        "de": "Spieleabend und Spieleabend",
-        "fr": "Soirée jeux et nuit jeux"
+        "en": "Spielabend und Spielnacht",
+        "de": "Spielabend und Spielnacht",
+        "fr": "Spielabend und Spielnacht"
       },
       "startDate": "2027-10-28",
       "endDate": "2027-10-28",
@@ -284322,16 +284322,16 @@
         "lng": 7.49074
       },
       "recurring": false,
-      "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52"
+      "sourceDescriptionHash": "7a8c334af6a386a5e8ee7ef167597f077112de4daa93b450b0357628d886af34"
     },
     {
       "id": "guidle:AnSVUZB",
       "title": "Spielabend und Spielnacht",
       "titleByLocale": {
         "it": "Spielabend und Spielnacht",
-        "en": "Games Evening and Games Night",
-        "de": "Spieleabend und Spieleabend",
-        "fr": "Soirée jeux et nuit jeux"
+        "en": "Spielabend und Spielnacht",
+        "de": "Spielabend und Spielnacht",
+        "fr": "Spielabend und Spielnacht"
       },
       "startDate": "2027-11-26",
       "endDate": "2027-11-26",
@@ -284352,7 +284352,7 @@
         "lng": 7.49074
       },
       "recurring": false,
-      "sourceDescriptionHash": "eb7d8b5d04e1070dca96547552f48775cb067679bb0581aebffb190b446dec52"
+      "sourceDescriptionHash": "7a8c334af6a386a5e8ee7ef167597f077112de4daa93b450b0357628d886af34"
     },
     {
       "id": "guidle:AGJVWvB",
@@ -284363,8 +284363,8 @@
         "de": "Adventsfenster Laupen",
         "fr": "Fenêtres de l'Avent à Laupen"
       },
-      "startDate": "2026-12-26",
-      "endDate": "2026-12-26",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
       "startTime": "17:00",
       "category": "Altra esposizione",
       "comune": "Laupen",
@@ -284389,11 +284389,6 @@
         {
           "canton": "BE",
           "comune": "Laupen",
-          "slug": "finestre-dellavvento-a-laupen-2026-12-25"
-        },
-        {
-          "canton": "BE",
-          "comune": "Laupen",
           "slug": "finestre-dellavvento-a-laupen-2026-12-23"
         }
       ]
@@ -284403,9 +284398,9 @@
       "title": "Bürgerversammlung Frühling 2028",
       "titleByLocale": {
         "it": "Bürgerversammlung Frühling 2028",
-        "en": "Spring 2028 Citizens’ Assembly",
-        "de": "Bürgerversammlung Frühjahr 2028",
-        "fr": "Assemblée communale du printemps 2028"
+        "en": "Bürgerversammlung Frühling 2028",
+        "de": "Bürgerversammlung Frühling 2028",
+        "fr": "Bürgerversammlung Frühling 2028"
       },
       "startDate": "2028-03-31",
       "endDate": "2028-03-31",
@@ -284425,16 +284420,16 @@
         "lng": 9.4513394
       },
       "recurring": false,
-      "sourceDescriptionHash": "42ab7ec3d1753abe3d4c85821352e6545f222a1a4aac136061413178eeb122f3"
+      "sourceDescriptionHash": "c3073a54d8a6e472a9dfbcd29bd9ac7ed1095166b6cf8b26fc30b60cb39828a0"
     },
     {
       "id": "guidle:Aa3ZP1w",
       "title": "Bürgerversammlung Herbst 2028",
       "titleByLocale": {
         "it": "Bürgerversammlung Herbst 2028",
-        "en": "Citizens’ Assembly – Autumn 2028",
-        "de": "B ①rgerversammlung Herbst 2028",
-        "fr": "Assemblée des citoyens – Automne 2028"
+        "en": "Bürgerversammlung Herbst 2028",
+        "de": "Bürgerversammlung Herbst 2028",
+        "fr": "Bürgerversammlung Herbst 2028"
       },
       "startDate": "2028-10-27",
       "endDate": "2028-10-27",
@@ -284454,7 +284449,7 @@
         "lng": 9.4513394
       },
       "recurring": false,
-      "sourceDescriptionHash": "ebfa5a5ccf26a886f76012e7cf06269fe0bef3666a2fc308b69ecb8959c78484"
+      "sourceDescriptionHash": "60b537b5ffb88fcdb74e9eef771fe17670bd23933a0a34ec93caa0f07da1ea66"
     },
     {
       "id": "guidle:A5m3yJg",
@@ -284462,8 +284457,8 @@
       "titleByLocale": {
         "it": "Impulse Sports Festival",
         "en": "Impulse Sports Festival",
-        "de": "Impulse-Sportfestival",
-        "fr": "Festival Impulse Sports"
+        "de": "Impulse Sports Festival",
+        "fr": "Impulse Sports Festival"
       },
       "startDate": "2027-08-28",
       "endDate": "2027-08-28",
@@ -284483,15 +284478,15 @@
         "lng": 7.155863
       },
       "recurring": false,
-      "sourceDescriptionHash": "ba6727a98f4d096a4120aeed7a942f9eefe2ef9fcfd29a72989ee38cf9cbd255"
+      "sourceDescriptionHash": "a78f415c33da2c0f2eca6474ddb871048703c1f3bec63a64b5a84ecaa3617cff"
     },
     {
       "id": "guidle:AYG7kBs",
       "title": "Gruselnacht",
       "titleByLocale": {
-        "it": "Notte spaventosa al castello",
+        "it": "Gruselnacht",
         "en": "Scary Night at the castle",
-        "de": "Gruselige Nacht auf der Burg",
+        "de": "Gruselnacht",
         "fr": "Nuit de l'Épouvante"
       },
       "startDate": "2027-10-09",
@@ -284513,15 +284508,15 @@
         "lng": 6.9276301
       },
       "recurring": false,
-      "sourceDescriptionHash": "b49b4c4aa6c5fe57587d735d16bea69a5b5a3a572d87ad2bba0474813b97a45d"
+      "sourceDescriptionHash": "d61d872b75f773052683cf631944609876a22a306a467fca2ab87c1d3a3f69f7"
     },
     {
       "id": "guidle:AshxqPE",
       "title": "Mittelalterliche Weihnachten im Chillon",
       "titleByLocale": {
-        "it": "Natale medievale a Chillon",
+        "it": "Mittelalterliche Weihnachten im Chillon",
         "en": "Medieval Christmas at Chillon",
-        "de": "Mittelalterliches Weihnachtsfest auf dem Schloss Chillon",
+        "de": "Mittelalterliche Weihnachten im Chillon",
         "fr": "Noël médiéval à Chillon"
       },
       "startDate": "2027-11-27",
@@ -284543,15 +284538,15 @@
         "lng": 6.9276301
       },
       "recurring": true,
-      "sourceDescriptionHash": "1d00b4a717568bd1605da00a61f4e53507b239dcd5da96c34db7903c1319734d"
+      "sourceDescriptionHash": "8a429e03ca10db3c313ffdfba6289f61bc5cf584a038af9dd2edc5b3357bca4d"
     },
     {
       "id": "guidle:AxvcPQ2",
       "title": "Schweizer Schlössertag",
       "titleByLocale": {
-        "it": "Giornata svizzera dei castelli",
+        "it": "Schweizer Schlössertag",
         "en": "Swiss Castles Day",
-        "de": "Schweizer Burgen- und Schlössertag",
+        "de": "Schweizer Schlössertag",
         "fr": "Journée des Châteaux suisses"
       },
       "startDate": "2027-10-03",
@@ -284573,7 +284568,7 @@
         "lng": 6.9276301
       },
       "recurring": false,
-      "sourceDescriptionHash": "9d3fbde8f340d91612e3578f0c3c176313fbc1c94baee7475126187a7331a40d"
+      "sourceDescriptionHash": "0a2d701016db36e649f041d13bdd0c3285279429ee3ee8a83227cfa7f73fbbd6"
     },
     {
       "id": "guidle:ATFt9Un",
@@ -284945,9 +284940,9 @@
       "id": "guidle:AkbRMQv",
       "title": "Abfüllen des Schlossweins Clos de Chillon",
       "titleByLocale": {
-        "it": "Cerimonia di imbottigliamento del Clos de Chillon",
+        "it": "Abfüllen des Schlossweins Clos de Chillon",
         "en": "Clos de Chillon Bottling Ceremony",
-        "de": "Abfüllzeremonie im Clos de Chillon",
+        "de": "Abfüllen des Schlossweins Clos de Chillon",
         "fr": "Mise en bouteilles à l'ancienne du Clos de Chillon"
       },
       "startDate": "2027-09-11",
@@ -284972,13 +284967,13 @@
       "performer": {
         "name": "Maison Henri Badoux"
       },
-      "sourceDescriptionHash": "17afaa9d0b146aab250217c8ab9c18614cc50f0290f62e071e90cfa355a5cc74"
+      "sourceDescriptionHash": "b01a9e89091a6cc26b3919d9d8e920882c1b469cf77895641d5a160cee2c1bb5"
     },
     {
       "id": "guidle:A9X5PtL",
       "title": "Herbst-Workshops",
       "titleByLocale": {
-        "it": "Laboratori autunnali",
+        "it": "Herbst-Workshops",
         "en": "Autumn workshops",
         "de": "Herbst-Workshops",
         "fr": "Ateliers d'automne à la journée"
@@ -285002,15 +284997,15 @@
         "lng": 6.9276301
       },
       "recurring": true,
-      "sourceDescriptionHash": "4755bbf3ddf6529bfd0696f9aa29910979a97302cfd8201aed9fe7ad840242ef"
+      "sourceDescriptionHash": "42e6af800670dd5cc411453144b781dee8069a83e6aaf4ba288750a331a31f2e"
     },
     {
       "id": "guidle:AwjW3jU",
       "title": "Familien im Museum",
       "titleByLocale": {
-        "it": "Divertimento in famiglia nei musei",
+        "it": "Familien im Museum",
         "en": "Family Fun at the Museums",
-        "de": "Familienspaß in den Museen",
+        "de": "Familien im Museum",
         "fr": "En famille aux musées au Château de Chillon"
       },
       "startDate": "2027-11-06",
@@ -285032,16 +285027,16 @@
         "lng": 6.9276301
       },
       "recurring": true,
-      "sourceDescriptionHash": "538c7a2406deb296f679ed089d1149fe6c7ad0b37943d95a2f4c1d6a034c1a0a"
+      "sourceDescriptionHash": "e96459049667830ecb57f5ad98ff28682dfe06e8745b14abc9015fbf8b11f5c9"
     },
     {
       "id": "guidle:AnwZLDC",
       "title": "Doris Leuenberger – GESICHTER-GESCHICHTEN",
       "titleByLocale": {
         "it": "Doris Leuenberger – GESICHTER-GESCHICHTEN",
-        "en": "Doris Leuenberger – FACES-STORIES",
-        "de": "Doris Leuenberger – VISUELLE GESCHICHTEN",
-        "fr": "Doris Leuenberger – VISAGES-HISTOIRES"
+        "en": "Doris Leuenberger – GESICHTER-GESCHICHTEN",
+        "de": "Doris Leuenberger – GESICHTER-GESCHICHTEN",
+        "fr": "Doris Leuenberger – GESICHTER-GESCHICHTEN"
       },
       "startDate": "2027-04-09",
       "endDate": "2027-04-09",
@@ -285057,19 +285052,19 @@
         "lng": 7.5036813
       },
       "recurring": false,
-      "sourceDescriptionHash": "1e413cc674c3475e14475a37f6eb24068d497743cbce1e3ac03e2c13c0ac411b"
+      "sourceDescriptionHash": "cf189c821d23d62549f81b3886177c2500309f0ce1b5686ed4fb9d90f6d5d7d9"
     },
     {
       "id": "guidle:AfcqeJU",
       "title": "200 Frauen: Wer wird Ihre Sicht auf die Welt verändern?",
       "titleByLocale": {
-        "it": "200 donne: che cambieranno il modo in cui vedi il mondo",
+        "it": "200 Frauen: Wer wird Ihre Sicht auf die Welt verändern?",
         "en": "200 Women: Who Will Change the Way You See the World",
-        "de": "200 Frauen: Die Ihre Sicht auf die Welt verändern werden",
+        "de": "200 Frauen: Wer wird Ihre Sicht auf die Welt verändern?",
         "fr": "200 Women : Who will change the Way You See the World"
       },
-      "startDate": "2026-12-26",
-      "endDate": "2026-12-26",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
       "startTime": "08:00",
       "category": "Uomo / Società",
       "canton": "VD",
@@ -285088,23 +285083,16 @@
         "lng": 6.9214782
       },
       "recurring": false,
-      "sourceDescriptionHash": "f302ea96bdbc2335547d5eed8b54e6d230708aeec3ff03598b7bdf0dee7578b9",
-      "previousRoutes": [
-        {
-          "canton": "VD",
-          "comune": "__other-events__",
-          "slug": "200-frauen-wer-wird-ihre-sicht-auf-die-welt-2026-12-25"
-        }
-      ]
+      "sourceDescriptionHash": "fd0b73dd1c03ca1ce1f85ff7163f180ff01a93ee38f28808390482259da59bb9"
     },
     {
       "id": "guidle:Ajueuf7",
       "title": "ortsFEST Herbstmarkt",
       "titleByLocale": {
         "it": "ortsFEST Herbstmarkt",
-        "en": "OrtsFEST Autumn Market",
+        "en": "ortsFEST Herbstmarkt",
         "de": "ortsFEST Herbstmarkt",
-        "fr": "ortsFEST Marché d’automne"
+        "fr": "ortsFEST Herbstmarkt"
       },
       "startDate": "2027-09-18",
       "endDate": "2027-09-18",
@@ -285124,16 +285112,16 @@
         "lng": 9.0594182
       },
       "recurring": false,
-      "sourceDescriptionHash": "93b2824fbafc4fcbd1b5cf12f8d7638d3e92b98d70c2bcc53d47a62e1294bcbb"
+      "sourceDescriptionHash": "533af942656ff8656ad661844e3b2c8f115bc711af31e3e5a92ee8c868b5e401"
     },
     {
       "id": "guidle:AXVTYnR",
       "title": "Männertreff",
       "titleByLocale": {
         "it": "Männertreff",
-        "en": "Mner",
-        "de": "M ①nnertreff",
-        "fr": "Mner"
+        "en": "Männertreff",
+        "de": "Männertreff",
+        "fr": "Männertreff"
       },
       "startDate": "2027-09-09",
       "endDate": "2027-09-09",
@@ -285149,16 +285137,16 @@
         "lng": 9.11188
       },
       "recurring": false,
-      "sourceDescriptionHash": "40bf391d8aab288f31e0f4715d9af7452d0842af6ba00abe4546668b1fd28138"
+      "sourceDescriptionHash": "12749bc9ff44f19a2b549f73bf4afd57f51e9105f3f81fc4050aea11fb31dee9"
     },
     {
       "id": "guidle:AjNyDUa",
       "title": "Männertreff",
       "titleByLocale": {
         "it": "Männertreff",
-        "en": "Mner",
-        "de": "M ①nnertreff",
-        "fr": "Mner"
+        "en": "Männertreff",
+        "de": "Männertreff",
+        "fr": "Männertreff"
       },
       "startDate": "2027-10-14",
       "endDate": "2027-10-14",
@@ -285174,16 +285162,16 @@
         "lng": 9.11188
       },
       "recurring": false,
-      "sourceDescriptionHash": "40bf391d8aab288f31e0f4715d9af7452d0842af6ba00abe4546668b1fd28138"
+      "sourceDescriptionHash": "12749bc9ff44f19a2b549f73bf4afd57f51e9105f3f81fc4050aea11fb31dee9"
     },
     {
       "id": "guidle:AsMTfWa",
       "title": "Männertreff",
       "titleByLocale": {
         "it": "Männertreff",
-        "en": "Mner",
-        "de": "M ①nnertreff",
-        "fr": "Mner"
+        "en": "Männertreff",
+        "de": "Männertreff",
+        "fr": "Männertreff"
       },
       "startDate": "2027-11-11",
       "endDate": "2027-11-11",
@@ -285199,16 +285187,16 @@
         "lng": 9.11188
       },
       "recurring": false,
-      "sourceDescriptionHash": "40bf391d8aab288f31e0f4715d9af7452d0842af6ba00abe4546668b1fd28138"
+      "sourceDescriptionHash": "12749bc9ff44f19a2b549f73bf4afd57f51e9105f3f81fc4050aea11fb31dee9"
     },
     {
       "id": "guidle:AeWGc2b",
       "title": "Männertreff",
       "titleByLocale": {
         "it": "Männertreff",
-        "en": "Mner",
-        "de": "M ①nnertreff",
-        "fr": "Mner"
+        "en": "Männertreff",
+        "de": "Männertreff",
+        "fr": "Männertreff"
       },
       "startDate": "2027-12-09",
       "endDate": "2027-12-09",
@@ -285224,15 +285212,15 @@
         "lng": 9.11188
       },
       "recurring": false,
-      "sourceDescriptionHash": "40bf391d8aab288f31e0f4715d9af7452d0842af6ba00abe4546668b1fd28138"
+      "sourceDescriptionHash": "12749bc9ff44f19a2b549f73bf4afd57f51e9105f3f81fc4050aea11fb31dee9"
     },
     {
       "id": "guidle:A1wc6hj",
       "title": "Die Krippe der fünf Sinne",
       "titleByLocale": {
-        "it": "La culla dei cinque sensi",
+        "it": "Die Krippe der fünf Sinne",
         "en": "The crib of the five senses",
-        "de": "Das Kinderbett der fünf Sinne",
+        "de": "Die Krippe der fünf Sinne",
         "fr": "La crèche aux cinq sens"
       },
       "startDate": "2027-11-28",
@@ -285256,7 +285244,7 @@
         "lng": 6.7940301
       },
       "recurring": false,
-      "sourceDescriptionHash": "b28ca34f8f6f34d624457a5dd9956dbd37fbbaae7b4c804a3cf1bdb7f2e9e38f"
+      "sourceDescriptionHash": "14bc86126485e1227d1d9f7cfc6b3b08ef21e3276b55a5a9b254d7b333e8e2c9"
     },
     {
       "id": "guidle:AXtJwfE",
@@ -285300,12 +285288,12 @@
       "title": "Typisch Weihnachten! Weihnachtsbräuche in Liechtenstein",
       "titleByLocale": {
         "it": "Typisch Weihnachten! Weihnachtsbräuche in Liechtenstein",
-        "en": "Typical Christmas! Christmas traditions in Liechtenstein",
-        "de": "Typisches Weihnachten! Weihnachtsferien in Liechtenstein",
-        "fr": "Typisch Weihnachten ! Weihnachtsbräuche in Liechtenstein"
+        "en": "Typisch Weihnachten! Weihnachtsbräuche in Liechtenstein",
+        "de": "Typisch Weihnachten! Weihnachtsbräuche in Liechtenstein",
+        "fr": "Typisch Weihnachten! Weihnachtsbräuche in Liechtenstein"
       },
-      "startDate": "2026-12-26",
-      "endDate": "2026-12-26",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
       "startTime": "10:00",
       "category": "Altra esposizione",
       "canton": "",
@@ -285324,23 +285312,16 @@
         "lng": 9.5226662
       },
       "recurring": false,
-      "sourceDescriptionHash": "11c95ecccd9d0a0cc64d85a24a51a1cd99b17e95873b7c6ebce3bfcf21acabb1",
-      "previousRoutes": [
-        {
-          "canton": "__UNRESOLVED-CANTON__",
-          "comune": "__other-events__",
-          "slug": "typisch-weihnachten-weihnachtsbrauche-in-2026-12-25"
-        }
-      ]
+      "sourceDescriptionHash": "6a69252ad3824eafc28a26eb001f965403da89f1a27c05457250462b2545bc9e"
     },
     {
       "id": "guidle:A5wN4te",
       "title": "Öffentliche Führung - Museum für medizinhistorische Bücher Muri",
       "titleByLocale": {
         "it": "Öffentliche Führung - Museum für medizinhistorische Bücher Muri",
-        "en": "Public Guided Tour – Museum of Medical History Books, Muri",
-        "de": "Öffentliche Führung – Museum für medizinhistorische Bücher Muri",
-        "fr": "Visite guidée publique – Musée des livres d’histoire de la médecine de Muri"
+        "en": "Öffentliche Führung - Museum für medizinhistorische Bücher Muri",
+        "de": "Öffentliche Führung - Museum für medizinhistorische Bücher Muri",
+        "fr": "Öffentliche Führung - Museum für medizinhistorische Bücher Muri"
       },
       "startDate": "2027-10-10",
       "endDate": "2027-10-10",
@@ -285367,1708 +285348,7 @@
         "lng": 8.3375652
       },
       "recurring": false,
-      "sourceDescriptionHash": "7d49a4a99ee9d1999d78cc2130dfd61919060cdecfca6b321a1ae7d603c390ec"
-    },
-    {
-      "id": "guidle:AFdLkSE",
-      "title": "TEUTEREKORDZ - HOL DIR 'N GELBEN TOUR 2027",
-      "titleByLocale": {
-        "it": "TEUTEREKORDZ - HOL DIR 'N GELBEN TOUR 2027",
-        "en": "TEUTEREKORDZ - HOL DIR 'N GELBEN TOUR 2027",
-        "de": "TEUTEREKORDZ - HOL DIR 'N GELBEN TOUR 2027",
-        "fr": "TEUTEREKORDZ - HOL DIR 'N GELBEN TOUR 2027"
-      },
-      "startDate": "2027-11-20",
-      "endDate": "2027-11-20",
-      "startTime": "20:30",
-      "category": "Altri eventi",
-      "venue": "Dachstock",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/teuterekordz-hol-dir-n-gelben-tour-2027_AFdLkSE",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 40,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "address": {
-        "street": "Schützenmatte Neubrückstrasse 8",
-        "postalCode": "3000"
-      },
-      "geo": {
-        "lat": 46.9529586,
-        "lng": 7.4403173
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "212be8523144200ded4c38ba932976333e02d2d3ca4ab4ce1b59d206db52bb5f"
-    },
-    {
-      "id": "guidle:AHwHU6C",
-      "title": "Philip Guston. Seeking the New",
-      "titleByLocale": {
-        "it": "Philip Guston. Seeking the New",
-        "en": "Philip Guston. Seeking the New",
-        "de": "Philip Guston. Seeking the New",
-        "fr": "Philip Guston. Seeking the New"
-      },
-      "startDate": "2027-12-26",
-      "endDate": "2028-01-02",
-      "startTime": "10:00",
-      "category": "Altri eventi",
-      "venue": "Zentrum Paul Klee",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/philip-guston-seeking-the-new_AHwHU6C",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Monument im Fruchtland 3",
-        "postalCode": "3006"
-      },
-      "geo": {
-        "lat": 46.9488917,
-        "lng": 7.4740985
-      },
-      "recurring": true,
-      "performer": [
-        {
-          "name": "Mitte"
-        },
-        {
-          "name": "Entwicklung"
-        }
-      ],
-      "sourceDescriptionHash": "62d0cf98c2edb66ca7af95ed9789bac525479b6b436aa52dad8fee8dd9a8db6f"
-    },
-    {
-      "id": "guidle:AEUR1Jt",
-      "title": "Kosmos Klee. Die Sammlung",
-      "titleByLocale": {
-        "it": "Kosmos Klee. Die Sammlung",
-        "en": "Kosmos Klee. Die Sammlung",
-        "de": "Kosmos Klee. Die Sammlung",
-        "fr": "Kosmos Klee. Die Sammlung"
-      },
-      "startDate": "2028-01-04",
-      "endDate": "2028-04-28",
-      "startTime": "10:00",
-      "category": "Altri eventi",
-      "venue": "Zentrum Paul Klee",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/kosmos-klee-die-sammlung_AEUR1Jt",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Monument im Fruchtland 3",
-        "postalCode": "3006"
-      },
-      "geo": {
-        "lat": 46.9488917,
-        "lng": 7.4740985
-      },
-      "recurring": true,
-      "performer": [
-        {
-          "name": "Schaffen"
-        },
-        {
-          "name": "Moderne"
-        },
-        {
-          "name": "Bewegungen"
-        }
-      ],
-      "sourceDescriptionHash": "8c3e25ed3f0c45562397bf044715e3549eea2327b00609a31b1de87d39ab55b3"
-    },
-    {
-      "id": "guidle:AgLYVnV",
-      "title": "Fokus. Guido Llinás (1923–2005)",
-      "titleByLocale": {
-        "it": "Fokus. Guido Llinás (1923–2005)",
-        "en": "Fokus. Guido Llinás (1923–2005)",
-        "de": "Fokus. Guido Llinás (1923–2005)",
-        "fr": "Fokus. Guido Llinás (1923–2005)"
-      },
-      "startDate": "2028-01-04",
-      "endDate": "2028-01-16",
-      "startTime": "10:00",
-      "category": "Altri eventi",
-      "venue": "Zentrum Paul Klee",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/fokus-guido-llins-19232005_AgLYVnV",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Monument im Fruchtland 3",
-        "postalCode": "3006"
-      },
-      "geo": {
-        "lat": 46.9488917,
-        "lng": 7.4740985
-      },
-      "recurring": true,
-      "performer": [
-        {
-          "name": "Guido Llinás"
-        },
-        {
-          "name": "Schaffen"
-        }
-      ],
-      "sourceDescriptionHash": "b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52"
-    },
-    {
-      "id": "guidle:AcYne3F",
-      "title": "Fokus. Guido Llinás (1923–2005)",
-      "titleByLocale": {
-        "it": "Fokus. Guido Llinás (1923–2005)",
-        "en": "Fokus. Guido Llinás (1923–2005)",
-        "de": "Fokus. Guido Llinás (1923–2005)",
-        "fr": "Fokus. Guido Llinás (1923–2005)"
-      },
-      "startDate": "2027-12-26",
-      "endDate": "2028-01-02",
-      "startTime": "10:00",
-      "category": "Altri eventi",
-      "venue": "Zentrum Paul Klee",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/fokus-guido-llins-19232005_AcYne3F",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Monument im Fruchtland 3",
-        "postalCode": "3006"
-      },
-      "geo": {
-        "lat": 46.9488917,
-        "lng": 7.4740985
-      },
-      "recurring": true,
-      "performer": [
-        {
-          "name": "Guido Llinás"
-        },
-        {
-          "name": "Schaffen"
-        }
-      ],
-      "sourceDescriptionHash": "b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52"
-    },
-    {
-      "id": "guidle:A9KfPT5",
-      "title": "Fokus. Guido Llinás (1923–2005)",
-      "titleByLocale": {
-        "it": "Fokus. Guido Llinás (1923–2005)",
-        "en": "Fokus. Guido Llinás (1923–2005)",
-        "de": "Fokus. Guido Llinás (1923–2005)",
-        "fr": "Fokus. Guido Llinás (1923–2005)"
-      },
-      "startDate": "2027-09-04",
-      "endDate": "2027-12-23",
-      "startTime": "10:00",
-      "category": "Altri eventi",
-      "venue": "Zentrum Paul Klee",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/fokus-guido-llins-19232005_A9KfPT5",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Monument im Fruchtland 3",
-        "postalCode": "3006"
-      },
-      "geo": {
-        "lat": 46.9488917,
-        "lng": 7.4740985
-      },
-      "recurring": true,
-      "performer": [
-        {
-          "name": "Guido Llinás"
-        },
-        {
-          "name": "Schaffen"
-        }
-      ],
-      "sourceDescriptionHash": "b583f9c205d49a242253b1087766879ac938a31c01106f1e72dc5d556f493d52"
-    },
-    {
-      "id": "guidle:AcDg46P",
-      "title": "Philip Guston. Seeking the New",
-      "titleByLocale": {
-        "it": "Philip Guston. Seeking the New",
-        "en": "Philip Guston. Seeking the New",
-        "de": "Philip Guston. Seeking the New",
-        "fr": "Philip Guston. Seeking the New"
-      },
-      "startDate": "2028-01-04",
-      "endDate": "2028-01-23",
-      "startTime": "10:00",
-      "category": "Altri eventi",
-      "venue": "Zentrum Paul Klee",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/philip-guston-seeking-the-new_AcDg46P",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Monument im Fruchtland 3",
-        "postalCode": "3006"
-      },
-      "geo": {
-        "lat": 46.9488917,
-        "lng": 7.4740985
-      },
-      "recurring": true,
-      "performer": [
-        {
-          "name": "Mitte"
-        },
-        {
-          "name": "Entwicklung"
-        }
-      ],
-      "sourceDescriptionHash": "62d0cf98c2edb66ca7af95ed9789bac525479b6b436aa52dad8fee8dd9a8db6f"
-    },
-    {
-      "id": "guidle:Aqx6aq9",
-      "title": "Philip Guston. Seeking the New",
-      "titleByLocale": {
-        "it": "Philip Guston. Seeking the New",
-        "en": "Philip Guston. Seeking the New",
-        "de": "Philip Guston. Seeking the New",
-        "fr": "Philip Guston. Seeking the New"
-      },
-      "startDate": "2027-09-25",
-      "endDate": "2027-12-23",
-      "startTime": "10:00",
-      "category": "Altri eventi",
-      "venue": "Zentrum Paul Klee",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/philip-guston-seeking-the-new_Aqx6aq9",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Monument im Fruchtland 3",
-        "postalCode": "3006"
-      },
-      "geo": {
-        "lat": 46.9488917,
-        "lng": 7.4740985
-      },
-      "recurring": true,
-      "performer": [
-        {
-          "name": "Mitte"
-        },
-        {
-          "name": "Entwicklung"
-        }
-      ],
-      "sourceDescriptionHash": "62d0cf98c2edb66ca7af95ed9789bac525479b6b436aa52dad8fee8dd9a8db6f"
-    },
-    {
-      "id": "guidle:AuZSYj8",
-      "title": "Kosmos Klee. Die Sammlung",
-      "titleByLocale": {
-        "it": "Kosmos Klee. Die Sammlung",
-        "en": "Kosmos Klee. Die Sammlung",
-        "de": "Kosmos Klee. Die Sammlung",
-        "fr": "Kosmos Klee. Die Sammlung"
-      },
-      "startDate": "2027-12-26",
-      "endDate": "2028-01-02",
-      "startTime": "10:00",
-      "category": "Altri eventi",
-      "venue": "Zentrum Paul Klee",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/kosmos-klee-die-sammlung_AuZSYj8",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Monument im Fruchtland 3",
-        "postalCode": "3006"
-      },
-      "geo": {
-        "lat": 46.9488917,
-        "lng": 7.4740985
-      },
-      "recurring": true,
-      "performer": [
-        {
-          "name": "Schaffen"
-        },
-        {
-          "name": "Moderne"
-        },
-        {
-          "name": "Bewegungen"
-        }
-      ],
-      "sourceDescriptionHash": "8c3e25ed3f0c45562397bf044715e3549eea2327b00609a31b1de87d39ab55b3"
-    },
-    {
-      "id": "guidle:Asvd46N",
-      "title": "Bewusstsein in meinen Händen",
-      "titleByLocale": {
-        "it": "Bewusstsein in meinen Händen",
-        "en": "Bewusstsein in meinen Händen",
-        "de": "Bewusstsein in meinen Händen",
-        "fr": "Bewusstsein in meinen Händen"
-      },
-      "startDate": "2027-10-29",
-      "endDate": "2027-10-29",
-      "category": "Altra vita sociale",
-      "canton": "AG",
-      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/wislikofen/bewusstsein-in-meinen-haenden_Asvd46N",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "geo": {
-        "lat": 47.5571851,
-        "lng": 8.3605721
-      },
-      "recurring": false,
-      "performer": {
-        "name": "Ohnmacht"
-      },
-      "sourceDescriptionHash": "e238bc90a9052e24dc5f698c03b6d8a886118711f40304946ce052538439ba42"
-    },
-    {
-      "id": "guidle:A4DpQkB",
-      "title": "Employé-e administratif-ve avec ICDL",
-      "titleByLocale": {
-        "it": "Employé-e administratif-ve avec ICDL",
-        "en": "Employé-e administratif-ve avec ICDL",
-        "de": "Employé-e administratif-ve avec ICDL",
-        "fr": "Employé-e administratif-ve avec ICDL"
-      },
-      "startDate": "2027-08-30",
-      "endDate": "2027-08-30",
-      "category": "Informatica per i amatori",
-      "comune": "Martigny",
-      "canton": "VS",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/martigny/employe-e-administratif-ve-avec-icdl_A4DpQkB",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 3990,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.1060773,
-        "lng": 7.0861824
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "2b0578184518bbc795bd74a96ff79ed2a52b68f7747cca00c0661c5687a5c9f8"
-    },
-    {
-      "id": "guidle:ANH1krB",
-      "title": "Examen ICDL",
-      "titleByLocale": {
-        "it": "Examen ICDL",
-        "en": "Examen ICDL",
-        "de": "Examen ICDL",
-        "fr": "Examen ICDL"
-      },
-      "startDate": "2028-01-29",
-      "endDate": "2028-01-29",
-      "startTime": "09:00",
-      "category": "Informatica per i amatori",
-      "canton": "LU",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/luzern/examen-icdl_ANH1krB",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 120,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.0540567,
-        "lng": 8.3086017
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483"
-    },
-    {
-      "id": "guidle:AYwiTtU",
-      "title": "Examen ICDL",
-      "titleByLocale": {
-        "it": "Examen ICDL",
-        "en": "Examen ICDL",
-        "de": "Examen ICDL",
-        "fr": "Examen ICDL"
-      },
-      "startDate": "2028-01-29",
-      "endDate": "2028-01-29",
-      "startTime": "09:00",
-      "category": "Informatica per i amatori",
-      "comune": "Genève",
-      "canton": "GE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/grand-lancy/examen-icdl_AYwiTtU",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 120,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.1870135,
-        "lng": 6.1239217
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483"
-    },
-    {
-      "id": "guidle:APXmPXf",
-      "title": "Prüfungspaket ICDL Upgrade",
-      "titleByLocale": {
-        "it": "Prüfungspaket ICDL Upgrade",
-        "en": "Prüfungspaket ICDL Upgrade",
-        "de": "Prüfungspaket ICDL Upgrade",
-        "fr": "Prüfungspaket ICDL Upgrade"
-      },
-      "startDate": "2027-12-31",
-      "endDate": "2027-12-31",
-      "startTime": "23:50",
-      "category": "Informatica per i amatori",
-      "canton": "SG",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/pruefungspaket-icdl-upgrade_APXmPXf",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 255,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.4230367,
-        "lng": 9.3695057
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "5c2b15d35d8d0e9cec21f57944e5275b945403e2f5354559dce5bc70e3d3cfbb"
-    },
-    {
-      "id": "guidle:A5eJ9tW",
-      "title": "Employé-e administratif-ve avec ICDL",
-      "titleByLocale": {
-        "it": "Employé-e administratif-ve avec ICDL",
-        "en": "Employé-e administratif-ve avec ICDL",
-        "de": "Employé-e administratif-ve avec ICDL",
-        "fr": "Employé-e administratif-ve avec ICDL"
-      },
-      "startDate": "2027-08-30",
-      "endDate": "2027-08-30",
-      "category": "Informatica per i amatori",
-      "comune": "Fribourg",
-      "canton": "FR",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/fribourg/employe-e-administratif-ve-avec-icdl_A5eJ9tW",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 3990,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.8005473,
-        "lng": 7.1534746
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "2b0578184518bbc795bd74a96ff79ed2a52b68f7747cca00c0661c5687a5c9f8"
-    },
-    {
-      "id": "guidle:ARUwpiX",
-      "title": "Positive Psychologie",
-      "titleByLocale": {
-        "it": "Positive Psychologie",
-        "en": "Positive Psychologie",
-        "de": "Positive Psychologie",
-        "fr": "Positive Psychologie"
-      },
-      "startDate": "2027-11-17",
-      "endDate": "2027-11-17",
-      "startTime": "18:30",
-      "category": "Altra vita sociale",
-      "canton": "",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schweiz-ohne-ortsangabe/positive-psychologie_ARUwpiX",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 95,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "fac5d070da963c27e5f4bc8a633745c503cf30254cc8c521e48bafd8306615cb"
-    },
-    {
-      "id": "guidle:Au9nq1W",
-      "title": "Video-Produktion mit dem Handy",
-      "titleByLocale": {
-        "it": "Video-Produktion mit dem Handy",
-        "en": "Video-Produktion mit dem Handy",
-        "de": "Video-Produktion mit dem Handy",
-        "fr": "Video-Produktion mit dem Handy"
-      },
-      "startDate": "2027-09-10",
-      "endDate": "2027-09-10",
-      "category": "Tecnica di video",
-      "canton": "ZH",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/video-produktion-mit-dem-handy_Au9nq1W",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 850,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.3819549,
-        "lng": 8.5354724
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "9cdc0cd2bcbc087a7723381113c3e234d33fe71468009b23d71ff7ebb3cd34b1"
-    },
-    {
-      "id": "guidle:A3e1QGh",
-      "title": "Podcast Studio - Podcasting leicht gemacht",
-      "titleByLocale": {
-        "it": "Podcast Studio - Podcasting leicht gemacht",
-        "en": "Podcast Studio - Podcasting leicht gemacht",
-        "de": "Podcast Studio - Podcasting leicht gemacht",
-        "fr": "Podcast Studio - Podcasting leicht gemacht"
-      },
-      "startDate": "2027-10-19",
-      "endDate": "2027-10-19",
-      "startTime": "09:00",
-      "category": "Podcast",
-      "canton": "",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schweiz-ohne-ortsangabe/podcast-studio-podcasting-leicht-gemacht_A3e1QGh",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 95,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "8bcc96ed44f517835a31aa4e78807942ffff35652df2a7c657365d335b4d2d4c"
-    },
-    {
-      "id": "guidle:ArpcGy8",
-      "title": "Affinity Photo",
-      "titleByLocale": {
-        "it": "Affinity Photo",
-        "en": "Affinity Photo",
-        "de": "Affinity Photo",
-        "fr": "Affinity Photo"
-      },
-      "startDate": "2027-08-30",
-      "endDate": "2027-08-30",
-      "category": "Affinità",
-      "canton": "VD",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/lausanne/affinity-photo_ArpcGy8",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 1200,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.5177322,
-        "lng": 6.6285295
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "18663aff743f2abc1b31c62253ecea32e32ed0d6a69be7516164205f0fcf744f"
-    },
-    {
-      "id": "guidle:Ay3bHaB",
-      "title": "Wo Liebe sich freut, da ist ein Fest – Ehevorbereitung",
-      "titleByLocale": {
-        "it": "Wo Liebe sich freut, da ist ein Fest – Ehevorbereitung",
-        "en": "Wo Liebe sich freut, da ist ein Fest – Ehevorbereitung",
-        "de": "Wo Liebe sich freut, da ist ein Fest – Ehevorbereitung",
-        "fr": "Wo Liebe sich freut, da ist ein Fest – Ehevorbereitung"
-      },
-      "startDate": "2027-12-04",
-      "endDate": "2027-12-04",
-      "category": "Partenariato",
-      "canton": "AG",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/wislikofen/wo-liebe-sich-freut-da-ist-ein-fest-ehevorbereitung_Ay3bHaB",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "geo": {
-        "lat": 47.5571851,
-        "lng": 8.3605721
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "46bead3eab12612efb1bd8a1a39afb1f15956613d3d719b433a24a494b5696ea"
-    },
-    {
-      "id": "guidle:AgNVN2N",
-      "title": "ICDL Base",
-      "titleByLocale": {
-        "it": "ICDL Base",
-        "en": "ICDL Base",
-        "de": "ICDL Base",
-        "fr": "ICDL Base"
-      },
-      "startDate": "2027-08-30",
-      "endDate": "2027-08-30",
-      "category": "Informatica per i amatori",
-      "comune": "Fribourg",
-      "canton": "FR",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/fribourg/icdl-base_AgNVN2N",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 1980,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.8005473,
-        "lng": 7.1534746
-      },
-      "recurring": false,
-      "performer": [
-        {
-          "name": "Excel"
-        },
-        {
-          "name": "Windows"
-        },
-        {
-          "name": "Outlook"
-        }
-      ],
-      "sourceDescriptionHash": "73929488457d1488e1c1363c2e9764434b0ec853a4a277c2cfbd4daeef3f0e24"
-    },
-    {
-      "id": "guidle:ArJmkj1",
-      "title": "ICDL Base - BYOD",
-      "titleByLocale": {
-        "it": "ICDL Base - BYOD",
-        "en": "ICDL Base - BYOD",
-        "de": "ICDL Base - BYOD",
-        "fr": "ICDL Base - BYOD"
-      },
-      "startDate": "2027-08-16",
-      "endDate": "2027-08-16",
-      "startTime": "18:00",
-      "category": "Informatica per i amatori",
-      "comune": "Basel",
-      "canton": "BS",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/basel/icdl-base-byod_ArJmkj1",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 2210,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.5450864,
-        "lng": 7.6005009
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "16f8be4e12be4a9b9817607e9dbee71c5fcb69ca72fe0558273677ac4ce4c224"
-    },
-    {
-      "id": "guidle:AfrxQq5",
-      "title": "ICDL Base",
-      "titleByLocale": {
-        "it": "ICDL Base",
-        "en": "ICDL Base",
-        "de": "ICDL Base",
-        "fr": "ICDL Base"
-      },
-      "startDate": "2027-08-16",
-      "endDate": "2027-08-16",
-      "startTime": "18:00",
-      "category": "Informatica per i amatori",
-      "canton": "LU",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/luzern/icdl-base_AfrxQq5",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 2210,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.0540567,
-        "lng": 8.3086017
-      },
-      "recurring": false,
-      "performer": {
-        "name": "Excel"
-      },
-      "sourceDescriptionHash": "cced418f12711a822123e976147321ac1b71ff80958ecb0cb42957c2d3a2f712"
-    },
-    {
-      "id": "guidle:APNYsFp",
-      "title": "Informationsabend",
-      "titleByLocale": {
-        "it": "Informationsabend",
-        "en": "Informationsabend",
-        "de": "Informationsabend",
-        "fr": "Informationsabend"
-      },
-      "startDate": "2027-11-10",
-      "endDate": "2027-11-10",
-      "startTime": "17:30",
-      "category": "Riunione d'informazione",
-      "venue": "w1nner - Räume und Coworking-Spaces",
-      "canton": "ZH",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/informationsabend_APNYsFp",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Albisriederstrasse 226",
-        "postalCode": "8047"
-      },
-      "geo": {
-        "lat": 47.3794173,
-        "lng": 8.4947306
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "f2cf0cb8e36705e65925cae1fd77c7ab5021d817c7d8268af57464d526558a6b"
-    },
-    {
-      "id": "guidle:ALxyrcR",
-      "title": "ICDL Base/Standard: Tutorial-Test",
-      "titleByLocale": {
-        "it": "ICDL Base/Standard: Tutorial-Test",
-        "en": "ICDL Base/Standard: Tutorial-Test",
-        "de": "ICDL Base/Standard: Tutorial-Test",
-        "fr": "ICDL Base/Standard: Tutorial-Test"
-      },
-      "startDate": "2027-12-31",
-      "endDate": "2027-12-31",
-      "startTime": "23:50",
-      "category": "Informatica per i amatori",
-      "canton": "SG",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/icdl-basestandard-tutorial-test_ALxyrcR",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 45,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.4230367,
-        "lng": 9.3695057
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "5c2b15d35d8d0e9cec21f57944e5275b945403e2f5354559dce5bc70e3d3cfbb"
-    },
-    {
-      "id": "guidle:AYEZBuR",
-      "title": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-      "titleByLocale": {
-        "it": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "en": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "de": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "fr": "Tageskurs Handy einfach nutzen - sicher im Alltag"
-      },
-      "startDate": "2027-11-26",
-      "endDate": "2027-11-26",
-      "startTime": "09:00",
-      "category": "Usaggio abile del cellulare",
-      "comune": "Seehof",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/kuessnacht-am-rigi/tageskurs-handy-einfach-nutzen-sicher-im-alltag_AYEZBuR",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 250,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.0803362,
-        "lng": 8.4392227
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4"
-    },
-    {
-      "id": "guidle:Aeh9vDs",
-      "title": "IT Know How for non-IT People",
-      "titleByLocale": {
-        "it": "IT Know How for non-IT People",
-        "en": "IT Know How for non-IT People",
-        "de": "IT Know How for non-IT People",
-        "fr": "IT Know How for non-IT People"
-      },
-      "startDate": "2027-08-26",
-      "endDate": "2027-08-26",
-      "category": "Informatica per i amatori",
-      "canton": "GE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/genf/it-know-how-for-non-it-people_Aeh9vDs",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 2800,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.2116548,
-        "lng": 6.1453511
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "d46a8a3fbf95c48bc71a33f7cb72016cb00508303f20d280493be37735be16e6"
-    },
-    {
-      "id": "guidle:ALjip9F",
-      "title": "ICDL Base",
-      "titleByLocale": {
-        "it": "ICDL Base",
-        "en": "ICDL Base",
-        "de": "ICDL Base",
-        "fr": "ICDL Base"
-      },
-      "startDate": "2027-08-18",
-      "endDate": "2027-08-18",
-      "startTime": "18:00",
-      "category": "Informatica per i amatori",
-      "comune": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/icdl-base_ALjip9F",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 2210,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.3917524,
-        "lng": 8.4917664
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "9869d680836bc800151c39b41f73c4d7519ee9f26d998d82d273606b9b73738d"
-    },
-    {
-      "id": "guidle:A9Uqxrv",
-      "title": "Affinity Photo",
-      "titleByLocale": {
-        "it": "Affinity Photo",
-        "en": "Affinity Photo",
-        "de": "Affinity Photo",
-        "fr": "Affinity Photo"
-      },
-      "startDate": "2027-10-11",
-      "endDate": "2027-10-11",
-      "category": "Affinità",
-      "canton": "GE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/genf/affinity-photo_A9Uqxrv",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 1200,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.2116548,
-        "lng": 6.1453511
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "18663aff743f2abc1b31c62253ecea32e32ed0d6a69be7516164205f0fcf744f"
-    },
-    {
-      "id": "guidle:A1ZT9cr",
-      "title": "ICDL Base Modulprüfung",
-      "titleByLocale": {
-        "it": "ICDL Base Modulprüfung",
-        "en": "ICDL Base Modulprüfung",
-        "de": "ICDL Base Modulprüfung",
-        "fr": "ICDL Base Modulprüfung"
-      },
-      "startDate": "2027-12-14",
-      "endDate": "2027-12-14",
-      "startTime": "18:30",
-      "category": "Informatica per i amatori",
-      "canton": "LU",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/luzern/icdl-base-modulpruefung_A1ZT9cr",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 60,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.0540567,
-        "lng": 8.3086017
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf"
-    },
-    {
-      "id": "guidle:AYydMrQ",
-      "title": "Informationsabend",
-      "titleByLocale": {
-        "it": "Informationsabend",
-        "en": "Informationsabend",
-        "de": "Informationsabend",
-        "fr": "Informationsabend"
-      },
-      "startDate": "2027-08-26",
-      "endDate": "2027-08-26",
-      "startTime": "17:30",
-      "category": "Riunione d'informazione",
-      "venue": "w1nner - Räume und Coworking-Spaces",
-      "canton": "ZH",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/informationsabend_AYydMrQ",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Albisriederstrasse 226",
-        "postalCode": "8047"
-      },
-      "geo": {
-        "lat": 47.3794173,
-        "lng": 8.4947306
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "713dba5fd55441fcaa858e7b7651dabf1e68d0b215ada51b39c6b532e54685dc"
-    },
-    {
-      "id": "guidle:AwrUGJ4",
-      "title": "Video-Produktion mit dem Handy",
-      "titleByLocale": {
-        "it": "Video-Produktion mit dem Handy",
-        "en": "Video-Produktion mit dem Handy",
-        "de": "Video-Produktion mit dem Handy",
-        "fr": "Video-Produktion mit dem Handy"
-      },
-      "startDate": "2027-12-01",
-      "endDate": "2027-12-01",
-      "category": "Tecnica di video",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/video-produktion-mit-dem-handy_AwrUGJ4",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 850,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.9471699,
-        "lng": 7.4395125
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "9cdc0cd2bcbc087a7723381113c3e234d33fe71468009b23d71ff7ebb3cd34b1"
-    },
-    {
-      "id": "guidle:A54H3Ht",
-      "title": "ICDL Base/Standard: Diagnosetest",
-      "titleByLocale": {
-        "it": "ICDL Base/Standard: Diagnosetest",
-        "en": "ICDL Base/Standard: Diagnosetest",
-        "de": "ICDL Base/Standard: Diagnosetest",
-        "fr": "ICDL Base/Standard: Diagnosetest"
-      },
-      "startDate": "2027-12-31",
-      "endDate": "2027-12-31",
-      "startTime": "23:50",
-      "category": "Informatica per i amatori",
-      "canton": "SG",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/icdl-basestandard-diagnosetest_A54H3Ht",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 30,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.4230367,
-        "lng": 9.3695057
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "5c2b15d35d8d0e9cec21f57944e5275b945403e2f5354559dce5bc70e3d3cfbb"
-    },
-    {
-      "id": "guidle:AvWrXn9",
-      "title": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-      "titleByLocale": {
-        "it": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "en": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "de": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "fr": "Tageskurs Handy einfach nutzen - sicher im Alltag"
-      },
-      "startDate": "2027-10-27",
-      "endDate": "2027-10-27",
-      "startTime": "13:30",
-      "category": "Usaggio abile del cellulare",
-      "comune": "Seehof",
-      "canton": "BE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/kuessnacht-am-rigi/tageskurs-handy-einfach-nutzen-sicher-im-alltag_AvWrXn9",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 250,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.0803362,
-        "lng": 8.4392227
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4"
-    },
-    {
-      "id": "guidle:ADukCKk",
-      "title": "Informationsabend",
-      "titleByLocale": {
-        "it": "Informationsabend",
-        "en": "Informationsabend",
-        "de": "Informationsabend",
-        "fr": "Informationsabend"
-      },
-      "startDate": "2027-08-19",
-      "endDate": "2027-08-19",
-      "startTime": "17:30",
-      "category": "Riunione d'informazione",
-      "venue": "w1nner - Räume und Coworking-Spaces",
-      "canton": "ZH",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/informationsabend_ADukCKk",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "address": {
-        "street": "Albisriederstrasse 226",
-        "postalCode": "8047"
-      },
-      "geo": {
-        "lat": 47.3794173,
-        "lng": 8.4947306
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "3aa8ca7a818b285af6459f51a897d6a48090cd6777dc544db0218e2a99c8ac26"
-    },
-    {
-      "id": "guidle:ATGEwaP",
-      "title": "Positive Psychologie",
-      "titleByLocale": {
-        "it": "Positive Psychologie",
-        "en": "Positive Psychologie",
-        "de": "Positive Psychologie",
-        "fr": "Positive Psychologie"
-      },
-      "startDate": "2027-08-19",
-      "endDate": "2027-08-19",
-      "startTime": "18:30",
-      "category": "Altra vita sociale",
-      "canton": "",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schweiz-ohne-ortsangabe/positive-psychologie_ATGEwaP",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 95,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "fac5d070da963c27e5f4bc8a633745c503cf30254cc8c521e48bafd8306615cb"
-    },
-    {
-      "id": "guidle:Ae5ESZv",
-      "title": "Intuitives Mandala malen - Workshop 1",
-      "titleByLocale": {
-        "it": "Intuitives Mandala malen - Workshop 1",
-        "en": "Intuitives Mandala malen - Workshop 1",
-        "de": "Intuitives Mandala malen - Workshop 1",
-        "fr": "Intuitives Mandala malen - Workshop 1"
-      },
-      "startDate": "2027-08-21",
-      "endDate": "2027-08-21",
-      "category": "Pittura",
-      "comune": "Morschach",
-      "canton": "SZ",
-      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/morschach/intuitives-mandala-malen-workshop-1_Ae5ESZv",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "geo": {
-        "lat": 46.9770057,
-        "lng": 8.6147559
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "141548d373ebf47e0bb54d19116045c34cad2ced905eeff885b7130087f42141"
-    },
-    {
-      "id": "guidle:AKGJpVy",
-      "title": "Positive Psychologie",
-      "titleByLocale": {
-        "it": "Positive Psychologie",
-        "en": "Positive Psychologie",
-        "de": "Positive Psychologie",
-        "fr": "Positive Psychologie"
-      },
-      "startDate": "2027-09-14",
-      "endDate": "2027-09-14",
-      "startTime": "18:30",
-      "category": "Altra vita sociale",
-      "canton": "",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schweiz-ohne-ortsangabe/positive-psychologie_AKGJpVy",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 95,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "fac5d070da963c27e5f4bc8a633745c503cf30254cc8c521e48bafd8306615cb"
-    },
-    {
-      "id": "guidle:AHbgxci",
-      "title": "ICDL Base - BYOD",
-      "titleByLocale": {
-        "it": "ICDL Base - BYOD",
-        "en": "ICDL Base - BYOD",
-        "de": "ICDL Base - BYOD",
-        "fr": "ICDL Base - BYOD"
-      },
-      "startDate": "2027-08-21",
-      "endDate": "2027-08-21",
-      "startTime": "08:30",
-      "category": "Informatica per i amatori",
-      "comune": "Olten",
-      "canton": "SO",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/olten/icdl-base-byod_AHbgxci",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 2210,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.3522986,
-        "lng": 7.9033739
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "16f8be4e12be4a9b9817607e9dbee71c5fcb69ca72fe0558273677ac4ce4c224"
-    },
-    {
-      "id": "guidle:Ac6EWKi",
-      "title": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-      "titleByLocale": {
-        "it": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "en": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "de": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "fr": "Tageskurs Handy einfach nutzen - sicher im Alltag"
-      },
-      "startDate": "2027-10-25",
-      "endDate": "2027-10-25",
-      "startTime": "13:30",
-      "category": "Usaggio abile del cellulare",
-      "comune": "Pfäffikon",
-      "canton": "ZH",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/pfaeffikon-sz/tageskurs-handy-einfach-nutzen-sicher-im-alltag_Ac6EWKi",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 250,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.2001491,
-        "lng": 8.7869978
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4"
-    },
-    {
-      "id": "guidle:ABRXTWY",
-      "title": "Skript - der unbewusste Lebensplan",
-      "titleByLocale": {
-        "it": "Skript - der unbewusste Lebensplan",
-        "en": "Skript - der unbewusste Lebensplan",
-        "de": "Skript - der unbewusste Lebensplan",
-        "fr": "Skript - der unbewusste Lebensplan"
-      },
-      "startDate": "2027-10-22",
-      "endDate": "2027-10-22",
-      "startTime": "09:00",
-      "category": "Altra vita sociale",
-      "canton": "",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schweiz-ohne-ortsangabe/skript-der-unbewusste-lebensplan_ABRXTWY",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 95,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "6041a8d0b91580f94d8535a2527044928ccb46835dc1f66bb2a8791a37bfa7cd"
-    },
-    {
-      "id": "guidle:AUfJwyg",
-      "title": "ICDL Base Modulprüfung",
-      "titleByLocale": {
-        "it": "ICDL Base Modulprüfung",
-        "en": "ICDL Base Modulprüfung",
-        "de": "ICDL Base Modulprüfung",
-        "fr": "ICDL Base Modulprüfung"
-      },
-      "startDate": "2027-09-14",
-      "endDate": "2027-09-14",
-      "startTime": "18:30",
-      "category": "Informatica per i amatori",
-      "canton": "LU",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/luzern/icdl-base-modulpruefung_AUfJwyg",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 60,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.0540567,
-        "lng": 8.3086017
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf"
-    },
-    {
-      "id": "guidle:Axm7yuT",
-      "title": "ICDL Base (Windows 11 / Office 365)",
-      "titleByLocale": {
-        "it": "ICDL Base (Windows 11 / Office 365)",
-        "en": "ICDL Base (Windows 11 / Office 365)",
-        "de": "ICDL Base (Windows 11 / Office 365)",
-        "fr": "ICDL Base (Windows 11 / Office 365)"
-      },
-      "startDate": "2027-08-19",
-      "endDate": "2027-08-19",
-      "startTime": "18:00",
-      "category": "Informatica per i amatori",
-      "canton": "ZH",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/wetzikon-zh/icdl-base-windows-11-office-365_Axm7yuT",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 2210,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.3203106,
-        "lng": 8.7888344
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "4855cde0b13a99077a32e289c32b3a890482ab003fde620e16771f4422564cbd"
-    },
-    {
-      "id": "guidle:Ax1eXrU",
-      "title": "Employé-e administratif-ve avec ICDL",
-      "titleByLocale": {
-        "it": "Employé-e administratif-ve avec ICDL",
-        "en": "Employé-e administratif-ve avec ICDL",
-        "de": "Employé-e administratif-ve avec ICDL",
-        "fr": "Employé-e administratif-ve avec ICDL"
-      },
-      "startDate": "2027-08-30",
-      "endDate": "2027-08-30",
-      "category": "Informatica per i amatori",
-      "comune": "Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/neuchatel/employe-e-administratif-ve-avec-icdl_Ax1eXrU",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 3990,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.9894037,
-        "lng": 6.9305936
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "2b0578184518bbc795bd74a96ff79ed2a52b68f7747cca00c0661c5687a5c9f8"
-    },
-    {
-      "id": "guidle:A5V6y7A",
-      "title": "Premiere Elements: Mein perfektes Video",
-      "titleByLocale": {
-        "it": "Premiere Elements: Mein perfektes Video",
-        "en": "Premiere Elements: Mein perfektes Video",
-        "de": "Premiere Elements: Mein perfektes Video",
-        "fr": "Premiere Elements: Mein perfektes Video"
-      },
-      "startDate": "2027-09-15",
-      "endDate": "2027-09-15",
-      "startTime": "09:00",
-      "category": "Tecnica di video",
-      "canton": "SG",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/premiere-elements-mein-perfektes-video_A5V6y7A",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 255,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.4230367,
-        "lng": 9.3695057
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "6164d1c2724b3f6a1c8585e6de3df56d3408255e2067b506c903db61fd4258f7"
-    },
-    {
-      "id": "guidle:ANYrKuA",
-      "title": "Prüfungspaket ICDL Profile",
-      "titleByLocale": {
-        "it": "Prüfungspaket ICDL Profile",
-        "en": "Prüfungspaket ICDL Profile",
-        "de": "Prüfungspaket ICDL Profile",
-        "fr": "Prüfungspaket ICDL Profile"
-      },
-      "startDate": "2027-12-31",
-      "endDate": "2027-12-31",
-      "startTime": "17:00",
-      "category": "Informatica per i amatori",
-      "comune": "Chur",
-      "canton": "GR",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/chur/pruefungspaket-icdl-profile_ANYrKuA",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 565,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.8525968,
-        "lng": 9.525837
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "5c2b15d35d8d0e9cec21f57944e5275b945403e2f5354559dce5bc70e3d3cfbb"
-    },
-    {
-      "id": "guidle:AwkCWYu",
-      "title": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-      "titleByLocale": {
-        "it": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "en": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "de": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "fr": "Tageskurs Handy einfach nutzen - sicher im Alltag"
-      },
-      "startDate": "2027-08-26",
-      "endDate": "2027-08-26",
-      "startTime": "13:30",
-      "category": "Usaggio abile del cellulare",
-      "comune": "Pfäffikon",
-      "canton": "ZH",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/pfaeffikon-sz/tageskurs-handy-einfach-nutzen-sicher-im-alltag_AwkCWYu",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 250,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.2001491,
-        "lng": 8.7869978
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4"
-    },
-    {
-      "id": "guidle:Abe7ktV",
-      "title": "Podcast Studio - Podcasting leicht gemacht",
-      "titleByLocale": {
-        "it": "Podcast Studio - Podcasting leicht gemacht",
-        "en": "Podcast Studio - Podcasting leicht gemacht",
-        "de": "Podcast Studio - Podcasting leicht gemacht",
-        "fr": "Podcast Studio - Podcasting leicht gemacht"
-      },
-      "startDate": "2027-08-31",
-      "endDate": "2027-08-31",
-      "startTime": "09:00",
-      "category": "Podcast",
-      "canton": "",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schweiz-ohne-ortsangabe/podcast-studio-podcasting-leicht-gemacht_Abe7ktV",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 95,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "8bcc96ed44f517835a31aa4e78807942ffff35652df2a7c657365d335b4d2d4c"
-    },
-    {
-      "id": "guidle:AN6Cq4K",
-      "title": "IT Know How for non-IT People",
-      "titleByLocale": {
-        "it": "IT Know How for non-IT People",
-        "en": "IT Know How for non-IT People",
-        "de": "IT Know How for non-IT People",
-        "fr": "IT Know How for non-IT People"
-      },
-      "startDate": "2027-10-04",
-      "endDate": "2027-10-04",
-      "category": "Informatica per i amatori",
-      "canton": "VD",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/lausanne/it-know-how-for-non-it-people_AN6Cq4K",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 2800,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 46.5177322,
-        "lng": 6.6285295
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "d46a8a3fbf95c48bc71a33f7cb72016cb00508303f20d280493be37735be16e6"
-    },
-    {
-      "id": "guidle:A3gmywB",
-      "title": "Prüfungspaket ICDL Standard",
-      "titleByLocale": {
-        "it": "Prüfungspaket ICDL Standard",
-        "en": "Prüfungspaket ICDL Standard",
-        "de": "Prüfungspaket ICDL Standard",
-        "fr": "Prüfungspaket ICDL Standard"
-      },
-      "startDate": "2027-12-31",
-      "endDate": "2027-12-31",
-      "startTime": "23:50",
-      "category": "Informatica per i amatori",
-      "canton": "SG",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/pruefungspaket-icdl-standard_A3gmywB",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 695,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.4230367,
-        "lng": 9.3695057
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "5c2b15d35d8d0e9cec21f57944e5275b945403e2f5354559dce5bc70e3d3cfbb"
-    },
-    {
-      "id": "guidle:AuSfXMp",
-      "title": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-      "titleByLocale": {
-        "it": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "en": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "de": "Tageskurs Handy einfach nutzen - sicher im Alltag",
-        "fr": "Tageskurs Handy einfach nutzen - sicher im Alltag"
-      },
-      "startDate": "2027-08-19",
-      "endDate": "2027-08-19",
-      "startTime": "13:30",
-      "category": "Usaggio abile del cellulare",
-      "comune": "Zug",
-      "canton": "ZG",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zug/tageskurs-handy-einfach-nutzen-sicher-im-alltag_AuSfXMp",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 250,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.1774169,
-        "lng": 8.5172581
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "a41de0b765b6a937fc355de66f31c4313adeb171953381b3ef517bb323dd03b4"
-    },
-    {
-      "id": "guidle:AyWJghH",
-      "title": "ICDL Base Modulprüfung",
-      "titleByLocale": {
-        "it": "ICDL Base Modulprüfung",
-        "en": "ICDL Base Modulprüfung",
-        "de": "ICDL Base Modulprüfung",
-        "fr": "ICDL Base Modulprüfung"
-      },
-      "startDate": "2027-08-24",
-      "endDate": "2027-08-24",
-      "startTime": "18:30",
-      "category": "Informatica per i amatori",
-      "canton": "LU",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/luzern/icdl-base-modulpruefung_AyWJghH",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 60,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.0540567,
-        "lng": 8.3086017
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "9f1f9a49d6371a39b23e8271771c1ec97534da2e8c35321185192448b73d23bf"
-    },
-    {
-      "id": "guidle:AA94GUj",
-      "title": "Examen ICDL",
-      "titleByLocale": {
-        "it": "Examen ICDL",
-        "en": "Examen ICDL",
-        "de": "Examen ICDL",
-        "fr": "Examen ICDL"
-      },
-      "startDate": "2027-10-09",
-      "endDate": "2027-10-09",
-      "startTime": "09:00",
-      "category": "Informatica per i amatori",
-      "canton": "LU",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/luzern/examen-icdl_AA94GUj",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 120,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.0540567,
-        "lng": 8.3086017
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "9c13b75e225dadbf83a2ed3ce08318e720a7d6796f5bf44da9d53148e7738483"
-    },
-    {
-      "id": "guidle:Ai3PUGK",
-      "title": "ICDL Upgrade - Standard (Windows 11 / Office 365)",
-      "titleByLocale": {
-        "it": "ICDL Upgrade - Standard (Windows 11 / Office 365)",
-        "en": "ICDL Upgrade - Standard (Windows 11 / Office 365)",
-        "de": "ICDL Upgrade - Standard (Windows 11 / Office 365)",
-        "fr": "ICDL Upgrade - Standard (Windows 11 / Office 365)"
-      },
-      "startDate": "2027-08-18",
-      "endDate": "2027-08-18",
-      "startTime": "18:00",
-      "category": "Informatica per i amatori",
-      "canton": "SG",
-      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/icdl-upgrade-standard-windows-11-office-365_Ai3PUGK",
-      "sourceKey": "guidle",
-      "sourceName": "Guidle",
-      "price": {
-        "amount": 1200,
-        "currency": "CHF",
-        "isFree": false,
-        "priceSource": "guidle",
-        "priceField": "price-accordion"
-      },
-      "geo": {
-        "lat": 47.4230367,
-        "lng": 9.3695057
-      },
-      "recurring": false,
-      "sourceDescriptionHash": "aa80ceb1b7d4b0ee4a4702244dbf9c2f5c6b99e81e852c596c53d13152f03da9"
+      "sourceDescriptionHash": "d77bf4ef5761298fa047b10e2d5f1e7da48bfa7f193d42df0086cc883d42c753"
     }
   ]
 }

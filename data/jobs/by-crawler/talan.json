@@ -1,7 +1,7 @@
 {
   "crawlerKey": "talan",
-  "assembledAt": "2026-12-26T10:36:14.612Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-25T22:42:26.589Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "talan-2ad20298aef5",
@@ -35,7 +35,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:36:02.694Z",
+      "crawledAt": "2026-12-25T22:42:13.097Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -82,174 +82,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T10:36:02.694Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-8535ce9cb91d",
-      "slug": "esperto-sap-abap-talan-geneva",
-      "slugByLocale": {
-        "it": "esperto-sap-abap-talan-geneva",
-        "en": "expert-sap-abap-talan-geneva-ge-switzerland",
-        "de": "sap-abap-experte-talan-geneva",
-        "fr": "expert-sap-abap-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Expert SAP ABAP",
-      "titleByLocale": {
-        "it": "Esperto SAP ABAP",
-        "en": "SAP ABAP Expert",
-        "de": "SAP-ABAP-Experte",
-        "fr": "Expert SAP ABAP"
-      },
-      "description": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\n Le candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\n Profil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte.",
-      "descriptionByLocale": {
-        "it": "Nell'ambito dell'evoluzione e della manutenzione dell'ambiente SAP, il nostro cliente sta cercando un SAP Developer ABAP Senior / Expert in grado di intervenire su sviluppi complessi, evoluzioni delle applicazioni e progetti di trasformazione.\nIl candidato interverrà su questioni tecniche ad alto valore aggiunto, in collaborazione con team funzionali e tecnici SAP.\n\n• Progettazione, sviluppo e manutenzione di applicazioni e componenti SAP in ABAP.\n\n• Analizzare le esigenze tecniche e funzionali e proporre soluzioni adeguate.\n\n• Eseguire sviluppi specifici, estensioni e ottimizzazioni dei programmi esistenti.\n\n• Intervento su questioni di performance, debug e risoluzione degli incidenti complessa.\n\n• Partecipa a progetti di cambiamento e trasformazione ambientale SAP.\n\n• Assicurare qualità, documentazione e manutenzione del codice.\n\n• Collabora con team funzionali, architetti e altri sviluppatori SAP.\n\n• Partecipa alle fasi di test, distribuzione e produzione.\n\nCompetenza tecnica\n\n• Esperienza confermata nello sviluppo di SAP ABAP, con un'eccellente padronanza di ABAP Objects.\n\n• Forte esperienza negli ambienti SAP ECC e/o S/4HANA.\n\n• Controllo specifici sviluppi SAP: User Exits, BAdI, Enhancements.\n\n• Buona conoscenza dei meccanismi di integrazione e di interfacciamento SAP: IDoc, RFC, BAPI e Web Services.\n\n• Capacità di eseguire analisi tecniche approfondite, debug e ottimizzazione delle prestazioni.\n\n• Esperienza con gli sviluppi SAP HANA.\n\n• Un vantaggio è l'esperienza con le tecnologie CDS Views, AMDP, RAP e SAP Fiori.\nProfilo ricercato\n\n• 15 anni di esperienza di sviluppo minimo SAP ABAP.\n\n• Autonomia e capacità di gestire complessi problemi tecnici.\n\n• Spirito analitico, rigore e senso di problem solving.\n\n• Buona relazione e capacità di collaborare con team multidisciplinari.\n\n• Inglese professionale e/o francese a seconda del contesto.",
-        "en": "As part of the evolution and maintenance of its SAP environment, our customer is looking for a SAP Developer ABAP Senior / Expert able to intervene on complex developments, application evolutions and transformation projects.\nThe candidate will intervene on technical issues with high added value, in collaboration with SAP functional and technical teams.\n\n• Design, develop and maintain SAP applications and components in ABAP.\n\n• Analyse technical and functional needs and propose suitable solutions.\n\n• Perform specific developments, extensions and optimizations of existing programs.\n\n• Intervention on issues of performance, debugging and complex incident resolution.\n\n• Participate in SAP environmental change and transformation projects.\n\n• Ensure code quality, documentation and maintenance.\n\n• Collaborate with functional teams, architects and other SAP developers.\n\n• Participate in testing, deployment and production phases.\n\nTechnical expertise sought\n\n• Confirmed expertise in SAP ABAP development, with excellent mastery of ABAP Objects.\n\n• Strong experience in SAP ECC and/or S/4HANA environments.\n\n• Controlling specific SAP developments: User Exits, BAdI, Enhancements.\n\n• Good knowledge of SAP integration and interfacing mechanisms: IDoc, RFC, BAPI and Web Services.\n\n• Ability to perform in-depth technical analysis, debugging and performance optimization.\n\n• Experience with SAP HANA developments.\n\n• An advantage is experience with CDS Views, AMDP, RAP and SAP Fiori technologies.\nProfile sought\n\n• 15 years minimum development experience SAP ABAP.\n\n• Autonomy and ability to handle complex technical issues.\n\n• Analytical spirit, rigour and sense of problem solving.\n\n• Good relationship and ability to collaborate with multidisciplinary teams.\n\n• Professional English and/or French depending on context.",
-        "de": "Im Rahmen der Weiterentwicklung und Pflege seiner SAP-Umgebung sucht unser Kunde einen SAP Developer ABAP Senior / Expert, der in komplexe Entwicklungen, Anwendungsentwicklungen und Transformationsprojekte eingreifen kann.\nDer Kandidat wird in Zusammenarbeit mit funktionalen und technischen SAP-Teams in technische Fragen mit hohem Mehrwert eingreifen.\n\n• Design, Entwicklung und Wartung von SAP-Anwendungen und Komponenten in ABAP.\n\n• Analysieren Sie technische und funktionale Bedürfnisse und schlagen Sie geeignete Lösungen vor.\n\n• Führen Sie spezifische Entwicklungen, Erweiterungen und Optimierungen bestehender Programme durch.\n\n• Intervention in Fragen der Performance, des Debugging und der Lösung komplexer Vorfälle.\n\n• Beteiligen Sie sich an SAP Umweltwandel- und Transformationsprojekten.\n\n• Sicherstellen von Codequalität, Dokumentation und Wartung.\n\n• Arbeiten Sie mit funktionalen Teams, Architekten und anderen SAP-Entwicklern zusammen.\n\n• Beteiligen Sie sich an Test-, Bereitstellungs- und Produktionsphasen.\n\nGefragtes technisches Fachwissen\n\n• Bestätigte Expertise in der SAP ABAP-Entwicklung mit hervorragender Beherrschung von ABAP-Objekten.\n\n• Starke Erfahrung in SAP ECC und/oder S/4HANA Umgebungen.\n\n• Steuerung spezifischer SAP-Entwicklungen: User Exits, BAdI, Enhancements.\n\n• Gute Kenntnisse der SAP-Integration und Schnittstellenmechanismen: IDoc, RFC, BAPI und Web Services.\n\n• Fähigkeit, eingehende technische Analysen, Debugging und Performance-Optimierung durchzuführen.\n\n• Erfahrung mit SAP HANA Entwicklungen.\n\n• Ein Vorteil ist die Erfahrung mit CDS Views, AMDP, RAP und SAP Fiori Technologien.\nProfil gesucht\n\n• 15 Jahre Mindestentwicklungserfahrung SAP ABAP.\n\n• Autonomie und Fähigkeit, komplexe technische Probleme zu bewältigen.\n\n• Analytischer Geist, Strenge und Sinn für Problemlösung.\n\n• Gute Beziehung und Fähigkeit zur Zusammenarbeit mit multidisziplinären Teams.\n\n• Professionelles Englisch und/oder Französisch je nach Kontext.",
-        "fr": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\nLe candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\nProfil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:36:02.693Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T14:15:55.977Z",
-      "postedDate": "2026-12-18T14:15:55.977Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
-      "jobReqId": "744000167894280",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "expert-sap-abap-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "expert-sap-abap-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "expert-sap-abap-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:57.009Z",
-      "salaryMin": 75500,
-      "salaryMax": 130500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 130500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:36:02.693Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-74ebb6ef5b23",
-      "slug": "data-protection-anonymisation-ingegnere-talan-geneva",
-      "slugByLocale": {
-        "it": "data-protection-anonymisation-ingegnere-talan-geneva",
-        "en": "data-protection-anonymization-engineer-talan-geneva",
-        "de": "data-protection-anonymisation-ingenieur-talan-geneva",
-        "fr": "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Data Protection & Anonymisation Engineer",
-      "titleByLocale": {
-        "it": "Data Protection & Anonymisation Ingegnere",
-        "en": "Data Protection & Anonymization Engineer",
-        "de": "Data Protection & Anonymisation Ingenieur",
-        "fr": "Data Protection & Anonymisation Engineer"
-      },
-      "description": "Contexte de la mission\n Dans le cadre de projets de transformation et de modernisation de son système d'information, notre client recherche un Data Protection & Anonymisation Engineer afin de renforcer la sécurisation de l'utilisation des données au sein de ses différents environnements informatiques.\n Le consultant interviendra sur la conception, l'évaluation et la mise en œuvre de solutions permettant de protéger les données sensibles, notamment dans les environnements de développement, de test, de recette, d'analyse ainsi que dans les architectures Cloud.\n Il sera responsable de proposer des approches techniques adaptées aux contraintes d'architecture, de sécurité, de conformité et d'exploitation, tout en garantissant la préservation de l'exploitabilité des données.\n Au-delà de son expertise technique, le candidat devra être force de proposition, capable de challenger les architectures et pratiques existantes, de comparer différentes solutions et d'accompagner les parties prenantes dans leurs décisions technologiques.\n Vos responsabilités\n Protection et anonymisation des données\n\n• Concevoir, recommander et mettre en œuvre des mécanismes d'anonymisation, de pseudonymisation, de masquage et de tokenisation des données.\n\n• Identifier les données sensibles et définir les stratégies de protection adaptées aux différents cas d'usage.\n\n• Évaluer les solutions techniques existantes et proposer des alternatives pertinentes.\n\n• Garantir la protection des données tout au long de leur cycle de vie, notamment lors de leur utilisation dans les environnements hors production.\n\n• Veiller à préserver l'intégrité et l'exploitabilité des données après transformation.\n Architecture et sécurité des données\n\n• Analyser les architectures de données existantes et identifier les risques liés à l'exposition des informations sensibles.\n\n• Concevoir des solutions de protection adaptées aux contraintes techniques et aux spécificités du système d'information.\n\n• Anticiper les impacts des mécanismes de protection sur les architectures, les applications et les processus d'exploitation.\n\n• Garantir la cohérence des solutions avec les exigences de sécurité et les standards d'architecture.\n\n• Prendre en compte les spécificités des environnements Cloud et des architectures distribuées.\n Conseil et accompagnement\n\n• Conseiller les équipes techniques et les interlocuteurs métiers sur les stratégies de protection des données.\n\n• Challenger les choix technologiques et les pratiques existantes en formulant des recommandations argumentées.\n\n• Comparer les différentes approches et solutions disponibles afin d'identifier celles répondant le mieux aux besoins.\n\n• Accompagner les équipes dans la définition des bonnes pratiques et leur mise en œuvre.\n\n• Contribuer aux décisions d'architecture en intégrant les enjeux de sécurité, de conformité, de performance et d'exploitation.\n\nVous disposez d'une expérience significative dans la protection des données et maîtrisez les différentes techniques permettant de sécuriser leur utilisation au sein d'environnements informatiques complexes.\n Vous possédez une solide compréhension des architectures de données et êtes capable d'intervenir aussi bien sur les aspects techniques et opérationnels que sur les problématiques d'architecture et de conseil.\n Vous êtes notamment reconnu pour votre capacité à analyser des problématiques complexes, à challenger les solutions existantes et à défendre des recommandations techniques auprès de différents interlocuteurs.\n Compétences techniques attendues\n\n• Expérience concrète en anonymisation , pseudonymisation et/ou tokenisation des données.\n\n• Bonne maîtrise des architectures de données.\n\n• Solides connaissances en sécurité des données et protection des informations sensibles.\n\n• Capacité à concevoir et intégrer des solutions de protection des données dans un système d'information existant.\n\n• Compréhension des enjeux liés à l'exploitation des données dans les environnements de développement, de test, de recette et Cloud.\n\n• Langues : Anglais et Français niveau professionnel requis.\n Compétences complémentaires appréciées\n\n• Expérience dans le secteur bancaire ou financier.\n\n• Connaissance des réglementations et exigences en matière de protection des données et de sécurité de l'information, notamment la LPD (Suisse), le RGPD et les exigences de la FINMA .\n\n• Expérience dans des environnements Cloud et des architectures complexes.\n\n• Connaissance de solutions spécialisées en Data Masking , Data Privacy ou Data Protection .\n Qualités personnelles\n\n• Esprit analytique et capacité à appréhender des problématiques techniques complexes.\n\n• Autonomie et capacité à prendre des initiatives.\n\n• Force de proposition et aptitude à challenger l'existant.\n\n• Excellent relationnel et capacité à communiquer avec des interlocuteurs techniques et métiers.\n\n• Capacité à argumenter et défendre des recommandations techniques.\n\n• Sensibilité aux enjeux de sécurité, de confidentialité et de conformité.\n\n.",
-      "descriptionByLocale": {
-        "it": "contesto missionario\nNell'ambito di progetti per trasformare e modernizzare il proprio sistema informativo, il nostro cliente sta cercando un Data Protection & Anonymous Engineer per rafforzare la sicurezza dell'uso dei dati all'interno dei suoi diversi ambienti IT.\nIl consulente sarà coinvolto nella progettazione, valutazione e implementazione di soluzioni per proteggere i dati sensibili, tra cui lo sviluppo, il test, la ricetta, l'analisi e l'architettura cloud.\nSarà responsabile di proporre approcci tecnici adattati ai vincoli di architettura, sicurezza, conformità e funzionamento, garantendo al tempo stesso la conservazione della fruibilità dei dati.\nOltre alla sua competenza tecnica, il candidato dovrà essere in grado di sfidare architetture e pratiche esistenti, confrontare diverse soluzioni e sostenere gli stakeholder nelle loro decisioni tecnologiche.\nLe tue responsabilità\nProtezione dei dati e anonimizzazione\n\n• Progettazione, consigliare e implementare meccanismi di anonimizzazione, pseudonimizzazione, mascheramento e tokenizzazione dei dati.\n\n• Identificare i dati sensibili e definire strategie di protezione adattate a diversi casi di utilizzo.\n\n• Valutare le soluzioni tecniche esistenti e proporre alternative rilevanti.\n\n• Assicurare la protezione dei dati durante il loro ciclo di vita, soprattutto quando utilizzato in ambienti non produttivi.\n\n• Assicurare l'integrità e l'usabilità dei dati dopo la trasformazione.\nArchitettura e sicurezza dei dati\n\n• Analizzare le architetture di dati esistenti e identificare i rischi associati all'esposizione di informazioni sensibili.\n\n• Sviluppare soluzioni di protezione adattate ai vincoli tecnici e alle specificità del sistema informativo.\n\n• Impatto anticipato dei meccanismi di protezione su architetture, applicazioni e processi operativi.\n\n• Assicurare la coerenza delle soluzioni con requisiti di sicurezza e standard di architettura.\n\n• Tenere conto delle specificità degli ambienti cloud e delle architetture distribuite.\nConsulenza e supporto\n\n• Consigliare team tecnici e interlocutori aziendali sulle strategie di protezione dei dati.\n\n• Sfida le scelte e le pratiche tecnologiche esistenti facendo raccomandazioni motivate.\n\n• Confronta i diversi approcci e soluzioni disponibili per identificare quelli più adatti alle esigenze.\n\n• Sostenere i team nella definizione di buone pratiche e la loro attuazione.\n\n• Contribuire alle decisioni architettoniche integrando la sicurezza, la conformità, le prestazioni e le questioni operative.\n\nHai una significativa esperienza nella protezione dei dati e padroneggia le varie tecniche per garantire il loro utilizzo in ambienti di calcolo complessi.\nHai una forte comprensione delle architetture dei dati e sei in grado di intervenire sia su aspetti tecnici che operativi, sia su questioni architettoniche e di consulenza.\nIn particolare, siete riconosciuti per la vostra capacità di analizzare questioni complesse, sfidare le soluzioni esistenti e difendere raccomandazioni tecniche da diversi interlocutori.\nEsperienza tecnica prevista\n\n• Esperienza concreta in anonimizzazione, pseudonimizzazione e/o tokenizzazione dei dati.\n\n• Buon controllo delle architetture dati.\n\n• Forte conoscenza della sicurezza dei dati e della protezione delle informazioni sensibili.\n\n• Capacità di progettare e integrare le soluzioni di protezione dei dati in un sistema informativo esistente.\n\n• Comprendere i problemi relativi allo sfruttamento dei dati in ambienti di sviluppo, test, ricetta e cloud.\n\n• Lingue: Inglese e francese livello professionale richiesto.\nComplementari competenze apprezzate\n\n• Esperienza nel settore bancario o finanziario.\n\n• Conoscenza delle normative e dei requisiti in materia di protezione dei dati e di sicurezza delle informazioni, compresi i requisiti LPD (Svizzera), GDPR e FINMA.\n\n• Esperienza in ambienti cloud e architetture complesse.\n\n• Conoscenza di soluzioni specializzate in Data Masking, Data Privacy o Data Protection.\nidoneità personale\n\n• La mente analitica e la capacità di comprendere problemi tecnici complessi.\n\n• Autonomia e capacità di prendere iniziative.\n\n• Proposizione forza e capacità di sfidare esistente.\n\n• Eccellente rapporto e capacità di comunicare con partner tecnici e commerciali.\n\n• Capacità di discutere e difendere le raccomandazioni tecniche.\n\n• Sensibilità ai problemi di sicurezza, riservatezza e conformità.\n\n.",
-        "en": "Mission context\nAs part of projects to transform and modernise its information system, our client is looking for a Data Protection & Anonymous Engineer in order to strengthen the security of the use of data within its different IT environments.\nThe consultant will be involved in the design, evaluation and implementation of solutions to protect sensitive data, including in development, testing, recipe, analysis and cloud architecture environments.\nIt will be responsible for proposing technical approaches adapted to the constraints of architecture, security, compliance and operation, while ensuring the preservation of data exploitability.\nIn addition to its technical expertise, the candidate will have to be able to challenge existing architectures and practices, compare different solutions and support stakeholders in their technological decisions.\nYour responsibilities\nData protection and anonymisation\n\n• Design, recommend and implement mechanisms of anonymization, pseudonymization, masking and tokenization of data.\n\n• Identify sensitive data and define protection strategies adapted to different use cases.\n\n• Evaluate existing technical solutions and propose relevant alternatives.\n\n• Ensure data protection throughout their life cycle, especially when used in non-production environments.\n\n• Ensure the integrity and usability of data after transformation.\nArchitecture and data security\n\n• Analyze existing data architectures and identify risks associated with exposure of sensitive information.\n\n• Develop protection solutions adapted to the technical constraints and specificities of the information system.\n\n• Anticipate impacts of protection mechanisms on architectures, applications and operating processes.\n\n• Ensure consistency of solutions with security requirements and architecture standards.\n\n• Take into account the specificities of cloud environments and distributed architectures.\nAdvice and support\n\n• Advise technical teams and business interlocutors on data protection strategies.\n\n• Challenge existing technological choices and practices by making reasoned recommendations.\n\n• Compare the different approaches and solutions available to identify those best suited to the needs.\n\n• Support the teams in defining good practices and their implementation.\n\n• Contribute to architectural decisions by integrating safety, compliance, performance and operational issues.\n\nYou have significant experience in data protection and master the various techniques to secure their use in complex computing environments.\nYou have a strong understanding of data architectures and are able to intervene on both technical and operational aspects as well as architectural and advisory issues.\nIn particular, you are recognized for your ability to analyze complex issues, challenge existing solutions and defend technical recommendations from different interlocutors.\nExpected technical expertise\n\n• Concrete experience in anonymization, pseudonymization and/or tokenization of data.\n\n• Good control of data architectures.\n\n• Strong knowledge of data security and protection of sensitive information.\n\n• Ability to design and integrate data protection solutions into an existing information system.\n\n• Understanding the issues related to data exploitation in development, testing, recipe and cloud environments.\n\n• Languages: English and French professional level required.\nComplementary competences appreciated\n\n• Experience in the banking or financial sector.\n\n• Knowledge of data protection and information security regulations and requirements, including the LPD (Switzerland), GDPR and FINMA requirements.\n\n• Experience in cloud environments and complex architectures.\n\n• Knowledge of solutions specialized in Data Masking, Data Privacy or Data Protection.\nPersonal suitability\n\n• Analytical mind and ability to understand complex technical issues.\n\n• Autonomy and ability to take initiatives.\n\n• Proposition strength and ability to challenge existing.\n\n• Excellent relationship and ability to communicate with technical and trade partners.\n\n• Ability to argue and defend technical recommendations.\n\n• Sensitivity to security, confidentiality and compliance issues.\n\n.",
-        "de": "Missionskontext\nIm Rahmen von Projekten zur Transformation und Modernisierung seines Informationssystems sucht unser Kunde einen Datenschutz- und Anonymen Ingenieur, um die Sicherheit der Datennutzung in seinen verschiedenen IT-Umgebungen zu stärken.\nDer Berater wird an der Gestaltung, Bewertung und Implementierung von Lösungen zum Schutz sensibler Daten beteiligt sein, einschließlich in Entwicklungs-, Test-, Rezept-, Analyse- und Cloud-Architekturumgebungen.\nEs wird dafür verantwortlich sein, technische Ansätze vorzuschlagen, die an die Zwänge der Architektur, der Sicherheit, der Compliance und des Betriebs angepasst sind, während gleichzeitig die Datenverwertbarkeit gewahrt bleibt.\nZusätzlich zu seiner technischen Expertise muss der Kandidat in der Lage sein, bestehende Architekturen und Praktiken herauszufordern, verschiedene Lösungen zu vergleichen und Interessengruppen bei ihren technologischen Entscheidungen zu unterstützen.\nIhre Verantwortung\nDatenschutz und Anonymisierung\n\n• Design, Empfehlung und Implementierung von Mechanismen der Anonymisierung, Pseudonymisierung, Maskierung und Tokenisierung von Daten.\n\n• Identifizieren Sie sensible Daten und definieren Sie Schutzstrategien, die an verschiedene Anwendungsfälle angepasst sind.\n\n• Bewertung bestehender technischer Lösungen und Vorschlag relevanter Alternativen.\n\n• Gewährleistung des Datenschutzes während des gesamten Lebenszyklus, insbesondere bei Verwendung in Nicht-Produktionsumgebungen.\n\n• Gewährleistung der Integrität und Nutzbarkeit der Daten nach der Transformation.\nArchitektur und Datensicherheit\n\n• Analysieren Sie vorhandene Datenarchitekturen und identifizieren Sie Risiken, die mit der Offenlegung sensibler Informationen verbunden sind.\n\n• Entwicklung von Schutzlösungen, die an die technischen Gegebenheiten und Besonderheiten des Informationssystems angepasst sind.\n\n• Antizipieren Sie die Auswirkungen von Schutzmechanismen auf Architekturen, Anwendungen und Betriebsprozesse.\n\n• Gewährleistung der Konsistenz der Lösungen mit Sicherheitsanforderungen und Architekturstandards.\n\n• Berücksichtigen Sie die Besonderheiten von Cloud-Umgebungen und verteilten Architekturen.\nBeratung und Unterstützung\n\n• Beraten Sie technische Teams und Geschäftsgesprächspartner zu Datenschutzstrategien.\n\n• Fordern Sie bestehende technologische Entscheidungen und Praktiken durch begründete Empfehlungen heraus.\n\n• Vergleichen Sie die verschiedenen verfügbaren Ansätze und Lösungen, um diejenigen zu identifizieren, die am besten zu den Bedürfnissen passen.\n\n• Unterstützen Sie die Teams bei der Definition guter Praktiken und deren Umsetzung.\n\n• Tragen Sie zu architektonischen Entscheidungen bei, indem Sie Sicherheits-, Compliance-, Leistungs- und Betriebsfragen integrieren.\n\nSie verfügen über umfangreiche Erfahrung im Datenschutz und beherrschen die verschiedenen Techniken, um ihre Verwendung in komplexen Computerumgebungen zu sichern.\nSie haben ein starkes Verständnis für Datenarchitekturen und können sowohl in technische und betriebliche Aspekte als auch in architektonische und beratende Fragen eingreifen.\nInsbesondere werden Sie für Ihre Fähigkeit anerkannt, komplexe Probleme zu analysieren, bestehende Lösungen in Frage zu stellen und technische Empfehlungen verschiedener Gesprächspartner zu verteidigen.\nErwartete technische Expertise\n\n• Konkrete Erfahrung in der Anonymisierung, Pseudonymisierung und/oder Tokenisierung von Daten.\n\n• Gute Kontrolle von Datenarchitekturen.\n\n• Ein fundiertes Wissen über Datensicherheit und Schutz sensibler Informationen.\n\n• Fähigkeit, Datenschutzlösungen in ein bestehendes Informationssystem zu konzipieren und zu integrieren.\n\n• Verständnis der Probleme im Zusammenhang mit der Datennutzung in Entwicklungs-, Test-, Rezept- und Cloud-Umgebungen.\n\n• Sprachen: Englisch und Französisch Berufsniveau erforderlich.\nKomplementäre Kompetenzen geschätzt\n\n• Erfahrung im Banken- oder Finanzsektor.\n\n• Kenntnis der Datenschutz- und Informationssicherheitsvorschriften und -anforderungen, einschließlich der LPD (Schweiz), der DSGVO und der FINMA.\n\n• Erfahrung in Cloud-Umgebungen und komplexen Architekturen.\n\n• Kenntnis der auf Data Masking, Data Privacy oder Data Protection spezialisierten Lösungen.\nPersönliche Eignung\n\n• Analytischer Verstand und Fähigkeit, komplexe technische Probleme zu verstehen.\n\n• Autonomie und Fähigkeit, Initiativen zu ergreifen.\n\n• Proposition Stärke und Fähigkeit, bestehende herauszufordern.\n\n• Ausgezeichnete Beziehung und Fähigkeit, mit technischen und Handelspartnern zu kommunizieren.\n\n• Fähigkeit, technische Empfehlungen zu argumentieren und zu verteidigen.\n\n• Empfindlichkeit gegenüber Sicherheits-, Vertraulichkeits- und Compliance-Fragen.\n\n.",
-        "fr": "Contexte de la mission\nDans le cadre de projets de transformation et de modernisation de son système d'information, notre client recherche un Data Protection & Anonymisation Engineer afin de renforcer la sécurisation de l'utilisation des données au sein de ses différents environnements informatiques.\nLe consultant interviendra sur la conception, l'évaluation et la mise en œuvre de solutions permettant de protéger les données sensibles, notamment dans les environnements de développement, de test, de recette, d'analyse ainsi que dans les architectures Cloud.\nIl sera responsable de proposer des approches techniques adaptées aux contraintes d'architecture, de sécurité, de conformité et d'exploitation, tout en garantissant la préservation de l'exploitabilité des données.\nAu-delà de son expertise technique, le candidat devra être force de proposition, capable de challenger les architectures et pratiques existantes, de comparer différentes solutions et d'accompagner les parties prenantes dans leurs décisions technologiques.\nVos responsabilités\nProtection et anonymisation des données\n\n• Concevoir, recommander et mettre en œuvre des mécanismes d'anonymisation, de pseudonymisation, de masquage et de tokenisation des données.\n\n• Identifier les données sensibles et définir les stratégies de protection adaptées aux différents cas d'usage.\n\n• Évaluer les solutions techniques existantes et proposer des alternatives pertinentes.\n\n• Garantir la protection des données tout au long de leur cycle de vie, notamment lors de leur utilisation dans les environnements hors production.\n\n• Veiller à préserver l'intégrité et l'exploitabilité des données après transformation.\nArchitecture et sécurité des données\n\n• Analyser les architectures de données existantes et identifier les risques liés à l'exposition des informations sensibles.\n\n• Concevoir des solutions de protection adaptées aux contraintes techniques et aux spécificités du système d'information.\n\n• Anticiper les impacts des mécanismes de protection sur les architectures, les applications et les processus d'exploitation.\n\n• Garantir la cohérence des solutions avec les exigences de sécurité et les standards d'architecture.\n\n• Prendre en compte les spécificités des environnements Cloud et des architectures distribuées.\nConseil et accompagnement\n\n• Conseiller les équipes techniques et les interlocuteurs métiers sur les stratégies de protection des données.\n\n• Challenger les choix technologiques et les pratiques existantes en formulant des recommandations argumentées.\n\n• Comparer les différentes approches et solutions disponibles afin d'identifier celles répondant le mieux aux besoins.\n\n• Accompagner les équipes dans la définition des bonnes pratiques et leur mise en œuvre.\n\n• Contribuer aux décisions d'architecture en intégrant les enjeux de sécurité, de conformité, de performance et d'exploitation.\n\nVous disposez d'une expérience significative dans la protection des données et maîtrisez les différentes techniques permettant de sécuriser leur utilisation au sein d'environnements informatiques complexes.\nVous possédez une solide compréhension des architectures de données et êtes capable d'intervenir aussi bien sur les aspects techniques et opérationnels que sur les problématiques d'architecture et de conseil.\nVous êtes notamment reconnu pour votre capacité à analyser des problématiques complexes, à challenger les solutions existantes et à défendre des recommandations techniques auprès de différents interlocuteurs.\nCompétences techniques attendues\n\n• Expérience concrète en anonymisation , pseudonymisation et/ou tokenisation des données.\n\n• Bonne maîtrise des architectures de données.\n\n• Solides connaissances en sécurité des données et protection des informations sensibles.\n\n• Capacité à concevoir et intégrer des solutions de protection des données dans un système d'information existant.\n\n• Compréhension des enjeux liés à l'exploitation des données dans les environnements de développement, de test, de recette et Cloud.\n\n• Langues : Anglais et Français niveau professionnel requis.\nCompétences complémentaires appréciées\n\n• Expérience dans le secteur bancaire ou financier.\n\n• Connaissance des réglementations et exigences en matière de protection des données et de sécurité de l'information, notamment la LPD (Suisse), le RGPD et les exigences de la FINMA .\n\n• Expérience dans des environnements Cloud et des architectures complexes.\n\n• Connaissance de solutions spécialisées en Data Masking , Data Privacy ou Data Protection .\nQualités personnelles\n\n• Esprit analytique et capacité à appréhender des problématiques techniques complexes.\n\n• Autonomie et capacité à prendre des initiatives.\n\n• Force de proposition et aptitude à challenger l'existant.\n\n• Excellent relationnel et capacité à communiquer avec des interlocuteurs techniques et métiers.\n\n• Capacité à argumenter et défendre des recommandations techniques.\n\n• Sensibilité aux enjeux de sécurité, de confidentialité et de conformité.\n\n."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:36:02.693Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-15T15:16:49.738Z",
-      "postedDate": "2026-12-15T15:16:49.738Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
-      "jobReqId": "744000167243401",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-        ],
-        "en": [
-          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:57.022Z",
-      "salaryMin": 75500,
-      "salaryMax": 130500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 130500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:36:02.693Z",
+      "validThrough": "2027-03-07T22:42:13.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +116,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167378297-data-engineer-socle-microsoft-fabric-et-architecture?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:36:02.692Z",
+      "crawledAt": "2026-12-25T22:42:13.096Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "postalCode": "1003",
@@ -333,89 +166,256 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:36:02.692Z",
+      "validThrough": "2027-03-16T22:42:13.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "talan-bac3bd8e93a4",
-      "slug": "consulente-e-epm-talan-geneva-ge-switzerland",
+      "id": "talan-8535ce9cb91d",
+      "slug": "esperto-sap-abap-talan-geneva",
       "slugByLocale": {
-        "it": "consulente-e-epm-talan-geneva-ge-switzerland",
-        "en": "consultant-e-epm-talan-geneva-ge-switzerland",
-        "de": "berater-e-epm-talan-geneva-ge-switzerland",
-        "fr": "consultant-e-epm-talan-geneva-ge-switzerland"
+        "it": "esperto-sap-abap-talan-geneva",
+        "en": "expert-sap-abap-talan-geneva-ge-switzerland",
+        "de": "sap-abap-experte-talan-geneva",
+        "fr": "expert-sap-abap-talan-geneva-ge-switzerland"
       },
       "company": "Talan",
       "companyKey": "talan",
       "companyDomain": "talan.com",
-      "title": "Consultant(e) EPM",
+      "title": "Expert SAP ABAP",
       "titleByLocale": {
-        "it": "Consulente(e) EPM",
-        "en": "Consultant",
-        "de": "Berater(e) EPM",
-        "fr": "Consultant(e) EPM"
+        "it": "Esperto SAP ABAP",
+        "en": "SAP ABAP Expert",
+        "de": "SAP-ABAP-Experte",
+        "fr": "Expert SAP ABAP"
       },
-      "description": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\n Le consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\n Une expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\n Environnement technique:\n Solutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\n Environnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données.",
+      "description": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\n Le candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\n Profil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte.",
       "descriptionByLocale": {
-        "it": "Nell'ambito di progetti per trasformare la funzione Finance e ottimizzare la gestione delle prestazioni, stiamo cercando un consulente EPM (Enterprise Performance Management).\nIl consulente lavorerà con i team di business e IT per progettare, distribuire e sviluppare soluzioni di gestione finanziaria, pianificazione del bilancio, previsione e reporting.\nUn'esperienza su BOARD è particolarmente ricercata. Saranno prese in considerazione anche competenze su altre piattaforme EPM come Pigment, Anaplan, Jedox o OneStream.\n\n• Raccogliere e analizzare le esigenze aziendali dei team Finance, Management Control e IT.\n\n• Partecipa alla progettazione e realizzazione di soluzioni EPM su misura per le questioni di gestione finanziaria.\n\n• Impostare e ottimizzare le soluzioni di pianificazione, previsione, consolidamento e reporting di bilancio.\n\n• Dati di modello, dimensioni, regole di gestione e processi finanziari.\n\n• Assicurare l'integrazione dei dati con i sistemi sorgente (ERP, strumenti finanziari, database).\n\n• Eseguire test, ricetta e aiutare gli utenti nella gestione delle soluzioni.\n\n• Partecipazione al miglioramento continuo dei processi e degli strumenti di gestione delle prestazioni\n\n• Formazione avanzata in finanza, controllo di gestione, sistemi informativi o campo equivalente.\n\n• Esperienza confermata come consulente EPM, idealmente nei progetti di attuazione o di evoluzione delle soluzioni EPM.\n\n• Padrone di BOARD imperativo.\n\n• Un esperimento su Pigment, Anaplan, Jedox, OneStream o un'altra soluzione EPM è un'alternativa rilevante.\n\n• Buona comprensione dei processi finanziari: budgeting, previsioni, pianificazione, reporting e possibilmente consolidamento.\n\n• Conoscenza nella modellazione dei dati e nell'integrazione del sistema.\n\n• Capacità di collegare il commercio e le squadre tecniche.\n\n• Autonomia, spirito analitico e buone capacità di comunicazione.\n\n• Inglese professionale e francese.\nAmbiente tecnico:\nSoluzioni prioritarie: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAmbienti aggiuntivi: SAP, Oracle, ERP, SQL, BI e piattaforme dati.",
-        "en": "As part of projects to transform the Finance function and optimize performance management, we are looking for an EPM Consultant (Enterprise Performance Management).\nThe consultant will work with business and IT teams to design, deploy and develop financial management, budget planning, forecasting and reporting solutions.\nAn experience on BOARD is particularly sought after. Competencies on other EPM platforms such as Pigment, Anaplan, Jedox or OneStream will also be considered.\n\n• Collect and analyse business needs from Finance, Management Control and IT teams.\n\n• Participate in the design and implementation of EPM solutions tailored to financial management issues.\n\n• Set up and optimize budget planning, forecasting, consolidation and reporting solutions.\n\n• Model data, dimensions, management rules and financial processes.\n\n• Ensure data integration with source systems (ERP, financial tools, databases).\n\n• Perform testing, recipe and assist users in managing solutions.\n\n• Participate in continuous improvement of performance management processes and tools\n\n• Advanced training in finance, management control, information systems or equivalent field.\n\n• Experience confirmed as an EPM Consultant, ideally in projects implementing or evolving EPM solutions.\n\n• Mastery of BOARD imperative.\n\n• An experiment on Pigment, Anaplan, Jedox, OneStream or another EPM solution is a relevant alternative.\n\n• Good understanding of financial processes: budgeting, forecasting, planning, reporting and possibly consolidation.\n\n• Knowledge in data modelling and system integration.\n\n• Ability to link trade and technical teams.\n\n• Autonomy, analytical spirit and good communication skills.\n\n• Professional English and French.\nTechnical environment:\nPriority solutions: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAdditional environments: SAP, Oracle, ERP, SQL, BI tools and data platforms.",
-        "de": "Im Rahmen von Projekten zur Transformation der Finanzfunktion und zur Optimierung des Performance Managements suchen wir einen EPM Consultant (Enterprise Performance Management).\nDer Berater wird mit Geschäfts- und IT-Teams zusammenarbeiten, um Finanzmanagement-, Budgetplanungs-, Prognose- und Berichtslösungen zu entwerfen, bereitzustellen und zu entwickeln.\nEine Erfahrung auf BOARD ist besonders gefragt. Auch Kompetenzen auf anderen EPM-Plattformen wie Pigment, Anaplan, Jedox oder OneStream werden berücksichtigt.\n\n• Sammeln und analysieren Sie die Geschäftsanforderungen von Finanz-, Management Control- und IT-Teams.\n\n• Beteiligen Sie sich an der Gestaltung und Implementierung von EPM-Lösungen, die auf Fragen des Finanzmanagements zugeschnitten sind.\n\n• Aufbau und Optimierung von Budgetplanungs-, Prognose-, Konsolidierungs- und Berichtslösungen.\n\n• Modelldaten, Dimensionen, Managementregeln und Finanzprozesse.\n\n• Gewährleistung der Datenintegration mit Quellsystemen (ERP, Finanzinstrumente, Datenbanken).\n\n• Durchführung von Tests, Rezepten und Unterstützung der Benutzer bei der Verwaltung von Lösungen.\n\n• Beteiligen Sie sich an der kontinuierlichen Verbesserung von Performance Management Prozessen und Tools\n\n• Fortgeschrittene Ausbildung in Finanzen, Management Control, Informationssysteme oder gleichwertigen Bereich.\n\n• Erfahrung bestätigt als EPM Consultant, idealerweise in Projekten, die EPM-Lösungen implementieren oder weiterentwickeln.\n\n• Beherrschung von Board Imperativ.\n\n• Ein Experiment mit Pigment, Anaplan, Jedox, OneStream oder einer anderen EPM-Lösung ist eine relevante Alternative.\n\n• Gutes Verständnis der Finanzprozesse: Budgetierung, Prognose, Planung, Berichterstattung und möglicherweise Konsolidierung.\n\n• Kenntnisse in Datenmodellierung und Systemintegration.\n\n• Fähigkeit, Handels- und technische Teams zu verbinden.\n\n• Autonomie, analytischer Geist und gute Kommunikationsfähigkeiten.\n\n• Englisch und Französisch.\nTechnisches Umfeld:\nVorrangige Lösungen: Board, Pigment, Anaplan, Jedox, OneStream.\nZusätzliche Umgebungen: SAP, Oracle, ERP, SQL, BI Tools und Datenplattformen.",
-        "fr": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\nLe consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\nUne expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\nEnvironnement technique:\nSolutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\nEnvironnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données."
+        "it": "Nell'ambito dell'evoluzione e della manutenzione dell'ambiente SAP, il nostro cliente sta cercando un SAP Developer ABAP Senior / Expert in grado di intervenire su sviluppi complessi, evoluzioni delle applicazioni e progetti di trasformazione.\nIl candidato interverrà su questioni tecniche ad alto valore aggiunto, in collaborazione con team funzionali e tecnici SAP.\n\n• Progettazione, sviluppo e manutenzione di applicazioni e componenti SAP in ABAP.\n\n• Analizzare le esigenze tecniche e funzionali e proporre soluzioni adeguate.\n\n• Eseguire sviluppi specifici, estensioni e ottimizzazioni dei programmi esistenti.\n\n• Intervento su questioni di performance, debug e risoluzione degli incidenti complessa.\n\n• Partecipa a progetti di cambiamento e trasformazione ambientale SAP.\n\n• Assicurare qualità, documentazione e manutenzione del codice.\n\n• Collabora con team funzionali, architetti e altri sviluppatori SAP.\n\n• Partecipa alle fasi di test, distribuzione e produzione.\n\nCompetenza tecnica\n\n• Esperienza confermata nello sviluppo di SAP ABAP, con un'eccellente padronanza di ABAP Objects.\n\n• Forte esperienza negli ambienti SAP ECC e/o S/4HANA.\n\n• Controllo specifici sviluppi SAP: User Exits, BAdI, Enhancements.\n\n• Buona conoscenza dei meccanismi di integrazione e di interfacciamento SAP: IDoc, RFC, BAPI e Web Services.\n\n• Capacità di eseguire analisi tecniche approfondite, debug e ottimizzazione delle prestazioni.\n\n• Esperienza con gli sviluppi SAP HANA.\n\n• Un vantaggio è l'esperienza con le tecnologie CDS Views, AMDP, RAP e SAP Fiori.\nProfilo ricercato\n\n• 15 anni di esperienza di sviluppo minimo SAP ABAP.\n\n• Autonomia e capacità di gestire complessi problemi tecnici.\n\n• Spirito analitico, rigore e senso di problem solving.\n\n• Buona relazione e capacità di collaborare con team multidisciplinari.\n\n• Inglese professionale e/o francese a seconda del contesto.",
+        "en": "As part of the evolution and maintenance of its SAP environment, our customer is looking for a SAP Developer ABAP Senior / Expert able to intervene on complex developments, application evolutions and transformation projects.\nThe candidate will intervene on technical issues with high added value, in collaboration with SAP functional and technical teams.\n\n• Design, develop and maintain SAP applications and components in ABAP.\n\n• Analyse technical and functional needs and propose suitable solutions.\n\n• Perform specific developments, extensions and optimizations of existing programs.\n\n• Intervention on issues of performance, debugging and complex incident resolution.\n\n• Participate in SAP environmental change and transformation projects.\n\n• Ensure code quality, documentation and maintenance.\n\n• Collaborate with functional teams, architects and other SAP developers.\n\n• Participate in testing, deployment and production phases.\n\nTechnical expertise sought\n\n• Confirmed expertise in SAP ABAP development, with excellent mastery of ABAP Objects.\n\n• Strong experience in SAP ECC and/or S/4HANA environments.\n\n• Controlling specific SAP developments: User Exits, BAdI, Enhancements.\n\n• Good knowledge of SAP integration and interfacing mechanisms: IDoc, RFC, BAPI and Web Services.\n\n• Ability to perform in-depth technical analysis, debugging and performance optimization.\n\n• Experience with SAP HANA developments.\n\n• An advantage is experience with CDS Views, AMDP, RAP and SAP Fiori technologies.\nProfile sought\n\n• 15 years minimum development experience SAP ABAP.\n\n• Autonomy and ability to handle complex technical issues.\n\n• Analytical spirit, rigour and sense of problem solving.\n\n• Good relationship and ability to collaborate with multidisciplinary teams.\n\n• Professional English and/or French depending on context.",
+        "de": "Im Rahmen der Weiterentwicklung und Pflege seiner SAP-Umgebung sucht unser Kunde einen SAP Developer ABAP Senior / Expert, der in komplexe Entwicklungen, Anwendungsentwicklungen und Transformationsprojekte eingreifen kann.\nDer Kandidat wird in Zusammenarbeit mit funktionalen und technischen SAP-Teams in technische Fragen mit hohem Mehrwert eingreifen.\n\n• Design, Entwicklung und Wartung von SAP-Anwendungen und Komponenten in ABAP.\n\n• Analysieren Sie technische und funktionale Bedürfnisse und schlagen Sie geeignete Lösungen vor.\n\n• Führen Sie spezifische Entwicklungen, Erweiterungen und Optimierungen bestehender Programme durch.\n\n• Intervention in Fragen der Performance, des Debugging und der Lösung komplexer Vorfälle.\n\n• Beteiligen Sie sich an SAP Umweltwandel- und Transformationsprojekten.\n\n• Sicherstellen von Codequalität, Dokumentation und Wartung.\n\n• Arbeiten Sie mit funktionalen Teams, Architekten und anderen SAP-Entwicklern zusammen.\n\n• Beteiligen Sie sich an Test-, Bereitstellungs- und Produktionsphasen.\n\nGefragtes technisches Fachwissen\n\n• Bestätigte Expertise in der SAP ABAP-Entwicklung mit hervorragender Beherrschung von ABAP-Objekten.\n\n• Starke Erfahrung in SAP ECC und/oder S/4HANA Umgebungen.\n\n• Steuerung spezifischer SAP-Entwicklungen: User Exits, BAdI, Enhancements.\n\n• Gute Kenntnisse der SAP-Integration und Schnittstellenmechanismen: IDoc, RFC, BAPI und Web Services.\n\n• Fähigkeit, eingehende technische Analysen, Debugging und Performance-Optimierung durchzuführen.\n\n• Erfahrung mit SAP HANA Entwicklungen.\n\n• Ein Vorteil ist die Erfahrung mit CDS Views, AMDP, RAP und SAP Fiori Technologien.\nProfil gesucht\n\n• 15 Jahre Mindestentwicklungserfahrung SAP ABAP.\n\n• Autonomie und Fähigkeit, komplexe technische Probleme zu bewältigen.\n\n• Analytischer Geist, Strenge und Sinn für Problemlösung.\n\n• Gute Beziehung und Fähigkeit zur Zusammenarbeit mit multidisziplinären Teams.\n\n• Professionelles Englisch und/oder Französisch je nach Kontext.",
+        "fr": "Dans le cadre de l'évolution et de la maintenance de son environnement SAP, notre client recherche un Développeur SAP ABAP Senior / Expert capable d'intervenir sur des développements complexes, des évolutions applicatives et des projets de transformation.\nLe candidat interviendra sur des problématiques techniques à forte valeur ajoutée, en collaboration avec les équipes fonctionnelles et techniques SAP.\n\n• Concevoir, développer et maintenir des applications et composants SAP en ABAP.\n\n• Analyser les besoins techniques et fonctionnels et proposer des solutions adaptées.\n\n• Réaliser des développements spécifiques, extensions et optimisations de programmes existants.\n\n• Intervenir sur des problématiques de performance, de debugging et de résolution d'incidents complexes.\n\n• Participer aux évolutions et aux projets de transformation de l'environnement SAP.\n\n• Assurer la qualité, la documentation et la maintenabilité du code.\n\n• Collaborer avec les équipes fonctionnelles, architectes et autres développeurs SAP.\n\n• Participer aux phases de tests, de déploiement et de mise en production.\n\nExpertise technique recherchée\n\n• Expertise confirmée en développement SAP ABAP, avec une excellente maîtrise d'ABAP Objects.\n\n• Solide expérience des environnements SAP ECC et/ou S/4HANA.\n\n• Maîtrise des développements spécifiques SAP : User Exits, BAdI, Enhancements.\n\n• Bonne connaissance des mécanismes d'intégration et d'interfaçage SAP : IDoc, RFC, BAPI et Web Services.\n\n• Capacité à réaliser des analyses techniques approfondies, du debugging et de l'optimisation de performances.\n\n• Expérience des développements sur SAP HANA.\n\n• Une expérience sur les technologies CDS Views, AMDP, RAP et SAP Fiori constitue un avantage.\nProfil recherché\n\n• 15 ans d'expérience minimum en développement SAP ABAP.\n\n• Autonomie et capacité à prendre en charge des sujets techniques complexes.\n\n• Esprit analytique, rigueur et sens de la résolution de problèmes.\n\n• Bon relationnel et capacité à collaborer avec des équipes pluridisciplinaires.\n\n• Français et/ou anglais professionnel selon le contexte."
       },
       "needsRetranslation": false,
       "location": "Geneva, GE, Switzerland",
       "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:36:02.691Z",
+      "crawledAt": "2026-12-25T22:42:13.095Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
       "streetAddress": "Place Ruth-Bösiger 6",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Consulenza",
+      "category": "IT",
       "contract": "full-time",
-      "employmentType": "FULL_TIME",
+      "employmentType": "OTHER",
       "experienceLevel": "mid",
       "sector": "IT / SAP / AI Consulting",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-18T14:19:14.744Z",
-      "postedDate": "2026-12-18T14:19:14.744Z",
+      "datePosted": "2026-12-18T14:15:55.977Z",
+      "postedDate": "2026-12-18T14:15:55.977Z",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
-      "jobReqId": "744000167896319",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167894280-expert-sap-abap-?oga=true",
+      "jobReqId": "744000167894280",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "consultant-e-epm-talan-geneva-ge-switzerland"
+        "expert-sap-abap-talan-geneva-ge-switzerland"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "consultant-e-epm-talan-geneva-ge-switzerland"
+          "expert-sap-abap-talan-geneva-ge-switzerland"
         ],
         "de": [
-          "consultant-e-epm-talan-geneva-ge-switzerland"
+          "expert-sap-abap-talan-geneva-ge-switzerland"
         ]
       },
-      "firstSeenAt": "2026-12-19T01:37:56.971Z",
-      "salaryMin": 77500,
-      "salaryMax": 123000,
+      "firstSeenAt": "2026-12-19T01:37:57.009Z",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 123000,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:36:02.691Z",
+      "validThrough": "2027-03-18T22:42:13.095Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-74ebb6ef5b23",
+      "slug": "data-protection-anonymisation-ingegnere-talan-geneva",
+      "slugByLocale": {
+        "it": "data-protection-anonymisation-ingegnere-talan-geneva",
+        "en": "data-protection-anonymization-engineer-talan-geneva",
+        "de": "data-protection-anonymisation-ingenieur-talan-geneva",
+        "fr": "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Data Protection & Anonymisation Engineer",
+      "titleByLocale": {
+        "it": "Data Protection & Anonymisation Ingegnere",
+        "en": "Data Protection & Anonymization Engineer",
+        "de": "Data Protection & Anonymisation Ingenieur",
+        "fr": "Data Protection & Anonymisation Engineer"
+      },
+      "description": "Contexte de la mission\n Dans le cadre de projets de transformation et de modernisation de son système d'information, notre client recherche un Data Protection & Anonymisation Engineer afin de renforcer la sécurisation de l'utilisation des données au sein de ses différents environnements informatiques.\n Le consultant interviendra sur la conception, l'évaluation et la mise en œuvre de solutions permettant de protéger les données sensibles, notamment dans les environnements de développement, de test, de recette, d'analyse ainsi que dans les architectures Cloud.\n Il sera responsable de proposer des approches techniques adaptées aux contraintes d'architecture, de sécurité, de conformité et d'exploitation, tout en garantissant la préservation de l'exploitabilité des données.\n Au-delà de son expertise technique, le candidat devra être force de proposition, capable de challenger les architectures et pratiques existantes, de comparer différentes solutions et d'accompagner les parties prenantes dans leurs décisions technologiques.\n Vos responsabilités\n Protection et anonymisation des données\n\n• Concevoir, recommander et mettre en œuvre des mécanismes d'anonymisation, de pseudonymisation, de masquage et de tokenisation des données.\n\n• Identifier les données sensibles et définir les stratégies de protection adaptées aux différents cas d'usage.\n\n• Évaluer les solutions techniques existantes et proposer des alternatives pertinentes.\n\n• Garantir la protection des données tout au long de leur cycle de vie, notamment lors de leur utilisation dans les environnements hors production.\n\n• Veiller à préserver l'intégrité et l'exploitabilité des données après transformation.\n Architecture et sécurité des données\n\n• Analyser les architectures de données existantes et identifier les risques liés à l'exposition des informations sensibles.\n\n• Concevoir des solutions de protection adaptées aux contraintes techniques et aux spécificités du système d'information.\n\n• Anticiper les impacts des mécanismes de protection sur les architectures, les applications et les processus d'exploitation.\n\n• Garantir la cohérence des solutions avec les exigences de sécurité et les standards d'architecture.\n\n• Prendre en compte les spécificités des environnements Cloud et des architectures distribuées.\n Conseil et accompagnement\n\n• Conseiller les équipes techniques et les interlocuteurs métiers sur les stratégies de protection des données.\n\n• Challenger les choix technologiques et les pratiques existantes en formulant des recommandations argumentées.\n\n• Comparer les différentes approches et solutions disponibles afin d'identifier celles répondant le mieux aux besoins.\n\n• Accompagner les équipes dans la définition des bonnes pratiques et leur mise en œuvre.\n\n• Contribuer aux décisions d'architecture en intégrant les enjeux de sécurité, de conformité, de performance et d'exploitation.\n\nVous disposez d'une expérience significative dans la protection des données et maîtrisez les différentes techniques permettant de sécuriser leur utilisation au sein d'environnements informatiques complexes.\n Vous possédez une solide compréhension des architectures de données et êtes capable d'intervenir aussi bien sur les aspects techniques et opérationnels que sur les problématiques d'architecture et de conseil.\n Vous êtes notamment reconnu pour votre capacité à analyser des problématiques complexes, à challenger les solutions existantes et à défendre des recommandations techniques auprès de différents interlocuteurs.\n Compétences techniques attendues\n\n• Expérience concrète en anonymisation , pseudonymisation et/ou tokenisation des données.\n\n• Bonne maîtrise des architectures de données.\n\n• Solides connaissances en sécurité des données et protection des informations sensibles.\n\n• Capacité à concevoir et intégrer des solutions de protection des données dans un système d'information existant.\n\n• Compréhension des enjeux liés à l'exploitation des données dans les environnements de développement, de test, de recette et Cloud.\n\n• Langues : Anglais et Français niveau professionnel requis.\n Compétences complémentaires appréciées\n\n• Expérience dans le secteur bancaire ou financier.\n\n• Connaissance des réglementations et exigences en matière de protection des données et de sécurité de l'information, notamment la LPD (Suisse), le RGPD et les exigences de la FINMA .\n\n• Expérience dans des environnements Cloud et des architectures complexes.\n\n• Connaissance de solutions spécialisées en Data Masking , Data Privacy ou Data Protection .\n Qualités personnelles\n\n• Esprit analytique et capacité à appréhender des problématiques techniques complexes.\n\n• Autonomie et capacité à prendre des initiatives.\n\n• Force de proposition et aptitude à challenger l'existant.\n\n• Excellent relationnel et capacité à communiquer avec des interlocuteurs techniques et métiers.\n\n• Capacité à argumenter et défendre des recommandations techniques.\n\n• Sensibilité aux enjeux de sécurité, de confidentialité et de conformité.\n\n.",
+      "descriptionByLocale": {
+        "it": "contesto missionario\nNell'ambito di progetti per trasformare e modernizzare il proprio sistema informativo, il nostro cliente sta cercando un Data Protection & Anonymous Engineer per rafforzare la sicurezza dell'uso dei dati all'interno dei suoi diversi ambienti IT.\nIl consulente sarà coinvolto nella progettazione, valutazione e implementazione di soluzioni per proteggere i dati sensibili, tra cui lo sviluppo, il test, la ricetta, l'analisi e l'architettura cloud.\nSarà responsabile di proporre approcci tecnici adattati ai vincoli di architettura, sicurezza, conformità e funzionamento, garantendo al tempo stesso la conservazione della fruibilità dei dati.\nOltre alla sua competenza tecnica, il candidato dovrà essere in grado di sfidare architetture e pratiche esistenti, confrontare diverse soluzioni e sostenere gli stakeholder nelle loro decisioni tecnologiche.\nLe tue responsabilità\nProtezione dei dati e anonimizzazione\n\n• Progettazione, consigliare e implementare meccanismi di anonimizzazione, pseudonimizzazione, mascheramento e tokenizzazione dei dati.\n\n• Identificare i dati sensibili e definire strategie di protezione adattate a diversi casi di utilizzo.\n\n• Valutare le soluzioni tecniche esistenti e proporre alternative rilevanti.\n\n• Assicurare la protezione dei dati durante il loro ciclo di vita, soprattutto quando utilizzato in ambienti non produttivi.\n\n• Assicurare l'integrità e l'usabilità dei dati dopo la trasformazione.\nArchitettura e sicurezza dei dati\n\n• Analizzare le architetture di dati esistenti e identificare i rischi associati all'esposizione di informazioni sensibili.\n\n• Sviluppare soluzioni di protezione adattate ai vincoli tecnici e alle specificità del sistema informativo.\n\n• Impatto anticipato dei meccanismi di protezione su architetture, applicazioni e processi operativi.\n\n• Assicurare la coerenza delle soluzioni con requisiti di sicurezza e standard di architettura.\n\n• Tenere conto delle specificità degli ambienti cloud e delle architetture distribuite.\nConsulenza e supporto\n\n• Consigliare team tecnici e interlocutori aziendali sulle strategie di protezione dei dati.\n\n• Sfida le scelte e le pratiche tecnologiche esistenti facendo raccomandazioni motivate.\n\n• Confronta i diversi approcci e soluzioni disponibili per identificare quelli più adatti alle esigenze.\n\n• Sostenere i team nella definizione di buone pratiche e la loro attuazione.\n\n• Contribuire alle decisioni architettoniche integrando la sicurezza, la conformità, le prestazioni e le questioni operative.\n\nHai una significativa esperienza nella protezione dei dati e padroneggia le varie tecniche per garantire il loro utilizzo in ambienti di calcolo complessi.\nHai una forte comprensione delle architetture dei dati e sei in grado di intervenire sia su aspetti tecnici che operativi, sia su questioni architettoniche e di consulenza.\nIn particolare, siete riconosciuti per la vostra capacità di analizzare questioni complesse, sfidare le soluzioni esistenti e difendere raccomandazioni tecniche da diversi interlocutori.\nEsperienza tecnica prevista\n\n• Esperienza concreta in anonimizzazione, pseudonimizzazione e/o tokenizzazione dei dati.\n\n• Buon controllo delle architetture dati.\n\n• Forte conoscenza della sicurezza dei dati e della protezione delle informazioni sensibili.\n\n• Capacità di progettare e integrare le soluzioni di protezione dei dati in un sistema informativo esistente.\n\n• Comprendere i problemi relativi allo sfruttamento dei dati in ambienti di sviluppo, test, ricetta e cloud.\n\n• Lingue: Inglese e francese livello professionale richiesto.\nComplementari competenze apprezzate\n\n• Esperienza nel settore bancario o finanziario.\n\n• Conoscenza delle normative e dei requisiti in materia di protezione dei dati e di sicurezza delle informazioni, compresi i requisiti LPD (Svizzera), GDPR e FINMA.\n\n• Esperienza in ambienti cloud e architetture complesse.\n\n• Conoscenza di soluzioni specializzate in Data Masking, Data Privacy o Data Protection.\nidoneità personale\n\n• La mente analitica e la capacità di comprendere problemi tecnici complessi.\n\n• Autonomia e capacità di prendere iniziative.\n\n• Proposizione forza e capacità di sfidare esistente.\n\n• Eccellente rapporto e capacità di comunicare con partner tecnici e commerciali.\n\n• Capacità di discutere e difendere le raccomandazioni tecniche.\n\n• Sensibilità ai problemi di sicurezza, riservatezza e conformità.\n\n.",
+        "en": "Mission context\nAs part of projects to transform and modernise its information system, our client is looking for a Data Protection & Anonymous Engineer in order to strengthen the security of the use of data within its different IT environments.\nThe consultant will be involved in the design, evaluation and implementation of solutions to protect sensitive data, including in development, testing, recipe, analysis and cloud architecture environments.\nIt will be responsible for proposing technical approaches adapted to the constraints of architecture, security, compliance and operation, while ensuring the preservation of data exploitability.\nIn addition to its technical expertise, the candidate will have to be able to challenge existing architectures and practices, compare different solutions and support stakeholders in their technological decisions.\nYour responsibilities\nData protection and anonymisation\n\n• Design, recommend and implement mechanisms of anonymization, pseudonymization, masking and tokenization of data.\n\n• Identify sensitive data and define protection strategies adapted to different use cases.\n\n• Evaluate existing technical solutions and propose relevant alternatives.\n\n• Ensure data protection throughout their life cycle, especially when used in non-production environments.\n\n• Ensure the integrity and usability of data after transformation.\nArchitecture and data security\n\n• Analyze existing data architectures and identify risks associated with exposure of sensitive information.\n\n• Develop protection solutions adapted to the technical constraints and specificities of the information system.\n\n• Anticipate impacts of protection mechanisms on architectures, applications and operating processes.\n\n• Ensure consistency of solutions with security requirements and architecture standards.\n\n• Take into account the specificities of cloud environments and distributed architectures.\nAdvice and support\n\n• Advise technical teams and business interlocutors on data protection strategies.\n\n• Challenge existing technological choices and practices by making reasoned recommendations.\n\n• Compare the different approaches and solutions available to identify those best suited to the needs.\n\n• Support the teams in defining good practices and their implementation.\n\n• Contribute to architectural decisions by integrating safety, compliance, performance and operational issues.\n\nYou have significant experience in data protection and master the various techniques to secure their use in complex computing environments.\nYou have a strong understanding of data architectures and are able to intervene on both technical and operational aspects as well as architectural and advisory issues.\nIn particular, you are recognized for your ability to analyze complex issues, challenge existing solutions and defend technical recommendations from different interlocutors.\nExpected technical expertise\n\n• Concrete experience in anonymization, pseudonymization and/or tokenization of data.\n\n• Good control of data architectures.\n\n• Strong knowledge of data security and protection of sensitive information.\n\n• Ability to design and integrate data protection solutions into an existing information system.\n\n• Understanding the issues related to data exploitation in development, testing, recipe and cloud environments.\n\n• Languages: English and French professional level required.\nComplementary competences appreciated\n\n• Experience in the banking or financial sector.\n\n• Knowledge of data protection and information security regulations and requirements, including the LPD (Switzerland), GDPR and FINMA requirements.\n\n• Experience in cloud environments and complex architectures.\n\n• Knowledge of solutions specialized in Data Masking, Data Privacy or Data Protection.\nPersonal suitability\n\n• Analytical mind and ability to understand complex technical issues.\n\n• Autonomy and ability to take initiatives.\n\n• Proposition strength and ability to challenge existing.\n\n• Excellent relationship and ability to communicate with technical and trade partners.\n\n• Ability to argue and defend technical recommendations.\n\n• Sensitivity to security, confidentiality and compliance issues.\n\n.",
+        "de": "Missionskontext\nIm Rahmen von Projekten zur Transformation und Modernisierung seines Informationssystems sucht unser Kunde einen Datenschutz- und Anonymen Ingenieur, um die Sicherheit der Datennutzung in seinen verschiedenen IT-Umgebungen zu stärken.\nDer Berater wird an der Gestaltung, Bewertung und Implementierung von Lösungen zum Schutz sensibler Daten beteiligt sein, einschließlich in Entwicklungs-, Test-, Rezept-, Analyse- und Cloud-Architekturumgebungen.\nEs wird dafür verantwortlich sein, technische Ansätze vorzuschlagen, die an die Zwänge der Architektur, der Sicherheit, der Compliance und des Betriebs angepasst sind, während gleichzeitig die Datenverwertbarkeit gewahrt bleibt.\nZusätzlich zu seiner technischen Expertise muss der Kandidat in der Lage sein, bestehende Architekturen und Praktiken herauszufordern, verschiedene Lösungen zu vergleichen und Interessengruppen bei ihren technologischen Entscheidungen zu unterstützen.\nIhre Verantwortung\nDatenschutz und Anonymisierung\n\n• Design, Empfehlung und Implementierung von Mechanismen der Anonymisierung, Pseudonymisierung, Maskierung und Tokenisierung von Daten.\n\n• Identifizieren Sie sensible Daten und definieren Sie Schutzstrategien, die an verschiedene Anwendungsfälle angepasst sind.\n\n• Bewertung bestehender technischer Lösungen und Vorschlag relevanter Alternativen.\n\n• Gewährleistung des Datenschutzes während des gesamten Lebenszyklus, insbesondere bei Verwendung in Nicht-Produktionsumgebungen.\n\n• Gewährleistung der Integrität und Nutzbarkeit der Daten nach der Transformation.\nArchitektur und Datensicherheit\n\n• Analysieren Sie vorhandene Datenarchitekturen und identifizieren Sie Risiken, die mit der Offenlegung sensibler Informationen verbunden sind.\n\n• Entwicklung von Schutzlösungen, die an die technischen Gegebenheiten und Besonderheiten des Informationssystems angepasst sind.\n\n• Antizipieren Sie die Auswirkungen von Schutzmechanismen auf Architekturen, Anwendungen und Betriebsprozesse.\n\n• Gewährleistung der Konsistenz der Lösungen mit Sicherheitsanforderungen und Architekturstandards.\n\n• Berücksichtigen Sie die Besonderheiten von Cloud-Umgebungen und verteilten Architekturen.\nBeratung und Unterstützung\n\n• Beraten Sie technische Teams und Geschäftsgesprächspartner zu Datenschutzstrategien.\n\n• Fordern Sie bestehende technologische Entscheidungen und Praktiken durch begründete Empfehlungen heraus.\n\n• Vergleichen Sie die verschiedenen verfügbaren Ansätze und Lösungen, um diejenigen zu identifizieren, die am besten zu den Bedürfnissen passen.\n\n• Unterstützen Sie die Teams bei der Definition guter Praktiken und deren Umsetzung.\n\n• Tragen Sie zu architektonischen Entscheidungen bei, indem Sie Sicherheits-, Compliance-, Leistungs- und Betriebsfragen integrieren.\n\nSie verfügen über umfangreiche Erfahrung im Datenschutz und beherrschen die verschiedenen Techniken, um ihre Verwendung in komplexen Computerumgebungen zu sichern.\nSie haben ein starkes Verständnis für Datenarchitekturen und können sowohl in technische und betriebliche Aspekte als auch in architektonische und beratende Fragen eingreifen.\nInsbesondere werden Sie für Ihre Fähigkeit anerkannt, komplexe Probleme zu analysieren, bestehende Lösungen in Frage zu stellen und technische Empfehlungen verschiedener Gesprächspartner zu verteidigen.\nErwartete technische Expertise\n\n• Konkrete Erfahrung in der Anonymisierung, Pseudonymisierung und/oder Tokenisierung von Daten.\n\n• Gute Kontrolle von Datenarchitekturen.\n\n• Ein fundiertes Wissen über Datensicherheit und Schutz sensibler Informationen.\n\n• Fähigkeit, Datenschutzlösungen in ein bestehendes Informationssystem zu konzipieren und zu integrieren.\n\n• Verständnis der Probleme im Zusammenhang mit der Datennutzung in Entwicklungs-, Test-, Rezept- und Cloud-Umgebungen.\n\n• Sprachen: Englisch und Französisch Berufsniveau erforderlich.\nKomplementäre Kompetenzen geschätzt\n\n• Erfahrung im Banken- oder Finanzsektor.\n\n• Kenntnis der Datenschutz- und Informationssicherheitsvorschriften und -anforderungen, einschließlich der LPD (Schweiz), der DSGVO und der FINMA.\n\n• Erfahrung in Cloud-Umgebungen und komplexen Architekturen.\n\n• Kenntnis der auf Data Masking, Data Privacy oder Data Protection spezialisierten Lösungen.\nPersönliche Eignung\n\n• Analytischer Verstand und Fähigkeit, komplexe technische Probleme zu verstehen.\n\n• Autonomie und Fähigkeit, Initiativen zu ergreifen.\n\n• Proposition Stärke und Fähigkeit, bestehende herauszufordern.\n\n• Ausgezeichnete Beziehung und Fähigkeit, mit technischen und Handelspartnern zu kommunizieren.\n\n• Fähigkeit, technische Empfehlungen zu argumentieren und zu verteidigen.\n\n• Empfindlichkeit gegenüber Sicherheits-, Vertraulichkeits- und Compliance-Fragen.\n\n.",
+        "fr": "Contexte de la mission\nDans le cadre de projets de transformation et de modernisation de son système d'information, notre client recherche un Data Protection & Anonymisation Engineer afin de renforcer la sécurisation de l'utilisation des données au sein de ses différents environnements informatiques.\nLe consultant interviendra sur la conception, l'évaluation et la mise en œuvre de solutions permettant de protéger les données sensibles, notamment dans les environnements de développement, de test, de recette, d'analyse ainsi que dans les architectures Cloud.\nIl sera responsable de proposer des approches techniques adaptées aux contraintes d'architecture, de sécurité, de conformité et d'exploitation, tout en garantissant la préservation de l'exploitabilité des données.\nAu-delà de son expertise technique, le candidat devra être force de proposition, capable de challenger les architectures et pratiques existantes, de comparer différentes solutions et d'accompagner les parties prenantes dans leurs décisions technologiques.\nVos responsabilités\nProtection et anonymisation des données\n\n• Concevoir, recommander et mettre en œuvre des mécanismes d'anonymisation, de pseudonymisation, de masquage et de tokenisation des données.\n\n• Identifier les données sensibles et définir les stratégies de protection adaptées aux différents cas d'usage.\n\n• Évaluer les solutions techniques existantes et proposer des alternatives pertinentes.\n\n• Garantir la protection des données tout au long de leur cycle de vie, notamment lors de leur utilisation dans les environnements hors production.\n\n• Veiller à préserver l'intégrité et l'exploitabilité des données après transformation.\nArchitecture et sécurité des données\n\n• Analyser les architectures de données existantes et identifier les risques liés à l'exposition des informations sensibles.\n\n• Concevoir des solutions de protection adaptées aux contraintes techniques et aux spécificités du système d'information.\n\n• Anticiper les impacts des mécanismes de protection sur les architectures, les applications et les processus d'exploitation.\n\n• Garantir la cohérence des solutions avec les exigences de sécurité et les standards d'architecture.\n\n• Prendre en compte les spécificités des environnements Cloud et des architectures distribuées.\nConseil et accompagnement\n\n• Conseiller les équipes techniques et les interlocuteurs métiers sur les stratégies de protection des données.\n\n• Challenger les choix technologiques et les pratiques existantes en formulant des recommandations argumentées.\n\n• Comparer les différentes approches et solutions disponibles afin d'identifier celles répondant le mieux aux besoins.\n\n• Accompagner les équipes dans la définition des bonnes pratiques et leur mise en œuvre.\n\n• Contribuer aux décisions d'architecture en intégrant les enjeux de sécurité, de conformité, de performance et d'exploitation.\n\nVous disposez d'une expérience significative dans la protection des données et maîtrisez les différentes techniques permettant de sécuriser leur utilisation au sein d'environnements informatiques complexes.\nVous possédez une solide compréhension des architectures de données et êtes capable d'intervenir aussi bien sur les aspects techniques et opérationnels que sur les problématiques d'architecture et de conseil.\nVous êtes notamment reconnu pour votre capacité à analyser des problématiques complexes, à challenger les solutions existantes et à défendre des recommandations techniques auprès de différents interlocuteurs.\nCompétences techniques attendues\n\n• Expérience concrète en anonymisation , pseudonymisation et/ou tokenisation des données.\n\n• Bonne maîtrise des architectures de données.\n\n• Solides connaissances en sécurité des données et protection des informations sensibles.\n\n• Capacité à concevoir et intégrer des solutions de protection des données dans un système d'information existant.\n\n• Compréhension des enjeux liés à l'exploitation des données dans les environnements de développement, de test, de recette et Cloud.\n\n• Langues : Anglais et Français niveau professionnel requis.\nCompétences complémentaires appréciées\n\n• Expérience dans le secteur bancaire ou financier.\n\n• Connaissance des réglementations et exigences en matière de protection des données et de sécurité de l'information, notamment la LPD (Suisse), le RGPD et les exigences de la FINMA .\n\n• Expérience dans des environnements Cloud et des architectures complexes.\n\n• Connaissance de solutions spécialisées en Data Masking , Data Privacy ou Data Protection .\nQualités personnelles\n\n• Esprit analytique et capacité à appréhender des problématiques techniques complexes.\n\n• Autonomie et capacité à prendre des initiatives.\n\n• Force de proposition et aptitude à challenger l'existant.\n\n• Excellent relationnel et capacité à communiquer avec des interlocuteurs techniques et métiers.\n\n• Capacité à argumenter et défendre des recommandations techniques.\n\n• Sensibilité aux enjeux de sécurité, de confidentialité et de conformité.\n\n."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:42:13.095Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-15T15:16:49.738Z",
+      "postedDate": "2026-12-15T15:16:49.738Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167243401-data-protection-anonymisation-engineer-?oga=true",
+      "jobReqId": "744000167243401",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+        ],
+        "en": [
+          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "data-protection-anonymisation-engineer-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:57.022Z",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 75500,
+          "maxValue": 130500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-15T22:42:13.095Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-00b5c585445f",
+      "slug": "consulente-sap-basis-senior-talan-geneva",
+      "slugByLocale": {
+        "it": "consulente-sap-basis-senior-talan-geneva",
+        "en": "consultant-sap-basis-senior-talan-geneva-ge-switzerland",
+        "de": "berater-sap-basis-senior-talan-geneva",
+        "fr": "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Consultant SAP Basis senior",
+      "titleByLocale": {
+        "it": "Consulente SAP Basis senior",
+        "en": "Senior SAP Basis Consultant",
+        "de": "Berater SAP Basis senior",
+        "fr": "Consultant SAP Basis senior"
+      },
+      "description": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\n Vous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\n Au-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant",
+      "descriptionByLocale": {
+        "it": "Stiamo cercando un consulente di base SAP senior per intervenire in ambienti SAP esigenti, in progetti con un'alta dimensione tecnica.\nSi svolgerà un ruolo chiave nell'amministrazione, l'evoluzione e l'ottimizzazione delle infrastrutture SAP, portando la vostra esperienza su problemi tecnici complessi.\nOltre alle attività operative, dovrai:\n\n• Interventi tecnici pilota sugli ambienti SAP.\n\n• Partecipa a progetti di migrazione, trasformazione e rilascio.\n\n• Assicurare prestazioni, stabilità e disponibilità del sistema.\n\n• Analizzare e risolvere incidenti complessi.\n\n• Porta la tua esperienza nelle scelte architettoniche e negli orientamenti tecnici.\n\n• Collabora con i team di infrastrutture, sicurezza e applicazioni.\n\nSoprattutto, siamo alla ricerca di un profilo con competenze senior SAP BASIS, in grado di agire con autonomia e ostacoli tecnici.\n\n• Esperienza significativa nell'amministrazione SAP Basis, idealmente 8 anni o più.\n\n• Forte controllo degli ambienti SAP e dei loro problemi operativi.\n\n• Esperienza con progetti di migrazione, aggiornamento o trasformazione SAP.\n\n• Buona comprensione delle architetture tecniche e dei problemi di performance.\n\n• Capacità di diagnosticare e risolvere problemi complessi.\n\n• Autonomia, rigore e capacità di essere forza di proposizione.\n\n• Un'esperienza su SAP S/4HANA e SAP HANA sarà una vera risorsa.\n\n• Lingue: Inglese e Francese",
+        "en": "We are looking for a Senior SAP Base Consultant to intervene on demanding SAP environments, in projects with a high technical dimension.\nYou will play a key role in the administration, evolution and optimization of SAP infrastructures, bringing your expertise on complex technical issues.\nBeyond operational activities, you will have to:\n\n• Pilot technical interventions on SAP environments.\n\n• Participate in migration, transformation and release projects.\n\n• Ensure system performance, stability and availability.\n\n• Analyze and resolve complex incidents.\n\n• Bring your expertise in architectural choices and technical orientations.\n\n• Collaborate with infrastructure, security and application teams.\n\nAbove all, we are looking for a profile with SAP BASIS senior expertise, capable of acting with autonomy and technical hindrance.\n\n• Significant experience in SAP Basis administration, ideally 8 years or more.\n\n• Strong control of SAP environments and their operating problems.\n\n• Experience with SAP migration, upgrade or transformation projects.\n\n• Good understanding of technical architectures and performance issues.\n\n• Ability to diagnose and solve complex issues.\n\n• Autonomy, rigor and ability to be force of proposition.\n\n• An experience on SAP S/4HANA and SAP HANA will be a real asset.\n\n• Languages: English & French",
+        "de": "Wir suchen einen Senior SAP Base Consultant, der in anspruchsvollen SAP-Umgebungen in Projekten mit hoher technischer Dimension interveniert.\nSie spielen eine Schlüsselrolle bei der Verwaltung, Weiterentwicklung und Optimierung von SAP-Infrastrukturen und bringen Ihre Expertise zu komplexen technischen Fragestellungen mit.\nÜber die operativen Aktivitäten hinaus müssen Sie:\n\n• Pilottechnische Interventionen in SAP-Umgebungen.\n\n• Teilnahme an Migrations-, Transformations- und Release-Projekten.\n\n• Gewährleistung der Systemleistung, Stabilität und Verfügbarkeit.\n\n• Analysieren und Beheben komplexer Vorfälle.\n\n• Bringen Sie Ihre Expertise in architektonischen Entscheidungen und technischen Ausrichtungen ein.\n\n• Zusammenarbeit mit Infrastruktur-, Sicherheits- und Anwendungsteams.\n\nWir suchen vor allem ein Profil mit SAP BASIS Senior Expertise, das autonom und technisch hinderlich agieren kann.\n\n• Bedeutende Erfahrung in der SAP Basis Administration, idealerweise 8 Jahre oder mehr.\n\n• Starke Kontrolle über SAP-Umgebungen und deren Betriebsprobleme.\n\n• Erfahrung mit SAP Migrations-, Upgrade- oder Transformationsprojekten.\n\n• Gutes Verständnis von technischen Architekturen und Leistungsfragen.\n\n• Fähigkeit, komplexe Probleme zu diagnostizieren und zu lösen.\n\n• Autonomie, Strenge und Fähigkeit, Aussagekraft zu sein.\n\n• Eine Erfahrung mit SAP S/4HANA und SAP HANA wird eine echte Bereicherung sein.\n\n• Sprachen: Englisch & Französisch",
+        "fr": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\nVous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\nAu-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant"
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:42:13.094Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:25:59.781Z",
+      "postedDate": "2026-12-18T14:25:59.781Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
+      "jobReqId": "744000167898329",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:56.987Z",
+      "salaryMin": 97500,
+      "salaryMax": 168000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 168000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T22:42:13.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +450,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167899639-consultant-e-sap-sac-planning-senior-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:36:02.688Z",
+      "crawledAt": "2026-12-25T22:42:13.093Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -497,89 +497,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:36:02.688Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-5645ecdce35b",
-      "slug": "consulente-e-senior-successfactors-talan-geneva",
-      "slugByLocale": {
-        "it": "consulente-e-senior-successfactors-talan-geneva",
-        "en": "consultant-e-senior-successfactors-talan-geneva-ge-switzerland",
-        "de": "berater-e-senior-successfactors-talan-geneva",
-        "fr": "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Consultant(e) senior SuccessFactors",
-      "titleByLocale": {
-        "it": "Consulente(e) senior SuccessFactors",
-        "en": "Senior SuccessFactors Consultant",
-        "de": "Berater(e) senior SuccessFactors",
-        "fr": "Consultant(e) senior SuccessFactors"
-      },
-      "description": "• Animer les ateliers de cadrage avec les équipes métiers pour collecter le besoin et définir le périmètre fonctionnel Employee Central\n\n• Concevoir le module Employee Central : modèle de données, Foundation Objects, structures organisationnelles, règles métier et workflows\n\n• Rédiger et maintenir les documents de conception et le dossier de paramétrage (configuration workbook)\n\n• Mettre en place le modèle de sécurité et les habilitations : rôles RBP, périmètres de population, confidentialité des données RH\n\n• Cadrer les besoins RH et prioriser les indicateurs clés : effectifs, mouvements, absentéisme, recrutement, performance\n\n• Déployer un socle de stories standardisées, puis l’adapter aux besoins statistiques et graphiques du client, en remplacement des requêtes SQL historiques\n\n• Construire des restitutions qui agrègent des sources multiples dans SuccessFactors pour alimenter les outils de pilotage du client\n\n• Ouvrir les restitutions à la Finance, avec un paramétrage fin des rôles et permissions\n\n• Transmettre ton savoir-faire aux équipes du client pour qu’elles créent et fassent évoluer elles-mêmes leurs analyses\n\nIndispensable\n\n• Expertise confirmée SAP SuccessFactors Employee Central (configuration, modèle de données, Foundation Objects, workflows)\n\n• Maîtrise du Story Reporting (SAP Analytics Cloud embarqué), avec une logique de modèles, dimensions et mesures\n\n• Expérience de la sécurité et des habilitations SuccessFactors (RBP, périmètres de population)\n\n• Expérience de projets de déploiement en méthodologie SAP Activate\n\n• Capacité à animer des ateliers métiers et à rédiger la documentation de conception\n\n• Français & anglais courants\n Un plus\n\n• Expérience de migration depuis des restitutions historiques (outils et requêtes SQL historiques) vers du reporting standard\n\n• Expérience de la suite SuccessFactors complète et de SAP HCM\n\n• Pratique du conseil, de l’architecture ou de l’avant-vente\n\n• Expérience de mentorat ou de transfert de compétences\n\n• Connaissance des besoins de reporting RH et Finance\n\n.",
-      "descriptionByLocale": {
-        "it": "• Condurre workshop di scoping con i team aziendali per raccogliere la necessità e definire la portata funzionale\n\n• Progettazione del modulo centrale del dipendente: modello di dati, oggetti della Fondazione, strutture organizzative, regole aziendali e flussi di lavoro\n\n• Scrivere e mantenere i documenti di progettazione e la cartella di configurazione (configurazione cartella di lavoro)\n\n• Modello e sdoganamento di sicurezza: ruoli RBP, perimetro della popolazione, riservatezza dei dati HR\n\n• Focus HR ha bisogno e priorità indicatori chiave: forza lavoro, movimenti, assenteismo, reclutamento, performance\n\n• Distribuire una base di storie standardizzate, quindi adattarsi alle esigenze statistiche e grafiche del cliente, sostituendo le query storiche SQL\n\n• Costruisci rimborsi che aggregano più fonti in SuccessFactors per alimentare gli strumenti di controllo del cliente\n\n• Aprire le restituzioni alla finanza, con un'impostazione finale di ruoli e autorizzazioni\n\n• Trasferisci il tuo know-how ai team del cliente per creare e sviluppare la propria analisi\n\nEssenziale\n\n• Esperienza confermata SAP SuccessFactors Employee Central (configurazione, modello di dati, oggetti della Fondazione, flussi di lavoro)\n\n• Mastery of the Story Reporting (SAP Analytics Cloud Embedded), con una logica di modelli, dimensioni e misure\n\n• Esperienza in sicurezza e clearance SuccessFactors (RBP, perimetro della popolazione)\n\n• SAP Esperienza di progetto di distribuzione della metodologia attiva\n\n• Capacità di condurre workshop aziendali e scrivere documentazione di progettazione\n\n• Inglese attuale e francese\nUn vantaggio\n\n• Esperienza di migrazione da ritorni storici (strumenti e query SQL storici) a report standard\n\n• Esperienza della Suite SuccessFactors e SAP HCM\n\n• Pratica di consulenza, architettura o pre-vendita\n\n• Esperienza nel trasferimento di mentoring o competenze\n\n• Conoscenza delle esigenze di reporting HR e Finance\n\n.",
-        "en": "• Conduct scoping workshops with business teams to collect the need and define the functional scope Employee Central\n\n• Design the Employee Central module: data model, Foundation Objects, organizational structures, business rules and workflows\n\n• Write and maintain design documents and setup folder (workbook configuration)\n\n• Implement security model and clearances: RBP roles, population perimeters, HR data confidentiality\n\n• Focus HR needs and prioritize key indicators: workforce, movements, absenteeism, recruitment, performance\n\n• Deploy a base of standardized stories, then adapt to the client's statistical and graphic needs, replacing historical SQL queries\n\n• Build refunds that aggregate multiple sources in SuccessFactors to power the customer's control tools\n\n• Open the restitutions to Finance, with an end setting of roles and permissions\n\n• Transfer your know-how to the customer's teams to create and develop their own analysis\n\nEssential\n\n• Expertise confirmed SAP SuccessFactors Employee Central (configuration, data model, Foundation Objects, workflows)\n\n• Mastery of the Story Reporting (SAP Analytics Cloud Embedded), with a logic of models, dimensions and measurements\n\n• Experience in security and clearance SuccessFactors (RBP, population perimeters)\n\n• SAP Active methodology deployment project experience\n\n• Ability to conduct business workshops and write design documentation\n\n• Current English & French\nA plus\n\n• Migration experience from historical returns (historic SQL tools and queries) to standard reporting\n\n• Experience of the SuccessFactors Suite and SAP HCM\n\n• Practice of consultancy, architecture or pre-sale\n\n• Experience in mentoring or skills transfer\n\n• Knowledge of HR and Finance reporting needs\n\n.",
-        "de": "• Durchführung von Scoping-Workshops mit Geschäftsteams, um den Bedarf zu erfassen und den Funktionsumfang zu definieren Employee Central\n\n• Entwerfen des Employee Central Moduls: Datenmodell, Foundation Objects, Organisationsstrukturen, Geschäftsregeln und Workflows\n\n• Schreiben und Pflegen von Designdokumenten und Setup-Ordner (Arbeitsmappenkonfiguration)\n\n• Implementieren Sie Sicherheitsmodell und Freigaben: RBP-Rollen, Population Perimeter, Vertraulichkeit von HR-Daten\n\n• Fokussieren Sie die HR-Bedürfnisse und priorisieren Sie Schlüsselindikatoren: Belegschaft, Bewegungen, Fehlzeiten, Rekrutierung, Leistung\n\n• Bereitstellen einer Basis von standardisierten Storys und Anpassen an die statistischen und grafischen Anforderungen des Kunden und Ersetzen historischer SQL-Abfragen\n\n• Erstellen Sie Rückerstattungen, die mehrere Quellen in SuccessFactors aggregieren, um die Steuerungstools des Kunden zu nutzen\n\n• Öffnen Sie die Restitutionen für Finanzen mit einer Endeinstellung von Rollen und Berechtigungen\n\n• Übertragen Sie Ihr Know-how an die Kundenteams, um eigene Analysen zu erstellen und zu entwickeln\n\nWichtig\n\n• Expertise bestätigt SAP SuccessFactors Employee Central (Konfiguration, Datenmodell, Foundation Objects, Workflows)\n\n• Beherrschung des Story Reporting (SAP Analytics Cloud Embedded), mit einer Logik von Modellen, Dimensionen und Messungen\n\n• Erfahrung in Sicherheit und Freigabe SuccessFactors (RBP, Population Perimeters)\n\n• SAP Projekterfahrung mit aktiver Methodik\n\n• Fähigkeit, Business-Workshops durchzuführen und Designdokumentation zu schreiben\n\n• Aktuelles Englisch & Französisch\nA plus\n\n• Migration von historischen Renditen (historische SQL-Tools und Abfragen) zu Standardberichten\n\n• Erfahrung mit der SuccessFactors Suite und SAP HCM\n\n• Praxis der Beratung, Architektur oder Vorverkauf\n\n• Erfahrung im Mentoring oder Kompetenztransfer\n\n• Kenntnis der HR- und Finanzberichterstattung\n\n.",
-        "fr": "• Animer les ateliers de cadrage avec les équipes métiers pour collecter le besoin et définir le périmètre fonctionnel Employee Central\n\n• Concevoir le module Employee Central : modèle de données, Foundation Objects, structures organisationnelles, règles métier et workflows\n\n• Rédiger et maintenir les documents de conception et le dossier de paramétrage (configuration workbook)\n\n• Mettre en place le modèle de sécurité et les habilitations : rôles RBP, périmètres de population, confidentialité des données RH\n\n• Cadrer les besoins RH et prioriser les indicateurs clés : effectifs, mouvements, absentéisme, recrutement, performance\n\n• Déployer un socle de stories standardisées, puis l’adapter aux besoins statistiques et graphiques du client, en remplacement des requêtes SQL historiques\n\n• Construire des restitutions qui agrègent des sources multiples dans SuccessFactors pour alimenter les outils de pilotage du client\n\n• Ouvrir les restitutions à la Finance, avec un paramétrage fin des rôles et permissions\n\n• Transmettre ton savoir-faire aux équipes du client pour qu’elles créent et fassent évoluer elles-mêmes leurs analyses\n\nIndispensable\n\n• Expertise confirmée SAP SuccessFactors Employee Central (configuration, modèle de données, Foundation Objects, workflows)\n\n• Maîtrise du Story Reporting (SAP Analytics Cloud embarqué), avec une logique de modèles, dimensions et mesures\n\n• Expérience de la sécurité et des habilitations SuccessFactors (RBP, périmètres de population)\n\n• Expérience de projets de déploiement en méthodologie SAP Activate\n\n• Capacité à animer des ateliers métiers et à rédiger la documentation de conception\n\n• Français & anglais courants\nUn plus\n\n• Expérience de migration depuis des restitutions historiques (outils et requêtes SQL historiques) vers du reporting standard\n\n• Expérience de la suite SuccessFactors complète et de SAP HCM\n\n• Pratique du conseil, de l’architecture ou de l’avant-vente\n\n• Expérience de mentorat ou de transfert de compétences\n\n• Connaissance des besoins de reporting RH et Finance\n\n."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:36:02.684Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Consulenza",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18T14:33:23.579Z",
-      "postedDate": "2026-12-18T14:33:23.579Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
-      "jobReqId": "744000167897476",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-19T01:37:56.934Z",
-      "salaryMin": 102000,
-      "salaryMax": 162000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 102000,
-          "maxValue": 162000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:36:02.684Z",
+      "validThrough": "2027-03-18T22:42:13.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -614,7 +532,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000167896709-consultant-e-sap-autorisations-senior-?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:36:02.682Z",
+      "crawledAt": "2026-12-25T22:42:13.092Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -664,89 +582,171 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:36:02.682Z",
+      "validThrough": "2027-03-18T22:42:13.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "talan-00b5c585445f",
-      "slug": "consulente-sap-basis-senior-talan-geneva",
+      "id": "talan-bac3bd8e93a4",
+      "slug": "consulente-e-epm-talan-geneva-ge-switzerland",
       "slugByLocale": {
-        "it": "consulente-sap-basis-senior-talan-geneva",
-        "en": "consultant-sap-basis-senior-talan-geneva-ge-switzerland",
-        "de": "berater-sap-basis-senior-talan-geneva",
-        "fr": "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        "it": "consulente-e-epm-talan-geneva-ge-switzerland",
+        "en": "consultant-e-epm-talan-geneva-ge-switzerland",
+        "de": "berater-e-epm-talan-geneva-ge-switzerland",
+        "fr": "consultant-e-epm-talan-geneva-ge-switzerland"
       },
       "company": "Talan",
       "companyKey": "talan",
       "companyDomain": "talan.com",
-      "title": "Consultant SAP Basis senior",
+      "title": "Consultant(e) EPM",
       "titleByLocale": {
-        "it": "Consulente SAP Basis senior",
-        "en": "Senior SAP Basis Consultant",
-        "de": "Berater SAP Basis senior",
-        "fr": "Consultant SAP Basis senior"
+        "it": "Consulente(e) EPM",
+        "en": "Consultant",
+        "de": "Berater(e) EPM",
+        "fr": "Consultant(e) EPM"
       },
-      "description": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\n Vous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\n Au-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant",
+      "description": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\n Le consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\n Une expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\n Environnement technique:\n Solutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\n Environnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données.",
       "descriptionByLocale": {
-        "it": "Stiamo cercando un consulente di base SAP senior per intervenire in ambienti SAP esigenti, in progetti con un'alta dimensione tecnica.\nSi svolgerà un ruolo chiave nell'amministrazione, l'evoluzione e l'ottimizzazione delle infrastrutture SAP, portando la vostra esperienza su problemi tecnici complessi.\nOltre alle attività operative, dovrai:\n\n• Interventi tecnici pilota sugli ambienti SAP.\n\n• Partecipa a progetti di migrazione, trasformazione e rilascio.\n\n• Assicurare prestazioni, stabilità e disponibilità del sistema.\n\n• Analizzare e risolvere incidenti complessi.\n\n• Porta la tua esperienza nelle scelte architettoniche e negli orientamenti tecnici.\n\n• Collabora con i team di infrastrutture, sicurezza e applicazioni.\n\nSoprattutto, siamo alla ricerca di un profilo con competenze senior SAP BASIS, in grado di agire con autonomia e ostacoli tecnici.\n\n• Esperienza significativa nell'amministrazione SAP Basis, idealmente 8 anni o più.\n\n• Forte controllo degli ambienti SAP e dei loro problemi operativi.\n\n• Esperienza con progetti di migrazione, aggiornamento o trasformazione SAP.\n\n• Buona comprensione delle architetture tecniche e dei problemi di performance.\n\n• Capacità di diagnosticare e risolvere problemi complessi.\n\n• Autonomia, rigore e capacità di essere forza di proposizione.\n\n• Un'esperienza su SAP S/4HANA e SAP HANA sarà una vera risorsa.\n\n• Lingue: Inglese e Francese",
-        "en": "We are looking for a Senior SAP Base Consultant to intervene on demanding SAP environments, in projects with a high technical dimension.\nYou will play a key role in the administration, evolution and optimization of SAP infrastructures, bringing your expertise on complex technical issues.\nBeyond operational activities, you will have to:\n\n• Pilot technical interventions on SAP environments.\n\n• Participate in migration, transformation and release projects.\n\n• Ensure system performance, stability and availability.\n\n• Analyze and resolve complex incidents.\n\n• Bring your expertise in architectural choices and technical orientations.\n\n• Collaborate with infrastructure, security and application teams.\n\nAbove all, we are looking for a profile with SAP BASIS senior expertise, capable of acting with autonomy and technical hindrance.\n\n• Significant experience in SAP Basis administration, ideally 8 years or more.\n\n• Strong control of SAP environments and their operating problems.\n\n• Experience with SAP migration, upgrade or transformation projects.\n\n• Good understanding of technical architectures and performance issues.\n\n• Ability to diagnose and solve complex issues.\n\n• Autonomy, rigor and ability to be force of proposition.\n\n• An experience on SAP S/4HANA and SAP HANA will be a real asset.\n\n• Languages: English & French",
-        "de": "Wir suchen einen Senior SAP Base Consultant, der in anspruchsvollen SAP-Umgebungen in Projekten mit hoher technischer Dimension interveniert.\nSie spielen eine Schlüsselrolle bei der Verwaltung, Weiterentwicklung und Optimierung von SAP-Infrastrukturen und bringen Ihre Expertise zu komplexen technischen Fragestellungen mit.\nÜber die operativen Aktivitäten hinaus müssen Sie:\n\n• Pilottechnische Interventionen in SAP-Umgebungen.\n\n• Teilnahme an Migrations-, Transformations- und Release-Projekten.\n\n• Gewährleistung der Systemleistung, Stabilität und Verfügbarkeit.\n\n• Analysieren und Beheben komplexer Vorfälle.\n\n• Bringen Sie Ihre Expertise in architektonischen Entscheidungen und technischen Ausrichtungen ein.\n\n• Zusammenarbeit mit Infrastruktur-, Sicherheits- und Anwendungsteams.\n\nWir suchen vor allem ein Profil mit SAP BASIS Senior Expertise, das autonom und technisch hinderlich agieren kann.\n\n• Bedeutende Erfahrung in der SAP Basis Administration, idealerweise 8 Jahre oder mehr.\n\n• Starke Kontrolle über SAP-Umgebungen und deren Betriebsprobleme.\n\n• Erfahrung mit SAP Migrations-, Upgrade- oder Transformationsprojekten.\n\n• Gutes Verständnis von technischen Architekturen und Leistungsfragen.\n\n• Fähigkeit, komplexe Probleme zu diagnostizieren und zu lösen.\n\n• Autonomie, Strenge und Fähigkeit, Aussagekraft zu sein.\n\n• Eine Erfahrung mit SAP S/4HANA und SAP HANA wird eine echte Bereicherung sein.\n\n• Sprachen: Englisch & Französisch",
-        "fr": "Nous recherchons un Consultant SAP Basis Senior pour intervenir sur des environnements SAP exigeants, au sein de projets à forte dimension technique.\nVous jouerez un rôle clé dans l'administration, l'évolution et l'optimisation des infrastructures SAP, en apportant votre expertise sur des problématiques techniques complexes.\nAu-delà des activités opérationnelles, vous serez amené à :\n\n• Piloter des interventions techniques sur les environnements SAP.\n\n• Participer aux projets de migration, de transformation et de montée de version.\n\n• Garantir la performance, la stabilité et la disponibilité des systèmes.\n\n• Analyser et résoudre des incidents complexes.\n\n• Apporter votre expertise dans les choix d'architecture et les orientations techniques.\n\n• Collaborer avec les équipes infrastructure, sécurité et applicatives.\n\nNous recherchons avant tout un profil disposant d'une expertise SAP Basis senior , capable d'intervenir avec autonomie et recul technique.\n\n• Expérience significative en administration SAP Basis, idéalement 8 ans ou plus .\n\n• Solide maîtrise des environnements SAP et de leurs problématiques d'exploitation.\n\n• Expérience des projets de migration, d'upgrade ou de transformation SAP.\n\n• Bonne compréhension des architectures techniques et des enjeux de performance.\n\n• Capacité à diagnostiquer et résoudre des problématiques complexes.\n\n• Autonomie, rigueur et capacité à être force de proposition.\n\n• Une expérience sur SAP S/4HANA et SAP HANA constituera un véritable atout.\n\n• Langues: Francais & Anglais courant"
+        "it": "Nell'ambito di progetti per trasformare la funzione Finance e ottimizzare la gestione delle prestazioni, stiamo cercando un consulente EPM (Enterprise Performance Management).\nIl consulente lavorerà con i team di business e IT per progettare, distribuire e sviluppare soluzioni di gestione finanziaria, pianificazione del bilancio, previsione e reporting.\nUn'esperienza su BOARD è particolarmente ricercata. Saranno prese in considerazione anche competenze su altre piattaforme EPM come Pigment, Anaplan, Jedox o OneStream.\n\n• Raccogliere e analizzare le esigenze aziendali dei team Finance, Management Control e IT.\n\n• Partecipa alla progettazione e realizzazione di soluzioni EPM su misura per le questioni di gestione finanziaria.\n\n• Impostare e ottimizzare le soluzioni di pianificazione, previsione, consolidamento e reporting di bilancio.\n\n• Dati di modello, dimensioni, regole di gestione e processi finanziari.\n\n• Assicurare l'integrazione dei dati con i sistemi sorgente (ERP, strumenti finanziari, database).\n\n• Eseguire test, ricetta e aiutare gli utenti nella gestione delle soluzioni.\n\n• Partecipazione al miglioramento continuo dei processi e degli strumenti di gestione delle prestazioni\n\n• Formazione avanzata in finanza, controllo di gestione, sistemi informativi o campo equivalente.\n\n• Esperienza confermata come consulente EPM, idealmente nei progetti di attuazione o di evoluzione delle soluzioni EPM.\n\n• Padrone di BOARD imperativo.\n\n• Un esperimento su Pigment, Anaplan, Jedox, OneStream o un'altra soluzione EPM è un'alternativa rilevante.\n\n• Buona comprensione dei processi finanziari: budgeting, previsioni, pianificazione, reporting e possibilmente consolidamento.\n\n• Conoscenza nella modellazione dei dati e nell'integrazione del sistema.\n\n• Capacità di collegare il commercio e le squadre tecniche.\n\n• Autonomia, spirito analitico e buone capacità di comunicazione.\n\n• Inglese professionale e francese.\nAmbiente tecnico:\nSoluzioni prioritarie: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAmbienti aggiuntivi: SAP, Oracle, ERP, SQL, BI e piattaforme dati.",
+        "en": "As part of projects to transform the Finance function and optimize performance management, we are looking for an EPM Consultant (Enterprise Performance Management).\nThe consultant will work with business and IT teams to design, deploy and develop financial management, budget planning, forecasting and reporting solutions.\nAn experience on BOARD is particularly sought after. Competencies on other EPM platforms such as Pigment, Anaplan, Jedox or OneStream will also be considered.\n\n• Collect and analyse business needs from Finance, Management Control and IT teams.\n\n• Participate in the design and implementation of EPM solutions tailored to financial management issues.\n\n• Set up and optimize budget planning, forecasting, consolidation and reporting solutions.\n\n• Model data, dimensions, management rules and financial processes.\n\n• Ensure data integration with source systems (ERP, financial tools, databases).\n\n• Perform testing, recipe and assist users in managing solutions.\n\n• Participate in continuous improvement of performance management processes and tools\n\n• Advanced training in finance, management control, information systems or equivalent field.\n\n• Experience confirmed as an EPM Consultant, ideally in projects implementing or evolving EPM solutions.\n\n• Mastery of BOARD imperative.\n\n• An experiment on Pigment, Anaplan, Jedox, OneStream or another EPM solution is a relevant alternative.\n\n• Good understanding of financial processes: budgeting, forecasting, planning, reporting and possibly consolidation.\n\n• Knowledge in data modelling and system integration.\n\n• Ability to link trade and technical teams.\n\n• Autonomy, analytical spirit and good communication skills.\n\n• Professional English and French.\nTechnical environment:\nPriority solutions: BOARD, Pigment, Anaplan, Jedox, OneStream.\nAdditional environments: SAP, Oracle, ERP, SQL, BI tools and data platforms.",
+        "de": "Im Rahmen von Projekten zur Transformation der Finanzfunktion und zur Optimierung des Performance Managements suchen wir einen EPM Consultant (Enterprise Performance Management).\nDer Berater wird mit Geschäfts- und IT-Teams zusammenarbeiten, um Finanzmanagement-, Budgetplanungs-, Prognose- und Berichtslösungen zu entwerfen, bereitzustellen und zu entwickeln.\nEine Erfahrung auf BOARD ist besonders gefragt. Auch Kompetenzen auf anderen EPM-Plattformen wie Pigment, Anaplan, Jedox oder OneStream werden berücksichtigt.\n\n• Sammeln und analysieren Sie die Geschäftsanforderungen von Finanz-, Management Control- und IT-Teams.\n\n• Beteiligen Sie sich an der Gestaltung und Implementierung von EPM-Lösungen, die auf Fragen des Finanzmanagements zugeschnitten sind.\n\n• Aufbau und Optimierung von Budgetplanungs-, Prognose-, Konsolidierungs- und Berichtslösungen.\n\n• Modelldaten, Dimensionen, Managementregeln und Finanzprozesse.\n\n• Gewährleistung der Datenintegration mit Quellsystemen (ERP, Finanzinstrumente, Datenbanken).\n\n• Durchführung von Tests, Rezepten und Unterstützung der Benutzer bei der Verwaltung von Lösungen.\n\n• Beteiligen Sie sich an der kontinuierlichen Verbesserung von Performance Management Prozessen und Tools\n\n• Fortgeschrittene Ausbildung in Finanzen, Management Control, Informationssysteme oder gleichwertigen Bereich.\n\n• Erfahrung bestätigt als EPM Consultant, idealerweise in Projekten, die EPM-Lösungen implementieren oder weiterentwickeln.\n\n• Beherrschung von Board Imperativ.\n\n• Ein Experiment mit Pigment, Anaplan, Jedox, OneStream oder einer anderen EPM-Lösung ist eine relevante Alternative.\n\n• Gutes Verständnis der Finanzprozesse: Budgetierung, Prognose, Planung, Berichterstattung und möglicherweise Konsolidierung.\n\n• Kenntnisse in Datenmodellierung und Systemintegration.\n\n• Fähigkeit, Handels- und technische Teams zu verbinden.\n\n• Autonomie, analytischer Geist und gute Kommunikationsfähigkeiten.\n\n• Englisch und Französisch.\nTechnisches Umfeld:\nVorrangige Lösungen: Board, Pigment, Anaplan, Jedox, OneStream.\nZusätzliche Umgebungen: SAP, Oracle, ERP, SQL, BI Tools und Datenplattformen.",
+        "fr": "Dans le cadre de projets de transformation de la fonction Finance et d'optimisation du pilotage de la performance, nous recherchons un Consultant EPM (Enterprise Performance Management).\nLe consultant interviendra auprès des équipes métier et IT afin de concevoir, déployer et faire évoluer des solutions de pilotage financier, de planification budgétaire, de prévisions et de reporting.\nUne expérience sur BOARD est particulièrement recherchée. Des compétences sur d'autres plateformes EPM telles que Pigment, Anaplan, Jedox ou OneStream seront également considérées.\n\n• Recueillir et analyser les besoins métiers auprès des équipes Finance, Contrôle de gestion et IT.\n\n• Participer à la conception et à la mise en œuvre de solutions EPM adaptées aux enjeux de pilotage financier.\n\n• Paramétrer et optimiser les solutions de planification budgétaire, de forecasting, de consolidation et de reporting.\n\n• Modéliser les données, les dimensions, les règles de gestion et les processus financiers.\n\n• Assurer l'intégration des données avec les systèmes sources (ERP, outils financiers, bases de données).\n\n• Réaliser les phases de tests, de recette et accompagner les utilisateurs dans la prise en main des solutions.\n\n• Participer à l'amélioration continue des processus et des outils de pilotage de la performance\n\n• Formation supérieure en finance, contrôle de gestion, systèmes d'information ou domaine équivalent.\n\n• Expérience confirmée en tant que Consultant EPM, idéalement dans des projets d'implémentation ou d'évolution de solutions EPM.\n\n• Maîtrise de BOARD impérative.\n\n• Une expérience sur Pigment, Anaplan, Jedox, OneStream ou une autre solution EPM constitue une alternative pertinente.\n\n• Bonne compréhension des processus financiers : budgeting, forecasting, planning, reporting et éventuellement consolidation.\n\n• Connaissances en modélisation de données et intégration de systèmes.\n\n• Capacité à faire le lien entre les équipes métier et techniques.\n\n• Autonomie, esprit analytique et bonnes capacités de communication.\n\n• Français et anglais professionnels.\nEnvironnement technique:\nSolutions prioritaires : BOARD, Pigment, Anaplan, Jedox, OneStream.\nEnvironnements complémentaires : SAP, Oracle, ERP, SQL, outils BI et plateformes de données."
       },
       "needsRetranslation": false,
       "location": "Geneva, GE, Switzerland",
       "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:36:02.680Z",
+      "crawledAt": "2026-12-25T22:42:13.090Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
       "streetAddress": "Place Ruth-Bösiger 6",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "IT",
+      "category": "Consulenza",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
+      "experienceLevel": "mid",
       "sector": "IT / SAP / AI Consulting",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-18T14:25:59.781Z",
-      "postedDate": "2026-12-18T14:25:59.781Z",
+      "datePosted": "2026-12-18T14:19:14.744Z",
+      "postedDate": "2026-12-18T14:19:14.744Z",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167898329-consultant-sap-basis-senior?oga=true",
-      "jobReqId": "744000167898329",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167896319-consultant-e-epm?oga=true",
+      "jobReqId": "744000167896319",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+        "consultant-e-epm-talan-geneva-ge-switzerland"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+          "consultant-e-epm-talan-geneva-ge-switzerland"
         ],
         "de": [
-          "consultant-sap-basis-senior-talan-geneva-ge-switzerland"
+          "consultant-e-epm-talan-geneva-ge-switzerland"
         ]
       },
-      "firstSeenAt": "2026-12-19T01:37:56.987Z",
-      "salaryMin": 97500,
-      "salaryMax": 168000,
+      "firstSeenAt": "2026-12-19T01:37:56.971Z",
+      "salaryMin": 77500,
+      "salaryMax": 123000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 168000,
+          "minValue": 77500,
+          "maxValue": 123000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:36:02.680Z",
+      "validThrough": "2027-03-18T22:42:13.090Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-5645ecdce35b",
+      "slug": "consulente-e-senior-successfactors-talan-geneva",
+      "slugByLocale": {
+        "it": "consulente-e-senior-successfactors-talan-geneva",
+        "en": "consultant-e-senior-successfactors-talan-geneva-ge-switzerland",
+        "de": "berater-e-senior-successfactors-talan-geneva",
+        "fr": "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Consultant(e) senior SuccessFactors",
+      "titleByLocale": {
+        "it": "Consulente(e) senior SuccessFactors",
+        "en": "Senior SuccessFactors Consultant",
+        "de": "Berater(e) senior SuccessFactors",
+        "fr": "Consultant(e) senior SuccessFactors"
+      },
+      "description": "• Animer les ateliers de cadrage avec les équipes métiers pour collecter le besoin et définir le périmètre fonctionnel Employee Central\n\n• Concevoir le module Employee Central : modèle de données, Foundation Objects, structures organisationnelles, règles métier et workflows\n\n• Rédiger et maintenir les documents de conception et le dossier de paramétrage (configuration workbook)\n\n• Mettre en place le modèle de sécurité et les habilitations : rôles RBP, périmètres de population, confidentialité des données RH\n\n• Cadrer les besoins RH et prioriser les indicateurs clés : effectifs, mouvements, absentéisme, recrutement, performance\n\n• Déployer un socle de stories standardisées, puis l’adapter aux besoins statistiques et graphiques du client, en remplacement des requêtes SQL historiques\n\n• Construire des restitutions qui agrègent des sources multiples dans SuccessFactors pour alimenter les outils de pilotage du client\n\n• Ouvrir les restitutions à la Finance, avec un paramétrage fin des rôles et permissions\n\n• Transmettre ton savoir-faire aux équipes du client pour qu’elles créent et fassent évoluer elles-mêmes leurs analyses\n\nIndispensable\n\n• Expertise confirmée SAP SuccessFactors Employee Central (configuration, modèle de données, Foundation Objects, workflows)\n\n• Maîtrise du Story Reporting (SAP Analytics Cloud embarqué), avec une logique de modèles, dimensions et mesures\n\n• Expérience de la sécurité et des habilitations SuccessFactors (RBP, périmètres de population)\n\n• Expérience de projets de déploiement en méthodologie SAP Activate\n\n• Capacité à animer des ateliers métiers et à rédiger la documentation de conception\n\n• Français & anglais courants\n Un plus\n\n• Expérience de migration depuis des restitutions historiques (outils et requêtes SQL historiques) vers du reporting standard\n\n• Expérience de la suite SuccessFactors complète et de SAP HCM\n\n• Pratique du conseil, de l’architecture ou de l’avant-vente\n\n• Expérience de mentorat ou de transfert de compétences\n\n• Connaissance des besoins de reporting RH et Finance\n\n.",
+      "descriptionByLocale": {
+        "it": "• Condurre workshop di scoping con i team aziendali per raccogliere la necessità e definire la portata funzionale\n\n• Progettazione del modulo centrale del dipendente: modello di dati, oggetti della Fondazione, strutture organizzative, regole aziendali e flussi di lavoro\n\n• Scrivere e mantenere i documenti di progettazione e la cartella di configurazione (configurazione cartella di lavoro)\n\n• Modello e sdoganamento di sicurezza: ruoli RBP, perimetro della popolazione, riservatezza dei dati HR\n\n• Focus HR ha bisogno e priorità indicatori chiave: forza lavoro, movimenti, assenteismo, reclutamento, performance\n\n• Distribuire una base di storie standardizzate, quindi adattarsi alle esigenze statistiche e grafiche del cliente, sostituendo le query storiche SQL\n\n• Costruisci rimborsi che aggregano più fonti in SuccessFactors per alimentare gli strumenti di controllo del cliente\n\n• Aprire le restituzioni alla finanza, con un'impostazione finale di ruoli e autorizzazioni\n\n• Trasferisci il tuo know-how ai team del cliente per creare e sviluppare la propria analisi\n\nEssenziale\n\n• Esperienza confermata SAP SuccessFactors Employee Central (configurazione, modello di dati, oggetti della Fondazione, flussi di lavoro)\n\n• Mastery of the Story Reporting (SAP Analytics Cloud Embedded), con una logica di modelli, dimensioni e misure\n\n• Esperienza in sicurezza e clearance SuccessFactors (RBP, perimetro della popolazione)\n\n• SAP Esperienza di progetto di distribuzione della metodologia attiva\n\n• Capacità di condurre workshop aziendali e scrivere documentazione di progettazione\n\n• Inglese attuale e francese\nUn vantaggio\n\n• Esperienza di migrazione da ritorni storici (strumenti e query SQL storici) a report standard\n\n• Esperienza della Suite SuccessFactors e SAP HCM\n\n• Pratica di consulenza, architettura o pre-vendita\n\n• Esperienza nel trasferimento di mentoring o competenze\n\n• Conoscenza delle esigenze di reporting HR e Finance\n\n.",
+        "en": "• Conduct scoping workshops with business teams to collect the need and define the functional scope Employee Central\n\n• Design the Employee Central module: data model, Foundation Objects, organizational structures, business rules and workflows\n\n• Write and maintain design documents and setup folder (workbook configuration)\n\n• Implement security model and clearances: RBP roles, population perimeters, HR data confidentiality\n\n• Focus HR needs and prioritize key indicators: workforce, movements, absenteeism, recruitment, performance\n\n• Deploy a base of standardized stories, then adapt to the client's statistical and graphic needs, replacing historical SQL queries\n\n• Build refunds that aggregate multiple sources in SuccessFactors to power the customer's control tools\n\n• Open the restitutions to Finance, with an end setting of roles and permissions\n\n• Transfer your know-how to the customer's teams to create and develop their own analysis\n\nEssential\n\n• Expertise confirmed SAP SuccessFactors Employee Central (configuration, data model, Foundation Objects, workflows)\n\n• Mastery of the Story Reporting (SAP Analytics Cloud Embedded), with a logic of models, dimensions and measurements\n\n• Experience in security and clearance SuccessFactors (RBP, population perimeters)\n\n• SAP Active methodology deployment project experience\n\n• Ability to conduct business workshops and write design documentation\n\n• Current English & French\nA plus\n\n• Migration experience from historical returns (historic SQL tools and queries) to standard reporting\n\n• Experience of the SuccessFactors Suite and SAP HCM\n\n• Practice of consultancy, architecture or pre-sale\n\n• Experience in mentoring or skills transfer\n\n• Knowledge of HR and Finance reporting needs\n\n.",
+        "de": "• Durchführung von Scoping-Workshops mit Geschäftsteams, um den Bedarf zu erfassen und den Funktionsumfang zu definieren Employee Central\n\n• Entwerfen des Employee Central Moduls: Datenmodell, Foundation Objects, Organisationsstrukturen, Geschäftsregeln und Workflows\n\n• Schreiben und Pflegen von Designdokumenten und Setup-Ordner (Arbeitsmappenkonfiguration)\n\n• Implementieren Sie Sicherheitsmodell und Freigaben: RBP-Rollen, Population Perimeter, Vertraulichkeit von HR-Daten\n\n• Fokussieren Sie die HR-Bedürfnisse und priorisieren Sie Schlüsselindikatoren: Belegschaft, Bewegungen, Fehlzeiten, Rekrutierung, Leistung\n\n• Bereitstellen einer Basis von standardisierten Storys und Anpassen an die statistischen und grafischen Anforderungen des Kunden und Ersetzen historischer SQL-Abfragen\n\n• Erstellen Sie Rückerstattungen, die mehrere Quellen in SuccessFactors aggregieren, um die Steuerungstools des Kunden zu nutzen\n\n• Öffnen Sie die Restitutionen für Finanzen mit einer Endeinstellung von Rollen und Berechtigungen\n\n• Übertragen Sie Ihr Know-how an die Kundenteams, um eigene Analysen zu erstellen und zu entwickeln\n\nWichtig\n\n• Expertise bestätigt SAP SuccessFactors Employee Central (Konfiguration, Datenmodell, Foundation Objects, Workflows)\n\n• Beherrschung des Story Reporting (SAP Analytics Cloud Embedded), mit einer Logik von Modellen, Dimensionen und Messungen\n\n• Erfahrung in Sicherheit und Freigabe SuccessFactors (RBP, Population Perimeters)\n\n• SAP Projekterfahrung mit aktiver Methodik\n\n• Fähigkeit, Business-Workshops durchzuführen und Designdokumentation zu schreiben\n\n• Aktuelles Englisch & Französisch\nA plus\n\n• Migration von historischen Renditen (historische SQL-Tools und Abfragen) zu Standardberichten\n\n• Erfahrung mit der SuccessFactors Suite und SAP HCM\n\n• Praxis der Beratung, Architektur oder Vorverkauf\n\n• Erfahrung im Mentoring oder Kompetenztransfer\n\n• Kenntnis der HR- und Finanzberichterstattung\n\n.",
+        "fr": "• Animer les ateliers de cadrage avec les équipes métiers pour collecter le besoin et définir le périmètre fonctionnel Employee Central\n\n• Concevoir le module Employee Central : modèle de données, Foundation Objects, structures organisationnelles, règles métier et workflows\n\n• Rédiger et maintenir les documents de conception et le dossier de paramétrage (configuration workbook)\n\n• Mettre en place le modèle de sécurité et les habilitations : rôles RBP, périmètres de population, confidentialité des données RH\n\n• Cadrer les besoins RH et prioriser les indicateurs clés : effectifs, mouvements, absentéisme, recrutement, performance\n\n• Déployer un socle de stories standardisées, puis l’adapter aux besoins statistiques et graphiques du client, en remplacement des requêtes SQL historiques\n\n• Construire des restitutions qui agrègent des sources multiples dans SuccessFactors pour alimenter les outils de pilotage du client\n\n• Ouvrir les restitutions à la Finance, avec un paramétrage fin des rôles et permissions\n\n• Transmettre ton savoir-faire aux équipes du client pour qu’elles créent et fassent évoluer elles-mêmes leurs analyses\n\nIndispensable\n\n• Expertise confirmée SAP SuccessFactors Employee Central (configuration, modèle de données, Foundation Objects, workflows)\n\n• Maîtrise du Story Reporting (SAP Analytics Cloud embarqué), avec une logique de modèles, dimensions et mesures\n\n• Expérience de la sécurité et des habilitations SuccessFactors (RBP, périmètres de population)\n\n• Expérience de projets de déploiement en méthodologie SAP Activate\n\n• Capacité à animer des ateliers métiers et à rédiger la documentation de conception\n\n• Français & anglais courants\nUn plus\n\n• Expérience de migration depuis des restitutions historiques (outils et requêtes SQL historiques) vers du reporting standard\n\n• Expérience de la suite SuccessFactors complète et de SAP HCM\n\n• Pratique du conseil, de l’architecture ou de l’avant-vente\n\n• Expérience de mentorat ou de transfert de compétences\n\n• Connaissance des besoins de reporting RH et Finance\n\n."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:42:13.087Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Consulenza",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18T14:33:23.579Z",
+      "postedDate": "2026-12-18T14:33:23.579Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000167897476-consultant-e-senior-successfactors?oga=true",
+      "jobReqId": "744000167897476",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "consultant-e-senior-successfactors-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-19T01:37:56.934Z",
+      "salaryMin": 102000,
+      "salaryMax": 162000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 102000,
+          "maxValue": 162000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T22:42:13.087Z",
       "validThroughSource": "last-observed-window"
     }
   ]

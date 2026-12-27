@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jobmatchpro-ch",
-  "assembledAt": "2026-12-26T10:32:43.612Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-25T22:40:01.060Z",
+  "runId": "179823241829970540",
   "jobs": [
     {
       "id": "jobmatchpro-ch-9ef982a462aa",
@@ -34,7 +34,7 @@
       "url": "https://jobmatchpro.ch/jobs/chauffeur-poids-lourds-5584-2",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.096Z",
+      "crawledAt": "2026-12-25T22:39:49.445Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T10:32:28.096Z",
+      "validThrough": "2027-02-11T22:39:49.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobmatchpro.ch/jobs/chef-equipe-paysagiste-h-f-5629",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.096Z",
+      "crawledAt": "2026-12-25T22:39:49.445Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -174,180 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T10:32:28.096Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jobmatchpro-ch-4c0dbf6f37e8",
-      "slug": "operatore-di-lavoro-di-tenuta-m-f-jobmatch-pro-sarl-lausanne",
-      "slugByLocale": {
-        "it": "operatore-di-lavoro-di-tenuta-m-f-jobmatch-pro-sarl-lausanne",
-        "en": "sealing-work-operator-m-f-jobmatch-pro-sarl-lausanne",
-        "de": "versiegelungsarbeiter-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
-      },
-      "company": "JobMatch Pro Sàrl",
-      "companyKey": "jobmatchpro-ch",
-      "companyDomain": "jobmatchpro.ch",
-      "title": "Conducteur de travaux en étanchéité (H/F)",
-      "titleByLocale": {
-        "it": "Operatore di lavoro di tenuta (M/F)",
-        "en": "Sealing Work Operator (M/F)",
-        "de": "Versiegelungsarbeiter (M/W)",
-        "fr": "Conducteur de travaux en étanchéité (H/F)"
-      },
-      "description": "Description\nRejoignez une entreprise de renom dans le domaine de l'étanchéité en Suisse romande. Dans un environnement dynamique, vous serez un acteur clé d'une équipe technique engagée et autonome, contribuant à la réalisation de projets variés sur des chantiers résidentiels, tertiaires et industriels.\nÀ propos de l'entreprise :\nEntreprise familiale active depuis plus de 40 ans dans les travaux d’étanchéité et d’isolation de toitures plates. Elle accompagne particuliers, architectes et entreprises avec une forte expertise technique, un suivi rigoureux des chantiers et une orientation durable, notamment via les toitures végétalisées, l’isolation thermique et les solutions photovoltaïques.\nVos responsabilités principales :\n- Établir des offres et des soumissions précises en analysant les appels d'offres et les dossiers techniques.\n- Gérer le suivi des chantiers : planification des interventions, contrôle de la qualité, des délais et de la sécurité.\n- Rédiger tous les documents administratifs : courriers, e-mails et rapports en toute autonomie.\n- Développer les relations avec les partenaires existants tout en identifiant de nouvelles opportunités commerciales.\n- Superviser et coordonner les travaux avec les sous-traitants et autres corps de métier.\n- Participer activement aux visites de chantiers et aux réunions de suivi.\nVotre profil :\n- CFC d'étancheur, de couvreur, ferblantier ou équivalent , avec au moins 5 ans d’expérience dans le domaine.\n- Maîtrise du logiciel Baubit et bonne connaissance des systèmes d'étanchéité.\n- Bonnes compétences en rédaction en français.\n- Capacité à travailler de manière autonome et à gérer l’ensemble de sa documentation (devis, soumissions, etc.) sans appui secrétarial.\n- Aisance relationnelle et sens du service pour entretenir et développer un portefeuille de partenaires.\n- Permis de conduire B , nécessaire pour les déplacements réguliers en Suisse romande.\nCe que nous offrons :\n- Un véhicule de service et un téléphone professionnel fournis pour faciliter les déplacements.\n- Un environnement de travail collaboratif au sein d’une entreprise en pleine croissance.\n- Des perspectives de développement professionnel.\n- Un cadre de travail dynamique où vos compétences et votre autonomie seront valorisées.\nSi vous êtes prêt à relever le défi et à participer à des projets passionnants, envoyez votre candidature ( CV et lettre de motivation en français ) à JobMatch Pro.\nNous avons hâte de découvrir votre profil et de vous accompagner dans cette nouvelle aventure professionnelle !",
-      "descriptionByLocale": {
-        "it": "Designazione\nUnisciti a una rinomata azienda nel campo della sigillatura in Svizzera francofona. In un ambiente dinamico, sarai un protagonista in un team tecnico impegnato e autonomo, contribuendo alla realizzazione di vari progetti su siti residenziali, terziari e industriali.\nInformazioni sull'azienda:\nAzienda familiare attiva da oltre 40 anni nel lavoro di tenuta e isolamento di tetti piatti. Supporta individui, architetti e aziende con forte competenza tecnica, rigoroso monitoraggio dei cantieri e orientamento sostenibile, anche attraverso tetti vegetati, isolamento termico e soluzioni fotovoltaiche.\nLe vostre principali responsabilità:\n- Stabilire offerte e offerte specifiche analizzando le offerte e i file tecnici.\n- Gestione del monitoraggio del sito: pianificazione degli interventi, controllo della qualità, tempestività e sicurezza.\n- Scrivi tutti i documenti amministrativi: mail, e-mail e report in modo indipendente.\n- Sviluppare relazioni con i partner esistenti, identificando nuove opportunità di business.\n- Supervisione e coordinamento dei lavori con subappaltatori e altri scambi.\n- Partecipa attivamente alle visite del sito e alle riunioni di follow-up.\nIl tuo profilo:\n- CFC di sigillante, tettoia, ferro o equivalente, con almeno 5 anni di esperienza nel campo.\n- Mastery del software Baubit e buona conoscenza dei sistemi di tenuta.\n- Buone capacità di scrittura in francese.\n- Capacità di lavorare in modo indipendente e gestire tutta la sua documentazione (vis, presentazioni, ecc.) senza supporto di segreteria.\n- Rapporto e senso di servizio per mantenere e sviluppare un portafoglio di partner.\n- Patente B del conducente, necessaria per viaggi regolari in Svizzera di lingua francese.\nCosa offriamo:\n- Un veicolo di servizio e un telefono professionale fornito per facilitare il viaggio.\n- Un ambiente di lavoro collaborativo all'interno di una società in crescita.\n- Prospettive di sviluppo professionale.\n- Un ambiente di lavoro dinamico in cui le vostre competenze e autonomia saranno valutate.\nSe siete pronti a prendere la sfida e partecipare a progetti interessanti, inviare la vostra domanda (CV e lettera di copertura in francese) a JobMatch Pro.\nNon vediamo l'ora di scoprire il tuo profilo e accompagnarti in questa nuova avventura professionale!",
-        "en": "Description\nJoin a renowned company in the field of sealing in French-speaking Switzerland. In a dynamic environment, you will be a key player in a committed and autonomous technical team, contributing to the realization of various projects on residential, tertiary and industrial sites.\nAbout the company:\nFamily company active for more than 40 years in the work of sealing and insulation of flat roofs. It supports individuals, architects and companies with strong technical expertise, rigorous monitoring of construction sites and sustainable orientation, including through vegetated roofs, thermal insulation and photovoltaic solutions.\nYour main responsibilities:\n- Establish specific bids and bids by analyzing calls for tenders and technical files.\n- Manage site monitoring: intervention planning, quality control, timeliness and safety.\n- Write all administrative documents: mail, e-mails and reports independently.\n- Develop relationships with existing partners while identifying new business opportunities.\n- Supervise and coordinate work with subcontractors and other trades.\n- Actively participate in site visits and follow-up meetings.\nYour profile:\n- CFC of sealer, roofer, iron or equivalent, with at least 5 years experience in the field.\n- Mastery of Baubit software and good knowledge of sealing systems.\n- Good writing skills in French.\n- Ability to work independently and manage all its documentation (vis, submissions, etc.) without secretariat support.\n- Relationship and sense of service to maintain and develop a portfolio of partners.\n- Driver's license B , necessary for regular trips in French-speaking Switzerland.\nWhat we offer:\n- A service vehicle and a professional telephone provided to facilitate travel.\n- A collaborative working environment within a growing company.\n- Prospects for professional development.\n- A dynamic work environment where your skills and autonomy will be valued.\nIf you are ready to take up the challenge and participate in exciting projects, send your application (CV and cover letter in French) to JobMatch Pro.\nWe look forward to discovering your profile and accompanying you in this new professional adventure!",
-        "de": "Beschreibung\nSchließen Sie sich einem renommierten Unternehmen im Bereich Dichtung in der französischsprachigen Schweiz an. In einem dynamischen Umfeld werden Sie ein wichtiger Akteur in einem engagierten und autonomen technischen Team sein und zur Realisierung verschiedener Projekte auf Wohn-, Tertiär- und Industriestandorten beitragen.\nÜber das Unternehmen:\nFamilienunternehmen, das seit mehr als 40 Jahren in der Abdichtung und Isolierung von Flachdächern tätig ist. Es unterstützt Einzelpersonen, Architekten und Unternehmen mit starkem technischem Know-how, strenger Überwachung von Baustellen und nachhaltiger Ausrichtung, einschließlich durch bewachsene Dächer, Wärmedämmung und Photovoltaik-Lösungen.\nIhre Hauptaufgaben:\n- Festlegung spezifischer Gebote und Gebote durch Analyse von Ausschreibungen und technischen Dateien.\n- Verwaltung der Standortüberwachung: Interventionsplanung, Qualitätskontrolle, Aktualität und Sicherheit.\n- Schreiben Sie alle Verwaltungsdokumente: Post, E-Mails und Berichte unabhängig.\n- Entwickeln Sie Beziehungen zu bestehenden Partnern und identifizieren Sie neue Geschäftsmöglichkeiten.\n- Beaufsichtigen und koordinieren Sie die Arbeit mit Subunternehmern und anderen Gewerken.\n- Nehmen Sie aktiv an Besuchen vor Ort und Folgesitzungen teil.\nIhr Profil:\n- CFC von Sealer, Dachdecker, Eisen oder gleichwertigem Material mit mindestens 5 Jahren Erfahrung in diesem Bereich.\n- Beherrschung der Baubit-Software und gute Kenntnisse der Dichtungssysteme.\n- Gute Schreibfähigkeiten auf Französisch.\n- Fähigkeit, unabhängig zu arbeiten und alle Dokumentationen (Vis, Einreichungen usw.) ohne Sekretariatsunterstützung zu verwalten.\n- Beziehung und Servicegefühl, um ein Portfolio von Partnern zu pflegen und zu entwickeln.\n- Führerschein B, notwendig für regelmäßige Fahrten in der französischsprachigen Schweiz.\nWas wir anbieten:\n- Ein Servicefahrzeug und ein professionelles Telefon zur Erleichterung der Reise.\n- Ein kollaboratives Arbeitsumfeld in einem wachsenden Unternehmen.\n- Perspektiven für die berufliche Entwicklung.\n- Ein dynamisches Arbeitsumfeld, in dem Ihre Fähigkeiten und Autonomie geschätzt werden.\nWenn Sie bereit sind, die Herausforderung anzunehmen und an spannenden Projekten teilzunehmen, senden Sie Ihre Bewerbung (Lebenslauf und Anschreiben auf Französisch) an JobMatch Pro.\nWir freuen uns darauf, Ihr Profil zu entdecken und Sie in diesem neuen professionellen Abenteuer zu begleiten!",
-        "fr": "Description\nRejoignez une entreprise de renom dans le domaine de l'étanchéité en Suisse romande. Dans un environnement dynamique, vous serez un acteur clé d'une équipe technique engagée et autonome, contribuant à la réalisation de projets variés sur des chantiers résidentiels, tertiaires et industriels.\nÀ propos de l'entreprise :\nEntreprise familiale active depuis plus de 40 ans dans les travaux d’étanchéité et d’isolation de toitures plates. Elle accompagne particuliers, architectes et entreprises avec une forte expertise technique, un suivi rigoureux des chantiers et une orientation durable, notamment via les toitures végétalisées, l’isolation thermique et les solutions photovoltaïques.\nVos responsabilités principales :\n- Établir des offres et des soumissions précises en analysant les appels d'offres et les dossiers techniques.\n- Gérer le suivi des chantiers : planification des interventions, contrôle de la qualité, des délais et de la sécurité.\n- Rédiger tous les documents administratifs : courriers, e-mails et rapports en toute autonomie.\n- Développer les relations avec les partenaires existants tout en identifiant de nouvelles opportunités commerciales.\n- Superviser et coordonner les travaux avec les sous-traitants et autres corps de métier.\n- Participer activement aux visites de chantiers et aux réunions de suivi.\nVotre profil :\n- CFC d'étancheur, de couvreur, ferblantier ou équivalent , avec au moins 5 ans d’expérience dans le domaine.\n- Maîtrise du logiciel Baubit et bonne connaissance des systèmes d'étanchéité.\n- Bonnes compétences en rédaction en français.\n- Capacité à travailler de manière autonome et à gérer l’ensemble de sa documentation (devis, soumissions, etc.) sans appui secrétarial.\n- Aisance relationnelle et sens du service pour entretenir et développer un portefeuille de partenaires.\n- Permis de conduire B , nécessaire pour les déplacements réguliers en Suisse romande.\nCe que nous offrons :\n- Un véhicule de service et un téléphone professionnel fournis pour faciliter les déplacements.\n- Un environnement de travail collaboratif au sein d’une entreprise en pleine croissance.\n- Des perspectives de développement professionnel.\n- Un cadre de travail dynamique où vos compétences et votre autonomie seront valorisées.\nSi vous êtes prêt à relever le défi et à participer à des projets passionnants, envoyez votre candidature ( CV et lettre de motivation en français ) à JobMatch Pro.\nNous avons hâte de découvrir votre profil et de vous accompagner dans cette nouvelle aventure professionnelle !"
-      },
-      "location": "Lausanne, VD",
-      "canton": "VD",
-      "url": "https://jobmatchpro.ch/jobs/technicien-en-etancheite",
-      "source": "JobMatch Pro Sàrl Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.095Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "category": "IT",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-14T14:18:26+01:00",
-      "postedDate": "2026-11-14T14:18:26+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobmatchpro.ch/jobs/technicien-en-etancheite",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "conducteur-de-travaux-en-etancheite-h-f-jobmatch-pro-sarl-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "en": [
-          "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "de": [
-          "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "fr": [
-          "conducteur-de-travaux-en-etancheite-h-f-jobmatch-pro-sarl-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:51:52.291Z",
-      "salaryMin": 75500,
-      "salaryMax": 130500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75500,
-          "maxValue": 130500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.095Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jobmatchpro-ch-15cef1ff3b1f",
-      "slug": "lavoratore-di-produzione-jobmatch-pro-sarl-villeneuve",
-      "slugByLocale": {
-        "it": "lavoratore-di-produzione-jobmatch-pro-sarl-villeneuve",
-        "en": "production-worker-jobmatch-pro-sarl-villeneuve",
-        "de": "produktionsarbeiter-jobmatch-pro-sarl-villeneuve",
-        "fr": "ouvrier-ere-de-production-jobmatch-pro-sarl-villeneuve"
-      },
-      "company": "JobMatch Pro Sàrl",
-      "companyKey": "jobmatchpro-ch",
-      "companyDomain": "jobmatchpro.ch",
-      "title": "Ouvrier(ère) de production",
-      "titleByLocale": {
-        "it": "Lavoratore di produzione",
-        "en": "Production worker",
-        "de": "Produktionsarbeiter",
-        "fr": "Ouvrier(ère) de production"
-      },
-      "description": "Description\nÀ propos de l'entreprise\nEtabli à Villeneuve, notre client est une entreprise familiale reconnue pour son savoir-faire dans la conception et la fabrication d’emballages en carton sur mesure. Elle mise sur la proximité, l’esprit d’équipe et la valorisation de ses collaborateurs pour offrir des solutions de qualité aux secteurs exigeants tels que l’horlogerie, la cosmétique et la chocolaterie.\nDescription du poste\nVous mettez à profit vos compétences en conditionnement et emballage pour assurer la qualité des produits , dans le but de garantir la satisfaction des partenaires .\nMissions clés\n- Effectuer le conditionnement , l’emballage et l’étiquetage des produits finis.\n- Approvisionner les lignes de production en matières premières.\n- Réaliser des contrôles de qualité pour assurer la conformité des produits.\nMissions ponctuelles\n- Participer à des tâches de manutention et de préparation de commandes.\n- Nettoyer et maintenir l’espace de travail dans un état irréprochable.\nProfil recherché\n- Première expérience réussie en conditionnement, emballage ou production .\n- Bonne dextérité manuelle et rapidité d'exécution.\n- Fiabilité, rigueur et goût pour le travail en équipe.\nNous vous offrons\n- Une mission temporaire longue durée avec perspectives de stabilité.\n- Un cadre de travail agréable sur la Riviera.\n- Une intégration dans une entreprise dynamique .",
-      "descriptionByLocale": {
-        "it": "Designazione\nInformazioni sull'azienda\nFondato a Villeneuve, il nostro cliente è un'azienda a conduzione familiare conosciuta per la sua competenza nella progettazione e produzione di imballaggi in cartone personalizzati. Si basa sulla vicinanza, lo spirito di squadra e la valorizzazione dei suoi dipendenti per offrire soluzioni di qualità a settori esigenti come l'orologeria, la cosmetica e la cioccolata.\nDescrizione del post\nUsa le tue capacità di confezionamento e confezionamento per garantire la qualità del prodotto, al fine di garantire la soddisfazione del partner.\nMissioni chiave\n- Imballaggio, pacchetto ed etichetta prodotti finiti.\n- Approva le linee di produzione di materie prime.\n- Condurre controlli di qualità per garantire la conformità del prodotto.\nMissioni specifiche\n- Partecipa alle attività di gestione e preparazione degli ordini.\n- Pulire e mantenere lo spazio di lavoro in uno stato impeccabile.\nProfilo ricercato\n- Prima esperienza di successo nell'imballaggio, nell'imballaggio o nella produzione.\n- Buona destrezza manuale e velocità di esecuzione.\n- Affidabilità, rigore e gusto per il lavoro di squadra.\nVi offriamo\n- Una missione temporanea a lungo termine con prospettive di stabilità.\n- Un piacevole ambiente di lavoro sulla Riviera.\n- Integrazione in un'impresa dinamica .",
-        "en": "Description\nAbout the company\nEstablished in Villeneuve, our customer is a family-owned company known for its expertise in the design and manufacture of custom cardboard packaging. It relies on proximity, team spirit and the valorization of its employees to offer quality solutions to demanding sectors such as watchmaking, cosmetics and chocolatemaking.\nDescription of post\nYou use your packaging and packaging skills to ensure product quality, with the aim of ensuring partner satisfaction.\nKey missions\n- Pack, package and label finished products.\n- Approve production lines of raw materials.\n- Conduct quality controls to ensure product compliance.\nSpecific missions\n- Participate in handling and order preparation tasks.\n- Clean and maintain workspace in an impeccable state.\nProfile sought\n- First successful experience in packaging, packaging or production.\n- Good manual dexterity and speed of execution.\n- Reliability, rigor and taste for teamwork.\nWe offer you\n- A long-term temporary mission with prospects for stability.\n- A pleasant working environment on the Riviera.\n- Integration into a dynamic enterprise .",
-        "de": "Beschreibung\nÜber das Unternehmen\nUnser Kunde mit Sitz in Villeneuve ist ein Familienunternehmen, das für seine Expertise in der Gestaltung und Herstellung von kundenspezifischen Kartonverpackungen bekannt ist. Es setzt auf Nähe, Teamgeist und die Aufwertung seiner Mitarbeiter, um anspruchsvollen Sektoren wie Uhrmacherei, Kosmetik und Schokoladenherstellung qualitativ hochwertige Lösungen anzubieten.\nBeschreibung der Post\nSie nutzen Ihre Verpackungen und Verpackungskenntnisse, um die Produktqualität zu gewährleisten, mit dem Ziel, die Zufriedenheit der Partner zu gewährleisten.\nSchlüsselmissionen\n- Fertigprodukte verpacken, verpacken und kennzeichnen.\n- Genehmigung von Produktionslinien für Rohstoffe.\n- Durchführung von Qualitätskontrollen zur Gewährleistung der Produktkonformität.\nBesondere Missionen\n- Beteiligen Sie sich an Bearbeitungs- und Auftragsvorbereitungsaufgaben.\n- Reinigen und pflegen Sie den Arbeitsbereich in einem einwandfreien Zustand.\nProfil gesucht\n- Erste erfolgreiche Erfahrungen in Verpackung, Verpackung oder Produktion.\n- Gute manuelle Geschicklichkeit und Ausführungsgeschwindigkeit.\n- Zuverlässigkeit, Strenge und Geschmack für Teamwork.\nWir bieten Ihnen\n- Eine langfristige temporäre Mission mit Perspektiven für Stabilität.\n- Ein angenehmes Arbeitsumfeld an der Riviera.\n- Integration in ein dynamisches Unternehmen.",
-        "fr": "Description\nÀ propos de l'entreprise\nEtabli à Villeneuve, notre client est une entreprise familiale reconnue pour son savoir-faire dans la conception et la fabrication d’emballages en carton sur mesure. Elle mise sur la proximité, l’esprit d’équipe et la valorisation de ses collaborateurs pour offrir des solutions de qualité aux secteurs exigeants tels que l’horlogerie, la cosmétique et la chocolaterie.\nDescription du poste\nVous mettez à profit vos compétences en conditionnement et emballage pour assurer la qualité des produits , dans le but de garantir la satisfaction des partenaires .\nMissions clés\n- Effectuer le conditionnement , l’emballage et l’étiquetage des produits finis.\n- Approvisionner les lignes de production en matières premières.\n- Réaliser des contrôles de qualité pour assurer la conformité des produits.\nMissions ponctuelles\n- Participer à des tâches de manutention et de préparation de commandes.\n- Nettoyer et maintenir l’espace de travail dans un état irréprochable.\nProfil recherché\n- Première expérience réussie en conditionnement, emballage ou production .\n- Bonne dextérité manuelle et rapidité d'exécution.\n- Fiabilité, rigueur et goût pour le travail en équipe.\nNous vous offrons\n- Une mission temporaire longue durée avec perspectives de stabilité.\n- Un cadre de travail agréable sur la Riviera.\n- Une intégration dans une entreprise dynamique ."
-      },
-      "location": "Villeneuve, VD",
-      "canton": "VD",
-      "url": "https://jobmatchpro.ch/jobs/ouvrier-ere-de-production-3568",
-      "source": "JobMatch Pro Sàrl Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.094Z",
-      "addressLocality": "Villeneuve",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1844",
-      "streetAddress": "Villeneuve",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-14T14:18:35+01:00",
-      "postedDate": "2026-11-14T14:18:35+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobmatchpro.ch/jobs/ouvrier-ere-de-production-3568",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
-        ],
-        "en": [
-          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
-        ],
-        "de": [
-          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
-        ],
-        "fr": [
-          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:51:52.299Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.094Z",
+      "validThrough": "2027-02-08T22:39:49.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -381,7 +208,7 @@
       "url": "https://jobmatchpro.ch/jobs/secretaire-technique",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.094Z",
+      "crawledAt": "2026-12-25T22:39:49.444Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -434,7 +261,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.094Z",
+      "validThrough": "2027-02-12T22:39:49.444Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "jobmatchpro-ch-4c0dbf6f37e8",
+      "slug": "operatore-di-lavoro-di-tenuta-m-f-jobmatch-pro-sarl-lausanne",
+      "slugByLocale": {
+        "it": "operatore-di-lavoro-di-tenuta-m-f-jobmatch-pro-sarl-lausanne",
+        "en": "sealing-work-operator-m-f-jobmatch-pro-sarl-lausanne",
+        "de": "versiegelungsarbeiter-m-w-jobmatch-pro-sarl-lausanne",
+        "fr": "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
+      },
+      "company": "JobMatch Pro Sàrl",
+      "companyKey": "jobmatchpro-ch",
+      "companyDomain": "jobmatchpro.ch",
+      "title": "Conducteur de travaux en étanchéité (H/F)",
+      "titleByLocale": {
+        "it": "Operatore di lavoro di tenuta (M/F)",
+        "en": "Sealing Work Operator (M/F)",
+        "de": "Versiegelungsarbeiter (M/W)",
+        "fr": "Conducteur de travaux en étanchéité (H/F)"
+      },
+      "description": "Description\nRejoignez une entreprise de renom dans le domaine de l'étanchéité en Suisse romande. Dans un environnement dynamique, vous serez un acteur clé d'une équipe technique engagée et autonome, contribuant à la réalisation de projets variés sur des chantiers résidentiels, tertiaires et industriels.\nÀ propos de l'entreprise :\nEntreprise familiale active depuis plus de 40 ans dans les travaux d’étanchéité et d’isolation de toitures plates. Elle accompagne particuliers, architectes et entreprises avec une forte expertise technique, un suivi rigoureux des chantiers et une orientation durable, notamment via les toitures végétalisées, l’isolation thermique et les solutions photovoltaïques.\nVos responsabilités principales :\n- Établir des offres et des soumissions précises en analysant les appels d'offres et les dossiers techniques.\n- Gérer le suivi des chantiers : planification des interventions, contrôle de la qualité, des délais et de la sécurité.\n- Rédiger tous les documents administratifs : courriers, e-mails et rapports en toute autonomie.\n- Développer les relations avec les partenaires existants tout en identifiant de nouvelles opportunités commerciales.\n- Superviser et coordonner les travaux avec les sous-traitants et autres corps de métier.\n- Participer activement aux visites de chantiers et aux réunions de suivi.\nVotre profil :\n- CFC d'étancheur, de couvreur, ferblantier ou équivalent , avec au moins 5 ans d’expérience dans le domaine.\n- Maîtrise du logiciel Baubit et bonne connaissance des systèmes d'étanchéité.\n- Bonnes compétences en rédaction en français.\n- Capacité à travailler de manière autonome et à gérer l’ensemble de sa documentation (devis, soumissions, etc.) sans appui secrétarial.\n- Aisance relationnelle et sens du service pour entretenir et développer un portefeuille de partenaires.\n- Permis de conduire B , nécessaire pour les déplacements réguliers en Suisse romande.\nCe que nous offrons :\n- Un véhicule de service et un téléphone professionnel fournis pour faciliter les déplacements.\n- Un environnement de travail collaboratif au sein d’une entreprise en pleine croissance.\n- Des perspectives de développement professionnel.\n- Un cadre de travail dynamique où vos compétences et votre autonomie seront valorisées.\nSi vous êtes prêt à relever le défi et à participer à des projets passionnants, envoyez votre candidature ( CV et lettre de motivation en français ) à JobMatch Pro.\nNous avons hâte de découvrir votre profil et de vous accompagner dans cette nouvelle aventure professionnelle !",
+      "descriptionByLocale": {
+        "it": "Designazione\nUnisciti a una rinomata azienda nel campo della sigillatura in Svizzera francofona. In un ambiente dinamico, sarai un protagonista in un team tecnico impegnato e autonomo, contribuendo alla realizzazione di vari progetti su siti residenziali, terziari e industriali.\nInformazioni sull'azienda:\nAzienda familiare attiva da oltre 40 anni nel lavoro di tenuta e isolamento di tetti piatti. Supporta individui, architetti e aziende con forte competenza tecnica, rigoroso monitoraggio dei cantieri e orientamento sostenibile, anche attraverso tetti vegetati, isolamento termico e soluzioni fotovoltaiche.\nLe vostre principali responsabilità:\n- Stabilire offerte e offerte specifiche analizzando le offerte e i file tecnici.\n- Gestione del monitoraggio del sito: pianificazione degli interventi, controllo della qualità, tempestività e sicurezza.\n- Scrivi tutti i documenti amministrativi: mail, e-mail e report in modo indipendente.\n- Sviluppare relazioni con i partner esistenti, identificando nuove opportunità di business.\n- Supervisione e coordinamento dei lavori con subappaltatori e altri scambi.\n- Partecipa attivamente alle visite del sito e alle riunioni di follow-up.\nIl tuo profilo:\n- CFC di sigillante, tettoia, ferro o equivalente, con almeno 5 anni di esperienza nel campo.\n- Mastery del software Baubit e buona conoscenza dei sistemi di tenuta.\n- Buone capacità di scrittura in francese.\n- Capacità di lavorare in modo indipendente e gestire tutta la sua documentazione (vis, presentazioni, ecc.) senza supporto di segreteria.\n- Rapporto e senso di servizio per mantenere e sviluppare un portafoglio di partner.\n- Patente B del conducente, necessaria per viaggi regolari in Svizzera di lingua francese.\nCosa offriamo:\n- Un veicolo di servizio e un telefono professionale fornito per facilitare il viaggio.\n- Un ambiente di lavoro collaborativo all'interno di una società in crescita.\n- Prospettive di sviluppo professionale.\n- Un ambiente di lavoro dinamico in cui le vostre competenze e autonomia saranno valutate.\nSe siete pronti a prendere la sfida e partecipare a progetti interessanti, inviare la vostra domanda (CV e lettera di copertura in francese) a JobMatch Pro.\nNon vediamo l'ora di scoprire il tuo profilo e accompagnarti in questa nuova avventura professionale!",
+        "en": "Description\nJoin a renowned company in the field of sealing in French-speaking Switzerland. In a dynamic environment, you will be a key player in a committed and autonomous technical team, contributing to the realization of various projects on residential, tertiary and industrial sites.\nAbout the company:\nFamily company active for more than 40 years in the work of sealing and insulation of flat roofs. It supports individuals, architects and companies with strong technical expertise, rigorous monitoring of construction sites and sustainable orientation, including through vegetated roofs, thermal insulation and photovoltaic solutions.\nYour main responsibilities:\n- Establish specific bids and bids by analyzing calls for tenders and technical files.\n- Manage site monitoring: intervention planning, quality control, timeliness and safety.\n- Write all administrative documents: mail, e-mails and reports independently.\n- Develop relationships with existing partners while identifying new business opportunities.\n- Supervise and coordinate work with subcontractors and other trades.\n- Actively participate in site visits and follow-up meetings.\nYour profile:\n- CFC of sealer, roofer, iron or equivalent, with at least 5 years experience in the field.\n- Mastery of Baubit software and good knowledge of sealing systems.\n- Good writing skills in French.\n- Ability to work independently and manage all its documentation (vis, submissions, etc.) without secretariat support.\n- Relationship and sense of service to maintain and develop a portfolio of partners.\n- Driver's license B , necessary for regular trips in French-speaking Switzerland.\nWhat we offer:\n- A service vehicle and a professional telephone provided to facilitate travel.\n- A collaborative working environment within a growing company.\n- Prospects for professional development.\n- A dynamic work environment where your skills and autonomy will be valued.\nIf you are ready to take up the challenge and participate in exciting projects, send your application (CV and cover letter in French) to JobMatch Pro.\nWe look forward to discovering your profile and accompanying you in this new professional adventure!",
+        "de": "Beschreibung\nSchließen Sie sich einem renommierten Unternehmen im Bereich Dichtung in der französischsprachigen Schweiz an. In einem dynamischen Umfeld werden Sie ein wichtiger Akteur in einem engagierten und autonomen technischen Team sein und zur Realisierung verschiedener Projekte auf Wohn-, Tertiär- und Industriestandorten beitragen.\nÜber das Unternehmen:\nFamilienunternehmen, das seit mehr als 40 Jahren in der Abdichtung und Isolierung von Flachdächern tätig ist. Es unterstützt Einzelpersonen, Architekten und Unternehmen mit starkem technischem Know-how, strenger Überwachung von Baustellen und nachhaltiger Ausrichtung, einschließlich durch bewachsene Dächer, Wärmedämmung und Photovoltaik-Lösungen.\nIhre Hauptaufgaben:\n- Festlegung spezifischer Gebote und Gebote durch Analyse von Ausschreibungen und technischen Dateien.\n- Verwaltung der Standortüberwachung: Interventionsplanung, Qualitätskontrolle, Aktualität und Sicherheit.\n- Schreiben Sie alle Verwaltungsdokumente: Post, E-Mails und Berichte unabhängig.\n- Entwickeln Sie Beziehungen zu bestehenden Partnern und identifizieren Sie neue Geschäftsmöglichkeiten.\n- Beaufsichtigen und koordinieren Sie die Arbeit mit Subunternehmern und anderen Gewerken.\n- Nehmen Sie aktiv an Besuchen vor Ort und Folgesitzungen teil.\nIhr Profil:\n- CFC von Sealer, Dachdecker, Eisen oder gleichwertigem Material mit mindestens 5 Jahren Erfahrung in diesem Bereich.\n- Beherrschung der Baubit-Software und gute Kenntnisse der Dichtungssysteme.\n- Gute Schreibfähigkeiten auf Französisch.\n- Fähigkeit, unabhängig zu arbeiten und alle Dokumentationen (Vis, Einreichungen usw.) ohne Sekretariatsunterstützung zu verwalten.\n- Beziehung und Servicegefühl, um ein Portfolio von Partnern zu pflegen und zu entwickeln.\n- Führerschein B, notwendig für regelmäßige Fahrten in der französischsprachigen Schweiz.\nWas wir anbieten:\n- Ein Servicefahrzeug und ein professionelles Telefon zur Erleichterung der Reise.\n- Ein kollaboratives Arbeitsumfeld in einem wachsenden Unternehmen.\n- Perspektiven für die berufliche Entwicklung.\n- Ein dynamisches Arbeitsumfeld, in dem Ihre Fähigkeiten und Autonomie geschätzt werden.\nWenn Sie bereit sind, die Herausforderung anzunehmen und an spannenden Projekten teilzunehmen, senden Sie Ihre Bewerbung (Lebenslauf und Anschreiben auf Französisch) an JobMatch Pro.\nWir freuen uns darauf, Ihr Profil zu entdecken und Sie in diesem neuen professionellen Abenteuer zu begleiten!",
+        "fr": "Description\nRejoignez une entreprise de renom dans le domaine de l'étanchéité en Suisse romande. Dans un environnement dynamique, vous serez un acteur clé d'une équipe technique engagée et autonome, contribuant à la réalisation de projets variés sur des chantiers résidentiels, tertiaires et industriels.\nÀ propos de l'entreprise :\nEntreprise familiale active depuis plus de 40 ans dans les travaux d’étanchéité et d’isolation de toitures plates. Elle accompagne particuliers, architectes et entreprises avec une forte expertise technique, un suivi rigoureux des chantiers et une orientation durable, notamment via les toitures végétalisées, l’isolation thermique et les solutions photovoltaïques.\nVos responsabilités principales :\n- Établir des offres et des soumissions précises en analysant les appels d'offres et les dossiers techniques.\n- Gérer le suivi des chantiers : planification des interventions, contrôle de la qualité, des délais et de la sécurité.\n- Rédiger tous les documents administratifs : courriers, e-mails et rapports en toute autonomie.\n- Développer les relations avec les partenaires existants tout en identifiant de nouvelles opportunités commerciales.\n- Superviser et coordonner les travaux avec les sous-traitants et autres corps de métier.\n- Participer activement aux visites de chantiers et aux réunions de suivi.\nVotre profil :\n- CFC d'étancheur, de couvreur, ferblantier ou équivalent , avec au moins 5 ans d’expérience dans le domaine.\n- Maîtrise du logiciel Baubit et bonne connaissance des systèmes d'étanchéité.\n- Bonnes compétences en rédaction en français.\n- Capacité à travailler de manière autonome et à gérer l’ensemble de sa documentation (devis, soumissions, etc.) sans appui secrétarial.\n- Aisance relationnelle et sens du service pour entretenir et développer un portefeuille de partenaires.\n- Permis de conduire B , nécessaire pour les déplacements réguliers en Suisse romande.\nCe que nous offrons :\n- Un véhicule de service et un téléphone professionnel fournis pour faciliter les déplacements.\n- Un environnement de travail collaboratif au sein d’une entreprise en pleine croissance.\n- Des perspectives de développement professionnel.\n- Un cadre de travail dynamique où vos compétences et votre autonomie seront valorisées.\nSi vous êtes prêt à relever le défi et à participer à des projets passionnants, envoyez votre candidature ( CV et lettre de motivation en français ) à JobMatch Pro.\nNous avons hâte de découvrir votre profil et de vous accompagner dans cette nouvelle aventure professionnelle !"
+      },
+      "location": "Lausanne, VD",
+      "canton": "VD",
+      "url": "https://jobmatchpro.ch/jobs/technicien-en-etancheite",
+      "source": "JobMatch Pro Sàrl Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:39:49.444Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "category": "IT",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-14T14:18:26+01:00",
+      "postedDate": "2026-11-14T14:18:26+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobmatchpro.ch/jobs/technicien-en-etancheite",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "conducteur-de-travaux-en-etancheite-h-f-jobmatch-pro-sarl-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "en": [
+          "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "de": [
+          "conducteur-de-travaux-en-etancheite-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "conducteur-de-travaux-en-etancheite-h-f-jobmatch-pro-sarl-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:51:52.291Z",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 75500,
+          "maxValue": 130500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T22:39:49.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +382,7 @@
       "url": "https://jobmatchpro.ch/jobs/charpentier-ere-5634",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.090Z",
+      "crawledAt": "2026-12-25T22:39:49.443Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -521,7 +435,93 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.090Z",
+      "validThrough": "2027-02-12T22:39:49.443Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "jobmatchpro-ch-15cef1ff3b1f",
+      "slug": "lavoratore-di-produzione-jobmatch-pro-sarl-villeneuve",
+      "slugByLocale": {
+        "it": "lavoratore-di-produzione-jobmatch-pro-sarl-villeneuve",
+        "en": "production-worker-jobmatch-pro-sarl-villeneuve",
+        "de": "produktionsarbeiter-jobmatch-pro-sarl-villeneuve",
+        "fr": "ouvrier-ere-de-production-jobmatch-pro-sarl-villeneuve"
+      },
+      "company": "JobMatch Pro Sàrl",
+      "companyKey": "jobmatchpro-ch",
+      "companyDomain": "jobmatchpro.ch",
+      "title": "Ouvrier(ère) de production",
+      "titleByLocale": {
+        "it": "Lavoratore di produzione",
+        "en": "Production worker",
+        "de": "Produktionsarbeiter",
+        "fr": "Ouvrier(ère) de production"
+      },
+      "description": "Description\nÀ propos de l'entreprise\nEtabli à Villeneuve, notre client est une entreprise familiale reconnue pour son savoir-faire dans la conception et la fabrication d’emballages en carton sur mesure. Elle mise sur la proximité, l’esprit d’équipe et la valorisation de ses collaborateurs pour offrir des solutions de qualité aux secteurs exigeants tels que l’horlogerie, la cosmétique et la chocolaterie.\nDescription du poste\nVous mettez à profit vos compétences en conditionnement et emballage pour assurer la qualité des produits , dans le but de garantir la satisfaction des partenaires .\nMissions clés\n- Effectuer le conditionnement , l’emballage et l’étiquetage des produits finis.\n- Approvisionner les lignes de production en matières premières.\n- Réaliser des contrôles de qualité pour assurer la conformité des produits.\nMissions ponctuelles\n- Participer à des tâches de manutention et de préparation de commandes.\n- Nettoyer et maintenir l’espace de travail dans un état irréprochable.\nProfil recherché\n- Première expérience réussie en conditionnement, emballage ou production .\n- Bonne dextérité manuelle et rapidité d'exécution.\n- Fiabilité, rigueur et goût pour le travail en équipe.\nNous vous offrons\n- Une mission temporaire longue durée avec perspectives de stabilité.\n- Un cadre de travail agréable sur la Riviera.\n- Une intégration dans une entreprise dynamique .",
+      "descriptionByLocale": {
+        "it": "Designazione\nInformazioni sull'azienda\nFondato a Villeneuve, il nostro cliente è un'azienda a conduzione familiare conosciuta per la sua competenza nella progettazione e produzione di imballaggi in cartone personalizzati. Si basa sulla vicinanza, lo spirito di squadra e la valorizzazione dei suoi dipendenti per offrire soluzioni di qualità a settori esigenti come l'orologeria, la cosmetica e la cioccolata.\nDescrizione del post\nUsa le tue capacità di confezionamento e confezionamento per garantire la qualità del prodotto, al fine di garantire la soddisfazione del partner.\nMissioni chiave\n- Imballaggio, pacchetto ed etichetta prodotti finiti.\n- Approva le linee di produzione di materie prime.\n- Condurre controlli di qualità per garantire la conformità del prodotto.\nMissioni specifiche\n- Partecipa alle attività di gestione e preparazione degli ordini.\n- Pulire e mantenere lo spazio di lavoro in uno stato impeccabile.\nProfilo ricercato\n- Prima esperienza di successo nell'imballaggio, nell'imballaggio o nella produzione.\n- Buona destrezza manuale e velocità di esecuzione.\n- Affidabilità, rigore e gusto per il lavoro di squadra.\nVi offriamo\n- Una missione temporanea a lungo termine con prospettive di stabilità.\n- Un piacevole ambiente di lavoro sulla Riviera.\n- Integrazione in un'impresa dinamica .",
+        "en": "Description\nAbout the company\nEstablished in Villeneuve, our customer is a family-owned company known for its expertise in the design and manufacture of custom cardboard packaging. It relies on proximity, team spirit and the valorization of its employees to offer quality solutions to demanding sectors such as watchmaking, cosmetics and chocolatemaking.\nDescription of post\nYou use your packaging and packaging skills to ensure product quality, with the aim of ensuring partner satisfaction.\nKey missions\n- Pack, package and label finished products.\n- Approve production lines of raw materials.\n- Conduct quality controls to ensure product compliance.\nSpecific missions\n- Participate in handling and order preparation tasks.\n- Clean and maintain workspace in an impeccable state.\nProfile sought\n- First successful experience in packaging, packaging or production.\n- Good manual dexterity and speed of execution.\n- Reliability, rigor and taste for teamwork.\nWe offer you\n- A long-term temporary mission with prospects for stability.\n- A pleasant working environment on the Riviera.\n- Integration into a dynamic enterprise .",
+        "de": "Beschreibung\nÜber das Unternehmen\nUnser Kunde mit Sitz in Villeneuve ist ein Familienunternehmen, das für seine Expertise in der Gestaltung und Herstellung von kundenspezifischen Kartonverpackungen bekannt ist. Es setzt auf Nähe, Teamgeist und die Aufwertung seiner Mitarbeiter, um anspruchsvollen Sektoren wie Uhrmacherei, Kosmetik und Schokoladenherstellung qualitativ hochwertige Lösungen anzubieten.\nBeschreibung der Post\nSie nutzen Ihre Verpackungen und Verpackungskenntnisse, um die Produktqualität zu gewährleisten, mit dem Ziel, die Zufriedenheit der Partner zu gewährleisten.\nSchlüsselmissionen\n- Fertigprodukte verpacken, verpacken und kennzeichnen.\n- Genehmigung von Produktionslinien für Rohstoffe.\n- Durchführung von Qualitätskontrollen zur Gewährleistung der Produktkonformität.\nBesondere Missionen\n- Beteiligen Sie sich an Bearbeitungs- und Auftragsvorbereitungsaufgaben.\n- Reinigen und pflegen Sie den Arbeitsbereich in einem einwandfreien Zustand.\nProfil gesucht\n- Erste erfolgreiche Erfahrungen in Verpackung, Verpackung oder Produktion.\n- Gute manuelle Geschicklichkeit und Ausführungsgeschwindigkeit.\n- Zuverlässigkeit, Strenge und Geschmack für Teamwork.\nWir bieten Ihnen\n- Eine langfristige temporäre Mission mit Perspektiven für Stabilität.\n- Ein angenehmes Arbeitsumfeld an der Riviera.\n- Integration in ein dynamisches Unternehmen.",
+        "fr": "Description\nÀ propos de l'entreprise\nEtabli à Villeneuve, notre client est une entreprise familiale reconnue pour son savoir-faire dans la conception et la fabrication d’emballages en carton sur mesure. Elle mise sur la proximité, l’esprit d’équipe et la valorisation de ses collaborateurs pour offrir des solutions de qualité aux secteurs exigeants tels que l’horlogerie, la cosmétique et la chocolaterie.\nDescription du poste\nVous mettez à profit vos compétences en conditionnement et emballage pour assurer la qualité des produits , dans le but de garantir la satisfaction des partenaires .\nMissions clés\n- Effectuer le conditionnement , l’emballage et l’étiquetage des produits finis.\n- Approvisionner les lignes de production en matières premières.\n- Réaliser des contrôles de qualité pour assurer la conformité des produits.\nMissions ponctuelles\n- Participer à des tâches de manutention et de préparation de commandes.\n- Nettoyer et maintenir l’espace de travail dans un état irréprochable.\nProfil recherché\n- Première expérience réussie en conditionnement, emballage ou production .\n- Bonne dextérité manuelle et rapidité d'exécution.\n- Fiabilité, rigueur et goût pour le travail en équipe.\nNous vous offrons\n- Une mission temporaire longue durée avec perspectives de stabilité.\n- Un cadre de travail agréable sur la Riviera.\n- Une intégration dans une entreprise dynamique ."
+      },
+      "location": "Villeneuve, VD",
+      "canton": "VD",
+      "url": "https://jobmatchpro.ch/jobs/ouvrier-ere-de-production-3568",
+      "source": "JobMatch Pro Sàrl Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-25T22:39:49.443Z",
+      "addressLocality": "Villeneuve",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1844",
+      "streetAddress": "Villeneuve",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-14T14:18:35+01:00",
+      "postedDate": "2026-11-14T14:18:35+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobmatchpro.ch/jobs/ouvrier-ere-de-production-3568",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+        ],
+        "en": [
+          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+        ],
+        "de": [
+          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:51:52.299Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T22:39:49.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -555,7 +555,7 @@
       "url": "https://jobmatchpro.ch/jobs/paysagiste-cfc-h-f",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.089Z",
+      "crawledAt": "2026-12-25T22:39:49.442Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -608,7 +608,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.089Z",
+      "validThrough": "2027-02-12T22:39:49.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -642,7 +642,7 @@
       "url": "https://jobmatchpro.ch/jobs/disponent",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.089Z",
+      "crawledAt": "2026-12-25T22:39:49.442Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -697,7 +697,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.089Z",
+      "validThrough": "2027-02-12T22:39:49.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -731,7 +731,7 @@
       "url": "https://jobmatchpro.ch/jobs/mecanicien-ne-machines-de-chantier-5633",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.088Z",
+      "crawledAt": "2026-12-25T22:39:49.441Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -784,7 +784,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.088Z",
+      "validThrough": "2027-02-12T22:39:49.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -818,7 +818,7 @@
       "url": "https://jobmatchpro.ch/jobs/peintre-en-batiment-5657",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.088Z",
+      "crawledAt": "2026-12-25T22:39:49.441Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -871,7 +871,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.088Z",
+      "validThrough": "2027-02-12T22:39:49.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -905,7 +905,7 @@
       "url": "https://jobmatchpro.ch/jobs/serrurier-ere-5639",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.087Z",
+      "crawledAt": "2026-12-25T22:39:49.440Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -958,7 +958,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.087Z",
+      "validThrough": "2027-02-12T22:39:49.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -992,7 +992,7 @@
       "url": "https://jobmatchpro.ch/jobs/magasinier-cariste-5585",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.084Z",
+      "crawledAt": "2026-12-25T22:39:49.439Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1045,7 +1045,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.084Z",
+      "validThrough": "2027-02-12T22:39:49.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1079,7 +1079,7 @@
       "url": "https://jobmatchpro.ch/jobs/carreleur-euse-cfc-5635",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.082Z",
+      "crawledAt": "2026-12-25T22:39:49.438Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1132,7 +1132,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.082Z",
+      "validThrough": "2027-02-12T22:39:49.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1166,7 +1166,7 @@
       "url": "https://jobmatchpro.ch/jobs/conducteur-rice-de-travaux-304643",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T10:32:28.079Z",
+      "crawledAt": "2026-12-25T22:39:49.436Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1219,7 +1219,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:32:28.079Z",
+      "validThrough": "2027-02-12T22:39:49.436Z",
       "validThroughSource": "last-observed-window"
     }
   ]

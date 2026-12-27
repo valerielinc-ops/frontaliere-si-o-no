@@ -100,9 +100,9 @@
     },
     "slugByLocale": {
       "it": "collaboratore-trice-service-restaurant-40-concara-domicil-spitex-bern-cdb5634d",
-      "en": "associate-service-restaurant-40-concara-domicil-spitex-bern-bern-77e6a15d",
+      "en": "associate-service-restaurant-40-concara-domicil-spitex-bern-bern",
       "de": "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a",
-      "fr": "collaborateur-trice-service-restaurant-40-concara-domicil-spitex-bern-bern-11de8090"
+      "fr": "collaborateur-trice-service-restaurant-40-concara-domicil-spitex-bern-bern"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-22T11:48:09.124Z",
@@ -111,12 +111,13 @@
         "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a"
       ],
       "en": [
-        "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a",
-        "associate-service-restaurant-40-concara-domicil-spitex-bern-bern"
+        "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a"
       ],
       "fr": [
-        "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a",
-        "collaborateur-trice-service-restaurant-40-concara-domicil-spitex-bern-bern"
+        "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a"
+      ],
+      "de": [
+        "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a"
       ]
     },
     "postalCode": "3004",
@@ -159,21 +160,15 @@
         "collaboratore-trice-service-restaurant-40-concara-domicil-spitex-bern-cdb5634d": "BE"
       },
       "en": {
-        "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a": "BE",
-        "associate-service-restaurant-40-concara-domicil-spitex-bern-bern-77e6a15d": "BE"
+        "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a": "BE"
       },
       "de": {
         "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a": "BE"
       },
       "fr": {
-        "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a": "BE",
-        "collaborateur-trice-service-restaurant-40-concara-domicil-spitex-bern-bern-11de8090": "BE"
+        "mitarbeiter-in-service-restaurant-40-concara-bern-947d173a": "BE"
       }
-    },
-    "previousSlugs": [
-      "associate-service-restaurant-40-concara-domicil-spitex-bern-bern",
-      "collaborateur-trice-service-restaurant-40-concara-domicil-spitex-bern-bern"
-    ]
+    }
   },
   {
     "id": "concara-76dc402860da",

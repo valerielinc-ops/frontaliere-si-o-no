@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gemeinde-st-moritz",
-  "assembledAt": "2026-12-26T10:48:47.662Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-24T22:53:15.770Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "gemeinde-st-moritz-26220aaafb72",
@@ -34,7 +34,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/gemeindepolizist-100-m-w-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:48:37.833Z",
+      "crawledAt": "2026-12-24T22:53:03.988Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -108,7 +108,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:48:37.833Z",
+      "validThrough": "2027-01-23T22:53:03.988Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -142,7 +142,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:48:36.152Z",
+      "crawledAt": "2026-12-24T22:53:02.349Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -193,7 +193,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:48:36.152Z",
+      "validThrough": "2027-03-02T22:53:02.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -227,7 +227,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/praktikantin-touristische-infrastrukturen-100-befristet-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:48:34.436Z",
+      "crawledAt": "2026-12-24T22:53:00.314Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -245,9 +245,6 @@
       "applyUrl": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/praktikantin-touristische-infrastrukturen-100-befristet-1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
@@ -259,6 +256,9 @@
           "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
         ]
       },
+      "previousSlugs": [
+        "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch"
+      ],
       "firstSeenAt": "2026-12-24T11:18:56.741Z",
       "salaryMin": 29000,
       "salaryMax": 43300,
@@ -276,7 +276,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:48:34.436Z",
+      "validThrough": "2027-03-24T22:53:00.314Z",
       "validThroughSource": "last-observed-window"
     }
   ]

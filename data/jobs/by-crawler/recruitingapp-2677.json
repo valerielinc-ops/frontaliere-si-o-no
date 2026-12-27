@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-2677",
-  "assembledAt": "2026-12-26T10:19:49.842Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-25T10:32:15.938Z",
+  "runId": "179818921829969820",
   "jobs": [
     {
       "id": "recruitingapp-2677-b1e84cb2af91",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:40.247Z",
+      "crawledAt": "2026-12-25T10:32:06.812Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:19:40.247Z",
+      "validThrough": "2027-02-24T10:32:06.812Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:39.945Z",
+      "crawledAt": "2026-12-25T10:32:06.509Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -203,8 +203,9 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:19:39.945Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-02-25T10:32:06.509Z",
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "recruitingapp-2677-63bacefcb175",
@@ -237,7 +238,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2034/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:39.643Z",
+      "crawledAt": "2026-12-25T10:32:06.205Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -291,7 +292,7 @@
       "postalCode": "7320",
       "streetAddress": "Sargans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:19:39.643Z",
+      "validThrough": "2027-03-19T10:32:06.205Z",
       "validThroughSource": "last-observed-window"
     }
   ]

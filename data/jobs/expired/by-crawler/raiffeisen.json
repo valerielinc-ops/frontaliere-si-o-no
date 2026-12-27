@@ -30,6 +30,8 @@
     "expiredAt": "2026-12-25T10:39:27.077Z",
     "previousSlugs": [
       "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf-bf859add",
+      "employee-credit-management-m-f-d-raiffeisen-niederrohrdorf-3d082436",
+      "gestion-du-credit-aux-employes-h-f-d-raiffeisen-niederrohrdorf-311e026d",
       "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf",
       "employee-credit-management-m-f-d-raiffeisen-niederrohrdorf",
       "gestion-du-credit-aux-employes-h-f-d-raiffeisen-niederrohrdorf"
@@ -37,27 +39,22 @@
     "previousSlugsByLocale": {
       "it": [
         "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf-bf859add",
-        "employee-credit-management-m-f-d-raiffeisen-niederrohrdorf",
-        "gestion-du-credit-aux-employes-h-f-d-raiffeisen-niederrohrdorf",
         "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf"
       ],
       "en": [
-        "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf-bf859add",
         "employee-credit-management-m-f-d-raiffeisen-niederrohrdorf-3d082436",
-        "gestion-du-credit-aux-employes-h-f-d-raiffeisen-niederrohrdorf",
+        "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf-bf859add",
         "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf",
         "employee-credit-management-m-f-d-raiffeisen-niederrohrdorf"
       ],
       "fr": [
-        "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf-bf859add",
         "gestion-du-credit-aux-employes-h-f-d-raiffeisen-niederrohrdorf-311e026d",
-        "employee-credit-management-m-f-d-raiffeisen-niederrohrdorf",
+        "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf-bf859add",
         "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf",
         "gestion-du-credit-aux-employes-h-f-d-raiffeisen-niederrohrdorf"
       ],
       "de": [
-        "employee-credit-management-m-f-d-raiffeisen-niederrohrdorf",
-        "gestion-du-credit-aux-employes-h-f-d-raiffeisen-niederrohrdorf"
+        "mitarbeiter-kreditmanagement-w-m-d-raiffeisen-niederrohrdorf-bf859add"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -690,6 +687,9 @@
         "kundenberater-basisprodukte-w-m-d-raiffeisen-volketswil-5a17614f"
       ],
       "fr": [
+        "kundenberater-basisprodukte-w-m-d-raiffeisen-volketswil-5a17614f"
+      ],
+      "de": [
         "kundenberater-basisprodukte-w-m-d-raiffeisen-volketswil-5a17614f"
       ]
     },
@@ -8719,16 +8719,14 @@
       "kundenberater-in-mit-fokus-kundenentwicklung-m-w-d-raiffeisen-zurzach-98697319",
       "consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach",
       "customer-advisor-with-a-focus-on-customer-development-m-f-d-raiffeisen-zurzach",
-      "conseiller-ere-a-la-clientele-axe-e-sur-le-developpement-de-la-clientele-h-f-d-raiffeisen-zurzach",
-      "consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9"
+      "conseiller-ere-a-la-clientele-axe-e-sur-le-developpement-de-la-clientele-h-f-d-raiffeisen-zurzach"
     ],
     "previousSlugsByLocale": {
       "it": [
         "kundenberater-in-mit-fokus-kundenentwicklung-m-w-d-raiffeisen-zurzach-98697319",
         "consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-92ab79026a",
         "consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach",
-        "kundenberater-in-mit-fokus-kundenentwicklung-m-w-d-raiffeisen-zurzach",
-        "consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9"
+        "kundenberater-in-mit-fokus-kundenentwicklung-m-w-d-raiffeisen-zurzach"
       ],
       "en": [
         "kundenberater-in-mit-fokus-kundenentwicklung-m-w-d-raiffeisen-zurzach",
@@ -8783,32 +8781,6 @@
         "sourceIdentity": "url:https://jobs.raiffeisen.ch/offene-stellen/kundenberater-in-mit-fokus-kundenentwicklung-m-w-d/bdcb423d-ff90-4261-a2b5-0d675f6f5b30",
         "firstSeenAt": "2026-10-26T09:41:27.425Z",
         "title": "Kundenberater*in mit Fokus Kundenentwicklung (m/w/d)"
-      }
-    ],
-    "routeOwners": [
-      {
-        "locale": "it",
-        "slug": "consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9",
-        "path": "/cerca-lavoro-ticino/consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9",
-        "canton": "TI"
-      },
-      {
-        "locale": "en",
-        "slug": "consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9",
-        "path": "/en/find-jobs-aargau/consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9",
-        "canton": "AG"
-      },
-      {
-        "locale": "de",
-        "slug": "consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9",
-        "path": "/de/jobs-im-aargau/consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9",
-        "canton": "AG"
-      },
-      {
-        "locale": "fr",
-        "slug": "consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9",
-        "path": "/fr/trouver-emploi-argovie/consulente-clienti-con-focus-sullo-sviluppo-della-clientela-m-f-d-raiffeisen-zurzach-163d3831e9",
-        "canton": "AG"
       }
     ]
   },
