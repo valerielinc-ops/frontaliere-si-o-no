@@ -23,7 +23,9 @@ import {
   validatePublishedArticleSitemapRelease,
 } from '../scripts/lib/published-article-sitemap-release.mjs';
 import {
+  collectTransitHreflangSlugs,
   frontierOf,
+  hasHreflangSlugOwnerOrInTransit,
   parseSitemapEntries,
   partitionStaleUrls,
 } from './helpers/sitemapTransitWindow';
@@ -157,6 +159,7 @@ function registerHreflangIntegrityChecks(opts: {
   articleIds: readonly string[];
   slugs: Record<string, Record<string, string>>;
   reverseRegistries?: ArticleSlugRegistry[];
+  transitHreflangSlugs?: ReadonlyMap<string, ReadonlySet<string>>;
   // Article IDs intentionally absent from this sitemap (canonical-override
   // shadowed variants, fully edge-retired rows, or index-excluded rows) —
   // excluded from the "every article has a hreflang alternate" forward check
@@ -171,8 +174,10 @@ function registerHreflangIntegrityChecks(opts: {
     articleIds,
     slugs,
     reverseRegistries = [],
+    transitHreflangSlugs,
     skipForwardCheckIds,
   } = opts;
+  const allowedTransitHreflangSlugs = transitHreflangSlugs ?? new Map();
 
   for (const locale of ALT_LOCALES) {
     const hreflangSlugs = extractHreflangSlugs(sitemapXml, section, locale);
@@ -185,12 +190,17 @@ function registerHreflangIntegrityChecks(opts: {
       expect(conflicts, JSON.stringify(conflicts)).toEqual([]);
     });
 
-    describe(`every ${sitemapLabel} ${locale} hreflang alternate maps to a real article`, () => {
+    describe(`every ${sitemapLabel} ${locale} hreflang alternate maps to a real article or is in transit`, () => {
       for (const slug of hreflangSlugs) {
         it(`[${locale}] slug "${slug}" → has article ID`, () => {
           expect(
-            localeSlugToArticleId.has(slug),
-            `${sitemapLabel} hreflang[${locale}] references ${hreflangBase(section, locale)}${slug}/ but no slug map entry has this ${locale} slug`
+            hasHreflangSlugOwnerOrInTransit({
+              locale,
+              slug,
+              articleIdBySlug: localeSlugToArticleId,
+              transitHreflangSlugs: allowedTransitHreflangSlugs,
+            }),
+            `${sitemapLabel} hreflang[${locale}] references ${hreflangBase(section, locale)}${slug}/ but no slug map entry has this ${locale} slug and it is outside the producer transit window`
           ).toBe(true);
         });
       }
@@ -218,14 +228,16 @@ function registerSitemapTransitWindowChecks(opts: {
   sitemapXml: string;
   registries: readonly ArticleSlugRegistry[];
   registryFrontier: string | undefined;
-}): void {
+}): ReadonlyMap<string, ReadonlySet<string>> {
   const { section, sitemapLabel, sitemapXml, registries, registryFrontier } = opts;
-  const { reported, inTransit } = partitionStaleUrls({
+  const patterns = articleUrlPatterns(section);
+  const { reported, inTransit, inTransitUrls } = partitionStaleUrls({
     entries: parseSitemapEntries(sitemapXml),
     validSlugs: buildValidLocaleSlugSets(registries),
-    patterns: articleUrlPatterns(section),
+    patterns,
     registryFrontier,
   });
+  const transitHreflangSlugs = collectTransitHreflangSlugs(inTransitUrls, patterns);
   if (inTransit.length > 0) {
     console.info(
       '[sitemap-slug-integrity] ' + inTransit.length + ' ' + section
@@ -245,6 +257,7 @@ function registerSitemapTransitWindowChecks(opts: {
       });
     });
   }
+  return transitHreflangSlugs;
 }
 
 function registerPublishedSitemapRouteChecks(opts: {
@@ -550,7 +563,7 @@ describe('Blog sitemap slug integrity', () => {
 });
 
 describe('Blog sitemap hreflang alternate integrity (EN/DE/FR)', () => {
-  registerSitemapTransitWindowChecks({
+  const transitHreflangSlugs = registerSitemapTransitWindowChecks({
     section: 'frontaliere',
     sitemapLabel: 'sitemap-blog.xml',
     sitemapXml: blogSitemap,
@@ -567,6 +580,7 @@ describe('Blog sitemap hreflang alternate integrity (EN/DE/FR)', () => {
     articleIds: ALL_BLOG_ARTICLE_IDS,
     slugs: BLOG_SLUGS,
     reverseRegistries: publishedBlogReverseRegistries,
+    transitHreflangSlugs,
     skipForwardCheckIds: blogSitemapExcludedArticleIds,
   });
 });
@@ -763,7 +777,7 @@ describe('Swiss article sitemap slug integrity', () => {
 });
 
 describe('Swiss article sitemap hreflang alternate integrity (EN/DE/FR)', () => {
-  registerSitemapTransitWindowChecks({
+  const transitHreflangSlugs = registerSitemapTransitWindowChecks({
     section: 'svizzera',
     sitemapLabel: 'sitemap-blog-ch.xml',
     sitemapXml: swissSitemap,
@@ -780,6 +794,7 @@ describe('Swiss article sitemap hreflang alternate integrity (EN/DE/FR)', () => 
     articleIds: ALL_SWISS_ARTICLE_IDS,
     slugs: SWISS_SLUGS,
     reverseRegistries: publishedSwissReverseRegistries,
+    transitHreflangSlugs,
     skipForwardCheckIds: swissSitemapExcludedArticleIds,
   });
 });
