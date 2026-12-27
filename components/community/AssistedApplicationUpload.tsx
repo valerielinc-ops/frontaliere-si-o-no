@@ -6,7 +6,8 @@ import { AssistedApplicationLegalLinks } from '@/components/community/AssistedAp
 import { AssistedApplicationEmployerResponse } from '@/components/community/AssistedApplicationEmployerResponse';
 import { parseEmployerResponse, parseEmployerResponseTimeline } from '@/services/assistedApplicationEmployerResponse';
 import { buildPath } from '@/services/router';
-import SumUpPaymentWidget from '@/components/community/SumUpPaymentWidget';
+import { SumUpPaymentSheet } from '@/components/community/SumUpPaymentWidget';
+import AssistedApplicationCardPanel from '@/components/community/AssistedApplicationCardPanel';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
 import { trackAssistedApplicationCompletionOnce } from '@/services/assistedApplicationCompletionTracking';
 import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '@/functions/src/assistedApplicationConstants.js';
@@ -17,6 +18,8 @@ import { getAssistedPaymentResponseShape } from '@/services/assistedApplicationR
 import { loadUserCvProfile } from '@/services/profileFirestore';
 import { reuseCandidateProfileCvForAssistedApplication } from '@/services/candidateJobProfile';
 import {
+  clearLocalAssistedApplicationPaymentAttempt,
+  markAssistedApplicationPaymentAttempt,
   getAssistedApplicationPaymentRecoveryErrorCode,
   resumeAssistedApplicationPayment,
 } from '@/services/assistedApplicationPaymentRecovery';
@@ -232,13 +235,22 @@ export default function AssistedApplicationUpload({
   const [cvFileName, setCvFileName] = useState<string | null>(null);
   const [submitBusy, setSubmitBusy] = useState(false);
   const [paymentResumeBusy, setPaymentResumeBusy] = useState(false);
-  const [sumUpPayment, setSumUpPayment] = useState<{ checkoutId: string; orderId: string; amountCents?: number } | null>(null);
+  const [sumUpPayment, setSumUpPayment] = useState<{
+    checkoutId: string;
+    orderId: string;
+    amountCents?: number;
+    user: { uid?: string; getIdToken: () => Promise<string> };
+  } | null>(null);
   const [sumUpPaymentBusy, setSumUpPaymentBusy] = useState(false);
+  const [sumUpPaymentRecoveryStatus, setSumUpPaymentRecoveryStatus] = useState<'idle' | 'checking' | 'pending'>('idle');
+  const [sumUpPaymentWidgetResetKey, setSumUpPaymentWidgetResetKey] = useState(0);
+  const sumUpPaymentSubmissionLockRef = useRef(false);
   const [sumUpPaymentError, setSumUpPaymentError] = useState<string | null>(null);
   const cvInputRef = useRef<HTMLInputElement>(null);
   const paymentCompletionTracked = useRef(false);
   const autoResumedOrder = useRef<string | null>(null);
   const paymentResumeInFlight = useRef(false);
+  const sumUpPaymentRecoveryCheckInFlight = useRef(false);
   const mounted = useRef(true);
   const pendingCheckoutWindow = useRef<Window | null>(null);
   const sumUpResponseIsActive = useRef<((payment: unknown) => boolean) | null>(null);
@@ -458,19 +470,74 @@ export default function AssistedApplicationUpload({
         closePaymentWindow(checkoutWindow);
         return;
       }
-      const result = await resumeAssistedApplicationPayment(orderId, currentUser);
+      const isSumUpOrder = order?.paymentProvider === 'sumup' || Boolean(order?.sumupCheckoutId);
+      if (isSumUpOrder) {
+        if (!order?.sumupCheckoutId) throw new Error('payment_processing');
+        sumUpPaymentSubmissionLockRef.current = true;
+        setSumUpPaymentRecoveryStatus('checking');
+      }
+      let result = await resumeAssistedApplicationPayment(orderId, currentUser, isSumUpOrder ? {
+        verifyPaymentStatus: true,
+        expectedCheckoutId: order?.sumupCheckoutId,
+      } : {});
+      // The existing order CTA is the explicit retry action. Only a server-confirmed EXPIRED checkout
+      // may open its replacement; FAILED and unknown states stay blocked.
+      if (source === 'manual' && result.status === 'terminal' && result.terminalStatus === 'EXPIRED'
+        && result.paymentProvider === 'sumup' && result.checkoutId === order?.sumupCheckoutId) {
+        result = await resumeAssistedApplicationPayment(orderId, currentUser, {
+          verifyPaymentStatus: true,
+          retryTerminalCheckout: true,
+          expectedCheckoutId: result.checkoutId,
+        });
+      }
       if (!isActive() || auth.currentUser?.uid !== currentUser.uid) { closePaymentWindow(checkoutWindow); return; }
       pendingCheckoutWindow.current = null;
       if (result.status === 'paid') {
+        if (order?.paymentProvider === 'sumup' || order?.sumupCheckoutId) {
+          clearLocalAssistedApplicationPaymentAttempt(orderId, 'now');
+        }
         closePaymentWindow(checkoutWindow);
+        sumUpPaymentSubmissionLockRef.current = true;
+        setSumUpPaymentRecoveryStatus('idle');
+        setSumUpPaymentBusy(true);
+        setSumUpPayment(null);
         await refreshOrder();
         return;
       }
+      if (result.status === 'pending') {
+        closePaymentWindow(checkoutWindow);
+        sumUpResponseIsActive.current = null;
+        sumUpPaymentSubmissionLockRef.current = true;
+        setSumUpPaymentRecoveryStatus('pending');
+        setSumUpPayment(null);
+        setSumUpPaymentBusy(false);
+        setSumUpPaymentError(null);
+        setError(t('jobBoard.assisted.paymentProcessing'));
+        return;
+      }
+
+      if (result.status === 'terminal') {
+        closePaymentWindow(checkoutWindow);
+        sumUpResponseIsActive.current = null;
+        sumUpPaymentSubmissionLockRef.current = true;
+        setSumUpPaymentRecoveryStatus('pending');
+        setSumUpPayment(null);
+        setSumUpPaymentBusy(false);
+        setSumUpPaymentError(null);
+        setError(t('jobBoard.assisted.paymentProcessing'));
+        return;
+      }
+
       if (result.paymentProvider === 'sumup' && result.checkoutId) {
         closePaymentWindow(checkoutWindow);
-        const payment = { checkoutId: result.checkoutId, orderId, amountCents: result.amountCents };
+        clearLocalAssistedApplicationPaymentAttempt(orderId, 'now');
+        const payment = { checkoutId: result.checkoutId, orderId, amountCents: result.amountCents, user: currentUser };
         sumUpResponseIsActive.current = (candidate) => candidate === payment && isActive()
           && auth.currentUser?.uid === currentUser.uid;
+        sumUpPaymentSubmissionLockRef.current = false;
+        setSumUpPaymentRecoveryStatus('idle');
+        setSumUpPaymentBusy(false);
+        setSumUpPaymentWidgetResetKey((key) => key + 1);
         setSumUpPayment(payment);
         setSumUpPaymentError(null);
         return;
@@ -495,6 +562,13 @@ export default function AssistedApplicationUpload({
     } catch (resumeError) {
       closePaymentWindow(checkoutWindow);
       if (!isActive()) return;
+      if (order?.paymentProvider === 'sumup' || order?.sumupCheckoutId) {
+        sumUpPaymentSubmissionLockRef.current = true;
+        setSumUpPaymentRecoveryStatus('pending');
+        sumUpResponseIsActive.current = null;
+        setSumUpPayment(null);
+        setSumUpPaymentBusy(false);
+      }
       const code = getAssistedApplicationPaymentRecoveryErrorCode(resumeError);
       const messageKey = code === 'job_unavailable'
         ? 'jobBoard.assisted.paymentJobUnavailable'
@@ -532,10 +606,13 @@ export default function AssistedApplicationUpload({
     void handleResumePayment('automatic');
   }, [status, order, orderId, handleResumePayment]);
 
-  const handleSumUpResponse = (type: string) => {
-    if (!sumUpResponseIsActive.current?.(sumUpPayment)) return;
+  const handleSumUpResponse = (type: string, body: unknown, widgetContext?: { checkoutId: string }) => {
+    if (!sumUpPayment || widgetContext?.checkoutId !== sumUpPayment.checkoutId
+      || !sumUpResponseIsActive.current?.(sumUpPayment)) return;
     if (type === 'success') {
       sumUpResponseIsActive.current = null;
+      sumUpPaymentSubmissionLockRef.current = true;
+      setSumUpPaymentRecoveryStatus('idle');
       setSumUpPaymentBusy(true);
       setSumUpPaymentError(null);
       // The widget callback is not the source of truth: the webhook updates
@@ -545,15 +622,96 @@ export default function AssistedApplicationUpload({
       void refreshOrder();
       return;
     }
-    if (type === 'fail' || type === 'error') {
+    if (type === 'invalid') {
+      // The current panel may correct native validation using its acknowledged marker; keep the order
+      // pending here so another panel instance or a reload cannot inherit that local exception.
+      sumUpPaymentSubmissionLockRef.current = true;
+      setSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);
-      setSumUpPaymentError(t('jobBoard.assisted.paymentResumeError'));
-      setError(t('jobBoard.assisted.paymentResumeError'));
+      setSumUpPaymentError(t('jobBoard.assisted.paymentProcessing'));
+      return;
+    }
+    if (type === 'timeout' || type === 'fail' || type === 'error') {
+      // SumUp's callback is not the order's settlement result. Unmount this
+      // checkout submit stays locked until the order status check confirms retryability.
+      sumUpPaymentSubmissionLockRef.current = true;
+      setSumUpPaymentRecoveryStatus('pending');
+      setSumUpPaymentBusy(false);
+      setError(t('jobBoard.assisted.paymentProcessing'));
     }
   };
 
+  const checkSumUpPaymentStatus = useCallback(async () => {
+    const payment = sumUpPayment;
+    if (!payment || !sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryCheckInFlight.current
+      || !sumUpResponseIsActive.current?.(payment)) return;
+    sumUpPaymentRecoveryCheckInFlight.current = true;
+    setSumUpPaymentRecoveryStatus('checking');
+    setSumUpPaymentError(null);
+    try {
+      const result = await resumeAssistedApplicationPayment(payment.orderId, payment.user, {
+        verifyPaymentStatus: true,
+        expectedCheckoutId: payment.checkoutId,
+      });
+      if (paymentContext.current.orderId !== payment.orderId
+        || (payment.user.uid && paymentContext.current.authUid !== payment.user.uid)
+        || !sumUpResponseIsActive.current?.(payment)) return;
+      if (result.status === 'paid') {
+        clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
+        sumUpResponseIsActive.current = null;
+        setSumUpPayment(null);
+        setSumUpPaymentBusy(true);
+        setSumUpPaymentRecoveryStatus('idle');
+        await refreshOrder();
+        return;
+      }
+      if (result.status === 'pending') {
+        setSumUpPaymentRecoveryStatus('pending');
+        setSumUpPaymentBusy(false);
+        setError(t('jobBoard.assisted.paymentProcessing'));
+        return;
+      }
+      if (result.status === 'terminal') {
+        sumUpResponseIsActive.current = null;
+        setSumUpPayment(null);
+        setSumUpPaymentBusy(false);
+        setSumUpPaymentRecoveryStatus('pending');
+        setError(t('jobBoard.assisted.paymentProcessing'));
+        return;
+      }
+      if (result.paymentProvider === 'sumup' && result.status === 'open'
+        && result.recoveryState === 'retryable' && result.checkoutId) {
+        clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
+        setSumUpPayment((current) => current?.orderId === payment.orderId
+          ? { ...current, checkoutId: result.checkoutId as string, amountCents: result.amountCents ?? current.amountCents }
+          : current);
+        sumUpResponseIsActive.current = null;
+        sumUpPaymentSubmissionLockRef.current = false;
+        setSumUpPaymentRecoveryStatus('idle');
+        setSumUpPaymentBusy(false);
+        setSumUpPaymentWidgetResetKey((key) => key + 1);
+        setError(null);
+        return;
+      }
+      setSumUpPaymentRecoveryStatus('pending');
+      setSumUpPaymentBusy(false);
+    } catch {
+      setSumUpPaymentRecoveryStatus('pending');
+      setSumUpPaymentBusy(false);
+      setError(t('jobBoard.assisted.paymentProcessing'));
+    } finally {
+      sumUpPaymentRecoveryCheckInFlight.current = false;
+    }
+  }, [refreshOrder, sumUpPayment, sumUpPaymentRecoveryStatus, t]);
+
   const closeSumUpPayment = () => {
     if (sumUpPaymentBusy) return;
+    if (sumUpPaymentSubmissionLockRef.current && sumUpPaymentRecoveryStatus !== 'idle') {
+      sumUpResponseIsActive.current = null;
+      setSumUpPayment(null);
+      setSumUpPaymentBusy(false);
+      return;
+    }
     sumUpResponseIsActive.current = null;
     setSumUpPayment(null);
     setSumUpPaymentError(null);
@@ -1124,21 +1282,50 @@ export default function AssistedApplicationUpload({
         )}
       </section>
       {sumUpPayment && !paymentBlocked && order?.submissionStatus !== 'withdrawn' && (
-        <SumUpPaymentWidget
-          checkoutId={sumUpPayment.checkoutId}
-          locale={locale}
-          amountCents={sumUpPayment.amountCents ?? (chargeFailed ? onSubmissionAmountCents : order?.expectedAmountCents)}
-          title={t('jobBoard.assisted.paymentTitle')}
-          compact
-          onResponse={handleSumUpResponse}
-          onError={() => {
-            setSumUpPaymentError(t('jobBoard.assisted.paymentResumeError'));
-            setError(t('jobBoard.assisted.paymentResumeError'));
-          }}
-          onClose={closeSumUpPayment}
-          error={sumUpPaymentError}
-          busy={sumUpPaymentBusy}
-        />
+        <SumUpPaymentSheet onClose={closeSumUpPayment} busy={sumUpPaymentBusy || sumUpPaymentSubmissionLockRef.current}>
+          <AssistedApplicationCardPanel
+            option="now"
+            checkoutId={sumUpPayment.checkoutId}
+            locale={locale}
+            amountCents={sumUpPayment.amountCents ?? (chargeFailed ? onSubmissionAmountCents : order?.expectedAmountCents)}
+            onResponse={handleSumUpResponse}
+            onError={() => {
+              if (sumUpPaymentSubmissionLockRef.current) {
+                setSumUpPaymentRecoveryStatus('pending');
+                setSumUpPaymentBusy(false);
+              }
+              setSumUpPaymentError(t('jobBoard.assisted.paymentResumeError'));
+              setError(t('jobBoard.assisted.paymentResumeError'));
+            }}
+            onCheckPayment={checkSumUpPaymentStatus}
+            paymentCheckStatus={sumUpPaymentRecoveryStatus}
+            widgetResetKey={sumUpPaymentWidgetResetKey}
+            onSubmitStart={async (widgetContext) => {
+              if (!widgetContext || widgetContext.checkoutId !== sumUpPayment.checkoutId
+                || sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryStatus !== 'idle') return false;
+              sumUpPaymentSubmissionLockRef.current = true;
+              setSumUpPaymentRecoveryStatus('checking');
+              setSumUpPaymentBusy(true);
+              setSumUpPaymentError(null);
+              try {
+                await markAssistedApplicationPaymentAttempt(
+                  sumUpPayment.orderId, sumUpPayment.checkoutId, 'now', locale, sumUpPayment.user,
+                );
+                return true;
+              } catch {
+                sumUpPaymentSubmissionLockRef.current = true;
+                setSumUpPaymentRecoveryStatus('pending');
+                setSumUpPaymentBusy(false);
+                setSumUpPaymentError(t('jobBoard.assisted.paymentProcessing'));
+                setError(t('jobBoard.assisted.paymentProcessing'));
+                return false;
+              }
+            }}
+            onClose={closeSumUpPayment}
+            error={sumUpPaymentError}
+            busy={sumUpPaymentBusy || sumUpPaymentSubmissionLockRef.current}
+          />
+        </SumUpPaymentSheet>
       )}
     </main>
   );

@@ -277,22 +277,57 @@ export async function splitClosedJyskJobs(jobs, listedUrls, {
   const kept = [];
   const closed = [];
   const live = [];
+  const verdicts = new Map();
   let blocked = false;
   for (const job of jobs) {
     if (listed.has(job.url)) live.push(job);
-    else if (!blocked) {
-      await wait(JYSK_CLOSURE_GAP_MS);
-      const { state, reason } = await probe(job);
-      if (state === 'closed') {
+    else if (isExactJyskDetailUrl(job.url)) {
+      if (!blocked && !verdicts.has(job.url)) {
+        await wait(JYSK_CLOSURE_GAP_MS);
+        const verdict = await probe(job);
+        verdicts.set(job.url, verdict.state);
+        blocked = String(verdict.reason).startsWith('blocked-');
+      }
+      if (verdicts.get(job.url) === 'closed') {
         closed.push(job);
         continue;
       }
-      if (state === 'open') live.push(job);
-      blocked = String(reason).startsWith('blocked-');
+      if (verdicts.get(job.url) === 'open') live.push(job);
     }
     kept.push(job);
   }
   return { kept, closed, live };
+}
+
+function isExactJyskDetailUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.origin === `https://${JYSK_HOST}` && !url.username && !url.password
+      && !url.search && !url.hash && /^\/offene-stellen\/[^/]+\/?$/.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+export function jyskCrawlSeeds(listedUrls, confirmedLiveJobs) {
+  return [...new Set([...listedUrls, ...confirmedLiveJobs.map(({ url }) => url)])];
+}
+
+export async function crawlWithJyskSeeds(
+  listedUrls,
+  crawlUrls,
+  { persist = ensureAdapterSeedUrls, crawl = runBaseCrawler } = {},
+) {
+  // The temporary crawl can include confirmed open postings off the listing.
+  // Restore the persisted adapter whenever it differs from the listing.
+  try {
+    persist(crawlUrls);
+    return await crawl();
+  } finally {
+    const listingParity = crawlUrls.length === listedUrls.length
+      && crawlUrls.every((url, index) => url === listedUrls[index]);
+    if (!listingParity) persist(listedUrls);
+  }
 }
 
 /* ── Main ──────────────────────────────────────────────────── */
@@ -325,17 +360,18 @@ async function main() {
     return;
   }
 
-  // Step 2: Update the adapter with discovered seed URLs
-  ensureAdapterSeedUrls(detailUrls);
-
   // Snapshot before crawl for diff summary
-    const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(JYSK_KEY, DATA_JOBS).filter(isJyskJob))
+  const beforeJobs = readExistingCrawlerJobs(JYSK_KEY, DATA_JOBS).filter(isJyskJob);
+  const _beforeSnapshot = snapshotJobSlugs(beforeJobs);
+  const checkUnlisted = closureCheckEnabled(JYSK_KEY, { declared: true });
+  const lifecycle = checkUnlisted
+    ? await splitClosedJyskJobs(beforeJobs, detailUrls)
+    : { closed: [], live: [] };
+  const crawlUrls = jyskCrawlSeeds(detailUrls, lifecycle.live);
 
-  // Step 3: Run the base crawler (fetches JSON-LD from detail pages)
-  const crawlResult = await runBaseCrawler();
-  summaryCounts.parsed = Array.isArray(crawlResult?.observedJobs)
-    ? crawlResult.observedJobs.length
-    : null;
+  const crawlResult = await crawlWithJyskSeeds(detailUrls, crawlUrls);
+  const observedJobs = Array.isArray(crawlResult?.observedJobs) ? crawlResult.observedJobs : null;
+  summaryCounts.parsed = observedJobs?.length ?? null;
 
   // Step 3b: Stamp sourceLang on JYSK jobs
   if (fs.existsSync(DATA_JOBS)) {
@@ -371,9 +407,12 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isJyskJob) : [];
-  const { kept, closed, live } = closureCheckEnabled(JYSK_KEY, { declared: true })
-    ? await splitClosedJyskJobs(_sliceJobs, detailUrls)
-    : { kept: _sliceJobs, closed: [], live: [] };
+  const observed = new Set(observedJobs?.map((job) => job?.url).filter(Boolean));
+  const closedUrls = new Set(lifecycle.closed.map(({ url }) => url).filter((url) => !observed.has(url)));
+  const verifiedLiveUrls = new Set(checkUnlisted ? crawlUrls : []);
+  const kept = _sliceJobs.filter(({ url }) => !closedUrls.has(url));
+  const closed = _sliceJobs.filter(({ url }) => closedUrls.has(url));
+  const live = kept.filter(({ url }) => verifiedLiveUrls.has(url));
   if (closed.length > 0) {
     console.log(`  📦 ${closed.length} ad(s) gone from the listing and closed on their own page: archived.`);
     // Archive first: interrupted here, the next run reads the page again and

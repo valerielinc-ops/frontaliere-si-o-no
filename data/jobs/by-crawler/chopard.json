@@ -1,8 +1,78 @@
 {
   "crawlerKey": "chopard",
-  "assembledAt": "2026-12-27T09:12:16.357Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-27T21:11:23.732Z",
+  "runId": "179840527129973421",
   "jobs": [
+    {
+      "id": "chopard-cc64eb02f9cf",
+      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
+      "slugByLocale": {
+        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
+        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
+        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
+        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Constructeur Mouvements (H/F/D)",
+      "titleByLocale": {
+        "it": "Constructeur Mouvements (f/m/d)",
+        "en": "Manufacturer Movements (M/F/D)",
+        "de": "Hersteller Uhrwerke (M/W/D)",
+        "fr": "Constructeur Mouvements (H/F/D)"
+      },
+      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
+      "descriptionByLocale": {
+        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
+        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
+        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
+        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
+      },
+      "location": "Fleurier",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T21:11:12.306Z",
+      "addressLocality": "Fleurier",
+      "addressRegion": "Genève",
+      "streetAddress": "Fleurier",
+      "postalCode": "",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-06",
+      "postedDate": "2026-10-06",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
+      "jobReqId": "2644",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-10-07T09:23:31.807Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-26T21:11:12.306Z",
+      "validThroughSource": "last-observed-window"
+    },
     {
       "id": "chopard-cbc25eff9178",
       "slug": "assistente-esecutivo-di-comunicazione-m-f-chopard-meyrin",
@@ -34,7 +104,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2607?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.302Z",
+      "crawledAt": "2026-12-27T21:11:12.306Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -90,161 +160,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:12:02.302Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-cc64eb02f9cf",
-      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
-      "slugByLocale": {
-        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
-        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
-        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
-        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Constructeur Mouvements (H/F/D)",
-      "titleByLocale": {
-        "it": "Constructeur Mouvements (f/m/d)",
-        "en": "Manufacturer Movements (M/F/D)",
-        "de": "Hersteller Uhrwerke (M/W/D)",
-        "fr": "Constructeur Mouvements (H/F/D)"
-      },
-      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
-      "descriptionByLocale": {
-        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
-        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
-        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
-        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
-      },
-      "location": "Fleurier",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.301Z",
-      "addressLocality": "Fleurier",
-      "addressRegion": "Genève",
-      "streetAddress": "Fleurier",
-      "postalCode": "",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06",
-      "postedDate": "2026-10-06",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "jobReqId": "2644",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-10-07T09:23:31.807Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:12:02.301Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-fe9c0dc7d197",
-      "slug": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
-      "slugByLocale": {
-        "it": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
-        "en": "apprenticeship-jewellery-joaillier-cfc-chopard-meyrin",
-        "de": "lehrling-schmuck-joaillier-cfc-chopard-meyrin",
-        "fr": "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC",
-      "titleByLocale": {
-        "it": "Apprendistato Gioielli-Joaillier CFC",
-        "en": "Apprenticeship Jewellery-Joaillier CFC",
-        "de": "Lehrling Schmuck-Joaillier CFC",
-        "fr": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC"
-      },
-      "description": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®",
-      "descriptionByLocale": {
-        "it": "Informazioni importanti in anticipo: Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento?\n• Offriamo la formazione nel seguente commercio: Gioielli/CWC Gioielli Il lavoro di gioiellieri/gioielli riunisce diverse sfaccettature dalla creazione di oggetti alla creazione di gioielli. Il loro lavoro è fatto utilizzando disegni e/o disegni tecnici. Oltre a comprovate capacità tecniche, la creatività è un elemento chiave di questa professione, permettendo di abbellire l'oggetto lavorato con finezza ed eleganza. Un video esplicativo del mestiere è presentato attraverso il link qui sotto: Apprenti artigiani in gioielli di lusso - Benjamin - Chopard®",
-        "en": "Important information in advance: Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training?\n• We offer training in the following trade: Jewellery/CWC Jewellery The work of jewellers/jewelers brings together different facets from the creation of objects to the creation of jewellery. Their work is done using drawings and/or technical drawings. In addition to proven technical skills, creativity is a key element of this profession, allowing to embellish the object worked with finesse and elegance. An explanatory video of the trade is presented via the link below: Apprenti artisan in luxury jewellery - Benjamin - Chopard®",
-        "de": "Wichtige Informationen vorab: Die Kommunikation über die Nachverfolgung Ihrer Datei erfolgt im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung?\n• Wir bieten Schulungen in folgenden Berufen an: Schmuck / CWC Schmuck Die Arbeit von Juwelieren / Juwelieren vereint verschiedene Facetten von der Schaffung von Objekten bis zur Schaffung von Schmuck. Ihre Arbeit erfolgt unter Verwendung von Zeichnungen und/oder technischen Zeichnungen. Neben bewährten technischen Fähigkeiten ist Kreativität ein Schlüsselelement dieses Berufes, so dass das Objekt mit Finesse und Eleganz verschönert werden kann. Ein erklärendes Video des Handels wird über den folgenden Link präsentiert: Auszubildender in Luxusschmuck - Benjamin - Chopard®",
-        "fr": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®"
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.294Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Produzione / Manifattura",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-13",
-      "postedDate": "2026-10-13",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
-      "jobReqId": "2583",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-        ],
-        "en": [
-          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-        ],
-        "de": [
-          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-10-13T21:17:23.966Z",
-      "salaryMin": 9000,
-      "salaryMax": 16500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 9000,
-          "maxValue": 16500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:12:02.294Z",
+      "validThrough": "2027-01-26T21:11:12.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +194,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.293Z",
+      "crawledAt": "2026-12-27T21:11:12.305Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -328,7 +244,169 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:12:02.293Z",
+      "validThrough": "2027-01-26T21:11:12.305Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-fe9c0dc7d197",
+      "slug": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
+      "slugByLocale": {
+        "it": "apprendistato-gioielli-joaillier-cfc-chopard-meyrin",
+        "en": "apprenticeship-jewellery-joaillier-cfc-chopard-meyrin",
+        "de": "lehrling-schmuck-joaillier-cfc-chopard-meyrin",
+        "fr": "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC",
+      "titleByLocale": {
+        "it": "Apprendistato Gioielli-Joaillier CFC",
+        "en": "Apprenticeship Jewellery-Joaillier CFC",
+        "de": "Lehrling Schmuck-Joaillier CFC",
+        "fr": "Apprenti(e) Bijoutier(ère)-Joaillier(ère) CFC"
+      },
+      "description": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®",
+      "descriptionByLocale": {
+        "it": "Informazioni importanti in anticipo: Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento?\n• Offriamo la formazione nel seguente commercio: Gioielli/CWC Gioielli Il lavoro di gioiellieri/gioielli riunisce diverse sfaccettature dalla creazione di oggetti alla creazione di gioielli. Il loro lavoro è fatto utilizzando disegni e/o disegni tecnici. Oltre a comprovate capacità tecniche, la creatività è un elemento chiave di questa professione, permettendo di abbellire l'oggetto lavorato con finezza ed eleganza. Un video esplicativo del mestiere è presentato attraverso il link qui sotto: Apprenti artigiani in gioielli di lusso - Benjamin - Chopard®",
+        "en": "Important information in advance: Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training?\n• We offer training in the following trade: Jewellery/CWC Jewellery The work of jewellers/jewelers brings together different facets from the creation of objects to the creation of jewellery. Their work is done using drawings and/or technical drawings. In addition to proven technical skills, creativity is a key element of this profession, allowing to embellish the object worked with finesse and elegance. An explanatory video of the trade is presented via the link below: Apprenti artisan in luxury jewellery - Benjamin - Chopard®",
+        "de": "Wichtige Informationen vorab: Die Kommunikation über die Nachverfolgung Ihrer Datei erfolgt im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung?\n• Wir bieten Schulungen in folgenden Berufen an: Schmuck / CWC Schmuck Die Arbeit von Juwelieren / Juwelieren vereint verschiedene Facetten von der Schaffung von Objekten bis zur Schaffung von Schmuck. Ihre Arbeit erfolgt unter Verwendung von Zeichnungen und/oder technischen Zeichnungen. Neben bewährten technischen Fähigkeiten ist Kreativität ein Schlüsselelement dieses Berufes, so dass das Objekt mit Finesse und Eleganz verschönert werden kann. Ein erklärendes Video des Handels wird über den folgenden Link präsentiert: Auszubildender in Luxusschmuck - Benjamin - Chopard®",
+        "fr": "Information importante au préalable : Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Nous vous proposons une formation dans le métier suivant : Bijoutier/Bijoutière CFC Le travail des bijoutiers/bijoutières regroupe différentes facettes allant de la création d'objets à la réalisation de bijoux. Leur travail est réalisé à l'aide de dessins et/ou de plans techniques. En plus de compétences techniques avérées, la créativité est un élément-clé de ce métier, permettant d'embellir l'objet travaillé avec finesse et élégance. Une vidéo explicative du métier est présente via le lien ci-dessous : Apprenti artisan en joaillerie de luxe - Benjamin | Chopard®"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T21:11:12.305Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Produzione / Manifattura",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "intern",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-13",
+      "postedDate": "2026-10-13",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
+      "jobReqId": "2583",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+        ],
+        "en": [
+          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+        ],
+        "de": [
+          "apprenti-e-bijoutier-ere-joaillier-ere-cfc-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-10-13T21:17:23.966Z",
+      "salaryMin": 9000,
+      "salaryMax": 16500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 9000,
+          "maxValue": 16500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-26T21:11:12.305Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-40b35ab83eb5",
+      "slug": "responsabile-fiscale-senior-m-f-chopard-meyrin",
+      "slugByLocale": {
+        "it": "responsabile-fiscale-senior-m-f-chopard-meyrin",
+        "en": "senior-tax-manager-h-f-chopard-meyrin",
+        "de": "senior-tax-manager-h-f-chopard-meyrin",
+        "fr": "senior-tax-manager-h-f-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Senior Tax Manager (H/F)",
+      "titleByLocale": {
+        "it": "Responsabile fiscale senior (M/F)",
+        "en": "Senior Tax Manager (M/F)",
+        "de": "Senior Tax Manager (M/W)",
+        "fr": "Senior Tax Manager (H/F)"
+      },
+      "description": "Mission du poste Nous cherchons un candidat motivé à assumer la responsabilité des aspects fiscaux du groupe Chopard tant pour la fiscalité directe, la problématique des prix de transfert et la fiscalité indirecte (TVA, retenues à la source), soit en assumant la tâche en interne soit en collaborant avec divers consultants externes auxquels nous faisons appel sur le sujet. Tâches principales Elaboration et mise en place de la stratégie fiscale pour le groupe dans son ensemble, analyse, planification et suivi de l’activité de compliance fiscale du groupe Maintenance et mise à jour de la politique des prix de transfert pour le groupe Chopard en s’assurant de la validité de la création de chaine de valeur pour le groupe. Surveillance des évolutions législatives en matière de prix de transfert tant au niveau OCDE que par juridictions concernées. Collaboration avec les consultants afin de coordonner la préparation annuelle de la documentation prix de transfert selon les exigences légales (Master file et Local files) et identifier les pays qui rentrent dans le champ d’application en matière d’obligation de documentation. Gérer les aspects de reporting spécifiques liés aux exigences OCDE, UE et Suisse tels que CBCR et/ou PCBCR reports, DAC(6), DAC (7) etc... BEPS Pillar 2 : planifier, coordonner et mise en place des procédures de collection et de consolidation des données suivi de leur validation. Préparation du reporting (incluant tax packs, calcul des impôts différés) nécessaire aux calculs de l’impôt minimum global et des exemptions applicables (Safe harbour). S’assurer de l’implémentation et de l’exécution des obligations déclaratives et de compliance pour BEPS P2 (enregistrement local, Global Information Return, déclarations locales) Assistance aux diverses entités du groupe dans le cadre des contrôles fiscaux locaux et coordination des intervenants externes sur le dossier Etablissement des déclarations fiscales des entités suisses ayant leur sièges ou succursales dans divers cantons et revue des déclarations fiscales des filiales étrangères en lien avec les équipes locales Gestion des formalités fiscales liées aux distributions de dividende au sein du groupe (formulaires relatifs à l’impôt anticipé et récupération d’impôts étrangers à la source) Assistance aux diverses entités du groupe pour les questions de fiscalité indirecte (TVA, retenues à la source) en collaboration avec nos consultants sur le sujet Maintien d’une veille fiscale pour tous les pays concernés par le groupe Chopard pour les impôts directs et indirects afin de pouvoir anticiper toute modification de réglementation pouvant impacter les obligations de compliance globales et/ou locales Etre le référent spécialiste pour toutes questions fiscales relatives à l’opérationnel en lien avec le business Tâches spécifiques Participation à des missions d’audit interne pour s’assurer de la compliance fiscale de l’entité concernée Contribution à des échanges sur les optimisations des taxes indirectes telles que TVA et droit de douanes avec les personnes en charges en interne et des consultants externes Support fiscal en lien avec des projets de restructurations, transfert d’actifs ou autres",
+      "descriptionByLocale": {
+        "it": "Missione post\n• Stiamo cercando un candidato motivato ad assumerci la responsabilità per gli aspetti fiscali del Gruppo Chopard, sia per la tassazione diretta, il trasferimento dei prezzi e la tassazione indiretta (VAT, ritenuta fiscale), sia assumendo il compito internamente che collaborando con vari consulenti esterni sull'argomento. Sviluppo e attuazione della strategia fiscale per il gruppo nel suo complesso, analisi, pianificazione e monitoraggio dell'attività di compliance fiscale del Gruppo di Manutenzione e aggiornamento della politica di trasferimento dei prezzi per il Gruppo Chopard assicurando la validità della creazione di catena di valore per il gruppo. Monitoraggio degli sviluppi legislativi in materia di prezzi di trasferimento sia nell'OCSE che nelle competenze pertinenti. Collaborazione con i consulenti per coordinare la preparazione annuale della documentazione dei prezzi di trasferimento secondo i requisiti legali (file Master e file locali) e identificare i paesi che rientrano nel campo di applicazione dei requisiti di documentazione. Gestisci specifici aspetti di reportistica relativi ai requisiti OCSE, UE e Svizzera, quali i rapporti CBCR e/o PCBCR, DAC(6), DAC (7) ecc. BEPS Pillar 2: pianificazione, coordinamento e attuazione delle procedure di raccolta e consolidamento dei dati seguite dalla loro convalida. Preparazione della segnalazione (comprese le imposte, il calcolo delle imposte differite) necessaria per il calcolo dell'imposta minima generale e le esenzioni applicabili (Porto di Sicurezza). Assicurare l'attuazione e l'applicazione degli obblighi di reporting e di conformità per BEPS P2 (registrazione locale, Global Information Return, dichiarazioni locali) Assistenza alle varie entità del gruppo nel quadro dei controlli fiscali locali e del coordinamento delle parti interessate esterne sul file Preparazione dei rendimenti fiscali delle entità svizzere con la loro sede o filiali in vari Cantoni e revisione dei rendimenti fiscali delle affiliate estere in relazione alle squadre locali Gestione delle formalità fiscali relative alle distribuzioni dividendi all'interno del gruppo (forme relative alla tassa di anticipo e al recupero delle imposte estere alla fonte) Assistenza ai diversi enti del gruppo in materia fiscale indiretta (VAT, ritenuta alla fonte) in collaborazione con i nostri consulenti sul tema Manutenzione di un orologio fiscale per tutti i paesi interessati dal gruppo Chopard per imposte dirette e indirette al fine di anticipare eventuali modifiche normative che possono incidere sugli obblighi globali e/o di conformità locali Essere lo specialista in tutte le questioni fiscali relative all'operazione in relazione al business Compiti specifici Partecipazione in missioni di audit interno per garantire la conformità fiscale dell'ente interessato Contributo agli scambi sulle ottimizzazioni delle imposte indirette quali IVA e legge doganale con persone in-house e consulenti esterni Supporto fiscale in relazione a progetti di ristrutturazione, trasferimento di beni o altro",
+        "en": "Post mission We are looking for a motivated candidate to take responsibility for the tax aspects of the Chopard Group, both for direct taxation, transfer pricing and indirect taxation (VAT, withholding tax), either by taking on the task internally or by collaborating with various external consultants on the subject. Main tasks Development and implementation of the tax strategy for the group as a whole, analysis, planning and monitoring of the fiscal compliance activity of the Maintenance Group and updating of the transfer pricing policy for the Chopard Group by ensuring the validity of the creation of value chain for the group. Monitoring of legislative developments in transfer pricing at both OECD and relevant jurisdictions. Collaboration with consultants to coordinate the annual preparation of transfer pricing documentation according to legal requirements (Master file and Local files) and identify countries that fall within the scope of documentation requirements. Manage specific reporting aspects related to OECD, EU and Switzerland requirements such as CBCR and/or PCBCR reports, DAC(6), DAC (7) etc. BEPS Pillar 2: planning, coordinating and implementing data collection and consolidation procedures followed by their validation. Preparation of the reporting (including tax packs, calculation of deferred taxes) necessary for the calculation of the overall minimum tax and the applicable exemptions (Safe Harbour). Ensure implementation and enforcement of reporting and compliance obligations for BEPS P2 (local registration, Global Information Return, local declarations) Assistance to the various entities of the group in the framework of local tax controls and coordination of external stakeholders on the file Preparation of tax returns of Swiss entities with their headquarters or branches in various cantons and review of tax returns of foreign affiliates in connection with local teams Management of tax formalities related to dividend distributions within the group (forms relating to advance tax and recovery of foreign taxes at source) Assistance to the various entities of the group on indirect tax matters (VAT, withholding tax) in collaboration with our consultants on the topic Maintenance of a tax watch for all the countries concerned by the Chopard group for direct and indirect taxes in order to anticipate any regulatory changes that may impact overall and/or local compliance obligations Be the specialist in all tax matters related to the operation in connection with the business Specific tasks Participation in internal audit missions to ensure the tax compliance of the entity concerned Contribution to exchanges on the optimizations of indirect taxes such as VAT and customs law with in-house expense persons and external consultants Tax support in connection with restructuring projects, transfer of assets or other",
+        "de": "Nachmission Wir suchen einen motivierten Kandidaten, der die Verantwortung für die steuerlichen Aspekte der Chopard-Gruppe sowohl für die direkte Besteuerung, die Verrechnungspreise als auch für die indirekte Besteuerung (MwSt., Quellensteuer) übernimmt, indem er die Aufgabe intern übernimmt oder mit verschiedenen externen Beratern zu diesem Thema zusammenarbeitet. Hauptaufgaben Entwicklung und Umsetzung der Steuerstrategie für den Konzern als Ganzes, Analyse, Planung und Überwachung der Fiskal-Compliance-Aktivitäten der Maintenance-Gruppe und Aktualisierung der Verrechnungspreispolitik für die Chopard-Gruppe durch Gewährleistung der Gültigkeit der Schaffung einer Wertschöpfungskette für den Konzern. Überwachung der rechtlichen Entwicklungen bei den Verrechnungspreisen sowohl in der OECD als auch in den relevanten Rechtsordnungen. Zusammenarbeit mit Beratern, um die jährliche Erstellung der Verrechnungspreisdokumentation nach den gesetzlichen\n• Anforderungen (Master File und Local Files) zu koordinieren und Länder zu identifizieren, die unter die Dokumentationspflicht fallen. Verwalten Sie spezifische Berichtsaspekte im Zusammenhang mit OECD-, EU- und Schweiz-\n• Anforderungen wie CBCR- und/oder PCBCR-Berichte, DAC(6), DAC (7) usw. BEPS Säule 2: Planung, Koordinierung und Implementierung von Datenerhebungs- und Konsolidierungsverfahren, gefolgt von ihrer Validierung. Vorbereitung der Berichterstattung (einschließlich Steuerpakete, Berechnung der latenten Steuern), die für die Berechnung der gesamten Mindeststeuer und der anwendbaren Befreiungen (Safe Harbour) erforderlich sind. Umsetzung und Durchsetzung der Berichts- und Compliance-Pflichten für BEPS P2 (lokale Registrierung, Global Information Return, lokale Erklärungen) Unterstützung der verschiedenen Einheiten der Gruppe im Rahmen der lokalen Steuerkontrollen und Koordination externer Stakeholder in der Datei Vorbereitung der Steuererklärungen von Schweizer Einheiten mit Sitz oder Zweigniederlassungen in verschiedenen Kantonen und Überprüfung der Steuererklärungen von ausländischen Tochtergesellschaften im Zusammenhang mit lokalen Teams Management der Steuerformalitäten im Zusammenhang mit Dividendenausschüttungen innerhalb der Gruppe (Formulare betreffend Voraussteuer und Einziehung ausländischer Steuern an der Quelle) Unterstützung der verschiedenen Einheiten der Gruppe in indirekten Steuerangelegenheiten (MwSt., Quellensteuer) in Zusammenarbeit mit unseren Beratern zum Thema Wartung einer Steuerwache für alle von der Chopard-Gruppe betroffenen Länder für direkte und indirekte Steuern, um regulatorische Änderungen zu antizipieren, die sich auf die allgemeinen und / oder lokalen Compliance-Pflichten auswirken können Spezialist für alle Steuerfragen im Zusammenhang mit der Operation im Zusammenhang mit den geschäftsspezifischen\n• Aufgaben Teilnahme an internen Auditmissionen zur Sicherstellung der Steuerkonformität des betreffenden Unternehmens Beitrag zum Austausch über die Optimierung indirekter Steuern wie Mehrwertsteuer und Zollrecht mit internen Aufwandspersonen und externen Beratern Steuerliche Unterstützung im Zusammenhang mit Restrukturierungsprojekten, Übertragung von Vermögenswerten oder anderen",
+        "fr": "Mission du poste Nous cherchons un candidat motivé à assumer la responsabilité des aspects fiscaux du groupe Chopard tant pour la fiscalité directe, la problématique des prix de transfert et la fiscalité indirecte (TVA, retenues à la source), soit en assumant la tâche en interne soit en collaborant avec divers consultants externes auxquels nous faisons appel sur le sujet. Tâches principales Elaboration et mise en place de la stratégie fiscale pour le groupe dans son ensemble, analyse, planification et suivi de l’activité de compliance fiscale du groupe Maintenance et mise à jour de la politique des prix de transfert pour le groupe Chopard en s’assurant de la validité de la création de chaine de valeur pour le groupe. Surveillance des évolutions législatives en matière de prix de transfert tant au niveau OCDE que par juridictions concernées. Collaboration avec les consultants afin de coordonner la préparation annuelle de la documentation prix de transfert selon les exigences légales (Master file et Local files) et identifier les pays qui rentrent dans le champ d’application en matière d’obligation de documentation. Gérer les aspects de reporting spécifiques liés aux exigences OCDE, UE et Suisse tels que CBCR et/ou PCBCR reports, DAC(6), DAC (7) etc... BEPS Pillar 2 : planifier, coordonner et mise en place des procédures de collection et de consolidation des données suivi de leur validation. Préparation du reporting (incluant tax packs, calcul des impôts différés) nécessaire aux calculs de l’impôt minimum global et des exemptions applicables (Safe harbour). S’assurer de l’implémentation et de l’exécution des obligations déclaratives et de compliance pour BEPS P2 (enregistrement local, Global Information Return, déclarations locales) Assistance aux diverses entités du groupe dans le cadre des contrôles fiscaux locaux et coordination des intervenants externes sur le dossier Etablissement des déclarations fiscales des entités suisses ayant leur sièges ou succursales dans divers cantons et revue des déclarations fiscales des filiales étrangères en lien avec les équipes locales Gestion des formalités fiscales liées aux distributions de dividende au sein du groupe (formulaires relatifs à l’impôt anticipé et récupération d’impôts étrangers à la source) Assistance aux diverses entités du groupe pour les questions de fiscalité indirecte (TVA, retenues à la source) en collaboration avec nos consultants sur le sujet Maintien d’une veille fiscale pour tous les pays concernés par le groupe Chopard pour les impôts directs et indirects afin de pouvoir anticiper toute modification de réglementation pouvant impacter les obligations de compliance globales et/ou locales Etre le référent spécialiste pour toutes questions fiscales relatives à l’opérationnel en lien avec le business Tâches spécifiques Participation à des missions d’audit interne pour s’assurer de la compliance fiscale de l’entité concernée Contribution à des échanges sur les optimisations des taxes indirectes telles que TVA et droit de douanes avec les personnes en charges en interne et des consultants externes Support fiscal en lien avec des projets de restructurations, transfert d’actifs ou autres"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T21:11:12.303Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Management",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-27",
+      "postedDate": "2026-10-27",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
+      "jobReqId": "2687",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-tax-manager-h-f-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-tax-manager-h-f-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-10-27T09:23:43.720Z",
+      "salaryMin": 91500,
+      "salaryMax": 147500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 147500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-26T21:11:12.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -362,7 +440,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.291Z",
+      "crawledAt": "2026-12-27T21:11:12.303Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -412,253 +490,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:12:02.291Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-83b93e3059a0",
-      "slug": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
-      "slugByLocale": {
-        "it": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
-        "en": "technical-manager-security-systems-deployment-shop-m-f-chopard-meyrin",
-        "de": "technischer-manager-sicherheitssysteme-deployment-shop-m-w-chopard-meyrin",
-        "fr": "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)",
-      "titleByLocale": {
-        "it": "Gestione tecnica Sistemi di sicurezza e Distribuzione Negozio (M/F)",
-        "en": "Technical Manager Security Systems & Deployment Shop (M/F)",
-        "de": "Technischer Manager Sicherheitssysteme & Deployment Shop (M/W)",
-        "fr": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)"
-      },
-      "description": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté.",
-      "descriptionByLocale": {
-        "it": "La vostra missione legata alla Direzione delle Infrastrutture IT, svolgete un ruolo centrale nel funzionamento, nell'evoluzione e nella sicurezza dei sistemi di sicurezza del Gruppo. Un vero e proprio riferimento tecnico, supporta i team di sicurezza, IT e trade nella definizione e distribuzione di soluzioni di sicurezza fisica ad alte prestazioni e innovative. Gestisci anche gli aspetti tecnici delle aperture, ristrutturazioni e delocalizzazioni internazionali, garantendo al contempo il rispetto degli standard del Gruppo.\n• Assicurare la manutenzione, le prestazioni e l'evoluzione dei sistemi di sicurezza del Gruppo (controllo accessi, videosorveglianza, intrusione, allarmi e supervisione). Per agire come riferimento tecnico per i partner di sicurezza, IT e esterni, fornendo soluzioni su misura per problemi operativi e di sicurezza. Pilota e coordina progetti tecnici relativi a aperture internazionali, ristrutturazioni, ampliamenti, delocalizzazioni e chiusure di negozi. Assicurare l'integrazione dei sistemi di sicurezza con le infrastrutture IT e il rispetto degli standard di sicurezza informatica del Gruppo. Coordinare fornitori, integratori e fornitori in tutto il ciclo di vita dei progetti, dall'analisi delle esigenze all'implementazione. Partecipare al supporto e alla continuità delle operazioni di videosorveglianza, contribuire alla risoluzione di incidenti complessi e garantire una continua supervisione tecnologica delle soluzioni di sicurezza.",
-        "en": "Your mission Attached to the IT Infrastructure Directorate, you play a central role in the operation, evolution and security of the Group's security systems. A true technical reference, you support the Security, IT and trade teams in the definition and deployment of high-performance and innovative physical security solutions. You also manage the technical aspects of international shop openings, renovations and relocations, while ensuring compliance with Group standards.\n• Your major responsibilities Ensure the maintenance, performance and evolution of the Group's security systems (access control, video surveillance, intrusion, alarms and supervision). To act as a technical reference for Security, IT and external partners by providing solutions tailored to operational and security issues. Pilot and coordinate technical projects related to international openings, renovations, extensions, relocations and closures of shops. Ensure the integration of security systems with IT infrastructures and compliance with the Group's cybersecurity standards. Coordinate providers, integrators and suppliers throughout the life cycle of projects, from needs analysis to implementation. Participate in the support and continuity of CCTV operations, contribute to the resolution of complex incidents and ensure ongoing technological oversight of security solutions.",
-        "de": "Ihre Mission Verbunden mit der Direktion IT Infrastruktur spielen Sie eine zentrale Rolle beim Betrieb, der Weiterentwicklung und der Sicherheit der Sicherheitssysteme des Konzerns. Als echte technische Referenz unterstützen Sie die Sicherheits-, IT- und Handelsteams bei der Definition und dem Einsatz von leistungsstarken und innovativen physischen Sicherheitslösungen. Sie verwalten auch die technischen Aspekte internationaler Shop-Eröffnungen, Renovierungen und Umzüge und stellen gleichzeitig die Einhaltung der Gruppenstandards sicher.\n• Ihre Hauptverantwortung Sicherstellen der Wartung, Leistung und Weiterentwicklung der Sicherheitssysteme der Gruppe (Zugriffskontrolle, Videoüberwachung, Eindringen, Alarme und Überwachung). Als technische Referenz für Security, IT und externe Partner durch die Bereitstellung von Lösungen zugeschnitten auf Betriebs- und Sicherheitsfragen. Pilotprojekte und Koordinierung technischer Projekte im Zusammenhang mit internationalen Öffnungen, Renovierungen, Erweiterungen, Umzügen und Schließungen von Geschäften. Gewährleistung der Integration von Sicherheitssystemen in IT-Infrastrukturen und der Einhaltung der Cybersicherheitsstandards der Gruppe. Koordinieren Sie Anbieter, Integratoren und Lieferanten während des gesamten Lebenszyklus von Projekten, von der Bedarfsanalyse bis zur Umsetzung. Beteiligen Sie sich an der Unterstützung und Kontinuität des CCTV-Betriebs, tragen Sie zur Behebung komplexer Vorfälle bei und gewährleisten Sie die fortlaufende technologische Überwachung von Sicherheitslösungen.",
-        "fr": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté."
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.290Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Commerciale",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-09",
-      "postedDate": "2026-11-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
-      "jobReqId": "2693",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-        ],
-        "en": [
-          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-        ],
-        "de": [
-          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-11-09T21:16:36.798Z",
-      "salaryMin": 72500,
-      "salaryMax": 113500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 113500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T09:12:02.290Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-40b35ab83eb5",
-      "slug": "responsabile-fiscale-senior-m-f-chopard-meyrin",
-      "slugByLocale": {
-        "it": "responsabile-fiscale-senior-m-f-chopard-meyrin",
-        "en": "senior-tax-manager-h-f-chopard-meyrin",
-        "de": "senior-tax-manager-h-f-chopard-meyrin",
-        "fr": "senior-tax-manager-h-f-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Senior Tax Manager (H/F)",
-      "titleByLocale": {
-        "it": "Responsabile fiscale senior (M/F)",
-        "en": "Senior Tax Manager (M/F)",
-        "de": "Senior Tax Manager (M/W)",
-        "fr": "Senior Tax Manager (H/F)"
-      },
-      "description": "Mission du poste Nous cherchons un candidat motivé à assumer la responsabilité des aspects fiscaux du groupe Chopard tant pour la fiscalité directe, la problématique des prix de transfert et la fiscalité indirecte (TVA, retenues à la source), soit en assumant la tâche en interne soit en collaborant avec divers consultants externes auxquels nous faisons appel sur le sujet. Tâches principales Elaboration et mise en place de la stratégie fiscale pour le groupe dans son ensemble, analyse, planification et suivi de l’activité de compliance fiscale du groupe Maintenance et mise à jour de la politique des prix de transfert pour le groupe Chopard en s’assurant de la validité de la création de chaine de valeur pour le groupe. Surveillance des évolutions législatives en matière de prix de transfert tant au niveau OCDE que par juridictions concernées. Collaboration avec les consultants afin de coordonner la préparation annuelle de la documentation prix de transfert selon les exigences légales (Master file et Local files) et identifier les pays qui rentrent dans le champ d’application en matière d’obligation de documentation. Gérer les aspects de reporting spécifiques liés aux exigences OCDE, UE et Suisse tels que CBCR et/ou PCBCR reports, DAC(6), DAC (7) etc... BEPS Pillar 2 : planifier, coordonner et mise en place des procédures de collection et de consolidation des données suivi de leur validation. Préparation du reporting (incluant tax packs, calcul des impôts différés) nécessaire aux calculs de l’impôt minimum global et des exemptions applicables (Safe harbour). S’assurer de l’implémentation et de l’exécution des obligations déclaratives et de compliance pour BEPS P2 (enregistrement local, Global Information Return, déclarations locales) Assistance aux diverses entités du groupe dans le cadre des contrôles fiscaux locaux et coordination des intervenants externes sur le dossier Etablissement des déclarations fiscales des entités suisses ayant leur sièges ou succursales dans divers cantons et revue des déclarations fiscales des filiales étrangères en lien avec les équipes locales Gestion des formalités fiscales liées aux distributions de dividende au sein du groupe (formulaires relatifs à l’impôt anticipé et récupération d’impôts étrangers à la source) Assistance aux diverses entités du groupe pour les questions de fiscalité indirecte (TVA, retenues à la source) en collaboration avec nos consultants sur le sujet Maintien d’une veille fiscale pour tous les pays concernés par le groupe Chopard pour les impôts directs et indirects afin de pouvoir anticiper toute modification de réglementation pouvant impacter les obligations de compliance globales et/ou locales Etre le référent spécialiste pour toutes questions fiscales relatives à l’opérationnel en lien avec le business Tâches spécifiques Participation à des missions d’audit interne pour s’assurer de la compliance fiscale de l’entité concernée Contribution à des échanges sur les optimisations des taxes indirectes telles que TVA et droit de douanes avec les personnes en charges en interne et des consultants externes Support fiscal en lien avec des projets de restructurations, transfert d’actifs ou autres",
-      "descriptionByLocale": {
-        "it": "Missione post\n• Stiamo cercando un candidato motivato ad assumerci la responsabilità per gli aspetti fiscali del Gruppo Chopard, sia per la tassazione diretta, il trasferimento dei prezzi e la tassazione indiretta (VAT, ritenuta fiscale), sia assumendo il compito internamente che collaborando con vari consulenti esterni sull'argomento. Sviluppo e attuazione della strategia fiscale per il gruppo nel suo complesso, analisi, pianificazione e monitoraggio dell'attività di compliance fiscale del Gruppo di Manutenzione e aggiornamento della politica di trasferimento dei prezzi per il Gruppo Chopard assicurando la validità della creazione di catena di valore per il gruppo. Monitoraggio degli sviluppi legislativi in materia di prezzi di trasferimento sia nell'OCSE che nelle competenze pertinenti. Collaborazione con i consulenti per coordinare la preparazione annuale della documentazione dei prezzi di trasferimento secondo i requisiti legali (file Master e file locali) e identificare i paesi che rientrano nel campo di applicazione dei requisiti di documentazione. Gestisci specifici aspetti di reportistica relativi ai requisiti OCSE, UE e Svizzera, quali i rapporti CBCR e/o PCBCR, DAC(6), DAC (7) ecc. BEPS Pillar 2: pianificazione, coordinamento e attuazione delle procedure di raccolta e consolidamento dei dati seguite dalla loro convalida. Preparazione della segnalazione (comprese le imposte, il calcolo delle imposte differite) necessaria per il calcolo dell'imposta minima generale e le esenzioni applicabili (Porto di Sicurezza). Assicurare l'attuazione e l'applicazione degli obblighi di reporting e di conformità per BEPS P2 (registrazione locale, Global Information Return, dichiarazioni locali) Assistenza alle varie entità del gruppo nel quadro dei controlli fiscali locali e del coordinamento delle parti interessate esterne sul file Preparazione dei rendimenti fiscali delle entità svizzere con la loro sede o filiali in vari Cantoni e revisione dei rendimenti fiscali delle affiliate estere in relazione alle squadre locali Gestione delle formalità fiscali relative alle distribuzioni dividendi all'interno del gruppo (forme relative alla tassa di anticipo e al recupero delle imposte estere alla fonte) Assistenza ai diversi enti del gruppo in materia fiscale indiretta (VAT, ritenuta alla fonte) in collaborazione con i nostri consulenti sul tema Manutenzione di un orologio fiscale per tutti i paesi interessati dal gruppo Chopard per imposte dirette e indirette al fine di anticipare eventuali modifiche normative che possono incidere sugli obblighi globali e/o di conformità locali Essere lo specialista in tutte le questioni fiscali relative all'operazione in relazione al business Compiti specifici Partecipazione in missioni di audit interno per garantire la conformità fiscale dell'ente interessato Contributo agli scambi sulle ottimizzazioni delle imposte indirette quali IVA e legge doganale con persone in-house e consulenti esterni Supporto fiscale in relazione a progetti di ristrutturazione, trasferimento di beni o altro",
-        "en": "Post mission We are looking for a motivated candidate to take responsibility for the tax aspects of the Chopard Group, both for direct taxation, transfer pricing and indirect taxation (VAT, withholding tax), either by taking on the task internally or by collaborating with various external consultants on the subject. Main tasks Development and implementation of the tax strategy for the group as a whole, analysis, planning and monitoring of the fiscal compliance activity of the Maintenance Group and updating of the transfer pricing policy for the Chopard Group by ensuring the validity of the creation of value chain for the group. Monitoring of legislative developments in transfer pricing at both OECD and relevant jurisdictions. Collaboration with consultants to coordinate the annual preparation of transfer pricing documentation according to legal requirements (Master file and Local files) and identify countries that fall within the scope of documentation requirements. Manage specific reporting aspects related to OECD, EU and Switzerland requirements such as CBCR and/or PCBCR reports, DAC(6), DAC (7) etc. BEPS Pillar 2: planning, coordinating and implementing data collection and consolidation procedures followed by their validation. Preparation of the reporting (including tax packs, calculation of deferred taxes) necessary for the calculation of the overall minimum tax and the applicable exemptions (Safe Harbour). Ensure implementation and enforcement of reporting and compliance obligations for BEPS P2 (local registration, Global Information Return, local declarations) Assistance to the various entities of the group in the framework of local tax controls and coordination of external stakeholders on the file Preparation of tax returns of Swiss entities with their headquarters or branches in various cantons and review of tax returns of foreign affiliates in connection with local teams Management of tax formalities related to dividend distributions within the group (forms relating to advance tax and recovery of foreign taxes at source) Assistance to the various entities of the group on indirect tax matters (VAT, withholding tax) in collaboration with our consultants on the topic Maintenance of a tax watch for all the countries concerned by the Chopard group for direct and indirect taxes in order to anticipate any regulatory changes that may impact overall and/or local compliance obligations Be the specialist in all tax matters related to the operation in connection with the business Specific tasks Participation in internal audit missions to ensure the tax compliance of the entity concerned Contribution to exchanges on the optimizations of indirect taxes such as VAT and customs law with in-house expense persons and external consultants Tax support in connection with restructuring projects, transfer of assets or other",
-        "de": "Nachmission Wir suchen einen motivierten Kandidaten, der die Verantwortung für die steuerlichen Aspekte der Chopard-Gruppe sowohl für die direkte Besteuerung, die Verrechnungspreise als auch für die indirekte Besteuerung (MwSt., Quellensteuer) übernimmt, indem er die Aufgabe intern übernimmt oder mit verschiedenen externen Beratern zu diesem Thema zusammenarbeitet. Hauptaufgaben Entwicklung und Umsetzung der Steuerstrategie für den Konzern als Ganzes, Analyse, Planung und Überwachung der Fiskal-Compliance-Aktivitäten der Maintenance-Gruppe und Aktualisierung der Verrechnungspreispolitik für die Chopard-Gruppe durch Gewährleistung der Gültigkeit der Schaffung einer Wertschöpfungskette für den Konzern. Überwachung der rechtlichen Entwicklungen bei den Verrechnungspreisen sowohl in der OECD als auch in den relevanten Rechtsordnungen. Zusammenarbeit mit Beratern, um die jährliche Erstellung der Verrechnungspreisdokumentation nach den gesetzlichen\n• Anforderungen (Master File und Local Files) zu koordinieren und Länder zu identifizieren, die unter die Dokumentationspflicht fallen. Verwalten Sie spezifische Berichtsaspekte im Zusammenhang mit OECD-, EU- und Schweiz-\n• Anforderungen wie CBCR- und/oder PCBCR-Berichte, DAC(6), DAC (7) usw. BEPS Säule 2: Planung, Koordinierung und Implementierung von Datenerhebungs- und Konsolidierungsverfahren, gefolgt von ihrer Validierung. Vorbereitung der Berichterstattung (einschließlich Steuerpakete, Berechnung der latenten Steuern), die für die Berechnung der gesamten Mindeststeuer und der anwendbaren Befreiungen (Safe Harbour) erforderlich sind. Umsetzung und Durchsetzung der Berichts- und Compliance-Pflichten für BEPS P2 (lokale Registrierung, Global Information Return, lokale Erklärungen) Unterstützung der verschiedenen Einheiten der Gruppe im Rahmen der lokalen Steuerkontrollen und Koordination externer Stakeholder in der Datei Vorbereitung der Steuererklärungen von Schweizer Einheiten mit Sitz oder Zweigniederlassungen in verschiedenen Kantonen und Überprüfung der Steuererklärungen von ausländischen Tochtergesellschaften im Zusammenhang mit lokalen Teams Management der Steuerformalitäten im Zusammenhang mit Dividendenausschüttungen innerhalb der Gruppe (Formulare betreffend Voraussteuer und Einziehung ausländischer Steuern an der Quelle) Unterstützung der verschiedenen Einheiten der Gruppe in indirekten Steuerangelegenheiten (MwSt., Quellensteuer) in Zusammenarbeit mit unseren Beratern zum Thema Wartung einer Steuerwache für alle von der Chopard-Gruppe betroffenen Länder für direkte und indirekte Steuern, um regulatorische Änderungen zu antizipieren, die sich auf die allgemeinen und / oder lokalen Compliance-Pflichten auswirken können Spezialist für alle Steuerfragen im Zusammenhang mit der Operation im Zusammenhang mit den geschäftsspezifischen\n• Aufgaben Teilnahme an internen Auditmissionen zur Sicherstellung der Steuerkonformität des betreffenden Unternehmens Beitrag zum Austausch über die Optimierung indirekter Steuern wie Mehrwertsteuer und Zollrecht mit internen Aufwandspersonen und externen Beratern Steuerliche Unterstützung im Zusammenhang mit Restrukturierungsprojekten, Übertragung von Vermögenswerten oder anderen",
-        "fr": "Mission du poste Nous cherchons un candidat motivé à assumer la responsabilité des aspects fiscaux du groupe Chopard tant pour la fiscalité directe, la problématique des prix de transfert et la fiscalité indirecte (TVA, retenues à la source), soit en assumant la tâche en interne soit en collaborant avec divers consultants externes auxquels nous faisons appel sur le sujet. Tâches principales Elaboration et mise en place de la stratégie fiscale pour le groupe dans son ensemble, analyse, planification et suivi de l’activité de compliance fiscale du groupe Maintenance et mise à jour de la politique des prix de transfert pour le groupe Chopard en s’assurant de la validité de la création de chaine de valeur pour le groupe. Surveillance des évolutions législatives en matière de prix de transfert tant au niveau OCDE que par juridictions concernées. Collaboration avec les consultants afin de coordonner la préparation annuelle de la documentation prix de transfert selon les exigences légales (Master file et Local files) et identifier les pays qui rentrent dans le champ d’application en matière d’obligation de documentation. Gérer les aspects de reporting spécifiques liés aux exigences OCDE, UE et Suisse tels que CBCR et/ou PCBCR reports, DAC(6), DAC (7) etc... BEPS Pillar 2 : planifier, coordonner et mise en place des procédures de collection et de consolidation des données suivi de leur validation. Préparation du reporting (incluant tax packs, calcul des impôts différés) nécessaire aux calculs de l’impôt minimum global et des exemptions applicables (Safe harbour). S’assurer de l’implémentation et de l’exécution des obligations déclaratives et de compliance pour BEPS P2 (enregistrement local, Global Information Return, déclarations locales) Assistance aux diverses entités du groupe dans le cadre des contrôles fiscaux locaux et coordination des intervenants externes sur le dossier Etablissement des déclarations fiscales des entités suisses ayant leur sièges ou succursales dans divers cantons et revue des déclarations fiscales des filiales étrangères en lien avec les équipes locales Gestion des formalités fiscales liées aux distributions de dividende au sein du groupe (formulaires relatifs à l’impôt anticipé et récupération d’impôts étrangers à la source) Assistance aux diverses entités du groupe pour les questions de fiscalité indirecte (TVA, retenues à la source) en collaboration avec nos consultants sur le sujet Maintien d’une veille fiscale pour tous les pays concernés par le groupe Chopard pour les impôts directs et indirects afin de pouvoir anticiper toute modification de réglementation pouvant impacter les obligations de compliance globales et/ou locales Etre le référent spécialiste pour toutes questions fiscales relatives à l’opérationnel en lien avec le business Tâches spécifiques Participation à des missions d’audit interne pour s’assurer de la compliance fiscale de l’entité concernée Contribution à des échanges sur les optimisations des taxes indirectes telles que TVA et droit de douanes avec les personnes en charges en interne et des consultants externes Support fiscal en lien avec des projets de restructurations, transfert d’actifs ou autres"
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.290Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Management",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-27",
-      "postedDate": "2026-10-27",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
-      "jobReqId": "2687",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-tax-manager-h-f-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-tax-manager-h-f-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-10-27T09:23:43.720Z",
-      "salaryMin": 91500,
-      "salaryMax": 147500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 147500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:12:02.290Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-2b823eca6ecf",
-      "slug": "decorateur-angleur-f-m-d-chopard-fleurier-7b1acae33b",
-      "slugByLocale": {
-        "it": "decorateur-angleur-f-m-d-chopard-fleurier-7b1acae33b",
-        "en": "decorator-angler-m-f-d-chopard-fleurier",
-        "de": "dekorateur-angler-m-w-d-chopard-fleurier",
-        "fr": "decorateur-angleur-h-f-d-chopard-fleurier"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Décorateur Angleur (H/F/D)",
-      "titleByLocale": {
-        "it": "Décorateur Angleur (f/m/d)",
-        "en": "Decorator Angler (M/F/D)",
-        "de": "Dekorateur Angler (M/W/D)",
-        "fr": "Décorateur Angleur (H/F/D)"
-      },
-      "description": "CHRONOMETRIE FERDINAND BERTHOUD réalise des garde-temps d’exception en séries très limitées, inspirés des créations de celui qui fut horloger-mécanicien du roi et de la marine de France. Notre volonté est d’aller toujours plus loin dans la performance de nos calibres maison, en associant histoire et technologie d’avant-garde, bienfacture et savoir-faire traditionnel. A ce titre, nous recherchons pour notre atelier Décoration à Fleurier un Décorateur / Angleur (F/H/D) \n• Votre mission Assurer le processus de décoration et d’anglage main traditionnel sur les pièces de nos mouvements manufacturés Ferdinand Berthoud, dans le respect des délais, de la qualité et des normes de sécurité. \n• Vos responsabilités majeures Réaliser l’anglage et le polissage des angles, l’étirage des pourtours, le polissage des moulures. Réaliser l’adoucissage, le trait tiré, le microbillage, le poli bloqué. Réaliser toute autre décoration développée à l’interne. Assurer l’autocontrôle. Réaliser ces opérations sur des mouvements Manufacturés Ferdinand Berthoud.",
-      "descriptionByLocale": {
-        "it": "CHRONOMETRIE FERDINAND BERTHOUD crea orologi eccezionali in serie molto limitate, ispirati alle creazioni dell'uomo che fu orologiaio-meccanico per il re e per la marina francese. Il nostro obiettivo è andare sempre oltre nella performance dei nostri calibri interni, combinando storia e tecnologia all'avanguardia, maestria artigianale e know-how tradizionale. A tal proposito, cerchiamo un Decoratore / Pescatore per il nostro laboratorio di decorazione a Fleurier (M/F/D)\n• La tua missione: garantire la decorazione tradizionale e il processo di pesca a mano sulle parti dei nostri movimenti prodotti da Ferdinand Berthoud, rispettando scadenze, qualità e standard di sicurezza.\n• Le tue principali responsabilità Eseguire la lavorazione e la lucidatura degli angoli, l'allungamento dei bordi e la lucidatura della stampa. Eseguire levigatura, tratto tracciato, microbilizzazione e lucidatura a blocchi. Eseguire qualsiasi altra decorazione sviluppata internamente. Garantire autocontrollo. Eseguire queste operazioni sui movimenti prodotti da Ferdinand Berthoud.",
-        "en": "CHRONOMETRIE FERDINAND BERTHOUD made exceptional timepieces in very limited series, inspired by the creations of the watchmaker-mechanic of the king and the navy of France. Our will is to go ever further in the performance of our home calibers, combining history and avant-garde technology, well-billing and traditional know-how. As such, we are looking for our decoration workshop in Fleurier a Decorator / Angleur (M/F/D)\n• Your mission To ensure the traditional hand-decoration and angling process on the parts of our Ferdinand Berthoud manufactured movements, within the deadlines, quality and safety standards.\n• Your major responsibilities Achieve angle and polishing of corners, stretching of corners, polishing of mouldings. Make softening, trait drawn, microboiling, polished blocked. Make any other interior decoration. Ensure self-control. Carry out these operations on manufactured Ferdinand Berthoud movements.",
-        "de": "CHRONOMETRIE FERDINAND BERTHOUD machte außergewöhnliche Uhren in sehr limitierten Serien, inspiriert von den Kreationen des Uhrmachers und der Marine von Frankreich. Unser Wille ist es, in der Leistung unserer Heimkaliber immer weiter zu gehen und Geschichte und avantgardistische Technologie, gut abrechnendes und traditionelles Know-how zu kombinieren. Als solche suchen wir unsere Dekorationswerkstatt in Fleurier a Decorator / Angleur (M/W/D)\n• Deine Mission Um den traditionellen Handdekorations- und Angelprozess an den Teilen unserer Ferdinand Berthoud Uhrwerke innerhalb der Fristen, Qualität und Sicherheitsstandards zu gewährleisten.\n• Ihre Hauptaufgaben Erreichen Winkel und Polieren von Ecken, Dehnen von Ecken, Polieren von Formteilen. Machen Sie Erweichung, Merkmal gezeichnet, Mikrosieden, poliert blockiert. Machen Sie eine andere Innendekoration. Gewährleistung der Selbstkontrolle. Führen Sie diese Operationen an hergestellten Ferdinand Berthoud-Bewegungen durch.",
-        "fr": "CHRONOMETRIE FERDINAND BERTHOUD réalise des garde-temps d’exception en séries très limitées, inspirés des créations de celui qui fut horloger-mécanicien du roi et de la marine de France. Notre volonté est d’aller toujours plus loin dans la performance de nos calibres maison, en associant histoire et technologie d’avant-garde, bienfacture et savoir-faire traditionnel. A ce titre, nous recherchons pour notre atelier Décoration à Fleurier un Décorateur / Angleur (F/H/D) \n• Votre mission Assurer le processus de décoration et d’anglage main traditionnel sur les pièces de nos mouvements manufacturés Ferdinand Berthoud, dans le respect des délais, de la qualité et des normes de sécurité. \n• Vos responsabilités majeures Réaliser l’anglage et le polissage des angles, l’étirage des pourtours, le polissage des moulures. Réaliser l’adoucissage, le trait tiré, le microbillage, le poli bloqué. Réaliser toute autre décoration développée à l’interne. Assurer l’autocontrôle. Réaliser ces opérations sur des mouvements Manufacturés Ferdinand Berthoud."
-      },
-      "location": "Fleurier",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.289Z",
-      "addressLocality": "Fleurier",
-      "addressRegion": "Genève",
-      "streetAddress": "Fleurier",
-      "postalCode": "",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-24",
-      "postedDate": "2026-11-24",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
-      "jobReqId": "2713",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "decorateur-angleur-h-f-d-chopard-fleurier"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "decorateur-angleur-h-f-d-chopard-fleurier"
-        ],
-        "en": [
-          "decorateur-angleur-h-f-d-chopard-fleurier"
-        ],
-        "de": [
-          "decorateur-angleur-h-f-d-chopard-fleurier"
-        ]
-      },
-      "firstSeenAt": "2026-07-10T22:09:12.285Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:12:02.289Z",
+      "validThrough": "2027-01-26T21:11:12.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +524,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.289Z",
+      "crawledAt": "2026-12-27T21:11:12.302Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -742,7 +574,259 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T09:12:02.289Z",
+      "validThrough": "2027-02-21T21:11:12.302Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-83b93e3059a0",
+      "slug": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
+      "slugByLocale": {
+        "it": "gestione-tecnica-sistemi-di-sicurezza-e-distribuzione-negozio-m-f-chopard-meyrin",
+        "en": "technical-manager-security-systems-deployment-shop-m-f-chopard-meyrin",
+        "de": "technischer-manager-sicherheitssysteme-deployment-shop-m-w-chopard-meyrin",
+        "fr": "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)",
+      "titleByLocale": {
+        "it": "Gestione tecnica Sistemi di sicurezza e Distribuzione Negozio (M/F)",
+        "en": "Technical Manager Security Systems & Deployment Shop (M/F)",
+        "de": "Technischer Manager Sicherheitssysteme & Deployment Shop (M/W)",
+        "fr": "Responsable Technique Systèmes de Sûreté & Déploiement Boutique (H/F)"
+      },
+      "description": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté.",
+      "descriptionByLocale": {
+        "it": "La vostra missione legata alla Direzione delle Infrastrutture IT, svolgete un ruolo centrale nel funzionamento, nell'evoluzione e nella sicurezza dei sistemi di sicurezza del Gruppo. Un vero e proprio riferimento tecnico, supporta i team di sicurezza, IT e trade nella definizione e distribuzione di soluzioni di sicurezza fisica ad alte prestazioni e innovative. Gestisci anche gli aspetti tecnici delle aperture, ristrutturazioni e delocalizzazioni internazionali, garantendo al contempo il rispetto degli standard del Gruppo.\n• Assicurare la manutenzione, le prestazioni e l'evoluzione dei sistemi di sicurezza del Gruppo (controllo accessi, videosorveglianza, intrusione, allarmi e supervisione). Per agire come riferimento tecnico per i partner di sicurezza, IT e esterni, fornendo soluzioni su misura per problemi operativi e di sicurezza. Pilota e coordina progetti tecnici relativi a aperture internazionali, ristrutturazioni, ampliamenti, delocalizzazioni e chiusure di negozi. Assicurare l'integrazione dei sistemi di sicurezza con le infrastrutture IT e il rispetto degli standard di sicurezza informatica del Gruppo. Coordinare fornitori, integratori e fornitori in tutto il ciclo di vita dei progetti, dall'analisi delle esigenze all'implementazione. Partecipare al supporto e alla continuità delle operazioni di videosorveglianza, contribuire alla risoluzione di incidenti complessi e garantire una continua supervisione tecnologica delle soluzioni di sicurezza.",
+        "en": "Your mission Attached to the IT Infrastructure Directorate, you play a central role in the operation, evolution and security of the Group's security systems. A true technical reference, you support the Security, IT and trade teams in the definition and deployment of high-performance and innovative physical security solutions. You also manage the technical aspects of international shop openings, renovations and relocations, while ensuring compliance with Group standards.\n• Your major responsibilities Ensure the maintenance, performance and evolution of the Group's security systems (access control, video surveillance, intrusion, alarms and supervision). To act as a technical reference for Security, IT and external partners by providing solutions tailored to operational and security issues. Pilot and coordinate technical projects related to international openings, renovations, extensions, relocations and closures of shops. Ensure the integration of security systems with IT infrastructures and compliance with the Group's cybersecurity standards. Coordinate providers, integrators and suppliers throughout the life cycle of projects, from needs analysis to implementation. Participate in the support and continuity of CCTV operations, contribute to the resolution of complex incidents and ensure ongoing technological oversight of security solutions.",
+        "de": "Ihre Mission Verbunden mit der Direktion IT Infrastruktur spielen Sie eine zentrale Rolle beim Betrieb, der Weiterentwicklung und der Sicherheit der Sicherheitssysteme des Konzerns. Als echte technische Referenz unterstützen Sie die Sicherheits-, IT- und Handelsteams bei der Definition und dem Einsatz von leistungsstarken und innovativen physischen Sicherheitslösungen. Sie verwalten auch die technischen Aspekte internationaler Shop-Eröffnungen, Renovierungen und Umzüge und stellen gleichzeitig die Einhaltung der Gruppenstandards sicher.\n• Ihre Hauptverantwortung Sicherstellen der Wartung, Leistung und Weiterentwicklung der Sicherheitssysteme der Gruppe (Zugriffskontrolle, Videoüberwachung, Eindringen, Alarme und Überwachung). Als technische Referenz für Security, IT und externe Partner durch die Bereitstellung von Lösungen zugeschnitten auf Betriebs- und Sicherheitsfragen. Pilotprojekte und Koordinierung technischer Projekte im Zusammenhang mit internationalen Öffnungen, Renovierungen, Erweiterungen, Umzügen und Schließungen von Geschäften. Gewährleistung der Integration von Sicherheitssystemen in IT-Infrastrukturen und der Einhaltung der Cybersicherheitsstandards der Gruppe. Koordinieren Sie Anbieter, Integratoren und Lieferanten während des gesamten Lebenszyklus von Projekten, von der Bedarfsanalyse bis zur Umsetzung. Beteiligen Sie sich an der Unterstützung und Kontinuität des CCTV-Betriebs, tragen Sie zur Behebung komplexer Vorfälle bei und gewährleisten Sie die fortlaufende technologische Überwachung von Sicherheitslösungen.",
+        "fr": "Votre mission Rattaché(e) à la Direction Infrastructure IT, vous jouez un rôle central dans l’exploitation, l’évolution et la sécurisation des systèmes de sûreté du Groupe. Véritable référent(e) technique, vous accompagnez les équipes Sûreté, IT et métiers dans la définition et le déploiement de solutions de sécurité physique performantes et innovantes. Vous pilotez également les aspects techniques des projets d’ouvertures, rénovations et relocalisations de boutiques à l’international, tout en garantissant la conformité aux standards du Groupe. \n• Vos responsabilités majeures Assurer le maintien en condition opérationnelle, la performance et l’évolution des systèmes de sûreté du Groupe (contrôle d’accès, vidéosurveillance, intrusion, alarmes et supervision). Agir en tant que référent technique auprès des équipes Sûreté, IT et partenaires externes en proposant des solutions adaptées aux enjeux opérationnels et sécuritaires. Piloter et coordonner les projets techniques liés aux ouvertures, rénovations, extensions, relocalisations et fermetures de boutiques à l’échelle internationale. Garantir l’intégration des systèmes de sûreté avec les infrastructures IT et le respect des standards de cybersécurité du Groupe. Coordonner les prestataires, intégrateurs et fournisseurs tout au long du cycle de vie des projets, depuis l’analyse des besoins jusqu’à la mise en exploitation. Participer au support et à la continuité des opérations CCTV, contribuer à la résolution d’incidents complexes et assurer une veille technologique permanente sur les solutions de sûreté."
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T21:11:12.302Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Commerciale",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-09",
+      "postedDate": "2026-11-09",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
+      "jobReqId": "2693",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+        ],
+        "en": [
+          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+        ],
+        "de": [
+          "responsable-technique-systemes-de-surete-deploiement-boutique-h-f-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-11-09T21:16:36.798Z",
+      "salaryMin": 72500,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 72500,
+          "maxValue": 113500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-07T21:11:12.302Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-2b823eca6ecf",
+      "slug": "decorateur-angleur-f-m-d-chopard-fleurier-7b1acae33b",
+      "slugByLocale": {
+        "it": "decorateur-angleur-f-m-d-chopard-fleurier-7b1acae33b",
+        "en": "decorator-angler-m-f-d-chopard-fleurier",
+        "de": "dekorateur-angler-m-w-d-chopard-fleurier",
+        "fr": "decorateur-angleur-h-f-d-chopard-fleurier"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Décorateur Angleur (H/F/D)",
+      "titleByLocale": {
+        "it": "Décorateur Angleur (f/m/d)",
+        "en": "Decorator Angler (M/F/D)",
+        "de": "Dekorateur Angler (M/W/D)",
+        "fr": "Décorateur Angleur (H/F/D)"
+      },
+      "description": "CHRONOMETRIE FERDINAND BERTHOUD réalise des garde-temps d’exception en séries très limitées, inspirés des créations de celui qui fut horloger-mécanicien du roi et de la marine de France. Notre volonté est d’aller toujours plus loin dans la performance de nos calibres maison, en associant histoire et technologie d’avant-garde, bienfacture et savoir-faire traditionnel. A ce titre, nous recherchons pour notre atelier Décoration à Fleurier un Décorateur / Angleur (F/H/D) \n• Votre mission Assurer le processus de décoration et d’anglage main traditionnel sur les pièces de nos mouvements manufacturés Ferdinand Berthoud, dans le respect des délais, de la qualité et des normes de sécurité. \n• Vos responsabilités majeures Réaliser l’anglage et le polissage des angles, l’étirage des pourtours, le polissage des moulures. Réaliser l’adoucissage, le trait tiré, le microbillage, le poli bloqué. Réaliser toute autre décoration développée à l’interne. Assurer l’autocontrôle. Réaliser ces opérations sur des mouvements Manufacturés Ferdinand Berthoud.",
+      "descriptionByLocale": {
+        "it": "CHRONOMETRIE FERDINAND BERTHOUD crea orologi eccezionali in serie molto limitate, ispirati alle creazioni dell'uomo che fu orologiaio-meccanico per il re e per la marina francese. Il nostro obiettivo è andare sempre oltre nella performance dei nostri calibri interni, combinando storia e tecnologia all'avanguardia, maestria artigianale e know-how tradizionale. A tal proposito, cerchiamo un Decoratore / Pescatore per il nostro laboratorio di decorazione a Fleurier (M/F/D)\n• La tua missione: garantire la decorazione tradizionale e il processo di pesca a mano sulle parti dei nostri movimenti prodotti da Ferdinand Berthoud, rispettando scadenze, qualità e standard di sicurezza.\n• Le tue principali responsabilità Eseguire la lavorazione e la lucidatura degli angoli, l'allungamento dei bordi e la lucidatura della stampa. Eseguire levigatura, tratto tracciato, microbilizzazione e lucidatura a blocchi. Eseguire qualsiasi altra decorazione sviluppata internamente. Garantire autocontrollo. Eseguire queste operazioni sui movimenti prodotti da Ferdinand Berthoud.",
+        "en": "CHRONOMETRIE FERDINAND BERTHOUD made exceptional timepieces in very limited series, inspired by the creations of the watchmaker-mechanic of the king and the navy of France. Our will is to go ever further in the performance of our home calibers, combining history and avant-garde technology, well-billing and traditional know-how. As such, we are looking for our decoration workshop in Fleurier a Decorator / Angleur (M/F/D)\n• Your mission To ensure the traditional hand-decoration and angling process on the parts of our Ferdinand Berthoud manufactured movements, within the deadlines, quality and safety standards.\n• Your major responsibilities Achieve angle and polishing of corners, stretching of corners, polishing of mouldings. Make softening, trait drawn, microboiling, polished blocked. Make any other interior decoration. Ensure self-control. Carry out these operations on manufactured Ferdinand Berthoud movements.",
+        "de": "CHRONOMETRIE FERDINAND BERTHOUD machte außergewöhnliche Uhren in sehr limitierten Serien, inspiriert von den Kreationen des Uhrmachers und der Marine von Frankreich. Unser Wille ist es, in der Leistung unserer Heimkaliber immer weiter zu gehen und Geschichte und avantgardistische Technologie, gut abrechnendes und traditionelles Know-how zu kombinieren. Als solche suchen wir unsere Dekorationswerkstatt in Fleurier a Decorator / Angleur (M/W/D)\n• Deine Mission Um den traditionellen Handdekorations- und Angelprozess an den Teilen unserer Ferdinand Berthoud Uhrwerke innerhalb der Fristen, Qualität und Sicherheitsstandards zu gewährleisten.\n• Ihre Hauptaufgaben Erreichen Winkel und Polieren von Ecken, Dehnen von Ecken, Polieren von Formteilen. Machen Sie Erweichung, Merkmal gezeichnet, Mikrosieden, poliert blockiert. Machen Sie eine andere Innendekoration. Gewährleistung der Selbstkontrolle. Führen Sie diese Operationen an hergestellten Ferdinand Berthoud-Bewegungen durch.",
+        "fr": "CHRONOMETRIE FERDINAND BERTHOUD réalise des garde-temps d’exception en séries très limitées, inspirés des créations de celui qui fut horloger-mécanicien du roi et de la marine de France. Notre volonté est d’aller toujours plus loin dans la performance de nos calibres maison, en associant histoire et technologie d’avant-garde, bienfacture et savoir-faire traditionnel. A ce titre, nous recherchons pour notre atelier Décoration à Fleurier un Décorateur / Angleur (F/H/D) \n• Votre mission Assurer le processus de décoration et d’anglage main traditionnel sur les pièces de nos mouvements manufacturés Ferdinand Berthoud, dans le respect des délais, de la qualité et des normes de sécurité. \n• Vos responsabilités majeures Réaliser l’anglage et le polissage des angles, l’étirage des pourtours, le polissage des moulures. Réaliser l’adoucissage, le trait tiré, le microbillage, le poli bloqué. Réaliser toute autre décoration développée à l’interne. Assurer l’autocontrôle. Réaliser ces opérations sur des mouvements Manufacturés Ferdinand Berthoud."
+      },
+      "location": "Fleurier",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T21:11:12.301Z",
+      "addressLocality": "Fleurier",
+      "addressRegion": "Genève",
+      "streetAddress": "Fleurier",
+      "postalCode": "",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-24",
+      "postedDate": "2026-11-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
+      "jobReqId": "2713",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "decorateur-angleur-h-f-d-chopard-fleurier"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "decorateur-angleur-h-f-d-chopard-fleurier"
+        ],
+        "en": [
+          "decorateur-angleur-h-f-d-chopard-fleurier"
+        ],
+        "de": [
+          "decorateur-angleur-h-f-d-chopard-fleurier"
+        ]
+      },
+      "firstSeenAt": "2026-07-10T22:09:12.285Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-22T21:11:12.301Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-63c75fa8324f",
+      "slug": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
+      "slugByLocale": {
+        "it": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
+        "en": "international-sales-training-manager-h-f-d-chopard-meyrin",
+        "de": "manager-fur-internationales-vertriebstraining-m-w-d-chopard-meyrin",
+        "fr": "responsable-de-la-formation-aux-ventes-internationales-h-f-d-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "International Sales Training Manager (H/F/D)",
+      "titleByLocale": {
+        "it": "Responsabile della formazione alle vendite internazionali (M/F/D)",
+        "en": "International Sales Training Manager (H/F/D)",
+        "de": "Manager für internationales Vertriebstraining (M/W/D)",
+        "fr": "Responsable de la formation aux ventes internationales (H/F/D)"
+      },
+      "description": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
+      "descriptionByLocale": {
+        "it": "La vostra missione L'International Sales Training Manager assicura la formazione di vendite e l'eccellenza al dettaglio di Chopard ha bisogno di soddisfare costantemente i requisiti aziendali. In questo ruolo, sei responsabile della gestione, della gestione, dello sviluppo, dello sviluppo e dell'esecuzione di programmi, sistemi, approccio, strumenti, pratiche, misure e ricompense per la creazione di un'organizzazione focalizzata sul cliente per le boutique Retail e Franchised insieme all'appropriato follow-up insieme al supporto della rete Training. Il tuo principale\n• Responsabilità Sviluppo dei contenuti (per la popolazione di boutique principalmente) Essere la forza trainante chiave nella direzione e lo sviluppo degli standard internazionali di formazione vendite per la popolazione della boutique. Creare e aggiornare il percorso formativo per le seguenti popolazioni: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers e Distributors. Supporta il reparto Retail e la popolazione di boutique Franchised, allineando gli sforzi per affrontare le esigenze e le lacune, aiutando a standardizzare le migliori pratiche, programmi di formazione e moduli per infondere la crescita delle vendite. Assicurare la formazione essenziale per i team di vendita all'ingrosso sono disponibili e implementati (moduli di prodotto) Responsabile per la definizione del processo di onboarding al dettaglio e coordinare il roll out da parte dei team locali di vendita al dettaglio o HR: aggiornamento regolare del processo e follow-up su base globale Responsabile per lo sviluppo, la guida e la distribuzione del programma di coaching al dettaglio Chopard per i seminari di Boutique Managers (seminari on-site o virtuali) Organizza seminari regolari di boutique manager e seminari di benvenuto per i nuovi iscritti. Creare, guidare, comunicare e organizzare programmi di incentivazione al dettaglio all'interno della rete Retail e Corporate Guidare ed eseguire iniziative globali di Train-the-Trainer (TTT) su contenuti specifici di vendita al dettaglio per distribuire contenuti alla rete di formazione regionale, supportando i team di formazione di vendita in-paese per costruire soluzioni commerciali robuste. Efficacemente modellare e coach training manager per agevolare e formare l'eccellenza sul retail e sul contenuto specifico delle vendite (TTT), tra cui i responsabili delle vendite dell'area con sede a Ginevra Coordinate e organizzare tutti i seminari richiesti per i dipendenti di vendita Gestione Essere proattivo, efficiente e mostrare la leadership all'interno di un ambiente matrice in particolare, sviluppare un rapporto di lavoro formale e informale con i formatori locali Monitorare i programmi e i programmi di formazione reali nelle nostre boutique Raccogliere feedback e garantire l'identità e processi di formazione aziendale Anticipare il futuro sviluppo dei membri del team Tenere riunioni mensili con relazioni dirette e tratteggiate (gestori di formazione locali) su argomenti di formazione al dettaglio",
+        "en": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
+        "de": "Der International Sales Training Manager stellt sicher, dass die Anforderungen von Sales Training und Chopard Retail Excellence, die die Geschäftsanforderungen unterstützen, konsequent erfüllt werden. In dieser Rolle sind Sie dafür verantwortlich, Programme, Systeme, Ansätze, Tools, Praktiken, Maßnahmen und Belohnungen zu verwalten, zu leiten, zu entwickeln und auszuführen, um eine vertriebsorientierte - kundenorientierte Organisation für Einzelhandels- und Franchise-Boutiquen zusammen mit der entsprechenden Nachverfolgung zusammen mit der Unterstützung des Trainingsnetzwerks zu etablieren. Dein Main\n• Verantwortlichkeiten Content Development (vor allem für Boutiquen Bevölkerung) Seien Sie die treibende Kraft in Richtung und die Entwicklung der International Sales Training Standards für die Bevölkerung der Boutique. Stellen Sie sicher, dass Inhalte Teams unterstützen, um Einzelhandels-KPIs zu erreichen Erstellen und aktualisieren Sie den Schulungspfad für die folgenden Populationen: Boutique New Hires, Sales Associates, Boutique Manager, Retail Manager, Area Sales Manager, Sales Trainer und Distributoren. Unterstützen Sie die Bevölkerung von Einzelhandelsabteilungen und Franchise-Boutiquen, indem Sie die Bemühungen auf Bedürfnisse und Lücken ausrichten und dabei helfen, Best Practices, Schulungsprogramme und Module zu standardisieren, um das Umsatzwachstum zu steigern. Sicherstellen, dass die wesentlichen Schulungen für Großhandels-Vertriebsteams verfügbar sind und eingesetzt werden (Produktmodule) Verantwortlich für die Definition des Einzelhandels-Onboarding-Prozesses und Koordination der Einführung durch lokale Einzelhandels- oder HR-Teams: regelmäßige Aktualisierung des Prozesses und Folgemaßnahmen auf globaler Ebene Verantwortlich für die Entwicklung, Leitung und Bereitstellung des Chopard-Einzelhandels-Coaching-Programms für Boutique-Manager-Seminare (Vor-Ort- oder virtuelle Seminare) Organisieren Sie regelmäßige Boutique-Manager-Seminare sowie Willkommensseminare für neue Teilnehmer. Erstellen, Leiten, Kommunizieren und Organisieren von Retail-Incentive-Programmen innerhalb des Retail- und Corporate-Netzwerks Lead und führen Sie globale Train-the-Trainer (TTT)-Initiativen zu Einzelhandels- und vertriebsspezifischen Inhalten durch, um Inhalte für regionale Schulungsnetzwerke bereitzustellen und Vertriebsschulungsteams im Land zu unterstützen, um robuste kommerzielle Lösungen zu entwickeln. Modellierung und Coaching von Trainingsmanagern in Bezug auf Erleichterungen und Schulungen zu Einzelhandels- und verkaufsspezifischen Inhalten (TTT), einschließlich der in Genf ansässigen Verkaufsleiter, koordinieren und organisieren Sie alle gewünschten Seminare für das Management von Vertriebsmitarbeitern Seien Sie proaktiv, effizient und zeigen Sie Führung in einer Matrixumgebung, entwickeln Sie eine formelle und informelle Arbeitsbeziehung mit lokalen Trainern Überwachen Sie die aktuellen Schulungslehrpläne und -programme in unseren Boutiquen Sammeln Sie Feedback und stellen Sie die Identität und die Prozesse der Unternehmensschulung sicher Antizipieren Sie die zukünftige Entwicklung der Teammitglieder Halten Sie monatliche Meetings mit direkten und gepunkteten Berichten (lokale Schulungsmanager) zu Einzelhandelsschulungsthemen ab",
+        "fr": "Votre mission Le gestionnaire de la formation sur les ventes internationales veille à ce que les besoins en formation sur les ventes et en excellence du commerce de détail Chopard soient constamment satisfaits. Dans ce rôle, vous êtes responsable de la gestion, de la direction, de l'élaboration et de l'exécution de programmes, de systèmes, d'approche, d'outils, de pratiques, de mesures et de récompenses pour établir une organisation axée sur les ventes – une organisation axée sur les clients pour les boutiques de détail et de franchise, ainsi que le suivi approprié et le soutien du réseau de formation. Votre Main\n• Responsabilités Développement du contenu (pour la population des boutiques principalement) Soyez la force motrice clé dans la direction et l'élaboration des standards de formation aux ventes internationales pour la population boutique. S'assurer que les équipes de soutien du contenu permettent d'atteindre les ICR de détail Créer et mettre à jour le parcours de formation pour les populations suivantes : Nouvelles locations Boutique, Associés de vente, Gestionnaires de boutique, Gestionnaires de vente au détail, Directeurs régionaux de vente, Formateurs de vente et Distributeurs. Appuyer les services de détail et la population des boutiques franchisées, harmoniser les efforts pour combler les besoins et combler les lacunes, aider à normaliser les pratiques exemplaires, les programmes de formation et les modules pour favoriser la croissance des ventes. Veiller à ce que la formation essentielle pour les équipes de vente en gros soit disponible et déployée (modules produits) Responsable de la définition du processus de vente au détail et de la coordination du déploiement par les équipes locales de vente au détail ou de RH : mise à jour régulière du processus et suivi à l'échelle mondiale Responsable de l'élaboration, de la direction et du déploiement du programme de coaching Chopard pour les séminaires Boutique Managers (sur place ou virtuels) Organiser régulièrement des séminaires de gestion de boutiques ainsi que des séminaires de bienvenue pour les nouveaux participants. Créer, diriger, communiquer et organiser des programmes d'incitation au commerce de détail au sein du réseau de vente au détail et d'entreprise Diriger et exécuter des initiatives mondiales de formation au commerce de détail et de vente (TTT) afin de déployer du contenu dans le réseau de formation régional et de soutenir les équipes de formation au commerce dans le pays afin d'élaborer des solutions commerciales solides. Modélisez et coachez efficacement les responsables de la formation en matière de facilitation et de formation à l'excellence en matière de contenu spécifique aux ventes et au commerce (TTT), y compris les directeurs régionaux des ventes basés à Genève Coordonnée et organisez tous les séminaires demandés à l'intention des employés de vente Gestion Être proactif, efficace et faire preuve de leadership dans un environnement matriciel en particulier, développer une relation de travail formelle et informelle avec les formateurs locaux Surveiller les programmes et programmes de formation réels dans nos boutiques Recueillir des commentaires et assurer l'identité et les processus de formation de l'entreprise Prévoir le développement futur des membres de l'équipe Organiser des réunions mensuelles avec des rapports directs et pointillés (gestionnaires locaux de la formation) sur des thèmes de formation au commerce de détail"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-27T21:11:12.299Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Management",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-17",
+      "postedDate": "2026-12-17",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
+      "jobReqId": "2363",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "international-sales-training-manager-h-f-d-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ],
+        "de": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ],
+        "fr": [
+          "international-sales-training-manager-h-f-d-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-12-18T01:05:32.728Z",
+      "salaryMin": 67000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-17T21:11:12.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -776,7 +860,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2769?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.279Z",
+      "crawledAt": "2026-12-27T21:11:12.299Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -857,91 +941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T09:12:02.279Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-63c75fa8324f",
-      "slug": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
-      "slugByLocale": {
-        "it": "responsabile-della-formazione-alle-vendite-internazionali-m-f-d-chopard-meyrin",
-        "en": "international-sales-training-manager-h-f-d-chopard-meyrin",
-        "de": "manager-fur-internationales-vertriebstraining-m-w-d-chopard-meyrin",
-        "fr": "responsable-de-la-formation-aux-ventes-internationales-h-f-d-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "International Sales Training Manager (H/F/D)",
-      "titleByLocale": {
-        "it": "Responsabile della formazione alle vendite internazionali (M/F/D)",
-        "en": "International Sales Training Manager (H/F/D)",
-        "de": "Manager für internationales Vertriebstraining (M/W/D)",
-        "fr": "Responsable de la formation aux ventes internationales (H/F/D)"
-      },
-      "description": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
-      "descriptionByLocale": {
-        "it": "La vostra missione L'International Sales Training Manager assicura la formazione di vendite e l'eccellenza al dettaglio di Chopard ha bisogno di soddisfare costantemente i requisiti aziendali. In questo ruolo, sei responsabile della gestione, della gestione, dello sviluppo, dello sviluppo e dell'esecuzione di programmi, sistemi, approccio, strumenti, pratiche, misure e ricompense per la creazione di un'organizzazione focalizzata sul cliente per le boutique Retail e Franchised insieme all'appropriato follow-up insieme al supporto della rete Training. Il tuo principale\n• Responsabilità Sviluppo dei contenuti (per la popolazione di boutique principalmente) Essere la forza trainante chiave nella direzione e lo sviluppo degli standard internazionali di formazione vendite per la popolazione della boutique. Creare e aggiornare il percorso formativo per le seguenti popolazioni: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers e Distributors. Supporta il reparto Retail e la popolazione di boutique Franchised, allineando gli sforzi per affrontare le esigenze e le lacune, aiutando a standardizzare le migliori pratiche, programmi di formazione e moduli per infondere la crescita delle vendite. Assicurare la formazione essenziale per i team di vendita all'ingrosso sono disponibili e implementati (moduli di prodotto) Responsabile per la definizione del processo di onboarding al dettaglio e coordinare il roll out da parte dei team locali di vendita al dettaglio o HR: aggiornamento regolare del processo e follow-up su base globale Responsabile per lo sviluppo, la guida e la distribuzione del programma di coaching al dettaglio Chopard per i seminari di Boutique Managers (seminari on-site o virtuali) Organizza seminari regolari di boutique manager e seminari di benvenuto per i nuovi iscritti. Creare, guidare, comunicare e organizzare programmi di incentivazione al dettaglio all'interno della rete Retail e Corporate Guidare ed eseguire iniziative globali di Train-the-Trainer (TTT) su contenuti specifici di vendita al dettaglio per distribuire contenuti alla rete di formazione regionale, supportando i team di formazione di vendita in-paese per costruire soluzioni commerciali robuste. Efficacemente modellare e coach training manager per agevolare e formare l'eccellenza sul retail e sul contenuto specifico delle vendite (TTT), tra cui i responsabili delle vendite dell'area con sede a Ginevra Coordinate e organizzare tutti i seminari richiesti per i dipendenti di vendita Gestione Essere proattivo, efficiente e mostrare la leadership all'interno di un ambiente matrice in particolare, sviluppare un rapporto di lavoro formale e informale con i formatori locali Monitorare i programmi e i programmi di formazione reali nelle nostre boutique Raccogliere feedback e garantire l'identità e processi di formazione aziendale Anticipare il futuro sviluppo dei membri del team Tenere riunioni mensili con relazioni dirette e tratteggiate (gestori di formazione locali) su argomenti di formazione al dettaglio",
-        "en": "Your Mission The International Sales Training Manager ensures Sales Training and Chopard Retail Excellence needs supporting business requirements are consistently met. In this role, you are responsible for managing, directing, developing and executing programs, systems, approach, tools, practices, measures, and rewards to establish a sales-driven – customer focused organization for Retail and Franchised boutiques together with the appropriate follow-up together with the support of the Training network. Your Main \n• Responsibilities Content Development (for boutiques population mainly) Be the key driving force in the direction and the development of the International Sales Training standards for the boutique’s population. Ensure contents support teams to achieve Retail KPIs Create and update the training path for the following populations: Boutique New Hires, Sales Associates, Boutique Managers, Retail Managers, Area Sales Managers, Sales Trainers and Distributors. Support Retail department and Franchised boutiques population, aligning efforts to address needs and gaps, helping to standardize best practices, training programs and modules to infuse sales growth. Ensure the essential training for wholesale sales teams are available and deployed (product modules) Responsible for the retail onboarding process definition and coordinate the roll out by local retail or HR teams: regular update of the process and follow-up on a global basis Responsible for developing, leading and deploying the Chopard retail coaching program for Boutique Managers Seminars (on-site or virtual seminars) Organize regular boutique manager seminars as well as welcome seminars for new joiners. Create, lead, communicate and organize Retail incentive programs within the Retail and Corporate network Lead and execute global Train-the-Trainer (TTT) initiatives about retail and sales specific content to deploy content to regional training network, supporting in-country sales training teams to build robust commercial solutions. Effectively model and coach training managers in facilitation and training excellence about retail and sales specific content (TTT), including the area sales managers based in Geneva Coordinate and organize all requested seminars for sales employees Management Be proactive, efficient and show leadership within a matrix environment in particular, develop a formal and informal working relationship with local trainers Monitor the actual training curriculums and programs in our boutiques Gather feedback and ensure corporate training identity and processes Anticipate the future development of team members Hold monthly meetings with direct and dotted line reports (local training managers) on retail training topics",
-        "de": "Der International Sales Training Manager stellt sicher, dass die Anforderungen von Sales Training und Chopard Retail Excellence, die die Geschäftsanforderungen unterstützen, konsequent erfüllt werden. In dieser Rolle sind Sie dafür verantwortlich, Programme, Systeme, Ansätze, Tools, Praktiken, Maßnahmen und Belohnungen zu verwalten, zu leiten, zu entwickeln und auszuführen, um eine vertriebsorientierte - kundenorientierte Organisation für Einzelhandels- und Franchise-Boutiquen zusammen mit der entsprechenden Nachverfolgung zusammen mit der Unterstützung des Trainingsnetzwerks zu etablieren. Dein Main\n• Verantwortlichkeiten Content Development (vor allem für Boutiquen Bevölkerung) Seien Sie die treibende Kraft in Richtung und die Entwicklung der International Sales Training Standards für die Bevölkerung der Boutique. Stellen Sie sicher, dass Inhalte Teams unterstützen, um Einzelhandels-KPIs zu erreichen Erstellen und aktualisieren Sie den Schulungspfad für die folgenden Populationen: Boutique New Hires, Sales Associates, Boutique Manager, Retail Manager, Area Sales Manager, Sales Trainer und Distributoren. Unterstützen Sie die Bevölkerung von Einzelhandelsabteilungen und Franchise-Boutiquen, indem Sie die Bemühungen auf Bedürfnisse und Lücken ausrichten und dabei helfen, Best Practices, Schulungsprogramme und Module zu standardisieren, um das Umsatzwachstum zu steigern. Sicherstellen, dass die wesentlichen Schulungen für Großhandels-Vertriebsteams verfügbar sind und eingesetzt werden (Produktmodule) Verantwortlich für die Definition des Einzelhandels-Onboarding-Prozesses und Koordination der Einführung durch lokale Einzelhandels- oder HR-Teams: regelmäßige Aktualisierung des Prozesses und Folgemaßnahmen auf globaler Ebene Verantwortlich für die Entwicklung, Leitung und Bereitstellung des Chopard-Einzelhandels-Coaching-Programms für Boutique-Manager-Seminare (Vor-Ort- oder virtuelle Seminare) Organisieren Sie regelmäßige Boutique-Manager-Seminare sowie Willkommensseminare für neue Teilnehmer. Erstellen, Leiten, Kommunizieren und Organisieren von Retail-Incentive-Programmen innerhalb des Retail- und Corporate-Netzwerks Lead und führen Sie globale Train-the-Trainer (TTT)-Initiativen zu Einzelhandels- und vertriebsspezifischen Inhalten durch, um Inhalte für regionale Schulungsnetzwerke bereitzustellen und Vertriebsschulungsteams im Land zu unterstützen, um robuste kommerzielle Lösungen zu entwickeln. Modellierung und Coaching von Trainingsmanagern in Bezug auf Erleichterungen und Schulungen zu Einzelhandels- und verkaufsspezifischen Inhalten (TTT), einschließlich der in Genf ansässigen Verkaufsleiter, koordinieren und organisieren Sie alle gewünschten Seminare für das Management von Vertriebsmitarbeitern Seien Sie proaktiv, effizient und zeigen Sie Führung in einer Matrixumgebung, entwickeln Sie eine formelle und informelle Arbeitsbeziehung mit lokalen Trainern Überwachen Sie die aktuellen Schulungslehrpläne und -programme in unseren Boutiquen Sammeln Sie Feedback und stellen Sie die Identität und die Prozesse der Unternehmensschulung sicher Antizipieren Sie die zukünftige Entwicklung der Teammitglieder Halten Sie monatliche Meetings mit direkten und gepunkteten Berichten (lokale Schulungsmanager) zu Einzelhandelsschulungsthemen ab",
-        "fr": "Votre mission Le gestionnaire de la formation sur les ventes internationales veille à ce que les besoins en formation sur les ventes et en excellence du commerce de détail Chopard soient constamment satisfaits. Dans ce rôle, vous êtes responsable de la gestion, de la direction, de l'élaboration et de l'exécution de programmes, de systèmes, d'approche, d'outils, de pratiques, de mesures et de récompenses pour établir une organisation axée sur les ventes – une organisation axée sur les clients pour les boutiques de détail et de franchise, ainsi que le suivi approprié et le soutien du réseau de formation. Votre Main\n• Responsabilités Développement du contenu (pour la population des boutiques principalement) Soyez la force motrice clé dans la direction et l'élaboration des standards de formation aux ventes internationales pour la population boutique. S'assurer que les équipes de soutien du contenu permettent d'atteindre les ICR de détail Créer et mettre à jour le parcours de formation pour les populations suivantes : Nouvelles locations Boutique, Associés de vente, Gestionnaires de boutique, Gestionnaires de vente au détail, Directeurs régionaux de vente, Formateurs de vente et Distributeurs. Appuyer les services de détail et la population des boutiques franchisées, harmoniser les efforts pour combler les besoins et combler les lacunes, aider à normaliser les pratiques exemplaires, les programmes de formation et les modules pour favoriser la croissance des ventes. Veiller à ce que la formation essentielle pour les équipes de vente en gros soit disponible et déployée (modules produits) Responsable de la définition du processus de vente au détail et de la coordination du déploiement par les équipes locales de vente au détail ou de RH : mise à jour régulière du processus et suivi à l'échelle mondiale Responsable de l'élaboration, de la direction et du déploiement du programme de coaching Chopard pour les séminaires Boutique Managers (sur place ou virtuels) Organiser régulièrement des séminaires de gestion de boutiques ainsi que des séminaires de bienvenue pour les nouveaux participants. Créer, diriger, communiquer et organiser des programmes d'incitation au commerce de détail au sein du réseau de vente au détail et d'entreprise Diriger et exécuter des initiatives mondiales de formation au commerce de détail et de vente (TTT) afin de déployer du contenu dans le réseau de formation régional et de soutenir les équipes de formation au commerce dans le pays afin d'élaborer des solutions commerciales solides. Modélisez et coachez efficacement les responsables de la formation en matière de facilitation et de formation à l'excellence en matière de contenu spécifique aux ventes et au commerce (TTT), y compris les directeurs régionaux des ventes basés à Genève Coordonnée et organisez tous les séminaires demandés à l'intention des employés de vente Gestion Être proactif, efficace et faire preuve de leadership dans un environnement matriciel en particulier, développer une relation de travail formelle et informelle avec les formateurs locaux Surveiller les programmes et programmes de formation réels dans nos boutiques Recueillir des commentaires et assurer l'identité et les processus de formation de l'entreprise Prévoir le développement futur des membres de l'équipe Organiser des réunions mensuelles avec des rapports directs et pointillés (gestionnaires locaux de la formation) sur des thèmes de formation au commerce de détail"
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:12:02.278Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Management",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-17",
-      "postedDate": "2026-12-17",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
-      "jobReqId": "2363",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "international-sales-training-manager-h-f-d-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "international-sales-training-manager-h-f-d-chopard-meyrin"
-        ],
-        "de": [
-          "international-sales-training-manager-h-f-d-chopard-meyrin"
-        ],
-        "fr": [
-          "international-sales-training-manager-h-f-d-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T01:05:32.728Z",
-      "salaryMin": 67000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T09:12:02.278Z",
+      "validThrough": "2027-03-09T21:11:12.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2767?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.277Z",
+      "crawledAt": "2026-12-27T21:11:12.298Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1022,7 +1022,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:12:02.277Z",
+      "validThrough": "2027-03-18T21:11:12.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1056,7 +1056,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2772?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:12:02.272Z",
+      "crawledAt": "2026-12-27T21:11:12.296Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1103,7 +1103,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:12:02.272Z",
+      "validThrough": "2027-03-18T21:11:12.296Z",
       "validThroughSource": "last-observed-window"
     }
   ]

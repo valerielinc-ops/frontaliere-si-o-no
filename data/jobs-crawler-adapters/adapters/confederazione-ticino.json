@@ -11,7 +11,7 @@
     "https://ohws.prospective.ch/public/v1/medium/1000624/jobs?lang=it"
   ],
   "notes": "Confederazione Svizzera — CH-wide federal jobs (all 26 cantons). Fetches the unfiltered national listing from the Prospective.ch API (medium 1000624 — Stellenportal Bund / jobs.admin.ch). Keeps only jobs whose source-named workplace resolves to a Swiss canton; the region facet may disambiguate a locality but cannot replace an absent or foreign workplace. Covers departments not handled by VTG or Agroscope crawlers: DATEC, DEFR/SECO, DFGP, TPF, etc. Includes apprenticeship and internship positions.",
-  "updatedAt": "2026-12-27T09:59:49.474Z",
+  "updatedAt": "2026-12-27T21:13:23.262Z",
   "seedMetaByUrl": {
     "https://jobs.admin.ch/posti-vacanti/leiter-in-ki-cybersicherheit-bacs/4b30b84c-c3dd-461e-b404-a3cc5c6666e7": {
       "location": "Zug",

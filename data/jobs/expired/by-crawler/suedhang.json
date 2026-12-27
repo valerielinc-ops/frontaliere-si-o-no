@@ -27,24 +27,29 @@
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-23T15:45:33.876Z",
-    "previousSlugs": [
-      "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach",
-      "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach",
-      "mitarbeiter-in-reinigung-suedhang-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach",
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985",
         "mitarbeiter-in-reinigung-suedhang-ch-f950adc1",
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach",
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach",
         "mitarbeiter-in-reinigung-suedhang-ch"
       ],
       "en": [
-        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach",
-        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1"
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d",
+        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1",
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985",
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach"
       ],
       "fr": [
-        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach",
-        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1"
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d",
+        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1",
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985",
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach"
+      ],
+      "de": [
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985",
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d"
       ]
     },
     "postalCode": "3038",
@@ -58,21 +63,32 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach": "BE",
-        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE"
+        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE",
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985": "BE"
       },
       "en": {
-        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach": "BE",
-        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE"
+        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE",
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d": "BE",
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985": "BE"
       },
       "fr": {
-        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach": "BE",
-        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE"
+        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE",
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d": "BE",
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985": "BE"
       },
       "de": {
-        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE"
+        "mitarbeiter-in-reinigung-suedhang-ch-f950adc1": "BE",
+        "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985": "BE",
+        "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach",
+      "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach",
+      "mitarbeiter-in-reinigung-suedhang-ch",
+      "collaboratore-trice-in-reinigung-klinik-sudhang-kirchlindach-e13e1985",
+      "mitarbeiter-in-reinigung-klinik-sudhang-kirchlindach-d4e9677d"
+    ]
   },
   {
     "id": "suedhang-5ae1cb26a133",
@@ -168,9 +184,9 @@
     },
     "slugByLocale": {
       "it": "principale-medico-principal-medico-klinik-sudhang-kirchlindach",
-      "en": "principal-physician-principal-physician-klinik-sudhang-kirchlindach",
+      "en": "principal-physician-principal-physician-klinik-sudhang-kirchlindach-752b368c",
       "de": "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2",
-      "fr": "medecin-principal-medecin-principal-klinik-sudhang-kirchlindach"
+      "fr": "medecin-principal-medecin-principal-klinik-sudhang-kirchlindach-b2187167"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-23T15:45:33.876Z",
@@ -180,10 +196,12 @@
         "leitende-arztin-leitenden-arzt-suedhang-ch"
       ],
       "en": [
-        "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2"
+        "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2",
+        "principal-physician-principal-physician-klinik-sudhang-kirchlindach"
       ],
       "fr": [
-        "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2"
+        "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2",
+        "medecin-principal-medecin-principal-klinik-sudhang-kirchlindach"
       ]
     },
     "postalCode": "3038",
@@ -203,14 +221,18 @@
         "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2": "BE"
       },
       "en": {
-        "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2": "BE"
+        "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2": "BE",
+        "principal-physician-principal-physician-klinik-sudhang-kirchlindach-752b368c": "BE"
       },
       "fr": {
-        "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2": "BE"
+        "leitende-arztin-leitenden-arzt-suedhang-ch-220cfdc2": "BE",
+        "medecin-principal-medecin-principal-klinik-sudhang-kirchlindach-b2187167": "BE"
       }
     },
     "previousSlugs": [
-      "leitende-arztin-leitenden-arzt-suedhang-ch"
+      "leitende-arztin-leitenden-arzt-suedhang-ch",
+      "principal-physician-principal-physician-klinik-sudhang-kirchlindach",
+      "medecin-principal-medecin-principal-klinik-sudhang-kirchlindach"
     ]
   },
   {
@@ -281,8 +303,8 @@
       }
     },
     "previousSlugs": [
-      "fachfrau-fachmann-gesundheit-efz-suedhang-ch",
-      "fachfrau-fachmann-gesundheit-efz-suedhang-ch-cfdd258c"
+      "fachfrau-fachmann-gesundheit-efz-suedhang-ch-cfdd258c",
+      "fachfrau-fachmann-gesundheit-efz-suedhang-ch"
     ]
   },
   {
