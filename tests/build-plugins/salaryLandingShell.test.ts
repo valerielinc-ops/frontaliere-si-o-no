@@ -18,7 +18,8 @@ import {
 import { DEFAULT_INPUTS } from '../../constants';
 import { calculateSimulation } from '../../services/calculationService';
 
-// Cifre attese scritte per la tariffa 2026: la build dei test resta su quell'anno.
+// I netti di riferimento usano sia le tariffe sia i parametri previdenziali 2026.
+vi.mock('../../data/pension-parameters/latest.json', () => import('../../data/pension-parameters/2026.json'));
 vi.mock('@/build-plugins/shared/buildTariffYear', () => ({ BUILD_TARIFF_YEAR: 2026 }));
 
 describe('salaryLandingShell · resolver', () => {

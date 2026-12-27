@@ -6,6 +6,9 @@ import enFisco from '@/services/locales/en-fisco';
 import deFisco from '@/services/locales/de-fisco';
 import frFisco from '@/services/locales/fr-fisco';
 
+// I casi storici e il conto indipendente usano i parametri previdenziali 2026.
+vi.mock('@/data/pension-parameters/latest.json', () => import('@/data/pension-parameters/2026.json'));
+
 const TEXTS: Record<string, Record<string, string>> = { it: itFisco, en: enFisco, de: deFisco, fr: frFisco };
 const LOCALES = Object.keys(TEXTS);
 const state = vi.hoisted(() => ({ locale: 'it', step: 'overview', missing: [] as string[] }));
@@ -148,7 +151,14 @@ describe('confronto tra vecchio e nuovo frontaliere a 60’000 CHF', () => {
   });
 
   it('il motore del calcolatore dà gli stessi netti', () => {
-    const base = { ...DEFAULT_INPUTS, annualIncomeCHF: gross, age: 35, healthInsuranceCHF: 0, customExchangeRate: EUR_PER_CHF };
+    const base = {
+      ...DEFAULT_INPUTS,
+      annualIncomeCHF: gross,
+      age: 35,
+      healthInsuranceCHF: 0,
+      customExchangeRate: EUR_PER_CHF,
+      ticinoWithholdingTaxYear: 2026 as const,
+    };
     expect(calculateSimulation({ ...base, frontierWorkerType: 'OLD' }).itResident.netIncomeAnnual).toBeCloseTo(oldNet, 0);
     expect(calculateSimulation({ ...base, frontierWorkerType: 'NEW' }).itResident.netIncomeAnnual).toBeCloseTo(newNet, 0);
   });
