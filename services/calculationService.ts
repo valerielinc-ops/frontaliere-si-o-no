@@ -2,7 +2,7 @@ import { estimateAnnualFrontierSsnEUR, normalizeFrontierSsnRate } from './fronti
 import { SimulationInputs, SimulationResult, TaxResult, TaxBreakdownItem, ExpenseItem } from '../types';
 import { AC_SALARY_CAP_CHF, FRANCHIGIA_NUOVI_FRONTALIERI, SWISS_CHILD_ALLOWANCE_ANNUAL, LINKS, LOMBARDIA_ADDIZIONALE_REGIONALE, DEFAULT_TECH_PARAMS } from '../constants';
 import { NASPI_AMOUNTS_BY_YEAR } from './naspiParameters';
-import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from './pensionParameters';
+import { lppEmployeeContributionCHF, lppEmployeeRateForAge, type LppSalaryLimits } from './pensionParameters';
 import { hasTicinoTariffCode, TI_TARIFF_MAX_CHILDREN, TI_WITHHOLDING_TARIFF_YEAR, ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from './withholdingTariffTi';
 export { defaultTicinoCalculatorTaxYear } from './ticinoTariffYear';
 import { effectiveOtherParentWork } from './calculatorHousehold';
@@ -253,6 +253,9 @@ function householdAllowanceNetCHF(inputs: SimulationInputs, year: TicinoWithhold
 }
 
 type SimulationTaxInputs = SimulationInputs & {
+ /** Limiti previdenziali espliciti per il ricalcolo di scenari storici. */
+ lppSalaryLimits?: LppSalaryLimits;
+ unemploymentSalaryCapCHF?: number;
  /** Anno della sola tariffa alla fonte ticinese. Se omesso, usa il 2026. */
  ticinoWithholdingTaxYear?: TicinoWithholdingTaxYear;
 };
@@ -287,7 +290,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  const EXCHANGE_RATE = customExchangeRate;
 
  const avsAmount = annualIncomeCHF * avsRate;
- const acAmount = Math.min(annualIncomeCHF, AC_SALARY_CAP_CHF) * acRate;
+ const acAmount = Math.min(annualIncomeCHF, inputs.unemploymentSalaryCapCHF ?? AC_SALARY_CAP_CHF) * acRate;
  const laaAmount = annualIncomeCHF * laaRate;
  const ijmAmount = annualIncomeCHF * ijmRate;
  
@@ -296,7 +299,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  // minimo coordinato; sotto la soglia d'ingresso nulla), non sul lordo intero.
  // Molte casse assicurano di piu': e' una stima prudente. Stessa funzione del
  // PayslipSimulator (services/pensionParameters.ts).
- const lppAmount = lppEmployeeContributionCHF(annualIncomeCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus });
+ const lppAmount = lppEmployeeContributionCHF(annualIncomeCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus }, inputs.lppSalaryLimits);
 
  const totalSocialDeductions = avsAmount + acAmount + laaAmount + ijmAmount + lppAmount;
  // Assegni familiari TI: 215 CHF/mese per figlio (2.580/anno). Sono soggetti

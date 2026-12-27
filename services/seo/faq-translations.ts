@@ -592,19 +592,19 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- // ── Q25: Pillar 3a 2026 max ──
- "Qual è il limite massimo di versamento nel pilastro 3a nel 2026?": {
+ // ── Q25: Pillar 3a 2027 max ──
+ "Qual è il limite massimo di versamento nel pilastro 3a nel 2027?": {
  en: {
- q: "What is the maximum pillar 3a contribution in 2026?",
- a: "The contribution cap depends on second-pillar affiliation: check the FOSI 2026 limits with your provider. A contribution limit does not guarantee a tax benefit. ESTV FAQ 5.3 excludes subsequent ordinary assessment (TOU) for fiscal frontier workers covered by the Italy–Switzerland agreement. Other categories must check eligibility and procedure with the tax authority. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ q: "What is the maximum pillar 3a contribution in 2027?",
+ a: "In 2027 the annual cap is CHF 7,373 with a second pillar. Without one, the cap is 20% of earned income up to CHF 36,864. A contribution limit does not guarantee a tax benefit. ESTV FAQ 5.3 excludes subsequent ordinary assessment (TOU) for fiscal frontier workers covered by the Italy–Switzerland agreement. Other categories must check eligibility and procedure with the tax authority. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Wie hoch ist der maximale Einzahlungsbetrag in die Säule 3a im Jahr 2026?",
- a: "Der Höchstbetrag hängt vom Anschluss an die zweite Säule ab: Die BSV-Grenzen für 2026 mit der Vorsorgeeinrichtung prüfen. Ein Einzahlungslimit garantiert keinen Steuervorteil. Laut ESTV-FAQ 5.3 ist die nachträgliche ordentliche Veranlagung für steuerliche Grenzgänger des Abkommens Italien–Schweiz ausgeschlossen. Andere Kategorien müssen Voraussetzungen und Verfahren bei der Steuerbehörde prüfen. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ q: "Wie hoch ist der maximale Einzahlungsbetrag in die Säule 3a im Jahr 2027?",
+ a: "2027 beträgt der jährliche Höchstbetrag mit zweiter Säule CHF 7.373. Ohne zweite Säule sind es 20% des Erwerbseinkommens bis höchstens CHF 36.864. Ein Einzahlungslimit garantiert keinen Steuervorteil. Laut ESTV-FAQ 5.3 ist die nachträgliche ordentliche Veranlagung für steuerliche Grenzgänger des Abkommens Italien–Schweiz ausgeschlossen. Andere Kategorien müssen Voraussetzungen und Verfahren bei der Steuerbehörde prüfen. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Quel est le montant maximal de versement au pilier 3a en 2026 ?",
- a: "Le plafond dépend de l’affiliation au deuxième pilier : vérifier les limites OFAS 2026 avec l’institution. Un plafond de versement ne garantit pas d’avantage fiscal. La FAQ 5.3 de l’AFC exclut la taxation ordinaire ultérieure pour les frontaliers fiscaux de l’accord Italie–Suisse. Les autres catégories doivent vérifier les conditions et la procédure auprès de l’autorité fiscale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ q: "Quel est le montant maximal de versement au pilier 3a en 2027 ?",
+ a: "En 2027, le plafond annuel est de CHF 7 373 avec un deuxième pilier. Sans deuxième pilier, il est de 20 % du revenu de l’activité lucrative, avec un maximum de CHF 36 864. Un plafond de versement ne garantit pas d’avantage fiscal. La FAQ 5.3 de l’AFC exclut la taxation ordinaire ultérieure pour les frontaliers fiscaux de l’accord Italie–Suisse. Les autres catégories doivent vérifier les conditions et la procédure auprès de l’autorité fiscale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
 

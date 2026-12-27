@@ -1723,7 +1723,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  description: '3° pilastro 2027: versamento massimo 3a di CHF 7\'373 con il secondo pilastro e proiezione del capitale. Per i frontalieri la deduzione non è automatica.',
  keywords: 'terzo pilastro svizzera, pilastro 3a calcolo, pilastro 3b, risparmio fiscale svizzera, previdenza privata svizzera, ricalcolo imposta alla fonte pilastro 3a, investimento pilastro svizzera',
  ogTitle: 'Simulatore 3° Pilastro | Risparmio Fiscale Svizzera',
- ogDescription: '💰 3° pilastro: limiti 2026, proiezione del capitale e confronto 3a vs 3b. Per i frontalieri la deduzione non è automatica: in Ticino serve il ricalcolo, con almeno il 90% dei redditi imponibile in Svizzera.',
+ ogDescription: '💰 3° pilastro: limiti 2027, proiezione del capitale e confronto 3a vs 3b. Per i frontalieri la deduzione non è automatica: in Ticino serve il ricalcolo, con almeno il 90% dei redditi imponibile in Svizzera.',
  canonicalPath: '/tasse-e-pensione/simula-terzo-pilastro/',
  structuredData: [
  {
@@ -1743,10 +1743,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Qual è il limite massimo di versamento nel pilastro 3a nel 2026?",
+ "name": "Qual è il limite massimo di versamento nel pilastro 3a nel 2027?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il massimale dipende dall’affiliazione al secondo pilastro: verifica i limiti 2026 pubblicati dall’UFAS con il tuo istituto. Il limite di versamento non garantisce un beneficio fiscale. Per i frontalieri fiscali dell’accordo Italia–Svizzera, la FAQ 5.3 AFC esclude la TOU. Per altre categorie verifica condizioni e procedura con l’autorità fiscale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ "text": "Nel 2027 il limite annuo è di CHF 7.373 con il secondo pilastro e, senza il secondo pilastro, del 20% del reddito da attività lucrativa fino a CHF 36.864. Il limite di versamento non garantisce un beneficio fiscale. Per i frontalieri fiscali dell’accordo Italia–Svizzera, la FAQ 5.3 AFC esclude la TOU. Per altre categorie verifica condizioni e procedura con l’autorità fiscale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
  {

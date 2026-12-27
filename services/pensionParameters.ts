@@ -46,10 +46,14 @@ export const PILLAR_3A_MAX_WITHOUT_LPP_CHF: number = federal.pillar3a.maxWithout
  * qui e' una stima prudente, non il valore della cassa del singolo lavoratore.
  * Fonte dei valori: UFAS (cifre 2026: 22'680 / 26'460 / 3'780 / 90'720).
  */
-export function lppCoordinatedSalaryCHF(grossAnnualCHF: number): number {
-  if (!(grossAnnualCHF > LPP_ENTRY_THRESHOLD_CHF)) return 0;
-  const insured = Math.min(grossAnnualCHF, LPP_MAX_INSURED_SALARY_CHF);
-  return Math.max(insured - LPP_COORDINATION_DEDUCTION_CHF, LPP_MIN_COORDINATED_SALARY_CHF);
+export type LppSalaryLimits = Pick<typeof federal.lpp,
+  'entryThresholdCHF' | 'maxInsuredSalaryCHF' | 'coordinationDeductionCHF' | 'minCoordinatedSalaryCHF'
+>;
+
+export function lppCoordinatedSalaryCHF(grossAnnualCHF: number, limits: LppSalaryLimits = federal.lpp): number {
+  if (!(grossAnnualCHF > limits.entryThresholdCHF)) return 0;
+  const insured = Math.min(grossAnnualCHF, limits.maxInsuredSalaryCHF);
+  return Math.max(insured - limits.coordinationDeductionCHF, limits.minCoordinatedSalaryCHF);
 }
 
 /** Aliquote del dipendente (quota al 50% della bonifica di vecchiaia) per fascia d'eta'. */
@@ -74,6 +78,6 @@ export function lppEmployeeRateForAge(age: number, rates: LppEmployeeAgeRates): 
  * UNICA funzione per motore (`calculateSimulation`, municipale, stagionale) e
  * `PayslipSimulator`: i due devono dare lo stesso valore.
  */
-export function lppEmployeeContributionCHF(grossAnnualCHF: number, age: number, rates: LppEmployeeAgeRates): number {
-  return lppCoordinatedSalaryCHF(grossAnnualCHF) * lppEmployeeRateForAge(age, rates);
+export function lppEmployeeContributionCHF(grossAnnualCHF: number, age: number, rates: LppEmployeeAgeRates, limits?: LppSalaryLimits): number {
+  return lppCoordinatedSalaryCHF(grossAnnualCHF, limits) * lppEmployeeRateForAge(age, rates);
 }

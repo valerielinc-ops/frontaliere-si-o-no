@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { getFaqTranslation } from '../services/seo/faq-translations';
+import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 import { describe, expect, it } from 'vitest';
 
 // Federal Council, ordinance adjustments for 2027 (AHV/IV pensions, BVG limits, pillar 3a):
@@ -49,6 +51,22 @@ describe('Current 2027 pension figures', () => {
     const seo = read('services/seo/seo-pages.ts');
     for (const phrase of ['CHF 23.040 annui nel 2027', 'CHF 26.880 nel 2027', 'CHF 1.280/mese', 'CHF 2.560/mese', 'CHF 3.840/mese']) {
       expect(seo).toContain(phrase);
+    }
+  });
+
+  it('publishes the 2027 pillar 3a limits in metadata and all structured FAQ translations', () => {
+    const { title, description, ogDescription, structuredData } = SEO_PAGES_METADATA.pillar3;
+    for (const text of [title, description, ogDescription]) expect(text).toContain('2027');
+    const faq = (structuredData as Array<{ mainEntity?: Array<{ name: string; acceptedAnswer: { text: string } }> }>)
+      .find((entry) => entry.mainEntity)?.mainEntity?.[0];
+    expect(faq?.name).toContain('2027');
+    for (const answer of [
+      faq?.acceptedAnswer.text,
+      ...(['en', 'de', 'fr'] as const).map((locale) => getFaqTranslation(faq?.name ?? '', locale)?.a),
+    ]) {
+      expect(answer).toContain('2027');
+      expect(answer).toMatch(figure('7', '373'));
+      expect(answer).toMatch(figure('36', '864'));
     }
   });
 

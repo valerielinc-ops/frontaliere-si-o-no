@@ -8,12 +8,13 @@
  * (4) i testi corretti dalla scheda (D7) non tornano.
  */
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import examples from '../data/fiscal-examples-2026.json';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 import { translateFaqPage } from '../services/seo/faq-translations';
 import { buildSimulationFaq } from '../services/seo/simulationFaq';
 import { OVER20_FAQ } from '../services/seo/over20Faq';
+import { LPP_COORDINATION_DEDUCTION_CHF } from '../services/pensionParameters';
 import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
 import { FISCAL_EXAMPLES_FX, buildFiscalExamples2026 } from '../services/fiscalExamples2026';
 import { formatUpdatedDate } from '../build-plugins/shared/humanDate';
@@ -21,6 +22,26 @@ import { renderFiscalExamplesTable } from '../build-plugins/shared/fiscalExample
 import { calculatorLocaleForPath, calculatorMainBlocks, injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
 import { _internal as shell } from '../build-plugins/shared/salaryLandingShell';
 import { emitStaticPages } from './utils/emitStaticPages';
+
+// Simulate the producer rolling latest to the 2027 LPP limits. The reference
+// rows below still have to match the published 2026 examples.
+vi.mock('../data/pension-parameters/latest.json', async (importOriginal) => {
+  const data = await importOriginal<typeof import('../data/pension-parameters/latest.json')>();
+  return {
+    ...data,
+    year: 2027,
+    federal: {
+      ...data.federal,
+      lpp: {
+        ...data.federal.lpp,
+        entryThresholdCHF: 23_040,
+        coordinationDeductionCHF: 26_880,
+        minCoordinatedSalaryCHF: 3_840,
+        maxInsuredSalaryCHF: 92_160,
+      },
+    },
+  };
+});
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 const LOCALES: Locale[] = ['it', 'en', 'de', 'fr'];
@@ -48,7 +69,8 @@ function tableNumbers(html: string): number[][] {
 }
 
 describe('tabella degli otto esempi', () => {
-  it('il file derivato coincide col motore (nessuna cifra scritta a mano)', () => {
+  it('il file 2026 coincide col motore dopo il rollover del dataset previdenziale', () => {
+    expect(LPP_COORDINATION_DEDUCTION_CHF).toBe(26_880);
     const rows = buildFiscalExamples2026();
     expect(examples.fx).toBe(FISCAL_EXAMPLES_FX);
     expect(examples.rows).toHaveLength(8);
