@@ -59,6 +59,6 @@ export function namesTownOfNeither(slug, ...records) {
   const placed = records.filter((record) => record?.canton
     && [record.location, record.addressLocality].filter(Boolean).some(names));
   return placed.length > 0
-    && !placed.some((record) => record.canton.toLowerCase() === canton)
+    && !placed.some((record) => String(record.canton).toLowerCase() === canton)
     && !known.some((value) => `-${normalized(value)}-`.includes(`-${named}-${canton}-`));
 }
