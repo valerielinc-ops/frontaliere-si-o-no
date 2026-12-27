@@ -313,6 +313,23 @@ export function jyskCrawlSeeds(listedUrls, confirmedLiveJobs) {
   return [...new Set([...listedUrls, ...confirmedLiveJobs.map(({ url }) => url)])];
 }
 
+export async function crawlWithJyskSeeds(
+  listedUrls,
+  crawlUrls,
+  { persist = ensureAdapterSeedUrls, crawl = runBaseCrawler } = {},
+) {
+  // The temporary crawl can include confirmed open postings off the listing.
+  // Restore the persisted adapter whenever it differs from the listing.
+  try {
+    persist(crawlUrls);
+    return await crawl();
+  } finally {
+    const listingParity = crawlUrls.length === listedUrls.length
+      && crawlUrls.every((url, index) => url === listedUrls[index]);
+    if (!listingParity) persist(listedUrls);
+  }
+}
+
 /* ── Main ──────────────────────────────────────────────────── */
 async function main() {
   setCrawlerStartTime();
@@ -352,15 +369,7 @@ async function main() {
     : { closed: [], live: [] };
   const crawlUrls = jyskCrawlSeeds(detailUrls, lifecycle.live);
 
-  // The adapter records listing parity. Give the base crawler proven open
-  // unlisted seeds for this pass, then restore the listing snapshot.
-  let crawlResult;
-  try {
-    ensureAdapterSeedUrls(crawlUrls);
-    crawlResult = await runBaseCrawler();
-  } finally {
-    if (crawlUrls.length !== detailUrls.length) ensureAdapterSeedUrls(detailUrls);
-  }
+  const crawlResult = await crawlWithJyskSeeds(detailUrls, crawlUrls);
   const observedJobs = Array.isArray(crawlResult?.observedJobs) ? crawlResult.observedJobs : null;
   summaryCounts.parsed = observedJobs?.length ?? null;
 

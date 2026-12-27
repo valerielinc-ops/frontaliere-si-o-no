@@ -29,6 +29,7 @@ import {
   splitClosedJyskJobs,
   assertJyskAdapterParity,
   buildJyskCrawlerEnv,
+  crawlWithJyskSeeds,
   ensureAdapterSeedUrls as ensureJysk,
   fetchJyskJobUrls,
   jyskCrawlSeeds,
@@ -363,6 +364,22 @@ describe('JYSK SSR discovery invariants', () => {
     expect(result.kept).toHaveLength(4);
     expect(result.live[0]).toBe(open);
     expect(jyskCrawlSeeds([], result.live)).toEqual([open.url]);
+  });
+
+  it('restores the original listing after an incomplete crawl with equally many temporary seeds', async () => {
+    const listed = 'https://jobs.de.jysk.ch/offene-stellen/listed';
+    const unlisted = 'https://jobs.de.jysk.ch/offene-stellen/proven-open';
+    const listing = [listed, listed];
+    const temporary = jyskCrawlSeeds(listing, [{ url: unlisted }]);
+    const snapshots: string[][] = [];
+    const failure = new Error('crawler failed');
+
+    await expect(crawlWithJyskSeeds(listing, temporary, {
+      persist: (urls: string[]) => { snapshots.push([...urls]); },
+      crawl: async () => { throw failure; },
+    })).rejects.toBe(failure);
+
+    expect(snapshots).toEqual([[listed, unlisted], listing]);
   });
 
   it('routes detail-page fetches through the host-scoped clean egress by default', () => {
