@@ -18,6 +18,7 @@ import {
   stablePostingIdentities,
 } from './job-identity.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
+import { sameStableIdAndExactOwnPostingUrl } from './single-posting-identity.mjs';
 
 const JOB_SLICE_PATH_RE = /(?:^|\/)data\/jobs\/(?:by-crawler|expired\/by-crawler)\/[^/]+\.json$/;
 const ACTIVE_JOB_SLICE_PATH_RE = /(?:^|\/)data\/jobs\/by-crawler\/[^/]+\.json$/;
@@ -1192,7 +1193,10 @@ function isValidGhostExpiredProofEntry(entry, removedJob) {
   if (JSON.stringify(expired) !== JSON.stringify(removedJob)) return false;
 
   const expiredKey = titleCompanyLocationKey(expired);
-  if (!expiredKey || expiredKey !== titleCompanyLocationKey(match)) return false;
+  const matchKey = titleCompanyLocationKey(match);
+  if (!expiredKey || !matchKey) return false;
+  const metadataMatch = expiredKey === matchKey;
+  if (!metadataMatch && !sameStableIdAndExactOwnPostingUrl(expired, match)) return false;
   if (!archiveRecordNamesPosting(expired, match)) return false;
 
   const overlapRouteKey = String(entry.overlapRouteKey ?? '').trim();
@@ -1204,8 +1208,11 @@ function isValidGhostExpiredProofEntry(entry, removedJob) {
     && activeRoutes?.has(overlapRouteKey)
     && entry.overlapJob
     && typeof entry.overlapJob === 'object'
-    && titleCompanyLocationKey(entry.overlapJob) === expiredKey
-    && titleCompanyLocationKey(entry.overlapJob) === titleCompanyLocationKey(match)
+    && titleCompanyLocationKey(entry.overlapJob) === matchKey
+    && (metadataMatch || (
+      sameStableIdAndExactOwnPostingUrl(entry.overlapJob, match)
+      && [...expiredRoutes].every((route) => activeRoutes.has(route))
+    ))
     && emittedGhostRouteKeys(entry.overlapJob, { expired: false })?.has(overlapRouteKey),
   );
 }
@@ -1236,10 +1243,10 @@ function expiredGhostProofMetadata(proof) {
 /**
  * Prove the narrow expired-slice rewrite performed by reconcileGhostExpired.
  *
- * The assembler removes only archived records that have a title/company/
- * location match with an active record and either share a reachable slug,
- * carry the exact same non-empty Italian slug, or carry one exact non-empty
- * non-Italian locale slug. Bind the proof to the exact before/after bytes and
+ * The assembler supplies an active owner for an overlapping emitted route.
+ * When metadata differs, the pair must share the same stable id and exact
+ * own posting URL, and the active owner must already cover every archive
+ * route. Bind the proof to the exact before/after bytes and
  * require the candidate to be an unchanged subset, so a degraded reader or
  * an unrelated archive rewrite remains fail-closed.
  */
