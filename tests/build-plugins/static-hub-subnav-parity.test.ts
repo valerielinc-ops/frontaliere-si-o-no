@@ -7,8 +7,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { CRITICAL_CSS } from '@/build-plugins/shared/criticalCss';
 import { renderHubChromeSplit, type HubKey, type HubLocale } from '@/build-plugins/shared/hubChrome';
 import { lookupStaticOverlayHubChrome } from '@/build-plugins/staticPagesPlugin';
+import { TOPIC_CLUSTERS } from '@/packages/articles/engine/topicTaxonomy';
+import { buildTopicHubPath, buildTopicIndexPath, TOPIC_HUB_LOCALES, TOPIC_HUB_SECTIONS } from '@/build-plugins/topicClusterHubsData';
 import { buildPath, parsePath, type AppRoute } from '@/services/router';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -114,7 +117,6 @@ describe('served hub bar = bar of the app', () => {
     ['schoolCalendarLandingsPlugin', '/vita-in-ticino/vacanze-scolastiche-ticino-2027/'],
     ['sectionPagesPlugin', '/fisco/'],
     ['selfCertificationFormsPlugin', '/moduli/autocertificazione-candidatura/'],
-    ['topicClusterHubsPlugin', '/articoli-frontaliere/argomenti/'],
     ['weatherAlertPagesPlugin', '/allerte-meteo/'],
     ['weatherCityPagesPlugin', '/meteo-frontalieri/'],
   ];
@@ -126,6 +128,47 @@ describe('served hub bar = bar of the app', () => {
     // A new page renderer in the same file needs its bar too.
     expect(declared.length).toBeGreaterThanOrEqual(source.split('buildSeoPageHtml({').length - 1);
     expect([...new Set(declared)]).toEqual([appBar(path)]);
+  });
+
+  // One renderer serves both article sections, so the bar it declares is a variable.
+  it('topicClusterHubsPlugin serves the bar of the section of each page', () => {
+    const source = read('build-plugins/topicClusterHubsPlugin.ts');
+    const declared = [...source.matchAll(/hubChrome:\s*\{\s*hubKey:\s*'blog',\s*activeSubTab:\s*([^,}\s]+)/g)].map((m) => m[1]);
+    expect(declared).toEqual(Array(source.split('buildSeoPageHtml({').length - 1).fill('section'));
+
+    for (const section of TOPIC_HUB_SECTIONS) {
+      for (const locale of TOPIC_HUB_LOCALES) {
+        const paths = [
+          buildTopicIndexPath(locale, section),
+          buildTopicHubPath(locale, section, TOPIC_CLUSTERS[0].key),
+          buildTopicHubPath(locale, section, TOPIC_CLUSTERS[0].key, 2),
+        ];
+        const { subnavHtml } = renderHubChromeSplit({ hubKey: 'blog', activeSubTab: section, locale, innerHtml: '' });
+        const current = [...subnavHtml.matchAll(/aria-current="page" data-article-section="([a-z]+)"/g)].map((m) => m[1]);
+        for (const path of paths) {
+          const { route } = parsePath(path);
+          expect([route.activeTab, route.blogSection ?? 'frontaliere'], path).toEqual(['blog', section]);
+          expect(current, path).toEqual([section]);
+        }
+      }
+    }
+  });
+
+  it('article bar: every class that sizes or places a box is in the render-blocking sheet', () => {
+    // Colours, corners, rings and states repaint in place: they may wait for index.css.
+    const paintOnly = /^(seo-hub-subnav|z-40|rounded-xl|(hover|focus-visible):|transition-|text-tab-|bg-tab-|ring-)/;
+    const { subnavHtml } = renderHubChromeSplit({ hubKey: 'blog', activeSubTab: 'svizzera', locale: 'it', innerHtml: '' });
+    const classes = new Set([...subnavHtml.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)));
+    const missing = [...classes].filter((name) => !paintOnly.test(name)
+      && !CRITICAL_CSS.includes(`.${name.replace(/[:.\[\]]/g, '\\$&')}{`));
+    expect(missing).toEqual([]);
+  });
+
+  it('job board bar: stays served, so every link is reachable with Tab', () => {
+    const { subnavHtml } = renderHubChromeSplit({ hubKey: 'job-board', activeSubTab: 'jobs', locale: 'it', innerHtml: '' });
+    expect(subnavHtml.match(/<a href=/g)).toHaveLength(8);
+    expect(subnavHtml).not.toMatch(/tabindex|role="tab|aria-selected/);
+    expect(subnavHtml).toMatch(/data-subtab-active="true" aria-current="page"[^>]*data-subtab-key="jobs"/);
   });
 
   it.each([

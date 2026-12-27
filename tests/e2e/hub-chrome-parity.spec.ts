@@ -95,7 +95,7 @@ async function assertHubChromeParity(
   // The correct sub-tab must be marked active.
   const activeTab = subNav.locator('[data-subtab-active="true"]').first();
   await expect(activeTab).toHaveAttribute('data-subtab-key', expectedActiveSubTab);
-  await expect(activeTab).toHaveAttribute('aria-selected', 'true');
+  await expect(activeTab).toHaveAttribute('aria-current', 'page');
 }
 
 test.describe('BUG-2: hub chrome parity across programmatic landings', () => {

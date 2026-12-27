@@ -714,6 +714,9 @@ function renderSubTabNav(hub: HubKey, activeKey: string, locale: HubLocale): str
   if (!items || items.length === 0) return '';
 
   const labels = HUB_LABELS[locale];
+  // The app draws no bar of its own on the job board: this one stays for good,
+  // and as tabs with no script for the arrows it would let Tab reach one link.
+  const asTabs = hub !== 'job-board';
   const tabsHtml = items
     .map((spec) => {
       const isActive = spec.key === activeKey;
@@ -723,10 +726,9 @@ function renderSubTabNav(hub: HubKey, activeKey: string, locale: HubLocale): str
         ? 'bg-tab-active-bg text-tab-active-text ring-2 ring-tab-active-border'
         : 'text-tab-inactive-text hover:bg-tab-hover-bg';
       const cls = `flex items-center md:flex-col gap-2 md:gap-0.5 px-3 md:px-1 py-2 md:py-1.5 min-h-[44px] md:min-h-0 rounded-xl text-sm font-semibold transition-[color,background-color,border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 shrink-0 md:shrink ${activeClasses}`;
-      const activeAttrs = isActive
-        ? 'aria-selected="true" data-subtab-active="true" aria-current="page" tabindex="0"'
-        : 'aria-selected="false" tabindex="-1"';
-      return `<a href="${esc(href)}" role="tab" ${activeAttrs} class="${cls}" data-subtab-key="${esc(spec.key)}">
+      const tabAttrs = asTabs ? ` role="tab" aria-selected="${isActive}" tabindex="${isActive ? 0 : -1}"` : '';
+      const activeAttrs = isActive ? ' data-subtab-active="true" aria-current="page"' : '';
+      return `<a href="${esc(href)}"${tabAttrs}${activeAttrs} class="${cls}" data-subtab-key="${esc(spec.key)}">
   ${renderIcon(spec.iconKey)}
   <span class="leading-tight text-center whitespace-nowrap md:whitespace-normal md:w-full md:line-clamp-2">${esc(label)}</span>
 </a>`;
@@ -738,7 +740,7 @@ function renderSubTabNav(hub: HubKey, activeKey: string, locale: HubLocale): str
   return `<nav class="seo-hub-subnav border-t border-edge bg-surface font-sans" aria-label="Hub navigation" data-hub="${esc(hub)}">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-3">
     <div class="relative md:static">
-      <div role="tablist" class="flex md:grid md:grid-cols-8 gap-1.5 overflow-x-auto md:overflow-x-visible scrollbar-hide pr-8 md:pr-0 py-1">
+      <div${asTabs ? ' role="tablist"' : ''} class="flex md:grid md:grid-cols-8 gap-1.5 overflow-x-auto md:overflow-x-visible scrollbar-hide pr-8 md:pr-0 py-1">
         ${tabsHtml}
       </div>
       <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-surface to-transparent md:hidden"></div>

@@ -784,6 +784,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
   '.p-5{padding:calc(var(--spacing)*5)}' +
   '.p-6{padding:calc(var(--spacing)*6)}' +
   '.px-1{padding-inline:calc(var(--spacing)*1)}' +
+  '.px-2{padding-inline:calc(var(--spacing)*2)}' +
   '.px-2\\.5{padding-inline:calc(var(--spacing)*2.5)}' +
   '.px-3{padding-inline:calc(var(--spacing)*3)}' +
   '.px-3\\.5{padding-inline:calc(var(--spacing)*3.5)}' +
@@ -898,6 +899,7 @@ export const TAILWIND_UTILITY_RESERVE_CSS =
     '.sm\\:p-7{padding:calc(var(--spacing)*7)}' +
     '.sm\\:p-8{padding:calc(var(--spacing)*8)}' +
     '.sm\\:p-10{padding:calc(var(--spacing)*10)}' +
+    '.sm\\:px-3{padding-inline:calc(var(--spacing)*3)}' +
     '.sm\\:px-6{padding-inline:calc(var(--spacing)*6)}' +
     '.sm\\:text-2xl{font-size:var(--text-2xl);line-height:var(--text-2xl--line-height)}' +
     '.sm\\:text-3xl{font-size:var(--text-3xl);line-height:var(--text-3xl--line-height)}' +
