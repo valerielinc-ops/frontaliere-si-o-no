@@ -158,7 +158,7 @@ describe('recorded versus URL-inferred job identity', () => {
     // Execute the actual normal-writer route and emitted breadcrumb, not a
     // second implementation of its identity decision or canton routing.
     const declarations = ['jobCanton', 'pageCanton', 'listingPath', 'displayCanton'].map((name) => {
-      const statement = normal.match(new RegExp(`const ${name} = [^\\n]+;`))?.[0];
+      const statement = normal.match(new RegExp(`const ${name} = [\\s\\S]*?;`))?.[0];
       expect(statement).toBeTruthy();
       return statement;
     }).join('\n');
@@ -176,6 +176,7 @@ describe('recorded versus URL-inferred job identity', () => {
       localePrefix: { it: '', en: '/en', de: '/de', fr: '/fr' },
       BASE_URL: 'https://frontaliereticino.ch',
       sharedResolveJobCanton: resolveJobCanton, buildCantonAwareSection: resolveCantonSection,
+      correctedAddress: null,
       ...labels, localeHomeUrl, cantonAtPhrase, cantonPlacePhrase, frenchCantonNoun,
       inlineScriptJson: JSON.stringify, esc: String, jobLocation: '', jobCompany: '', jobTitle: 'Reference',
     };
@@ -243,12 +244,12 @@ describe('recorded versus URL-inferred job identity', () => {
     expect(employerStart).toBeGreaterThan(-1);
     expect(employerEnd).toBeGreaterThan(employerStart);
     const code = ts.transpileModule(`${source.slice(employerStart, employerEnd)}\n${source.slice(start, end)} return expiredDataObj;`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
-    const run = new Function('hasRealTitle', 'ejData', 'gscInfo', 'slugInfo', 'locale', 'relPath', 'slug', 'resolveArchivedEmployer', 'jobLocation', 'jobTitle', 'jobOffensiveSourceTitle', 'introducesOffensiveTerm', 'jobContract', 'jobDatePosted', 'jobSalaryMin', 'jobSalaryMax', 'jobSalaryCurrency', 'jobSalarySource', 'landing', code);
+    const run = new Function('hasRealTitle', 'ejData', 'gscInfo', 'slugInfo', 'locale', 'relPath', 'slug', 'resolveArchivedEmployer', 'jobLocation', 'archivedPostalCode', 'archivedAddressLocality', 'jobTitle', 'jobOffensiveSourceTitle', 'introducesOffensiveTerm', 'jobContract', 'jobDatePosted', 'jobSalaryMin', 'jobSalaryMax', 'jobSalaryCurrency', 'jobSalarySource', 'landing', code);
     const info = { title: 'Locale role', titleByLocale: { en: 'Locale role' }, descriptionByLocale: { en: 'Locale description' }, slugByLocale: { fr: 'another-reference' }, sector: 'Unverified sector' };
     const seedFor = (archive: Parameters<typeof resolveArchivedEmployer>[0]) => run(
       hasRealTitle, archive, info, { company: 'URL employer', companyKey: 'url-employer' },
       'en', '/en/find-jobs-zurich/own-route/', 'tracking-key',
-      resolveArchivedEmployer, 'URL place', info.title, jobOffensiveSourceTitle, introducesOffensiveTerm,
+      resolveArchivedEmployer, 'URL place', undefined, undefined, info.title, jobOffensiveSourceTitle, introducesOffensiveTerm,
       undefined, undefined, undefined, undefined, undefined, undefined, hasRealTitle ? null : { heading: 'Open jobs' },
     );
     const seed = seedFor(undefined);
