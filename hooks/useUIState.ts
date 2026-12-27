@@ -128,6 +128,9 @@ export function useUIState(activeTab: ActiveTab): UIState {
 
  // Initialize theme and Analytics
  useEffect(() => {
+ // Before the idle, consent-gated web-vitals init: an earlier tap would report as an `unknown` INP target.
+ import('@/services/webVitalsAttribution').then(m => m.installInteractionRecorder()).catch(() => {});
+
  // i18n Init
  initLocale();
 
