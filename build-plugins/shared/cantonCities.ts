@@ -108,8 +108,14 @@ export function normalizeCitySlug(city: string): string {
 }
 
 /** «Geneva», «Ginevra», «Genf» → `geneve`. */
-const CITY_BY_EXONYM = new Map(Object.entries(CITY_EXONYMS).flatMap(([slug, names]) => (
-  Object.values(names).map((name) => [normalizeCitySlugCore(name), slug] as const))));
+const CITY_SLUG_ALIASES: Readonly<Record<string, string>> = {
+  brig: 'brig-glis',
+};
+const CITY_BY_EXONYM = new Map<string, string>([
+  ...Object.entries(CITY_EXONYMS).flatMap(([slug, names]) => (
+    Object.values(names).map((name) => [normalizeCitySlugCore(name), slug] as const))),
+  ...Object.entries(CITY_SLUG_ALIASES).map(([alias, slug]) => [alias, slug] as const),
+]);
 
 const CITY_HUB_LOOKUP = new Map<string, Map<string, { slug: string; display: string }>>();
 

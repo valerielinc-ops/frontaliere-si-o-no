@@ -200,6 +200,8 @@ import { truncateCodeUnits } from './shared/safeTruncate';
 import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
 import { buildGscKeywordThinBody, GSC_KEYWORD_THIN_HEAD_SCRIPT } from './shared/gscKeywordThinShell';
+import { splitTicinoFirstJobs, ticinoFirstCountLabel, ticinoFirstEmptyDescription, ticinoFirstSectionCopy } from './shared/ticinoFirstJobs';
+import { buildProfessionLandingPath, type ProfessionId } from './professionLandingsData';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { composeExpiredJobCoreParts } from './shared/expiredJobCoreHtml';
 import { hreflangForRobots } from './shared/hreflangForRobots';
@@ -11124,16 +11126,29 @@ ${staticAnalyticsHtml}
  // alternates on a shard because a sibling locale living on another
  // shard is absent by design. That blind spot is why the post-walk
  // repair never caught these.
- const kwJobsByLocale = new Map<string, any[]>();
+ const isTicinoKeyword = kwSlug.split('-').includes('ticino');
+ const kwJobsByLocale = new Map<string, { jobs: any[]; ticino: any[]; elsewhere: any[]; summaryJobs: any[]; matchingCount: number }>();
  const kwEligibleLocales = new Set<string>();
  for (const l of localeList) {
  if (shouldEmitLocale(l)) {
- // This shard renders `l`: keep the full (capped) list, it is the
- // page's job payload. Cost-neutral vs the previous code, which ran
- // exactly this filter per locale in the default all-locale build.
- const arr = sortedForPagination.filter((j: any) => kwMatchesLocale(j, l)).slice(0, 30);
- kwJobsByLocale.set(l, arr);
- if (arr.length >= GSC_SEARCH_LANDING_MIN_JOBS) kwEligibleLocales.add(l);
+ // Eligibility uses the complete locale-matched population. Ticino config
+ // pages display up to 20 Ticino jobs first, then fill the 30-row cap with
+ // other known or unknown Swiss jobs.
+ const allMatches = sortedForPagination.filter((j: any) => kwMatchesLocale(j, l));
+ if (isTicinoKeyword) {
+ const groups = splitTicinoFirstJobs(allMatches, 30, 20);
+ kwJobsByLocale.set(l, {
+ jobs: [...groups.visibleTicino, ...groups.visibleElsewhere],
+ ticino: groups.ticino,
+ elsewhere: groups.elsewhere,
+ summaryJobs: groups.ticino,
+ matchingCount: allMatches.length,
+ });
+ } else {
+ const jobs = allMatches.slice(0, 30);
+ kwJobsByLocale.set(l, { jobs, ticino: [], elsewhere: [], summaryJobs: jobs, matchingCount: allMatches.length });
+ }
+ if (allMatches.length >= GSC_SEARCH_LANDING_MIN_JOBS) kwEligibleLocales.add(l);
  } else {
  // Another shard renders `l`: we only need the floor verdict, so stop
  // counting at the floor instead of materialising up to 30 matches.
@@ -11194,10 +11209,13 @@ ${staticAnalyticsHtml}
  };
  for (const locale of localeList) {
  if (!shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
- const kwJobs = kwJobsByLocale.get(locale) ?? [];
+ const kwData = kwJobsByLocale.get(locale) ?? { jobs: [], ticino: [], elsewhere: [], summaryJobs: [], matchingCount: 0 };
+ const kwJobs = kwData.jobs;
  if (!kwEligibleLocales.has(locale)) continue;
- const kwUniqueCompanies = [...new Set(kwJobs.map((j: any) => String(j.company || '')).filter(Boolean))];
- const kwUniqueLocations = [...new Set(kwJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
+ const kwReportCount = isTicinoKeyword ? kwData.ticino.length : kwJobs.length;
+ const kwSummaryJobs = kwData.summaryJobs;
+ const kwUniqueCompanies = [...new Set(kwSummaryJobs.map((j: any) => String(j.company || '')).filter(Boolean))];
+ const kwUniqueLocations = [...new Set(kwSummaryJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
  const __tGsc = startTimer();
  const kwFullSlug = `${searchRoutePrefix[locale]}-${kwSlug}`;
  if (editorialSearchSlugsByLocale.get(locale)?.has(kwFullSlug)) continue;
@@ -11226,20 +11244,20 @@ ${staticAnalyticsHtml}
  return buildRoleHubTitle({
  locale,
  roleDisplay: kwQueryDisplay || 'Jobs',
- count: kwJobs.length,
+ count: kwReportCount,
  year: new Date().getFullYear(),
  });
  })()
  : buildRoleHubTitle({
  locale,
  roleDisplay: kwQueryDisplay || 'Jobs',
- count: kwJobs.length,
+ count: kwReportCount,
  year: new Date().getFullYear(),
  });
- const kwDesc = buildRoleHubMeta({
+ const kwDesc = isTicinoKeyword && kwReportCount === 0 ? ticinoFirstEmptyDescription(locale) : buildRoleHubMeta({
  locale,
  roleDisplay: kwQueryDisplay || (locale === 'it' ? 'lavoro' : locale === 'en' ? 'jobs' : locale === 'de' ? 'Stellen' : 'emploi'),
- count: kwJobs.length,
+ count: kwReportCount,
  });
  // Alternates come from the SAME set that gates emission above, so this
  // page can only advertise locales this build actually writes. Returns ''
@@ -11249,9 +11267,23 @@ ${staticAnalyticsHtml}
  eligibleLocales: kwEligibleLocales,
  hrefFor: kwHrefFor,
  });
- const kwListHtml = jobCardListBody(kwJobs, locale);
+ const kwListHtml = isTicinoKeyword
+ ? (() => {
+ const shownTicino = Math.min(kwData.ticino.length, 20);
+ const shownElsewhere = Math.min(kwData.elsewhere.length, Math.max(0, 30 - shownTicino));
+ const labels = ticinoFirstSectionCopy(locale);
+ const ticinoCards = jobCardListBody(kwData.ticino.slice(0, 20), locale);
+ const elsewhereCards = jobCardListBody(kwData.elsewhere.slice(0, Math.max(0, 30 - shownTicino)), locale);
+ return `<section class="s-7uP4UM"><h2>${esc(labels.ticino)} (${ticinoFirstCountLabel(locale, shownTicino, kwData.ticino.length)})</h2>${kwData.ticino.length === 0 ? `<p>${esc(labels.noTicino)}</p>` : `<ul class="s-0WjlyL">${ticinoCards}</ul>`}</section><section class="s-7uP4UM"><h2>${esc(labels.elsewhere)} (${ticinoFirstCountLabel(locale, shownElsewhere, kwData.elsewhere.length)})</h2>${kwData.elsewhere.length === 0 ? `<p>${esc(labels.noElsewhere)}</p>` : `<ul class="s-0WjlyL">${elsewhereCards}</ul>`}</section>`;
+ })()
+ : `<ul class="s-0WjlyL">${jobCardListBody(kwJobs, locale)}</ul>`;
  const kwCollLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: kwTitle, url: kwCanonicalUrl, description: kwDesc, inLanguage: locale, isPartOf: { '@type': 'WebSite', name: 'Frontaliere Ticino', url: `${BASE_URL}/` } });
- const kwCtaCopy: Record<string, string> = {
+ const kwCtaCopy: Record<string, string> = isTicinoKeyword ? {
+ it: kwReportCount > 0 ? `Consulta le ${kwReportCount} posizioni in Ticino qui sotto. Altre offerte svizzere compatibili sono indicate nella sezione successiva.` : 'Al momento non risultano posizioni corrispondenti in Ticino; consulta la sezione successiva per le altre offerte svizzere.',
+ en: kwReportCount > 0 ? `Browse the ${kwReportCount} Ticino openings below. Other matching Swiss positions appear in the next section.` : 'There are currently no matching openings in Ticino; see the next section for other Swiss listings.',
+ de: kwReportCount > 0 ? `Entdecken Sie die ${kwReportCount} Stellen im Tessin. Weitere passende Schweizer Stellen stehen im nächsten Abschnitt.` : 'Derzeit gibt es keine passenden Stellen im Tessin; weitere Schweizer Stellen finden Sie im nächsten Abschnitt.',
+ fr: kwReportCount > 0 ? `Consultez les ${kwReportCount} offres au Tessin ci-dessous. Les autres offres suisses correspondantes figurent dans la section suivante.` : 'Aucune offre correspondante au Tessin pour le moment ; consultez la section suivante pour les autres annonces suisses.',
+ } : {
  it: `Consulta le ${kwJobs.length} posizioni aperte qui sotto. Le offerte vengono aggiornate quotidianamente da aziende con sede in Ticino e Grigioni. Utilizza il nostro calcolatore per confrontare stipendio netto, tasse e costo della vita tra Svizzera e Italia.`,
  en: `Browse the ${kwJobs.length} open positions listed below. Listings are updated daily from employers based in Ticino and Graubünden. Use our calculator to compare net salary, taxes, and cost of living between Switzerland and Italy.`,
  de: `Entdecken Sie die ${kwJobs.length} offenen Stellen unten. Die Angebote werden täglich von Arbeitgebern im Tessin und Graubünden aktualisiert. Nutzen Sie unseren Rechner, um Nettolohn, Steuern und Lebenshaltungskosten zwischen der Schweiz und Italien zu vergleichen.`,
@@ -11261,10 +11293,17 @@ ${staticAnalyticsHtml}
  const kwSectionUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionByLocale[locale]}`.replace(/\/+/g, '/'))}`;
  const kwTopCompanies = kwUniqueCompanies.slice(0, 5).map((c) => esc(c)).join(', ');
  const kwIntro = (() => {
- if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${kwJobs.length} offerte di lavoro</strong> per "${esc(kwQueryDisplay)}" in Ticino, pubblicate da ${kwUniqueCompanies.length} aziende${kwUniqueLocations.length > 1 ? ` in ${kwUniqueLocations.length} localit\u00e0` : ''}. Tra le aziende che assumono: ${kwTopCompanies}. Gli annunci vengono aggiornati quotidianamente.</p>`;
- if (locale === 'en') return `<p>There are currently <strong>${kwJobs.length} job openings</strong> for "${esc(kwQueryDisplay)}" in Ticino, published by ${kwUniqueCompanies.length} companies${kwUniqueLocations.length > 1 ? ` across ${kwUniqueLocations.length} locations` : ''}. Hiring companies include: ${kwTopCompanies}. Listings are refreshed daily.</p>`;
- if (locale === 'de') return `<p>Derzeit sind <strong>${kwJobs.length} Stellenangebote</strong> f\u00fcr "${esc(kwQueryDisplay)}" im Tessin verf\u00fcgbar, ver\u00f6ffentlicht von ${kwUniqueCompanies.length} Unternehmen${kwUniqueLocations.length > 1 ? ` an ${kwUniqueLocations.length} Standorten` : ''}. Einstellende Unternehmen: ${kwTopCompanies}.</p>`;
- return `<p>${kwJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles pour "${esc(kwQueryDisplay)}" au Tessin, publi\u00e9es par ${kwUniqueCompanies.length} entreprises${kwUniqueLocations.length > 1 ? ` dans ${kwUniqueLocations.length} localit\u00e9s` : ''}. Entreprises qui recrutent : ${kwTopCompanies}.</p>`;
+ if (isTicinoKeyword && kwReportCount === 0) {
+ if (locale === 'it') return `<p>Non abbiamo trovato offerte corrispondenti in Ticino per "${esc(kwQueryDisplay)}". Le offerte compatibili negli altri cantoni svizzeri sono elencate nella sezione successiva.</p>`;
+ if (locale === 'en') return `<p>We found no matching Ticino openings for "${esc(kwQueryDisplay)}". Matching jobs in other Swiss cantons are listed in the next section.</p>`;
+ if (locale === 'de') return `<p>Für "${esc(kwQueryDisplay)}" wurden keine passenden Stellen im Tessin gefunden. Passende Angebote aus anderen Schweizer Kantonen stehen im nächsten Abschnitt.</p>`;
+ return `<p>Aucune offre correspondante au Tessin pour "${esc(kwQueryDisplay)}". Les postes compatibles dans les autres cantons suisses figurent dans la section suivante.</p>`;
+ }
+ const count = isTicinoKeyword ? kwReportCount : kwJobs.length;
+ if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${count} offerte di lavoro</strong> per "${esc(kwQueryDisplay)}" in Ticino, pubblicate da ${kwUniqueCompanies.length} aziende${kwUniqueLocations.length > 1 ? ` in ${kwUniqueLocations.length} localit\u00e0` : ''}. Tra le aziende che assumono: ${kwTopCompanies}. Gli annunci vengono aggiornati quotidianamente.</p>`;
+ if (locale === 'en') return `<p>There are currently <strong>${count} job openings</strong> for "${esc(kwQueryDisplay)}" in Ticino, published by ${kwUniqueCompanies.length} companies${kwUniqueLocations.length > 1 ? ` across ${kwUniqueLocations.length} locations` : ''}. Hiring companies include: ${kwTopCompanies}. Listings are refreshed daily.</p>`;
+ if (locale === 'de') return `<p>Derzeit sind <strong>${count} Stellenangebote</strong> f\u00fcr "${esc(kwQueryDisplay)}" im Tessin verf\u00fcgbar, ver\u00f6ffentlicht von ${kwUniqueCompanies.length} Unternehmen${kwUniqueLocations.length > 1 ? ` an ${kwUniqueLocations.length} Standorten` : ''}. Einstellende Unternehmen: ${kwTopCompanies}.</p>`;
+ return `<p>${count} <strong>offres d'emploi</strong> sont actuellement disponibles pour "${esc(kwQueryDisplay)}" au Tessin, publi\u00e9es par ${kwUniqueCompanies.length} entreprises${kwUniqueLocations.length > 1 ? ` dans ${kwUniqueLocations.length} localit\u00e9s` : ''}. Entreprises qui recrutent : ${kwTopCompanies}.</p>`;
  })();
  const kwMarketSection = (() => {
  if (locale === 'it') return `<section class="s-7uP4UM"><h2>Il mercato del lavoro in Ticino</h2><p>Il Canton Ticino \u00e8 il principale polo economico della Svizzera italiana con oltre 180.000 posti di lavoro. Per i lavoratori frontalieri con Permesso G, il Ticino applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere.</p></section>`;
@@ -11282,7 +11321,7 @@ ${staticAnalyticsHtml}
  for (const s of segs) if (isKnownTicinoCommuterCity(s)) return s;
  return null;
  })();
- const kwQueryIntro = renderSearchQueryIntro(locale, _kwQuery, kwJobs.length, kwUniqueCompanies, kwUniqueLocations);
+ const kwQueryIntro = renderSearchQueryIntro(locale, _kwQuery, kwReportCount, kwUniqueCompanies, kwUniqueLocations);
  const kwCommuterBlock = wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({
  locale,
  location: _kwCity ? _kwCity.charAt(0).toUpperCase() + _kwCity.slice(1) : getCantonDisplayLabel(DEFAULT_CANTON, locale),
@@ -11335,9 +11374,9 @@ ${staticAnalyticsHtml}
         // only after measuring THIS surface on its own.
         const __kwDecision = trafficFilter.decideMulti(__kwCandidatePaths, 'gsc-keyword-landing');
  const __kwAction: 'full' | 'thin' = __kwDecision.action === 'thin' ? 'thin' : 'full';
- const __kwFullBody = `<h1>${esc(itCopy.heading)}</h1>\n <p>${esc(kwDesc)}</p>\n ${kwQueryIntro}\n ${kwIntro}\n <p>${esc(kwCta)}</p>\n <ul class="s-0WjlyL">${kwListHtml}</ul>\n <p><a href="${kwSectionUrl}">${esc(kwOpenAllLabel)}</a></p>\n ${kwMarketSection}\n ${renderJobBoardListingDensityProse(locale, { subject: _kwQuery || kwQueryDisplay || itCopy.heading, location: _kwCity ? _kwCity.charAt(0).toUpperCase() + _kwCity.slice(1) : getCantonDisplayLabel(DEFAULT_CANTON, locale), resultCount: kwJobs.length, companyCount: kwUniqueCompanies.length, locationCount: kwUniqueLocations.length })}\n ${kwCommuterBlock}`;
+ const __kwFullBody = `<h1>${esc(itCopy.heading)}</h1>\n <p>${esc(kwDesc)}</p>\n ${kwQueryIntro}\n ${kwIntro}\n <p>${esc(kwCta)}</p>\n ${kwListHtml}\n <p><a href="${kwSectionUrl}">${esc(kwOpenAllLabel)}</a></p>\n ${kwMarketSection}\n ${renderJobBoardListingDensityProse(locale, { subject: _kwQuery || kwQueryDisplay || itCopy.heading, location: _kwCity ? _kwCity.charAt(0).toUpperCase() + _kwCity.slice(1) : getCantonDisplayLabel(DEFAULT_CANTON, locale), resultCount: kwReportCount, companyCount: kwUniqueCompanies.length, locationCount: kwUniqueLocations.length })}\n ${kwCommuterBlock}`;
  const __kwBody = __kwAction === 'thin'
- ? buildGscKeywordThinBody({ locale, query: String(kwQueryDisplay || _kwQuery || itCopy.heading || ''), listingUrl: kwSectionUrl, h1Title: esc(itCopy.heading), jobCount: kwJobs.length, companies: kwUniqueCompanies.slice(0, 3).map((c: string) => esc(c)) })
+ ? `${buildGscKeywordThinBody({ locale, query: String(kwQueryDisplay || _kwQuery || itCopy.heading || ''), listingUrl: kwSectionUrl, h1Title: esc(itCopy.heading), jobCount: kwReportCount, companies: kwUniqueCompanies.slice(0, 3).map((c: string) => esc(c)), scope: isTicinoKeyword ? 'ticino' : 'switzerland' })}${isTicinoKeyword ? (() => { const shownTicino = Math.min(kwData.ticino.length, 20); const shownElsewhere = Math.min(kwData.elsewhere.length, Math.max(0, 30 - shownTicino)); const labels = ticinoFirstSectionCopy(locale); return `<section><h2>${esc(labels.ticino)} (${ticinoFirstCountLabel(locale, shownTicino, kwData.ticino.length)})</h2></section><section><h2>${esc(labels.elsewhere)} (${ticinoFirstCountLabel(locale, shownElsewhere, kwData.elsewhere.length)})</h2></section>`; })() : ''}`
  : __kwFullBody;
  if (__kwAction === 'thin') {
  gscKeywordThinCount++;
@@ -11570,7 +11609,7 @@ ${staticAnalyticsHtml}
  // For Ticino cities we use the city-aware commuter row; for non-Ticino
  // queries (Chur, Zurich, etc.) we fall back to general-Ticino prose.
  const _isTicino = isKnownTicinoCommuterCity(name);
- searchBodyParts.unshift(renderSearchQueryIntro(locale, name, matchingJobs.length, uniqueCompanies, uniqueLocations));
+ searchBodyParts.unshift(renderSearchQueryIntro(locale, name, matchingJobs.length, uniqueCompanies, uniqueLocations, _isTicino ? 'ticino' : 'svizzera'));
  searchBodyParts.push(renderJobBoardListingDensityProse(locale, {
  subject: name,
  location: _isTicino ? name : getCantonDisplayLabel(DEFAULT_CANTON, locale),
@@ -11736,15 +11775,23 @@ ${staticAnalyticsHtml}
  comboKey: string,
  copyByLocale: Record<'it' | 'en' | 'de' | 'fr', { title: string; description: (count: number) => string; heading: string }>,
  filterFn: (job: any) => boolean,
+ ticinoFirst = false,
+ professionId?: ProfessionId,
  ): void => {
- const matchingJobs = validJobs.filter(filterFn).slice(0, 20);
- if (matchingJobs.length < GSC_SEARCH_LANDING_MIN_JOBS) return;
+ const allMatchingJobs = validJobs.filter(filterFn);
+ if (allMatchingJobs.length < GSC_SEARCH_LANDING_MIN_JOBS) return;
+ const comboGroups = ticinoFirst ? splitTicinoFirstJobs(allMatchingJobs, 20, 20) : null;
+ const matchingJobs = comboGroups
+ ? [...comboGroups.visibleTicino, ...comboGroups.visibleElsewhere]
+ : allMatchingJobs.slice(0, 20);
+ const summaryJobs = comboGroups ? comboGroups.ticino : matchingJobs;
+ const comboReportCount = summaryJobs.length;
 
  // `filterFn` is locale-agnostic and `matchingJobs` is non-empty here, so
  // every locale gets a page and the set is all four. Derived, not
  // hardcoded — see the search-stats site above for why (#5114).
  const _comboEligibleLocales = new Set<string>(
- localeList.filter(() => matchingJobs.length > 0),
+ localeList.filter(() => allMatchingJobs.length > 0),
  );
  // P1: `matchingJobs` is locale-agnostic, so one verdict covers the group.
  const cmDemandIndexable = isSearchLandingDemandIndexable(comboKey, searchLandingGroupPaths(comboKey));
@@ -11773,7 +11820,9 @@ ${staticAnalyticsHtml}
  const canonicalUrl = `${BASE_URL}${canonicalPath}`;
  const copy = copyByLocale[locale];
  const comboTitle = buildTitleWithBrand(String(copy.title || '').replace(/\s*\|\s*Frontaliere Ticino\s*$/i, ''));
- const description = copy.description(matchingJobs.length);
+ const description = ticinoFirst && comboReportCount === 0
+ ? ticinoFirstEmptyDescription(locale)
+ : copy.description(ticinoFirst ? comboReportCount : matchingJobs.length);
  const alternates = buildLocaleAlternateBlock({
  eligibleLocales: _comboEligibleLocales,
  hrefFor: (altLocale) =>
@@ -11785,8 +11834,9 @@ ${staticAnalyticsHtml}
  const comboBodyParts: string[] = [];
  {
  const cListingUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionByLocale[locale]}`.replace(/\/+/g, '/'))}`;
- const cUniqueCompanies = [...new Set(matchingJobs.map((j: any) => String(j.company || '')).filter(Boolean))];
- const cUniqueLocations = [...new Set(matchingJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
+ const cUniqueCompanies = [...new Set(summaryJobs.map((j: any) => String(j.company || '')).filter(Boolean))];
+ const cUniqueLocations = [...new Set(summaryJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
+ if (!ticinoFirst) {
  if (locale === 'it') {
  comboBodyParts.push(`<p>Abbiamo trovato <strong>${matchingJobs.length} offerte di lavoro</strong> corrispondenti a questa ricerca, pubblicate da ${cUniqueCompanies.length} aziende${cUniqueLocations.length > 1 ? ` in ${cUniqueLocations.length} localit\u00e0 del Ticino` : cUniqueLocations.length === 1 ? ` a ${esc(cUniqueLocations[0])}` : ' in Ticino'}. Ogni annuncio rimanda direttamente alla pagina di candidatura ufficiale dell'azienda.</p>`);
  } else if (locale === 'en') {
@@ -11796,7 +11846,35 @@ ${staticAnalyticsHtml}
  } else {
  comboBodyParts.push(`<p>Nous avons trouv\u00e9 <strong>${matchingJobs.length} offres d'emploi</strong> correspondant \u00e0 cette recherche, publi\u00e9es par ${cUniqueCompanies.length} entreprises${cUniqueLocations.length > 1 ? ` dans ${cUniqueLocations.length} localit\u00e9s au Tessin` : cUniqueLocations.length === 1 ? ` \u00e0 ${esc(cUniqueLocations[0])}` : ' au Tessin'}. Chaque annonce renvoie directement \u00e0 la page de candidature officielle de l'entreprise.</p>`);
  }
+ } else if (comboReportCount === 0) {
+ comboBodyParts.push(locale === 'it'
+ ? '<p>Non abbiamo trovato offerte corrispondenti in Ticino. Le posizioni compatibili negli altri cantoni svizzeri sono elencate sotto.</p>'
+ : locale === 'en'
+ ? '<p>We found no matching openings in Ticino. Matching positions in other Swiss cantons are listed below.</p>'
+ : locale === 'de'
+ ? '<p>Im Tessin wurden keine passenden Stellen gefunden. Passende Positionen aus anderen Schweizer Kantonen stehen unten.</p>'
+ : '<p>Aucune offre correspondante au Tessin. Les postes compatibles dans les autres cantons suisses figurent ci-dessous.</p>');
+ } else if (locale === 'it') {
+ comboBodyParts.push(`<p>Abbiamo trovato <strong>${ticinoFirst ? comboReportCount : matchingJobs.length} offerte di lavoro</strong> corrispondenti a questa ricerca${cUniqueLocations.length > 1 ? ` in ${cUniqueLocations.length} localit\u00e0 del Ticino` : cUniqueLocations.length === 1 ? ` a ${esc(cUniqueLocations[0])}` : ' in Ticino'}, pubblicate da ${cUniqueCompanies.length} aziende. Ogni annuncio rimanda direttamente alla pagina di candidatura ufficiale dell'azienda.</p>`);
+ } else if (locale === 'en') {
+ comboBodyParts.push(`<p>We found <strong>${ticinoFirst ? comboReportCount : matchingJobs.length} job openings</strong> matching this search${cUniqueLocations.length > 1 ? ` across ${cUniqueLocations.length} locations in Ticino` : cUniqueLocations.length === 1 ? ` in ${esc(cUniqueLocations[0])}` : ' in Ticino'}, published by ${cUniqueCompanies.length} companies. Each listing links directly to the official company application page.</p>`);
+ } else if (locale === 'de') {
+ comboBodyParts.push(`<p>Wir haben <strong>${ticinoFirst ? comboReportCount : matchingJobs.length} Stellenangebote</strong> f\u00fcr diese Suche gefunden${cUniqueLocations.length > 1 ? ` an ${cUniqueLocations.length} Standorten im Tessin` : cUniqueLocations.length === 1 ? ` in ${esc(cUniqueLocations[0])}` : ' im Tessin'}, ver\u00f6ffentlicht von ${cUniqueCompanies.length} Unternehmen. Jedes Inserat verlinkt direkt zur offiziellen Bewerbungsseite des Unternehmens.</p>`);
+ } else {
+ comboBodyParts.push(`<p>Nous avons trouv\u00e9 <strong>${ticinoFirst ? comboReportCount : matchingJobs.length} offres d'emploi</strong> correspondant \u00e0 cette recherche${cUniqueLocations.length > 1 ? ` dans ${cUniqueLocations.length} localit\u00e9s au Tessin` : cUniqueLocations.length === 1 ? ` \u00e0 ${esc(cUniqueLocations[0])}` : ' au Tessin'}, publi\u00e9es par ${cUniqueCompanies.length} entreprises. Chaque annonce renvoie directement \u00e0 la page de candidature officielle de l'entreprise.</p>`);
+ }
+ if (professionId) {
+ const professionLabel = locale === 'it' ? 'Apri la guida professionale' : locale === 'en' ? 'Open the profession guide' : locale === 'de' ? 'Zum Berufsratgeber' : 'Voir le guide métier';
+ comboBodyParts.push(`<p><a href="${buildProfessionLandingPath(locale, professionId)}">${esc(professionLabel)}: ${esc(copy.heading)}</a></p>`);
+ }
+ if (comboGroups) {
+ const shownTicino = comboGroups.visibleTicino.length;
+ const shownElsewhere = comboGroups.visibleElsewhere.length;
+ const labels = ticinoFirstSectionCopy(locale);
+ comboBodyParts.push(`<section class="s-7uP4UM"><h2>${esc(labels.ticino)} (${ticinoFirstCountLabel(locale, shownTicino, comboGroups.ticino.length)})</h2>${shownTicino ? `<ul class="s-0WjlyL">${jobCardListBody(comboGroups.visibleTicino, locale)}</ul>` : `<p>${esc(labels.noTicino)}</p>`}</section><section class="s-7uP4UM"><h2>${esc(labels.elsewhere)} (${ticinoFirstCountLabel(locale, shownElsewhere, comboGroups.elsewhere.length)})</h2>${shownElsewhere ? `<ul class="s-0WjlyL">${jobCardListBody(comboGroups.visibleElsewhere, locale)}</ul>` : `<p>${esc(labels.noElsewhere)}</p>`}</section>`);
+ } else {
  comboBodyParts.push(`<ul class="s-0WjlyL">${listHtml}</ul>`);
+ }
  comboBodyParts.push(`<p><a href="${cListingUrl}">${esc(searchPageCopy[locale].openListing)}</a></p>`);
  if (locale === 'it') {
  comboBodyParts.push(`<section class="s-7uP4UM"><h2>Lavorare in Ticino come frontaliere</h2><p>Il Canton Ticino \u00e8 la principale area economica della Svizzera italiana. Per i lavoratori frontalieri con Permesso G, il Ticino applica l'imposta alla fonte con aliquote variabili sul reddito lordo. I principali centri economici sono Lugano, Bellinzona, Mendrisio, Locarno e Chiasso. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere e confrontare vantaggi e svantaggi tra residenza in Svizzera e pendolarismo dall'Italia.</p></section>`);
@@ -11819,11 +11897,11 @@ ${staticAnalyticsHtml}
  return null;
  })();
  const _comboQuery = String(copy.heading || '').trim();
- comboBodyParts.unshift(renderSearchQueryIntro(locale, _comboQuery, matchingJobs.length, cUniqueCompanies, cUniqueLocations));
+ comboBodyParts.unshift(renderSearchQueryIntro(locale, _comboQuery, ticinoFirst ? comboReportCount : matchingJobs.length, cUniqueCompanies, cUniqueLocations));
  comboBodyParts.push(renderJobBoardListingDensityProse(locale, {
  subject: _comboQuery || copy.heading,
  location: _comboCity ? _comboCity.charAt(0).toUpperCase() + _comboCity.slice(1) : getCantonDisplayLabel(DEFAULT_CANTON, locale),
- resultCount: matchingJobs.length,
+ resultCount: ticinoFirst ? comboReportCount : matchingJobs.length,
  companyCount: cUniqueCompanies.length,
  locationCount: cUniqueLocations.length,
  }));
@@ -11875,7 +11953,7 @@ ${staticAnalyticsHtml}
         const __cmDecision = trafficFilter.decideMulti(__cmCandidatePaths, 'gsc-keyword-landing');
  const __cmAction: 'full' | 'thin' = __cmDecision.action === 'thin' ? 'thin' : 'full';
  const __cmBody = __cmAction === 'thin'
- ? buildGscKeywordThinBody({ locale, query: String(copy.heading || comboTitle || ''), listingUrl: _cListUrl, h1Title: esc(copy.heading), jobCount: matchingJobs.length, companies: [...new Set(matchingJobs.map((j: any) => String(j.company || '')).filter(Boolean))].slice(0, 3).map((c: string) => esc(c)) })
+ ? buildGscKeywordThinBody({ locale, query: String(copy.heading || comboTitle || ''), listingUrl: _cListUrl, h1Title: esc(copy.heading), jobCount: ticinoFirst ? comboReportCount : matchingJobs.length, companies: [...new Set(summaryJobs.map((j: any) => String(j.company || '')).filter(Boolean))].slice(0, 3).map((c: string) => esc(c)), scope: ticinoFirst ? 'ticino' : 'switzerland' })
  : __cmFullBody;
  if (__cmAction === 'thin') {
  gscKeywordThinCount++;
@@ -12102,16 +12180,18 @@ ${staticAnalyticsHtml}
  description: (c) => `${c} offres d'emploi ${sector.labels.fr.toLowerCase()} au Tessin. Consultez les postes ouverts et postulez.`,
  heading: `Emploi ${sector.labels.fr} au Tessin`,
  },
- }, (job) => catSet.has(String(job?.category || '').toLowerCase()));
+ }, (job) => catSet.has(String(job?.category || '').toLowerCase()), true);
  comboCount++;
  }
 
  // 4) ruolo + Ticino combinations — from internal search demand
  // Users search for specific roles: Medico, Infermiere, Autista, Cuoco, Piastrellista, etc.
  const roleTypes = ROLE_COMBO_MATCHERS;
+ const professionRoleIds = new Set<ProfessionId>(['contabile', 'autista', 'elettricista', 'educatore', 'infermiere', 'cuoco']);
  for (const role of roleTypes) {
  const comboKey = `${role.key}-ticino`;
  if (searchLeaderMap.has(comboKey)) { comboCount++; continue; }
+ const professionId = professionRoleIds.has(role.key as ProfessionId) ? role.key as ProfessionId : undefined;
  generateComboPage(comboKey, {
  it: {
  title: `Lavoro ${role.labels.it} in Ticino | Frontaliere Ticino`,
@@ -12136,7 +12216,7 @@ ${staticAnalyticsHtml}
  }, (job) => {
  const title = normalizeSearchTerm([job?.title, job?.titleByLocale?.it].filter(Boolean).join(' '));
  return role.match.test(title);
- });
+ }, true, professionId);
  comboCount++;
  }
 

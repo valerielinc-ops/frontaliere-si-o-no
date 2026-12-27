@@ -24,6 +24,7 @@ export const CITY_EXONYMS: Record<string, Partial<Record<CantonDisplayLocale, st
   appenzell: { it: 'Appenzello' },
   sion: { de: 'Sitten' },
   sierre: { de: 'Siders' },
+  'brig-glis': { it: 'Briga-Glis', fr: 'Brigue-Glis' },
   thun: { fr: 'Thoune' },
   winterthur: { fr: 'Winterthour' },
   'biel-bienne': { it: 'Bienne', en: 'Biel', de: 'Biel', fr: 'Bienne' },

@@ -200,7 +200,7 @@ const COPY: Record<CommuterLocale, CommuterCopy> = {
 // renderCantonSeoProse) that froze `CALC_HREF` to undefined at module init
 // and crashed the full build (deploy run 27401576244). See calcHref.ts.
 export { CALC_HREF } from './calcHref';
-import { frenchTheCanton } from '../../services/cantonList';
+import { cantonAtPhrase, frenchTheCanton } from '../../services/cantonList';
 import { CALC_HREF } from './calcHref';
 // FX_HREF / HEALTH_HREF come from the shared comparatorHref SSOT (canonical,
 // curl-verified-200). Local copies had drifted to a dead orphan scheme (#1997).
@@ -214,8 +214,16 @@ function buildMethodology(locale: CommuterLocale, nationalScope: boolean): strin
   return 'Les offres de cette page proviennent d\'un crawler propriétaire qui interroge chaque jour les principaux ATS suisses (Smartrecruiters, Workday, systèmes propriétaires comme Talentry et ServiceNow), JobUp, JobScout24 et les pages carrières d\'employeurs de plusieurs cantons. Chaque annonce passe une déduplication sur <em>titre normalisé + entreprise + commune</em> avant publication, afin que la même offre n\'apparaisse pas plusieurs fois lorsqu\'un employeur la diffuse sur plusieurs portails. La date affichée est celle de publication d\'origine, pas l\'horodatage du crawl ; les postes fermés sont retirés lors des contrôles périodiques.';
 }
 
-function buildCommuterParagraph(locale: CommuterLocale, location: string, row: CityCommuteRow | null): string {
+function buildCommuterParagraph(locale: CommuterLocale, location: string, row: CityCommuteRow | null, cantonDisplay?: string | null): string {
   const loc = location;
+  const display = (cantonDisplay || '').trim();
+  const isTicino = /^(ticino|tessin)$/i.test(display);
+  if (display && !isTicino) {
+    if (locale === 'it') return `Chi abita in Italia e rientra almeno una volta a settimana ha bisogno del Permesso G per lavorare a ${loc}. Per i cittadini UE/AELS la distanza dal confine non conta. Dopo la firma del contratto, il datore svizzero presenta la domanda all'Ufficio della migrazione del Cantone ${display}. Procedura e tempi dipendono dal cantone, dalla categoria del richiedente e dalla documentazione. Il permesso dura cinque anni con un contratto a tempo indeterminato o superiore a un anno, altrimenti quanto il contratto. Il rinnovo non è automatico: va chiesto prima della scadenza.`;
+    if (locale === 'en') return `If you live in Italy and go home at least once a week, you need a G permit to work in ${loc}. For EU/EFTA citizens, distance from the border does not matter. After the contract is signed, the Swiss employer files the application with the migration office of the Canton of ${display}. Procedure and timing depend on the canton, applicant category and supporting documents. The permit lasts five years with an open-ended contract or one longer than a year, otherwise as long as the contract. Renewal is not automatic: you must apply before it expires.`;
+    if (locale === 'de') return `Wer in Italien wohnt und mindestens einmal pro Woche heimkehrt, braucht für eine Stelle in ${loc} die G-Bewilligung. Für EU/EFTA-Bürger spielt die Entfernung zur Grenze keine Rolle. Nach der Vertragsunterzeichnung reicht der Schweizer Arbeitgeber das Gesuch beim Migrationsamt des Kantons ${display} ein. Verfahren und Dauer hängen vom Kanton, der Kategorie der antragstellenden Person und den Unterlagen ab. Die Bewilligung gilt fünf Jahre bei unbefristetem oder über einjährigem Vertrag, sonst für die Vertragsdauer. Die Verlängerung erfolgt nicht automatisch: Sie muss vor Ablauf beantragt werden.`;
+    return `Si vous habitez en Italie et rentrez au moins une fois par semaine, il vous faut un permis G pour travailler à ${loc}. Pour les citoyens UE/AELE, la distance de la frontière ne compte pas. Après la signature du contrat, l'employeur suisse dépose la demande auprès de l'office des migrations du canton du ${display}. La procédure et les délais dépendent du canton, de la catégorie du demandeur et des documents fournis. Le permis dure cinq ans avec un contrat à durée indéterminée ou de plus d'un an, sinon autant que le contrat. Le renouvellement n'est pas automatique : il faut le demander avant l'échéance.`;
+  }
   if (!row) {
     if (locale === 'it') return `Chi abita in Italia e rientra almeno una volta a settimana ha bisogno del Permesso G per lavorare a ${loc}. Per i cittadini UE/AELS la distanza dal confine non conta. La domanda parte dal datore svizzero, che presenta la richiesta all\'Ufficio della migrazione del Cantone Ticino dopo la firma del contratto: la prima emissione richiede 2-6 settimane. Il permesso dura cinque anni con un contratto a tempo indeterminato o superiore a un anno, altrimenti quanto il contratto. Il rinnovo non è automatico: va chiesto prima della scadenza.`;
     if (locale === 'en') return `If you live in Italy and go home at least once a week, you need a G permit to work in ${loc}. For EU/EFTA citizens, distance from the border does not matter. The application is filed by the Swiss employer at the Ticino cantonal migration office after the contract is signed: first issuance takes 2-6 weeks. The permit lasts five years with an open-ended contract or one longer than a year, otherwise as long as the contract. Renewal is not automatic: you must apply before it expires.`;
@@ -408,6 +416,45 @@ function buildFaq(locale: CommuterLocale, location: string, sectorOrType: string
   ];
 }
 
+const AGREEMENT_CANTON_DISPLAYS: Record<'VS' | 'GR', Record<CommuterLocale, string>> = {
+  VS: { it: 'Vallese', en: 'Valais', de: 'Wallis', fr: 'Valais' },
+  GR: { it: 'Grigioni', en: 'Graubünden', de: 'Graubünden', fr: 'Grisons' },
+};
+
+function agreementCantonCode(cantonDisplay?: string | null): 'VS' | 'GR' | null {
+  const display = (cantonDisplay || '').trim();
+  if (!display) return null;
+  for (const code of ['VS', 'GR'] as const) {
+    if (Object.values(AGREEMENT_CANTON_DISPLAYS[code]).includes(display)) return code;
+  }
+  return null;
+}
+
+function buildCantonAwareFaq(
+  locale: CommuterLocale,
+  location: string,
+  sectorOrType: string | null,
+  regionScope: boolean,
+  nationalScope: boolean,
+  cantonDisplay?: string | null,
+): Array<{ q: string; a: string }> {
+  const display = (cantonDisplay || '').trim();
+  const isOtherCanton = !!display && !/^(ticino|tessin)$/i.test(display);
+  const agreementCode = agreementCantonCode(display);
+  const faq = buildFaq(locale, location, sectorOrType, regionScope, nationalScope || (isOtherCanton && !agreementCode));
+  if (!agreementCode) return faq;
+
+  const cantonPhrase = cantonAtPhrase(AGREEMENT_CANTON_DISPLAYS[agreementCode][locale], locale);
+  faq[1].a = locale === 'it'
+    ? `No: il Nuovo Accordo Italia-Svizzera 2024 riguarda i comuni italiani entro 20 km dal confine svizzero. Per le posizioni ${cantonPhrase}, verifica con il datore di lavoro le condizioni fiscali e contributive applicabili al rapporto specifico.`
+    : locale === 'en'
+    ? `No: the 2024 Italy-Switzerland agreement concerns Italian municipalities within 20 km of the Swiss border. For positions ${cantonPhrase}, confirm the applicable tax and social-security conditions for the specific employment with the employer.`
+    : locale === 'de'
+    ? `Nein: Das Abkommen Italien–Schweiz 2024 betrifft italienische Gemeinden innerhalb von 20 km zur Schweizer Grenze. Klären Sie für Stellen ${cantonPhrase} mit dem Arbeitgeber die für das konkrete Arbeitsverhältnis geltenden Steuer- und Sozialversicherungsbedingungen.`
+    : `Non : l'accord Italie–Suisse de 2024 concerne les communes italiennes situées à moins de 20 km de la frontière suisse. Pour les postes ${cantonPhrase}, vérifiez avec l'employeur les conditions fiscales et sociales applicables à l'emploi concerné.`;
+  return faq;
+}
+
 function buildCrossLinks(locale: CommuterLocale): string {
   const calc = `<a class="s-U9K6Vf" href="${CALC_HREF[locale]}">`;
   const fx = `<a class="s-U9K6Vf" href="${FX_HREF[locale]}">`;
@@ -572,7 +619,17 @@ export function renderJobBoardCommuterContext(
   const row = omitCommute ? null : resolveCommuteRow(location);
   const copy = COPY[locale];
   const nationalScope = isSwitzerlandLocation(location);
-  const commuterH = nationalScope
+  const isTicinoCanton = /^(ticino|tessin)$/i.test((cantonDisplay || '').trim());
+  const otherCantonPhrase = cantonDisplay && !isTicinoCanton ? cantonAtPhrase(cantonDisplay.trim(), locale) : null;
+  const commuterH = otherCantonPhrase
+    ? locale === 'it'
+      ? `Vivere in Italia e lavorare ${otherCantonPhrase}: la geografia del frontalierato`
+      : locale === 'en'
+      ? `Living in Italy and working ${otherCantonPhrase}: the cross-border geography`
+      : locale === 'de'
+      ? `In Italien wohnen und ${otherCantonPhrase} arbeiten: die Grenzgänger-Geografie`
+      : `Vivre en Italie et travailler ${otherCantonPhrase} : la géographie du frontalier`
+    : nationalScope
     ? locale === 'it'
       ? 'Vivere in Italia e lavorare in Svizzera: orientarsi tra i cantoni'
       : locale === 'en'
@@ -593,10 +650,10 @@ export function renderJobBoardCommuterContext(
 
   const commuterParagraph = omitCommute
     ? buildOmitCommuteParagraph(locale, location)
-    : buildCommuterParagraph(locale, location, row);
+    : buildCommuterParagraph(locale, location, row, cantonDisplay);
   const salaryParagraph = buildSalaryParagraph(locale);
   const scenarioCallout = buildScenarioCallout(locale, location, row, nationalScope);
-  const faq = buildFaq(locale, location, sectorOrType, isRegionLocation(location, cantonDisplay), nationalScope);
+  const faq = buildCantonAwareFaq(locale, location, sectorOrType, isRegionLocation(location, cantonDisplay), nationalScope, cantonDisplay);
   const crossLinks = buildCrossLinks(locale);
 
   const faqHtml = faq
@@ -823,7 +880,7 @@ const FAQ_ITEMS_CACHE_MAX = 30000;
 function faqItemsCacheKey(opts: JobBoardCommuterContextOpts): string {
   // The region flag is derived from (location, cantonDisplay) and changes the
   // emitted question wording, so it must be part of the key.
-  return `${opts.locale}\x00${opts.location}\x00${opts.sectorOrType ?? ''}\x00${isRegionLocation(opts.location, opts.cantonDisplay) ? '1' : '0'}`;
+  return `${opts.locale}\x00${opts.location}\x00${opts.sectorOrType ?? ''}\x00${isRegionLocation(opts.location, opts.cantonDisplay) ? '1' : '0'}\x00${opts.cantonDisplay ?? ''}`;
 }
 
 export function buildJobBoardCommuterFaqItems(opts: JobBoardCommuterContextOpts): ReadonlyArray<FaqItem> {
@@ -840,7 +897,7 @@ export function buildJobBoardCommuterFaqItems(opts: JobBoardCommuterContextOpts)
   }
 
   const { locale, location, sectorOrType = null } = opts;
-  const faq = buildFaq(locale, location, sectorOrType, isRegionLocation(location, opts.cantonDisplay), isSwitzerlandLocation(location));
+  const faq = buildCantonAwareFaq(locale, location, sectorOrType, isRegionLocation(location, opts.cantonDisplay), isSwitzerlandLocation(location), opts.cantonDisplay);
   const items: ReadonlyArray<FaqItem> = faq
     .filter((f) => f.q && f.q.trim() && f.a && f.a.trim())
     .map((f) => ({
