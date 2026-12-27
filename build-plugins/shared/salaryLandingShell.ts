@@ -1218,7 +1218,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       },
       faqs: [
         { q: 'La 13ª è obbligatoria?', a: 'Dipende dal CCL settoriale. In Ticino la maggior parte dei settori la prevede (industria, banche, sanità, retail). Verifica sempre il contratto firmato.' },
-        { q: 'Posso versare il bonus al pilastro 3a?', a: 'Sì, entro il massimo annuo (CHF 7.258 nel 2026 per chi ha la LPP), ma da frontaliere fiscale non ottieni uno sconto sull\'imposta alla fonte: l\'Accordo esclude la tassazione ordinaria ulteriore (FAQ 5.3 ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf). I contributi sociali sul bonus restano.' },
+        { q: 'Posso versare il bonus al pilastro 3a?', a: 'Sì, entro il massimo annuo (CHF 7.373 nel 2027 per chi ha la LPP), ma da frontaliere fiscale non ottieni uno sconto sull\'imposta alla fonte: l\'Accordo esclude la tassazione ordinaria ulteriore (FAQ 5.3 ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf). I contributi sociali sul bonus restano.' },
         { q: 'Bonus target e variable: come si tassano?', a: 'Esattamente come il salario fisso, all\'imposta alla fonte cantonale + contributi sociali. Non c\'è regime agevolato in Svizzera.' },
       ],
     },

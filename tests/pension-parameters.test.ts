@@ -240,9 +240,9 @@ describe('le costanti del sito leggono il dataset', () => {
 
 describe('tasso LPP della proiezione TFR', () => {
   it('usa il minimo vigente del dataset e distingue il tasso scelto dalla copia legale in tutte le lingue', () => {
-    expect(pensionParameters.PENSION_PARAMETERS_YEAR).toBe(2026);
-    expect(pensionParameters.LPP_MIN_INTEREST_RATE).toBe(0.0125);
-    expect(pensionParameters.LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR).toBe(2024);
+    expect(pensionParameters.PENSION_PARAMETERS_YEAR).toBe(latest.year);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE).toBe(latest.federal.lpp.minInterestRatePct / 100);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR).toBe(latest.federal.lpp.minInterestRateSince);
 
     const locales = {
       it: itCore,

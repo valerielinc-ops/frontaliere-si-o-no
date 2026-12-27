@@ -3037,12 +3037,12 @@ Regole:
  'tfr.faq4Q': 'Come viene calcolato il TFR italiano?',
  'tfr.faq4A': 'Il TFR italiano si calcola dividendo la RAL (Retribuzione Annua Lorda) per 13,5. L\'importo accantonato ogni anno viene rivalutato con la formula: 1,5% fisso + 75% dell\'inflazione ISTAT. Il TFR viene erogato alla cessazione del rapporto di lavoro (dimissioni, licenziamento, pensionamento).',
  'tfr.faq5Q': 'Come funziona il calcolo LPP per i frontalieri?',
- 'tfr.faq5A': 'Il contributo LPP si calcola sul salario coordinato (stipendio lordo meno la deduzione di coordinamento di CHF 26.460 (26.880 dal 2027), fino a un massimo di CHF 90.720 (92.160 dal 2027)). Il tasso varia con l\'età: 7% (25-34 anni), 10% (35-44), 15% (45-54), 18% (55-65). Il contributo è diviso equamente tra datore di lavoro e dipendente.',
+ 'tfr.faq5A': 'Il contributo LPP si calcola sul salario coordinato (stipendio lordo meno la deduzione di coordinamento di CHF {coordinationDeduction}, fino a un massimo di CHF {maxInsuredSalary}). Il tasso varia con l\'età: 7% (25-34 anni), 10% (35-44), 15% (45-54), 18% (55-65). Il contributo è diviso equamente tra datore di lavoro e dipendente.',
  'tfr.relatedTitle': 'Strumenti correlati',
  'tfr.linkPension': 'Pianificatore Pensione',
  'tfr.linkPillar3': 'Simulatore 3° Pilastro',
  'tfr.linkPayslip': 'Simulatore Busta Paga',
- 'tfr.disclaimer': 'I calcoli sono indicativi e basati sui parametri legali {year} (tasso minimo BVG {rate}%, deduzione di coordinamento CHF 26.460). Il valore predefinito LPP è {rate}% annuo e viene applicato in modo uniforme a tutti gli anni simulati. Per il TFR si usa la formula legale (RAL/13,5 + rivalutazione). I risultati non costituiscono consulenza finanziaria o previdenziale. Consulta un esperto per la tua situazione specifica.',
+ 'tfr.disclaimer': 'I calcoli sono indicativi e basati sui parametri legali {year} (tasso minimo BVG {rate}%, deduzione di coordinamento CHF {coordinationDeduction}). Il valore predefinito LPP è {rate}% annuo e viene applicato in modo uniforme a tutti gli anni simulati. Per il TFR si usa la formula legale (RAL/13,5 + rivalutazione). I risultati non costituiscono consulenza finanziaria o previdenziale. Consulta un esperto per la tua situazione specifica.',
 
  // ─── Newsletter CTA (improved) ──────────────────────────────────────
  'newsletter.cta.nextSend': 'Prossimo invio tra {days} giorni',

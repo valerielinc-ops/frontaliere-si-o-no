@@ -63,7 +63,6 @@ export const CLINICS = {
 
 /** LPP entry threshold, annual salary from one employer. */
 export const LPP_THRESHOLD = {
-  y2026: { chf: 22_680, source: 'lpp', ref: 'soglia d’entrata 2026' },
   y2027: { chf: 23_040, source: 'lpp', ref: 'soglia d’entrata 2027' },
 } as const satisfies Record<string, PayFigure>;
 

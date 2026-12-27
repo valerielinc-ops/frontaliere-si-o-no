@@ -97,7 +97,7 @@ const frFisco: Record<string, string> = {
  'pillar3.topProviders': 'Meilleurs fournisseurs 3a numériques (2026)',
  'pillar3.investmentAdvice': '💡 Conseil : Pour maximiser le rendement, choisissez un fournisseur numérique avec des frais bas (TER < 0.5%) et un bon historique.',
  'pillar3.pillarType': 'Type de pilier',
- 'pillar3.type3aDesc': 'Max CHF 7\'258/an en 2026 • Retrait dès 5 ans avant la retraite • Pour un frontalier, il ne compte qu\'avec une demande de nouveau calcul de l\'impôt à la source',
+ 'pillar3.type3aDesc': 'Max CHF 7\'373/an en 2027 • Retrait dès 5 ans avant la retraite • Pour un frontalier, il ne compte qu\'avec une demande de nouveau calcul de l\'impôt à la source',
  'pillar3.type3bDesc': 'Partiellement déductible (selon le canton) • Pas de plafond • Retrait libre',
  'pillar3.parameters': 'Paramètres',
  'pillar3.annualContribution': 'Cotisation annuelle (CHF)',

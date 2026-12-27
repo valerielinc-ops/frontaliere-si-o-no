@@ -2925,12 +2925,12 @@ Règles :
  'tfr.faq4Q': 'Comment le TFR italien est-il calculé ?',
  'tfr.faq4A': 'Le TFR italien est calculé en divisant le salaire brut annuel (RAL) par 13,5. La provision annuelle est revalorisée avec la formule : 1,5% fixe + 75% de l\'inflation ISTAT. Le TFR est versé à la fin de la relation de travail (démission, licenciement, retraite).',
  'tfr.faq5Q': 'Comment fonctionne le calcul LPP pour les frontaliers ?',
- 'tfr.faq5A': 'Les cotisations LPP sont calculées sur le salaire coordonné (salaire brut moins la déduction de coordination de CHF 26 460 (26 880 dès 2027), jusqu\'à un maximum de CHF 90 720 (92 160 dès 2027)). Le taux varie avec l\'âge : 7% (25-34), 10% (35-44), 15% (45-54), 18% (55-65). La cotisation est répartie à parts égales entre employeur et employé.',
+ 'tfr.faq5A': 'Les cotisations LPP sont calculées sur le salaire coordonné (salaire brut moins la déduction de coordination de CHF {coordinationDeduction}, jusqu\'à un maximum de CHF {maxInsuredSalary}). Le taux varie avec l\'âge : 7% (25-34), 10% (35-44), 15% (45-54), 18% (55-65). La cotisation est répartie à parts égales entre employeur et employé.',
  'tfr.relatedTitle': 'Outils connexes',
  'tfr.linkPension': 'Planificateur de retraite',
  'tfr.linkPillar3': 'Simulateur 3e pilier',
  'tfr.linkPayslip': 'Simulateur de fiche de paie',
- 'tfr.disclaimer': 'Les calculs sont indicatifs et basés sur les paramètres légaux {year} (minimum LPP {rate} %, déduction de coordination CHF 26 460). Le taux LPP par défaut de la projection est de {rate} % par an et il est appliqué uniformément à toutes les années simulées. Pour le TFR, la formule légale est utilisée (brut/13,5 + revalorisation). Les résultats ne constituent pas un conseil financier ou de prévoyance. Consultez un expert pour votre situation spécifique.',
+ 'tfr.disclaimer': 'Les calculs sont indicatifs et basés sur les paramètres légaux {year} (minimum LPP {rate} %, déduction de coordination CHF {coordinationDeduction}). Le taux LPP par défaut de la projection est de {rate} % par an et il est appliqué uniformément à toutes les années simulées. Pour le TFR, la formule légale est utilisée (brut/13,5 + revalorisation). Les résultats ne constituent pas un conseil financier ou de prévoyance. Consultez un expert pour votre situation spécifique.',
 
  // ─── Newsletter CTA (improved) ──────────────────────────────────────
  'newsletter.cta.nextSend': 'Prochain envoi dans {days} jours',

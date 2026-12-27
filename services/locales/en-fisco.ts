@@ -97,7 +97,7 @@ const enFisco: Record<string, string> = {
  'pillar3.topProviders': 'Top Digital 3a Providers (2026)',
  'pillar3.investmentAdvice': '💡 Tip: To maximize returns, choose a digital provider with low management fees (TER < 0.5%) and a good track record.',
  'pillar3.pillarType': 'Pillar Type',
- 'pillar3.type3aDesc': 'Max CHF 7,258/year in 2026 • Withdrawal from 5 years before retirement • For cross-border workers it only counts with a request to recalculate tax at source',
+ 'pillar3.type3aDesc': 'Max CHF 7,373/year in 2027 • Withdrawal from 5 years before retirement • For cross-border workers it only counts with a request to recalculate tax at source',
  'pillar3.type3bDesc': 'Partially deductible (varies by canton) • No cap • Free withdrawal',
  'pillar3.parameters': 'Parameters',
  'pillar3.annualContribution': 'Annual contribution (CHF)',

@@ -176,7 +176,7 @@ const IT_AGENZIE: CareerLandingCopy = {
       title: 'Permesso G e agenzia interinale: cosa cambia',
       paragraphs: [
         'Un frontaliere italiano che lavora tramite agenzia interinale in Ticino ha esattamente gli stessi diritti contrattuali di un residente svizzero: stesso CCL, stesso salario orario minimo per professione, stessi supplementi. La differenza è fiscale e assicurativa.',
-        'Dal lato fiscale, il salario è soggetto a imposta alla fonte svizzera; per i nuovi frontalieri (assunti dal 2024 ai sensi del nuovo accordo), si paga circa l\'80% dell\'imposta in Svizzera e il residuo in Italia. Dal lato assicurativo, la LAMal (malattia) può essere opzionata in Italia (diritto di opzione frontalieri); la LAINF (infortuni) è obbligatoria sul lavoro svizzero; il 2° pilastro (LPP) scatta sopra il salario minimo annuo di legge (22.680 CHF nel 2026 per l\'anno civile base).',
+        'Dal lato fiscale, il salario è soggetto a imposta alla fonte svizzera; per i nuovi frontalieri (assunti dal 2024 ai sensi del nuovo accordo), si paga circa l\'80% dell\'imposta in Svizzera e il residuo in Italia. Dal lato assicurativo, la LAMal (malattia) può essere opzionata in Italia (diritto di opzione frontalieri); la LAINF (infortuni) è obbligatoria sul lavoro svizzero; il 2° pilastro (LPP) scatta sopra il salario minimo annuo di legge (23.040 CHF nel 2027 per l\'anno civile base).',
         'Il calcolatore stipendio del sito permette di simulare il netto per missioni interinali di durata variabile, integrando tasse, contributi e assicurazioni. Per missioni brevi (< 3 mesi) bisogna fare attenzione agli effetti di soglia sull\'LPP e sulle indennità ferie: molte agenzie applicano lo schema "pay-as-you-go" che include le ferie nel lordo orario — l\'effetto sul netto mensile va considerato a parte.',
       ],
     },
@@ -352,7 +352,7 @@ const IT_STAGE: CareerLandingCopy = {
       title: 'Permesso G e stage: i passaggi obbligatori',
       paragraphs: [
         'Un frontaliere italiano che fa stage a Lugano con permesso G (residenza in Italia, rientro almeno settimanale) segue la stessa procedura di un dipendente. Il datore di lavoro annuncia il rapporto all\'Ufficio Migrazione; il permesso G ha validità 5 anni rinnovabile. L\'imposta alla fonte si applica sullo stipendio di stage secondo le tabelle cantonali.',
-        'Durante lo stage sono dovuti contributi AVS/AI/IPG (5,3%), AD (1,1%), LAINF non-professionale (trattenuta del datore). Il 2° pilastro (LPP) scatta solo sopra la soglia minima annuale (22.680 CHF nel 2026): molti stage di durata inferiore a 6 mesi o con indennità modeste restano sotto soglia e non accedono alla LPP, ma è il datore a definire la policy.',
+        'Durante lo stage sono dovuti contributi AVS/AI/IPG (5,3%), AD (1,1%), LAINF non-professionale (trattenuta del datore). Il 2° pilastro (LPP) scatta solo sopra la soglia minima annuale (23.040 CHF nel 2027): molti stage di durata inferiore a 6 mesi o con indennità modeste restano sotto soglia e non accedono alla LPP, ma è il datore a definire la policy.',
       ],
     },
     {
@@ -457,7 +457,7 @@ const IT_CONTRATTI: CareerLandingCopy = {
       paragraphs: [
         'Prima di firmare un contratto svizzero, controlla: (1) salario lordo annuo o orario + numero di mensilità (12 o 13); (2) grado di occupazione (100%, 80%, ecc.) e se è flessibile; (3) tempo di prova (massimo 3 mesi per legge, tipicamente 1-3) e preavviso in prova (7 giorni); (4) preavviso ordinario (per legge 1 mese nel primo anno di servizio, 2 dal secondo al nono, 3 dal decimo; molti CCL fissano 3 mesi già dal primo anno); (5) ferie minime (4 settimane per legge, 5 per molti CCL, 6 dopo i 50 anni in diversi settori).',
         '(6) Tredicesima: il CO non la impone, ma la maggior parte dei CCL svizzeri sì; verifica che sia prevista. (7) Ore settimanali: massimo legale 45 o 50 ore (dipende dal settore); molti CCL fissano 40-42. (8) Supplementi per straordinari, notturni, festivi: variano per CCL. (9) Malattia: il CO prevede un minimo legale scalare, ma quasi tutti i CCL obbligano il datore a stipulare un\'assicurazione collettiva perdita di guadagno (PGM) al 80-90% del salario per 720-730 giorni.',
-        '(10) 2° pilastro (LPP): obbligatorio sopra 22.680 CHF lordi annui; controllare che il datore trattenga e versi la quota del dipendente. (11) Non-concorrenza post-contrattuale: se presente, deve essere geograficamente e temporalmente circoscritta; clausole troppo larghe sono nulle. (12) Clausole di rimborso formazione (es. restituire corsi se si lascia entro 2 anni): leggere con attenzione, possono costare decine di migliaia di franchi.',
+        '(10) 2° pilastro (LPP): obbligatorio sopra 23.040 CHF lordi annui; controllare che il datore trattenga e versi la quota del dipendente. (11) Non-concorrenza post-contrattuale: se presente, deve essere geograficamente e temporalmente circoscritta; clausole troppo larghe sono nulle. (12) Clausole di rimborso formazione (es. restituire corsi se si lascia entro 2 anni): leggere con attenzione, possono costare decine di migliaia di franchi.',
       ],
     },
     {
@@ -755,7 +755,7 @@ const CONDENSED_SECTIONS: Record<
         title: 'Permit G and internships: the steps',
         paragraphs: [
           'An Italian cross-border intern with permit G follows the same procedure as an employee: the employer registers the relationship with the Migration Office, the permit is issued, the source tax applies to the stipend based on the cantonal scales.',
-          'Social contributions (AVS/AI/IPG 5.3%, AD 1.1%, LAINF non-professional) are withheld. The second pillar (LPP) kicks in only above the 22,680 CHF annual threshold — short internships usually stay below.',
+          'Social contributions (AVS/AI/IPG 5.3%, AD 1.1%, LAINF non-professional) are withheld. The second pillar (LPP) kicks in only above the 23,040 CHF annual threshold — short internships usually stay below.',
         ],
       },
       {
@@ -880,7 +880,7 @@ const CONDENSED_SECTIONS: Record<
         title: 'G-Bewilligung und Praktikum: der Ablauf',
         paragraphs: [
           'Ein italienischer Grenzgänger-Praktikant mit G-Bewilligung folgt demselben Ablauf wie ein Angestellter: der Arbeitgeber meldet das Verhältnis der Migrationsbehörde, die Bewilligung wird ausgestellt, die Quellensteuer wird auf die Vergütung nach kantonalen Tabellen erhoben.',
-          'Sozialbeiträge (AHV/IV/EO 5,3%, ALV 1,1%, UVG nicht-beruflich) werden abgezogen. Die BVG-Pflicht beginnt erst über der Schwelle von 22.680 CHF Jahreslohn — kurze Praktika bleiben meist darunter.',
+          'Sozialbeiträge (AHV/IV/EO 5,3%, ALV 1,1%, UVG nicht-beruflich) werden abgezogen. Die BVG-Pflicht beginnt erst über der Schwelle von 23.040 CHF Jahreslohn — kurze Praktika bleiben meist darunter.',
         ],
       },
       {
@@ -1002,7 +1002,7 @@ const CONDENSED_SECTIONS: Record<
         title: 'Permis G et stage: le parcours',
         paragraphs: [
           "Un stagiaire frontalier italien avec permis G suit la même procédure qu'un salarié: l'employeur annonce la relation à l'Office de la migration, l'autorisation est délivrée, l'impôt à la source s'applique selon les barèmes cantonaux.",
-          "Les cotisations sociales (AVS/AI/APG 5,3%, AC 1,1%, LAA non pro) sont retenues. Le 2e pilier (LPP) s'active au-dessus du seuil de 22.680 CHF annuels — les stages courts restent généralement en dessous.",
+          "Les cotisations sociales (AVS/AI/APG 5,3%, AC 1,1%, LAA non pro) sont retenues. Le 2e pilier (LPP) s'active au-dessus du seuil de 23.040 CHF annuels — les stages courts restent généralement en dessous.",
         ],
       },
       {

@@ -13,7 +13,7 @@ const line = (rel: string, key: string) => {
   return found;
 };
 
-describe('2027 pension figures next to the 2026 ones', () => {
+describe('Current 2027 pension figures', () => {
   it.each(LOCALES)('%s: AVS maximum and 13th pension in the pension FAQ', (locale) => {
     const answer = line(`services/locales/${locale}-ns-faq.ts`, 'faq.questions.pension.a6');
     expect(answer).toMatch(figure('2', '560'));
@@ -32,13 +32,22 @@ describe('2027 pension figures next to the 2026 ones', () => {
 
   it.each(LOCALES)('%s: LPP coordination deduction in the severance calculator FAQ', (locale) => {
     const answer = line(`services/locales/${locale}-core.ts`, 'tfr.faq5A');
-    expect(answer).toMatch(figure('26', '880'));
-    expect(answer).toMatch(figure('92', '160'));
+    expect(answer).toContain('{coordinationDeduction}');
+    expect(answer).toContain('{maxInsuredSalary}');
+  });
+
+  it.each(LOCALES)('%s: quiz question, correct answer and explanation agree on the 2027 3a ceiling', (locale) => {
+    const file = `services/locales/${locale}-stats.ts`;
+    expect(line(file, 'quiz.q.pension_02')).toContain('2027');
+    expect(line(file, 'quiz.q.pension_02.a')).toMatch(figure('7', '373'));
+    const explanation = line(file, 'quiz.q.pension_02.explanation');
+    expect(explanation).toContain('2027');
+    expect(explanation).toMatch(figure('7', '373'));
   });
 
   it('the Italian glossary answers name the 2027 LPP threshold, deduction and pension range', () => {
     const seo = read('services/seo/seo-pages.ts');
-    for (const phrase of ['CHF 23.040 dal 2027', 'CHF 26.880 dal 2027', 'CHF 1.280 e 2.560 dal 2027']) {
+    for (const phrase of ['CHF 23.040 annui nel 2027', 'CHF 26.880 nel 2027', 'CHF 1.280/mese', 'CHF 2.560/mese', 'CHF 3.840/mese']) {
       expect(seo).toContain(phrase);
     }
   });

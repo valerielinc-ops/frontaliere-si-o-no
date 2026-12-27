@@ -97,7 +97,7 @@ const deFisco: Record<string, string> = {
  'pillar3.topProviders': 'Top Digitale 3a-Anbieter (2026)',
  'pillar3.investmentAdvice': '💡 Tipp: Wählen Sie einen digitalen Anbieter mit niedrigen Verwaltungskosten (TER < 0.5%) und guter Erfolgsbilanz.',
  'pillar3.pillarType': 'Säulentyp',
- 'pillar3.type3aDesc': 'Max. CHF 7\'258/Jahr im Jahr 2026 • Bezug ab 5 Jahre vor der Pensionierung • Für Grenzgänger zählt die Einzahlung nur mit einem Gesuch um Neuberechnung der Quellensteuer',
+ 'pillar3.type3aDesc': 'Max. CHF 7\'373/Jahr im Jahr 2027 • Bezug ab 5 Jahre vor der Pensionierung • Für Grenzgänger zählt die Einzahlung nur mit einem Gesuch um Neuberechnung der Quellensteuer',
  'pillar3.type3bDesc': 'Teilweise absetzbar (kantonsabhängig) • Keine Obergrenze • Freier Bezug',
  'pillar3.parameters': 'Parameter',
  'pillar3.annualContribution': 'Jährlicher Beitrag (CHF)',
