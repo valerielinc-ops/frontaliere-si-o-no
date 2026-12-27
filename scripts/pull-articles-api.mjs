@@ -70,6 +70,7 @@ import {
   articleRegistryObjectFields,
 } from '../packages/articles/engine/shared/articleRegistryObjectBodies.mjs';
 import { ARTICLE_SECTION_CORE } from '../build-plugins/shared/articleSectionCore.mjs';
+import { ARTICLE_INDEX_EXCLUSIONS_FILES } from '../packages/articles/engine/shared/articleIndexExclusions.mjs';
 import { isArticleLocaleEmitted, readArticleBodyIds } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import { isReservedPublishedSlug } from './lib/published-slug-guard.mjs';
 import { validatePublishedBlogImageEvidence } from './lib/published-blog-image-evidence.mjs';
@@ -1062,6 +1063,13 @@ if (discoveryArtifactAbsent) {
     counts: { discoveryArticles: discoveryCount },
   }, null, 2)}\n`);
   log(`${DISCOVERY_ARTICLES_ARTIFACT}: validated ${discoveryCount} published discovery articles`);
+}
+
+// Site publication must project the editorial index ledger even in a sparse
+// checkout. Treating a missing ledger as empty can re-list noindex articles
+// during the local registry reconciliation below.
+if (!ARTICLE_INDEX_EXCLUSIONS_FILES.some((file) => fs.existsSync(path.join(ROOT, file)))) {
+  fail(`article index exclusions ledger missing (${ARTICLE_INDEX_EXCLUSIONS_FILES.join(' or ')}) — refusing sitemap sync`);
 }
 
 for (const name of SITEMAPS) {
