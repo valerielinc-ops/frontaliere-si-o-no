@@ -75,6 +75,13 @@ function itDetails(distDir: string, events = FIXTURE): Map<string, { urlPath: st
 
 const robotsOf = (html: string) => html.match(/<meta[^>]*\bname=["']?robots["']?[^>]*\bcontent=["']?([^"'>]+)/i)?.[1]?.replace(/\s+/g, '');
 
+function readUpcomingSitemaps(distDir: string): string {
+  return fs.readdirSync(distDir)
+    .filter((file) => /^sitemap-eventi(?:-[a-z0-9-]+)?\.xml$/.test(file) && file !== 'sitemap-eventi-storici.xml')
+    .map((file) => fs.readFileSync(path.join(distDir, file), 'utf8'))
+    .join('\n');
+}
+
 describe('event detail indexability', () => {
   it('keeps genuine event details indexable without demand evidence', async () => {
     const root = temporary();
@@ -105,7 +112,7 @@ describe('event detail indexability', () => {
     expect(legacyGate({ canton: 'GE', comune: 'Lancy', slug: shownSlug }, false)).toBe(true);
     expect(legacyGate({ canton: 'GE', comune: 'Lancy', slug: upcomingIt.split('/').filter(Boolean).pop()! }, false)).toBe(false);
     const details = itDetails(path.join(root, 'dist'));
-    const upcomingSitemap = fs.readFileSync(path.join(root, 'dist', 'sitemap-eventi.xml'), 'utf8');
+    const upcomingSitemap = readUpcomingSitemaps(path.join(root, 'dist'));
     const historicalSitemap = fs.readFileSync(path.join(root, 'dist', 'sitemap-eventi-storici.xml'), 'utf8');
     const inUpcomingSitemap = (urlPath: string) => upcomingSitemap.includes(`<loc>https://frontaliereticino.ch${urlPath}</loc>`);
     const inHistoricalSitemap = (urlPath: string) => historicalSitemap.includes(`<loc>https://frontaliereticino.ch${urlPath}</loc>`);
@@ -133,7 +140,7 @@ describe('event detail indexability', () => {
 
     const distDir = path.join(root, 'dist');
     const details = itDetails(distDir, events);
-    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-eventi.xml'), 'utf8');
+    const sitemap = readUpcomingSitemaps(distDir);
     for (const key of ['source-test', 'exact-title']) {
       const detail = details.get(key)!;
       expect(robotsOf(detail.html), key).toBe('noindex,follow');

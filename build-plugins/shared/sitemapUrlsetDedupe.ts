@@ -10,14 +10,13 @@
  * A repeated `<loc>` within one file is always noise — Google dedupes on
  * ingest, but it bloats the file and trips sitemap audits.
  *
- * NOTE: this is per-document by construction. The intentional cross-canton
- * dual-emit (same URL across *different* shard files) is not affected.
+ * With no shared set this operates per document. A family that requires
+ * unique ownership across shards can reuse the same set during assembly.
  *
  * Object-entry shard emissions are deduped separately inside
  * `scripts/lib/sitemap-shard.mjs` `emitSitemapXml` (same keep-first policy).
  */
-export function dedupeUrlsetXmlByLoc(xml: string): string {
-  const seen = new Set<string>();
+export function dedupeUrlsetXmlByLoc(xml: string, seen = new Set<string>()): string {
   return xml.replace(/[ \t]*<url\b[\s\S]*?<\/url>\n?/g, (block) => {
     const m = block.match(/<loc>([\s\S]*?)<\/loc>/);
     const loc = m ? m[1].trim() : '';

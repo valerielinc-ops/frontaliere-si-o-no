@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   EVENT_DEMAND_RETAINED_PRUNE_DAYS,
   accumulateEventDemandRetained,
@@ -19,7 +19,7 @@ import {
   writeEventDemandRetained,
 } from '../scripts/lib/event-demand-retained.mjs';
 import { buildGscDemandEvidence } from '../build-plugins/shared/trafficEvidenceFilter';
-import { main as accumulateMain } from '../scripts/accumulate-event-demand-retained.mjs';
+import { main as accumulateMain, readLiveSitemap } from '../scripts/accumulate-event-demand-retained.mjs';
 import { runSeed } from '../scripts/seed-event-demand-retained.mjs';
 import caseFixture from './fixtures/event-demand-retained-case-2026-12-15.json';
 
@@ -195,6 +195,64 @@ describe('refresh granularity', () => {
     expect(entries[fresh]).toBe(addDays(TODAY, -3));
     expect(entries[stale]).toBe(TODAY);
     expect(stats).toMatchObject({ added: 0, refreshed: 1 });
+  });
+});
+
+describe('live upcoming-event sitemap discovery', () => {
+  const origin = 'https://frontaliereticino.ch';
+  const sitemapIndex = `${origin}/sitemap.xml`;
+  const main = `${origin}/sitemap-eventi.xml`;
+  const zurich = `${origin}/sitemap-eventi-zurigo.xml`;
+  const zurich2 = `${origin}/sitemap-eventi-zurigo-2.xml`;
+  const main2 = `${origin}/sitemap-eventi-2.xml`;
+  const archive = `${origin}/sitemap-eventi-storici.xml`;
+  const index = (children: string[]) =>
+    `<sitemapindex>${children.map((url) => `<sitemap><loc>${url}</loc></sitemap>`).join('')}</sitemapindex>`;
+  const urlset = (urls: string[]) =>
+    `<urlset>${urls.map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`;
+  const eventA = `${origin}/eventi/ticino/lugano/evento-a-2027-03-01/`;
+  const eventB = `${origin}/eventi/zurigo/zurich/evento-b-2027-03-01/`;
+  const eventC = `${origin}/eventi/zurigo/zurich/evento-c-2027-03-01/`;
+  const eventD = `${origin}/eventi/ticino/lugano/evento-d-2027-03-01/`;
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  function mockSitemaps(documents: Record<string, string>) {
+    const fetchMock = vi.fn(async (url: string) => documents[url] === undefined
+      ? new Response('', { status: 503 })
+      : new Response(documents[url]));
+    vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  }
+
+  it('reads the main file and cantonal shards once, including both kinds of continuation', async () => {
+    const fetchMock = mockSitemaps({
+      [sitemapIndex]: index([main, archive, zurich, zurich2, main2, zurich, `${origin}/sitemap-pages.xml`]),
+      [main]: urlset([eventA]),
+      [zurich]: urlset([eventB]),
+      [zurich2]: urlset([eventB, eventC]),
+      [main2]: urlset([eventD]),
+    });
+    expect(await readLiveSitemap()).toEqual([eventA, eventB, eventC, eventD]);
+    expect(fetchMock.mock.calls.flat()).toEqual([sitemapIndex, main, zurich, zurich2, main2]);
+  });
+
+  it.each([undefined, '<html>maintenance</html>', '<urlset><url><loc>https://example.test/</loc></url>'])(
+    'discards the whole live read if a shard is unavailable or incomplete (%s)',
+    async (invalid) => {
+      mockSitemaps({
+        [sitemapIndex]: index([main, zurich]),
+        [main]: urlset([eventA]),
+        ...(invalid === undefined ? {} : { [zurich]: invalid }),
+      });
+      expect(await readLiveSitemap()).toBeNull();
+    },
+  );
+
+  it('keeps the explicit single-sitemap URL override', async () => {
+    const fetchMock = mockSitemaps({ [zurich]: urlset([eventB]) });
+    expect(await readLiveSitemap({ 'sitemap-url': zurich })).toEqual([eventB]);
+    expect(fetchMock.mock.calls.flat()).toEqual([zurich]);
   });
 });
 

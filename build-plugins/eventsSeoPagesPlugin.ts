@@ -25,7 +25,7 @@
  *     Aggregate pages expose an ItemList of event URLs,
  *     not partial nested Event objects.
  *   - BreadcrumbList + FAQPage JSON-LD, full hreflang (it/en/de/fr + x-default)
- *   - own future sitemap-eventi.xml and separate sitemap-eventi-storici.xml
+ *   - upcoming sitemap-eventi*.xml and separate sitemap-eventi-storici.xml
  *     (picked up automatically by sitemapAliasPlugin) — single un-sharded
  *     files; see the size-evaluation comment on buildSitemap
  *   - BFS reachability: inbound links injected into the /vivere-in-ticino/ and
@@ -66,6 +66,7 @@ import {
 } from './shared/titleSuffix';
 import { staticPagesFlushed } from './shared/buildSignals';
 import { inlineScriptJson } from './shared/inlineJsonScript';
+import { SITEMAP_SHARD_CAP } from '../scripts/lib/sitemap-limits.mjs';
 import { dedupeUrlsetXmlByLoc } from './shared/sitemapUrlsetDedupe';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
@@ -573,7 +574,8 @@ function eventVenue(event: SiteEvent): string {
 }
 
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'] as const;
-const SITEMAP_NAME = 'sitemap-eventi.xml';
+const EVENT_SITEMAP_STEM = 'sitemap-eventi';
+const BORDER_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'VS']);
 const HISTORICAL_SITEMAP_NAME = 'sitemap-eventi-storici.xml';
 const SOURCE = EVENT_SOURCES['tio-agenda'];
 
@@ -4914,37 +4916,17 @@ export function renderDigestPage(params: {
   return { urlPath: canonicalPath, html, wordCount };
 }
 
-// Issue #3645 (F3) sitemap-sharding evaluation: a single `sitemap-eventi.xml`
-// (this function's return value) holds every hub/comune/digest/detail URL
-// for every hubbed canton, across all 4 locales' hreflang alternates — but
-// alternates are child <xhtml:link> nodes, not separate <url> entries, so
-// the relevant cap is the sitemap protocol's 50,000 <url> ELEMENTS per file
-// (50MB uncompressed), not a locale multiple.
-//
-// Measured against the live `data/events.json` (2026-07-06, all 26 canton
-// groups already crawled post-F1/F2): 1 national index + ~24 distinct hub
-// URLs (AI/AR and BL/BS collapse to one URL each, deduped by
-// `dedupeUrlsetXmlByLoc`) + up to 48 digest entries (2 digests × 24 groups)
-// + ~239 comune entries + ~6 comune-less "other events" bucket pages + 1084
-// event-detail entries ≈ 1,400 <url> elements total — under 3% of the 50k
-// cap. Even a 10x growth in crawled events (same canton count) lands
-// ~14,000; a 30x growth (~42,000) is the point this stops being
-// comfortable. Conclusion: per-canton sharding is NOT needed yet. Revisit
-// once this file's own <url> count approaches ~40,000 (buffer before the
-// hard cap) — at that point shard by canton (one
-// `sitemap-eventi-<canton>.xml` per group, indexed from a sitemap index),
-// mirroring the existing `data/seo-404-compat/part-*.json` sharding pattern
-// used elsewhere in this codebase for the same class of problem.
-export function buildSitemap(
-  perCanton: Array<{
-    canton: string;
-    comuni: string[];
-    digests: DigestDef[];
-    hasOtherEvents?: boolean;
-    ladders?: Array<{ comune: string | undefined; pages: number[] }>;
-  }>,
-  detailEntries: Array<{ canton: string; comune: string; slug: string; imageUrl?: string; contentChangedAt?: string }> = [],
-): string {
+type EventSitemapCanton = {
+  canton: string;
+  comuni: string[];
+  digests: DigestDef[];
+  hasOtherEvents?: boolean;
+  ladders?: Array<{ comune: string | undefined; pages: number[] }>;
+};
+
+type EventSitemapDetail = EventDetailKey & { imageUrl?: string; contentChangedAt?: string };
+
+function eventSitemapHubGroups(perCanton: readonly EventSitemapCanton[]): string[] {
   // National index hub (issue #3645, F3) — always included: this function
   // only runs when the plugin's own `all.length === 0` early-return in
   // `closeBundle()` already let execution through, at which point the
@@ -4965,11 +4947,80 @@ export function buildSitemap(
       for (const page of pages) entries.push(ladderSitemapUrl(canton, comune, page));
     }
   }
-  // Per-event detail pages: upcoming and ongoing only, see closeBundle().
-  for (const e of detailEntries) entries.push(eventDetailSitemapUrl(e.canton, e.comune, e.slug, e.imageUrl, undefined, e.contentChangedAt));
-  // #3516: half-canton merges (BS/BL → /eventi/basilea/) can push the same
-  // hub <loc> twice within this one file — dedupe keep-first at assembly.
-  return dedupeUrlsetXmlByLoc(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
+  return entries;
+}
+
+function eventSitemapDetailGroup(entry: EventSitemapDetail): string {
+  return eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl, undefined, entry.contentChangedAt);
+}
+
+function eventUrlset(entries: readonly string[]): string {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`;
+}
+
+/** Unsharded reference for the event sitemap's URL and metadata coverage. */
+export function buildSitemap(
+  perCanton: readonly EventSitemapCanton[],
+  detailEntries: readonly EventSitemapDetail[] = [],
+): string {
+  return dedupeUrlsetXmlByLoc(eventUrlset([...eventSitemapHubGroups(perCanton), ...detailEntries.map(eventSitemapDetailGroup)]));
+}
+
+/**
+ * The December 2026 live sitemap already listed more than 33,000 URLs. Each
+ * locale has its own <url> entry. Reserve the main cohort for hubs, ladders
+ * and border-canton details, and cap each continuation at 39,000 URLs.
+ */
+export function buildEventSitemaps(
+  perCanton: readonly EventSitemapCanton[],
+  detailEntries: readonly EventSitemapDetail[] = [],
+): Map<string, string> {
+  const cohorts = new Map([[EVENT_SITEMAP_STEM, eventSitemapHubGroups(perCanton)]]);
+  for (const detail of detailEntries) {
+    // URL aliases (e.g. BS and BL) share the same cohort by construction.
+    const cantonSlug = basePathFor(detail.canton).it.split('/').at(-1);
+    const stem = BORDER_EVENT_CANTONS.has(detail.canton.toUpperCase()) || !cantonSlug
+      ? EVENT_SITEMAP_STEM
+      : `${EVENT_SITEMAP_STEM}-${cantonSlug}`;
+    let groups = cohorts.get(stem);
+    if (!groups) {
+      groups = [];
+      cohorts.set(stem, groups);
+    }
+    groups.push(eventSitemapDetailGroup(detail));
+  }
+
+  const files = new Map<string, string>();
+  const seenLocs = new Set<string>();
+  const envelopeBytes = Buffer.byteLength(eventUrlset([]));
+  const maxXmlBytes = 50 * 1024 * 1024;
+  for (const [stem, groups] of cohorts) {
+    let part = 1;
+    let shard: string[] = [];
+    let count = 0;
+    let bytes = envelopeBytes;
+    const flush = () => {
+      files.set(`${stem}${part === 1 ? '' : `-${part}`}.xml`, eventUrlset(shard));
+      part += 1;
+      shard = [];
+      count = 0;
+      bytes = envelopeBytes;
+    };
+
+    for (const group of groups) {
+      const before = seenLocs.size;
+      const uniqueGroup = dedupeUrlsetXmlByLoc(group, seenLocs).trimEnd();
+      const groupCount = seenLocs.size - before;
+      if (groupCount === 0) continue;
+      const groupBytes = Buffer.byteLength(uniqueGroup) + 1;
+      if (count + groupCount > SITEMAP_SHARD_CAP || bytes + groupBytes > maxXmlBytes) flush();
+      shard.push(uniqueGroup);
+      count += groupCount;
+      bytes += groupBytes;
+    }
+    if (shard.length > 0) flush();
+  }
+  return files;
 }
 
 /**
@@ -5400,12 +5451,6 @@ export function reserveLiveSiblingSlugs(
   return new Set(liveSameComune.map((ev) => detailSlugs.get(ev.id)!.slug));
 }
 
-/**
- * Border cantons exempt from the legacy demand gate and the upcoming
- * source test record exclusion.
- */
-const DEMAND_EXEMPT_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'VS']);
-
 // The owner decision of 2026-12-27 supersedes the demand plan of 2026-10-24.
 const UPCOMING_EVENTS_NEED_DEMAND = false;
 
@@ -5449,7 +5494,7 @@ export function eventDetailDemandGate(
   return makeEventDemandGate({
     demand,
     retained,
-    exemptCantons: DEMAND_EXEMPT_EVENT_CANTONS,
+    exemptCantons: BORDER_EVENT_CANTONS,
     pathsFor: ({ canton, comune, slug }: { canton: string; comune: string; slug: string }) =>
       LOCALES.map((locale) => pathForEventDetail(locale, comune, slug, canton)),
   });
@@ -5601,7 +5646,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const recordDetailSlug = (event: SiteEvent, canton: string, comune: string, slug: string) => {
         const entry = { canton, comune, slug, imageUrl: event.imageUrl, contentChangedAt: event.contentChangedAt };
         detailSlugs.set(event.id, entry);
-        if (!DEMAND_EXEMPT_EVENT_CANTONS.has(canton) && isSourceTestRecord(event.title)) {
+        if (!BORDER_EVENT_CANTONS.has(canton) && isSourceTestRecord(event.title)) {
           testKeys.add(eventDetailKey(entry));
         }
       };
@@ -6048,7 +6093,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const detailEntries = [...detailSlugs.values()].filter((entry) => demandIndexable(entry, false) && detailContentIndexable(entry));
       const historicalSitemapEntries = historicalDetailEntries.filter((entry) => demandIndexable(entry, true) && detailContentIndexable(entry));
       console.log(`[events-seo] upcoming detail pages in sitemap: ${detailEntries.length}/${detailSlugs.size}; historical detail pages in archive sitemap: ${historicalSitemapEntries.length}/${historicalDetailEntries.length}`);
-      const sitemapXml = buildSitemap(perCantonSitemap, detailEntries);
+      const eventSitemaps = buildEventSitemaps(perCantonSitemap, detailEntries);
       // Low-yield family (9.8 % of its URLs ever get an impression, F8b).
       // SITEMAP MEMBERSHIP ONLY: every archived detail above is rendered,
       // linked from the archive pages and published as before.
@@ -6066,7 +6111,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       writeLowYieldLeftOutReceipts({ distDir, family: SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES.events, leftOutPaths: [...noindexHubPaths] });
       // Upcoming details the demand gate set noindex,follow in this build.
       writeDemandNoindexReceipts(distDir, detailSlugs.values(), demandIndexable);
-      fs.writeFileSync(path.join(distDir, SITEMAP_NAME), sitemapXml, 'utf-8');
+      for (const [file, xml] of eventSitemaps) fs.writeFileSync(path.join(distDir, file), xml, 'utf-8');
       if (historicalArchivePageCount > 0) {
         fs.writeFileSync(path.join(distDir, HISTORICAL_SITEMAP_NAME), historicalSitemapXml, 'utf-8');
       } else {
