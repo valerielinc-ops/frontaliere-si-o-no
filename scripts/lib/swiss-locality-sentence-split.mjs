@@ -15,6 +15,23 @@
 //
 // The helper checks the short preceding token directly, so it is safe in the
 // browser-bundled import graph as well as in the Node parser.
+
+// Whether the period sits inside an abbreviated place name. Only there is it
+// kept: the period closing the name («Affoltern a. A. Ulteriori …») still ends
+// the sentence.
+function isInsideLocalityAbbreviation(before, after) {
+  // An abbreviated preposition: «a. A.», «b. Bern», «i. E.», «a.d. Aare».
+  if (/(?<![\p{L}\p{N}])[abdiouv]$/u.test(before)) return /^[ \t]*(?:\p{Lu}|d\.)/u.test(after);
+  // An abbreviated first word: «S. Antonino», «Sta. Maria». Cut there, the
+  // town was published as «S». After a preposition («a. S.») the same letter
+  // closes the name instead.
+  if (/(?<![\p{L}\p{N}])(?:S|Sta|Ss|Mt)$/u.test(before)) {
+    return !/(?<![\p{L}\p{N}])[abdiouv]\.[ \t]*S$/u.test(before) && /^[ \t]*\p{Lu}/u.test(after);
+  }
+  // «Appenzell A. Rh.», «I. Rh.»
+  return /(?<![\p{L}\p{N}])[AI]$/u.test(before) && /^[ \t]*Rh\b/u.test(after);
+}
+
 export function splitSwissLocalitySentences(value = '') {
   const text = String(value ?? '');
   const parts = [];
@@ -37,11 +54,7 @@ export function splitSwissLocalitySentences(value = '') {
     const followsSaintAbbreviation = tokenStart >= 0
       && (tokenStart === 0 || !/\w/.test(text[tokenStart - 1]));
     if (followsSaintAbbreviation) continue;
-    // «S. Antonino», «Sta. Maria», «Affoltern a. A.»: an initial or a short
-    // place abbreviation followed by a capitalised name is not a sentence end.
-    // Cut there, «S. Antonino» was published as the town «S».
-    const abbreviated = /(?<![\p{L}\p{N}])(?:\p{L}|Sta|Ss|Mt)$/u.test(text.slice(0, index));
-    if (abbreviated && /^[ \t]*\p{Lu}/u.test(text.slice(index + 1))) continue;
+    if (isInsideLocalityAbbreviation(text.slice(0, index), text.slice(index + 1))) continue;
 
     parts.push(text.slice(start, index));
     start = index + 1;
