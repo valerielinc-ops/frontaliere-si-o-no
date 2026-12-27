@@ -178,6 +178,7 @@ describe('publication-safety-vitest.yml', () => {
     expect(SAFETY_STEP['continue-on-error']).toBe(true);
     expect(SAFETY_STEP['timeout-minutes']).toBeLessThan(job['timeout-minutes']);
     expect(SAFETY_STEP.env.VITEST_PUBLICATION_SAFETY_MODE).toBe('1');
+    expect(run).toContain('--testTimeout=60000');
     expect(run).toContain('--hookTimeout=60000');
     expect(mainRef['timeout-minutes']).toBe(10);
     expect(mainRef['continue-on-error']).toBe(true);
