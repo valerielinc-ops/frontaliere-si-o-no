@@ -79,7 +79,7 @@ beforeAll(async () => {
     path.join(REPO_ROOT, 'build-plugins', 'shared', 'companyHqAddresses.mjs'),
     path.join(tmpRoot, 'build-plugins', 'shared', 'companyHqAddresses.mjs'),
   );
-  for (const file of ['companyProfileSlug.mjs', 'brandCanonicalMap.mjs']) {
+  for (const file of ['companyProfileSlug.mjs', 'brandCanonicalMap.mjs', 'job-title-normalization.mjs']) {
     cpSync(
       path.join(REPO_ROOT, 'build-plugins', 'shared', file),
       path.join(tmpRoot, 'build-plugins', 'shared', file),

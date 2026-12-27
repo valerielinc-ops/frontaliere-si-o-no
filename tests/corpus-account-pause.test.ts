@@ -511,6 +511,11 @@ describe('corpus account pause switch', () => {
     for (const relativePath of workflowPaths) {
       const current = readWorkflow(relativePath).document;
       const origin = originWorkflow(relativePath);
+      if (relativePath === '.github/workflows/tests.yml') {
+        const detachedTests = current.jobs?.vitest?.steps?.find((step) => step.id === 'detached_tests');
+        expect(detachedTests?.if, 'vitest / id:detached_tests must wait for changed-path collection')
+          .toContain("steps.corpus.outcome == 'success'");
+      }
       for (const [jobId, originJob] of Object.entries(origin.jobs ?? {})) {
         const currentSteps = current.jobs?.[jobId]?.steps ?? [];
         const originSteps = originJob?.steps ?? [];
@@ -519,7 +524,13 @@ describe('corpus account pause switch', () => {
         for (const [key, currentStep] of currentByKey) {
           const originStep = originByKey.get(key);
           if (!originStep) continue;
-          const currentCondition = normalizeIfWhenPauseIsFalse(currentStep.if)
+          const isDetachedVitestGate = relativePath === '.github/workflows/tests.yml'
+            && jobId === 'vitest'
+            && key === 'id:detached_tests';
+          const currentConditionInput = isDetachedVitestGate
+            ? String(currentStep.if ?? '').replace(/\s*&&\s*steps\.corpus\.outcome\s*==\s*'success'/u, '')
+            : currentStep.if;
+          const currentCondition = normalizeIfWhenPauseIsFalse(currentConditionInput)
             // The publisher now verifies the private marker before receipts;
             // this step replaced the old shard-heartbeat proof by design.
             .replaceAll(

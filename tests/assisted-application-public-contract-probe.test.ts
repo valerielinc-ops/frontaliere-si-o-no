@@ -12,6 +12,7 @@ const browserLauncher = vi.hoisted(() => ({
 vi.mock('../scripts/lib/ensure-chromium.mjs', () => ({
   getChromium: async () => ({ launch: browserLauncher.launch }),
   launchChromium: browserLauncher.installingLaunch,
+  launchChromiumReadOnly: browserLauncher.launch,
 }));
 
 const url = 'https://jobs.example.com/apply/';
