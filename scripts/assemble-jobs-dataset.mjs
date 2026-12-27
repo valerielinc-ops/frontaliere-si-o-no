@@ -71,7 +71,6 @@ import {
 } from './lib/crawler-summary-store.mjs';
 import {
   archiveRecordSourceIdentities,
-  archiveRecordNamesPosting,
   buildAssembledJobIdentity,
   buildStableJobIdentity,
   hasPublishedRouteIdentity,
@@ -85,7 +84,6 @@ import {
   declaredBrandLabels,
   BRAND_RELABELLED_CRAWLER_KEYS,
 } from './lib/crawler-brand-relabel.mjs';
-import { localeMapKey } from './lib/locale-map-diff.mjs';
 import { dedupeByIdentityPreservingMarks, mergeBaselinePublicationEvidence } from './lib/job-mark-persistence.mjs';
 import { supersedeCrawledByPublisher } from './lib/publisher-supersede.mjs';
 import { hardenJobsWithStructuredSalary } from './lib/structured-salary.mjs';
@@ -102,6 +100,9 @@ import { splitSwissLocalitySentences } from './lib/swiss-locality-sentence-split
 import { commitInChunks } from './lib/firestore-batch.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import {
+  ambiguousGhostArchiveEntries,
+  ghostArchiveNamesPosting,
+  ghostReconciliationEntryIdentity,
   isSafeSourceGeographyPruneJobs,
   writeHousekeepingProofFile,
 } from './lib/crawler-slice-integrity.mjs';
@@ -5247,25 +5248,6 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     return { cleanedExpired: expiredJobs || [], ghostCount: 0, mergedSlugs: 0, retainedGhostCount: 0 };
   }
 
-  const expiredGhostIdentity = (job) => {
-    const url = String(job?.url ?? '').trim();
-    if (url) return `url:${url}`;
-    const id = String(job?.id ?? '').trim();
-    if (id) return `id:${id}`;
-    const slug = String(job?.slug ?? '').trim();
-    if (slug) return `slug:${slug}`;
-    const slugByLocale = job?.slugByLocale;
-    if (
-      slugByLocale
-      && typeof slugByLocale === 'object'
-      && !Array.isArray(slugByLocale)
-      && Object.values(slugByLocale).some((value) => typeof value === 'string' && value.trim())
-    ) {
-      return `slug-map:${localeMapKey(slugByLocale)}`;
-    }
-    return null;
-  };
-
   // Keep every active record for a metadata key. Shared title/company/location
   // fields are a candidate set, never identity proof by themselves.
   const activeByTCL = new Map();
@@ -5302,8 +5284,10 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
   const ghostEvidenceById = new Map();
   let mergedSlugs = 0;
   const postingProof = createPostingProof(activeJobs, expiredJobs);
+  const ambiguous = ambiguousGhostArchiveEntries(expiredJobs);
 
   for (const ej of expiredJobs) {
+    if (ambiguous.has(ej)) continue;
     const key = postingMetadataKey(ej);
     const metadataCandidates = activeByTCL.get(key) || [];
     const id = stableIdOf(ej);
@@ -5320,7 +5304,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     if (candidates.length === 0) continue;
 
     const expiredIdentities = archiveRecordSourceIdentities(ej);
-    const identityMatches = candidates.filter((candidate) => archiveRecordNamesPosting(ej, candidate));
+    const identityMatches = candidates.filter((candidate) => ghostArchiveNamesPosting(ej, candidate));
     let match = null;
     if (expiredIdentities.size > 0) {
       // Stable archive identity must select exactly one active posting. A
@@ -5353,21 +5337,8 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     if (routeOwners.some(({ owners }) => owners.size !== 1 || !owners.has(match))) continue;
     const overlapRouteKey = routeOwners[0]?.routeKey || null;
     if (!match || !overlapRouteKey) continue;
-    // A ghost is the SAME posting under another slug. An archive record that
-    // names its source posting (url, sourceIdentity, or the history a dedup
-    // merge leaves) and does not name the matched job is a different posting
-    // that happens to share title/company/location — typically a sibling
-    // vacancy housekeeping archived as a duplicate. Merging it would hand the
-    // active job another posting's routes, including its hash-tailed slug,
-    // which becomes cross-job contamination once that posting is re-listed
-    // (#11596). An identity-less archive record is therefore ambiguous when
-    // the active match has a stable URL; the shared helper fails closed there.
-    // The bounded legacy evidence rules remain only when neither side has a
-    // stable identity.
-    if (!archiveRecordNamesPosting(ej, match)) continue;
-
-    // Mark as ghost
-    const ghostId = expiredGhostIdentity(ej);
+    // Only the matched archive identity may inherit this route evidence.
+    const ghostId = ghostReconciliationEntryIdentity(ej);
     if (!ghostId) continue;
     ghostIds.add(ghostId);
     ghostEvidenceById.set(ghostId, {
@@ -5409,7 +5380,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
       .map((claim) => claim.path)
   ))));
   for (const ej of expiredJobs) {
-    const id = expiredGhostIdentity(ej);
+    const id = ghostReconciliationEntryIdentity(ej);
     if (!ghostIds.has(id)) continue;
     const evidence = ghostEvidenceById.get(id);
     const routesOutsideMatch = evidence?.exactIdentityMatch ? () => new Set() : activeRoutes;
@@ -5419,7 +5390,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
 
   // Filter out ghosts
   const cleanedExpired = expiredJobs.filter(ej => {
-    const id = expiredGhostIdentity(ej);
+    const id = ghostReconciliationEntryIdentity(ej);
     return !ghostIds.has(id);
   });
 
@@ -5441,10 +5412,11 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     for (const fp of sliceFiles) {
       const slice = readJson(fp, null);
       if (!Array.isArray(slice)) continue;
+      const ambiguousSliceEntries = ambiguousGhostArchiveEntries(slice);
       const removed = [];
       const cleaned = slice.filter(ej => {
-        const id = expiredGhostIdentity(ej);
-        if (ghostIds.has(id)) {
+        const id = ghostReconciliationEntryIdentity(ej);
+        if (ghostIds.has(id) && !ambiguousSliceEntries.has(ej)) {
           removed.push(ej);
           return false;
         }
@@ -5454,7 +5426,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
         const previousRaw = fs.readFileSync(fp, 'utf8');
         const candidateRaw = `${JSON.stringify(cleaned, null, 2)}\n`;
         const proofEntries = removed.map((ej) => {
-          const id = expiredGhostIdentity(ej);
+          const id = ghostReconciliationEntryIdentity(ej);
           const evidence = ghostEvidenceById.get(id);
           return {
             expired: ej,

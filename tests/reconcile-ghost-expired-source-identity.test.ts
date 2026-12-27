@@ -140,12 +140,16 @@ describe('reconcileGhostExpired — source identity guard (#11596)', () => {
 
     const proofPath = 'data/jobs/expired/by-crawler/metadata-correction.json';
 
-    function guardAcceptsRemoval(active: ReturnType<typeof activeSibling>, archived: ReturnType<typeof archiveBeforeCorrection>) {
+    function guardAcceptsRemoval(
+      active: ReturnType<typeof activeSibling>,
+      archived: ReturnType<typeof archiveBeforeCorrection>,
+      retained: ReturnType<typeof archiveBeforeCorrection>[] = [],
+    ) {
       const activeRoutes = new Set(jobDetailOwnershipRouteClaimsFor(active, { expired: false }).map((claim) => claim.routeKey));
       const overlap = jobDetailOwnershipRouteClaimsFor(archived, { expired: true })
         .find((claim) => activeRoutes.has(claim.routeKey));
-      const baseRaw = JSON.stringify([archived]);
-      const candidateRaw = '[]';
+      const baseRaw = JSON.stringify([archived, ...retained]);
+      const candidateRaw = JSON.stringify(retained);
       return isProvenGhostExpiredReconciliation(proofPath, baseRaw, candidateRaw, {
         schemaVersion: 1,
         type: 'ghost-expired-reconciliation',
@@ -155,6 +159,23 @@ describe('reconcileGhostExpired — source identity guard (#11596)', () => {
         entries: [{ expired: archived, match: active, overlapJob: active, overlapRouteKey: overlap?.routeKey }],
       });
     }
+
+    it.each([undefined, ACTIVE_URL])('keeps the sibling with a different ID sharing the URL (%s)', (url) => {
+      const active = activeSibling();
+      const archived = archiveBeforeCorrection({ url });
+      const sibling = archiveBeforeCorrection({ url, id: 'independent-posting', title: active.title });
+      const localSliceDir = fs.mkdtempSync(path.join(sliceDir, 'shared-url-'));
+      const slicePath = path.join(localSliceDir, 'shared-url.json');
+      fs.writeFileSync(slicePath, JSON.stringify([archived, sibling]));
+
+      const result = reconcileGhostExpired([active], [archived, sibling], { sliceDir: localSliceDir });
+
+      expect(result.ghostCount).toBe(1);
+      expect(result.cleanedExpired).toEqual([sibling]);
+      expect(JSON.parse(fs.readFileSync(slicePath, 'utf8'))).toEqual([sibling]);
+      expect(guardAcceptsRemoval(active, archived, [sibling])).toBe(true);
+      expect(guardAcceptsRemoval(active, sibling, [archived])).toBe(false);
+    });
 
     it('releases the archive when the exact URL and unique stable ID match and all routes are covered', () => {
       const active = activeSibling();
