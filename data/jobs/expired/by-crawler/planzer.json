@@ -3471,14 +3471,22 @@
     "expiredAt": "2026-12-03T21:17:17.091Z",
     "previousSlugsByLocale": {
       "it": [
-        "sachbearbeiter-administration-m-w-d-planzer-zurich-d1eda124"
+        "sachbearbeiter-administration-m-w-d-planzer-zurich-d1eda124",
+        "personnel-administration-m-f-d-planzer-zurich",
+        "administration-du-personnel-h-f-d-planzer-zurich"
       ],
       "en": [
         "sachbearbeiter-administration-m-w-d-planzer-zurich-d1eda124",
+        "administration-du-personnel-h-f-d-planzer-zurich",
         "personnel-administration-m-f-d-planzer-zurich"
       ],
       "fr": [
         "sachbearbeiter-administration-m-w-d-planzer-zurich-d1eda124",
+        "personnel-administration-m-f-d-planzer-zurich",
+        "administration-du-personnel-h-f-d-planzer-zurich"
+      ],
+      "de": [
+        "personnel-administration-m-f-d-planzer-zurich",
         "administration-du-personnel-h-f-d-planzer-zurich"
       ]
     },
@@ -10099,7 +10107,7 @@
       "it": "addetto-al-picking-m-f-d-planzer-villmergen",
       "en": "employee-picking-m-f-d-planzer-villmergen-9f3cea42",
       "de": "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-5a0434f9",
-      "fr": "selection-des-employes-h-f-d-planzer-villmergen"
+      "fr": "selection-des-employes-h-f-d-planzer-villmergen-b3ac4f60"
     },
     "sector": "Trasporti / Logistica",
     "expiredAt": "2026-10-30T21:17:38.344Z",
@@ -10135,6 +10143,7 @@
         "collaboratore-trice-sortierung-m-w-d-planzer-villmergen-ae8e9596",
         "tri-de-l-employe-h-f-d-planzer-villmergen",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2-e5759194",
+        "selection-des-employes-h-f-d-planzer-villmergen",
         "employee-picking-m-f-d-planzer-villmergen",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2",
         "addetto-al-prelievo-m-f-d-planzer-villmergen",
@@ -10166,6 +10175,7 @@
         "tri-de-l-employe-h-f-d-planzer-villmergen",
         "employee-picking-m-f-d-planzer-villmergen",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2-e5759194",
+        "selection-des-employes-h-f-d-planzer-villmergen",
         "addetto-al-prelievo-m-f-d-planzer-villmergen",
         "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen"
@@ -10214,7 +10224,6 @@
       "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen-13ce4980",
       "collaboratore-trice-sortierung-m-w-d-planzer-villmergen-4c91a392",
       "mitarbeiter-sortierung-m-w-d-planzer-villmergen-1290ed23",
-      "selection-des-employes-h-f-d-planzer-villmergen",
       "collaboratore-trice-kommissionierung-pacovis-m-w-d-planzer-villmergen",
       "mitarbeiter-kommissionierung-pacovis-m-w-d-planzer-villmergen",
       "employee-sorting-m-f-d-planzer-villmergen",
@@ -10226,6 +10235,7 @@
       "pacovis-m-f-d-planzer-villmergen",
       "addetto-al-prelievo-m-f-d-planzer-villmergen-92dbfb2e",
       "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2-e5759194",
+      "selection-des-employes-h-f-d-planzer-villmergen",
       "employee-picking-m-f-d-planzer-villmergen",
       "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2",
       "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen",
@@ -10257,7 +10267,8 @@
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-5a0434f9": "AG",
         "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen-13ce4980": "AG",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2-e5759194": "AG",
-        "addetto-al-prelievo-m-f-d-planzer-villmergen-92dbfb2e": "AG"
+        "addetto-al-prelievo-m-f-d-planzer-villmergen-92dbfb2e": "AG",
+        "selection-des-employes-h-f-d-planzer-villmergen-b3ac4f60": "AG"
       }
     }
   },
@@ -13274,7 +13285,6 @@
       "tri-de-l-employe-h-f-d-planzer-villmergen-3d1e95d7",
       "employee-picking-pacovis-m-f-d-planzer-villmergen",
       "pacovis-m-f-d-planzer-villmergen",
-      "selection-des-employes-h-f-d-planzer-villmergen",
       "selezione-dei-dipendenti-m-f-d-planzer-villmergen",
       "collaboratore-trice-kommissionierung-pacovis-m-w-d-planzer-villmergen",
       "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-49450e12",
@@ -13680,7 +13690,6 @@
         "collaboratore-trice-sortierung-m-w-d-planzer-villmergen-4c91a392",
         "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen-8e813ce5",
         "tri-de-l-employe-h-f-d-planzer-villmergen-1ef071b8",
-        "selection-des-employes-h-f-d-planzer-villmergen",
         "employee-sorting-m-f-d-planzer-villmergen-50443c01",
         "mitarbeiter-sortierung-m-w-d-planzer-villmergen-ff14f11d",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-6e65b529",
@@ -13885,6 +13894,7 @@
         "tri-de-l-employe-h-f-d-planzer-villmergen-3d1e95d7",
         "employee-picking-pacovis-m-f-d-planzer-villmergen",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-49450e12",
+        "selection-des-employes-h-f-d-planzer-villmergen",
         "l-employe-choisit-h-f-d-planzer-villmergen"
       ],
       "de": [
@@ -13938,7 +13948,6 @@
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-d12b01ed",
         "employee-sorting-m-f-d-planzer-villmergen-c0b41cdd",
         "tri-de-l-employe-h-f-d-planzer-villmergen-1ef071b8",
-        "selection-des-employes-h-f-d-planzer-villmergen",
         "mitarbeiter-sortierung-m-w-d-planzer-villmergen-ff14f11d",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-e8c61df1",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-d12e6c52",
@@ -13991,15 +14000,18 @@
       "it": {
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-49450e12": "AG",
         "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen-3cb2993b": "AG",
-        "employee-picking-m-f-d-planzer-villmergen-9f3cea42": "AG"
+        "employee-picking-m-f-d-planzer-villmergen-9f3cea42": "AG",
+        "selection-des-employes-h-f-d-planzer-villmergen-6da3b8f0": "AG"
       },
       "en": {
         "employee-picking-m-f-d-planzer-villmergen-31abe572": "AG",
-        "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-49450e12": "AG"
+        "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-49450e12": "AG",
+        "selection-des-employes-h-f-d-planzer-villmergen-6da3b8f0": "AG"
       },
       "de": {
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-8a541f36": "AG",
-        "employee-picking-m-f-d-planzer-villmergen-9f3cea42": "AG"
+        "employee-picking-m-f-d-planzer-villmergen-9f3cea42": "AG",
+        "selection-des-employes-h-f-d-planzer-villmergen-6da3b8f0": "AG"
       },
       "fr": {
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-49450e12": "AG",
