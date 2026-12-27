@@ -17,7 +17,6 @@ on:
       - 'data/jobs/**'
       - 'infra/cloudflare-worker/section-tree-layout*.js'
       - 'build-plugins/jobsSeoPagesPlugin.ts'
-      - 'build-plugins/shared/expiredArchiveReuse.ts'
       - 'build-plugins/sitemapAliasPlugin.ts'
       - 'scripts/backfill-expired-from-history.mjs'
       - 'scripts/assemble-jobs-dataset.mjs'
@@ -29,7 +28,6 @@ on:
       - 'functions/src/assistedApplicationTransportRetryPolicy.js'
       - 'functions/src/lib/identityEmail.js'
       - 'functions/src/lib/permitStatus.js'
-      - 'scripts/ci/expired-archive-*.mjs'
       - 'scripts/ci/host-heartbeat.sh'
       - 'scripts/ci/prepare-fleet-ledger-migration.mjs'
       - 'scripts/ci/crawler-group-launcher.mjs'
@@ -45,7 +43,6 @@ on:
       - 'scripts/ci/section-tree-layout-preflight.mjs'
       - 'scripts/ci/shard-*.mjs'
       - 'scripts/ci/verify-checkout-profiles.mjs'
-      - 'scripts/lib/expired-archive-lane.mjs'
       - 'scripts/lib/expired-jobs-archive.mjs'
       - 'scripts/lib/crawler-generation-*.mjs'
       - 'scripts/crawler-generation-barrier-shadow.mjs'
@@ -128,9 +125,6 @@ on:
       - 'tests/deploy-host-heartbeat.test.ts'
       - 'tests/events-derived-dataset-reconcile.test.ts'
       - 'tests/evergreen-pool-consumption.test.ts'
-      - 'tests/expired-archive-ledger.test.ts'
-      - 'tests/expired-archive-lane.test.ts'
-      - 'tests/expired-archive-revision.test.ts'
       - 'tests/expired-sweep-parse-once.test.ts'
       - 'tests/expired-sweep-route-claims-cost.test.ts'
       - 'tests/fleet-ledger-maintenance.test.ts'
@@ -164,7 +158,7 @@ on:
       - 'tests/seo-completeness.test.ts'
       - 'tests/shard-delta-push.test.ts'
       - 'tests/shard-git-helpers.test.ts'
-      - 'tests/shard-retained-pages.test.ts'
+      - 'tests/shard-push-gate.test.ts'
       - 'tests/sitemap-jobs-dist-truth.test.ts'
       - 'tests/tests-push-main-data-filter.test.ts'
       - 'tests/translation-schedule-run-v2.test.ts'
@@ -303,9 +297,6 @@ jobs:
             tests/deploy-host-heartbeat.test.ts \
             tests/events-derived-dataset-reconcile.test.ts \
             tests/evergreen-pool-consumption.test.ts \
-            tests/expired-archive-ledger.test.ts \
-            tests/expired-archive-lane.test.ts \
-            tests/expired-archive-revision.test.ts \
             tests/expired-sweep-parse-once.test.ts \
             tests/expired-sweep-route-claims-cost.test.ts \
             tests/fleet-ledger-maintenance.test.ts \
@@ -339,7 +330,7 @@ jobs:
             tests/seo-completeness.test.ts \
             tests/shard-delta-push.test.ts \
             tests/shard-git-helpers.test.ts \
-            tests/shard-retained-pages.test.ts \
+            tests/shard-push-gate.test.ts \
             tests/sitemap-jobs-dist-truth.test.ts \
             tests/tests-push-main-data-filter.test.ts \
             tests/technical-operations-audit.test.ts \

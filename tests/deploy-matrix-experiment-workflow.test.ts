@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { spawnSync } from 'node:child_process';
-import fs, { readdirSync, readFileSync } from 'node:fs';
-import os from 'node:os';
-import path, { resolve } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import YAML from 'yaml';
 import {
   ALLOWED_ENV_KEYS,
@@ -31,10 +29,6 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       'BUILD_PROFILE',
       'BUILD_STOP_AFTER',
       'CPU_PROFILE',
-      'EXPIRED_ARCHIVE_LEDGER',
-      'EXPIRED_ARCHIVE_LEDGER_FROM',
-      'EXPIRED_ARCHIVE_LEDGER_MIN_MATCH',
-      'EXPIRED_ARCHIVE_REUSE_FROM',
       'EXPIRED_JOB_EDGE_SECTIONS',
       'FAST_BUILD',
       'INCREMENTAL_MANIFEST',
@@ -355,97 +349,6 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       variants: `gcfreed-jobsbytoken=${JOBS_SEO_GCFREED_PROBE_ENV}=jobsByToken`,
     });
     expect(JSON.parse(row.env_json)).toEqual({ [JOBS_SEO_GCFREED_PROBE_ENV]: 'jobsByToken' });
-  });
-
-  it('compares a leg with the expired ledger of an earlier leg', () => {
-    const rows = buildMatrix({
-      locales: 'it',
-      variants: 'one=EXPIRED_ARCHIVE_LEDGER=1\ntwo=EXPIRED_ARCHIVE_LEDGER=1,EXPIRED_ARCHIVE_LEDGER_FROM=self:one',
-    });
-    expect(JSON.parse(rows[1].env_json).EXPIRED_ARCHIVE_LEDGER_FROM).toBe('self:one');
-    expect(() => buildMatrix({ variants: 'two=EXPIRED_ARCHIVE_LEDGER_FROM=../one' })).toThrow(/invalid EXPIRED_ARCHIVE_LEDGER_FROM/);
-    expect(() => buildMatrix({ variants: 'two=EXPIRED_ARCHIVE_LEDGER_FROM=self:one' })).toThrow(/compares nothing/);
-    // The name one leg uploads is the name the other downloads.
-    expect(WORKFLOW_TEXT).toContain('name: expired-ledger-${{ matrix.locale }}-${{ matrix.variant }}');
-    expect(WORKFLOW_TEXT).toContain('name: expired-ledger-${{ matrix.locale }}-${{ steps.expired-ledger-source.outputs.variant }}');
-  });
-
-  it('validates the share of a ledger comparison', () => {
-    const legWith = (share: string) => () => buildMatrix({ variants: `two=EXPIRED_ARCHIVE_LEDGER=1,EXPIRED_ARCHIVE_LEDGER_FROM=self:one,EXPIRED_ARCHIVE_LEDGER_MIN_MATCH=${share}` });
-    for (const share of ['1', '0.95', '.5']) expect(legWith(share)).not.toThrow();
-    for (const share of ['', '0', '0.0', '1.5', '95', '-1', 'x']) expect(legWith(share)).toThrow(/invalid EXPIRED_ARCHIVE_LEDGER_MIN_MATCH/);
-  });
-
-  it('judges a short build of the archive lane against the complete one', () => {
-    const manifest = 'INCREMENTAL_MANIFEST=1';
-    expect(() => buildMatrix({ variants: `corta=${manifest},EXPIRED_ARCHIVE_REUSE_FROM=123:completa` })).not.toThrow();
-    expect(() => buildMatrix({ variants: 'corta=EXPIRED_ARCHIVE_REUSE_FROM=123:completa' })).toThrow(/needs INCREMENTAL_MANIFEST=1/);
-    expect(() => buildMatrix({ variants: `corta=${manifest},EXPIRED_ARCHIVE_LEDGER=1,EXPIRED_ARCHIVE_REUSE_FROM=123:completa` })).toThrow(/no EXPIRED_ARCHIVE_LEDGER/);
-    expect(() => buildMatrix({ variants: `corta=${manifest},EXPIRED_ARCHIVE_REUSE_FROM=main:completa` })).toThrow(/invalid EXPIRED_ARCHIVE_REUSE_FROM/);
-
-    const script = (WORKFLOW.jobs['archive-union'].steps as Array<Record<string, any>>).at(-1)!.run as string;
-    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-union-'));
-    const artifacts = path.join(cwd, 'artifacts');
-    const hash = (seed: string) => seed.repeat(64);
-    const upload = (run: string, name: string, files: Record<string, string>) => {
-      for (const [file, text] of Object.entries(files)) {
-        fs.mkdirSync(path.dirname(path.join(artifacts, run, name, file)), { recursive: true });
-        fs.writeFileSync(path.join(artifacts, run, name, file), text);
-      }
-    };
-    const pages = (rows: Record<string, string>) => ({ 'manifest-it.txt': Object.entries(rows).map(([file, seed]) => `${hash(seed)}  ${file}\n`).join('') });
-    // `gh run download <run> --name <name> --dir <dir>` from a folder.
-    fs.mkdirSync(path.join(cwd, 'bin'));
-    fs.writeFileSync(path.join(cwd, 'bin', 'gh'), '#!/bin/bash\ncp -R "$ARTIFACTS/$3/$5/." "$7/"\n', { mode: 0o755 });
-    const union = (rows: object[]) => spawnSync('bash', ['-c', script], {
-      cwd: path.resolve(__dirname, '..'),
-      encoding: 'utf8',
-      env: { ...process.env, PATH: `${path.join(cwd, 'bin')}:${process.env.PATH}`, ARTIFACTS: artifacts, GITHUB_RUN_ID: '200', MATRIX: JSON.stringify(rows) },
-    });
-    const short = { locale: 'it', variant: 'corta', env_json: JSON.stringify({ EXPIRED_ARCHIVE_REUSE_FROM: '100:completa' }) };
-    const base = { locale: 'it', variant: 'base', env_json: '{}' };
-    try {
-      upload('100', 'variant-manifest-it-completa', pages({ 'a/index.html': 'a', 'b/index.html': 'b' }));
-      upload('200', 'variant-manifest-it-corta', pages({ 'a/index.html': 'a' }));
-      upload('200', 'archive-build-it-corta', { 'expired-archive-lists/it.txt': '{"type":"header"}\nR\tb/index.html\nW\ta/index.html\n{"type":"footer","rows":2}\n' });
-      const same = union([short]);
-      expect([same.status, same.stdout]).toEqual([0, expect.stringMatching(/--same-data[\s\S]*EQUAL .*kept=1/)]);
-      // Later data: a complete build of the same run is the reference.
-      upload('200', 'variant-manifest-it-base', pages({ 'a/index.html': 'a', 'b/index.html': 'c' }));
-      const later = union([base, short]);
-      expect([later.status, later.stdout]).toEqual([0, expect.stringMatching(/EQUAL .*keptWithOtherText=1/)]);
-      expect(later.stdout).not.toContain('--same-data');
-      upload('200', 'variant-manifest-it-base', pages({ 'a/index.html': 'a', 'b/index.html': 'c', 'c/index.html': 'd' }));
-      const lost = union([base, short]);
-      expect([lost.status, lost.stdout]).toEqual([1, expect.stringContaining('neither written nor kept, first 1: c/index.html')]);
-    } finally {
-      fs.rmSync(cwd, { recursive: true, force: true });
-    }
-  });
-
-  it('fails a leg whose expired ledger comparison proves too little', () => {
-    const script = (WORKFLOW.jobs['build-locale'].steps as Array<Record<string, any>>)
-      .find((step) => step.name === 'Require an actual expired ledger comparison')!.run as string;
-    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'ledger-step-'));
-    const file = path.join(cwd, '.cache', 'expired-ledger', 'it.comparison.json');
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    const statusOf = (comparison: object | null): number | null => {
-      fs.writeFileSync(file, comparison ? JSON.stringify(comparison) : '');
-      return spawnSync('bash', ['-c', script], { cwd, env: { ...process.env, LEDGER_LOCALE: 'it' } }).status;
-    };
-    try {
-      const compared = { status: 'compared', rows: 100, matched: 96, minMatch: 0.95, checked: 70, wrong: 0 };
-      expect(statusOf(compared)).toBe(0);
-      expect(statusOf({ ...compared, wrong: 3 })).toBe(0);
-      expect(statusOf({ ...compared, status: 'low-coverage', matched: 94 })).toBe(1);
-      expect(statusOf({ ...compared, matched: 100, minMatch: 1 })).toBe(0);
-      expect(statusOf({ ...compared, matched: 100, minMatch: 1, wrong: 1 })).toBe(1);
-      expect(statusOf({ ...compared, status: 'empty', checked: 0 })).toBe(1);
-      expect(statusOf({ ...compared, status: 'rejected', checked: 0, reason: 'digest mismatch' })).toBe(1);
-      expect(statusOf(null)).toBe(1);
-    } finally {
-      fs.rmSync(cwd, { recursive: true, force: true });
-    }
   });
 
   it('accepts CPU profiling as a variant-local flag', () => {
