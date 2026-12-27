@@ -146,11 +146,13 @@ describe('event description publication policy', () => {
     expect(isDescriptionSupportedByEventFacts(applied.description, applied)).toBe(true);
     expect(applyDescriptionRewrite({ ...event, sourceDescriptionHash: '0'.repeat(64) }, cache).descriptionRewriteValidated).toBeUndefined();
 
-    const legacyEntry = { ...entry, promptVersion: 'event-description-rewrite-v1' };
-    const legacy = applyDescriptionRewrite(event, { entries: { [rewriteCacheKey(event.id, hash)]: legacyEntry } });
-    expect(legacy.descriptionRewriteValidated).toBe(true);
-    expect(legacy.descriptionNamesVerified).toBeUndefined();
-    expect(isDescriptionSupportedByEventFacts(legacy.description, legacy)).toBe(false);
+    for (const promptVersion of ['event-description-rewrite-v1', 'event-description-rewrite-v2']) {
+      const legacyEntry = { ...entry, promptVersion };
+      const legacy = applyDescriptionRewrite(event, { entries: { [rewriteCacheKey(event.id, hash)]: legacyEntry } });
+      expect(legacy.descriptionRewriteValidated).toBe(true);
+      expect(legacy.descriptionNamesVerified).toBeUndefined();
+      expect(isDescriptionSupportedByEventFacts(legacy.description, legacy)).toBe(false);
+    }
   });
 
   it('invalidates cached fact support when source name verification changes', () => {

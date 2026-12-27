@@ -137,6 +137,24 @@ export function rejectionStatus(
   return nowMs >= lastAttemptMs + rejectionWaitMs(entry.rejectedRuns) ? 'retryable' : 'waiting';
 }
 
+/** A parked fallback with no new supported wording stays parked for this policy/prompt. */
+export function isParkedUnchangedRejection(
+  entry,
+  {
+    id,
+    sourceHash,
+    policyVersion = EVENT_DESCRIPTION_POLICY_VERSION,
+    promptVersion = EVENT_DESCRIPTION_PROMPT_VERSION,
+  } = {},
+) {
+  return Boolean(
+    isValidRejectionMemoryEntry(entry, { id, sourceHash })
+      && entry.code === 'parked-unchanged'
+      && entry.policyVersion === policyVersion
+      && entry.promptVersion === promptVersion,
+  );
+}
+
 /** Input-budget skips never reached the provider and must not consume retry memory. */
 export function shouldPersistRejectionMemory({ definitive = false, code = '' } = {}) {
   return Boolean(definitive) && code !== 'input-budget';

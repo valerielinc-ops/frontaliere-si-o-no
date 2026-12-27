@@ -11,6 +11,7 @@ import {
   classifyCodexFailure,
   compareQueueAttemptPriority,
   exponentialBackoffMs,
+  isParkedUnchangedRejection,
   mergeRewriteCaches,
   partitionQueue,
   queueStateForEvent,
@@ -266,6 +267,35 @@ test('rejection memory contains only safe fields and follows cooldown and parkin
   }), 'retryable');
   assert.equal(third.policyVersion, EVENT_DESCRIPTION_POLICY_VERSION);
   assert.equal(third.promptVersion, EVENT_DESCRIPTION_PROMPT_VERSION);
+});
+
+test('parked unchanged fallback is skipped until policy or prompt changes', () => {
+  const sourceHash = sourceDescriptionHash({ description: 'Synthetic source with no additional supported wording.' });
+  const event = { id: 'event-parked-unchanged', sourceDescriptionHash: sourceHash };
+  const memory = {};
+  recordRejectionMemory(memory, event, 'new-name', { now: new Date('2026-10-07T00:00:00.000Z') });
+  recordRejectionMemory(memory, event, 'new-name', { now: new Date('2026-10-07T01:00:00.000Z') });
+  recordRejectionMemory(memory, event, 'new-name', { now: new Date('2026-10-07T03:00:00.000Z') });
+  const parkedUnchanged = recordRejectionMemory(memory, event, 'parked-unchanged', {
+    now: new Date('2026-10-07T04:00:00.000Z'),
+  });
+
+  assert.equal(rejectionStatus(parkedUnchanged, { id: event.id, sourceHash, now: new Date('2026-10-07T05:00:00.000Z') }), 'parked');
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, { id: event.id, sourceHash }), true);
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, {
+    id: event.id,
+    sourceHash,
+    policyVersion: `${EVENT_DESCRIPTION_POLICY_VERSION}-next`,
+  }), false);
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, {
+    id: event.id,
+    sourceHash,
+    promptVersion: `${EVENT_DESCRIPTION_PROMPT_VERSION}-next`,
+  }), false);
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, {
+    id: event.id,
+    sourceHash: sourceDescriptionHash({ description: 'Changed synthetic source.' }),
+  }), false);
 });
 
 test('input-budget skips do not consume definitive rejection memory', () => {

@@ -29,6 +29,7 @@ import {
   emptyRewriteStats,
   exponentialBackoffMs,
   isCircuitBreakerFailure,
+  isParkedUnchangedRejection,
   normalizeShardCount,
   recordRejectionMemory,
   queueStateForEvent,
@@ -410,6 +411,10 @@ function selectQueue(records, dataset, cache, options) {
     if (isValidRewriteCacheEntry(cached, { id: candidate.id, sourceHash: hash })) continue;
     if (!withinDays(current.startDate, options.days)) continue;
     if (state === 'parked') {
+      if (isParkedUnchangedRejection(cache.rejections?.[recordKey], {
+        id: record.id,
+        sourceHash: hash,
+      })) continue;
       candidate.selectionClass = 'parked';
       parkedQueue.push(candidate);
     } else if (state === 'new' || state === 'retryable') {
@@ -772,6 +777,11 @@ async function main() {
         acceptRecord(record, descriptions, cache, acceptedEntries, stats, { fallback: true });
       } else {
         stats.parkedUnchanged += 1;
+        rejectRecords(stats, [record], 'parked-unchanged', {
+          rejectionMemory: cache.rejections,
+          rejectionEntries,
+          definitive: true,
+        });
       }
     }
     for (const record of selectedQueue) {
@@ -790,7 +800,7 @@ async function main() {
   } else {
     modelQueue.push(...selectedQueue);
   }
-  if (!options.dryRun && stats.acceptedByFallback > 0) writeCache(options.cache, cache);
+  if (!options.dryRun && (stats.acceptedByFallback > 0 || stats.parkedUnchanged > 0)) writeCache(options.cache, cache);
   const { batches, inputBudgetSkipped } = buildBatches(modelQueue, options);
   stats.inputBudgetSkipped += inputBudgetSkipped.length;
   if (inputBudgetSkipped.length) rejectRecords(stats, inputBudgetSkipped, 'input-budget', {
