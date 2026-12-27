@@ -4896,7 +4896,8 @@ export function repairExpiredArchiveSlicesAgainstActive(
 function relabelExpiredArchiveEntries(entries) {
   const expiredBrandLabels = declaredBrandLabels();
   applyDeclaredBrandRelabel(entries, expiredBrandLabels);
-  refreshDeclaredBrandSlugs(entries, expiredBrandLabels);
+  // Archive rows keep the title-derived slug their pages are served under.
+  refreshDeclaredBrandSlugs(entries, expiredBrandLabels, { keepBrandedSlugs: false });
 }
 
 export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePath = DATA_EXPIRED } = {}) {

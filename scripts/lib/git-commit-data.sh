@@ -1543,6 +1543,20 @@ function preserveDroppedActiveSlugs(remoteObj, localObj, merged, warnings, pathL
   }
   bank(remoteObj?.slug, '');
   bank(localObj?.slug, '');
+
+  // The union of the two sides can hand back the slug the result serves now
+  // (one writer had it as history, the other as current). A redirect onto
+  // itself is not history: drop it from that locale's bucket, as
+  // cleanPreviousSlugsPerLocale does, or the live observer
+  // (decontaminate-prev-slugs-live-regression) turns red after every merge.
+  for (const locale of LOCALE_TRANSLATION_KEYS) {
+    const arr = merged.previousSlugsByLocale?.[locale];
+    const active = merged.slugByLocale?.[locale];
+    if (!Array.isArray(arr) || typeof active !== 'string' || !arr.includes(active)) continue;
+    const kept = arr.filter((v) => v !== active);
+    if (kept.length > 0) merged.previousSlugsByLocale[locale] = kept;
+    else delete merged.previousSlugsByLocale[locale];
+  }
 }
 
 // The usual object-recursion path above is skipped when mergeValue() takes a

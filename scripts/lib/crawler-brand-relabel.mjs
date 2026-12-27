@@ -34,7 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { extractDeclaredIdentity } from './crawler-company-identity.mjs';
 import { replaceActiveSlug } from './dedicated-crawler-common.mjs';
 import { jobTitleSourceLang } from './job-locale-utils.mjs';
-import { buildSlug } from './regenerate-slugs-helpers.mjs';
+import { buildSlug, slugNeedsBrandRefresh } from './regenerate-slugs-helpers.mjs';
 
 const LIB_DIR = path.dirname(fileURLToPath(import.meta.url));
 
@@ -130,11 +130,24 @@ export function applyDeclaredBrandRelabel(jobs, labels = declaredBrandLabels()) 
  * only when the corresponding localized title exists; an absent primary field
  * stays unknown rather than falling back to a neighbouring locale.
  *
+ * Only a slot that lacks the declared label is replaced (`slugNeedsBrandRefresh`,
+ * the rule regenerate-slugs-by-locale.mjs applies). A slug that already carries
+ * it may be the registry pin of an earlier title wording: re-deriving it from
+ * today's title undid that pin at every crawl, the next harden restored it, and
+ * the posting moved between `…-efz-medipersonal-…` and
+ * `…-efz-80-100-medipersonal-…` for days.
+ *
  * @param {object[]} jobs
  * @param {Map<string, string>} [labels]
+ * @param {{ keepBrandedSlugs?: boolean }} [options] `false` only for the expired
+ *   archive view, whose pages are served under the title-derived slug.
  * @returns {{ refreshed: number, byKey: Record<string, number> }}
  */
-export function refreshDeclaredBrandSlugs(jobs, labels = declaredBrandLabels()) {
+export function refreshDeclaredBrandSlugs(
+  jobs,
+  labels = declaredBrandLabels(),
+  { keepBrandedSlugs = true } = {},
+) {
   const byKey = {};
   let refreshed = 0;
   for (const job of Array.isArray(jobs) ? jobs : []) {
@@ -164,6 +177,14 @@ export function refreshDeclaredBrandSlugs(jobs, labels = declaredBrandLabels()) 
       const canonical = buildSlug(title, declared, location, disambiguator);
       if (!canonical) continue;
       validatedLocales.add(locale);
+      if (keepBrandedSlugs && !slugNeedsBrandRefresh({
+        isBrandRelabelledKey: true,
+        currentSlug: job.slugByLocale?.[locale],
+        title,
+        company: declared,
+        location,
+        disambiguator,
+      })) continue;
       if (!replaceActiveSlug(job, canonical, { locale })) continue;
       refreshed++;
       byKey[key] = (byKey[key] || 0) + 1;

@@ -147,7 +147,9 @@ skip_cleanup=${JSON.stringify(skipPerFileCleanup ? '1' : '0')}
 total_bytes=0
 for merge_dir in /tmp/crawler-commit-merge.*; do
   [ -d "$merge_dir" ] || continue
-  bytes=$(du -sb -- "$merge_dir" 2>/dev/null | awk '{print $1}')
+  # \`-sk\`, not \`-sb\`: the latter is GNU only, and on macOS every peak read 0.
+  kib=$(du -sk -- "$merge_dir" 2>/dev/null | awk '{print $1}')
+  bytes=$(( \${kib:-0} * 1024 ))
   total_bytes=$((total_bytes + \${bytes:-0}))
 done
 printf '%s\\t%s\\n' "$(date +%s%N)" "$total_bytes" >> "$metrics_log"
@@ -287,6 +289,44 @@ describe('git-commit-data.sh 3-way merge — append-only slug/path registries (#
       expect(published).toHaveLength(1);
       expect(published[0].slug).toBe('fachkraft-newer');
       expect(output).toContain(`canonicalized expired archive slice ${expiredSlice}`);
+    } finally {
+      cleanup(h);
+    }
+  });
+
+  it('does not leave the served slug in its own locale history after the union', () => {
+    const h = initHarness();
+    const slice = 'data/jobs/by-crawler/acme.json';
+    const job = (de: string, previousDe: string[]) => ({
+      url: 'https://jobs.example.test/acme/1',
+      id: 'acme-1',
+      slug: 'ruolo-acme',
+      slugByLocale: { it: 'ruolo-acme', de },
+      ...(previousDe.length > 0
+        ? { previousSlugs: previousDe, previousSlugsByLocale: { de: previousDe } }
+        : {}),
+    });
+    const doc = (row: unknown) => ({ crawlerKey: 'acme', jobs: [row] });
+
+    try {
+      writeJson(h.repoDir, slice, doc(job('rolle-acme', [])));
+      commitAndPush(h.repoDir, 'seed slice');
+      // The other writer renamed the German slug; ours still has the old one
+      // current and the new one as history.
+      pushFromConcurrentWriter(
+        h,
+        (dir) => writeJson(dir, slice, doc(job('rolle-100-acme', ['rolle-acme']))),
+        'rename',
+      );
+      writeJson(h.repoDir, slice, doc(job('rolle-acme', ['rolle-100-acme'])));
+
+      runScript(h, [], slice);
+
+      const [merged] = readFromOrigin<{ jobs: Array<ReturnType<typeof job>> }>(h, slice).jobs;
+      const active = merged.slugByLocale.de;
+      const history = merged.previousSlugsByLocale?.de ?? [];
+      expect(history).not.toContain(active);
+      expect([active, ...history].sort()).toEqual(['rolle-100-acme', 'rolle-acme']);
     } finally {
       cleanup(h);
     }
