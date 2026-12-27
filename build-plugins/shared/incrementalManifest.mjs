@@ -64,6 +64,7 @@ export const INCREMENTAL_MANIFEST_ENABLED = process.env.INCREMENTAL_MANIFEST ===
 // Jobs SEO HTML reuse has a second key for the fragments it can refresh
 // in-place on a cache hit.
 export const ACTIVE_PAGE_VOLATILE_INPUT_KEYS = Object.freeze([
+  'employerHubActiveJobs', // Refreshed in the inline job seed on a reuse hit.
   'relatedArticlesDigest',
   'renderDateBucket',
   'validThrough',

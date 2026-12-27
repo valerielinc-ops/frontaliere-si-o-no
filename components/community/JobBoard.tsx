@@ -1202,6 +1202,17 @@ function readSeededJob(): JobListing | null {
  return null;
 }
 
+function readSeededEmployerHub(jobId: string | null): { slug: string; activeJobs: number } | undefined {
+ if (!jobId || !onSeededDocument()) return undefined;
+ const seed = (window as unknown as {
+  __JOB_SEED__?: { id?: unknown; employerHub?: { slug?: unknown; activeJobs?: unknown } };
+ }).__JOB_SEED__;
+ const proof = seed?.employerHub;
+ if (seed?.id !== jobId || typeof proof?.slug !== 'string' || typeof proof.activeJobs !== 'number'
+   || !Number.isSafeInteger(proof.activeJobs)) return undefined;
+ return { slug: proof.slug, activeJobs: proof.activeJobs };
+}
+
 export function formatSalary(
  job: Pick<JobListing, 'salaryMin' | 'salaryMax' | 'baseSalary' | 'currency' | 'salarySource'>,
  locale: Locale,
@@ -4906,6 +4917,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // instead of fetching the full locale file (~11MB). Merges detail fields into
  // the jobs state so selectedJob recomputes with complete data automatically.
  const selectedJobId = selectedJob?.id ?? null;
+ const seededEmployerHub = readSeededEmployerHub(selectedJobId);
  const selectedJobSlug = selectedJob?.slug ?? null;
  useEffect(() => {
  if (!selectedJobId) return;
@@ -11853,7 +11865,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      that survives this ad expiring. Same component, same placement (under
      the title block) as JobExpiredView and JobOrphanView; it renders null
      unless the build proved a hub exists for this employer. */}
- <EmployerHubCta company={selectedJob.company} companyKey={selectedJob.companyKey} locale={locale as Locale} />
+ <EmployerHubCta company={selectedJob.company} companyKey={selectedJob.companyKey} locale={locale as Locale} proof={seededEmployerHub} />
  {/* The anonymous preview has one text budget; requirements remain behind access. */}
  {candidateProposalJobPanel}
  <section className="mt-4 space-y-3" aria-label={t('jobBoard.descriptionHeading')} data-testid="job-public-description" data-job-description-preview>
@@ -12845,7 +12857,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      it the moment React hydrated over the shell — this is the hydrated
      half of the same link, and it is the surface where reader intent is
      highest (the expired and orphan views have carried it for longer). */}
- <EmployerHubCta company={selectedJob.company} companyKey={selectedJob.companyKey} locale={locale as Locale} />
+ <EmployerHubCta company={selectedJob.company} companyKey={selectedJob.companyKey} locale={locale as Locale} proof={seededEmployerHub} />
 
  {/* CompanyAlert (#5012): "Segui questa azienda", now in the employer block
      of the header instead of ~200 lines down the page, under the apply/share
