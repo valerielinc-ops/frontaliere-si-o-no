@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { stripPersonPhones, stripStoredPersonalJobContacts } from '../scripts/lib/strip-contact-pii.mjs';
 import { buildSpitexChDescription } from '../scripts/lib/spitex-ch-job-parser.mjs';
-import { meetsSourceBodyFloor } from '../scripts/lib/source-body-floor.mjs';
+import { meetsSourceBodyFloor, MIN_SOURCE_BODY_WORDS, sourceBodyWordCount } from '../scripts/lib/source-body-floor.mjs';
 
 const personal = '079 000 00 01';
 const office = '044 000 00 02';
@@ -41,7 +41,7 @@ it('filters freshly parsed Spitex text without thinning its source body', () => 
 
 it('sanitizes stored source and foreign-locale fields before they can be inherited', () => {
   const source = `${jobBody}\nMira Beispiel, Leitung Pflege: Tel. ${personal}.`;
-  const french = `Madame Mira Exemple, téléphone : ${personal}. Accueil : ${office}.`;
+  const french = `${jobBody}\nMadame Mira Exemple, téléphone : ${personal}. Accueil : ${office}.`;
   const jobs = [{
     id: 'spitex-fixture', sourceLang: 'de', description: source,
     descriptionByLocale: { de: source, fr: french, en: `Reception: ${office}.` },
@@ -54,4 +54,18 @@ it('sanitizes stored source and foreign-locale fields before they can be inherit
     fr: french.replace(personal, frReference),
     en: `Reception: ${office}.`,
   });
+});
+
+it('redacts an under-floor contact without making its stored source publishable', () => {
+  const number = personal.replace(/ /g, '');
+  const contact = `Mira Beispiel, Leitung Pflege: Tel. ${number}.`;
+  const filler = 'Pflege '.repeat(MIN_SOURCE_BODY_WORDS - 1 - sourceBodyWordCount(contact));
+  const baseline = filler + contact;
+  expect(sourceBodyWordCount(baseline)).toBe(MIN_SOURCE_BODY_WORDS - 1);
+  const [stored] = stripStoredPersonalJobContacts([{
+    description: baseline, descriptionByLocale: { de: baseline }, sourceLang: 'de',
+  }]);
+  expect(stored.description).toBe(baseline.replace(number, '—'));
+  expect(stored.descriptionByLocale.de).toBe(stored.description);
+  expect(meetsSourceBodyFloor(stored.description)).toBe(false);
 });

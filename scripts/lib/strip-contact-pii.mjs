@@ -30,6 +30,8 @@
  * Idempotent: running it twice yields the same output.
  */
 
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+
 // Swiss phone numbers: landline "058 123 45 67" / "091 123 45 67" and mobile
 // "076 123 45 67", with optional "+41" country prefix and any of space / dot /
 // slash / hyphen as group separators. The 4-group 0XX-XXX-XX-XX shape (or +41
@@ -281,8 +283,11 @@ function namesOnePerson(address, names, text) {
  * @returns {string}
  */
 export function stripPersonEmails(text, lang = 'de') {
+  return redactPersonEmails(text, EMAIL_PLACEHOLDER[lang] || EMAIL_PLACEHOLDER.de);
+}
+
+function redactPersonEmails(text, placeholder) {
   if (typeof text !== 'string' || !text) return text;
-  const placeholder = EMAIL_PLACEHOLDER[lang] || EMAIL_PLACEHOLDER.de;
   let names;
   return text.replace(EMAIL_RX, (address) => {
     names ||= personNames(text);
@@ -311,8 +316,11 @@ const ORGANIZATION_CUE_RX = /\b(?:Spitex|Stiftung|Verein|Zentrale|Empfang|Sekret
 
 /** Replace only a phone immediately attributed to a named person. */
 export function stripPersonPhones(text, lang = 'de') {
+  return redactPersonPhones(text, PHONE_PLACEHOLDER[lang] || PHONE_PLACEHOLDER.de);
+}
+
+function redactPersonPhones(text, placeholder) {
   if (typeof text !== 'string' || !text) return text;
-  const placeholder = PHONE_PLACEHOLDER[lang] || PHONE_PLACEHOLDER.de;
   return text.replace(SWISS_PHONE_RX, (phone, offset) => {
     // Inspect only the local contact clause. In particular a blank line
     // between a contact and a switchboard ends the attribution.
@@ -324,6 +332,9 @@ export function stripPersonPhones(text, lang = 'de') {
 }
 
 export function stripPersonalJobContacts(text, lang = 'de') {
+  // A localized pointer adds words. Keep contact redaction on thin stored
+  // bodies, but do not turn those added words into source publication evidence.
+  if (!meetsSourceBodyFloor(text)) return redactPersonEmails(redactPersonPhones(text, '—'), '—');
   return stripPersonEmails(stripPersonPhones(text, lang), lang);
 }
 
