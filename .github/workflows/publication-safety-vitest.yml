@@ -180,23 +180,31 @@ jobs:
   publication-safety:
     name: Publication, data retention, and privacy tests
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 260
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v7
         with:
-          fetch-depth: 1
-          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Fetch origin/main by name
+        id: main-ref
+        continue-on-error: true
+        timeout-minutes: 10
+        run: git fetch --no-tags origin "+refs/heads/main:refs/remotes/origin/main"
 
       - name: Setup Node.js and npm dependencies
         id: install
+        if: steps.main-ref.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 20
         uses: ./.github/actions/ci-npm-setup
 
       - name: Assemble and migrate the publication dataset
         id: dataset
-        if: steps.install.outcome == 'success'
+        if: steps.main-ref.outcome == 'success' && steps.install.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 30
         run: |
@@ -206,7 +214,7 @@ jobs:
 
       - name: Run publication safety Vitest files
         id: publication-tests
-        if: steps.install.outcome == 'success' && steps.dataset.outcome == 'success'
+        if: steps.main-ref.outcome == 'success' && steps.install.outcome == 'success' && steps.dataset.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 180
         env:
@@ -291,9 +299,10 @@ jobs:
             --reporter=dot --hookTimeout=60000 2>&1 | tee "$RUNNER_TEMP/publication-safety-vitest.log"
 
       - name: Open or update an issue when safety tests fail
-        if: github.ref == 'refs/heads/main' && always() && (steps.install.outcome == 'failure' || steps.dataset.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
+        if: github.ref == 'refs/heads/main' && always() && (steps.main-ref.outcome == 'failure' || steps.install.outcome == 'failure' || steps.dataset.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAIN_REF_OUTCOME: ${{ steps.main-ref.outcome }}
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
           DATASET_OUTCOME: ${{ steps.dataset.outcome }}
           TEST_OUTCOME: ${{ steps.publication-tests.outcome }}
@@ -302,6 +311,7 @@ jobs:
           set -euo pipefail
           description="## Publication and data safety Vitest failure
 
+          **origin/main fetch:** ${MAIN_REF_OUTCOME}
           **Dependency setup:** ${INSTALL_OUTCOME}
           **Publication dataset:** ${DATASET_OUTCOME}
           **Test suite:** ${TEST_OUTCOME}

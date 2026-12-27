@@ -122,6 +122,7 @@ describe('publication-safety-vitest.yml', () => {
   it('runs publication, content, persisted-data, and portal privacy safety tests', () => {
     const run = String(SAFETY_STEP.run ?? '');
     const job = DOC.jobs['publication-safety'];
+    const mainRef = job.steps.find((step: any) => step.id === 'main-ref');
     const install = job.steps.find((step: any) => step.id === 'install');
     const dataset = job.steps.find((step: any) => step.id === 'dataset');
     expect(new Set(VITEST_PUBLICATION_SAFETY_TESTS).size).toBe(VITEST_PUBLICATION_SAFETY_TESTS.length);
@@ -142,12 +143,15 @@ describe('publication-safety-vitest.yml', () => {
     expect(SAFETY_STEP['timeout-minutes']).toBeLessThan(job['timeout-minutes']);
     expect(SAFETY_STEP.env.VITEST_PUBLICATION_SAFETY_MODE).toBe('1');
     expect(run).toContain('--hookTimeout=60000');
+    expect(mainRef['timeout-minutes']).toBe(10);
+    expect(mainRef['continue-on-error']).toBe(true);
+    expect(String(install.if)).toContain("steps.main-ref.outcome == 'success'");
     expect(String(dataset.run)).toContain('node scripts/assemble-jobs-dataset.mjs --stats');
     expect(String(dataset.run)).toContain('node scripts/migrate-all-known-job-slugs-canton-aware.mjs');
     expect(dataset['continue-on-error']).toBe(true);
     expect(String(SAFETY_STEP.if)).toContain("steps.dataset.outcome == 'success'");
     expect(job['timeout-minutes']).toBeGreaterThanOrEqual(
-      install['timeout-minutes'] + dataset['timeout-minutes'] + SAFETY_STEP['timeout-minutes'] + 10,
+      mainRef['timeout-minutes'] + install['timeout-minutes'] + dataset['timeout-minutes'] + SAFETY_STEP['timeout-minutes'] + 10,
     );
   });
 
@@ -155,6 +159,7 @@ describe('publication-safety-vitest.yml', () => {
     const failure = DOC.jobs['publication-safety'].steps.find((step: any) => step.name.includes('Open or update'));
     const recovery = DOC.jobs['publication-safety'].steps.find((step: any) => step.name.includes('Resolve'));
     expect(String(failure.if)).toContain("steps.publication-tests.outcome == 'failure'");
+    expect(String(failure.if)).toContain("steps.main-ref.outcome == 'failure'");
     expect(String(failure.if)).toContain("steps.dataset.outcome == 'failure'");
     expect(String(failure.if)).toContain("github.ref == 'refs/heads/main'");
     expect(String(failure.run)).toContain('scripts/lib/github-issue-creator.mjs');
