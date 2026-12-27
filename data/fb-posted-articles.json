@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "processo-broker-vip-retrocessioni",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/processo-broker-vip-retrocessioni/",
-      "ts": "2026-05-08T03:32:40.720Z",
-      "seed": true
-    },
-    {
-      "id": "durisch-dado-blocco-frontalieri-ticino",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/durisch-dado-blocco-frontalieri-ticino/",
-      "ts": "2026-05-08T03:39:48.832Z",
-      "seed": true
-    },
-    {
-      "id": "frontalieri-lugano-chiarezza-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/frontalieri-lugano-chiarezza-2026/",
-      "ts": "2026-05-08T03:46:34.553Z",
-      "seed": true
-    },
-    {
-      "id": "sgombero-macerie-lugano-amianto",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/sgombero-macerie-lugano-amianto/",
-      "ts": "2026-05-08T03:54:32.066Z",
-      "seed": true
-    },
-    {
       "id": "lamanotesa-ch-dolore-bene-condiviso",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/lamanotesa-ch-dolore-bene-condiviso/",
       "ts": "2026-05-08T04:02:21.393Z",
@@ -7133,6 +7109,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
       "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "ticino-piani-mobilita",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/ticino-piani-mobilita/",
+      "ts": "2026-12-27T06:01:47.421Z",
+      "fbPostId": "951226518080080_122135098653272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "elenchi-comuni-frontiera-2027",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/elenchi-comuni-frontiera-2027/",
+      "ts": "2026-12-27T06:01:54.260Z",
+      "fbPostId": "951226518080080_122135098689272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "tariffe-fonte-formato-salari",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/tariffe-fonte-formato-salari/",
+      "ts": "2026-12-27T06:01:59.691Z",
+      "fbPostId": "951226518080080_122135098701272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Per orientarti sulla mobilità, quale passaggio vuoi verificare alla fonte?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "vendita-casa-fondi-lpp",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/vendita-casa-fondi-lpp/",
+      "ts": "2026-12-27T06:02:03.772Z",
+      "fbPostId": "951226518080080_122135098761272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-art-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Una guida sui redditi esteri si legge partendo dal riferimento che cita.",
+      "copyCta": "Consulta la fonte indicata nella guida."
     }
   ]
 }

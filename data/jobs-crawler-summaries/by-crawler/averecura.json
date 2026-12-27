@@ -1,7 +1,7 @@
 {
   "key": "averecura",
   "label": "averecura",
-  "generatedAt": "2026-12-26T21:20:28.880Z",
+  "generatedAt": "2026-12-27T10:01:46.248Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -34,19 +34,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 4148,
-  "avgDurationMs": 4148,
+  "durationMs": 14449,
+  "avgDurationMs": 14449,
   "durationHistory": [
-    4148
+    14449
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "averecura-f93327af8563",
-      "slug": "stationsleitung-geriatrie-100-gossau-zh-averecura-ch",
+      "slug": "gestione-stazione-geriatrics-100-averecura-gossau",
       "company": "averecura",
       "companyKey": "averecura",
       "companyDomain": "app.reflinejobs.io",
@@ -56,7 +57,7 @@
       "url": "https://app.reflinejobs.io/3034/0072/index.html",
       "source": "averecura Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:20:25.387Z",
+      "crawledAt": "2026-12-27T10:01:32.375Z",
       "addressLocality": "Gossau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -74,25 +75,23 @@
       "postedDate": "2026-07-28T06:58:34.728000+00:00",
       "postingDateSource": "reported",
       "applyUrl": "https://app.reflinejobs.io/3034/0072/index.html",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-26T21:20:25.387Z",
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:20:25.387Z",
+      "validThrough": "2027-01-26T10:01:32.375Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:20:25.387Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }

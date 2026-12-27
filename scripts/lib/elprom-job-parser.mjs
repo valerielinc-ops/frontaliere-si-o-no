@@ -17,7 +17,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { hardenJobsWithStructuredSalary } from './structured-salary.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import { resolveSpecRowSwissGeography } from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -36,7 +36,7 @@ export function resolveElpromGeography(listing = {}) {
 
   const resolved = [];
   for (const addressCountry of countries) {
-    const geography = resolveSourceBackedSwissGeography({ ...listing, addressCountry });
+    const geography = resolveSpecRowSwissGeography({ ...listing, addressCountry });
     if (!geography) return null;
     resolved.push(geography);
   }

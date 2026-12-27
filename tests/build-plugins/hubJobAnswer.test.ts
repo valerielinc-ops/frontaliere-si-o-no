@@ -50,6 +50,20 @@ describe('newest job of the hub', () => {
     expect(at(new Date(NOW.getTime() + 3 * 86_400_000))).toBe('2026-12-14');
   });
 
+  // The card of an undated job prints the day it was first seen: «the newest is
+  // from the 14th» above a card dated the 22nd reads as a contradiction.
+  it('says it speaks of stated dates when a card shows a later day', () => {
+    const facts = summarizeHubJobs([dated(2, 1), { ...JOBS[0] }], { fieldsOf: () => [], employerIdOf: () => '', now: NOW });
+    expect(facts).toMatchObject({ newest: '2026-12-21', newerUndated: true });
+    const answer = (locale: 'it' | 'en' | 'de' | 'fr') => text(renderHubJobAnswer({ locale, where: '', facts, sectors: [], employers: [] }));
+    expect(answer('it')).toContain('la più recente con data dichiarata è del 21 dicembre 2026');
+    expect(answer('en')).toContain('the newest with a stated date is from 21 December 2026');
+    expect(answer('de')).toContain('die neueste mit angegebenem Datum ist vom 21. Dezember 2026');
+    expect(answer('fr')).toContain('la plus récente avec une date indiquée date du 21 décembre 2026');
+    expect(summarizeHubJobs([dated(1, 1), { ...JOBS[1] }], { fieldsOf: () => [], employerIdOf: () => '', now: NOW }))
+      .not.toHaveProperty('newerUndated');
+  });
+
   it('stays out when it would contradict the jobs of the last 7 days', () => {
     expect(summarizeHubJobs([dated(20, 1), JOBS[0]], { fieldsOf: () => [], employerIdOf: () => '', now: NOW }))
       .toMatchObject({ recent: 1, newest: null });

@@ -5,10 +5,12 @@ import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 
 import {
+  buildRecoveryEvidenceIndex,
   filterDenylistedSlugs,
   loadRestoreDenylist,
+  planSliceSlugRecovery,
 } from '../scripts/backfill-prev-slugs-from-loss-events.mjs';
-import { foreignSigForSlug } from '../scripts/build-prev-slug-restore-denylist.mjs';
+import { foreignSigForSlug, otherTownRemovals, parseCliArgs } from '../scripts/build-prev-slug-restore-denylist.mjs';
 
 // Regression tests for issue #4061 / recovery run 29106416912 (commit
 // efed987db "Recover 352 previousSlugs across 98 jobs"): the #4055 umantis
@@ -144,5 +146,50 @@ describe('foreignSigForSlug (denylist derivation rule)', () => {
 
   it('does not flag a signature-free slug anywhere', () => {
     expect(foreignSigForSlug('ksa.json', 'random-junior-developer-position')).toBeNull();
+  });
+});
+
+// #23573: #23609 took from open postings the addresses of closed postings of
+// another town; the recovery read that as a loss and gave 97 back (#23614).
+describe('addresses of another town stay removed', () => {
+  const posting = (id: string, location: string, previous: string[], extra: Record<string, unknown> = {}) => ({
+    id, location, url: `https://careers.example-rail.test/jobs/${id}`,
+    previousSlugs: previous, previousSlugsByLocale: { it: previous }, ...extra,
+  });
+
+  it('lists what left a posting, unless a posting of that town still carries it', () => {
+    const before = [posting('one', 'Aarau', ['clerk-thun', 'clerk-bern', 'clerk-aarau'])];
+    const after = [posting('one', 'Aarau', ['clerk-aarau'])];
+    // «Bern» has a rightful posting, «Thun» only one of a third town.
+    const held = [...after, posting('two', 'Bern', ['clerk-bern']), posting('three', 'Chur', ['clerk-thun'])];
+
+    expect(otherTownRemovals(before, after, held)).toEqual([{ jobId: 'one', slug: 'clerk-thun' }]);
+  });
+
+  it('refuses a mistyped option instead of cleaning everything or nothing', () => {
+    const reasons = ['other-town', 'garbage-title'];
+
+    expect(parseCliArgs(['--clean', '--only=other-town'], reasons)).toEqual({ clean: true, dryRun: false, only: 'other-town' });
+    expect(() => parseCliArgs(['--clean', '--only=other_town'], reasons)).toThrow(/Unknown reason "other_town"/);
+    expect(() => parseCliArgs(['--clean', '--only='], reasons)).toThrow(/Unknown reason ""/);
+    expect(() => parseCliArgs(['--clean', '--only', 'other-town'], reasons)).toThrow(/Unknown argument/);
+    expect(() => parseCliArgs(['--only=other-town'], reasons)).toThrow(/needs --clean/);
+  });
+
+  it('refuses the restore the same evidence would otherwise allow', () => {
+    // The named address of the incident, as the committed list carries it.
+    const file = 'spitex-ch.json';
+    const slug = 'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten';
+    const current = posting('other', 'Untersiggenthal', []);
+    const plan = (denylist: Set<string>) => planSliceSlugRecovery({
+      file,
+      entries: [{ jobId: 'other', slugs: [slug] }],
+      currentJobs: [current],
+      evidenceBySlug: buildRecoveryEvidenceIndex([{ commit: 'c0ffee', jobs: [posting('other', 'Untersiggenthal', [slug])] }]),
+      denylist,
+    }).map(({ decision, reason }) => [decision, reason]);
+
+    expect(plan(new Set())).toEqual([['restore', 'unique_historical_proof']]);
+    expect(plan(loadRestoreDenylist())).toEqual([['reject', 'denylisted']]);
   });
 });

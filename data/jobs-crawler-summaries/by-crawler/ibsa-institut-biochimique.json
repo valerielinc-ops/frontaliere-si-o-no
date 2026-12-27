@@ -1,16 +1,16 @@
 {
   "key": "ibsa-institut-biochimique",
   "label": "IBSA",
-  "generatedAt": "2026-12-26T21:01:43.174Z",
+  "generatedAt": "2026-12-27T09:02:35.935Z",
   "total": 6,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 12163,
-  "avgDurationMs": 12163,
+  "durationMs": 12817,
+  "avgDurationMs": 12817,
   "durationHistory": [
-    12163
+    12817
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -149,8 +149,8 @@
       "employmentType": "FULL_TIME",
       "streetAddress": "Lamone",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-26T21:34:18.405Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-02-10T09:02:35.360Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://career.ibsagroup.com/job/lamone-microbiological-laboratory-supervisor-ti-6814/1375511855",
       "experienceLevel": "senior",
       "_qualityScore": 100,
@@ -198,8 +198,8 @@
       "postingDateSource": "reported",
       "streetAddress": "Grancia",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-26T21:34:18.405Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-02-10T09:02:35.360Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://career.ibsagroup.com/job/grancia-project-manager-r&d-ti-6916/1369323955",
       "experienceLevel": "senior",
       "_qualityScore": 100,
@@ -247,8 +247,8 @@
       "postingDateSource": "reported",
       "streetAddress": "Grancia",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-26T21:34:18.405Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-03-27T09:02:35.360Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://career.ibsagroup.com/job/grancia-project-management-specialist-ti-6916/1369327655",
       "experienceLevel": "mid",
       "_qualityScore": 100,
@@ -296,8 +296,8 @@
       "postingDateSource": "reported",
       "streetAddress": "Collina d'Oro",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-26T21:34:18.405Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-02-10T09:02:35.360Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://career.ibsagroup.com/job/collina-d'oro-lead-hr-operations-officer-ti-6926/1365369255",
       "experienceLevel": "senior",
       "_qualityScore": 100,
@@ -309,5 +309,5 @@
       }
     }
   ],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }

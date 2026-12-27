@@ -258,7 +258,6 @@ import {
   shouldKeepStaticFallbackOutsideRoot,
   STATIC_SNAPSHOT_OWNER_ATTR,
   claimStaticSnapshot,
-  mayReleaseJobBoardSnapshotUnasked,
 } from '@/services/staticFallbackHandoff';
 import JobBoardSnapshotActions, { type JobBoardSnapshotTarget } from '@/components/community/JobBoardSnapshotActions';
 import { shouldWaitForJobBoardLcp } from '@/services/initialPaintBootstrap';
@@ -486,21 +485,6 @@ const App: React.FC = () => {
    afterRootCrossfade(() => setCantonTopicReadyKey(key));
  }, []);
  const [jobBoardSnapshotReadyPath, setJobBoardSnapshotReadyPath] = useState<string | null>(null);
- const markJobBoardSnapshotReady = useCallback(() => {
-   const route = parsePath(contextualPath).route;
-   const fallback = document.querySelector<HTMLElement>('main.seo-static-content.job-board-static-content');
-   const root = document.getElementById('root');
-   if (!fallback || root?.contains(fallback)
-     || !shouldKeepStaticFallbackOutsideRoot(
-       route,
-       'job-board',
-       true,
-       { keepJobBoardOutsideRoot: keepJobBoardSnapshotOutsideRoot },
-     )) return;
-   afterRootCrossfade(() => {
-     if (mayReleaseJobBoardSnapshotUnasked(window.scrollY)) setJobBoardSnapshotReadyPath(contextualPath);
-   });
- }, [contextualPath, keepJobBoardSnapshotOutsideRoot]);
  const cantonTopicRouteKey = blogSection.startsWith('canton-') && cantonTopic
    ? `${blogSection}:${cantonTopic}:${locale}`
    : null;
@@ -819,12 +803,15 @@ const App: React.FC = () => {
  useLayoutEffect(() => {
    const body = document.body;
    if (!body) return;
+   // The job board draws no SubTabNav of its own: on its static pages the served
+   // bar is the only one, and removing it pulled the whole page up by 69px.
+   if (activeTab === 'job-board' && staticOverlay) return;
    for (const nav of Array.from(body.children)) {
      if (nav.tagName === 'NAV' && (nav as HTMLElement).classList.contains('seo-hub-subnav')) {
        nav.remove();
      }
    }
- }, []);
+ }, [activeTab, staticOverlay]);
  // Runtime kill-switches (Firebase Remote Config) for the 5 SEO feature link
  // surfaces. When a flag is flipped to true in the RC console, every SPA link
  // to that feature is hidden within ~1 minute (RC cache). Default-safe:
@@ -3511,9 +3498,9 @@ const App: React.FC = () => {
  initialFilterParams={jobBoardFilterParams}
  initialFilterCanton={typeof window !== 'undefined' ? (parsePath(window.location.pathname).route.jobBoardCanton ?? null) : null}
  onFilterParamsConsumed={() => setJobBoardFilterParams(null)}
- onInitialContentReady={markJobBoardSnapshotReady}
  onBoardRequested={openJobBoardFromSnapshot}
  snapshotReleased={jobBoardSnapshotReadyPath === contextualPath}
+ snapshotOwnsBody={jobBoardStaticFallback}
  isLoggedIn={!!authUser}
  authUser={authUser}
  authLoading={authLoading}

@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isMainThread } from 'node:worker_threads';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { DIR_WALK_BATCH, dirBatches, startDirWorkers, warnPlainWalk } from '../lib/parallel-dir-walk.mjs';
+import { loadRetainedList } from './shard-retained.mjs';
 
 export const DEFAULT_SECTION_TREE_LIMIT_BYTES = 52_428_800;
 const LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
@@ -93,22 +94,35 @@ async function measureDirectoryWith(dirWorkers, directory) {
   return { bytes, largest: Math.max(largest, bytes) };
 }
 
-export async function measureLargestSectionGitTreeBytes(root, dirWorkers = null) {
+async function measureSectionTree(root, dirWorkers) {
   if (dirWorkers) {
     try {
-      return (await measureDirectoryWith(dirWorkers, root)).largest;
+      return await measureDirectoryWith(dirWorkers, root);
     } catch (error) {
       // Whatever went wrong, a worker or the tree, the plain walk below decides.
       if (error?.code !== 'ENOENT') warnPlainWalk('section-tree-metrics', error);
     }
   }
   try {
-    const result = measureDirectory(root);
-    return result.largest;
+    return measureDirectory(root);
   } catch (error) {
-    if (error?.code === 'ENOENT') return 0;
+    if (error?.code === 'ENOENT') return { bytes: 0, largest: 0 };
     throw error;
   }
+}
+
+/**
+ * `kept`: `<page>/index.html` of the pages the build left to their published
+ * copy (shard-retained.mjs). The push finds those directories in the shard, so
+ * they fill the section root here too.
+ */
+export async function measureLargestSectionGitTreeBytes(root, dirWorkers = null, kept = []) {
+  const { bytes, largest } = await measureSectionTree(root, dirWorkers);
+  let whole = bytes;
+  for (const name of new Set(Array.from(kept, (file) => file.split('/', 1)[0]))) {
+    if (!existsSync(path.join(root, name))) whole += treeEntryBytes(name, true);
+  }
+  return Math.max(largest, whole);
 }
 
 export async function measureSectionTreeLayoutMetrics({
@@ -119,6 +133,7 @@ export async function measureSectionTreeLayoutMetrics({
   sourceSha,
   treeLimitBytes = process.env.SHARD_REMOTE_TREE_LIMIT_BYTES || DEFAULT_SECTION_TREE_LIMIT_BYTES,
   slugs,
+  retainedFile = '',
 } = {}) {
   if (!LOCALES.includes(locale)) throw new Error(`unsupported locale: ${locale}`);
   if (typeof sourceRunId !== 'string' || !/^\d+$/u.test(sourceRunId)) throw new Error('sourceRunId must be a decimal run id');
@@ -128,6 +143,7 @@ export async function measureSectionTreeLayoutMetrics({
   const limit = checkedTreeLimit(treeLimitBytes);
   const sectionSlugs = slugs ?? JSON.parse(await readFile(SECTION_SLUGS_PATH, 'utf8'));
   const sections = {};
+  const retained = retainedFile ? [...loadRetainedList(retainedFile, { locale, scope: '' }).R] : [];
   const dirWorkers = startDirWorkers(import.meta.url, 'measureSubdirectories');
   try {
     for (const [section, localeSlugs] of Object.entries(sectionSlugs)) {
@@ -135,7 +151,8 @@ export async function measureSectionTreeLayoutMetrics({
       const slug = localeSlugs?.[locale];
       if (typeof slug !== 'string' || slug.length === 0) throw new Error(`missing section slug for ${section}/${locale}`);
       const sub = locale === 'it' ? slug : path.join(locale, slug);
-      const bytes = await measureLargestSectionGitTreeBytes(path.join(dist, sub), dirWorkers);
+      const kept = retained.filter((file) => file.startsWith(`${sub}/`)).map((file) => file.slice(sub.length + 1));
+      const bytes = await measureLargestSectionGitTreeBytes(path.join(dist, sub), dirWorkers, kept);
       sections[section] = { bytes, pct: (bytes * 100) / limit };
     }
   } finally {
@@ -158,10 +175,27 @@ function flag(args, name) {
   return args[index + 1];
 }
 
+/** Whether the build in `dist` says it left pages to their published copy. */
+async function leftPagesOnline(dist, locale) {
+  try {
+    return JSON.parse(await readFile(path.join(dist, 'assets', `expired-archive-evidence-${locale}.json`), 'utf8')).partial === true;
+  } catch {
+    return false;
+  }
+}
+
 async function main(args = process.argv.slice(2)) {
+  // Only a build that left pages to their published copy writes this list.
+  const retained = args.includes('--retained') ? flag(args, '--retained') : '';
+  const dist = flag(args, '--dist');
+  const locale = flag(args, '--locale');
+  if (!existsSync(retained) && await leftPagesOnline(dist, locale)) {
+    console.error(`::warning::${locale}: this build left pages to their published copy but their list ${retained || '(--retained)'} is missing: the section trees measured here are smaller than those published`);
+  }
   const metrics = await measureSectionTreeLayoutMetrics({
-    dist: flag(args, '--dist'),
-    locale: flag(args, '--locale'),
+    retainedFile: existsSync(retained) ? retained : '',
+    dist,
+    locale,
     sourceRunId: flag(args, '--source-run-id'),
     sourceRunAttempt: Number(flag(args, '--source-run-attempt')),
     sourceSha: flag(args, '--source-sha'),

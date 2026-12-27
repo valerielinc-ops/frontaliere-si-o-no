@@ -1,7 +1,7 @@
 {
   "crawlerKey": "komax",
-  "assembledAt": "2026-12-26T21:03:20.061Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T09:45:05.650Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "komax-8568dbf55678",
@@ -34,7 +34,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Automatikmonteurin-Assembly-Engineer-%28mwd%29-6036/1458369374/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.746Z",
+      "crawledAt": "2026-12-27T09:44:54.190Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:07.746Z",
+      "validThrough": "2027-03-08T09:44:54.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://jobs.komaxgroup.com/job/Thun-Qualit%C3%A4tsprojektleiter-in-80-100-3608/1458400074/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.745Z",
+      "crawledAt": "2026-12-27T09:44:54.189Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Thun",
@@ -203,7 +203,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:03:07.745Z",
+      "validThrough": "2027-03-16T09:44:54.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -237,7 +237,7 @@
       "url": "https://jobs.komaxgroup.com/job/Thun-Qualit%C3%A4tsprojektleiter-in-100-3608/1458400174/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.745Z",
+      "crawledAt": "2026-12-27T09:44:54.189Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Thun",
@@ -291,7 +291,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:03:07.745Z",
+      "validThrough": "2027-03-16T09:44:54.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -325,7 +325,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Technischer-Allrounder-%28mwd%29-6036/1165472855/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.745Z",
+      "crawledAt": "2026-12-27T09:44:54.190Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -398,7 +398,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:03:07.745Z",
+      "validThrough": "2027-01-26T09:44:54.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -432,7 +432,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Specialist-Export-&-Internal-Sales-Parts-%28mwd%29-Befristet-bis-Ende-2027-6036/1165791455/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.744Z",
+      "crawledAt": "2026-12-27T09:44:54.188Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -458,16 +458,20 @@
           "specialist-export-internal-sales-parts-m-w-d-befristet-bis-ende-2027-komax-ch"
         ],
         "en": [
-          "specialist-export-internal-sales-parts-m-w-d-befristet-bis-ende-2027-komax-ch"
+          "specialist-export-internal-sales-parts-m-w-d-befristet-bis-ende-2027-komax-ch",
+          "specialista-export-internal-sales-parts-m-f-d-a-tempo-determinato-fino-alla-fine-del-2027-komax-dierikon-d4d1d6b375"
         ],
         "fr": [
-          "specialist-export-internal-sales-parts-m-w-d-befristet-bis-ende-2027-komax-ch"
+          "specialist-export-internal-sales-parts-m-w-d-befristet-bis-ende-2027-komax-ch",
+          "specialista-export-internal-sales-parts-m-f-d-a-tempo-determinato-fino-alla-fine-del-2027-komax-dierikon-d4d1d6b375"
+        ],
+        "de": [
+          "specialista-export-internal-sales-parts-m-f-d-a-tempo-determinato-fino-alla-fine-del-2027-komax-dierikon-d4d1d6b375"
         ]
       },
       "previousSlugs": [
         "specialist-export-internal-sales-parts-m-w-d-befristet-bis-ende-2027-komax-ch"
       ],
-      "needsRetranslation": true,
       "salaryMin": 79500,
       "salaryMax": 124000,
       "salarySource": "estimated",
@@ -482,7 +486,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:03:07.744Z",
+      "validThrough": "2027-02-11T09:44:54.188Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-12T21:37:30.899Z"
     },
@@ -517,7 +521,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Product-Manager-Forming-&-Taping-80-100-%28mwd%29-6036/1165799955/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.744Z",
+      "crawledAt": "2026-12-27T09:44:54.189Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -604,7 +608,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-13T21:03:07.744Z",
+      "validThrough": "2027-02-13T09:44:54.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -638,7 +642,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Teamleiterin-Operations-Planning-%28mwd%29-6036/1458411474/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.744Z",
+      "crawledAt": "2026-12-27T09:44:54.189Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -668,7 +672,6 @@
           "You are characterized by an analytical, structured and solution-oriented way of working."
         ]
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-operations-planning-m-w-d-komax-ch"
@@ -697,7 +700,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:03:07.744Z",
+      "validThrough": "2027-03-16T09:44:54.189Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-15T11:00:39.419Z"
     },
@@ -732,7 +735,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Automatikerin-Assembly-Engineer-%28mwd%29-6036/1165755255/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.743Z",
+      "crawledAt": "2026-12-27T09:44:54.188Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -782,7 +785,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T21:03:07.743Z",
+      "validThrough": "2027-02-05T09:44:54.188Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -816,7 +819,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Specialist-Internal-Sales-Equipment-%28mwd%29-Befristet-bis-Ende-2027-6036/1165756355/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.743Z",
+      "crawledAt": "2026-12-27T09:44:54.188Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -866,7 +869,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T21:03:07.743Z",
+      "validThrough": "2027-02-05T09:44:54.188Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -900,7 +903,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-AI%40Operations-Program-Manager-%28mwd%29-6036/1458301374/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.742Z",
+      "crawledAt": "2026-12-27T09:44:54.187Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -935,7 +938,6 @@
       "previousSlugs": [
         "ai-operations-program-manager-m-w-d-komax-ch"
       ],
-      "needsRetranslation": true,
       "salaryMin": 89000,
       "salaryMax": 153500,
       "salarySource": "estimated",
@@ -950,7 +952,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:03:07.742Z",
+      "validThrough": "2027-02-24T09:44:54.187Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-25T21:52:35.160Z"
     },
@@ -985,7 +987,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Monteurin-Assembly-Engineer-%28mwd%29-6036/1165754455/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.742Z",
+      "crawledAt": "2026-12-27T09:44:54.188Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -1032,7 +1034,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T21:03:07.742Z",
+      "validThrough": "2027-02-05T09:44:54.188Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1066,7 +1068,7 @@
       "url": "https://jobs.komaxgroup.com/job/Thun-Automatikerin-Monteur-in-100-3608/1458512974/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.741Z",
+      "crawledAt": "2026-12-27T09:44:54.186Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Thun",
@@ -1116,7 +1118,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:03:07.741Z",
+      "validThrough": "2027-03-24T09:44:54.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1150,7 +1152,7 @@
       "url": "https://jobs.komaxgroup.com/job/Thun-Monteur-in-100-3608/1458506474/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.740Z",
+      "crawledAt": "2026-12-27T09:44:54.186Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Thun",
@@ -1199,7 +1201,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T21:03:07.740Z",
+      "validThrough": "2027-03-27T09:44:54.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1233,7 +1235,7 @@
       "url": "https://jobs.komaxgroup.com/job/Dierikon-Director-Parts-Manufacturing-&-Assembly-%28mwd%29-6036/1458376074/",
       "source": "Komax Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:03:07.739Z",
+      "crawledAt": "2026-12-27T09:44:54.185Z",
       "addressLocality": "Dierikon",
       "addressRegion": "LU",
       "streetAddress": "Industriestrasse 6",
@@ -1319,7 +1321,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:07.739Z",
+      "validThrough": "2027-03-08T09:44:54.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1563,7 +1565,8 @@
       },
       "previousSlugs": [
         "teamleiter-in-operations-planning-m-w-d-komax-ch",
-        "team-leader-operations-planning-m-f-d-komax-dierikon"
+        "team-leader-operations-planning-m-f-d-komax-dierikon",
+        "team-leader-operations-planning-m-f-d-komax-dierikon-fzaqz1"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1571,7 +1574,8 @@
           "team-leader-operations-planning-m-f-d-komax-dierikon"
         ],
         "en": [
-          "teamleiter-in-operations-planning-m-w-d-komax-ch"
+          "teamleiter-in-operations-planning-m-w-d-komax-ch",
+          "team-leader-operations-planning-m-f-d-komax-dierikon-fzaqz1"
         ],
         "fr": [
           "teamleiter-in-operations-planning-m-w-d-komax-ch"

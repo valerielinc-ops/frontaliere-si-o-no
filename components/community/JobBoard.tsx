@@ -1,6 +1,5 @@
 import { JOB_META_LABELS, jobMetaLocale } from '@/services/jobMetaLabels';
 import { renderJobDescriptionContent } from '@/build-plugins/shared/jobDescriptionContent';
-import { buildJobPostingEditorialFields } from '@/services/jobs/jobPostingEditorial';
 import { useConciergeProposalAction } from '@/hooks/useConciergeProposalAction';
 import { conciergeServiceHref } from '@/services/applicationConciergeNavigation';
 import { CANDIDATE_PROPOSAL_ANCHOR, candidateProposalIdFromSearch } from '../../functions/src/candidateProposalLink.js';
@@ -107,7 +106,7 @@ import { findJobSearchCorrection } from '@/services/jobSearchTypo';
 import JobListingHints from '@/components/community/JobListingHints';
 import { groupIdenticalListings } from '@/services/jobListGrouping';
 import { jobSectorFamily, jobSectorFamilyLabel, jobSectorOptions } from '@/services/jobSectorFamily';
-import { jobListUrlParams, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
+import { jobListUrlParams, parseJobListSearchQuery, readJobListUrlState, sortJobList, type JobListSort } from '@/services/jobListUrlState';
 import {
  addJobSearchLocationTokens,
  addJobBoardAutocompleteSuggestions,
@@ -121,6 +120,8 @@ import {
  type RankedCandidate,
 } from '@/services/jobBoardSearchPipeline';
 import { cantonSearchTokens, CANTON_CODES, expandCantonGroup, getCantonLabel } from '@/services/cantonList';
+import { areNeighbouringCantons } from '@/services/cantonNeighbors';
+import { parseQueryPlace } from '@/services/jobSearchPlaces';
 import {
   loadSavedJobs,
   deriveSavedJobsAlertCriteria,
@@ -268,9 +269,9 @@ import { normalizeCitySlug } from '@/build-plugins/shared/cantonCities';
 import { firstPageIndexFileName } from '@/build-plugins/shared/slimJobIndex';
 import { TI_HUB_LATEST_JOBS_LIMIT } from '@/build-plugins/shared/tiHubLatestJobs';
 import { buildJobTitleWithLocation, buildTitleWithBrand } from '@/build-plugins/shared/titleSuffix';
-import { buildJobPostingFacts, buildJobPostingSchema, type JobInput } from '@/build-plugins/shared/jobPostingSchema';
+import type { JobInput } from '@/build-plugins/shared/jobPostingSchema';
 import { isFullyRemoteListing } from '@/scripts/lib/jobposting-field-provenance.mjs';
-import { buildJobPostingFaqPairs, type JobFaqPair } from '@/build-plugins/shared/jobPostingFaq';
+import type { JobFaqPair } from '@/build-plugins/shared/jobPostingFaq';
 import { getCantonDisplayName } from '@/build-plugins/shared/cantonDisplay';
 import { salaryProvenanceSuffix } from '@/build-plugins/shared/salaryEstimateSuffix';
 import { callNativeHistory } from '@/services/nativeHistoryCall';
@@ -433,7 +434,7 @@ import {
 // (e.g. tests/jobboard-italian-lowercase-list-parsing.test.ts).
 export { buildFallbackCanonicalContent } from '@/services/jobs/canonicalFallback';
 import { handleCompanyLogoError, generateInitialsLogo } from '@/services/logoService';
-import { getJobLocationSnapshot } from '@/services/jobLocationSnapshot';
+import { loadJobDetailRuntime, useJobDetailRuntime } from '@/hooks/useJobDetailRuntime';
 import { getJobSalaryContext } from '@/data/salaryData';
 import {
  unifiedEmailConsentInput,
@@ -713,6 +714,11 @@ const JOB_EMAIL_ACCESS_KEY = 'frontaliere_job_email_access';
 const SAVED_NUDGE_SHOW_DELAY_MS = 1200;
 const JOB_AUTH_REDIRECT_SLUG_KEY = 'frontaliere_job_auth_redirect_slug';
 
+// An ad's own page needs the detail runtime as soon as the board: ask for both together.
+if (typeof window !== 'undefined' && (window as unknown as Record<string, unknown>).__JOB_SEED__) {
+ void loadJobDetailRuntime().catch(() => {});
+}
+
 /** Module-level cache for per-job detail data (fetched on-demand when detail view opens). */
 const jobDetailCache = new Map<string, Promise<Partial<JobListing>>>();
 
@@ -883,12 +889,14 @@ interface JobBoardFilterParams {
 }
 
 interface JobBoardProps {
- /** Called after authoritative listing content commits over an external static snapshot. */
+ /** Notifies a host once the first authoritative view has committed. */
  onInitialContentReady?: () => void;
  /** The URL, or a list to put back, asks for what the static snapshot cannot show. */
  onBoardRequested?: () => void;
  /** The static snapshot of this page has given way to the board. */
  snapshotReleased?: boolean;
+ /** The static snapshot holds the page: the board is mounted under it, unseen. */
+ snapshotOwnsBody?: boolean;
  onPostJob?: () => void;
  initialJobSlug?: string;
  /** Query changes must also invalidate the memoized job-detail view. */
@@ -2162,8 +2170,7 @@ export function shouldRestoreJobBoardListState(
 function readSearchQueryFromUrl(): string {
  if (typeof window === 'undefined') return '';
  try {
- const params = new URLSearchParams(window.location.search || '');
- return String(params.get('q') || '').trim();
+ return parseJobListSearchQuery(new URLSearchParams(window.location.search));
  } catch {
  return '';
  }
@@ -2886,6 +2893,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onInitialContentReady,
  onBoardRequested,
  snapshotReleased = false,
+ snapshotOwnsBody = false,
  onPostJob,
  initialJobSlug,
  locationSearch,
@@ -3153,6 +3161,18 @@ const JobBoard: React.FC<JobBoardProps> = ({
  useEffect(() => {
   if (snapshotReleased) noteJobBoardInteraction();
  }, [snapshotReleased, noteJobBoardInteraction]);
+ // The national catalogue is megabytes: on a phone, while the static listing
+ // holds the page, whoever only reads it would pay for a board never shown.
+ const catalogAwaitsReader = snapshotOwnsBody && deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved;
+ const catalogAwaitsReaderRef = useRef(catalogAwaitsReader);
+ const releaseCatalogDemandRef = useRef<(() => void) | null>(null);
+ // The running load is waiting for the reader: the jobs are the first page alone.
+ const [catalogHeld, setCatalogHeld] = useState(false);
+ // Through a ref: as a dependency of the load effect it would restart the load.
+ useEffect(() => {
+  catalogAwaitsReaderRef.current = catalogAwaitsReader;
+  if (!catalogAwaitsReader) releaseCatalogDemandRef.current?.();
+ }, [catalogAwaitsReader]);
  useEffect(() => {
   // Not the static snapshot: who scrolls or taps it is reading it, and putting
   // the board (another, shorter list) in its place lost where they were.
@@ -3801,6 +3821,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // deferred search keystroke (trackSearch refreshes behaviorData).
  const [scheduledPersonalScores, setScheduledPersonalScores] = useState<{
  scores: Map<JobListing, PersonalScore>;
+ /** The list these scores were computed on. */
+ jobs: typeof jobs;
  personalization: boolean;
  applicationIntent: boolean;
  } | null>(null);
@@ -3821,7 +3843,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    personalizationEnabled: enablePersonalization,
   },
  ), scores => startTransition(() => setScheduledPersonalScores({
-  scores, personalization: enablePersonalization, applicationIntent: enableApplicationIntentRanking,
+  scores, jobs, personalization: enablePersonalization, applicationIntent: enableApplicationIntentRanking,
  })));
  }, [enablePersonalization, enableApplicationIntentRanking, deferredBehaviorData, jobs, deferredUserProfile, deferredJobMatchProfile]);
  const matchedJobCount = useMemo(() => {
@@ -3846,12 +3868,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [enablePersonalization, enableApplicationIntentRanking, behaviorData]);
 
  // Analytics: track personalization state
+ // Matches counted on the first page alone, while the catalogue is held, are not
+ // the matches of the board. A cold start does not depend on it.
+ // The catalogue lands one render before its scores: until then the count is
+ // still the first page's.
+ const matchesAwaitCatalog = catalogHeld && (fullLoadPending || scheduledPersonalScores?.jobs !== jobs);
  useEffect(() => {
- if (!enablePersonalization || !behaviorData) return;
- if (isPersonalizationActive) {
+ if (!enablePersonalization || !behaviorData || !isPersonalizationActive || matchesAwaitCatalog) return;
  Analytics.trackSelectContent('personalization_active', 'job_board');
  Analytics.trackJobMatchImpression(matchedJobCount);
- } else if (behaviorData.viewedJobs.length === 0 && behaviorData.searches.length === 0) {
+ // Counted once on the catalogue: from here a new list is an ordinary one.
+ if (catalogHeld) setCatalogHeld(false);
+ }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount, matchesAwaitCatalog]);
+ useEffect(() => {
+ if (!enablePersonalization || !behaviorData || isPersonalizationActive) return;
+ if (behaviorData.viewedJobs.length === 0 && behaviorData.searches.length === 0) {
  Analytics.trackSelectContent('personalization_cold_start', 'job_board');
  }
  }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount]);
@@ -4306,6 +4337,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Fresh load for this locale/canton → the authoritative index is pending again.
  setFullLoadPending(true);
  setCatalogLoadFailed(false);
+ setCatalogHeld(false);
 
  const waitForCatalogBackground = (): Promise<void> => new Promise((resolve) => {
   let settled = false;
@@ -4326,6 +4358,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
    cancelScheduled?.();
    finish();
   };
+ });
+ const waitForCatalogDemand = (): Promise<void> => new Promise((resolve) => {
+  setCatalogHeld(true);
+  releaseCatalogDemandRef.current = resolve;
+  cancelCatalogBackgroundWait = resolve;
  });
 
  /**
@@ -4442,7 +4479,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  await finalize(scopeJobsToCanton(firstPage, targetCanton));
  if (!cancelled) {
   deferAuthoritativeCommit = true;
-  await waitForCatalogBackground();
+  if (targetCanton === AGGREGATE_CANTON_CODE && catalogAwaitsReaderRef.current) await waitForCatalogDemand();
+  else await waitForCatalogBackground();
  }
  }
  }
@@ -4702,6 +4740,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return unscopedJobs.find((j) => matchesRouteSlug(j, lookupSlug)) || null;
  }, [jobs, unscopedJobs, initialJobSlug, bridgeTargetSlug, aliasCanonical, companySlugFilter, locationSlugFilter, searchSlugFilter, editorialLandingDescriptor, isSeededExpiredDetail]);
  useSelectedJobChurnProbe(selectedJob, jobs, unscopedJobs);
+ // JobPosting, FAQ, postal code and border crossings of the open ad.
+ const { runtime: jobDetailRuntime, placeRuntime: jobPlaceRuntime, pending: jobDetailRuntimePending } = useJobDetailRuntime(selectedJob ? String(selectedJob.slug || selectedJob.id) : null);
 
  const houseAdContext = useMemo<HouseAdCreativeContext | null>(() => {
   const cantonCode = (selectedJob ? resolveJobCanton(selectedJob) : initialFilterCanton)?.toUpperCase();
@@ -5897,6 +5937,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // token and silently lowering the floor. Removing a token from the discount
  // set can only RAISE the floor (stricter) — it never surfaces more off-topic
  // jobs — so the guard is monotone-safe.
+ // A canton named in a typed query («elettromeccanico Zurigo») is where the
+ // reader wants the job, not one more word of the job. Only on a canton board:
+ // the aggregate one has no other canton to broaden to, and slug landings keep
+ // the token scoring their static twin was built with.
+ const queryPlace = useMemo(
+  () => (searchSlugFilter || companySlugFilter
+    || (initialFilterCanton || getDefaultCantonForVisit()) === AGGREGATE_CANTON_CODE
+    ? null
+    : parseQueryPlace(stripSearchQueryBoilerplate(deferredSearchQuery.trim()))),
+  [deferredSearchQuery, searchSlugFilter, companySlugFilter, initialFilterCanton],
+ );
  // OR-fallback relevance floor, ported from the static cluster plugin
  // (build-plugins/relatedSearchClustersPlugin.ts: `minOrScore`). A query with
  // ≥2 CONTENT tokens (after stripping job-search boilerplate AND location
@@ -5907,13 +5958,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // with the statically-emitted slug landing.
  const orFallbackMinScore = useMemo<number>(() => {
  const stripped = stripSearchQueryBoilerplate(deferredSearchQuery.trim());
- const contentTokens = normalizeSearchText(stripped)
+ const contentTokens = (queryPlace?.roleTokens ?? normalizeSearchText(stripped)
  .split(' ')
  .filter(Boolean)
- .map(stemSearchToken)
+ .map(stemSearchToken))
  .filter((t) => !searchLocationTokens.has(t));
  return contentTokens.length >= 2 ? 2 : 1;
- }, [deferredSearchQuery, searchLocationTokens]);
+ }, [deferredSearchQuery, searchLocationTokens, queryPlace]);
 
  // Boilerplate-stripped query that seeds the OR-fallback scoring tiers below.
  // The floor (`orFallbackMinScore`) counts CONTENT tokens — i.e. after
@@ -5950,6 +6001,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
   () => normalizeSearchText(orFallbackQuery).split(' ').filter(Boolean).map(stemSearchToken),
   [orFallbackQuery],
  );
+ const scoringTokens = queryPlace?.roleTokens ?? orFallbackTokens;
+ // Broadened results: the named place first, then the cantons that border it
+ // (or border the page's canton).
+ const broadenedPlaceBoost = useCallback((job: JobListing): number => {
+  if (searchSlugFilter) return 0;
+  if (queryPlace?.includes(job)) return CITY_MATCH_BOOST;
+  const origins = queryPlace?.cantons ?? [initialFilterCanton || ''];
+  return origins.some((origin) => areNeighbouringCantons(origin, job.canton || '')) ? 0.5 : 0;
+ }, [searchSlugFilter, queryPlace, initialFilterCanton]);
 
  type InCantonAccumulator = {
   now: number;
@@ -6000,6 +6060,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
 
   if (!passingNonSearchFilters(job, accumulator.now, accumulator.cutoff)) return;
+  // In the page's own canton only jobs in the named place count, plus an
+  // employer the whole query names (it is excluded from the broadened tiers).
+  if (queryPlace && !queryPlace.includes(job) && !queryPlace.namesEmployer(job)) return;
   if (queryMatches) {
    accumulator.strict.push(job);
    addFeaturedFirstJob(accumulator.ordered, job);
@@ -6008,12 +6071,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (orFallbackTokens.length < 2) return;
   const haystack = searchIndex.map.get(job) ?? '';
   let score = 0;
-  for (const token of orFallbackTokens) {
+  for (const token of scoringTokens) {
    if (haystack.includes(` ${token}`)) score++;
   }
   if (score < orFallbackMinScore) return;
   offerBoundedRankedCandidate(accumulator.fallback, { value: job, score, sourceIndex }, MAX_FALLBACK_RESULTS);
- }, [deferredSearchQuery, indexedQueryMatch, locale, passingNonSearchFilters, orFallbackTokens, searchIndex, orFallbackMinScore]);
+ }, [deferredSearchQuery, indexedQueryMatch, locale, passingNonSearchFilters, orFallbackTokens, scoringTokens, queryPlace, searchIndex, orFallbackMinScore]);
  const finishInCantonDerivation = useCallback((accumulator: InCantonAccumulator): InCantonResult => {
   const fallback = deferredSearchQuery.trim()
    && accumulator.strict.length < BROADEN_BELOW
@@ -6072,10 +6135,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (!passingNonSearchFilters(job, accumulator.now, accumulator.cutoff)) return;
   const haystack = fallbackSearchIndex.map.get(job) ?? '';
   let score = 0;
-  for (const token of orFallbackTokens) {
+  for (const token of scoringTokens) {
    if (haystack.includes(` ${token}`)) score++;
   }
   if (score < orFallbackMinScore) return;
+  score += broadenedPlaceBoost(job);
   if (crossCantonCityTokens.length > 0) {
    const locationHaystack = buildStemmedHaystack(`${job.addressLocality || ''} ${job.location || ''}`);
    if (crossCantonCityTokens.some((token) => locationHaystack.includes(` ${token}`))) {
@@ -6083,7 +6147,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    }
   }
   offerBoundedRankedCandidate(accumulator.ranked, { value: job, score, sourceIndex }, MAX_FALLBACK_RESULTS);
- }, [searchIndex, passingNonSearchFilters, fallbackSearchIndex, orFallbackTokens, orFallbackMinScore, crossCantonCityTokens]);
+ }, [searchIndex, passingNonSearchFilters, fallbackSearchIndex, scoringTokens, broadenedPlaceBoost, orFallbackMinScore, crossCantonCityTokens]);
  const finishRankedFallback = useCallback((accumulator: RankedFallbackAccumulator) => {
   const ordered = createFeaturedFirstJobAccumulator(false);
   for (const job of rankedCandidateValues(accumulator.ranked)) addFeaturedFirstJob(ordered, job);
@@ -6314,12 +6378,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (!passingNonSearchFilters(job, accumulator.now, accumulator.cutoff)) return;
   const haystack = fallbackSearchIndex.map.get(job) ?? '';
   let score = 0;
-  for (const token of orFallbackTokens) {
+  for (const token of scoringTokens) {
    if (haystack.includes(` ${token}`)) score++;
   }
   if (score < orFallbackMinScore) return;
+  score += broadenedPlaceBoost(job);
   offerBoundedRankedCandidate(accumulator.ranked, { value: job, score, sourceIndex }, MAX_FALLBACK_RESULTS);
- }, [passingNonSearchFilters, fallbackSearchIndex, orFallbackTokens, orFallbackMinScore]);
+ }, [passingNonSearchFilters, fallbackSearchIndex, scoringTokens, broadenedPlaceBoost, orFallbackMinScore]);
  const crossLocaleDerivation = useInterruptibleDerivation({
   items: crossLocaleJobs,
   enabled: unseededSearchPipelineEnabled
@@ -6725,22 +6790,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
  || (snapshotReleased && fullLoadPending && !catalogLoadFailed);
  const initialContentReadyRef = useRef(false);
  useLayoutEffect(() => {
- // The slim first page is enough to paint the SPA, but not enough to release
- // the external snapshot: the authoritative catalog can still replace the
- // result set and card/ad geometry after the deferred interaction load.
- // If the first-page asset is unavailable, the full catalog can settle without
- // reader intent (for example while a CDN/deploy handoff is in progress). Keep
- // the static snapshot as the visible owner in that case; releasing it would
- // replace the already-painted LCP surface with the hidden SPA shell. Desktop
- // adopts the snapshot into #root, so it does not need the interaction gate.
- if (initialContentReadyRef.current
-   || (deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved)
-   || jobsLoading
-   || fullLoadPending
-   || jobs.length === 0
-   || resultsResolving) return;
- initialContentReadyRef.current = true;
- onInitialContentReady?.();
+  // Readiness is a notification. The listing snapshot changes ownership only
+  // through onBoardRequested or a dedicated control in App.
+  if (!onInitialContentReady
+    || initialContentReadyRef.current
+    || (deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved)
+    || jobsLoading
+    || fullLoadPending
+    || jobs.length === 0
+    || resultsResolving) return;
+  initialContentReadyRef.current = true;
+  onInitialContentReady();
  }, [deferJobBoardCatalogUntilInteraction, fullLoadPending, jobBoardInteractionObserved, jobs.length, jobsLoading, onInitialContentReady, resultsResolving]);
 
  // The canonical unfiltered TI/aggregate listing has a deterministic first
@@ -7151,13 +7211,18 @@ const JobBoard: React.FC<JobBoardProps> = ({
   restoreScrollPosition(saved.scrollY);
  }, [authResolved, isJobDetailView, jobsLoading, employerBrandPending, snapshotReleased, fullLoadPending, initialJobSlug, selectedCategory, selectedContract, selectedCompany, selectedDateRange, selectedLocation, selectedSector, showNewOnly, showSinceLastVisitOnly, showSavedOnly, deferredSearchQuery, applySearchQuery]);
 
- // The served listing is unfiltered and by date: a filtered or sorted URL, or a
- // list to put back where the reader left it, can only be answered by the board.
+ // The snapshot is the first unfiltered page in date order. Searches, filters,
+ // sort, pagination and a saved position need the live board.
  useEffect(() => {
-  if (activeFilterCount > 0 || salaryRangeFilter.min !== null || sortMode !== 'relevance' || pendingListReturnRef.current) {
+  if (deferredSearchQuery.trim()
+   || activeFilterCount > 0
+   || salaryRangeFilter.min !== null
+   || sortMode !== 'relevance'
+   || page > 1
+   || pendingListReturnRef.current) {
    onBoardRequested?.();
   }
- }, [activeFilterCount, salaryRangeFilter.min, sortMode, onBoardRequested]);
+ }, [deferredSearchQuery, activeFilterCount, salaryRangeFilter.min, sortMode, page, onBoardRequested]);
 
  // Sync search query to URL (?q=) and track in GA4
  useEffect(() => {
@@ -7367,104 +7432,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
  if (bridgeTargetSlug) {
  return;
  }
+ // The builder is still loading (or did not load): the static JobPosting stays.
+ if (!jobDetailRuntime) return;
 
  const jobsForSchema = [selectedJob];
- const jobPostings = jobsForSchema.map((job): ReturnType<typeof buildJobPostingSchema> | null => {
- const jobPath = buildJobPath(job);
- const canonicalUrl = `${window.location.origin}${jobPath}`;
- const description = (
- job.descriptionByLocale?.[locale] ||
- job.descriptionByLocale?.['it'] ||
- job.description ||
- ''
- ).trim();
- const localizedTitle = sanitizeJobTitle(localizedJobDisplayTitle(job, locale));
- const isRemote = isFullyRemoteListing({ title: job.title, location: job.location });
- // JSON-LD hiringOrganization.logo needs a fetchable URL — companyLogoUrl can
- // now return an inlined initials data: URI (fine for <img>, not for schema),
- // so fall back to the site icon for those rather than emitting a data URI.
- // Root-relative same-origin paths (CDN base not injected, e.g. dev) are
- // absolutized: schema.org `logo` is URL-typed and Google can ignore a
- // relative value (#3473). `//` = protocol-relative, never prefixed.
- const rawLogo = companyLogoUrl(job);
- const logo = rawLogo && !rawLogo.startsWith('data:')
- ? (rawLogo.startsWith('/') && !rawLogo.startsWith('//')
- ? `${window.location.origin}${rawLogo}`
- : rawLogo)
- : 'https://frontaliereticino.ch/icons/icon-512x512.png';
- const salaryMin = Number.isFinite(Number(job.salaryMin))
- ? Number(job.salaryMin)
- : Number(job.baseSalary?.value?.minValue);
- const salaryMax = Number.isFinite(Number(job.salaryMax))
- ? Number(job.salaryMax)
- : Number(job.baseSalary?.value?.maxValue);
- const salaryCurrency = String(job.currency || job.baseSalary?.currency || job.baseSalary?.value?.currency || 'CHF');
- // Sanitize address fields — reject crawler artifacts and non-geographic strings
- const isValidAddr = (s: string) => s && s.length <= 100 && (s.match(/\s/g) || []).length <= 8 && !/stampa|segnalazione|descrizione|annuncio|verifica|attività|dillo/i.test(s);
- const rawLocality = String(job.addressLocality || '').trim();
- const addressLocality = isValidAddr(rawLocality) ? rawLocality : String(job.location || DEFAULT_CANTON_DISPLAY);
- const addressRegion = String(job.canton || DEFAULT_CANTON);
- // Same CAP/street pairing as the static JobPosting (#9108, #9841): discard
- // a source tuple when its CAP belongs to another locality (for example a
- // Chur job stamped with the employer HQ's Dübendorf CAP and street).
- // Street and CAP go to the canonical builder as source hints: it keeps
- // coherent values and supplies a locality-safe fallback when either is
- // missing or belongs to another place (#9108, #9841).
- const postalCode = String(job.postalCode || '').trim();
- const rawStreet = String(job.streetAddress || '').trim();
- const schema = buildJobPostingSchema({
- id: job.id,
- slug: job.slug,
- title: localizedTitle,
- description,
- company: job.company,
- companyKey: job.companyKey,
- companySlug: job.companySlug,
- companyDomain: job.companyDomain,
- companyLogoUrl: logo,
- addressLocality,
- addressRegion,
- addressCountry: job.addressCountry,
- postalCode,
- streetAddress: isValidAddr(rawStreet) ? rawStreet : '',
- streetAddressSource: job.streetAddressSource,
- companyRegisteredAddress: job.companyRegisteredAddress,
- companyKnownAddress: job.companyKnownAddress,
- postingDateSource: job.postingDateSource,
- datePosted: job.datePosted,
- postedDate: job.postedDate,
- firstSeenAt: job.firstSeenAt,
- lastSeenAt: job.lastSeenAt,
- lastObservedAt: job.lastObservedAt,
- crawledAt: job.crawledAt,
- scrapedAt: job.scrapedAt,
- updatedAt: job.updatedAt,
- // Source contract values, not the 'full-time'-defaulting filter bucket.
- employmentType: job.employmentType,
- contract: job.sourceContract,
- contractType: job.contractType,
- validThrough: job.validThrough,
- validThroughSource: job.validThroughSource,
- salaryMin,
- salaryMax,
- salaryCurrency,
- salarySource: job.salarySource,
- sector: job.sector,
- category: job.category,
- url: job.url,
- applyUrl: job.applyUrl,
- isRemote,
- } satisfies JobInput, {
+ const jobPostings = jobsForSchema.map((job) => jobDetailRuntime.buildDetailJobPosting(job, {
  locale,
- url: canonicalUrl,
- baseUrl: window.location.origin,
- });
- if (!schema) return null;
- return {
- ...schema,
- ...buildJobPostingEditorialFields(description, job.requirementsByLocale?.[locale] || job.requirements || [], locale),
- };
- }).filter((p): p is NonNullable<typeof p> => p !== null);
+ canonicalUrl: `${window.location.origin}${buildJobPath(job)}`,
+ origin: window.location.origin,
+ rawLogo: companyLogoUrl(job),
+ })).filter((p): p is NonNullable<typeof p> => p !== null);
 
  // FRO: If viewing a single job but we can't generate a valid schema
  // (e.g., slim index loaded first without description), preserve the
@@ -7510,7 +7487,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const el = document.getElementById('jobposting-structured-data');
  if (el) el.remove();
  };
- }, [jobs, pagedJobs, locale, selectedJob, initialJobSlug, expiredJob, bridgeTargetSlug, isSeededExpiredDetail]);
+ }, [jobs, pagedJobs, locale, selectedJob, initialJobSlug, expiredJob, bridgeTargetSlug, isSeededExpiredDetail, jobDetailRuntime]);
 
  // ── ItemList JSON-LD (docs/seo-action-plan-apr2026.md) ───────────────────
  // Emit a Schema.org ItemList pointing at the currently filtered job list.
@@ -8075,7 +8052,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // How a job opens, and what is kept of the list. Assigned on every render and
  // read through the ref, so openDetail stays stable for the memoised cards.
  const openJobRef = useRef<(job: JobListing, preserveJourney: boolean, followsLink: boolean, showInPlace: () => void) => void>(() => {});
- openJobRef.current = (job, preserveJourney, followsLink, showInPlace) => {
+ openJobRef.current = (job, preserveJourney, followsLink, show) => {
+  // The ad opens inside the app: its runtime starts ahead of the render that needs it.
+  const showInPlace = () => { void loadJobDetailRuntime().catch(() => {}); show(); };
   const attempt = ++detailOpenAttemptRef.current;
   const href = buildJobPath(job);
   // A job without a slug resolves to the page already on screen.
@@ -8552,7 +8531,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const goToPage = (p: number) => {
  setPage(p);
  setAdRefreshKey((k) => k + 1);
- syncQueryParamsToUrl({ page: p > 1 ? String(p) : null });
+ // A page change is a history entry: Back returns to the previous page of
+ // this list, not to the page before the search.
+ syncQueryParamsToUrl({ page: p > 1 ? String(p) : null }, 'push');
  window.scrollTo({ top: 0, behavior: 'smooth' });
  };
 
@@ -12441,14 +12422,14 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const faqIsRemote = isFullyRemoteListing({ title: selectedJob.title, location: selectedJob.location });
  const faqIsTicino = detailJobCanton === 'TI';
  const faqCantonDisplay = getCantonDisplayName(detailJobCanton, locale);
- const faqSchema = buildJobPostingFacts(faqJobInput, locale, { fallbackUrl: detailPageUrl });
- const jobFaqPairs: JobFaqPair[] = buildJobPostingFaqPairs(faqSchema, {
+ const jobFaqPairs: JobFaqPair[] = jobDetailRuntime ? jobDetailRuntime.buildJobPostingFaqPairs(
+ jobDetailRuntime.buildJobPostingFacts(faqJobInput, locale, { fallbackUrl: detailPageUrl }), {
  locale,
  jobUrl: resolveJobApplicationUrl(selectedJob, detailPageUrl),
  cantonDisplay: faqCantonDisplay,
  isTicino: faqIsTicino,
  isRemote: faqIsRemote,
- });
+ }) : [];
  // City link is ALWAYS canton-semantic: /cerca-lavoro-<canton>/<città>/ for
  // EVERY canton (incl. TI) — never a foreign section (Zürich under
  // /cerca-lavoro-ticino/ is semantically wrong). Known municipality → canton
@@ -12482,11 +12463,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return Math.min(100, Math.round((assigned / original) * 100));
  })();
  const isSubheadBullet = (value: string) => /^(requisiti necessari|requisiti auspicati|required|preferred)$/i.test(String(value || '').trim());
- const locationSnapshot = getJobLocationSnapshot({
+ const locationSnapshot = jobPlaceRuntime?.getJobLocationSnapshot({
  location: selectedJob.location,
  addressLocality: selectedJob.addressLocality,
  postalCode: selectedJob.postalCode,
- });
+ }) ?? null;
  const isContactSection = (section: { id?: string; heading?: string }) => {
  const scope = `${String(section.id || '')} ${String(section.heading || '')}`.toLowerCase();
  return /contatt|contact|kontakt|coordina|referent/.test(scope);
@@ -13149,7 +13130,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  )}
- </article> <aside className="hidden lg:block lg:col-span-4"> <div className="sticky top-20 space-y-4"> <Callout status="accent" icon={<Briefcase size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.snapshotTitle')} </div> <div className="mt-3 space-y-2 text-xs text-subtle"> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.location')}</span> <div className="text-right"> <div className="font-semibold font-display text-strong"> {locationSnapshot?.locality || selectedJob.location} </div> {locationSnapshot?.postalCode && ( <div className="text-[11px] text-muted leading-tight mt-0.5"> {t('jobBoard.snapshot.postalCode')}: {locationSnapshot.postalCode} </div> )} </div> </div> {contractTranslationKey(selectedJob) && <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.contract')}</span> <span className="font-semibold font-display text-strong"> {t(contractTranslationKey(selectedJob)!)} </span> </div>} <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.published')}</span> <span className="font-semibold font-display text-strong">{daysSincePosted(selectedJob.displayPostingDate)}</span> </div> {locationSnapshot?.crossings && locationSnapshot.crossings.length > 0 && ( <div className="pt-2 border-t border-edge/60"> <div className="mb-1.5 text-xs font-semibold font-display uppercase tracking-wide text-muted"> {t('jobBoard.snapshot.borderCrossings')} </div> <div className="space-y-1"> {locationSnapshot.crossings.map((crossing) => ( <a key={crossing.id} href={buildPath({ activeTab: 'guida', guidaSubTab: 'border', borderCrossing: crossing.id, }, locale)} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2.5 min-h-[44px] lg:min-h-0 lg:py-1.5 bg-surface-alt hover:bg-surface-raised/50 text-body transition-colors" > <span className="font-medium font-display leading-tight">{crossing.name}</span> <ArrowUpRight className="w-3 h-3 text-muted" /> </a> ))} </div> </div> )} </div> </Callout> {canonicalContent.process.length > 0 && timelineSections.length === 0 && ( <Callout status="info" icon={<Calendar size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.process} </div> <ul className="mt-2 space-y-1.5 pl-4 list-disc marker:text-info "> {canonicalContent.process.map((item, i) => ( <li key={i} className="text-sm leading-relaxed text-subtle">{item}</li> ))} </ul> </Callout> )} <Callout status="success" icon={<Users size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.adviceTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.adviceDescription')} </p> <button onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-lg" > {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.adviceCta')} </button> </Callout> {relatedSearches.length > 0 && ( <Callout status="accent" icon={<Search size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.keywords} </div> <div className="mt-2 flex flex-wrap gap-2"> {relatedSearches.map((keyword, i) => { const searchHref = buildPath({ activeTab: 'job-board' as any, jobBoardCanton: JOB_BOARD_CANTON_AGGREGATE, jobSlug: buildSearchSlug(keyword, locale) }, locale); return ( <a key={i} href={searchHref} onClick={(e) => { e.preventDefault(); navigateToRelatedSearch(keyword); }} className="text-xs px-2.5 py-1.5 min-h-[44px] inline-flex items-center rounded-full bg-accent-subtle text-accent border border-accent-border" > {keyword} </a> ); })} </div> </Callout> )} {salaryEstimateWidget} {sectorContextWidget} <Suspense fallback={null}><PartnerRecommendations context="jobs" maxCards={1} /></Suspense> {isDesktopLg && ( <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_SIDEBAR.slot} adFormat={AD_SLOTS.JOBDETAIL_SIDEBAR.format} fullWidthResponsive className="mt-2" /> )}<Callout status="accent" icon={<Mail size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.publishTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.publishDescription', cantonI18n)} </p> <button onClick={onPostJob} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display border border-accent-border text-accent rounded-lg hover:bg-accent-subtle" > {t('jobBoard.publishCta')} </button> </Callout> </div> </aside> </div> {/* ── Right Rail (desktop xl only) ── */} <aside className={RAIL_ASIDE_CLASS_X}> <Suspense fallback={null}><ArticleRailAdStack side="right" onEmptyResolved={onRightEmptyResolved} /></Suspense> </aside> </div> {/* AdSense — job detail end multiplex */} <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.slot} adFormat={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.format} className="mt-6 mb-4" /> {relatedJobs.length > 0 && ( <section className="rounded-2xl border border-edge bg-surface p-5"> <h2 className="text-lg font-bold font-display text-heading mb-4">{t('jobBoard.relatedTitle')}</h2> <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"> {relatedJobs.flatMap((job, relIdx) => { const jobLogo = companyLogoUrl(job); const card = ( <div key={buildListingDedupKey(job)} className="relative"> <a ref={jobLinkRef} href={buildJobPath(job)} onClick={(e) => { if (selectedJob) { Analytics.trackJobMatchSimilarClick(selectedJob.slug || '', job.slug || '', describeSimilarJobMatchReason(selectedJob, job), relIdx); } openDetail(job, false, e); }} className="flex flex-col justify-center w-full h-full text-left rounded-xl border border-edge p-3 pr-12 hover:border-accent-border hover:bg-surface-raised/40 transition-colors" > <div className="flex items-start gap-3"> <div className="w-12 h-12 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0"> {jobLogo ? ( <img src={jobLogo} alt={`Logo ${job.company}`} className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" onError={handleCompanyLogoError} />
+ </article> <aside className="hidden lg:block lg:col-span-4"> {/* Painted once postal code and crossings are in (bounded wait): cards that are not visible yet cannot jump. */} <div className={`sticky top-20 space-y-4${jobDetailRuntimePending ? ' invisible' : ''}`}> <Callout status="accent" icon={<Briefcase size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.snapshotTitle')} </div> <div className="mt-3 space-y-2 text-xs text-subtle"> <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.location')}</span> <div className="text-right"> <div className="font-semibold font-display text-strong"> {locationSnapshot?.locality || selectedJob.location} </div> {locationSnapshot?.postalCode && ( <div className="text-[11px] text-muted leading-tight mt-0.5"> {t('jobBoard.snapshot.postalCode')}: {locationSnapshot.postalCode} </div> )} </div> </div> {contractTranslationKey(selectedJob) && <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.contract')}</span> <span className="font-semibold font-display text-strong"> {t(contractTranslationKey(selectedJob)!)} </span> </div>} <div className="flex items-center justify-between gap-2"> <span>{t('jobBoard.snapshot.published')}</span> <span className="font-semibold font-display text-strong">{daysSincePosted(selectedJob.displayPostingDate)}</span> </div> {locationSnapshot?.crossings && locationSnapshot.crossings.length > 0 && ( <div className="pt-2 border-t border-edge/60"> <div className="mb-1.5 text-xs font-semibold font-display uppercase tracking-wide text-muted"> {t('jobBoard.snapshot.borderCrossings')} </div> <div className="space-y-1"> {locationSnapshot.crossings.map((crossing) => ( <a key={crossing.id} href={buildPath({ activeTab: 'guida', guidaSubTab: 'border', borderCrossing: crossing.id, }, locale)} className="flex items-center justify-between gap-2 rounded-lg px-2 py-2.5 min-h-[44px] lg:min-h-0 lg:py-1.5 bg-surface-alt hover:bg-surface-raised/50 text-body transition-colors" > <span className="font-medium font-display leading-tight">{crossing.name}</span> <ArrowUpRight className="w-3 h-3 text-muted" /> </a> ))} </div> </div> )} </div> </Callout> {canonicalContent.process.length > 0 && timelineSections.length === 0 && ( <Callout status="info" icon={<Calendar size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.process} </div> <ul className="mt-2 space-y-1.5 pl-4 list-disc marker:text-info "> {canonicalContent.process.map((item, i) => ( <li key={i} className="text-sm leading-relaxed text-subtle">{item}</li> ))} </ul> </Callout> )} <Callout status="success" icon={<Users size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.adviceTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.adviceDescription')} </p> <button onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display bg-success-strong hover:bg-success-strong-hover text-on-accent rounded-lg" > {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.adviceCta')} </button> </Callout> {relatedSearches.length > 0 && ( <Callout status="accent" icon={<Search size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {canonicalCopy.keywords} </div> <div className="mt-2 flex flex-wrap gap-2"> {relatedSearches.map((keyword, i) => { const searchHref = buildPath({ activeTab: 'job-board' as any, jobBoardCanton: JOB_BOARD_CANTON_AGGREGATE, jobSlug: buildSearchSlug(keyword, locale) }, locale); return ( <a key={i} href={searchHref} onClick={(e) => { e.preventDefault(); navigateToRelatedSearch(keyword); }} className="text-xs px-2.5 py-1.5 min-h-[44px] inline-flex items-center rounded-full bg-accent-subtle text-accent border border-accent-border" > {keyword} </a> ); })} </div> </Callout> )} {salaryEstimateWidget} {sectorContextWidget} <Suspense fallback={null}><PartnerRecommendations context="jobs" maxCards={1} /></Suspense> {isDesktopLg && ( <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_SIDEBAR.slot} adFormat={AD_SLOTS.JOBDETAIL_SIDEBAR.format} fullWidthResponsive className="mt-2" /> )}<Callout status="accent" icon={<Mail size={15} />} className="rounded-xl"> <div className="text-sm font-bold font-display text-heading"> {t('jobBoard.publishTitle')} </div> <p className="mt-2 text-sm leading-relaxed text-subtle"> {t('jobBoard.publishDescription', cantonI18n)} </p> <button onClick={onPostJob} className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] text-sm font-semibold font-display border border-accent-border text-accent rounded-lg hover:bg-accent-subtle" > {t('jobBoard.publishCta')} </button> </Callout> </div> </aside> </div> {/* ── Right Rail (desktop xl only) ── */} <aside className={RAIL_ASIDE_CLASS_X}> <Suspense fallback={null}><ArticleRailAdStack side="right" onEmptyResolved={onRightEmptyResolved} /></Suspense> </aside> </div> {/* AdSense — job detail end multiplex */} <AdSenseBanner adSlot={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.slot} adFormat={AD_SLOTS.JOBDETAIL_END_MULTIPLEX.format} className="mt-6 mb-4" /> {relatedJobs.length > 0 && ( <section className="rounded-2xl border border-edge bg-surface p-5"> <h2 className="text-lg font-bold font-display text-heading mb-4">{t('jobBoard.relatedTitle')}</h2> <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"> {relatedJobs.flatMap((job, relIdx) => { const jobLogo = companyLogoUrl(job); const card = ( <div key={buildListingDedupKey(job)} className="relative"> <a ref={jobLinkRef} href={buildJobPath(job)} onClick={(e) => { if (selectedJob) { Analytics.trackJobMatchSimilarClick(selectedJob.slug || '', job.slug || '', describeSimilarJobMatchReason(selectedJob, job), relIdx); } openDetail(job, false, e); }} className="flex flex-col justify-center w-full h-full text-left rounded-xl border border-edge p-3 pr-12 hover:border-accent-border hover:bg-surface-raised/40 transition-colors" > <div className="flex items-start gap-3"> <div className="w-12 h-12 rounded-lg bg-surface-raised flex items-center justify-center overflow-hidden border border-edge shrink-0"> {jobLogo ? ( <img src={jobLogo} alt={`Logo ${job.company}`} className="w-8 h-8 object-contain" width={32} height={32} loading="lazy" onError={handleCompanyLogoError} />
  ) : (
  <Building2 className="w-5 h-5 text-muted" />
  )}
@@ -13964,7 +13945,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {resultsResolving
  ? t('jobBoard.loadingResults')
  : isMobile && filteredJobs.length > 0
- ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(listedJobs.length) })
+ ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(filteredJobs.length) })
  : t('jobBoard.resultsCount', { count: String(filteredJobs.length) })}
  </p>
  <label className="flex items-center gap-2 text-xs sm:text-sm text-muted sm:ml-auto">
@@ -14295,7 +14276,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  )}
  <li>
  <a
- href={locale === 'it' ? '/' : `/${locale}/`}
+ href={buildPath({ activeTab: 'stats', statsSubTab: 'salary-compare' }, locale)}
  className="inline-flex items-center gap-2 text-xs text-subtle hover:text-accent transition-colors no-underline py-1"
  >
  <Calculator className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

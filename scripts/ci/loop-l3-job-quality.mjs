@@ -755,18 +755,40 @@ function writeResult(reportDir, { verdict, issued, actionsWritten, quarantineWri
   return file;
 }
 
-function issueBody(verdict, decision) {
+function issueEvidence(verdict, outcome) {
+  const { snapshot, candidates } = verdict;
+  const handoffObserved = outcome.status === 'observed' && outcome.independent;
+  const freshnessOnly = handoffObserved && snapshot?.staleSummaryIssueCount > 0;
+  const status = freshnessOnly
+    ? 'Aggiornamento delle sorgenti incompleto; handoff osservato con evidenza indipendente.'
+    : `Qualità delle offerte: ${verdict.quality}; esito canonico dell’handoff: ${outcome.status}.`;
+  const actions = [];
+  if (snapshot?.staleSummaries > 0) {
+    actions.push('Verificare le sorgenti non aggiornate e correggere la causa del mancato aggiornamento prima di considerare freschi i riepiloghi.');
+  }
+  if (candidates.length > 0) {
+    actions.push('Mantenere le offerte candidate alla quarantena nella quarantena runner-local e correggere il parser o l’assembler con una regressione.');
+  }
+  if (!handoffObserved) {
+    actions.push('Verificare i controlli indicati nel motivo e la misura indipendente eligibleJobSessions/validHandoffs prima di usare il tasso di handoff.');
+  }
+  return { status, actions };
+}
+
+function issueBody(verdict, decision, outcome, evidence) {
   return [
-    'L3 ha trovato offerte che non possono essere dichiarate applicabili con un handoff verificato.',
+    evidence.status,
     '',
     `- Source: ${verdict.sourcePath}`,
     `- Quality: ${verdict.quality}`,
     `- Reason: ${verdict.reason}`,
     `- Inspected jobs: ${verdict.snapshot?.jobsInspected ?? 'n/a'}`,
     `- Invalid jobs: ${verdict.snapshot?.invalidJobs ?? 'n/a'}`,
+    `- Handoff outcome: ${outcome.status}`,
     `- Decision: ${decision.decision} / ${decision.actionClass}`,
     '',
-    'Azione sicura: mantenere le offerte invalide in quarantena runner-local, correggere il parser/assembler in una PR con regressione e collegare l’export eligibleJobSessions/validHandoffs prima di contare application. Un redirect, un click o il conteggio dei job non è una candidatura inviata.',
+    ...evidence.actions,
+    'Un redirect, un click o il conteggio dei job non è una candidatura inviata.',
     '',
     'Comando di verifica: `node scripts/ci/loop-l3-job-quality.mjs --json --dry-run`',
   ].join('\n');
@@ -903,14 +925,17 @@ export async function runL3({
   }
   let issued = false;
   if (issue && !verdict.ok) {
+    const evidence = issueEvidence(verdict, outcome);
+    // The title is the existing tracker identity. Put current evidence first
+    // in the reason so the tracker can update without replacing that issue.
     await createIssueImpl({
       title: ISSUE_TITLE,
-      description: issueBody(verdict, decision),
+      description: issueBody(verdict, decision, outcome, evidence),
       priority: 2,
       labels: ['monitoring', 'jobs', 'loop-l3'],
       workflow: ISSUE_WORKFLOW,
       loopId: LOOP_ID,
-      reason: verdict.reason,
+      reason: `${evidence.status} ${verdict.reason}`,
       loopTitles: [ISSUE_TITLE],
     });
     issued = true;

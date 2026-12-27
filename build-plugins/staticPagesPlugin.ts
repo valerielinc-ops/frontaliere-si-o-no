@@ -277,6 +277,15 @@ import { SECTOR_HUB_KEYS, SECTOR_HUB_SLUG, type SectorHubKey } from './jobSector
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
 import { CITY_HUB_KEYS, CITY_HUB_DISPLAY_NAME, buildCityHubPath } from './cityJobsHub';
 import { careerDiscoveryLinks, localizeHomeShell } from './shared/localeHomeShell';
+import {
+ CALCULATOR_SCOPE_NOTICE_CLASS,
+ CALCULATOR_SCOPE_NOTICE_ID,
+ CALCULATOR_SCOPE_NOTICE_TEST_ID,
+} from '../services/staticFallbackHandoff';
+import itCalculator from '../services/locales/it-calculator';
+import enCalculator from '../services/locales/en-calculator';
+import deCalculator from '../services/locales/de-calculator';
+import frCalculator from '../services/locales/fr-calculator';
 
 // ── SPA shell <title> handling ────────────────────────────────────────
 // Universal rule: keep the source headline in page content; the SERP title is
@@ -478,8 +487,6 @@ const ARTICLES_INDEX_RX = /\/(articoli-frontaliere|frontier-articles|grenzgaenge
 const SVIZZERA_ARTICLES_INDEX_RX = /\/(articoli-svizzera|swiss-articles|schweiz-artikel|articles-suisse)\/?$/;
 
 const STATIC_OVERLAY_HUB_CHROME: Record<string, StaticOverlayHubChrome> = {
- '/guida-frontaliere/lamal-frontalieri/': { hubKey: 'confronti', activeSubTab: 'health' },
- '/guida-frontaliere/tassa-salute-frontalieri/': { hubKey: 'confronti', activeSubTab: 'health' },
  '/vita-in-ticino/outlet-svizzera-fox-town-mendrisio/': { hubKey: 'vita', activeSubTab: 'living-ch' },
  '/vita-in-ticino/ponti-2026-ticino/': { hubKey: 'vita', activeSubTab: 'living-ch' },
  '/vita-in-ticino/vacanze-scolastiche-ticino-2026/': { hubKey: 'vita', activeSubTab: 'living-ch' },
@@ -499,10 +506,12 @@ const STATIC_OVERLAY_HUB_CHROME: Record<string, StaticOverlayHubChrome> = {
  '/fr/trouver-emploi-tessin/': { hubKey: 'job-board', activeSubTab: 'jobs' },
 };
 
-function lookupStaticOverlayHubChrome(canonicalPath: string): StaticOverlayHubChrome | null {
+export function lookupStaticOverlayHubChrome(canonicalPath: string): StaticOverlayHubChrome | null {
  const normalized = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
  const explicit = STATIC_OVERLAY_HUB_CHROME[normalized];
  if (explicit) return explicit;
+ // The guide dossiers are guida routes: the app draws that bar above them.
+ if (isGuideDossierStaticArticlePath(normalized)) return { hubKey: 'guida', activeSubTab: 'first-day' };
  // Every /calcola-stipendio/* scenario page (and locale equivalents) renders
  // through `buildSalaryLandingBody` as a staticOverlay route — emit the body
  // OUTSIDE `#root` so React hydration keeps the SEO-landing template visible.
@@ -1212,7 +1221,18 @@ function buildHomepageBreadcrumbJsonLd(locale: HpSeoLocale): string {
  });
 }
 
+const HOME_CALCULATOR_TRANSLATIONS = {
+ it: itCalculator, en: enCalculator, de: deCalculator, fr: frCalculator,
+};
+
 export function injectHomepageSeoContent(html: string, locale: HpSeoLocale): string {
+ // Localized roots can mirror an already-rendered Italian root. Replace both
+ // the template marker and an earlier notice so each locale has one copy.
+ const notice = esc(HOME_CALCULATOR_TRANSLATIONS[locale]['calculator.regimeScope.notice']);
+ html = html.replace(
+  new RegExp(`<(template|p) id="${CALCULATOR_SCOPE_NOTICE_ID}"[^>]*>[^<]*</\\1>`),
+  () => `<p id="${CALCULATOR_SCOPE_NOTICE_ID}" class="${CALCULATOR_SCOPE_NOTICE_CLASS}" data-testid="${CALCULATOR_SCOPE_NOTICE_TEST_ID}">${notice}</p>`,
+ );
  // Inject only once: skip if already present. An older incremental artifact
  // can already carry the SEO block without the directory rail, so repair that
  // specific missing sibling before returning instead of treating the marker
@@ -6613,11 +6633,6 @@ ${staticHubMainHtml}${isJobBoardHub ? '' : railGridClose}
  <div id="footer-root"></div>`
  : isBareArticleIndex
    ? `${rootShell(hasSpaBundle)}
- ${railGridOpen}
- <main class="seo-static-content">${rootHtml}</main>${railGridClose}
- <div id="footer-root"></div>`
-   : isGuideDossierStaticArticlePath(canonicalPath)
-     ? `${rootShell(hasSpaBundle)}
  ${railGridOpen}
  <main class="seo-static-content">${rootHtml}</main>${railGridClose}
  <div id="footer-root"></div>`

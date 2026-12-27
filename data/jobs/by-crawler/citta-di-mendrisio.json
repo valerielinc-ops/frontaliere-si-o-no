@@ -1,7 +1,7 @@
 {
   "crawlerKey": "citta-di-mendrisio",
-  "assembledAt": "2026-12-26T22:31:12.081Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T10:38:02.532Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "url": "https://mendrisio.ch/downloadConcorsiPdf?uuid=95457070-9745-4dcf-9ebc-01be0cdc7d60",
@@ -37,7 +37,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:03.132Z",
+      "crawledAt": "2026-12-27T10:37:55.990Z",
       "validThrough": "2027-01-04T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -119,16 +119,16 @@
       "slug": "stagista-52-settimane-mendrisio",
       "slugByLocale": {
         "it": "stagista-52-settimane-mendrisio",
-        "en": "stagista-52-settimane-mendrisio",
-        "de": "stagista-52-settimane-mendrisio",
-        "fr": "stagista-52-settimane-mendrisio"
+        "en": "intern-52-weeks-citta-di-mendrisio-mendrisio",
+        "de": "praktikant-52-wochen-citta-di-mendrisio-mendrisio",
+        "fr": "stagiaire-52-semaines-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "admin",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:03.110Z",
+      "crawledAt": "2026-12-27T10:37:55.903Z",
       "validThrough": "2027-01-04T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -172,16 +172,16 @@
         "en": [
           "stagista-52-settimane-citta-di-mendrisio-mendrisio",
           "stagist-52-weeks-citta-di-mendrisio-mendrisio",
-          "intern-52-weeks-citta-di-mendrisio-mendrisio"
+          "stagista-52-settimane-mendrisio"
         ],
         "de": [
           "stagista-52-settimane-citta-di-mendrisio-mendrisio",
           "stagist-52-wochen-citta-di-mendrisio-mendrisio",
-          "praktikant-52-wochen-citta-di-mendrisio-mendrisio"
+          "stagista-52-settimane-mendrisio"
         ],
         "fr": [
           "stagista-52-settimane-citta-di-mendrisio-mendrisio",
-          "stagiaire-52-semaines-citta-di-mendrisio-mendrisio"
+          "stagista-52-settimane-mendrisio"
         ]
       },
       "previousSlugs": [
@@ -227,7 +227,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:03.060Z",
+      "crawledAt": "2026-12-27T10:37:55.973Z",
       "validThrough": "2027-01-04T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -316,16 +316,16 @@
       "slug": "apprendisti-afc-impiegati-di-commercio-mendrisio",
       "slugByLocale": {
         "it": "apprendisti-afc-impiegati-di-commercio-mendrisio",
-        "en": "apprendisti-afc-impiegati-di-commercio-mendrisio",
-        "de": "apprendisti-afc-impiegati-di-commercio-mendrisio",
-        "fr": "apprendisti-afc-impiegati-di-commercio-mendrisio"
+        "en": "afc-apprentices-commercial-employees-citta-di-mendrisio-mendrisio",
+        "de": "afc-lehrlinge-fur-kaufmannische-angestellte-citta-di-mendrisio-mendrisio",
+        "fr": "apprentis-afc-employes-commerciaux-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:03.024Z",
+      "crawledAt": "2026-12-27T10:37:56.018Z",
       "validThrough": "2027-01-04T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -361,24 +361,21 @@
       "previousSlugsByLocale": {
         "en": [
           "afc-businesses-citta-di-mendrisio-mendrisio",
-          "afc-apprentices-commercial-employees-citta-di-mendrisio-mendrisio"
+          "apprendisti-afc-impiegati-di-commercio-mendrisio"
         ],
         "de": [
           "afc-unternehmen-citta-di-mendrisio-mendrisio",
-          "afc-lehrlinge-fur-kaufmannische-angestellte-citta-di-mendrisio-mendrisio"
+          "apprendisti-afc-impiegati-di-commercio-mendrisio"
         ],
         "fr": [
           "entreprises-afc-citta-di-mendrisio-mendrisio",
-          "apprentis-afc-employes-commerciaux-citta-di-mendrisio-mendrisio"
+          "apprendisti-afc-impiegati-di-commercio-mendrisio"
         ]
       },
       "previousSlugs": [
         "afc-businesses-citta-di-mendrisio-mendrisio",
         "afc-unternehmen-citta-di-mendrisio-mendrisio",
-        "entreprises-afc-citta-di-mendrisio-mendrisio",
-        "afc-apprentices-commercial-employees-citta-di-mendrisio-mendrisio",
-        "afc-lehrlinge-fur-kaufmannische-angestellte-citta-di-mendrisio-mendrisio",
-        "apprentis-afc-employes-commerciaux-citta-di-mendrisio-mendrisio"
+        "entreprises-afc-citta-di-mendrisio-mendrisio"
       ],
       "requirementsByLocale": {}
     },
@@ -416,7 +413,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:02.989Z",
+      "crawledAt": "2026-12-27T10:37:56.029Z",
       "validThrough": "2027-02-26T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -505,16 +502,16 @@
       "slug": "apprendista-afc-informatico-in-gestione-infrastrutture-mendrisio",
       "slugByLocale": {
         "it": "apprendista-afc-informatico-in-gestione-infrastrutture-mendrisio",
-        "en": "apprendista-afc-informatico-in-gestione-infrastrutture-mendrisio",
-        "de": "apprendista-afc-informatico-in-gestione-infrastrutture-mendrisio",
-        "fr": "apprendista-afc-informatico-in-gestione-infrastrutture-mendrisio"
+        "en": "apprentice-afc-informatico-in-management-infrastrutture-citta-di-mendrisio-mendrisio",
+        "de": "lernende-r-afc-informatico-in-verwaltung-infrastrutture-citta-di-mendrisio-mendrisio",
+        "fr": "apprenti-e-afc-informatico-in-gestion-infrastrutture-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:02.948Z",
+      "crawledAt": "2026-12-27T10:37:55.955Z",
       "validThrough": "2027-02-26T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -550,24 +547,21 @@
       "previousSlugsByLocale": {
         "en": [
           "it-apprentice-afc-in-infrastructure-management-citta-di-mendrisio-mendrisio",
-          "apprentice-afc-informatico-in-management-infrastrutture-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-informatico-in-gestione-infrastrutture-mendrisio"
         ],
         "de": [
           "afc-lehrling-informatik-infrastrukturbetrieb-citta-di-mendrisio-mendrisio",
-          "lernende-r-afc-informatico-in-verwaltung-infrastrutture-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-informatico-in-gestione-infrastrutture-mendrisio"
         ],
         "fr": [
           "apprenti-afc-informaticien-gestion-d-infrastructures-citta-di-mendrisio-mendrisio",
-          "apprenti-e-afc-informatico-in-gestion-infrastrutture-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-informatico-in-gestione-infrastrutture-mendrisio"
         ]
       },
       "previousSlugs": [
         "it-apprentice-afc-in-infrastructure-management-citta-di-mendrisio-mendrisio",
         "afc-lehrling-informatik-infrastrukturbetrieb-citta-di-mendrisio-mendrisio",
-        "apprenti-afc-informaticien-gestion-d-infrastructures-citta-di-mendrisio-mendrisio",
-        "apprentice-afc-informatico-in-management-infrastrutture-citta-di-mendrisio-mendrisio",
-        "lernende-r-afc-informatico-in-verwaltung-infrastrutture-citta-di-mendrisio-mendrisio",
-        "apprenti-e-afc-informatico-in-gestion-infrastrutture-citta-di-mendrisio-mendrisio"
+        "apprenti-afc-informaticien-gestion-d-infrastructures-citta-di-mendrisio-mendrisio"
       ],
       "requirementsByLocale": {}
     },
@@ -605,7 +599,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:02.718Z",
+      "crawledAt": "2026-12-27T10:37:56.008Z",
       "validThrough": "2027-02-26T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",

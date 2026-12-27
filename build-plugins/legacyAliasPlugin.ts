@@ -257,7 +257,7 @@ function bridgeKindForCohort(cohort: string): BridgePageKind {
   return 'generic';
 }
 
-function renderPage(entry: AliasEntry, distDir: string): string {
+export function renderPage(entry: AliasEntry, distDir: string): string {
   const locale = entry.locale;
   const copy = COPY[locale];
   const block = entry.kind === 'matched' ? copy.matched : copy.unmatched;
@@ -301,6 +301,11 @@ function renderPage(entry: AliasEntry, distDir: string): string {
     bodyHtml,
     distDir,
     seoMainClass: 'cluster-seo-prose',
+    // A matched station alias rewrites the URL to the city's page before the app
+    // starts, and the app draws that page's bar above this body.
+    hubChrome: entry.kind === 'matched' && bridgeKind === 'fuel-station'
+      ? { hubKey: 'stats', activeSubTab: 'fuel-prices' }
+      : undefined,
   });
 }
 

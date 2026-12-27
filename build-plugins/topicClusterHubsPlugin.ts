@@ -627,6 +627,7 @@ ${renderTopicNav(locale, section, topicKey, eligible)}`;
     jsonLdScripts: [JSON.stringify(breadcrumbLd), JSON.stringify(collectionLd)],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'blog', activeSubTab: section },
   });
 
   // Counted on the page's own content, not on the full document: the shell
@@ -681,6 +682,7 @@ ${renderTopicNav(locale, section, topicKey, eligible)}`;
     extraHeadHtml: topicPaginationNoindexMarker(page),
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'blog', activeSubTab: section },
   });
 
   return { urlPath, html, wordCount: countHtmlBodyWords(body), indexable: false };
@@ -811,6 +813,7 @@ ${tiles}
     jsonLdScripts: [JSON.stringify(breadcrumbLd), JSON.stringify(collectionLd)],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'blog', activeSubTab: section },
   });
 
   return { urlPath, html, wordCount, indexable };

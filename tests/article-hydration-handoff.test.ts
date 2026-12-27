@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
+  adoptCalculatorScopeNotice,
   adoptStaticFallbackIntoRoot,
+  CALCULATOR_SCOPE_NOTICE_ID,
   afterRootCrossfade,
   pendingArticleSlug,
   isStaticArticleReadyForTakeover,
@@ -157,7 +159,7 @@ describe('frontaliere article first-render work', () => {
     expect(shouldKeepStaticFallbackOutsideRoot({ ...route, staticOverlay: true }, 'job-board', true)).toBe(false);
     expect(entrySource).toContain("fallback?.classList.contains('job-board-static-content')");
     expect(entrySource).toContain('keepJobBoardOutsideRoot: keepJobBoardSnapshotOutsideRoot');
-    expect(appSource).toContain('onInitialContentReady={markJobBoardSnapshotReady}');
+    expect(appSource).not.toContain('onInitialContentReady=');
     expect(appSource).toContain('keepJobBoardOutsideRoot: keepJobBoardSnapshotOutsideRoot');
     expect(appSource).toContain('staticSnapshotOwnsBody = articleStaticFallback || cantonTopicStaticFallback || jobBoardStaticFallback');
     expect(appSource).toContain('fallback={staticSnapshotOwnsBody ? null : <StaticPagePending fallback={<LazyFallback />} />}');
@@ -165,9 +167,8 @@ describe('frontaliere article first-render work', () => {
     expect(appSource).toContain('{(!jobBoardStaticFallback || jobBoardSnapshotEngaged) && <SafeLazy boundary="job-save-mount"><JobSaveMount /></SafeLazy>}');
     expect(appSource).toContain("const [jobBoardSnapshotEngaged, setJobBoardSnapshotEngaged] = useState(false);");
     expect(appSource).toContain("const events = ['pointerdown', 'wheel', 'keydown'] as const;");
-    expect(jobBoardSource).toContain('onInitialContentReady?.()');
-    // Unasked, the board takes the page only at the top; asked, from anywhere.
-    expect(appSource).toContain('if (mayReleaseJobBoardSnapshotUnasked(window.scrollY)) setJobBoardSnapshotReadyPath(contextualPath);');
+    expect(jobBoardSource).toContain('onInitialContentReady();');
+    expect(jobBoardSource).toMatch(/\|\|\s*page\s*>\s*1\s*\|\|\s*pendingListReturnRef\.current\b/);
     expect(appSource).toContain('onBoardRequested={openJobBoardFromSnapshot}');
     expect(appSource).toContain('snapshotReleased={jobBoardSnapshotReadyPath === contextualPath}');
     expect(appSource).toContain('{jobBoardStaticFallback && <JobBoardSnapshotActions onOpen={openJobBoardFromSnapshot}');
@@ -494,4 +495,20 @@ describe('the verdict of the live handoff probe', () => {
       'the SPA never settled on its own copy within the time limit',
     ]);
   });
+});
+
+it('keeps the first-painted calculator notice when the loading shell leaves', () => {
+  const shell = document.createElement('div');
+  const notice = document.createElement('p');
+  notice.id = CALCULATOR_SCOPE_NOTICE_ID;
+  notice.textContent = 'Calculator scope';
+  shell.append(notice);
+  const root = document.createElement('div');
+  const host = document.createElement('div');
+  host.setAttribute('data-calculator-scope-host', '');
+  root.append(host);
+  adoptCalculatorScopeNotice(shell, root);
+  expect(shell.childElementCount).toBe(0);
+  expect(host.firstElementChild).toBe(notice);
+  expect(host.childElementCount).toBe(1);
 });

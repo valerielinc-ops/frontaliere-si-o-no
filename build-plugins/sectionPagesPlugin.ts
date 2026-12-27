@@ -1079,6 +1079,7 @@ function renderSectionPage(opts: {
     jsonLdScripts: [breadcrumbLd, collectionLd],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'blog', activeSubTab: 'frontaliere' },
   });
 
   return { urlPath, html };

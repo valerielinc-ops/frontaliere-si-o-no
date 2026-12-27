@@ -86,6 +86,7 @@ import { adSlotHtml } from './lib/adSlotHtml';
 import { CALC_HREF } from './shared/calcHref';
 import {
   formatLatestPostingSentence,
+  showsLaterUndatedDay,
   latestReportedPostingDay,
   renderLatestPostingKicker,
 } from './shared/latestPostingDate';
@@ -483,7 +484,7 @@ function buildClusterOpeningsParagraph(
   );
   const placeNames = formatNameList(places, conjunction);
   const day = latestReportedPostingDay(jobs);
-  const latest = day ? ` ${formatLatestPostingSentence(day, locale)}.` : '';
+  const latest = day ? ` ${formatLatestPostingSentence(day, locale, showsLaterUndatedDay(jobs, day))}.` : '';
   const one = count === 1;
   const singlePlace = places.length === 1;
   const more = employers.length > 3;

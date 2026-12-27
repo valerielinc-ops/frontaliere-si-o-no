@@ -104,6 +104,8 @@ function resolve({
   publisherArtifacts = {},
   publisherJobs = {},
   sourceArtifactExpired = false,
+  wholeSite = '',
+  planned = [],
 }: {
   withCreated: unknown[];
   withoutCreated: unknown[];
@@ -114,6 +116,9 @@ function resolve({
   publisherArtifacts?: Record<string, boolean>;
   publisherJobs?: Record<string, unknown>;
   sourceArtifactExpired?: boolean;
+  wholeSite?: string;
+  /** Build che hanno lasciato pagine scadute alla copia pubblicata. */
+  planned?: number[];
 }) {
   const dir = mkdtempSync(path.join(sandbox, 'case-'));
   const bin = path.join(dir, 'bin');
@@ -142,6 +147,11 @@ function resolve({
   for (const [id, expired] of Object.entries(publisherArtifacts)) {
     writeFileSync(path.join(dir, `artifacts-${id}.json`), JSON.stringify(artifact(Number(id), expired)));
   }
+  for (const id of planned) {
+    const file = path.join(dir, `artifacts-${id}.json`);
+    const { artifacts } = JSON.parse(readFileSync(file, 'utf8'));
+    writeFileSync(file, JSON.stringify({ artifacts: [...artifacts, { id: id * 10 + 1, name: 'expired-archive-plan', expired: false, created_at: isoDaysAgo(1) }] }));
+  }
   for (const [id, jobs] of Object.entries(publisherJobs)) {
     writeFileSync(path.join(dir, `jobs-${id}.json`), JSON.stringify(jobs));
   }
@@ -168,6 +178,7 @@ function resolve({
       INPUT_RUN_ID: runId,
       INPUT_OUTPUT_DIR: path.join(dir, 'out'),
       INPUT_EXPECTED_SHA: '',
+      INPUT_WHOLE_SITE: wholeSite,
       GITHUB_OUTPUT: output,
     },
   });
@@ -209,6 +220,35 @@ describe('fetch-pages-artifact: elenco delle run con finestra created', () => {
     // anche se la risposta lo porta in seconda posizione.
     expect(result.log.indexOf('  3001\t')).toBeLessThan(result.log.indexOf('  3002\t'));
     expect(result.log.indexOf('  3002\t')).toBeLessThan(result.log.indexOf('  3003\t'));
+  });
+
+  it('whole-site: salta le build che hanno lasciato pagine scadute alla copia pubblicata', () => {
+    const built = [run(4003, 0.1), run(4002, 0.5), run(4001, 1)];
+    const published = built.map(({ id, head_sha: sha }) => ({
+      databaseId: id + 1000,
+      displayTitle: `Publish Pages build ${id} @ ${sha}`,
+      createdAt: isoDaysAgo(0.1),
+      headBranch: 'main',
+      status: 'completed',
+      conclusion: 'success',
+    }));
+    const options = {
+      withCreated: built,
+      withoutCreated: [],
+      sourceArtifactExpired: true,
+      publisherRuns: published,
+      publisherArtifacts: { 5001: false, 5002: false, 5003: false },
+      planned: [4003, 4002],
+    };
+    expect(resolve(options).outputs).toContain('run-id=5003');
+    const whole = resolve({ ...options, wholeSite: 'true' });
+    expect(whole.status, whole.log).toBe(0);
+    expect(whole.outputs).toContain('run-id=5001');
+    expect(whole.log).toMatch(/run 5003 .*its build 4003 left expired pages/);
+    // Nessuna completa: si ferma, non ripiega su una parziale.
+    const none = resolve({ ...options, planned: [4001, 4002, 4003], wholeSite: 'true' });
+    expect(none.status).toBe(1);
+    expect(none.outputs).toBe('');
   });
 
   it('risolve l\'artifact del publisher associato a una build senza Pages artifact', () => {
@@ -474,6 +514,22 @@ describe('la finestra created segue la retention dichiarata in deploy-publish.ym
   it('deploy-publish.yml dichiara la retention di github-pages', () => {
     expect(uploads).toHaveLength(1);
     expect(retention).toMatch(/^\d+$/);
+  });
+
+  // L'API smette di elencare un artifact oltre la retention: senza il piano una
+  // build corta passerebbe per una dell'intero sito finché il suo si scarica.
+  it('il piano della build corta dura più di ciò che si pubblica o si controlla da quella build', () => {
+    const steps = [DEPLOY_PATH, PUBLISH_PATH].flatMap((file) => Object.values((yaml.load(readFileSync(path.join(ROOT, file), 'utf8')) as typeof publisher).jobs)
+      .flatMap((job) => job.steps ?? []));
+    const days = (name: RegExp) => steps.filter((step) => name.test(String(step.with?.name)) && 'retention-days' in (step.with ?? {}))
+      .map((step) => Number(step.with!['retention-days']));
+    const plan = days(/^expired-archive-plan/);
+    expect(plan).toHaveLength(2);
+    const read = days(/^(github-pages$|jobs-master-|sitemap-page-manifest-|section-page-manifest-|sitemaps-|locale-dist-|shard-batch-)/);
+    expect(read.length).toBeGreaterThan(8);
+    // La pubblicazione carica i suoi anche un giorno dopo il piano.
+    expect(Math.min(...plan)).toBeGreaterThanOrEqual(Number(retention) + 1);
+    expect(Math.min(...plan)).toBeGreaterThanOrEqual(Math.max(...read) + 1);
   });
 
   it.each([ACTION_PATH, MEASURE_PATH])('%s usa la stessa retention', (file) => {

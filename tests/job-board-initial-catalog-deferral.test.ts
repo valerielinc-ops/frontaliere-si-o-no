@@ -7,6 +7,7 @@ const JOB_BOARD_SOURCE = fs.readFileSync(path.join(ROOT, 'components/community/J
 
 describe('job-board catalog loading after the first listing paint', () => {
   it('schedules the authoritative shard after the first-page paint, independently of interaction', () => {
+    // Except the national one on a phone under the static listing: see below.
     const runStart = JOB_BOARD_SOURCE.indexOf('const run = async (): Promise<void> => {');
     const runEnd = JOB_BOARD_SOURCE.indexOf('// On a seeded detail page', runStart);
     const run = JOB_BOARD_SOURCE.slice(runStart, runEnd);
@@ -38,6 +39,15 @@ describe('job-board catalog loading after the first listing paint', () => {
     expect(JOB_BOARD_SOURCE).toContain('if (jobBoardInteractionSeenRef.current)');
   });
 
+  it('holds only the national catalog, and only while the static listing owns the page', () => {
+    const app = fs.readFileSync(path.join(ROOT, 'App.tsx'), 'utf8');
+    expect(app).toContain('snapshotOwnsBody={jobBoardStaticFallback}');
+    expect(JOB_BOARD_SOURCE).toContain('const catalogAwaitsReader = snapshotOwnsBody && deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved;');
+    expect(JOB_BOARD_SOURCE).toContain('if (targetCanton === AGGREGATE_CANTON_CODE && catalogAwaitsReaderRef.current) await waitForCatalogDemand();');
+    // A dependency of the load effect would restart the whole load.
+    expect(JOB_BOARD_SOURCE).toContain('}, [locale, initialFilterCanton, catalogAttempt]);');
+  });
+
   it('releases the catalog after the triggering input has a paint opportunity', () => {
     const noteStart = JOB_BOARD_SOURCE.indexOf('const noteJobBoardInteraction = useCallback');
     const noteEnd = JOB_BOARD_SOURCE.indexOf('useEffect(() => {', noteStart);
@@ -59,16 +69,9 @@ describe('job-board catalog loading after the first listing paint', () => {
     expect(JOB_BOARD_SOURCE).toMatch(/fullLoadPending && \(activeFilterCount > 0 \|\| salaryRangeFilter\.min !== null\)/);
   });
 
-  it('keeps the external static page until non-empty listing results are renderable', () => {
-    const readinessStart = JOB_BOARD_SOURCE.indexOf('const initialContentReadyRef = useRef(false)');
-    const readinessEnd = JOB_BOARD_SOURCE.indexOf('// The canonical unfiltered TI/aggregate listing', readinessStart);
-    const readiness = JOB_BOARD_SOURCE.slice(readinessStart, readinessEnd);
-
-    expect(JOB_BOARD_SOURCE).toContain('onInitialContentReady?: () => void');
-    expect(readiness).toContain('(deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved)');
-    expect(readiness).toContain('|| fullLoadPending');
-    expect(readiness).toContain('[deferJobBoardCatalogUntilInteraction, fullLoadPending, jobBoardInteractionObserved, jobs.length, jobsLoading, onInitialContentReady, resultsResolving]');
-    expect(readiness).toContain('onInitialContentReady?.()');
+  it('waits for the catalogue after the reader has requested the live board', () => {
+    expect(JOB_BOARD_SOURCE).toContain('|| (snapshotReleased && fullLoadPending && !catalogLoadFailed)');
+    expect(JOB_BOARD_SOURCE).toContain('onBoardRequested?.()');
   });
 
   it('leaves the static listing alone when the reader only scrolls or taps it', () => {

@@ -45,6 +45,15 @@ describe('latest reported posting day', () => {
     expect(formatLatestPostingSentence(day, locale)).toBe(sentence);
   });
 
+  // The card of an undated job prints the day it was first seen, which can be
+  // later than the newest stated date.
+  it('says it speaks of stated dates when a listed card shows a later day', () => {
+    const jobs = [{ postingDateSource: 'reported', datePosted: ago(5) }, { firstSeenAt: ago(1) }];
+    expect(renderLatestPostingKicker(jobs, 'it', 'class="k"')).toContain('Offerta più recente con data dichiarata: pubblicata');
+    expect(renderLatestPostingKicker(jobs, 'en', 'class="k"')).toContain('Most recent offer with a stated date published on');
+    expect(renderLatestPostingKicker(jobs.slice(0, 1), 'it', 'class="k"')).not.toContain('data dichiarata');
+  });
+
   it.each(locales)('%s kicker is byte-identical when only the build clock moves', (locale) => {
     const jobs = [{ postingDateSource: 'reported', datePosted: ago(12) }];
     const day = jobs[0].datePosted.slice(0, 10);
