@@ -128,8 +128,8 @@ export default function AssistedApplicationCardPanel({
       showForm();
     } else if (type === 'auth-screen') {
       // The bank's 3-D Secure step opens inside the form: show it (the bar would otherwise hide its button).
-      // Give the challenge its own full response window; a silent provider must still release the button.
-      startResponseTimeout();
+      // The challenge can outlast any client timer. Keep submit locked until SumUp returns a terminal callback.
+      clearResponseTimeout();
       showForm();
     } else if (type === 'fail' || type === 'error') {
       clearResponseTimeout();
@@ -143,7 +143,7 @@ export default function AssistedApplicationCardPanel({
     }
     onResponse(type, body);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clearResponseTimeout, onResponse, registering, startResponseTimeout, t]);
+  }, [clearResponseTimeout, onResponse, registering, t]);
 
   const markLoaded = useCallback((formOption: AssistedApplicationPaymentOption, formCheckoutId: string) => {
     setLoadedForms((previous) => (previous[formOption] === formCheckoutId ? previous : { ...previous, [formOption]: formCheckoutId }));
