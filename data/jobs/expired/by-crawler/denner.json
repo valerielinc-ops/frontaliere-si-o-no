@@ -1245,7 +1245,10 @@
         "verkaufer-in-denner-ag-hasle-b-3fw79h",
         "verkaufer-in-denner-ag-ibach",
         "verkaufer-in-denner-h50cu0",
-        "verkaufer-in-denner-unterageri"
+        "verkaufer-in-denner-unterageri",
+        "verkaufer-in-denner-k5mgo5",
+        "venditore-venditrice-denner-worb-675a07",
+        "verkaufer-in-denner-worb-6645324129"
       ],
       "it": [
         "seller-denner-bern",
@@ -1482,7 +1485,10 @@
         "verkaufer-in-denner-13",
         "verkaufer-in-denner-jegenstorf",
         "verkaufer-in-denner-l6qqjc",
-        "verkaufer-in-denner-unterageri"
+        "verkaufer-in-denner-unterageri",
+        "venditore-trice-denner-worb",
+        "venditore-venditrice-denner-worb-675a07",
+        "verkaufer-in-denner-worb-6645324129"
       ],
       "en": [
         "verkaufer-in-denner-5ef873bd",
@@ -1711,7 +1717,10 @@
         "salesperson-denner-ibach",
         "shop-assistant-denner-jegenstorf",
         "verkaufer-in-denner-jegenstorf",
-        "verkaufer-in-denner-unterageri"
+        "verkaufer-in-denner-unterageri",
+        "salesperson-denner-worb-675a07",
+        "venditore-venditrice-denner-worb-675a07",
+        "verkaufer-in-denner-worb-6645324129"
       ],
       "fr": [
         "verkaufer-in-denner-5ef873bd",
@@ -1939,7 +1948,10 @@
         "verkaufer-in-denner-ibach",
         "vendeur-denner-jegenstorf",
         "verkaufer-in-denner-jegenstorf",
-        "verkaufer-in-denner-unterageri"
+        "verkaufer-in-denner-unterageri",
+        "vendeur-euse-denner-worb-675a07",
+        "venditore-venditrice-denner-worb-675a07",
+        "verkaufer-in-denner-worb-6645324129"
       ]
     },
     "postalCode": "3004",
@@ -3042,7 +3054,9 @@
         "venditore-denner-landquart-3394d98d": "GR",
         "venditore-denner-unterageri-f26542ee": "ZG",
         "addetto-a-alle-vendite-denner-zug-de1ccefb": "ZG",
-        "addetto-a-alle-vendite-denner-richterswil-28ec9a72": "ZH"
+        "addetto-a-alle-vendite-denner-richterswil-28ec9a72": "ZH",
+        "venditore-venditrice-denner-worb-675a07": "BE",
+        "verkaufer-in-denner-worb-6645324129": "BE"
       },
       "en": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3270,7 +3284,10 @@
         "salesperson-denner-hinwil-f209ba9c": "ZH",
         "shop-assistant-denner-landquart-5755e25f": "GR",
         "shop-assistant-denner-unterageri-2de41731": "ZG",
-        "sales-assistant-denner-richterswil-6aea1830": "ZH"
+        "sales-assistant-denner-richterswil-6aea1830": "ZH",
+        "salesperson-denner-worb-675a07": "BE",
+        "venditore-venditrice-denner-worb-675a07": "BE",
+        "verkaufer-in-denner-worb-6645324129": "BE"
       },
       "de": {
         "verkaufer-in-denner-w0gyz7": "GR",
@@ -3456,7 +3473,10 @@
         "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE",
         "verkaufer-in-denner-ag-hasle-b-3fw79h": "BE",
         "verkaufer-in-denner-h50cu0": "BE",
-        "verkaufer-in-denner-unterageri-37959e61": "ZG"
+        "verkaufer-in-denner-unterageri-37959e61": "ZG",
+        "verkaufer-in-denner-k5mgo5": "BE",
+        "venditore-venditrice-denner-worb-675a07": "BE",
+        "verkaufer-in-denner-worb-6645324129": "BE"
       },
       "fr": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3682,7 +3702,10 @@
         "vendeur-denner-landquart-5c3a7bdd": "GR",
         "vendeur-denner-unterageri-ac7373de": "ZG",
         "vendeur-euse-denner-zug-589d20-4610128e": "ZG",
-        "vendeur-euse-denner-richterswil-ce8eb0a9": "ZH"
+        "vendeur-euse-denner-richterswil-ce8eb0a9": "ZH",
+        "vendeur-euse-denner-worb-675a07": "BE",
+        "venditore-venditrice-denner-worb-675a07": "BE",
+        "verkaufer-in-denner-worb-6645324129": "BE"
       }
     },
     "canton": "BE",
@@ -3758,8 +3781,33 @@
         "slug": "venditore-denner-jegenstorf",
         "path": "/fr/trouver-emploi-berne/venditore-denner-jegenstorf",
         "canton": "BE"
+      },
+      {
+        "locale": "it",
+        "slug": "venditore-trice-denner-worb",
+        "path": "/cerca-lavoro-ticino/venditore-trice-denner-worb",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "venditore-trice-denner-worb",
+        "path": "/en/find-jobs-bern/venditore-trice-denner-worb",
+        "canton": "BE"
+      },
+      {
+        "locale": "de",
+        "slug": "venditore-trice-denner-worb",
+        "path": "/de/jobs-in-bern/venditore-trice-denner-worb",
+        "canton": "BE"
+      },
+      {
+        "locale": "fr",
+        "slug": "venditore-trice-denner-worb",
+        "path": "/fr/trouver-emploi-berne/venditore-trice-denner-worb",
+        "canton": "BE"
       }
-    ]
+    ],
+    "id": "denner-45ac6dff57db"
   },
   {
     "slug": "vice-direttoredifiliale-denner-hochdorf",
