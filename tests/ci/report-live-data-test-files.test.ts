@@ -293,12 +293,12 @@ describe('live-data-gates.yml: il reporter per file e` collegato', () => {
   const WORKFLOW = path.resolve(__dirname, '..', '..', '.github', 'workflows', 'live-data-gates.yml');
   const doc = parseYaml(fs.readFileSync(WORKFLOW, 'utf-8')) as { jobs: { 'live-data': { steps: Step[] } } };
   const steps = doc.jobs['live-data'].steps;
-  const vitestIdx = steps.findIndex((s) => typeof s.run === 'string' && s.run.includes('npx vitest run'));
+  const vitestIdx = steps.findIndex((s) => s.id === 'vitest');
   const reporterIdx = steps.findIndex((s) => typeof s.run === 'string' && s.run.includes('scripts/ci/report-live-data-test-files.mjs'));
 
   it('vitest scrive anche il report json che il reporter legge', () => {
     expect(vitestIdx).toBeGreaterThan(-1);
-    expect(steps[vitestIdx].id).toBeTruthy();
+    expect(steps[vitestIdx].run).toContain('npx vitest run');
     expect(steps[vitestIdx].run).toMatch(/--reporter=json\b/);
     expect(steps[vitestIdx].run).toContain('--outputFile.json=live-data-vitest.json');
     expect(steps[reporterIdx].run).toContain('live-data-vitest.json');
