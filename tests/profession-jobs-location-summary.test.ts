@@ -127,9 +127,10 @@ describe('riepilogo annunci per località', () => {
         now,
       });
 
-      expect(result.professionsBelowFloor).not.toContain('infermiere');
       for (const locale of PROFESSION_LOCALES) {
-        const path = join(root, 'dist', buildProfessionLandingPath(locale, 'infermiere'), 'index.html');
+        const landingPath = buildProfessionLandingPath(locale, 'infermiere');
+        expect(result.emittedPaths).toContain(landingPath);
+        const path = join(root, 'dist', landingPath, 'index.html');
         const html = readFileSync(path, 'utf-8');
         expect(html).toMatch(/data-profession-location-summary(?:="1"|=1)/u);
         expect(html).toContain(expectedSentence[locale]);

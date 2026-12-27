@@ -67,6 +67,7 @@ describe('profession landing build signal generations', () => {
   it('does not reuse emitted profession paths across two sequential builds', async () => {
     vi.stubEnv('FAST_BUILD', '');
     vi.stubEnv('BUILD_LOCALE', '');
+    vi.stubEnv('SKIP_PROFESSION_LANDINGS', '');
 
     const root = makeRoot([nurseJob(1), nurseJob(2), nurseJob(3)]);
     const producer = professionLandingsPlugin(root);
@@ -76,11 +77,9 @@ describe('profession landing build signal generations', () => {
     const professionPath = buildProfessionLandingPath('it', 'infermiere');
     expect(sectorPage(root)).toContain(`href="${professionPath}#profession-requirements"`);
 
-    // The second build has no above-floor profession landing. The producer
-    // emits a bridge, resolves [], and the sector consumer must fall back to
-    // the role search instead of retaining the first build's href.
-    fs.writeFileSync(np.join(root, 'data', 'jobs.json'), '[]', 'utf8');
-    _resetProfessionJobsAggregateCache();
+    // The second build skips the producer. It resolves [] and the sector
+    // consumer must fall back to role search instead of retaining the old href.
+    vi.stubEnv('SKIP_PROFESSION_LANDINGS', '1');
     await runBuildGeneration(producer, consumer);
     expect(sectorPage(root)).not.toContain(professionPath);
   });

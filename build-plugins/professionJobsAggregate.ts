@@ -41,7 +41,7 @@ import {
   isCityOnlyProfessionId,
   type ProfessionCityId,
 } from './professionCityRoles';
-import { resolveJobCanton } from './shared/cantonSection';
+import { resolveJobCanton, resolveKnownJobCanton } from './shared/cantonSection';
 import { realSalaryMedianChf, reportedSalarySummary, type ReportedSalarySummary } from './shared/realSalaryMedian';
 import { firstParsableMs } from './shared/firstParsableDate';
 import { resolveJobMunicipality } from './shared/municipalityResolver';
@@ -592,15 +592,8 @@ export function aggregateRecentlyExpiredProfessionCounts(
   withinDays: number,
   now: number = Date.now(),
 ): Record<ProfessionId, number> | null {
-  const rows = readExpiredJobs(rootDir);
-  if (!rows) return null;
-
-  const cutoff = now - withinDays * DAY_MS;
-  const recentTi = rows.filter((job) => {
-    const ts = Date.parse(job?.expiredAt ?? '');
-    if (!Number.isFinite(ts) || ts < cutoff) return false;
-    return resolveJobCanton(job as { canton?: string; location?: string }) === 'TI';
-  });
+  const recentTi = loadRecentTicinoArchive(rootDir, withinDays, now);
+  if (!recentTi) return null;
 
   const out = {} as Record<ProfessionId, number>;
   for (const id of PROFESSION_IDS) {
@@ -610,6 +603,40 @@ export function aggregateRecentlyExpiredProfessionCounts(
       if (jobMatchesProfession(job, matcher)) n++;
     }
     out[id] = n;
+  }
+  return out;
+}
+
+function loadRecentTicinoArchive(rootDir: string, withinDays: number, now: number): JobRecord[] | null {
+  const rows = readExpiredJobs(rootDir);
+  if (!rows) return null;
+
+  const cutoff = now - withinDays * DAY_MS;
+  return rows.filter((job) => {
+    const ts = Date.parse(job?.expiredAt ?? '');
+    if (!Number.isFinite(ts) || ts < cutoff) return false;
+    return resolveJobCanton(job as { canton?: string; location?: string }) === 'TI';
+  });
+
+}
+
+/** Names only: archived vacancies are evidence of hiring, never offered as links. */
+export function aggregateRecentTicinoProfessionEmployers(
+  rootDir: string,
+  ids: readonly ProfessionId[],
+  withinDays: number,
+  now: number,
+): Partial<Record<ProfessionId, string[]>> {
+  const recentTi = (loadRecentTicinoArchive(rootDir, withinDays, now) ?? [])
+    .filter((job) => resolveKnownJobCanton(job) === 'TI');
+  const out: Partial<Record<ProfessionId, string[]>> = {};
+  for (const id of ids) {
+    const names = new Set<string>();
+    for (const job of recentTi) {
+      const name = job.company?.trim();
+      if (name && jobMatchesProfession(job, PROFESSION_MATCHERS[id])) names.add(name);
+    }
+    out[id] = [...names];
   }
   return out;
 }

@@ -82,10 +82,12 @@ import {
   buildProfessionLandingSections,
   buildProfessionLandingFaqs,
   buildProfessionRoleLabel,
+  PROFESSION_SPARSE_COPY,
 } from './professionLandingsCopy';
 import {
   aggregateProfessionJobs,
-  aggregateRecentlyExpiredProfessionCounts,
+  aggregateProfessionJobsByCanton,
+  aggregateRecentTicinoProfessionEmployers,
   buildFeaturedJobUrl,
   buildJobBoardUrl,
   type FeaturedJob,
@@ -94,9 +96,11 @@ import {
 import {
   MIN_JOBS,
   PROFESSION_FLOOR_GRACE_DAYS,
-  meetsJobsFloor,
-  renderProfessionBelowFloorBridge,
 } from './shared/professionJobsFloor';
+import { getCantonDisplayName } from './shared/cantonDisplay';
+import { resolveKnownJobCanton } from './shared/cantonSection';
+import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
+import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import {
   renderJobCardListHtml,
   type JobCardJob,
@@ -304,6 +308,36 @@ function renderFeaturedJobs(
   </section>`;
 }
 
+interface SparseProfessionEvidence {
+  outsideTicino: readonly { canton: string; job: FeaturedJob }[];
+  ticinoEmployers: readonly string[];
+}
+
+function knownFeaturedJobCanton(job: FeaturedJob): string | null {
+  return resolveKnownJobCanton({
+    canton: job.canton ?? undefined,
+    location: job.location ?? undefined,
+  });
+}
+
+function renderOutsideTicinoJobs(locale: ProfessionLocale, evidence: SparseProfessionEvidence): string {
+  if (evidence.outsideTicino.length === 0) return '';
+  const copy = PROFESSION_SPARSE_COPY[locale];
+  const groups = [
+    { heading: copy.graubunden, entries: evidence.outsideTicino.filter(({ canton }) => canton === 'GR') },
+    { heading: copy.otherCantons, entries: evidence.outsideTicino.filter(({ canton }) => canton !== 'GR') },
+  ];
+  const content = groups.filter(({ entries }) => entries.length).map(({ heading, entries }) => {
+    const links = entries.map(({ canton, job }) => {
+      const href = buildCanonicalJobDetailPath(locale, canton, activeJobPersistedSlugForLocale(job, locale));
+      const title = job.titleByLocale[locale] || job.title;
+      return `<li><a class="s-bcl" href="${esc(href)}">${esc(title)}</a> · ${esc(getCantonDisplayName(canton, locale))}</li>`;
+    }).join('');
+    return `<h3 class="font-semibold">${esc(heading)}</h3><ul class="list-disc pl-5">${links}</ul>`;
+  }).join('');
+  return `<section class="s-KZc0LQ"><h2 class="s-8dKmAe">${esc(copy.switzerland)}</h2>${content}</section>`;
+}
+
 function renderEmployerGrid(
   snapshot: ProfessionJobsSnapshot,
   id: ProfessionId,
@@ -490,6 +524,7 @@ function renderPage(opts: {
   distDir?: string;
   snapshot: ProfessionJobsSnapshot;
   profileSlugs?: ReadonlySet<string>;
+  sparseEvidence?: SparseProfessionEvidence;
   /**
    * Locales whose landing for THIS profession the build will actually write.
    * The `MIN_INDEXABLE_WORDS` floor below is evaluated per (profession,
@@ -501,10 +536,11 @@ function renderPage(opts: {
    */
   eligibleLocales?: ReadonlySet<string>;
 }): RenderResult {
-  const { locale, id, dateStamp, distDir, snapshot, eligibleLocales = new Set<string>() } = opts;
+  const { locale, id, dateStamp, distDir, snapshot, sparseEvidence, eligibleLocales = new Set<string>() } = opts;
   const copy = buildProfessionLandingCopy(locale, id, {
     liveCount: snapshot.liveCount,
     fresh30Count: snapshot.fresh30Count,
+    hasOutsideTicinoJobs: Boolean(sparseEvidence?.outsideTicino.length),
   });
   const sections = buildProfessionLandingSections(locale, id);
   const faqs = buildProfessionLandingFaqs(locale, id);
@@ -614,6 +650,12 @@ function renderPage(opts: {
   const primaryCtaHtml = `<div class="s-KZc0LQ"><a href="${esc(calculatorUrl)}" class="s-cta">${esc(copy.primaryCtaLabel)} →</a></div>`;
 
   const featuredHtml = renderFeaturedJobs(id, locale, snapshot, copyView);
+  const outsideJobsHtml = sparseEvidence ? renderOutsideTicinoJobs(locale, sparseEvidence) : '';
+  const recentNames = sparseEvidence?.ticinoEmployers ?? [];
+  const recentEmployersHtml = recentNames.length > 0
+    ? `<section class="s-KZc0LQ"><h2 class="s-8dKmAe">${esc(PROFESSION_SPARSE_COPY[locale].employers)}</h2>
+      <ul class="list-disc pl-5">${recentNames.map((name) => `<li>${esc(name)}</li>`).join('')}</ul></section>`
+    : '';
   const employerGridHtml = renderEmployerGrid(snapshot, id, copyView, locale, opts.profileSlugs);
   const locationSummaryHtml = renderProfessionJobsLocationSummary(
     locale,
@@ -677,6 +719,8 @@ function renderPage(opts: {
     ${statTilesHtml}
     ${primaryCtaHtml}
     ${featuredHtml}
+    ${outsideJobsHtml}
+    ${recentEmployersHtml}
     ${journeyHtml}
     ${employerGridHtml}
     ${locationSummaryHtml}
@@ -768,24 +812,15 @@ function patchSitemapIndex(distDir: string, dateStamp: string): void {
 
 export interface ProfessionLandingsEmitResult {
   pagesWritten: number;
-  /** Canonical paths written as full indexable pages; bridges are excluded. */
+  /** Canonical paths written as full indexable pages. */
   emittedPaths: string[];
   thinSkipped: number;
-  /** Professions bridged to noindex because they are below the job floor. */
-  bridgesWritten: number;
-  /** Ids that failed the job floor this build (one entry per profession). */
-  professionsBelowFloor: string[];
-  /** True when the expired archive was unreadable and the floor failed open. */
-  graceUnavailable: boolean;
 }
 
 /**
  * Emit the legacy Ticino profession landings.
  *
- * Extracted from the plugin closure so the job floor is reachable from tests
- * without driving a full Vite build — the per-canton sibling has exported
- * `emitProfessionCantonPages` for the same reason, and the two emitters are
- * meant to be read side by side.
+ * Extracted so tests can validate both emitted routes without a Vite build.
  */
 export async function emitProfessionLandingPages(opts: {
   rootDir: string;
@@ -803,16 +838,13 @@ export async function emitProfessionLandingPages(opts: {
   articleLinkIndex = await loadArticleLinkIndex();
 
   // Aggregate live jobs per profession once. Module-level cached.
-  const snapshots = aggregateProfessionJobs(rootDir);
+  const snapshots = aggregateProfessionJobs(rootDir, now);
 
-  // Grace half of the job floor (#5322): openings that matched recently but
-  // have since expired. `null` = archive unreadable → the floor fails open
-  // below and nothing is flipped this build.
-  const recentlyExpired = aggregateRecentlyExpiredProfessionCounts(
-    rootDir,
-    PROFESSION_FLOOR_GRACE_DAYS,
-    now,
-  );
+  const sparseIds = PROFESSION_IDS.filter((id) => snapshots[id].liveCount < MIN_JOBS);
+  const cantonSnapshots = sparseIds.length ? aggregateProfessionJobsByCanton(rootDir, now) : {};
+  const historicEmployers = sparseIds.length
+    ? aggregateRecentTicinoProfessionEmployers(rootDir, sparseIds, PROFESSION_FLOOR_GRACE_DAYS, now)
+    : {};
 
   const profileSlugs = loadKnownEmployerProfileSlugs(rootDir);
   const collector = new WriteCollector({
@@ -824,43 +856,28 @@ export async function emitProfessionLandingPages(opts: {
   let pagesWritten = 0;
   const emittedPaths: string[] = [];
   let thinSkipped = 0;
-  let bridgesWritten = 0;
-  const professionsBelowFloor: string[] = [];
 
   for (const id of PROFESSION_IDS) {
-    // ── Pass 0: does this profession have real openings at all? ────────
-    // Until #5322 the ONLY gate here was MIN_INDEXABLE_WORDS — the word
-    // count of prose that is templated per profession and therefore always
-    // present. A profession with zero live jobs cleared it every time, so
-    // `/lavoro-ticino-cameriere/` shipped indexable, with 0 JSON-LD
-    // JobPosting and body copy reading "nessuna offerta". The floor is the
-    // per-canton family's, imported rather than reimplemented, plus the
-    // grace window that family does not need (see professionJobsFloor.ts).
-    const floor = meetsJobsFloor({
-      liveCount: snapshots[id].liveCount,
-      recentlyExpiredCount: recentlyExpired ? recentlyExpired[id] : null,
-    });
-    if (!floor.meetsFloor) {
-      professionsBelowFloor.push(id);
-      for (const locale of PROFESSION_LOCALES) {
-        const urlPath = buildProfessionLandingPath(locale, id);
-        // The legacy family serves each landing from BOTH a directory
-        // index and a flat sibling; bridging only one of them would leave
-        // the full, indexable page live at the other URL.
-        const bridgeHtml = renderProfessionBelowFloorBridge(locale, 'TI', id);
-        collector.add(np.join(distDir, urlPath, 'index.html'), bridgeHtml);
-        collector.add(np.join(distDir, urlPath.replace(/\/+$/, '') + '.html'), bridgeHtml);
-        bridgesWritten++;
-      }
-      console.warn(
-        `\x1b[33m[profession-landings]\x1b[0m ${id} below job floor ` +
-          `(${floor.effectiveCount} < ${MIN_JOBS}: ${snapshots[id].liveCount} live + ` +
-          `${recentlyExpired ? recentlyExpired[id] : 0} expired within ${PROFESSION_FLOOR_GRACE_DAYS}d) — bridging to noindex`,
-      );
-      // No sitemap entry: a bridged path is noindex,follow and must not be
-      // advertised. Dropping it here is enough — sitemap-professions.xml is
-      // rewritten from `sitemapEntries` on every build.
-      continue;
+    const snapshot = snapshots[id];
+    let sparseEvidence: SparseProfessionEvidence | undefined;
+    if (snapshot.liveCount < MIN_JOBS) {
+      const outsideTicino = Object.entries(cantonSnapshots)
+        .filter(([canton]) => canton !== 'TI')
+        .flatMap(([, professions]) => professions[id].featured.flatMap((job) => {
+          const canton = knownFeaturedJobCanton(job);
+          return canton && canton !== 'TI' ? [{ canton, job }] : [];
+        }));
+      const localEmployerNames = (snapshot.jobs ?? snapshot.featured).flatMap((job) => {
+        const name = job.company.trim();
+        return name && knownFeaturedJobCanton(job) === 'TI' ? [name] : [];
+      });
+      sparseEvidence = {
+        outsideTicino,
+        ticinoEmployers: [...new Set([
+          ...localEmployerNames,
+          ...(historicEmployers[id] ?? []),
+        ])].slice(0, 6),
+      };
     }
 
     // ── Pass 1: which locales clear the indexability floor? ────────────
@@ -873,7 +890,7 @@ export async function emitProfessionLandingPages(opts: {
     const eligibleLocales = new Set<string>(
       PROFESSION_LOCALES.filter(
         (alt) =>
-          renderPage({ locale: alt, id, dateStamp, distDir, profileSlugs, snapshot: snapshots[id] })
+          renderPage({ locale: alt, id, dateStamp, distDir, profileSlugs, snapshot, sparseEvidence })
             .wordCount >= MIN_INDEXABLE_WORDS,
       ),
     );
@@ -896,7 +913,8 @@ export async function emitProfessionLandingPages(opts: {
         id,
         dateStamp,
         distDir,
-        snapshot: snapshots[id],
+        snapshot,
+        sparseEvidence,
         profileSlugs,
         eligibleLocales,
       });
@@ -948,8 +966,7 @@ export async function emitProfessionLandingPages(opts: {
   const written = await collector.flush();
   console.log(
     `\x1b[36m[profession-landings]\x1b[0m Generated ${pagesWritten} pages ` +
-      `(${thinSkipped} skipped as thin, ${bridgesWritten} bridged below job floor` +
-      `${floorGraceNote(recentlyExpired)}) — flushed ${written} files in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
+      `(${thinSkipped} skipped as thin) — flushed ${written} files in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
   );
 
   if (fs.existsSync(np.join(distDir, 'sitemap-professions.xml'))) {
@@ -964,16 +981,7 @@ export async function emitProfessionLandingPages(opts: {
     pagesWritten,
     emittedPaths,
     thinSkipped,
-    bridgesWritten,
-    professionsBelowFloor,
-    graceUnavailable: recentlyExpired === null,
   };
-}
-
-function floorGraceNote(recentlyExpired: Record<string, number> | null): string {
-  return recentlyExpired === null
-    ? ' — GRACE SIGNAL UNAVAILABLE, floor failed open'
-    : '';
 }
 
 // ── Plugin entry ──────────────────────────────────────────────────
