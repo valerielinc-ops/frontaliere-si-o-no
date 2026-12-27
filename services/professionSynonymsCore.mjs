@@ -8,6 +8,7 @@
 import {
   LOCALITY_TOKENS,
   matchProfession,
+  matchProfessionTitle,
   normalizeText,
   PROFESSION_TAXONOMY,
   SEARCH_STOP_WORDS,
@@ -30,6 +31,23 @@ const SEARCH_ONLY_TRADES = [
   ['carrozziere', 'carrosseriespengler', 'carrosseriespenglerin', 'carrossier', 'carrossiere', 'panel beater'],
 ];
 
+/**
+ * Title words that name a trade without being one of its aliases. A title used
+ * to reach these through the typing prefix of the query matcher, which also read
+ * «account» as «accountant» and listed account managers under «contabile».
+ */
+const TITLE_WORDS = [
+  ['venditore', ['vendita', 'vendite']],
+  ['receptionist', ['reception']],
+  ['cassiere', ['alla cassa', 'a cassa', 'addetto cassa', 'addetta cassa']],
+  ['elettricista', ['installatore elettrico', 'installatrice elettrica', 'trice elettrico', 'montatore elettrico', 'quadri elettrici']],
+  ['responsabile-negozio', ['direttore di filiale', 'direttrice di filiale', 'responsabile di filiale']],
+  ['idraulico', ['impianti sanitari']],
+  ['risorse-umane', ['responsabile del personale', 'amministrazione del personale']],
+  ['agente-sicurezza', ['guardia', 'security officer', 'security guard']],
+];
+
+const TITLE_ID_CACHE = new Map();
 const PROFESSION_ID_CACHE = new Map();
 const PROFESSION_ID_CACHE_MAX = 2048;
 
@@ -43,13 +61,27 @@ function cachedMatchProfession(text) {
   return id;
 }
 
+/** The profession a job title names: whole words only, no typing prefix. */
+function cachedTitleProfession(title) {
+  let id = TITLE_ID_CACHE.get(title);
+  if (id === undefined) {
+    const words = ` ${normalizeText(title)} `;
+    id = matchProfessionTitle(title)
+      ?? TITLE_WORDS.find(([, list]) => list.some((word) => words.includes(` ${word} `)))?.[0]
+      ?? null;
+    if (TITLE_ID_CACHE.size >= PROFESSION_ID_CACHE_MAX) TITLE_ID_CACHE.clear();
+    TITLE_ID_CACHE.set(title, id);
+  }
+  return id;
+}
+
 /**
  * Return every locale/gender alias for the profession recognized in a title.
  * A job titled "Infermiera" therefore gains "nurse", "infirmier" and
  * "pflegefachfrau" as searchable text.
  */
 export function professionSynonymText(title) {
-  const id = cachedMatchProfession(String(title || ''));
+  const id = cachedTitleProfession(String(title || ''));
   if (id) return ALIAS_TEXT_BY_PROFESSION_ID.get(id) ?? '';
   const words = ` ${normalizeText(String(title || ''))} `;
   const group = SEARCH_ONLY_TRADES.find((aliases) => aliases.some((alias) => words.includes(` ${alias} `)));
