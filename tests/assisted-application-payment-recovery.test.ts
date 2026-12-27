@@ -271,33 +271,342 @@ describe('assisted-application payment recovery policy', () => {
     expect(db.store.assisted_applications[order.orderId].stripeCheckoutSessionId).toBe('cs-replacement');
   });
 
-  it('renews an expired SumUp checkout through the same provider path', async () => {
+  it('reports an expired SumUp checkout without renewing during a status check', async () => {
     const order = pendingOrder('order-sumup-expired', {
       paymentProvider: 'sumup',
       stripeCheckoutSessionId: null,
       sumupCheckoutId: 'sumup-old',
     });
     const db = makeDb({ assisted_applications: { [order.orderId]: order } });
-    mocks.retrieveSumUpCheckout.mockResolvedValue({
-      id: 'sumup-old',
-      checkout_reference: order.orderId,
-      status: 'EXPIRED',
-    });
+    const create = vi.fn(async () => ({ id: 'sumup-new' }));
+    const retrieveSumUp = vi.fn(async (checkoutId: string) => checkoutId === 'sumup-old'
+      ? { id: checkoutId, checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'EXPIRED' }
+      : { id: checkoutId, checkout_reference: `${order.orderId}~sumup~2`, amount: 1.99, currency: 'EUR', status: 'PENDING' });
     const result = await recovery.inspectPendingAssistedApplicationPayment({
       db,
       orderId: order.orderId,
       order,
       nowMs: NOW,
+      verifyPaymentStatus: true,
+      retrieveSumUp,
+      createSumUp: create,
     });
 
-    expect(result).toMatchObject({ status: 'renewed', checkoutId: 'sumup-new' });
-    expect(mocks.createSumUpAssistedApplicationCheckout).toHaveBeenCalledWith({
+    expect(result).toEqual({ status: 'terminal', checkoutId: 'sumup-old', terminalStatus: 'EXPIRED' });
+    expect(create).not.toHaveBeenCalled();
+    expect(db.store.assisted_applications[order.orderId].sumupCheckoutId).toBe('sumup-old');
+
+    const retried = await recovery.inspectPendingAssistedApplicationPayment({
+      db, orderId: order.orderId, order, nowMs: NOW, verifyPaymentStatus: true,
+      retryTerminalCheckout: true, retrieveSumUp, createSumUp: create,
+    });
+    expect(retried).toMatchObject({ status: 'renewed', checkoutId: 'sumup-new' });
+    expect(create).toHaveBeenCalledWith({
       orderId: order.orderId,
       redirectUrl: expect.stringContaining(order.orderId),
       checkoutAttempt: 2,
       amountCents: 199,
     });
     expect(db.store.assisted_applications[order.orderId].sumupCheckoutId).toBe('sumup-new');
+  });
+
+  it('returns the same fresh PENDING checkout only when no attempt marker exists', async () => {
+    const order = pendingOrder('order-sumup-pending', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const create = vi.fn();
+    const result = await recovery.inspectPendingAssistedApplicationPayment({
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }),
+      orderId: order.orderId,
+      order,
+      verifyPaymentStatus: true,
+      retrieveSumUp: vi.fn(async () => ({ id: 'sumup-same', checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'PENDING' })),
+      createSumUp: create,
+    } as any);
+
+    expect(result).toEqual({ status: 'retryable', checkoutId: 'sumup-same' });
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('keeps a SumUp PENDING checkout locked after the pre-submit marker, even with no provider transaction yet', async () => {
+    const order = pendingOrder('order-sumup-marked-pending', {
+      paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same',
+      paymentAttemptStartedAt: new Date(NOW), paymentAttemptStartedCheckoutId: 'sumup-same',
+    });
+    const create = vi.fn();
+    const result = await recovery.inspectPendingAssistedApplicationPayment({
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }),
+      orderId: order.orderId,
+      order,
+      verifyPaymentStatus: true,
+      retrieveSumUp: vi.fn(async () => ({ id: 'sumup-same', checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'PENDING', transactions: [] })),
+      createSumUp: create,
+    } as any);
+
+    expect(result).toEqual({ status: 'pending' });
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it.each(['OPEN', 'UNKNOWN'])('keeps undocumented SumUp state %s unconfirmed in status-check mode', async (status) => {
+    const order = pendingOrder('order-sumup-unknown', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const create = vi.fn();
+    const result = await recovery.inspectPendingAssistedApplicationPayment({
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }),
+      orderId: order.orderId,
+      order,
+      verifyPaymentStatus: true,
+      retrieveSumUp: vi.fn(async () => ({ id: 'sumup-same', checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status })),
+      createSumUp: create,
+    } as any);
+
+    expect(result.status).toBe('waiting_provider');
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('reports FAILED without creating during verification, then renews only on an explicit retry', async () => {
+    const order = pendingOrder('order-sumup-failed', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const create = vi.fn(async () => ({ id: 'sumup-replacement' }));
+    const retrieveSumUp = vi.fn(async (checkoutId: string) => checkoutId === 'sumup-same'
+      ? { id: checkoutId, checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'FAILED' }
+      : { id: checkoutId, checkout_reference: `${order.orderId}~sumup~2`, amount: 1.99, currency: 'EUR', status: 'PENDING' });
+    const result = await recovery.inspectPendingAssistedApplicationPayment({
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }),
+      orderId: order.orderId,
+      order,
+      verifyPaymentStatus: true,
+      retrieveSumUp,
+      createSumUp: create,
+    } as any);
+
+    expect(result).toEqual({ status: 'terminal', checkoutId: 'sumup-same', terminalStatus: 'FAILED' });
+    expect(create).not.toHaveBeenCalled();
+    expect(retrieveSumUp).toHaveBeenCalledOnce();
+
+    const retriedOrder = pendingOrder('order-sumup-failed-retry', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const retriedDb = makeDb({ assisted_applications: { [retriedOrder.orderId]: retriedOrder } });
+    const retryLookup = vi.fn(async (checkoutId: string) => checkoutId === 'sumup-same'
+      ? { id: checkoutId, checkout_reference: retriedOrder.orderId, amount: 1.99, currency: 'EUR', status: 'FAILED' }
+      : { id: checkoutId, checkout_reference: `${retriedOrder.orderId}~sumup~2`, amount: 1.99, currency: 'EUR', status: 'PENDING' });
+    const retryCreate = vi.fn(async () => ({ id: 'sumup-replacement' }));
+    const retried = await recovery.inspectPendingAssistedApplicationPayment({
+      db: retriedDb, orderId: retriedOrder.orderId, order: retriedOrder,
+      verifyPaymentStatus: true, retryTerminalCheckout: true,
+      retrieveSumUp: retryLookup, createSumUp: retryCreate,
+    } as any);
+    expect(retried).toEqual({ status: 'renewed', checkoutId: 'sumup-replacement' });
+    expect(retryCreate).toHaveBeenCalledOnce();
+    expect(retryLookup).toHaveBeenNthCalledWith(2, 'sumup-replacement');
+  });
+
+  it('serializes simultaneous explicit retries after the same terminal checkout', async () => {
+    const order = pendingOrder('order-sumup-terminal-race', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+    let announceCreate!: () => void;
+    let releaseCreate!: () => void;
+    const createStarted = new Promise<void>((resolve) => { announceCreate = resolve; });
+    const createGate = new Promise<void>((resolve) => { releaseCreate = resolve; });
+    const createSumUp = vi.fn(async () => {
+      announceCreate();
+      await createGate;
+      return { id: 'sumup-replacement' };
+    });
+    const retrieveSumUp = vi.fn(async (checkoutId: string) => checkoutId === 'sumup-same'
+      ? { id: checkoutId, checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'EXPIRED' }
+      : { id: checkoutId, checkout_reference: `${order.orderId}~sumup~2`, amount: 1.99, currency: 'EUR', status: 'PENDING' });
+    const options = {
+      db, orderId: order.orderId, order, nowMs: NOW, verifyPaymentStatus: true, retryTerminalCheckout: true,
+      retrieveSumUp, createSumUp,
+    };
+
+    const first = recovery.inspectPendingAssistedApplicationPayment(options);
+    await createStarted;
+    const second = recovery.inspectPendingAssistedApplicationPayment(options);
+    releaseCreate();
+    const results = await Promise.all([first, second]);
+
+    expect(createSumUp).toHaveBeenCalledOnce();
+    expect(results.filter((result) => result.status === 'renewed')).toHaveLength(1);
+    expect(results.filter((result) => result.status === 'in_progress')).toHaveLength(1);
+    expect(db.store.assisted_applications[order.orderId].checkoutAttempt).toBe(2);
+  });
+
+  it.each([
+    ['reference', { checkout_reference: 'another-order~sumup~2' }],
+    ['amount', { amount: 1.98 }],
+    ['currency', { currency: 'CHF' }],
+    ['status', { status: 'FAILED' }],
+  ])('does not publish a replacement checkout whose %s mismatches', async (_label, patch) => {
+    const order = pendingOrder('order-sumup-replacement-mismatch', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+    const result = await recovery.inspectPendingAssistedApplicationPayment({
+      db,
+      orderId: order.orderId,
+      order,
+      verifyPaymentStatus: true,
+      retryTerminalCheckout: true,
+      retrieveSumUp: vi.fn(async (checkoutId: string) => checkoutId === 'sumup-same'
+        ? { id: checkoutId, checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'FAILED' }
+        : { id: checkoutId, checkout_reference: `${order.orderId}~sumup~2`, amount: 1.99, currency: 'EUR', status: 'PENDING', ...patch }),
+      createSumUp: vi.fn(async () => ({ id: 'sumup-replacement' })),
+    } as any);
+
+    expect(result).toMatchObject({ status: 'error' });
+    expect(db.store.assisted_applications[order.orderId].sumupCheckoutId).toBe('sumup-same');
+  });
+
+  it.each([
+    ['checkout ID', { id: 'sumup-other' }],
+    ['order reference', { checkout_reference: 'another-order' }],
+    ['amount', { amount: 1.98 }],
+    ['currency', { currency: 'CHF' }],
+  ])('does not make a FAILED checkout retryable when its %s mismatches', async (_label, patch) => {
+    const order = pendingOrder('order-sumup-mismatch', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const create = vi.fn();
+    const result = await recovery.inspectPendingAssistedApplicationPayment({
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }),
+      orderId: order.orderId,
+      order,
+      verifyPaymentStatus: true,
+      retrieveSumUp: vi.fn(async () => ({
+        id: 'sumup-same', checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'FAILED', ...patch,
+      })),
+      createSumUp: create,
+    } as any);
+
+    expect(result).toEqual({ status: 'error', reason: 'sumup_checkout_mismatch' });
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('reports confirmed SumUp expiry without renewal and preserves explicit retry and legacy behavior', async () => {
+    const order = pendingOrder('order-sumup-expired-resume', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-old' });
+    const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+    const inspectPayment = vi.fn(async ({ retryTerminalCheckout }: { retryTerminalCheckout?: boolean }) => (
+      retryTerminalCheckout
+        ? { status: 'renewed' as const, checkoutId: 'sumup-new' }
+        : { status: 'terminal' as const, checkoutId: 'sumup-old', terminalStatus: 'EXPIRED' as const }
+    ));
+
+    const verified = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId, verifyPaymentStatus: true },
+    }, { db: db as any, postingClosed: mocks.postingClosedForOrder, inspectPayment });
+    expect(verified).toEqual({ status: 200, body: {
+      ok: true, status: 'terminal', paymentProvider: 'sumup', orderId: order.orderId,
+      checkoutId: 'sumup-old', recoveryState: 'terminal', terminalStatus: 'EXPIRED',
+    } });
+
+    const retried = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: {
+        orderId: order.orderId, verifyPaymentStatus: true, retryTerminalCheckout: true, expectedCheckoutId: 'sumup-old',
+      },
+    }, { db: db as any, postingClosed: mocks.postingClosedForOrder, inspectPayment });
+    expect(retried).toEqual({ status: 200, body: {
+      ok: true, status: 'open', paymentProvider: 'sumup', orderId: order.orderId,
+      checkoutId: 'sumup-new', amountCents: 199, recoveryState: 'retryable',
+    } });
+    expect(inspectPayment).toHaveBeenLastCalledWith(expect.objectContaining({
+      verifyPaymentStatus: true, retryTerminalCheckout: true,
+    }));
+
+    const unverified = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId },
+    }, { db: db as any, postingClosed: mocks.postingClosedForOrder, inspectPayment: vi.fn(async () => ({ status: 'open' })) });
+    expect(unverified).toMatchObject({ status: 200, body: { status: 'open', checkoutId: 'sumup-old' } });
+    expect(unverified.body).not.toHaveProperty('recoveryState');
+  });
+
+  it.each(['open', 'renewed'])('does not let a status check consume legacy inspector state %s', async (status) => {
+    const order = pendingOrder('order-sumup-old-inspector', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId, verifyPaymentStatus: true },
+    }, {
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }) as any,
+      postingClosed: mocks.postingClosedForOrder,
+      inspectPayment: vi.fn(async () => ({ status, checkoutId: 'legacy-replacement' })),
+    });
+
+    expect(result).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
+  });
+
+  it('requires the exact checkout ID before an explicit terminal retry', async () => {
+    const order = pendingOrder('order-sumup-terminal-retry-id', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const inspectPayment = vi.fn();
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: {
+        orderId: order.orderId, verifyPaymentStatus: true, retryTerminalCheckout: true, expectedCheckoutId: 'sumup-other',
+      },
+    }, {
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }) as any,
+      postingClosed: mocks.postingClosedForOrder,
+      inspectPayment,
+    });
+
+    expect(result).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
+    expect(inspectPayment).not.toHaveBeenCalled();
+  });
+
+  it('returns a marked pending result to a status-check caller without opening another checkout', async () => {
+    const order = pendingOrder('order-sumup-pending-endpoint', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const inspectPayment = vi.fn(async ({ verifyPaymentStatus }: { verifyPaymentStatus?: boolean }) => (
+      verifyPaymentStatus ? { status: 'pending' as const } : { status: 'open' as const }
+    ));
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId, verifyPaymentStatus: true },
+    }, {
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }) as any,
+      postingClosed: mocks.postingClosedForOrder,
+      inspectPayment,
+    });
+
+    expect(result).toEqual({ status: 200, body: {
+      ok: true, status: 'pending', paymentProvider: 'sumup', orderId: order.orderId, recoveryState: 'pending',
+    } });
+    expect(inspectPayment).toHaveBeenCalledWith(expect.objectContaining({ verifyPaymentStatus: true }));
+  });
+
+  it('records the exact SumUp checkout before submit and rejects a duplicate pre-submit marker', async () => {
+    const order = pendingOrder('order-attempt-marker', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+    const inspectPayment = vi.fn(async () => ({ status: 'retryable' as const, checkoutId: 'sumup-same' }));
+    const req = {
+      method: 'POST',
+      body: {
+        orderId: order.orderId, quotedPriceEurCents: 399,
+        markPaymentAttemptStarted: true, expectedCheckoutId: 'sumup-same',
+      },
+    };
+
+    const first = await recovery.handleResumeAssistedApplicationPayment(req, {
+      db: db as any, postingClosed: mocks.postingClosedForOrder, inspectPayment,
+    });
+    expect(first).toEqual({ status: 200, body: {
+      ok: true, orderId: order.orderId, checkoutId: 'sumup-same', attemptRecorded: true,
+    } });
+    expect(db.store.assisted_applications[order.orderId]).toMatchObject({
+      paymentAttemptStartedCheckoutId: 'sumup-same', paymentAttemptStartedAt: expect.anything(),
+    });
+
+    const duplicate = await recovery.handleResumeAssistedApplicationPayment(req, {
+      db: db as any, postingClosed: mocks.postingClosedForOrder, inspectPayment,
+    });
+    expect(duplicate).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
+    expect(inspectPayment).toHaveBeenCalledTimes(2);
+  });
+
+  it('returns paid only after the server inspector confirms the active SumUp order', async () => {
+    const order = pendingOrder('order-sumup-paid-endpoint', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same' });
+    const inspectPayment = vi.fn(async ({ orderId, verifyPaymentStatus }: { orderId: string; verifyPaymentStatus?: boolean }) => (
+      orderId === order.orderId && verifyPaymentStatus ? { status: 'paid' as const } : { status: 'waiting_provider' as const }
+    ));
+    const result = await recovery.handleResumeAssistedApplicationPayment({
+      method: 'POST', body: { orderId: order.orderId, verifyPaymentStatus: true },
+    }, {
+      db: makeDb({ assisted_applications: { [order.orderId]: order } }) as any,
+      postingClosed: mocks.postingClosedForOrder,
+      inspectPayment,
+    });
+
+    expect(result).toMatchObject({ status: 200, body: { ok: true, status: 'paid', orderId: order.orderId } });
+    expect(inspectPayment).toHaveBeenCalledWith(expect.objectContaining({
+      orderId: order.orderId, verifyPaymentStatus: true,
+    }));
   });
 
   it.each(['open', 'renewed'])('returns a client-compatible SumUp checkout for %s recovery', async (status) => {
@@ -414,7 +723,9 @@ describe('assisted-application payment recovery policy', () => {
   it('does not replace a checkout already renewed by another request using the old snapshot', async () => {
     const order = pendingOrder('order-concurrent', { paymentProvider: 'sumup', sumupCheckoutId: 'old' });
     const db = makeDb({ assisted_applications: { [order.orderId]: order } });
-    const retrieveSumUp = vi.fn(async () => ({ id: 'old', checkout_reference: order.orderId, status: 'EXPIRED' }));
+    const retrieveSumUp = vi.fn(async (checkoutId: string) => checkoutId === 'old'
+      ? { id: checkoutId, checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'EXPIRED' }
+      : { id: checkoutId, checkout_reference: `${order.orderId}~sumup~2`, amount: 1.99, currency: 'EUR', status: 'PENDING' });
     const options = { db, orderId: order.orderId, order, retrieveSumUp, nowMs: NOW };
     expect(await recovery.inspectPendingAssistedApplicationPayment(options)).toMatchObject({ status: 'renewed' });
     expect(await recovery.inspectPendingAssistedApplicationPayment(options)).toEqual({ status: 'in_progress' });
@@ -426,7 +737,9 @@ describe('assisted-application payment recovery policy', () => {
     const order = pendingOrder('order-state-race', { paymentProvider: 'sumup', sumupCheckoutId: 'old' });
     const db = makeDb({ assisted_applications: { [order.orderId]: order } });
     const result = await recovery.inspectPendingAssistedApplicationPayment({ db, orderId: order.orderId, order, nowMs: NOW,
-      retrieveSumUp: vi.fn(async () => ({ id: 'old', checkout_reference: order.orderId, status: 'EXPIRED' })),
+      retrieveSumUp: vi.fn(async (checkoutId: string) => checkoutId === 'old'
+        ? { id: checkoutId, checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'EXPIRED' }
+        : { id: checkoutId, checkout_reference: `${order.orderId}~sumup~2`, amount: 1.99, currency: 'EUR', status: 'PENDING' }),
       createSumUp: vi.fn(async () => {
         db.store.assisted_applications[order.orderId].paymentStatus = paymentStatus;
         return { id: 'new-unpublished' };
@@ -673,7 +986,7 @@ describe('payment reminders only after a payment attempt or an explicit choice',
     const db = makeDb({ assisted_applications: {
       tried: sumUpOrder('tried', { checkoutInitiation: 'auto' }, { status: 'EXPIRED', transactions: [{ status: 'FAILED' }] }),
     } });
-    checkouts['sumup-new'] = { id: 'sumup-new', checkout_reference: 'tried~sumup~2', status: 'PENDING', transactions: [] };
+    checkouts['sumup-new'] = { id: 'sumup-new', checkout_reference: 'tried~sumup~2', amount: 1.99, currency: 'EUR', status: 'PENDING', transactions: [] };
 
     expect(await sweep(db)).toMatchObject({ regenerated: 1, sent: 1 });
     expect(await sweep(db, NOW + 49 * HOUR)).toMatchObject({ sent: 1, followups: 1, noAttempt: 0 });
@@ -690,6 +1003,7 @@ describe('payment reminders only after a payment attempt or an explicit choice',
   it('still renews an untouched automatic checkout when its owner resumes it from the order page', async () => {
     const order = sumUpOrder('resume', { checkoutInitiation: 'auto' }, { status: 'EXPIRED' });
     const db = makeDb({ assisted_applications: { resume: order } });
+    checkouts['sumup-new'] = { id: 'sumup-new', checkout_reference: 'resume~sumup~2', amount: 1.99, currency: 'EUR', status: 'PENDING', transactions: [] };
 
     expect(await recovery.handleResumeAssistedApplicationPayment({
       method: 'POST', body: { orderId: 'resume' },

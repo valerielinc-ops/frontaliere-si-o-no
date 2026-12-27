@@ -28,6 +28,7 @@ import { directRules, matchBlock } from './helpers/firestoreRulesBlock';
 import {
   applyCardSetupCheckout,
   handleCreateAssistedApplicationCardSetup,
+  handleVerifyAssistedApplicationCardSetup,
   isPayOnSubmissionEnabled,
   sumUpCustomerIdFor,
 } from '../functions/src/assistedApplicationCardSetup.js';
@@ -61,6 +62,8 @@ function fakeSumUp() {
   const client: any = {
     createCustomer: vi.fn(async () => ({ created: true })),
     createSetupCheckout: vi.fn(async ({ checkoutReference, customerId }: any) => {
+      const existing = [...checkouts.values()].find((checkout) => checkout.checkout_reference === checkoutReference);
+      if (existing) return { id: existing.id };
       created.push(checkoutReference);
       const id = `setup-${created.length}`;
       checkouts.set(id, { id, checkout_reference: checkoutReference, amount: 0, currency: 'EUR', customer_id: customerId, status: 'PENDING', payment_instrument: { token: 'tok_pending' }, mandate: { status: 'inactive' } });
@@ -119,7 +122,171 @@ describe('createAssistedApplicationCardSetup', () => {
     await call();
     const again = await call();
     expect(again.body).toMatchObject({ ok: true, checkoutId: 'setup-1', status: 'pending' });
+    expect(again.body).not.toHaveProperty('recoveryState');
     expect(sumup.created).toHaveLength(1);
+  });
+
+  it('checks the same pending registration checkout without creating a substitute', async () => {
+    const { call, sumup } = setup();
+    await call();
+
+    const result = await call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-1' });
+
+    expect(result.body).toMatchObject({
+      ok: true, checkoutId: 'setup-1', orderId: ORDER, status: 'pending', recoveryState: 'retryable',
+    });
+    expect(sumup.client.retrieveCheckout).toHaveBeenCalledWith('setup-1');
+    expect(sumup.created).toHaveLength(1);
+  });
+
+  it('keeps a PENDING setup locked after the browser marks its exact checkout as submitted', async () => {
+    const { call, sumup } = setup();
+    await call();
+    expect((await call({ markPaymentAttemptStarted: true, expectedCheckoutId: 'setup-1' })).body)
+      .toMatchObject({ attemptRecorded: true, checkoutId: 'setup-1' });
+
+    const result = await call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-1' });
+
+    expect(result.body).toMatchObject({
+      ok: true, checkoutId: 'setup-1', orderId: ORDER, status: 'pending', recoveryState: 'pending',
+    });
+    expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['provider ID', { id: 'setup-other' }],
+    ['order reference', { checkout_reference: 'another-order~setup~1' }],
+    ['amount', { amount: 0.01 }],
+    ['null amount', { amount: null }],
+    ['currency', { currency: 'CHF' }],
+    ['customer', { customer_id: 'another-customer' }],
+  ])('does not return a PENDING setup for a %s mismatch', async (_label, patch) => {
+    const { call, sumup } = setup();
+    await call();
+    Object.assign(sumup.checkouts.get('setup-1'), patch);
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    try {
+      const result = await call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-1' });
+
+      expect(result).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
+      expect(sumup.created).toHaveLength(1);
+      const logText = JSON.stringify(logged.mock.calls);
+      for (const secret of [ORDER, 'setup-1', 'another-order~setup~1', 'another-customer']) {
+        expect(logText).not.toContain(secret);
+      }
+    } finally {
+      logged.mockRestore();
+    }
+  });
+
+  it('does not return a newly created setup ID before provider fields and customer match', async () => {
+    const { call, sumup, memory } = setup();
+    sumup.client.retrieveCheckout.mockResolvedValueOnce({
+      id: 'setup-1', checkout_reference: sumUpSetupCheckoutReference(ORDER, 1), amount: 0,
+      currency: 'EUR', customer_id: 'wrong-customer', status: 'PENDING',
+    });
+    const result = await call();
+
+    expect(result).toMatchObject({ status: 502, body: { error: 'card_setup_unavailable' } });
+    expect(result.body).not.toHaveProperty('checkoutId');
+    expect(memory.read(`assisted_applications/${ORDER}`)!.cardSetup).toMatchObject({ status: 'creating' });
+  });
+
+  it('refuses to inspect a different checkout ID and keeps the setup locked', async () => {
+    const { call, sumup } = setup();
+    await call();
+
+    const result = await call({ verifyPaymentStatus: true, expectedCheckoutId: 'pay-checkout' });
+
+    expect(result).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
+    expect(sumup.client.retrieveCheckout).toHaveBeenCalledTimes(1);
+    expect(sumup.created).toHaveLength(1);
+  });
+
+  it.each(['OPEN', 'UNKNOWN', 'CANCELLED'])('does not replace a registration with unrecognized checkout state %s', async (status) => {
+    const { call, sumup } = setup();
+    await call();
+    sumup.checkouts.get('setup-1').status = status;
+
+    const result = await call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-1' });
+
+    expect(result).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
+    expect(sumup.created).toHaveLength(1);
+  });
+
+  it('exposes the status-check path only through its separate endpoint and exact setup ID', async () => {
+    const { deps, sumup } = setup();
+    await handleCreateAssistedApplicationCardSetup({
+      method: 'POST', get: () => 'Mozilla/5.0',
+      body: { orderId: ORDER, acceptedTextVersion: 'v1', locale: 'it' },
+    }, deps);
+    sumup.checkouts.get('setup-1').status = 'OPEN';
+
+    const result = await handleVerifyAssistedApplicationCardSetup({
+      method: 'POST', get: () => 'Mozilla/5.0',
+      body: { orderId: ORDER, acceptedTextVersion: 'v1', locale: 'it', expectedCheckoutId: 'setup-1' },
+    }, deps);
+
+    expect(result).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
+    expect(sumup.client.retrieveCheckout).toHaveBeenCalledTimes(2);
+    expect(sumup.created).toHaveLength(1);
+  });
+
+  it.each(['FAILED', 'EXPIRED'])('confirms terminal status %s without creating a replacement until an explicit retry', async (status) => {
+    const { call, sumup } = setup();
+    await call();
+    sumup.checkouts.get('setup-1').status = status;
+
+    const result = await call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-1' });
+
+    expect(result.body).toMatchObject({
+      ok: true, orderId: ORDER, checkoutId: 'setup-1', status: 'terminal', recoveryState: 'terminal', terminalStatus: status,
+    });
+    expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1)]);
+
+    const explicitRetry = await call({ retryTerminalCheckout: true, expectedCheckoutId: 'setup-1' });
+    expect(explicitRetry.body).toMatchObject({
+      ok: true, checkoutId: 'setup-2', orderId: ORDER, status: 'pending', recoveryState: 'retryable',
+    });
+    expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1), sumUpSetupCheckoutReference(ORDER, 2)]);
+  });
+
+  it('rejects an explicit setup retry when its checkout ID no longer matches', async () => {
+    const { call, sumup } = setup();
+    await call();
+    sumup.checkouts.get('setup-1').status = 'FAILED';
+
+    const result = await call({ retryTerminalCheckout: true, expectedCheckoutId: 'other-checkout' });
+
+    expect(result).toEqual({ status: 409, body: { ok: false, error: 'payment_processing' } });
+    expect(sumup.created).toHaveLength(1);
+  });
+
+  it('reconciles a paid registration as authorization without making a fee charge', async () => {
+    const { call, sumup, memory } = setup();
+    await call();
+    paidSetup(sumup, 'setup-1');
+
+    const result = await call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-1' });
+
+    expect(result.body).toMatchObject({ ok: true, orderId: ORDER, status: 'authorized' });
+    expect(memory.read(`assisted_applications/${ORDER}`)).toMatchObject({ paymentStatus: 'authorized', paymentOption: 'on_submission' });
+    expect(sumup.created).toHaveLength(1);
+    expect(sumup.client.deactivateCard).not.toHaveBeenCalled();
+  });
+
+  it('does not return an authorized result to a status check for a different setup checkout ID', async () => {
+    const { call, sumup, memory } = setup();
+    await call();
+    await applyCardSetupCheckout(paidSetup(sumup, 'setup-1'), { db: memory.db, sumup: sumup.client });
+
+    expect(await call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-other' })).toEqual({
+      status: 409, body: { ok: false, error: 'payment_processing' },
+    });
+    expect(await call({ verifyPaymentStatus: true, expectedCheckoutId: 'setup-1' })).toMatchObject({
+      status: 200, body: { status: 'authorized', orderId: ORDER },
+    });
   });
 
   it('opens attempt 2 with a new reference after the first registration failed', async () => {
@@ -169,25 +336,36 @@ describe('createAssistedApplicationCardSetup', () => {
     expect(bot.status).toBe(403);
   });
 
-  it('answers 502 when SumUp fails and leaves the order retryable', async () => {
+  it('recovers an ambiguous SumUp create with the same reference instead of creating a substitute', async () => {
     const { call, sumup, memory } = setup();
-    sumup.client.createSetupCheckout.mockRejectedValueOnce(Object.assign(new Error('down'), { status: 503 }));
+    const providerCreate = sumup.client.createSetupCheckout.getMockImplementation()!;
+    sumup.client.createSetupCheckout.mockImplementationOnce(async (input: any) => {
+      await providerCreate(input);
+      throw Object.assign(new Error('lost response'), { status: 503 });
+    });
     expect((await call()).status).toBe(502);
     expect(memory.read(`assisted_applications/${ORDER}`)!.paymentStatus).toBe('pending');
-    expect((await call()).status).toBe(200);
+    expect(await call()).toMatchObject({ status: 200, body: { ok: true, checkoutId: 'setup-1', orderId: ORDER } });
+    expect(memory.read(`assisted_applications/${ORDER}`)!.cardSetup).toMatchObject({
+      checkoutId: 'setup-1', attempt: 1, status: 'pending',
+    });
+    expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1)]);
+    expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(2);
   });
 
-  it('logs the failed step with the order id, error name and status only (never the message, token or customer)', async () => {
+  it('logs the failed step with only the error name and status (never IDs, message, token or customer)', async () => {
     const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
       const { call, sumup } = setup();
       sumup.client.createCustomer.mockRejectedValueOnce(Object.assign(new Error('secret-body tok_leak person@example.test'), { name: 'SumUpError', status: 503 }));
       expect((await call()).status).toBe(502);
-      expect(logged).toHaveBeenCalledWith('[assistedApplicationCardSetup] create customer failed', ORDER, 'SumUpError', 503);
-      sumup.client.createSetupCheckout.mockRejectedValueOnce(Object.assign(new Error('down'), { name: 'SumUpError', status: 500 }));
-      expect((await call()).status).toBe(502);
-      expect(logged).toHaveBeenCalledWith('[assistedApplicationCardSetup] create setup checkout failed', ORDER, 'SumUpError', 500);
+      expect(logged).toHaveBeenCalledWith('[assistedApplicationCardSetup] create customer failed', 'SumUpError', 503);
+      const second = setup();
+      second.sumup.client.createSetupCheckout.mockRejectedValueOnce(Object.assign(new Error('down'), { name: 'SumUpError', status: 500 }));
+      expect((await second.call()).status).toBe(502);
+      expect(logged).toHaveBeenCalledWith('[assistedApplicationCardSetup] create setup checkout failed', 'SumUpError', 500);
       const text = JSON.stringify(logged.mock.calls);
+      expect(text).not.toContain(ORDER);
       expect(text).not.toContain('tok_leak');
       expect(text).not.toContain('person@example.test');
       expect(text).not.toContain(sumUpCustomerIdFor(USER));
@@ -256,6 +434,18 @@ describe('applyCardSetupCheckout', () => {
       expect(memory.read(`assisted_applications/${ORDER}`)).toMatchObject({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', cardSetup: { status: status === 'EXPIRED' ? 'expired' : 'failed' } });
       expect((await call()).body).toMatchObject({ ok: true, checkoutId: 'setup-2' });
     }
+  });
+
+  it('does not turn an undocumented CANCELLED checkout status into a terminal setup failure', async () => {
+    const { memory, sumup } = await registered();
+    const checkout = { ...structuredClone(sumup.checkouts.get('setup-1')), status: 'CANCELLED' };
+
+    const result = await applyCardSetupCheckout(checkout, { db: memory.db, sumup: sumup.client });
+
+    expect(result).toMatchObject({ handled: true, outcome: 'ignored' });
+    expect(memory.read(`assisted_applications/${ORDER}`)).toMatchObject({
+      paymentStatus: 'pending', cardSetup: { status: 'pending', checkoutId: 'setup-1' },
+    });
   });
 
   it('ignores a checkout that is not the one on the order, or whose amount is not 0 €', async () => {
@@ -349,12 +539,57 @@ describe('the «paga dopo» price a page showed (quotedPriceEurCents)', () => {
     expect(memory.read(path)!.paymentAuthorization).toMatchObject({ amountCents: 599, textVersion: 'v1' });
   });
 
-  it('keeps the lower promise when the same attempt is still being created', async () => {
+  it('reuses the reserved setup reference after a provider error before checkout creation', async () => {
     const { call, memory, sumup } = setup();
     sumup.client.createSetupCheckout.mockRejectedValueOnce(new Error('sumup_down'));
     expect((await call()).status).toBe(502);
-    expect((await call(quoted(799))).body).toMatchObject({ amountCents: 599 });
+    expect((await call(quoted(799)))).toMatchObject({ status: 200, body: { ok: true, checkoutId: 'setup-1' } });
     expect(memory.read(path)!.paymentAuthorization).toMatchObject({ amountCents: 599 });
+    expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(2);
+    expect(sumup.created).toEqual([sumUpSetupCheckoutReference(ORDER, 1)]);
+  });
+
+  it('reserves one owner for concurrent retries and reuses the published checkout after a network retry', async () => {
+    const { call, deps, memory, sumup } = setup();
+    await call();
+    sumup.checkouts.get('setup-1').status = 'FAILED';
+
+    let transactionTail = Promise.resolve();
+    const serializedDb = {
+      collection: (name: string) => memory.db.collection(name),
+      runTransaction: (callback: (transaction: any) => Promise<unknown>) => {
+        const result = transactionTail.then(() => memory.db.runTransaction(callback));
+        transactionTail = result.then(() => undefined, () => undefined);
+        return result;
+      },
+    };
+    deps.db = () => serializedDb as any;
+
+    let announceCreate!: () => void;
+    let releaseCreate!: () => void;
+    const createStarted = new Promise<void>((resolve) => { announceCreate = resolve; });
+    const createGate = new Promise<void>((resolve) => { releaseCreate = resolve; });
+    const providerCreate = sumup.client.createSetupCheckout.getMockImplementation()!;
+    sumup.client.createSetupCheckout.mockImplementationOnce(async (input: any) => {
+      announceCreate();
+      await createGate;
+      return providerCreate(input);
+    });
+
+    const first = call();
+    await createStarted;
+    const concurrent = call();
+
+    releaseCreate();
+    const results = await Promise.all([first, concurrent]);
+    expect(results.filter((result) => result.status === 200)).toHaveLength(1);
+    expect(results.filter((result) => result.status === 409)).toHaveLength(1);
+    expect(results.find((result) => result.status === 200)).toMatchObject({ body: { checkoutId: 'setup-2', orderId: ORDER } });
+    expect((await call()).body).toMatchObject({ checkoutId: 'setup-2', orderId: ORDER });
+    expect(sumup.client.createSetupCheckout).toHaveBeenCalledTimes(2);
+    expect(memory.read(`assisted_applications/${ORDER}`)!.cardSetup).toMatchObject({
+      checkoutId: 'setup-2', attempt: 2, status: 'pending', reservationId: null,
+    });
   });
 
   it('a new registration after a failed one is at the price this page shows', async () => {

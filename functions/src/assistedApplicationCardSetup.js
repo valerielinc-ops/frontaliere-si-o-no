@@ -15,7 +15,7 @@ import { hasUnpaidSubmissionDecline } from './assistedApplicationConstants.js';
  */
 
 import { FieldValue } from 'firebase-admin/firestore';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { db as defaultDb, verifyCaller } from './stripePublisherCore.js';
 import { getRemoteConfigValue } from './remoteConfigSecrets.js';
 import {
@@ -56,8 +56,8 @@ export async function isPayOnSubmissionEnabled(read = getRemoteConfigValue) {
 }
 
 /** One line per failed step: name and HTTP status only, never a response body, token, e-mail or customer reference. */
-function logSetupFailure(step, orderId, error) {
-  console.error(`[assistedApplicationCardSetup] ${step} failed`, orderId, error?.name, error?.status ?? '');
+function logSetupFailure(step, error) {
+  console.error(`[assistedApplicationCardSetup] ${step} failed`, error?.name, error?.status ?? '');
 }
 
 /** The SumUp customer of a candidate: derived from the uid, never the uid itself. */
@@ -99,8 +99,8 @@ function reply(status, body) {
 }
 
 function providerAmountCents(checkout) {
-  const amount = Number(checkout?.amount);
-  return Number.isFinite(amount) ? Math.round(amount * 100) : null;
+  const amount = checkout?.amount;
+  return typeof amount === 'number' && Number.isFinite(amount) ? Math.round(amount * 100) : null;
 }
 
 function authorizationFor(amountCents, textVersion, locale) {
@@ -164,12 +164,20 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
   if (!snapshot.exists) return reply(404, { ok: false, error: 'order_not_found' });
   const order = snapshot.data() || {};
   if (String(order.userId || '') !== userId) return reply(403, { ok: false, error: 'forbidden' });
+  const retryTerminalCheckout = body.retryTerminalCheckout === true;
+  const verifyPaymentStatus = body.verifyPaymentStatus === true || retryTerminalCheckout;
+  const markPaymentAttemptStarted = body.markPaymentAttemptStarted === true;
+  const expectedCheckoutId = typeof body.expectedCheckoutId === 'string' ? body.expectedCheckoutId.trim() : '';
   // A repeat after the card was registered is not a new registration: it answers whatever the switch says.
   if (order.paymentOption === ON_SUBMISSION && order.cardSetup?.status === 'authorized') {
+    if (verifyPaymentStatus && (!expectedCheckoutId || expectedCheckoutId !== order.cardSetup.checkoutId)) {
+      return reply(409, { ok: false, error: 'payment_processing' });
+    }
     return reply(200, { ok: true, orderId, status: 'authorized', amountCents: authorizedAmountCents(order) });
   }
   const unavailable = reply(409, { ok: false, error: 'pay_on_submission_unavailable' });
-  if (!await readFlag()) return unavailable;
+  const enabled = await readFlag();
+  if (!enabled && (!verifyPaymentStatus || retryTerminalCheckout)) return unavailable;
   let provider = '';
   try { provider = await getProvider(); } catch { provider = ''; }
   if (provider !== sumupCore.SUMUP_PAYMENT_PROVIDER || order.paymentProvider !== sumupCore.SUMUP_PAYMENT_PROVIDER) return unavailable;
@@ -180,59 +188,134 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
     || (order.paymentStatus === 'failed' && RETRYABLE_FAILURES.has(String(order.paymentFailureReason || '')));
   if (!retryable) return unavailable;
 
-  const standing = await payOnSubmissionStanding(firestore, userId, orderId);
-  if (standing.unpaidFailure) return unavailable;
-  if (standing.open >= ASSISTED_APPLICATION_ON_SUBMISSION_MAX_OPEN) {
-    return reply(409, { ok: false, error: 'pay_on_submission_limit' });
-  }
-
   const customerId = sumUpCustomerIdFor(userId);
   let attempt = Number(order.cardSetup?.attempt) || 1;
   const existing = order.cardSetup || null;
-  if (existing?.checkoutId && existing.status === 'pending') {
+  if (markPaymentAttemptStarted && (!existing?.checkoutId || existing.status !== 'pending'
+    || expectedCheckoutId !== existing.checkoutId)) {
+    return reply(409, { ok: false, error: 'payment_processing' });
+  }
+  if (existing?.checkoutId && (existing.status === 'pending' || verifyPaymentStatus)) {
+    if (verifyPaymentStatus && (!expectedCheckoutId || expectedCheckoutId.length > 200
+      || expectedCheckoutId !== existing.checkoutId)) {
+      return reply(409, { ok: false, error: 'payment_processing' });
+    }
     // Reuse the open checkout; a settled one decides what happens next.
     let checkout;
     try {
       checkout = await sumup.retrieveCheckout(existing.checkoutId);
     } catch (error) {
-      logSetupFailure('retrieve checkout', orderId, error);
+      logSetupFailure('retrieve checkout', error);
       return reply(502, { ok: false, error: 'card_setup_unavailable' });
     }
     const status = String(checkout?.status || '').toUpperCase();
     const parsed = parseSumUpCheckoutReference(checkout?.checkout_reference);
     if (checkout?.id !== existing.checkoutId || parsed?.kind !== SUMUP_REFERENCE_KINDS.SETUP
-      || parsed.entityId !== orderId || parsed.attempt !== Number(existing.attempt)) {
-      logSetupFailure('checkout reference check', orderId, { name: 'ReferenceMismatch' });
-      return reply(502, { ok: false, error: 'card_setup_unavailable' });
+      || parsed.entityId !== orderId || parsed.attempt !== Number(existing.attempt)
+      || providerAmountCents(checkout) !== 0 || String(checkout?.currency || '').toUpperCase() !== 'EUR'
+      || checkout?.customer_id !== customerId) {
+      logSetupFailure('checkout reference check', { name: 'ReferenceMismatch' });
+      return verifyPaymentStatus
+        ? reply(409, { ok: false, error: 'payment_processing' })
+        : reply(502, { ok: false, error: 'card_setup_unavailable' });
     }
     if (status === 'PENDING') {
       const amountCents = await capOpenAuthorization(firestore, orderRef, existing.checkoutId, quoted, textVersion, locale);
-      return reply(200, { ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId: existing.checkoutId, orderId, status: 'pending', amountCents });
+      if (markPaymentAttemptStarted) {
+        const marked = await firestore.runTransaction(async (transaction) => {
+          const current = await transaction.get(orderRef);
+          const data = current.exists ? current.data() || {} : {};
+          const currentSetup = data.cardSetup || {};
+          if (data.userId !== userId || currentSetup.checkoutId !== existing.checkoutId
+            || Number(currentSetup.attempt) !== Number(existing.attempt) || currentSetup.status !== 'pending'
+            || (currentSetup.submissionStartedCheckoutId === existing.checkoutId && currentSetup.submissionStartedAt)) return false;
+          transaction.set(orderRef, { cardSetup: {
+            submissionStartedCheckoutId: existing.checkoutId,
+            submissionStartedAt: FieldValue.serverTimestamp(),
+          }, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+          return true;
+        });
+        return marked
+          ? reply(200, { ok: true, orderId, checkoutId: existing.checkoutId, status: 'pending', attemptRecorded: true })
+          : reply(409, { ok: false, error: 'payment_processing' });
+      }
+      const attemptStarted = existing.submissionStartedCheckoutId === existing.checkoutId && Boolean(existing.submissionStartedAt);
+      if (attemptStarted && !verifyPaymentStatus) {
+        return reply(200, {
+          ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId: existing.checkoutId, orderId,
+          status: 'pending', amountCents, recoveryState: 'pending',
+        });
+      }
+      return reply(200, {
+        ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId: existing.checkoutId, orderId,
+        status: 'pending', amountCents,
+        ...(verifyPaymentStatus ? { recoveryState: attemptStarted ? 'pending' : 'retryable' } : {}),
+      });
     }
     if (status === 'PAID') {
       await applyCardSetupCheckout(checkout, { db: () => firestore, sumup });
       const fresh = (await orderRef.get()).data() || {};
       return fresh.cardSetup?.status === 'authorized'
         ? reply(200, { ok: true, orderId, status: 'authorized', amountCents: authorizedAmountCents(fresh) })
-        : unavailable;
+        : verifyPaymentStatus ? reply(409, { ok: false, error: 'payment_processing' }) : unavailable;
+    }
+    if (verifyPaymentStatus) {
+      if (!['FAILED', 'EXPIRED'].includes(status)) {
+        return reply(409, { ok: false, error: 'payment_processing' });
+      }
+      // A status check only confirms the checkout already on screen. A separate, explicit create request may
+      // open the next attempt after this verified terminal result.
+      if (!retryTerminalCheckout) {
+        return reply(200, {
+          ok: true, orderId, checkoutId: existing.checkoutId, status: 'terminal', recoveryState: 'terminal', terminalStatus: status,
+        });
+      }
+      attempt = Number(existing.attempt) + 1;
     }
     attempt = Number(existing.attempt) + 1;
   } else if (existing && existing.status !== 'creating') {
+    if (verifyPaymentStatus) return reply(409, { ok: false, error: 'payment_processing' });
     attempt = (Number(existing.attempt) || 0) + 1;
+  } else if (verifyPaymentStatus) {
+    return reply(409, { ok: false, error: 'payment_processing' });
   }
 
-  // The reservation: this attempt number and the consent, under the order's own state.
+  const standing = await payOnSubmissionStanding(firestore, userId, orderId);
+  if (standing.unpaidFailure) return unavailable;
+  if (standing.open >= ASSISTED_APPLICATION_ON_SUBMISSION_MAX_OPEN) {
+    return reply(409, { ok: false, error: 'pay_on_submission_limit' });
+  }
+
+  // A unique owner prevents concurrent clicks or network retries from creating two checkouts for one attempt.
+  // Ambiguous provider failures leave this reservation locked: later requests cannot guess whether SumUp made it.
+  let reservationId = randomUUID();
   const reserved = await firestore.runTransaction(async (transaction) => {
     const current = await transaction.get(orderRef);
     const data = current.exists ? current.data() || {} : null;
     if (!data || data.userId !== userId) return false;
     const stillRetryable = data.paymentStatus === 'pending'
       || (data.paymentStatus === 'failed' && RETRYABLE_FAILURES.has(String(data.paymentFailureReason || '')));
-    if (!stillRetryable || (Number(data.cardSetup?.attempt) || 0) > attempt) return false;
+    const currentAttempt = Number(data.cardSetup?.attempt) || 0;
+    if (!stillRetryable || currentAttempt > attempt) return false;
+    if (currentAttempt === attempt && data.cardSetup?.status === 'pending') return false;
+    // A previous provider request may have succeeded while its response was lost. Reuse its exact
+    // reservation and checkout reference: SumUp's duplicate-reference recovery returns the same ID.
+    // This lets an explicit retry recover the unknown create without permitting a second checkout.
+    if (currentAttempt === attempt && data.cardSetup?.status === 'creating') {
+      if (typeof data.cardSetup?.reservationId !== 'string' || !data.cardSetup.reservationId) return false;
+      reservationId = data.cardSetup.reservationId;
+    }
     // A concurrent request of the same attempt may have promised less: that promise stands.
     const promised = Number(data.cardSetup?.attempt) === attempt ? authorizedAmountCents(data) : null;
     transaction.set(orderRef, {
-      cardSetup: { checkoutId: null, attempt, status: 'creating', startedAt: Date.now() },
+      cardSetup: {
+        checkoutId: null,
+        attempt,
+        status: 'creating',
+        reservationId,
+        startedAt: currentAttempt === attempt && data.cardSetup?.status === 'creating'
+          ? data.cardSetup.startedAt : Date.now(),
+      },
       ...(promised !== null && promised < quoted ? {} : { paymentAuthorization: authorizationFor(quoted, textVersion, locale) }),
       updatedAt: FieldValue.serverTimestamp(),
     }, { merge: true });
@@ -252,11 +335,29 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
     });
     checkoutId = String(created?.id || '');
   } catch (error) {
-    logSetupFailure(step, orderId, error);
+    logSetupFailure(step, error);
     return reply(502, { ok: false, error: 'card_setup_unavailable' });
   }
   if (!checkoutId) {
-    logSetupFailure('create setup checkout (no id)', orderId, { name: 'MissingCheckoutId' });
+    logSetupFailure('create setup checkout (no id)', { name: 'MissingCheckoutId' });
+    return reply(502, { ok: false, error: 'card_setup_unavailable' });
+  }
+
+  let verifiedCheckout;
+  try {
+    verifiedCheckout = await sumup.retrieveCheckout(checkoutId);
+  } catch (error) {
+    logSetupFailure('verify created checkout', error);
+    return reply(502, { ok: false, error: 'card_setup_unavailable' });
+  }
+  const verifiedReference = parseSumUpCheckoutReference(verifiedCheckout?.checkout_reference);
+  if (verifiedCheckout?.id !== checkoutId || verifiedReference?.kind !== SUMUP_REFERENCE_KINDS.SETUP
+    || verifiedReference.entityId !== orderId || verifiedReference.attempt !== attempt
+    || providerAmountCents(verifiedCheckout) !== 0
+    || String(verifiedCheckout?.currency || '').toUpperCase() !== 'EUR'
+    || verifiedCheckout?.customer_id !== customerId
+    || String(verifiedCheckout?.status || '').toUpperCase() !== 'PENDING') {
+    logSetupFailure('created checkout check', { name: 'ReferenceMismatch' });
     return reply(502, { ok: false, error: 'card_setup_unavailable' });
   }
 
@@ -265,16 +366,36 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}) {
     const current = await transaction.get(orderRef);
     const data = current.exists ? current.data() || {} : null;
     if (!data || data.userId !== userId || Number(data.cardSetup?.attempt) !== attempt
-      || !['creating', 'pending'].includes(data.cardSetup?.status)) return false;
+      || data.cardSetup?.status !== 'creating' || data.cardSetup?.reservationId !== reservationId) return false;
     amountCents = authorizedAmountCents(data);
     transaction.set(orderRef, {
-      cardSetup: { checkoutId, attempt, status: 'pending' },
+      cardSetup: { checkoutId, attempt, status: 'pending', reservationId: null },
       updatedAt: FieldValue.serverTimestamp(),
     }, { merge: true });
     return true;
   });
   if (!published) return reply(409, { ok: false, error: 'pay_on_submission_unavailable' });
-  return reply(200, { ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId, orderId, status: 'pending', amountCents });
+  return reply(200, {
+    ok: true, paymentProvider: sumupCore.SUMUP_PAYMENT_PROVIDER, checkoutId, orderId, status: 'pending', amountCents,
+    ...(retryTerminalCheckout ? { recoveryState: 'retryable' } : {}),
+  });
+}
+
+/**
+ * A separate deployment boundary for an ambiguous widget response. Keeping this path distinct from checkout
+ * creation means an older backend answers 404 to a new client's status check instead of silently running the
+ * legacy branch that may create a replacement for an unrecognized provider state.
+ */
+export async function handleVerifyAssistedApplicationCardSetup(req, deps = {}) {
+  if (req.method !== 'POST') return reply(405, { ok: false, error: 'method_not_allowed' });
+  const body = req.body || {};
+  if (typeof body.expectedCheckoutId !== 'string' || !body.expectedCheckoutId.trim()) {
+    return reply(400, { ok: false, error: 'invalid_request' });
+  }
+  return handleCreateAssistedApplicationCardSetup({
+    ...req,
+    body: { ...body, verifyPaymentStatus: true },
+  }, deps);
 }
 
 /** The verdict on a card-registration checkout: only a PAID one with an active mandate and a token authorizes. */
@@ -283,9 +404,9 @@ function setupVerdict(checkout, { customerId }) {
   const token = typeof checkout?.payment_instrument?.token === 'string' ? checkout.payment_instrument.token : '';
   const mandate = String(checkout?.mandate?.status || '').toLowerCase();
   if (providerAmountCents(checkout) !== 0 || String(checkout?.currency || '').toUpperCase() !== 'EUR') return { kind: 'mismatch' };
-  if (checkout?.customer_id && checkout.customer_id !== customerId) return { kind: 'mismatch' };
+  if (checkout?.customer_id !== customerId) return { kind: 'mismatch' };
   if (status === 'PAID') return token && mandate === 'active' ? { kind: 'authorized', token } : { kind: 'unusable' };
-  if (['FAILED', 'EXPIRED', 'CANCELLED'].includes(status)) return { kind: 'failed', status: status === 'EXPIRED' ? 'expired' : 'failed' };
+  if (['FAILED', 'EXPIRED'].includes(status)) return { kind: 'failed', status: status === 'EXPIRED' ? 'expired' : 'failed' };
   return { kind: 'pending' };
 }
 
@@ -368,7 +489,7 @@ export async function applyCardSetupCheckout(checkout, { db: dbOption = defaultD
 
   if (verdict.kind === 'authorized' && ['order_not_payable', 'limit_reached'].includes(outcome)) {
     // A card registered for nothing: switch it off right away (best effort).
-    try { await sumup.deactivateCard({ customerId, token: verdict.token }); } catch (error) { logSetupFailure('deactivate unrecorded card', orderId, error); }
+    try { await sumup.deactivateCard({ customerId, token: verdict.token }); } catch (error) { logSetupFailure('deactivate unrecorded card', error); }
   }
   return { handled: true, target: 'card_setup', outcome, paymentStatus: 'unpaid' };
 }
