@@ -379,6 +379,19 @@ describe('when useAuth starts Auth after the first interaction', () => {
     expect(starts()).toBe(1);
   });
 
+  it('still starts Auth on a phone when storage cannot be read at the first tap', async () => {
+    const page = await loadPage();
+    vi.useFakeTimers();
+    renderHook(() => page.auth.useAuth());
+    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    window.dispatchEvent(new Event('pointerdown'));
+    vi.advanceTimersByTime(100);
+    vi.useRealTimers();
+    await vi.waitFor(() => expect(page.sdk.getAuth).toHaveBeenCalledTimes(1));
+  });
+
   it('does not wait on a phone with a stored user and no marker', async () => {
     window.localStorage.setItem('firebase:authUser:k:[DEFAULT]', '{}');
     await firstTap(PHONE_UA);

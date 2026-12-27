@@ -1656,9 +1656,12 @@ function scheduleAuthObserver() {
   // With a popup Auth has to be ready by the click, or the browser blocks the
   // window; a stored session is restored as soon as before. Otherwise Auth
   // lets the interaction be served first.
-  timer = signsInByRedirect() && !hasStoredFirebaseAuthUser(window.localStorage)
-   ? setTimeout(startWhenIdle, 1000)
-   : setTimeout(startAuth, 100);
+  // Storage that cannot be read may hold a session: Auth is not put off.
+  let canWait = false;
+  try {
+   canWait = signsInByRedirect() && !hasStoredFirebaseAuthUser(window.localStorage);
+  } catch { /* blocked storage */ }
+  timer = canWait ? setTimeout(startWhenIdle, 1000) : setTimeout(startAuth, 100);
  };
  const startWhenIdle = () => {
   if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(() => startAuth(), { timeout: 3000 });
@@ -1670,11 +1673,14 @@ function scheduleAuthObserver() {
  if (started) return;
  started = true;
  stopWaiting();
- logAuthDebug('useAuth:startAuth', {
- redirectProvider: sessionStorage.getItem('auth_redirect_provider'),
- redirectPath: sessionStorage.getItem('auth_redirect_path'),
- shouldStartImmediately: shouldStartAuthImmediately(),
- });
+ // The diagnostics read storage too: they must not keep Auth from starting.
+ try {
+  logAuthDebug('useAuth:startAuth', {
+  redirectProvider: sessionStorage.getItem('auth_redirect_provider'),
+  redirectPath: sessionStorage.getItem('auth_redirect_path'),
+  shouldStartImmediately: shouldStartAuthImmediately(),
+  });
+ } catch { /* blocked storage */ }
  ensureFirebaseAuth().then(async () => {
  const authInstance = getAuthInstance();
  if (!authInstance || !_authModule) {
