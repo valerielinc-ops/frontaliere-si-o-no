@@ -281,7 +281,7 @@ import Callout from '@/components/shared/Callout';
 import { SkeletonJobDetail, SkeletonJobBoard, SkeletonLine } from '@/components/shared/Skeletons';
 import { StaticOfferLinks, StaticPageView } from '@/components/shared/StaticPageFrame';
 import { useHeldApplyTap } from '@/hooks/useHeldApplyTap';
-import { dropHeldApplyTap } from '@/services/heldApplyTap';
+import { dropHeldApplyTap, HELD_APPLY_MAX_MS, showBusy } from '@/services/heldApplyTap';
 import { useExpiredJob, hasSeededExpiredData, seededJobMatchesSlug, type ExpiredJob } from '@/hooks/useExpiredJob';
 import { readClusterSearchSeed } from '@/services/clusterSearchSeed';
 import { useKillSwitches } from '@/hooks/useKillSwitches';
@@ -9481,6 +9481,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [rewardedApplicationJob, authResolved, isJobDetailView]);
 
  const [tapAwaitingAddress, setTapAwaitingAddress] = useState<{ jobId: string; surface: string; detail: Partial<JobListing> } | null>(null);
+ // The command just clicked: a tap held for the address shows its activity there.
+ const tappedCommandRef = useRef<HTMLElement | null>(null);
+ useEffect(() => {
+  if (!selectedJob?.addressInDetail) return;
+  const remember = (event: Event) => {
+   tappedCommandRef.current = (event.target as Element).closest<HTMLElement>('button, a');
+  };
+  document.addEventListener('click', remember, true);
+  return () => document.removeEventListener('click', remember, true);
+ }, [selectedJob?.addressInDetail]);
  // True only while handleApply answers a held tap (useHeldApplyTap below).
  const answeringHeldTapRef = useRef(false);
  // The employer opens in a new tab, never in this one (owner decision
@@ -9521,8 +9531,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
   // A compact-catalogue row has no application address until job-detail
   // answers: hold the tap rather than open an empty or guessed one.
   if (job.addressInDetail && isExternalApplicationJob(job)) {
-   void fetchJobDetailResilient(job.id, job.slug)
-    .then((detail) => setTapAwaitingAddress({ jobId: job.id, surface, detail }));
+   const command = tappedCommandRef.current;
+   if (command) showBusy(command, true);
+   const found = fetchJobDetailResilient(job.id, job.slug).catch((): Partial<JobListing> => ({}));
+   // Waited for as long as a held tap on the served link, then given up.
+   const giveUp = new Promise<Partial<JobListing>>((resolve) => setTimeout(resolve, HELD_APPLY_MAX_MS, {}));
+   void Promise.race([found, giveUp]).then((detail) => {
+    if (command) showBusy(command, false);
+    setTapAwaitingAddress({ jobId: job.id, surface, detail });
+   });
    return;
   }
   if (conciergeAction.apply(job)) return;
@@ -9624,6 +9641,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (selectedJob?.id !== jobId) return; // the visitor moved on
   // No detail: the served job page carries the address in its seed.
   if (!detail.url && !detail.applyUrl) {
+   Analytics.trackJobApplicationStep({ jobId, jobSlug: selectedJob.slugByLocale?.it || selectedJob.slug || '', employerKey: selectedJob.companyKey || undefined }, 'handoff_error', { transport_type: 'beacon' });
    window.location.reload();
    return;
   }
@@ -10693,6 +10711,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
  );
  }
 
+ const retryCatalog = () => {
+ // Nothing on screen to keep: wait again, rather than answer «no results».
+ if (jobs.length === 0) setJobsLoading(true);
+ setCatalogAttempt((attempt) => attempt + 1);
+ };
+ // Said on every listing view, editorial landings included.
+ const catalogFailedNoticeJsx = catalogLoadFailed ? (
+ <div role="alert" data-testid="job-board-catalog-failed" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-warning-border bg-warning-subtle px-4 py-3 text-sm text-body">
+ <p>{t('jobBoard.catalog.failed')}</p>
+ <button type="button" onClick={retryCatalog} className="min-h-11 rounded-xl px-3 font-semibold text-link underline">
+ {t('jobBoard.catalog.retry')}
+ </button>
+ </div>
+ ) : null;
+
  const authPendingNoticeJsx = authNotice?.kind === 'pending' ? (
  // Mobile-collapsed by design: the user is at the top of a job-detail page
  // and the auth-pending banner pushed the actual content below the fold on
@@ -10809,6 +10842,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <h2 className="text-lg font-bold font-display text-heading mb-4">{section.label}</h2>
@@ -10899,6 +10933,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  ))}
  </section>
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11003,6 +11038,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  ))}
  </section>
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11111,6 +11147,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11220,6 +11257,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11313,6 +11351,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11406,6 +11445,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11499,6 +11539,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -13941,14 +13982,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {!isMobile && renderPagination()}
  </div>
 
- {catalogLoadFailed && (
-  <div role="alert" data-testid="job-board-catalog-failed" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-warning-border bg-warning-subtle px-4 py-3 text-sm text-body">
-   <p>{t('jobBoard.catalog.failed')}</p>
-   <button type="button" onClick={() => setCatalogAttempt((attempt) => attempt + 1)} className="min-h-11 rounded-xl px-3 font-semibold text-link underline">
-    {t('jobBoard.catalog.retry')}
-   </button>
-  </div>
- )}
+ {catalogFailedNoticeJsx}
 
  {searchCorrection && !resultsResolving && (
   <p data-testid="job-board-search-corrected" className="text-xs sm:text-sm text-body">

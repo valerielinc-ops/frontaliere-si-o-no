@@ -92,6 +92,18 @@ describe('compact job-board catalogue', () => {
     expect(after.alsoFrom).toEqual(before.alsoFrom);
   });
 
+  // The board merges rows of several files (other locales, shards, seed).
+  it('means the same text by the same group in every file and for a row with its preview', async () => {
+    const agency = (n: number, text: string, name: string) => source(n, { description: text, company: `${name} SA`, companyKey: name });
+    const otherText = SHARED_TEXT.replace('in magazzino', 'in deposito');
+    type Rows = Array<Record<string, unknown> & { id: string }>;
+    const first = await roundTrip([agency(1, SHARED_TEXT, 'uno'), agency(2, SHARED_TEXT, 'due')]) as Rows;
+    const second = await roundTrip([agency(3, otherText, 'tre'), agency(4, otherText, 'quattro')]) as Rows;
+
+    expect(groupIdenticalListings([first[0], second[0]]).jobs).toHaveLength(2);
+    expect(groupIdenticalListings([first[0], agency(5, SHARED_TEXT, 'cinque') as Rows[number]]).jobs).toHaveLength(1);
+  });
+
   it('decodes more jobs than one slice', async () => {
     const rows = Array.from({ length: 4500 }, (_, index) => ({ id: `job-${index}`, slug: `job-${index}`, title: 'Ruolo' }));
     const decoded = await roundTrip(rows);

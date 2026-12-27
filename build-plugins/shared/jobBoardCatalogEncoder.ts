@@ -2,7 +2,7 @@
 // Relative imports (no `@/` alias): this is in the vite.config plugin graph.
 import { companyLogoKeyForJob } from '../../scripts/lib/company-logo-key.mjs';
 import { resolveCompanyWebsiteHost } from '../../services/jobDataNormalization';
-import { groupingExcerpt } from '../../services/jobListGrouping';
+import { excerptGroup, groupingExcerpt } from '../../services/jobListGrouping';
 import {
   JOB_BOARD_CATALOG_VERSION,
   type JobBoardCatalogHeader,
@@ -42,11 +42,10 @@ export function encodeJobBoardCatalog(
   slimJobs: ReadonlyArray<Fields>,
 ): [JobBoardCatalogHeader, ...JobBoardCatalogRow[]] {
   // The preview is not shipped. The list only needs to know which jobs open
-  // with the same text (services/jobListGrouping.ts), so those get a number.
+  // with the same text (services/jobListGrouping.ts), so those get its hash.
   const excerpts = slimJobs.map((job) => groupingExcerpt(job.descriptionPreview));
   const excerptCount = new Map<string, number>();
   for (const excerpt of excerpts) if (excerpt) excerptCount.set(excerpt, (excerptCount.get(excerpt) ?? 0) + 1);
-  const excerptNumber = new Map<string, number>();
 
   const dictionaries = GROUPS.map(() => ({ values: [] as Fields[], positions: new Map<string, number>() }));
 
@@ -94,11 +93,7 @@ export function encodeJobBoardCatalog(
     });
 
     const excerpt = excerpts[index];
-    if (excerpt && excerptCount.get(excerpt)! > 1) {
-      let number = excerptNumber.get(excerpt);
-      if (number === undefined) excerptNumber.set(excerpt, number = excerptNumber.size);
-      rest.descriptionGroup = number;
-    }
+    if (excerpt && excerptCount.get(excerpt)! > 1) rest.descriptionGroup = excerptGroup(excerpt);
 
     const row: JobBoardCatalogRow = [id, slug, title, employer, place, facets, salary, firstSeenAt, crawledAt, posted];
     if (Object.keys(rest).length > 0) row.push(rest);

@@ -802,7 +802,7 @@ const enCore: Record<string, string> = {
  'jobBoard.contract.fixedTerm': 'Fixed-term',
  'jobBoard.resultsCount': '{count} offers found',
  'jobBoard.loadingResults': 'Loading offers…',
- 'jobBoard.catalog.failed': 'We could not load all the job ads: you are seeing only some of them.',
+ 'jobBoard.catalog.failed': 'We could not load all the job ads.',
  'jobBoard.catalog.retry': 'Retry',
  'jobBoard.loading.aria': 'Loading job offers',
  'jobBoard.loading.step1': 'Finding the best openings across Switzerland…',

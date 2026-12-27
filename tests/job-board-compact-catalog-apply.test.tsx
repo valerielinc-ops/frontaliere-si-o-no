@@ -13,6 +13,10 @@ vi.mock('@/services/botPatterns', async (importOriginal) => ({
 vi.mock('@/services/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/analytics')>()),
 }));
+vi.mock('@/services/jobApplicationJourney', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/services/jobApplicationJourney')>();
+  return { ...actual, recordJobJourneyStep: vi.fn(actual.recordJobJourneyStep) };
+});
 vi.mock('@/services/applicationIntentService', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   recordApplicationIntent: vi.fn(async () => true),
@@ -37,16 +41,20 @@ const fixture = vi.hoisted(() => {
     url: 'https://jobs.example.ch/addetto-1',
     applyUrl: 'https://apply.example.ch/addetto-1/form',
   };
-  return { row, detail, answer: null as null | (() => void) };
+  return { row, detail, answer: null as null | ((found?: object) => void) };
 });
 vi.mock('@/services/jobsService', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/jobsService')>()),
   fetchJobsForCanton: vi.fn(async () => [{ ...fixture.row }]),
   fetchAllJobs: vi.fn(async () => [{ ...fixture.row }]),
-  fetchJobDetailData: vi.fn(() => new Promise((resolve) => { fixture.answer = () => resolve({ ...fixture.detail }); })),
+  fetchJobDetailData: vi.fn(() => new Promise((resolve) => {
+    fixture.answer = (found = fixture.detail) => resolve({ ...found });
+  })),
 }));
 
 import JobBoard from '@/components/community/JobBoard';
+import { recordJobJourneyStep } from '@/services/jobApplicationJourney';
+import { HELD_APPLY_MAX_MS } from '@/services/heldApplyTap';
 import { NavigationContext } from '@/services/NavigationContext';
 import { muteLateActWarnings } from './helpers/muteLateActWarnings';
 
@@ -73,25 +81,65 @@ afterEach(() => {
   Reflect.deleteProperty(navigator, 'userActivation');
 });
 
-describe('«Candidati» on a job from the compact catalogue', () => {
-  it('holds the tap until job-detail brings the address', async () => {
-    window.history.replaceState({}, '', `/cerca-lavoro-ticino/${fixture.row.slug}/`);
-    const view = render(
-      <NavigationContext.Provider value={navigation}>
-        <JobBoard initialJobSlug={fixture.row.slug} authLoading={false} isLoggedIn authUser={null} />
-      </NavigationContext.Provider>,
-    );
-    const applyButton = () => [...view.container.querySelectorAll('button')]
-      .find((button) => /candidat|apply/i.test(button.textContent || ''));
-    await waitFor(() => expect(applyButton()).toBeDefined(), { timeout: 8000 });
-    await waitFor(() => expect(fixture.answer).not.toBeNull(), { timeout: 8000 });
+/** The job page as opened from the list, with job-detail still on its way. */
+const openRow = async (id: string) => {
+  // A row per test: an answered job-detail stays cached for the whole tab.
+  const slug = `addetto-logistica-esempio-mendrisio-${id}`;
+  Object.assign(fixture.row, { id: `job-fixture-compact-${id}`, slug });
+  fixture.answer = null;
+  window.history.replaceState({}, '', `/cerca-lavoro-ticino/${slug}/`);
+  const view = render(
+    <NavigationContext.Provider value={navigation}>
+      <JobBoard initialJobSlug={slug} authLoading={false} isLoggedIn authUser={null} />
+    </NavigationContext.Provider>,
+  );
+  const applyButton = () => [...view.container.querySelectorAll('button')]
+    .find((button) => /candidat|apply/i.test(button.textContent || ''));
+  await waitFor(() => expect(applyButton()).toBeDefined(), { timeout: 8000 });
+  await waitFor(() => expect(fixture.answer).not.toBeNull(), { timeout: 8000 });
+  return applyButton()!;
+};
 
-    fireEvent.click(applyButton()!);
+/** jsdom does not navigate: record the reload instead. */
+const stubReload = () => {
+  const reload = vi.fn();
+  const location = window.location;
+  Object.defineProperty(window, 'location', { configurable: true, value: { ...location, reload } });
+  return { reload, restore: () => Object.defineProperty(window, 'location', { configurable: true, value: location }) };
+};
+
+describe('«Candidati» on a job from the compact catalogue', () => {
+  it('holds the tap, showing it, until job-detail brings the address', async () => {
+    const button = await openRow('1');
+
+    fireEvent.click(button);
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(opened).not.toHaveBeenCalled();
+    expect(button.getAttribute('aria-busy')).toBe('true');
 
     fixture.answer!();
     await waitFor(() => expect(opened).toHaveBeenCalledTimes(1), { timeout: 8000 });
     expect(opened.mock.calls[0][0]).toContain('https://apply.example.ch/addetto-1/form');
+    expect(button.getAttribute('aria-busy')).toBeNull();
+  }, 30_000);
+
+  it.each([
+    ['job-detail fails', '2', async () => { fixture.answer!({}); }],
+    ['job-detail never answers', '3', async () => { await vi.advanceTimersByTimeAsync(HELD_APPLY_MAX_MS); }],
+  ])('counts the failed hand-off and reloads the served page when %s', async (_name, id, fail) => {
+    const button = await openRow(id);
+    vi.mocked(recordJobJourneyStep).mockClear();
+    const { reload, restore } = stubReload();
+    try {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      fireEvent.click(button);
+      await fail();
+      await waitFor(() => expect(reload).toHaveBeenCalledTimes(1), { timeout: 8000 });
+      expect(vi.mocked(recordJobJourneyStep).mock.calls.map((call) => call[1])).toContain('handoff_error');
+      expect(opened).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+      restore();
+    }
   }, 30_000);
 });

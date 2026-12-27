@@ -42,6 +42,8 @@ const firstPage = Array.from({ length: 14 }, (_, index) => ({
 }));
 let inventoryUp = false;
 let inventoryRequests: string[] = [];
+// While set, inventory requests wait for it: the retry is «on its way».
+let inventoryGate: Promise<void> | null = null;
 
 const respond = (status: number, payload: unknown) => {
   const body = JSON.stringify(payload);
@@ -63,15 +65,18 @@ beforeEach(() => {
   vi.stubGlobal('innerWidth', 393);
   inventoryUp = false;
   inventoryRequests = [];
+  inventoryGate = null;
   vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
     const url = String(input);
     if (url.includes('jobs-it-index-first.json')) return respond(200, firstPage);
     if (/jobs-it-(board|index)\.json/.test(url)) {
       inventoryRequests.push(url.split('/data/')[1]);
+      await inventoryGate;
       // Up again, but without the compact file: the index answers.
       if (!inventoryUp) return respond(503, {});
       return url.includes('-index.json') ? respond(200, firstPage) : respond(404, {});
     }
+    if (url.includes('expired-jobs-index.json')) return respond(200, []);
     return respond(404, {});
   }));
   vi.stubGlobal('scrollTo', vi.fn());
@@ -85,7 +90,47 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const board = (props: Partial<React.ComponentProps<typeof JobBoard>>) => render(
+  <NavigationContext.Provider value={navigation}>
+    <React.Suspense fallback={null}>
+      <JobBoard authLoading={false} isLoggedIn={false} authUser={null} {...props} />
+    </React.Suspense>
+  </NavigationContext.Provider>,
+);
+const retry = (container: HTMLElement) => fireEvent.click(notice(container)!.querySelector('button')!);
+
 describe('national catalogue that never arrives', () => {
+  // No first page (only TI and the national listing have one) and no snapshot:
+  // nothing is on screen while the second attempt is out.
+  it('waits on retry instead of answering «no results» when nothing was loaded', async () => {
+    window.history.replaceState({}, '', '/cerca-lavoro-zurigo/');
+    const view = board({ initialFilterCanton: 'ZH' });
+    await waitFor(() => expect(notice(view.container)).not.toBeNull(), { timeout: 12_000 });
+
+    let answer = () => {};
+    inventoryGate = new Promise<void>((resolve) => { answer = resolve; });
+    const asked = inventoryRequests.length;
+    retry(view.container);
+    await waitFor(() => expect(inventoryRequests.length).toBeGreaterThan(asked), { timeout: 12_000 });
+    expect(notice(view.container)).toBeNull();
+    expect(view.container.textContent).not.toMatch(/Nessuna offerta trovata|jobBoard\.noResults/);
+    expect(view.container.querySelector('#job-board-results [aria-busy="true"], [class*="animate-pulse"]')).not.toBeNull();
+    answer();
+  }, 30_000);
+
+  it('says so, with «Riprova», on an editorial landing too', async () => {
+    window.history.replaceState({}, '', '/cerca-lavoro-ticino/oggi/');
+    const view = board({ initialJobSlug: 'oggi', initialFilterCanton: 'TI' });
+    await waitFor(() => expect(notice(view.container)).not.toBeNull(), { timeout: 12_000 });
+    // The landing, not the main list.
+    expect(view.container.querySelector('#job-board-results')).toBeNull();
+
+    const asked = inventoryRequests.length;
+    retry(view.container);
+    await waitFor(() => expect(inventoryRequests.length).toBeGreaterThan(asked), { timeout: 12_000 });
+  }, 30_000);
+
+  // Last: it is the one that leaves a loaded inventory in the service cache.
   it('keeps the first page, stops asking, and loads it on retry', async () => {
     const view = render(
       <NavigationContext.Provider value={navigation}>
