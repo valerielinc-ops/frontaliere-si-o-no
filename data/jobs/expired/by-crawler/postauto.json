@@ -168,9 +168,7 @@
       "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
       "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-ed76dccbd1",
       "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-5f51b662",
-      "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern-870a5ecd",
-      "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
-      "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+      "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern-870a5ecd"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -181,26 +179,17 @@
         "addetto-a-al-servizio-clienti-del-trasporto-pubblico-postauto-ag-bern-99010d4aad",
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
         "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern-ed76dccbd1",
-        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern-870a5ecd",
-        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern-870a5ecd"
       ],
       "en": [
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
-        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
-        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
       ],
       "fr": [
         "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
-        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
-        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
+        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
       ],
-      "de": [
-        "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern",
-        "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern"
-      ]
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -1296,7 +1285,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-brig-357c83db",
-        "postauto-driver-postauto-ag-brig"
+        "postauto-driver-postauto-ag-brig-2cf6b0e3"
       ],
       "fr": [
         "postauto-fahrer-in-postauto-brig-357c83db",
@@ -1330,10 +1319,7 @@
       "de": {
         "postauto-fahrer-in-postauto-brig-357c83db": "VS"
       }
-    },
-    "previousSlugs": [
-      "postauto-driver-postauto-ag-brig"
-    ]
+    }
   },
   {
     "slug": "postauto-autista-postauto-ag-einsiedeln",
@@ -1476,7 +1462,8 @@
         "postauto-autista-postauto-ag-bad-ragaz",
         "postauto-chauffeur-in-postauto-bad-ragaz",
         "postauto-chauffeur-in-post",
-        "postauto-chauffeur-in-postauto-sarnen"
+        "postauto-chauffeur-in-postauto-sarnen",
+        "autista-postauto-postauto-ag-sarnen"
       ],
       "en": [
         "postcar-chauffeur-postauto-ag-bad-ragaz",
@@ -1490,7 +1477,8 @@
       ],
       "fr": [
         "postauto-chauffeur-in-post",
-        "postauto-chauffeur-in-postauto-sarnen-e707a5f2"
+        "postauto-chauffeur-in-postauto-sarnen-e707a5f2",
+        "postauto-chauffeur-in-postauto-sarnen"
       ]
     },
     "postalCode": "6060",
@@ -1525,8 +1513,38 @@
       },
       "de": {
         "postauto-chauffeur-in-postauto-sarnen": "OW"
+      },
+      "fr": {
+        "postauto-chauffeur-in-postauto-sarnen": "OW"
       }
-    }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "autista-postauto-postauto-ag-sarnen",
+        "path": "/cerca-lavoro-ticino/autista-postauto-postauto-ag-sarnen",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "autista-postauto-postauto-ag-sarnen",
+        "path": "/en/find-jobs-obwalden/autista-postauto-postauto-ag-sarnen",
+        "canton": "OW"
+      },
+      {
+        "locale": "de",
+        "slug": "autista-postauto-postauto-ag-sarnen",
+        "path": "/de/jobs-in-obwalden/autista-postauto-postauto-ag-sarnen",
+        "canton": "OW"
+      },
+      {
+        "locale": "fr",
+        "slug": "autista-postauto-postauto-ag-sarnen",
+        "path": "/fr/trouver-emploi-obwald/autista-postauto-postauto-ag-sarnen",
+        "canton": "OW"
+      }
+    ],
+    "id": "postauto-17bc607eec90"
   },
   {
     "slug": "autista-postauto-postauto-ag-gelterkinden",
@@ -1624,7 +1642,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-uznach-73222946",
-        "postauto-driver-postauto-ag-uznach"
+        "postauto-driver-postauto-ag-uznach-1aa8271f"
       ],
       "fr": [
         "postauto-fahrer-in-postauto-uznach-73222946",
@@ -1658,10 +1676,7 @@
       "de": {
         "postauto-fahrer-in-postauto-uznach-73222946": "SG"
       }
-    },
-    "previousSlugs": [
-      "postauto-driver-postauto-ag-uznach"
-    ]
+    }
   },
   {
     "slug": "driver-carpostal-50-thierrens-echallens-postauto-ag-echallens",
@@ -2250,8 +2265,7 @@
     "sector": "Trasporti pubblici / Autobus",
     "expiredAt": "2026-10-31T09:49:53.330Z",
     "previousSlugs": [
-      "postauto-fahrer-in-postauto-schiers",
-      "postauto-driver-postauto-ag-schiers"
+      "postauto-fahrer-in-postauto-schiers"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2260,7 +2274,7 @@
       ],
       "en": [
         "postauto-fahrer-in-postauto-schiers",
-        "postauto-driver-postauto-ag-schiers"
+        "postauto-driver-postauto-ag-schiers-8cad46e8"
       ],
       "fr": [
         "postauto-fahrer-in-postauto-schiers",
