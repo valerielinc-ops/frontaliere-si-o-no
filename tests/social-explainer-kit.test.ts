@@ -62,6 +62,13 @@ function longArticle(scenes: number, words: number) {
   };
 }
 
+it('accepts the measured retry word window only when the runner supplies it for long', () => {
+  const condensed = longArticle(8, 174);
+  expect(validateExplainerScript(condensed).ok).toBe(false);
+  expect(validateExplainerScript(condensed, { longWordRange: { min: 169, max: 180 } }).ok).toBe(true);
+  expect(validateExplainerScript({ ...condensed, profile: 'standard' }, { longWordRange: { min: 169, max: 180 } }).ok).toBe(false);
+});
+
 describe('presa Cedar long a velocità naturale', () => {
   it.each([
     [79, false], [80, true], [88, true], [89, false],
@@ -106,7 +113,7 @@ describe('presa Cedar long a velocità naturale', () => {
         await expect(build).rejects.toBe(enteredChecks);
         expect(check).toHaveBeenCalledOnce();
       } else {
-        await expect(build).rejects.toThrow(/voce Cedar long dopo allineamento/);
+        await expect(build).rejects.toMatchObject({ code: 'CEDAR_LONG_DURATION', durationSec: seconds });
         expect(check).not.toHaveBeenCalled();
         expect(fs.existsSync(path.join(work, 'project'))).toBe(false);
       }

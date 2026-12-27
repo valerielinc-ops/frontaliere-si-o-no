@@ -238,7 +238,7 @@ export function rankingGroups(scenes) {
  * @param {unknown} script
  * @returns {{ ok: boolean, errors: string[] }}
  */
-export function validateExplainerScript(script) {
+export function validateExplainerScript(script, { longWordRange } = {}) {
   const errors = [];
   if (!isObj(script)) return { ok: false, errors: ['copione: deve essere un oggetto'] };
   if (script.language !== undefined && !['it', 'en', 'de', 'fr'].includes(script.language)) errors.push('language: it|en|de|fr');
@@ -263,7 +263,12 @@ export function validateExplainerScript(script) {
     return { ok: false, errors };
   }
   const n = script.scenes.length;
-  const { scenes: sceneLimits, words: wordLimits } = profileLimits;
+  const { scenes: sceneLimits, words: defaultWordLimits } = profileLimits;
+  const adaptive = script.profile === 'long' && longWordRange
+    && Number.isInteger(longWordRange.min) && Number.isInteger(longWordRange.max)
+    && longWordRange.min >= LIMITS.words.min && longWordRange.max <= defaultWordLimits.max
+    && longWordRange.min <= longWordRange.max;
+  const wordLimits = adaptive ? longWordRange : defaultWordLimits;
   if (n < sceneLimits.min || n > sceneLimits.max) errors.push(`scenes: servono da ${sceneLimits.min} a ${sceneLimits.max} scene (${n})`);
 
   let words = 0;
