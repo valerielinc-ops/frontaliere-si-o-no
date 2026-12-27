@@ -196,8 +196,9 @@ jobs:
           path: /home/runner/.cache/ms-playwright
           key: playwright-chromium-webkit-${{ hashFiles('package-lock.json') }}
 
-      - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+      # The cache contains browser binaries only. Every fresh runner still
+      # needs the shared libraries used by Chromium and WebKit.
+      - name: Install Playwright browsers and system dependencies
         env:
           PLAYWRIGHT_BROWSERS_PATH: /home/runner/.cache/ms-playwright
         run: npx playwright install --with-deps chromium webkit
