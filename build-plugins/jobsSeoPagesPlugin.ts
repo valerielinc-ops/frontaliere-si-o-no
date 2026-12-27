@@ -17877,7 +17877,7 @@ ${staticAnalyticsHtml}
   expiredHtmlCachePaths.get(baseCacheKey) || baseRelativePath,
  );
  if (!baseHtml) continue;
- const baseReuseHash = incrementalManifests?.get(baseLocale)?.getReuseHash(
+ let baseReuseHash = incrementalManifests?.get(baseLocale)?.getReuseHash(
   baseRoutePath,
   'expired-soft-landing',
  ) ?? null;
@@ -17943,7 +17943,9 @@ ${staticAnalyticsHtml}
  const crossLocaleExpiredReuseInput = incrementalManifests
   ? {
    source: 'expired-soft-landing',
-   sourceInputHash: baseReuseHash,
+   // An active page can occupy the base route with no expired manifest entry.
+   // Hash the copied HTML once, only when an eligible alias needs that key.
+   sourceInputHash: (baseReuseHash ??= jobsSeoSourceHtmlDigest(baseHtml)),
    jobId: stableJobId(ej),
    path: relPath,
    baseLocale,
