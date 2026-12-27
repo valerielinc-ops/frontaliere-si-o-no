@@ -43,15 +43,20 @@ describe('recommendedBlock selection', () => {
     }
   });
 
-  it('uses the assisted-application service for weekly newsletter and job-alert campaigns', () => {
+  it.each([
+    ['it', '/automatizza-ricerca-lavoro-svizzera/'],
+    ['en', '/en/automate-job-search-switzerland/'],
+    ['de', '/de/arbeitssuche-schweiz-automatisieren/'],
+    ['fr', '/fr/automatiser-recherche-emploi-suisse/'],
+  ])('links %s weekly newsletter and job-alert recipients directly to their local service', (locale, path) => {
     for (const campaign of ['jobalert', 'weekly_2026-10-12']) {
-      const rec = pickNewsletterRecommendation({ locale: 'it', interest: 'jobs', campaign });
+      const rec = pickNewsletterRecommendation({ locale, interest: 'jobs', campaign });
       expect(rec?.kind).toBe('internal');
       expect(rec?.id).toBe('application-concierge');
 
       const href = buildRecommendedHref(rec!, { campaign, acquisitionSource: 'job-alert' });
       const parsed = new URL(href);
-      expect(parsed.pathname).toBe('/automatizza-ricerca-lavoro-svizzera');
+      expect(parsed.pathname).toBe(path);
       expect(parsed.searchParams.get('application_concierge')).toBeNull();
       expect(parsed.searchParams.get('utm_source')).toBe('newsletter');
       expect(parsed.searchParams.get('utm_medium')).toBe('email');
