@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "kind": "job",
+  "slotDay": "2026-12-26",
+  "builtAt": "2026-12-27T08:31:39.187Z",
+  "script": {
+    "version": 1,
+    "id": "job-2026-12-26",
+    "kind": "job",
+    "day": "2026-12-26",
+    "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/infermiere-a-50-100-ente-ospedaliero-cantonale-eoc-lugano-4d093220/",
+    "sourceLabel": "frontaliereticino.ch · offerte di lavoro",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Quale lavoro paga fino a 97 mila franchi? Ecco la classifica delle offerte.",
+        "show": {
+          "kicker": "LAVORO IN SVIZZERA",
+          "title": "Quale lavoro paga fino a 97 mila franchi?"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Eccolo, al quarto posto: tester conversazioni vocali AI madrelingua italiana. Lo stipendio dichiarato arriva fino a 97 mila franchi l'anno.",
+        "show": {
+          "label": "Stipendio dichiarato, fino a",
+          "value": 97000,
+          "unit": "CHF",
+          "note": "Tester conversazioni vocali · Lugano"
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Partiamo dal quinto posto. Quinto: infermiere, a Paradiso. Quarto: tester conversazioni vocali AI madrelingua italiana, a Lugano. Terzo: agente di rivestimento, a Bellinzona. Secondo: venditrice/Venditore settore SPORT, a Locarno. Primo: infermiere, a Lugano.",
+        "show": {
+          "title": "Le più viste di ieri",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Infermiere",
+              "subtitle": "Ente Ospedaliero Cantonale"
+            },
+            {
+              "rank": 2,
+              "title": "Venditrice/Venditore settore SPORT",
+              "subtitle": "Adecco · Locarno"
+            },
+            {
+              "rank": 3,
+              "title": "Agente di rivestimento",
+              "subtitle": "Bellini · Bellinzona"
+            },
+            {
+              "rank": 4,
+              "title": "Tester conversazioni vocali",
+              "subtitle": "TSMG · Lugano"
+            },
+            {
+              "rank": 5,
+              "title": "Infermiere",
+              "subtitle": "Internursing Holding Group"
+            }
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "Ente Ospedaliero Cantonale cerca un infermiere a Lugano. È il più visto ieri.",
+        "show": {
+          "title": "Infermiere",
+          "lines": [
+            "Ente Ospedaliero Cantonale",
+            "a Lugano"
+          ],
+          "stamp": "1° posto"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Il primo posto ha avuto 73 visite ieri.",
+        "show": {
+          "label": "Visite ieri al primo posto",
+          "value": 73,
+          "unit": "visite"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Salvalo e segui il profilo per le nuove offerte di lavoro.",
+        "show": {
+          "text": "Ogni giorno le offerte più viste"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, ecco il podio da ricordare.",
+        "show": {
+          "title": "Il podio",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Infermiere"
+            },
+            {
+              "badge": "2",
+              "text": "Venditrice/Venditore settore SPORT"
+            },
+            {
+              "badge": "3",
+              "text": "Agente di rivestimento"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi cerca lavoro. Trovi le offerte sul sito.",
+        "show": {
+          "question": "Mandalo a chi cerca lavoro",
+          "cta": "Tutte le offerte: link in bio"
+        }
+      }
+    ],
+    "searchKeyword": "Quale lavoro paga fino a 97 mila franchi?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "hashtags": [
+      "#frontalieri",
+      "#ticino",
+      "#offertedilavoro"
+    ],
+    "summary": "Le 5 offerte di lavoro più viste ieri, una con stipendio fino a 97 mila franchi l'anno."
+  },
+  "ledgerItems": [
+    {
+      "id": "infermiere-a-50-100-ente-ospedaliero-cantonale-eoc-lugano-4d093220",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/infermiere-a-50-100-ente-ospedaliero-cantonale-eoc-lugano-4d093220/",
+      "views": 73
+    },
+    {
+      "id": "venditrice-venditore-settore-sport-60-adecco-locarno-0e480dac",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/venditrice-venditore-settore-sport-60-adecco-locarno-0e480dac/",
+      "views": 53
+    },
+    {
+      "id": "agente-di-rivestimento-m-f-bellini-bellinzona-ae1083f5",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/agente-di-rivestimento-m-f-bellini-bellinzona-ae1083f5/",
+      "views": 29
+    },
+    {
+      "id": "tester-conversazioni-vocali-ai-madrelingua-italiana-variante-regionale-svizzera-tsmg-lugano-741da2fa",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/tester-conversazioni-vocali-ai-madrelingua-italiana-variante-regionale-svizzera-tsmg-lugano-741da2fa/",
+      "views": 24
+    },
+    {
+      "id": "infermiere-internursing-holding-group-sa-paradiso-35b7bada",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/infermiere-internursing-holding-group-sa-paradiso-35b7bada/",
+      "views": 23
+    }
+  ],
+  "lines": [
+    "1. Infermiere — Ente Ospedaliero Cantonale",
+    "2. Venditrice/Venditore settore SPORT — Adecco",
+    "3. Agente di rivestimento — Bellini",
+    "4. Tester conversazioni vocali — TSMG",
+    "5. Infermiere — Internursing Holding Group"
+  ],
+  "video": {
+    "bytes": 11678776,
+    "sha256": "a08c6ac7053cdb3151019ce6e7edf3ec3d4ffbffc9d8f4bfbe7a52f2a63bea95",
+    "durationMs": 51666,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "jobs",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "Quale lavoro paga fino a 97 mila franchi?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "theme": "collage",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-26.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-26-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-26.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-26-0.jpg"
+    }
+  }
+}

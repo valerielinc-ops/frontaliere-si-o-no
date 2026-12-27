@@ -29,6 +29,9 @@
  *      "…-ksa-aarau" slug inside ksa.json is not).
  *   3. Add the explicitly-censused garbage-title ksa slugs (mangled crawls
  *      that were also removed intentionally / must never be restored).
+ *   4. Add the addresses #23609 took from open postings because they are those
+ *      of a closed posting of another town (#23573), reason `other-town`.
+ *      The recovery had given 97 of them back (#23614).
  *
  * Consumers:
  *   - scripts/backfill-prev-slugs-from-loss-events.mjs loads the generated
@@ -44,12 +47,15 @@
  *   node scripts/build-prev-slug-restore-denylist.mjs            # (re)generate data file
  *   node scripts/build-prev-slug-restore-denylist.mjs --clean    # strip denylisted slugs from current slices
  *   node scripts/build-prev-slug-restore-denylist.mjs --clean --dry-run
+ *   node scripts/build-prev-slug-restore-denylist.mjs --clean --only=other-town  # one reason
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
+import { namesTownOfNeither } from './lib/other-town-addresses.mjs';
+import { pruneEmptyPreviousSlugLocaleBuckets } from './lib/dedicated-crawler-common.mjs';
 import { resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { withGuardOff } from './lib/slug-preservation-guard.mjs';
@@ -78,6 +84,53 @@ export const DECON_COMMITS = [
   '81089f8f47abfb84d0184b10be9c4ee8ec08338e',
   '1472959f7463c37fae75189ea59fd4753cab103e',
 ];
+
+/** Squash merge of #23609 on main. */
+export const OTHER_TOWN_COMMIT = '40d1c9749580456742dbaaa37109c5572d53c094';
+/**
+ * main when its removals were recorded. An address that a posting of its own
+ * town still carried there, in the same slice, stays out: the guard matches on
+ * file+slug and would take it from the rightful posting too.
+ */
+export const OTHER_TOWN_HELD_AT = '3f73545367569a46eeb3d9c9d920d01659252cc6';
+
+/**
+ * Same class as #23609, put back by #23614 on postings of another town. The
+ * two languages of an advert leave together: the build writes no archive page
+ * for a slug still in an open posting's history, so taking only some of them
+ * leaves the rest without any.
+ */
+export const OTHER_TOWN_EXPLICIT = Object.entries({
+  // Open posting in Schlieren.
+  'spitex-ch-034a40157d62': [
+    'fachfrau-fachmann-gesundheit-fachbereich-psychiatrie-60-80-spitex-ch-dietlikon',
+    'specialist-health-department-psychiatry-60-80-spitex-glattal-dietlikon',
+    'specialista-salute-psichiatria-60-80-spitex-glattal-dietlikon',
+    'specialiste-departement-de-la-sante-psychiatrie-60-80-spitex-glattal-dietlikon',
+  ],
+  // Open posting in Untersiggenthal.
+  'spitex-ch-a07022ffebfa': [
+    'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten',
+    'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten-ddfa5c4c',
+    'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten-e19bd9ab',
+    'fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten-ea316b9e',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-06c2db03',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-562ae9d9',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-b46029c1',
+    'fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-cdcc7d5b',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-59ec8420',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-78924ffb',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-c52a44a8',
+    'professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-e0f3b37b',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-09f5f374',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-11025f20',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-5881dbf9',
+    'sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-d4f2be0e',
+  ],
+}).flatMap(([jobId, slugs]) => slugs.map((slug) => ({ file: 'spitex-ch.json', jobId, slug, reason: 'other-town' })));
 
 // Shallow-clone guard: on a clone whose history doesn't reach the pinned
 // decontamination commits, gitShowJson would fail-open (null) and the
@@ -247,18 +300,52 @@ function gitShowJson(ref, rel) {
   }
 }
 
+/** Every previous slug of a job, flat and per locale. */
+function historyOf(job) {
+  return new Set([...(job.previousSlugs || []), ...Object.values(job.previousSlugsByLocale || {}).flat()].filter(Boolean));
+}
+
+/**
+ * The addresses that left a posting's history between two versions of a slice
+ * and that no other posting of their town carried at `held`.
+ * Pure — unit-testable without git.
+ *
+ * @returns {Array<{jobId: string, slug: string}>}
+ */
+export function otherTownRemovals(before, after, held) {
+  const afterByKey = new Map(after.map((job) => [resolveJobDiffKey(job), historyOf(job)]));
+  const removed = [];
+  for (const job of before) {
+    const jobId = resolveJobDiffKey(job);
+    if (!jobId) continue;
+    for (const slug of historyOf(job)) {
+      if (!afterByKey.get(jobId)?.has(slug)) removed.push({ jobId, slug });
+    }
+  }
+  const losers = new Set(removed.map(({ jobId, slug }) => `${jobId}\u0000${slug}`));
+  return removed.filter(({ slug }) => !held.some((job) => (
+    !losers.has(`${resolveJobDiffKey(job)}\u0000${slug}`)
+    && allSlugsOf(job).has(slug)
+    && !namesTownOfNeither(slug, job)
+  )));
+}
+
+/** The by-crawler slices a commit touched. */
+function sliceFilesOf(commit) {
+  return execSync(`git show --name-only --pretty=format: ${commit}`, { encoding: 'utf8', cwd: ROOT })
+    .trim().split('\n')
+    .filter((f) => f.startsWith('data/jobs/by-crawler/') && f.endsWith('.json'));
+}
+
 /**
  * Derive the denylist entries from the decontamination commits' diffs.
  * @returns {Array<{file: string, jobId: string, slug: string, reason: string}>}
  */
 export function buildDenylist(commits = DECON_COMMITS) {
-  assertDeconCommitsReachable(commits);
+  assertDeconCommitsReachable([...commits, OTHER_TOWN_COMMIT, OTHER_TOWN_HELD_AT]);
   const entries = new Map(); // `${file}\0${jobId}\0${slug}` → entry
   for (const commit of commits) {
-    const files = execSync(`git show --name-only --pretty=format: ${commit}`, { encoding: 'utf8', cwd: ROOT })
-      .trim().split('\n')
-      .filter((f) => f.startsWith('data/jobs/by-crawler/') && f.endsWith('.json'));
-    for (const rel of files) {
+    for (const rel of sliceFilesOf(commit)) {
       const before = gitShowJson(`${commit}~1`, rel);
       const after = gitShowJson(commit, rel);
       if (!Array.isArray(before?.jobs) || !Array.isArray(after?.jobs)) continue;
@@ -285,7 +372,18 @@ export function buildDenylist(commits = DECON_COMMITS) {
       }
     }
   }
-  for (const g of EXPLICIT_GARBAGE) {
+  for (const rel of sliceFilesOf(OTHER_TOWN_COMMIT)) {
+    const [before, after, held] = [`${OTHER_TOWN_COMMIT}~1`, OTHER_TOWN_COMMIT, OTHER_TOWN_HELD_AT]
+      .map((ref) => gitShowJson(ref, rel)?.jobs);
+    // A slice that cannot be read would shrink the list without a word.
+    if (!before || !after || !held) throw new Error(`Cannot read ${rel} to derive the other-town removals`);
+    const file = path.basename(rel);
+    for (const { jobId, slug } of otherTownRemovals(before, after, held)) {
+      const key = `${file}\u0000${jobId}\u0000${slug}`;
+      if (!entries.has(key)) entries.set(key, { file, jobId, slug, reason: 'other-town' });
+    }
+  }
+  for (const g of [...EXPLICIT_GARBAGE, ...OTHER_TOWN_EXPLICIT]) {
     const key = `${g.file}\u0000${g.jobId}\u0000${g.slug}`;
     if (!entries.has(key)) entries.set(key, { ...g });
   }
@@ -317,6 +415,7 @@ export function cleanSlices(denylistEntries, { dryRun = false, dir = BY_CRAWLER_
     if (!Array.isArray(slice.jobs)) continue;
     let removed = 0;
     for (const job of slice.jobs) {
+      const removedBefore = removed;
       if (Array.isArray(job.previousSlugs)) {
         const before = job.previousSlugs.length;
         job.previousSlugs = job.previousSlugs.filter((s) => !slugs.has(s));
@@ -330,6 +429,8 @@ export function cleanSlices(denylistEntries, { dryRun = false, dir = BY_CRAWLER_
           removed += before - job.previousSlugsByLocale[loc].length;
         }
       }
+      // Emptied buckets go: the fleet observer (#6784) rejects `"it": []`.
+      if (removed > removedBefore) pruneEmptyPreviousSlugLocaleBuckets(job);
       // Never touch active slug/slugByLocale — just surface the anomaly.
       const active = new Set([job.slug, ...Object.values(job.slugByLocale || {})].filter(Boolean));
       for (const s of active) if (slugs.has(s)) report.activeHits.push({ file, jobId: resolveJobDiffKey(job), slug: s });
@@ -349,12 +450,29 @@ export function cleanSlices(denylistEntries, { dryRun = false, dir = BY_CRAWLER_
   return report;
 }
 
+/**
+ * A mistyped option must not pass for a narrower run: `--only other-town` would
+ * otherwise clean every reason, and `--only=other_town` nothing at all.
+ *
+ * @param {string[]} args
+ * @param {Iterable<string>} reasons the reasons the entries carry
+ */
+export function parseCliArgs(args, reasons) {
+  const known = new Set(reasons);
+  const only = args.find((arg) => arg.startsWith('--only='))?.slice('--only='.length);
+  const unknown = args.filter((arg) => !['--clean', '--dry-run'].includes(arg) && !arg.startsWith('--only='));
+  if (unknown.length) throw new Error(`Unknown argument(s): ${unknown.join(' ')}`);
+  if (only !== undefined && !args.includes('--clean')) throw new Error('--only= needs --clean');
+  if (only !== undefined && !known.has(only)) {
+    throw new Error(`Unknown reason "${only}" in --only=; known: ${[...known].sort().join(', ')}`);
+  }
+  return { clean: args.includes('--clean'), dryRun: args.includes('--dry-run'), only };
+}
+
 function main() {
   const args = process.argv.slice(2);
-  const CLEAN = args.includes('--clean');
-  const DRY_RUN = args.includes('--dry-run');
-
   const entries = buildDenylist();
+  const { clean: CLEAN, dryRun: DRY_RUN, only: ONLY } = parseCliArgs(args, entries.map((e) => e.reason));
   const byFileCount = {};
   for (const e of entries) byFileCount[e.file] = (byFileCount[e.file] || 0) + 1;
 
@@ -368,9 +486,10 @@ function main() {
         + 'backfill-prev-slugs-from-loss-events.mjs would re-import foreign companies\' slugs '
         + '(this happened in run 29106416912, commit efed987db). jobId is provenance (the job the '
         + 'slug was removed from); the runtime guard matches on file+slug. '
+        + 'Reason other-town: addresses of a closed posting of another town, taken from open postings by #23609. '
         + 'Regenerate with: node scripts/build-prev-slug-restore-denylist.mjs',
       generatedBy: 'scripts/build-prev-slug-restore-denylist.mjs',
-      sourceCommits: DECON_COMMITS,
+      sourceCommits: [...DECON_COMMITS, OTHER_TOWN_COMMIT],
       entries,
     };
     if (!DRY_RUN) writeJsonAtomic(DENYLIST_PATH, payload);
@@ -379,7 +498,7 @@ function main() {
     return;
   }
 
-  const report = cleanSlices(entries, { dryRun: DRY_RUN });
+  const report = cleanSlices(ONLY ? entries.filter((e) => e.reason === ONLY) : entries, { dryRun: DRY_RUN });
   console.log(`${DRY_RUN ? 'DRY-RUN' : 'APPLIED'}: removed ${report.slugsRemoved} denylisted slug occurrence(s) across ${report.filesChanged} file(s)`);
   for (const [f, n] of Object.entries(report.perFile).sort()) console.log(`  ${String(n).padStart(4)}  ${f}`);
   if (report.activeHits.length) {

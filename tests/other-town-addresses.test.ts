@@ -105,3 +105,22 @@ describe('namesTownOfNeither on towns that share a word or a name', () => {
     expect(namesTownOfNeither('verkauf-beispiel-ag-st-gallen', at('Sankt Gallen und Umgebung', 'SG'))).toBe(false);
   });
 });
+
+describe('a saint town written in full', () => {
+  it.each([
+    ['verkauf-beispiel-ag-sankt-gallen', 'sankt-gallen'],
+    ['verkauf-beispiel-ag-st-gallen', 'st-gallen'],
+    ['verkauf-beispiel-ag-saint-imier', 'saint-imier'],
+    ['verkauf-beispiel-ag-saint-moritz', 'saint-moritz'],
+    ['verkauf-beispiel-ag-sankt-margrethen-sg', 'sankt-margrethen'],
+  ])('%s → «%s»', (slug, town) => {
+    expect(townAtEndOfAddress(slug)).toBe(town);
+  });
+
+  it('compares it with the short spelling of the same town', () => {
+    const inGallen = { location: 'St. Gallen', canton: 'SG', slug: 'verkauf-beispiel-ag' };
+    expect(namesTownOfNeither('verkauf-beispiel-ag-sankt-gallen', inGallen)).toBe(false);
+    expect(namesTownOfNeither('verkauf-beispiel-ag-sankt-gallen', posting())).toBe(true);
+    expect(namesTownOfNeither('verkauf-beispiel-ag-saint-imier', { location: 'Saint-Imier', canton: 'BE' })).toBe(false);
+  });
+});
