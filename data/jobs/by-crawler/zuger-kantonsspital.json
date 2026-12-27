@@ -519,12 +519,12 @@
     },
     {
       "id": "zuger-kantonsspital-39347337d449",
-      "slug": "koch-kochin-80-100-zuger-kantonsspital-baar",
+      "slug": "cuocere-cucinare-80-100-zuger-kantonsspital-baar",
       "slugByLocale": {
         "de": "koch-kochin-80-100-zuger-kantonsspital-baar",
-        "it": "koch-kochin-80-100-zuger-kantonsspital-baar",
-        "en": "koch-kochin-80-100-zuger-kantonsspital-baar",
-        "fr": "koch-kochin-80-100-zuger-kantonsspital-baar"
+        "it": "cuocere-cucinare-80-100-zuger-kantonsspital-baar",
+        "en": "cook-cook-80-100-zuger-kantonsspital-baar",
+        "fr": "cuire-cuire-80-100-zuger-kantonsspital-baar"
       },
       "company": "Zuger Kantonsspital",
       "companyKey": "zuger-kantonsspital",
@@ -586,16 +586,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T18:40:25.266Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T18:40:25.266Z"
+      "firstSeenAt": "2026-12-26T18:40:25.266Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-80-100-zuger-kantonsspital-baar"
+        ],
+        "en": [
+          "koch-kochin-80-100-zuger-kantonsspital-baar"
+        ],
+        "fr": [
+          "koch-kochin-80-100-zuger-kantonsspital-baar"
+        ]
+      }
     },
     {
       "id": "zuger-kantonsspital-7aaaa590e839",
-      "slug": "medizinische-praxisassistenz-mpa-frauenklinik-80-100-zuger-kantonsspital-baar",
+      "slug": "assistenza-medica-mpa-clinica-femminile-80-100-zuger-kantonsspital-baar",
       "slugByLocale": {
         "de": "medizinische-praxisassistenz-mpa-frauenklinik-80-100-zuger-kantonsspital-baar",
-        "it": "medizinische-praxisassistenz-mpa-frauenklinik-80-100-zuger-kantonsspital-baar",
-        "en": "medizinische-praxisassistenz-mpa-frauenklinik-80-100-zuger-kantonsspital-baar",
-        "fr": "medizinische-praxisassistenz-mpa-frauenklinik-80-100-zuger-kantonsspital-baar"
+        "it": "assistenza-medica-mpa-clinica-femminile-80-100-zuger-kantonsspital-baar",
+        "en": "medical-practice-assistance-mpa-women-s-clinic-80-100-zuger-kantonsspital-baar",
+        "fr": "assistance-medicale-amp-clinique-pour-femmes-80-100-zuger-kantonsspital-baar"
       },
       "company": "Zuger Kantonsspital",
       "companyKey": "zuger-kantonsspital",
@@ -657,7 +668,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T18:40:24.896Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T18:40:24.896Z"
+      "firstSeenAt": "2026-12-26T18:40:24.896Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-praxisassistenz-mpa-frauenklinik-80-100-zuger-kantonsspital-baar"
+        ],
+        "en": [
+          "medizinische-praxisassistenz-mpa-frauenklinik-80-100-zuger-kantonsspital-baar"
+        ],
+        "fr": [
+          "medizinische-praxisassistenz-mpa-frauenklinik-80-100-zuger-kantonsspital-baar"
+        ]
+      }
     },
     {
       "id": "zuger-kantonsspital-fa8010e3fd8e",
@@ -747,10 +769,10 @@
     },
     {
       "id": "zuger-kantonsspital-1df4848484e3",
-      "slug": "med-praxisassistentin-pneumologie-80-zuger-kantonsspital-baar",
+      "slug": "med-assistente-di-pratica-pneumologia-80-zuger-kantonsspital-baar",
       "slugByLocale": {
         "de": "med-praxisassistentin-pneumologie-80-zuger-kantonsspital-baar",
-        "it": "med-praxisassistentin-pneumologie-80-zuger-kantonsspital-baar",
+        "it": "med-assistente-di-pratica-pneumologia-80-zuger-kantonsspital-baar",
         "en": "med-praxisassistentin-pneumologie-80-zuger-kantonsspital-baar",
         "fr": "med-praxisassistentin-pneumologie-80-zuger-kantonsspital-baar"
       },
@@ -814,16 +836,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-10T18:40:24.112Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-11T13:52:14.156Z"
+      "firstSeenAt": "2026-09-11T13:52:14.156Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "med-praxisassistentin-pneumologie-80-zuger-kantonsspital-baar"
+        ]
+      }
     },
     {
       "id": "zuger-kantonsspital-fd96d9d325a0",
-      "slug": "pharma-assistenz-80-100-zuger-kantonsspital-baar",
+      "slug": "assistenza-farmaceutica-80-100-zuger-kantonsspital-baar",
       "slugByLocale": {
         "de": "pharma-assistenz-80-100-zuger-kantonsspital-baar",
-        "it": "pharma-assistenz-80-100-zuger-kantonsspital-baar",
-        "en": "pharma-assistenz-80-100-zuger-kantonsspital-baar",
-        "fr": "pharma-assistenz-80-100-zuger-kantonsspital-baar"
+        "it": "assistenza-farmaceutica-80-100-zuger-kantonsspital-baar",
+        "en": "pharmaceutical-assistance-80-100-zuger-kantonsspital-baar",
+        "fr": "assistance-pharmaceutique-80-100-zuger-kantonsspital-baar"
       },
       "company": "Zuger Kantonsspital",
       "companyKey": "zuger-kantonsspital",
@@ -885,16 +912,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T18:40:22.961Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T18:40:22.961Z"
+      "firstSeenAt": "2026-12-26T18:40:22.961Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pharma-assistenz-80-100-zuger-kantonsspital-baar"
+        ],
+        "en": [
+          "pharma-assistenz-80-100-zuger-kantonsspital-baar"
+        ],
+        "fr": [
+          "pharma-assistenz-80-100-zuger-kantonsspital-baar"
+        ]
+      }
     },
     {
       "id": "zuger-kantonsspital-bad92c098b16",
-      "slug": "oberarztin-oberarzt-mbf-radiologie-100-zuger-kantonsspital-baar",
+      "slug": "senior-medico-mbf-radiologia-100-zuger-kantonsspital-baar",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-mbf-radiologie-100-zuger-kantonsspital-baar",
-        "it": "oberarztin-oberarzt-mbf-radiologie-100-zuger-kantonsspital-baar",
-        "en": "oberarztin-oberarzt-mbf-radiologie-100-zuger-kantonsspital-baar",
-        "fr": "oberarztin-oberarzt-mbf-radiologie-100-zuger-kantonsspital-baar"
+        "it": "senior-medico-mbf-radiologia-100-zuger-kantonsspital-baar",
+        "en": "senior-physician-mbf-radiology-100-zuger-kantonsspital-baar",
+        "fr": "medecin-principal-mbf-radiologie-100-zuger-kantonsspital-baar"
       },
       "company": "Zuger Kantonsspital",
       "companyKey": "zuger-kantonsspital",
@@ -956,16 +994,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T18:40:22.560Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T18:40:22.560Z"
+      "firstSeenAt": "2026-12-26T18:40:22.560Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-mbf-radiologie-100-zuger-kantonsspital-baar"
+        ],
+        "en": [
+          "oberarztin-oberarzt-mbf-radiologie-100-zuger-kantonsspital-baar"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-mbf-radiologie-100-zuger-kantonsspital-baar"
+        ]
+      }
     },
     {
       "id": "zuger-kantonsspital-85ae316f380c",
-      "slug": "leitende-arztin-leitender-arzt-radiologie-100-zuger-kantonsspital-baar",
+      "slug": "senior-doctor-radiologia-100-zuger-kantonsspital-baar",
       "slugByLocale": {
         "de": "leitende-arztin-leitender-arzt-radiologie-100-zuger-kantonsspital-baar",
-        "it": "leitende-arztin-leitender-arzt-radiologie-100-zuger-kantonsspital-baar",
-        "en": "leitende-arztin-leitender-arzt-radiologie-100-zuger-kantonsspital-baar",
-        "fr": "leitende-arztin-leitender-arzt-radiologie-100-zuger-kantonsspital-baar"
+        "it": "senior-doctor-radiologia-100-zuger-kantonsspital-baar",
+        "en": "senior-doctor-radiology-100-zuger-kantonsspital-baar",
+        "fr": "docteur-senior-radiologie-100-zuger-kantonsspital-baar"
       },
       "company": "Zuger Kantonsspital",
       "companyKey": "zuger-kantonsspital",
@@ -1027,16 +1076,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T18:40:22.206Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T18:40:22.206Z"
+      "firstSeenAt": "2026-12-26T18:40:22.206Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-leitender-arzt-radiologie-100-zuger-kantonsspital-baar"
+        ],
+        "en": [
+          "leitende-arztin-leitender-arzt-radiologie-100-zuger-kantonsspital-baar"
+        ],
+        "fr": [
+          "leitende-arztin-leitender-arzt-radiologie-100-zuger-kantonsspital-baar"
+        ]
+      }
     },
     {
       "id": "zuger-kantonsspital-13a895f1a758",
-      "slug": "sachbearbeiter-in-kreditoren-e-debitorenbuchhaltung-50-zuger-kantonsspital-baar",
+      "slug": "addetto-a-alla-contabilita-fornitori-e-clienti-50-zuger-kantonsspital-baar",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kreditoren-und-debitorenbuchhaltung-50-zuger-kantonsspital-baar",
-        "it": "sachbearbeiter-in-kreditoren-e-debitorenbuchhaltung-50-zuger-kantonsspital-baar",
-        "en": "sachbearbeiter-in-kreditoren-und-debitorenbuchhaltung-50-zuger-kantonsspital-baar",
-        "fr": "sachbearbeiter-in-kreditoren-und-debitorenbuchhaltung-50-zuger-kantonsspital-baar"
+        "it": "addetto-a-alla-contabilita-fornitori-e-clienti-50-zuger-kantonsspital-baar",
+        "en": "accounts-payable-and-receivable-clerk-50-zuger-kantonsspital-baar",
+        "fr": "gestionnaire-comptabilite-fournisseurs-et-clients-50-zuger-kantonsspital-baar"
       },
       "company": "Zuger Kantonsspital",
       "companyKey": "zuger-kantonsspital",
@@ -1084,10 +1144,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-kreditoren-und-debitorenbuchhaltung-50-zuger-kantonsspital-baar",
+          "sachbearbeiter-in-kreditoren-e-debitorenbuchhaltung-50-zuger-kantonsspital-baar"
+        ],
+        "en": [
+          "sachbearbeiter-in-kreditoren-e-debitorenbuchhaltung-50-zuger-kantonsspital-baar",
           "sachbearbeiter-in-kreditoren-und-debitorenbuchhaltung-50-zuger-kantonsspital-baar"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kreditoren-e-debitorenbuchhaltung-50-zuger-kantonsspital-baar",
+          "sachbearbeiter-in-kreditoren-und-debitorenbuchhaltung-50-zuger-kantonsspital-baar"
+        ],
+        "de": [
+          "sachbearbeiter-in-kreditoren-e-debitorenbuchhaltung-50-zuger-kantonsspital-baar"
         ]
       },
       "previousSlugs": [
+        "sachbearbeiter-in-kreditoren-e-debitorenbuchhaltung-50-zuger-kantonsspital-baar",
         "sachbearbeiter-in-kreditoren-und-debitorenbuchhaltung-50-zuger-kantonsspital-baar"
       ],
       "salaryMin": 36000,
@@ -1110,12 +1183,12 @@
     },
     {
       "id": "zuger-kantonsspital-2e4303a9f085",
-      "slug": "finanzbuchhalter-in-50-zuger-kantonsspital-baar",
+      "slug": "contabile-finanziario-a-50-zuger-kantonsspital-baar",
       "slugByLocale": {
         "de": "finanzbuchhalter-in-50-zuger-kantonsspital-baar",
-        "it": "finanzbuchhalter-in-50-zuger-kantonsspital-baar",
-        "en": "finanzbuchhalter-in-50-zuger-kantonsspital-baar",
-        "fr": "finanzbuchhalter-in-50-zuger-kantonsspital-baar"
+        "it": "contabile-finanziario-a-50-zuger-kantonsspital-baar",
+        "en": "financial-accountant-50-zuger-kantonsspital-baar",
+        "fr": "comptable-financier-ere-50-zuger-kantonsspital-baar"
       },
       "company": "Zuger Kantonsspital",
       "companyKey": "zuger-kantonsspital",
@@ -1177,7 +1250,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T18:40:21.488Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T18:40:21.488Z"
+      "firstSeenAt": "2026-12-26T18:40:21.488Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "finanzbuchhalter-in-50-zuger-kantonsspital-baar"
+        ],
+        "en": [
+          "finanzbuchhalter-in-50-zuger-kantonsspital-baar"
+        ],
+        "fr": [
+          "finanzbuchhalter-in-50-zuger-kantonsspital-baar"
+        ]
+      }
     },
     {
       "id": "zuger-kantonsspital-896f5193ac69",

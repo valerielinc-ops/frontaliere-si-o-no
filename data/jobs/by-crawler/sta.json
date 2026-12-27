@@ -70596,10 +70596,10 @@
       "id": "sta-4a645d881374",
       "slug": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
       "slugByLocale": {
-        "it": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
-        "en": "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld-thurgau",
         "de": "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
-        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld-thurgau"
+        "it": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
+        "en": "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld",
+        "fr": "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -70644,7 +70644,9 @@
       "previousSlugs": [
         "maler-in-fur-innen-und-aussenarbeiten-sta-personal-ag-frauenfeld",
         "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
-        "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch"
+        "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
+        "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld-thurgau",
+        "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld-thurgau"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -70652,7 +70654,8 @@
         ],
         "en": [
           "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
-          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
+          "painter-for-interior-and-exterior-work-sta-personal-ag-frauenfeld-thurgau"
         ],
         "de": [
           "maler-in-fur-innen-und-aussenarbeiten-sta-personal-ag-frauenfeld",
@@ -70660,10 +70663,10 @@
         ],
         "fr": [
           "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
-          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
+          "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
+          "peintre-pour-travaux-interieurs-et-exterieurs-sta-personal-ag-frauenfeld-thurgau"
         ]
       },
-      "firstSeenAt": "2026-11-26T22:07:53.284Z",
       "salaryMin": 58000,
       "salaryMax": 86500,
       "salarySource": "estimated",
@@ -70682,6 +70685,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:35:15.368Z",
       "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-26T22:07:53.284Z",
       "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
     },
     {

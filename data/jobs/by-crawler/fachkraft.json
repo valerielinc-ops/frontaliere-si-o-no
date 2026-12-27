@@ -277216,9 +277216,9 @@
       "id": "fachkraft-0730cb597dd4",
       "slug": "intonacatore-trice-operaio-a-ausiliario-a-costruzione-a-secco-lavori-di-intonacatura-a-umido-fachkraft-ch-gmbh",
       "slugByLocale": {
-        "it": "intonacatore-trice-operaio-a-ausiliario-a-costruzione-a-secco-lavori-di-intonacatura-a-umido-fachkraft-ch-gmbh",
-        "en": "plasterer-laborer-drywall-wet-plastering-work-fachkraft-ch-gmbh-schaffhausen-schaffhausen",
         "de": "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft",
+        "it": "intonacatore-trice-operaio-a-ausiliario-a-costruzione-a-secco-lavori-di-intonacatura-a-umido-fachkraft-ch-gmbh",
+        "en": "plasterer-laborer-drywall-wet-plastering-work-fachkraft-ch-gmbh-schaffhausen",
         "fr": "platrier-ere-ouvrier-ere-auxiliaire-construction-a-sec-travaux-de-platrerie-humide-fachkraft-ch-gmbh-schaffhausen"
       },
       "company": "fachkraft.ch GmbH",
@@ -277261,27 +277261,6 @@
       "applyUrl": "https://www.fachkraft.ch/bewerbung-handwerker/?job-id=38662-STWWI",
       "requirements": [],
       "requirementsByLocale": {},
-      "_sourceRevision": {
-        "modifiedAt": "",
-        "contentHash": "37381d46d474cae9",
-        "codeRevision": "76a6dc0f8a7b5729",
-        "fetchedAt": "2026-12-26T22:23:44.584Z"
-      },
-      "previousSlugsByLocale": {
-        "it": [
-          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
-        ],
-        "en": [
-          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
-        ],
-        "fr": [
-          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
-        ]
-      },
-      "previousSlugs": [
-        "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
-      ],
-      "firstSeenAt": "2026-12-26T10:36:45.820Z",
       "salaryMin": 58000,
       "salaryMax": 86500,
       "salarySource": "estimated",
@@ -277300,7 +277279,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T22:42:58.570Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-26T16:54:31.829Z"
+      "firstSeenAt": "2026-12-26T10:36:45.820Z",
+      "translationHoldReleasedAt": "2026-12-26T16:54:31.829Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
+        ],
+        "en": [
+          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft",
+          "plasterer-laborer-drywall-wet-plastering-work-fachkraft-ch-gmbh-schaffhausen-schaffhausen"
+        ],
+        "fr": [
+          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft"
+        ]
+      },
+      "_sourceRevision": {
+        "modifiedAt": "",
+        "contentHash": "37381d46d474cae9",
+        "codeRevision": "76a6dc0f8a7b5729",
+        "fetchedAt": "2026-12-26T22:23:44.584Z"
+      },
+      "previousSlugs": [
+        "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen-fachkraft",
+        "plasterer-laborer-drywall-wet-plastering-work-fachkraft-ch-gmbh-schaffhausen-schaffhausen"
+      ]
     },
     {
       "id": "fachkraft-6e35ecc81c8f",

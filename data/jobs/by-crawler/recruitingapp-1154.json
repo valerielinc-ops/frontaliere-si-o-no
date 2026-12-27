@@ -93,12 +93,12 @@
     },
     {
       "id": "recruitingapp-1154-1819a5ed9f61",
-      "slug": "senior-berater-in-privatkunden-80-100-recruitingapp-1154-ch",
+      "slug": "consulente-senior-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-wil",
       "slugByLocale": {
         "de": "senior-berater-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "it": "senior-berater-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "en": "senior-berater-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "fr": "senior-berater-in-privatkunden-80-100-recruitingapp-1154-ch"
+        "it": "consulente-senior-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-wil",
+        "en": "senior-advisor-private-clients-80-100-sgkb-bewerbermanagement-stellen-wil",
+        "fr": "conseiller-ere-senior-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-wil"
       },
       "company": "SGKB Bewerbermanagement Stellen",
       "companyKey": "recruitingapp-1154",
@@ -160,7 +160,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T19:38:17.000Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T19:38:17.000Z"
+      "firstSeenAt": "2026-12-26T19:38:17.000Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-berater-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "en": [
+          "senior-berater-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "fr": [
+          "senior-berater-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ]
+      }
     },
     {
       "id": "recruitingapp-1154-555c11a94c7c",
@@ -340,12 +351,12 @@
     },
     {
       "id": "recruitingapp-1154-2eaefb6ecc46",
-      "slug": "berater-in-privatkunden-80-100-recruitingapp-1154-ch",
+      "slug": "consulente-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-teufen",
       "slugByLocale": {
         "de": "berater-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "it": "berater-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "en": "berater-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "fr": "berater-in-privatkunden-80-100-recruitingapp-1154-ch"
+        "it": "consulente-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-teufen",
+        "en": "private-client-advisor-80-100-sgkb-bewerbermanagement-stellen-teufen",
+        "fr": "conseiller-ere-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-teufen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
       "companyKey": "recruitingapp-1154",
@@ -407,16 +418,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T19:38:16.097Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-26T21:50:10.353Z"
+      "firstSeenAt": "2026-10-26T21:50:10.353Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berater-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "en": [
+          "berater-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "fr": [
+          "berater-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ]
+      }
     },
     {
       "id": "recruitingapp-1154-90c64d006fe0",
-      "slug": "kundenberater-in-beratungszentrum-gewerbekunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+      "slug": "consulente-clienti-presso-il-centro-di-consulenza-per-clienti-commerciali-80-100-sgkb-bewerbermanagement-stellen-st",
       "slugByLocale": {
         "de": "kundenberater-in-beratungszentrum-gewerbekunden-80-100-recruitingapp-1154-ch",
-        "it": "kundenberater-in-beratungszentrum-gewerbekunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "en": "kundenberater-in-beratungszentrum-gewerbekunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "fr": "kundenberater-in-beratungszentrum-gewerbekunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+        "it": "consulente-clienti-presso-il-centro-di-consulenza-per-clienti-commerciali-80-100-sgkb-bewerbermanagement-stellen-st",
+        "en": "customer-advisor-business-clients-advisory-center-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+        "fr": "conseiller-ere-clientele-au-centre-de-conseil-pour-la-clientele-entreprises-80-100-sgkb-bewerbermanagement-stellen-st"
       },
       "company": "SGKB Bewerbermanagement Stellen",
       "companyKey": "recruitingapp-1154",
@@ -463,16 +485,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-recruitingapp-1154-ch"
+          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-recruitingapp-1154-ch",
+          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
         ],
         "en": [
-          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-recruitingapp-1154-ch"
+          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-recruitingapp-1154-ch",
+          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
         ],
         "fr": [
-          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-recruitingapp-1154-ch"
+          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-recruitingapp-1154-ch",
+          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+        ],
+        "de": [
+          "kundenberater-in-beratungszentrum-gewerbekunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
         ]
       },
       "previousSlugs": [
+        "kundenberater-in-beratungszentrum-gewerbekunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "kundenberater-in-beratungszentrum-gewerbekunden-80-100-recruitingapp-1154-ch"
       ],
       "salaryMin": 80500,
@@ -677,12 +706,12 @@
     },
     {
       "id": "recruitingapp-1154-2ecaf9db0e20",
-      "slug": "berater-in-privatkunden-80-100-recruitingapp-1154-ch-3",
+      "slug": "consulente-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-sevelen",
       "slugByLocale": {
         "de": "berater-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "it": "berater-in-privatkunden-80-100-recruitingapp-1154-ch-3",
-        "en": "berater-in-privatkunden-80-100-recruitingapp-1154-ch-3",
-        "fr": "berater-in-privatkunden-80-100-recruitingapp-1154-ch-3"
+        "it": "consulente-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-sevelen",
+        "en": "private-client-advisor-80-100-sgkb-bewerbermanagement-stellen-sevelen",
+        "fr": "conseiller-ere-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-sevelen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
       "companyKey": "recruitingapp-1154",
@@ -744,16 +773,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T19:38:14.892Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-26T21:50:10.353Z"
+      "firstSeenAt": "2026-10-26T21:50:10.353Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berater-in-privatkunden-80-100-recruitingapp-1154-ch-3"
+        ],
+        "en": [
+          "berater-in-privatkunden-80-100-recruitingapp-1154-ch-3"
+        ],
+        "fr": [
+          "berater-in-privatkunden-80-100-recruitingapp-1154-ch-3"
+        ],
+        "de": [
+          "berater-in-privatkunden-80-100-recruitingapp-1154-ch-3"
+        ]
+      },
+      "previousSlugs": [
+        "berater-in-privatkunden-80-100-recruitingapp-1154-ch-3"
+      ]
     },
     {
       "id": "recruitingapp-1154-c3b68b353201",
-      "slug": "leiter-in-bereichsentwicklung-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+      "slug": "responsabile-dello-sviluppo-del-settore-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
       "slugByLocale": {
         "de": "leiter-in-bereichsentwicklung-private-banking-80-100-recruitingapp-1154-ch",
-        "it": "leiter-in-bereichsentwicklung-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "en": "leiter-in-bereichsentwicklung-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "fr": "leiter-in-bereichsentwicklung-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+        "it": "responsabile-dello-sviluppo-del-settore-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+        "en": "head-of-private-banking-business-development-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+        "fr": "responsable-du-developpement-du-secteur-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
       "companyKey": "recruitingapp-1154",
@@ -800,16 +846,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-bereichsentwicklung-private-banking-80-100-recruitingapp-1154-ch"
+          "leiter-in-bereichsentwicklung-private-banking-80-100-recruitingapp-1154-ch",
+          "leiter-in-bereichsentwicklung-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
         ],
         "en": [
-          "leiter-in-bereichsentwicklung-private-banking-80-100-recruitingapp-1154-ch"
+          "leiter-in-bereichsentwicklung-private-banking-80-100-recruitingapp-1154-ch",
+          "leiter-in-bereichsentwicklung-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
         ],
         "fr": [
-          "leiter-in-bereichsentwicklung-private-banking-80-100-recruitingapp-1154-ch"
+          "leiter-in-bereichsentwicklung-private-banking-80-100-recruitingapp-1154-ch",
+          "leiter-in-bereichsentwicklung-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+        ],
+        "de": [
+          "leiter-in-bereichsentwicklung-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
         ]
       },
       "previousSlugs": [
+        "leiter-in-bereichsentwicklung-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "leiter-in-bereichsentwicklung-private-banking-80-100-recruitingapp-1154-ch"
       ],
       "salaryMin": 134000,
@@ -833,12 +886,12 @@
     },
     {
       "id": "recruitingapp-1154-8bec2445278c",
-      "slug": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
+      "slug": "specialista-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
       "slugByLocale": {
         "de": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "it": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "en": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "fr": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
+        "it": "specialista-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+        "en": "private-client-specialist-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+        "fr": "specialiste-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
       "companyKey": "recruitingapp-1154",
@@ -900,16 +953,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T19:38:14.289Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:05:57.852Z"
+      "firstSeenAt": "2026-09-19T23:05:57.852Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "en": [
+          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "fr": [
+          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ]
+      }
     },
     {
       "id": "recruitingapp-1154-9864826ea8e0",
-      "slug": "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen",
+      "slug": "copywriter-con-focus-su-geo-80-100-a-tempo-determinato-per-1-anno-da-subito-o-previo-accordo-sgkb-bewerbermanagement",
       "slugByLocale": {
         "de": "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung",
-        "it": "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen",
-        "en": "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung",
-        "fr": "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung"
+        "it": "copywriter-con-focus-su-geo-80-100-a-tempo-determinato-per-1-anno-da-subito-o-previo-accordo-sgkb-bewerbermanagement",
+        "en": "copywriter-focusing-on-geo-80-100-fixed-term-for-1-year-starting-immediately-or-by-agreement-sgkb-bewerbermanagement",
+        "fr": "redacteur-rice-specialise-e-en-geo-80-100-contrat-a-duree-determinee-d-1-an-des-que-possible-ou-a-convenir-sgkb"
       },
       "company": "SGKB Bewerbermanagement Stellen",
       "companyKey": "recruitingapp-1154",
@@ -956,10 +1020,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung",
+          "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen"
+        ],
+        "en": [
+          "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen",
           "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung"
+        ],
+        "fr": [
+          "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen",
+          "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung"
+        ],
+        "de": [
+          "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen"
         ]
       },
       "previousSlugs": [
+        "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen",
         "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung"
       ],
       "salaryMin": 58000,
@@ -983,12 +1060,12 @@
     },
     {
       "id": "recruitingapp-1154-2f0f1885259c",
-      "slug": "leiter-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gossau",
+      "slug": "responsabile-clientela-privata-80-100-sgkb-bewerbermanagement-stellen-gossau",
       "slugByLocale": {
         "de": "leiter-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "it": "leiter-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gossau",
-        "en": "leiter-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "fr": "leiter-in-privatkunden-80-100-recruitingapp-1154-ch"
+        "it": "responsabile-clientela-privata-80-100-sgkb-bewerbermanagement-stellen-gossau",
+        "en": "head-of-private-clients-80-100-sgkb-bewerbermanagement-stellen-gossau",
+        "fr": "responsable-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-gossau"
       },
       "company": "SGKB Bewerbermanagement Stellen",
       "companyKey": "recruitingapp-1154",
@@ -1035,10 +1112,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-privatkunden-80-100-recruitingapp-1154-ch",
+          "leiter-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gossau"
+        ],
+        "en": [
+          "leiter-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gossau",
           "leiter-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "fr": [
+          "leiter-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gossau",
+          "leiter-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "de": [
+          "leiter-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gossau"
         ]
       },
       "previousSlugs": [
+        "leiter-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gossau",
         "leiter-in-privatkunden-80-100-recruitingapp-1154-ch"
       ],
       "salaryMin": 134000,
@@ -1066,8 +1156,8 @@
       "slugByLocale": {
         "de": "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9",
         "it": "studentische-r-collaboratore-trice-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9-monate-sgkb-bewerbermanagement-stellen-st-gallen",
-        "en": "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9",
-        "fr": "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9"
+        "en": "student-assistant-in-central-it-architecture-30-50-fixed-term-for-6-9-months-sgkb-bewerbermanagement-stellen-st-gallen",
+        "fr": "etudiant-e-collaborateur-rice-au-sein-de-l-architecture-informatique-centrale-30-50-pour-une-duree-determinee-de-6-9"
       },
       "company": "SGKB Bewerbermanagement Stellen",
       "companyKey": "recruitingapp-1154",
@@ -1115,6 +1205,12 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9"
+        ],
+        "en": [
+          "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9"
+        ],
+        "fr": [
           "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9"
         ]
       },

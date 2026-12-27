@@ -69847,12 +69847,12 @@
     },
     {
       "id": "yellowshark-e9206e99dc3f",
-      "slug": "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen-so",
+      "slug": "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen",
       "slugByLocale": {
-        "it": "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen-so",
-        "en": "back-office-clerk-french-100-yellowshark-ag-oensingen-so",
         "de": "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch",
-        "fr": "employe-e-de-back-office-francais-100-yellowshark-ag-oensingen-so"
+        "it": "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen",
+        "en": "back-office-clerk-french-100-yellowshark-ag-oensingen-so",
+        "fr": "employe-e-de-back-office-francais-100-yellowshark-ag-oensingen"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69895,21 +69895,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa069564/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch"
-        ],
-        "en": [
-          "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch"
-        ],
-        "fr": [
-          "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch"
-      ],
-      "firstSeenAt": "2026-11-10T10:07:26.896Z",
       "salaryMin": 75000,
       "salaryMax": 85000,
       "salarySource": "reported",
@@ -69926,7 +69911,31 @@
       "streetAddress": "Oensingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T21:22:46.266Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-10T10:07:26.896Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch",
+          "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen-so"
+        ],
+        "en": [
+          "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen-so",
+          "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch"
+        ],
+        "fr": [
+          "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen-so",
+          "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch",
+          "employe-e-de-back-office-francais-100-yellowshark-ag-oensingen-so"
+        ],
+        "de": [
+          "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen-so"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-backoffice-8211-franzosisch-100-oensingen-so-yellowshark-ch",
+        "impiegato-a-back-office-francese-100-yellowshark-ag-oensingen-so",
+        "employe-e-de-back-office-francais-100-yellowshark-ag-oensingen-so"
+      ]
     },
     {
       "id": "yellowshark-6c7d68a37c5d",

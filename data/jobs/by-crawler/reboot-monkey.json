@@ -3931,19 +3931,14 @@
         ]
       },
       "remote": false,
-      "previousSlugs": [
-        "data-center-technician-switzerland-olten-on-site-reboot-monkey-olten",
-        "data-center-technician-freelance-levels-3-4-olten-switzerland-m-w-d-reboot-monkey-olten",
-        "data-center-technician-switzerland-olten-on-site-reboot-monkey-olten-1a308m"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "data-center-technician-switzerland-olten-on-site-reboot-monkey-olten",
-          "data-center-technician-freelance-levels-3-4-olten-switzerland-m-w-d-reboot-monkey-olten"
-        ],
         "en": [
           "data-center-technician-freelance-levels-3-4-olten-switzerland-m-w-d-reboot-monkey-olten",
           "data-center-technician-switzerland-olten-on-site-reboot-monkey-olten-1a308m"
+        ],
+        "it": [
+          "data-center-technician-switzerland-olten-on-site-reboot-monkey-olten",
+          "data-center-technician-freelance-levels-3-4-olten-switzerland-m-w-d-reboot-monkey-olten"
         ],
         "de": [
           "data-center-technician-freelance-levels-3-4-olten-switzerland-m-w-d-reboot-monkey-olten"
@@ -3952,6 +3947,11 @@
           "data-center-technician-freelance-levels-3-4-olten-switzerland-m-w-d-reboot-monkey-olten"
         ]
       },
+      "previousSlugs": [
+        "data-center-technician-switzerland-olten-on-site-reboot-monkey-olten",
+        "data-center-technician-freelance-levels-3-4-olten-switzerland-m-w-d-reboot-monkey-olten",
+        "data-center-technician-switzerland-olten-on-site-reboot-monkey-olten-1a308m"
+      ],
       "firstSeenAt": "2026-04-13T11:09:46.802Z",
       "salaryMin": 73500,
       "salaryMax": 107500,
@@ -6215,27 +6215,17 @@
         ]
       },
       "remote": false,
-      "previousSlugs": [
-        "technicien-data-center-ch-saint-gall-sur-site-reboot-monkey-st-gallen",
-        "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen-2",
-        "data-center-techniker-ch-st-gallen-vor-ort-reboot-monkey-st-gallen",
-        "data-center-techniker-sankt-gallen-on-site-reboot-monkey-sankt-gallen",
-        "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen",
-        "technicien-en-centre-de-donnees-ch-st-gallen-sur-place-reboot-monkey-st-gallen",
-        "data-center-technician-freelance-levels-1-2-st-gallen-switzerland-m-w-d-reboot-monkey-st",
-        "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen-ow4rnp"
-      ],
       "previousSlugsByLocale": {
+        "en": [
+          "data-center-technician-freelance-levels-1-2-st-gallen-switzerland-m-w-d-reboot-monkey-st",
+          "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen-ow4rnp"
+        ],
         "it": [
           "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen-2",
           "data-center-techniker-ch-st-gallen-vor-ort-reboot-monkey-st-gallen",
           "data-center-techniker-sankt-gallen-on-site-reboot-monkey-sankt-gallen",
           "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen",
           "data-center-technician-freelance-levels-1-2-st-gallen-switzerland-m-w-d-reboot-monkey-st"
-        ],
-        "en": [
-          "data-center-technician-freelance-levels-1-2-st-gallen-switzerland-m-w-d-reboot-monkey-st",
-          "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen-ow4rnp"
         ],
         "de": [
           "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen",
@@ -6246,6 +6236,16 @@
           "data-center-technician-freelance-levels-1-2-st-gallen-switzerland-m-w-d-reboot-monkey-st"
         ]
       },
+      "previousSlugs": [
+        "technicien-data-center-ch-saint-gall-sur-site-reboot-monkey-st-gallen",
+        "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen-2",
+        "data-center-techniker-ch-st-gallen-vor-ort-reboot-monkey-st-gallen",
+        "data-center-techniker-sankt-gallen-on-site-reboot-monkey-sankt-gallen",
+        "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen",
+        "technicien-en-centre-de-donnees-ch-st-gallen-sur-place-reboot-monkey-st-gallen",
+        "data-center-technician-freelance-levels-1-2-st-gallen-switzerland-m-w-d-reboot-monkey-st",
+        "data-center-technician-ch-st-gallen-on-site-reboot-monkey-st-gallen-ow4rnp"
+      ],
       "firstSeenAt": "2026-05-17T10:55:52.824Z",
       "salaryMin": 65000,
       "salaryMax": 95000,
@@ -6637,25 +6637,17 @@
         ]
       },
       "remote": false,
-      "previousSlugs": [
-        "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil-2",
-        "data-center-technician-ch-steinhausen-vor-ort-reboot-monkey-steinhausen",
-        "data-center-techniker-ch-urswil-vor-ort-reboot-monkey-urswil",
-        "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil",
-        "data-center-technician-freelance-levels-1-2-urswil-switzerland-m-w-d-reboot-monkey-urswil",
-        "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil-3ey3qg"
-      ],
       "previousSlugsByLocale": {
+        "en": [
+          "data-center-technician-freelance-levels-1-2-urswil-switzerland-m-w-d-reboot-monkey-urswil",
+          "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil-3ey3qg"
+        ],
         "it": [
           "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil-2",
           "data-center-technician-ch-steinhausen-vor-ort-reboot-monkey-steinhausen",
           "data-center-techniker-ch-urswil-vor-ort-reboot-monkey-urswil",
           "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil",
           "data-center-technician-freelance-levels-1-2-urswil-switzerland-m-w-d-reboot-monkey-urswil"
-        ],
-        "en": [
-          "data-center-technician-freelance-levels-1-2-urswil-switzerland-m-w-d-reboot-monkey-urswil",
-          "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil-3ey3qg"
         ],
         "de": [
           "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil-2",
@@ -6665,6 +6657,14 @@
           "data-center-technician-freelance-levels-1-2-urswil-switzerland-m-w-d-reboot-monkey-urswil"
         ]
       },
+      "previousSlugs": [
+        "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil-2",
+        "data-center-technician-ch-steinhausen-vor-ort-reboot-monkey-steinhausen",
+        "data-center-techniker-ch-urswil-vor-ort-reboot-monkey-urswil",
+        "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil",
+        "data-center-technician-freelance-levels-1-2-urswil-switzerland-m-w-d-reboot-monkey-urswil",
+        "data-center-technician-ch-urswil-on-site-reboot-monkey-urswil-3ey3qg"
+      ],
       "firstSeenAt": "2026-04-13T11:09:46.785Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -7288,16 +7288,6 @@
         ]
       },
       "remote": false,
-      "previousSlugs": [
-        "data-center-technician-ch-winterthur-on-site-reboot-monkey-winterthur",
-        "data-center-technician-switzerland-winterthur-on-site-reboot-monkey-winterthur",
-        "data-center-technician-switzerland-winterthur-on-site-reboot-monkey-winterthur-t8tzxj",
-        "data-center-technician-svizzera-winterthur-in-loco-reboot-monkey-winterthur-f69c81",
-        "data-center-technician-schweiz-winterthur-vor-ort-reboot-monkey-winterthur-f69c81",
-        "technicien-en-centre-de-donnees-suisse-winterthur-sur-place-reboot-monkey-winterthur-f69c81",
-        "data-center-technician-freelance-levels-3-4-winterthur-switzerland-m-w-d-reboot-monkey",
-        "data-center-technician-ch-winterthur-on-site-reboot-monkey-winterthur-1kj5fi"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "data-center-technician-ch-winterthur-on-site-reboot-monkey-winterthur",
@@ -7321,6 +7311,16 @@
           "data-center-technician-freelance-levels-3-4-winterthur-switzerland-m-w-d-reboot-monkey"
         ]
       },
+      "previousSlugs": [
+        "data-center-technician-ch-winterthur-on-site-reboot-monkey-winterthur",
+        "data-center-technician-switzerland-winterthur-on-site-reboot-monkey-winterthur",
+        "data-center-technician-switzerland-winterthur-on-site-reboot-monkey-winterthur-t8tzxj",
+        "data-center-technician-svizzera-winterthur-in-loco-reboot-monkey-winterthur-f69c81",
+        "data-center-technician-schweiz-winterthur-vor-ort-reboot-monkey-winterthur-f69c81",
+        "technicien-en-centre-de-donnees-suisse-winterthur-sur-place-reboot-monkey-winterthur-f69c81",
+        "data-center-technician-freelance-levels-3-4-winterthur-switzerland-m-w-d-reboot-monkey",
+        "data-center-technician-ch-winterthur-on-site-reboot-monkey-winterthur-1kj5fi"
+      ],
       "firstSeenAt": "2026-04-13T11:09:46.754Z",
       "salaryMin": 79000,
       "salaryMax": 116000,
@@ -7402,24 +7402,16 @@
         ]
       },
       "remote": false,
-      "previousSlugs": [
-        "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains",
-        "tecnico-data-center-ch-widnau-presenza-in-sede-reboot-monkey-widnau",
-        "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains-2",
-        "technicien-en-centre-de-donnees-ch-yverdon-les-bains-sur-place-reboot-monkey-yverdon-les-bains",
-        "data-center-technician-freelance-levels-1-2-yverdon-les-bains-switzerland-m-w-d-reboot",
-        "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains-74bgk4"
-      ],
       "previousSlugsByLocale": {
+        "en": [
+          "data-center-technician-freelance-levels-1-2-yverdon-les-bains-switzerland-m-w-d-reboot",
+          "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains-74bgk4"
+        ],
         "it": [
           "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains",
           "tecnico-data-center-ch-widnau-presenza-in-sede-reboot-monkey-widnau",
           "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains-2",
           "data-center-technician-freelance-levels-1-2-yverdon-les-bains-switzerland-m-w-d-reboot"
-        ],
-        "en": [
-          "data-center-technician-freelance-levels-1-2-yverdon-les-bains-switzerland-m-w-d-reboot",
-          "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains-74bgk4"
         ],
         "de": [
           "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains",
@@ -7430,6 +7422,14 @@
           "data-center-technician-freelance-levels-1-2-yverdon-les-bains-switzerland-m-w-d-reboot"
         ]
       },
+      "previousSlugs": [
+        "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains",
+        "tecnico-data-center-ch-widnau-presenza-in-sede-reboot-monkey-widnau",
+        "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains-2",
+        "technicien-en-centre-de-donnees-ch-yverdon-les-bains-sur-place-reboot-monkey-yverdon-les-bains",
+        "data-center-technician-freelance-levels-1-2-yverdon-les-bains-switzerland-m-w-d-reboot",
+        "data-center-technician-ch-yverdon-les-bains-on-site-reboot-monkey-yverdon-les-bains-74bgk4"
+      ],
       "firstSeenAt": "2026-04-13T11:09:46.779Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -8363,19 +8363,14 @@
         ]
       },
       "remote": false,
-      "previousSlugs": [
-        "data-center-technician-switzerland-emmen-on-site-reboot-monkey-emmen",
-        "data-center-technician-freelance-levels-3-4-emmen-switzerland-m-w-d-reboot-monkey-emmen",
-        "data-center-technician-switzerland-emmen-on-site-reboot-monkey-emmen-9ccv3w"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "data-center-technician-switzerland-emmen-on-site-reboot-monkey-emmen",
-          "data-center-technician-freelance-levels-3-4-emmen-switzerland-m-w-d-reboot-monkey-emmen"
-        ],
         "en": [
           "data-center-technician-freelance-levels-3-4-emmen-switzerland-m-w-d-reboot-monkey-emmen",
           "data-center-technician-switzerland-emmen-on-site-reboot-monkey-emmen-9ccv3w"
+        ],
+        "it": [
+          "data-center-technician-switzerland-emmen-on-site-reboot-monkey-emmen",
+          "data-center-technician-freelance-levels-3-4-emmen-switzerland-m-w-d-reboot-monkey-emmen"
         ],
         "de": [
           "data-center-technician-freelance-levels-3-4-emmen-switzerland-m-w-d-reboot-monkey-emmen"
@@ -8384,6 +8379,11 @@
           "data-center-technician-freelance-levels-3-4-emmen-switzerland-m-w-d-reboot-monkey-emmen"
         ]
       },
+      "previousSlugs": [
+        "data-center-technician-switzerland-emmen-on-site-reboot-monkey-emmen",
+        "data-center-technician-freelance-levels-3-4-emmen-switzerland-m-w-d-reboot-monkey-emmen",
+        "data-center-technician-switzerland-emmen-on-site-reboot-monkey-emmen-9ccv3w"
+      ],
       "firstSeenAt": "2026-04-13T11:09:46.816Z",
       "salaryMin": 75000,
       "salaryMax": 109500,
@@ -8584,25 +8584,18 @@
         ]
       },
       "remote": false,
-      "previousSlugs": [
-        "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva",
-        "data-center-technician-freelance-levels-3-4-geneva-switzerland-m-w-d-reboot-monkey-geneva",
-        "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva-2",
-        "data-center-technicien-switzerland-geneva-on-site-reboot-monkey-geneva",
-        "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva-cyd1tp"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva",
-          "data-center-technician-freelance-levels-3-4-geneva-switzerland-m-w-d-reboot-monkey-geneva",
-          "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva-2",
-          "data-center-technicien-switzerland-geneva-on-site-reboot-monkey-geneva"
-        ],
         "en": [
           "data-center-technician-freelance-levels-3-4-geneva-switzerland-m-w-d-reboot-monkey-geneva",
           "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva-2",
           "data-center-technicien-switzerland-geneva-on-site-reboot-monkey-geneva",
           "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva-cyd1tp"
+        ],
+        "it": [
+          "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva",
+          "data-center-technician-freelance-levels-3-4-geneva-switzerland-m-w-d-reboot-monkey-geneva",
+          "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva-2",
+          "data-center-technicien-switzerland-geneva-on-site-reboot-monkey-geneva"
         ],
         "de": [
           "data-center-technician-freelance-levels-3-4-geneva-switzerland-m-w-d-reboot-monkey-geneva",
@@ -8615,6 +8608,13 @@
           "data-center-technicien-switzerland-geneva-on-site-reboot-monkey-geneva"
         ]
       },
+      "previousSlugs": [
+        "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva",
+        "data-center-technician-freelance-levels-3-4-geneva-switzerland-m-w-d-reboot-monkey-geneva",
+        "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva-2",
+        "data-center-technicien-switzerland-geneva-on-site-reboot-monkey-geneva",
+        "data-center-technician-switzerland-geneva-on-site-reboot-monkey-geneva-cyd1tp"
+      ],
       "firstSeenAt": "2026-04-13T11:09:46.792Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -10734,19 +10734,14 @@
         ]
       },
       "remote": false,
-      "previousSlugs": [
-        "data-center-technician-switzerland-bern-on-site-reboot-monkey-bern",
-        "data-center-technician-freelance-levels-3-4-bern-switzerland-m-w-d-reboot-monkey-bern",
-        "data-center-technician-switzerland-bern-on-site-reboot-monkey-bern-xo0fwd"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "data-center-technician-switzerland-bern-on-site-reboot-monkey-bern",
-          "data-center-technician-freelance-levels-3-4-bern-switzerland-m-w-d-reboot-monkey-bern"
-        ],
         "en": [
           "data-center-technician-freelance-levels-3-4-bern-switzerland-m-w-d-reboot-monkey-bern",
           "data-center-technician-switzerland-bern-on-site-reboot-monkey-bern-xo0fwd"
+        ],
+        "it": [
+          "data-center-technician-switzerland-bern-on-site-reboot-monkey-bern",
+          "data-center-technician-freelance-levels-3-4-bern-switzerland-m-w-d-reboot-monkey-bern"
         ],
         "de": [
           "data-center-technician-freelance-levels-3-4-bern-switzerland-m-w-d-reboot-monkey-bern"
@@ -10755,6 +10750,11 @@
           "data-center-technician-freelance-levels-3-4-bern-switzerland-m-w-d-reboot-monkey-bern"
         ]
       },
+      "previousSlugs": [
+        "data-center-technician-switzerland-bern-on-site-reboot-monkey-bern",
+        "data-center-technician-freelance-levels-3-4-bern-switzerland-m-w-d-reboot-monkey-bern",
+        "data-center-technician-switzerland-bern-on-site-reboot-monkey-bern-xo0fwd"
+      ],
       "firstSeenAt": "2026-04-13T11:09:46.766Z",
       "salaryMin": 73500,
       "salaryMax": 107500,
@@ -11444,19 +11444,14 @@
         ]
       },
       "remote": false,
-      "previousSlugs": [
-        "data-center-technician-sion-on-site-reboot-monkey-sion",
-        "data-center-technician-freelance-levels-3-4-sion-switzerland-m-w-d-reboot-monkey-sion",
-        "data-center-technician-sion-on-site-reboot-monkey-sion-eo3ss0"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "data-center-technician-sion-on-site-reboot-monkey-sion",
-          "data-center-technician-freelance-levels-3-4-sion-switzerland-m-w-d-reboot-monkey-sion"
-        ],
         "en": [
           "data-center-technician-freelance-levels-3-4-sion-switzerland-m-w-d-reboot-monkey-sion",
           "data-center-technician-sion-on-site-reboot-monkey-sion-eo3ss0"
+        ],
+        "it": [
+          "data-center-technician-sion-on-site-reboot-monkey-sion",
+          "data-center-technician-freelance-levels-3-4-sion-switzerland-m-w-d-reboot-monkey-sion"
         ],
         "de": [
           "data-center-technician-freelance-levels-3-4-sion-switzerland-m-w-d-reboot-monkey-sion"
@@ -11465,6 +11460,11 @@
           "data-center-technician-freelance-levels-3-4-sion-switzerland-m-w-d-reboot-monkey-sion"
         ]
       },
+      "previousSlugs": [
+        "data-center-technician-sion-on-site-reboot-monkey-sion",
+        "data-center-technician-freelance-levels-3-4-sion-switzerland-m-w-d-reboot-monkey-sion",
+        "data-center-technician-sion-on-site-reboot-monkey-sion-eo3ss0"
+      ],
       "firstSeenAt": "2026-04-13T11:09:46.751Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
