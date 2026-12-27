@@ -29,6 +29,7 @@ import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { namesTownOfNeither } from './lib/other-town-addresses.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import {
@@ -1148,8 +1149,12 @@ export function reconcileExpiredSlugs(activeJobs, expiredJobs, options = {}) {
       job.slug,
     ].filter(Boolean));
 
+    // Old addresses of a town neither record knows stay on the archive entry
+    // (#23573). Its current slugs are its own and always travel.
+    const published = new Set([ej.slug, ...Object.values(ej.slugByLocale || {})]);
     const newSlugs = expSlugs.filter((s) => s && !existingSlugs.has(s));
-    const uniqueNew = [...new Set(newSlugs)];
+    const foreign = new Set(newSlugs.filter((s) => !published.has(s) && namesTownOfNeither(s, ej, job)));
+    const uniqueNew = [...new Set(newSlugs.filter((s) => !foreign.has(s)))];
 
     if (uniqueNew.length === 0) {
       skippedCount++;
@@ -1188,7 +1193,8 @@ export function reconcileExpiredSlugs(activeJobs, expiredJobs, options = {}) {
 
     for (const s of uniqueNew) index.allSlugSet.add(s);
     updatedJobs.set(resolveJobDiffKey(job), job);
-    candidateReconciledIds.add(ej.slug || ej.id || localeMapKey(ej.slugByLocale));
+    // An entry that keeps an address stays in the archive with its page.
+    if (foreign.size === 0) candidateReconciledIds.add(ej.slug || ej.id || localeMapKey(ej.slugByLocale));
     mergedCount++;
 
     const prefix = dryRun ? '⏭️ [dry-run]' : '✅';

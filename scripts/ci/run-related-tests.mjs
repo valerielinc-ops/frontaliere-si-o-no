@@ -346,6 +346,10 @@ const sourceTreeLintTests = new Map([
   ['tests/prospective-ch-shared-parser-contract.test.ts', /^scripts\/lib\/[^/]+-job-parser\.mjs$/],
   ['tests/crawler-brand-domain-pairing.test.ts', /^scripts\/lib\/[^/]+-job-parser\.mjs$/],
   ['tests/listing-url-fallback-audit.test.ts', /^scripts\/lib\/[^/]+-job-parser\.mjs$/],
+  // Vieta ai parser da spec e allo scaffold un secondo giudizio geografico,
+  // leggendoli da disco. La PR 23352 (7 parser emessi dallo scaffold vecchio)
+  // e' passata verde e il rosso e' emerso su main.
+  ['tests/prospector-region-workplace.test.ts', /^scripts\/(?:lib\/[^/]+\.mjs|scaffold-crawler\.mjs)$/],
   // Legge sia i parser sia gli `update-*-jobs.mjs` al primo livello di scripts/.
   ['tests/bespoke-crawler-slug-boundary.test.ts', /^scripts\/(?:update-[^/]*-jobs\.mjs|lib\/[^/]+-job-parser\.mjs)$/],
   // Il ratchet a due lati dei runner senza contatori conta gli

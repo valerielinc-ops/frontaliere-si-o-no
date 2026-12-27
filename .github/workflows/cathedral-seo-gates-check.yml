@@ -363,6 +363,7 @@ jobs:
           # ever existed because the same fifty lines lived in eight places.
           run-id: ${{ inputs.deploy_run_id }}
           expected-sha: ${{ inputs.source_sha }}
+          whole-site: 'true'
           output-dir: /tmp/pages
           github-token: ${{ github.token }}
 

@@ -216,21 +216,21 @@ describe('expired archive ledger', () => {
 
 describe('expired sweep with the shadow ledger', () => {
   it('writes the same pages, agrees across legs and reads back its own results', async () => {
-    const off = await sweep(root, {});
+    const off = await sweep(root, { lean: true });
     expect(fs.existsSync(off.file)).toBe(false);
     expect(off.lines).toBe('');
 
-    const on = await sweep(root, { ledger: true });
+    const on = await sweep(root, { lean: true, ledger: true });
     expect(Object.keys(on.tree)).toEqual(Object.keys(off.tree));
     for (const [file, bytes] of Object.entries(off.tree)) expect(on.tree[file] === bytes, file).toBe(true);
 
     const common = (text: string) => text.match(/ common=([0-9a-f]{64})/)?.[1];
     // Rows held in memory instead of on disk give the same digests.
-    const italian = await sweep(root, { ledger: true, locale: 'it', cap: '1000' });
+    const italian = await sweep(root, { lean: true, ledger: true, locale: 'it', cap: '1000' });
     expect(common(on.lines)).toBeTruthy();
     expect(common(italian.lines)).toBe(common(on.lines));
 
-    const again = await sweep(root, { ledger: true, previous: on.file });
+    const again = await sweep(root, { lean: true, ledger: true, previous: on.file });
     expect(again.comparison).toMatchObject({ status: 'compared', previousRows: 24, matched: 24, checked: 16, wrong: 0 });
     // Reading an earlier ledger changes no page either.
     expect(Object.keys(again.tree)).toEqual(Object.keys(off.tree));
@@ -242,7 +242,7 @@ describe('expired sweep with the shadow ledger', () => {
     expect(again.lines).toContain(`reusable=16 own_pages=${aged.length}`);
     expect(again.lines).toContain('indexable=8');
 
-    const grown = await sweep(root, { ledger: true, previous: on.file, names: ['alfa', 'bravo', 'delta'] });
+    const grown = await sweep(root, { lean: true, ledger: true, previous: on.file, names: ['alfa', 'bravo', 'delta'] });
     expect(grown.lines).toContain(`reusable=16 own_pages=${aged.length}`);
     expect(grown.lines).toContain('new=8');
     // 24 rows of 32: a ledger of too different a build is no proof.
