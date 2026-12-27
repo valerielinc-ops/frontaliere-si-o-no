@@ -29,6 +29,14 @@ inputs:
       the operator asked for is worse than failing.
     required: false
     default: ""
+  whole-site:
+    description: >-
+      'true' for whoever compares the dist with a baseline of the whole site or
+      writes one: the walk-back then skips the builds that left expired pages to
+      their published copy (they carry an `expired-archive-plan*` artifact). A
+      pinned run is the caller's choice and is not checked.
+    required: false
+    default: "false"
   output-dir:
     description: "Directory to unzip the artifact into (will contain artifact.tar)."
     required: true
@@ -68,6 +76,7 @@ runs:
         INPUT_RUN_ID: ${{ inputs.run-id }}
         INPUT_OUTPUT_DIR: ${{ inputs.output-dir }}
         INPUT_EXPECTED_SHA: ${{ inputs.expected-sha }}
+        INPUT_WHOLE_SITE: ${{ inputs.whole-site }}
       run: |
         set -euo pipefail
 
@@ -317,7 +326,7 @@ runs:
           : > "$EXPANDED_CANDS"
           while IFS=$'\t' read -r -u 9 source_id source_created source_sha; do
             [ -n "$source_id" ] || continue
-            printf '%s\t%s\t%s\n' "$source_id" "$source_created" "$source_sha" >> "$EXPANDED_CANDS"
+            printf '%s\t%s\t%s\t%s\n' "$source_id" "$source_created" "$source_sha" "$source_id" >> "$EXPANDED_CANDS"
             jq -r --arg source "$source_id" --arg sha "$source_sha" '
               [.[] | select(.headBranch == "main" and .status == "completed" and
                 (.conclusion == "success" or .conclusion == "failure") and
@@ -335,7 +344,7 @@ runs:
                 fi
                 [ "$publisher_deploy_rc" -eq 0 ] || continue
               fi
-              printf '%s\t%s\t%s\n' "$publisher_id" "$publisher_created" "$publisher_sha" >> "$EXPANDED_CANDS"
+              printf '%s\t%s\t%s\t%s\n' "$publisher_id" "$publisher_created" "$publisher_sha" "$source_id" >> "$EXPANDED_CANDS"
             done 8< "$WORK/publisher-candidates.tsv"
           done 9< "$SOURCE_CANDS"
           mv "$EXPANDED_CANDS" "$CANDS"
@@ -353,7 +362,7 @@ runs:
         # 'github-pages' artifact": a wrong diagnosis indistinguishable from
         # the real thing. Whether `gh`/`unzip` touch stdin today is not a
         # contract they publish — a dedicated fd makes the question moot.
-        while IFS=$'\t' read -r -u 9 cand created sha; do
+        while IFS=$'\t' read -r -u 9 cand created sha source_run; do
           [ -n "$cand" ] || continue
           rc=0
           # #7502: `name=` + `per_page=100`. This listing used to run on the
@@ -384,6 +393,17 @@ runs:
             # the previous run.
             echo "  run $cand ($created): no live github-pages artifact — trying older"
             continue
+          fi
+          if [ "${INPUT_WHOLE_SITE:-}" = true ] && [ -z "$PINNED" ]; then
+            if ! gh api --paginate "repos/$GH_REPO/actions/runs/$source_run/artifacts?per_page=100" \
+                 --jq '.artifacts[].name' > "$WORK/source-artifacts.txt"; then
+              echo "::error::gh api failed while listing artifacts of source run $source_run."
+              exit 1
+            fi
+            if grep -q '^expired-archive-plan' "$WORK/source-artifacts.txt"; then
+              echo "  run $cand ($created): its build $source_run left expired pages to their published copy — trying older"
+              continue
+            fi
           fi
 
           dlrc=0

@@ -118,7 +118,12 @@ jobs:
             --output "$archive"
           printf '%s  %s\n' '6e89deac1ebbc36eed0291caf8b567b030c7b86ac35998f71854e22b3c5d5e2f' "$archive" | sha256sum --check
           mkdir -p "$RUNNER_TEMP/commoncrawl-duckdb"
-          unzip -q "$archive" -d "$RUNNER_TEMP/commoncrawl-duckdb"
+          unzip_status=0
+          unzip -q "$archive" -d "$RUNNER_TEMP/commoncrawl-duckdb" || unzip_status=$?
+          if [ "$unzip_status" -gt 1 ] || [ ! -x "$RUNNER_TEMP/commoncrawl-duckdb/duckdb" ]; then
+            echo "::error::DuckDB archive extraction failed (unzip exit $unzip_status)" >&2
+            exit 1
+          fi
           printf '%s\n' "$RUNNER_TEMP/commoncrawl-duckdb" >> "$GITHUB_PATH"
       - &monthly-wheels
         name: Install verified wheels
