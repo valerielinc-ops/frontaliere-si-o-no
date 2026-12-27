@@ -22,7 +22,7 @@ describe('house campaign bootstrap entitlement updates', () => {
     const appAuthorityImport = entry.indexOf("const { captureStaticHead }");
     const rootRender = entry.indexOf('root.render(');
     const appFirstPaint = entry.indexOf('await waitForFirstPaint();', rootRender);
-    const loadingShellRemoval = entry.indexOf("document.getElementById('loading-shell')?.remove()");
+    const loadingShellRemoval = entry.indexOf('loadingShell.remove()', recoveryImport);
 
     expect(retryHandler).toBeGreaterThanOrEqual(0);
     expect(recoveryImport).toBeGreaterThan(retryHandler);

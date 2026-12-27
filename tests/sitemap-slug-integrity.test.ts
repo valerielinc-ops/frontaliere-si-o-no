@@ -62,12 +62,9 @@ const publishedArticleSitemapRelease = readPublishedArticleSitemapRelease();
 
 // ── Hreflang alternate integrity helpers ─────────────────────────────────────
 //
-// The IT-<loc>-only checks below (both Blog and Swiss blocks) are blind to a
-// stale/cross-registry EN/DE/FR `<xhtml:link hreflang>` alternate — the exact
-// #3116/#3120 bug class, just on the non-IT locales. These helpers mirror the
-// IT <loc> validation logic per locale, deriving the URL path segments from
-// the canonical `services/articleSections.ts` registry (not a copy-pasted
-// literal) so the two sections can't drift apart (#3304, follow-up of #3292).
+// These helpers validate the localized article URL and hreflang paths against
+// the canonical `services/articleSections.ts` registry, so blog and Swiss
+// sections cannot drift apart (#3304, follow-up of #3292).
 
 const ALT_LOCALES = ['en', 'de', 'fr'] as const;
 type AltLocale = typeof ALT_LOCALES[number];
@@ -479,22 +476,14 @@ describe('Blog sitemap slug integrity', () => {
   it('published and local blog registries agree on route ownership', () => {
     expect(blogItSlugConflicts, JSON.stringify(blogItSlugConflicts)).toEqual([]);
   });
-
-  describe('every sitemap-blog.xml slug maps to a real article in the local or published registry', () => {
-    for (const slug of blogSitemapSlugs) {
-        it(`slug "${slug}" → has article ID`, () => {
-        expect(
-          itSlugToArticleId.has(slug),
-          `Sitemap references /articoli-frontaliere/${slug}/ but no article ID maps to this IT slug in BLOG_SLUGS`
-        ).toBe(true);
-      });
-    }
-  });
+  // Sitemap → registry integrity is registered below with the shared producer
+  // transit window, so a fresh publish whose router snapshot has not landed is
+  // logged as in transit while older unknown slugs still fail.
 
   describe('every sitemap-blog.xml slug article exists in a local or published blog registry', () => {
     for (const slug of blogSitemapSlugs) {
       const articleId = itSlugToArticleId.get(slug);
-      if (!articleId) continue; // covered by test above
+      if (!articleId) continue; // covered by the shared transit-window check below
       it(`article "${articleId}" → exists in a local or published registry`, () => {
         expect(
           allBlogSitemapArticleIds.includes(articleId),
@@ -694,22 +683,13 @@ describe('Swiss article sitemap slug integrity', () => {
   it('published and local Swiss registries agree on route ownership', () => {
     expect(swissItSlugConflicts, JSON.stringify(swissItSlugConflicts)).toEqual([]);
   });
-
-  describe('every sitemap-blog-ch.xml slug maps to a real article in the local or published registry', () => {
-    for (const slug of swissSitemapSlugs) {
-        it(`slug "${slug}" → has article ID`, () => {
-        expect(
-          itSlugToSwissArticleId.has(slug),
-          `Sitemap references /articoli-svizzera/${slug}/ but no article ID maps to this IT slug in SWISS_SLUGS`
-        ).toBe(true);
-      });
-    }
-  });
+  // The shared sitemap → registry check below also covers Swiss URLs and uses
+  // the same producer transit window as the reverse sync gate.
 
   describe('every sitemap-blog-ch.xml slug article exists in a local or published Swiss registry', () => {
     for (const slug of swissSitemapSlugs) {
       const articleId = itSlugToSwissArticleId.get(slug);
-      if (!articleId) continue; // covered by test above
+      if (!articleId) continue; // covered by the shared transit-window check below
       it(`article "${articleId}" → exists in a local or published registry`, () => {
         expect(
           allSwissSitemapArticleIds.includes(articleId),

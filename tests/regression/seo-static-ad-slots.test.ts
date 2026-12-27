@@ -235,7 +235,7 @@ describe('SEO SSG-family end-of-content multiplex (#4485)', () => {
     // 8 render templates: the digest page restored in #13434 is an additional
     // index,follow surface alongside the seven existing event pages.
     { file: 'build-plugins/eventsSeoPagesPlugin.ts', count: 8 },
-    { file: 'build-plugins/careerLandingsPlugin.ts', count: 1 },
+    { file: 'build-plugins/careerLandingsPlugin.ts', count: 2 },
     { file: 'build-plugins/costOfLivingLandingsPlugin.ts', count: 1 },
     { file: 'build-plugins/comparisonsHubPlugin.ts', count: 1 },
     // 2 render templates since #5008: the hub page and the per-question page.
