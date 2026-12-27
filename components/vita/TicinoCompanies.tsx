@@ -9,7 +9,7 @@ import { buildPath } from '@/services/router';
 import { companyWebsiteDomain } from '@/services/companyWebsite';
 import { resolveCompanyWebsiteHost } from '@/services/jobDataNormalization';
 import { reportCaughtError } from '@/services/errorReporter';
-import { cdnDataUrl } from '@/services/cdnDataBase';
+import { fetchAllJobs } from '@/services/jobsService';
 import { normalizeOrganizationIdentities } from '@/services/seo/organizationLd';
 import extraCompaniesData from '@/data/ticino-companies-extra.json';
 import crawlerCompaniesData from '@/data/crawler-companies-auto.json';
@@ -720,16 +720,12 @@ const TicinoCompanies: React.FC = () => {
 
  useEffect(() => {
  let cancelled = false;
- // Slim listing index (company/location/companyKey only — all this view needs
- // to count jobs per company). The full jobs-{locale}.json monolith and the
- // master jobs.json are no longer shipped to the CDN.
- fetch(cdnDataUrl(`/data/jobs-${locale}-index.json?fresh=${Date.now()}`), { cache: 'no-store' })
- .then((res) => {
- if (!res.ok) throw new Error(`${res.status}`);
- return res.json();
- })
- .then((data: JobListingLite[]) => {
- if (cancelled || !Array.isArray(data)) return;
+ // The listing inventory the job board reads (company/location/companyKey are
+ // all this view needs to count jobs per company).
+ fetchAllJobs(locale)
+ .then((inventory) => {
+ if (cancelled) return;
+ const data = inventory as unknown as JobListingLite[];
  const counts: Record<string, number> = {};
  const slugVotes: Record<string, Record<string, number>> = {};
  // Over 30,000 jobs, under 2,000 employers: matched one job at a time this
