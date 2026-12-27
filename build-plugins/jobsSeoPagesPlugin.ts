@@ -4698,6 +4698,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const buildActiveJobSeed = () => {
   const __jobSeed = buildSlimSeed(job, locale);
   __jobSeed.slug = perLocaleSlug[locale];
+  if (employerHub?.activeJobs !== undefined) {
+   __jobSeed.employerHub = { slug: employerHubSlug, activeJobs: employerHub.activeJobs };
+  }
   return __jobSeed;
  };
  const activeRelatedJobs = perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null);
@@ -4724,7 +4727,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    renderDateBucket: jobsSeoReuseBuildDay,
    }),
    // The profile can gain or lose reported pay without this job changing.
-   ...(employerHub ? { employerHubAnchor } : {}),
+   ...(employerHub ? { employerHubAnchor, employerHubActiveJobs: employerHub.activeJobs } : {}),
    socialImage,
   }
  : null;
@@ -5232,8 +5235,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // it then fetches only /data/job-detail/<id>.json (~2-4 KB gzip) for the body.
  // `slug` is forced to the canonical per-locale slug: on a bridge page the SPA
  // looks the job up by __BRIDGE_TARGET_SLUG__ (= perLocaleSlug[locale]), so the
- // seed must match that, not the legacy URL slug. Shape is identical to a
- // jobs-<locale>-index.json entry (shared buildSlimSeed). `<` is escaped so a
+ // seed must match that, not the legacy URL slug. It extends the slim index
+ // record with proof of an emitted employer hub when available. `<` is escaped so a
  // title/company containing it cannot break out of the inline <script>.
  const seedScript = `<script>window.__JOB_SEED__=${inlineScriptJson(buildActiveJobSeed())};</script>`;
  const contentRobotsTag = localizedDescription

@@ -128,6 +128,8 @@ export interface EmittedEmployerProfile {
   readonly title?: string;
   /** Whether this locale is safe to link from indexable job pages/sitemaps. */
   readonly indexable: boolean;
+  /** Active job inventory counted for this emitted locale. */
+  readonly activeJobs?: number;
   /** The same dominant companyKey used by the profile CTA, or null. */
   readonly companyKey: string | null;
   /** Evidence from the profile's own locale inventory, never the CTA fallback. */
