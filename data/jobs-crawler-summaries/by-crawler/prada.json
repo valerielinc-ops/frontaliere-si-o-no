@@ -1,17 +1,17 @@
 {
   "key": "prada",
   "label": "Prada Group",
-  "generatedAt": "2026-12-27T10:21:58.446Z",
+  "generatedAt": "2026-12-27T22:08:24.405Z",
   "total": 2,
   "parsed": 2,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 10364,
-  "avgDurationMs": 10364,
+  "durationMs": 10548,
+  "avgDurationMs": 10548,
   "durationHistory": [
-    10364
+    10548
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,14 +42,14 @@
       "url": "https://jobs.1913group.com/job/Novara-RM-Purchasing-Intern/1452618933/",
       "source": "Prada Group Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-27T10:21:48.426Z",
+      "crawledAt": "2026-12-27T22:08:14.300Z",
       "firstSeenAt": "2026-11-27T09:18:34.723Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
       "salarySource": "estimated",
       "applyUrl": "https://jobs.1913group.com/job/Novara-RM-Purchasing-Intern/1452618933/",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T10:21:48.426Z",
+      "validThrough": "2027-02-25T22:08:14.300Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,14 +84,14 @@
       "url": "https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/",
       "source": "Prada Group Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:21:48.240Z",
+      "crawledAt": "2026-12-27T22:08:14.064Z",
       "firstSeenAt": "2026-10-28T20:17:18.740Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
       "salarySource": "estimated",
       "applyUrl": "https://jobs.1913group.com/job/Geneve-PRADA-Client-Advisor-Geneva/1452264133/",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T10:21:48.240Z",
+      "validThrough": "2027-01-26T22:08:14.064Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -102,5 +102,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
 }
