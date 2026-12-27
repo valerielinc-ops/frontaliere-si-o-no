@@ -3,14 +3,15 @@ import { JSDOM } from 'jsdom';
 import { applyActions } from '../scripts/assisted-application/lib/portal/fill.mjs';
 
 const sensitive = 'never-export-this-native-identifier';
-const markup = (hidden = false) => `<input id="${sensitive}" name="private-control-name" value="private-value" type="checkbox" data-aa-id="f22" ${hidden ? 'style="display:none"' : ''}>
+const markup = (hidden = false, kind = 'checkbox') => `<input id="${sensitive}" name="private-control-name" value="private-value" type="${kind}" data-aa-id="f22" ${hidden ? 'style="display:none"' : ''}>
   <label for="${sensitive}">Private label text <a href="#private-url">policy</a></label>`;
 const openDoms: JSDOM[] = [];
 afterEach(() => { for (const dom of openDoms) dom.window.close(); openDoms.length = 0; });
 
-type Mode = 'native' | 'uncommitted' | 'label' | 'linked-label' | 'label-timeout' | 'replace' | 'checker-fails' | 'frame-reorder';
+type Mode = 'native' | 'radio-forced' | 'uncommitted' | 'label' | 'linked-label' | 'label-timeout' | 'replace' | 'checker-fails' | 'frame-reorder';
 function fixture(mode: Mode = 'native', collision = false, hidden = false) {
-  const doms = Array.from({ length: collision ? 2 : 1 }, () => new JSDOM(markup(hidden), { runScripts: 'outside-only' }));
+  const kind = mode === 'radio-forced' ? 'radio' : 'checkbox';
+  const doms = Array.from({ length: collision ? 2 : 1 }, () => new JSDOM(markup(hidden, kind), { runScripts: 'outside-only' }));
   for (const dom of doms) {
     (dom.window as any).CSS = { escape: (value: string) => value };
     if (!hidden) dom.window.HTMLElement.prototype.getBoundingClientRect = () => ({
@@ -40,9 +41,12 @@ function fixture(mode: Mode = 'native', collision = false, hidden = false) {
     setChecked = vi.fn(async (checked: boolean, options: any) => {
       calls.push(`${this.frame}:${options.force ? 'forced' : 'native'}`);
       if (['label', 'linked-label', 'label-timeout'].includes(mode)) throw new Error('hidden control');
+      if (mode === 'radio-forced' && !options.force) throw new Error('hidden radio');
       const node = this.node();
       if (mode === 'frame-reorder') reorder();
-      if (mode === 'native' || mode === 'checker-fails') node.checked = checked;
+      if (mode === 'native' || mode === 'checker-fails' || (mode === 'radio-forced' && options.force)) {
+        node.checked = checked;
+      }
       if (mode === 'replace') {
         node.checked = checked;
         const replacement = node.cloneNode(true) as HTMLInputElement;
@@ -55,6 +59,7 @@ function fixture(mode: Mode = 'native', collision = false, hidden = false) {
     click = async () => {
       calls.push(`${this.frame}:label`);
       if (mode === 'label-timeout') throw new Error('label blocked');
+      if (mode === 'radio-forced') return;
       (mode === 'linked-label' ? this.node().querySelector('a') as HTMLElement : this.node()).click();
     };
   }
@@ -65,8 +70,11 @@ function fixture(mode: Mode = 'native', collision = false, hidden = false) {
   const page = { frames: () => liveFrames, mainFrame: () => frames[0] };
   const fields = collision
     ? [{ id: 'f22', kind: 'checkbox', frame: 0 }, { id: 'f22', kind: 'checkbox', frame: 1 }]
-    : [{ id: 'f22', kind: 'checkbox', frame: 0 }];
-  const run = () => applyActions(page as any, fields, [{ fieldId: 'f22', action: 'check' }], {}, { pause: async () => {} });
+    : [{ id: 'f22', kind, frame: 0, options: [{ aaId: 'f22', label: 'Synthetic option' }] }];
+  const actions = kind === 'radio'
+    ? [{ fieldId: 'f22', action: 'select', value: 'Synthetic option' }]
+    : [{ fieldId: 'f22', action: 'check' }];
+  const run = () => applyActions(page as any, fields, actions, {}, { pause: async () => {} });
   return { doms, controls, calls, disposed, observers, run, targetFrame };
 }
 
@@ -90,6 +98,13 @@ describe('private failed-choice evidence', () => {
     const f = fixture('label');
     expect(await f.run()).toEqual([{ fieldId: 'f22', ok: true }]);
     expect(f.calls).toEqual(['0:native', '0:forced', '0:label']);
+    expect(f.controls[0].node().checked).toBe(true);
+  });
+
+  it('tries the native radio after a label click returns without committing', async () => {
+    const f = fixture('radio-forced', false, true);
+    expect(await f.run()).toEqual([{ fieldId: 'f22', ok: true }]);
+    expect(f.calls).toEqual(['0:label', '0:native', '0:forced']);
     expect(f.controls[0].node().checked).toBe(true);
   });
 
