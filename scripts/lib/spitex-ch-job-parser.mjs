@@ -51,7 +51,7 @@ import {
   detectHealthcareEmploymentType,
 } from './hospital-custom-html-helpers.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
-import { stripPersonEmails } from './strip-contact-pii.mjs';
+import { stripPersonalJobContacts } from './strip-contact-pii.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
 
 export const SPITEX_CH_KEY = 'spitex-ch';
@@ -353,7 +353,7 @@ export function buildSpitexChDescription(descHtml = '', employerHtml = '') {
   const parts = [descHtml, employerHtml].filter((html) => stripHtml(String(html || '')).trim());
   if (!parts.length) return '';
   const text = htmlToText(parts.join('\n'));
-  return meetsSourceBodyFloor(text) ? stripPersonEmails(text, detectLang(text, 'de')) : '';
+  return meetsSourceBodyFloor(text) ? stripPersonalJobContacts(text, detectLang(text, 'de')) : '';
 }
 
 /**

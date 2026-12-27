@@ -15,6 +15,8 @@ import { renderExpiredRelatedJobsHtml, type ExpiredRelatedJobsHtml } from './sha
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
+import { planJobCantonRelocations } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, createNewJobsCoverage, formatNewJobsCoverageLog, newJobFirstSeenIso, renderNewJobsSitemap } from '../scripts/lib/new-jobs-sitemap.mjs';
 import { inferOrphanSlugAliases } from '../scripts/lib/orphan-slug-fuzzy-match.mjs';
 import { resolveRolloutPostingDate, resolveRolloutSchemaPostingDate } from '../scripts/lib/job-posting-date-rollout.mjs';
@@ -3266,6 +3268,17 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  }
  if (activeJobIds && jobsSeoSample !== null) {
   throw new Error('[jobs-seo-pages] activeJobIds cannot be combined with JOBS_SEO_SAMPLE');
+ }
+ type CantonRelocationRoute = { ownerId: string; locale: JobSeoLocale; source: string; target: string };
+ const cantonRelocationFile = np.resolve(rootDir, 'data/job-canton-relocations.json');
+ const cantonMoves = !options.fastLane && fs.existsSync(cantonRelocationFile) ? readJsonFile(cantonRelocationFile) : [];
+ if (!Array.isArray(cantonMoves)) throw new Error('[jobs-seo-pages] Expected an array of canton relocations');
+ const cantonRelocationPlan = cantonMoves.length
+  ? planJobCantonRelocations({ moves: cantonMoves, activeJobs: validJobs })
+  : { active: [], rejected: [] };
+ const cantonRoutes: CantonRelocationRoute[] = cantonRelocationPlan.active;
+ if (cantonRelocationPlan.rejected.length) {
+  throw new Error(`[jobs-seo-pages] Canton relocation rejected: ${JSON.stringify(cantonRelocationPlan.rejected)}`);
  }
  const activeJobsToRender = activeJobIds === null
   ? validJobs
@@ -14162,6 +14175,8 @@ ${staticAnalyticsHtml}
 
  // 2. Load expired job data for rich content (previousSlugs, title, company, etc.)
  const expiredJobsPath = np.resolve(rootDir, 'data/expired-jobs.json');
+ const watchedCantonRoutes = new Set(cantonRoutes.flatMap(({ source, target }) => [source, target]));
+ const archiveCantonCollisions = new Set<string>();
  let expiredJobsData: any[] = [];
  // Archive files that are there and could not be read.
  const skippedExpiredFiles: string[] = [];
@@ -14271,6 +14286,13 @@ ${staticAnalyticsHtml}
   for (const job of jobs) {
    const claimsStartedAt = performance.now();
    previousAliasOwnership.observeMasterClaims(job);
+   if (watchedCantonRoutes.size) {
+    for (const claim of jobDetailOwnershipRouteClaimsFor(job, { expired: true })) {
+     if (claim.resolved && claim.path && watchedCantonRoutes.has(withSlash(claim.path))) {
+      archiveCantonCollisions.add(withSlash(claim.path));
+     }
+    }
+   }
    masterSlugClaimsMs += performance.now() - claimsStartedAt;
    for (const oldSlugs of Object.values(job.previousSlugsByLocale ?? {})) {
     if (!Array.isArray(oldSlugs)) continue;
@@ -18623,6 +18645,11 @@ ${staticAnalyticsHtml}
    console.warn(`[jobsSeoPages] job-pages manifest not written: ${(error as Error)?.message || error}`);
   }
  }
+ const renderedCantonTargets = new Set(cantonRoutes.filter(({ locale, target }) => (
+  shouldEmitLocale(locale)
+  && (activeJobPagePathsForManifest.has(target) || activeJobPagePathsForManifest.has(target.slice(0, -1)))
+  && pathWasEmitted(np.join(distDir, target.slice(1), 'index.html'))
+ )).map(({ target }) => target));
  activeJobPagePathsForManifest.clear();
  emittedActiveJobPaths.clear();
  activeJobSitemapLocOwnerIds.clear();
@@ -18900,6 +18927,24 @@ ${staticAnalyticsHtml}
    '',
   );
  };
+ const blockedCantonOwners = new Set(cantonRoutes.filter(({ source, target }) => (
+  archiveCantonCollisions.has(source) || archiveCantonCollisions.has(target)
+ )).map(({ ownerId }) => ownerId));
+ let exactCantonRelocations = 0;
+ for (const { ownerId, locale, source, target } of cantonRoutes) {
+  if (!shouldEmitLocale(locale)) continue;
+  if (blockedCantonOwners.has(ownerId) || skippedExpiredFiles.length || !renderedCantonTargets.has(target)) {
+   throw new Error(`[jobs-seo-pages] Cannot prove canton relocation: ${source} → ${target}`);
+  }
+  const html = buildFlatBridgeFromSibling('', `${BASE_URL}${target}`);
+  if (!writeSoftLandingPage(source.slice(1), html, false, locale)) {
+   throw new Error(`[jobs-seo-pages] Cannot emit canton relocation: ${source}`);
+  }
+  exactCantonRelocations++;
+ }
+ if (exactCantonRelocations) {
+  console.log(`[jobs-seo-pages] canton relocations: emitted=${exactCantonRelocations}`);
+ }
  // Iterate the large registry directly instead of materializing one tuple
  // array per slug. The registry is close to 900k entries on production builds;
  // for-in preserves Object.entries' own-key enumeration order here, while the

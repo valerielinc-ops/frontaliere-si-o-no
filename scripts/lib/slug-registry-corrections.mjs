@@ -33,7 +33,7 @@ import { applyAttestedSlugOwnershipCorrection } from './slug-history-journal.mjs
 /**
  * @typedef {{ key: string, reason: string,
  *   locales: Partial<Record<'it'|'en'|'de'|'fr', { from: string | string[], to: string }>>,
- *   sourcePosting?: { url: string, canton: string } }} SlugRegistryCorrection
+ *   sourcePosting?: { url: string, canton: string, restoreDenylist?: { file: string, jobId: string, reason: string } } }} SlugRegistryCorrection
  */
 
 /** @type {readonly SlugRegistryCorrection[]} */
@@ -243,6 +243,39 @@ export const SLUG_REGISTRY_CORRECTIONS = Object.freeze([
       fr: {
         from: 'gestionnaire-pour-les-consentements-de-cookies-schindler-basel',
         to: 'apprentissage-de-polymecanicien-cfc-avec-un-accent-particulier-sur-le-montage-d-ascenseurs-pour-2027-schindler-basel',
+      },
+    },
+  },
+  {
+    key: 'id|jobalino.ch|1af8bea8f78facaf3dc9f46b4b3caf47',
+    // The clinic already served these routes before the Michel cook first
+    // appeared (clinic slice at 3faad0b2927, before the 90adeba3c1a repair).
+    reason: 'Michel: rimuove dal posto da cuoco gli slug dell’apprendistato sanitario della Privatklinik Meiringen',
+    sourcePosting: {
+      url: 'https://my.jobalino.ch/job/1af8bea8f78facaf3dc9f46b4b3caf47/koechin-koch-efz_1202',
+      canton: 'BE',
+      restoreDenylist: {
+        file: 'michel-gruppe-ag.json',
+        jobId: 'michel-gruppe-ag-e67bba77f50e',
+        reason: 'foreign:privatklinik-meiringen',
+      },
+    },
+    locales: {
+      it: {
+        from: 'sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen',
+        to: 'cuoca-cuoco-afc-100-michel-gruppe-ag-hasliberg-hohfluh',
+      },
+      en: {
+        from: 'summer-2027-teaching-department-health-efz-professional-health-efz-care-area-psychiatry-100-privatklinik-meiringen',
+        to: 'chef-efz-100-michel-gruppe-ag-hasliberg-hohfluh',
+      },
+      de: {
+        from: 'sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich',
+        to: 'kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh',
+      },
+      fr: {
+        from: 'ete-2027-departement-d-enseignement-sante-efz-sante-professionnelle-efz-psychiatrie-de-la-zone-de-soins-100-privatklinik',
+        to: 'chef-efz-100-michel-gruppe-ag-hasliberg-hohfluh',
       },
     },
   },

@@ -1,5 +1,5 @@
 {
-  "description": "Slugs INTENTIONALLY removed from by-crawler slice histories by the umantis cross-tenant decontamination (#4055 / #4056 cycle, squash 028d6c1147; registry side 81089f8f47) plus censused garbage-title slugs. The recover-prev-slugs workflow must NEVER restore these: scan-prev-slug-losses.mjs sees the decontamination as a \"loss\" and backfill-prev-slugs-from-loss-events.mjs would re-import foreign companies' slugs (this happened in run 29106416912, commit efed987db). jobId is provenance (the job the slug was removed from); the runtime guard matches on file+slug. Reason other-town: addresses of a closed posting of another town, taken from open postings by #23609. Regenerate with: node scripts/build-prev-slug-restore-denylist.mjs",
+  "description": "Slugs INTENTIONALLY removed from by-crawler slice histories by the umantis cross-tenant decontamination (#4055 / #4056 cycle, squash 028d6c1147; registry side 81089f8f47) plus censused garbage-title slugs. The recover-prev-slugs workflow must NEVER restore these: scan-prev-slug-losses.mjs sees the decontamination as a \"loss\" and backfill-prev-slugs-from-loss-events.mjs would re-import foreign companies' slugs (this happened in run 29106416912, commit efed987db). jobId is provenance (the job the slug was removed from); the runtime guard matches on file+slug. Reason other-town: addresses of a closed posting of another town, taken from open postings by #23609. Also includes exact foreign claims from attested source-posting corrections. Regenerate with: node scripts/build-prev-slug-restore-denylist.mjs",
   "generatedBy": "scripts/build-prev-slug-restore-denylist.mjs",
   "sourceCommits": [
     "028d6c1147b4980dd2df5fda8b3677893bc87059",
@@ -2041,6 +2041,30 @@
       "jobId": "mcdonald-s-switzerland-c833db5f88e7",
       "slug": "koordinator-viertelkoordinator-mcdonald-s-switzerland-le-lignon",
       "reason": "other-town"
+    },
+    {
+      "file": "michel-gruppe-ag.json",
+      "jobId": "michel-gruppe-ag-e67bba77f50e",
+      "reason": "foreign:privatklinik-meiringen",
+      "slug": "ete-2027-departement-d-enseignement-sante-efz-sante-professionnelle-efz-psychiatrie-de-la-zone-de-soins-100-privatklinik"
+    },
+    {
+      "file": "michel-gruppe-ag.json",
+      "jobId": "michel-gruppe-ag-e67bba77f50e",
+      "reason": "foreign:privatklinik-meiringen",
+      "slug": "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen"
+    },
+    {
+      "file": "michel-gruppe-ag.json",
+      "jobId": "michel-gruppe-ag-e67bba77f50e",
+      "reason": "foreign:privatklinik-meiringen",
+      "slug": "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich"
+    },
+    {
+      "file": "michel-gruppe-ag.json",
+      "jobId": "michel-gruppe-ag-e67bba77f50e",
+      "reason": "foreign:privatklinik-meiringen",
+      "slug": "summer-2027-teaching-department-health-efz-professional-health-efz-care-area-psychiatry-100-privatklinik-meiringen"
     },
     {
       "file": "migros-ticino.json",

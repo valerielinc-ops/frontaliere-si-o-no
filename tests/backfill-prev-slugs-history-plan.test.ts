@@ -283,6 +283,43 @@ describe('previousSlugs Git recovery plan', () => {
     expect(item.publishedRouteProof).toBeUndefined();
   });
 
+  it('proposes exact public proof in the historical locale even if recovery selected another locale', async () => {
+    const current = {
+      id: 'current', url: RITTMEYER_URL, canton: 'TI', slug: 'current-master',
+      previousSlugsByLocale: { fr: [RITTMEYER_SLUG] },
+    };
+    const parent = {
+      id: 'stale-id', url: RITTMEYER_URL, canton: 'BE', slug: 'historical-master',
+      previousSlugsByLocale: { it: [RITTMEYER_SLUG] },
+    };
+    const planned = plan({
+      currentJobs: [current],
+      revisions: [{
+        commit: '2'.repeat(40),
+        jobs: [{ ...current, slugByLocale: { fr: RITTMEYER_SLUG } }],
+      }],
+    });
+    const event = { file: FILE, commit: '3'.repeat(10), jobId: parent.id, lost: [RITTMEYER_SLUG] };
+    const [item] = await describeRecoveryNoopRoutes(planned, [event], async () => [parent]);
+    expect(item).toMatchObject({
+      locale: 'fr',
+      localeRouteEvidence: { status: 'missing_historical_path' },
+      publishedRouteProof: {
+        ownerId: current.id,
+        events: [{ file: FILE, commit: event.commit }],
+        routes: [{
+          source: `/cerca-lavoro-berna/${RITTMEYER_SLUG}/`,
+          targets: ['/cerca-lavoro-ticino/current-master/'],
+        }],
+      },
+    });
+
+    const [unknown] = await describeRecoveryNoopRoutes(planned, [
+      event, { ...event, commit: '4'.repeat(10) },
+    ], async (commit: string) => [commit === event.commit ? parent : { ...parent, canton: '' }]);
+    expect(unknown.publishedRouteProof).toBeUndefined();
+  });
+
   it('records every exact historical locale route and independently derives its expected destinations', async () => {
     const parent = {
       id: 'stale-id',
