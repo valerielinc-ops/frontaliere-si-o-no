@@ -619,7 +619,9 @@ export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJo
     const ownerId = typeof rawOwner === 'string' || typeof rawOwner === 'number'
       ? String(rawOwner)
       : '';
-    const routes = item.completeActiveEvidence && exactRoutesComplete && historicalPaths.size > 0
+    // The selected locale governs record recovery. Public route proof must
+    // cover the original event's exact claims, including other locales.
+    const routes = item.completeActiveEvidence && exactRoutesComplete && historicalRoutes.size > 0
       && /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(ownerId)
       ? expectedPublishedRoutes(item, historicalRoutes, currentClaims)
       : null;
