@@ -9,8 +9,8 @@
  */
 import { hubShownPostingMs } from './hubLatestOrder';
 import { escHtml } from './htmlEscape';
-import { formatPostingDay, postingCalendarDay } from './jobPostedDate';
-import { latestReportedPostingDay } from './latestPostingDate';
+import { formatPostingDay } from './jobPostedDate';
+import { latestReportedPostingDay, showsLaterUndatedDay } from './latestPostingDate';
 
 export type HubAnswerLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -85,13 +85,11 @@ export function summarizeHubJobs<T extends HubAnswerJob>(jobs: readonly T[], { f
   // it, an older reported date would contradict the count.
   const reported = latestReportedPostingDay(jobs);
   const newest = reported && recent > 0 && Date.parse(reported) + DAY_MS < since ? null : reported;
-  const latestShown = jobs.reduce((latest, job) => Math.max(latest, hubShownPostingMs(job)), 0);
-  const shownDay = latestShown ? postingCalendarDay(new Date(latestShown).toISOString()) : null;
   return {
     active: jobs.length,
     recent,
     newest,
-    ...(newest && shownDay && shownDay > newest ? { newerUndated: true } : {}),
+    ...(showsLaterUndatedDay(jobs, newest) ? { newerUndated: true } : {}),
     sectors: top(sectors),
     // The spelling most of its jobs use.
     employers: top(employers).map(({ id, names, count }) => ({
