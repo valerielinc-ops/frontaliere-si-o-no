@@ -11,10 +11,16 @@ vi.mock('@/components/shared/AdSenseBanner', async (importOriginal) => ({
   default: () => null,
 }));
 
-// The real module: the global mock misses exports the list reads.
-vi.mock('@/services/analytics', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/services/analytics')>()),
-}));
+// The real module: the global mock misses exports the list reads. Its methods
+// are frozen, so the two the tests read are replaced on a copy.
+const tracked = vi.hoisted(() => ({ select: vi.fn(), impression: vi.fn() }));
+vi.mock('@/services/analytics', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@/services/analytics')>();
+  return {
+    ...real,
+    Analytics: { ...real.Analytics, trackSelectContent: tracked.select, trackJobMatchImpression: tracked.impression },
+  };
+});
 
 // No test may reach the production database.
 vi.mock('firebase/firestore', async (importOriginal) => ({
@@ -180,7 +186,7 @@ describe('the board under the static listing', () => {
 describe('the national catalogue under the static listing', () => {
   const NATIONAL = '/cerca-lavoro-svizzera/';
 
-  const national = (owns: boolean, canton = '_AGGREGATE_') => (
+  const national = (owns: boolean, canton = '_AGGREGATE_', enablePersonalization = false) => (
     <NavigationContext.Provider value={navigation}>
       <React.Suspense fallback={null}>
         <JobBoard
@@ -191,6 +197,7 @@ describe('the national catalogue under the static listing', () => {
           onBoardRequested={onBoardRequested}
           snapshotOwnsBody={owns}
           snapshotReleased={!owns}
+          enablePersonalization={enablePersonalization}
         />
       </React.Suspense>
     </NavigationContext.Provider>
@@ -231,10 +238,83 @@ describe('the national catalogue under the static listing', () => {
     expect(fetchAllJobs).not.toHaveBeenCalled();
   });
 
-  it('is asked for when the URL already searches', async () => {
+  it('is loaded at once, with no first page to wait after, when the URL already searches', async () => {
     window.history.replaceState({}, '', `${NATIONAL}?q=addetto`);
     render(national(true));
     await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalled(), { timeout: 8000 });
+  });
+
+  it.each(['?localita=Mendrisio', '?periodo=30d'])(
+    'is asked for by a URL already filtered (%s), with the listing still in place',
+    async (search) => {
+      window.history.replaceState({}, '', `${NATIONAL}${search}`);
+      render(national(true));
+      await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalledTimes(1), { timeout: 8000 });
+    },
+  );
+
+  // A sort is not a filter: it asks App for the page, and App gives it.
+  it('waits for the page to give way when the URL only sorts', async () => {
+    window.history.replaceState({}, '', `${NATIONAL}?ordina=data`);
+    const view = render(national(true));
+    await settled(view.container);
+    expect(onBoardRequested).toHaveBeenCalled();
+    expect(fetchJobsForCanton).not.toHaveBeenCalled();
+
+    view.rerender(national(false));
+    await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalledTimes(1), { timeout: 8000 });
+  });
+
+  describe('personalization events', () => {
+    const selected = () => tracked.select.mock.calls.map(([event]) => event);
+    const viewedOne = () => localStorage.setItem('frontaliere_job_personalization', JSON.stringify({
+      version: 1, lastVisit: null, searches: [], syncedAt: null,
+      filterUsage: { category: {}, location: {}, contract: {} },
+      viewedJobs: [{ slug: 'un-altro-annuncio', category: 'logistics', company: 'Esempio Logistica SA', location: 'Mendrisio', ts: Date.now() }],
+    }));
+
+    beforeEach(() => {
+      tracked.select.mockClear();
+      tracked.impression.mockClear();
+    });
+
+    it('are recorded under the Ticino listing, whose catalogue is not held', async () => {
+      viewedOne();
+      render(national(true, 'TI', true));
+      await waitFor(() => expect(selected()).toContain('personalization_active'), { timeout: 8000 });
+      expect(tracked.impression).toHaveBeenCalledWith(14);
+    });
+
+    it('count no matches on the first page alone, and count them once the catalogue is in', async () => {
+      viewedOne();
+      let deliver = () => {};
+      fetchJobsForCanton.mockImplementation(() => new Promise((resolve) => {
+        deliver = () => resolve(pool.jobs.map((job) => ({ ...job })));
+      }));
+      const view = render(national(true, '_AGGREGATE_', true));
+      await settled(view.container);
+      expect(selected()).not.toContain('personalization_active');
+
+      view.rerender(national(false, '_AGGREGATE_', true));
+      await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalled(), { timeout: 8000 });
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      expect(selected()).not.toContain('personalization_active');
+      expect(tracked.impression).not.toHaveBeenCalled();
+
+      deliver();
+      await waitFor(() => expect(selected()).toContain('personalization_active'), { timeout: 8000 });
+    });
+
+    it('record a cold start once, held catalogue or not', async () => {
+      const view = render(national(true, '_AGGREGATE_', true));
+      await settled(view.container);
+      expect(selected().filter((event) => event === 'personalization_cold_start')).toHaveLength(1);
+
+      view.rerender(national(false, '_AGGREGATE_', true));
+      await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalled(), { timeout: 8000 });
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      expect(selected().filter((event) => event === 'personalization_cold_start')).toHaveLength(1);
+    });
   });
 
   it.each([

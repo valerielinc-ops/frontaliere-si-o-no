@@ -3161,6 +3161,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const catalogAwaitsReader = snapshotOwnsBody && deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved;
  const catalogAwaitsReaderRef = useRef(catalogAwaitsReader);
  const releaseCatalogDemandRef = useRef<(() => void) | null>(null);
+ // The running load is waiting for the reader: the jobs are the first page alone.
+ const [catalogHeld, setCatalogHeld] = useState(false);
  // Through a ref: as a dependency of the load effect it would restart the load.
  useEffect(() => {
   catalogAwaitsReaderRef.current = catalogAwaitsReader;
@@ -3859,16 +3861,20 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [enablePersonalization, enableApplicationIntentRanking, behaviorData]);
 
  // Analytics: track personalization state
+ // Matches counted on the first page alone, while the catalogue is held, are not
+ // the matches of the board. A cold start does not depend on it.
+ const matchesAwaitCatalog = catalogHeld && fullLoadPending;
  useEffect(() => {
- // Not on the first page under the static listing: a board nobody sees.
- if (!enablePersonalization || !behaviorData || catalogAwaitsReader) return;
- if (isPersonalizationActive) {
+ if (!enablePersonalization || !behaviorData || !isPersonalizationActive || matchesAwaitCatalog) return;
  Analytics.trackSelectContent('personalization_active', 'job_board');
  Analytics.trackJobMatchImpression(matchedJobCount);
- } else if (behaviorData.viewedJobs.length === 0 && behaviorData.searches.length === 0) {
+ }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount, matchesAwaitCatalog]);
+ useEffect(() => {
+ if (!enablePersonalization || !behaviorData || isPersonalizationActive) return;
+ if (behaviorData.viewedJobs.length === 0 && behaviorData.searches.length === 0) {
  Analytics.trackSelectContent('personalization_cold_start', 'job_board');
  }
- }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount, catalogAwaitsReader]);
+ }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount]);
 
  // Apply filter params from SiteSearch navigation (location, search query)
  useEffect(() => {
@@ -4320,6 +4326,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Fresh load for this locale/canton → the authoritative index is pending again.
  setFullLoadPending(true);
  setCatalogLoadFailed(false);
+ setCatalogHeld(false);
 
  const waitForCatalogBackground = (): Promise<void> => new Promise((resolve) => {
   let settled = false;
@@ -4342,6 +4349,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   };
  });
  const waitForCatalogDemand = (): Promise<void> => new Promise((resolve) => {
+  setCatalogHeld(true);
   releaseCatalogDemandRef.current = resolve;
   cancelCatalogBackgroundWait = resolve;
  });
