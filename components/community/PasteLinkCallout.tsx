@@ -19,6 +19,7 @@ function PasteLinkCalloutBox({ surface }: { surface: 'concierge' | 'job_list' })
     <a
       href={href}
       onClick={onClick}
+      aria-label={t('jobBoard.pasteLink.callout.title')}
       className="flex min-h-[44px] items-center gap-3 rounded-stripe border border-accent/20 bg-accent-subtle/35 px-3 py-2.5 text-left transition-colors hover:bg-accent-subtle/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       data-testid={`paste-link-callout-${surface}`}
     >

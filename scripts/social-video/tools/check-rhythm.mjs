@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// @manual-tool — run against explicitly selected rendered MP4 artifacts; there is no stable repository-wide media fixture for CI.
 // Verifica gli MP4 già renderizzati con la stessa misura HyperFrames della baseline.
 // node scripts/social-video/tools/check-rhythm.mjs <cartella artefatti> <video.mp4> [...]
 import { mkdirSync, readFileSync } from 'node:fs';

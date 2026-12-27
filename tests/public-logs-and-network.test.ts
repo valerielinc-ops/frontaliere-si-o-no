@@ -66,7 +66,10 @@ describe('addresses in workflow logs', () => {
   });
 
   it('are redacted by every workflow script that reads people or sends mail', () => {
-    const workflows = readdirSync(path.join(ROOT, '.github/workflows')).map((name) => read(`.github/workflows/${name}`)).join('\n');
+    const workflows = readdirSync(path.join(ROOT, '.github/workflows'), { withFileTypes: true })
+      .filter((entry) => entry.isFile() && /\.ya?ml$/iu.test(entry.name))
+      .map((entry) => read(`.github/workflows/${entry.name}`))
+      .join('\n');
     const scripts = [...new Set([...workflows.matchAll(/\bnode (?:--\S+ )*(scripts\/[\w./-]+\.mjs)/g)].map(([, file]) => file))].filter(isFile);
     const handlesPeople = scripts.filter((file) => {
       const source = read(file);

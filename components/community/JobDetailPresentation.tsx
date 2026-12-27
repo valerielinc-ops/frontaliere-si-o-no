@@ -113,12 +113,12 @@ export function JobDetailLinkedInPeopleButton({
       href={peopleUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 dark:text-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors border border-slate-200 dark:border-slate-700 ${className}`}
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-heading bg-surface-raised hover:bg-surface rounded-lg transition-colors border border-edge ${className}`}
       aria-label={`Trova persone che lavorano in ${companyName} su LinkedIn`}
     >
-      <Users className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+      <Users className="w-3.5 h-3.5 text-accent shrink-0" />
       <span>Trova colleghi su LinkedIn</span>
-      <ExternalLink className="w-3 h-3 text-slate-400 shrink-0" />
+      <ExternalLink className="w-3 h-3 text-subtle shrink-0" />
     </a>
   );
 }

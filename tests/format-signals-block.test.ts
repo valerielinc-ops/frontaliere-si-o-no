@@ -1,4 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+
+function readCreatedIssueBody(args: string[]): string {
+  const bodyFileIndex = args.indexOf('--body-file');
+  if (bodyFileIndex >= 0) return readFileSync(args[bodyFileIndex + 1], 'utf8');
+  const bodyIndex = args.indexOf('--body');
+  return bodyIndex >= 0 ? args[bodyIndex + 1] : '';
+}
 
 // Same mock pattern as tests/github-issue-creator-gate.test.ts: `formatSignalsBlock`
 // is pure, but the file also runs a CLI-mode side effect on import in some
@@ -61,9 +69,13 @@ describe('formatSignalsBlock', () => {
 
 describe('createGithubIssue — signals wiring', () => {
   it('prepends the Segnali block before the free-form description in the issue body', async () => {
+    let createdBody = '';
     execFileSync.mockImplementation((_cmd: string, args: string[]) => {
       if (args[0] === 'issue' && args[1] === 'list') return '[]';
-      if (args[0] === 'issue' && args[1] === 'create') return 'https://github.com/x/y/issues/1';
+      if (args[0] === 'issue' && args[1] === 'create') {
+        createdBody = readCreatedIssueBody(args);
+        return 'https://github.com/x/y/issues/1';
+      }
       return '';
     });
 
@@ -73,30 +85,23 @@ describe('createGithubIssue — signals wiring', () => {
       signals: { cosa: 'foo sopra soglia', comando: 'npm run audit:foo' },
     });
 
-    const createCall = execFileSync.mock.calls
-      .map((c) => c[1] as string[])
-      .find((a) => a[0] === 'issue' && a[1] === 'create');
-    expect(createCall).toBeTruthy();
-    const bodyIdx = createCall!.indexOf('--body');
-    const body = createCall![bodyIdx + 1];
-    expect(body.indexOf('## Segnali')).toBeGreaterThanOrEqual(0);
-    expect(body.indexOf('## Segnali')).toBeLessThan(body.indexOf('testo libero esistente'));
+    expect(createdBody.indexOf('## Segnali')).toBeGreaterThanOrEqual(0);
+    expect(createdBody.indexOf('## Segnali')).toBeLessThan(createdBody.indexOf('testo libero esistente'));
   });
 
   it('omits the Segnali block entirely when signals is not passed (unchanged behaviour)', async () => {
+    let createdBody = '';
     execFileSync.mockImplementation((_cmd: string, args: string[]) => {
       if (args[0] === 'issue' && args[1] === 'list') return '[]';
-      if (args[0] === 'issue' && args[1] === 'create') return 'https://github.com/x/y/issues/2';
+      if (args[0] === 'issue' && args[1] === 'create') {
+        createdBody = readCreatedIssueBody(args);
+        return 'https://github.com/x/y/issues/2';
+      }
       return '';
     });
 
     await createGithubIssue({ title: 'no-signals case', description: 'solo descrizione' });
 
-    const createCall = execFileSync.mock.calls
-      .map((c) => c[1] as string[])
-      .find((a) => a[0] === 'issue' && a[1] === 'create');
-    const bodyIdx = createCall!.indexOf('--body');
-    const body = createCall![bodyIdx + 1];
-    expect(body).not.toContain('## Segnali');
+    expect(createdBody).not.toContain('## Segnali');
   });
 });

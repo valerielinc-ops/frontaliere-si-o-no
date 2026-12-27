@@ -1947,6 +1947,7 @@ jobs:
           if [ "$RUN_NUMBER_ENV_FALLBACK" = "true" ]; then
             start_gate number-env-fallback node scripts/ci/check-number-env-fallback.mjs
           fi
+          start_gate assisted-application-runner-routing node scripts/ci/check-assisted-application-runner-routing.mjs
           start_gate consulting-provider-disclosure node scripts/ci/check-consulting-provider-disclosure.mjs
           start_gate jobposting-emitter-census node scripts/ci/check-jobposting-emitter-census.mjs
           # W0-B: no JSON.parse(readFile*) of a dataset past V8's string limit
