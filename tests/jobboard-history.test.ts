@@ -19,9 +19,14 @@ describe('JobBoard free-text search history', () => {
     expect(source).toContain('onKeyDown={(e) => {');
  });
 
-  it('keeps pagination and non-search URL updates replace-only', () => {
+  // Replace-only pagination made Back leave the whole search: page 2 -> Back
+  // went to the page visited before the search.
+  it('pushes a history entry when the reader changes page', () => {
+    expect(source).toContain("syncQueryParamsToUrl({ page: p > 1 ? String(p) : null }, 'push');");
+  });
+
+  it('keeps automatic page resets and non-search URL updates replace-only', () => {
     expect(source).toContain('syncQueryParamsToUrl({ page: null });');
-    expect(source).toContain('syncQueryParamsToUrl({ page: p > 1 ? String(p) : null });');
     expect(source).toContain('syncQueryParamsToUrl({ salarioMin: null, salarioMax: null });');
   });
 });

@@ -1783,7 +1783,7 @@ const translations: Record<string, string> = {
  'jobBoard.searchFallback.hint': 'Mostriamo offerte affini in base alle parole chiave della tua ricerca, ordinate per pertinenza.',
  'jobBoard.crossCantonFallback.title': 'Nessuna offerta {cantonPrep} per «{query}» — {count} risultati da altri cantoni',
  'jobBoard.crossCantonFallback.hint': 'Per i frontalieri italiani le offerte di confine sono comunque rilevanti: mostriamo i match più vicini ovunque siano in Svizzera.',
- 'jobBoard.broadenedSearch.title': 'Pochi risultati {cantonPrep} per «{query}» — estesi a {count} includendo i cantoni vicini',
+ 'jobBoard.broadenedSearch.title': 'Pochi risultati {cantonPrep} per «{query}» — estesi a {count} includendo altri cantoni',
  'jobBoard.broadenedSearch.hint': 'Per i frontalieri italiani le offerte negli altri cantoni restano rilevanti: completiamo i pochi match locali con i più pertinenti altrove in Svizzera.',
  'jobBoard.companyBroaden.title': 'Nessuna offerta {cantonPrep} per {company} — {count} posizioni in tutta la Svizzera',
  'jobBoard.companyBroaden.hint': 'Questo datore ha sede in un altro cantone: mostriamo tutte le sue posizioni aperte in Svizzera, comunque rilevanti per i frontalieri.',

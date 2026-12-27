@@ -121,6 +121,8 @@ import {
  type RankedCandidate,
 } from '@/services/jobBoardSearchPipeline';
 import { cantonSearchTokens, CANTON_CODES, expandCantonGroup, getCantonLabel } from '@/services/cantonList';
+import { areNeighbouringCantons } from '@/services/cantonNeighbors';
+import { parseQueryPlace } from '@/services/jobSearchPlaces';
 import {
   loadSavedJobs,
   deriveSavedJobsAlertCriteria,
@@ -5930,6 +5932,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // token and silently lowering the floor. Removing a token from the discount
  // set can only RAISE the floor (stricter) — it never surfaces more off-topic
  // jobs — so the guard is monotone-safe.
+ // A canton named in a typed query («elettromeccanico Zurigo») is where the
+ // reader wants the job, not one more word of the job. Only on a canton board:
+ // the aggregate one has no other canton to broaden to, and slug landings keep
+ // the token scoring their static twin was built with.
+ const queryPlace = useMemo(
+  () => (searchSlugFilter || companySlugFilter
+    || (initialFilterCanton || getDefaultCantonForVisit()) === AGGREGATE_CANTON_CODE
+    ? null
+    : parseQueryPlace(stripSearchQueryBoilerplate(deferredSearchQuery.trim()))),
+  [deferredSearchQuery, searchSlugFilter, companySlugFilter, initialFilterCanton],
+ );
  // OR-fallback relevance floor, ported from the static cluster plugin
  // (build-plugins/relatedSearchClustersPlugin.ts: `minOrScore`). A query with
  // ≥2 CONTENT tokens (after stripping job-search boilerplate AND location
@@ -5940,13 +5953,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // with the statically-emitted slug landing.
  const orFallbackMinScore = useMemo<number>(() => {
  const stripped = stripSearchQueryBoilerplate(deferredSearchQuery.trim());
- const contentTokens = normalizeSearchText(stripped)
+ const contentTokens = (queryPlace?.roleTokens ?? normalizeSearchText(stripped)
  .split(' ')
  .filter(Boolean)
- .map(stemSearchToken)
+ .map(stemSearchToken))
  .filter((t) => !searchLocationTokens.has(t));
  return contentTokens.length >= 2 ? 2 : 1;
- }, [deferredSearchQuery, searchLocationTokens]);
+ }, [deferredSearchQuery, searchLocationTokens, queryPlace]);
 
  // Boilerplate-stripped query that seeds the OR-fallback scoring tiers below.
  // The floor (`orFallbackMinScore`) counts CONTENT tokens — i.e. after
@@ -5983,6 +5996,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
   () => normalizeSearchText(orFallbackQuery).split(' ').filter(Boolean).map(stemSearchToken),
   [orFallbackQuery],
  );
+ const scoringTokens = queryPlace?.roleTokens ?? orFallbackTokens;
+ // Broadened results: the named place first, then the cantons that border it
+ // (or border the page's canton).
+ const broadenedPlaceBoost = useCallback((job: JobListing): number => {
+  if (searchSlugFilter) return 0;
+  if (queryPlace?.includes(job)) return CITY_MATCH_BOOST;
+  const origins = queryPlace?.cantons ?? [initialFilterCanton || ''];
+  return origins.some((origin) => areNeighbouringCantons(origin, job.canton || '')) ? 0.5 : 0;
+ }, [searchSlugFilter, queryPlace, initialFilterCanton]);
 
  type InCantonAccumulator = {
   now: number;
@@ -6033,6 +6055,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
   }
 
   if (!passingNonSearchFilters(job, accumulator.now, accumulator.cutoff)) return;
+  // In the page's own canton only jobs in the named place count, plus an
+  // employer the whole query names (it is excluded from the broadened tiers).
+  if (queryPlace && !queryPlace.includes(job) && !queryPlace.namesEmployer(job)) return;
   if (queryMatches) {
    accumulator.strict.push(job);
    addFeaturedFirstJob(accumulator.ordered, job);
@@ -6041,12 +6066,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (orFallbackTokens.length < 2) return;
   const haystack = searchIndex.map.get(job) ?? '';
   let score = 0;
-  for (const token of orFallbackTokens) {
+  for (const token of scoringTokens) {
    if (haystack.includes(` ${token}`)) score++;
   }
   if (score < orFallbackMinScore) return;
   offerBoundedRankedCandidate(accumulator.fallback, { value: job, score, sourceIndex }, MAX_FALLBACK_RESULTS);
- }, [deferredSearchQuery, indexedQueryMatch, locale, passingNonSearchFilters, orFallbackTokens, searchIndex, orFallbackMinScore]);
+ }, [deferredSearchQuery, indexedQueryMatch, locale, passingNonSearchFilters, orFallbackTokens, scoringTokens, queryPlace, searchIndex, orFallbackMinScore]);
  const finishInCantonDerivation = useCallback((accumulator: InCantonAccumulator): InCantonResult => {
   const fallback = deferredSearchQuery.trim()
    && accumulator.strict.length < BROADEN_BELOW
@@ -6105,10 +6130,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (!passingNonSearchFilters(job, accumulator.now, accumulator.cutoff)) return;
   const haystack = fallbackSearchIndex.map.get(job) ?? '';
   let score = 0;
-  for (const token of orFallbackTokens) {
+  for (const token of scoringTokens) {
    if (haystack.includes(` ${token}`)) score++;
   }
   if (score < orFallbackMinScore) return;
+  score += broadenedPlaceBoost(job);
   if (crossCantonCityTokens.length > 0) {
    const locationHaystack = buildStemmedHaystack(`${job.addressLocality || ''} ${job.location || ''}`);
    if (crossCantonCityTokens.some((token) => locationHaystack.includes(` ${token}`))) {
@@ -6116,7 +6142,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    }
   }
   offerBoundedRankedCandidate(accumulator.ranked, { value: job, score, sourceIndex }, MAX_FALLBACK_RESULTS);
- }, [searchIndex, passingNonSearchFilters, fallbackSearchIndex, orFallbackTokens, orFallbackMinScore, crossCantonCityTokens]);
+ }, [searchIndex, passingNonSearchFilters, fallbackSearchIndex, scoringTokens, broadenedPlaceBoost, orFallbackMinScore, crossCantonCityTokens]);
  const finishRankedFallback = useCallback((accumulator: RankedFallbackAccumulator) => {
   const ordered = createFeaturedFirstJobAccumulator(false);
   for (const job of rankedCandidateValues(accumulator.ranked)) addFeaturedFirstJob(ordered, job);
@@ -6347,12 +6373,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (!passingNonSearchFilters(job, accumulator.now, accumulator.cutoff)) return;
   const haystack = fallbackSearchIndex.map.get(job) ?? '';
   let score = 0;
-  for (const token of orFallbackTokens) {
+  for (const token of scoringTokens) {
    if (haystack.includes(` ${token}`)) score++;
   }
   if (score < orFallbackMinScore) return;
+  score += broadenedPlaceBoost(job);
   offerBoundedRankedCandidate(accumulator.ranked, { value: job, score, sourceIndex }, MAX_FALLBACK_RESULTS);
- }, [passingNonSearchFilters, fallbackSearchIndex, orFallbackTokens, orFallbackMinScore]);
+ }, [passingNonSearchFilters, fallbackSearchIndex, scoringTokens, broadenedPlaceBoost, orFallbackMinScore]);
  const crossLocaleDerivation = useInterruptibleDerivation({
   items: crossLocaleJobs,
   enabled: unseededSearchPipelineEnabled
@@ -8585,7 +8612,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const goToPage = (p: number) => {
  setPage(p);
  setAdRefreshKey((k) => k + 1);
- syncQueryParamsToUrl({ page: p > 1 ? String(p) : null });
+ // A page change is a history entry: Back returns to the previous page of
+ // this list, not to the page before the search.
+ syncQueryParamsToUrl({ page: p > 1 ? String(p) : null }, 'push');
  window.scrollTo({ top: 0, behavior: 'smooth' });
  };
 
@@ -13997,7 +14026,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {resultsResolving
  ? t('jobBoard.loadingResults')
  : isMobile && filteredJobs.length > 0
- ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(listedJobs.length) })
+ ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(filteredJobs.length) })
  : t('jobBoard.resultsCount', { count: String(filteredJobs.length) })}
  </p>
  <label className="flex items-center gap-2 text-xs sm:text-sm text-muted sm:ml-auto">
@@ -14328,7 +14357,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  )}
  <li>
  <a
- href={locale === 'it' ? '/' : `/${locale}/`}
+ href={buildPath({ activeTab: 'stats', statsSubTab: 'salary-compare' }, locale)}
  className="inline-flex items-center gap-2 text-xs text-subtle hover:text-accent transition-colors no-underline py-1"
  >
  <Calculator className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
