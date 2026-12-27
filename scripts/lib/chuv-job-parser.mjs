@@ -50,7 +50,10 @@ const FEED_URL =
 const CAREER_URL = 'https://www.chuv.ch/fr/chuv-home/professionnels/emplois';
 
 const USER_AGENT = 'FrontaliereTicino-JobCrawler/2.0 (+https://frontaliereticino.ch)';
-const REQUEST_DELAY_MS = 250;
+// Workspace crawler policy: at most one request per second per host.
+const REQUEST_DELAY_MS = 1000;
+const CHUV_ACCESS_BLOCKED = 'CHUV_ACCESS_BLOCKED';
+const ACCESS_CHALLENGE_RX = /(?:cf-chl-|challenge-platform|cf-turnstile|checking your browser|verify you are (?:a )?human|robot check|unusual traffic|access denied)/i;
 
 /* ── Postal code map for CHUV locations (mostly VD) ────────── */
 
@@ -262,10 +265,21 @@ async function fetchJobDetail(weblink = '') {
         'Accept-Language': 'fr-CH,fr;q=0.9',
       },
     });
+    if (res.status === 403 || res.status === 429) {
+      const error = new Error(`CHUV detail request stopped after HTTP ${res.status}`);
+      error.code = CHUV_ACCESS_BLOCKED;
+      throw error;
+    }
     if (!res.ok) return '';
     const html = await res.text();
+    if (ACCESS_CHALLENGE_RX.test(html)) {
+      const error = new Error('CHUV detail request stopped after an anti-robot challenge');
+      error.code = CHUV_ACCESS_BLOCKED;
+      throw error;
+    }
     return extractChuvDetailDescription(html);
-  } catch {
+  } catch (error) {
+    if (error?.code === CHUV_ACCESS_BLOCKED) throw error;
     return '';
   }
 }

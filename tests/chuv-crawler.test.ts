@@ -42,6 +42,7 @@ function stubChuv(page: string | null) {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe('fetchAllChuvJobs — only a source body above the floor is published', () => {
@@ -61,5 +62,47 @@ describe('fetchAllChuvJobs — only a source body above the floor is published',
     expect(await stubChuv(page(text(49)))).toEqual([]);
     const [job] = await stubChuv(page(text(50)));
     expect(job.description.split(/\s+/)).toHaveLength(50);
+  });
+
+  it.each([403, 429])('stops on HTTP %s from a vacancy detail', async (status) => {
+    let detailRequests = 0;
+    vi.stubGlobal('fetch', async (input: string | URL) => {
+      if (String(input) === FEED_URL) return new Response(JSON.stringify(FEED), { status: 200 });
+      detailRequests += 1;
+      return new Response('', { status });
+    });
+
+    await expect(fetchAllChuvJobs()).rejects.toMatchObject({ code: 'CHUV_ACCESS_BLOCKED' });
+    expect(detailRequests).toBe(1);
+  });
+
+  it('stops on an anti-robot challenge page', async () => {
+    let detailRequests = 0;
+    vi.stubGlobal('fetch', async (input: string | URL) => {
+      if (String(input) === FEED_URL) return new Response(JSON.stringify(FEED), { status: 200 });
+      detailRequests += 1;
+      return new Response('<html><title>Just a moment</title><div id="challenge-platform"></div></html>', { status: 200 });
+    });
+
+    await expect(fetchAllChuvJobs()).rejects.toMatchObject({ code: 'CHUV_ACCESS_BLOCKED' });
+    expect(detailRequests).toBe(1);
+  });
+
+  it('spaces detail requests by at least one second', async () => {
+    const jobs = [FEED.jobs[0], { ...FEED.jobs[0], id: 102, weblink: 'https://recrutement.chuv.ch/vacancy/102' }];
+    const detailStarts: number[] = [];
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', async (input: string | URL) => {
+      if (String(input) === FEED_URL) return new Response(JSON.stringify({ jobs }), { status: 200 });
+      detailStarts.push(Date.now());
+      return new Response(page(text(SOURCE_WORDS.length)), { status: 200 });
+    });
+
+    const pending = fetchAllChuvJobs();
+    await vi.runAllTimersAsync();
+    await pending;
+
+    expect(detailStarts).toHaveLength(2);
+    expect(detailStarts[1] - detailStarts[0]).toBeGreaterThanOrEqual(1000);
   });
 });
