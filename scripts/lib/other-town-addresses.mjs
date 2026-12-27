@@ -14,14 +14,18 @@ const normalized = (value) => String(value ?? '')
   .replace(/[\u0300-\u036f]/g, '')
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, '-')
-  .replace(/^-|-$/g, '');
+  .replace(/^-|-$/g, '')
+  // «Sankt Gallen» and «Saint-Gall» abbreviate to the same first word.
+  .replace(/(^|-)(sankt|saint)(?=-)/g, '$1st');
+
+const addressWords = (slug) => String(slug ?? '')
+  .replace(/(-(?=[0-9a-z]*\d)[0-9a-z]{6,8})+$/, '')
+  .replace(/-\d{1,2}$/, '')
+  .split('-');
 
 /** The town an address ends with, past a canton code and a collision suffix; '' without one. */
 export function townAtEndOfAddress(slug) {
-  const words = String(slug ?? '')
-    .replace(/(-(?=[0-9a-z]*\d)[0-9a-z]{6,8})+$/, '')
-    .replace(/-\d{1,2}$/, '')
-    .split('-');
+  const words = addressWords(slug);
   // «…-buchs-ag»: the two letters are the canton, the town is before them.
   if (words.length > 1 && /^[a-z]{2}$/.test(words.at(-1))) words.pop();
   for (let size = Math.min(4, words.length); size > 0; size -= 1) {
@@ -40,14 +44,21 @@ export function townAtEndOfAddress(slug) {
 export function namesTownOfNeither(slug, ...records) {
   const town = townAtEndOfAddress(slug);
   if (!town) return false;
-  const known = records
-    .flatMap((record) => [
-      record?.location, record?.addressLocality, record?.slug, ...Object.values(record?.slugByLocale ?? {}),
-    ])
-    .filter(Boolean)
-    .map((value) => `-${normalized(value)}-`);
-  // «bern» is named by «Bern Bümpliz», and «st-gallen» by «St. Gallen und Umgebung».
-  return !town.split('-')
-    .filter((word) => word.length > 2)
-    .some((word) => known.some((value) => value.includes(`-${word}-`)));
+  const named = normalized(town);
+  const names = (value) => `-${normalized(value)}-`.includes(`-${named}-`);
+  const known = records.flatMap((record) => [
+    record?.location, record?.addressLocality, record?.slug, ...Object.values(record?.slugByLocale ?? {}),
+  ]).filter(Boolean);
+  // The whole name: «Bad Zurzach» is not «Bad Ragaz». «bern» is named by
+  // «Bern Bümpliz», and «st-gallen» by «St. Gallen und Umgebung».
+  if (!known.some(names)) return true;
+  // «…-buchs-ag» is not the Buchs of canton SG.
+  const canton = addressWords(slug).at(-1);
+  const cantons = swissMunicipalityCantons(town.replaceAll('-', ' '), { includeOfficialLocalities: true });
+  if (cantons.length < 2 || !cantons.some((code) => code.toLowerCase() === canton)) return false;
+  const placed = records.filter((record) => record?.canton
+    && [record.location, record.addressLocality].filter(Boolean).some(names));
+  return placed.length > 0
+    && !placed.some((record) => record.canton.toLowerCase() === canton)
+    && !known.some((value) => `-${normalized(value)}-`.includes(`-${named}-${canton}-`));
 }

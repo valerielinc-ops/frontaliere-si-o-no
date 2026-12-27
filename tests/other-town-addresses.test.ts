@@ -86,3 +86,22 @@ describe('reconcileExpiredSlugs', () => {
     expect(updatedExpired).toEqual([record]);
   });
 });
+
+describe('namesTownOfNeither on towns that share a word or a name', () => {
+  const at = (location: string, canton: string) => ({ location, canton, slug: 'verkauf-beispiel-ag' });
+
+  it('does not take one «Bad …» town for another', () => {
+    expect(namesTownOfNeither('verkauf-beispiel-ag-bad-zurzach', at('Bad Ragaz', 'SG'))).toBe(true);
+    expect(namesTownOfNeither('verkauf-beispiel-ag-bad-ragaz', at('Bad Ragaz', 'SG'))).toBe(false);
+  });
+
+  it('tells apart two towns of the same name by the canton in the address', () => {
+    expect(namesTownOfNeither('verkauf-beispiel-ag-buchs-ag', at('Buchs', 'SG'))).toBe(true);
+    expect(namesTownOfNeither('verkauf-beispiel-ag-buchs-sg', at('Buchs', 'SG'))).toBe(false);
+  });
+
+  it('still reads a longer spelling of the same town', () => {
+    expect(namesTownOfNeither('verkauf-beispiel-ag-bern', at('Bern Bümpliz', 'BE'))).toBe(false);
+    expect(namesTownOfNeither('verkauf-beispiel-ag-st-gallen', at('Sankt Gallen und Umgebung', 'SG'))).toBe(false);
+  });
+});
