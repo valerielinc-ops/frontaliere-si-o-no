@@ -313,6 +313,13 @@ interface SparseProfessionEvidence {
   ticinoEmployers: readonly string[];
 }
 
+function knownFeaturedJobCanton(job: FeaturedJob): string | null {
+  return resolveKnownJobCanton({
+    canton: job.canton ?? undefined,
+    location: job.location ?? undefined,
+  });
+}
+
 function renderOutsideTicinoJobs(locale: ProfessionLocale, evidence: SparseProfessionEvidence): string {
   if (evidence.outsideTicino.length === 0) return '';
   const copy = PROFESSION_SPARSE_COPY[locale];
@@ -857,16 +864,17 @@ export async function emitProfessionLandingPages(opts: {
       const outsideTicino = Object.entries(cantonSnapshots)
         .filter(([canton]) => canton !== 'TI')
         .flatMap(([, professions]) => professions[id].featured.flatMap((job) => {
-          const canton = resolveKnownJobCanton({
-            canton: job.canton ?? undefined,
-            location: job.location ?? undefined,
-          });
+          const canton = knownFeaturedJobCanton(job);
           return canton && canton !== 'TI' ? [{ canton, job }] : [];
         }));
+      const localEmployerNames = (snapshot.jobs ?? snapshot.featured).flatMap((job) => {
+        const name = job.company.trim();
+        return name && knownFeaturedJobCanton(job) === 'TI' ? [name] : [];
+      });
       sparseEvidence = {
         outsideTicino,
         ticinoEmployers: [...new Set([
-          ...snapshot.topEmployers.map(({ name }) => name),
+          ...localEmployerNames,
           ...(historicEmployers[id] ?? []),
         ])].slice(0, 6),
       };
