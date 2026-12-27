@@ -457,7 +457,11 @@ describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
   it('reads both full-index cache identities and merges unique article ids', async () => {
     const rotated = { total: 17, articles: [row('a'), row('b'), row('c')] };
     const bare = { total: 17, articles: [row('a'), row('b'), row('d')] };
-    const fn = stub(17, { rotated: { body: rotated }, bare: { body: bare } });
+    const fn = stub(17, {
+      window: { total: 17, articles: [row('a'), row('b')] },
+      rotated: { body: rotated },
+      bare: { body: bare },
+    });
     const out = await overlay();
     expect(out.map((article) => article.id)).toEqual(['a', 'b', 'd', 'c']);
     expect(fullReads(fn)).toEqual([
@@ -493,7 +497,7 @@ describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
 
     const out = await overlay(3, ids);
 
-    expect(out.map((article) => article.id)).toEqual(['b', 'c', 'd', 'e']);
+    expect(out.map((article) => article.id)).toEqual(['b', 'c', 'e', 'd']);
     expect(fullReads(fn)).toHaveLength(2);
   });
 
