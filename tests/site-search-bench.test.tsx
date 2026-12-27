@@ -70,7 +70,8 @@ const misses: string[] = [];
 const REQUIRED = /«(telelavoro|gaggiolo|cassa malati|diritto d’opzione|curriculum)»/;
 let total = 0;
 
-async function topThree(locale: Locale): Promise<void> {
+/** Renders the header search of one language and returns its result ids per query. */
+async function openSearch(locale: Locale): Promise<(query: string) => Promise<string[]>> {
   setLocale(locale);
   await loadAllTranslations(locale);
   await loadBlogMeta('frontaliere');
@@ -82,12 +83,18 @@ async function topThree(locale: Locale): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 200));
   });
   const input = document.querySelector('[role="dialog"] input') as HTMLInputElement;
-  for (const [query, expected] of BENCH[locale]) {
+  return async (query) => {
     await act(async () => {
       fireEvent.change(input, { target: { value: query } });
     });
-    const ids = Array.from(document.querySelectorAll('[data-search-result]'), (node) => node.getAttribute('data-search-result')!)
-      .slice(0, 3);
+    return Array.from(document.querySelectorAll('[data-search-result]'), (node) => node.getAttribute('data-search-result')!);
+  };
+}
+
+async function topThree(locale: Locale): Promise<void> {
+  const search = await openSearch(locale);
+  for (const [query, expected] of BENCH[locale]) {
+    const ids = (await search(query)).slice(0, 3);
     total += 1;
     if (!ids.some((id) => expected.test(id))) misses.push(`${locale} «${query}» → ${ids.join(', ') || 'nessun risultato'}`);
   }
@@ -110,4 +117,23 @@ describe('site search bench', () => {
     expect(misses.filter((miss) => REQUIRED.test(miss))).toEqual([]);
     expect(misses.length, misses.join('\n')).toBeLessThanOrEqual(4);
   }, 120_000);
+
+  it.each([
+    ['it', 'chi siamo'],
+    ['en', 'about us'],
+    ['de', 'über uns'],
+    ['fr', 'qui sommes nous'],
+  ] as const)('%s: «%s» opens with the about page', async (locale, query) => {
+    const search = await openSearch(locale);
+    expect((await search(query))[0]).toBe('chi-siamo');
+    cleanup();
+  }, 60_000);
+
+  it('does not answer «lettera di motivazione» with system pages or newsletters', async () => {
+    const search = await openSearch('it');
+    const ids = await search('lettera di motivazione');
+    expect(ids).not.toContain('email-confirmed');
+    expect(ids).not.toContain('weekly-digest');
+    cleanup();
+  }, 60_000);
 });
