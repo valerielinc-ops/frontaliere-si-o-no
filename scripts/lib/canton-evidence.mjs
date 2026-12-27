@@ -15,7 +15,7 @@
  * @returns {string}
  */
 import { cantonNamedByLocation } from './job-location-display.mjs';
-import { officialLocalityPostalCode } from './swiss-locality-directory.mjs';
+import { officialLocalityPostalCode, resolveUnqualifiedSwissLocalityCanton } from './swiss-locality-directory.mjs';
 import {
   inferAnyCanton,
   isKnownSwissMunicipalityInCanton,
@@ -115,7 +115,11 @@ export function inferCantonFromJobEvidence({
   }
 
   const locality = city || swissCityFromLocationField(location) || location;
-  const inferred = inferAnyCanton(city || location);
+  // The municipality list behind `inferAnyCanton` lacks postal localities
+  // («Turgi», in Aargau since its merger into Baden). Unresolved, such a town
+  // kept the employer's HQ canton. The official directory places it when the
+  // name can only mean one canton.
+  const inferred = inferAnyCanton(city || location) || resolveUnqualifiedSwissLocalityCanton(locality);
 
   // A bare homonym is not enough to overrule per-job source evidence. Require
   // the crawler canton to be a real canton in which that municipality exists;

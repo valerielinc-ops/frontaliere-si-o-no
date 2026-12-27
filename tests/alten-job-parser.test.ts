@@ -191,6 +191,10 @@ describe('alten-job-parser', () => {
     ['St. Gallen.Trailing prose', 'St. Gallen'],
     ['Ste. Croix, Switzerland. More text', 'Ste. Croix, Switzerland'],
     ['Ticino, Switzerland.Availability', 'Ticino, Switzerland'],
+    ['S. Antonino', 'S. Antonino'],
+    ['Sta. Maria Val Müstair', 'Sta. Maria Val Müstair'],
+    ['Affoltern a. A.', 'Affoltern a. A'],
+    ['Lugano. We offer a permanent role', 'Lugano'],
   ])('splitSwissLocalitySentences cuts %s to the bare locality', (input, expected) => {
     expect(splitSwissLocalitySentences(input)[0].trim()).toBe(expected);
   });
