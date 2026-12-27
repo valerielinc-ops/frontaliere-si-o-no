@@ -1246,6 +1246,20 @@ interface ArticleSectionOverride {
   readonly hreflangBases: Record<HubLocale, string>;
 }
 
+function renderHubProseAccordion(locale: HubLocale, hubKey: HubKeyName): string {
+  // Long prose (methodology + footer + FAQ + closing) collapsed under a
+  // single details accordion: preserves text-to-HTML ratio + crawler depth
+  // (BFS reads inside <details>) while keeping the data above the mobile
+  // fold (rule #15/#16/#17).
+  const proseSummaryLabel = {
+    it: 'Approfondisci · metodologia, contesto frontaliere e FAQ',
+    en: 'Read more · methodology, cross-border context and FAQ',
+    de: 'Mehr erfahren · Methodik, Grenzgänger-Kontext und FAQ',
+    fr: 'En savoir plus · méthodologie, contexte frontalier et FAQ',
+  }[locale];
+  return `<details class="s-HieO_5"><summary class="s--3WWBp">${esc(proseSummaryLabel)} <span class="s-FxywTT" aria-hidden="true"> ▾</span></summary><div class="s-2Hpb5V">${buildHubMethodologyHtml(locale, hubKey)}${buildHubFooterHtml(locale, hubKey)}${buildHubFaqHtml(locale, hubKey)}${buildHubClosingHtml(locale)}</div></details>`;
+}
+
 function buildHtml(args: BuildHtmlArgs): string {
   const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, topicsNavHtml = '' } = args;
   // Global total (`totalItems`) only on page 1; on page ≥2 use this page's own
@@ -1323,11 +1337,12 @@ function buildHtml(args: BuildHtmlArgs): string {
     ? SECTION_LABEL[locale].articles
     : SECTION_LABEL[locale].jobBoard;
 
+  const homePath = hubKey === 'articles' && locale !== 'it' ? `/${locale}/` : '/';
   const breadcrumbLd = inlineScriptJson({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${homePath}` },
       { '@type': 'ListItem', position: 2, name: sectionLabel, item: `${BASE_URL}${basePath}` },
       ...(page > 1
         ? [{ '@type': 'ListItem', position: 3, name: pageLabel(locale, page), item: canonicalUrl }]
@@ -1427,17 +1442,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     ? `<nav class="s-MNH72W" aria-label="Offerte recenti"><span class="s-acyUiE">Offerte recenti:</span><a class="s-vGhlzt" href="/cerca-lavoro-ticino/offerte-da-ieri/">Ultime 24h</a><a class="s-vGhlzt" href="/cerca-lavoro-ticino/offerte-ultimi-3-giorni/">Ultimi 3 giorni</a><a class="s-vGhlzt" href="/cerca-lavoro-ticino/offerte-ultima-settimana/">Ultima settimana</a></nav>`
     : '';
 
-  // Long prose (methodology + footer + FAQ + closing) collapsed under a
-  // single details accordion: preserves text-to-HTML ratio + crawler depth
-  // (BFS reads inside <details>) while keeping the data above the mobile
-  // fold (rule #15/#16/#17).
-  const proseSummaryLabel = {
-    it: 'Approfondisci · metodologia, contesto frontaliere e FAQ',
-    en: 'Read more · methodology, cross-border context and FAQ',
-    de: 'Mehr erfahren · Methodik, Grenzgänger-Kontext und FAQ',
-    fr: 'En savoir plus · méthodologie, contexte frontalier et FAQ',
-  }[locale];
-  const proseAccordionHtml = `<details class="s-HieO_5"><summary class="s--3WWBp">${esc(proseSummaryLabel)} <span class="s-FxywTT" aria-hidden="true"> ▾</span></summary><div class="s-2Hpb5V">${buildHubMethodologyHtml(locale, hubKey)}${buildHubFooterHtml(locale, hubKey)}${buildHubFaqHtml(locale, hubKey)}${buildHubClosingHtml(locale)}</div></details>`;
+  const proseAccordionHtml = renderHubProseAccordion(locale, hubKey);
 
   return `<!doctype html>
 <html lang="${locale}">
@@ -3030,11 +3035,20 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
 // compares the package's narrowed renderer against this repo's full-build
 // emitter, and would become a vacuous self-comparison if both sides ran the
 // same code. The test IS the guard on the narrowing.
-export {
-  renderArticleHubPages,
+import {
+  renderArticleHubPages as renderPackageArticleHubPages,
   type RenderArticleHubPagesOptions,
   type RenderArticleHubPagesResult,
 } from '../packages/articles/engine/articleHubPagesPlugin';
+
+export type { RenderArticleHubPagesOptions, RenderArticleHubPagesResult };
+
+export function renderArticleHubPages(opts: RenderArticleHubPagesOptions): Promise<RenderArticleHubPagesResult> {
+  return renderPackageArticleHubPages({
+    ...opts,
+    renderArchiveProse: (locale) => renderHubProseAccordion(locale, 'articles'),
+  });
+}
 
 /**
  * Emits all 4 hub families × 4 locales × all paginated pages to dist/.
