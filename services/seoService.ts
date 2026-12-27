@@ -1832,7 +1832,11 @@ export async function updateMetaTags(section: string): Promise<void> {
  // Parse before the locale-chunk guard: pharmacy metadata is local and
  // route-derived, so a soft navigation to an EN/DE/FR pharmacy page must not
  // leave the previous page's head in place while that locale chunk loads.
- const { route, locale: pathLocale } = parsePath(pathnameSnapshot);
+ const { route, locale: pathLocale, notFoundPath } = parsePath(pathnameSnapshot);
+ if (notFoundPath) {
+  applyNotFoundSeo(notFoundPath);
+  return;
+ }
  const searchParams = new URLSearchParams(window.location.search || '');
  const isPasteLinkEntry = isPasteLinkApplicationPath(pathnameSnapshot);
  const isApplicationConciergeEntry = (isApplicationConciergePath(pathnameSnapshot)
@@ -2514,6 +2518,13 @@ function updateStructuredData(data: Record<string, any> | Record<string, any>[])
  });
 }
 
+const NOT_FOUND_METADATA = {
+ it: { title: 'Pagina non trovata', description: 'La pagina richiesta non esiste o è stata spostata.' },
+ en: { title: 'Page not found', description: 'The requested page does not exist or has moved.' },
+ de: { title: 'Seite nicht gefunden', description: 'Die angeforderte Seite existiert nicht oder wurde verschoben.' },
+ fr: { title: 'Page introuvable', description: 'La page demandée est introuvable ou a été déplacée.' },
+} satisfies Record<Locale, { title: string; description: string }>;
+
 /**
  * Apply noindex SEO tags for 404 / not-found pages.
  * Called when the SPA detects an unrecognized route so Google doesn't
@@ -2537,9 +2548,13 @@ export function applyNotFoundSeo(path: string): void {
    return;
  }
 
+ ++seoUpdateEpoch;
  removeStalePharmacyStructuredData();
 
- const notFoundTitle = 'Pagina non trovata — Frontaliere Ticino';
+ const { locale } = parsePath(path);
+ const { title, description } = NOT_FOUND_METADATA[locale];
+ const notFoundTitle = `${title} — Frontaliere Ticino`;
+ document.documentElement.lang = locale;
 
  // Set noindex to prevent Google from indexing this soft-404
  updateOrCreateMetaTag('name', 'robots', 'noindex');
@@ -2547,8 +2562,8 @@ export function applyNotFoundSeo(path: string): void {
  // Set 404-specific title
  document.title = notFoundTitle;
  updateOrCreateMetaTag('property', 'og:title', notFoundTitle);
- updateOrCreateMetaTag('name', 'description', 'La pagina richiesta non esiste o è stata spostata.');
- updateOrCreateMetaTag('property', 'og:description', 'La pagina richiesta non esiste o è stata spostata.');
+ updateOrCreateMetaTag('name', 'description', description);
+ updateOrCreateMetaTag('property', 'og:description', description);
 
  // Set canonical to self (the current URL) so it doesn't point to homepage
  const selfCanonical = `${BASE_URL}${path.replace(/\/+$/, '') || '/'}`;
