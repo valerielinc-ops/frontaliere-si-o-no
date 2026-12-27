@@ -13913,7 +13913,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {resultsResolving
  ? t('jobBoard.loadingResults')
  : isMobile && filteredJobs.length > 0
- ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(listedJobs.length) })
+ ? t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(filteredJobs.length) })
  : t('jobBoard.resultsCount', { count: String(filteredJobs.length) })}
  </p>
  <label className="flex items-center gap-2 text-xs sm:text-sm text-muted sm:ml-auto">

@@ -17,3 +17,11 @@ describe('salary benchmark link of the job board', () => {
     ]);
   });
 });
+
+// Identical ads from several publishers share one row: counting rows on the
+// phone gave «di 1401» next to «1408 offerte» on the same screen.
+describe('mobile «showing N of M» line', () => {
+  it('counts the ads, as every other count of the list does', () => {
+    expect(source).toContain("t('jobBoard.showingNJobs', { count: String(displayJobs.length), total: String(filteredJobs.length) })");
+  });
+});
