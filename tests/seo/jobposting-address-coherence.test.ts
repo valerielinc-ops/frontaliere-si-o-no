@@ -705,3 +705,27 @@ describe('JobBoard runtime JobPosting — remote and multi-location address (rev
     expect(COUNTRY_LEVEL.test(posting.jobLocation.address.addressLocality)).toBe(false);
   });
 });
+
+describe('canonical locality labels keep the emitted address coherent', () => {
+  it.each([
+    ['Biel', 'BE', 'Biel/Bienne', '2502'],
+    ['Oberwil', 'ZG', 'Oberwil b. Zug', '6317'],
+    ['Serfontana', 'TI', 'Morbio Inferiore', '6834'],
+    ['St-Maurice', 'VS', 'Saint-Maurice', '1890'],
+    ['Domat', 'GR', 'Domat/Ems', '7013'],
+    ['Hirslanden Corporate Office', 'ZH', 'Opfikon', '8152'],
+  ])('%s resolves to %s with its own postal locality', (sourceLocality, region, expectedLocality, expectedPostalCode) => {
+    const address = buildJobPostingSchema({
+      ...baseJob,
+      addressLocality: sourceLocality,
+      addressRegion: region,
+    }, OPTS).jobLocation.address;
+
+    expect(address).toMatchObject({
+      addressLocality: expectedLocality,
+      addressRegion: region,
+      postalCode: expectedPostalCode,
+    });
+    expectNoCapitalTupleBesideAnotherLocality(address);
+  });
+});
