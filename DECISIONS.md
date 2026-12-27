@@ -1,7 +1,6 @@
-## Decisioni del proprietario già prese (NON ri-chiedere)
-
-|Data|Decisione|Fonte|
-|---|---|---|
+## Decisioni del proprietario già prese
+Data|Atto|Da
+-|-|-
 | 2026-11-11 | Candidature assistite (supera #18085): nazionalità dal CV (liceo, più segnali); casellario ed esecuzioni senza risposta all'upload: «no»; concierge accettato dopo 12 h, posto liberato se il datore ritira; nessun rimborso dopo l'avvio (Termini 6.5) | istruzione diretta, 11-11 |
 | 2026-11-10 | Candidature assistite: ripristinata la decisione originale del 09-11 (le domande stabili le risponde la piattaforma, regole in `functions/src/assistedApplicationPlatformDefaults.js`; permesso, passaporto e nazionalità all'upload); supera la riga 09-11 riscritta da #17844 senza istruzione | istruzione diretta, sessione 10-11 |
 | 2026-10-05 | Traduzioni lavori: Codex Luna Max di riserva se falliscono le chiavi, tetto per run (H7); copie sorgente marcate tenute (I2) | 05-10 |
@@ -52,4 +51,4 @@
 | 2026-11-27 | Candidature ferme su documenti/risposte: sollecito settimanale, a 30 giorni chiusura (`candidate_requirements_expired`) con email; rimborso solo v1/v2, mai v3/concierge | istruzione diretta 27-11 |
 | 2026-12-24 | **Sitemap**: fuori i vecchi slug degli annunci chiusi e le pagine italiane scadute; le pagine restano online | owner, 24-12 |
 | 2026-12-26 | #22955: stime by design, prevale la fonte del datore | owner |
-| 2026-12-27 | **Indicizzazione degli eventi**: rendere indicizzabili le schede degli eventi futuri di tutti i cantoni, con testi descrittivi e il minimo editoriale di 50 parole. Per gli eventi futuri questa decisione sostituisce il piano del 24 ottobre che richiedeva evidenza di domanda in Search Console. | Decisione del proprietario del 27-12, piano recupero traffico, scheda 5a |
+|2026-12-27|Indicizza ogni evento futuro|owner
