@@ -1,7 +1,7 @@
 {
   "key": "stryker",
   "label": "Stryker",
-  "generatedAt": "2026-12-26T22:44:16.715Z",
+  "generatedAt": "2026-12-27T11:04:58.683Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 16861,
-  "avgDurationMs": 16861,
+  "unchangedCount": 3,
+  "durationMs": 12976,
+  "avgDurationMs": 12976,
   "durationHistory": [
-    16861
+    12976
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "stryker-b91369d6d475",
       "slug": "lean-specialista-m-w-d-process-improvement-stryker-selzach",
@@ -37,7 +39,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Lean-Specialist--m-w-d----Process-Improvement_R566531",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:44:00.855Z",
+      "crawledAt": "2026-12-27T11:04:46.981Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -75,7 +77,7 @@
       },
       "streetAddress": "Bohnackerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T22:44:00.855Z",
+      "validThrough": "2027-01-26T11:04:46.981Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,10 +86,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "stryker-982b7c26fc9b",
       "slug": "formazione-professionale-m-f-d-stryker-selzach",
@@ -101,7 +100,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Berufsbildner--m-w-d-_R574592",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:44:00.452Z",
+      "crawledAt": "2026-12-27T11:04:46.574Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -139,7 +138,7 @@
       },
       "streetAddress": "Bohnackerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T22:44:00.452Z",
+      "validThrough": "2027-01-26T11:04:46.574Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -161,7 +160,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Bern-Switzerland/Talent-Pool--Product-Specialist--m-w-d--Deutschschweiz_R578410",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:44:00.047Z",
+      "crawledAt": "2026-12-27T11:04:46.169Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -185,7 +184,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:44:00.047Z",
+      "validThrough": "2027-02-23T11:04:46.169Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -196,5 +195,5 @@
       }
     }
   ],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }
