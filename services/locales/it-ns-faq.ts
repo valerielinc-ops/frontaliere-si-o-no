@@ -2,6 +2,8 @@
 //
 // Loaded by components/pages/FaqSection.tsx through useTranslationNamespace('faq')
 // (services/i18n.ts), NOT with the it-core chunk every route waits for.
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { IT_FAQ } from '../pensionCopy2027/it.mjs';
 const translations: Record<string, string> = {
  'faq.subtitle': 'Le risposte alle domande più comuni sulla vita da frontaliere.',
  'faq.searchPlaceholder': 'Cerca nelle FAQ...',
@@ -109,4 +111,4 @@ export const KEY_PREFIXES: readonly string[] = ["faq."];
 /** Keys of those families that stay in core because a surface outside the namespace renders them. */
 export const KEEP_IN_CORE: readonly string[] = ["faq.title","faq.questions.permits.q1","faq.questions.permits.a1","faq.questions.permits.q3","faq.questions.permits.a3","faq.questions.permits.q5","faq.questions.permits.a5","faq.questions.permits.q6","faq.questions.permits.a6"];
 
-export default translations;
+export default rolloverPensionKeys(translations, IT_FAQ);

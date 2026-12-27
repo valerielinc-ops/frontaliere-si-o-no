@@ -1,3 +1,5 @@
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { EN_STATS } from '../pensionCopy2027/en.mjs';
 const enStats: Record<string, string> = {
  'salary.title': 'How much do cross-border workers earn?',
  'salary.subtitle': 'Anonymous salary survey for cross-border workers in {canton}. Contribute and discover stats for your sector.',
@@ -660,4 +662,4 @@ const enStats: Record<string, string> = {
  'stats.vehicleFuel.other': 'Other',
 };
 
-export default enStats;
+export default rolloverPensionKeys(enStats, EN_STATS);

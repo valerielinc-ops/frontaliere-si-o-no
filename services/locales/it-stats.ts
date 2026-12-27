@@ -1,4 +1,6 @@
 // Italian translations — stats page chunk
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { IT_STATS } from '../pensionCopy2027/it.mjs';
 const translations: Record<string, string> = {
  'salary.title': 'Quanto guadagnano i frontalieri?',
  'salary.subtitle': 'Sondaggio anonimo sugli stipendi dei lavoratori frontalieri in {canton}. Contribuisci e scopri le statistiche del tuo settore.',
@@ -674,4 +676,4 @@ const translations: Record<string, string> = {
  'stats.vehicleFuel.gas': 'Gas',
  'stats.vehicleFuel.other': 'Altri',
 };
-export default translations;
+export default rolloverPensionKeys(translations, IT_STATS);

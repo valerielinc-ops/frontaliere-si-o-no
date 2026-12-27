@@ -1,6 +1,8 @@
 import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { DE_CORE } from '../pensionCopy2027/de.mjs';
 const deCore: Record<string, string> = {
  "blog.cta.petrol.title": "Benzinpreise heute",
  "blog.cta.petrol.desc": "Vergleichen Sie Benzinpreise an der Grenze.",
@@ -3654,4 +3656,4 @@ Regeln:
 
 };
 
-export default deCore;
+export default rolloverPensionKeys(deCore, DE_CORE);

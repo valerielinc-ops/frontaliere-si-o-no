@@ -1,6 +1,8 @@
 import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { EN_CORE } from '../pensionCopy2027/en.mjs';
 const enCore: Record<string, string> = {
  "blog.cta.petrol.title": "Petrol prices today",
  "blog.cta.petrol.desc": "Compare petrol prices near the border.",
@@ -3651,4 +3653,4 @@ Rules:
 
 };
 
-export default enCore;
+export default rolloverPensionKeys(enCore, EN_CORE);

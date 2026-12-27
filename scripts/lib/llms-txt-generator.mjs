@@ -27,6 +27,9 @@ import { isJobBoardSectionPath } from './jobBoardSections.mjs';
 import { discoverSitemapFiles } from '../../build-plugins/sitemapAliasPlugin.ts';
 import { authorSeoPageEntries } from '../../services/seo/authorProfileMetadata.ts';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../../services/seo/exchangeMetadata.mjs';
+import { rolloverPensionCopy } from '../../services/pensionRollover.mjs';
+import { SEO_PAGES_2027 } from '../../services/pensionCopy2027/seoPages.mjs';
+import { LLMS_2027 } from '../../services/pensionCopy2027/llms.mjs';
 import {
   articleCountMeasurement,
   formatArticleCountEvidence,
@@ -234,8 +237,9 @@ export function parseSeoEntries(rootDir, fs) {
         : [...beforeCp.matchAll(new RegExp(`${key}:\\s*"((?:[^"\\\\]|\\\\.)*)"`, 'g'))];
       return pool.length > 0 ? pool[pool.length - 1][1] : '';
     };
-    const title = lastQuoted('title').replace(/\\'/g, "'").replace(/\s*\|\s*Frontaliere Ticino$/, '').trim();
-    const desc = lastQuoted('description').replace(/\\'/g, "'").trim().slice(0, 160);
+    // The source read as text carries 2026: same switch to 2027 as the imported module.
+    const title = rolloverPensionCopy(lastQuoted('title').replace(/\\'/g, "'"), SEO_PAGES_2027).replace(/\s*\|\s*Frontaliere Ticino$/, '').trim();
+    const desc = rolloverPensionCopy(lastQuoted('description').replace(/\\'/g, "'"), SEO_PAGES_2027).trim().slice(0, 160);
 
     // Key form must match parseSitemapUrls output, which strips trailing
     // slashes — hand-written canonicalPath values are stored WITH a trailing
@@ -397,7 +401,7 @@ export async function generateLlmsTxtFamily({ rootDir, publicDir, distDir }) {
     if (linked.missing.length > 0) {
       console.warn(`[llms-txt] ${locale}: left out ${linked.missing.length} link(s) not in the sitemaps: ${linked.missing.join(', ')}`);
     }
-    return replaceUnemploymentEvidence(linked.content, unemploymentSnapshot, prose)
+    return rolloverPensionCopy(replaceUnemploymentEvidence(linked.content, unemploymentSnapshot, prose), LLMS_2027)
       .replaceAll(WITHHOLDING_TABLE_MARKER, withholdingRateTable(now.getFullYear()));
   }
   const { totalUrls, newestDay } = summarizeSitemaps(publicDir, fs, distDir, sitemapFiles);

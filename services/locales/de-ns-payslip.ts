@@ -2,6 +2,8 @@
 //
 // Loaded by components/calculator/PayslipSimulator.tsx through useTranslationNamespace('payslip')
 // (services/i18n.ts), NOT with the de-core chunk every route waits for.
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { DE_PAYSLIP } from '../pensionCopy2027/de.mjs';
 const deNsPayslip: Record<string, string> = {
  'payslip.grossSalary': 'Bruttojahresgehalt (CHF)',
  'payslip.grossMonthly': 'Brutto monatlich',
@@ -74,4 +76,4 @@ const deNsPayslip: Record<string, string> = {
  'payslip.faq.q8.a': 'Der eingegebene Bruttojahreslohn enthält bereits den 13. Monatslohn (für das Monatsbrutto wird durch 13 geteilt). Die Familienzulagen sind nicht enthalten: Im Tessin betragen sie 2026 215 Franken pro Monat und Kind und 268 Franken für ein Kind in Ausbildung. Darauf sind keine Sozialabgaben geschuldet, sie zählen aber für die Quellensteuer.',
 };
 
-export default deNsPayslip;
+export default rolloverPensionKeys(deNsPayslip, DE_PAYSLIP);

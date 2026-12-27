@@ -1,6 +1,8 @@
 import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
 // Italian translations — core page chunk
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { IT_CORE } from '../pensionCopy2027/it.mjs';
 const translations: Record<string, string> = {
  "blog.cta.petrol.title": "Prezzi benzina oggi",
  "blog.cta.petrol.desc": "Confronta i prezzi della benzina al confine.",
@@ -3739,4 +3741,4 @@ Regole:
   'jobBoard.assisted.review.contacts.optOut': "Se compari in questo elenco e preferisci di no, scrivi a {email}: ti escludiamo.",
 
 };
-export default translations;
+export default rolloverPensionKeys(translations, IT_CORE);

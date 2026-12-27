@@ -2,6 +2,8 @@
 //
 // Loaded by components/calculator/PayslipSimulator.tsx through useTranslationNamespace('payslip')
 // (services/i18n.ts), NOT with the en-core chunk every route waits for.
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { EN_PAYSLIP } from '../pensionCopy2027/en.mjs';
 const enNsPayslip: Record<string, string> = {
  'payslip.grossSalary': 'Gross Annual Salary (CHF)',
  'payslip.grossMonthly': 'Gross Monthly',
@@ -74,4 +76,4 @@ const enNsPayslip: Record<string, string> = {
  'payslip.faq.q8.a': 'The annual gross salary you enter already includes the 13th month (it is divided by 13 to get the monthly gross). Family allowances are not included: in Ticino, in 2026, they are CHF 215 a month per child and CHF 268 for a child in training. No social contributions are due on them, but they count for tax at source.',
 };
 
-export default enNsPayslip;
+export default rolloverPensionKeys(enNsPayslip, EN_PAYSLIP);

@@ -1,4 +1,6 @@
 // Italian translations — fisco page chunk
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { IT_FISCO } from '../pensionCopy2027/it.mjs';
 const translations: Record<string, string> = {
  'pension.planner': 'Pianificatore',
  'pension.pillar3': '3° Pilastro',
@@ -722,4 +724,4 @@ const translations: Record<string, string> = {
  'fisco.faq.q3': 'Come si calcola lo stipendio netto di un frontaliere?',
  'fisco.faq.a3': 'Dal lordo in franchi si tolgono AVS, AI e IPG (5,3%), assicurazione contro la disoccupazione (1,1%), infortuni non professionali (circa 0,7%), di solito l\'indennità di malattia (circa 0,8%), il secondo pilastro secondo età e regolamento della cassa, e l\'imposta alla fonte. Un nuovo frontaliere calcola poi l\'IRPEF, con 10.000 euro di franchigia e il credito per l\'imposta svizzera. (Fonte: UFAS e Canton Ticino)',
 };
-export default translations;
+export default rolloverPensionKeys(translations, IT_FISCO);

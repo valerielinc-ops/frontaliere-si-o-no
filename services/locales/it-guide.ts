@@ -1,4 +1,6 @@
 // Italian translations — guide page chunk
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { IT_GUIDE } from '../pensionCopy2027/it.mjs';
 const translations: Record<string, string> = {
  'permits.title': 'Guida Permessi di Lavoro Svizzeri',
  'permits.subtitle': 'G, B, C, L: quale serve, come richiederlo, tempi e documenti',
@@ -1037,4 +1039,4 @@ const translations: Record<string, string> = {
  'guide.permitCompare.intro.p1': 'Il permesso G ti lascia vivere in Italia e lavorare in Svizzera, con rientro a casa almeno una volta a settimana e imposta alla fonte trattenuta in Svizzera. Con il permesso B abiti in Svizzera e la cassa malati svizzera è obbligatoria: in Ticino il premio medio di un adulto è di 603.60 franchi al mese nel 2027.',
  'permitCompare.healthSource': 'Permesso B: per la cassa malati si usa il premio medio di un adulto in Ticino nel {year}, CHF {amount} al mese (UFSP).',
 };
-export default translations;
+export default rolloverPensionKeys(translations, IT_GUIDE);

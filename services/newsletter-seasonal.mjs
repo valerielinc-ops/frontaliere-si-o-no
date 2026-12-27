@@ -18,12 +18,23 @@
  *   Mar-Apr  Italian tax return guide      — Modello 730 precompilato season
  *   May-Jun  Salary calculator             — mid-year raise/contract-renewal check
  *   Jul-Aug  Permit (B/G) quiz             — summer admin catch-up
- *   Sep-Oct  3rd pillar simulator          — CHF 7,258 (2026) 3a deadline is Dec 31; plan ahead
+ *   Sep-Oct  3rd pillar simulator          — the 3a deadline is Dec 31; plan ahead
  *   Nov-Dec  Tredicesima (13th salary) calc — the 13th-month payout itself lands in Nov/Dec
  */
 
 import { localePathPrefix } from '../scripts/lib/articleContent.mjs';
 import { SLUG_TABLES } from './routeSlugs.data.ts';
+import { PENSION_AMOUNTS, currentPensionYear, groupThousands } from './pensionAmounts.mjs';
+import { rolloverPensionCopy } from './pensionRollover.mjs';
+
+// Massimale 3a scritto nell'estratto di settembre-ottobre, dall'anno della data di invio.
+const P3A_2027 = PENSION_AMOUNTS[2027].p3aWithLpp;
+const SEASONAL_2027 = [
+  ['7.258 CHF nel 2026', `${groupThousands(P3A_2027)} CHF nel 2027`],
+  ['CHF 7,258 in 2026', `CHF ${groupThousands(P3A_2027, ',')} in 2027`],
+  ['7.258 CHF im Jahr 2026', `${groupThousands(P3A_2027)} CHF im Jahr 2027`],
+  ['7’258 CHF en 2026', `${groupThousands(P3A_2027, '’')} CHF en 2027`],
+];
 
 // Derived subset of the shared SLUG_TABLES (#4315) — only these 7 stable
 // slugs are needed here.
@@ -130,5 +141,6 @@ function bucketForMonth(month) {
 export function getSeasonalUtilityContent(date = new Date(), locale = 'it') {
   const l = norm(locale);
   const entry = COPY[l][bucketForMonth(date.getMonth() + 1)];
-  return { title: entry.title, excerpt: entry.excerpt, url: path(l, ...entry.slugKeys) };
+  const excerpt = rolloverPensionCopy(entry.excerpt, SEASONAL_2027, currentPensionYear(date));
+  return { title: entry.title, excerpt, url: path(l, ...entry.slugKeys) };
 }

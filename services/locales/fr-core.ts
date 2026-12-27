@@ -1,6 +1,8 @@
 import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { FR_CORE } from '../pensionCopy2027/fr.mjs';
 const frCore: Record<string, string> = {
  "blog.cta.petrol.title": "Prix essence aujourd’hui",
  "blog.cta.petrol.desc": "Comparez les prix de l’essence à la frontière.",
@@ -3655,4 +3657,4 @@ Règles :
 
 };
 
-export default frCore;
+export default rolloverPensionKeys(frCore, FR_CORE);

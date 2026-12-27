@@ -2,6 +2,8 @@
 //
 // Loaded by components/pages/FaqSection.tsx through useTranslationNamespace('faq')
 // (services/i18n.ts), NOT with the de-core chunk every route waits for.
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { DE_FAQ } from '../pensionCopy2027/de.mjs';
 const deNsFaq: Record<string, string> = {
  'faq.subtitle': 'Antworten auf die häufigsten Fragen zum Grenzgängerleben.',
  'faq.searchPlaceholder': 'In FAQ suchen...',
@@ -104,4 +106,4 @@ const deNsFaq: Record<string, string> = {
  'faq.questions.family.a8': 'Grenzgänger erhalten die Schweizer Familienzulagen: im Tessin 2026 215 Franken pro Monat und Kind und 268 Franken für ein Kind in Ausbildung. In Italien steht das Assegno Unico Einwohnern mit unterhaltsberechtigten Kindern zu. Sind die Schweizer Zulagen tiefer, kann die Differenz in Italien beantragt werden. Die beiden Systeme werden über europäische Formulare koordiniert.',
 };
 
-export default deNsFaq;
+export default rolloverPensionKeys(deNsFaq, DE_FAQ);

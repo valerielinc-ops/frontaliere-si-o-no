@@ -10,6 +10,8 @@
 import { FISCAL_PARAMS_UPDATED_AT } from '../contentDates';
 import type { SEOMetadata } from '../seoService';
 import { EXCHANGE_METADATA } from './exchangeMetadata.mjs';
+import { rolloverPensionCopy } from '../pensionRollover.mjs';
+import { SEO_PAGES_2027 } from '../pensionCopy2027/seoPages.mjs';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
 import { BORDER_MUNICIPALITY_COUNT, NASPI_MAX_MONTHLY_IT, NASPI_REFERENCE_WAGE_IT } from './seoTextConstants';
@@ -7466,4 +7468,4 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
 };
 
-export default SEO_PAGES_METADATA;
+export default rolloverPensionCopy(SEO_PAGES_METADATA, SEO_PAGES_2027);

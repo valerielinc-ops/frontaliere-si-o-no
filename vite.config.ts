@@ -10,6 +10,7 @@ import react from '@vitejs/plugin-react';
 
 /* ── Custom build plugins (extracted for clarity) ─────────────── */
 import { buildIdPlugin } from './build-plugins/buildIdPlugin';
+import { pensionRolloverHtmlPlugin } from './build-plugins/pensionRolloverHtmlPlugin';
 import { seoBlogShardIndexPlugin, RESOLVED_SEO_BLOG_SHARD_INDEX_ID } from './build-plugins/seoBlogShardIndexPlugin';
 import { transportCarFuelPlugin } from './build-plugins/comparisons/transportCarFuel';
 import { routeRegistrySlimPlugin } from './build-plugins/routeRegistrySlimPlugin';
@@ -211,6 +212,7 @@ export default defineConfig(({ mode, command }) => {
  // returns null (no init), WriteCollector falls through to plain writes.
  // To re-enable: restore the bootstrap+finalize plugins below and the
  // `Cache content-hash manifest` step in .github/workflows/deploy.yml.
+ pensionRolloverHtmlPlugin(),
  buildIdPlugin(__dirname),
  assetIntegrityManifestPlugin(__dirname),
  staticScriptsPlugin(__dirname),

@@ -2,6 +2,8 @@
 //
 // Loaded by components/pages/FaqSection.tsx through useTranslationNamespace('faq')
 // (services/i18n.ts), NOT with the fr-core chunk every route waits for.
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { FR_FAQ } from '../pensionCopy2027/fr.mjs';
 const frNsFaq: Record<string, string> = {
  'faq.subtitle': 'Réponses aux questions les plus courantes sur la vie de frontalier.',
  'faq.searchPlaceholder': 'Rechercher dans les FAQ...',
@@ -104,4 +106,4 @@ const frNsFaq: Record<string, string> = {
  'faq.questions.family.a8': 'Les frontaliers reçoivent les allocations familiales suisses : au Tessin, en 2026, 215 francs par mois et par enfant et 268 francs pour un enfant en formation. En Italie, l\'Assegno Unico est destiné aux résidents ayant des enfants à charge. Si les allocations suisses sont inférieures, vous pouvez demander la différence à l\'Italie. Les deux systèmes sont coordonnés par des formulaires européens.',
 };
 
-export default frNsFaq;
+export default rolloverPensionKeys(frNsFaq, FR_FAQ);

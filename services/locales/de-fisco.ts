@@ -1,3 +1,5 @@
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { DE_FISCO } from '../pensionCopy2027/de.mjs';
 const deFisco: Record<string, string> = {
  'pension.planner': 'Planer',
  'pension.pillar3': '3. Säule',
@@ -701,4 +703,4 @@ const deFisco: Record<string, string> = {
  'fisco.faq.a3': 'Vom Bruttolohn in Franken werden AHV, IV und EO (5,3 %), Arbeitslosenversicherung (1,1 %), Nichtberufsunfall (rund 0,7 %), meist Krankentaggeld (rund 0,8 %), die zweite Säule je nach Alter und Reglement sowie die Quellensteuer abgezogen. Neue Grenzgänger berechnen danach die IRPEF, mit einem Freibetrag von 10\'000 Euro und der Anrechnung der Schweizer Steuer. (Quelle: BSV und Kanton Tessin)',
 };
 
-export default deFisco;
+export default rolloverPensionKeys(deFisco, DE_FISCO);

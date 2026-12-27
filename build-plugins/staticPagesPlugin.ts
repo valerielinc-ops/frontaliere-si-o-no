@@ -63,6 +63,12 @@ import { AD_SLOTS, resolveSlotPlaceholderMinHeight } from '../services/adsenseSl
 import { PUBLIC_CONTACT_EMAIL } from '../services/publicContact';
 import { compareArticleSourceDates } from '../services/articleSourceDates';
 import { ticinoTariffRateForMonthly } from '../services/withholdingTariffTi';
+import { rolloverPensionCopy, rolloverPensionKeys } from '../services/pensionRollover.mjs';
+import { IT_FAQ } from '../services/pensionCopy2027/it.mjs';
+import { EN_FAQ } from '../services/pensionCopy2027/en.mjs';
+import { DE_FAQ } from '../services/pensionCopy2027/de.mjs';
+import { FR_FAQ } from '../services/pensionCopy2027/fr.mjs';
+import { SEO_PAGES_2027 } from '../services/pensionCopy2027/seoPages.mjs';
 import { BUILD_TARIFF_YEAR } from './shared/buildTariffYear';
 import { followsTariffYear, headlineFollowsTariffYear, withYear } from '../services/seo/tariffYearTitle';
 import { EDITORIAL_TEAM_ID } from '../services/seo/organizationLd';
@@ -522,6 +528,8 @@ function toHubLocale(locale: string): HubLocale {
  return 'it';
 }
 
+const FAQ_PENSION_COPY: Record<string, typeof IT_FAQ | typeof EN_FAQ> = { it: IT_FAQ, en: EN_FAQ, de: DE_FAQ, fr: FR_FAQ };
+
 /**
  * Read FAQ Q&A pairs from the locale files at build time.
  * Parses the TypeScript source as text and extracts translation keys matching
@@ -564,7 +572,9 @@ function readFaqFromLocaleFile(
  // Unescape the string (handle \' and other escapes)
  const question = qMatch[1].replace(/\\'/g, "'").replace(/\\n/g, '\n');
  const answer = aMatch[1].replace(/\\'/g, "'").replace(/\\n/g, '\n');
- results.push({ category: cat, question, answer });
+ // Il sorgente porta il testo 2026: stesso passaggio al 2027 del modulo importato.
+ const rolled = rolloverPensionKeys({ [aKey]: answer }, FAQ_PENSION_COPY[locale] ?? {});
+ results.push({ category: cat, question, answer: rolled[aKey] });
  }
  }
  }
@@ -3431,7 +3441,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  const dated = (text: string) => (followsTariffYear(cp) ? withYear(text, BUILD_TARIFF_YEAR) : text);
  const headline = (text: string) => (headlineFollowsTariffYear(cp) ? withYear(text, BUILD_TARIFF_YEAR) : text);
- seoMap.set(seoKey(cp), { title: headline(title), desc: dated(desc), ogT: headline(ogT), ogD: dated(ogD), h1: h1 ? headline(h1) : undefined, sd });
+ // Il sorgente letto come testo porta il 2026: stesso passaggio al 2027 del modulo importato.
+ seoMap.set(seoKey(cp), rolloverPensionCopy({ title: headline(title), desc: dated(desc), ogT: headline(ogT), ogD: dated(ogD), h1: h1 ? headline(h1) : undefined, sd }, SEO_PAGES_2027));
  }
  }
 

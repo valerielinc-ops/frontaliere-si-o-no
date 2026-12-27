@@ -1,3 +1,5 @@
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { FR_STATS } from '../pensionCopy2027/fr.mjs';
 const frStats: Record<string, string> = {
  'salary.title': 'Combien gagnent les frontaliers ?',
  'salary.subtitle': 'Sondage anonyme sur les salaires des travailleurs frontaliers {cantonPrep}. Contribuez et découvrez les stats de votre secteur.',
@@ -660,4 +662,4 @@ const frStats: Record<string, string> = {
  'stats.vehicleFuel.other': 'Autres',
 };
 
-export default frStats;
+export default rolloverPensionKeys(frStats, FR_STATS);

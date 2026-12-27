@@ -47,7 +47,7 @@ import {
   type SalaryHubScenario,
 } from './salaryHubScenarios';
 import { calculateSimulation } from '../services/calculationService';
-import { PENSION_PARAMETERS_YEAR } from '../services/pensionParameters';
+import { pensionAmountsYear } from '../services/pensionParameters';
 import type { TicinoWithholdingTaxYear } from '../services/ticinoTariffYear';
 import { BUILD_TARIFF_YEAR } from './shared/buildTariffYear';
 import type { SimulationResult } from '../types';
@@ -346,7 +346,7 @@ const LABELS: Record<Locale, IndexLabels> = {
 function indexLabels(locale: Locale, year: TicinoWithholdingTaxYear): IndexLabels {
   const l = LABELS[locale];
   const fill = (text: string): string =>
-    text.replaceAll('{year}', String(year)).replaceAll('{parametersYear}', String(PENSION_PARAMETERS_YEAR));
+    text.replaceAll('{year}', String(year)).replaceAll('{parametersYear}', String(pensionAmountsYear(year)));
   return {
     ...l,
     metaTitle: fill(l.metaTitle),

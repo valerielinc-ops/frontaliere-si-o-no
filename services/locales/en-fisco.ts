@@ -1,3 +1,5 @@
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { EN_FISCO } from '../pensionCopy2027/en.mjs';
 const enFisco: Record<string, string> = {
  'pension.planner': 'Planner',
  'pension.pillar3': '3rd Pillar',
@@ -701,4 +703,4 @@ const enFisco: Record<string, string> = {
  'fisco.faq.a3': 'From the gross in francs you deduct OASI, DI and EO (5.3%), unemployment insurance (1.1%), non-occupational accident insurance (about 0.7%), usually sick pay insurance (about 0.8%), the second pillar according to age and pension fund rules, and tax at source. A new cross-border worker then calculates Italian income tax, with a €10,000 allowance and a credit for the Swiss tax. (Source: Federal Social Insurance Office and Canton Ticino)',
 };
 
-export default enFisco;
+export default rolloverPensionKeys(enFisco, EN_FISCO);

@@ -31,7 +31,7 @@ import TaxYearNotice from './TaxYearNotice';
 import OldFrontierHealthNotice from './OldFrontierHealthNotice';
 import { verdictState } from './verdict';
 import { formatBreakdownKey } from './breakdownLabel';
-import { PENSION_PARAMETERS_YEAR } from '@/services/pensionParameters';
+import { pensionAmountsYear } from '@/services/pensionParameters';
 import { isNewsletterCtaEligible } from '@/services/newsletterCtaState';
 import SetAsideCard from './SetAsideCard';
 
@@ -335,7 +335,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
 
  const { chResident, itResident, savingsCHF, savingsEUR, exchangeRate, monthsBasis, ticinoWithholdingTaxYear } = result;
  // L'anno scritto accanto alle cifre e' quello della tariffa usata per calcolarle.
- const yearParams = { year: ticinoWithholdingTaxYear, parametersYear: PENSION_PARAMETERS_YEAR };
+ const yearParams = { year: ticinoWithholdingTaxYear, parametersYear: pensionAmountsYear(ticinoWithholdingTaxYear) };
  const isBetterFrontaliere = savingsCHF > 0;
  // Senza stipendio o senza affitto in Svizzera non si dichiara un vincitore.
  const verdict = verdictState(inputs);

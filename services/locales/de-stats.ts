@@ -1,3 +1,5 @@
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { DE_STATS } from '../pensionCopy2027/de.mjs';
 const deStats: Record<string, string> = {
  'salary.title': 'Wie viel verdienen Grenzgänger?',
  'salary.subtitle': 'Anonyme Gehaltsumfrage für Grenzgänger {cantonPrep}. Beitragen und Statistiken für Ihren Sektor entdecken.',
@@ -660,4 +662,4 @@ const deStats: Record<string, string> = {
  'stats.vehicleFuel.other': 'Andere',
 };
 
-export default deStats;
+export default rolloverPensionKeys(deStats, DE_STATS);

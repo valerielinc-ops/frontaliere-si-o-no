@@ -1,3 +1,5 @@
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { EN_GUIDE } from '../pensionCopy2027/en.mjs';
 const enGuide: Record<string, string> = {
  'permits.title': 'Swiss Work Permit Guide',
  'permits.subtitle': 'G, B, C, L: which one you need, how to apply, timing & documents',
@@ -1011,4 +1013,4 @@ const enGuide: Record<string, string> = {
  'permitCompare.healthSource': 'B permit: health insurance uses the average adult premium in Ticino in {year}, CHF {amount} a month (FOPH).',
 };
 
-export default enGuide;
+export default rolloverPensionKeys(enGuide, EN_GUIDE);

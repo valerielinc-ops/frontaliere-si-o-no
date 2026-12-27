@@ -2,6 +2,8 @@
 //
 // Loaded by components/calculator/PayslipSimulator.tsx through useTranslationNamespace('payslip')
 // (services/i18n.ts), NOT with the it-core chunk every route waits for.
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { IT_PAYSLIP } from '../pensionCopy2027/it.mjs';
 const translations: Record<string, string> = {
  'payslip.grossSalary': 'Stipendio Lordo Annuo (CHF)',
  'payslip.grossMonthly': 'Lordo Mensile',
@@ -79,4 +81,4 @@ export const KEY_PREFIXES: readonly string[] = ["payslip."];
 /** Keys of those families that stay in core because a surface outside the namespace renders them. */
 export const KEEP_IN_CORE: readonly string[] = ["payslip.title","payslip.subtitle"];
 
-export default translations;
+export default rolloverPensionKeys(translations, IT_PAYSLIP);

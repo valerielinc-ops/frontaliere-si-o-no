@@ -1,3 +1,5 @@
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { FR_FISCO } from '../pensionCopy2027/fr.mjs';
 const frFisco: Record<string, string> = {
  'pension.planner': 'Planificateur',
  'pension.pillar3': '3ème Pilier',
@@ -701,4 +703,4 @@ const frFisco: Record<string, string> = {
  'fisco.faq.a3': 'Du brut en francs, on retire AVS, AI et APG (5,3 %), l\'assurance chômage (1,1 %), les accidents non professionnels (environ 0,7 %), d\'habitude l\'indemnité maladie (environ 0,8 %), le deuxième pilier selon l\'âge et le règlement de la caisse, et l\'impôt à la source. Un nouveau frontalier calcule ensuite l\'IRPEF, avec un abattement de 10 000 euros et le crédit pour l\'impôt suisse. (Source : OFAS et canton du Tessin)',
 };
 
-export default frFisco;
+export default rolloverPensionKeys(frFisco, FR_FISCO);

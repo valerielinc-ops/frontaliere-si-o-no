@@ -149,7 +149,7 @@ function italian(d: ChecklistData): ChecklistBook {
     ] },
     { heading: 'Le altre trattenute', items: [
      contributions,
-     `Secondo pilastro: obbligatorio nel 2026 sopra ${d.lppEntry} franchi l'anno presso lo stesso datore. Il datore paga almeno la metà dei contributi; la tua quota dipende dalla cassa pensioni e dall'età.`,
+     `Secondo pilastro: obbligatorio nel ${PENSION_PARAMETERS_YEAR} sopra ${d.lppEntry} franchi l'anno presso lo stesso datore. Il datore paga almeno la metà dei contributi; la tua quota dipende dalla cassa pensioni e dall'età.`,
     ] },
     { heading: 'Riferimenti in Ticino', items: [
      "Salario minimo cantonale: da 20.00 a 20.50 franchi l'ora nel 2026, da 20.50 a 21.00 nel 2027, secondo il settore.",
@@ -301,7 +301,7 @@ function english(d: ChecklistData): ChecklistBook {
     ] },
     { heading: 'Other deductions', items: [
      contributions,
-     `Second pillar: compulsory in 2026 above CHF ${d.lppEntry} a year with the same employer. The employer pays at least half of the contributions; your share depends on the pension fund and your age.`,
+     `Second pillar: compulsory in ${PENSION_PARAMETERS_YEAR} above CHF ${d.lppEntry} a year with the same employer. The employer pays at least half of the contributions; your share depends on the pension fund and your age.`,
     ] },
     { heading: 'Benchmarks in Ticino', items: [
      'Cantonal minimum wage: CHF 20.00 to 20.50 an hour in 2026, CHF 20.50 to 21.00 in 2027, depending on the sector.',
@@ -453,7 +453,7 @@ function german(d: ChecklistData): ChecklistBook {
     ] },
     { heading: 'Weitere Abzüge', items: [
      contributions,
-     `Zweite Säule: 2026 obligatorisch ab mehr als ${d.lppEntry} Franken Jahreslohn beim selben Arbeitgeber. Der Arbeitgeber zahlt mindestens die Hälfte der Beiträge; Ihr Anteil hängt von der Pensionskasse und vom Alter ab.`,
+     `Zweite Säule: ${PENSION_PARAMETERS_YEAR} obligatorisch ab mehr als ${d.lppEntry} Franken Jahreslohn beim selben Arbeitgeber. Der Arbeitgeber zahlt mindestens die Hälfte der Beiträge; Ihr Anteil hängt von der Pensionskasse und vom Alter ab.`,
     ] },
     { heading: 'Vergleichswerte im Tessin', items: [
      'Kantonaler Mindestlohn: 20.00 bis 20.50 Franken pro Stunde 2026, 20.50 bis 21.00 Franken 2027, je nach Branche.',
@@ -605,7 +605,7 @@ function french(d: ChecklistData): ChecklistBook {
     ] },
     { heading: 'Les autres retenues', items: [
      contributions,
-     `Deuxième pilier : obligatoire en 2026 au-dessus de ${d.lppEntry} francs par an chez le même employeur. L'employeur paie au moins la moitié des cotisations ; votre part dépend de la caisse de pension et de l'âge.`,
+     `Deuxième pilier : obligatoire en ${PENSION_PARAMETERS_YEAR} au-dessus de ${d.lppEntry} francs par an chez le même employeur. L'employeur paie au moins la moitié des cotisations ; votre part dépend de la caisse de pension et de l'âge.`,
     ] },
     { heading: 'Repères au Tessin', items: [
      "Salaire minimum cantonal : de 20.00 à 20.50 francs l'heure en 2026, de 20.50 à 21.00 en 2027, selon la branche.",

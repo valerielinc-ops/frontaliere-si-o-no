@@ -296,7 +296,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  // minimo coordinato; sotto la soglia d'ingresso nulla), non sul lordo intero.
  // Molte casse assicurano di piu': e' una stima prudente. Stessa funzione del
  // PayslipSimulator (services/pensionParameters.ts).
- const lppAmount = lppEmployeeContributionCHF(annualIncomeCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus });
+ const lppAmount = lppEmployeeContributionCHF(annualIncomeCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus }, ticinoWithholdingTaxYear);
 
  const totalSocialDeductions = avsAmount + acAmount + laaAmount + ijmAmount + lppAmount;
  // Assegni familiari TI: 215 CHF/mese per figlio (2.580/anno). Sono soggetti
@@ -969,7 +969,7 @@ export function calculateMunicipalityTaxImpact(
 ): MunicipalityTaxResult {
  const { avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus } = DEFAULT_TECH_PARAMS;
 
- const lppAmountCHF = lppEmployeeContributionCHF(annualIncomeCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus });
+ const lppAmountCHF = lppEmployeeContributionCHF(annualIncomeCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus }, ticinoWithholdingTaxYear);
  const socialDeductionsCHF = annualIncomeCHF * (avsRate + laaRate + ijmRate) + Math.min(annualIncomeCHF, AC_SALARY_CAP_CHF) * acRate + lppAmountCHF;
  const socialDeductionsEUR = socialDeductionsCHF * exchangeRate;
 
@@ -1134,7 +1134,7 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
   const laaAmount = grossWorkedCHF * laaRate;
   const ijmAmount = grossWorkedCHF * ijmRate;
   // LPP sul salario coordinato annualizzato, per i mesi lavorati (stessa regola di calculateSimulation).
-  const lppAmount = lppEmployeeContributionCHF(annualizedGrossCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus }) * (monthsWorked / 12);
+  const lppAmount = lppEmployeeContributionCHF(annualizedGrossCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus }, ticinoWithholdingTaxYear) * (monthsWorked / 12);
   const swissSocialContributionsCHF = avsAmount + acAmount + laaAmount + ijmAmount + lppAmount;
 
   // Tariffa ufficiale AFC: la riga si sceglie sul mese medio annualizzato (come

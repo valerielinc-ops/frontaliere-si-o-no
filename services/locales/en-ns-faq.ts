@@ -2,6 +2,8 @@
 //
 // Loaded by components/pages/FaqSection.tsx through useTranslationNamespace('faq')
 // (services/i18n.ts), NOT with the en-core chunk every route waits for.
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { EN_FAQ } from '../pensionCopy2027/en.mjs';
 const enNsFaq: Record<string, string> = {
  'faq.subtitle': 'Answers to the most common questions about cross-border life.',
  'faq.searchPlaceholder': 'Search FAQ...',
@@ -104,4 +106,4 @@ const enNsFaq: Record<string, string> = {
  'faq.questions.family.a8': 'Cross-border workers receive Swiss family allowances: in Ticino, in 2026, CHF 215 a month per child and CHF 268 for a child in training. In Italy the Assegno Unico is for residents with dependent children. If the Swiss allowances are lower, you can claim the difference from Italy. The two systems are coordinated through European forms.',
 };
 
-export default enNsFaq;
+export default rolloverPensionKeys(enNsFaq, EN_FAQ);

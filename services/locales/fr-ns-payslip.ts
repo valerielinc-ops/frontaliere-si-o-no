@@ -2,6 +2,8 @@
 //
 // Loaded by components/calculator/PayslipSimulator.tsx through useTranslationNamespace('payslip')
 // (services/i18n.ts), NOT with the fr-core chunk every route waits for.
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { FR_PAYSLIP } from '../pensionCopy2027/fr.mjs';
 const frNsPayslip: Record<string, string> = {
  'payslip.grossSalary': 'Salaire Brut Annuel (CHF)',
  'payslip.grossMonthly': 'Brut Mensuel',
@@ -74,4 +76,4 @@ const frNsPayslip: Record<string, string> = {
  'payslip.faq.q8.a': 'Le salaire brut annuel saisi comprend déjà le 13e mois (on divise par 13 pour obtenir le brut mensuel). Les allocations familiales ne sont pas incluses : au Tessin, en 2026, elles sont de 215 francs par mois et par enfant et de 268 francs pour un enfant en formation. Elles ne sont pas soumises aux cotisations sociales, mais comptent pour l\'impôt à la source.',
 };
 
-export default frNsPayslip;
+export default rolloverPensionKeys(frNsPayslip, FR_PAYSLIP);

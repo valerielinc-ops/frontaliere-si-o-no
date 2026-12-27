@@ -1,3 +1,5 @@
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { DE_GUIDE } from '../pensionCopy2027/de.mjs';
 const deGuide: Record<string, string> = {
  'permits.title': 'Schweizer Arbeitserlaubnis-Leitfaden',
  'permits.subtitle': 'G, B, C, L: welche Sie brauchen, Antrag, Fristen & Dokumente',
@@ -1011,4 +1013,4 @@ const deGuide: Record<string, string> = {
  'permitCompare.healthSource': 'Bewilligung B: Für die Krankenkasse gilt die mittlere Prämie für Erwachsene im Tessin {year}, CHF {amount} pro Monat (BAG).',
 };
 
-export default deGuide;
+export default rolloverPensionKeys(deGuide, DE_GUIDE);

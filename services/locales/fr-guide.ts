@@ -1,3 +1,5 @@
+import { rolloverPensionKeys } from '../pensionRollover.mjs';
+import { FR_GUIDE } from '../pensionCopy2027/fr.mjs';
 const frGuide: Record<string, string> = {
  'permits.title': 'Guide des Permis de Travail Suisses',
  'permits.subtitle': 'G, B, C, L : lequel vous faut-il, comment le demander, délais et documents',
@@ -1011,4 +1013,4 @@ const frGuide: Record<string, string> = {
  'permitCompare.healthSource': 'Permis B : pour l’assurance maladie, nous prenons la prime moyenne d’un adulte au Tessin en {year}, CHF {amount} par mois (OFSP).',
 };
 
-export default frGuide;
+export default rolloverPensionKeys(frGuide, FR_GUIDE);
