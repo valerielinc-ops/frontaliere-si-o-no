@@ -46,10 +46,11 @@ const pool = vi.hoisted(() => {
 });
 
 const fetchJobsForCanton = vi.hoisted(() => vi.fn());
+const fetchAllJobs = vi.hoisted(() => vi.fn());
 vi.mock('@/services/jobsService', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/jobsService')>()),
   fetchJobsForCanton,
-  fetchAllJobs: vi.fn(async () => pool.jobs.map((job) => ({ ...job }))),
+  fetchAllJobs,
   fetchJobDetailData: vi.fn(async () => ({})),
 }));
 
@@ -104,6 +105,8 @@ beforeEach(() => {
   onBoardRequested.mockClear();
   fetchJobsForCanton.mockReset();
   fetchJobsForCanton.mockImplementation(async () => pool.jobs.map((job) => ({ ...job })));
+  fetchAllJobs.mockReset();
+  fetchAllJobs.mockImplementation(async () => pool.jobs.map((job) => ({ ...job })));
   vi.stubGlobal('fetch', vi.fn(async (url: unknown) => {
     const ok = serveFirstPage && String(url).includes('index-first');
     const body = ok ? JSON.stringify(pool.jobs) : '{}';
@@ -171,5 +174,76 @@ describe('the board under the static listing', () => {
     await waitFor(() => expect(cards(view.container).length).toBe(0));
     expect(view.container.querySelector('#job-board-results [aria-busy="true"]')).not.toBeNull();
     expect(view.container.querySelector('#job-board-search input')).not.toBeNull();
+  });
+});
+
+describe('the national catalogue under the static listing', () => {
+  const NATIONAL = '/cerca-lavoro-svizzera/';
+
+  const national = (owns: boolean, canton = '_AGGREGATE_') => (
+    <NavigationContext.Provider value={navigation}>
+      <React.Suspense fallback={null}>
+        <JobBoard
+          initialFilterCanton={canton}
+          authLoading={false}
+          isLoggedIn={false}
+          authUser={null}
+          onBoardRequested={onBoardRequested}
+          snapshotOwnsBody={owns}
+          snapshotReleased={!owns}
+        />
+      </React.Suspense>
+    </NavigationContext.Provider>
+  );
+
+  // The background wait is over at once: a catalogue not asked for by now is
+  // one that waits for the reader, not one that is merely late.
+  const settled = async (container: HTMLElement) => {
+    await waitFor(() => expect(cards(container).length).toBeGreaterThan(0), { timeout: 8000 });
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  };
+
+  beforeEach(() => {
+    window.history.replaceState({}, '', NATIONAL);
+    serveFirstPage = true;
+    vi.stubGlobal('requestIdleCallback', (callback: () => void) => window.setTimeout(callback, 0));
+    vi.stubGlobal('cancelIdleCallback', (handle: number) => window.clearTimeout(handle));
+  });
+
+  it('is not asked for while the static listing holds the page, and once when it gives way', async () => {
+    const view = render(national(true));
+    await settled(view.container);
+    expect(fetchJobsForCanton).not.toHaveBeenCalled();
+    expect(fetchAllJobs).not.toHaveBeenCalled();
+
+    view.rerender(national(false));
+    await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalled(), { timeout: 8000 });
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(fetchJobsForCanton).toHaveBeenCalledTimes(1);
+  });
+
+  it('is never asked for by a reader who leaves before asking', async () => {
+    const view = render(national(true));
+    await settled(view.container);
+    view.unmount();
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(fetchJobsForCanton).not.toHaveBeenCalled();
+    expect(fetchAllJobs).not.toHaveBeenCalled();
+  });
+
+  it('is asked for when the URL already searches', async () => {
+    window.history.replaceState({}, '', `${NATIONAL}?q=addetto`);
+    render(national(true));
+    await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalled(), { timeout: 8000 });
+  });
+
+  it.each([
+    ['without a static listing', false, 393, '_AGGREGATE_'],
+    ['on a desktop', true, 1280, '_AGGREGATE_'],
+    ['on the Ticino listing', true, 393, 'TI'],
+  ])('is still loaded in the background %s', async (_case, owns, width, canton) => {
+    vi.stubGlobal('innerWidth', width);
+    render(national(owns, canton));
+    await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalledTimes(1), { timeout: 8000 });
   });
 });

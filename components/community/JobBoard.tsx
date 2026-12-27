@@ -889,6 +889,8 @@ interface JobBoardProps {
  onBoardRequested?: () => void;
  /** The static snapshot of this page has given way to the board. */
  snapshotReleased?: boolean;
+ /** The static snapshot holds the page: the board is mounted under it, unseen. */
+ snapshotOwnsBody?: boolean;
  onPostJob?: () => void;
  initialJobSlug?: string;
  /** Query changes must also invalidate the memoized job-detail view. */
@@ -2886,6 +2888,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onInitialContentReady,
  onBoardRequested,
  snapshotReleased = false,
+ snapshotOwnsBody = false,
  onPostJob,
  initialJobSlug,
  locationSearch,
@@ -3153,6 +3156,16 @@ const JobBoard: React.FC<JobBoardProps> = ({
  useEffect(() => {
   if (snapshotReleased) noteJobBoardInteraction();
  }, [snapshotReleased, noteJobBoardInteraction]);
+ // The national catalogue is megabytes: on a phone, while the static listing
+ // holds the page, whoever only reads it would pay for a board never shown.
+ const catalogAwaitsReader = snapshotOwnsBody && deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved;
+ const catalogAwaitsReaderRef = useRef(catalogAwaitsReader);
+ const releaseCatalogDemandRef = useRef<(() => void) | null>(null);
+ // Through a ref: as a dependency of the load effect it would restart the load.
+ useEffect(() => {
+  catalogAwaitsReaderRef.current = catalogAwaitsReader;
+  if (!catalogAwaitsReader) releaseCatalogDemandRef.current?.();
+ }, [catalogAwaitsReader]);
  useEffect(() => {
   // Not the static snapshot: who scrolls or taps it is reading it, and putting
   // the board (another, shorter list) in its place lost where they were.
@@ -3847,14 +3860,15 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  // Analytics: track personalization state
  useEffect(() => {
- if (!enablePersonalization || !behaviorData) return;
+ // Not on the first page under the static listing: a board nobody sees.
+ if (!enablePersonalization || !behaviorData || catalogAwaitsReader) return;
  if (isPersonalizationActive) {
  Analytics.trackSelectContent('personalization_active', 'job_board');
  Analytics.trackJobMatchImpression(matchedJobCount);
  } else if (behaviorData.viewedJobs.length === 0 && behaviorData.searches.length === 0) {
  Analytics.trackSelectContent('personalization_cold_start', 'job_board');
  }
- }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount]);
+ }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount, catalogAwaitsReader]);
 
  // Apply filter params from SiteSearch navigation (location, search query)
  useEffect(() => {
@@ -4327,6 +4341,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
    finish();
   };
  });
+ const waitForCatalogDemand = (): Promise<void> => new Promise((resolve) => {
+  releaseCatalogDemandRef.current = resolve;
+  cancelCatalogBackgroundWait = resolve;
+ });
 
  /**
  * First-page slim asset (#2580): the first ~50 records of the slim index,
@@ -4442,7 +4460,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  await finalize(scopeJobsToCanton(firstPage, targetCanton));
  if (!cancelled) {
   deferAuthoritativeCommit = true;
-  await waitForCatalogBackground();
+  if (targetCanton === AGGREGATE_CANTON_CODE && catalogAwaitsReaderRef.current) await waitForCatalogDemand();
+  else await waitForCatalogBackground();
  }
  }
  }

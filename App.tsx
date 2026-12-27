@@ -3514,6 +3514,7 @@ const App: React.FC = () => {
  onInitialContentReady={markJobBoardSnapshotReady}
  onBoardRequested={openJobBoardFromSnapshot}
  snapshotReleased={jobBoardSnapshotReadyPath === contextualPath}
+ snapshotOwnsBody={jobBoardStaticFallback}
  isLoggedIn={!!authUser}
  authUser={authUser}
  authLoading={authLoading}
