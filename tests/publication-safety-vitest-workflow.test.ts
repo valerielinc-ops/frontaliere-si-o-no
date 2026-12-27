@@ -36,10 +36,13 @@ const REQUIRED_PUBLICATION_SOURCES = [
   'scripts/ci/prepare-fleet-ledger-migration.mjs',
   'scripts/ci/crawler-wave-plan.mjs',
   'scripts/ci/verify-checkout-profiles.mjs',
+  'scripts/ci/expired-archive-*.mjs',
   'scripts/lib/source-comments.mjs',
   'scripts/ci/shard-*.mjs',
   'scripts/lib/expired-job-edge-dataset.mjs',
+  'scripts/lib/expired-archive-lane.mjs',
   'build-plugins/jobsSeoPagesPlugin.ts',
+  'build-plugins/shared/expiredArchiveReuse.ts',
   'scripts/lib/push-article-shard-incremental.sh',
   'scripts/lib/main-push-guard.mjs',
   'scripts/lib/workday-wave-store.mjs',
@@ -63,6 +66,8 @@ const REQUIRED_PUBLICATION_SOURCES = [
 ];
 
 const REQUIRED_PUBLICATION_TESTS = [
+  'tests/expired-archive-lane.test.ts',
+  'tests/shard-retained-pages.test.ts',
   'tests/shard-push-gate.test.ts',
   'tests/shard-delta-push.test.ts',
   'tests/shard-git-helpers.test.ts',
@@ -78,6 +83,7 @@ const ADDITIONAL_DATA_PUBLICATION_TESTS = [
   'tests/article-breadcrumbs.test.tsx',
   'tests/assisted-application-portal-posting-closed.test.ts',
   'tests/assisted-application-order-active.test.ts',
+  'tests/expired-archive-new-data.test.ts',
   'tests/information-gain-families-floor.test.ts',
   'tests/employer-profile-hub-links.test.ts',
   'tests/og-pages-visible-excerpt.test.ts',
