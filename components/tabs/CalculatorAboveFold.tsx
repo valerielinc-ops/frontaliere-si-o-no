@@ -29,7 +29,7 @@ function CalculatorScopeNotice({ copy }: { copy: string }) {
  // The shell owns the notice until bootstrap moves it into this otherwise
  // empty host. A client navigation mounts a regular React paragraph.
  const [fromShell] = useState(() => Boolean(document.querySelector(`#loading-shell p#${CALCULATOR_SCOPE_NOTICE_ID}`)));
- if (fromShell) return <div className="flow-root" data-calculator-scope-host="" />;
+ if (fromShell) return <div className="contents" data-calculator-scope-host="" />;
  return <p className={CALCULATOR_SCOPE_NOTICE_CLASS} data-testid={CALCULATOR_SCOPE_NOTICE_TEST_ID}>{copy}</p>;
 }
 
