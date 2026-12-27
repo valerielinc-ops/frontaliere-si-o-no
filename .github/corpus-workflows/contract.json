@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "f3730a20e6eab8cadee2a4a2de40ea45fa634b1a",
-  "sourceCommitVerified": true,
+  "sourceCommit": "7f5f1da4510e2abbdf149010213770457dbfaeca",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "f3730a20e6eab8cadee2a4a2de40ea45fa634b1a"
+    "sourceCommit": "7f5f1da4510e2abbdf149010213770457dbfaeca"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 784,
+  "crawlerCount": 798,
   "crawlerRosterCardinality": {
-    "sourceCommit": "f3730a20e6eab8cadee2a4a2de40ea45fa634b1a",
+    "sourceCommit": "7f5f1da4510e2abbdf149010213770457dbfaeca",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 784
+    "crawlerCount": 798
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:f157cd17c17a2ae4e02a2bc73887e23b2665c1bc7f6087f02919791c2eb0b54e",
+    "rosterDigest": "sha256:fd34375049b7fce1e493277f2eba95be4c68d45a8b432cd0cfb140b580d2e1aa",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -245,6 +245,7 @@
     "scripts/update-concordia-jobs.mjs",
     "scripts/update-conservatorio-jobs.mjs",
     "scripts/update-constellium-jobs.mjs",
+    "scripts/update-convalere-jobs.mjs",
     "scripts/update-coopers-jobs.mjs",
     "scripts/update-coople-com-jobs.mjs",
     "scripts/update-cordenpharma-jobs.mjs",
@@ -334,6 +335,7 @@
     "scripts/update-fusalp-jobs.mjs",
     "scripts/update-galderma-jobs.mjs",
     "scripts/update-galliker-jobs.mjs",
+    "scripts/update-gasthofschuetzen-ch-jobs.mjs",
     "scripts/update-gavi-jobs.mjs",
     "scripts/update-geberit-jobs.mjs",
     "scripts/update-gemeinde-st-moritz-jobs.mjs",
@@ -360,6 +362,7 @@
     "scripts/update-gzo-wetzikon-jobs.mjs",
     "scripts/update-h-ju-hopital-du-jura-jobs.mjs",
     "scripts/update-h2r-ch-jobs.mjs",
+    "scripts/update-haeny-com-jobs.mjs",
     "scripts/update-hanseisenring-jobs.mjs",
     "scripts/update-hausmanager-ch-jobs.mjs",
     "scripts/update-heineken-ch-jobs.mjs",
@@ -397,9 +400,11 @@
     "scripts/update-igroove-jobs.mjs",
     "scripts/update-igs-bern-jobs.mjs",
     "scripts/update-ikea-jobs.mjs",
+    "scripts/update-im-sibold-ch-jobs.mjs",
     "scripts/update-imad-jobs.mjs",
     "scripts/update-imerys-jobs.mjs",
     "scripts/update-implenia-jobs.mjs",
+    "scripts/update-imt-ch-jobs.mjs",
     "scripts/update-info-centro-jobs.mjs",
     "scripts/update-ingene-jobs.mjs",
     "scripts/update-institution-lavigny-jobs.mjs",
@@ -495,6 +500,7 @@
     "scripts/update-medics-labor-jobs.mjs",
     "scripts/update-medimeo-jobs.mjs",
     "scripts/update-medtronic-jobs.mjs",
+    "scripts/update-mein-wab-kurs-ch-jobs.mjs",
     "scripts/update-merian-iselin-jobs.mjs",
     "scripts/update-michaelpage-jobs.mjs",
     "scripts/update-michel-gruppe-jobs.mjs",
@@ -506,6 +512,7 @@
     "scripts/update-modellstation-somosa-jobs.mjs",
     "scripts/update-molecular-partners-jobs.mjs",
     "scripts/update-moncucco-jobs.mjs",
+    "scripts/update-monnin-ch-jobs.mjs",
     "scripts/update-monte-tamaro-jobs.mjs",
     "scripts/update-mountains-ch-jobs.mjs",
     "scripts/update-mpa-praxisstellen-ch-jobs.mjs",
@@ -553,6 +560,7 @@
     "scripts/update-pdag-jobs.mjs",
     "scripts/update-pdgr-jobs.mjs",
     "scripts/update-pfister-jobs.mjs",
+    "scripts/update-pflegeleben-ch-jobs.mjs",
     "scripts/update-physioswiss-jobs.mjs",
     "scripts/update-pianorm-jobs.mjs",
     "scripts/update-pictet-jobs.mjs",
@@ -635,6 +643,7 @@
     "scripts/update-siegfried-jobs.mjs",
     "scripts/update-siemens-healthineers-jobs.mjs",
     "scripts/update-siemens-jobs.mjs",
+    "scripts/update-sigma-tech-jobs.mjs",
     "scripts/update-sika-jobs.mjs",
     "scripts/update-sintio-ch-jobs.mjs",
     "scripts/update-six-group-jobs.mjs",
@@ -690,6 +699,7 @@
     "scripts/update-stiftung-diaconis-jobs.mjs",
     "scripts/update-stiftung-ilgenhalde-jobs.mjs",
     "scripts/update-stiftung-kind-autismus-jobs.mjs",
+    "scripts/update-storzmedical-com-jobs.mjs",
     "scripts/update-strabag-jobs.mjs",
     "scripts/update-straumann-jobs.mjs",
     "scripts/update-stryker-jobs.mjs",
@@ -712,6 +722,7 @@
     "scripts/update-szb-chb-jobs.mjs",
     "scripts/update-talan-jobs.mjs",
     "scripts/update-tally-weijl-jobs.mjs",
+    "scripts/update-talmatch-com-jobs.mjs",
     "scripts/update-tarchini-group-jobs.mjs",
     "scripts/update-tecan-jobs.mjs",
     "scripts/update-technic-emplois-jobs.mjs",
@@ -754,6 +765,8 @@
     "scripts/update-visilabgroup-ch-jobs.mjs",
     "scripts/update-visionapartments-jobs.mjs",
     "scripts/update-vista-jobs.mjs",
+    "scripts/update-vistoria-ch-3-jobs.mjs",
+    "scripts/update-vistoria-ch-vistoria-ch-jobs.mjs",
     "scripts/update-vitrea-gesundheit-jobs.mjs",
     "scripts/update-viva-luzern-jobs.mjs",
     "scripts/update-volksschule-luzern-jobs.mjs",
@@ -762,6 +775,7 @@
     "scripts/update-vz-vermoegenszentrum-jobs.mjs",
     "scripts/update-wagerenhof-jobs.mjs",
     "scripts/update-walter-zoo-ag-gossau-jobs.mjs",
+    "scripts/update-wattwil-ch-jobs.mjs",
     "scripts/update-weisse-arena-jobs.mjs",
     "scripts/update-wokin-jobs.mjs",
     "scripts/update-work4youag-ch-work4youag-ch-jobs.mjs",
@@ -855,8 +869,8 @@
     {
       "file": "crawler-group-02.yml",
       "sourceLogic": "crawler-group-02-logic.yml",
-      "sourceSha256": "81ece801dbb4883e67b96bd59c8338321d21ab24176406586a1578b0b031c0f6",
-      "artifactSha256": "9c391f3d4b8c7c7f543b7f3fbeccf25803cb7e822b30efc3c02e3824d44ccae8",
+      "sourceSha256": "8946170bf4b239de75fcedf92debf40f984b19d1cc7621112c9dcaaa154f772d",
+      "artifactSha256": "050922e2c47231f86057beaf0f709a3e0fa61f6b9118ceab8b8694fd34c097f5",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "roche",
@@ -892,14 +906,15 @@
         "ronda-ch",
         "filippini-partner",
         "regazzi",
-        "stadt-thun"
+        "stadt-thun",
+        "storzmedical-com"
       ]
     },
     {
       "file": "crawler-group-03.yml",
       "sourceLogic": "crawler-group-03-logic.yml",
-      "sourceSha256": "3e1c2c7568eadb324ccd6108d869ce1b93cfa93a0e8f78575e44b92248122d9f",
-      "artifactSha256": "664feda550c89f2b5bc0608c148d2bbed19f724c9cf3bf509dc70dc0fd1bb753",
+      "sourceSha256": "960ea7e0a3a7bf8d9339b2cb9b4533a172f6e733abea4f250457fc6728f7af56",
+      "artifactSha256": "18d654c77303bb2a58f25bf194b8ba525d2e6e103385789d57992314ece164fb",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "felfel",
@@ -935,14 +950,15 @@
         "swiss-education-company-ch",
         "energy-vault",
         "ofima",
-        "kanton-uri"
+        "kanton-uri",
+        "sigma-tech"
       ]
     },
     {
       "file": "crawler-group-04.yml",
       "sourceLogic": "crawler-group-04-logic.yml",
-      "sourceSha256": "0224977b6e8707f0d0716da972bd636b89d38e70f79aba9b5d66f26d4e1f3865",
-      "artifactSha256": "e3e50dfd2c8391b4c0ce9145c931bfa20edb3276283c37f6e8afde7e88f636eb",
+      "sourceSha256": "66e6799570c5e35bda715360f4e16da3d347757bd1743c870592e9d60e82023b",
+      "artifactSha256": "1bfdadfbee61c218461b70bb3036c6c8435006e9c492ec50ff2b5559dc9420c4",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "spital-limmattal",
@@ -979,14 +995,15 @@
         "jensen-ag",
         "fondazione-otaf",
         "sensibile",
-        "stadt-zug"
+        "stadt-zug",
+        "talmatch-com"
       ]
     },
     {
       "file": "crawler-group-05.yml",
       "sourceLogic": "crawler-group-05-logic.yml",
-      "sourceSha256": "cf81f294c214b11964912b63ea1d1c1ebbc861d39ac5a004c2c8947b3e533e2b",
-      "artifactSha256": "ab67d2150bec9efc9df0dfc9dcdb2f90a185efaaea477bcb0264c21447f313e8",
+      "sourceSha256": "2386081f85d8bf572de03fca9fc36f0ec6c65cdb45e80a86121d0c25c78b1b98",
+      "artifactSha256": "6dfa70e864456139d32b519c060d2124c6e8606a03255106a27705509af9fba0",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "klinik-schuetzen",
@@ -1022,14 +1039,15 @@
         "vatel-ch",
         "formacomm-ch",
         "nefrocure",
-        "canton-du-jura"
+        "canton-du-jura",
+        "monnin-ch"
       ]
     },
     {
       "file": "crawler-group-06.yml",
       "sourceLogic": "crawler-group-06-logic.yml",
-      "sourceSha256": "130c537c23df54fc9d043f42ec92ac45facb83de9e6cab23936c9feb9accc5ca",
-      "artifactSha256": "cdfeddccbde246e6754f5d7488faa1735a6c37ea84e04630f46defd63c2d6a23",
+      "sourceSha256": "349cf7af77c80e8609903ada70532fa17459bc9dee11185740e284d8a38fcf21",
+      "artifactSha256": "7736d0e88499be8d96c28f898e7bc917262c44905821df124ed88e5187913e3c",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "merian-iselin",
@@ -1065,14 +1083,15 @@
         "vtmpersonal-ch",
         "vicollective-ag",
         "ingene",
-        "stadt-winterthur"
+        "stadt-winterthur",
+        "mein-wab-kurs-ch"
       ]
     },
     {
       "file": "crawler-group-07.yml",
       "sourceLogic": "crawler-group-07-logic.yml",
-      "sourceSha256": "2b8b4f671faee725dc5260e527b7b097b3db71b803ef5381262dbfcdce78cf19",
-      "artifactSha256": "9f358e7357f4938e095be612afa8e4dd2e136f095c5f6e28eb82ae62b7300562",
+      "sourceSha256": "4d1ddc26d737377c08f4d6cb892af8e5932ce8c7dfcf1ac6d077ed2b38c9b05e",
+      "artifactSha256": "ae96afe1ec4fb5762941e10f05b6c5ddfa8a114c048e3bfa1dbba65def8fff40",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "spital-emmental",
@@ -1108,14 +1127,15 @@
         "cogestim-ch",
         "provia-jobs",
         "asutto",
-        "stadt-schaffhausen"
+        "stadt-schaffhausen",
+        "imt-ch"
       ]
     },
     {
       "file": "crawler-group-08.yml",
       "sourceLogic": "crawler-group-08-logic.yml",
-      "sourceSha256": "a6d39801403123efa242d4e208b704450fe102da3148f7a12a587940bacef39e",
-      "artifactSha256": "a79ad4a52c42da534fba824c292dd80f21b4fe9f9817f593253a8a0e37f53e35",
+      "sourceSha256": "7d8f6594817bda31cac3c20a342172e42fff926ef8a33c1de8867d07e6e1894f",
+      "artifactSha256": "8564caa3264afc2647fdc6bc76578352986167baadb45841388ed19348458031",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "salina-reha",
@@ -1151,14 +1171,15 @@
         "ritterschumacher-com",
         "visilabgroup-ch",
         "villa-castagnola",
-        "kanton-nidwalden"
+        "kanton-nidwalden",
+        "im-sibold-ch"
       ]
     },
     {
       "file": "crawler-group-09.yml",
       "sourceLogic": "crawler-group-09-logic.yml",
-      "sourceSha256": "17b98206ea5424e38fd278613e0bf68602281028e5bc9139b71ecafde1b46228",
-      "artifactSha256": "796b8fe2d4b91f85059cf633495c34a0e60986b0dfaee0faa86727ee6c88475d",
+      "sourceSha256": "b7c9c773723899d6368db4e5b192d59d299d00b4b8d11eb54ef776d2f823d55c",
+      "artifactSha256": "1696fc9d194fef88b0b93adfe8d242d837e427a6714d4bc3ec0163b630b7d251",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "solina",
@@ -1194,14 +1215,15 @@
         "careanesth-com",
         "swenex-swiss-energy-exchange-ltd",
         "spinelli",
-        "kanton-luzern"
+        "kanton-luzern",
+        "haeny-com"
       ]
     },
     {
       "file": "crawler-group-10.yml",
       "sourceLogic": "crawler-group-10-logic.yml",
-      "sourceSha256": "79dadc7ecaf4a090f51f03160c6193c1544038bc29a51b8e5deb02dbe8001288",
-      "artifactSha256": "6a6c39d2cc65c555becdd82eb628a57b88ed5bfecc3b7f7b70bbf214cc383edb",
+      "sourceSha256": "5743ba5be2a55eda33338377895a2150c0a1683d392b6a1ecf4c8e07253748fe",
+      "artifactSha256": "d9bc162eb94f4382b7c5fb6372d80b39a19671bdaec8840536db03902610fd09",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "jumbo",
@@ -1237,7 +1259,8 @@
         "cnvo-ch",
         "lifejob-ch",
         "fornoni",
-        "kanton-bern"
+        "kanton-bern",
+        "gasthofschuetzen-ch"
       ]
     },
     {
@@ -1629,8 +1652,8 @@
     {
       "file": "crawler-group-20.yml",
       "sourceLogic": "crawler-group-20-logic.yml",
-      "sourceSha256": "74fd0b1028dfcea0b59de776f320aec64caa3b6252fb95e6641173d8e0cd4735",
-      "artifactSha256": "850cd8510e65d982898cc18e801e8a74543c34f52a2ee43ac091fafe72a51a63",
+      "sourceSha256": "c6f55545a9f2ea5794bbe19102de6b7d40c20cdcb24ded8543cf92a758d755a2",
+      "artifactSha256": "ef00f96432f7d590acd3fe005e88845bdd25125226f5db8f49968ab529f5ee1c",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "ottos",
@@ -1667,14 +1690,15 @@
         "climeco-ch",
         "isotech-ticino",
         "prospective-kanton-schwyz",
-        "ville-de-geneve"
+        "ville-de-geneve",
+        "wattwil-ch"
       ]
     },
     {
       "file": "crawler-group-21.yml",
       "sourceLogic": "crawler-group-21-logic.yml",
-      "sourceSha256": "115369fba34191bb8d11332df56c35fc4e2290979a75f0726ca2016d465305b9",
-      "artifactSha256": "12f91e4c9f8917da60b28e0da4937bc5d542847ae10b196b6d14c5af09d72789",
+      "sourceSha256": "04b704d8ffefc37c0cc9d419c7d8939c4714d4f339dd1fb3a42215889e6fc222",
+      "artifactSha256": "31e5bf9049575bb73a8d48c989e6cfef3684caf3ca7aa8a4cffb9a49da974a31",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "orell-fuessli-thalia",
@@ -1710,14 +1734,16 @@
         "bernertagesschulen-ch",
         "info-centro",
         "umantis-schaffhausen-schulen",
-        "coople-com"
+        "coople-com",
+        "convalere",
+        "vistoria-ch-vistoria-ch"
       ]
     },
     {
       "file": "crawler-group-22.yml",
       "sourceLogic": "crawler-group-22-logic.yml",
-      "sourceSha256": "130be9b1a229100478c16f73018fa08eedae497ad07fea30616e993659fa1a1f",
-      "artifactSha256": "8fcc32d2f76b2dbc2865ad0e1933073d6a2b0da2fb02f6d34f5fae943969c8aa",
+      "sourceSha256": "d38caea9d8d7fa53c7c8177dbda7bfc33bd7bc9b37ce2a71054852b2960c454c",
+      "artifactSha256": "36263eac39c32d4897c3d307e4bb5b85f12ebaf6d3391887722871ee5de8fee1",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "rittmeyer",
@@ -1754,14 +1780,15 @@
         "4-b-ch",
         "grotto-ca-nostra",
         "dekra-arbeit-ch",
-        "chrampfcheibe-ch-2"
+        "chrampfcheibe-ch-2",
+        "vistoria-ch-3"
       ]
     },
     {
       "file": "crawler-group-23.yml",
       "sourceLogic": "crawler-group-23-logic.yml",
-      "sourceSha256": "637176664606b0a0704e86fd55394caf5167b9e9bb18cb20f20ca63859fe460c",
-      "artifactSha256": "b14974db8a6d2d140c09dfff6a8f68f9bfa1de1152d7342658b9cb57a9101f93",
+      "sourceSha256": "a4d352362d66fa10977529fdf49aaff9d2f48171aa862414bc08f455f961204d",
+      "artifactSha256": "1e71d6d7e4ed88d41401d9f1da6dcaebc2b5c90439c85ccd5c2a28a731437cd6",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "albergo-gardenia",
@@ -1797,7 +1824,8 @@
         "frutiger-com",
         "delea-angelo",
         "ofible",
-        "etat-de-geneve"
+        "etat-de-geneve",
+        "pflegeleben-ch"
       ]
     },
     {
