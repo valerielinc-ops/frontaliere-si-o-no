@@ -1,10 +1,11 @@
 {
-  "description": "Slugs INTENTIONALLY removed from by-crawler slice histories by the umantis cross-tenant decontamination (#4055 / #4056 cycle, squash 028d6c1147; registry side 81089f8f47) plus censused garbage-title slugs. The recover-prev-slugs workflow must NEVER restore these: scan-prev-slug-losses.mjs sees the decontamination as a \"loss\" and backfill-prev-slugs-from-loss-events.mjs would re-import foreign companies' slugs (this happened in run 29106416912, commit efed987db). jobId is provenance (the job the slug was removed from); the runtime guard matches on file+slug. Regenerate with: node scripts/build-prev-slug-restore-denylist.mjs",
+  "description": "Slugs INTENTIONALLY removed from by-crawler slice histories by the umantis cross-tenant decontamination (#4055 / #4056 cycle, squash 028d6c1147; registry side 81089f8f47) plus censused garbage-title slugs. The recover-prev-slugs workflow must NEVER restore these: scan-prev-slug-losses.mjs sees the decontamination as a \"loss\" and backfill-prev-slugs-from-loss-events.mjs would re-import foreign companies' slugs (this happened in run 29106416912, commit efed987db). jobId is provenance (the job the slug was removed from); the runtime guard matches on file+slug. Reason other-town: addresses of a closed posting of another town, taken from open postings by #23609. Regenerate with: node scripts/build-prev-slug-restore-denylist.mjs",
   "generatedBy": "scripts/build-prev-slug-restore-denylist.mjs",
   "sourceCommits": [
     "028d6c1147b4980dd2df5fda8b3677893bc87059",
     "81089f8f47abfb84d0184b10be9c4ee8ec08338e",
-    "1472959f7463c37fae75189ea59fd4753cab103e"
+    "1472959f7463c37fae75189ea59fd4753cab103e",
+    "40d1c9749580456742dbaaa37109c5572d53c094"
   ],
   "entries": [
     {
@@ -66,6 +67,72 @@
       "jobId": "bethesda-spital-a406627be192",
       "slug": "psychology-practitioner-klinik-sonnenhalde-riehen",
       "reason": "foreign:klinik-sonnenhalde"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-1b7c17b24d8c",
+      "slug": "apprendistato-installatore-trice-elettrico-a-in-cfc-alle-bkw-thun",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-509430f2e19c",
+      "slug": "apprendistato-installatore-trice-elettrico-a-in-cfc-alle-bkw-thun",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-5696dca94e9b",
+      "slug": "gestionnaire-de-projet-ventilation-tous-bkw-beringen",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-5696dca94e9b",
+      "slug": "project-manager-ventilation-all-bkw-beringen",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-5696dca94e9b",
+      "slug": "project-manager-ventilation-tutti-bkw-beringen",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-5a422fb8ce02",
+      "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-kestenholz",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-9c9ecd746a6f",
+      "slug": "apprendistato-installatore-trice-elettrico-a-in-cfc-alle-bkw-thun",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-9c9ecd746a6f",
+      "slug": "apprendistato-installatore-trice-elettrico-a-in-cfc-alle-bkw-wangen-an-der-aare",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-cccfb5b849a0",
+      "slug": "gestionnaire-de-projet-automisation-batiment-tous-bkw-sarnen",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-cccfb5b849a0",
+      "slug": "progettista-di-automazione-edilizia-tutti-bkw-sarnen",
+      "reason": "other-town"
+    },
+    {
+      "file": "bkw.json",
+      "jobId": "bkw-cccfb5b849a0",
+      "slug": "project-manager-building-automation-all-bkw-sarnen",
+      "reason": "other-town"
     },
     {
       "file": "buergenstock-hotels.json",
@@ -162,6 +229,480 @@
       "jobId": "buergenstock-hotels-f9262dad15b4",
       "slug": "specialiste-de-l-information-en-80-kanton-aargau-aarau",
       "reason": "foreign:kanton-aargau"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-1i84f4",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-36",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-1pk1c8",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-19",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-1zjuw2",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-8",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-2oursb",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-35",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-36cuat",
+      "slug": "strassentransportfachfrau-mann-coop-basel",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-3f0ghv",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-56",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-3j0ptq",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-44",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-3l0vk3",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-14",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-4b2cid",
+      "slug": "systemgastronomiefachfrau-mann-praktiker-in-coop-ristorante-basel-10",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-4dgdyb",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-74",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-4f15s5",
+      "slug": "detailhandelsassistent-in-afp-coop-bern-2b207b",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-4f15s5",
+      "slug": "detailhandelsassistent-in-eba-coop-bern-2b207b",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-4wruzp",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-20",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-6kjsai",
+      "slug": "gestionnaire-du-commerce-de-detail-cfc-conception-et-realisation-d-experiences-d-achat-coop-muttenz-5",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-6x6rsc",
+      "slug": "vorlehre-als-detailhandelsfachfrau-mann-coop-basel-2wxlbm",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-6x6rsc",
+      "slug": "vorlehre-come-detailhandelsfachfrau-mann-coop-basel-2wxlbm",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-74vtyc",
+      "slug": "logistiker-in-eba-coop-basel",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-76ieod",
+      "slug": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-coop-bern-cie9ft",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-76ieod",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-coop-bern-cie9ft",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-ab64zr",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-46",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-ay5vzl",
+      "slug": "gestionnaire-en-restauration-de-systeme-cfc-coop-muttenz-3",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-b0c56x",
+      "slug": "assistante-assistant-du-commerce-de-detail-afp-coop-muttenz-6",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-bh1840",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-34",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-bkvfip",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-43",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-c6yatw",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-30",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-c70g7i",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-6",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-cctqf",
+      "slug": "systemgastronomiefachfrau-mann-praktiker-in-coop-ristorante-basel-7",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-d539f9",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-29",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-d83grg",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-2",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-daf4i1",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-62",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-dhbtjg",
+      "slug": "systemgastronomiefachfrau-mann-praktiker-in-coop-ristorante-basel-8",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-e2f8s1",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-38",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-fw7klg",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-42",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-fwwp7j",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-59",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-hum4yg",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-jym0qy",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-15",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-k8ewj6",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-50",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-k8jgn4",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-9",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-kv5d7r",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-51",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-levk80",
+      "slug": "praticienne-praticien-en-denrees-alimentaires-afp-coop-muttenz",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-lg17y8",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-54",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-lvgm4l",
+      "slug": "systemgastronomiefachfrau-mann-praktiker-in-coop-ristorante-basel-2",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-m4op9s",
+      "slug": "assistante-assistant-du-commerce-de-detail-afp-coop-muttenz-4",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-ny5blr",
+      "slug": "systemgastronomiefachfrau-mann-praktiker-in-coop-ristorante-basel-4",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-nz65mh",
+      "slug": "logistiker-in-efz-coop-basel",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-pevnqj",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-25",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-pndxzm",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-4",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-pqtomu",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-3",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-qasfuz",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-10",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-rcq6bi",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-37",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-rqh7n0",
+      "slug": "backer-in-konditor-in-confiseur-in-efz-coop-basel-2",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-rz1f7u",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-33",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-s86a23",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-41",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-t24j25",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-64",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-t6mvl9",
+      "slug": "assistante-assistant-du-commerce-de-detail-afp-coop-muttenz-5",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-teth0b",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-57",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-tf41gq",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-31",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-vgeo2q",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-53",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-wdi26e",
+      "slug": "gestionnaire-du-commerce-de-detail-cfc-conception-et-realisation-d-experiences-d-achat-coop-muttenz-4",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-wiwrmd",
+      "slug": "technologue-en-denrees-alimentaires-cfc-produits-de-boulangerie-coop-muttenz",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-ww1l2d",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-12",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-yhj2ou",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-27",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-z5ai16",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-47",
+      "reason": "other-town"
+    },
+    {
+      "file": "coop-ticino.json",
+      "jobId": "company-z8e6vp",
+      "slug": "stage-d-orientation-professionnelle-coop-muttenz-22",
+      "reason": "other-town"
+    },
+    {
+      "file": "denner.json",
+      "jobId": "denner-0cf4571e76d0",
+      "slug": "stv-filialleiter-in-denner-sissach",
+      "reason": "other-town"
+    },
+    {
+      "file": "denner.json",
+      "jobId": "denner-487e0b2e1d49",
+      "slug": "verkaufer-in-im-stundenlohn-denner-wohlen-ag",
+      "reason": "other-town"
+    },
+    {
+      "file": "denner.json",
+      "jobId": "denner-670055446f8f",
+      "slug": "assistente-nella-gestione-delle-branche-denner-embrach-d2fd9f",
+      "reason": "other-town"
+    },
+    {
+      "file": "denner.json",
+      "jobId": "denner-f5a9bf6c1ee4",
+      "slug": "verkaufer-in-denner-basel",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-m5d9s5",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-3",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-ws65dq",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-10",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-ws65dq",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-13",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-ws65dq",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-8",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-x2csqb",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-11",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-x2csqb",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-12",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-x2csqb",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-14",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-x2csqb",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-5",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-x2csqb",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-6",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-x2csqb",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-7",
+      "reason": "other-town"
+    },
+    {
+      "file": "fust.json",
+      "jobId": "company-x2csqb",
+      "slug": "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen-9",
+      "reason": "other-town"
     },
     {
       "file": "gesundheitszentrum-fricktal.json",
@@ -288,6 +829,12 @@
       "jobId": "gkb-d9aa8d946fdc",
       "slug": "responsable-de-service-maison-de-retraite-seora-laufenburg-h-f-gesundheitszentrum-fricktal-rheinfelden",
       "reason": "foreign:gesundheitszentrum-fricktal"
+    },
+    {
+      "file": "hornbach.json",
+      "jobId": "hornbach-152522",
+      "slug": "verkaufer-in-eisenwaren-werkzeuge-hornbach-sirnach",
+      "reason": "other-town"
     },
     {
       "file": "kanton-aargau.json",
@@ -956,6 +1503,12 @@
       "reason": "foreign:kanton-st-gallen"
     },
     {
+      "file": "kanton-gr.json",
+      "jobId": "kanton-gr-52bf8e0cfd90",
+      "slug": "apprendistato-come-fachmann-frau-betriebsunterhalt-cfc-werkdienst-kantonale-verwaltung-graubunden-scuol",
+      "reason": "other-town"
+    },
+    {
       "file": "kanton-st-gallen.json",
       "jobId": "kanton-st-gallen-07373521a860",
       "slug": "casa-giovanile-dei-pedagogi-sociali-80-90-kanton-aargau-aarau",
@@ -1442,6 +1995,162 @@
       "reason": "foreign:kanton-aargau"
     },
     {
+      "file": "kuhn-rikon.json",
+      "jobId": "kuhn-rikon-4edc9ba1b5a5",
+      "slug": "specialista-hr-m-w-d-80-100-klinik-schonberg-ag-gunten",
+      "reason": "other-town"
+    },
+    {
+      "file": "lidl-svizzera.json",
+      "jobId": "company-98tdrr",
+      "slug": "assistant-manager-m-f-d-80-100-payerne-lidl-svizzera-payerne",
+      "reason": "other-town"
+    },
+    {
+      "file": "lidl-svizzera.json",
+      "jobId": "company-98tdrr",
+      "slug": "gerant-adjoint-gerante-adjointe-m-w-d-80-100-payerne-lidl-svizzera-payerne",
+      "reason": "other-town"
+    },
+    {
+      "file": "lidl-svizzera.json",
+      "jobId": "company-98tdrr",
+      "slug": "stellvertretender-manager-m-f-d-80-100-payerne-lidl-svizzera-payerne",
+      "reason": "other-town"
+    },
+    {
+      "file": "mcdonald-s-switzerland.json",
+      "jobId": "mcdonald-s-switzerland-c833db5f88e7",
+      "slug": "coordinateur-coordinatrice-de-quart-mcdonald-s-switzerland-le-lignon",
+      "reason": "other-town"
+    },
+    {
+      "file": "mcdonald-s-switzerland.json",
+      "jobId": "mcdonald-s-switzerland-c833db5f88e7",
+      "slug": "coordinator-quarter-coordinator-mcdonald-s-switzerland-le-lignon",
+      "reason": "other-town"
+    },
+    {
+      "file": "mcdonald-s-switzerland.json",
+      "jobId": "mcdonald-s-switzerland-c833db5f88e7",
+      "slug": "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-le-lignon",
+      "reason": "other-town"
+    },
+    {
+      "file": "mcdonald-s-switzerland.json",
+      "jobId": "mcdonald-s-switzerland-c833db5f88e7",
+      "slug": "koordinator-viertelkoordinator-mcdonald-s-switzerland-le-lignon",
+      "reason": "other-town"
+    },
+    {
+      "file": "migros-ticino.json",
+      "jobId": "company-u2u2h3",
+      "slug": "fachverkaufer-in-food-migros-riehen-genossenschaft-migros-basel-riehen-7ikebj",
+      "reason": "other-town"
+    },
+    {
+      "file": "migros-ticino.json",
+      "jobId": "company-u2u2h3",
+      "slug": "specialist-vendor-in-food-migros-riehen-genossenschaft-migros-basel-riehen",
+      "reason": "other-town"
+    },
+    {
+      "file": "migros-ticino.json",
+      "jobId": "company-z66ikz",
+      "slug": "co-leader-r-psicoterapeuta-in-wepractice-bern",
+      "reason": "other-town"
+    },
+    {
+      "file": "migros-ticino.json",
+      "jobId": "company-z66ikz",
+      "slug": "co-leader-r-psychotherapist-in-wepractice-bern",
+      "reason": "other-town"
+    },
+    {
+      "file": "migros-ticino.json",
+      "jobId": "company-z66ikz",
+      "slug": "codirigeant-r-psychotherapeute-in-wepractice-bern",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-escholzmatt",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-zell-lu",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "delivery-in-letters-and-packages-die-schweizerische-post-lyss",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "delivery-in-letters-and-packages-die-schweizerische-post-murten",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "lettere-di-consegna-e-pacchetti-die-schweizerische-post-buchs-ag",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "lettere-di-consegna-e-pacchetti-die-schweizerische-post-interlaken",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "lettres-de-livraison-et-colis-die-schweizerische-post-interlaken",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "livraison-en-lettres-et-en-colis-die-schweizerische-post-lyss",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "livraison-en-lettres-et-en-colis-die-schweizerische-post-murten",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "mail-and-parcel-delivery-driver-die-schweizerische-post-escholzmatt",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-lyss",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-murten",
+      "reason": "other-town"
+    },
+    {
+      "file": "posta-svizzera-centro-regionale.json",
+      "jobId": "posta-svizzera-centro-regionale-e8ba4bebf157",
+      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-solothurn",
+      "reason": "other-town"
+    },
+    {
       "file": "sanatorium-kilchberg.json",
       "jobId": "sanatorium-kilchberg-27ac27e9eae8",
       "slug": "care-advisor-in-80-100-general-agency-berner-oberland-allianz-suisse-thun",
@@ -1790,6 +2499,150 @@
       "reason": "foreign:gkb"
     },
     {
+      "file": "spital-thurgau.json",
+      "jobId": "spital-thurgau-c89ee870610f",
+      "slug": "psicologo-nel-campo-della-forense-ambulance-kalchrain-spital-thurgau-stgag-munsterlingen",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-034a40157d62",
+      "slug": "fachfrau-fachmann-gesundheit-fachbereich-psychiatrie-60-80-spitex-ch-dietlikon",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-034a40157d62",
+      "slug": "specialist-health-department-psychiatry-60-80-spitex-glattal-dietlikon",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-034a40157d62",
+      "slug": "specialista-salute-psichiatria-60-80-spitex-glattal-dietlikon",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-034a40157d62",
+      "slug": "specialiste-departement-de-la-sante-psychiatrie-60-80-spitex-glattal-dietlikon",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten-ddfa5c4c",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten-e19bd9ab",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "fachfrau-mann-gesundheit-fage-cfc-40-100-spitex-mutschellen-reusstal-bremgarten-ea316b9e",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-06c2db03",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-562ae9d9",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-b46029c1",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "fachfrau-mann-gesundheit-fage-efz-40-100-spitex-ch-bremgarten-cdcc7d5b",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-59ec8420",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-78924ffb",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-c52a44a8",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "professional-health-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-e0f3b37b",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-09f5f374",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-11025f20",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-5881dbf9",
+      "reason": "other-town"
+    },
+    {
+      "file": "spitex-ch.json",
+      "jobId": "spitex-ch-a07022ffebfa",
+      "slug": "sante-professionnelle-fage-efz-40-100-spitex-mutschellen-reusstal-bremgarten-d4f2be0e",
+      "reason": "other-town"
+    },
+    {
       "file": "tschuggen.json",
       "jobId": "tschuggen-1d5e09482f0b",
       "slug": "general-care-nurse-eoc-ente-ospedaliero-cantonale-novaggio",
@@ -1884,6 +2737,30 @@
       "jobId": "upd-a67318c29a3f",
       "slug": "prisonniers-100-kanton-aargau-aarau-d35b52",
       "reason": "foreign:kanton-aargau"
+    },
+    {
+      "file": "visilabgroup-ch.json",
+      "jobId": "visilabgroup-ch-18b0f4905ae7",
+      "slug": "sales-finanza-previdenza-entrata-laterale-fisso-bonus-convit-giubiasco",
+      "reason": "other-town"
+    },
+    {
+      "file": "visilabgroup-ch.json",
+      "jobId": "visilabgroup-ch-18b0f4905ae7",
+      "slug": "umsatz-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco",
+      "reason": "other-town"
+    },
+    {
+      "file": "visilabgroup-ch.json",
+      "jobId": "visilabgroup-ch-18b0f4905ae7",
+      "slug": "ventes-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco",
+      "reason": "other-town"
+    },
+    {
+      "file": "volg-fenaco.json",
+      "jobId": "volg-fenaco-aa7d5122078c",
+      "slug": "venditore-m-f-d-volg-langenbruck",
+      "reason": "other-town"
     }
   ]
 }

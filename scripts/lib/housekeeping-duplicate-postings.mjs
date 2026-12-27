@@ -19,6 +19,15 @@
  * never removed here (same rule as `identicalPostingKey` in
  * `identical-posting-dedupe.mjs`).
  *
+ * A full workplace does not tell two vacancies of one employer apart either:
+ * FFS lists several at its Bern head office under one title, and each weekly
+ * pass removed some 500 adverts that the next crawl brought back, their
+ * addresses redirected to a twin meanwhile (#23573). Two adverts that one
+ * source numbers differently AND describes differently are distinct, whatever
+ * else they share. With the same words and numbers, or none to compare, the full
+ * workplace still proves a repost: punctuation, dates, times and counters do not
+ * count.
+ *
  * The newest `crawledAt` wins, as before.
  */
 import { mergeUrlKey } from './job-url-key.mjs';
@@ -58,6 +67,88 @@ export function housekeepingDuplicateKeys(job) {
   return keys;
 }
 
+/**
+ * A number under the six digits the shared URL key asks for (`…/offres/2544`,
+ * `…-im-service-1884`, `?jobid=1001`). Read here only: that key is persisted.
+ */
+function shortAdvertNumber({ pathname, search }) {
+  const number = pathname.replace(/\/+$/, '').match(/[/_-](\d{3,5})$/)?.[1]
+    ?? search.match(/[?&][\w-]*(?:id|job|nr)=(\d{3,5})(?:&|$)/i)?.[1];
+  return number ? `num:${number}` : null;
+}
+
+/** The number the source gives an advert, with the host that gives it; null when the URL has none. */
+function sourceAdvert(job) {
+  const url = String(job?.url || '');
+  const key = mergeUrlKey(url);
+  if (!key) return null;
+  try {
+    const parsed = new URL(url);
+    // `url:` is the whole address, not a number: two languages of one page differ there too.
+    const id = key.startsWith('url:') ? shortAdvertNumber(parsed) : key;
+    return id ? { host: parsed.host.toLowerCase().replace(/^www\./, ''), id } : null;
+  } catch {
+    return null;
+  }
+}
+
+// Matched on lower-case text without accents.
+const MONTH = '(?:january|february|march|april|may|june|july|august|september|october|november|december'
+  + '|januar|janner|februar|marz|mai|juni|juli|oktober|dezember'
+  + '|janvier|fevrier|mars|avril|juin|juillet|aout|septembre|octobre|novembre|decembre'
+  + '|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|dicembre'
+  + '|jan|feb|mar|apr|jun|jul|aug|sept?|oct|okt|nov|dec|dez)\\b\\.?';
+const WEEKDAY = '(?:\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday'
+  + '|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag'
+  + '|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche'
+  + '|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\\b,?\\s*(?:(?:den|le|il|the)\\s+)?)?';
+const COUNTED = '(?:views?|aufrufe|klicks?|clicks?|visualizzazioni|vues|consultations|applications?|applicants'
+  + '|bewerbungen|bewerber|candidatures?|candidati)';
+const DAY = '\\d{1,2}(?:\\.|er|st|nd|rd|th)?';
+
+/**
+ * What a crawl restamps on an unchanged advert: dates, times of day, ages and
+ * view or application counters. Every other number is content: a workload, a
+ * school cycle, a language level or a salary tells two vacancies apart.
+ */
+const CRAWL_STAMPS = [
+  `${WEEKDAY}\\b\\d{4}-\\d{2}-\\d{2}(?:t[\\d:.]+(?:z|[+-]\\d{2}:?\\d{2})?)?`,
+  `${WEEKDAY}\\b\\d{1,2}[./]\\d{1,2}[./](?:20)?\\d{2}\\b`,
+  `${WEEKDAY}\\b${DAY}\\s*${MONTH}(?:\\s+\\d{4}\\b)?`,
+  `${WEEKDAY}\\b${MONTH}\\s+(?:\\d{1,2}(?:st|nd|rd|th)?\\b,?\\s*)?\\d{4}\\b`,
+  '\\b\\d{1,2}:\\d{2}(?::\\d{2})?\\b',
+  '\\b(?:vor|il y a)\\s+\\d+\\s+(?:tagen?|stunden?|jours?|heures?)\\b',
+  '\\b\\d+\\s+(?:days? ago|hours? ago|giorni fa|ore fa)\\b',
+  `\\b\\d[\\d'’.,]*\\s*${COUNTED}\\b`,
+  `\\b${COUNTED}\\s*:\\s*\\d[\\d'’.,]*`,
+].map((source) => new RegExp(source, 'g'));
+
+/**
+ * The words and numbers of the text, without punctuation and crawl stamps. A
+ * source that also renumbers its adverts at every crawl would otherwise leave
+ * one more copy each night.
+ */
+function textOf(job) {
+  const text = String(job?.description || '')
+    .replace(/<[^>]*>|&#?\w+;/g, ' ')
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase();
+  return CRAWL_STAMPS.reduce((rest, stamp) => rest.replace(stamp, ' '), text)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .join(' ');
+}
+
+/** Two vacancies of one source: its numbers differ and so do the texts. */
+export function areDistinctSourceAdverts(a, b) {
+  const first = sourceAdvert(a);
+  const second = sourceAdvert(b);
+  if (!first || !second || first.host !== second.host || first.id === second.id) return false;
+  const texts = [textOf(a), textOf(b)];
+  return Boolean(texts[0] && texts[1]) && texts[0] !== texts[1];
+}
+
 function crawledAtMs(job) {
   return job?.crawledAt ? new Date(job.crawledAt).getTime() : 0;
 }
@@ -72,27 +163,32 @@ function crawledAtMs(job) {
  * @returns {{ kept: T[], removed: Array<{ loser: T, retained: T, duplicateKey: string }> }}
  */
 export function dropHousekeepingDuplicatePostings(jobs = []) {
-  const retainedByKey = new Map();
+  // A key holds one group per vacancy: distinct adverts share title and workplace.
+  const groupsByKey = new Map();
   const kept = [];
   const removed = [];
   for (const job of jobs) {
     const keys = housekeepingDuplicateKeys(job);
-    const prev = keys.map((key) => retainedByKey.get(key)).find(Boolean);
-    if (!prev) {
-      for (const key of keys) retainedByKey.set(key, job);
+    const group = keys.flatMap((key) => groupsByKey.get(key) ?? [])
+      .find(({ members }) => !members.some((member) => areDistinctSourceAdverts(member, job)));
+    const target = group ?? { retained: job, members: [] };
+    target.members.push(job);
+    for (const key of keys) {
+      const groups = groupsByKey.get(key) ?? [];
+      if (!groups.includes(target)) groupsByKey.set(key, [...groups, target]);
+    }
+    if (!group) {
       kept.push(job);
       continue;
     }
-    let retained = prev;
     let loser = job;
-    if (crawledAtMs(job) > crawledAtMs(prev)) {
-      const idx = kept.indexOf(prev);
+    if (crawledAtMs(job) > crawledAtMs(group.retained)) {
+      loser = group.retained;
+      const idx = kept.indexOf(loser);
       if (idx !== -1) kept[idx] = job;
-      retained = job;
-      loser = prev;
+      group.retained = job;
     }
-    for (const key of [...housekeepingDuplicateKeys(prev), ...keys]) retainedByKey.set(key, retained);
-    removed.push({ loser, retained, duplicateKey: titleCompanyLocationKey(loser) });
+    removed.push({ loser, retained: group.retained, duplicateKey: titleCompanyLocationKey(loser) });
   }
   return { kept, removed };
 }
