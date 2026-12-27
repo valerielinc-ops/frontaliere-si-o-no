@@ -29,7 +29,7 @@ export const CAREER_LANDING_IDS = [
   'stage-lugano',
   'contratti-lavoro-frontalieri',
 ] as const;
-export type CareerLandingId = (typeof CAREER_ROUTE_IDS)[number];
+export type CareerLandingId = (typeof CAREER_LANDING_IDS)[number];
 
 export const SCHOOL_COMPETITIONS_ID = 'concorsi-scolastici-ticino';
 export const CAREER_ROUTE_IDS = [...CAREER_LANDING_IDS, SCHOOL_COMPETITIONS_ID] as const;
