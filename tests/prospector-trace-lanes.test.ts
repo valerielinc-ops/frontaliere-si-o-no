@@ -126,6 +126,18 @@ describe('TRACE lanes', () => {
     }
   });
 
+  it('serves canton coverage and both sources across days with one aged slot', () => {
+    const queue = [
+      ...rows(20, 'dominant', { canton: 'ZH', firstSeenAt: daysAgo(180) }),
+      ...rows(1, 'quiet-canton', { canton: 'UR' }),
+      ...rows(1, 'quiet-source', { canton: 'ZH', sources: ['zefix'] }),
+    ];
+    const aged = Array.from({ length: 10 }, (_, day) => prioritizeTraceCandidates(queue, 3, now + day * DAY)[2]);
+    expect(aged.some(({ canton }) => canton === 'UR')).toBe(true);
+    expect(aged.some(({ sources }) => sources[0] === 'zefix')).toBe(true);
+    expect(aged.some(({ key }) => key.startsWith('dominant'))).toBe(true);
+  });
+
   it('reports the missing canton slots instead of exceeding the retry cap', () => {
     // 82 first attempts allow 20 retries, but the quota for 102 slots is 21.
     const queue = [...rows(82, 's', site), ...rows(200, 'rz', { ...attempted, canton: 'ZH' })];

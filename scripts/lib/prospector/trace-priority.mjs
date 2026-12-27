@@ -9,8 +9,8 @@
  *
  * Inside a bucket the order is the shared value score: expected vacancies x
  * canton x freshness x measured source yield. A missing signal is neutral, and
- * one slot in five goes to waiting candidates from still-uncovered cantons,
- * then to the longest-waiting candidates, source by source,
+ * one slot in five serves waiting candidates from uncovered cantons or the
+ * longest-waiting candidates, source by source,
  * so a low score delays a candidate without excluding it.
  *
  * Lanes sit on top of the buckets. A: the site is known, only the careers page
@@ -144,8 +144,9 @@ function compareWaiting(a, b) {
 }
 
 /**
- * An aged slot first serves an uncovered canton with a dated candidate.
- * After that, rotate sources daily and choose the oldest in each source.
+ * Give one of every five aged picks to source rotation. Stagger that pick by
+ * day so even a single-slot bucket serves both policies over successive runs.
+ * Start at a different source each time that single slot serves rotation.
  */
 function agedPicker(candidates, now) {
   const ordered = [...candidates].sort(compareWaiting);
@@ -161,10 +162,15 @@ function agedPicker(candidates, now) {
     }
   }
   const rotation = [...queues.keys()].sort().map((source) => queues.get(source));
-  let turn = Math.floor(now / 86_400_000);
+  const day = Math.floor(now / 86_400_000);
+  let agedTurn = day;
+  let turn = Math.floor(day / TRACE_AGED_EVERY);
   return (taken, coveredCantons) => {
-    for (const [canton, candidate] of cantonOldest) {
-      if (!coveredCantons.has(canton)) return candidate;
+    const tryCoverage = agedTurn++ % TRACE_AGED_EVERY !== 0;
+    if (tryCoverage) {
+      for (const [canton, candidate] of cantonOldest) {
+        if (!coveredCantons.has(canton)) return candidate;
+      }
     }
     for (let tried = 0; tried < rotation.length; tried += 1) {
       const queue = rotation[turn % rotation.length];
