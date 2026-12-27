@@ -399,6 +399,7 @@ describe('jobEditorialLanding', () => {
 
     expect(model.totalJobs).toBe(2);
     expect(model.internalLinks[0]).toEqual({ label: 'Concorsi pubblici Ticino', href: 'https://frontaliereticino.ch/concorsi-pubblici-lugano/' });
+    expect(model.internalLinks).toContainEqual({ label: 'Concorsi scolastici Ticino', href: 'https://frontaliereticino.ch/concorsi-scolastici-ticino/' });
   });
 
   it('closes a competition at midnight in Switzerland, not at midnight UTC', () => {

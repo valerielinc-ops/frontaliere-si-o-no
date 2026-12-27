@@ -180,5 +180,12 @@ describe('sibling build-plugins — EN/DE/FR sitemap entries reciprocal, x-defau
     await runCloseBundle(careerLandingsPlugin(tempRoot));
     const xml = fs.readFileSync(path.join(tempRoot, 'dist', 'sitemap-career-landings.xml'), 'utf-8');
     assertFullyReciprocalFourLocaleSitemap('sitemap-career-landings.xml', xml);
+    for (const route of [
+      '/concorsi-scolastici-ticino/', '/en/teaching-jobs-ticino/',
+      '/de/lehrerstellen-tessin/', '/fr/concours-enseignants-tessin/',
+    ]) {
+      expect(xml).toContain(`<loc>https://frontaliereticino.ch${route}</loc>`);
+      expect(fs.existsSync(path.join(tempRoot, 'dist', route, 'index.html'))).toBe(true);
+    }
   });
 });

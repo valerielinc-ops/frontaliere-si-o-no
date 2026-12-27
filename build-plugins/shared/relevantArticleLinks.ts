@@ -445,6 +445,7 @@ export const PROFESSION_LANDING_TOPICS: Record<string, LandingTopic> = {
 export const CAREER_LANDING_TOPICS: Record<string, LandingTopic> = {
   'agenzie-lavoro-lugano': { groups: ['agencies'] },
   'concorsi-pubblici-lugano': { groups: ['admin'], keywords: ['concorsi', 'concorso'] },
+  'concorsi-scolastici-ticino': { groups: ['education'], keywords: ['docenti', 'insegnamento', 'scolastici'] },
   'stage-lugano': { groups: ['internship'] },
   'contratti-lavoro-frontalieri': { groups: ['contracts'] },
 };

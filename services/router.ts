@@ -3002,7 +3002,8 @@ export function parsePath(pathname: string): ParseResult {
  }
 
  // AE-2 — Career quick-win landings (/agenzie-del-lavoro-lugano/,
- // /concorsi-pubblici-lugano/, /stage-lugano/, /contratti-lavoro-frontalieri/
+ // /concorsi-pubblici-lugano/, /concorsi-scolastici-ticino/, /stage-lugano/,
+ // /contratti-lavoro-frontalieri/
  // + locale variants). Same static-overlay + seoContentOutsideRoot contract
  // as the nursing landings; the plugin renders the editorial body outside
  // #root so the SPA doesn't replace it with a generic job-board view.
