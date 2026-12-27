@@ -319,8 +319,8 @@
     },
     "slugByLocale": {
       "it": "servizio-in-camera-dei-dipendenti-m-f-d-20-40-lavoro-serale-dalle-16-50-alle-20-00-universitats-kinderspital-17f4d516",
-      "en": "employee-room-service-m-f-d-20-40-evening-work-from-16-50-20-00-universitats-kinderspital-zurich-zurich",
-      "de": "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich",
+      "en": "employee-room-service-m-f-d-20-40-evening-work-from-16-50-20-00-universitats-kinderspital-zurich-zurich-6f91ea70",
+      "de": "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich-8767269d",
       "fr": "service-en-chambre-des-employes-h-f-d-20-40-travail-en-soiree-de-16-50-20-00-universitats-kinderspital-zurich-zurich"
     },
     "sector": "Sanità / Ospedali",
@@ -328,7 +328,9 @@
     "previousSlugs": [
       "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich-f3817749",
       "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich-8767269d",
-      "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich"
+      "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich",
+      "employee-room-service-m-f-d-20-40-evening-work-from-16-50-20-00-universitats-kinderspital-zurich-zurich",
+      "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -337,10 +339,12 @@
       ],
       "en": [
         "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich-8767269d",
-        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich"
+        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich",
+        "employee-room-service-m-f-d-20-40-evening-work-from-16-50-20-00-universitats-kinderspital-zurich-zurich"
       ],
       "de": [
-        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich-f3817749"
+        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich-f3817749",
+        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich"
       ],
       "fr": [
         "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich-8767269d",
@@ -355,10 +359,12 @@
       },
       "en": {
         "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich-8767269d": "ZH",
-        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich-f3817749": "ZH"
+        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich-f3817749": "ZH",
+        "employee-room-service-m-f-d-20-40-evening-work-from-16-50-20-00-universitats-kinderspital-zurich-zurich-6f91ea70": "ZH"
       },
       "de": {
-        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich-f3817749": "ZH"
+        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-kispi-zurich-f3817749": "ZH",
+        "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich-8767269d": "ZH"
       },
       "fr": {
         "mitarbeiterin-room-service-m-w-d-20-40-abendarbeit-von-16-50-20-00-universitats-kinderspital-zurich-zurich-8767269d": "ZH",
