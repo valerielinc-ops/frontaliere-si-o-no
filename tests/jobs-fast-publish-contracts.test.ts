@@ -4,6 +4,8 @@ import { EventEmitter } from "node:events";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { minifyHtml } from "../build-plugins/shared/htmlMinify";
+import { buildFlatBridgeFromSibling } from "../packages/articles/engine/flatHtmlRedirect";
 import {
   acquireFastLaneWritableBatch,
   deferFastShardHistoryCap,
@@ -14,6 +16,7 @@ import {
   loadLiveListedJobsXml,
   cacheFastShardHistory,
   canonicalPathsForFastLaneJob,
+  cantonHandoffIsLive,
   extractFirstPartyAssetUrls,
   fastLaneOfferRoutes,
   filterAssetDeferredOffers,
@@ -482,6 +485,25 @@ describe("jobs fast-publish writer admission", () => {
 });
 
 describe("jobs fast-publish offers whose address moved", () => {
+  it("requires the exact historic bridge and the same live posting on the new route", async () => {
+    const source = "/cerca-lavoro-giura/historic-offer/";
+    const target = "/cerca-lavoro-argovia/offer/";
+    const ownerId = "offer";
+    const canonical = "https://frontaliereticino.ch" + target;
+    const routes = [{ ownerId, source, target }];
+    const pages = new Map([
+      [source, minifyHtml(buildFlatBridgeFromSibling("", canonical))],
+      [target, minifyHtml(`<link rel="canonical" href="${canonical}"><script type="application/ld+json">{"@type":"JobPosting","identifier":{"value":"offer"}}</script>`)],
+    ]);
+    const readPage = async (route: string) => pages.get(route) ?? null;
+    await expect(cantonHandoffIsLive(routes, readPage)).resolves.toBe(true);
+
+    pages.set(target, pages.get(target)!.replace('"value":"offer"', '"value":"other"'));
+    await expect(cantonHandoffIsLive(routes, readPage)).resolves.toBe(false);
+    pages.delete(source);
+    await expect(cantonHandoffIsLive(routes, readPage)).resolves.toBe(false);
+  });
+
   const MOVED = 57;
   // The batch of 2026-12-25: 188 offers, 57 with a new address, from 15 employers.
   const candidates = Array.from({ length: 188 }, (_, i) => ({
