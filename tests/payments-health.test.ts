@@ -573,6 +573,7 @@ describe('checkout alerts', () => {
 
   it.each([
     { volume: 200, response: 'empty', expected: 'alert' },
+    { volume: 1001, response: 'empty', expected: 'alert' },
     { volume: 200, response: 'failed_card', expected: 'ok' },
     { volume: 200, response: 'card_registration', expected: 'alert' },
     { volume: 200, response: 'incomplete', expected: 'unknown' },
@@ -618,6 +619,7 @@ describe('checkout alerts', () => {
       },
     });
     expect(summary.checkoutSignals.typedCardAttempts).toBe(expected);
+    expect(pages).toBe(2);
     expect(historyCalls).toBe(volume < 200 ? 0 : response === 'failed_card' ? 2 : 1);
     expect(fixture.reportIssue.mock.calls.map(([issue]) => issue.title)).toEqual(expected === 'alert' ? [alertB] : []);
     expect(JSON.stringify(fixture.reportIssue.mock.calls)).not.toMatch(/fixture|\d/);

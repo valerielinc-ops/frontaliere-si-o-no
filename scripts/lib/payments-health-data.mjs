@@ -22,7 +22,9 @@ const json = (body, method) => ({
 });
 const validId = (value) => typeof value === 'string' && /^[A-Za-z0-9_-]{1,200}$/u.test(value);
 
-async function readCollection(firestore, collection, { date, fields }, nowMs, incomplete, windowMs = WINDOW_MS) {
+async function readCollection(
+  firestore, collection, { date, fields }, nowMs, incomplete, windowMs = WINDOW_MS, stopAfter = Infinity,
+) {
   const start = nowMs - windowMs;
   const structuredQuery = {
     select: { fields: [date, ...fields].map((fieldPath) => ({ fieldPath })) },
@@ -75,7 +77,7 @@ async function readCollection(firestore, collection, { date, fields }, nowMs, in
           delegated: provider === 'parent_service' && !session && !legacySession && !sumup,
         });
       }
-      if (documents.length <= PAGE_SIZE) return result;
+      if (result.length >= stopAfter || documents.length <= PAGE_SIZE) return result;
       const last = documents[PAGE_SIZE - 1];
       structuredQuery.startAt = {
         before: false,
@@ -95,14 +97,14 @@ export async function readPaymentRecords(firestore, nowMs, incomplete) {
     readCollection(firestore, collection, schema, nowMs, incomplete)))).flat();
 }
 
-// Separate creation window: edits to an existing order never count as a new opening.
+// Count only creations. Once the threshold is established, a full count is unnecessary.
 export async function countOpenedOrders(firestore, nowMs, incomplete) {
   let complete = true;
   const records = await readCollection(firestore, 'assisted_applications',
     { date: 'createdAt', fields: [] }, nowMs, (code) => {
       complete = false;
       incomplete(code.replace('firestore.assisted_applications.', 'firestore.checkout_openings.'));
-    }, CARD_ATTEMPT_WINDOW_MS);
+    }, CARD_ATTEMPT_WINDOW_MS, CARD_ATTEMPT_MIN_ORDERS);
   return complete ? records.length : null;
 }
 
