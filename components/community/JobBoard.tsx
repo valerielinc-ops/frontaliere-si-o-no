@@ -14242,7 +14242,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  )}
  <li>
  <a
- href={locale === 'it' ? '/' : `/${locale}/`}
+ href={buildPath({ activeTab: 'stats', statsSubTab: 'salary-compare' }, locale)}
  className="inline-flex items-center gap-2 text-xs text-subtle hover:text-accent transition-colors no-underline py-1"
  >
  <Calculator className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
