@@ -378,3 +378,76 @@ describe('fetchArticleOverlay — the url carries a bounded freshness key', () =
     void fn;
   });
 });
+
+// One article newer than the bundle used to download the complete index (twice),
+// although the recent window already carried that article.
+describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
+  beforeEach(() => { vi.restoreAllMocks(); });
+
+  const bundledIds = new Set(Array.from({ length: 15 }, (_, index) => `b${index}`));
+  const row = (id: string) => ({ id, title: id });
+  const recent = { total: 16, articles: [row('nuovo'), row('b0')] };
+  const full = { total: 17, articles: [row('nuovo'), row('b0'), row('fuori-finestra')] };
+
+  type FullReply = { status: number } | { body: unknown };
+
+  const stub = (
+    manifestCount: number,
+    opts: { window?: unknown; rotated?: FullReply; bare?: FullReply } = {},
+  ) => {
+    const fn = vi.fn((u: string) => {
+      const url = String(u);
+      const reply: FullReply = url.includes('/manifest.json')
+        ? { body: { counts: { swissArticles: manifestCount } } }
+        : url.includes('-full')
+          ? (url.includes('?v=') ? opts.rotated : opts.bare) ?? { body: full }
+          : { body: opts.window ?? recent };
+      return Promise.resolve(('status' in reply
+        ? { ok: false, status: reply.status }
+        : { ok: true, json: () => Promise.resolve(reply.body) }) as unknown as Response);
+    });
+    vi.stubGlobal('fetch', fn);
+    return fn;
+  };
+
+  const fullReads = (fn: ReturnType<typeof stub>) =>
+    fn.mock.calls.map(([url]) => String(url)).filter((url) => url.includes('-full'));
+  const overlay = (bundledCount = 15, ids: ReadonlySet<string> = bundledIds) =>
+    fetchArticleOverlay('svizzera', 'it', bundledCount, undefined, ids);
+
+  it('reads no full index when bundle plus the new rows of the window reach the corpus', async () => {
+    const fn = stub(16);
+    const out = await overlay();
+    expect(out.map((a) => a.id)).toEqual(['nuovo', 'b0']);
+    expect(fullReads(fn)).toEqual([]);
+  });
+
+  it('reads it when the manifest is ahead of bundle plus the new rows', async () => {
+    const fn = stub(17);
+    const out = await overlay();
+    expect(out.map((a) => a.id)).toContain('fuori-finestra');
+    expect(fullReads(fn)).toHaveLength(1);
+  });
+
+  it('reads it when the window only repeats the bundle and the manifest is ahead', async () => {
+    const fn = stub(16, { window: { total: 15, articles: [row('b0'), row('b1')] } });
+    await overlay();
+    expect(fullReads(fn)).toHaveLength(1);
+  });
+
+  it('reads the full index once, under its versioned URL', async () => {
+    const fn = stub(17);
+    await overlay();
+    expect(fullReads(fn)).toEqual([expect.stringMatching(/-full\.json\?v=\d+$/)]);
+  });
+
+  it.each([
+    ['fails', { status: 503 }],
+    ['is behind the expected total', { body: { total: 16, articles: [row('nuovo'), row('b0')] } }],
+  ] as const)('falls back to the bare URL when the versioned one %s', async (_label, rotated) => {
+    const fn = stub(17, { rotated });
+    const out = await overlay();
+    expect(out.map((a) => a.id)).toEqual(['nuovo', 'b0', 'fuori-finestra']);
+    expect(fullReads(fn)).toHaveLength(2);
+  });
+});
