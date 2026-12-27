@@ -69451,12 +69451,12 @@
     },
     {
       "id": "yellowshark-4fd8a1964cd8",
-      "slug": "informatiker-mit-projektverantwortung-m-w-100-brugg-ag-ag-yellowshark-ch",
+      "slug": "informatico-a-con-responsabilita-di-progetto-m-f-100-yellowshark-ag-brugg-ag-ag",
       "slugByLocale": {
         "de": "informatiker-mit-projektverantwortung-m-w-100-brugg-ag-ag-yellowshark-ch",
-        "it": "informatiker-mit-projektverantwortung-m-w-100-brugg-ag-ag-yellowshark-ch",
-        "en": "informatiker-mit-projektverantwortung-m-w-100-brugg-ag-ag-yellowshark-ch",
-        "fr": "informatiker-mit-projektverantwortung-m-w-100-brugg-ag-ag-yellowshark-ch"
+        "it": "informatico-a-con-responsabilita-di-progetto-m-f-100-yellowshark-ag-brugg-ag-ag",
+        "en": "computer-scientist-with-project-responsibility-m-f-100-yellowshark-ag-brugg-ag-ag",
+        "fr": "informatique-responsable-du-projet-h-f-100-yellowshark-ag-brugg-ag-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69518,7 +69518,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T10:19:53.650Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.650Z"
+      "firstSeenAt": "2026-12-27T10:19:53.650Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "informatiker-mit-projektverantwortung-m-w-100-brugg-ag-ag-yellowshark-ch"
+        ],
+        "en": [
+          "informatiker-mit-projektverantwortung-m-w-100-brugg-ag-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "informatiker-mit-projektverantwortung-m-w-100-brugg-ag-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-fdedb1fa5e74",
@@ -69604,12 +69615,12 @@
     },
     {
       "id": "yellowshark-6f26da492c83",
-      "slug": "automatiker-80-100-m-w-brugg-ag-ag-yellowshark-ch",
+      "slug": "automatico-80-100-m-f-yellowshark-ag-brugg-ag-ag",
       "slugByLocale": {
         "de": "automatiker-80-100-m-w-brugg-ag-ag-yellowshark-ch",
-        "it": "automatiker-80-100-m-w-brugg-ag-ag-yellowshark-ch",
-        "en": "automatiker-80-100-m-w-brugg-ag-ag-yellowshark-ch",
-        "fr": "automatiker-80-100-m-w-brugg-ag-ag-yellowshark-ch"
+        "it": "automatico-80-100-m-f-yellowshark-ag-brugg-ag-ag",
+        "en": "automatic-80-100-m-f-yellowshark-ag-brugg-ag-ag",
+        "fr": "automatique-80-100-h-f-yellowshark-ag-brugg-ag-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69671,16 +69682,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T10:19:53.628Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.628Z"
+      "firstSeenAt": "2026-12-27T10:19:53.628Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-80-100-m-w-brugg-ag-ag-yellowshark-ch"
+        ],
+        "en": [
+          "automatiker-80-100-m-w-brugg-ag-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "automatiker-80-100-m-w-brugg-ag-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-0c8ef5420732",
-      "slug": "servicetechniker-kaltetechnik-80-100-m-w-d-yellowshark-ag-rapperswil-sg",
+      "slug": "tecnologia-di-refrigerazione-del-tecnico-di-servizio-80-100-m-f-yellowshark-ag-rapperswil-sg-sg",
       "slugByLocale": {
         "de": "servicetechniker-kaltetechnik-80-100-m-w-rapperswil-sg-sg-yellowshark-ch",
-        "it": "servicetechniker-kaltetechnik-80-100-m-w-d-yellowshark-ag-rapperswil-sg",
-        "en": "servicetechniker-kaltetechnik-80-100-m-w-rapperswil-sg-sg-yellowshark-ch",
-        "fr": "servicetechniker-kaltetechnik-80-100-m-w-rapperswil-sg-sg-yellowshark-ch"
+        "it": "tecnologia-di-refrigerazione-del-tecnico-di-servizio-80-100-m-f-yellowshark-ag-rapperswil-sg-sg",
+        "en": "service-technician-refrigeration-technology-80-100-m-f-yellowshark-ag-rapperswil-sg-sg",
+        "fr": "technicien-de-service-technologie-de-refrigeration-80-100-h-f-yellowshark-ag-rapperswil-sg-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69726,10 +69748,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-kaltetechnik-80-100-m-w-rapperswil-sg-sg-yellowshark-ch",
+          "servicetechniker-kaltetechnik-80-100-m-w-d-yellowshark-ag-rapperswil-sg"
+        ],
+        "en": [
+          "servicetechniker-kaltetechnik-80-100-m-w-d-yellowshark-ag-rapperswil-sg",
           "servicetechniker-kaltetechnik-80-100-m-w-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "servicetechniker-kaltetechnik-80-100-m-w-d-yellowshark-ag-rapperswil-sg",
+          "servicetechniker-kaltetechnik-80-100-m-w-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "de": [
+          "servicetechniker-kaltetechnik-80-100-m-w-d-yellowshark-ag-rapperswil-sg"
         ]
       },
       "previousSlugs": [
+        "servicetechniker-kaltetechnik-80-100-m-w-d-yellowshark-ag-rapperswil-sg",
         "servicetechniker-kaltetechnik-80-100-m-w-rapperswil-sg-sg-yellowshark-ch"
       ],
       "salaryMin": 85000,
@@ -69754,12 +69789,12 @@
     },
     {
       "id": "yellowshark-9eab31c441f1",
-      "slug": "finanzbuchhalter-m-w-80-100-brugg-ag-ag-yellowshark-ch",
+      "slug": "contabilita-finanziaria-m-f-80-100-yellowshark-ag-brugg-ag-ag",
       "slugByLocale": {
         "de": "finanzbuchhalter-m-w-80-100-brugg-ag-ag-yellowshark-ch",
-        "it": "finanzbuchhalter-m-w-80-100-brugg-ag-ag-yellowshark-ch",
-        "en": "finanzbuchhalter-m-w-80-100-brugg-ag-ag-yellowshark-ch",
-        "fr": "finanzbuchhalter-m-w-80-100-brugg-ag-ag-yellowshark-ch"
+        "it": "contabilita-finanziaria-m-f-80-100-yellowshark-ag-brugg-ag-ag",
+        "en": "financial-accountants-m-f-80-100-yellowshark-ag-brugg-ag-ag",
+        "fr": "comptables-financiers-h-f-80-100-yellowshark-ag-brugg-ag-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69821,16 +69856,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T10:19:53.619Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.619Z"
+      "firstSeenAt": "2026-12-27T10:19:53.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "finanzbuchhalter-m-w-80-100-brugg-ag-ag-yellowshark-ch"
+        ],
+        "en": [
+          "finanzbuchhalter-m-w-80-100-brugg-ag-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "finanzbuchhalter-m-w-80-100-brugg-ag-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-598ae847dfd2",
-      "slug": "betriebselektriker-80-100-m-w-brugg-ag-ag-yellowshark-ch",
+      "slug": "elettricita-80-100-m-f-yellowshark-ag-brugg-ag-ag",
       "slugByLocale": {
         "de": "betriebselektriker-80-100-m-w-brugg-ag-ag-yellowshark-ch",
-        "it": "betriebselektriker-80-100-m-w-brugg-ag-ag-yellowshark-ch",
-        "en": "betriebselektriker-80-100-m-w-brugg-ag-ag-yellowshark-ch",
-        "fr": "betriebselektriker-80-100-m-w-brugg-ag-ag-yellowshark-ch"
+        "it": "elettricita-80-100-m-f-yellowshark-ag-brugg-ag-ag",
+        "en": "electricians-80-100-m-f-yellowshark-ag-brugg-ag-ag",
+        "fr": "electriciens-80-100-h-f-yellowshark-ag-brugg-ag-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69892,16 +69938,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T10:19:53.611Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.611Z"
+      "firstSeenAt": "2026-12-27T10:19:53.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebselektriker-80-100-m-w-brugg-ag-ag-yellowshark-ch"
+        ],
+        "en": [
+          "betriebselektriker-80-100-m-w-brugg-ag-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "betriebselektriker-80-100-m-w-brugg-ag-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-ca55af2236e4",
-      "slug": "it-system-administrator-m-w-80-100-muri-b-bern-be-yellowshark-ch",
+      "slug": "amministratore-di-sistema-it-m-f-80-100-yellowshark-ag-muri-b-bern-be",
       "slugByLocale": {
         "de": "it-system-administrator-m-w-80-100-muri-b-bern-be-yellowshark-ch",
-        "it": "it-system-administrator-m-w-80-100-muri-b-bern-be-yellowshark-ch",
+        "it": "amministratore-di-sistema-it-m-f-80-100-yellowshark-ag-muri-b-bern-be",
         "en": "it-system-administrator-m-w-80-100-muri-b-bern-be-yellowshark-ch",
-        "fr": "it-system-administrator-m-w-80-100-muri-b-bern-be-yellowshark-ch"
+        "fr": "administrateur-de-systeme-informatique-h-f-80-100-yellowshark-ag-muri-b-bern-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69963,16 +70020,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T10:19:53.611Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.611Z"
+      "firstSeenAt": "2026-12-27T10:19:53.611Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-system-administrator-m-w-80-100-muri-b-bern-be-yellowshark-ch"
+        ],
+        "fr": [
+          "it-system-administrator-m-w-80-100-muri-b-bern-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-a42e2c2d0246",
-      "slug": "servicetechniker-maschinensteuerungen-antriebe-m-w-d-80-100-yellowshark-ag-brugg-ag",
+      "slug": "servizio-tecnico-controllo-macchine-e-unita-m-f-80-100-yellowshark-ag-brugg-ag-ag",
       "slugByLocale": {
         "de": "servicetechniker-maschinensteuerungen-038-antriebe-m-w-80-100-brugg-ag-ag-yellowshark-ch",
-        "it": "servicetechniker-maschinensteuerungen-antriebe-m-w-d-80-100-yellowshark-ag-brugg-ag",
-        "en": "servicetechniker-maschinensteuerungen-038-antriebe-m-w-80-100-brugg-ag-ag-yellowshark-ch",
-        "fr": "servicetechniker-maschinensteuerungen-038-antriebe-m-w-80-100-brugg-ag-ag-yellowshark-ch"
+        "it": "servizio-tecnico-controllo-macchine-e-unita-m-f-80-100-yellowshark-ag-brugg-ag-ag",
+        "en": "service-technician-machine-controls-drives-m-f-80-100-yellowshark-ag-brugg-ag-ag",
+        "fr": "technicien-de-service-commandes-et-entrainements-de-machines-h-f-80-100-yellowshark-ag-brugg-ag-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70018,10 +70083,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-maschinensteuerungen-038-antriebe-m-w-80-100-brugg-ag-ag-yellowshark-ch",
+          "servicetechniker-maschinensteuerungen-antriebe-m-w-d-80-100-yellowshark-ag-brugg-ag"
+        ],
+        "en": [
+          "servicetechniker-maschinensteuerungen-antriebe-m-w-d-80-100-yellowshark-ag-brugg-ag",
           "servicetechniker-maschinensteuerungen-038-antriebe-m-w-80-100-brugg-ag-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "servicetechniker-maschinensteuerungen-antriebe-m-w-d-80-100-yellowshark-ag-brugg-ag",
+          "servicetechniker-maschinensteuerungen-038-antriebe-m-w-80-100-brugg-ag-ag-yellowshark-ch"
+        ],
+        "de": [
+          "servicetechniker-maschinensteuerungen-antriebe-m-w-d-80-100-yellowshark-ag-brugg-ag"
         ]
       },
       "previousSlugs": [
+        "servicetechniker-maschinensteuerungen-antriebe-m-w-d-80-100-yellowshark-ag-brugg-ag",
         "servicetechniker-maschinensteuerungen-038-antriebe-m-w-80-100-brugg-ag-ag-yellowshark-ch"
       ],
       "salaryMin": 80000,
@@ -70046,12 +70124,12 @@
     },
     {
       "id": "yellowshark-785aa98cdf9f",
-      "slug": "betriebsmechaniker-m-w-d-100-rapperswil-sg-sg-yellowshark-ch",
+      "slug": "meccanico-operativo-m-f-d-100-yellowshark-ag-rapperswil-sg-sg",
       "slugByLocale": {
         "de": "betriebsmechaniker-m-w-d-100-rapperswil-sg-sg-yellowshark-ch",
-        "it": "betriebsmechaniker-m-w-d-100-rapperswil-sg-sg-yellowshark-ch",
-        "en": "betriebsmechaniker-m-w-d-100-rapperswil-sg-sg-yellowshark-ch",
-        "fr": "betriebsmechaniker-m-w-d-100-rapperswil-sg-sg-yellowshark-ch"
+        "it": "meccanico-operativo-m-f-d-100-yellowshark-ag-rapperswil-sg-sg",
+        "en": "operational-mechanic-m-f-d-100-yellowshark-ag-rapperswil-sg-sg",
+        "fr": "mecanicien-operationnel-h-f-d-100-yellowshark-ag-rapperswil-sg-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70113,16 +70191,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T10:19:53.587Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.587Z"
+      "firstSeenAt": "2026-12-27T10:19:53.587Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmechaniker-m-w-d-100-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "en": [
+          "betriebsmechaniker-m-w-d-100-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "betriebsmechaniker-m-w-d-100-rapperswil-sg-sg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-06d4a0e07894",
-      "slug": "betriebsmechaniker-instandhaltung-100-m-w-brugg-be-be-yellowshark-ch",
+      "slug": "meccanica-operativa-manutenzione-100-m-f-yellowshark-ag-brugg-be-be",
       "slugByLocale": {
         "de": "betriebsmechaniker-instandhaltung-100-m-w-brugg-be-be-yellowshark-ch",
-        "it": "betriebsmechaniker-instandhaltung-100-m-w-brugg-be-be-yellowshark-ch",
-        "en": "betriebsmechaniker-instandhaltung-100-m-w-brugg-be-be-yellowshark-ch",
-        "fr": "betriebsmechaniker-instandhaltung-100-m-w-brugg-be-be-yellowshark-ch"
+        "it": "meccanica-operativa-manutenzione-100-m-f-yellowshark-ag-brugg-be-be",
+        "en": "operational-mechanics-maintenance-100-m-f-yellowshark-ag-brugg-be-be",
+        "fr": "mecanique-operationnelle-entretien-100-h-f-yellowshark-ag-brugg-be-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70184,16 +70273,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T10:19:53.583Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.583Z"
+      "firstSeenAt": "2026-12-27T10:19:53.583Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmechaniker-instandhaltung-100-m-w-brugg-be-be-yellowshark-ch"
+        ],
+        "en": [
+          "betriebsmechaniker-instandhaltung-100-m-w-brugg-be-be-yellowshark-ch"
+        ],
+        "fr": [
+          "betriebsmechaniker-instandhaltung-100-m-w-brugg-be-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-4ab39154e16c",
-      "slug": "techniker-elektronik-hf-fh-m-w-100-pfaffikon-zh-zh-yellowshark-ch",
+      "slug": "elettronica-tecnica-hf-fh-m-f-100-yellowshark-ag-pfaffikon-zh-zh",
       "slugByLocale": {
         "de": "techniker-elektronik-hf-fh-m-w-100-pfaffikon-zh-zh-yellowshark-ch",
-        "it": "techniker-elektronik-hf-fh-m-w-100-pfaffikon-zh-zh-yellowshark-ch",
-        "en": "techniker-elektronik-hf-fh-m-w-100-pfaffikon-zh-zh-yellowshark-ch",
-        "fr": "techniker-elektronik-hf-fh-m-w-100-pfaffikon-zh-zh-yellowshark-ch"
+        "it": "elettronica-tecnica-hf-fh-m-f-100-yellowshark-ag-pfaffikon-zh-zh",
+        "en": "technician-electronics-hf-fh-m-f-100-yellowshark-ag-pfaffikon-zh-zh",
+        "fr": "technicien-electronique-hf-fh-h-f-100-yellowshark-ag-pfaffikon-zh-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70255,16 +70355,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:19:53.537Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.537Z"
+      "firstSeenAt": "2026-12-27T10:19:53.537Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "techniker-elektronik-hf-fh-m-w-100-pfaffikon-zh-zh-yellowshark-ch"
+        ],
+        "en": [
+          "techniker-elektronik-hf-fh-m-w-100-pfaffikon-zh-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "techniker-elektronik-hf-fh-m-w-100-pfaffikon-zh-zh-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-3ce4bfe33061",
-      "slug": "gartner-neuanlagen-m-w-brugg-ag-ag-yellowshark-ch",
+      "slug": "giardini-nuovi-m-f-yellowshark-ag-brugg-ag-ag",
       "slugByLocale": {
         "de": "gartner-neuanlagen-m-w-brugg-ag-ag-yellowshark-ch",
-        "it": "gartner-neuanlagen-m-w-brugg-ag-ag-yellowshark-ch",
-        "en": "gartner-neuanlagen-m-w-brugg-ag-ag-yellowshark-ch",
-        "fr": "gartner-neuanlagen-m-w-brugg-ag-ag-yellowshark-ch"
+        "it": "giardini-nuovi-m-f-yellowshark-ag-brugg-ag-ag",
+        "en": "gardeners-new-m-f-yellowshark-ag-brugg-ag-ag",
+        "fr": "jardiniers-nouveau-h-f-yellowshark-ag-brugg-ag-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70326,7 +70437,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T10:19:53.481Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.481Z"
+      "firstSeenAt": "2026-12-27T10:19:53.481Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gartner-neuanlagen-m-w-brugg-ag-ag-yellowshark-ch"
+        ],
+        "en": [
+          "gartner-neuanlagen-m-w-brugg-ag-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "gartner-neuanlagen-m-w-brugg-ag-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-03b17d0a014f",
@@ -70430,12 +70552,12 @@
     },
     {
       "id": "yellowshark-d1fc66bef0a8",
-      "slug": "instandhaltungsspezialist-m-w-wangen-b-olten-so-yellowshark-ch",
+      "slug": "specialista-di-manutenzione-m-f-yellowshark-ag-wangen-b-olten-so",
       "slugByLocale": {
         "de": "instandhaltungsspezialist-m-w-wangen-b-olten-so-yellowshark-ch",
-        "it": "instandhaltungsspezialist-m-w-wangen-b-olten-so-yellowshark-ch",
-        "en": "instandhaltungsspezialist-m-w-wangen-b-olten-so-yellowshark-ch",
-        "fr": "instandhaltungsspezialist-m-w-wangen-b-olten-so-yellowshark-ch"
+        "it": "specialista-di-manutenzione-m-f-yellowshark-ag-wangen-b-olten-so",
+        "en": "maintenance-specialist-m-f-yellowshark-ag-wangen-b-olten-so",
+        "fr": "specialiste-de-la-maintenance-h-f-yellowshark-ag-wangen-b-olten-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70497,16 +70619,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:19:53.476Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.476Z"
+      "firstSeenAt": "2026-12-27T10:19:53.476Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "instandhaltungsspezialist-m-w-wangen-b-olten-so-yellowshark-ch"
+        ],
+        "en": [
+          "instandhaltungsspezialist-m-w-wangen-b-olten-so-yellowshark-ch"
+        ],
+        "fr": [
+          "instandhaltungsspezialist-m-w-wangen-b-olten-so-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-b17d02773147",
-      "slug": "sachbearbeiter-verkaufsinnendienst-bauwesen-m-w-80-100-rapperswil-sg-sg-yellowshark-ch",
+      "slug": "servizio-vendita-interno-costruzione-m-f-80-100-yellowshark-ag-rapperswil-sg-sg",
       "slugByLocale": {
         "de": "sachbearbeiter-verkaufsinnendienst-bauwesen-m-w-80-100-rapperswil-sg-sg-yellowshark-ch",
-        "it": "sachbearbeiter-verkaufsinnendienst-bauwesen-m-w-80-100-rapperswil-sg-sg-yellowshark-ch",
-        "en": "sachbearbeiter-verkaufsinnendienst-bauwesen-m-w-80-100-rapperswil-sg-sg-yellowshark-ch",
-        "fr": "sachbearbeiter-verkaufsinnendienst-bauwesen-m-w-80-100-rapperswil-sg-sg-yellowshark-ch"
+        "it": "servizio-vendita-interno-costruzione-m-f-80-100-yellowshark-ag-rapperswil-sg-sg",
+        "en": "in-house-sales-service-construction-m-f-80-100-yellowshark-ag-rapperswil-sg-sg",
+        "fr": "service-de-vente-interne-construction-h-f-80-100-yellowshark-ag-rapperswil-sg-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70568,16 +70701,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T10:19:53.471Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.471Z"
+      "firstSeenAt": "2026-12-27T10:19:53.471Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-verkaufsinnendienst-bauwesen-m-w-80-100-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "en": [
+          "sachbearbeiter-verkaufsinnendienst-bauwesen-m-w-80-100-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-verkaufsinnendienst-bauwesen-m-w-80-100-rapperswil-sg-sg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-9c7690f8144b",
-      "slug": "aussenhandelsfachmann-frau-100-yellowshark-ag-rapperswil-sg",
+      "slug": "specialista-in-commercio-estero-100-yellowshark-ag-rapperswil-sg-sg",
       "slugByLocale": {
         "de": "aussenhandelsfachmann-frau-100-rapperswil-sg-sg-yellowshark-ch",
-        "it": "aussenhandelsfachmann-frau-100-yellowshark-ag-rapperswil-sg",
-        "en": "aussenhandelsfachmann-frau-100-rapperswil-sg-sg-yellowshark-ch",
-        "fr": "aussenhandelsfachmann-frau-100-rapperswil-sg-sg-yellowshark-ch"
+        "it": "specialista-in-commercio-estero-100-yellowshark-ag-rapperswil-sg-sg",
+        "en": "foreign-trade-specialist-100-yellowshark-ag-rapperswil-sg-sg",
+        "fr": "specialiste-du-commerce-exterieur-100-yellowshark-ag-rapperswil-sg-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70623,10 +70767,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "aussenhandelsfachmann-frau-100-rapperswil-sg-sg-yellowshark-ch",
+          "aussenhandelsfachmann-frau-100-yellowshark-ag-rapperswil-sg"
+        ],
+        "en": [
+          "aussenhandelsfachmann-frau-100-yellowshark-ag-rapperswil-sg",
           "aussenhandelsfachmann-frau-100-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "aussenhandelsfachmann-frau-100-yellowshark-ag-rapperswil-sg",
+          "aussenhandelsfachmann-frau-100-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "de": [
+          "aussenhandelsfachmann-frau-100-yellowshark-ag-rapperswil-sg"
         ]
       },
       "previousSlugs": [
+        "aussenhandelsfachmann-frau-100-yellowshark-ag-rapperswil-sg",
         "aussenhandelsfachmann-frau-100-rapperswil-sg-sg-yellowshark-ch"
       ],
       "salaryMin": 85000,
@@ -70651,12 +70808,12 @@
     },
     {
       "id": "yellowshark-ccc97cd89bdf",
-      "slug": "werkzeugmacher-prazisionstechnik-80-100-m-w-brugg-be-be-yellowshark-ch",
+      "slug": "tecnologia-di-precisione-utensili-80-100-m-f-yellowshark-ag-brugg-be-be",
       "slugByLocale": {
         "de": "werkzeugmacher-prazisionstechnik-80-100-m-w-brugg-be-be-yellowshark-ch",
-        "it": "werkzeugmacher-prazisionstechnik-80-100-m-w-brugg-be-be-yellowshark-ch",
-        "en": "werkzeugmacher-prazisionstechnik-80-100-m-w-brugg-be-be-yellowshark-ch",
-        "fr": "werkzeugmacher-prazisionstechnik-80-100-m-w-brugg-be-be-yellowshark-ch"
+        "it": "tecnologia-di-precisione-utensili-80-100-m-f-yellowshark-ag-brugg-be-be",
+        "en": "toolmaker-precision-technology-80-100-m-f-yellowshark-ag-brugg-be-be",
+        "fr": "technologie-de-precision-d-outil-80-100-h-f-yellowshark-ag-brugg-be-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70718,16 +70875,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T10:19:53.447Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.447Z"
+      "firstSeenAt": "2026-12-27T10:19:53.447Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "werkzeugmacher-prazisionstechnik-80-100-m-w-brugg-be-be-yellowshark-ch"
+        ],
+        "en": [
+          "werkzeugmacher-prazisionstechnik-80-100-m-w-brugg-be-be-yellowshark-ch"
+        ],
+        "fr": [
+          "werkzeugmacher-prazisionstechnik-80-100-m-w-brugg-be-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-93d952ebf645",
-      "slug": "collaboratore-trice-kundendienst-m-w-d-80-100-yellowshark-ag-muri-b-bern",
+      "slug": "addetto-a-al-servizio-clienti-m-f-80-100-yellowshark-ag-muri-b-bern-be",
       "slugByLocale": {
         "de": "mitarbeiter-kundendienst-m-w-80-100-muri-b-bern-be-yellowshark-ch",
-        "it": "collaboratore-trice-kundendienst-m-w-d-80-100-yellowshark-ag-muri-b-bern",
-        "en": "mitarbeiter-kundendienst-m-w-80-100-muri-b-bern-be-yellowshark-ch",
-        "fr": "mitarbeiter-kundendienst-m-w-80-100-muri-b-bern-be-yellowshark-ch"
+        "it": "addetto-a-al-servizio-clienti-m-f-80-100-yellowshark-ag-muri-b-bern-be",
+        "en": "employee-customer-service-m-f-80-100-yellowshark-ag-muri-b-bern-be",
+        "fr": "service-a-la-clientele-des-employes-h-f-80-100-yellowshark-ag-muri-b-bern-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70773,10 +70941,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-kundendienst-m-w-80-100-muri-b-bern-be-yellowshark-ch",
+          "collaboratore-trice-kundendienst-m-w-d-80-100-yellowshark-ag-muri-b-bern"
+        ],
+        "en": [
+          "collaboratore-trice-kundendienst-m-w-d-80-100-yellowshark-ag-muri-b-bern",
           "mitarbeiter-kundendienst-m-w-80-100-muri-b-bern-be-yellowshark-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-kundendienst-m-w-d-80-100-yellowshark-ag-muri-b-bern",
+          "mitarbeiter-kundendienst-m-w-80-100-muri-b-bern-be-yellowshark-ch"
+        ],
+        "de": [
+          "collaboratore-trice-kundendienst-m-w-d-80-100-yellowshark-ag-muri-b-bern"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-kundendienst-m-w-d-80-100-yellowshark-ag-muri-b-bern",
         "mitarbeiter-kundendienst-m-w-80-100-muri-b-bern-be-yellowshark-ch"
       ],
       "salaryMin": 75000,
@@ -70801,12 +70982,12 @@
     },
     {
       "id": "yellowshark-1a986007d73e",
-      "slug": "sachbearbeiter-verkaufsinnendienst-m-w-rapperswil-sg-sg-yellowshark-ch",
+      "slug": "servizio-interno-di-vendita-personale-m-f-yellowshark-ag-rapperswil-sg-sg",
       "slugByLocale": {
         "de": "sachbearbeiter-verkaufsinnendienst-m-w-rapperswil-sg-sg-yellowshark-ch",
-        "it": "sachbearbeiter-verkaufsinnendienst-m-w-rapperswil-sg-sg-yellowshark-ch",
-        "en": "sachbearbeiter-verkaufsinnendienst-m-w-rapperswil-sg-sg-yellowshark-ch",
-        "fr": "sachbearbeiter-verkaufsinnendienst-m-w-rapperswil-sg-sg-yellowshark-ch"
+        "it": "servizio-interno-di-vendita-personale-m-f-yellowshark-ag-rapperswil-sg-sg",
+        "en": "personnel-sales-interior-service-m-f-yellowshark-ag-rapperswil-sg-sg",
+        "fr": "service-interieur-des-ventes-de-personnel-h-f-yellowshark-ag-rapperswil-sg-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -70868,7 +71049,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:19:53.409Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.409Z"
+      "firstSeenAt": "2026-12-27T10:19:53.409Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-verkaufsinnendienst-m-w-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "en": [
+          "sachbearbeiter-verkaufsinnendienst-m-w-rapperswil-sg-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-verkaufsinnendienst-m-w-rapperswil-sg-sg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-389eb57d1dff",
@@ -70959,12 +71151,12 @@
     },
     {
       "id": "yellowshark-978271f3bc2e",
-      "slug": "technischer-kundenberater-m-w-d-brugg-ag-ag-yellowshark-ch",
+      "slug": "consigliere-tecnico-del-cliente-m-f-d-yellowshark-ag-brugg-ag-ag",
       "slugByLocale": {
         "de": "technischer-kundenberater-m-w-d-brugg-ag-ag-yellowshark-ch",
-        "it": "technischer-kundenberater-m-w-d-brugg-ag-ag-yellowshark-ch",
-        "en": "technischer-kundenberater-m-w-d-brugg-ag-ag-yellowshark-ch",
-        "fr": "technischer-kundenberater-m-w-d-brugg-ag-ag-yellowshark-ch"
+        "it": "consigliere-tecnico-del-cliente-m-f-d-yellowshark-ag-brugg-ag-ag",
+        "en": "technical-customer-advisor-m-f-d-yellowshark-ag-brugg-ag-ag",
+        "fr": "conseiller-technique-client-h-f-d-yellowshark-ag-brugg-ag-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71026,16 +71218,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:19:53.373Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.373Z"
+      "firstSeenAt": "2026-12-27T10:19:53.373Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-kundenberater-m-w-d-brugg-ag-ag-yellowshark-ch"
+        ],
+        "en": [
+          "technischer-kundenberater-m-w-d-brugg-ag-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "technischer-kundenberater-m-w-d-brugg-ag-ag-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-236e075e7327",
-      "slug": "sachbearbeiter-export-m-w-80-100-frauenfeld-tg-yellowshark-ch",
+      "slug": "agente-di-esportazione-m-f-80-100-yellowshark-ag-frauenfeld-tg",
       "slugByLocale": {
         "de": "sachbearbeiter-export-m-w-80-100-frauenfeld-tg-yellowshark-ch",
-        "it": "sachbearbeiter-export-m-w-80-100-frauenfeld-tg-yellowshark-ch",
+        "it": "agente-di-esportazione-m-f-80-100-yellowshark-ag-frauenfeld-tg",
         "en": "sachbearbeiter-export-m-w-80-100-frauenfeld-tg-yellowshark-ch",
-        "fr": "sachbearbeiter-export-m-w-80-100-frauenfeld-tg-yellowshark-ch"
+        "fr": "agent-d-exportation-h-f-80-100-yellowshark-ag-frauenfeld-tg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71097,16 +71300,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T10:19:53.345Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:19:53.345Z"
+      "firstSeenAt": "2026-12-27T10:19:53.345Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-export-m-w-80-100-frauenfeld-tg-yellowshark-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-export-m-w-80-100-frauenfeld-tg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-569877e09452",
-      "slug": "projektverantwortliche-r-per-stromschieneninstallationen-in-der-romandie-m-w-d-100-yellowshark-ag-oensingen",
+      "slug": "responsabile-di-progetto-per-installazioni-di-sistemi-di-sbarre-conduttrici-nella-svizzera-romanda-m-f-100-yellowshark",
       "slugByLocale": {
         "de": "projektverantwortliche-r-fur-stromschieneninstallationen-in-der-romandie-m-w-100-oensingen",
-        "it": "projektverantwortliche-r-per-stromschieneninstallationen-in-der-romandie-m-w-d-100-yellowshark-ag-oensingen",
-        "en": "projektverantwortliche-r-fur-stromschieneninstallationen-in-der-romandie-m-w-100-oensingen",
-        "fr": "projektverantwortliche-r-fur-stromschieneninstallationen-in-der-romandie-m-w-100-oensingen"
+        "it": "responsabile-di-progetto-per-installazioni-di-sistemi-di-sbarre-conduttrici-nella-svizzera-romanda-m-f-100-yellowshark",
+        "en": "project-manager-for-power-rail-installations-in-the-romandie-m-f-100-yellowshark-ag-oensingen-so",
+        "fr": "directeur-de-projet-pour-les-installations-de-chemins-de-fer-dans-la-romandie-h-f-100-yellowshark-ag-oensingen-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71153,10 +71364,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektverantwortliche-r-fur-stromschieneninstallationen-in-der-romandie-m-w-100-oensingen",
+          "projektverantwortliche-r-per-stromschieneninstallationen-in-der-romandie-m-w-d-100-yellowshark-ag-oensingen"
+        ],
+        "en": [
+          "projektverantwortliche-r-per-stromschieneninstallationen-in-der-romandie-m-w-d-100-yellowshark-ag-oensingen",
           "projektverantwortliche-r-fur-stromschieneninstallationen-in-der-romandie-m-w-100-oensingen"
+        ],
+        "fr": [
+          "projektverantwortliche-r-per-stromschieneninstallationen-in-der-romandie-m-w-d-100-yellowshark-ag-oensingen",
+          "projektverantwortliche-r-fur-stromschieneninstallationen-in-der-romandie-m-w-100-oensingen"
+        ],
+        "de": [
+          "projektverantwortliche-r-per-stromschieneninstallationen-in-der-romandie-m-w-d-100-yellowshark-ag-oensingen"
         ]
       },
       "previousSlugs": [
+        "projektverantwortliche-r-per-stromschieneninstallationen-in-der-romandie-m-w-d-100-yellowshark-ag-oensingen",
         "projektverantwortliche-r-fur-stromschieneninstallationen-in-der-romandie-m-w-100-oensingen"
       ],
       "salaryMin": 95000,
@@ -71185,7 +71409,7 @@
         "de": "it-cloud-und-digital-workplace-engineer-m-w-80-100-bern-be-yellowshark-ch",
         "it": "it-cloud-e-digital-workplace-ingegnere-m-w-d-80-100-yellowshark-ag-bern",
         "en": "it-cloud-und-digital-workplace-engineer-m-w-80-100-bern-be-yellowshark-ch",
-        "fr": "it-cloud-und-digital-workplace-engineer-m-w-80-100-bern-be-yellowshark-ch"
+        "fr": "ingenieur-e-it-cloud-et-environnement-de-travail-numerique-h-f-80-100-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71234,6 +71458,9 @@
       "previousSlugsByLocale": {
         "it": [
           "it-cloud-und-digital-workplace-engineer-m-w-80-100-bern-be-yellowshark-ch"
+        ],
+        "fr": [
+          "it-cloud-und-digital-workplace-engineer-m-w-80-100-bern-be-yellowshark-ch"
         ]
       },
       "previousSlugs": [
@@ -71260,12 +71487,12 @@
     },
     {
       "id": "yellowshark-0b7ae3de843f",
-      "slug": "internationaler-servicetechniker-im-maschinenbau-m-w-d-100-yellowshark-ag-wil-sg",
+      "slug": "tecnico-di-servizio-internazionale-in-ingegneria-meccanica-m-f-100-yellowshark-ag-wil-sg-sg",
       "slugByLocale": {
         "de": "internationaler-servicetechniker-im-maschinenbau-m-w-100-wil-sg-sg-yellowshark-ch",
-        "it": "internationaler-servicetechniker-im-maschinenbau-m-w-d-100-yellowshark-ag-wil-sg",
-        "en": "internationaler-servicetechniker-im-maschinenbau-m-w-100-wil-sg-sg-yellowshark-ch",
-        "fr": "internationaler-servicetechniker-im-maschinenbau-m-w-100-wil-sg-sg-yellowshark-ch"
+        "it": "tecnico-di-servizio-internazionale-in-ingegneria-meccanica-m-f-100-yellowshark-ag-wil-sg-sg",
+        "en": "international-service-technician-in-mechanical-engineering-m-f-100-yellowshark-ag-wil-sg-sg",
+        "fr": "technicien-de-service-international-en-genie-mecanique-h-f-100-yellowshark-ag-wil-sg-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -71312,10 +71539,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "internationaler-servicetechniker-im-maschinenbau-m-w-100-wil-sg-sg-yellowshark-ch",
+          "internationaler-servicetechniker-im-maschinenbau-m-w-d-100-yellowshark-ag-wil-sg"
+        ],
+        "en": [
+          "internationaler-servicetechniker-im-maschinenbau-m-w-d-100-yellowshark-ag-wil-sg",
           "internationaler-servicetechniker-im-maschinenbau-m-w-100-wil-sg-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "internationaler-servicetechniker-im-maschinenbau-m-w-d-100-yellowshark-ag-wil-sg",
+          "internationaler-servicetechniker-im-maschinenbau-m-w-100-wil-sg-sg-yellowshark-ch"
+        ],
+        "de": [
+          "internationaler-servicetechniker-im-maschinenbau-m-w-d-100-yellowshark-ag-wil-sg"
         ]
       },
       "previousSlugs": [
+        "internationaler-servicetechniker-im-maschinenbau-m-w-d-100-yellowshark-ag-wil-sg",
         "internationaler-servicetechniker-im-maschinenbau-m-w-100-wil-sg-sg-yellowshark-ch"
       ],
       "salaryMin": 85000,

@@ -798,10 +798,10 @@
     },
     {
       "id": "planzer-6d09c8171ed7",
-      "slug": "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen",
+      "slug": "vice-responsabile-del-turno-di-movimentazione-serale-m-f-d-planzer-seewen",
       "slugByLocale": {
         "de": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
-        "it": "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen",
+        "it": "vice-responsabile-del-turno-di-movimentazione-serale-m-f-d-planzer-seewen",
         "en": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
         "fr": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
       },
@@ -869,10 +869,21 @@
       "firstSeenAt": "2026-12-27T09:49:27.578Z",
       "previousSlugsByLocale": {
         "it": [
-          "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
+          "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
+          "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen"
+        ],
+        "en": [
+          "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen"
+        ],
+        "de": [
+          "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen"
+        ],
+        "fr": [
+          "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen"
         ]
       },
       "previousSlugs": [
+        "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen",
         "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
       ]
     },

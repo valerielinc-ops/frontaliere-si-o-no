@@ -92,12 +92,12 @@
     },
     {
       "id": "seco-jobroom-c6ee44f8-b6c1-44f3-920d-5fd6209ceab6",
-      "slug": "elektriker-in-collardi-visp-c6ee44f8",
+      "slug": "elettricista-collardi-visp-c6ee44f8",
       "slugByLocale": {
         "de": "elektriker-in-collardi-visp-c6ee44f8",
-        "it": "elektriker-in-collardi-visp-c6ee44f8",
-        "en": "elektriker-in-collardi-visp-c6ee44f8",
-        "fr": "elektriker-in-collardi-visp-c6ee44f8"
+        "it": "elettricista-collardi-visp-c6ee44f8",
+        "en": "electrician-collardi-visp-c6ee44f8",
+        "fr": "electricien-ne-collardi-visp-c6ee44f8"
       },
       "slugDisambiguator": "c6ee44f8",
       "company": "Collardi",
@@ -164,7 +164,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-27T11:01:55.105Z",
-      "translationHoldSince": "2026-12-27T11:05:19.060Z"
+      "translationHoldReleasedAt": "2026-12-27T17:11:19.926Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektriker-in-collardi-visp-c6ee44f8"
+        ],
+        "en": [
+          "elektriker-in-collardi-visp-c6ee44f8"
+        ],
+        "fr": [
+          "elektriker-in-collardi-visp-c6ee44f8"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-e7361063-c31f-4299-bfb8-083905510182",
@@ -249,12 +260,12 @@
     },
     {
       "id": "seco-jobroom-fdecc09f-bc99-41d8-be43-2df0abebddd9",
-      "slug": "monteur-de-plafonds-h-f-collardi-chur-fdecc09f",
+      "slug": "montaggio-a-soffitto-m-f-collardi-chur-fdecc09f",
       "slugByLocale": {
         "fr": "monteur-de-plafonds-h-f-collardi-chur-fdecc09f",
-        "it": "monteur-de-plafonds-h-f-collardi-chur-fdecc09f",
-        "en": "monteur-de-plafonds-h-f-collardi-chur-fdecc09f",
-        "de": "monteur-de-plafonds-h-f-collardi-chur-fdecc09f"
+        "it": "montaggio-a-soffitto-m-f-collardi-chur-fdecc09f",
+        "en": "ceiling-mount-m-f-collardi-chur-fdecc09f",
+        "de": "deckenhalter-m-w-collardi-chur-fdecc09f"
       },
       "slugDisambiguator": "fdecc09f",
       "company": "Collardi",
@@ -321,7 +332,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-27T11:01:55.105Z",
-      "translationHoldSince": "2026-12-27T11:05:19.060Z"
+      "translationHoldReleasedAt": "2026-12-27T17:11:19.926Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-de-plafonds-h-f-collardi-chur-fdecc09f"
+        ],
+        "en": [
+          "monteur-de-plafonds-h-f-collardi-chur-fdecc09f"
+        ],
+        "de": [
+          "monteur-de-plafonds-h-f-collardi-chur-fdecc09f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-1b7d41a7-72a0-421f-9d55-1f9ca7f25ca8",
@@ -402,12 +424,12 @@
     },
     {
       "id": "seco-jobroom-501b78b7-58ba-4441-9dcb-2b9183e7c666",
-      "slug": "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
+      "slug": "tecnico-a-degli-impianti-responsabile-di-progetto-hlks-100-mw-excellent-personaldienstleistungen-ag-termine-501b78b7",
       "slugByLocale": {
         "de": "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine-501b78b7",
-        "it": "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
-        "en": "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine-501b78b7",
-        "fr": "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine-501b78b7"
+        "it": "tecnico-a-degli-impianti-responsabile-di-progetto-hlks-100-mw-excellent-personaldienstleistungen-ag-termine-501b78b7",
+        "en": "building-services-technician-project-manager-hvac-100-mw-excellent-personaldienstleistungen-ag-termine-501b78b7",
+        "fr": "technicien-ne-du-batiment-chef-fe-de-projet-cvcs-100-mw-excellent-personaldienstleistungen-ag-termine-501b78b7"
       },
       "slugDisambiguator": "501b78b7",
       "company": "Excellent Personaldienstleistungen AG",
@@ -461,22 +483,29 @@
       "previousSlugsByLocale": {
         "it": [
           "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-501b78b7",
-          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine"
+          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
+          "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine"
         ],
         "en": [
+          "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
           "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
-          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-501b78b7"
+          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-501b78b7",
+          "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine-501b78b7"
         ],
         "de": [
+          "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
           "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
           "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-501b78b7"
         ],
         "fr": [
+          "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
           "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
-          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-501b78b7"
+          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-501b78b7",
+          "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine-501b78b7"
         ]
       },
       "previousSlugs": [
+        "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
         "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-501b78b7",
         "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine"
       ],
@@ -497,7 +526,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-27T11:05:19.060Z"
+      "translationHoldReleasedAt": "2026-12-27T17:11:19.926Z"
     },
     {
       "id": "seco-jobroom-729936eb-e9fa-4646-aa68-8364abe3ca81",
@@ -677,12 +706,12 @@
     },
     {
       "id": "seco-jobroom-7c38933d-f194-4c32-9722-671da5b00fe6",
-      "slug": "carreleur-h-f-collardi-visp-7c38933d",
+      "slug": "carver-m-f-collardi-visp-7c38933d",
       "slugByLocale": {
         "fr": "carreleur-h-f-collardi-visp-7c38933d",
-        "it": "carreleur-h-f-collardi-visp-7c38933d",
+        "it": "carver-m-f-collardi-visp-7c38933d",
         "en": "carreleur-h-f-collardi-visp-7c38933d",
-        "de": "carreleur-h-f-collardi-visp-7c38933d"
+        "de": "carver-m-w-collardi-visp-7c38933d"
       },
       "slugDisambiguator": "7c38933d",
       "company": "Collardi",
@@ -749,16 +778,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-27T11:01:55.105Z",
-      "translationHoldSince": "2026-12-27T11:05:19.060Z"
+      "translationHoldReleasedAt": "2026-12-27T17:11:19.926Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "carreleur-h-f-collardi-visp-7c38933d"
+        ],
+        "de": [
+          "carreleur-h-f-collardi-visp-7c38933d"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-a0a3e7bd-7e43-4e96-a749-31827154007e",
-      "slug": "bauleiter-100-m-w-d-adecco-brig",
+      "slug": "manager-di-costruzione-100-m-f-d-adecco-brig-a0a3e7bd",
       "slugByLocale": {
-        "de": "bauleiter-100-m-w-d-adecco-brig-a0a3e7bd",
-        "it": "bauleiter-100-m-w-d-adecco-brig",
-        "en": "bauleiter-100-m-w-d-adecco-brig-a0a3e7bd",
-        "fr": "bauleiter-100-m-w-d-adecco-brig-a0a3e7bd"
+        "de": "bauleiter-100-m-w-d-adecco-brig",
+        "it": "manager-di-costruzione-100-m-f-d-adecco-brig-a0a3e7bd",
+        "en": "construction-manager-100-m-f-d-adecco-brig-a0a3e7bd",
+        "fr": "directeur-de-construction-100-h-f-d-adecco-brig-a0a3e7bd"
       },
       "slugDisambiguator": "a0a3e7bd",
       "company": "Adecco",
@@ -810,10 +847,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bauleiter-100-m-w-d-adecco-brig-a0a3e7bd",
+          "bauleiter-100-m-w-d-adecco-brig"
+        ],
+        "en": [
+          "bauleiter-100-m-w-d-adecco-brig",
+          "bauleiter-100-m-w-d-adecco-brig-a0a3e7bd"
+        ],
+        "de": [
+          "bauleiter-100-m-w-d-adecco-brig-a0a3e7bd"
+        ],
+        "fr": [
+          "bauleiter-100-m-w-d-adecco-brig",
           "bauleiter-100-m-w-d-adecco-brig-a0a3e7bd"
         ]
       },
       "previousSlugs": [
+        "bauleiter-100-m-w-d-adecco-brig",
         "bauleiter-100-m-w-d-adecco-brig-a0a3e7bd"
       ],
       "salaryMin": 80000,
@@ -14047,9 +14097,9 @@
     },
     {
       "id": "seco-jobroom-6b5b631b-c54a-487a-825a-856d7f172544",
-      "slug": "venditore-venditore-m-f-d-volg-detailhandels-ag-untervaz-7ec3d01b2a",
+      "slug": "venditore-m-w-d-volg-detailhandels-ag-untervaz",
       "slugByLocale": {
-        "it": "venditore-venditore-m-f-d-volg-detailhandels-ag-untervaz-7ec3d01b2a",
+        "it": "venditore-m-w-d-volg-detailhandels-ag-untervaz",
         "en": "seller-seller-m-f-d-volg-detailhandels-ag-untervaz-6b5b631b",
         "de": "verkauferin-verkaufer-w-m-d-volg-detailhandels-ag-untervaz-6b5b631b",
         "fr": "vendeur-vendeur-h-f-d-volg-detailhandels-ag-untervaz-6b5b631b"
@@ -14110,7 +14160,7 @@
         "it": [
           "verkauferin-verkaufer-w-m-d-volg-detailhandels-ag-untervaz-6b5b631b",
           "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-untervaz",
-          "venditore-m-w-d-volg-detailhandels-ag-untervaz"
+          "venditore-venditore-m-f-d-volg-detailhandels-ag-untervaz-7ec3d01b2a"
         ],
         "en": [
           "venditore-m-w-d-volg-detailhandels-ag-untervaz",
@@ -45308,12 +45358,12 @@
     },
     {
       "id": "seco-jobroom-6845e97f-ad89-47ae-b7b6-2b61e3e15be9",
-      "slug": "dipl-expertin-experte-intensivpflege-nds-hf-a-pensum-nach-absprache-hirslanden-6845e97f",
+      "slug": "dipl-expert-expert-intensive-care-nds-hf-a-pensum-per-accordo-hirslanden-ag-betten-6845e97f",
       "slugByLocale": {
         "de": "dipl-expertin-experte-intensivpflege-nds-hf-a-pensum-nach-absprache-hirslanden-6845e97f",
-        "it": "dipl-expertin-experte-intensivpflege-nds-hf-a-pensum-nach-absprache-hirslanden-6845e97f",
-        "en": "dipl-expertin-experte-intensivpflege-nds-hf-a-pensum-nach-absprache-hirslanden-6845e97f",
-        "fr": "dipl-expertin-experte-intensivpflege-nds-hf-a-pensum-nach-absprache-hirslanden-6845e97f"
+        "it": "dipl-expert-expert-intensive-care-nds-hf-a-pensum-per-accordo-hirslanden-ag-betten-6845e97f",
+        "en": "dipl-expert-expert-intensive-care-nds-hf-a-pensum-by-arrangement-hirslanden-ag-betten-6845e97f",
+        "fr": "dipl-expert-expert-soins-intensifs-nds-hf-a-pensum-par-arrangement-hirslanden-ag-betten-6845e97f"
       },
       "slugDisambiguator": "6845e97f",
       "company": "Hirslanden AG",
@@ -45380,7 +45430,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-18T02:08:19.661Z",
-      "translationHoldSince": "2026-12-27T11:05:19.060Z"
+      "translationHoldReleasedAt": "2026-12-27T17:11:19.926Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-expertin-experte-intensivpflege-nds-hf-a-pensum-nach-absprache-hirslanden-6845e97f"
+        ],
+        "en": [
+          "dipl-expertin-experte-intensivpflege-nds-hf-a-pensum-nach-absprache-hirslanden-6845e97f"
+        ],
+        "fr": [
+          "dipl-expertin-experte-intensivpflege-nds-hf-a-pensum-nach-absprache-hirslanden-6845e97f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-6859c73d-a8ea-4a11-a90d-7d03eca5cbec",
@@ -104420,12 +104481,12 @@
     },
     {
       "id": "seco-jobroom-1d8baf94-deeb-4e9f-9da6-552be574492f",
-      "slug": "verkaufer-in-60-dosenbach-ochsner-chur-1d8baf94",
+      "slug": "addetto-a-alle-vendite-60-dosenbach-ochsner-chur-1d8baf94",
       "slugByLocale": {
         "de": "verkaufer-in-60-dosenbach-ochsner-chur-1d8baf94",
-        "it": "verkaufer-in-60-dosenbach-ochsner-chur-1d8baf94",
-        "en": "verkaufer-in-60-dosenbach-ochsner-chur-1d8baf94",
-        "fr": "verkaufer-in-60-dosenbach-ochsner-chur-1d8baf94"
+        "it": "addetto-a-alle-vendite-60-dosenbach-ochsner-chur-1d8baf94",
+        "en": "sales-associate-60-dosenbach-ochsner-chur-1d8baf94",
+        "fr": "vendeur-euse-a-60-dosenbach-ochsner-chur-1d8baf94"
       },
       "slugDisambiguator": "1d8baf94",
       "company": "Dosenbach-Ochsner",
@@ -104492,7 +104553,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-27T11:01:55.105Z",
-      "translationHoldSince": "2026-12-27T11:05:19.060Z"
+      "translationHoldReleasedAt": "2026-12-27T17:11:19.926Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-60-dosenbach-ochsner-chur-1d8baf94"
+        ],
+        "en": [
+          "verkaufer-in-60-dosenbach-ochsner-chur-1d8baf94"
+        ],
+        "fr": [
+          "verkaufer-in-60-dosenbach-ochsner-chur-1d8baf94"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-1efca6a8-bf72-4051-bb4f-e251492442c0",

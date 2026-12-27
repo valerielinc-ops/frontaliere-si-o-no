@@ -5,10 +5,10 @@
   "jobs": [
     {
       "id": "absolut-liv-ch-b46188353866",
-      "slug": "junior-digital-manager-in-region-baden-region-baden-absolut-liv-ch-ch",
+      "slug": "responsabile-digitale-junior-regione-di-baden-absolutliv-ag-region-baden",
       "slugByLocale": {
         "de": "junior-digital-manager-in-region-baden-absolutliv-ag-region-baden",
-        "it": "junior-digital-manager-in-region-baden-region-baden-absolut-liv-ch-ch",
+        "it": "responsabile-digitale-junior-regione-di-baden-absolutliv-ag-region-baden",
         "en": "junior-digital-manager-in-region-baden-region-baden-absolut-liv-ch-ch",
         "fr": "junior-digital-manager-in-region-baden-region-baden-absolut-liv-ch-ch"
       },
@@ -56,6 +56,7 @@
       "requirementsByLocale": {
         "de": []
       },
+      "needsRetranslation": true,
       "previousSlugs": [
         "sachbearbeiter-in-disposition-region-aarau-region-aarau-absolut-liv-ch-ch",
         "sachbearbeiter-in-le-talent-que-nous-recherchons-region-olten-100-region-olten-absolut-liv",
@@ -141,7 +142,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-in-100-region-aargau-region-basel-absolut-liv-ch-ch",
           "automatiker-in-mit-verantwortung-region-brugg-absolut-liv-ch-ch",
           "einkaufssachbearbeiter-in-region-pratteln-100-region-pratteln-absolut-liv-ch-ch",
           "sachbearbeiter-in-customer-support-100-region-aarau-region-aarau-absolut-liv-ch-ch",
@@ -160,7 +160,9 @@
           "temporar-mitarbeiter-sortierung-region-lenzburg-region-lenzburg-absolut-liv-ch-ch",
           "leadership-mit-herz-hr-generalist-in-region-aarau-60-80-region-aarau-absolut-liv-ch-ch",
           "logistiker-in-oder-mitarbeiter-in-logistik-region-suhr-region-suhr-absolut-liv-ch-ch",
-          "gelernte-r-logistiker-in-efz-nach-lehre-region-aarau-region-aarau-absolut-liv-ch-ch"
+          "gelernte-r-logistiker-in-efz-nach-lehre-region-aarau-region-aarau-absolut-liv-ch-ch",
+          "junior-digital-manager-in-region-baden-region-baden-absolut-liv-ch-ch",
+          "servicetechniker-in-100-region-aargau-region-basel-absolut-liv-ch-ch"
         ],
         "en": [
           "servicetechniker-in-100-region-aargau-region-basel-absolut-liv-ch-ch",
@@ -246,8 +248,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T11:08:13.639Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T11:08:13.639Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-12-27T11:08:13.639Z"
     }
   ]
 }

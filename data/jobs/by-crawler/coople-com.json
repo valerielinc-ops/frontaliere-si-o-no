@@ -3570,12 +3570,12 @@
     },
     {
       "id": "coople-com-ea459117c395",
-      "slug": "pflegehelfer-in-srk-ags-spatdienst-schlieren-coople-com-ch",
+      "slug": "ausiliario-a-di-cura-srk-ags-turno-serale-coople-ag-schlieren",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-ags-spatdienst-schlieren-coople-com-ch",
-        "it": "pflegehelfer-in-srk-ags-spatdienst-schlieren-coople-com-ch",
-        "en": "pflegehelfer-in-srk-ags-spatdienst-schlieren-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-ags-spatdienst-schlieren-coople-com-ch"
+        "it": "ausiliario-a-di-cura-srk-ags-turno-serale-coople-ag-schlieren",
+        "en": "nursing-assistant-srk-ags-late-shift-coople-ag-schlieren",
+        "fr": "auxiliaire-de-soins-srk-ags-service-du-soir-coople-ag-schlieren"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3637,7 +3637,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:59:49.557Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:59:49.557Z"
+      "firstSeenAt": "2026-12-27T09:59:49.557Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-ags-spatdienst-schlieren-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-ags-spatdienst-schlieren-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-ags-spatdienst-schlieren-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-a584a7264878",
@@ -3731,12 +3742,12 @@
     },
     {
       "id": "coople-com-bb43c91989dc",
-      "slug": "pflegehelfer-in-srk-ph-horgen-coople-com-ch",
+      "slug": "assistente-di-cura-srk-ph-coople-ag-horgen",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-ph-horgen-coople-com-ch",
-        "it": "pflegehelfer-in-srk-ph-horgen-coople-com-ch",
-        "en": "pflegehelfer-in-srk-ph-horgen-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-ph-horgen-coople-com-ch"
+        "it": "assistente-di-cura-srk-ph-coople-ag-horgen",
+        "en": "nursing-assistant-srk-ph-coople-ag-horgen",
+        "fr": "aide-soignant-e-crs-ph-coople-ag-horgen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3798,7 +3809,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:59:49.556Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:59:49.556Z"
+      "firstSeenAt": "2026-12-27T09:59:49.556Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-ph-horgen-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-ph-horgen-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-ph-horgen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-969237e0b7b6",
@@ -3806,8 +3828,8 @@
       "slugByLocale": {
         "de": "spatdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren",
         "it": "spatdienst-fage-fachfrau-mann-gesundheit-e-pflege-con-schichtverantwortung-coople-ag-schlieren",
-        "en": "spatdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren",
-        "fr": "spatdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren"
+        "en": "late-service-fage-specialist-man-health-and-care-with-shift-responsibility-coople-ag-schlieren",
+        "fr": "service-tardif-fage-specialiste-homme-de-la-sante-et-des-soins-avec-responsabilite-de-quart-coople-ag-schlieren"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3856,6 +3878,12 @@
       "previousSlugsByLocale": {
         "it": [
           "spatdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren"
+        ],
+        "en": [
+          "spatdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren"
+        ],
+        "fr": [
+          "spatdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren"
         ]
       },
       "previousSlugs": [
@@ -3881,12 +3909,12 @@
     },
     {
       "id": "coople-com-41ab9540d593",
-      "slug": "pastry-chef-engelberg-coople-com-ch",
+      "slug": "pasticceria-chef-coople-ag-engelberg",
       "slugByLocale": {
         "en": "pastry-chef-engelberg-coople-com-ch",
-        "it": "pastry-chef-engelberg-coople-com-ch",
-        "de": "pastry-chef-engelberg-coople-com-ch",
-        "fr": "pastry-chef-engelberg-coople-com-ch"
+        "it": "pasticceria-chef-coople-ag-engelberg",
+        "de": "konditor-chef-coople-ag-engelberg",
+        "fr": "chef-patissier-coople-ag-engelberg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3948,16 +3976,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:59:49.555Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:59:49.555Z"
+      "firstSeenAt": "2026-12-27T09:59:49.555Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pastry-chef-engelberg-coople-com-ch"
+        ],
+        "de": [
+          "pastry-chef-engelberg-coople-com-ch"
+        ],
+        "fr": [
+          "pastry-chef-engelberg-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-5adbc58003e0",
-      "slug": "chef-de-partie-bern-coople-com-ch",
+      "slug": "capo-della-festa-coople-ag-bern",
       "slugByLocale": {
         "fr": "chef-de-partie-bern-coople-com-ch",
-        "it": "chef-de-partie-bern-coople-com-ch",
-        "en": "chef-de-partie-bern-coople-com-ch",
-        "de": "chef-de-partie-bern-coople-com-ch"
+        "it": "capo-della-festa-coople-ag-bern",
+        "en": "head-of-party-coople-ag-bern",
+        "de": "parteichef-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4019,16 +4058,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:59:49.554Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:59:49.554Z"
+      "firstSeenAt": "2026-12-27T09:59:49.554Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-partie-bern-coople-com-ch"
+        ],
+        "en": [
+          "chef-de-partie-bern-coople-com-ch"
+        ],
+        "de": [
+          "chef-de-partie-bern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-89b20a4c0f6f",
-      "slug": "kochin-koch-meilen-coople-com-ch",
+      "slug": "cucina-coople-ag-meilen",
       "slugByLocale": {
         "de": "kochin-koch-meilen-coople-com-ch",
-        "it": "kochin-koch-meilen-coople-com-ch",
-        "en": "kochin-koch-meilen-coople-com-ch",
-        "fr": "kochin-koch-meilen-coople-com-ch"
+        "it": "cucina-coople-ag-meilen",
+        "en": "cook-coople-ag-meilen",
+        "fr": "cuire-coople-ag-meilen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4090,16 +4140,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:59:49.550Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:59:49.550Z"
+      "firstSeenAt": "2026-12-27T09:59:49.550Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-meilen-coople-com-ch"
+        ],
+        "en": [
+          "kochin-koch-meilen-coople-com-ch"
+        ],
+        "fr": [
+          "kochin-koch-meilen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-71d83017a4ce",
-      "slug": "stewarding-spuhler-zurich-coople-com-ch",
+      "slug": "stewarding-lavapiatti-coople-ag-zurich",
       "slugByLocale": {
         "de": "stewarding-spuhler-zurich-coople-com-ch",
-        "it": "stewarding-spuhler-zurich-coople-com-ch",
-        "en": "stewarding-spuhler-zurich-coople-com-ch",
-        "fr": "stewarding-spuhler-zurich-coople-com-ch"
+        "it": "stewarding-lavapiatti-coople-ag-zurich",
+        "en": "stewarding-dishwasher-coople-ag-zurich",
+        "fr": "plongeur-plongeuse-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4161,16 +4222,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:59:49.550Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:59:49.550Z"
+      "firstSeenAt": "2026-12-27T09:59:49.550Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stewarding-spuhler-zurich-coople-com-ch"
+        ],
+        "en": [
+          "stewarding-spuhler-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "stewarding-spuhler-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-e5d7951a023e",
-      "slug": "fachfrau-fachmann-gesundheit-fage-niederuzwil-coople-com-ch",
+      "slug": "salute-professionale-fage-coople-ag-niederuzwil",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-fage-niederuzwil-coople-com-ch",
-        "it": "fachfrau-fachmann-gesundheit-fage-niederuzwil-coople-com-ch",
-        "en": "fachfrau-fachmann-gesundheit-fage-niederuzwil-coople-com-ch",
-        "fr": "fachfrau-fachmann-gesundheit-fage-niederuzwil-coople-com-ch"
+        "it": "salute-professionale-fage-coople-ag-niederuzwil",
+        "en": "professional-health-fage-coople-ag-niederuzwil",
+        "fr": "sante-professionnelle-fage-coople-ag-niederuzwil"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4232,16 +4304,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:59:49.549Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:59:49.549Z"
+      "firstSeenAt": "2026-12-27T09:59:49.549Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-fage-niederuzwil-coople-com-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-fage-niederuzwil-coople-com-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-fage-niederuzwil-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-89f37f8cfe7f",
-      "slug": "pflegehelfer-in-srk-tauffelen-coople-com-ch",
+      "slug": "assistente-di-cura-srk-coople-ag-tauffelen",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-tauffelen-coople-com-ch",
-        "it": "pflegehelfer-in-srk-tauffelen-coople-com-ch",
-        "en": "pflegehelfer-in-srk-tauffelen-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-tauffelen-coople-com-ch"
+        "it": "assistente-di-cura-srk-coople-ag-tauffelen",
+        "en": "nursing-assistant-srk-coople-ag-tauffelen",
+        "fr": "aide-soignant-e-crs-coople-ag-tauffelen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4303,7 +4386,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:59:49.548Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:59:49.548Z"
+      "firstSeenAt": "2026-12-27T09:59:49.548Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-tauffelen-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-tauffelen-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-tauffelen-coople-com-ch"
+        ]
+      }
     }
   ]
 }

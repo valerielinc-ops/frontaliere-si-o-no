@@ -721,10 +721,10 @@
     },
     {
       "id": "spital-oberengadin-c0b0a952e9dd",
-      "slug": "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan",
+      "slug": "tecnologia-chirurgica-professionale-specialistica-spital-oberengadin-samedan",
       "slugByLocale": {
         "de": "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan",
-        "it": "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan",
+        "it": "tecnologia-chirurgica-professionale-specialistica-spital-oberengadin-samedan",
         "en": "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan",
         "fr": "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan"
       },
@@ -806,7 +806,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-22T10:55:40.532Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:55:40.532Z"
+      "firstSeenAt": "2026-12-27T10:55:40.532Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan"
+        ]
+      }
     },
     {
       "id": "spital-oberengadin-9bb5ad63e486",

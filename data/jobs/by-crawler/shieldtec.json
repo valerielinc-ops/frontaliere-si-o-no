@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "shieldtec-1c61133ccd52",
-      "slug": "addetto-a-alla-logistica-per-das-hochregal-m-w-d-shieldtec-ag-sevelen",
+      "slug": "addetto-alla-logistica-per-il-magazzino-a-scaffalature-alte-m-f-d-shieldtec-ag-sevelen",
       "slugByLocale": {
         "de": "mitarbeiter-logistik-fur-das-hochregal-m-w-d-sevelen-shieldtec-ch",
-        "it": "addetto-a-alla-logistica-per-das-hochregal-m-w-d-shieldtec-ag-sevelen",
-        "en": "mitarbeiter-logistik-fur-das-hochregal-m-w-d-sevelen-shieldtec-ch",
-        "fr": "mitarbeiter-logistik-fur-das-hochregal-m-w-d-sevelen-shieldtec-ch"
+        "it": "addetto-alla-logistica-per-il-magazzino-a-scaffalature-alte-m-f-d-shieldtec-ag-sevelen",
+        "en": "employee-logistics-for-the-high-bay-m-f-d-shieldtec-ag-sevelen",
+        "fr": "logistique-des-employes-pour-la-haute-baie-h-f-d-shieldtec-ag-sevelen"
       },
       "company": "SHIELDTEC AG",
       "companyKey": "shieldtec",
@@ -58,10 +58,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-logistik-fur-das-hochregal-m-w-d-sevelen-shieldtec-ch",
+          "addetto-a-alla-logistica-per-das-hochregal-m-w-d-shieldtec-ag-sevelen"
+        ],
+        "en": [
+          "addetto-a-alla-logistica-per-das-hochregal-m-w-d-shieldtec-ag-sevelen",
           "mitarbeiter-logistik-fur-das-hochregal-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "fr": [
+          "addetto-a-alla-logistica-per-das-hochregal-m-w-d-shieldtec-ag-sevelen",
+          "mitarbeiter-logistik-fur-das-hochregal-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "de": [
+          "addetto-a-alla-logistica-per-das-hochregal-m-w-d-shieldtec-ag-sevelen"
         ]
       },
       "previousSlugs": [
+        "addetto-a-alla-logistica-per-das-hochregal-m-w-d-shieldtec-ag-sevelen",
         "mitarbeiter-logistik-fur-das-hochregal-m-w-d-sevelen-shieldtec-ch"
       ],
       "salaryMin": 58000,
@@ -166,12 +179,12 @@
     },
     {
       "id": "shieldtec-608d0c974cf3",
-      "slug": "schichtfuhrer-m-w-d-sevelen-shieldtec-ch",
+      "slug": "capo-shift-m-f-d-shieldtec-ag-sevelen",
       "slugByLocale": {
         "de": "schichtfuhrer-m-w-d-shieldtec-ag-sevelen",
-        "it": "schichtfuhrer-m-w-d-sevelen-shieldtec-ch",
-        "en": "schichtfuhrer-m-w-d-sevelen-shieldtec-ch",
-        "fr": "schichtfuhrer-m-w-d-sevelen-shieldtec-ch"
+        "it": "capo-shift-m-f-d-shieldtec-ag-sevelen",
+        "en": "shift-leader-m-f-d-shieldtec-ag-sevelen",
+        "fr": "maj-leader-h-f-d-shieldtec-ag-sevelen"
       },
       "company": "SHIELDTEC AG",
       "companyKey": "shieldtec",
@@ -237,6 +250,15 @@
       "previousSlugsByLocale": {
         "de": [
           "schichtfuhrer-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "it": [
+          "schichtfuhrer-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "en": [
+          "schichtfuhrer-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "fr": [
+          "schichtfuhrer-m-w-d-sevelen-shieldtec-ch"
         ]
       },
       "previousSlugs": [
@@ -245,12 +267,12 @@
     },
     {
       "id": "shieldtec-28e9d22b013f",
-      "slug": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen",
+      "slug": "responsabile-reclami-m-f-d-shieldtec-ag-sevelen",
       "slugByLocale": {
         "de": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen",
-        "it": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen",
-        "en": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen",
-        "fr": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen"
+        "it": "responsabile-reclami-m-f-d-shieldtec-ag-sevelen",
+        "en": "complaint-manager-m-f-d-shieldtec-ag-sevelen",
+        "fr": "gestionnaire-des-plaintes-h-f-d-shieldtec-ag-sevelen"
       },
       "company": "SHIELDTEC AG",
       "companyKey": "shieldtec",
@@ -298,13 +320,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "reklamationsmanager-m-w-d-sevelen-shieldtec-ch"
+          "reklamationsmanager-m-w-d-sevelen-shieldtec-ch",
+          "reklamationsmanager-m-w-d-shieldtec-ag-sevelen"
         ],
         "en": [
-          "reklamationsmanager-m-w-d-sevelen-shieldtec-ch"
+          "reklamationsmanager-m-w-d-sevelen-shieldtec-ch",
+          "reklamationsmanager-m-w-d-shieldtec-ag-sevelen"
         ],
         "fr": [
-          "reklamationsmanager-m-w-d-sevelen-shieldtec-ch"
+          "reklamationsmanager-m-w-d-sevelen-shieldtec-ch",
+          "reklamationsmanager-m-w-d-shieldtec-ag-sevelen"
         ],
         "de": [
           "reklamationsmanager-m-w-d-sevelen-shieldtec-ch"
@@ -333,12 +358,12 @@
     },
     {
       "id": "shieldtec-31366a4014b0",
-      "slug": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen",
+      "slug": "pianificatore-di-qualita-m-f-d-shieldtec-ag-sevelen",
       "slugByLocale": {
         "de": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen",
-        "it": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen",
-        "en": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen",
-        "fr": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen"
+        "it": "pianificatore-di-qualita-m-f-d-shieldtec-ag-sevelen",
+        "en": "quality-planner-m-f-d-shieldtec-ag-sevelen",
+        "fr": "planificateur-qualite-h-f-d-shieldtec-ag-sevelen"
       },
       "company": "SHIELDTEC AG",
       "companyKey": "shieldtec",
@@ -386,13 +411,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "qualitatsplaner-m-w-d-sevelen-shieldtec-ch"
+          "qualitatsplaner-m-w-d-sevelen-shieldtec-ch",
+          "qualitatsplaner-m-w-d-shieldtec-ag-sevelen"
         ],
         "en": [
-          "qualitatsplaner-m-w-d-sevelen-shieldtec-ch"
+          "qualitatsplaner-m-w-d-sevelen-shieldtec-ch",
+          "qualitatsplaner-m-w-d-shieldtec-ag-sevelen"
         ],
         "fr": [
-          "qualitatsplaner-m-w-d-sevelen-shieldtec-ch"
+          "qualitatsplaner-m-w-d-sevelen-shieldtec-ch",
+          "qualitatsplaner-m-w-d-shieldtec-ag-sevelen"
         ],
         "de": [
           "qualitatsplaner-m-w-d-sevelen-shieldtec-ch"
@@ -421,12 +449,12 @@
     },
     {
       "id": "shieldtec-9b8152566fa8",
-      "slug": "messtechniker-m-w-d-sevelen-shieldtec-ch",
+      "slug": "tecnico-di-misura-m-f-d-shieldtec-ag-sevelen",
       "slugByLocale": {
         "de": "messtechniker-m-w-d-shieldtec-ag-sevelen",
-        "it": "messtechniker-m-w-d-sevelen-shieldtec-ch",
-        "en": "messtechniker-m-w-d-sevelen-shieldtec-ch",
-        "fr": "messtechniker-m-w-d-sevelen-shieldtec-ch"
+        "it": "tecnico-di-misura-m-f-d-shieldtec-ag-sevelen",
+        "en": "measuring-technician-m-f-d-shieldtec-ag-sevelen",
+        "fr": "technicien-de-mesure-h-f-d-shieldtec-ag-sevelen"
       },
       "company": "SHIELDTEC AG",
       "companyKey": "shieldtec",
@@ -492,6 +520,15 @@
       "previousSlugsByLocale": {
         "de": [
           "messtechniker-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "it": [
+          "messtechniker-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "en": [
+          "messtechniker-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "fr": [
+          "messtechniker-m-w-d-sevelen-shieldtec-ch"
         ]
       },
       "previousSlugs": [
@@ -500,12 +537,12 @@
     },
     {
       "id": "shieldtec-f3ca1da72ec4",
-      "slug": "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch",
+      "slug": "responsabile-impianti-m-f-d-shieldtec-ag-sevelen",
       "slugByLocale": {
         "de": "anlagenfuhrer-m-w-d-shieldtec-ag-sevelen",
-        "it": "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch",
-        "en": "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch",
-        "fr": "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch"
+        "it": "responsabile-impianti-m-f-d-shieldtec-ag-sevelen",
+        "en": "plant-manager-m-f-d-shieldtec-ag-sevelen",
+        "fr": "gestionnaire-d-usine-h-f-d-shieldtec-ag-sevelen"
       },
       "company": "SHIELDTEC AG",
       "companyKey": "shieldtec",
@@ -570,6 +607,15 @@
       "firstSeenAt": "2026-12-27T09:11:38.471Z",
       "previousSlugsByLocale": {
         "de": [
+          "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "it": [
+          "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "en": [
+          "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "fr": [
           "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch"
         ]
       },

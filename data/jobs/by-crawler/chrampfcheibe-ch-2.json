@@ -40418,12 +40418,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-9e5d1d6c60c9",
-      "slug": "schreiner-in-cfc-werkstatt-chrampfcheibe-dommen-nadig-ag-sursee",
+      "slug": "falegname-afc-officina-chrampfcheibe-dommen-nadig-ag-sursee",
       "slugByLocale": {
         "de": "schreiner-in-efz-werkstatt-sursee-chrampfcheibe-ch-2-ch",
-        "it": "schreiner-in-cfc-werkstatt-chrampfcheibe-dommen-nadig-ag-sursee",
-        "en": "schreiner-in-efz-werkstatt-sursee-chrampfcheibe-ch-2-ch",
-        "fr": "schreiner-in-efz-werkstatt-sursee-chrampfcheibe-ch-2-ch"
+        "it": "falegname-afc-officina-chrampfcheibe-dommen-nadig-ag-sursee",
+        "en": "carpenter-efz-workshop-chrampfcheibe-dommen-nadig-ag-sursee",
+        "fr": "menuisier-ere-cfc-atelier-chrampfcheibe-dommen-nadig-ag-sursee"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40470,8 +40470,8 @@
         "de": []
       },
       "previousSlugs": [
+        "schreiner-in-cfc-werkstatt-chrampfcheibe-dommen-nadig-ag-sursee",
         "officina-carpenter-efz-chrampfcheibe-dommen-nadig-ag-sursee",
-        "carpenter-efz-workshop-chrampfcheibe-dommen-nadig-ag-sursee",
         "atelier-efz-de-menuisier-chrampfcheibe-dommen-nadig-ag-sursee",
         "falegname-falegname-afc-officina-chrampfcheibe-dommen-nadig-ag-sursee",
         "carpenter-efz-swiss-federal-vet-diploma-workshop-chrampfcheibe-dommen-nadig-ag-sursee",
@@ -40482,23 +40482,28 @@
         "it": [
           "officina-carpenter-efz-chrampfcheibe-dommen-nadig-ag-sursee",
           "falegname-falegname-afc-officina-chrampfcheibe-dommen-nadig-ag-sursee",
-          "schreiner-in-efz-werkstatt-sursee-chrampfcheibe-ch-2-ch"
+          "schreiner-in-efz-werkstatt-sursee-chrampfcheibe-ch-2-ch",
+          "schreiner-in-cfc-werkstatt-chrampfcheibe-dommen-nadig-ag-sursee"
         ],
         "en": [
+          "schreiner-in-cfc-werkstatt-chrampfcheibe-dommen-nadig-ag-sursee",
           "officina-carpenter-efz-chrampfcheibe-dommen-nadig-ag-sursee",
-          "carpenter-efz-workshop-chrampfcheibe-dommen-nadig-ag-sursee",
           "falegname-falegname-afc-officina-chrampfcheibe-dommen-nadig-ag-sursee",
-          "carpenter-efz-swiss-federal-vet-diploma-workshop-chrampfcheibe-dommen-nadig-ag-sursee"
+          "carpenter-efz-swiss-federal-vet-diploma-workshop-chrampfcheibe-dommen-nadig-ag-sursee",
+          "schreiner-in-efz-werkstatt-sursee-chrampfcheibe-ch-2-ch"
         ],
         "de": [
+          "schreiner-in-cfc-werkstatt-chrampfcheibe-dommen-nadig-ag-sursee",
           "officina-carpenter-efz-chrampfcheibe-dommen-nadig-ag-sursee",
           "falegname-falegname-afc-officina-chrampfcheibe-dommen-nadig-ag-sursee"
         ],
         "fr": [
+          "schreiner-in-cfc-werkstatt-chrampfcheibe-dommen-nadig-ag-sursee",
           "officina-carpenter-efz-chrampfcheibe-dommen-nadig-ag-sursee",
           "atelier-efz-de-menuisier-chrampfcheibe-dommen-nadig-ag-sursee",
           "falegname-falegname-afc-officina-chrampfcheibe-dommen-nadig-ag-sursee",
-          "menuisier-menuisiere-cfc-atelier-chrampfcheibe-dommen-nadig-ag-sursee"
+          "menuisier-menuisiere-cfc-atelier-chrampfcheibe-dommen-nadig-ag-sursee",
+          "schreiner-in-efz-werkstatt-sursee-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -40521,12 +40526,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-f69620495cbe",
-      "slug": "metallbauer-in-cfc-chrampfcheibe-dommen-nadig-ag-malters",
+      "slug": "costruttore-trice-metallico-a-afc-chrampfcheibe-dommen-nadig-ag-malters",
       "slugByLocale": {
         "de": "metallbauer-in-efz-malters-chrampfcheibe-ch-2-ch",
-        "it": "metallbauer-in-cfc-chrampfcheibe-dommen-nadig-ag-malters",
-        "en": "metallbauer-in-efz-malters-chrampfcheibe-ch-2-ch",
-        "fr": "metallbauer-in-efz-malters-chrampfcheibe-ch-2-ch"
+        "it": "costruttore-trice-metallico-a-afc-chrampfcheibe-dommen-nadig-ag-malters",
+        "en": "metalworker-efz-chrampfcheibe-dommen-nadig-ag-malters",
+        "fr": "constructeur-trice-metallique-cfc-chrampfcheibe-dommen-nadig-ag-malters"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40573,26 +40578,31 @@
         "de": []
       },
       "previousSlugs": [
+        "metallbauer-in-cfc-chrampfcheibe-dommen-nadig-ag-malters",
         "efz-per-metalmeccanismi-chrampfcheibe-dommen-nadig-ag-malters",
-        "metalworker-efz-chrampfcheibe-dommen-nadig-ag-malters",
         "efz-des-metallurgistes-chrampfcheibe-dommen-nadig-ag-malters",
         "metallbauer-in-efz-malters-chrampfcheibe-ch-2-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "efz-per-metalmeccanismi-chrampfcheibe-dommen-nadig-ag-malters",
-          "metallbauer-in-efz-malters-chrampfcheibe-ch-2-ch"
+          "metallbauer-in-efz-malters-chrampfcheibe-ch-2-ch",
+          "metallbauer-in-cfc-chrampfcheibe-dommen-nadig-ag-malters"
         ],
         "en": [
+          "metallbauer-in-cfc-chrampfcheibe-dommen-nadig-ag-malters",
           "efz-per-metalmeccanismi-chrampfcheibe-dommen-nadig-ag-malters",
-          "metalworker-efz-chrampfcheibe-dommen-nadig-ag-malters"
+          "metallbauer-in-efz-malters-chrampfcheibe-ch-2-ch"
         ],
         "de": [
+          "metallbauer-in-cfc-chrampfcheibe-dommen-nadig-ag-malters",
           "efz-per-metalmeccanismi-chrampfcheibe-dommen-nadig-ag-malters"
         ],
         "fr": [
+          "metallbauer-in-cfc-chrampfcheibe-dommen-nadig-ag-malters",
           "efz-per-metalmeccanismi-chrampfcheibe-dommen-nadig-ag-malters",
-          "efz-des-metallurgistes-chrampfcheibe-dommen-nadig-ag-malters"
+          "efz-des-metallurgistes-chrampfcheibe-dommen-nadig-ag-malters",
+          "metallbauer-in-efz-malters-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -40615,12 +40625,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-43a9697632be",
-      "slug": "maler-in-cfc-chrampfcheibe-dommen-nadig-ag-willisau",
+      "slug": "pittore-trice-afc-chrampfcheibe-dommen-nadig-ag-willisau",
       "slugByLocale": {
         "de": "maler-in-efz-willisau-chrampfcheibe-ch-2-ch",
-        "it": "maler-in-cfc-chrampfcheibe-dommen-nadig-ag-willisau",
-        "en": "maler-in-efz-willisau-chrampfcheibe-ch-2-ch",
-        "fr": "maler-in-efz-willisau-chrampfcheibe-ch-2-ch"
+        "it": "pittore-trice-afc-chrampfcheibe-dommen-nadig-ag-willisau",
+        "en": "painter-efz-chrampfcheibe-dommen-nadig-ag-willisau",
+        "fr": "peintre-cfc-chrampfcheibe-dommen-nadig-ag-willisau"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40667,33 +40677,35 @@
         "de": []
       },
       "previousSlugs": [
+        "maler-in-cfc-chrampfcheibe-dommen-nadig-ag-willisau",
         "pittore-efz-chrampfcheibe-dommen-nadig-ag-willisau",
         "peintre-efz-chrampfcheibe-dommen-nadig-ag-willisau",
         "pittore-trice-afc-chrampfcheibe-dommen-nadig-ag-willisau",
-        "painter-efz-chrampfcheibe-dommen-nadig-ag-willisau",
-        "peintre-cfc-chrampfcheibe-dommen-nadig-ag-willisau",
         "maler-in-efz-willisau-chrampfcheibe-ch-2-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "pittore-efz-chrampfcheibe-dommen-nadig-ag-willisau",
+          "maler-in-efz-willisau-chrampfcheibe-ch-2-ch",
+          "maler-in-cfc-chrampfcheibe-dommen-nadig-ag-willisau"
+        ],
+        "en": [
+          "maler-in-cfc-chrampfcheibe-dommen-nadig-ag-willisau",
+          "pittore-efz-chrampfcheibe-dommen-nadig-ag-willisau",
           "pittore-trice-afc-chrampfcheibe-dommen-nadig-ag-willisau",
           "maler-in-efz-willisau-chrampfcheibe-ch-2-ch"
         ],
-        "en": [
-          "pittore-efz-chrampfcheibe-dommen-nadig-ag-willisau",
-          "pittore-trice-afc-chrampfcheibe-dommen-nadig-ag-willisau",
-          "painter-efz-chrampfcheibe-dommen-nadig-ag-willisau"
-        ],
         "de": [
+          "maler-in-cfc-chrampfcheibe-dommen-nadig-ag-willisau",
           "pittore-efz-chrampfcheibe-dommen-nadig-ag-willisau",
           "pittore-trice-afc-chrampfcheibe-dommen-nadig-ag-willisau"
         ],
         "fr": [
+          "maler-in-cfc-chrampfcheibe-dommen-nadig-ag-willisau",
           "pittore-efz-chrampfcheibe-dommen-nadig-ag-willisau",
           "peintre-efz-chrampfcheibe-dommen-nadig-ag-willisau",
           "pittore-trice-afc-chrampfcheibe-dommen-nadig-ag-willisau",
-          "peintre-cfc-chrampfcheibe-dommen-nadig-ag-willisau"
+          "maler-in-efz-willisau-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -40721,7 +40733,7 @@
         "de": "gipser-in-efz-emmen-chrampfcheibe-ch-2-ch",
         "it": "gipser-in-cfc-chrampfcheibe-dommen-nadig-ag-emmen",
         "en": "gipser-in-efz-emmen-chrampfcheibe-ch-2-ch",
-        "fr": "gipser-in-efz-emmen-chrampfcheibe-ch-2-ch"
+        "fr": "platrier-ere-cfc-chrampfcheibe-dommen-nadig-ag-emmen"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40800,7 +40812,8 @@
           "platre-en-efz-chrampfcheibe-dommen-nadig-ag-emmen",
           "gessatore-trice-afc-chrampfcheibe-dommen-nadig-ag-emmen",
           "platrier-iere-cfc-chrampfcheibe-dommen-nadig-ag-emmen",
-          "platrier-platriere-cfc-chrampfcheibe-dommen-nadig-ag-emmen"
+          "platrier-platriere-cfc-chrampfcheibe-dommen-nadig-ag-emmen",
+          "gipser-in-efz-emmen-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -40823,12 +40836,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-4eb99af6f857",
-      "slug": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch",
+      "slug": "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern",
       "slugByLocale": {
         "de": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch",
-        "it": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch",
-        "en": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch",
-        "fr": "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch"
+        "it": "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern",
+        "en": "scaffolding-foreman-chrampfcheibe-dommen-nadig-ag-luzern",
+        "fr": "contremaitre-d-echafaudage-chrampfcheibe-dommen-nadig-ag-luzern"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -40875,24 +40888,22 @@
         "de": []
       },
       "previousSlugs": [
-        "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern",
-        "scaffolding-foreman-chrampfcheibe-dommen-nadig-ag-luzern",
-        "contremaitre-d-echafaudage-chrampfcheibe-dommen-nadig-ag-luzern"
+        "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern"
+          "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch"
         ],
         "en": [
           "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern",
-          "scaffolding-foreman-chrampfcheibe-dommen-nadig-ag-luzern"
+          "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch"
         ],
         "de": [
           "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern"
         ],
         "fr": [
           "foreman-di-ponteggio-chrampfcheibe-dommen-nadig-ag-luzern",
-          "contremaitre-d-echafaudage-chrampfcheibe-dommen-nadig-ag-luzern"
+          "gerustbau-vorarbeiter-luzern-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -41006,12 +41017,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-9e248de99d40",
-      "slug": "dachdecker-in-cfc-chrampfcheibe-dommen-nadig-ag-menzingen",
+      "slug": "copritetto-a-afc-chrampfcheibe-dommen-nadig-ag-menzingen",
       "slugByLocale": {
         "de": "dachdecker-in-efz-menzingen-chrampfcheibe-ch-2-ch",
-        "it": "dachdecker-in-cfc-chrampfcheibe-dommen-nadig-ag-menzingen",
-        "en": "dachdecker-in-efz-menzingen-chrampfcheibe-ch-2-ch",
-        "fr": "dachdecker-in-efz-menzingen-chrampfcheibe-ch-2-ch"
+        "it": "copritetto-a-afc-chrampfcheibe-dommen-nadig-ag-menzingen",
+        "en": "roofer-efz-chrampfcheibe-dommen-nadig-ag-menzingen",
+        "fr": "couvreur-euse-cfc-chrampfcheibe-dommen-nadig-ag-menzingen"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -41058,26 +41069,31 @@
         "de": []
       },
       "previousSlugs": [
+        "dachdecker-in-cfc-chrampfcheibe-dommen-nadig-ag-menzingen",
         "operatore-efz-chrampfcheibe-dommen-nadig-ag-menzingen",
-        "roofer-efz-chrampfcheibe-dommen-nadig-ag-menzingen",
         "couvreur-efz-chrampfcheibe-dommen-nadig-ag-menzingen",
         "dachdecker-in-efz-menzingen-chrampfcheibe-ch-2-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "operatore-efz-chrampfcheibe-dommen-nadig-ag-menzingen",
-          "dachdecker-in-efz-menzingen-chrampfcheibe-ch-2-ch"
+          "dachdecker-in-efz-menzingen-chrampfcheibe-ch-2-ch",
+          "dachdecker-in-cfc-chrampfcheibe-dommen-nadig-ag-menzingen"
         ],
         "en": [
+          "dachdecker-in-cfc-chrampfcheibe-dommen-nadig-ag-menzingen",
           "operatore-efz-chrampfcheibe-dommen-nadig-ag-menzingen",
-          "roofer-efz-chrampfcheibe-dommen-nadig-ag-menzingen"
+          "dachdecker-in-efz-menzingen-chrampfcheibe-ch-2-ch"
         ],
         "de": [
+          "dachdecker-in-cfc-chrampfcheibe-dommen-nadig-ag-menzingen",
           "operatore-efz-chrampfcheibe-dommen-nadig-ag-menzingen"
         ],
         "fr": [
+          "dachdecker-in-cfc-chrampfcheibe-dommen-nadig-ag-menzingen",
           "operatore-efz-chrampfcheibe-dommen-nadig-ag-menzingen",
-          "couvreur-efz-chrampfcheibe-dommen-nadig-ag-menzingen"
+          "couvreur-efz-chrampfcheibe-dommen-nadig-ag-menzingen",
+          "dachdecker-in-efz-menzingen-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -41206,12 +41222,12 @@
     },
     {
       "id": "chrampfcheibe-ch-2-0ea42bca267e",
-      "slug": "baumaschinenmechaniker-cfc-chrampfcheibe-dommen-nadig-ag-sursee",
+      "slug": "meccanico-a-di-macchine-edili-afc-chrampfcheibe-dommen-nadig-ag-sursee",
       "slugByLocale": {
         "de": "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch",
-        "it": "baumaschinenmechaniker-cfc-chrampfcheibe-dommen-nadig-ag-sursee",
-        "en": "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch",
-        "fr": "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch"
+        "it": "meccanico-a-di-macchine-edili-afc-chrampfcheibe-dommen-nadig-ag-sursee",
+        "en": "construction-machinery-mechanic-efz-chrampfcheibe-dommen-nadig-ag-sursee",
+        "fr": "mecanicien-des-machines-de-construction-efz-chrampfcheibe-dommen-nadig-ag-sursee"
       },
       "company": "Chrampfcheibe Dommen Nadig AG",
       "companyKey": "chrampfcheibe-ch-2",
@@ -41258,31 +41274,34 @@
         "de": []
       },
       "previousSlugs": [
+        "baumaschinenmechaniker-cfc-chrampfcheibe-dommen-nadig-ag-sursee",
         "meccanico-di-macchine-edili-afc-chrampfcheibe-dommen-nadig-ag-sursee",
         "meccanico-di-macchine-edilizia-efz-chrampfcheibe-dommen-nadig-ag-sursee",
-        "construction-machinery-mechanic-efz-chrampfcheibe-dommen-nadig-ag-sursee",
-        "mecanicien-des-machines-de-construction-efz-chrampfcheibe-dommen-nadig-ag-sursee",
         "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "meccanico-di-macchine-edili-afc-chrampfcheibe-dommen-nadig-ag-sursee",
           "meccanico-di-macchine-edilizia-efz-chrampfcheibe-dommen-nadig-ag-sursee",
-          "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch"
+          "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch",
+          "baumaschinenmechaniker-cfc-chrampfcheibe-dommen-nadig-ag-sursee"
         ],
         "en": [
+          "baumaschinenmechaniker-cfc-chrampfcheibe-dommen-nadig-ag-sursee",
           "meccanico-di-macchine-edili-afc-chrampfcheibe-dommen-nadig-ag-sursee",
           "meccanico-di-macchine-edilizia-efz-chrampfcheibe-dommen-nadig-ag-sursee",
-          "construction-machinery-mechanic-efz-chrampfcheibe-dommen-nadig-ag-sursee"
+          "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch"
         ],
         "de": [
+          "baumaschinenmechaniker-cfc-chrampfcheibe-dommen-nadig-ag-sursee",
           "meccanico-di-macchine-edili-afc-chrampfcheibe-dommen-nadig-ag-sursee",
           "meccanico-di-macchine-edilizia-efz-chrampfcheibe-dommen-nadig-ag-sursee"
         ],
         "fr": [
+          "baumaschinenmechaniker-cfc-chrampfcheibe-dommen-nadig-ag-sursee",
           "meccanico-di-macchine-edili-afc-chrampfcheibe-dommen-nadig-ag-sursee",
           "meccanico-di-macchine-edilizia-efz-chrampfcheibe-dommen-nadig-ag-sursee",
-          "mecanicien-des-machines-de-construction-efz-chrampfcheibe-dommen-nadig-ag-sursee"
+          "baumaschinenmechaniker-efz-sursee-chrampfcheibe-ch-2-ch"
         ]
       },
       "salaryMin": 75000,
@@ -41305,10 +41324,10 @@
     },
     {
       "id": "chrampfcheibe-ch-2-da5300bebf56",
-      "slug": "anlagen-e-apparatebauer-in-cfc-chrampfcheibe-dommen-nadig-ag-luzern",
+      "slug": "costruttore-trice-di-impianti-e-apparecchiature-efz-chrampfcheibe-dommen-nadig-ag-luzern",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-efz-luzern-chrampfcheibe-ch-2-ch",
-        "it": "anlagen-e-apparatebauer-in-cfc-chrampfcheibe-dommen-nadig-ag-luzern",
+        "it": "costruttore-trice-di-impianti-e-apparecchiature-efz-chrampfcheibe-dommen-nadig-ag-luzern",
         "en": "anlagen-und-apparatebauer-in-efz-luzern-chrampfcheibe-ch-2-ch",
         "fr": "anlagen-und-apparatebauer-in-efz-luzern-chrampfcheibe-ch-2-ch"
       },
@@ -41369,7 +41388,8 @@
         "it": [
           "costruttore-di-impianti-e-apparecchi-efz-chrampfcheibe-dommen-nadig-ag-luzern",
           "costruttore-trice-di-impianti-e-apparecchi-afc-chrampfcheibe-dommen-nadig-ag-luzern",
-          "anlagen-und-apparatebauer-in-efz-luzern-chrampfcheibe-ch-2-ch"
+          "anlagen-und-apparatebauer-in-efz-luzern-chrampfcheibe-ch-2-ch",
+          "anlagen-e-apparatebauer-in-cfc-chrampfcheibe-dommen-nadig-ag-luzern"
         ],
         "en": [
           "anlagen-e-apparatebauer-in-cfc-chrampfcheibe-dommen-nadig-ag-luzern",
