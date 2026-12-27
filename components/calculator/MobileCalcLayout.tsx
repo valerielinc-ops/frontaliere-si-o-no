@@ -17,6 +17,7 @@ import { SkeletonMobileResultCard } from '@/components/shared/Skeletons';
 import InlineNetDeltaBadge from './InlineNetDeltaBadge';
 import AmountInput from './AmountInput';
 import TaxYearNotice from './TaxYearNotice';
+import OldFrontierHealthNotice from './OldFrontierHealthNotice';
 import { verdictState } from './verdict';
 import { asksOtherParentWork, effectiveOtherParentWork } from '@/services/calculatorHousehold';
 
@@ -552,7 +553,8 @@ const MobileCalcLayout: React.FC<Props> = ({
  </div>
 
  {verdict !== 'noSalary' && <TaxYearNotice result={result} className="mt-3" />}
- {allowancePending && <p className="mt-2 text-xs text-subtle">{t('calc.notes.familyAllowanceDifferential')}</p>}
+ {allowancePending && <p className="mt-2 text-xs text-subtle">{t('calc.notes.familyAllowanceHousehold')}</p>}
+ {verdict !== 'noSalary' && <OldFrontierHealthNotice inputs={inputs} className="mt-3" />}
 
  {/* Action buttons */}
  <div className="flex gap-2 mt-3">

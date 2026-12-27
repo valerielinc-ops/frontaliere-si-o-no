@@ -173,7 +173,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  { label: 'Stipendio netto 80.000 CHF', tab: 'calculator', subTab: undefined },
  { label: 'Nuovo accordo frontalieri 2026', tab: 'fisco', subTab: 'tax-return' },
  { label: 'Permesso G vs B', tab: 'guida', subTab: 'permit-compare' },
- { label: 'LAMal: franchigia 2500', tab: 'confronti', subTab: 'health' },
+ { label: 'LAMal frontalieri: franchigia 300', tab: 'confronti', subTab: 'health' },
  { label: 'Cambio CHF/EUR', tab: 'confronti', subTab: 'exchange' },
  { label: 'Ristorni', tab: 'fisco', subTab: 'ristorni' },
  ], []);

@@ -83,17 +83,28 @@ describe('nucleo familiare e altro genitore', () => {
     expect(withOtherParentDefault(DEFAULT_INPUTS)).toBe(DEFAULT_INPUTS);
   });
 
-  it('se l’altro genitore lavora in Italia non somma l’assegno svizzero', () => {
+  it('se l’altro genitore lavora in Italia conta l’assegno alla famiglia, non alla busta paga', () => {
     const working = { ...family, spouseWorks: true };
-    const inItaly = calculateSimulation(withOtherParentDefault(working));
-    const inSwitzerland = calculateSimulation({ ...working, otherParentWork: 'CH' });
-    expect(inItaly.itResident.familyAllowance).toBe(0);
-    expect(inItaly.itResident.breakdown.some((item) => item.pending)).toBe(true);
-    expect(inItaly.itResident.details.notes).toContain('calc.notes.familyAllowanceDifferential');
-    expect(inSwitzerland.itResident.familyAllowance).toBeGreaterThan(0);
-    // Chi abita in Svizzera non e' toccato; senza risposta il motore resta com'era.
-    expect(inItaly.chResident.familyAllowance).toBe(inSwitzerland.chResident.familyAllowance);
-    expect(calculateSimulation(working).itResident.familyAllowance).toBe(inSwitzerland.itResident.familyAllowance);
+    for (const frontierWorkerType of ['NEW', 'OLD'] as const) {
+      const profile = { ...working, frontierWorkerType };
+      const inItaly = calculateSimulation(withOtherParentDefault(profile));
+      const inSwitzerland = calculateSimulation({ ...profile, otherParentWork: 'CH' });
+      const { itResident } = inItaly;
+      // Prudente: meno dell'importo svizzero (ritenuta massima tolta) e mai sopra il caso CH.
+      expect(itResident.familyAllowance).toBeGreaterThan(0.6 * inItaly.chResident.familyAllowance);
+      expect(itResident.familyAllowance).toBeLessThan(inItaly.chResident.familyAllowance);
+      expect(itResident.netIncomeAnnual).toBeLessThanOrEqual(inSwitzerland.itResident.netIncomeAnnual);
+      expect(inSwitzerland.itResident.netIncomeAnnual - itResident.netIncomeAnnual).toBeLessThan(600);
+      // Le righe tornano col netto, e la busta svizzera non contiene l'assegno.
+      const rows = itResident.breakdown.filter((item) => item.label !== 'calc.netAnnualIncome' && item.label !== 'calc.grossIncome');
+      expect(itResident.grossIncome + rows.reduce((sum, item) => sum + item.amount, 0)).toBeCloseTo(itResident.netIncomeAnnual, 6);
+      expect(itResident.swissNetIncomeMonthlyCHF! * inItaly.monthsBasis)
+        .toBeLessThan(inSwitzerland.itResident.swissNetIncomeMonthlyCHF! * inItaly.monthsBasis);
+      expect(itResident.details.notes).toContain('calc.notes.familyAllowanceHousehold');
+      // Chi abita in Svizzera non e' toccato; senza risposta il motore resta com'era.
+      expect(inItaly.chResident.familyAllowance).toBe(inSwitzerland.chResident.familyAllowance);
+      expect(calculateSimulation(profile).itResident.familyAllowance).toBe(inSwitzerland.itResident.familyAllowance);
+    }
   });
 
   it('il link condiviso conserva la risposta e il nucleo, anche se torna a 1', () => {

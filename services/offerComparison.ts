@@ -101,7 +101,10 @@ export function compareJob(
       });
       allowancePending = inputs.otherParentWork === 'IT';
       const result = calculateSimulation(inputs);
-      netEUR = result.itResident.netIncomeMonthly * exchangeRate;
+      // Il confronto fra offerte tiene fuori l'assegno quando la ripartizione e' incerta:
+      // il netto italiano di confronto non contiene l'assegno unico.
+      const excludedCHF = allowancePending ? result.itResident.familyAllowance / result.monthsBasis : 0;
+      netEUR = (result.itResident.netIncomeMonthly - excludedCHF) * exchangeRate;
     }
   }
 

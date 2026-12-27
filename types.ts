@@ -56,8 +56,6 @@ export interface TaxBreakdownItem {
  percentage: number;
  description?: string;
  subItems?: { label: string; amountEUR: number }[];
- /** Importo da verificare: la riga non mostra una cifra. */
- pending?: boolean;
 }
 
 export interface TaxResult {
