@@ -57,11 +57,19 @@ import { WriteCollector } from './batchWrite';
 import { imageObjectLd } from '../services/seo/imageObjectLd';
 import {
   CAREER_LOCALES,
-  CAREER_LANDING_IDS,
+  CAREER_ROUTE_IDS,
+  SCHOOL_COMPETITIONS_ID,
+  schoolCompetitionsLink,
+  type CareerRouteId,
   buildCareerLandingPath,
   type CareerLocale,
   type CareerLandingId,
 } from './careerLandingsData';
+import { JOB_OFFICIAL_GAZETTE_LANDING_SLUGS } from './jobEditorialLanding';
+import {
+  SCHOOL_COMPETITIONS_COPY, SCHOOL_COMPETITIONS_DEADLINE, SCHOOL_COMPETITIONS_OFFICIAL,
+  SCHOOL_COMPETITIONS_FULL_NOTICE, SCHOOL_COMPETITIONS_PDF,
+} from './schoolCompetitionsCopy';
 import {
   CAREER_LANDING_COPY,
   buildCareerTemplateBCopy,
@@ -389,7 +397,7 @@ function renderFaqBlock(faqs: CareerLandingCopy['faqs']): string {
 // F6.3c: published article index for relevance-based reverse links (null = no block).
 let articleLinkIndex: ArticleLinkIndex | null = null;
 
-function renderRelevantArticles(locale: CareerLocale, id: CareerLandingId): string {
+function renderRelevantArticles(locale: CareerLocale, id: CareerRouteId): string {
   const topic = CAREER_LANDING_TOPICS[id];
   if (!articleLinkIndex || !topic) return '';
   const selected = selectRelevantArticles(articleLinkIndex, {
@@ -401,8 +409,11 @@ function renderRelevantArticles(locale: CareerLocale, id: CareerLandingId): stri
   }, esc);
 }
 
-function renderRelatedLinks(locale: CareerLocale, label: string): string {
-  const items = RELATED_LINKS[locale]
+function renderRelatedLinks(locale: CareerLocale, label: string, id: CareerLandingId): string {
+  const links = id === 'concorsi-pubblici-lugano'
+    ? [schoolCompetitionsLink(locale), ...RELATED_LINKS[locale]]
+    : RELATED_LINKS[locale];
+  const items = links
     .map(
       (l) =>
         `<li class="s-Pkexk_"><a href="${esc(l.href)}" style="${LINK_ACCENT_STYLE}">${esc(l.label)}</a></li>`,
@@ -646,7 +657,7 @@ function renderPage(opts: {
     .map((s) => renderSection(s.title, s.paragraphs))
     .join('');
   const faqHtml = renderFaqBlock(copy.faqs);
-  const relatedHtml = renderRelevantArticles(locale, id) + renderRelatedLinks(locale, copy.relatedLabel);
+  const relatedHtml = renderRelevantArticles(locale, id) + renderRelatedLinks(locale, copy.relatedLabel, id);
   const sourcesHtml = renderSources(copy.sources, copy.sourcesLabel);
 
   const body = `
@@ -714,6 +725,119 @@ function renderPage(opts: {
   return { urlPath, html, wordCount };
 }
 
+/** Exported to exercise both sides of the cutoff without a full site build. */
+export function renderSchoolCompetitions(
+  locale: CareerLocale,
+  now: Date,
+  eligibleLocales: ReadonlySet<string> = new Set(CAREER_LOCALES),
+  distDir?: string,
+): RenderResult {
+  const copy = SCHOOL_COMPETITIONS_COPY[locale];
+  const closed = now.getTime() >= Date.parse(SCHOOL_COMPETITIONS_DEADLINE);
+  const title = closed ? copy.closedTitle : copy.openTitle;
+  const urlPath = buildCareerLandingPath(locale, SCHOOL_COMPETITIONS_ID);
+  const canonicalUrl = `${BASE_URL}${urlPath}`;
+  const homeUrl = locale === 'it' ? '/' : `/${locale}/`;
+  const jobBoardUrl = buildCareerJobBoardUrl(locale);
+  const gazetteUrl = `${jobBoardUrl}${JOB_OFFICIAL_GAZETTE_LANDING_SLUGS[locale]}/`;
+  const navigationCopy = CAREER_LANDING_COPY[locale]['concorsi-pubblici-lugano'];
+  const breadcrumbs = [
+    { label: navigationCopy.breadcrumbHome, href: homeUrl },
+    { label: navigationCopy.breadcrumbJobs, href: jobBoardUrl },
+    { label: schoolCompetitionsLink(locale).label, href: urlPath },
+  ];
+
+  const closedStatus = `<p class="text-lg">${esc(copy.closed)}</p><p class="mt-2">${esc(copy.next)}</p>`;
+  const openStatus = `<p class="text-lg"><time datetime="${SCHOOL_COMPETITIONS_DEADLINE}">${esc(copy.deadline)}</time></p>`;
+  const description = closed
+    ? `${copy.closed} ${copy.official}.`
+    : `${copy.deadline}. ${copy.official}.`;
+
+  // Cached HTML can outlive the cutoff. Update the visible status in place
+  // even for a tab left open, while the next build refreshes crawler metadata.
+  const liveStatus = closed ? '' : `
+    <template id="school-competitions-closed" data-title="${esc(copy.closedTitle)}">${closedStatus}</template>
+    <script>
+    (() => {
+      const status = document.getElementById('school-competitions-status');
+      const template = document.getElementById('school-competitions-closed');
+      const heading = document.getElementById('school-competitions-heading');
+      const time = status.querySelector('time');
+      let timeout;
+      function updateStatus() {
+        window.clearTimeout(timeout);
+        const remaining = Date.parse(time.dateTime) - Date.now();
+        if (remaining > 0) {
+          timeout = window.setTimeout(updateStatus, Math.min(remaining, 2147483647));
+          return;
+        }
+        heading.textContent = template.dataset.title;
+        status.replaceChildren(template.content.cloneNode(true));
+        window.removeEventListener('pageshow', onPageShow);
+      }
+      function onPageShow(event) {
+        if (event.persisted) updateStatus();
+      }
+      window.addEventListener('pageshow', onPageShow);
+      updateStatus();
+    })();
+    </script>`;
+
+  const body = `
+    <nav class="s-bcr" aria-label="${esc(navigationCopy.breadcrumbJobs)}">
+      <a class="s-bcl" href="${homeUrl}">${esc(breadcrumbs[0].label)}</a>
+      <span> / </span>
+      <a class="s-bcl" href="${jobBoardUrl}">${esc(breadcrumbs[1].label)}</a>
+      <span> / </span>
+      <span aria-current="page">${esc(breadcrumbs[2].label)}</span>
+    </nav>
+    <header class="s-YcUNX5">
+      <h1 id="school-competitions-heading" style="${H1_STYLE}">${esc(title)}</h1>
+      <div id="school-competitions-status" aria-live="polite">${closed ? closedStatus : openStatus}</div>
+    </header>
+    <div class="s-KZc0LQ">
+      <a class="s-cta" href="${SCHOOL_COMPETITIONS_OFFICIAL}">${esc(copy.official)}</a>
+      <p class="mt-3"><a class="underline" href="${gazetteUrl}">${esc(copy.gazette)}</a></p>
+    </div>
+    <div class="s-KZc0LQ space-y-4">
+      <p>${esc(copy.categories)}</p>
+      <p>${esc(copy.duration)}</p>
+      <p>${esc(copy.apply)}</p>
+    </div>
+    <ul class="s-KZc0LQ space-y-2">
+      <li><a class="underline" href="${SCHOOL_COMPETITIONS_FULL_NOTICE}">${esc(copy.fullNotice)}</a></li>
+      <li><a class="underline" href="${SCHOOL_COMPETITIONS_PDF}">${esc(copy.pdf)}</a></li>
+    </ul>
+    ${renderRelevantArticles(locale, SCHOOL_COMPETITIONS_ID)}`;
+  const wordCount = countHtmlBodyWords(body);
+  const html = buildSeoPageHtml({
+    locale,
+    title: buildTitleWithBrand(title),
+    description,
+    canonicalUrl,
+    robots: 'index,follow',
+    ogType: 'website',
+    ogLocale: OG_LOCALE[locale],
+    hreflangHtml: buildLocaleAlternateBlock({
+      eligibleLocales,
+      hrefFor: (alt) => `${BASE_URL}${buildCareerLandingPath(alt, SCHOOL_COMPETITIONS_ID)}`,
+    }),
+    jsonLdScripts: [inlineScriptJson({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map(({ label, href }, index) => ({
+        '@type': 'ListItem', position: index + 1, name: label, item: `${BASE_URL}${href}`,
+      })),
+    })],
+    bodyHtml: `<div class="s-xzWvwM cl-fun">${body}${endOfContentMultiplexHtml({
+      indexable: wordCount >= MIN_INDEXABLE_WORDS, contentHtml: body,
+    })}${liveStatus}</div>`,
+    distDir,
+    hubChrome: { hubKey: 'job-board', activeSubTab: 'jobs' },
+  });
+  return { urlPath, html, wordCount };
+}
+
 // ── Sitemap ───────────────────────────────────────────────────────
 
 function buildSitemapXml(
@@ -773,7 +897,8 @@ export function careerLandingsPlugin(rootDir: string): Plugin {
       const distDir = np.resolve(rootDir, 'dist');
       if (!fs.existsSync(distDir)) return;
 
-      const dateStamp = new Date().toISOString().slice(0, 10);
+      const now = new Date();
+      const dateStamp = now.toISOString().slice(0, 10);
 
       articleLinkIndex = await loadArticleLinkIndex();
 
@@ -795,7 +920,14 @@ export function careerLandingsPlugin(rootDir: string): Plugin {
       let pagesWritten = 0;
       let thinSkipped = 0;
 
-      for (const id of CAREER_LANDING_IDS) {
+      for (const id of CAREER_ROUTE_IDS) {
+        const render = (locale: CareerLocale, eligibleLocales?: ReadonlySet<string>) =>
+          id === SCHOOL_COMPETITIONS_ID
+            ? renderSchoolCompetitions(locale, now, eligibleLocales, distDir)
+            : renderPage({
+                locale, id, dateStamp, distDir, snapshot: snapshots[id], profileSlugs,
+                agencyCount, concorsiCount, eligibleLocales,
+              });
         // ── Pass 1: which locales clear the indexability floor for this id? ──
         // The floor is per-locale AND per-landing-id, so it can drop DE while
         // keeping IT on the same id. Settling the set BEFORE any page is
@@ -806,16 +938,7 @@ export function careerLandingsPlugin(rootDir: string): Plugin {
         const eligibleLocales = new Set<string>(
           CAREER_LOCALES.filter(
             (alt) =>
-              renderPage({
-                locale: alt,
-                id,
-                dateStamp,
-                distDir,
-                snapshot: snapshots[id],
-                profileSlugs,
-                agencyCount,
-                concorsiCount,
-              }).wordCount >= MIN_INDEXABLE_WORDS,
+              render(alt).wordCount >= MIN_INDEXABLE_WORDS,
           ),
         );
 
@@ -834,17 +957,7 @@ export function careerLandingsPlugin(rootDir: string): Plugin {
 
         // ── Pass 2: render for real, with the settled alternate set ─────────
         for (const locale of CAREER_LOCALES) {
-          const rendered = renderPage({
-            locale,
-            id,
-            dateStamp,
-            distDir,
-            snapshot: snapshots[id],
-            profileSlugs,
-            agencyCount,
-            concorsiCount,
-            eligibleLocales,
-          });
+          const rendered = render(locale, eligibleLocales);
 
           if (rendered.wordCount < MIN_INDEXABLE_WORDS) {
             thinSkipped++;

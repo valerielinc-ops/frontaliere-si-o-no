@@ -29,7 +29,25 @@ export const CAREER_LANDING_IDS = [
   'stage-lugano',
   'contratti-lavoro-frontalieri',
 ] as const;
-export type CareerLandingId = (typeof CAREER_LANDING_IDS)[number];
+export type CareerLandingId = (typeof CAREER_ROUTE_IDS)[number];
+
+export const SCHOOL_COMPETITIONS_ID = 'concorsi-scolastici-ticino';
+export const CAREER_ROUTE_IDS = [...CAREER_LANDING_IDS, SCHOOL_COMPETITIONS_ID] as const;
+export type CareerRouteId = (typeof CAREER_ROUTE_IDS)[number];
+
+const SCHOOL_COMPETITIONS_LABELS: Record<CareerLocale, string> = {
+  it: 'Concorsi scolastici Ticino',
+  en: 'Ticino teaching competitions',
+  de: 'Schulausschreibungen im Tessin',
+  fr: 'Concours enseignants au Tessin',
+};
+
+export function schoolCompetitionsLink(locale: CareerLocale): { href: string; label: string } {
+  return {
+    href: buildCareerLandingPath(locale, SCHOOL_COMPETITIONS_ID),
+    label: SCHOOL_COMPETITIONS_LABELS[locale],
+  };
+}
 
 export const CAREER_LOCALE_PREFIX: Record<CareerLocale, string> = {
   it: '',
@@ -45,29 +63,33 @@ export const CAREER_LOCALE_PREFIX: Record<CareerLocale, string> = {
  */
 export const CAREER_LANDING_SLUGS: Record<
   CareerLocale,
-  Record<CareerLandingId, string>
+  Record<CareerRouteId, string>
 > = {
   it: {
     'agenzie-lavoro-lugano': 'agenzie-del-lavoro-lugano',
     'concorsi-pubblici-lugano': 'concorsi-pubblici-lugano',
+    [SCHOOL_COMPETITIONS_ID]: 'concorsi-scolastici-ticino',
     'stage-lugano': 'stage-lugano',
     'contratti-lavoro-frontalieri': 'contratti-lavoro-frontalieri',
   },
   en: {
     'agenzie-lavoro-lugano': 'staffing-agencies-lugano',
     'concorsi-pubblici-lugano': 'public-sector-jobs-lugano',
+    [SCHOOL_COMPETITIONS_ID]: 'teaching-jobs-ticino',
     'stage-lugano': 'internships-lugano',
     'contratti-lavoro-frontalieri': 'cross-border-work-contracts',
   },
   de: {
     'agenzie-lavoro-lugano': 'personalvermittlung-lugano',
     'concorsi-pubblici-lugano': 'oeffentliche-stellen-lugano',
+    [SCHOOL_COMPETITIONS_ID]: 'lehrerstellen-tessin',
     'stage-lugano': 'praktikum-lugano',
     'contratti-lavoro-frontalieri': 'grenzgaenger-arbeitsvertraege',
   },
   fr: {
     'agenzie-lavoro-lugano': 'agences-interim-lugano',
     'concorsi-pubblici-lugano': 'concours-publics-lugano',
+    [SCHOOL_COMPETITIONS_ID]: 'concours-enseignants-tessin',
     'stage-lugano': 'stages-lugano',
     'contratti-lavoro-frontalieri': 'contrats-travail-frontaliers',
   },
@@ -75,7 +97,7 @@ export const CAREER_LANDING_SLUGS: Record<
 
 export function buildCareerLandingPath(
   locale: CareerLocale,
-  id: CareerLandingId,
+  id: CareerRouteId,
 ): string {
   const prefix = CAREER_LOCALE_PREFIX[locale];
   const slug = CAREER_LANDING_SLUGS[locale][id];
@@ -83,12 +105,12 @@ export function buildCareerLandingPath(
 }
 
 /**
- * Flat list of every canonical path (4 locales × 4 ids = 16 URLs). Used
+ * Flat list of every canonical path. Used
  * by the router to fast-match static-overlay routes without walking the
  * slug table.
  */
 export const CAREER_LANDING_ROUTES: readonly string[] = CAREER_LOCALES.flatMap(
-  (loc) => CAREER_LANDING_IDS.map((id) => buildCareerLandingPath(loc, id)),
+  (loc) => CAREER_ROUTE_IDS.map((id) => buildCareerLandingPath(loc, id)),
 );
 
 /**
@@ -98,10 +120,10 @@ export const CAREER_LANDING_ROUTES: readonly string[] = CAREER_LOCALES.flatMap(
  */
 export function parseCareerLandingPath(
   pathname: string,
-): { locale: CareerLocale; id: CareerLandingId } | null {
+): { locale: CareerLocale; id: CareerRouteId } | null {
   const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
   for (const locale of CAREER_LOCALES) {
-    for (const id of CAREER_LANDING_IDS) {
+    for (const id of CAREER_ROUTE_IDS) {
       if (buildCareerLandingPath(locale, id) === normalized)
         return { locale, id };
     }
