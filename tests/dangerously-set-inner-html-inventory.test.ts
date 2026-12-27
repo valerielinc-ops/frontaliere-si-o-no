@@ -106,6 +106,8 @@ function htmlExpressions(src: string): string[] {
     ).exec(src);
     if (declaration && declaration.index < m.index) {
       found.push(declaration[1].replace(/\s+/g, ' ').trim());
+    } else {
+      found.push(`[unresolved dangerouslySetInnerHTML value: ${variable}]`);
     }
   }
   return found;
