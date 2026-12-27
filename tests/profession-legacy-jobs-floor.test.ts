@@ -1,23 +1,8 @@
-/**
- * Legacy Ticino profession landings — the job floor (#5322).
- *
- * Until this fix the legacy TI family (`/lavoro-ticino-{role}/`) decided
- * indexability on `MIN_INDEXABLE_WORDS` alone — the word count of prose that
- * is templated per profession and therefore ALWAYS present. A profession with
- * zero live openings cleared that gate on every build, so pages titled
- * "Lavoro Cameriere Ticino — offerte e stipendio" shipped indexable, carrying
- * 0 JSON-LD JobPosting and body copy reading "nessuna offerta".
- *
- * These tests pin the three behaviours the fix has to have at once:
- *   1. below floor  → the shared noindex,follow bridge, at BOTH served paths
- *   2. above floor  → the full page, untouched
- *   3. hysteresis   → a profession whose live count dips to zero but that had
- *                     real openings inside the grace window stays indexed
- */
 import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as np from 'node:path';
+import { countHtmlBodyWords, MIN_INDEXABLE_WORDS } from '../build-plugins/constants';
 
 import {
   emitProfessionLandingPages,
@@ -26,7 +11,6 @@ import {
   MIN_JOBS,
   PROFESSION_FLOOR_GRACE_DAYS,
   meetsJobsFloor,
-  renderProfessionBelowFloorBridge,
 } from '../build-plugins/shared/professionJobsFloor';
 import {
   _resetProfessionJobsAggregateCache,
@@ -34,10 +18,11 @@ import {
 } from '../build-plugins/professionJobsAggregate';
 import {
   PROFESSION_LOCALES,
+  PROFESSION_IDS,
   buildProfessionLandingPath,
 } from '../build-plugins/professionLandingsData';
 
-const NOW = Date.parse('2026-08-08T00:00:00.000Z');
+const NOW = Date.now();
 const DAY = 86_400_000;
 
 /** A TI job whose title matches the `infermiere` matcher. */
@@ -191,139 +176,70 @@ describe('aggregateRecentlyExpiredProfessionCounts — the grace signal', () => 
   });
 });
 
-describe('emitProfessionLandingPages — below floor emits the shared bridge', () => {
-  it('bridges a zero-opening profession to noindex,follow at BOTH served paths', async () => {
+describe('emitProfessionLandingPages — sparse inventory', () => {
+  it('emits every locale and sitemap entry with zero local jobs, even without an archive', async () => {
     _resetProfessionJobsAggregateCache();
-    // 4 nurses keep `infermiere` above floor; `cameriere` has nothing, live or
-    // recently expired — the /lavoro-ticino-cameriere/ case from the issue.
-    const tmp = makeRoot([tiNurse(1), tiNurse(2), tiNurse(3), tiNurse(4)], []);
+    const rootDir = makeRoot([], null);
     try {
-      const distDir = np.join(tmp, 'dist');
-      const res = await emitProfessionLandingPages({ rootDir: tmp, distDir, now: NOW });
+      const distDir = np.join(rootDir, 'dist');
+      const result = await emitProfessionLandingPages({ rootDir, distDir, now: NOW });
+      const xml = fs.readFileSync(np.join(distDir, 'sitemap-professions.xml'), 'utf-8');
+      expect(result.pagesWritten).toBe(PROFESSION_IDS.length * PROFESSION_LOCALES.length);
+      expect(result.thinSkipped).toBe(0);
 
-      expect(res.professionsBelowFloor).toContain('cameriere');
-      expect(res.graceUnavailable).toBe(false);
-
-      for (const locale of PROFESSION_LOCALES) {
-        const { index, flat } = readEmitted(distDir, locale, 'cameriere');
-        // Both the directory index and the flat sibling must be bridged —
-        // bridging one would leave the full page live at the other URL.
-        expect(index).not.toBeNull();
-        expect(flat).not.toBeNull();
-        for (const html of [index!, flat!]) {
-          expect(html).toContain('<meta name="robots" content="noindex,follow">');
-          // …and it is the SHARED bridge, byte-for-byte.
-          expect(html).toBe(renderProfessionBelowFloorBridge(locale, 'TI', 'cameriere'));
+      for (const id of PROFESSION_IDS) {
+        for (const locale of PROFESSION_LOCALES) {
+          const { index, flat } = readEmitted(distDir, locale, id);
+          expectIndexable(index);
+          expect(flat).toBe(index);
+          expect(xml).toContain(`<loc>https://frontaliereticino.ch${buildProfessionLandingPath(locale, id)}</loc>`);
+          const prose = index!.match(/<p\b[^>]*>[\s\S]*?<\/p>/g)?.join(' ') ?? '';
+          expect(countHtmlBodyWords(prose)).toBeGreaterThanOrEqual(MIN_INDEXABLE_WORDS);
         }
       }
     } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
+      fs.rmSync(rootDir, { recursive: true, force: true });
       _resetProfessionJobsAggregateCache();
     }
   });
 
-  it('keeps a bridged profession out of the sitemap', async () => {
+  it('orders local offers, Grisons, other cantons and local employer evidence', async () => {
     _resetProfessionJobsAggregateCache();
-    const tmp = makeRoot([tiNurse(1), tiNurse(2), tiNurse(3), tiNurse(4)], []);
+    const rootDir = makeRoot([
+      tiWaiter(1, { title: 'Cameriere locale' }),
+      tiWaiter(2, { canton: 'GR', location: 'Chur', title: 'Cameriere Grigioni', slug: 'cameriere-grigioni' }),
+      tiWaiter(3, { canton: 'ZH', location: 'Zürich', title: 'Cameriere Zurigo', slug: 'cameriere-zurigo' }),
+      tiNurse(1), tiNurse(2), tiNurse(3),
+      tiNurse(4, { canton: 'GR', location: 'Chur', title: 'Infermiere Grigioni' }),
+    ], [
+      tiWaiter(4, { title: 'Cameriere dello storico', company: 'Datore storico TI', expiredAt: new Date(NOW - DAY).toISOString() }),
+      tiWaiter(5, { company: 'Datore storico GR', canton: 'GR', expiredAt: new Date(NOW - DAY).toISOString() }),
+      tiWaiter(6, { company: 'Datore storico remoto', expiredAt: new Date(NOW - 90 * DAY).toISOString() }),
+      tiWaiter(7, { company: 'Datore con sede ignota', canton: undefined, location: '', expiredAt: new Date(NOW - DAY).toISOString() }),
+    ]);
     try {
-      const distDir = np.join(tmp, 'dist');
-      await emitProfessionLandingPages({ rootDir: tmp, distDir, now: NOW });
-      const xml = fs.readFileSync(np.join(distDir, 'sitemap-professions.xml'), 'utf-8');
-      expect(xml).not.toContain('/lavoro-ticino-cameriere/');
-      // The above-floor profession is still advertised.
-      expect(xml).toContain('/lavoro-ticino-infermiere/');
-    } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
-      _resetProfessionJobsAggregateCache();
-    }
-  });
-});
+      const distDir = np.join(rootDir, 'dist');
+      await emitProfessionLandingPages({ rootDir, distDir, now: NOW });
 
-describe('emitProfessionLandingPages — above floor is untouched', () => {
-  it('emits the full indexable page when the profession clears MIN_JOBS on live count alone', async () => {
-    _resetProfessionJobsAggregateCache();
-    const tmp = makeRoot([tiNurse(1), tiNurse(2), tiNurse(3)], []);
-    try {
-      const distDir = np.join(tmp, 'dist');
-      const res = await emitProfessionLandingPages({ rootDir: tmp, distDir, now: NOW });
-
-      expect(res.professionsBelowFloor).not.toContain('infermiere');
-      const { index, flat } = readEmitted(distDir, 'it', 'infermiere');
-      expectIndexable(index);
-      // The full page, not the bridge: real employer names from the corpus.
-      expect(index).toContain('Clinica 1');
-      expect(flat).toBe(index);
-      expect(res.pagesWritten).toBeGreaterThan(0);
-    } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
-      _resetProfessionJobsAggregateCache();
-    }
-  });
-});
-
-describe('emitProfessionLandingPages — hysteresis', () => {
-  it('does NOT flip a page whose live count dipped to zero this build alone', async () => {
-    _resetProfessionJobsAggregateCache();
-    // The transient the fix must survive: a crawler fails one round, so every
-    // `cameriere` posting drops out of jobs.json. They are in the expired
-    // archive with a recent `expiredAt`, so the page stays indexed.
-    const expired = [1, 2, 3].map((n) => ({
-      ...tiWaiter(n),
-      expiredAt: new Date(NOW - 2 * DAY).toISOString(),
-    }));
-    const tmp = makeRoot([tiNurse(1), tiNurse(2), tiNurse(3)], expired);
-    try {
-      const distDir = np.join(tmp, 'dist');
-      const res = await emitProfessionLandingPages({ rootDir: tmp, distDir, now: NOW });
-
-      expect(res.professionsBelowFloor).not.toContain('cameriere');
       const { index } = readEmitted(distDir, 'it', 'cameriere');
       expectIndexable(index);
+      expect(index).toMatch(/Cameriere locale.*Cameriere Grigioni.*Grigioni.*Cameriere Zurigo.*Zurigo.*Datore storico TI/s);
+      expect(index).toMatch(/href=["']?[^ "'>]+\/cameriere-grigioni\//);
+      expect(index).toMatch(/href=["']?[^ "'>]+\/cameriere-zurigo\//);
+      expect(index).not.toContain('Cameriere dello storico');
+      expect(index).not.toContain('Datore storico GR');
+      expect(index).not.toContain('Datore storico remoto');
+      expect(index).not.toContain('Datore con sede ignota');
+      const ld = index!.match(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/g)?.join(' ');
+      expect(ld).toContain('cameriere-ticino-1');
+      expect(ld).not.toContain('cameriere-grigioni');
+      expect(ld).not.toContain('cameriere-zurigo');
+      const nursePage = readEmitted(distDir, 'it', 'infermiere').index;
+      expectIndexable(nursePage);
+      expect(nursePage).toContain('Clinica 1');
+      expect(nursePage).not.toContain('Infermiere Grigioni');
     } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
-      _resetProfessionJobsAggregateCache();
-    }
-  });
-
-  it('DOES flip once the dip has outlasted the grace window', async () => {
-    _resetProfessionJobsAggregateCache();
-    // Same three postings, but they expired 40 days ago: the profession has
-    // been empty for longer than the window, so it is genuinely empty.
-    const expired = [1, 2, 3].map((n) => ({
-      ...tiWaiter(n),
-      expiredAt: new Date(NOW - 40 * DAY).toISOString(),
-    }));
-    const tmp = makeRoot([tiNurse(1), tiNurse(2), tiNurse(3)], expired);
-    try {
-      const distDir = np.join(tmp, 'dist');
-      const res = await emitProfessionLandingPages({ rootDir: tmp, distDir, now: NOW });
-
-      expect(res.professionsBelowFloor).toContain('cameriere');
-      const { index } = readEmitted(distDir, 'it', 'cameriere');
-      expect(index).toContain('noindex,follow');
-    } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
-      _resetProfessionJobsAggregateCache();
-    }
-  });
-
-  it('flips NOTHING when the expired archive is unreadable, however empty the live set is', async () => {
-    _resetProfessionJobsAggregateCache();
-    // No expired-jobs.json at all → grace signal null → fail open. Without
-    // this, a build that merely lost the archive would noindex the whole
-    // family in one go.
-    const tmp = makeRoot([tiNurse(1), tiNurse(2), tiNurse(3)], null);
-    try {
-      const distDir = np.join(tmp, 'dist');
-      const res = await emitProfessionLandingPages({ rootDir: tmp, distDir, now: NOW });
-
-      expect(res.graceUnavailable).toBe(true);
-      expect(res.professionsBelowFloor).toEqual([]);
-      expect(res.bridgesWritten).toBe(0);
-      const { index } = readEmitted(distDir, 'it', 'cameriere');
-      expect(index).not.toContain('noindex');
-    } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
+      fs.rmSync(rootDir, { recursive: true, force: true });
       _resetProfessionJobsAggregateCache();
     }
   });

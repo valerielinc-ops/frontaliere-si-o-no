@@ -4444,12 +4444,10 @@ export function renderEventDetailPage(params: {
   /** Set for a permanent archive page; preserves the source dates/status in Event JSON-LD. */
   isPast?: boolean;
   /**
-   * P1 noindex plan (2026-10-24): false when Search Console never showed an
-   * upcoming event and it is not in a border canton (see
-   * eventDetailDemandGate()). Past archive entries are exempt from the demand
-   * gate, but every detail still has to clear MIN_INDEXABLE_WORDS. Only the
-   * robots directive changes for a demand-gated page: it stays 200, linked,
-   * and keeps its ad slots, which follow content quality.
+   * Upcoming source test records outside the border cantons are noindex.
+   * When enabled, the legacy Search Console demand gate also applies to
+   * upcoming details. Every detail must still clear MIN_INDEXABLE_WORDS.
+   * Details excluded here stay linked and keep their content-based ad slots.
    */
   demandIndexable?: boolean;
 }): { urlPath: string; html: string; wordCount: number } {
@@ -5402,12 +5400,23 @@ export function reserveLiveSiblingSlugs(
 }
 
 /**
- * Cantons whose upcoming events stay indexable without Search Console demand
- * (P1 noindex plan, 2026-10-24): the border region the site is about. Past
- * events are a permanent archive and stay indexable regardless of current
- * demand; the demand gate applies only to upcoming events outside this set.
+ * Border cantons exempt from the legacy demand gate and the upcoming
+ * source test record exclusion.
  */
 const DEMAND_EXEMPT_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'VS']);
+
+// The owner decision of 2026-12-27 supersedes the demand plan of 2026-10-24.
+const UPCOMING_EVENTS_NEED_DEMAND = false;
+
+type EventDetailKey = { canton: string; comune: string; slug: string };
+
+function eventDetailKey({ canton, comune, slug }: EventDetailKey): string {
+  return `${canton}|${comune}|${slug}`;
+}
+
+function isSourceTestRecord(title: string): boolean {
+  return /^TEST\s*-/.test(title) || title === 'Test Event' || title === 'Test Veranstaltung';
+}
 
 /**
  * The indexability of an event detail, decided ONCE for its four hreflang
@@ -5423,7 +5432,11 @@ const DEMAND_EXEMPT_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'V
  * sitemap-eventi.xml stays indexable (scripts/lib/event-demand-retained.mjs).
  *
  */
-function eventDetailDemandGate(rootDir: string): (entry: { canton: string; comune: string; slug: string }, isPast: boolean) => boolean {
+export function eventDetailDemandGate(
+  rootDir: string,
+  needDemand = UPCOMING_EVENTS_NEED_DEMAND,
+): (entry: EventDetailKey, isPast: boolean) => boolean {
+  if (!needDemand) return () => true;
   const demand = getTrafficEvidenceFilter(rootDir).gscDemand();
   if (!demand.active) return () => true;
   // Hysteresis: an upcoming detail Google already indexed (data/event-demand-retained.json,
@@ -5580,8 +5593,17 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       // bucket. Built once (locale-independent), then resolved per locale into
       // a full href for the event cards.
       const detailSlugs = new Map<string, { canton: string; comune: string; slug: string; imageUrl?: string; contentChangedAt?: string }>();
-      // P1 noindex plan: which detail pages Search Console demand keeps indexable.
-      const demandIndexable = eventDetailDemandGate(rootDir);
+      const testKeys = new Set<string>();
+      const gate = eventDetailDemandGate(rootDir);
+      const demandIndexable = (entry: EventDetailKey, isPast: boolean) =>
+        (isPast || !testKeys.has(eventDetailKey(entry))) && gate(entry, isPast);
+      const recordDetailSlug = (event: SiteEvent, canton: string, comune: string, slug: string) => {
+        const entry = { canton, comune, slug, imageUrl: event.imageUrl, contentChangedAt: event.contentChangedAt };
+        detailSlugs.set(event.id, entry);
+        if (!DEMAND_EXEMPT_EVENT_CANTONS.has(canton) && isSourceTestRecord(event.title)) {
+          testKeys.add(eventDetailKey(entry));
+        }
+      };
       const liveSlugMigrations: EventSlugMigration[] = [];
       const byCantonComune = new Map<string, Map<string, SiteEvent[]>>();
       // `groupByComune()` drops events with `comune == null` (intentional,
@@ -5601,7 +5623,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
           liveSlugMigrations.push(...changedEventSlugMigrations(publicList, canton, comune, slugs));
           liveSlugMigrations.push(...historicalEventSlugMigrations(publicList, canton, comune, slugs));
           for (const ev of list) {
-            detailSlugs.set(ev.id, { canton, comune, slug: slugs.get(ev.id)!, imageUrl: ev.imageUrl, contentChangedAt: ev.contentChangedAt });
+            recordDetailSlug(ev, canton, comune, slugs.get(ev.id)!);
           }
         }
 
@@ -5613,7 +5635,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
           liveSlugMigrations.push(...changedEventSlugMigrations(publicOther, canton, OTHER_EVENTS_COMUNE_KEY, slugs));
           liveSlugMigrations.push(...historicalEventSlugMigrations(publicOther, canton, OTHER_EVENTS_COMUNE_KEY, slugs));
           for (const ev of otherEvents) {
-            detailSlugs.set(ev.id, { canton, comune: OTHER_EVENTS_COMUNE_KEY, slug: slugs.get(ev.id)!, imageUrl: ev.imageUrl, contentChangedAt: ev.contentChangedAt });
+            recordDetailSlug(ev, canton, OTHER_EVENTS_COMUNE_KEY, slugs.get(ev.id)!);
           }
         }
       }
