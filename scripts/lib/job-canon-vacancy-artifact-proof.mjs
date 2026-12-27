@@ -33,6 +33,17 @@ function sameFile(left, right) {
   return ['dev','ino','size','mtimeNs','ctimeNs'].every(field => left[field] === right[field]);
 }
 
+async function closeArchiveHandle(file) {
+  if (!file) return;
+  try {
+    await file.close();
+  } catch (error) {
+    // Archive reads and the post-read stat have completed before cleanup.
+    // Tolerate only an already-closed descriptor; surface other close errors.
+    if (error?.code !== 'EBADF') throw error;
+  }
+}
+
 async function readArchiveOutput(executable,args,file,streamInput,consume) {
   const child=spawn(executable,args,{stdio:[streamInput?'pipe':'ignore','pipe','ignore',file.fd],
     env:{PATH:process.env.PATH,LC_ALL:'C'}});
@@ -174,7 +185,7 @@ export async function composePublishedArtifactProof({scopeBytes,scopeSha,sourceR
       requireThat(sameFile(archiveBefore,await archive.stat({bigint:true}))
         && sameFile(tarBefore,await tar.stat({bigint:true})), 'archive mutated during publication proof');
     } finally {
-      await Promise.all([archive?.close(),tar?.close()]);
+      await Promise.all([closeArchiveHandle(archive), closeArchiveHandle(tar)]);
     }
   }
   requireThat(approvedTargets.size===scope.targets.size, 'incomplete exact-generation target proof');

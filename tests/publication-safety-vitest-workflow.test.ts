@@ -127,6 +127,7 @@ const ADDITIONAL_DATA_PUBLICATION_TESTS = [
   'tests/profession-city-demand-protection.test.ts',
   'tests/prospective-custom-publication.test.ts',
   'tests/render-article-pages-single-vs-full.test.ts',
+  'tests/render-article-hub-pages-narrow-vs-full.test.ts',
   'tests/r2-calls-bounded.test.ts',
   'tests/run-related-tests-selection.test.ts',
   'tests/scripts/prompt-placeholder-guard.test.ts',

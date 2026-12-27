@@ -10,9 +10,8 @@ const browserLauncher = vi.hoisted(() => ({
   installingLaunch: vi.fn(async () => { throw new Error('installer must not run'); }),
 }));
 vi.mock('../scripts/lib/ensure-chromium.mjs', () => ({
-  getChromium: async () => ({ launch: browserLauncher.launch }),
-  launchChromium: browserLauncher.installingLaunch,
   launchChromiumReadOnly: browserLauncher.launch,
+  launchChromium: browserLauncher.installingLaunch,
 }));
 
 const url = 'https://jobs.example.com/apply/';
