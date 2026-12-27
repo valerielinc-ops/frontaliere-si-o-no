@@ -12,7 +12,12 @@ import { ALL_CANTON_PROFESSION_IDS } from '../build-plugins/professionLandingsDa
 import type { ProfessionJobsSnapshot } from '../build-plugins/professionJobsAggregate';
 import { renderCantonSeoProse } from '../build-plugins/shared/cantonSeoProse';
 import { describe, expect, it } from 'vitest';
-import { renderJobBoardCommuterContext, renderSearchQueryIntro } from '../build-plugins/shared/jobBoardCommuterContext';
+import {
+  buildJobBoardCommuterFaqItems,
+  buildJobBoardCommuterFaqLd,
+  renderJobBoardCommuterContext,
+  renderSearchQueryIntro,
+} from '../build-plugins/shared/jobBoardCommuterContext';
 
 describe('permit information in job landing pages', () => {
   for (const locale of ['it', 'en', 'de', 'fr'] as const) {
@@ -47,7 +52,61 @@ describe('permit information in job landing pages', () => {
       expect(html).not.toContain('CHF 75');
       expect(html).not.toMatch(/è gratuito|is free of charge|ist kostenlos|est gratuit/);
     });
+    it(`uses national scope for a search outside known Ticino cities (${locale})`, () => {
+      const html = renderSearchQueryIntro(locale, 'Zurich', 5, [], [], 'svizzera');
+      expect(html).toMatch(/Switzerland|Schweiz|Suisse|Svizzera/);
+      expect(html).not.toMatch(/in Ticino|au Tessin|im Tessin/);
+    });
   }
+});
+
+describe('canton-aware commuter copy', () => {
+  const commuterParagraph = (html: string): string => {
+    const pairs = [...html.matchAll(/<h2 class="s-1kjxOy">([\s\S]*?)<\/h2>\s*<p class="s-clIDbe">([\s\S]*?)<\/p>/g)];
+    return pairs[1]?.[2] ?? '';
+  };
+
+  for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+    it(`uses the named canton and avoids Ticino-only times for other cantons (${locale})`, () => {
+      const html = renderJobBoardCommuterContext({ locale, location: 'Brig', cantonDisplay: ({ it: 'Vallese', en: 'Valais', de: 'Wallis', fr: 'Valais' })[locale] });
+      const paragraph = commuterParagraph(html);
+      expect(paragraph).toContain('Brig');
+      expect(paragraph).toMatch(/migration|Migrationsamt|migrazion|migrations/i);
+      expect(paragraph).not.toMatch(/2-6|Ticino|Tessin|Lugano|Bellinzona/);
+    });
+
+    it(`keeps the exact legacy Ticino output when the display canton is supplied (${locale})`, () => {
+      const legacy = renderJobBoardCommuterContext({ locale, location: 'Ticino', omitCommute: true });
+      const explicit = renderJobBoardCommuterContext({ locale, location: 'Ticino', omitCommute: true, cantonDisplay: 'Ticino' });
+      expect(explicit).toBe(legacy);
+    });
+  }
+
+  it('uses the 2024 agreement answer for Valais and Graubünden in all four locales', () => {
+    const cantonNames = {
+      it: ['Vallese', 'Grigioni'], en: ['Valais', 'Graubünden'],
+      de: ['Wallis', 'Graubünden'], fr: ['Valais', 'Grisons'],
+    } as const;
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      for (const cantonDisplay of cantonNames[locale]) {
+        const answer = buildJobBoardCommuterFaqItems({ locale, location: 'Brig', cantonDisplay })[1].acceptedAnswer.text;
+        expect(answer).toContain('2024');
+        expect(answer).toContain(cantonDisplay);
+        expect(answer).not.toMatch(/Lugano|Bellinzona/);
+      }
+    }
+  });
+
+  it('uses the nationwide fallback for other cantons and keeps rendered/JSON-LD FAQ text in sync', () => {
+    const opts = { locale: 'en' as const, location: 'Lausanne', cantonDisplay: 'Vaud' };
+    const items = buildJobBoardCommuterFaqItems(opts);
+    const ld = JSON.parse(buildJobBoardCommuterFaqLd(opts));
+    const rendered = renderJobBoardCommuterContext({ ...opts, omitCommute: true });
+    expect(items[1].name).toBe('Is the border zone the same across Switzerland?');
+    expect(items[1].acceptedAnswer.text).toContain('for other cantons, verify');
+    expect(ld.mainEntity).toEqual(items);
+    expect(rendered).toContain(items[1].acceptedAnswer.text);
+  });
 });
 
 
