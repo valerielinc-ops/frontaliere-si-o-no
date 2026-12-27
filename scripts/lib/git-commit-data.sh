@@ -1549,6 +1549,7 @@ function preserveDroppedActiveSlugs(remoteObj, localObj, merged, warnings, pathL
   // itself is not history: drop it from that locale's bucket, as
   // cleanPreviousSlugsPerLocale does, or the live observer
   // (decontaminate-prev-slugs-live-regression) turns red after every merge.
+  const retired = new Set();
   for (const locale of LOCALE_TRANSLATION_KEYS) {
     const arr = merged.previousSlugsByLocale?.[locale];
     const active = merged.slugByLocale?.[locale];
@@ -1556,6 +1557,14 @@ function preserveDroppedActiveSlugs(remoteObj, localObj, merged, warnings, pathL
     const kept = arr.filter((v) => v !== active);
     if (kept.length > 0) merged.previousSlugsByLocale[locale] = kept;
     else delete merged.previousSlugsByLocale[locale];
+    retired.add(active);
+  }
+  // bank() mirrors every slug into the flat list too. Left there with no bucket
+  // it would be served under all four locales, so it leaves the flat list as
+  // well, unless another bucket still holds it or it was flat-only on entry.
+  if (retired.size > 0 && Array.isArray(merged.previousSlugs)) {
+    const held = new Set(Object.values(merged.previousSlugsByLocale ?? {}).flatMap((v) => (Array.isArray(v) ? v : [])));
+    merged.previousSlugs = merged.previousSlugs.filter((v) => !retired.has(v) || held.has(v) || flatOnly.has(v));
   }
 }
 

@@ -326,6 +326,7 @@ describe('git-commit-data.sh 3-way merge — append-only slug/path registries (#
       const active = merged.slugByLocale.de;
       const history = merged.previousSlugsByLocale?.de ?? [];
       expect(history).not.toContain(active);
+      expect(merged.previousSlugs ?? []).not.toContain(active);
       expect([active, ...history].sort()).toEqual(['rolle-100-acme', 'rolle-acme']);
     } finally {
       cleanup(h);
