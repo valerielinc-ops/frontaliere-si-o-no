@@ -285,6 +285,7 @@ import {
  getRestoredAuthUser,
  eagerAuth,
  renderGoogleButtonWithReadiness,
+ signInWithLinkedIn,
  signInWithCustomAuthToken,
  exchangeLinkedInCode,
  saveUserProfileToFirestore,
@@ -294,6 +295,12 @@ import {
  jobGateSubscriberVariantFor,
  sanitizeAuthReturnPath,
 } from '@/services/authService';
+import {
+ consumeLinkedInCallbackCode,
+ getLinkedInFailureReturnPath,
+ getLinkedInCallbackCopy,
+ isLinkedInReturnToJob,
+} from '@/services/linkedinReturn';
 import {
  settleNewsletterAutologin,
  parseNewsletterAutologin,
@@ -410,6 +417,7 @@ function safeCompanyFollowPath(value: unknown): string | null {
 
 const App: React.FC = () => {
  const { t, locale, revision: translationRevision } = useTranslation();
+ const linkedInCallbackCopy = getLinkedInCallbackCopy(locale);
  const jobsNavLabel = JOBS_NAV_LABEL[locale];
  const companyFollowupCopy = COMPANY_FOLLOWUP_COPY[locale] || COMPANY_FOLLOWUP_COPY.it;
  const {
@@ -858,7 +866,9 @@ const App: React.FC = () => {
  const [adminGoogleButtonReady, setAdminGoogleButtonReady] = useState(false);
  const adminGoogleButtonRef = useRef<HTMLDivElement | null>(null);
  const [linkedInCallbackProcessing, setLinkedInCallbackProcessing] = useState(false);
- const [linkedInCallbackError, setLinkedInCallbackError] = useState<string | null>(null);
+ const [linkedInCallbackError, setLinkedInCallbackError] = useState(false);
+ const [linkedInCallbackReturnPath, setLinkedInCallbackReturnPath] = useState<string | null>(null);
+ const [linkedInCallbackReturnIsJob, setLinkedInCallbackReturnIsJob] = useState(false);
 
  // Load user profile for prefilling simulator inputs (deferred to idle)
  // Skipped when URL params already hydrated the inputs
@@ -1063,17 +1073,20 @@ const App: React.FC = () => {
  // encoding signature — so the handler fires regardless of which pathname the browser ended up on.
  useEffect(() => {
  let cancelled = false;
+ let decodedReturnPath: string | null = null;
  (async () => {
  try {
  const currentUrl = new URL(window.location.href);
- const code = currentUrl.searchParams.get('code');
+ const urlCode = currentUrl.searchParams.get('code');
  const state = currentUrl.searchParams.get('state');
  const errorParam = currentUrl.searchParams.get('error');
+ const bootstrapState = currentUrl.searchParams.get('fr_linkedin_callback');
+ const bootstrapPending = bootstrapState === 'pending';
+ const bootstrapUnavailable = bootstrapState === 'unavailable';
 
  // LinkedIn always returns a `state` param because we always send one.
  // Absence of state → not our callback, bail early.
  if (!state) return;
- if (!code && !errorParam) return;
 
  // Guard against accidental triggering on unrelated ?code=&state= params:
  // our state is always encodeURIComponent(path) — so it must decode to a
@@ -1088,11 +1101,25 @@ const App: React.FC = () => {
  // Same-origin paths only: `//host` or `/\host` would make the final
  // location.replace an open redirect.
  if (!sanitizeAuthReturnPath(decodedState)) return;
+ decodedReturnPath = decodedState;
 
  // Only handle on expected callback path OR on root (fallback when the
  // sessionStorage-based SPA restoration from /auth/linkedin/callback/ fails).
  const path = currentUrl.pathname.replace(/\/+$/, '') || '/';
  if (path !== '/auth/linkedin/callback' && path !== '/') return;
+
+ // index.html removes the one-use code before analytics bootstraps and
+ // parks it here. Consume it before awaiting anything so remounts cannot
+ // exchange the same code twice.
+ const storedCode = bootstrapPending || bootstrapUnavailable
+  ? consumeLinkedInCallbackCode(state)
+  : null;
+ const code = urlCode || storedCode;
+ if (!urlCode && !errorParam && !bootstrapPending && !bootstrapUnavailable) return;
+
+ setLinkedInCallbackReturnPath(decodedState);
+ setLinkedInCallbackReturnIsJob(isLinkedInReturnToJob(decodedState));
+ window.history.replaceState(null, '', decodedState);
 
  Analytics.trackUIInteraction('auth', 'linkedin', 'login', 'callback-return');
 
@@ -1103,11 +1130,23 @@ const App: React.FC = () => {
  if (errorParam) {
  // User cancelled or LinkedIn returned an error
  Analytics.trackUIInteraction('auth', 'linkedin', 'login', 'cancelled');
- window.history.replaceState(null, '', decodedState);
+ window.location.replace(decodedState);
  return;
  }
 
- if (!code) return;
+ if (!code) {
+ const restoredUser = await getRestoredAuthUser().catch(() => null);
+ if (cancelled) return;
+ const restoredReturnPath = getLinkedInFailureReturnPath(decodedState, Boolean(restoredUser));
+ if (restoredReturnPath) {
+  window.location.replace(restoredReturnPath);
+  return;
+ }
+ setLinkedInCallbackError(true);
+ Analytics.trackUIInteraction('auth', 'linkedin', 'login', 'exchange-error');
+ Analytics.trackUIInteraction('auth', 'linkedin', 'login', 'error');
+ return;
+ }
 
  setLinkedInCallbackProcessing(true);
 
@@ -1129,7 +1168,15 @@ const App: React.FC = () => {
  if (cancelled) return;
 
  if (!customToken) {
- setLinkedInCallbackError('Errore durante il login con LinkedIn. Riprova.');
+ const restoredUser = await getRestoredAuthUser().catch(() => null);
+ if (cancelled) return;
+ setLinkedInCallbackProcessing(false);
+ const restoredReturnPath = getLinkedInFailureReturnPath(decodedState, Boolean(restoredUser));
+ if (restoredReturnPath) {
+  window.location.replace(restoredReturnPath);
+  return;
+ }
+ setLinkedInCallbackError(true);
  Analytics.trackUIInteraction('auth', 'linkedin', 'login', 'exchange-error');
  Analytics.trackUIInteraction('auth', 'linkedin', 'login', 'error');
  return;
@@ -1186,8 +1233,19 @@ const App: React.FC = () => {
  } catch (error) {
  if (cancelled) return;
  reportCaughtError(error, 'app.linkedInCallback');
+ const restoredUser = await getRestoredAuthUser().catch(() => null);
+ if (cancelled) return;
+ setLinkedInCallbackProcessing(false);
+ const restoredReturnPath = getLinkedInFailureReturnPath(decodedReturnPath, Boolean(restoredUser));
+ if (restoredReturnPath) {
+  window.location.replace(restoredReturnPath);
+  return;
+ }
+ if (!decodedReturnPath) return;
+ setLinkedInCallbackReturnPath(decodedReturnPath);
+ setLinkedInCallbackReturnIsJob(isLinkedInReturnToJob(decodedReturnPath));
+ setLinkedInCallbackError(true);
  Analytics.trackUIInteraction('auth', 'linkedin', 'login', 'error');
- setLinkedInCallbackError('Errore durante il login con LinkedIn. Riprova.');
  }
  })();
  return () => { cancelled = true; };
@@ -2628,22 +2686,38 @@ const App: React.FC = () => {
  <div className="absolute inset-0 bg-surface-alt -z-20 [contain:strict]"></div>
 
  {/* LinkedIn OAuth2 callback processing overlay */}
- {linkedInCallbackProcessing && (
- <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-surface">
+ {(linkedInCallbackProcessing || linkedInCallbackError) && (
+ <div role={linkedInCallbackError ? 'alert' : 'status'} aria-live="polite" className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-surface">
  <div className="flex flex-col items-center gap-4 text-center px-6">
  <div className="w-12 h-12 rounded-xl bg-[#0A66C2] flex items-center justify-center">
  <svg className="w-7 h-7 text-on-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
  </div>
- <Loader2 className="w-6 h-6 animate-spin text-[#0A66C2]" />
+ {linkedInCallbackProcessing && <Loader2 className="w-6 h-6 animate-spin text-[#0A66C2]" />}
  <p className="text-body text-sm font-medium">
  {linkedInCallbackError
- ? linkedInCallbackError
- : 'Accesso con LinkedIn in corso…'}
+ ? linkedInCallbackCopy.failed
+ : linkedInCallbackCopy.inProgress}
  </p>
- {linkedInCallbackError && (
- <a href="/" className="mt-2 text-sm text-accent underline">
- Torna alla home
- </a>
+ {linkedInCallbackError && linkedInCallbackReturnPath && (
+ <div className="mt-2 flex w-full max-w-sm flex-col gap-3">
+ <button
+ type="button"
+ onClick={() => { void signInWithLinkedIn(linkedInCallbackReturnPath); }}
+ className="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-on-accent"
+ >
+ {linkedInCallbackCopy.retry}
+ </button>
+ <button
+ type="button"
+ onClick={() => window.location.replace(linkedInCallbackReturnPath)}
+ className="rounded-xl border border-edge bg-surface-alt px-5 py-3 text-sm font-semibold text-heading"
+ >
+ {linkedInCallbackReturnIsJob ? linkedInCallbackCopy.returnToJob : linkedInCallbackCopy.returnToPage}
+ </button>
+ {linkedInCallbackReturnIsJob && (
+ <p className="text-subtle text-sm">{linkedInCallbackCopy.jobSignInHint}</p>
+ )}
+ </div>
  )}
  </div>
  </div>

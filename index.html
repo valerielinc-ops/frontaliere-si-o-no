@@ -202,6 +202,38 @@
         if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
       })();
     </script>
+    <!-- Move LinkedIn's one-use code out of the address before analytics runs. -->
+    <script>
+      (function() {
+        var path = location.pathname.replace(/\/+$/, '') || '/';
+        if (path !== '/auth/linkedin/callback' && path !== '/') return;
+
+        var params = new URLSearchParams(location.search);
+        if (!params.has('code')) return;
+
+        var code = params.get('code') || '';
+        var state = params.get('state') || '';
+        var stored = false;
+        if (code && state) {
+          var envelope = { code: code, state: state };
+          window.__FR_LINKEDIN_CALLBACK__ = envelope;
+          try {
+            sessionStorage.setItem('__fr_linkedin_callback_v1', JSON.stringify(envelope));
+            stored = true;
+          } catch (e) {}
+        }
+
+        params.delete('code');
+        if (code && state) params.set('fr_linkedin_callback', stored ? 'pending' : 'unavailable');
+        var query = params.toString();
+        var cleanUrl = location.pathname + (query ? '?' + query : '') + location.hash;
+        try {
+          history.replaceState(null, '', cleanUrl);
+        } catch (e) {
+          location.replace(cleanUrl);
+        }
+      })();
+    </script>
     <!-- Error recovery script deferred to just before module script (see below) -->
     <!-- Critical CSS: font-face + loading shell (non-critical CSS moved to index.css) -->
     <style data-clarity-unmask="true">
