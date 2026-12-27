@@ -3438,12 +3438,12 @@
     },
     {
       "id": "decathlon-58dc767758e2",
-      "slug": "conseiller-ere-running-cycle-h-f-cdd-30-60-neuchatel-decathlon-ch",
+      "slug": "consigliere-running-cycle-m-f-csd-30-60-neuchatel-decathlon-marin-epagnier",
       "slugByLocale": {
         "fr": "conseiller-ere-running-cycle-h-f-cdd-30-60-neuchatel-decathlon-ch",
-        "it": "conseiller-ere-running-cycle-h-f-cdd-30-60-neuchatel-decathlon-ch",
-        "en": "conseiller-ere-running-cycle-h-f-cdd-30-60-neuchatel-decathlon-ch",
-        "de": "conseiller-ere-running-cycle-h-f-cdd-30-60-neuchatel-decathlon-ch"
+        "it": "consigliere-running-cycle-m-f-csd-30-60-neuchatel-decathlon-marin-epagnier",
+        "en": "counsellor-running-cycle-m-f-csd-30-60-neuchatel-decathlon-marin-epagnier",
+        "de": "ratgeber-running-cycle-m-w-csd-30-60-neuchatel-decathlon-marin-epagnier"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3504,7 +3504,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T22:44:29.896Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:44:29.896Z"
+      "firstSeenAt": "2026-12-26T22:44:29.896Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-running-cycle-h-f-cdd-30-60-neuchatel-decathlon-ch"
+        ],
+        "en": [
+          "conseiller-ere-running-cycle-h-f-cdd-30-60-neuchatel-decathlon-ch"
+        ],
+        "de": [
+          "conseiller-ere-running-cycle-h-f-cdd-30-60-neuchatel-decathlon-ch"
+        ]
+      }
     }
   ]
 }

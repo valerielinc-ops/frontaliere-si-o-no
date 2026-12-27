@@ -3280,12 +3280,12 @@
     },
     {
       "id": "coople-com-f922aa03a123",
-      "slug": "allrounder-gaiserwald-coople-com-ch",
+      "slug": "tutti-coople-ag-gaiserwald",
       "slugByLocale": {
-        "de": "allrounder-gaiserwald-coople-com-ch",
-        "it": "allrounder-gaiserwald-coople-com-ch",
-        "en": "allrounder-gaiserwald-coople-com-ch",
-        "fr": "allrounder-gaiserwald-coople-com-ch"
+        "de": "allrounder-coople-ag-gaiserwald",
+        "it": "tutti-coople-ag-gaiserwald",
+        "en": "all-rounder-coople-ag-gaiserwald",
+        "fr": "tout-autour-coople-ag-gaiserwald"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3347,16 +3347,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T21:53:46.851Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:53:46.851Z"
+      "firstSeenAt": "2026-12-26T21:53:46.851Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "allrounder-gaiserwald-coople-com-ch"
+        ],
+        "en": [
+          "allrounder-gaiserwald-coople-com-ch"
+        ],
+        "de": [
+          "allrounder-gaiserwald-coople-com-ch"
+        ],
+        "fr": [
+          "allrounder-gaiserwald-coople-com-ch"
+        ]
+      },
+      "previousSlugs": [
+        "allrounder-gaiserwald-coople-com-ch"
+      ]
     },
     {
       "id": "coople-com-91f0c15deddb",
-      "slug": "aushilfe-runner-meilen-coople-com-ch",
+      "slug": "aiutare-runner-coople-ag-meilen",
       "slugByLocale": {
         "de": "aushilfe-runner-meilen-coople-com-ch",
-        "it": "aushilfe-runner-meilen-coople-com-ch",
-        "en": "aushilfe-runner-meilen-coople-com-ch",
-        "fr": "aushilfe-runner-meilen-coople-com-ch"
+        "it": "aiutare-runner-coople-ag-meilen",
+        "en": "helping-runner-coople-ag-meilen",
+        "fr": "aider-le-coureur-coople-ag-meilen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3418,16 +3435,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T21:53:46.851Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:53:46.851Z"
+      "firstSeenAt": "2026-12-26T21:53:46.851Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-runner-meilen-coople-com-ch"
+        ],
+        "en": [
+          "aushilfe-runner-meilen-coople-com-ch"
+        ],
+        "fr": [
+          "aushilfe-runner-meilen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-f8de7e693e68",
-      "slug": "collaboratore-trice-in-logistik-kommissionierung-fruchte-gemuse-0790-coople-ag-dierikon",
+      "slug": "collaboratore-trice-alla-logistica-preparazione-degli-ordini-di-frutta-verdura-0790-coople-ag-dierikon",
       "slugByLocale": {
         "de": "mitarbeiter-in-logistik-kommissionierung-fruchte-gemuse-0790-dierikon-coople-com-ch",
-        "it": "collaboratore-trice-in-logistik-kommissionierung-fruchte-gemuse-0790-coople-ag-dierikon",
-        "en": "mitarbeiter-in-logistik-kommissionierung-fruchte-gemuse-0790-dierikon-coople-com-ch",
-        "fr": "mitarbeiter-in-logistik-kommissionierung-fruchte-gemuse-0790-dierikon-coople-com-ch"
+        "it": "collaboratore-trice-alla-logistica-preparazione-degli-ordini-di-frutta-verdura-0790-coople-ag-dierikon",
+        "en": "logistics-order-picker-fruit-vegetables-0790-coople-ag-dierikon",
+        "fr": "employe-e-logistique-preparation-de-commandes-fruits-et-legumes-0790-coople-ag-dierikon"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3475,10 +3503,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-logistik-kommissionierung-fruchte-gemuse-0790-dierikon-coople-com-ch",
+          "collaboratore-trice-in-logistik-kommissionierung-fruchte-gemuse-0790-coople-ag-dierikon"
+        ],
+        "en": [
+          "collaboratore-trice-in-logistik-kommissionierung-fruchte-gemuse-0790-coople-ag-dierikon",
           "mitarbeiter-in-logistik-kommissionierung-fruchte-gemuse-0790-dierikon-coople-com-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-in-logistik-kommissionierung-fruchte-gemuse-0790-coople-ag-dierikon",
+          "mitarbeiter-in-logistik-kommissionierung-fruchte-gemuse-0790-dierikon-coople-com-ch"
+        ],
+        "de": [
+          "collaboratore-trice-in-logistik-kommissionierung-fruchte-gemuse-0790-coople-ag-dierikon"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-in-logistik-kommissionierung-fruchte-gemuse-0790-coople-ag-dierikon",
         "mitarbeiter-in-logistik-kommissionierung-fruchte-gemuse-0790-dierikon-coople-com-ch"
       ],
       "salaryMin": 72000,
@@ -3501,12 +3542,12 @@
     },
     {
       "id": "coople-com-a02eec4423a6",
-      "slug": "spulkuchen-mitarbeitende-m-w-d-zurich-coople-com-ch",
+      "slug": "dishroom-dipendente-m-f-d-coople-ag-zurich",
       "slugByLocale": {
         "de": "spulkuchen-mitarbeitende-m-w-d-zurich-coople-com-ch",
-        "it": "spulkuchen-mitarbeitende-m-w-d-zurich-coople-com-ch",
-        "en": "spulkuchen-mitarbeitende-m-w-d-zurich-coople-com-ch",
-        "fr": "spulkuchen-mitarbeitende-m-w-d-zurich-coople-com-ch"
+        "it": "dishroom-dipendente-m-f-d-coople-ag-zurich",
+        "en": "dishroom-employee-m-f-d-coople-ag-zurich",
+        "fr": "employe-de-salle-de-bains-h-f-d-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3568,16 +3609,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T21:53:46.850Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:53:46.850Z"
+      "firstSeenAt": "2026-12-26T21:53:46.850Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spulkuchen-mitarbeitende-m-w-d-zurich-coople-com-ch"
+        ],
+        "en": [
+          "spulkuchen-mitarbeitende-m-w-d-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "spulkuchen-mitarbeitende-m-w-d-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-537303b3cdfd",
-      "slug": "parkplatzeinweiser-in-coople-ag-fiesch",
+      "slug": "addetto-a-al-coordinamento-dei-parcheggi-coople-ag-fiesch",
       "slugByLocale": {
-        "de": "parkplatzeinweiser-in-fiesch-coople-com-ch",
-        "it": "parkplatzeinweiser-in-coople-ag-fiesch",
-        "en": "parkplatzeinweiser-in-coople-ag-fiesch",
-        "fr": "parkplatzeinweiser-in-coople-ag-fiesch"
+        "de": "parkplatzeinweiser-in-coople-ag-fiesch",
+        "it": "addetto-a-al-coordinamento-dei-parcheggi-coople-ag-fiesch",
+        "en": "parking-attendant-coople-ag-fiesch",
+        "fr": "agent-e-de-parking-coople-ag-fiesch"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3625,12 +3677,18 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "parkplatzeinweiser-in-fiesch-coople-com-ch"
+          "parkplatzeinweiser-in-fiesch-coople-com-ch",
+          "parkplatzeinweiser-in-coople-ag-fiesch"
         ],
         "en": [
-          "parkplatzeinweiser-in-fiesch-coople-com-ch"
+          "parkplatzeinweiser-in-fiesch-coople-com-ch",
+          "parkplatzeinweiser-in-coople-ag-fiesch"
         ],
         "fr": [
+          "parkplatzeinweiser-in-fiesch-coople-com-ch",
+          "parkplatzeinweiser-in-coople-ag-fiesch"
+        ],
+        "de": [
           "parkplatzeinweiser-in-fiesch-coople-com-ch"
         ]
       },
@@ -3728,12 +3786,12 @@
     },
     {
       "id": "coople-com-7f2132727345",
-      "slug": "dipl-pflegefachperson-pfaffikon-coople-com-ch",
+      "slug": "dipl-infermieristica-professionale-coople-ag-pfaffikon",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-pfaffikon-coople-com-ch",
-        "it": "dipl-pflegefachperson-pfaffikon-coople-com-ch",
-        "en": "dipl-pflegefachperson-pfaffikon-coople-com-ch",
-        "fr": "dipl-pflegefachperson-pfaffikon-coople-com-ch"
+        "it": "dipl-infermieristica-professionale-coople-ag-pfaffikon",
+        "en": "dipl-nursing-professional-coople-ag-pfaffikon",
+        "fr": "dipl-professionnels-des-soins-infirmiers-coople-ag-pfaffikon"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3795,16 +3853,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T21:53:46.848Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:53:46.848Z"
+      "firstSeenAt": "2026-12-26T21:53:46.848Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-pfaffikon-coople-com-ch"
+        ],
+        "en": [
+          "dipl-pflegefachperson-pfaffikon-coople-com-ch"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-pfaffikon-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-1d947be6a604",
-      "slug": "pflegehelfer-srk-o-ags-coople-ag-pfaffikon",
+      "slug": "ausiliario-di-cura-srk-o-ags-coople-ag-pfaffikon",
       "slugByLocale": {
         "de": "pflegehelfer-srk-oder-ags-pfaffikon-coople-com-ch",
-        "it": "pflegehelfer-srk-o-ags-coople-ag-pfaffikon",
-        "en": "pflegehelfer-srk-oder-ags-pfaffikon-coople-com-ch",
-        "fr": "pflegehelfer-srk-oder-ags-pfaffikon-coople-com-ch"
+        "it": "ausiliario-di-cura-srk-o-ags-coople-ag-pfaffikon",
+        "en": "care-assistants-srk-or-ags-coople-ag-pfaffikon",
+        "fr": "assistants-de-soins-srk-ou-ags-coople-ag-pfaffikon"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3852,10 +3921,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegehelfer-srk-oder-ags-pfaffikon-coople-com-ch",
+          "pflegehelfer-srk-o-ags-coople-ag-pfaffikon"
+        ],
+        "en": [
+          "pflegehelfer-srk-o-ags-coople-ag-pfaffikon",
           "pflegehelfer-srk-oder-ags-pfaffikon-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-srk-o-ags-coople-ag-pfaffikon",
+          "pflegehelfer-srk-oder-ags-pfaffikon-coople-com-ch"
+        ],
+        "de": [
+          "pflegehelfer-srk-o-ags-coople-ag-pfaffikon"
         ]
       },
       "previousSlugs": [
+        "pflegehelfer-srk-o-ags-coople-ag-pfaffikon",
         "pflegehelfer-srk-oder-ags-pfaffikon-coople-com-ch"
       ],
       "salaryMin": 90500,
@@ -3878,12 +3960,12 @@
     },
     {
       "id": "coople-com-8f6eb449d2ff",
-      "slug": "dezember-1-og-pflegeassistent-in-o-pflegehelfer-in-srk-o-ags-coople-ag-zollikofen",
+      "slug": "dicembre-1-piano-assistente-di-cura-o-ausiliario-a-di-cura-srk-o-ags-coople-ag-zollikofen",
       "slugByLocale": {
         "de": "dezember-1-og-pflegeassistent-in-oder-pflegehelfer-in-srk-oder-ags-zollikofen-coople-com",
-        "it": "dezember-1-og-pflegeassistent-in-o-pflegehelfer-in-srk-o-ags-coople-ag-zollikofen",
-        "en": "dezember-1-og-pflegeassistent-in-oder-pflegehelfer-in-srk-oder-ags-zollikofen-coople-com",
-        "fr": "dezember-1-og-pflegeassistent-in-oder-pflegehelfer-in-srk-oder-ags-zollikofen-coople-com"
+        "it": "dicembre-1-piano-assistente-di-cura-o-ausiliario-a-di-cura-srk-o-ags-coople-ag-zollikofen",
+        "en": "december-1st-floor-care-assistant-or-care-helper-srk-or-ags-coople-ag-zollikofen",
+        "fr": "decembre-1er-etage-assistant-assistante-en-soins-ou-aide-soignant-aide-soignante-srk-ou-ags-coople-ag-zollikofen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -3931,10 +4013,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dezember-1-og-pflegeassistent-in-oder-pflegehelfer-in-srk-oder-ags-zollikofen-coople-com",
+          "dezember-1-og-pflegeassistent-in-o-pflegehelfer-in-srk-o-ags-coople-ag-zollikofen"
+        ],
+        "en": [
+          "dezember-1-og-pflegeassistent-in-o-pflegehelfer-in-srk-o-ags-coople-ag-zollikofen",
           "dezember-1-og-pflegeassistent-in-oder-pflegehelfer-in-srk-oder-ags-zollikofen-coople-com"
+        ],
+        "fr": [
+          "dezember-1-og-pflegeassistent-in-o-pflegehelfer-in-srk-o-ags-coople-ag-zollikofen",
+          "dezember-1-og-pflegeassistent-in-oder-pflegehelfer-in-srk-oder-ags-zollikofen-coople-com"
+        ],
+        "de": [
+          "dezember-1-og-pflegeassistent-in-o-pflegehelfer-in-srk-o-ags-coople-ag-zollikofen"
         ]
       },
       "previousSlugs": [
+        "dezember-1-og-pflegeassistent-in-o-pflegehelfer-in-srk-o-ags-coople-ag-zollikofen",
         "dezember-1-og-pflegeassistent-in-oder-pflegehelfer-in-srk-oder-ags-zollikofen-coople-com"
       ],
       "salaryMin": 84000,
@@ -3957,12 +4052,12 @@
     },
     {
       "id": "coople-com-c60974267bd4",
-      "slug": "einsatz-mit-privatauto-winterthur-coople-com-ch",
+      "slug": "impiego-con-auto-privata-coople-ag-winterthur",
       "slugByLocale": {
         "de": "einsatz-mit-privatauto-winterthur-coople-com-ch",
-        "it": "einsatz-mit-privatauto-winterthur-coople-com-ch",
-        "en": "einsatz-mit-privatauto-winterthur-coople-com-ch",
-        "fr": "einsatz-mit-privatauto-winterthur-coople-com-ch"
+        "it": "impiego-con-auto-privata-coople-ag-winterthur",
+        "en": "entry-with-private-car-coople-ag-winterthur",
+        "fr": "entree-en-voiture-privee-coople-ag-winterthur"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4024,7 +4119,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T21:53:46.837Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:53:46.837Z"
+      "firstSeenAt": "2026-12-26T21:53:46.837Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "einsatz-mit-privatauto-winterthur-coople-com-ch"
+        ],
+        "en": [
+          "einsatz-mit-privatauto-winterthur-coople-com-ch"
+        ],
+        "fr": [
+          "einsatz-mit-privatauto-winterthur-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-7177ce1245fd",
@@ -4033,7 +4139,7 @@
         "de": "waiter-waitress-fondue-iglus-zurich-coople-com-ch",
         "it": "waiter-waitress-fondue-iglus-zurich-coople-com-ch",
         "en": "waiter-waitress-fondue-iglus-zurich-coople-com-ch",
-        "fr": "waiter-waitress-fondue-iglus-zurich-coople-com-ch"
+        "fr": "chargeur-waitre-fondue-iglus-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4095,16 +4201,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:53:46.837Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:53:46.837Z"
+      "firstSeenAt": "2026-12-26T21:53:46.837Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "waiter-waitress-fondue-iglus-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-7672eb453a8e",
-      "slug": "kuchenmitarbeitende-in-der-produktion-m-w-d-zurich-coople-com-ch",
+      "slug": "dipendenti-da-cucina-nella-produzione-m-f-d-coople-ag-zurich",
       "slugByLocale": {
         "de": "kuchenmitarbeitende-in-der-produktion-m-w-d-zurich-coople-com-ch",
-        "it": "kuchenmitarbeitende-in-der-produktion-m-w-d-zurich-coople-com-ch",
-        "en": "kuchenmitarbeitende-in-der-produktion-m-w-d-zurich-coople-com-ch",
-        "fr": "kuchenmitarbeitende-in-der-produktion-m-w-d-zurich-coople-com-ch"
+        "it": "dipendenti-da-cucina-nella-produzione-m-f-d-coople-ag-zurich",
+        "en": "kitchen-employees-in-the-production-m-f-d-coople-ag-zurich",
+        "fr": "employes-de-cuisine-dans-la-production-h-f-d-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4166,7 +4277,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T21:53:46.836Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:53:46.836Z"
+      "firstSeenAt": "2026-12-26T21:53:46.836Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kuchenmitarbeitende-in-der-produktion-m-w-d-zurich-coople-com-ch"
+        ],
+        "en": [
+          "kuchenmitarbeitende-in-der-produktion-m-w-d-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "kuchenmitarbeitende-in-der-produktion-m-w-d-zurich-coople-com-ch"
+        ]
+      }
     }
   ]
 }

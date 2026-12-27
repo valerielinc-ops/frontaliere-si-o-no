@@ -52799,9 +52799,9 @@
       "id": "stellentreff-f9b37429523d",
       "slug": "intonacatore-trice-operaio-a-ausiliario-a-lavori-di-costruzione-a-secco-intonacatura-a-umido-stellentreff-ag",
       "slugByLocale": {
-        "it": "intonacatore-trice-operaio-a-ausiliario-a-lavori-di-costruzione-a-secco-intonacatura-a-umido-stellentreff-ag",
-        "en": "plasterer-assistant-worker-drywall-wet-plaster-work-stellentreff-ag-schaffhausen",
         "de": "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen",
+        "it": "intonacatore-trice-operaio-a-ausiliario-a-lavori-di-costruzione-a-secco-intonacatura-a-umido-stellentreff-ag",
+        "en": "plasterer-assistant-worker-drywall-wet-plaster-work-stellentreff-ag-schaffhausen-schaffhausen",
         "fr": "platrier-platriere-ouvrier-ouvriere-auxiliaire-travaux-de-construction-a-sec-d-enduits-humides-stellentreff-ag"
       },
       "company": "Stellentreff AG",
@@ -52868,16 +52868,18 @@
           "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen"
         ],
         "en": [
-          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen"
+          "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen",
+          "plasterer-assistant-worker-drywall-wet-plaster-work-stellentreff-ag-schaffhausen"
         ],
         "fr": [
           "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen"
         ]
       },
       "previousSlugs": [
-        "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen"
+        "gipser-in-hilfsarbeiter-in-trockenbau-nassputzarbeiten-schaffhausen-schaffhausen",
+        "plasterer-assistant-worker-drywall-wet-plaster-work-stellentreff-ag-schaffhausen"
       ],
-      "translationHoldReleasedAt": "2026-12-27T09:08:49.498Z"
+      "translationHoldReleasedAt": "2026-12-27T09:53:43.016Z"
     },
     {
       "id": "stellentreff-13015112fc2e",
@@ -54204,12 +54206,12 @@
     },
     {
       "id": "stellentreff-bd0a045f784d",
-      "slug": "gipser-in-per-trockenbau-e-nassputz-stellentreff-ag-schaffhausen",
+      "slug": "intonacatore-trice-per-costruzioni-a-secco-e-intonacatura-a-umido-stellentreff-ag-schaffhausen-schaffhausen",
       "slugByLocale": {
-        "it": "gipser-in-per-trockenbau-e-nassputz-stellentreff-ag-schaffhausen",
-        "en": "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-stellentreff-ch",
         "de": "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-stellentreff-ch",
-        "fr": "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-stellentreff-ch"
+        "it": "intonacatore-trice-per-costruzioni-a-secco-e-intonacatura-a-umido-stellentreff-ag-schaffhausen-schaffhausen",
+        "en": "plasterer-for-drywall-and-wet-plaster-stellentreff-ag-schaffhausen-schaffhausen",
+        "fr": "platrier-platriere-pour-construction-a-sec-et-enduits-humides-stellentreff-ag-schaffhausen-schaffhausen"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -54253,10 +54255,23 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-stellentreff-ch",
+          "gipser-in-per-trockenbau-e-nassputz-stellentreff-ag-schaffhausen"
+        ],
+        "en": [
+          "gipser-in-per-trockenbau-e-nassputz-stellentreff-ag-schaffhausen",
           "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-stellentreff-ch"
+        ],
+        "fr": [
+          "gipser-in-per-trockenbau-e-nassputz-stellentreff-ag-schaffhausen",
+          "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-stellentreff-ch"
+        ],
+        "de": [
+          "gipser-in-per-trockenbau-e-nassputz-stellentreff-ag-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "gipser-in-per-trockenbau-e-nassputz-stellentreff-ag-schaffhausen",
         "gipser-in-fur-trockenbau-und-nassputz-schaffhausen-schaffhausen-stellentreff-ch"
       ],
       "salaryMin": 58000,
@@ -54278,7 +54293,7 @@
       "validThrough": "2027-03-26T09:08:24.464Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-23T23:46:36.111Z",
-      "translationHoldReleasedAt": "2026-12-27T09:08:49.498Z"
+      "translationHoldReleasedAt": "2026-12-27T09:53:43.016Z"
     },
     {
       "id": "stellentreff-3d70e5a15835",

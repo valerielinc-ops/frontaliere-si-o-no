@@ -2400,12 +2400,12 @@
     },
     {
       "id": "opus-personal-3ee494cac1e9",
-      "slug": "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+      "slug": "lattoniere-afc-cfp-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
       "slugByLocale": {
-        "it": "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-        "en": "spengler-efz-eba-m-w-ow-obwalden-opus-personal-ch",
+        "it": "lattoniere-afc-cfp-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+        "en": "sheet-metal-worker-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "de": "spengler-efz-eba-m-w-ow-obwalden-opus-personal-ch",
-        "fr": "spengler-efz-eba-m-w-ow-obwalden-opus-personal-ch"
+        "fr": "ferblantier-cfc-afp-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -2450,11 +2450,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "spengler-efz-eba-m-w-ow-obwalden-opus-personal-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "spengler-efz-eba-m-w-ow-obwalden-opus-personal-ch",
+          "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+        ],
+        "en": [
+          "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
           "spengler-efz-eba-m-w-ow-obwalden-opus-personal-ch"
+        ],
+        "fr": [
+          "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+          "spengler-efz-eba-m-w-ow-obwalden-opus-personal-ch"
+        ],
+        "de": [
+          "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
         ]
       },
       "firstSeenAt": "2026-10-14T09:35:35.431Z",
@@ -2812,12 +2825,12 @@
     },
     {
       "id": "opus-personal-3b8b575bf25e",
-      "slug": "instandhaltungsfachmann-instandhaltungsmechaniker-m-w-ur-uri-opus-personal-ch",
+      "slug": "specialista-di-manutenzione-meccanico-di-manutenzione-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
       "slugByLocale": {
         "de": "instandhaltungsfachmann-instandhaltungsmechaniker-m-w-ur-uri-opus-personal-ch",
-        "it": "instandhaltungsfachmann-instandhaltungsmechaniker-m-w-ur-uri-opus-personal-ch",
-        "en": "instandhaltungsfachmann-instandhaltungsmechaniker-m-w-ur-uri-opus-personal-ch",
-        "fr": "instandhaltungsfachmann-instandhaltungsmechaniker-m-w-ur-uri-opus-personal-ch"
+        "it": "specialista-di-manutenzione-meccanico-di-manutenzione-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "en": "maintenance-specialist-maintenance-mechanic-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "fr": "specialiste-de-l-entretien-mecanicien-d-entretien-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -2863,20 +2876,15 @@
       "requirementsByLocale": {
         "de": []
       },
-      "previousSlugs": [
-        "specialista-di-manutenzione-meccanico-di-manutenzione-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "maintenance-specialist-maintenance-mechanic-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "specialiste-de-l-entretien-mecanicien-d-entretien-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "specialista-di-manutenzione-meccanico-di-manutenzione-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "instandhaltungsfachmann-instandhaltungsmechaniker-m-w-ur-uri-opus-personal-ch"
         ],
         "en": [
-          "maintenance-specialist-maintenance-mechanic-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "instandhaltungsfachmann-instandhaltungsmechaniker-m-w-ur-uri-opus-personal-ch"
         ],
         "fr": [
-          "specialiste-de-l-entretien-mecanicien-d-entretien-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "instandhaltungsfachmann-instandhaltungsmechaniker-m-w-ur-uri-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,
@@ -4572,12 +4580,12 @@
     },
     {
       "id": "opus-personal-cebc4c0ec0b1",
-      "slug": "monteur-nw-nidwalden-opus-personal-ch",
+      "slug": "installatori-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
       "slugByLocale": {
         "de": "monteur-nw-nidwalden-opus-personal-ch",
-        "it": "monteur-nw-nidwalden-opus-personal-ch",
-        "en": "monteur-nw-nidwalden-opus-personal-ch",
-        "fr": "monteur-nw-nidwalden-opus-personal-ch"
+        "it": "installatori-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+        "en": "installers-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+        "fr": "installateurs-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -4623,20 +4631,15 @@
       "requirementsByLocale": {
         "de": []
       },
-      "previousSlugs": [
-        "installatori-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "installers-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "installateurs-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "installatori-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "monteur-nw-nidwalden-opus-personal-ch"
         ],
         "en": [
-          "installers-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "monteur-nw-nidwalden-opus-personal-ch"
         ],
         "fr": [
-          "installateurs-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "monteur-nw-nidwalden-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,
@@ -8293,10 +8296,10 @@
     },
     {
       "id": "opus-personal-e0a5c46851be",
-      "slug": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch",
+      "slug": "schreiner-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
       "slugByLocale": {
         "de": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch",
-        "it": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch",
+        "it": "schreiner-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "en": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch",
         "fr": "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch"
       },
@@ -8348,13 +8351,12 @@
       "previousSlugs": [
         "falegname-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "carpenter-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-        "menuisier-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-        "schreiner-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+        "menuisier-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "falegname-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-          "schreiner-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "schreiner-efz-eba-m-w-ow-obwalden-opus-personal-ch"
         ],
         "en": [
           "carpenter-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
@@ -9402,12 +9404,12 @@
     },
     {
       "id": "opus-personal-88f5dd4d819a",
-      "slug": "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+      "slug": "lattoniere-afc-cfp-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
       "slugByLocale": {
-        "it": "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "en": "spengler-efz-eba-m-w-ur-uri-opus-personal-ch",
+        "it": "lattoniere-afc-cfp-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "en": "sheet-metal-worker-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
         "de": "spengler-efz-eba-m-w-ur-uri-opus-personal-ch",
-        "fr": "spengler-efz-eba-m-w-ur-uri-opus-personal-ch"
+        "fr": "ferblantier-cfc-afp-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -9452,11 +9454,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
         "spengler-efz-eba-m-w-ur-uri-opus-personal-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "spengler-efz-eba-m-w-ur-uri-opus-personal-ch",
+          "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+        ],
+        "en": [
+          "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
           "spengler-efz-eba-m-w-ur-uri-opus-personal-ch"
+        ],
+        "fr": [
+          "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+          "spengler-efz-eba-m-w-ur-uri-opus-personal-ch"
+        ],
+        "de": [
+          "spengler-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
         ]
       },
       "firstSeenAt": "2026-10-14T09:35:35.412Z",
@@ -11348,12 +11363,12 @@
     },
     {
       "id": "opus-personal-d891edf10935",
-      "slug": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch",
+      "slug": "heizungsmonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
       "slugByLocale": {
         "de": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch",
-        "it": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch",
-        "en": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch",
-        "fr": "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch"
+        "it": "heizungsmonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "en": "heating-installer-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "fr": "installateur-de-chauffage-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -11401,21 +11416,18 @@
       },
       "needsRetranslation": true,
       "previousSlugs": [
-        "tecnico-del-riscaldamento-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "heizungsmonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "heating-installer-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-        "installateur-de-chauffage-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+        "tecnico-del-riscaldamento-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
       ],
       "previousSlugsByLocale": {
         "it": [
           "tecnico-del-riscaldamento-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-          "heizungsmonteur-cfc-afp-m-w-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch"
         ],
         "en": [
-          "heating-installer-efz-eba-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch"
         ],
         "fr": [
-          "installateur-de-chauffage-efz-eba-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
+          "heizungsmonteur-efz-eba-m-w-ur-uri-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,

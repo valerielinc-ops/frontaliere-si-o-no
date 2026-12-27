@@ -644,12 +644,12 @@
     },
     {
       "id": "okjob-5ae3b48f6128",
-      "slug": "dessinateur-projeteur-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f",
+      "slug": "progettista-bozza-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f",
       "slugByLocale": {
         "fr": "dessinateur-projeteur-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f",
-        "it": "dessinateur-projeteur-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f",
-        "en": "dessinateur-projeteur-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f",
-        "de": "dessinateur-projeteur-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f"
+        "it": "progettista-bozza-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f",
+        "en": "drafter-projector-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f",
+        "de": "projektor-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f"
       },
       "slugDisambiguator": "5ae3b48f",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -712,7 +712,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T21:37:34.182Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:37:34.182Z"
+      "firstSeenAt": "2026-12-26T21:37:34.182Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dessinateur-projeteur-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f"
+        ],
+        "en": [
+          "dessinateur-projeteur-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f"
+        ],
+        "de": [
+          "dessinateur-projeteur-ok-job-sa-succursale-di-mendrisio-1201-geneve-5ae3b48f"
+        ]
+      }
     },
     {
       "id": "okjob-d2bd30b053b5",
@@ -870,12 +881,12 @@
     },
     {
       "id": "okjob-4a8492866677",
-      "slug": "chef-de-projet-batiment-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286",
+      "slug": "capo-del-progetto-di-costruzione-trasformazione-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286",
       "slugByLocale": {
         "fr": "chef-de-projet-batiment-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286",
-        "it": "chef-de-projet-batiment-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286",
-        "en": "chef-de-projet-batiment-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286",
-        "de": "chef-de-projet-batiment-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286"
+        "it": "capo-del-progetto-di-costruzione-trasformazione-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286",
+        "en": "head-of-building-project-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286",
+        "de": "leiter-bauprojekt-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286"
       },
       "slugDisambiguator": "4a849286",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -938,7 +949,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T21:37:34.181Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:37:34.181Z"
+      "firstSeenAt": "2026-12-26T21:37:34.181Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projet-batiment-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286"
+        ],
+        "en": [
+          "chef-de-projet-batiment-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286"
+        ],
+        "de": [
+          "chef-de-projet-batiment-transformation-ok-job-sa-succursale-di-mendrisio-1201-geneve-4a849286"
+        ]
+      }
     },
     {
       "id": "okjob-c24764af8285",

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "averecura-f93327af8563",
-      "slug": "stationsleitung-geriatrie-100-gossau-zh-averecura-ch",
+      "slug": "gestione-stazione-geriatrics-100-averecura-gossau-zh",
       "slugByLocale": {
         "de": "stationsleitung-geriatrie-100-gossau-zh-averecura-ch",
-        "it": "stationsleitung-geriatrie-100-gossau-zh-averecura-ch",
-        "en": "stationsleitung-geriatrie-100-gossau-zh-averecura-ch",
-        "fr": "stationsleitung-geriatrie-100-gossau-zh-averecura-ch"
+        "it": "gestione-stazione-geriatrics-100-averecura-gossau-zh",
+        "en": "station-management-geriatrics-100-averecura-gossau-zh",
+        "fr": "gestion-de-station-geriatrie-100-averecura-gossau-zh"
       },
       "company": "averecura",
       "companyKey": "averecura",
@@ -72,7 +72,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T21:20:25.387Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:20:25.387Z"
+      "firstSeenAt": "2026-12-26T21:20:25.387Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stationsleitung-geriatrie-100-gossau-zh-averecura-ch"
+        ],
+        "en": [
+          "stationsleitung-geriatrie-100-gossau-zh-averecura-ch"
+        ],
+        "fr": [
+          "stationsleitung-geriatrie-100-gossau-zh-averecura-ch"
+        ]
+      }
     }
   ]
 }

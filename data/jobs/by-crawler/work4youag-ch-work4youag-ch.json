@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "work4youag-ch-work4youag-ch-107abba8f4d9",
-      "slug": "sps-programmierer-a-steuerungstechnik-industrieautomation-work4you-ag-goldach",
+      "slug": "programmatore-plc-a-tecnologia-di-controllo-e-automazione-industriale-work4you-ag-goldach-thurgau-bodensee",
       "slugByLocale": {
-        "de": "sps-programmierer-a-steuerungstechnik-industrieautomation-goldach-thurgau-bodensee",
-        "it": "sps-programmierer-a-steuerungstechnik-industrieautomation-work4you-ag-goldach",
-        "en": "sps-programmierer-a-steuerungstechnik-industrieautomation-work4you-ag-goldach",
-        "fr": "sps-programmierer-a-steuerungstechnik-industrieautomation-work4you-ag-goldach"
+        "de": "sps-programmierer-a-steuerungstechnik-industrieautomation-work4you-ag-goldach",
+        "it": "programmatore-plc-a-tecnologia-di-controllo-e-automazione-industriale-work4you-ag-goldach-thurgau-bodensee",
+        "en": "plc-programmer-a-control-technology-industrial-automation-work4you-ag-goldach-thurgau-bodensee",
+        "fr": "programmeur-plc-a-technologie-de-controle-et-automatisation-industrielle-work4you-ag-goldach-thurgau-bodensee"
       },
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
@@ -58,12 +58,18 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "sps-programmierer-a-steuerungstechnik-industrieautomation-goldach-thurgau-bodensee"
+          "sps-programmierer-a-steuerungstechnik-industrieautomation-goldach-thurgau-bodensee",
+          "sps-programmierer-a-steuerungstechnik-industrieautomation-work4you-ag-goldach"
         ],
         "en": [
-          "sps-programmierer-a-steuerungstechnik-industrieautomation-goldach-thurgau-bodensee"
+          "sps-programmierer-a-steuerungstechnik-industrieautomation-goldach-thurgau-bodensee",
+          "sps-programmierer-a-steuerungstechnik-industrieautomation-work4you-ag-goldach"
         ],
         "fr": [
+          "sps-programmierer-a-steuerungstechnik-industrieautomation-goldach-thurgau-bodensee",
+          "sps-programmierer-a-steuerungstechnik-industrieautomation-work4you-ag-goldach"
+        ],
+        "de": [
           "sps-programmierer-a-steuerungstechnik-industrieautomation-goldach-thurgau-bodensee"
         ]
       },
@@ -94,7 +100,7 @@
       "slugByLocale": {
         "de": "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil",
         "it": "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil",
-        "en": "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil",
+        "en": "senior-system-engineer-mechanical-100-plant-construction-cad-technical-project-management-work4you-ag-hinwil-zurcher",
         "fr": "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil"
       },
       "company": "Work4You AG",
@@ -158,16 +164,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:30:33.878Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:30:33.878Z"
+      "firstSeenAt": "2026-12-26T22:30:33.878Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil"
+        ]
+      }
     },
     {
       "id": "work4youag-ch-work4youag-ch-bbe941eeee89",
-      "slug": "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch",
+      "slug": "sviluppatore-trice-plc-in-automazione-esperto-a-al-100-work4you-ag-leibstadt-region-mittelland-ag-so",
       "slugByLocale": {
-        "de": "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch",
-        "it": "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch",
-        "en": "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch",
-        "fr": "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+        "de": "sps-entwickler-in-automation-100-experte-work4you-ag-leibstadt",
+        "it": "sviluppatore-trice-plc-in-automazione-esperto-a-al-100-work4you-ag-leibstadt-region-mittelland-ag-so",
+        "en": "plc-developer-automation-100-expert-work4you-ag-leibstadt-region-mittelland-ag-so",
+        "fr": "developpeur-euse-sps-en-automatisation-expert-e-a-100-work4you-ag-leibstadt-region-mittelland-ag-so"
       },
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
@@ -229,7 +240,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:30:33.874Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:30:33.874Z"
+      "firstSeenAt": "2026-12-26T22:30:33.874Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+        ],
+        "en": [
+          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+        ],
+        "de": [
+          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+        ],
+        "fr": [
+          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+      ]
     }
   ]
 }
