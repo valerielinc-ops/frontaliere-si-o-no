@@ -62,6 +62,7 @@ vi.mock('@/services/jobsService', async (importOriginal) => ({
 
 import JobBoard from '@/components/community/JobBoard';
 import { NavigationContext } from '@/services/NavigationContext';
+import { parsePath } from '@/services/router';
 import { muteLateActWarnings } from './helpers/muteLateActWarnings';
 
 muteLateActWarnings();
@@ -244,9 +245,24 @@ describe('the national catalogue under the static listing', () => {
     await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalled(), { timeout: 8000 });
   });
 
-  it('releases the static listing on direct navigation with ?q=nurse', async () => {
+  it('releases the static listing and shows matching results on direct navigation with ?q=nurse', async () => {
     window.history.replaceState({}, '', `${NATIONAL}?q=nurse`);
-    fetchJobsForCanton.mockImplementation(() => new Promise(() => {}));
+    const { route } = parsePath(window.location.pathname);
+    expect(route.activeTab).toBe('job-board');
+    const nurseJob = {
+      ...pool.jobs[0],
+      id: 'nurse-fixture',
+      slug: 'nurse-ward',
+      slugByLocale: { it: 'nurse-ward' },
+      title: 'Nurse – reparto di medicina',
+      titleByLocale: { it: 'Nurse – reparto di medicina' },
+      url: 'https://jobs.example.ch/nurse-ward',
+    };
+    let deliverCatalog = () => {};
+    const catalog = new Promise<typeof pool.jobs>((resolve) => {
+      deliverCatalog = () => resolve([nurseJob, ...pool.jobs]);
+    });
+    fetchJobsForCanton.mockReturnValue(catalog);
 
     function SnapshotListing() {
       const [released, setReleased] = React.useState(false);
@@ -254,7 +270,7 @@ describe('the national catalogue under the static listing', () => {
       return (
         <>
           {!released && <div data-testid="static-listing" />}
-          {national(!released, '_AGGREGATE_', false, released, requestBoard)}
+          {national(!released, route.jobBoardCanton, false, released, requestBoard)}
         </>
       );
     }
@@ -262,6 +278,14 @@ describe('the national catalogue under the static listing', () => {
     const view = render(<SnapshotListing />);
     await waitFor(() => expect(view.queryByTestId('static-listing')).toBeNull());
     expect(view.container.querySelector('#job-board-results [aria-busy="true"]')).not.toBeNull();
+
+    await waitFor(() => expect(fetchJobsForCanton).toHaveBeenCalled());
+    deliverCatalog();
+    await waitFor(() => {
+      const result = view.container.querySelector('#job-board-results article a[href*="nurse-ward"]');
+      expect(result?.textContent).toContain(nurseJob.title);
+    }, { timeout: 8000 });
+    expect(cards(view.container)).toHaveLength(0);
   });
 
   it.each(['?localita=Mendrisio', '?periodo=30d'])(
