@@ -48,17 +48,16 @@ function parseListingPage(html) {
 
   const cards = [];
   for (const [, article] of html.matchAll(/<article class="job-item"[^>]*>([\s\S]*?)<\/article>/gi)) {
-    const [, uuid, rawTitle] = article.match(
-      /<a\b[^>]*href="https:\/\/www\.jobup\.ch\/fr\/emplois\/detail\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})\/"[^>]*>([\s\S]*?)<\/a>/i,
+    const [, detailUrl, rawTitle] = article.match(
+      /<a\b[^>]*href="(https:\/\/www\.jobup\.ch\/fr\/emplois\/detail\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\/)"[^>]*>([\s\S]*?)<\/a>/i,
     ) || [];
     const [location, employer] = [...article.matchAll(/<span>([\s\S]*?)<\/span>/gi)]
       .map(([, field]) => visibleText(field));
     const title = visibleText(rawTitle || '').replace(/\s+-\s+Fondation Soins Lausanne$/i, '');
-    if (!uuid || !title || !location || employer?.toLowerCase() !== FONDATION_SOINS_LAUSANNE_COMPANY_NAME.toLowerCase()) {
+    if (!detailUrl || !title || !location || employer?.toLowerCase() !== FONDATION_SOINS_LAUSANNE_COMPANY_NAME.toLowerCase()) {
       throw new Error('CMS Vaud listing contains a job card without verifiable FSL identity');
     }
-    const detailUrl = new URL('/fr/emplois/detail/' + uuid.toLowerCase() + '/', 'https://www.jobup.ch');
-    cards.push({ url: detailUrl.href, title, location });
+    cards.push({ url: detailUrl.toLowerCase(), title, location });
   }
 
   const pagination = html.match(/<nav class="pagination"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
