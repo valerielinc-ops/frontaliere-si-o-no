@@ -70,7 +70,6 @@ const LIST = '/cerca-lavoro-ticino/';
 const navigation = new Proxy({}, { get: () => vi.fn() }) as never;
 let serveFirstPage = false;
 
-const onInitialContentReady = vi.fn();
 const onBoardRequested = vi.fn();
 
 function board(snapshotReleased = false) {
@@ -82,7 +81,6 @@ function board(snapshotReleased = false) {
           authLoading={false}
           isLoggedIn={false}
           authUser={null}
-          onInitialContentReady={onInitialContentReady}
           onBoardRequested={onBoardRequested}
           snapshotReleased={snapshotReleased}
         />
@@ -107,7 +105,6 @@ beforeEach(() => {
   // A phone: the board waits for the reader before it takes the page.
   vi.stubGlobal('innerWidth', 393);
   serveFirstPage = false;
-  onInitialContentReady.mockClear();
   onBoardRequested.mockClear();
   fetchJobsForCanton.mockReset();
   fetchJobsForCanton.mockImplementation(async () => pool.jobs.map((job) => ({ ...job })));
@@ -133,18 +130,14 @@ afterEach(() => {
 });
 
 describe('the board under the static listing', () => {
-  it('asks for nothing on a plain listing, and reports ready once released', async () => {
+  it('keeps a plain listing in place when results become ready', async () => {
     const view = render(board());
     await waitFor(() => expect(cards(view.container).length).toBeGreaterThan(0), { timeout: 8000 });
     await new Promise((resolve) => setTimeout(resolve, 100));
-    expect(onInitialContentReady).not.toHaveBeenCalled();
     expect(onBoardRequested).not.toHaveBeenCalled();
-
-    view.rerender(board(true));
-    await waitFor(() => expect(onInitialContentReady).toHaveBeenCalled(), { timeout: 8000 });
   });
 
-  it.each(['?q=addetto', '?ordina=data', '?periodo=30d'])('asks for the board when the URL is %s', async (search) => {
+  it.each(['?q=addetto', '?ordina=data', '?periodo=30d', '?page=2'])('asks for the board when the URL is %s', async (search) => {
     window.history.replaceState({}, '', `${LIST}${search}`);
     render(board());
     await waitFor(() => expect(onBoardRequested).toHaveBeenCalled(), { timeout: 8000 });

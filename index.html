@@ -288,6 +288,15 @@
       /* Pulse animation for skeleton elements */
       @keyframes shellPulse { 0%,100%{opacity:1} 50%{opacity:.5} }
       #loading-shell .sh-pulse { animation: shellPulse 2s cubic-bezier(.4,0,.6,1) infinite; }
+      /* Match the calculator scope notice while the main CSS is still loading. */
+      #loading-shell #sh-calculator-regime-scope {
+        margin: 0 0 1rem;
+        padding-left: .75rem;
+        border-left: 2px solid var(--color-edge, currentColor);
+        font-size: .75rem;
+        line-height: 1rem;
+        color: var(--color-muted, currentColor);
+      }
       /* Dark mode support for shell */
       .dark #loading-shell { background: linear-gradient(to bottom right,#020617,#0f172a,#020617); }
       .dark #loading-shell .sh-nav { background: rgba(15,23,42,0.7); border-color: rgba(30,41,59,0.5); }
@@ -867,6 +876,8 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
             <div class="sh-skel sh-pulse" style="height:34px;background:#fef3c7;border-radius:12px"></div>
           </div>
 
+          <template id="sh-calculator-regime-scope"></template>
+
           <!-- Content grid — 1 col mobile, 12 cols md+ (calculator pages only) -->
           <div id="sh-calc-grid" class="sh-grid" style="display:grid;gap:24px;min-height:60vh">
             <!-- Mobile compact skeleton — matches MobileCalcLayout (salary input + result card) -->
@@ -984,6 +995,8 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
               'vivere-in-ticino','living-in-ticino','leben-im-tessin','vivre-au-tessin',
               'statistiche','statistics','statistiken','statistiques'];
             var isCalc=calc.indexOf(s)!==-1;
+            var scope=document.getElementById('sh-calculator-regime-scope');
+            if(s&&scope)scope.remove();
             if(!isCalc){
               var t=document.getElementById('sh-ticker-area');if(t)t.style.display='none';
               var g=document.getElementById('sh-calc-grid');if(g)g.style.display='none';

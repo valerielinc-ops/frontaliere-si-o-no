@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { lazyRetry } from '@/services/lazyRetry';
 import { useNavigation } from '@/services/NavigationContext';
 import { useTabContent } from '@/services/TabContentContext';
@@ -8,6 +8,12 @@ import { calculatorEntryCopy } from '@/services/calculatorEntryCopy';
 import { calculatorIndexPath, isCalculatorIndexPath } from '@/services/calculatorIndexPath';
 import { withYear } from '@/services/seo/tariffYearTitle';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
+import {
+ CALCULATOR_SCOPE_NOTICE_CLASS,
+ CALCULATOR_SCOPE_NOTICE_ID,
+ CALCULATOR_SCOPE_NOTICE_TEST_ID,
+} from '@/services/staticFallbackHandoff';
+
 
 // Keep the GPT/manual-ad lifecycle out of the calculator entry chunk. The
 // fallback reserves the same 90px desktop footprint so it does not shift the
@@ -18,6 +24,14 @@ const DesktopTopBannerSlot = () => (
   <DesktopTopBanner />
  </Suspense>
 );
+
+function CalculatorScopeNotice({ copy }: { copy: string }) {
+ // The shell owns the notice until bootstrap moves it into this otherwise
+ // empty host. A client navigation mounts a regular React paragraph.
+ const [fromShell] = useState(() => Boolean(document.querySelector(`#loading-shell p#${CALCULATOR_SCOPE_NOTICE_ID}`)));
+ if (fromShell) return <div className="flow-root" data-calculator-scope-host="" />;
+ return <p className={CALCULATOR_SCOPE_NOTICE_CLASS} data-testid={CALCULATOR_SCOPE_NOTICE_TEST_ID}>{copy}</p>;
+}
 
 export default function CalculatorAboveFold() {
  const { calcolatoreSubTab } = useNavigation();
@@ -42,12 +56,7 @@ export default function CalculatorAboveFold() {
       {isLocaleRoot(pathname) && <> {' '}<a className="font-semibold text-link underline" href={calculatorIndexPath(locale)}>{calculatorEntryCopy[locale].link}</a></>}
      </p>
 
-     {/* Keep the regime warning outside the lazy calculator bundle: it is
-         visible before any calculation UI and prevents readers from applying
-         the Italy-Switzerland result to another border regime. */}
-     <p className="text-xs text-muted mb-4 border-l-2 border-edge pl-3" data-testid="calculator-regime-scope">
-      {t('calculator.regimeScope.notice')}
-     </p>
+     <CalculatorScopeNotice key={locale} copy={t('calculator.regimeScope.notice')} />
     </div>
    )}
   </>

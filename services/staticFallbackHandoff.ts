@@ -234,15 +234,6 @@ export function removeOwnedStaticSnapshot(snapshot: Element): void {
 }
 
 /**
- * Whether the app may put its job board in the place of the static listing
- * without being asked. Only at the top of the page: the two lists differ, so
- * further down the reader would lose what they were reading.
- */
-export function mayReleaseJobBoardSnapshotUnasked(scrollY: number): boolean {
-  return scrollY <= 100;
-}
-
-/**
  * Parameters of the pages served on the listing's own address and drawn by the
  * app in its place (paid order, review before sending, spontaneous
  * application, concierge, job alert form): the static listing would hide them.
@@ -580,4 +571,18 @@ export function holdStaticNodeOutsideRoot(
 /** Remove the parked static twin of a node the app has just drawn. */
 export function releaseHeldStaticNode(selector: string, doc: Document = document): void {
   doc.querySelector(`${selector}[${STATIC_HELD_ATTR}]`)?.remove();
+}
+
+/** One notice from the first HTML paint through the calculator mount. */
+export const CALCULATOR_SCOPE_NOTICE_ID = 'sh-calculator-regime-scope';
+export const CALCULATOR_SCOPE_NOTICE_CLASS = 'text-xs text-muted mb-4 border-l-2 border-edge pl-3';
+export const CALCULATOR_SCOPE_NOTICE_TEST_ID = 'calculator-regime-scope';
+
+export function adoptCalculatorScopeNotice(shell: HTMLElement, root: ParentNode): void {
+  const notice = shell.querySelector<HTMLElement>(`p#${CALCULATOR_SCOPE_NOTICE_ID}`);
+  const host = root.querySelector<HTMLElement>('[data-calculator-scope-host]');
+  if (!notice || !host) return;
+  // Keep the painted element. Rendering the same sentence on a fresh element
+  // would give Lighthouse a new LCP candidate as the fixed shell leaves.
+  host.appendChild(notice);
 }

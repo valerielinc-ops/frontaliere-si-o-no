@@ -10,7 +10,6 @@ const trackJobApplicationStep = vi.hoisted(() => vi.fn());
 vi.mock('@/services/analyticsProxy', () => ({ Analytics: { trackJobApplicationStep } }));
 
 import JobBoardSnapshotActions from '@/components/community/JobBoardSnapshotActions';
-import { mayReleaseJobBoardSnapshotUnasked } from '@/services/staticFallbackHandoff';
 
 const LIST = '/cerca-lavoro-svizzera/';
 
@@ -141,18 +140,10 @@ describe('JobBoardSnapshotActions', () => {
   });
 
   it('asks for nothing when the URL only says where the reader comes from', () => {
-    window.history.replaceState({}, '', `${LIST}?utm_source=newsletter&page=2`);
+    window.history.replaceState({}, '', `${LIST}?utm_source=newsletter`);
     mountSnapshot(3000);
     const onOpen = vi.fn();
     render(<JobBoardSnapshotActions onOpen={onOpen} clearance={0} />);
     expect(onOpen).not.toHaveBeenCalled();
-  });
-});
-
-describe('a release nobody asked for', () => {
-  it('happens only at the top of the page', () => {
-    expect(mayReleaseJobBoardSnapshotUnasked(0)).toBe(true);
-    expect(mayReleaseJobBoardSnapshotUnasked(100)).toBe(true);
-    expect(mayReleaseJobBoardSnapshotUnasked(2000)).toBe(false);
   });
 });
