@@ -11,6 +11,8 @@ on:
       - '.github/workflows/crawler-group-*.yml'
       - '.github/workflows/**'
       - '.github/workflows/publication-safety-vitest.yml'
+      - 'scripts/lib/publication-safety-evidence.mjs'
+      - 'tests/publication-safety-evidence.test.ts'
       - 'build-plugins/**'
       - 'data/**'
       - 'packages/articles/**'
@@ -250,7 +252,7 @@ jobs:
           VITEST_PUBLICATION_SAFETY_MODE: '1'
         run: |
           set -euo pipefail
-          log="$RUNNER_TEMP/publication-safety-vitest.log"
+          evidence="$RUNNER_TEMP/publication-safety-vitest"
           suite_status=0
           drainer_status=0
           npx vitest run \
@@ -348,13 +350,17 @@ jobs:
             tests/prune-merged-worktrees-expiry-e2e.test.ts \
             tests/prune-merged-worktrees-proofs-e2e.test.ts \
             tests/worktree-prune-proofs.test.ts \
-            --reporter=dot --testTimeout=60000 --hookTimeout=60000 2>&1 | tee "$log" || suite_status=$?
+            --reporter=dot --reporter=json --outputFile.json="$evidence-suite.json" \
+            --testTimeout=60000 --hookTimeout=60000 2>&1 | tee "$evidence-suite.log" || suite_status=$?
+          printf 'suite_status=%s\n' "$suite_status" >> "$GITHUB_OUTPUT"
 
           # The drainer benchmarks a real local Git remote. Run it after the
           # other files so concurrent Git fixtures do not skew its timings.
           npx vitest run tests/translation-state-drainer-v2.test.ts \
-            --maxWorkers=1 --reporter=dot --testTimeout=60000 --hookTimeout=60000 2>&1 | tee -a "$log" || drainer_status=$?
-          printf 'Publication safety exits: suite=%s drainer=%s\n' "$suite_status" "$drainer_status" | tee -a "$log"
+            --maxWorkers=1 --reporter=dot --reporter=json --outputFile.json="$evidence-drainer.json" \
+            --testTimeout=60000 --hookTimeout=60000 2>&1 | tee "$evidence-drainer.log" || drainer_status=$?
+          printf 'drainer_status=%s\n' "$drainer_status" >> "$GITHUB_OUTPUT"
+          printf 'Publication safety exits: suite=%s drainer=%s\n' "$suite_status" "$drainer_status"
           test "$suite_status" -eq 0 && test "$drainer_status" -eq 0
 
       - name: Open or update an issue when safety tests fail
@@ -365,6 +371,8 @@ jobs:
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
           DATASET_OUTCOME: ${{ steps.dataset.outcome }}
           TEST_OUTCOME: ${{ steps.publication-tests.outcome }}
+          SUITE_STATUS: ${{ steps.publication-tests.outputs.suite_status }}
+          DRAINER_STATUS: ${{ steps.publication-tests.outputs.drainer_status }}
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
@@ -378,6 +386,14 @@ jobs:
           **Run:** ${RUN_URL}
 
           The daily or source-triggered non-blocking safety suite failed. The run covers archive and shard retention, public page generation, route compatibility, data history, translation state, CDN ordering, sitemap checks, conservative worktree cleanup with snapshots, scheduled-workflow integrity, related-test selection, article prompt placeholders, and assisted-application privacy consent."
+          if [ "$TEST_OUTCOME" = failure ]; then
+            evidence=$(node scripts/lib/publication-safety-evidence.mjs \
+              "$RUNNER_TEMP/publication-safety-vitest" "$SUITE_STATUS" "$DRAINER_STATUS") ||
+              evidence='Publication safety diagnostics unavailable.'
+            description="$description
+
+          $evidence"
+          fi
           args=(
             --title 'Publication and data safety Vitest: retention or privacy regression'
             --exact-title
@@ -387,9 +403,6 @@ jobs:
             --workflow "$GITHUB_WORKFLOW"
             --require-persisted
           )
-          if [ -f "$RUNNER_TEMP/publication-safety-vitest.log" ]; then
-            args+=(--log-excerpt-file "$RUNNER_TEMP/publication-safety-vitest.log")
-          fi
           node scripts/lib/github-issue-creator.mjs "${args[@]}"
 
       - name: Resolve the safety issue after a green run

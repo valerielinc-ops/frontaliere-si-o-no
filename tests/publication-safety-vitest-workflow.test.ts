@@ -198,12 +198,14 @@ describe('publication-safety-vitest.yml', () => {
     ].join('\n');
     const result = spawnSync('bash', ['-c', `${mock}\n${SAFETY_STEP.run}`], {
       encoding: 'utf8',
-      env: { ...process.env, RUNNER_TEMP: '/unused', MOCK_SUITE: String(suite), MOCK_DRAINER: String(drainer) },
+      env: { ...process.env, RUNNER_TEMP: '/unused', GITHUB_OUTPUT: '/dev/null', MOCK_SUITE: String(suite), MOCK_DRAINER: String(drainer) },
     });
     const commands = result.stdout.split('\n').filter((line) => line.startsWith('vitest invocation '));
     expect(commands).toHaveLength(2);
     expect(commands[0]).not.toContain('tests/translation-state-drainer-v2.test.ts');
     expect(commands[1]).toMatch(/^vitest invocation vitest run tests\/translation-state-drainer-v2\.test\.ts --maxWorkers=1 /);
+    expect(commands[0]).toContain('--outputFile.json=/unused/publication-safety-vitest-suite.json');
+    expect(commands[1]).toContain('--outputFile.json=/unused/publication-safety-vitest-drainer.json');
     expect(result.status).toBe(suite || drainer);
   });
 
