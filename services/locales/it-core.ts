@@ -3573,6 +3573,9 @@ Regole:
  'notFound.desc.shopping': 'Confronta i prezzi tra Italia e Svizzera',
  'notFound.desc.borderMap': 'Mappa interattiva dei valichi e tempi di attesa',
  'notFound.desc.taxReturn': 'Guida alla dichiarazione dei redditi per frontalieri',
+ 'notFound.link.firstDay': 'Primo giorno',
+ 'notFound.link.permits': 'Permessi di lavoro',
+ 'notFound.link.withholding': 'Aliquote alla fonte',
 
  // Companies
  'companies.sortBy': 'Ordina per',

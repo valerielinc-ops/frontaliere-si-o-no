@@ -95,3 +95,16 @@ describe('NotFoundSuggestions — detectContentType', () => {
     expect(detectContentType('/random-path')).toBe('unknown');
   });
 });
+
+describe('NotFoundSuggestions — i testi vengono dai chunk core', () => {
+  // A 404 loads no page chunk: a `guide.*` or `fisco` key showed «Primo Giorno»
+  // or the raw key on /de/ and /fr/.
+  it.each(['it', 'en', 'de', 'fr'])('ogni chiave del componente è in %s-core', async (locale) => {
+    const { readFileSync } = await import('node:fs');
+    const source = readFileSync('components/shared/NotFoundSuggestions.tsx', 'utf8');
+    const keys = [...new Set([...source.matchAll(/\bt\('([^']+)'/g)].map((match) => match[1]))];
+    expect(keys).toContain('notFound.link.firstDay');
+    const core = (await import(`../services/locales/${locale}-core.ts`)).default as Record<string, string>;
+    expect(keys.filter((key) => !core[key])).toEqual([]);
+  });
+});

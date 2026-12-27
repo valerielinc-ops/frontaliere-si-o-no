@@ -3484,6 +3484,9 @@ Rules:
  'notFound.desc.shopping': 'Compare prices between Italy and Switzerland',
  'notFound.desc.borderMap': 'Interactive map of border crossings and wait times',
  'notFound.desc.taxReturn': 'Tax return guide for cross-border workers',
+ 'notFound.link.firstDay': 'First day',
+ 'notFound.link.permits': 'Work permits',
+ 'notFound.link.withholding': 'Withholding tax rates',
 
  // Companies
  'companies.sortBy': 'Sort by',

@@ -3487,6 +3487,9 @@ Regeln:
  'notFound.desc.shopping': 'Preisvergleich zwischen Italien und der Schweiz',
  'notFound.desc.borderMap': 'Interaktive Karte der Grenzübergänge und Wartezeiten',
  'notFound.desc.taxReturn': 'Steuererklärung für Grenzgänger — Anleitung',
+ 'notFound.link.firstDay': 'Erster Tag',
+ 'notFound.link.permits': 'Arbeitsbewilligungen',
+ 'notFound.link.withholding': 'Quellensteuersätze',
 
  // Companies
  'companies.sortBy': 'Sortieren nach',
