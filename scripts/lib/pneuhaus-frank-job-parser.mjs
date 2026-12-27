@@ -21,7 +21,7 @@ import {
   runSpecInProduction,
 } from './prospector/spec-crawler.mjs';
 import {
-  resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
   sourceBackedSwissJobAddressFields,
 } from './prospector/location-evidence.mjs';
 
@@ -156,7 +156,7 @@ export async function fetchAllPneuhausFrankJobs() {
       postalCode: listing.postalCode,
       streetAddress: listing.streetAddress,
     };
-    const resolvedGeography = resolveSourceBackedSwissGeography(listing);
+    const resolvedGeography = resolveSpecRowSwissGeography(listing);
     const geography = resolvedGeography
       && sourceBackedSwissJobAddressFields(sourceGeographyEvidence, resolvedGeography);
     // Required structured-data geography must come from the vacancy source.
