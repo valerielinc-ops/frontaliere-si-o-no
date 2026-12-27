@@ -327,6 +327,7 @@ import { jobGateSkin } from '@/components/community/jobGateSkin';
 import {
  ASSISTED_APPLICATION_PRICE_EUR_CENTS,
  OFFERWALL_FIRST_UNIFIED_TRIGGER,
+ getAssistedApplicationSumUpResponseReason,
  shouldOfferPaidFallback,
  trackAssistedApplicationEvent,
  useAssistedApplicationBoardSingleScreen,
@@ -9291,9 +9292,28 @@ const JobBoard: React.FC<JobBoardProps> = ({
   });
  }, [activeSumUpPayment, assistedPayOption, openOrderLaterAmountCents, priceExperimentShown, assistedApplicationPriceVariant]);
 
- const handleSumUpResponse = useCallback((type: string) => {
+ const handleSumUpResponse = useCallback((type: string, body: unknown) => {
   if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
-  if (type === 'invalid' && sumUpSheetCheckout) setSumUpPaymentBusy(false);
+  if (type === 'invalid' && (sumUpSheetCheckout || boardSingleScreen)) setSumUpPaymentBusy(false);
+  if (type === 'invalid') {
+   const responseReason = getAssistedApplicationSumUpResponseReason(body);
+   trackAssistedApplicationEvent('checkout_invalid', {
+    ...activeSumUpPayment.eventContext,
+    payment_provider: 'sumup',
+    payment_option: assistedPayOption,
+    reason: responseReason === 'unknown' ? 'invalid_fields' : responseReason,
+   });
+  }
+  if (type === 'timeout') {
+   setSumUpPaymentBusy(false);
+   trackAssistedApplicationEvent('checkout_failed', {
+    ...activeSumUpPayment.eventContext,
+    payment_provider: 'sumup',
+    payment_option: assistedPayOption,
+    reason: 'no_response',
+   });
+   return;
+  }
   if (isAssistedPaymentStartedResponse(type)) {
    assistedPaymentStartedRef.current = true;
    reportAssistedPaymentChoice('widget');
@@ -9308,18 +9328,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (type === 'fail' || type === 'error') {
    setSumUpPaymentBusy(false);
    setAssistedCheckoutError(t('jobBoard.assisted.checkoutError'));
+   const responseReason = getAssistedApplicationSumUpResponseReason(body);
    trackAssistedApplicationEvent('checkout_failed', {
     ...activeSumUpPayment.eventContext,
     payment_provider: 'sumup',
     payment_option: assistedPayOption,
-    reason: type === 'fail' ? 'payment_failed' : 'payment_error',
+    reason: responseReason === 'payment_cancelled'
+     ? 'payment_cancelled'
+     : type === 'fail' ? 'payment_failed' : 'payment_error',
    });
   }
- }, [activeSumUpPayment, assistedPayOption, completeSumUpOrder, reportAssistedPaymentChoice, sumUpSheetCheckout, t]);
+ }, [activeSumUpPayment, assistedPayOption, boardSingleScreen, completeSumUpOrder, reportAssistedPaymentChoice, sumUpSheetCheckout, t]);
 
  const handleSumUpReady = useCallback((readyOption: AssistedApplicationPaymentOption = assistedPayOption) => {
   if (!activeSumUpPayment || activeSumUpPayment.requestVersion !== assistedCheckoutRequestVersionRef.current) return;
-  // Both forms are mounted ahead: the one that reports is not necessarily the chosen one.
+  // Only the selected form is mounted, so readiness belongs to the selected option.
   const registering = readyOption === 'on_submission';
   const reportedCheckoutId = registering
    ? (cardSetup?.orderId === activeSumUpPayment.orderId ? cardSetup.checkoutId : null)
@@ -10173,8 +10196,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   && activeSumUpPayment?.requestVersion !== assistedCheckoutRequestVersionRef.current);
  const cardCheckoutFailed = Boolean((sheetPaymentOptionsContext || boardFallbackSingleScreen || (boardSingleScreen && rewardedApplicationJob))
   && assistedPayOption === 'now' && assistedCheckoutError);
- // Once the registration form exists (prepared at the pointer or the focus on the second option, or when it is
- // chosen: one request per order, see the look-ahead) both forms stay mounted: the radio only chooses which shows.
+ // The registration checkout can be prepared ahead, but only the selected option's SumUp form is mounted.
  const payCheckoutId = !activeSumUpPayment || cardCheckoutFailed || sheetCheckoutNeedsRefresh
   ? null : activeSumUpPayment.checkoutId;
  const registerCheckoutId = !activeSumUpPayment || sheetCheckoutNeedsRefresh
@@ -10184,7 +10206,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
    <AssistedApplicationCardPanel
     option={assistedPayOption}
     checkoutId={assistedPayOption === 'on_submission' ? registerCheckoutId : payCheckoutId}
-    standbyCheckoutId={assistedPayOption === 'on_submission' ? payCheckoutId : registerCheckoutId}
     locale={locale}
     onResponse={handleSumUpResponse}
     onError={handleSumUpWidgetError}
