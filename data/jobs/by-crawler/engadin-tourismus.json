@@ -1,7 +1,7 @@
 {
   "crawlerKey": "engadin-tourismus",
-  "assembledAt": "2026-12-25T22:47:52.096Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-27T10:56:55.085Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "engadin-tourismus-3966941d4320",
@@ -49,7 +49,7 @@
       "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/lead-digital-100-m-w-d",
       "source": "Engadin Tourismus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:47:41.173Z",
+      "crawledAt": "2026-12-27T10:56:43.805Z",
       "previousSlugs": [
         "lead-digital-100-m-w-d-st-moritz-engadin-tourismus"
       ],
@@ -86,7 +86,7 @@
       },
       "streetAddress": "Via Maistra 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:47:41.173Z",
+      "validThrough": "2027-03-19T10:56:43.805Z",
       "validThroughSource": "last-observed-window"
     }
   ]
