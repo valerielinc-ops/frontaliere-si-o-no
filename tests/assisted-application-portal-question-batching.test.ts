@@ -1323,7 +1323,7 @@ describe('assisted portal question batching', () => {
     expect(result.event.type).not.toBe('submit_needs_candidate');
   });
 
-  it('hands off retryably when direct portal submission cannot localize the complete question batch', async () => {
+  it('keeps the native question for candidate review when localization is unavailable', async () => {
     const fixture = fakePage();
     const { page, window } = fixture;
     const context: any = {
@@ -1348,7 +1348,10 @@ describe('assisted portal question batching', () => {
       accounts: { load: async () => null, save: async () => {}, mark: async () => {}, discard: async () => {} },
     });
 
-    expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'question_localization_unavailable' });
+    expect(result.event.type).toBe('submit_needs_candidate');
+    const fallbackQuestion = result.event.questions.find((question: any) => question.localizationStatus === 'fallback');
+    expect(fallbackQuestion).toBeDefined();
+    expect(fallbackQuestion.applicationQuestion).toBeTruthy();
     expect(window.document.querySelector('#next')?.getAttribute('data-clicked')).not.toBe('true');
   });
 
