@@ -584,6 +584,35 @@ export const TAILWIND_PREFLIGHT_RESERVE_CSS =
   'img,video{max-width:100%;height:auto}';
 
 /**
+ * The `.hn-*` classes of the served hub sub-nav (shared/hubChrome.ts): same
+ * geometry and colours as the bar the app mounts, from the first paint. In
+ * `@layer base`, so the `@apply` rules of `index.css` take over when they land.
+ * The colour tokens come from CRITICAL_SEMANTIC_TOKENS_CSS, dark ones included.
+ */
+export const HUB_SUBNAV_CRITICAL_CSS =
+  '.hn{border-top:1px solid var(--color-edge);background-color:var(--color-surface);font-family:var(--font-sans)}' +
+  '.hn-w{max-width:var(--container-7xl);margin-inline:auto;padding:.5rem 1rem}' +
+  '.hn-r{position:relative}' +
+  '.hn-r::after{content:"";pointer-events:none;position:absolute;inset-block:0;right:0;width:2rem;background:linear-gradient(to left in oklab,var(--color-surface),transparent)}' +
+  '.hn-l{display:flex;gap:.375rem;overflow-x:auto;padding:.25rem 2rem .25rem 0;scrollbar-width:none}' +
+  '.hn-l::-webkit-scrollbar{display:none}' +
+  '.hn-a{display:flex;flex-shrink:0;align-items:center;gap:.5rem;min-height:44px;padding:.5rem .75rem;border-radius:.75rem;font-size:var(--text-sm);line-height:var(--text-sm--line-height);font-weight:600;text-decoration:none;color:var(--color-tab-inactive-text)}' +
+  '.hn-a:where([aria-current]){color:var(--color-tab-active-text);background-color:var(--color-tab-active-bg);box-shadow:0 0 0 2px var(--color-tab-active-border)}' +
+  '.hn-a svg{flex-shrink:0;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+  '.hn-a span{line-height:var(--leading-tight);text-align:center;white-space:nowrap}' +
+  '@media(min-width:40rem){.hn-w{padding-inline:1.5rem}}' +
+  '@media(min-width:48rem){' +
+    '.hn-w{padding-block:.75rem}' +
+    '.hn-r{position:static}' +
+    '.hn-r::after{display:none}' +
+    '.hn-l{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));overflow-x:visible;padding-right:0}' +
+    '.hn-a{flex-direction:column;flex-shrink:1;gap:.125rem;min-height:0;padding:.375rem .25rem}' +
+    '.hn-a svg{width:18px;height:18px}' +
+    '.hn-a span{width:100%;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}' +
+  '}' +
+  '@media(min-width:64rem){.hn-w{padding-inline:2rem}}';
+
+/**
  * `seo-static.css` applies this body stack to static pages. Keep the same
  * stack in the synchronous sheet so text does not re-metric when that async
  * stylesheet is swapped in; Manrope intentionally falls back to the generic
@@ -1004,7 +1033,7 @@ export const CRITICAL_CSS =
   // copies retained here: they stabilize UA and utility-driven geometry before
   // the real stylesheet arrives. The whole-sheet mirror remains async; the
   // targeted reserves above complete the first-paint geometry contract.
-  `@layer base{${TAILWIND_THEME_TOKENS_RESERVE_CSS}${TAILWIND_PREFLIGHT_RESERVE_CSS}${TAILWIND_UTILITY_RESERVE_CSS}}` +
+  `@layer base{${TAILWIND_THEME_TOKENS_RESERVE_CSS}${TAILWIND_PREFLIGHT_RESERVE_CSS}${TAILWIND_UTILITY_RESERVE_CSS}${HUB_SUBNAV_CRITICAL_CSS}}` +
   SEO_STATIC_BODY_FONT_RESERVE_CSS +
   CRITICAL_SEMANTIC_TOKENS_CSS +
   CRITICAL_DARK_MODE_RULES_CSS +

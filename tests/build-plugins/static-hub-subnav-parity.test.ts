@@ -164,11 +164,38 @@ describe('served hub bar = bar of the app', () => {
     expect(missing).toEqual([]);
   });
 
-  it('job board bar: stays served, so every link is reachable with Tab', () => {
+  it('served bars are plain links, so every one is reachable with Tab', () => {
+    // Nothing handles the arrow keys until the app mounts its own bar, and on the job board this one stays.
+    for (const hubKey of [...Object.keys(SUB_TAB_FIELD), 'job-board'] as HubKey[]) {
+      const { subnavHtml } = renderHubChromeSplit({ hubKey, activeSubTab: 'jobs', locale: 'it', innerHtml: '' });
+      expect(subnavHtml.match(/<a href=/g), hubKey).toHaveLength(8);
+      expect(subnavHtml, hubKey).not.toMatch(/tabindex|role="tab|aria-selected/);
+    }
     const { subnavHtml } = renderHubChromeSplit({ hubKey: 'job-board', activeSubTab: 'jobs', locale: 'it', innerHtml: '' });
-    expect(subnavHtml.match(/<a href=/g)).toHaveLength(8);
-    expect(subnavHtml).not.toMatch(/tabindex|role="tab|aria-selected/);
     expect(subnavHtml).toMatch(/data-subtab-active="true" aria-current="page"[^>]*data-subtab-key="jobs"/);
+  });
+
+  it('every class of the bar is declared for the first paint and for the loaded page', () => {
+    const indexCss = read('index.css');
+    const { subnavHtml } = renderHubChromeSplit({ hubKey: 'vita', activeSubTab: 'places', locale: 'it', innerHtml: '' });
+    const classes = [...new Set([...subnavHtml.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)))]
+      .filter((name) => name !== 'seo-hub-subnav');
+    expect(classes).toEqual(['hn', 'hn-w', 'hn-r', 'hn-l', 'hn-a']);
+    for (const name of classes) {
+      expect(CRITICAL_CSS, name).toContain(`.${name}{`);
+      expect(indexCss, name).toMatch(new RegExp(`^\\s*\\.${name} \\{`, 'm'));
+    }
+  });
+
+  // The bar is repeated on tens of thousands of pages with an audited text-to-HTML
+  // floor: with utility classes and lucide markup it weighed 9 KB.
+  it('stays under 3.4 KB on every hub and locale', () => {
+    for (const hubKey of [...Object.keys(SUB_TAB_FIELD), 'job-board'] as HubKey[]) {
+      for (const locale of LOCALES) {
+        const { subnavHtml } = renderHubChromeSplit({ hubKey, activeSubTab: '', locale, innerHtml: '' });
+        expect(Buffer.byteLength(subnavHtml), `${hubKey} ${locale}`).toBeLessThan(3400);
+      }
+    }
   });
 
   it.each([
