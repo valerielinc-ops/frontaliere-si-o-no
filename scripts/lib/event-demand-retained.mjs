@@ -18,7 +18,7 @@
  * Accumulation (scripts/accumulate-event-demand-retained.mjs, run by the same
  * workflow that refreshes data/evidence-index.json):
  *   - every event-detail path with an impression in the fresh evidence, and every
- *     event-detail URL of the live sitemap-eventi.xml, is added, or its day refreshed
+ *     event-detail URL of the live upcoming-event sitemap family, is added, or its day refreshed
  *     to today when the stored one is at least a week old;
  *   - nothing is ever removed because the impressions stopped;
  *   - an entry is pruned only when it is idle AND past: not seen for more than
@@ -53,7 +53,7 @@ export const EVENT_DEMAND_RETAINED_PRUNE_DAYS = 60;
 export const EVENT_DEMAND_RETAINED_REFRESH_DAYS = 7;
 /** An impressed path whose slug date is older than this is not worth remembering. */
 export const EVENT_DEMAND_RETAINED_MAX_PAST_DAYS = 400;
-/** A live sitemap-eventi.xml with fewer detail URLs than this is treated as unusable (no pruning). */
+/** A live upcoming-event sitemap family with fewer detail URLs than this is treated as unusable (no pruning). */
 export const EVENT_DEMAND_RETAINED_MIN_LIVE_DETAILS = 500;
 
 const DETAIL_RE = /^\/(?:eventi|en\/events|de\/veranstaltungen|fr\/evenements)\/[^/]+\/[^/]+\/[^/]+-(\d{4}-\d{2}-\d{2})(?:-\d+)?\/?$/u;
@@ -143,7 +143,7 @@ export function writeEventDemandRetained(file, entries, { beforeReplace = null }
 /**
  * Pure accumulation step. `entries` is the current file content (path -> day).
  * `impressedPaths` are the evidence `gsc.pages` keys with >= 1 impression;
- * `livePaths` are the URLs/paths of the live sitemap-eventi.xml, or `null` when
+ * `livePaths` are the URLs/paths of the live upcoming-event sitemap family, or `null` when
  * they could not be read (then nothing is pruned). Returns a new object.
  */
 export function accumulateEventDemandRetained({
@@ -198,7 +198,7 @@ export function accumulateEventDemandRetained({
   return { entries: next, stats };
 }
 
-/** `<loc>` values of a sitemap document (the live sitemap-eventi.xml). */
+/** `<loc>` values of a sitemap document (an upcoming-event sitemap URL set). */
 export function sitemapLocs(xml) {
   return [...String(xml).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gu)].map((match) => match[1]);
 }

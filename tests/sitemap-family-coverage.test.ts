@@ -49,6 +49,17 @@ describe('sitemap family URL coverage ratchet', () => {
     expect(counts['job-market']).toBe(0);
   });
 
+  it('preserves coverage when an upcoming detail moves to a cantonal sitemap', () => {
+    const hub = 'https://frontaliereticino.ch/eventi/zurigo/';
+    const detail = `${hub}zurich/evento/`;
+    const previous = snapshot({ 'sitemap-eventi.xml': [hub, detail] });
+    const current = snapshot({ 'sitemap-eventi.xml': [hub], 'sitemap-eventi-zurigo.xml': [detail] });
+
+    const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS);
+    expect(result.regressions).toEqual([]);
+    expect(result.families.find(({ family }) => family === 'events')).toMatchObject({ previousCount: 2, currentCount: 2, delta: 0 });
+  });
+
   it('passes when archived details move to a separate sitemap without lowering event coverage', () => {
     const previous = snapshot({
       'sitemap-eventi.xml': ['https://frontaliereticino.ch/eventi/futuro/', 'https://frontaliereticino.ch/eventi/passato/'],
