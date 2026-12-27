@@ -286,11 +286,20 @@ test('selection ranks never-attempted events ahead of retries and reports queue 
   recordRejectionMemory(memory, { id: 'event-2', sourceDescriptionHash: hashes[2] }, 'new-name', { now: new Date('2026-10-06T03:00:00.000Z') });
   recordRejectionMemory(memory, { id: 'event-3', sourceDescriptionHash: hashes[3] }, 'new-name', { now: new Date('2026-10-06T23:30:00.000Z') });
   const cache = { entries: {}, rejections: memory };
+  const sourceRecords = [
+    { id: 'event-0', sourceDescriptionHash: hashes[0] },
+    { id: 'event-1', sourceDescription: '' },
+    { id: 'event-2', sourceDescriptionHash: sourceDescriptionHash({ description: 'Different source prose.' }) },
+    { id: 'event-3', sourceDescriptionHash: hashes[3] },
+  ];
   assert.equal(queueStateForEvent(dataset.events[0], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'new');
   assert.equal(queueStateForEvent(dataset.events[1], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'retryable');
   assert.equal(queueStateForEvent(dataset.events[2], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'parked');
   assert.equal(queueStateForEvent(dataset.events[3], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'waiting');
-  assert.deepEqual(summarizeRewriteQueue(dataset, cache, { now: new Date('2026-10-07T00:00:00.000Z') }), {
+  assert.deepEqual(summarizeRewriteQueue(dataset, cache, {
+    now: new Date('2026-10-07T00:00:00.000Z'),
+    sourceRecords,
+  }), {
     pending: 5,
     toAttempt: 3,
     neverAttempted: 2,
@@ -298,6 +307,8 @@ test('selection ranks never-attempted events ahead of retries and reports queue 
     waitingRetry: 1,
     parked: 1,
     accepted: 0,
+    pendingWithoutInputText: 2,
+    pendingWithMismatchedSourceFingerprint: 1,
     workable: 4,
   });
 });

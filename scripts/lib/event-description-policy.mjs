@@ -394,6 +394,7 @@ export function sanitizeEventForPublication(event) {
     description: _description,
     descriptionByLocale: _descriptionByLocale,
     descriptionRewriteValidated: _descriptionRewriteValidated,
+    descriptionNamesVerified: _descriptionNamesVerified,
     sourceDescription: _sourceDescription,
     sourceDescriptionByLocale: _sourceDescriptionByLocale,
     ...withoutSourceText
@@ -456,9 +457,11 @@ export function applyDescriptionRewrite(event, cache) {
   const entry = entries?.[rewriteCacheKey(factual.id, hash)];
   if (!isValidRewriteCacheEntry(entry, { id: factual.id, sourceHash: hash })) return factual;
   const descriptionByLocale = cacheEntryDescriptions(entry);
+  const namesVerifiedAtSource = entry.promptVersion === EVENT_DESCRIPTION_PROMPT_VERSION;
   const validation = validateRewriteBundle(descriptionByLocale, {
     sourceTexts: sourceDescriptionTexts(event),
     factTexts: [JSON.stringify(factsForPrompt(event))],
+    namesVerifiedAtSource,
   });
   if (!validation.ok) return factual;
   return {
@@ -466,6 +469,7 @@ export function applyDescriptionRewrite(event, cache) {
     description: descriptionByLocale.it,
     descriptionByLocale,
     descriptionRewriteValidated: true,
+    ...(namesVerifiedAtSource ? { descriptionNamesVerified: true } : {}),
   };
 }
 
@@ -1021,6 +1025,7 @@ export function validateRewriteDescription(candidate, {
   factTexts = [],
   requireStructuredPriceEvidence = true,
   factValidationContext,
+  namesVerifiedAtSource = false,
 } = {}) {
   const text = normalizeDescriptionText(candidate);
   if (!text) return { ok: false, code: 'empty' };
@@ -1074,12 +1079,14 @@ export function validateRewriteDescription(candidate, {
       }
     }
 
-    const names = sourceTexts.length
-      ? allowedNamePhrases(sourceTexts, factTexts)
-      : validationContext.names;
-    const invalidNameRun = capitalizedNameRuns(text, { withMetadata: true })
-      .find((run) => !containsAllowedNamePhrase(run.text, names) && !isKnownNameVariant(run.text, names));
-    if (invalidNameRun) return { ok: false, code: 'new-name', detail: nameFailureDetail(invalidNameRun) };
+    if (!namesVerifiedAtSource) {
+      const names = sourceTexts.length
+        ? allowedNamePhrases(sourceTexts, factTexts)
+        : validationContext.names;
+      const invalidNameRun = capitalizedNameRuns(text, { withMetadata: true })
+        .find((run) => !containsAllowedNamePhrase(run.text, names) && !isKnownNameVariant(run.text, names));
+      if (invalidNameRun) return { ok: false, code: 'new-name', detail: nameFailureDetail(invalidNameRun) };
+    }
   }
   if (/[*_`#<>]/.test(text)) return { ok: false, code: 'markup' };
   return { ok: true };
@@ -1089,6 +1096,7 @@ export function validateRewriteBundle(descriptions, {
   sourceTexts = [],
   factTexts = [],
   requireStructuredPriceEvidence = true,
+  namesVerifiedAtSource = false,
 } = {}) {
   if (!descriptions || typeof descriptions !== 'object') return { ok: false, errors: { bundle: 'missing' } };
   const errors = {};
@@ -1098,6 +1106,7 @@ export function validateRewriteBundle(descriptions, {
       sourceTexts,
       factTexts,
       requireStructuredPriceEvidence,
+      namesVerifiedAtSource,
     });
     if (!result.ok) {
       errors[locale] = result.code;
@@ -1123,13 +1132,15 @@ export function isDescriptionSupportedByEventFacts(description, event) {
     // Keep the cache signature on the same sanitized fact boundary as the
     // publication path. This also makes the optimization safe if a caller
     // mutates an event object between renders.
-    const factText = JSON.stringify(factsForPrompt(event));
+    const namesVerifiedAtSource = event.descriptionNamesVerified === true;
+    const factText = JSON.stringify({ facts: factsForPrompt(event), namesVerifiedAtSource });
     let cached = EVENT_DESCRIPTION_SUPPORT_CACHE.get(event);
     if (!cached || cached.factText !== factText) {
-      const factTexts = [factText];
+      const factTexts = [JSON.stringify(factsForPrompt(event))];
       cached = {
         factText,
         factTexts,
+        namesVerifiedAtSource,
         factValidationContext: buildFactValidationContext(factTexts),
         results: new Map(),
       };
@@ -1139,6 +1150,7 @@ export function isDescriptionSupportedByEventFacts(description, event) {
     const result = validateRewriteDescription(normalizedDescription, {
       factTexts: cached.factTexts,
       factValidationContext: cached.factValidationContext,
+      namesVerifiedAtSource: cached.namesVerifiedAtSource,
     }).ok;
     cached.results.set(normalizedDescription, result);
     return result;
@@ -1146,5 +1158,6 @@ export function isDescriptionSupportedByEventFacts(description, event) {
 
   return validateRewriteDescription(description, {
     factTexts: [JSON.stringify(factsForPrompt(event))],
+    namesVerifiedAtSource: event?.descriptionNamesVerified === true,
   }).ok;
 }
