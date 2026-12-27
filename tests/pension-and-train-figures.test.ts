@@ -31,10 +31,10 @@ describe('rendita AVS nella voce previdenza', () => {
 });
 
 describe('rendita AVS massima nelle FAQ', () => {
-  it('dà i massimi UFAS 2027 per una persona e per la coppia sposata', () => {
+  it('dà i massimi UFAS correnti per una persona e per la coppia sposata', () => {
     const texts = JSON.stringify(SEO_PAGES_METADATA);
-    expect(texts).toContain('rendita massima CHF 2.560/mese per una persona');
-    expect(texts).toContain('150% della massima: CHF 3.840/mese');
+    expect(texts).toContain(`rendita massima CHF ${formatInteger(AVS_MAX_MONTHLY_CHF, 'it')}/mese per una persona`);
+    expect(texts).toContain(`150% della massima: CHF ${formatInteger(AVS_MAX_MONTHLY_CHF * 1.5, 'it')}/mese`);
   });
 });
 

@@ -1,85 +1,121 @@
-import { readFileSync } from 'node:fs';
-import { getFaqTranslation } from '../services/seo/faq-translations';
-import SEO_PAGES_METADATA from '../services/seo/seo-pages';
-import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-// Federal Council, ordinance adjustments for 2027 (AHV/IV pensions, BVG limits, pillar 3a):
-// https://www.admin.ch/de/newnsb/BqB41FVYi5FB
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
-const read = (rel: string) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
-/** 7,373 / 7.373 / 7 373 / 7\'373 */
-const figure = (thousands: string, rest: string) => new RegExp(`${thousands}(?:[.,' ]|\\\\')?${rest}`);
-const line = (rel: string, key: string) => {
-  const found = read(rel).split('\n').find((l) => l.includes(`'${key}'`));
-  if (!found) throw new Error(`${rel}: missing ${key}`);
-  return found;
-};
+const localeModules = import.meta.glob<{ default: Record<string, string> }>(
+  '../services/locales/{it,en,de,fr}-{core,fisco,guide,ns-faq,ns-payslip,stats}.ts',
+);
+const loadCopy = async (locale: string, file: string) =>
+  (await localeModules[`../services/locales/${locale}-${file}.ts`]()).default;
+const digits = (value: string) => value.replace(/\D/g, '');
 
-describe('Current 2027 pension figures', () => {
-  it.each(LOCALES)('%s: AVS maximum and 13th pension in the pension FAQ', (locale) => {
-    const answer = line(`services/locales/${locale}-ns-faq.ts`, 'faq.questions.pension.a6');
-    expect(answer).toMatch(figure('2', '560'));
-    expect(answer).toMatch(/tredicesima|13th|13\. |13e /);
-  });
+afterEach(() => {
+  vi.useRealTimers();
+  vi.resetModules();
+});
 
-  it.each(LOCALES)('%s: pillar 3a ceiling in the FAQ, payslip and first-day guide', (locale) => {
-    for (const [file, key] of [
-      ['ns-faq', 'faq.questions.pension.a4'],
-      ['ns-payslip', 'payslip.faq.q7.a'],
-      ['guide', 'firstday.pillar3_sub1'],
-    ]) {
-      expect(line(`services/locales/${locale}-${file}.ts`, key), key).toMatch(figure('7', '373'));
+describe('UTC rollover of the official AVS, LPP and pillar 3a figures', () => {
+  it.each([
+    ['2026-12-31T23:59:59Z', 2026, 1260, 2520, 22680, 26460, 7258, 36288, 53390],
+    ['2027-01-01T00:00:00Z', 2027, 1280, 2560, 23040, 26880, 7373, 36864, 52970],
+  ] as const)('uses the edition in force at %s across the calculator, copy and metadata', async (
+    clock, year, avsMin, avsMax, lppEntry, lppDeduction, pillar3a, pillar3aWithoutLpp, coordinatedSalary,
+  ) => {
+    vi.useFakeTimers({ now: new Date(clock), toFake: ['Date'] });
+    vi.resetModules();
+    const [parameters, { default: metadata }, { getFaqTranslation }, { calculateSimulation }, { DEFAULT_INPUTS }] =
+      await Promise.all([
+        import('../services/pensionParameters'),
+        import('../services/seo/seo-pages'),
+        import('../services/seo/faq-translations'),
+        import('../services/calculationService'),
+        import('../constants'),
+      ]);
+
+    expect(parameters.PENSION_PARAMETERS_YEAR).toBe(year);
+    expect(parameters.AVS_MIN_MONTHLY_CHF).toBe(avsMin);
+    expect(parameters.AVS_MAX_MONTHLY_CHF).toBe(avsMax);
+    expect(parameters.LPP_ENTRY_THRESHOLD_CHF).toBe(lppEntry);
+    expect(parameters.LPP_COORDINATION_DEDUCTION_CHF).toBe(lppDeduction);
+    expect(parameters.PILLAR_3A_MAX_WITH_LPP_CHF).toBe(pillar3a);
+    expect(parameters.PILLAR_3A_MAX_WITHOUT_LPP_CHF).toBe(pillar3aWithoutLpp);
+    expect(parameters.lppCoordinatedSalaryCHF(79_850)).toBe(coordinatedSalary);
+
+    const simulationInputs = { ...DEFAULT_INPUTS, annualIncomeCHF: 79_850, age: 30 };
+    const withLpp = calculateSimulation(simulationInputs);
+    const withoutLpp = calculateSimulation({ ...simulationInputs, lppRate25_34: 0 });
+    expect(withLpp.itResident.socialContributions - withoutLpp.itResident.socialContributions)
+      .toBeCloseTo(coordinatedSalary * DEFAULT_INPUTS.lppRate25_34);
+
+    const { title, description, ogDescription, structuredData } = metadata.pillar3;
+    for (const text of [title, description, ogDescription]) expect(text).toContain(String(year));
+    const faq = Array.isArray(structuredData)
+      ? structuredData.find((entry) => entry['@type'] === 'FAQPage')?.mainEntity[0]
+      : undefined;
+    expect(faq?.name).toContain(String(year));
+    const structuredAnswers = [faq?.acceptedAnswer.text];
+
+    for (const locale of LOCALES) {
+      const [stats, pensionFaq, payslip, guide, fisco, core] = await Promise.all(
+        ['stats', 'ns-faq', 'ns-payslip', 'guide', 'fisco', 'core'].map((file) => loadCopy(locale, file)),
+      );
+      expect(stats['quiz.q.pension_02']).toContain(String(year));
+      expect(digits(stats['quiz.q.pension_02.a'])).toBe(String(pillar3a));
+      expect(stats['quiz.q.pension_02.explanation']).toContain(String(year));
+      expect(digits(stats['quiz.q.pension_02.explanation'])).toContain(String(pillar3a));
+      expect(digits(pensionFaq['faq.questions.pension.a6'])).toContain(String(avsMax));
+      expect(pensionFaq['faq.questions.pension.a6']).toMatch(/tredicesima|13th|13\. |13e /);
+      for (const answer of [
+        pensionFaq['faq.questions.pension.a4'],
+        payslip['payslip.faq.q7.a'],
+        guide['firstday.pillar3_sub1'],
+        fisco['pillar3.type3aDesc'],
+      ]) {
+        expect(digits(answer)).toContain(String(pillar3a));
+        expect(answer).not.toContain('{pension.');
+      }
+      expect(core['tfr.faq5A']).toContain('{coordinationDeduction}');
+      expect(core['tfr.faq5A']).toContain('{maxInsuredSalary}');
+      for (const answer of [
+        payslip['payslip.faq.q7.a'],
+        pensionFaq['faq.questions.taxes.a3'],
+        pensionFaq['faq.questions.pension.a4'],
+        stats['glossary.terms.terzoPilastro.desc'],
+      ]) expect(answer).toContain('https://www4.ti.ch/dfe/dc/');
+      if (locale !== 'it') structuredAnswers.push(getFaqTranslation(faq.name, locale)?.a);
+    }
+    for (const answer of structuredAnswers) {
+      expect(answer).toContain(String(year));
+      expect(digits(answer)).toContain(String(pillar3a));
+      expect(digits(answer)).toContain(String(pillar3aWithoutLpp));
     }
   });
 
-  it.each(LOCALES)('%s: LPP coordination deduction in the severance calculator FAQ', (locale) => {
-    const answer = line(`services/locales/${locale}-core.ts`, 'tfr.faq5A');
-    expect(answer).toContain('{coordinationDeduction}');
-    expect(answer).toContain('{maxInsuredSalary}');
+  it.each([
+    ['2026-12-31T23:59:59Z', 2026, 7258],
+    ['2027-01-01T00:00:00Z', 2027, 7373],
+  ] as const)('emits the active edition in the static page and llms index at %s', async (clock, year, pillar3a) => {
+    vi.useFakeTimers({ now: new Date(clock), toFake: ['Date'] });
+    vi.resetModules();
+    const [{ emitStaticPages }, { parseSeoEntries }] = await Promise.all([
+      import('./utils/emitStaticPages'),
+      import('../scripts/lib/llms-txt-generator.mjs'),
+    ]);
+    const route = '/tasse-e-pensione/simula-terzo-pilastro/';
+    const outputPath = route.slice(1, -1);
+    const html = (await emitStaticPages(route, [outputPath]))[outputPath];
+    expect(html).toContain(`3° pilastro ${year}: limite CHF`);
+    expect(html).toContain(`Qual è il limite massimo di versamento nel pilastro 3a nel ${year}?`);
+    expect(html).not.toContain('{pension.');
+    const llms = parseSeoEntries(process.cwd(), fs).get(route.slice(0, -1));
+    expect(llms?.title).toContain(String(year));
+    expect(digits(llms?.desc ?? '')).toContain(String(pillar3a));
   });
 
-  it.each(LOCALES)('%s: quiz question, correct answer and explanation agree on the 2027 3a ceiling', (locale) => {
-    const file = `services/locales/${locale}-stats.ts`;
-    expect(line(file, 'quiz.q.pension_02')).toContain('2027');
-    expect(line(file, 'quiz.q.pension_02.a')).toMatch(figure('7', '373'));
-    const explanation = line(file, 'quiz.q.pension_02.explanation');
-    expect(explanation).toContain('2027');
-    expect(explanation).toMatch(figure('7', '373'));
-  });
-
-  it('the Italian glossary answers name the 2027 LPP threshold, deduction and pension range', () => {
-    const seo = read('services/seo/seo-pages.ts');
-    for (const phrase of ['CHF 23.040 annui nel 2027', 'CHF 26.880 nel 2027', 'CHF 1.280/mese', 'CHF 2.560/mese', 'CHF 3.840/mese']) {
-      expect(seo).toContain(phrase);
-    }
-  });
-
-  it('publishes the 2027 pillar 3a limits in metadata and all structured FAQ translations', () => {
-    const { title, description, ogDescription, structuredData } = SEO_PAGES_METADATA.pillar3;
-    for (const text of [title, description, ogDescription]) expect(text).toContain('2027');
-    const faq = (structuredData as Array<{ mainEntity?: Array<{ name: string; acceptedAnswer: { text: string } }> }>)
-      .find((entry) => entry.mainEntity)?.mainEntity?.[0];
-    expect(faq?.name).toContain('2027');
-    for (const answer of [
-      faq?.acceptedAnswer.text,
-      ...(['en', 'de', 'fr'] as const).map((locale) => getFaqTranslation(faq?.name ?? '', locale)?.a),
-    ]) {
-      expect(answer).toContain('2027');
-      expect(answer).toMatch(figure('7', '373'));
-      expect(answer).toMatch(figure('36', '864'));
-    }
-  });
-
-  // Directive of the Ticino withholding tax office, 2026, p. 21 (31 March, 90% of income):
-  // https://m4.ti.ch/fileadmin/DFE/DC/DOC-IF/Direttive/Direttiva_UIF__vers._1.0_del_01.01.2026_.pdf
-  it.each(LOCALES)('%s: the 31 March recalculation rule names the Ticino page it comes from', (locale) => {
-    for (const [file, key] of [
-      ['ns-payslip', 'payslip.faq.q7.a'],
-      ['ns-faq', 'faq.questions.taxes.a3'],
-      ['ns-faq', 'faq.questions.pension.a4'],
-      ['stats', 'glossary.terms.terzoPilastro.desc'],
-    ]) {
-      expect(line(`services/locales/${locale}-${file}.ts`, key), key).toContain('https://www4.ti.ch/dfe/dc/');
-    }
+  it('ignores a future latest edition and uses the newest past edition as fallback', async () => {
+    const { pensionEditionForDate } = await import('../services/pensionYear.mjs');
+    const editions = [{ year: 2030, federal: {} }, { year: 2027, federal: {} }, { year: 2026, federal: {} }];
+    expect(pensionEditionForDate(editions, new Date('2026-12-31T23:59:59Z')).year).toBe(2026);
+    expect(pensionEditionForDate(editions, new Date('2028-01-01T00:00:00Z')).year).toBe(2027);
   });
 });

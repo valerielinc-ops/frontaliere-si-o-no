@@ -1,6 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { currentPensionCopy } from './services/pensionParameters';
 import react from '@vitejs/plugin-react';
 
 /* ── Build-time constants ────────────────────────────────────────── */
@@ -718,6 +719,7 @@ export default defineConfig(({ mode, command }) => {
  // the invariant this comment protects is unchanged. Also configures the
  // per-build content dump dir from WRITE_COLLISION_DUMP env var.
  withPhaseTiming(writeRegistryResetPlugin({ rootDir: __dirname })),
+ { name: 'pension-index-copy', transformIndexHtml: currentPensionCopy },
  // #7303 — `withPhaseTiming` sits INSIDE `withProfile` so it measures the
  // plugin's own hook, not the hook plus the forced GC + logging that
  // `withProfile` adds around closeBundle. It also reaches the hooks

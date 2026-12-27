@@ -1,3 +1,4 @@
+import { PENSION_PARAMETERS_YEAR } from '../services/pensionParameters';
 /**
  * Editorial copy for the 3 nursing / healthcare SEO landings × 4 locales.
  *
@@ -323,7 +324,7 @@ const IT_NURSES: NursingLandingCopy = {
       title: 'Permesso G o permesso B: che cosa cambia per un infermiere',
       paragraphs: [
         'Con il permesso G resti residente in Italia e rientri almeno una volta alla settimana. La Svizzera trattiene l’imposta alla fonte. Chi è un nuovo frontaliere secondo l’accordo fiscale del 23 dicembre 2020, applicato dal 2024, e abita entro 20 km dal confine dichiara il reddito anche in Italia e detrae le imposte pagate in Svizzera; chi rientra nel regime transitorio paga le imposte solo in Svizzera. Chi abita oltre 20 km dal confine è fuori dall’Accordo e non è un «nuovo frontaliere»: anche in quel caso il reddito si dichiara in Italia, con il credito per le imposte svizzere. Con il permesso B vivi in Svizzera e, se sposti davvero la residenza fiscale, sei tassato lì. Il rientro settimanale è la condizione del permesso; per lo statuto fiscale di frontaliere dell’accordo del 2020 serve invece, in linea di principio, il rientro quotidiano, con al massimo 45 giorni l’anno senza rientro per motivi professionali.',
-        `La previdenza non dipende dal permesso. Il secondo pilastro (LPP) è obbligatorio per i dipendenti con un salario annuo presso lo stesso datore di lavoro superiore a ${formatChf(LPP_THRESHOLD.y2027, 'it')} CHF nel 2027, con permesso G come con permesso B, e il datore di lavoro versa almeno la metà dei contributi.`,
+        `La previdenza non dipende dal permesso. Il secondo pilastro (LPP) è obbligatorio per i dipendenti con un salario annuo presso lo stesso datore di lavoro superiore a ${formatChf(LPP_THRESHOLD, 'it')} CHF nel ${PENSION_PARAMETERS_YEAR}, con permesso G come con permesso B, e il datore di lavoro versa almeno la metà dei contributi.`,
         `Sulla cassa malati invece c’è una differenza: con il permesso B la LAMal è obbligatoria, mentre il frontaliere residente in Italia può scegliere tra LAMal e Servizio sanitario nazionale, entro tre mesi dall’inizio del lavoro. A ${formatChf(NET_EXAMPLES.nurse.gross, 'it')} CHF lordi il calcolatore del sito (35 anni, single, senza figli, tariffe 2026) stima un netto annuo di circa ${formatChf(NET_EXAMPLES.nurse.within20km, 'it')} CHF per un nuovo frontaliere entro 20 km, circa ${formatChf(NET_EXAMPLES.nurse.over20km, 'it')} per chi abita oltre 20 km, fuori dall’Accordo, e circa ${formatChf(NET_EXAMPLES.nurse.resident, 'it')} per un residente con permesso B che paga 350 CHF al mese di cassa malati. Il confronto non include affitto e costo della vita, più alti in Svizzera, né la cassa malati del frontaliere.`,
       ],
     },
@@ -369,7 +370,7 @@ const IT_NURSES: NursingLandingCopy = {
     {
       question: 'Il secondo pilastro vale anche con il permesso G?',
       answer:
-        `Sì. La LPP è obbligatoria per tutti i dipendenti con un salario annuo presso lo stesso datore di lavoro oltre ${formatChf(LPP_THRESHOLD.y2027, 'it')} CHF nel 2027, anche frontalieri. Il permesso B non serve per averla.`,
+        `Sì. La LPP è obbligatoria per tutti i dipendenti con un salario annuo presso lo stesso datore di lavoro oltre ${formatChf(LPP_THRESHOLD, 'it')} CHF nel ${PENSION_PARAMETERS_YEAR}, anche frontalieri. Il permesso B non serve per averla.`,
     },
     {
       question: 'Posso lavorare come infermiera senza parlare tedesco?',
@@ -464,7 +465,7 @@ const IT_OSS: NursingLandingCopy = {
       title: 'Permesso G, fiscalità e netto per un OSS',
       paragraphs: [
         `A ${formatChf(NET_EXAMPLES.oss.gross, 'it')} CHF lordi il calcolatore del sito (35 anni, single, senza figli, tariffe 2026) stima un netto annuo di circa ${formatChf(NET_EXAMPLES.oss.within20km, 'it')} CHF per un nuovo frontaliere entro 20 km e circa ${formatChf(NET_EXAMPLES.oss.over20km, 'it')} per chi abita oltre 20 km dal confine, che è fuori dall’Accordo del 2020 e non è un «nuovo frontaliere». Un residente con permesso B che paga 350 CHF al mese di cassa malati arriva a circa ${formatChf(NET_EXAMPLES.oss.resident, 'it')} CHF, prima di affitto e costo della vita svizzero.`,
-        `Il secondo pilastro (LPP) non dipende dal permesso: è obbligatorio sopra ${formatChf(LPP_THRESHOLD.y2027, 'it')} CHF di salario annuo presso lo stesso datore nel 2027, anche con permesso G. Con il permesso B la cassa malati LAMal è obbligatoria; in Ticino il premio medio di un adulto nel 2027 è di ${formatChf(TICINO_PREMIUM_2027, 'it')} CHF al mese secondo l’UFSP (media che già comprende franchigie opzionali e modelli alternativi). Il frontaliere residente in Italia sceglie invece tra LAMal e Servizio sanitario nazionale.`,
+        `Il secondo pilastro (LPP) non dipende dal permesso: è obbligatorio sopra ${formatChf(LPP_THRESHOLD, 'it')} CHF di salario annuo presso lo stesso datore nel ${PENSION_PARAMETERS_YEAR}, anche con permesso G. Con il permesso B la cassa malati LAMal è obbligatoria; in Ticino il premio medio di un adulto nel 2027 è di ${formatChf(TICINO_PREMIUM_2027, 'it')} CHF al mese secondo l’UFSP (media che già comprende franchigie opzionali e modelli alternativi). Il frontaliere residente in Italia sceglie invece tra LAMal e Servizio sanitario nazionale.`,
       ],
     },
   ],
@@ -574,7 +575,7 @@ const IT_HEALTHCARE_TICINO: NursingLandingCopy = {
       title: 'Permesso G: tasse, previdenza e cassa malati',
       paragraphs: [
         'Chi lavora con permesso G resta residente in Italia e rientra almeno una volta alla settimana. La Svizzera trattiene l’imposta alla fonte; la tassazione in Italia dipende dall’accordo fiscale del 23 dicembre 2020 e dalla distanza dal confine, quindi due colleghi con lo stesso lordo possono avere netti diversi. Il rientro settimanale è la condizione del permesso; per lo statuto fiscale di frontaliere dell’accordo del 2020 serve invece, in linea di principio, il rientro quotidiano, con al massimo 45 giorni l’anno senza rientro per motivi professionali.',
-        `Il secondo pilastro (LPP) è obbligatorio per i dipendenti sopra ${formatChf(LPP_THRESHOLD.y2027, 'it')} CHF di salario annuo presso lo stesso datore nel 2027, con permesso G come con permesso B. Per la cassa malati il frontaliere residente in Italia sceglie, entro tre mesi dall’inizio del lavoro, tra LAMal e Servizio sanitario nazionale: la scelta di regola non si può cambiare finché dura l’attività.`,
+        `Il secondo pilastro (LPP) è obbligatorio per i dipendenti sopra ${formatChf(LPP_THRESHOLD, 'it')} CHF di salario annuo presso lo stesso datore nel ${PENSION_PARAMETERS_YEAR}, con permesso G come con permesso B. Per la cassa malati il frontaliere residente in Italia sceglie, entro tre mesi dall’inizio del lavoro, tra LAMal e Servizio sanitario nazionale: la scelta di regola non si può cambiare finché dura l’attività.`,
         'Prima di firmare, simula il netto con il calcolatore del sito inserendo lordo, comune di residenza, stato civile e figli, e confronta il risultato con il costo del tragitto quotidiano.',
       ],
     },
@@ -671,7 +672,7 @@ const EN_NURSES: NursingLandingCopy = {
       title: 'G or B permit',
       paragraphs: [
         'With a G permit you stay resident in Italy and return at least once a week. Switzerland withholds tax at source. A new cross-border worker under the tax agreement of 23 December 2020, applied from 2024, living within 20 km of the border also declares the income in Italy and credits the Swiss tax; those in the transitional regime pay tax in Switzerland only. Anyone living more than 20 km from the border is outside the agreement and is not a “new cross-border worker”: that income is also declared in Italy, with a credit for the Swiss tax. With a B permit you live in Switzerland. Weekly return is the condition of the permit; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons.',
-        `The occupational pension (LPP) does not depend on the permit: it is compulsory above an annual salary of CHF ${formatChf(LPP_THRESHOLD.y2027, 'en')} from one employer in 2027, for G and B holders alike. Health insurance does differ: LAMal is compulsory with a B permit, while a G-permit holder living in Italy may choose between LAMal and the Italian health service within three months of starting work.`,
+        `The occupational pension (LPP) does not depend on the permit: it is compulsory above an annual salary of CHF ${formatChf(LPP_THRESHOLD, 'en')} from one employer in ${PENSION_PARAMETERS_YEAR}, for G and B holders alike. Health insurance does differ: LAMal is compulsory with a B permit, while a G-permit holder living in Italy may choose between LAMal and the Italian health service within three months of starting work.`,
         `On CHF ${formatChf(NET_EXAMPLES.nurse.gross, 'en')} gross the calculator on this site (age 35, single, no children, 2026 tariffs) estimates a yearly net of about CHF ${formatChf(NET_EXAMPLES.nurse.within20km, 'en')} for a new cross-border worker within 20 km, CHF ${formatChf(NET_EXAMPLES.nurse.over20km, 'en')} beyond 20 km (outside the agreement) and CHF ${formatChf(NET_EXAMPLES.nurse.resident, 'en')} for a B-permit resident paying CHF 350 a month for health insurance, before rent and living costs.`,
       ],
     },
@@ -702,7 +703,7 @@ const EN_NURSES: NursingLandingCopy = {
     {
       question: 'Do G-permit nurses get the Swiss second pillar?',
       answer:
-        `Yes. LPP is compulsory for every employee whose annual salary from one employer is above CHF ${formatChf(LPP_THRESHOLD.y2027, 'en')} in 2027, cross-border workers included.`,
+        `Yes. LPP is compulsory for every employee whose annual salary from one employer is above CHF ${formatChf(LPP_THRESHOLD, 'en')} in ${PENSION_PARAMETERS_YEAR}, cross-border workers included.`,
     },
     {
       question: 'Do I need German or French to work in Ticino?',
@@ -774,7 +775,7 @@ const EN_OSS: NursingLandingCopy = {
       title: 'Net salary, pension and health insurance',
       paragraphs: [
         `On CHF ${formatChf(NET_EXAMPLES.oss.gross, 'en')} gross the site calculator (age 35, single, no children, 2026 tariffs) estimates about CHF ${formatChf(NET_EXAMPLES.oss.within20km, 'en')} net a year for a new cross-border worker within 20 km, CHF ${formatChf(NET_EXAMPLES.oss.over20km, 'en')} beyond 20 km (outside the agreement, so not a “new cross-border worker”) and CHF ${formatChf(NET_EXAMPLES.oss.resident, 'en')} for a B-permit resident paying CHF 350 a month for health insurance, before rent and living costs.`,
-        `LPP is compulsory above CHF ${formatChf(LPP_THRESHOLD.y2027, 'en')} a year from one employer in 2027 with either permit. LAMal is compulsory with a B permit: the FOPH average adult premium in Ticino for 2027 is CHF ${formatChf(TICINO_PREMIUM_2027, 'en')} a month (an average that already includes optional deductibles and models). Cross-border residents of Italy choose between LAMal and the Italian health service.`,
+        `LPP is compulsory above CHF ${formatChf(LPP_THRESHOLD, 'en')} a year from one employer in ${PENSION_PARAMETERS_YEAR} with either permit. LAMal is compulsory with a B permit: the FOPH average adult premium in Ticino for 2027 is CHF ${formatChf(TICINO_PREMIUM_2027, 'en')} a month (an average that already includes optional deductibles and models). Cross-border residents of Italy choose between LAMal and the Italian health service.`,
       ],
     },
     {
@@ -875,7 +876,7 @@ const EN_HEALTHCARE_TICINO: NursingLandingCopy = {
       title: 'Before you accept',
       paragraphs: [
         'Start recognition early, since regulated professions cannot be practised without it. Compare net pay after tax in both countries, the choice between LAMal and the Italian health service, rent if you plan to move, shift patterns and crossing times at Chiasso, Stabio-Gaggiolo and Ponte Tresa.',
-        `The occupational pension (LPP) is compulsory above an annual salary from one employer of CHF ${formatChf(LPP_THRESHOLD.y2027, 'en')} in 2027, with a G permit as with a B permit.`,
+        `The occupational pension (LPP) is compulsory above an annual salary from one employer of CHF ${formatChf(LPP_THRESHOLD, 'en')} in ${PENSION_PARAMETERS_YEAR}, with a G permit as with a B permit.`,
       ],
     },
   ],
@@ -964,7 +965,7 @@ const DE_NURSES: NursingLandingCopy = {
       title: 'G- oder B-Bewilligung?',
       paragraphs: [
         'Mit der G-Bewilligung bleibt der Wohnsitz in Italien und man kehrt mindestens wöchentlich zurück. Die Schweiz erhebt Quellensteuer. Neue Grenzgänger nach dem Steuerabkommen vom 23. Dezember 2020, angewendet ab 2024, mit Wohnsitz innerhalb von 20 km zur Grenze deklarieren das Einkommen auch in Italien und rechnen die Schweizer Steuer an; wer unter die Übergangsregelung fällt, zahlt nur in der Schweiz Steuern. Wer mehr als 20 km von der Grenze wohnt, fällt nicht unter das Abkommen und ist kein «neuer Grenzgänger»: Auch dann wird das Einkommen in Italien deklariert, mit Anrechnung der Schweizer Steuer. Die wöchentliche Rückkehr ist die Bedingung der Bewilligung; für den steuerlichen Grenzgängerstatus nach dem Abkommen von 2020 ist grundsätzlich die tägliche Rückkehr nötig, mit höchstens 45 Tagen pro Jahr ohne Rückkehr aus beruflichen Gründen.',
-        `Die berufliche Vorsorge (BVG) hängt nicht von der Bewilligung ab: obligatorisch bei einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD.y2027, 'de')} CHF im Jahr 2027, mit G wie mit B. Anders bei der Krankenversicherung: mit B ist die KVG-Versicherung obligatorisch, wer mit G in Italien wohnt, kann innert drei Monaten ab Arbeitsbeginn zwischen KVG und italienischem Gesundheitsdienst wählen.`,
+        `Die berufliche Vorsorge (BVG) hängt nicht von der Bewilligung ab: obligatorisch bei einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD, 'de')} CHF im Jahr ${PENSION_PARAMETERS_YEAR}, mit G wie mit B. Anders bei der Krankenversicherung: mit B ist die KVG-Versicherung obligatorisch, wer mit G in Italien wohnt, kann innert drei Monaten ab Arbeitsbeginn zwischen KVG und italienischem Gesundheitsdienst wählen.`,
         `Bei ${formatChf(NET_EXAMPLES.nurse.gross, 'de')} CHF brutto schätzt der Rechner dieser Website (35 Jahre, ledig, keine Kinder, Tarife 2026) netto rund ${formatChf(NET_EXAMPLES.nurse.within20km, 'de')} CHF pro Jahr für neue Grenzgänger innerhalb von 20 km, ${formatChf(NET_EXAMPLES.nurse.over20km, 'de')} CHF ausserhalb (nicht vom Abkommen erfasst) und ${formatChf(NET_EXAMPLES.nurse.resident, 'de')} CHF mit B-Bewilligung bei 350 CHF Krankenkassenprämie pro Monat, ohne Miete und Lebenshaltungskosten.`,
       ],
     },
@@ -994,7 +995,7 @@ const DE_NURSES: NursingLandingCopy = {
     {
       question: 'Gilt die 2. Säule auch mit G-Bewilligung?',
       answer:
-        `Ja. Das BVG ist für alle Angestellten obligatorisch, deren Jahreslohn beim selben Arbeitgeber über der Eintrittsschwelle liegt (${formatChf(LPP_THRESHOLD.y2027, 'de')} CHF im Jahr 2027), auch für Grenzgänger.`,
+        `Ja. Das BVG ist für alle Angestellten obligatorisch, deren Jahreslohn beim selben Arbeitgeber über der Eintrittsschwelle liegt (${formatChf(LPP_THRESHOLD, 'de')} CHF im Jahr ${PENSION_PARAMETERS_YEAR}), auch für Grenzgänger.`,
     },
     {
       question: 'Brauche ich Deutsch oder Französisch?',
@@ -1066,7 +1067,7 @@ const DE_OSS: NursingLandingCopy = {
       title: 'Nettolohn, Vorsorge und Krankenkasse',
       paragraphs: [
         `Bei ${formatChf(NET_EXAMPLES.oss.gross, 'de')} CHF brutto schätzt der Rechner (35 Jahre, ledig, keine Kinder, Tarife 2026) netto rund ${formatChf(NET_EXAMPLES.oss.within20km, 'de')} CHF für neue Grenzgänger innerhalb von 20 km, ${formatChf(NET_EXAMPLES.oss.over20km, 'de')} CHF ausserhalb (nicht vom Abkommen erfasst, also keine «neuen Grenzgänger») und ${formatChf(NET_EXAMPLES.oss.resident, 'de')} CHF mit B-Bewilligung bei 350 CHF Prämie pro Monat, ohne Miete und Lebenshaltung.`,
-        `Das BVG ist mit beiden Bewilligungen bei einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD.y2027, 'de')} CHF im Jahr 2027 obligatorisch. Mit B besteht KVG-Pflicht: Die mittlere Erwachsenenprämie im Tessin beträgt 2027 laut BAG ${formatChf(TICINO_PREMIUM_2027, 'de')} CHF pro Monat (Mittelwert inklusive Wahlfranchisen und Versicherungsmodelle). Grenzgänger mit Wohnsitz in Italien wählen zwischen KVG und italienischem Gesundheitsdienst.`,
+        `Das BVG ist mit beiden Bewilligungen bei einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD, 'de')} CHF im Jahr ${PENSION_PARAMETERS_YEAR} obligatorisch. Mit B besteht KVG-Pflicht: Die mittlere Erwachsenenprämie im Tessin beträgt 2027 laut BAG ${formatChf(TICINO_PREMIUM_2027, 'de')} CHF pro Monat (Mittelwert inklusive Wahlfranchisen und Versicherungsmodelle). Grenzgänger mit Wohnsitz in Italien wählen zwischen KVG und italienischem Gesundheitsdienst.`,
       ],
     },
     {
@@ -1167,7 +1168,7 @@ const DE_HEALTHCARE_TICINO: NursingLandingCopy = {
       title: 'Vor der Zusage',
       paragraphs: [
         'Anerkennung früh starten, denn reglementierte Berufe dürfen ohne sie nicht ausgeübt werden. Netto nach Steuern in beiden Ländern, Wahl zwischen KVG und italienischem Gesundheitsdienst, Miete bei einem Umzug, Dienstplan und Grenzzeiten in Chiasso, Stabio-Gaggiolo und Ponte Tresa vergleichen.',
-        `Die berufliche Vorsorge (BVG) ist bei einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD.y2027, 'de')} CHF im Jahr 2027 obligatorisch, mit G- wie mit B-Bewilligung.`,
+        `Die berufliche Vorsorge (BVG) ist bei einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD, 'de')} CHF im Jahr ${PENSION_PARAMETERS_YEAR} obligatorisch, mit G- wie mit B-Bewilligung.`,
       ],
     },
   ],
@@ -1256,7 +1257,7 @@ const FR_NURSES: NursingLandingCopy = {
       title: 'Permis G ou B?',
       paragraphs: [
         'Avec le permis G on reste domicilié en Italie et l’on rentre au moins une fois par semaine. La Suisse prélève l’impôt à la source. Le nouveau frontalier au sens de l’accord fiscal du 23 décembre 2020, appliqué dès 2024, qui habite à moins de 20 km de la frontière déclare aussi le revenu en Italie et impute l’impôt suisse; au régime transitoire, l’impôt n’est payé qu’en Suisse. La personne habitant à plus de 20 km de la frontière est hors de l’accord et n’est pas un «nouveau frontalier»: son revenu se déclare aussi en Italie, avec imputation de l’impôt suisse. Le retour hebdomadaire est la condition du permis; le statut fiscal de frontalier selon l’accord de 2020 suppose en principe un retour quotidien, avec au maximum 45 jours par an sans retour pour des raisons professionnelles.',
-        `La prévoyance professionnelle (LPP) ne dépend pas du permis: elle est obligatoire au-delà d’un salaire annuel chez le même employeur de ${formatChf(LPP_THRESHOLD.y2027, 'fr')} CHF en 2027, avec G comme avec B. Pour l’assurance-maladie, en revanche: LAMal obligatoire avec le permis B; le frontalier G domicilié en Italie choisit dans les trois mois entre LAMal et service de santé italien.`,
+        `La prévoyance professionnelle (LPP) ne dépend pas du permis: elle est obligatoire au-delà d’un salaire annuel chez le même employeur de ${formatChf(LPP_THRESHOLD, 'fr')} CHF en ${PENSION_PARAMETERS_YEAR}, avec G comme avec B. Pour l’assurance-maladie, en revanche: LAMal obligatoire avec le permis B; le frontalier G domicilié en Italie choisit dans les trois mois entre LAMal et service de santé italien.`,
         `Pour ${formatChf(NET_EXAMPLES.nurse.gross, 'fr')} CHF bruts, le calculateur du site (35 ans, célibataire, sans enfant, barèmes 2026) estime un net annuel d’environ ${formatChf(NET_EXAMPLES.nurse.within20km, 'fr')} CHF pour un nouveau frontalier à moins de 20 km, ${formatChf(NET_EXAMPLES.nurse.over20km, 'fr')} CHF au-delà (hors accord) et ${formatChf(NET_EXAMPLES.nurse.resident, 'fr')} CHF avec un permis B et 350 CHF de prime-maladie par mois, avant loyer et coût de la vie.`,
       ],
     },
@@ -1286,7 +1287,7 @@ const FR_NURSES: NursingLandingCopy = {
     {
       question: 'Le 2e pilier vaut-il avec un permis G?',
       answer:
-        `Oui. La LPP est obligatoire pour tout salarié dont le salaire annuel chez le même employeur dépasse le seuil d’entrée (${formatChf(LPP_THRESHOLD.y2027, 'fr')} CHF en 2027), frontaliers compris.`,
+        `Oui. La LPP est obligatoire pour tout salarié dont le salaire annuel chez le même employeur dépasse le seuil d’entrée (${formatChf(LPP_THRESHOLD, 'fr')} CHF en ${PENSION_PARAMETERS_YEAR}), frontaliers compris.`,
     },
     {
       question: 'Dois-je parler allemand ou français?',
@@ -1358,7 +1359,7 @@ const FR_OSS: NursingLandingCopy = {
       title: 'Salaire net, prévoyance et assurance-maladie',
       paragraphs: [
         `Pour ${formatChf(NET_EXAMPLES.oss.gross, 'fr')} CHF bruts, le calculateur (35 ans, célibataire, sans enfant, barèmes 2026) estime environ ${formatChf(NET_EXAMPLES.oss.within20km, 'fr')} CHF nets par an pour un nouveau frontalier à moins de 20 km, ${formatChf(NET_EXAMPLES.oss.over20km, 'fr')} CHF au-delà (hors accord, donc pas un «nouveau frontalier») et ${formatChf(NET_EXAMPLES.oss.resident, 'fr')} CHF avec un permis B et 350 CHF de prime par mois, avant loyer et coût de la vie.`,
-        `La LPP est obligatoire avec les deux permis au-delà de ${formatChf(LPP_THRESHOLD.y2027, 'fr')} CHF de salaire annuel chez le même employeur en 2027. Avec le permis B la LAMal est obligatoire: la prime moyenne adulte au Tessin est de ${formatChf(TICINO_PREMIUM_2027, 'fr')} CHF par mois en 2027 selon l’OFSP (moyenne qui comprend déjà les franchises à option et les modèles). Le frontalier domicilié en Italie choisit entre LAMal et service de santé italien.`,
+        `La LPP est obligatoire avec les deux permis au-delà de ${formatChf(LPP_THRESHOLD, 'fr')} CHF de salaire annuel chez le même employeur en ${PENSION_PARAMETERS_YEAR}. Avec le permis B la LAMal est obligatoire: la prime moyenne adulte au Tessin est de ${formatChf(TICINO_PREMIUM_2027, 'fr')} CHF par mois en 2027 selon l’OFSP (moyenne qui comprend déjà les franchises à option et les modèles). Le frontalier domicilié en Italie choisit entre LAMal et service de santé italien.`,
       ],
     },
     {
@@ -1459,7 +1460,7 @@ const FR_HEALTHCARE_TICINO: NursingLandingCopy = {
       title: 'Avant d’accepter',
       paragraphs: [
         'Lancez tôt la reconnaissance: sans elle, les professions réglementées ne peuvent être exercées. Comparez le net après impôts dans les deux pays, le choix entre LAMal et service de santé italien, le loyer en cas de déménagement, les horaires et le passage des frontières à Chiasso, Stabio-Gaggiolo et Ponte Tresa.',
-        `La prévoyance professionnelle (LPP) est obligatoire au-delà d’un salaire annuel chez le même employeur de ${formatChf(LPP_THRESHOLD.y2027, 'fr')} CHF en 2027, avec un permis G comme avec un permis B.`,
+        `La prévoyance professionnelle (LPP) est obligatoire au-delà d’un salaire annuel chez le même employeur de ${formatChf(LPP_THRESHOLD, 'fr')} CHF en ${PENSION_PARAMETERS_YEAR}, avec un permis G comme avec un permis B.`,
       ],
     },
   ],

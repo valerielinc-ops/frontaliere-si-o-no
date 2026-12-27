@@ -9,6 +9,16 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+
+// Keep the consumer clock in 2027 while verifying the 2026 reference rows.
+vi.mock('../services/pensionYear.mjs', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../services/pensionYear.mjs')>();
+  return {
+    ...original,
+    pensionEditionForDate: (editions: Parameters<typeof original.pensionEditionForDate>[0]) =>
+      original.pensionEditionForDate(editions, new Date('2027-01-01T00:00:00Z')),
+  };
+});
 import examples from '../data/fiscal-examples-2026.json';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 import { translateFaqPage } from '../services/seo/faq-translations';
@@ -22,26 +32,6 @@ import { renderFiscalExamplesTable } from '../build-plugins/shared/fiscalExample
 import { calculatorLocaleForPath, calculatorMainBlocks, injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
 import { _internal as shell } from '../build-plugins/shared/salaryLandingShell';
 import { emitStaticPages } from './utils/emitStaticPages';
-
-// Simulate the producer rolling latest to the 2027 LPP limits. The reference
-// rows below still have to match the published 2026 examples.
-vi.mock('../data/pension-parameters/latest.json', async (importOriginal) => {
-  const data = await importOriginal<typeof import('../data/pension-parameters/latest.json')>();
-  return {
-    ...data,
-    year: 2027,
-    federal: {
-      ...data.federal,
-      lpp: {
-        ...data.federal.lpp,
-        entryThresholdCHF: 23_040,
-        coordinationDeductionCHF: 26_880,
-        minCoordinatedSalaryCHF: 3_840,
-        maxInsuredSalaryCHF: 92_160,
-      },
-    },
-  };
-});
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 const LOCALES: Locale[] = ['it', 'en', 'de', 'fr'];

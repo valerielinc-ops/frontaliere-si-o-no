@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 const deFisco: Record<string, string> = {
  'pension.planner': 'Planer',
  'pension.pillar3': '3. Säule',
@@ -97,7 +98,7 @@ const deFisco: Record<string, string> = {
  'pillar3.topProviders': 'Top Digitale 3a-Anbieter (2026)',
  'pillar3.investmentAdvice': '💡 Tipp: Wählen Sie einen digitalen Anbieter mit niedrigen Verwaltungskosten (TER < 0.5%) und guter Erfolgsbilanz.',
  'pillar3.pillarType': 'Säulentyp',
- 'pillar3.type3aDesc': 'Max. CHF 7\'373/Jahr im Jahr 2027 • Bezug ab 5 Jahre vor der Pensionierung • Für Grenzgänger zählt die Einzahlung nur mit einem Gesuch um Neuberechnung der Quellensteuer',
+ 'pillar3.type3aDesc': 'Max. CHF {pension.pillar3a.apostrophe}/Jahr im Jahr {pension.year.plain} • Bezug ab 5 Jahre vor der Pensionierung • Für Grenzgänger zählt die Einzahlung nur mit einem Gesuch um Neuberechnung der Quellensteuer',
  'pillar3.type3bDesc': 'Teilweise absetzbar (kantonsabhängig) • Keine Obergrenze • Freier Bezug',
  'pillar3.parameters': 'Parameter',
  'pillar3.annualContribution': 'Jährlicher Beitrag (CHF)',
@@ -701,4 +702,4 @@ const deFisco: Record<string, string> = {
  'fisco.faq.a3': 'Vom Bruttolohn in Franken werden AHV, IV und EO (5,3 %), Arbeitslosenversicherung (1,1 %), Nichtberufsunfall (rund 0,7 %), meist Krankentaggeld (rund 0,8 %), die zweite Säule je nach Alter und Reglement sowie die Quellensteuer abgezogen. Neue Grenzgänger berechnen danach die IRPEF, mit einem Freibetrag von 10\'000 Euro und der Anrechnung der Schweizer Steuer. (Quelle: BSV und Kanton Tessin)',
 };
 
-export default deFisco;
+export default currentPensionContent(deFisco);

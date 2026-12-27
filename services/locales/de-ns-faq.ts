@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 // German translations — on-demand namespace "faq".
 //
 // Loaded by components/pages/FaqSection.tsx through useTranslationNamespace('faq')
@@ -61,11 +62,11 @@ const deNsFaq: Record<string, string> = {
  'faq.questions.pension.q3': 'Zählen Schweizer AHV-Beiträge für die italienische Rente?',
  'faq.questions.pension.a3': 'Ja, dank bilateraler Abkommen CH-EU. Schweizer Beitragszeiten werden zu italienischen addiert für Mindestanforderungen.',
  'faq.questions.pension.q4': 'Lohnt sich die 3. Säule für einen Grenzgänger?',
- 'faq.questions.pension.a4': 'Das kommt darauf an. Einzahlungen in die Säule 3a (mit zweiter Säule 2027 höchstens CHF 7\'373 pro Jahr) senken die Quellensteuer nicht automatisch. Im Tessin kannst du bis zum 31. März des Folgejahres online eine Neuberechnung verlangen, wenn mindestens 90 % deiner Einkünfte in der Schweiz steuerbar sind. Eine Ersparnis ist nicht garantiert: Der Steuersatz richtet sich nach allen Einkünften, auch nach den italienischen. Quelle: Kanton Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
+ 'faq.questions.pension.a4': 'Das kommt darauf an. Einzahlungen in die Säule 3a (mit zweiter Säule {pension.year.plain} höchstens CHF {pension.pillar3a.apostrophe} pro Jahr) senken die Quellensteuer nicht automatisch. Im Tessin kannst du bis zum 31. März des Folgejahres online eine Neuberechnung verlangen, wenn mindestens 90 % deiner Einkünfte in der Schweiz steuerbar sind. Eine Ersparnis ist nicht garantiert: Der Steuersatz richtet sich nach allen Einkünften, auch nach den italienischen. Quelle: Kanton Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'faq.questions.pension.q5': 'In welchem Alter kann ich in Pension gehen?',
  'faq.questions.pension.a5': 'In der Schweiz: 65 (Männer und Frauen ab 2028). In Italien: 67. Frühpensionierung mit spezifischen Beitragsanforderungen möglich.',
  'faq.questions.pension.q6': 'Wie wird die AHV-Rente für einen Grenzgänger berechnet?',
- 'faq.questions.pension.a6': 'Die AHV-Rente hängt von den Beitragsjahren und dem Durchschnittseinkommen ab. Höchstrente: CHF 2.560/Monat im Jahr 2027 (bei 44 Beitragsjahren), dazu ab Dezember 2026 eine 13. Monatsrente. Für jedes fehlende Jahr wird die Rente um 1/44 gekürzt. Italienische Beitragszeiten zählen für den Anspruch, aber nicht für die Berechnung des Schweizer Betrags.',
+ 'faq.questions.pension.a6': 'Die AHV-Rente hängt von den Beitragsjahren und dem Durchschnittseinkommen ab. Höchstrente: CHF {pension.avsMax.dot}/Monat im Jahr {pension.year.plain} (bei 44 Beitragsjahren), dazu ab Dezember 2026 eine 13. Monatsrente. Für jedes fehlende Jahr wird die Rente um 1/44 gekürzt. Italienische Beitragszeiten zählen für den Anspruch, aber nicht für die Berechnung des Schweizer Betrags.',
  'faq.questions.pension.q7': 'Kann ich die 2. Säule vorzeitig beziehen?',
  'faq.questions.pension.a7': 'Ja, ein Vorbezug ist möglich für: Erwerb von Wohneigentum, Aufnahme einer selbständigen Erwerbstätigkeit oder definitives Verlassen der Schweiz (Rückkehr in die EU). Der überobligatorische Teil ist immer beziehbar; der obligatorische Teil nur bei Pensionierung oder Rückkehr in die EU.',
  'faq.questions.pension.q8': 'Wie wird der Bezug der 2. Säule besteuert?',
@@ -104,4 +105,4 @@ const deNsFaq: Record<string, string> = {
  'faq.questions.family.a8': 'Grenzgänger erhalten die Schweizer Familienzulagen: im Tessin 2026 215 Franken pro Monat und Kind und 268 Franken für ein Kind in Ausbildung. In Italien steht das Assegno Unico Einwohnern mit unterhaltsberechtigten Kindern zu. Sind die Schweizer Zulagen tiefer, kann die Differenz in Italien beantragt werden. Die beiden Systeme werden über europäische Formulare koordiniert.',
 };
 
-export default deNsFaq;
+export default currentPensionContent(deNsFaq);

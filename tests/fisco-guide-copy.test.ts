@@ -1,13 +1,21 @@
 import { createElement, type FC } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+// I casi storici e il conto indipendente usano i parametri previdenziali 2026.
+vi.mock('@/services/pensionYear.mjs', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/services/pensionYear.mjs')>();
+  return {
+    ...original,
+    pensionEditionForDate: (editions: Parameters<typeof original.pensionEditionForDate>[0]) =>
+      original.pensionEditionForDate(editions, new Date('2026-01-01T00:00:00Z')),
+  };
+});
 import itFisco from '@/services/locales/it-fisco';
 import enFisco from '@/services/locales/en-fisco';
 import deFisco from '@/services/locales/de-fisco';
 import frFisco from '@/services/locales/fr-fisco';
 
-// I casi storici e il conto indipendente usano i parametri previdenziali 2026.
-vi.mock('@/data/pension-parameters/latest.json', () => import('@/data/pension-parameters/2026.json'));
 
 const TEXTS: Record<string, Record<string, string>> = { it: itFisco, en: enFisco, de: deFisco, fr: frFisco };
 const LOCALES = Object.keys(TEXTS);

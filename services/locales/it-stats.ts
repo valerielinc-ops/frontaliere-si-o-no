@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 // Italian translations — stats page chunk
 const translations: Record<string, string> = {
  'salary.title': 'Quanto guadagnano i frontalieri?',
@@ -100,12 +101,12 @@ const translations: Record<string, string> = {
  'quiz.q.pension_01.c': '3',
  'quiz.q.pension_01.d': '1',
  'quiz.q.pension_01.explanation': 'Il sistema svizzero si basa su 3 pilastri: AVS/AI (1°), LPP/previdenza professionale (2°) e risparmio individuale volontario (3°).',
- 'quiz.q.pension_02': 'Quanto si può versare al massimo nel pilastro 3a nel 2027, se si ha il secondo pilastro?',
- 'quiz.q.pension_02.a': 'CHF 7.373',
+ 'quiz.q.pension_02': 'Quanto si può versare al massimo nel pilastro 3a nel {pension.year.plain}, se si ha il secondo pilastro?',
+ 'quiz.q.pension_02.a': 'CHF {pension.pillar3a.dot}',
  'quiz.q.pension_02.b': 'CHF 5.000',
  'quiz.q.pension_02.c': 'CHF 10.000',
  'quiz.q.pension_02.d': 'CHF 3.600',
- 'quiz.q.pension_02.explanation': 'Nel 2027 il limite massimo del 3° pilastro (3a) per lavoratori affiliati a una cassa pensione è di CHF 7.373.',
+ 'quiz.q.pension_02.explanation': 'Nel {pension.year.plain} il limite massimo del 3° pilastro (3a) per lavoratori affiliati a una cassa pensione è di CHF {pension.pillar3a.dot}.',
  'quiz.q.insurance_01': 'In Svizzera, l\'assicurazione sanitaria obbligatoria si chiama:',
  'quiz.q.insurance_01.a': 'INPS',
  'quiz.q.insurance_01.b': 'LAMal',
@@ -200,16 +201,16 @@ const translations: Record<string, string> = {
  'glossary.terms.redditiPF.example': 'Si invia di regola entro il 31 ottobre dell\'anno dopo. Il quadro RW serve a calcolare l\'IVAFE, se la giacenza media dei conti svizzeri presso lo stesso intermediario supera 5.000 euro.',
  'glossary.terms.avs.title': 'AVS/AHV (1° pilastro)',
  'glossary.terms.avs.desc': 'Assicurazione Vecchiaia e Superstiti svizzera, primo pilastro previdenziale. Contributo: 5.3% del salario lordo (parte dipendente).',
- 'glossary.terms.avs.example': 'Su CHF 80.000 lordi: contributo AVS dipendente = CHF 4.240/anno. Rendita massima: CHF 2.560/mese.',
+ 'glossary.terms.avs.example': 'Su CHF 80.000 lordi: contributo AVS dipendente = CHF 4.240/anno. Rendita massima: CHF {pension.avsMax.dot}/mese.',
  'glossary.terms.lpp.title': 'LPP/BVG (2° pilastro)',
  'glossary.terms.lpp.desc': 'Previdenza professionale obbligatoria svizzera, secondo pilastro. Contributi crescenti con l\'età: 7-18% del salario coordinato.',
  'glossary.terms.lpp.example': 'A 45 anni con salario coordinato di CHF 60.000: contributo LPP totale ~15%, metà a carico del dipendente.',
  'glossary.terms.terzoPilastro.title': '3° pilastro (3a)',
- 'glossary.terms.terzoPilastro.desc': 'Previdenza individuale facoltativa. Chi ha il secondo pilastro può versare al massimo CHF 7.373 all\'anno nel 2027. Il versamento non riduce da solo l\'imposta alla fonte: in Ticino si chiede un ricalcolo entro il 31 marzo dell\'anno dopo, se almeno il 90% dei redditi è imponibile in Svizzera. Fonte: Cantone Ticino, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
- 'glossary.terms.terzoPilastro.example': 'Versi CHF 7.373 nel 3a e chiedi il ricalcolo in Ticino. Il risparmio non è garantito: l\'aliquota si calcola su tutti i redditi, anche italiani.',
+ 'glossary.terms.terzoPilastro.desc': 'Previdenza individuale facoltativa. Chi ha il secondo pilastro può versare al massimo CHF {pension.pillar3a.dot} all\'anno nel {pension.year.plain}. Il versamento non riduce da solo l\'imposta alla fonte: in Ticino si chiede un ricalcolo entro il 31 marzo dell\'anno dopo, se almeno il 90% dei redditi è imponibile in Svizzera. Fonte: Cantone Ticino, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
+ 'glossary.terms.terzoPilastro.example': 'Versi CHF {pension.pillar3a.dot} nel 3a e chiedi il ricalcolo in Ticino. Il risparmio non è garantito: l\'aliquota si calcola su tutti i redditi, anche italiani.',
  'glossary.terms.rendita.title': 'Rendita pensionistica',
  'glossary.terms.rendita.desc': 'Pagamento periodico mensile ricevuto in pensione dall\'AVS e/o LPP. Alternativa al ritiro in capitale.',
- 'glossary.terms.rendita.example': 'Rendita AVS max: CHF 2.560/mese. Rendita LPP: dipende dal capitale accumulato e dal tasso di conversione.',
+ 'glossary.terms.rendita.example': 'Rendita AVS max: CHF {pension.avsMax.dot}/mese. Rendita LPP: dipende dal capitale accumulato e dal tasso di conversione.',
  'glossary.terms.capitaleLPP.title': 'Capitale LPP',
  'glossary.terms.capitaleLPP.desc': 'Somma accumulata nel 2° pilastro. Può essere ritirata in capitale (tassata una sola volta) o convertita in rendita.',
  'glossary.terms.capitaleLPP.example': 'Al pensionamento con CHF 400.000 di capitale LPP: rendita ~CHF 2.260/mese o ritiro in capitale con tassa ~5-6%.',
@@ -463,7 +464,7 @@ const translations: Record<string, string> = {
  'weeklyFact.facts.26': 'Le vacanze minime in Svizzera sono 4 settimane (5 sotto i 20 anni).',
  'weeklyFact.facts.27': 'Dal 1° gennaio 2027 il salario minimo in Ticino va da 20.50 a 21.00 franchi lordi l\'ora, secondo il settore.',
  'weeklyFact.facts.28': 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono.',
- 'weeklyFact.facts.29': 'La pensione AVS massima è di CHF 2.560/mese nel 2027 per chi ha contribuito 44 anni.',
+ 'weeklyFact.facts.29': 'La pensione AVS massima è di CHF {pension.avsMax.dot}/mese nel {pension.year.plain} per chi ha contribuito 44 anni.',
  'weeklyFact.facts.30': 'Nel modello 730 lo stipendio svizzero va per intero nel quadro C con il codice 4: i 10.000 euro li toglie chi calcola l\'imposta.',
  'weeklyFact.facts.31': 'Dei 26 Cantoni svizzeri, tre confinano con l\'Italia: Ticino, Grigioni e Vallese.',
  'weeklyFact.facts.32': 'Nel modello 730 il credito per l\'imposta svizzera va nel rigo G4. Nel modello Redditi va invece nel quadro CE.',
@@ -674,4 +675,4 @@ const translations: Record<string, string> = {
  'stats.vehicleFuel.gas': 'Gas',
  'stats.vehicleFuel.other': 'Altri',
 };
-export default translations;
+export default currentPensionContent(translations);

@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 // Italian translations — guide page chunk
 const translations: Record<string, string> = {
  'permits.title': 'Guida Permessi di Lavoro Svizzeri',
@@ -793,7 +794,7 @@ const translations: Record<string, string> = {
  'firstday.tax_sub1': 'Controlla la tabella in busta paga: A, B, C o H se sei vecchio frontaliere, R, S, T o U se sei nuovo',
  'firstday.tax_sub2': 'Scadenze in Italia: 730 entro il 30 settembre, modello Redditi di regola entro il 31 ottobre',
  'firstday.tax_sub3': 'Franchigia di 10.000 euro dal 2024, se rientri ogni giorno e paghi le imposte anche in Italia',
- 'firstday.pillar3_sub1': 'Versamento massimo: CHF 7\'373 l\'anno nel 2027 per chi ha il secondo pilastro',
+ 'firstday.pillar3_sub1': 'Versamento massimo: CHF {pension.pillar3a.apostrophe} l\'anno nel {pension.year.plain} per chi ha il secondo pilastro',
  'firstday.pillar3_sub2': 'In Ticino puoi chiedere il ricalcolo dell\'imposta entro il 31 marzo, se almeno il 90% dei tuoi redditi è imponibile in Svizzera',
  'firstday.730_sub1': 'Dichiarare lo stipendio svizzero in euro, con il cambio del giorno in cui lo hai ricevuto o del giorno precedente più vicino',
  'firstday.730_sub2': 'Credito d\'imposta per imposte pagate in Svizzera (evitare doppia imposizione)',
@@ -1037,4 +1038,4 @@ const translations: Record<string, string> = {
  'guide.permitCompare.intro.p1': 'Il permesso G ti lascia vivere in Italia e lavorare in Svizzera, con rientro a casa almeno una volta a settimana e imposta alla fonte trattenuta in Svizzera. Con il permesso B abiti in Svizzera e la cassa malati svizzera è obbligatoria: in Ticino il premio medio di un adulto è di 603.60 franchi al mese nel 2027.',
  'permitCompare.healthSource': 'Permesso B: per la cassa malati si usa il premio medio di un adulto in Ticino nel {year}, CHF {amount} al mese (UFSP).',
 };
-export default translations;
+export default currentPensionContent(translations);

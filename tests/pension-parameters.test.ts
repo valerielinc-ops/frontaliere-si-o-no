@@ -219,9 +219,10 @@ describe('dataset committato', () => {
 });
 
 describe('le costanti del sito leggono il dataset', () => {
-  const f = latest.federal;
+  const active = pensionParameters.pensionParametersForDate();
+  const f = active.federal;
   it('services/pensionParameters.ts', () => {
-    expect(pensionParameters.PENSION_PARAMETERS_YEAR).toBe(latest.year);
+    expect(pensionParameters.PENSION_PARAMETERS_YEAR).toBe(pensionParameters.pensionParametersForDate().year);
     expect(pensionParameters.AVS_MAX_MONTHLY_CHF).toBe(f.avs.maxMonthlyCHF);
     expect(pensionParameters.AVS_MIN_MONTHLY_CHF).toBe(f.avs.minMonthlyCHF);
     expect(pensionParameters.LPP_ENTRY_THRESHOLD_CHF).toBe(f.lpp.entryThresholdCHF);
@@ -240,9 +241,9 @@ describe('le costanti del sito leggono il dataset', () => {
 
 describe('tasso LPP della proiezione TFR', () => {
   it('usa il minimo vigente del dataset e distingue il tasso scelto dalla copia legale in tutte le lingue', () => {
-    expect(pensionParameters.PENSION_PARAMETERS_YEAR).toBe(latest.year);
-    expect(pensionParameters.LPP_MIN_INTEREST_RATE).toBe(latest.federal.lpp.minInterestRatePct / 100);
-    expect(pensionParameters.LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR).toBe(latest.federal.lpp.minInterestRateSince);
+    expect(pensionParameters.PENSION_PARAMETERS_YEAR).toBe(pensionParameters.pensionParametersForDate().year);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE).toBe(pensionParameters.pensionParametersForDate().federal.lpp.minInterestRatePct / 100);
+    expect(pensionParameters.LPP_MIN_INTEREST_RATE_EFFECTIVE_YEAR).toBe(pensionParameters.pensionParametersForDate().federal.lpp.minInterestRateSince);
 
     const locales = {
       it: itCore,

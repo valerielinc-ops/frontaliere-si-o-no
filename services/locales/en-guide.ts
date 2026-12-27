@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 const enGuide: Record<string, string> = {
  'permits.title': 'Swiss Work Permit Guide',
  'permits.subtitle': 'G, B, C, L: which one you need, how to apply, timing & documents',
@@ -772,7 +773,7 @@ const enGuide: Record<string, string> = {
  'firstday.tax_sub1': 'Check the table on your payslip: A, B, C or H if you are an old cross-border worker, R, S, T or U if you are new',
  'firstday.tax_sub2': 'Deadlines in Italy: form 730 by 30 September, form Redditi as a rule by 31 October',
  'firstday.tax_sub3': '€10,000 allowance since 2024, if you return home every day and are also taxed in Italy',
- 'firstday.pillar3_sub1': 'Maximum payment: CHF 7,373 a year in 2027 if you have a second pillar',
+ 'firstday.pillar3_sub1': 'Maximum payment: CHF {pension.pillar3a.comma} a year in {pension.year.plain} if you have a second pillar',
  'firstday.pillar3_sub2': 'In Ticino you can ask for a recalculation of the tax by 31 March, if at least 90% of your income is taxable in Switzerland',
  'firstday.730_sub1': 'Declare your Swiss salary in euros, at the exchange rate of the day you received it or of the closest previous day',
  'firstday.730_sub2': 'Tax credit for taxes paid in Switzerland (avoid double taxation)',
@@ -1011,4 +1012,4 @@ const enGuide: Record<string, string> = {
  'permitCompare.healthSource': 'B permit: health insurance uses the average adult premium in Ticino in {year}, CHF {amount} a month (FOPH).',
 };
 
-export default enGuide;
+export default currentPensionContent(enGuide);

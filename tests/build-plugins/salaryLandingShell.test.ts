@@ -1,5 +1,15 @@
 import { describe, it, expect, vi } from 'vitest';
 
+// I netti di riferimento usano sia le tariffe sia i parametri previdenziali 2026.
+vi.mock('../../services/pensionYear.mjs', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../../services/pensionYear.mjs')>();
+  return {
+    ...original,
+    pensionEditionForDate: (editions: Parameters<typeof original.pensionEditionForDate>[0]) =>
+      original.pensionEditionForDate(editions, new Date('2026-01-01T00:00:00Z')),
+  };
+});
+
 // Il tasso vero cambia ogni giorno con lo snapshot: le cifre esatte di questo
 // file si verificano su un tasso fissato.
 vi.mock('../../data/exchange-rate-snapshot.json', () => ({ currentRate: 1.096, rateDate: '2026-10-30' }));
@@ -18,8 +28,6 @@ import {
 import { DEFAULT_INPUTS } from '../../constants';
 import { calculateSimulation } from '../../services/calculationService';
 
-// I netti di riferimento usano sia le tariffe sia i parametri previdenziali 2026.
-vi.mock('../../data/pension-parameters/latest.json', () => import('../../data/pension-parameters/2026.json'));
 vi.mock('@/build-plugins/shared/buildTariffYear', () => ({ BUILD_TARIFF_YEAR: 2026 }));
 
 describe('salaryLandingShell · resolver', () => {

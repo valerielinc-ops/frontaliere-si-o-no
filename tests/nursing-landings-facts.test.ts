@@ -18,8 +18,7 @@ import { PROFESSION_FACTS, type ProfessionId } from '@/build-plugins/professionL
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const IDS = ['nurses', 'oss', 'healthcare-ticino'] as const;
 
-// BSV: LPP entry threshold for 2027.
-const LPP_THRESHOLD_2027 = 23_040;
+
 
 const { PAY_SOURCES } = payModule;
 
@@ -87,7 +86,7 @@ describe('nursing landings — facts', () => {
 
       it(`${locale}/${id}: states the LPP threshold that apply to any permit`, () => {
         const found = amounts(textOf(locale, id).join('\n'));
-        expect(found).toContain(LPP_THRESHOLD_2027);
+        expect(found).toContain(payModule.LPP_THRESHOLD.chf);
       });
 
       it(`${locale}/${id}: recognition is not attributed to MEBEKO`, () => {
