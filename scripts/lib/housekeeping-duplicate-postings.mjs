@@ -78,7 +78,7 @@ function shortAdvertNumber({ pathname, search }) {
 }
 
 // Query parameters that change the address of a page without changing the advert.
-const PASSING_PARAM = /^(?:utm_\w+|gclid|fbclid|msclkid|mc_[a-z]+|_ga|sid|session_?id|phpsessid|jsessionid|token|lang|language|locale|hl)$/i;
+const PASSING_PARAM = /^(?:utm_\w+|gclid|fbclid|msclkid|mc_[a-z]+|mkt_tok|_hsenc|_hsmi|ved|_ga|s?sid|sess_?id|session_?id|phpsessid|jsessionid|token|lang|lng|language|locale|sprache|hl|source)$/i;
 
 /**
  * The address of an advert on its host, for sources that number none: without

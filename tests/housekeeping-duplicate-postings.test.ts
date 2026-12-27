@@ -233,6 +233,7 @@ describe('adverts whose source numbers none of them (#23573)', () => {
 
   it.each([
     ['tracking parameters', '/jobs/fitter?utm_source=a&utm_content=de', '/jobs/fitter?utm_source=b&fbclid=x'],
+    ['session and language parameters', '/jobs/fitter?sessid=a1&lng=de', '/jobs/fitter?ssid=b2&sprache=fr'],
     ['a session', '/jobs/fitter;jsessionid=AAA?sessionid=1a', '/jobs/fitter?sessionid=9z'],
     ['the language', '/de/jobs/fitter?lang=de', '/fr/jobs/fitter?lang=ru'],
     ['a publication revision', '/878019/0489/pub/1/index.html', '/878019/0489/pub/3/index.html'],
