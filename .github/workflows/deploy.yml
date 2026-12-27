@@ -339,6 +339,7 @@ jobs:
       archive_mode: ${{ steps.archive_lane.outputs.mode }}
       archive_run: ${{ steps.archive_lane.outputs.run }}
       archive_ledger: ${{ steps.archive_lane.outputs.ledger }}
+      archive_plan: ${{ steps.archive_lane.outputs.plan }}
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
@@ -602,7 +603,7 @@ jobs:
       - name: Choose how to build the expired-job pages
         id: archive_lane
         env:
-          EXPIRED_ARCHIVE_LANE: 'off'
+          EXPIRED_ARCHIVE_LANE: 'on'
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -612,6 +613,9 @@ jobs:
           fi
           mkdir -p "$RUNNER_TEMP/expired-archive-plan"
           node scripts/ci/expired-archive-plan.mjs --out="$RUNNER_TEMP/expired-archive-plan/plan.json"
+          # A name per attempt: a build started again must not read the plan of
+          # the first one, which may rely on another ledger.
+          echo "plan=expired-archive-plan-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       # Without it every language renders every page, as with the lane off.
       - name: Upload the expired-job page plan
         id: upload-archive-plan
@@ -619,7 +623,7 @@ jobs:
         uses: actions/upload-artifact@v7
         continue-on-error: true
         with:
-          name: expired-archive-plan
+          name: ${{ steps.archive_lane.outputs.plan }}
           path: ${{ runner.temp }}/expired-archive-plan/plan.json
           retention-days: 2
           if-no-files-found: error
@@ -629,7 +633,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: expired-archive-plan
+          name: ${{ steps.archive_lane.outputs.plan }}
           path: ${{ runner.temp }}/expired-archive-plan/plan.json
           retention-days: 2
           if-no-files-found: error
@@ -1380,7 +1384,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: expired-archive-plan
+          name: ${{ needs.prep.outputs.archive_plan }}
           path: ${{ runner.temp }}/expired-archive-plan
       - name: Download the ledger of the last complete build
         if: needs.prep.outputs.archive_mode == 'reuse'
