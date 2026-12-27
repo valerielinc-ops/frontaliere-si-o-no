@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   loadJobPopularity,
-  JOB_POPULARITY_DATA_URL,
+  jobPopularityDataUrl,
   EMPTY_JOB_POPULARITY,
   __resetJobPopularityCache,
 } from '../services/jobPopularityService';
@@ -235,9 +235,9 @@ describe('the map is shipped as a runtime data file', () => {
     }
   });
 
-  it('the loader URL matches the copied path', () => {
-    expect(JOB_POPULARITY_DATA_URL).toBe('/data/job-popularity.json');
-    expect(COPIED_DATA_FILES).toContain(`data${JOB_POPULARITY_DATA_URL.replace('/data', '')}`);
+  it('the loader URL is the per-locale file, and the complete map stays published for cached chunks', () => {
+    expect(jobPopularityDataUrl('de')).toBe('/data/job-popularity-de.json');
+    expect(COPIED_DATA_FILES).toContain('data/job-popularity.json');
   });
 });
 
@@ -255,31 +255,42 @@ describe('loadJobPopularity', () => {
   it('fetches the same-origin path when no CDN base is injected (dev)', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ a: 3 }) });
     vi.stubGlobal('fetch', fetchMock);
-    await loadJobPopularity();
-    expect(fetchMock).toHaveBeenCalledWith('/data/job-popularity.json');
+    await loadJobPopularity('it');
+    expect(fetchMock).toHaveBeenCalledWith('/data/job-popularity-it.json');
   });
 
   it('fetches from the CDN when the base is injected (prod)', async () => {
     setBase(BASE);
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ a: 3 }) });
     vi.stubGlobal('fetch', fetchMock);
-    await loadJobPopularity();
-    expect(fetchMock).toHaveBeenCalledWith(`${BASE}/data/job-popularity.json`);
+    await loadJobPopularity('it');
+    expect(fetchMock).toHaveBeenCalledWith(`${BASE}/data/job-popularity-it.json`);
   });
 
   it('caches the map — a second call issues no second request', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ a: 3 }) });
     vi.stubGlobal('fetch', fetchMock);
-    const first = await loadJobPopularity();
-    const second = await loadJobPopularity();
+    const first = await loadJobPopularity('it');
+    const second = await loadJobPopularity('it');
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(second).toBe(first);
+  });
+
+  it('keeps one map per locale', async () => {
+    const fetchMock = vi.fn(async (url: unknown) => ({
+      ok: true,
+      json: async () => (String(url).endsWith('-de.json') ? { stelle: 5 } : { posto: 3 }),
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    expect(await Promise.all([loadJobPopularity('it'), loadJobPopularity('de')])).toEqual([{ posto: 3 }, { stelle: 5 }]);
+    expect(await loadJobPopularity('de')).toEqual({ stelle: 5 });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it('shares one in-flight request between concurrent callers', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ a: 3 }) });
     vi.stubGlobal('fetch', fetchMock);
-    const [a, b] = await Promise.all([loadJobPopularity(), loadJobPopularity()]);
+    const [a, b] = await Promise.all([loadJobPopularity('it'), loadJobPopularity('it')]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(a).toEqual(b);
   });
@@ -290,21 +301,21 @@ describe('loadJobPopularity', () => {
       .mockResolvedValueOnce({ ok: false, status: 404, json: async () => ({}) })
       .mockResolvedValueOnce({ ok: true, json: async () => ({ a: 3 }) });
     vi.stubGlobal('fetch', fetchMock);
-    expect(await loadJobPopularity()).toEqual({});
-    expect(await loadJobPopularity()).toEqual({ a: 3 });
+    expect(await loadJobPopularity('it')).toEqual({});
+    expect(await loadJobPopularity('it')).toEqual({ a: 3 });
   });
 
   it('resolves to {} when fetch rejects (offline / CDN down)', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network')));
-    expect(await loadJobPopularity()).toEqual({});
+    expect(await loadJobPopularity('it')).toEqual({});
   });
 
   it('resolves to {} when the body is not an object map (HTML error page, array)', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => [1, 2, 3] }));
-    expect(await loadJobPopularity()).toEqual({});
+    expect(await loadJobPopularity('it')).toEqual({});
     __resetJobPopularityCache();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => null }));
-    expect(await loadJobPopularity()).toEqual({});
+    expect(await loadJobPopularity('it')).toEqual({});
   });
 
   // The map was a build-time import (trusted) before #5313; fetching it makes it
@@ -328,7 +339,7 @@ describe('loadJobPopularity', () => {
         bool: true,
       }),
     }));
-    expect(await loadJobPopularity()).toEqual({ good: 12 });
+    expect(await loadJobPopularity('it')).toEqual({ good: 12 });
   });
 
   it('resolves to {} when every value is unusable (and never yields NaN)', async () => {
@@ -336,7 +347,7 @@ describe('loadJobPopularity', () => {
       ok: true,
       json: async () => ({ a: 'x', b: Number.NaN }),
     }));
-    const map = await loadJobPopularity();
+    const map = await loadJobPopularity('it');
     expect(map).toEqual({});
     expect(Object.values(map).some(Number.isNaN)).toBe(false);
   });

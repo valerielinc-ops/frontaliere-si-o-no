@@ -52,6 +52,7 @@ import { expandCantonGroup } from './cantonList';
 import { cdnDataUrl } from './cdnDataBase';
 import { jobCantonShardPath, resolveCantonShardKey } from './jobCantonShards';
 import { openIndexedDbWithSchema } from './indexedDbSchema';
+import { decodeJobBoardCatalog, jobBoardCatalogFileName } from './jobBoardCatalog';
 import type { Locale } from './i18n';
 import { parseJsonResponse } from './jsonResponseParser';
 
@@ -438,8 +439,9 @@ export function getDefaultCantonForVisit(): string {
 // --------------------------------------------------------------------------
 
 /**
- * Fetches `/data/jobs-{locale}-index.json` (slim listing index, ~1MB gz, all
- * cantons mixed, locale-flattened — listing fields only, no descriptions).
+ * The whole locale inventory: listing fields of every canton, no descriptions.
+ * Read from the compact browser catalogue (services/jobBoardCatalog.ts), or
+ * from `/data/jobs-{locale}-index.json` when that one is missing or unreadable.
  * Authoritative inventory for the national board, and a final fallback when
  * a canton shard is unavailable. Detail (descriptions) is never needed here
  * — the detail view lazy-fetches `job-detail/{id}.json`. The full
@@ -451,20 +453,39 @@ export function getDefaultCantonForVisit(): string {
 const localeIndexCache = new Map<Locale, { expiresAt: number; request: Promise<Job[]> }>();
 const LOCALE_INDEX_MEMORY_TTL_MS = 60_000;
 
+/** Null on any miss, so the caller reads the index instead. */
+async function fetchJobBoardCatalog(locale: Locale): Promise<Job[] | null> {
+ try {
+  const res = await fetch(cdnDataUrl(`/data/${jobBoardCatalogFileName(locale)}`));
+  if (!res.ok) return null;
+  return await decodeJobBoardCatalog(await parseJsonResponse(res));
+ } catch (error: unknown) {
+  // eslint-disable-next-line no-console
+  console.warn('[jobsService] compact catalogue unusable, reading the index', error);
+  return null;
+ }
+}
+
+async function fetchJobIndex(locale: Locale): Promise<Job[]> {
+ const res = await fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`));
+ if (!res.ok) throw new Error(`[jobsService] fetchAllJobs(${locale}): HTTP ${res.status}`);
+ const data = await parseJsonResponse(res);
+ if (!Array.isArray(data)) {
+  throw new Error(`[jobsService] fetchAllJobs(${locale}): payload is not an array`);
+ }
+ return data as Job[];
+}
+
 export function fetchAllJobs(locale: Locale): Promise<Job[]> {
  const cached = localeIndexCache.get(locale);
  if (cached && cached.expiresAt > Date.now()) return cached.request;
 
  const entry = {
   expiresAt: Infinity,
-  request: fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`)).then(async (res) => {
-   if (!res.ok) throw new Error(`[jobsService] fetchAllJobs(${locale}): HTTP ${res.status}`);
-   const data = await parseJsonResponse(res);
-   if (!Array.isArray(data)) {
-    throw new Error(`[jobsService] fetchAllJobs(${locale}): payload is not an array`);
-   }
+  request: fetchJobBoardCatalog(locale).then(async (catalog) => {
+   const jobs = catalog ?? await fetchJobIndex(locale);
    entry.expiresAt = Date.now() + LOCALE_INDEX_MEMORY_TTL_MS;
-   return data as Job[];
+   return jobs;
   }).catch((error) => {
    localeIndexCache.delete(locale);
    throw error;
@@ -472,6 +493,20 @@ export function fetchAllJobs(locale: Locale): Promise<Job[]> {
  };
  localeIndexCache.set(locale, entry);
  return entry.request;
+}
+
+/**
+ * Ids of the postings that are live, a few hundred KB instead of the inventory.
+ * Throws on anything incomplete: a missing list must never read as «expired».
+ */
+export async function fetchActiveJobIds(): Promise<Set<string>> {
+ const res = await fetch(cdnDataUrl('/data/jobs-active-ids.json'));
+ if (!res.ok) throw new Error(`[jobsService] fetchActiveJobIds: HTTP ${res.status}`);
+ const data = await parseJsonResponse(res) as { schemaVersion?: unknown; total?: unknown; ids?: unknown } | null;
+ if (data?.schemaVersion !== 1 || !Array.isArray(data.ids) || data.ids.length === 0 || data.total !== data.ids.length) {
+  throw new Error('[jobsService] fetchActiveJobIds: unexpected payload');
+ }
+ return new Set(data.ids as string[]);
 }
 
 const pendingJobDetails = new Map<string, Promise<unknown>>();
