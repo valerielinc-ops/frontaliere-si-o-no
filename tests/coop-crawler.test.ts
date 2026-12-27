@@ -38,7 +38,9 @@ import {
   composeCoopFamilyDescription,
   extractCoopFamilyPageDetails,
 } from '../scripts/lib/coop-job-parser.mjs';
+import { prospectivePlatformFetch } from '../scripts/lib/prospective-platform-fetch.mjs';
 
+const platformWaitControl = vi.hoisted(() => ({ advanceTimers: false }));
 vi.mock('../scripts/lib/prospective-platform-fetch.mjs', async (importOriginal) => {
   const module = await importOriginal<typeof import('../scripts/lib/prospective-platform-fetch.mjs')>();
   let time = Date.now();
@@ -47,7 +49,10 @@ vi.mock('../scripts/lib/prospective-platform-fetch.mjs', async (importOriginal) 
     prospectivePlatformFetch: (fetchImpl: typeof fetch, options = {}) => module.prospectivePlatformFetch(fetchImpl, {
       ...options,
       now: () => time,
-      wait: async (ms: number) => { time += ms; },
+      wait: async (ms: number) => {
+        time += ms;
+        if (platformWaitControl.advanceTimers) await vi.advanceTimersByTimeAsync(ms);
+      },
     }),
   };
 });
@@ -1678,9 +1683,18 @@ describe('Coop-family source-detail contract (#5253)', () => {
       .rejects.toThrow(/HTTP 403/);
   });
 
-  it('does not carry an external redirect deadline into a scheduled Coop hop', async () => {
+  it('starts a redirected Coop hop timeout after the shared 60-second cooldown', async () => {
     vi.useFakeTimers();
+    platformWaitControl.advanceTimers = true;
     try {
+      let seedAttempts = 0;
+      const seedScheduler = prospectivePlatformFetch(async () => {
+        seedAttempts += 1;
+        return new Response(null, { status: 429, headers: { 'Retry-After': '60' } });
+      });
+      await seedScheduler('https://jobs.coopjobs.ch/seed', {});
+      expect(seedAttempts).toBe(3);
+
       const job = {
         id: 'stable', companyKey: 'fust',
         url: 'https://jobs.fust.ch/offene-stellen/one/11111111-1111-4111-8111-111111111111',
@@ -1691,7 +1705,6 @@ describe('Coop-family source-detail contract (#5253)', () => {
       let coopSignalAborted: boolean | undefined;
       const fetchImpl = async (input: string | URL, init?: RequestInit) => {
         if (String(input).includes('jobs.fust.ch')) {
-          await vi.advanceTimersByTimeAsync(20_000);
           return new Response(null, { status: 302, headers: { Location: coopUrl } });
         }
         coopSignalAborted = init?.signal?.aborted;
@@ -1701,6 +1714,7 @@ describe('Coop-family source-detail contract (#5253)', () => {
       await enrichCoopSourceBackedJobs([job], { fetchImpl, timeoutMs: 20_000 });
       expect(coopSignalAborted).toBe(false);
     } finally {
+      platformWaitControl.advanceTimers = false;
       vi.useRealTimers();
     }
   });
