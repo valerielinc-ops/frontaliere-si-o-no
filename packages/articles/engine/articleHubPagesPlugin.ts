@@ -1338,6 +1338,30 @@ function buildCantonArchiveNavHtml(locale: HubLocale, section: ArticleSection, t
   return `<nav class="s-4nYHgH" aria-label="${label}">${topicsBlock}${twinLink}</nav>`;
 }
 
+/** Resolve archive items against the same site and corpus route inputs. */
+export function createArticleArchiveRouteResolver(
+  fs: Pick<typeof fsT, 'readFileSync'>,
+  np: Pick<typeof npT, 'resolve'>,
+  rootDir: string,
+  section: ArticleSection,
+): (href: string) => string {
+  const canonicalOverrideFiles = section === 'frontaliere' || section === 'svizzera'
+    ? CANONICAL_OVERRIDE_FILES[section]
+    : [];
+  const maps = {
+    redirects: loadArticleRouteRedirects(
+      fs,
+      np.resolve(rootDir, 'data/article-redirects.json'),
+      np.resolve(rootDir, 'build-plugins/legacyRedirectsPlugin.ts'),
+    ),
+    canonicalOverrides: loadSwissArticleCanonicalOverrides(
+      fs,
+      canonicalOverrideFiles.map((candidate) => np.resolve(rootDir, candidate)),
+    ),
+  };
+  return (href) => resolveArticleRoutePath(href, maps);
+}
+
 function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   const {
     baseUrl: BASE_URL,
@@ -1371,22 +1395,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   // Which locales own a body file: a page exists only with its slug AND its
   // body, the same availability the page count and every other surface judge by.
   const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, section);
-  const canonicalOverrideCandidates = kind === 'frontaliere'
-    ? CANONICAL_OVERRIDE_FILES.frontaliere
-    : kind === 'national'
-      ? CANONICAL_OVERRIDE_FILES.svizzera
-      : [];
-  const articleRouteMaps = {
-    redirects: loadArticleRouteRedirects(
-      fs,
-      np.resolve(rootDir, 'data/article-redirects.json'),
-      np.resolve(rootDir, 'build-plugins/legacyRedirectsPlugin.ts'),
-    ),
-    canonicalOverrides: loadSwissArticleCanonicalOverrides(
-      fs,
-      canonicalOverrideCandidates.map((candidate) => np.resolve(rootDir, candidate)),
-    ),
-  };
+  const resolveArchiveRoute = createArticleArchiveRouteResolver(fs, np, rootDir, section);
 
   for (const locale of locales ?? HUB_LOCALES) {
     const basePath = archiveBases[locale];
@@ -1431,7 +1440,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
         ? rawExcerpt.slice(0, 137).trimEnd() + '…'
         : rawExcerpt;
       items.push({
-        href: resolveArticleRoutePath(`${prefix}/${blogSection}/${urlSlug}/`, articleRouteMaps),
+        href: resolveArchiveRoute(`${prefix}/${blogSection}/${urlSlug}/`),
         label,
         excerpt,
         id: slug,
