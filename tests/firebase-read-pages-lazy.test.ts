@@ -51,6 +51,7 @@ describe('read-only pages do not load the Firestore client', () => {
     'components/shared/SocialProofBadge.tsx',
     'services/jobViewsService.ts',
     'services/firestorePublicCounter.ts',
+    'components/community/BlogArticles.tsx',
   ])('%s reaches Firestore over REST only', (file) => {
     expect(read(file)).not.toMatch(/firebase\/firestore|@\/services\/firebase'/);
   });
@@ -71,7 +72,9 @@ describe('read-only pages do not load the Firestore client', () => {
   });
 
   it('counts the article view after engagement, not during hydration', () => {
-    expect(read('components/community/BlogArticles.tsx')).toMatch(/runOnFirstEngagement\(\(\) => \{ void trackArticleView\(articleId\); \}\)/);
+    const articles = read('components/community/BlogArticles.tsx');
+    expect(articles).toMatch(/runOnFirstEngagement\(\(\) => \{ void trackArticleView\(articleId\); \}\)/);
+    expect(articles).toContain("incrementPublicCounter('article_views', articleId, { lastViewed: new Date() })");
   });
 
   it('an anonymous visitor without a stored profile skips the profile chunks', () => {
