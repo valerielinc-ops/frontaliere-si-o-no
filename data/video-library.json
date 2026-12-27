@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "indexSha256": "00835c4689a78e40c3413e8d1ea1f0776bbc28d24e8461273b394b375200c8db",
-  "sitemapSha256": "76d13ddb8c90cabd5eda34bf3a96cb4c177271ae0b4c9dd0b92b3f978a4508e3",
+  "indexSha256": "18f1b7855e6d366bba7e9cb36d20ad7b121236bdc83ba8bbd51878fd91ac77f0",
+  "sitemapSha256": "0c56ade3dcbcfb0bf82c9514f08ee8e4f5a2d50da1acb606fc4dca6e9378e7ee",
   "videos": [
     {
       "kind": "border",
@@ -336,6 +336,61 @@
       "socialImageUrl": "https://cdn.frontaliereticino.ch/videos/web/aufenthaltsbewilligung-b-e-quellensteuer-2026-tutto-2026-12-24-93bc3bd4-og.jpg",
       "socialImageSha256": "93bc3bd41f3d88a43a3468cd95cdee483837a562461c61491159714f821b9b23",
       "pageSha256": "8dca84c62d4ccddba5d8a74fa7a2d0ee8629adac323ac4d34466894183324e1b"
+    },
+    {
+      "kind": "article",
+      "slotDay": "2026-12-26",
+      "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/atti-cooperazione-ticino/",
+      "sourceLabel": "AFC: atti sulla cooperazione fiscale con l'Italia",
+      "publishedAt": "2026-12-27T08:31:39.187Z",
+      "durationMs": 57266,
+      "width": 1080,
+      "height": 1920,
+      "sha256": "cb49d9d8e06f4261b612f9c0cb546b86ad055653605c18160886be9335057b97",
+      "sources": {
+        "video": [
+          "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-26.mp4",
+          "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-26.mp4"
+        ],
+        "poster": [
+          "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-26-0.jpg",
+          "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-26-0.jpg"
+        ]
+      },
+      "sections": [
+        {
+          "text": "Atti fiscali tra Svizzera e Italia: 1976 o 2020?"
+        },
+        {
+          "heading": "Comuni nella zona di confine",
+          "text": "L’elenco comprende i comuni entro 20 km dal confine tra Svizzera e Italia."
+        },
+        {
+          "heading": "Due atti distinti",
+          "text": "L’Accordo del 2020 riguarda l’imposizione dei lavoratori frontalieri. La Convenzione è del 1976."
+        },
+        {
+          "heading": "Convenzione",
+          "text": "La Convenzione è entrata in vigore il 27 marzo 1979. È accompagnata da un protocollo addizionale."
+        },
+        {
+          "heading": "Riferimenti per la procedura",
+          "text": "Per la procedura amichevole, la Convenzione richiama l’articolo 26, paragrafo 3. L’Accordo richiama gli articoli 2 e 6."
+        },
+        {
+          "heading": "In breve",
+          "text": "In breve, sono atti distinti: la Convenzione del 1976 riguarda le doppie imposizioni. L’Accordo del 2020 riguarda l’imposizione dei lavoratori frontalieri."
+        }
+      ],
+      "slug": "afc-atti-sulla-cooperazione-fiscale-con-l-italia-2026-12-26",
+      "title": "AFC: atti sulla cooperazione fiscale con l'Italia",
+      "description": "La Convenzione e l’Accordo sui frontalieri, i riferimenti per la procedura amichevole e l’elenco dei comuni entro 20 km.",
+      "videoUrl": "https://cdn.frontaliereticino.ch/videos/web/afc-atti-sulla-cooperazione-fiscale-con-l-italia-2026-12-26-cb49d9d8.mp4",
+      "posterUrl": "https://cdn.frontaliereticino.ch/videos/web/afc-atti-sulla-cooperazione-fiscale-con-l-italia-2026-12-26-cb49d9d8.jpg",
+      "mediaSha256": "cb49d9d8e06f4261b612f9c0cb546b86ad055653605c18160886be9335057b97",
+      "socialImageUrl": "https://cdn.frontaliereticino.ch/videos/web/afc-atti-sulla-cooperazione-fiscale-con-l-italia-2026-12-26-cb49d9d8-og.jpg",
+      "socialImageSha256": "cb49d9d8e06f4261b612f9c0cb546b86ad055653605c18160886be9335057b97",
+      "pageSha256": "3d9353ad3fba78bc0efd53623076ee8e7f1dc8503e2debc9a407dc4faa46d511"
     }
   ]
 }
