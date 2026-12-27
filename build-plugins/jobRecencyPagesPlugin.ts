@@ -20,6 +20,7 @@ import np from 'node:path';
 import type { Plugin } from 'vite';
 import { clampMetaDescription, finalizeJobBoardTitle } from './shared/titleSuffix';
 import { railGutters } from './shared/railGutters';
+import { renderCompactJobRows } from './shared/compactJobRows';
 import { DatasetReadError, jobsFromParsedDataset } from './shared/readJobsDatasetStrict';
 import {
   BASE_URL,
@@ -212,19 +213,13 @@ export function renderRecencyCompactListHtml(
   options: { marker?: string; note?: string } = {},
 ): string {
   if (rows.length === 0) return '';
-  const origin = baseUrl.replace(/\/+$/, '');
-  const items = rows.map((row) => {
-    const href = row.href.startsWith(origin) ? row.href.slice(origin.length) : row.href;
-    const meta = [row.company, row.location].filter(Boolean).join(' · ');
-    return `<li style="margin:0;border-bottom:1px solid var(--color-edge)"><a href="${esc(withSlash(href))}" style="${LINK_ACCENT_STYLE};display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 0;text-decoration:none;font-weight:600">${esc(row.title)}<span style="font-weight:400;font-size:13px;color:var(--color-subtle)">${esc(meta)}</span></a></li>`;
-  }).join('');
   const marker = options.marker ?? 'data-recency-all-jobs';
   const noteHtml = options.note
     ? `<p style="margin:0 0 8px;font-size:14px;color:var(--color-subtle)">${esc(options.note)}</p>`
     : '';
   return `<section class="s-m_ILbB" ${marker}>
     <h2 style="${H2_STYLE}">${esc(heading)}</h2>
-    ${noteHtml}<ul style="list-style:none;margin:0;padding:0">${items}</ul>
+    ${noteHtml}${renderCompactJobRows(rows, baseUrl)}
   </section>`;
 }
 
