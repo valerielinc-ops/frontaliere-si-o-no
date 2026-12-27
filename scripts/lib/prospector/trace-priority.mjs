@@ -9,7 +9,8 @@
  *
  * Inside a bucket the order is the shared value score: expected vacancies x
  * canton x freshness x measured source yield. A missing signal is neutral, and
- * one slot in five goes to the longest-waiting candidates, source by source,
+ * one slot in five serves waiting candidates from uncovered cantons or the
+ * longest-waiting candidates, source by source,
  * so a low score delays a candidate without excluding it.
  *
  * Lanes sit on top of the buckets. A: the site is known, only the careers page
@@ -23,6 +24,7 @@ import { hasUntriedEmailDomainHint } from './candidate-store.mjs';
 import {
   candidateCanton,
   candidateValue,
+  PROSPECTOR_CANTON_ORDER,
   compareValuePriority,
   hasRecentSecoDemand,
   isDirectRecentSeco,
@@ -136,22 +138,40 @@ function waitingSince(candidate) {
   return String(candidate?.traceLastAttemptAt || candidate?.firstSeenAt || candidate?.updatedAt || '');
 }
 
+function compareWaiting(a, b) {
+  return waitingSince(a).localeCompare(waitingSince(b))
+    || String(a?.key || '').localeCompare(String(b?.key || ''));
+}
+
 /**
- * Pick the oldest candidates of each source in turn. The first source changes
- * daily, so a bucket with a single aged slot still serves all of them.
+ * Give one of every five aged picks to source rotation. Stagger that pick by
+ * day so even a single-slot bucket serves both policies over successive runs.
+ * Start at a different source each time that single slot serves rotation.
  */
 function agedPicker(candidates, now) {
+  const ordered = [...candidates].sort(compareWaiting);
   const queues = new Map();
-  for (const candidate of candidates) {
+  const cantonOldest = new Map();
+  for (const candidate of ordered) {
     const source = sourceKinds(candidate)[0] || '';
     if (!queues.has(source)) queues.set(source, []);
     queues.get(source).push(candidate);
+    const canton = candidateCanton(candidate);
+    if (PROSPECTOR_CANTON_ORDER.includes(canton) && !cantonOldest.has(canton) && Date.parse(waitingSince(candidate)) <= now) {
+      cantonOldest.set(canton, candidate);
+    }
   }
-  const rotation = [...queues.keys()].sort().map((source) => queues.get(source)
-    .sort((a, b) => waitingSince(a).localeCompare(waitingSince(b))
-      || String(a?.key || '').localeCompare(String(b?.key || ''))));
-  let turn = Math.floor(now / 86_400_000);
-  return (taken) => {
+  const rotation = [...queues.keys()].sort().map((source) => queues.get(source));
+  const day = Math.floor(now / 86_400_000);
+  let agedTurn = day;
+  let turn = Math.floor(day / TRACE_AGED_EVERY);
+  return (taken, coveredCantons) => {
+    const tryCoverage = agedTurn++ % TRACE_AGED_EVERY !== 0;
+    if (tryCoverage) {
+      for (const [canton, candidate] of cantonOldest) {
+        if (!coveredCantons.has(canton)) return candidate;
+      }
+    }
     for (let tried = 0; tried < rotation.length; tried += 1) {
       const queue = rotation[turn % rotation.length];
       turn += 1;
@@ -185,6 +205,7 @@ function selectTracePool(candidates, max, now, compare) {
   const selectedCounts = Object.fromEntries(TRACE_BUCKETS.map(({ key }) => [key, 0]));
   const nextRanked = Object.fromEntries(TRACE_BUCKETS.map(({ key }) => [key, 0]));
   const selected = new Set();
+  const coveredCantons = new Set(directRecent.map(candidateCanton));
   const slots = Math.min(max - directRecent.length, nonDirectRecent.length);
   while (selected.size < slots) {
     const available = TRACE_BUCKETS.filter(({ key }) => selectedCounts[key] < buckets[key].length);
@@ -196,12 +217,15 @@ function selectTracePool(candidates, max, now, compare) {
     });
     const { key } = available[0];
     selectedCounts[key] += 1;
+    let candidate;
     if (selectedCounts[key] % TRACE_AGED_EVERY === TRACE_AGED_SLOT) {
-      selected.add(nextAged[key](selected));
-      continue;
+      candidate = nextAged[key](selected, coveredCantons);
+    } else {
+      while (selected.has(buckets[key][nextRanked[key]])) nextRanked[key] += 1;
+      candidate = buckets[key][nextRanked[key]];
     }
-    while (selected.has(buckets[key][nextRanked[key]])) nextRanked[key] += 1;
-    selected.add(buckets[key][nextRanked[key]]);
+    selected.add(candidate);
+    coveredCantons.add(candidateCanton(candidate));
   }
   return [...directRecent, ...selected];
 }
