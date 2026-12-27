@@ -55,6 +55,7 @@
  * `../build-plugins/*`.
  */
 
+import { articleBreadcrumbHomePath } from './shared/articleBreadcrumbs';
 import type fsT from 'node:fs';
 import type npT from 'node:path';
 import { getSiteShell, type ArticleLocale } from './siteShell';
@@ -778,6 +779,7 @@ interface BuildHtmlArgs {
    * svizzera section.
    */
   sectionOverride?: ArticleSectionOverride;
+  archiveProseHtml?: string;
   /**
    * Pre-rendered "Argomenti" nav + sibling-section cross-link
    * ({@link buildArchiveTopicsNavHtml}), computed once per section+locale by
@@ -831,7 +833,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     hubLocales: HUB_LOCALES,
     articlesAllPaths,
   } = getSiteShell();
-  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, topicsNavHtml = '' } = args;
+  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, archiveProseHtml, topicsNavHtml = '' } = args;
   // Global total (`totalItems`) only on page 1; on page ≥2 use this page's own
   // slice size (`pageItems.length` = JOBS_PAGE_SIZE for full pages, stable; the
   // last partial page still tracks its remainder, bounded to 1 page). The
@@ -901,7 +903,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${articleBreadcrumbHomePath(locale)}` },
       { '@type': 'ListItem', position: 2, name: sectionLabel, item: `${BASE_URL}${basePath}` },
       ...(page > 1
         ? [{ '@type': 'ListItem', position: 3, name: pageLabel(locale, page), item: canonicalUrl }]
@@ -994,6 +996,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     fr: 'En savoir plus · méthodologie, contexte frontalier et FAQ',
   }[locale];
   const proseAccordionHtml = sectionOverride?.proseAccordionHtml
+    ?? archiveProseHtml
     ?? `<details class="s-HieO_5"><summary class="s--3WWBp">${esc(proseSummaryLabel)} <span class="s-FxywTT" aria-hidden="true"> ▾</span></summary><div class="s-2Hpb5V">${buildHubMethodologyHtml(locale, hubKey)}${buildHubFooterHtml(locale, hubKey)}${buildHubFaqHtml(locale, hubKey)}${buildHubClosingHtml(locale)}</div></details>`;
 
   return `<!doctype html>
@@ -1020,8 +1023,8 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
     <script type="application/ld+json">${breadcrumbLd}</script>
     <script type="application/ld+json">${collectionLd}</script>
     ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}
-    ${ADSENSE_SNIPPET}
     ${META_PIXEL_SNIPPET}
+    ${ADSENSE_SNIPPET}
     ${PARTNERIZE_TAG_SNIPPET}
   </head>
   <body class="bg-surface-alt text-heading overflow-x-hidden">
@@ -1195,6 +1198,8 @@ interface RenderArticleHubCoreArgs {
    * never drops it from another locale's alternate group.
    */
   readonly locales?: readonly HubLocale[];
+  /** Editorial accordion supplied by a publishing site. */
+  readonly renderArchiveProse?: (locale: HubLocale) => string;
   /**
    * Override the eligible-topic set the "Argomenti" nav links (#5414).
    * Default: computed from the corpus via {@link computeEligibleTopicKeys} —
@@ -1339,7 +1344,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
     hubLocales: HUB_LOCALES,
     articlesPageSize: ARTICLES_PAGE_SIZE,
   } = getSiteShell();
-  const { fs, np, rootDir, distDir, section, qw, sitemapEntries, dateStamp, entryJs, entryCss, hasSpaBundle, onPageEmitted, locales } = args;
+  const { fs, np, rootDir, distDir, section, qw, sitemapEntries, dateStamp, entryJs, entryCss, hasSpaBundle, onPageEmitted, locales, renderArchiveProse } = args;
   const cfg = ARTICLE_SECTIONS[section];
   const kind = articleSectionKind(section);
   const archiveBases: Record<HubLocale, string> = articlesArchiveBasePaths(section);
@@ -1481,6 +1486,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
     // site wants anyway: more indexable pages, every article statically
     // linked. Cost is build output — 30 extra pages per non-IT locale per
     // section.
+    const archiveProseHtml = sectionOverride?.proseAccordionHtml ? undefined : renderArchiveProse?.(locale);
     const emitNonItPageN = true;
     for (let page = 1; page <= totalPages; page++) {
       if (page > 1 && locale !== 'it' && !emitNonItPageN) continue;
@@ -1488,7 +1494,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
       const html = buildHtml({
         locale, hubKey: 'articles', basePath, page, totalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
-        sectionOverride, topicsNavHtml,
+        sectionOverride, archiveProseHtml, topicsNavHtml,
       });
       const canonicalPath = paginatedPath(basePath, page);
       const relPath = np.join(canonicalPath.slice(1), 'index.html');
@@ -1523,6 +1529,8 @@ export interface RenderArticleHubPagesOptions {
   readonly section: ArticleSection;
   /** Narrow which locales render (default: all 4 shell `hubLocales`). */
   readonly locales?: readonly HubLocale[];
+  /** Editorial accordion supplied by a publishing site. */
+  readonly renderArchiveProse?: (locale: HubLocale) => string;
 }
 
 export interface RenderArticleHubPagesResult {
@@ -1552,7 +1560,7 @@ export interface RenderArticleHubPagesResult {
 export async function renderArticleHubPages(
   opts: RenderArticleHubPagesOptions,
 ): Promise<RenderArticleHubPagesResult> {
-  const { rootDir, distDir, section, locales } = opts;
+  const { rootDir, distDir, section, locales, renderArchiveProse } = opts;
   const fs = await import('node:fs');
   const np = await import('node:path');
   const { WriteCollector, resolveSpaBundle, hubLocales } = getSiteShell();
@@ -1580,6 +1588,7 @@ export async function renderArticleHubPages(
     hasSpaBundle,
     onPageEmitted: (locale, relPath) => { pathsByLocale[locale].push(relPath); },
     locales,
+    renderArchiveProse,
   });
 
   const written = await collector.flush();

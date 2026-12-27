@@ -45,6 +45,8 @@ describe('border municipality pages without a wait', () => {
     for (const locale of LOCALES) {
       const html = page('Como', locale);
       expect(html).toContain(NOT_INCLUDED[locale]);
+      const homePath = locale === 'it' ? '/' : `/${locale}/`;
+      expect(html).toContain(`"position":1,"name":"Home","item":"https://frontaliereticino.ch${homePath}"`);
       // «n.d.» may fill a table cell, never a sentence.
       const paragraphs = html.replace(/<script[\s\S]*?<\/script>/g, '').match(/<p[ >][\s\S]*?<\/p>/g) ?? [];
       expect(paragraphs.filter((text) => /\b(?:circa|pesa|includendo|around|including|rund|etwa|inklusive|environ|avec) (?:n\.d\.|n\/a|k\. A\.)/.test(text))).toEqual([]);

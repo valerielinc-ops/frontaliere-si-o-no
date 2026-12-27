@@ -70,6 +70,8 @@ describe('salary-hub evergreen guides — WebPage JSON-LD', () => {
     expect(taxHub).toBeDefined();
     for (const locale of LOCALES) {
       const html = generateArticleHtml(taxHub, locale, EMPTY_DATA, NO_DIST);
+      const homePath = locale === 'it' ? '/' : `/${locale}/`;
+      expect(html).toContain(`"position":1,"name":"Home","item":"https://frontaliereticino.ch${homePath}"`);
       const article = pageSchemaOf(html);
       expect(article, `WebPage schema present for ${locale}`).toBeDefined();
 
