@@ -17,7 +17,8 @@ import { sweep, type Sweep } from './helpers/expiredSweepSite';
 
 let root: string;
 beforeEach(() => { root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-archive-lane-')); });
-afterEach(() => { fs.rmSync(root, { recursive: true, force: true }); });
+// Removing a built tree can exceed the 10 s default on a loaded CI runner.
+afterEach(() => { fs.rmSync(root, { recursive: true, force: true }); }, 60_000);
 
 type Built = Awaited<ReturnType<typeof sweep>>;
 const hashes = (tree: Record<string, string>) => new Map(Object.entries(tree).map(([file, text]) => [file, createHash('sha256').update(text).digest('hex')]));
