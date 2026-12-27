@@ -6684,6 +6684,13 @@ function arca24PostingKey(rawUrl) {
 }
 
 export function dedupHeuristicKey(job) {
+  // The publisher lists separate vacancy numbers for openings that can share
+  // a title, place and date. Key only this dedup pass on the source number:
+  // the existing URL fingerprints still own their registered slugs.
+  const chrampfcheibePosting = /^https?:\/\/(?:www\.)?chrampfcheibe\.ch\/stellenbeschreibung\/(\d+)\/?(?:[?#].*)?$/i
+    .exec(String(job?.url || '').trim());
+  if (chrampfcheibePosting) return 'id|chrampfcheibe.ch|posting:' + chrampfcheibePosting[1];
+
   const identity = extractJobIdentityFromUrl(job?.url || '');
   if (identity) {
     // Keep same-requisition roles distinct in the heuristic pass. The stable
