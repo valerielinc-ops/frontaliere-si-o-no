@@ -1,0 +1,27 @@
+{
+  "companyKey": "kobot-ch",
+  "companyName": "Kobot Personal GmbH",
+  "companyHost": "kobot.ch",
+  "verifiedEmployerDomain": "kobot.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://kobot.ch/stellen"
+  ],
+  "detailTemplate": "/stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 97,
+  "sampleTitles": [
+    "Industrie & Produktion Vollzeit 100% Aus Blech wird Präzision: Anlagen- und Apparatebauer/in für Thurgau gesucht Zuschneiden, formen, schweissen, montieren: Du",
+    "Bau & Handwerk Vollzeit 100% Dachdecker EFZ – Arbeiten mit Bergpanorama in Graubünden! (100 %) Verbinde dein handwerkliches Können mit einer der schönsten Regio",
+    "Bau & Handwerk Vollzeit 100% Wir suchen einen Schreiner EFZ (m/w/d) – Region St. Gallen / Festanstellung Für unseren Kunden in der Region St. Gallen suchen wir",
+    "Bau & Handwerk Vollzeit 100% Holzbauprofi gesucht: Zimmermann EFZ (m/w/d) Arbeitsregion Kanton St. Gallen Du kennst dich mit Holz, Plänen und Montage aus? Für e",
+    "Bau & Handwerk Vollzeit 100% Dachdecker EFZ mit Leidenschaft gesucht – Starte im Aargau durch! (100 %) Du suchst einen Arbeitsplatz, an dem dein handwerkliches"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-27T13:51:36.264Z",
+  "candidateKey": "kobot-personal@gossau-sg"
+}

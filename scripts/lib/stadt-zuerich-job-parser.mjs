@@ -142,6 +142,13 @@ const CURRENT_DETAIL_SELECTORS = [
 ].join(', ');
 const CURRENT_DETAIL_WAIT_MS = 10_000;
 const CURRENT_DETAIL_MIN_DELAY_MS = 500;
+const CURRENT_DETAIL_ATTEMPT_LIMIT = 24;
+
+function logDetailCoverage(stage, wanted, matched, attempts, failureClass) {
+  console.log(JSON.stringify({
+    event: 'zurich-detail-coverage', stage, wanted, matched, attempts, failureClass,
+  }));
+}
 const SUCCESSFACTORS_CAREER_ORIGIN = 'https://career2.successfactors.eu';
 const SUCCESSFACTORS_COMPANY = 'STZH';
 const SUCCESSFACTORS_JOB_PIPELINE = 'eGovSTZH/de/stzh/jobs';
@@ -682,6 +689,8 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
   }
 
   const byRef = new Map();
+  let attempts = 0;
+  let failureClass = 'none';
   let browser;
   let context;
   try {
@@ -693,6 +702,13 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
     console.log(`  🌐 Current portal detail fallback: ${rowsByRef.size} page(s)`);
     const breaker = silentSourceBreaker('Current portal detail pages');
     for (const [ref, { row, url }] of rowsByRef) {
+      if (attempts >= CURRENT_DETAIL_ATTEMPT_LIMIT) {
+        failureClass = 'attempt-budget';
+        throw Object.assign(new Error('Stadt Zürich rendered detail attempt budget exhausted'), {
+          code: 'ZURICH_DETAIL_BUDGET',
+        });
+      }
+      attempts += 1;
       try {
         const fetched = fetchCurrentDetailPage
           ? await fetchCurrentDetailPage(url, row)
@@ -700,20 +716,26 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
         const payload = typeof fetched === 'string' ? { html: fetched } : (fetched || {});
         breaker.answered();
         const description = parseCurrentPortalDetail(payload);
-        if (!description) continue;
+        if (!description) {
+          failureClass = 'below-floor';
+          continue;
+        }
         if (!currentPortalDetailMatches(row, payload, url)) {
+          failureClass = 'identity-mismatch';
           console.warn(`  ⚠️ Current portal detail identity mismatch: expected ref ${ref} / ${url}`);
           continue;
         }
         byRef.set(ref, description);
         publicationByRef?.set(ref, officialAdPublication(payload.html || '', url));
       } catch (err) {
+        failureClass = 'request-failed';
         console.warn(`  ⚠️ Current portal detail failed: ${url} — ${err?.message || err}`);
         // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
         if (breaker.failed(err)) break;
       }
     }
   } finally {
+    logDetailCoverage('rendered-ats', wantedRefs.size, byRef.size, attempts, failureClass);
     await closeAll(browser);
   }
 
@@ -744,8 +766,15 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
   const byRef = new Map();
   const refs = [...wantedRefs].filter((ref) => /^\d+$/.test(String(ref)));
 
+  let attempts = 0;
+  let failureClass = 'none';
   const breaker = silentSourceBreaker('SuccessFactors career detail');
   for (const ref of refs) {
+    if (attempts >= CURRENT_DETAIL_ATTEMPT_LIMIT) {
+      failureClass = 'attempt-budget';
+      break;
+    }
+    attempts += 1;
     const pageUrl = successFactorsDetailUrl(ref);
     try {
       let yielded = false;
@@ -759,6 +788,7 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
         yielded = true;
         const actualRef = String(posting?.jobReqId || '');
         if (actualRef !== String(ref)) {
+          failureClass = 'identity-mismatch';
           console.warn(`  ⚠️ SuccessFactors reference mismatch: expected ${ref}, got ${actualRef || 'none'} — ${pageUrl}`);
           break;
         }
@@ -768,15 +798,18 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
           const publication = sourcePostingDateFields(posting?.datePosted || posting?.postedDate || '');
           if (publication.postedDate) publicationByRef?.set(String(ref), publication);
         } else {
+          failureClass = 'below-floor';
           console.warn(`  ⚠️ SuccessFactors detail below source floor: ${pageUrl}`);
         }
         break;
       }
       if (!yielded) {
+        failureClass = 'no-posting';
         console.warn(`  ⚠️ SuccessFactors detail yielded no posting: ${pageUrl}`);
       }
       breaker.answered();
     } catch (err) {
+      failureClass = 'request-failed';
       console.warn(`  ⚠️ SuccessFactors detail failed: ${pageUrl} — ${err?.message || err}`);
       // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
       if (breaker.failed(err)) break;
@@ -784,7 +817,8 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
     await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
 
-  return byRef;
+  logDetailCoverage('successfactors-direct', wantedRefs.size, byRef.size, attempts, failureClass);
+  return { texts: byRef, budgetExhausted: failureClass === 'attempt-budget' };
 }
 
 async function readCurrentOfficialIndexHtml(wantedRefs, delayMs, fetchCurrentOfficialIndexPage) {
@@ -853,6 +887,8 @@ async function readCurrentOfficialIndexHtml(wantedRefs, delayMs, fetchCurrentOff
  */
 async function fetchCurrentOfficialAdTexts(wantedRefs, delayMs, publicationByRef, {
   fetchCurrentOfficialIndexPage,
+  attemptedOfficialDetails,
+  listedOfficialRefs,
 } = {}) {
   if (!wantedRefs.size) return new Map();
 
@@ -870,32 +906,42 @@ async function fetchCurrentOfficialAdTexts(wantedRefs, delayMs, publicationByRef
 
   const links = parseCurrentOfficialJobLinks(indexHtml, wantedRefs);
   if (links.size === 0) return new Map();
-  return readCurrentOfficialAdPages(links, delayMs, publicationByRef);
+  for (const ref of links.keys()) listedOfficialRefs.add(ref);
+  return readCurrentOfficialAdPages(links, delayMs, publicationByRef, attemptedOfficialDetails, 'rendered-official-index', wantedRefs.size);
 }
 
-async function readCurrentOfficialAdPages(links, delayMs, publicationByRef) {
+async function readCurrentOfficialAdPages(links, delayMs, publicationByRef, attemptedDetails, stage, wanted) {
   console.log(`  📰 Current official ad pages listed: ${links.size}`);
 
   const byRef = new Map();
+  let attempts = 0;
+  let failureClass = 'none';
   const breaker = silentSourceBreaker('Current official ad pages');
   for (const [ref, pageUrl] of links) {
+    const attemptKey = JSON.stringify([ref, pageUrl]);
+    if (attemptedDetails.has(attemptKey)) continue;
+    attemptedDetails.add(attemptKey);
+    attempts += 1;
     try {
       const html = await fetchPage(pageUrl);
       breaker.answered();
       const parsed = parseCurrentOfficialAdPage(html) || parseOfficialAdPage(html);
       if (!parsed || parsed.ref !== ref) {
+        failureClass = parsed ? 'identity-mismatch' : 'missing-valid-body';
         console.warn(`  ⚠️ Current official ad reference mismatch: expected ${ref}, got ${parsed?.ref || 'none'} — ${pageUrl}`);
       } else {
         byRef.set(ref, parsed.description);
         publicationByRef?.set(ref, officialAdPublication(html, pageUrl));
       }
     } catch (err) {
+      failureClass = 'request-failed';
       console.warn(`  ⚠️ Current official ad page failed: ${pageUrl} — ${err?.message || err}`);
       // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
       if (breaker.failed(err)) break;
     }
     await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
+  logDetailCoverage(stage, wanted, byRef.size, attempts, failureClass);
   return byRef;
 }
 
@@ -910,7 +956,7 @@ async function readCurrentOfficialAdPages(links, delayMs, publicationByRef) {
  * @returns {Promise<{ listed: Set<string>, texts: Map<string, string> } | null>} `listed` = the wanted references the
  *   index carries; null when the index is unavailable, lists none of them or no listed page yields a text
  */
-export async function fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef } = {}) {
+export async function fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef, attemptedOfficialDetails = new Set(), listedOfficialRefs = new Set() } = {}) {
   if (!wantedRefs.size) return null;
   let results;
   try {
@@ -924,15 +970,18 @@ export async function fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicatio
     });
     results = JSON.parse(await fetchPage(`${CURRENT_OFFICIAL_SEARCH_URL}?${params}`))?.results;
   } catch (err) {
+    logDetailCoverage('current-json-index', wantedRefs.size, 0, 0, 'index-unavailable');
     console.warn(`  ⚠️ Current official search index unavailable — ${err?.message || err}`);
     return null;
   }
   const links = currentOfficialJobLinks((Array.isArray(results) ? results : []).map((row) => String(row?.href || '')), wantedRefs);
   if (links.size === 0) {
+    logDetailCoverage('current-json-index', wantedRefs.size, 0, 0, Array.isArray(results) ? 'no-matching-refs' : 'invalid-index');
     console.warn('  ⚠️ Current official search index lists none of the wanted references.');
     return null;
   }
-  const texts = await readCurrentOfficialAdPages(links, delayMs, publicationByRef);
+  for (const ref of links.keys()) listedOfficialRefs.add(ref);
+  const texts = await readCurrentOfficialAdPages(links, delayMs, publicationByRef, attemptedOfficialDetails, 'current-json-index', wantedRefs.size);
   return texts.size > 0 ? { listed: new Set(links.keys()), texts } : null;
 }
 
@@ -963,6 +1012,8 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
   fetchCurrentDetailPage,
   fetchCurrentOfficialIndexPage,
   preferCurrentIndex = false,
+  attemptedOfficialDetails = new Set(),
+  listedOfficialRefs = new Set(),
 } = {}) {
   const byRef = new Map();
   const mergeByRef = (source) => {
@@ -978,9 +1029,11 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
   );
   const recoverReferenceBoundFallbacks = async ({ includeSuccessFactors = true } = {}) => {
     let refsToFill = missingRefs();
+    let successFactorsBudgetExhausted = false;
     if (includeSuccessFactors) {
       const successFactors = await fetchSuccessFactorsAdTextsByReference(refsToFill, delayMs, publicationByRef);
-      mergeByRef(successFactors);
+      mergeByRef(successFactors.texts);
+      successFactorsBudgetExhausted = successFactors.budgetExhausted;
       refsToFill = missingRefs();
     }
     if (wantedRefs.size > 0 && refsToFill.size === 0) return byRef;
@@ -989,7 +1042,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
       refsToFill,
       delayMs,
       publicationByRef,
-      { fetchCurrentOfficialIndexPage },
+      { fetchCurrentOfficialIndexPage, attemptedOfficialDetails, listedOfficialRefs },
     );
     mergeByRef(currentOfficial);
     refsToFill = missingRefs();
@@ -1011,16 +1064,21 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
         );
         mergeByRef(current);
       } catch (err) {
-        if (byRef.size === 0) throw err;
+        if (err?.code === 'ZURICH_DETAIL_BUDGET' || byRef.size === 0) throw err;
         console.warn(`  ⚠️ Current portal detail fallback yielded no additional vacancy text — ${err?.message || err}`);
       }
-      return byRef;
+    }
+
+    if (successFactorsBudgetExhausted && byRef.size > 0 && missingRefs().size > 0) {
+      throw Object.assign(new Error(
+        'Stadt Zürich SuccessFactors attempt budget exhausted with unresolved vacancy text',
+      ), { code: 'ZURICH_DETAIL_BUDGET' });
     }
 
     return byRef.size > 0 ? byRef : null;
   };
   if (preferCurrentIndex) {
-    const current = await fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef });
+    const current = await fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef, attemptedOfficialDetails, listedOfficialRefs });
     if (current) {
       mergeByRef(current.texts);
       if (missingRefs().size === 0) return byRef;
@@ -1125,7 +1183,7 @@ async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationB
  * Fetch all Stadt Zürich jobs from the public jobs2web listing.
  * Returns an array of ParsedJob objects (source-locale only, German).
  */
-export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCurrentOfficialIndexPage } = {}) {
+export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCurrentOfficialIndexPage, requireListedOfficialDetails = false } = {}) {
   console.log('🔍 Fetching Stadt Zürich (municipal administration) jobs');
   console.log(`   Source: ${SEARCH_BASE}\n`);
 
@@ -1173,17 +1231,26 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
   const sourceLang = 'de';
   const jobs = [];
   const publicationByRef = new Map();
+  const wantedRefs = new Set(rows.map((row) => String(row.ref || '')).filter(Boolean));
+  const listedOfficialRefs = new Set();
   const officialTexts = await fetchOfficialAdTexts(
-    new Set(rows.map((r) => r.ref).filter(Boolean)),
+    wantedRefs,
     Math.min(delayMs, 300),
     {
       publicationByRef,
       detailRows: rows,
       preferCurrentIndex: true,
+      listedOfficialRefs,
       fetchCurrentDetailPage,
       fetchCurrentOfficialIndexPage,
     },
   );
+  if (requireListedOfficialDetails) {
+    const unresolved = [...listedOfficialRefs].filter((ref) => !meetsSourceBodyFloor(officialTexts.get(ref)));
+    if (unresolved.length > 0) {
+      throw new Error(`Stadt Zürich detail snapshot incomplete: ${unresolved.length}/${listedOfficialRefs.size} listed official references unresolved`);
+    }
+  }
   let withoutText = 0;
 
   for (const row of rows) {

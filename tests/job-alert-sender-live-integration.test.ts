@@ -284,3 +284,56 @@ describe('sender in LIVE, intero, su Firestore in memoria', () => {
     }
   });
 });
+
+it('applica il bypass del cooldown solo ai quotidiani in programma', async () => {
+  const profiles = [
+    ['engine-daily', { ja_cadence_tier: 1 }, {}],
+    ['manual-daily', { ja_cadence_tier: 7 }, { frequency: 'daily', frequencyOverride: true }],
+    ['every-three-days', { ja_cadence_tier: 3 }, {}],
+    ['weekly', { ja_cadence_tier: 7 }, {}],
+    ['unsubscribed', { ja_cadence_tier: 1 }, {}],
+    ['reactivation', {
+      ja_cadence_tier: 1, status: 'active', userId: 'reader',
+      last_site_visit_uid: 'reader', last_site_visit_at: iso(-DAY),
+      last_site_visit_ua: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+      last_site_visit_entry: 'https://frontaliereticino.ch/cerca-lavoro-ticino/annuncio-1/',
+      last_site_visit_visible: true, last_site_visit_prerender: false,
+    }, {
+      userId: 'reader', backfilled_from: 'newsletter_subscribers:job_gate',
+      cadence_state: 'decayed', cadence_decayed_at: iso(-10 * DAY),
+    }],
+  ] as const;
+
+  for (const [name, profile, alert] of profiles) {
+    const email = name + '@example.test';
+    store.set('job_alert_subscribers/' + email, { data: profile, updateTime: tick() });
+    store.set('newsletter_subscribers/' + email, {
+      data: { status: name === 'unsubscribed' ? 'unsubscribed' : 'active', last_sent_at: iso(-0.5 * DAY) },
+      updateTime: tick(),
+    });
+    store.set(alertPath(email), { data: {
+      active: true, email, locale: 'it', keywords: ['infermiere'], createdAt: iso(-60 * DAY),
+      deliveryLedger: {}, sentJobIds: {}, matchCount: 0, ...alert,
+    }, updateTime: tick() });
+  }
+
+  const start = sentMessages.length;
+  const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+  try {
+    vi.stubEnv('JOB_ALERT_DAILY_SKIPS_NEWSLETTER_COOLDOWN', 'off');
+    await sender.runJobAlertsMain();
+    expect(sentMessages.slice(start)).toEqual([]);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('5 alerts deferred (newsletter sent recently)'));
+
+    vi.stubEnv('JOB_ALERT_DAILY_SKIPS_NEWSLETTER_COOLDOWN', 'on');
+    await sender.runJobAlertsMain();
+    expect(sentMessages.slice(start).map(({ to }) => to).sort()).toEqual(['engine-daily@example.test', 'manual-daily@example.test']);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('3 alerts deferred (newsletter sent recently)'));
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('2 daily alerts bypassed'));
+    expect(store.get(alertPath('reactivation@example.test'))?.data.cadence_state).toBe('decayed');
+  } finally {
+    sentMessages.splice(start);
+    log.mockRestore();
+    vi.unstubAllEnvs();
+  }
+}, 180_000);

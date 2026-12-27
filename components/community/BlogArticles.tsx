@@ -41,7 +41,8 @@ import { linkContentKeywords } from '@/packages/articles/engine/shared/linkConte
 import { matchContentLinks } from '@/packages/articles/engine/shared/contentLinkVocabulary.mjs';
 import { rankContentDestinations } from '@/packages/articles/engine/shared/contentKeywordMatcher.mjs';
 import { useNavigation } from '@/services/NavigationContext';
-import { cdnDataUrl } from '@/services/cdnDataBase';
+import { incrementPublicCounter } from '@/services/firestorePublicCounter';
+import { fetchAllJobs } from '@/services/jobsService';
 import { getArticleAuthorOverride, mergeArticleByline, type ArticleAuthorOverride } from '@/services/authorProfileService';
 import { getAuthorBySlug } from '@/data/authors';
 import { ARTICLE_BYLINE, ARTICLE_TRANSPARENCY, DISCLOSURE_ROUTE_CONTRACT, disclosureLocale, hasLinkedSources, resolveArticleBylineNote } from '@/packages/articles/engine/shared/aiDisclosure';
@@ -140,25 +141,13 @@ const BORDER_WAIT_RANKING_ARTICLE_IDS: ReadonlySet<string> = new Set([
 
 /* ─── Article view counter (Firestore) ─── */
 
-let _viewDb: any = null;
-let _viewDbInit = false;
-
 async function trackArticleView(articleId: string): Promise<void> {
  try {
  const key = `viewed_${articleId}`;
  if (sessionStorage.getItem(key)) return;
  sessionStorage.setItem(key, '1');
 
- if (!_viewDbInit) {
- const { getFirestore } = await import('firebase/firestore');
- const { app } = await import('@/services/firebase');
- _viewDb = getFirestore(app);
- _viewDbInit = true;
- }
- if (!_viewDb) return;
-
- const { doc, setDoc, increment } = await import('firebase/firestore');
- await setDoc(doc(_viewDb, 'article_views', articleId), { views: increment(1), lastViewed: new Date() }, { merge: true });
+ await incrementPublicCounter('article_views', articleId, { lastViewed: new Date() });
  } catch (e) {
  // Non-blocking; warn so a silent Firestore-rules deny doesn't go unnoticed.
  console.warn('[trackArticleView] Firestore write failed', e);
@@ -1612,7 +1601,7 @@ function BlogArticlesContent({
    (max: string, a: { date?: string }) => (a.date && a.date > max ? a.date : max),
    '',
  );
- void fetchArticleOverlay(section, getLocale(), data.length, bundledNewest || undefined).then(async (overlay) => {
+ void fetchArticleOverlay(section, getLocale(), data.length, bundledNewest || undefined, new Set(data.map((a: { id: string }) => a.id))).then(async (overlay) => {
    const publication = await publicationPromise;
    if (cancelled) return;
    const { articles: merged, added, updated } = mergeOverlay(seededArticles, overlay, getLocale());
@@ -1774,8 +1763,8 @@ function BlogArticlesContent({
    setBodyLoadIssueState({ key: requestBodyKey, issue: 'error', handoff: false });
   }
  });
- // A view is one Firestore write, and the client costs 598 KB on a page that
- // otherwise never needs it: count it when the reader engages, not during hydration.
+ // A view is one Firestore write: count it when the reader engages, not during
+ // hydration.
  const articleId = selectedArticle;
  runOnFirstEngagement(() => { void trackArticleView(articleId); });
  return () => { cancelled = true; };
@@ -1816,10 +1805,11 @@ function BlogArticlesContent({
  let cancelled = false;
  let idleHandle: number | undefined;
 
- // Slim listing index — the cross-link sidebar's relevance ranking
- // (getRelatedJobsForArticle) only reads title/company/category/slug, never
- // descriptions, so the index suffices and avoids pulling the ~10MB-gz full
- // locale file on every article view (the monolith is no longer shipped).
+ // Listing fields only — the cross-link sidebar's relevance ranking
+ // (getRelatedJobsForArticle) never reads descriptions. The shared loader reads
+ // the compact catalogue and falls back to the slim index. Its copy is shared
+ // with the national job board only, while in flight and for 60 s after it
+ // arrives; canton boards read their own shards.
  //
  // DEFERRED TO IDLE (issue #5001 punto 3). "Slim" is relative: measured
  // 2026-08-06 the index is 3,4 MB transferred / 27,8 MB decoded, and this
@@ -1841,13 +1831,9 @@ function BlogArticlesContent({
 
  ric(() => {
  if (cancelled) return;
- fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`))
- .then(res => {
- if (!res.ok) throw new Error(`${res.status}`);
- return res.json();
- })
- .then((data: JobPreview[]) => {
- if (!cancelled && Array.isArray(data)) setCrossLinkJobs(data);
+ fetchAllJobs(locale)
+ .then((data) => {
+ if (!cancelled) setCrossLinkJobs(data as unknown as JobPreview[]);
  })
  .catch(() => {
  // Index unreachable — skip the cross-link sidebar; the article still
@@ -2127,19 +2113,6 @@ function BlogArticlesContent({
  const mobileArticles = useMemo(() => filteredArticles.slice(0, mobileArticleLimit), [filteredArticles, mobileArticleLimit]);
  const pageArticles = isMobile ? mobileArticles : desktopPageArticles;
  const hasMoreMobileArticles = isMobile && mobileArticleLimit < filteredArticles.length;
-
- // Preload hero image for LCP optimisation (listing view only)
- const heroImage = !selectedArticle && pageArticles.length > 0 ? pageArticles[0].image : null;
- useEffect(() => {
-   if (!heroImage) return;
-   const link = document.createElement('link');
-   link.rel = 'preload';
-   link.as = 'image';
-   link.href = heroImage;
-   link.fetchPriority = 'high';
-   document.head.appendChild(link);
-   return () => { document.head.removeChild(link); };
- }, [heroImage]);
 
  const loadMoreArticles = useCallback(() => {
  setMobileArticleLimit(prev => prev + ARTICLES_PER_PAGE);
@@ -3707,7 +3680,7 @@ function BlogArticlesContent({
  return (
  <img
  src={article.image}
- srcSet={responsive ? `${responsive.thumbWebp} 480w, ${article.image} 1200w` : undefined}
+ srcSet={responsive ? `${responsive.thumbWebp} 480w` : undefined}
  alt={getImageAlt(article.id)}
  width={400}
  height={200}

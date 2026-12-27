@@ -67,6 +67,7 @@ import { isAtsHost } from '../../services/atsHosts';
 import { isKnownAggregatorDomain } from '../../scripts/lib/known-aggregator-domains.mjs';
 import { foreignWorkSite } from '../../scripts/lib/foreign-work-sites.mjs';
 import {
+  isKnownSwissMunicipalityInCanton,
   isKnownSwissCity,
   inferAnyCanton,
   normalizeCantonCode,
@@ -721,13 +722,40 @@ function resolveCanton(job: JobInput): string {
  * "Küsnacht (ZH)"), so their bare name fails the unscoped check — but with
  * `region` already known here, the retry is unambiguous. See #6147.
  */
+const LOCALITY_CANONICAL_ALIASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  BE: { biel: 'Biel/Bienne' },
+  GR: { domat: 'Domat/Ems' },
+  TI: { serfontana: 'Morbio Inferiore' },
+  VS: { 'st-maurice': 'Saint-Maurice' },
+  ZG: { oberwil: 'Oberwil b. Zug' },
+  ZH: { 'hirslanden corporate office': 'Opfikon' },
+};
+
+/**
+ * Resolve a source locality using the official locality directory and the
+ * record's canton. A small set of exact source labels are normalized to the
+ * municipality they identify; regional labels are handled by
+ * `regionLocalityCapital` and remain at their canton capital.
+ */
 export function sanitizeLocalityForRegion(rawLocality: string, region: string): string {
   let cityRaw = String(rawLocality || '').trim();
-  const regionCapital = regionLocalityCapital(cityRaw);
+  const regionCode = normalizeCantonCode(region) || String(region || '').trim().toUpperCase();
+  const aliasKey = cityRaw.toLowerCase();
+  const canonicalAlias = LOCALITY_CANONICAL_ALIASES[regionCode]?.[aliasKey];
+  if (canonicalAlias) cityRaw = canonicalAlias;
+  const regionCapital = regionLocalityCapital(cityRaw, regionCode);
   if (regionCapital) cityRaw = regionCapital.addressLocality;
-  if (!cityRaw || !isKnownSwissCity(cityRaw, region)) return '';
+  if (!cityRaw || !isKnownSwissCity(cityRaw, regionCode, { allowOfficialLocality: true })) return '';
+  const isOfficialLocalityInRegion = isKnownSwissMunicipalityInCanton(
+    cityRaw,
+    regionCode,
+    { allowOfficialLocality: true },
+  );
+  // The opt-in city check recognizes official localities from every canton;
+  // require either an exact city match or membership in this canton.
+  if (!isKnownSwissCity(cityRaw, regionCode) && !isOfficialLocalityInRegion) return '';
   const cityCanton = inferAnyCanton(cityRaw);
-  if (cityCanton && cityCanton.toUpperCase() !== String(region || '').toUpperCase()) return '';
+  if (cityCanton && cityCanton.toUpperCase() !== regionCode && !isOfficialLocalityInRegion) return '';
   return cityRaw;
 }
 

@@ -529,7 +529,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:10:10.211Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugs": [
         "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
         "special-cleaners-m-f-d-apleona-schweiz-ag-basel-und-umgebung",
@@ -711,8 +710,7 @@
         "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich",
         "technical-object-manager-technical-housekeeper-m-f-d-apleona-schweiz-ag-zurich-oerlikon",
         "technical-object-manager-technical-housekeeper-h-f-d-apleona-schweiz-ag-zurich-oerlikon"
-      ],
-      "needsRetranslation": true
+      ]
     },
     {
       "id": "apleona-schweiz-ag-7f30491be288",
@@ -1391,8 +1389,7 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T22:10:07.200Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "apleona-schweiz-ag-5b1bb9567696",
@@ -1475,8 +1472,7 @@
       "streetAddress": "Basel oder Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:10:06.899Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "apleona-schweiz-ag-6c46bf489785",
@@ -1556,8 +1552,7 @@
       "streetAddress": "Oerlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:10:06.598Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "apleona-schweiz-ag-a1c59e5b22e5",

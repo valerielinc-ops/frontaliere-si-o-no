@@ -54,7 +54,7 @@
 import { ArrowRight, Building2 } from 'lucide-react';
 
 import { Analytics } from '@/services/analytics';
-import { useEmployerHub, employerHubAnchor, employerOpenRolesLabel } from '@/hooks/useEmployerHub';
+import { useEmployerHub, employerHubAnchor, employerOpenRolesLabel, type EmployerHubProof } from '@/hooks/useEmployerHub';
 import type { Locale } from '@/services/i18n';
 
 export interface EmployerHubCtaProps {
@@ -63,13 +63,15 @@ export interface EmployerHubCtaProps {
   /** Stable employer key when the surface has one — folds brand aliases. */
   companyKey?: string | null;
   locale: Locale;
+  /** Proof from the static document for this active offer. */
+  proof?: EmployerHubProof;
 }
 
-export default function EmployerHubCta({ company, companyKey = null, locale }: EmployerHubCtaProps) {
+export default function EmployerHubCta({ company, companyKey = null, locale, proof }: EmployerHubCtaProps) {
   // Called unconditionally, before any early return: this is the only hook in
   // the component, and hosting it here is what lets callers place the CTA
   // AFTER their own conditional returns (JobBoard's auth-gate layout is one).
-  const employerHub = useEmployerHub(company, companyKey, locale);
+  const employerHub = useEmployerHub(company, companyKey, locale, proof);
 
   if (!employerHub || !company) return null;
 

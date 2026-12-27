@@ -274,6 +274,7 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   'checkout_resumed',
   'checkout_completed',
   'checkout_failed',
+  'checkout_invalid',
   // Milliseconds from the open offer to the payment widget ready (`ready_ms`), of the checkout function alone
   // (`function_ms`) and from the checkout start (`checkout_ms`).
   'assisted_application_checkout_ready',
@@ -297,6 +298,23 @@ export const ASSISTED_APPLICATION_EVENT_NAMES = [
   // A link to the page was clicked; `placement` says from where (offer card, footer menu, concierge page, job list).
   'paste_link_entry_clicked',
 ] as const;
+
+export type AssistedApplicationSumUpResponseReason = 'payment_cancelled' | 'no_payment_method' | 'unknown';
+
+/** Reduce SumUp's callback body to a small reason enum; never forward its free-form message to analytics. */
+export function getAssistedApplicationSumUpResponseReason(body: unknown): AssistedApplicationSumUpResponseReason {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return 'unknown';
+  const response = body as { error_code?: unknown; message?: unknown };
+  const errorCode = typeof response.error_code === 'string' ? response.error_code.trim().toUpperCase() : '';
+  if (['CANCELLED', 'CANCELED', 'PAYMENT_CANCELLED', 'USER_CANCELLED'].includes(errorCode)) {
+    return 'payment_cancelled';
+  }
+  const message = typeof response.message === 'string' ? response.message : '';
+  if (/\bno payment method\b|\b(?:choose|select) (?:a )?payment method\b/i.test(message)) {
+    return 'no_payment_method';
+  }
+  return 'unknown';
+}
 
 const ANONYMOUS_DISTINCT_ID_KEY = 'frontaliere_assisted_application_distinct_id';
 const LAYOUT_SESSION_DISTINCT_ID_KEY = 'frontaliere_assisted_application_layout_session_id';

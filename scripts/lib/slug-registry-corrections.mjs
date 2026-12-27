@@ -21,15 +21,19 @@
  *    left alone. List every wrong form: the registry can pin the slug without
  *    the collision suffix the job serves (`…-bussigny` for `…-bussigny-qcnbsr`)
  *    and would put that one back;
- *  - the job keeps `from` in previousSlugsByLocale: the next merge does it from
- *    the corrected pin (captureLostSlugs), so the old URL still resolves;
+ *  - the job normally keeps `from` in previousSlugsByLocale. If it was
+ *    copied from a different posting and the source posting is independently
+ *    attested, use sourcePosting to remove the wrong claims on every write;
  *  - check that no other record holds `from` on the same path (an active job or
  *    an expired copy): the bridge would go to it, or the build would refuse it.
  */
 
+import { applyAttestedSlugOwnershipCorrection } from './slug-history-journal.mjs';
+
 /**
  * @typedef {{ key: string, reason: string,
- *   locales: Partial<Record<'it'|'en'|'de'|'fr', { from: string | string[], to: string }>> }} SlugRegistryCorrection
+ *   locales: Partial<Record<'it'|'en'|'de'|'fr', { from: string | string[], to: string }>>,
+ *   sourcePosting?: { url: string, canton: string } }} SlugRegistryCorrection
  */
 
 /** @type {readonly SlugRegistryCorrection[]} */
@@ -242,4 +246,53 @@ export const SLUG_REGISTRY_CORRECTIONS = Object.freeze([
       },
     },
   },
+  {
+    key: 'id|onlyfy.jobs|7fucdjp7605ic6xi6wk5yn527vbbrr9',
+    reason: 'Vitrea: lo slug dell’Hotellerie è stato copiato sul posto MPA di Dussnang',
+    sourcePosting: { url: 'https://vamed-ag-ch.onlyfy.jobs/job/7fucdjp7605ic6xi6wk5yn527vbbrr9', canton: 'TG' },
+    locales: {
+      it: {
+        from: 'dipendenti-a-industria-alberghiera-40-50-vitrea-gesundheit-zihlschlacht-sitterdorf',
+        to: 'assistente-medico-80-100-condivisione-possibile-vitrea-gesundheit-dussnang',
+      },
+      en: {
+        from: 'employee-a-hotel-industry-40-50-vitrea-gesundheit-zihlschlacht-sitterdorf',
+        to: 'medical-assistant-80-100-job-sharing-possible-vitrea-gesundheit-dussnang',
+      },
+      de: {
+        from: 'mitarbeiterin-a-hotellerie-40-50-vitrea-gesundheit-zihlschlacht-sitterdorf',
+        to: 'medizinische-r-praxisassistentin-80-100-jobsharing-moglich-vitrea-gesundheit-dussnang',
+      },
+      fr: {
+        from: 'salaries-a-industrie-hoteliere-40-50-vitrea-gesundheit-zihlschlacht-sitterdorf',
+        to: 'assistant-medical-80-100-part-de-travail-possible-vitrea-gesundheit-dussnang',
+      },
+    },
+  },
 ]);
+
+
+/** @param {string} url */
+function sourcePostingKey(url) {
+  if (!URL.canParse(url)) return '';
+  const { hostname, pathname } = new URL(url);
+  return hostname + pathname.replace(/^\/(?:it|en|de|fr)(?=\/)/, '').replace(/\/+$/, '');
+}
+
+const sourcePostingSlugRepairs = new Map(SLUG_REGISTRY_CORRECTIONS.flatMap((correction) =>
+  correction.sourcePosting ? [[sourcePostingKey(correction.sourcePosting.url), correction]] : []));
+
+/**
+ * Repair only the attested job; never bank a different posting's slugs as
+ * its aliases. Also runs after the three-way commit union, which preserves
+ * previous addresses for ordinary title and location edits.
+ * @param {Record<string, any>} job
+ */
+export function repairSourcePostingSlugOwnership(job) {
+  if (!job?.url) return false;
+  const correction = sourcePostingSlugRepairs.get(sourcePostingKey(job.url));
+  if (!correction?.sourcePosting ||
+      String(job.canton || '').toUpperCase() !== correction.sourcePosting.canton) return false;
+
+  return applyAttestedSlugOwnershipCorrection(job, correction);
+}

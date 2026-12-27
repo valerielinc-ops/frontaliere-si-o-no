@@ -157,14 +157,12 @@ import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, saf
 import { hasRecordedJobIdentity } from './shared/jobArchiveEvidence';
 import { assertNoRetiredJobTitle } from './shared/retiredJobTitleGate';
 import { landingRoute, UnresolvedJobLandings, type UnresolvedJobLanding } from './shared/unresolvedJobLanding';
-import { withInferredCanton } from './shared/archivedRecordCanton';
+import { archivedPostalLocationCorrection, withInferredCanton } from './shared/archivedRecordCanton';
 import { CanonicalFallbackPool, type CanonicalFallbackEntry, type CanonicalFallbackTuple } from './shared/canonicalFallbackPool';
 import { SlugPartIndex } from './shared/slugPartIndex';
 import { ExpiredRecordMemo } from './shared/expiredRecordMemo';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
-import { EXPIRED_LEDGER_LOCALES, EXPIRED_LEDGER_STATUS, ExpiredArchiveLedger, expiredLedgerDigest, expiredLedgerIndex, type ExpiredLedgerInput } from './shared/expiredArchiveLedger';
-import { ExpiredArchiveReuse, matchedOrphanTargets, previousManifestFile, reopenedArchivePages, type ExpiredArchiveCandidate } from './shared/expiredArchiveReuse';
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
 import {
  archiveOwnedRoutePath,
@@ -591,8 +589,6 @@ import {
  getPathHistory,
  hasClaimedPath,
  hasClaimedOrReservedPath,
- isArchivedPageOutput,
- reserveArchivedPageOutput,
  reserveJobAliasRedirectDir,
  reserveRetainedJobBridgeDir,
  isJobAliasRedirectPath,
@@ -600,7 +596,6 @@ import {
 } from './sharedWriteRegistry';
 import { canonicalCleanedKey } from './shared/canonicalCleanedKey';
 import { buildJobMetaDescription, jobMetaIntro } from './shared/jobMetaDescription';
-import { RenderedArchive } from './shared/renderedArchive';
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
 import { AGGREGATE_KEY as CANTON_AGGREGATE_KEY, SECTION_LEGACY_TI, resolveCantonFromSection, resolveKnownJobCanton } from './shared/cantonSection';
@@ -2483,8 +2478,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const __SKIP_MINIFY = process.env.JOBS_SEO_SKIP_MINIFY === '1';
  const pathWasClaimed = (filePath: string): boolean => hasClaimedPath(filePath);
  const pathIsClaimedOrReserved = (filePath: string): boolean => hasClaimedOrReservedPath(filePath);
- // An archive page left to its published copy holds its address like one in dist.
- const pathIsHeld = (filePath: string): boolean => pathWasClaimed(filePath) || isArchivedPageOutput(filePath);
  const pathWasEmitted = (filePath: string): boolean => pathWasClaimed(filePath) || fs.existsSync(filePath);
  function _qw(filePath: string, content: string) {
  if (filePath.endsWith('.html')) assertNoRetiredJobTitle(content, filePath);
@@ -4705,6 +4698,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const buildActiveJobSeed = () => {
   const __jobSeed = buildSlimSeed(job, locale);
   __jobSeed.slug = perLocaleSlug[locale];
+  if (employerHub?.activeJobs !== undefined) {
+   __jobSeed.employerHub = { slug: employerHubSlug, activeJobs: employerHub.activeJobs };
+  }
   return __jobSeed;
  };
  const activeRelatedJobs = perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null);
@@ -4731,7 +4727,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    renderDateBucket: jobsSeoReuseBuildDay,
    }),
    // The profile can gain or lose reported pay without this job changing.
-   ...(employerHub ? { employerHubAnchor } : {}),
+   ...(employerHub ? { employerHubAnchor, employerHubActiveJobs: employerHub.activeJobs } : {}),
    socialImage,
   }
  : null;
@@ -5239,8 +5235,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // it then fetches only /data/job-detail/<id>.json (~2-4 KB gzip) for the body.
  // `slug` is forced to the canonical per-locale slug: on a bridge page the SPA
  // looks the job up by __BRIDGE_TARGET_SLUG__ (= perLocaleSlug[locale]), so the
- // seed must match that, not the legacy URL slug. Shape is identical to a
- // jobs-<locale>-index.json entry (shared buildSlimSeed). `<` is escaped so a
+ // seed must match that, not the legacy URL slug. It extends the slim index
+ // record with proof of an emitted employer hub when available. `<` is escaped so a
  // title/company containing it cannot break out of the inline <script>.
  const seedScript = `<script>window.__JOB_SEED__=${inlineScriptJson(buildActiveJobSeed())};</script>`;
  const contentRobotsTag = localizedDescription
@@ -14087,15 +14083,14 @@ ${staticAnalyticsHtml}
  // 2. Load expired job data for rich content (previousSlugs, title, company, etc.)
  const expiredJobsPath = np.resolve(rootDir, 'data/expired-jobs.json');
  let expiredJobsData: any[] = [];
- // Parts of the archive this build does not have: unreadable, or missing from
- // the checkout. It must not pass for one that rendered the whole archive.
+ // Archive files that are there and could not be read.
  const skippedExpiredFiles: string[] = [];
  try {
  expiredJobsData = readJsonFile(expiredJobsPath);
  if (!Array.isArray(expiredJobsData)) expiredJobsData = [];
  expiredJobsData = filterRetiredJobPostings(expiredJobsData);
  } catch {
-  skippedExpiredFiles.push('expired-jobs.json');
+  if (fs.existsSync(expiredJobsPath)) skippedExpiredFiles.push('expired-jobs.json');
  }
  // Recency breaks ties between versions of the same assembled identity.
  // Exact current routes and conflicting identities are resolved across both tiers.
@@ -14109,11 +14104,7 @@ ${staticAnalyticsHtml}
  jobsSeoMemContext.expiredBySlug = expiredBySlug;
  const isTrackedSlug = (slug: string): boolean => Object.prototype.hasOwnProperty.call(tracking, slug);
  const expiredSlicesDir = np.resolve(rootDir, 'data/jobs/expired/by-crawler');
- const expiredLedgerEnabled = process.env.EXPIRED_ARCHIVE_LEDGER === '1' && !options.fastLane && !options.fastLaneSitemapOnly;
- // A build that writes the ledger says which run it is: later ones may use it.
- const expiredArchiveOwnRun = expiredLedgerEnabled ? process.env.EXPIRED_ARCHIVE_RUN ?? '' : '';
- const expiredArchivePlanFile = options.fastLane || options.fastLaneSitemapOnly ? '' : process.env.EXPIRED_ARCHIVE_PLAN ?? '';
- const archiveOverflow = new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>(undefined, expiredLedgerEnabled || expiredArchivePlanFile ? expiredLedgerDigest : undefined);
+ const archiveOverflow = new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>();
  expiredSliceOverflow = archiveOverflow;
  const registryRoute = (locale: JobSeoLocale, slug: string): string | undefined => {
   const path = tracking[slug]?.[locale];
@@ -14226,14 +14217,12 @@ ${staticAnalyticsHtml}
  );
  // Bound in-memory aliases, while streaming the complete per-crawler archive.
  const SLICE_AUGMENT_CAP = intFromEnv('EXPIRED_SLICE_AUGMENT_CAP', 60000);
- const expiredSliceFiles = fs.existsSync(expiredSlicesDir) ? listJobsSeoExpiredSliceFiles(expiredSlicesDir) : [];
- if (expiredSliceFiles.length === 0) skippedExpiredFiles.push('jobs/expired/by-crawler');
- else {
+ if (fs.existsSync(expiredSlicesDir)) {
  // Predicato condiviso (scripts/lib/crawler-slice-files.mjs): e' lo stesso che
  // assemble-jobs-dataset.mjs applica gia' a EXPIRED_SLICES_DIR. `.json` da solo
  // raccoglieva anche i companion `-locale-cache` e gli orfani `.cleanup-tmp`.
  function* expiredSliceJobs(): Generator<any> {
- for (const sliceFile of expiredSliceFiles) {
+ for (const sliceFile of listJobsSeoExpiredSliceFiles(expiredSlicesDir)) {
  try {
  for (const row of iterateJsonArrayFile(np.resolve(expiredSlicesDir, sliceFile))) {
   if (!isRetiredJobPosting(row)) yield row;
@@ -15152,7 +15141,7 @@ ${staticAnalyticsHtml}
  const canonicalPath = `/${normPath}/`;
  const intentionallyEdgeSkipped = skipForExpiredJobEdge || expiredJobEdgeStaticSkipPaths.has(canonicalPath);
  const flatTargetFile = safeTargets.flatPath;
- const existingOutput = pathWasEmitted(targetFile) || isArchivedPageOutput(targetFile)
+ const existingOutput = pathWasEmitted(targetFile)
   || Boolean(flatTargetFile && pathWasEmitted(flatTargetFile));
  const pageAlreadyClaimed = (locale && pagePathClaims.has(locale, canonicalPath))
   || activeJobDirs.has(normPath);
@@ -15836,11 +15825,10 @@ ${staticAnalyticsHtml}
   }
  }
  const selfHealLocales = localeList.filter(shouldEmitLocale);
- const selfHealIndexFile = (relativePath: string): string => np.join(distDir, relativePath.replace(/^\//, ''), 'index.html');
- const isSelfHealTrackingPathClaimed = (relativePath: string): boolean => pathWasClaimed(selfHealIndexFile(relativePath))
-  || isArchivedPageOutput(selfHealIndexFile(relativePath));
+ const isSelfHealTrackingPathClaimed = (relativePath: string): boolean => pathWasClaimed(
+  np.join(distDir, relativePath.replace(/^\//, ''), 'index.html'),
+ );
  const expiredCacheKeys = new Set<string>();
- const crossLocaleBaseKeys = expiredArchivePlanFile ? new Set<string>() : null;
  for (const ej of expiredJobsData) {
  const sbl = (ej && ej.slugByLocale) as Record<string, string> | undefined;
  if (!sbl || typeof sbl !== 'object') continue;
@@ -15852,12 +15840,6 @@ ${staticAnalyticsHtml}
  if (s) progressiveExpiredCrossLocaleSlugs?.add(s);
  const relPath = s ? tracking[s]?.[loc] : undefined;
  if (relPath) expiredCacheKeys.add(jobsSeoHtmlCacheKey(loc, relPath));
- // The cross-locale pass looks for the page where the record says it is,
- // which may be another section than the registry's.
- if (s && crossLocaleBaseKeys) {
-  const claim = resolveExpiredCanonicalRouteForEmission(ej, loc, s);
-  if (claim.kind === 'resolved') crossLocaleBaseKeys.add(jobsSeoHtmlCacheKey(loc, claim.path));
- }
  }
  }
 
@@ -16178,144 +16160,15 @@ ${staticAnalyticsHtml}
  expiredSweepTiming = newExpiredSweepTiming();
  expiredSweepClock = new ExpiredSweepClock();
  const sweepStartCounters = expiredSweepTiming;
- // Shadow ledger: records what the sweep decides and, with the file of an
- // earlier build, checks what could have been read from it. Changes no output.
- const expiredLedger = expiredLedgerEnabled
-  ? ExpiredArchiveLedger.open({
-   file: np.join(rootDir, '.cache', 'expired-ledger', `${process.env.BUILD_LOCALE || 'all'}.jsonl`),
-   previousFile: process.env.EXPIRED_ARCHIVE_LEDGER_PREVIOUS || undefined,
-   minMatch: process.env.EXPIRED_ARCHIVE_LEDGER_MIN_MATCH ? Number(process.env.EXPIRED_ARCHIVE_LEDGER_MIN_MATCH) : undefined,
-   ownedLocales: EXPIRED_LEDGER_LOCALES.filter((locale) => shouldEmitLocale(locale)),
-   builtAt: Date.now(),
-  })
-  : null;
- // Archive lane: with the ledger of the last complete build, leave the pages
- // whose result cannot have changed to their published copy.
- let expiredReuse: ExpiredArchiveReuse | null = null;
- if (expiredArchivePlanFile && !expiredLedger && incrementalManifests && jobsSeoSample === null) {
-  if (expiredJobEdgeRequestedSections.length > 0) {
-   console.warn('::warning::[expired-archive] every page is rendered: the edge dataset needs their records');
-  } else if (process.env.POST_WALK_INCREMENTAL === '1') {
-   // Read here: its module would bring the reuse storage into the fingerprint of the renderer.
-   // It rebuilds its inventory from the manifest of the build before, which has
-   // no entry for a page left to its published copy.
-   console.warn('::warning::[expired-archive] every page is rendered: POST_WALK_INCREMENTAL=1 needs them in dist');
-  } else if (skippedExpiredFiles.length > 0) {
-   console.warn('::warning::[expired-archive] every page is rendered: part of the archive could not be read');
-  } else {
-   const orphanTargets = matchedOrphanTargets(rootDir);
-   expiredReuse = await ExpiredArchiveReuse.open({
-    planFile: expiredArchivePlanFile,
-    ledgerFile: process.env.EXPIRED_ARCHIVE_LEDGER_PREVIOUS || '',
-    previousManifest: (locale) => previousManifestFile(rootDir, locale),
-    ownedLocales: EXPIRED_LEDGER_LOCALES.filter((locale) => shouldEmitLocale(locale)),
-    builtAt: Date.now(),
-    mustRender: (pagePath, locale) => isRetiredJobRoutePath(pagePath)
-     || offensiveAliasesAwaitingTarget.has(withSlash(pagePath))
-     // The page is copied into another one later in this build.
-     || crossLocaleBaseKeys?.has(jobsSeoHtmlCacheKey(locale, pagePath)) === true
-     || orphanTargets.get(locale)?.has(demandRouteSlug(pagePath)) === true
-     // Two files, one of them listed nowhere.
-     || shouldEmitFlat(pagePath.replace(/^\/+|\/+$/g, '')),
-    // The evidence of isExpiredJobDemandIndexable, without asking who else has
-    // the address: too many pages rendered, never one left with the old robots.
-    hasDemand: (slug, paths) => !gscDemand.active || !gscDemand.impressedRoutePaths
-     || gscDemand.hasImpressions(paths.map(([, pagePath]) => pagePath))
-     || gscDemand.hasImpressions(localeList.map((locale) => `/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/')))
-     || paths.some(([locale, pagePath]) => gscDemand.impressedRoutePaths!(locale, demandRouteSlug(pagePath)).length > 0),
-   });
-  }
- }
- // Every address an open job has or had: its archive page may go.
- const expiredArchiveOpenSlugs = new Set<string>();
- if (expiredReuse) {
-  for (const job of activeBridgeJobs) {
-   const former = Object.values((job as { previousSlugsByLocale?: Record<string, string[]> }).previousSlugsByLocale ?? {}).flat();
-   for (const slug of [job.slug, ...Object.values(job.slugByLocale ?? {}), ...(job.previousSlugs ?? []), ...former]) {
-    if (slug) expiredArchiveOpenSlugs.add(slug);
-   }
-  }
- }
- let expiredReuseCandidates = new Map<number, ExpiredArchiveCandidate>();
- const expiredLedgerRowDigests = new WeakMap<object, string>();
- const expiredLedgerRecordDigest = (slug: string, row: object | undefined, onDisk: boolean): string => {
-  const stored = onDisk ? archiveOverflow.recordDigest(slug) : undefined;
-  if (stored !== undefined || !row) return stored ?? '';
-  let digest = expiredLedgerRowDigests.get(row);
-  if (digest === undefined) {
-   digest = expiredLedgerDigest(JSON.stringify(row));
-   expiredLedgerRowDigests.set(row, digest);
-  }
-  return digest;
- };
- const isExpiredLedgerPathTaken = (candidatePath: string, locale: JobSeoLocale): boolean => {
-  const canonicalPath = withSlash(candidatePath);
-  const key = localePathClaimKey(canonicalPath);
-  const targets = getSafeDistPageTargets(distDir, canonicalPath, { includeFlat: false });
-  return claimedJobPaths.has(key)
-   || pagePathClaims.has(locale, canonicalPath)
-   || bridgeClaimedPaths.has(canonicalPath)
-   || activeJobDirs.has(key)
-   || !targets
-   || pathIsClaimedOrReserved(targets.indexPath);
- };
- const expiredLedgerInputOf = (task: ExpiredSweepTask, row: ExpiredArchiveRecordWithIdentity | undefined, onDisk: boolean): ExpiredLedgerInput => {
- const named = (task.pathScoped ? task.routePaths : tracking[task.slug]) ?? {};
- return {
-  slug: task.slug,
-  pathScoped: task.pathScoped,
-  named,
-  // A named address is refused when another posting owns it.
-  owners: restoredArchiveSlugs.has(task.slug) ? null : EXPIRED_LEDGER_LOCALES.map((locale) => (
-   named[locale] ? expiredArchiveOwners.addressOwner(named[locale]!, task.slug) : '')).join('\n'),
-  record: expiredLedgerRecordDigest(task.slug, row, onDisk),
-  orphan: expiredArchiveOwners.hasClaim(task.slug) ? undefined : orphanGscData.get(task.slug),
-  isActiveSlug: (locale) => isCurrentSlugForLocale(task.slug, locale),
-  isTaken: isExpiredLedgerPathTaken,
- };
- };
- // What rendering a page leaves for the rest of the build, without the page.
- const keepExpiredSweepTask = (candidate: ExpiredArchiveCandidate, task: ExpiredSweepTask, claimKey: object | undefined, index: number): boolean => {
-  const pages = expiredReuse!.keep(candidate);
-  if (!pages) return false;
-  for (const { locale, path: pagePath, redirects } of pages) {
-   claimedJobPaths.claim(localePathClaimKey(pagePath));
-   if (redirects) expiredRouteLedger.set(expiredRouteLedgerKey(locale, task.slug), expiredRoutePrefix(pagePath));
-   if (shouldEmitLocale(locale)) reserveArchivedPageOutput(getSafeDistPageTargets(distDir, withSlash(pagePath), { includeFlat: false })!.indexPath);
-  }
-  // An address of the slug that no page holds is left to a later pass, which
-  // needs the record: only then is it read.
-  const named = task.pathScoped ? task.routePaths : tracking[task.slug];
-  const owner = task.owner ?? (task.pathScoped || !selfHealLocales.some((locale) => {
-   const pagePath = named?.[locale];
-   return pagePath && !isSelfHealTrackingPathClaimed(pagePath);
-  }) ? undefined : archiveOverflow.get(task.slug));
-  if (owner && claimKey) expiredSweepClaimKeyByRow.set(owner, claimKey);
-  releaseExpiredSweepSlug(task.slug, index, owner, task);
-  if (!owner && claimKey) expiredSweepRouteClaims.finish(claimKey);
-  task.owner = undefined;
-  expiredDemandNoindexCount++;
-  return true;
- };
  // Records read together, before the sweep needs them: one at a time, each of
  // the 241,000 reads of a leg blocked the only render thread for 1.3 ms.
  const EXPIRED_SWEEP_READ_AHEAD = 64;
- const renderedArchive = new RenderedArchive();
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
  if (expiredSlugIndex % EXPIRED_SWEEP_READ_AHEAD === 0) {
-  const ahead = expiredSweepTasks.slice(expiredSlugIndex, expiredSlugIndex + EXPIRED_SWEEP_READ_AHEAD);
-  if (expiredReuse) {
-   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
-   expiredReuseCandidates = new Map();
-   for (const [offset, task] of ahead.entries()) {
-    if (!task.slug || task.blocked) continue;
-    const candidate = expiredReuse.prepare(expiredLedgerInputOf(task, task.owner, task.owner == null && !task.pathScoped));
-    if (candidate) expiredReuseCandidates.set(expiredSlugIndex + offset, candidate);
-   }
-  }
   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
-  await archiveOverflow.readAhead(ahead
-   .filter((task, offset) => task.slug && !task.blocked && task.owner == null && !task.pathScoped && !expiredReuseCandidates.has(expiredSlugIndex + offset))
+  await archiveOverflow.readAhead(expiredSweepTasks
+   .slice(expiredSlugIndex, expiredSlugIndex + EXPIRED_SWEEP_READ_AHEAD)
+   .filter((task) => task.slug && !task.blocked && task.owner == null && !task.pathScoped)
    .map((task) => task.slug));
  }
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.rest);
@@ -16331,14 +16184,6 @@ ${staticAnalyticsHtml}
   continue;
  }
  const expiredRouteClaimKey = expiredSweepClaimKeyOf(sweepTask);
- const expiredReuseCandidate = expiredReuseCandidates.get(expiredSlugIndex);
- if (expiredReuseCandidate) {
-  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
-  if (keepExpiredSweepTask(expiredReuseCandidate, sweepTask, expiredRouteClaimKey, expiredSlugIndex)) {
-   await drainExpiredSweepSlot(expiredSlugIndex);
-   continue;
-  }
- }
  const looksUpOverflow = sweepTask.owner == null && !sweepTask.pathScoped;
  if (looksUpOverflow) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
  const overflowStartedAt = looksUpOverflow ? performance.now() : 0;
@@ -16347,8 +16192,6 @@ ${staticAnalyticsHtml}
   expiredSweepTiming.overflowMs += performance.now() - overflowStartedAt;
   expiredSweepTiming.overflowCount++;
  }
- if (expiredLedger) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
- const expiredLedgerTask = expiredLedger?.attempt(() => expiredLedger.begin(expiredLedgerInputOf(sweepTask, expiredRouteOwner, looksUpOverflow)));
  // Resolve the task's candidate routes, even if every locale is rejected.
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.routes);
  const claimsStartedAt = performance.now();
@@ -16403,7 +16246,6 @@ ${staticAnalyticsHtml}
   const pathResolution = resolveExpiredPathForEmission(locale, trackedPath, slug);
   if (pathResolution.kind === 'skip') {
    if (pathResolution.reason === 'active-slug') expiredSkippedActiveSlug++;
-   if (expiredLedgerTask) expiredLedgerTask.status[expiredLedgerIndex(locale)] = EXPIRED_LEDGER_STATUS.active;
    if (!resolvedPaths) resolvedPaths = { ...routeAwarePaths };
    delete resolvedPaths[locale];
    continue;
@@ -16431,10 +16273,6 @@ ${staticAnalyticsHtml}
  expiredSweepTiming.claimsMs += performance.now() - claimsStartedAt;
  expiredSweepTiming.claimsCount++;
  if (!hasCandidateRoute) {
-  if (expiredLedgerTask) {
-   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
-   expiredLedger!.finish(expiredLedgerTask, { paths: {}, noindex: false, hreflang: false, titled: false, expiredAt: String(expiredRouteOwner?.expiredAt ?? '') });
-  }
   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
   releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
   await drainExpiredSweepSlot(expiredSlugIndex);
@@ -16586,7 +16424,12 @@ ${staticAnalyticsHtml}
  });
  const jobLocation = String(hasRealTitle ? ejData?.location || ejData?.addressLocality || gscInfo?.location || slugInfo?.location || '' : '');
  // A partial record (or URL-derived place) cannot establish a job's canton.
- const jobCanton = hasRealTitle ? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation }) : AGGREGATE_KEY;
+ const correctedAddress = hasRealTitle && ejData ? archivedPostalLocationCorrection(ejData) : null;
+ const jobCanton = hasRealTitle
+  ? correctedAddress?.canton ?? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation })
+  : AGGREGATE_KEY;
+ const archivedPostalCode = correctedAddress?.postalCode || ejData?.postalCode;
+ const archivedAddressLocality = correctedAddress?.locality || ejData?.addressLocality;
  const jobSector = String(ejData?.sector || '');
  const jobContract = String(ejData?.contract || '');
  const jobDatePosted = expiredRecordMemo.get(memoRecord, 'datePosted',
@@ -16657,27 +16500,22 @@ ${staticAnalyticsHtml}
     p1TodayMs,
    ).has(archiveLocale));
  const expiredCurrentLocales = expiredJobCurrentLocales(ejData, paths);
- let expiredTermKept = false;
 
  for (const locale of localeList) {
  const relPath = paths[locale];
  if (!relPath) continue;
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.localeGate);
- const ledgerLocale = expiredLedgerIndex(locale);
  const leaf = demandRouteSlug(relPath);
- if (expiredLedgerTask) expiredLedgerTask.status[ledgerLocale] = EXPIRED_LEDGER_STATUS.offensive;
  if (hasOffensiveTerm(leaf, locale)) {
   const sourceTitle = jobOffensiveSourceTitle(ejData);
   if (!sourceTitle || introducesOffensiveTerm(leaf, locale, sourceTitle)) continue;
   verifiedExpiredTermPaths.add(withSlash(relPath));
-  expiredTermKept = true;
  }
  // A native non-Ticino detail page owns this locale+slug and the locale-router
  // Worker 301s the legacy-TI URL there. Do not materialize a 200 archive at
  // the old path: it would shadow the Worker redirect and create a duplicate
  // canonical surface. The same guard is applied in the self-healing pass
  // below, which otherwise could recreate this page after the expired phase.
- if (expiredLedgerTask) expiredLedgerTask.status[ledgerLocale] = EXPIRED_LEDGER_STATUS.redirected;
  if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale, relPath))) continue;
  // Hoisted dedup pre-check: when a previous (most-recent) slug already
  // claimed this exact locale-prefixed path, skip BEFORE assembling
@@ -16688,13 +16526,11 @@ ${staticAnalyticsHtml}
  // that does not write this locale must still reserve the same path winner
  // as every other shard.
  const __slPathKey = localePathClaimKey(relPath);
- if (expiredLedgerTask) expiredLedgerTask.status[ledgerLocale] = EXPIRED_LEDGER_STATUS.taken;
  if (claimedJobPaths.has(__slPathKey)) continue;
  // Claim before the shard-ownership filter: every BUILD_LOCALE shard must
  // reserve the same winner for a colliding tracking path, even though only
  // one shard writes that locale's HTML.
  claimedJobPaths.claim(__slPathKey);
- if (expiredLedgerTask) expiredLedgerTask.status[ledgerLocale] = EXPIRED_LEDGER_STATUS.won;
  // The page is emitted at the archive's section while the registry still names
  // another one: hand the section to the job-canon map (`expired-route`), so the
  // registry path (404 at the origin, no stub) is 301ed here by the Worker.
@@ -16703,7 +16539,6 @@ ${staticAnalyticsHtml}
      && expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale, relPath))
      && expiredRouteWritable(relPath)) {
   expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(relPath));
-  if (expiredLedgerTask) expiredLedgerTask.redirects[ledgerLocale] = expiredRoutePrefix(relPath);
  }
  // Per-locale shard build (BUILD_LOCALE): sibling pages are not written here.
  // The IT sitemap still needs each sibling's exact content-floor/noindex
@@ -16900,8 +16735,8 @@ ${staticAnalyticsHtml}
  if (hasRealTitle && jobSalaryMax !== undefined) expiredDataObj.salaryMax = jobSalaryMax;
  if (hasRealTitle && jobSalaryMin !== undefined) expiredDataObj.currency = jobSalaryCurrency;
  if (hasRealTitle && jobSalaryMin !== undefined && jobSalarySource) expiredDataObj.salarySource = jobSalarySource;
- if (hasRealTitle && ejData?.postalCode) expiredDataObj.postalCode = ejData.postalCode;
- if (hasRealTitle && ejData?.addressLocality) expiredDataObj.addressLocality = ejData.addressLocality;
+ if (hasRealTitle && archivedPostalCode) expiredDataObj.postalCode = archivedPostalCode;
+ if (hasRealTitle && archivedAddressLocality) expiredDataObj.addressLocality = archivedAddressLocality;
  if (gscInfo?.queries) {
    expiredDataObj.gscQueries = gscInfo.queries;
    expiredDataObj.gscImpressions = gscInfo.totalImpressions;
@@ -17136,7 +16971,7 @@ ${staticAnalyticsHtml}
    action: __slAction,
    demandIndexable: expiredDemandIndexable,
    expiredPayloadJson: expiredWindowData,
-   postalCode: ejData?.postalCode || slugInfo?.postalCode || '',
+   postalCode: archivedPostalCode || slugInfo?.postalCode || '',
    hreflangHtml: hreflangLinks,
    derivedFromUnhashedSource: Boolean(gscInfo) || Boolean(slugInfo),
    // Rendered outside the payload: the H1/breadcrumb title of a route without a
@@ -17188,9 +17023,9 @@ ${staticAnalyticsHtml}
    companyWebsite: hasRealTitle ? ejData?.companyWebsite : undefined,
    companyDomain: hasRealTitle ? ejData?.companyDomain : undefined,
    companyLogoUrl: hasRealTitle ? ejData?.companyLogoUrl : undefined,
-   addressLocality: hasRealTitle ? jobLocation || undefined : undefined,
+   addressLocality: hasRealTitle ? correctedAddress?.locality || jobLocation || undefined : undefined,
    addressRegion: hasRealTitle ? jobCanton || undefined : undefined,
-   postalCode: hasRealTitle ? ejData?.postalCode || slugInfo?.postalCode : undefined,
+   postalCode: hasRealTitle ? archivedPostalCode || slugInfo?.postalCode : undefined,
    streetAddress: hasRealTitle ? ejData?.streetAddress : undefined,
    postingDateSource: hasRealTitle ? ejData?.postingDateSource : 'unknown',
    datePosted: hasRealTitle ? ejData?.datePosted : undefined,
@@ -17504,7 +17339,6 @@ ${staticAnalyticsHtml}
  const wroteSoftLanding = writeSoftLandingPage(relPath.slice(1), softLandingHtml, skipForExpiredJobEdge, locale);
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.pageRecords);
  if (wroteSoftLanding) {
-  if (expiredLedgerTask) expiredLedgerTask.written |= 1 << ledgerLocale;
   if (canRecordOffensiveAliasTarget) recordOffensiveAliasTarget(relPath, slug, ejData);
   if (!expiredRobotsTag.includes('noindex')) expiredIndexableLocales.add(locale);
   if (expiredArchiveOverflowOwned) {
@@ -17527,7 +17361,6 @@ ${staticAnalyticsHtml}
   }
   if (incrementalManifests) {
    registerIncrementalPage(locale, relPath, 'expired-soft-landing', softLandingManifestInput);
-   renderedArchive.add(locale, relPath);
   }
  }
  const cacheKey = jobsSeoHtmlCacheKey(locale, relPath);
@@ -17609,7 +17442,6 @@ ${staticAnalyticsHtml}
  for (const archiveLocale of expiredSitemapClusterLocales(paths, expiredClusterClaim, expiredSitemapLocales)) {
   if (archiveLocale === 'it' || (!shouldEmitLocale(archiveLocale) && !shouldEmitLocale('it'))) continue;
   const archiveRowPath = withSlash(paths[archiveLocale] ?? '');
-  if (expiredLedgerTask) expiredLedgerTask.archive |= 1 << expiredLedgerIndex(archiveLocale);
   expiredArchiveRowsByLocale[archiveLocale].push({
    path: archiveRowPath,
    title: stripLiteralMarkdownFromTitle(safeJobDisplayTitle(recordedTitleForLocale(archiveLocale), archiveLocale, ejData, recordedJobTitle || slug)),
@@ -17637,11 +17469,6 @@ ${staticAnalyticsHtml}
    }
   }
   const lastmod = renderSitemapLastmod(ejData?.expiredAt);
-  if (expiredLedgerTask) {
-   for (const locale of expiredAddressLocales) {
-    if (paths[locale] && expiredClusterClaim.unclaimedLocales.has(locale)) expiredLedgerTask.sitemap |= 1 << expiredLedgerIndex(locale);
-   }
-  }
   appendExpiredSitemapEntries(
    buildExpiredSitemapClusterEntries(paths, expiredClusterClaim, {
     eligibleLocales: expiredAddressLocales,
@@ -17652,17 +17479,6 @@ ${staticAnalyticsHtml}
    }),
   );
  }
- }
- if (expiredLedgerTask) {
-  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
-  expiredLedger!.finish(expiredLedgerTask, {
-   paths,
-   noindex: !expiredDemandIndexable,
-   hreflang: expiredClusterHasHreflang,
-   titled: hasRealTitle,
-   term: expiredTermKept,
-   expiredAt: String(__slExpiredAt ?? ''),
-  });
  }
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
  releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
@@ -17679,24 +17495,7 @@ ${staticAnalyticsHtml}
  // tarati sulle fasi iniziali a heap basso.
  await drainExpiredSweepSlot(expiredSlugIndex);
  }
- // The fast lane has no archive, a build on a sample or stopped early is not
- // published, the pages the edge renders are missing from dist, and so are those
- // of an archive file that could not be read: none of them may tell the
- // publisher that a page it kept so far was dropped on purpose.
- const archiveIsWhole = !options.fastLane && !options.fastLaneSitemapOnly
-  && jobsSeoSample === null && !process.env.BUILD_STOP_AFTER && expiredJobEdgeRequestedSections.length === 0
-  && skippedExpiredFiles.length === 0;
- if (incrementalManifests && !expiredReuse && archiveIsWhole) {
-  for (const manifest of incrementalManifests.values()) {
-   const note = renderedArchive.note(manifest.locale);
-   manifest.setPublicationNotes({ archive: { ...note, ...(expiredArchiveOwnRun ? { run: expiredArchiveOwnRun } : {}) } });
-   console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m archive rendered in full for ${manifest.locale}: ${Object.values(note.pages).reduce((sum, pages) => sum + pages, 0)} pages in ${Object.keys(note.pages).length} sections, ${manifest.counts().byKind['expired-soft-landing']} in the manifest`);
-  }
- }
 
- if (expiredLedger) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
- expiredLedger?.close();
- expiredReuse?.report();
  const expiredSweepClaimStats = {
   ...expiredSweepRouteClaims.stats,
   claimBudget: expiredSweepRouteClaims.budget,
@@ -17732,7 +17531,6 @@ ${staticAnalyticsHtml}
   indexedOverflowAliases: expiredArchiveOverflowPopulation,
   sourceRunId: process.env.GITHUB_RUN_ID || '',
   sourceSha: process.env.GITHUB_SHA || '',
-  partial: expiredReuse !== null,
  });
  // Entries add up to `total`; the `archiveRead:` figures are a detail of that phase.
  console.log(`[profile] expired-sweep ${expiredSweepClock.summary()}`
@@ -17819,7 +17617,6 @@ ${staticAnalyticsHtml}
  bridgeClaimedPaths.clear();
  claimedJobPaths.clear();
  expiredCacheKeys.clear();
- crossLocaleBaseKeys?.clear();
  expiredSlugs.length = 0;
  progressiveExpiredCrossLocaleSlugs?.clear();
  progressiveExpiredArchiveIndexByRow?.clear();
@@ -18641,7 +18438,7 @@ ${staticAnalyticsHtml}
  const indexFile = safeTargets.indexPath;
  // Skip if a previousSlugs bridge already covered this path for
  // this job (same content would be written again).
- if (pathIsHeld(indexFile) || isJobAliasRedirectPath(indexFile)) continue;
+ if (pathWasClaimed(indexFile) || isJobAliasRedirectPath(indexFile)) continue;
  const crossLocaleBridge: JobCanonBridgePath = {
   path: withSlash(crossLocaleBridgePath),
   locale: baseLocale,
@@ -19290,7 +19087,7 @@ if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPat
   }
   retainedNotEmittedByLocale[bridge.locale] = (retainedNotEmittedByLocale[bridge.locale] ?? 0) + 1;
   const notEmitted = classifyRetainedNotEmitted({
-   claimed: pathIsHeld(targets.indexPath),
+   claimed: pathWasClaimed(targets.indexPath),
    ownedBeforePlan: activeBridgePathsOwnedBeforePlan.has(bridgePathKey(bridge.locale, bridge.path)),
    exists: fs.existsSync(targets.indexPath),
   });
@@ -19428,20 +19225,8 @@ if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPat
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m ${trafficFilter.summary()}`);
  try {
  if (incrementalManifests) {
-   // What the publisher may believe about the archive pages missing from dist.
-   const isInDist = (file: string): boolean => pathWasClaimed(np.join(distDir, file)) || fs.existsSync(np.join(distDir, file));
-   const expiredArchiveLists = expiredReuse && expiredReuse.writeLists(np.join(rootDir, '.cache', 'expired-archive-lists'), {
-    isInDist,
-    isOpenJob: (slug) => currentSlugs.has(slug) || expiredArchiveOpenSlugs.has(slug),
-    replaced: await reopenedArchivePages(rootDir, [...incrementalManifests.keys()], (file, slug) => (
-     !isInDist(file) && !isArchivedPageOutput(np.join(distDir, file)) && (currentSlugs.has(slug) || expiredArchiveOpenSlugs.has(slug)))),
-   });
    for (const manifest of incrementalManifests.values()) {
     const locale = manifest.locale;
-    if (expiredReuse) {
-     const sections = archiveIsWhole ? expiredReuse.renderedSections(locale, renderedArchive.note(locale).pages) : {};
-     manifest.setPublicationNotes({ retained: expiredArchiveLists!.get(locale), archive: { rendered: false, run: expiredReuse.run, sections } });
-    }
     jobsSeoReuse?.prune(locale, manifest);
     const manifestPath = manifest.write(rootDir);
     const manifestData = manifest.toJSON();

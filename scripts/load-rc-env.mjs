@@ -597,6 +597,7 @@ export const RC_TO_ENV = {
 
   // Feature flags
   ENABLE_JOB_ALERTS:              ['ENABLE_JOB_ALERTS'],
+  JOB_ALERT_DAILY_SKIPS_NEWSLETTER_COOLDOWN: ['JOB_ALERT_DAILY_SKIPS_NEWSLETTER_COOLDOWN'],
   // Site-owned static employer-profile ad test. Absent/control keeps the
   // extra unit off; the owner opts into the EOC treatment with `eoc_mid`.
   EMPLOYER_PROFILE_MID_AD_TEST_VARIANT: ['EMPLOYER_PROFILE_MID_AD_TEST_VARIANT'],
@@ -840,6 +841,7 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   // Rollout words of the job-alert perf switches (`shadow`, `manifest`): masking
   // them would turn every such word in the run's log into `***`.
   'JOB_ALERT_CANDIDATE_INDEX_MODE',
+  'JOB_ALERT_DAILY_SKIPS_NEWSLETTER_COOLDOWN',
   'JOB_EMAIL_RANKING_IMPRESSIONS_MODE',
 ]);
 

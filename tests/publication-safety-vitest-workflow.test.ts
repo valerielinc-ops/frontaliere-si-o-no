@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -37,11 +38,8 @@ const REQUIRED_PUBLICATION_SOURCES = [
   'scripts/ci/verify-checkout-profiles.mjs',
   'scripts/lib/source-comments.mjs',
   'scripts/ci/shard-*.mjs',
-  'scripts/ci/expired-archive-*.mjs',
-  'scripts/lib/expired-archive-lane.mjs',
   'scripts/lib/expired-job-edge-dataset.mjs',
   'build-plugins/jobsSeoPagesPlugin.ts',
-  'build-plugins/shared/expiredArchiveReuse.ts',
   'scripts/lib/push-article-shard-incremental.sh',
   'scripts/lib/main-push-guard.mjs',
   'scripts/lib/workday-wave-store.mjs',
@@ -65,8 +63,7 @@ const REQUIRED_PUBLICATION_SOURCES = [
 ];
 
 const REQUIRED_PUBLICATION_TESTS = [
-  'tests/expired-archive-lane.test.ts',
-  'tests/shard-retained-pages.test.ts',
+  'tests/shard-push-gate.test.ts',
   'tests/shard-delta-push.test.ts',
   'tests/shard-git-helpers.test.ts',
   'tests/section-tree-layout.test.ts',
@@ -113,8 +110,6 @@ const ADDITIONAL_DATA_PUBLICATION_TESTS = [
   'tests/crawler-group-early-commit.test.ts',
   'tests/crawler-group-generation-finalizer.test.ts',
   'tests/deploy-host-heartbeat.test.ts',
-  'tests/expired-archive-ledger.test.ts',
-  'tests/expired-archive-revision.test.ts',
   'tests/expired-sweep-parse-once.test.ts',
   'tests/expired-sweep-route-claims-cost.test.ts',
   'tests/git-commit-data-job-slice-ceiling.test.ts',
@@ -190,6 +185,26 @@ describe('publication-safety-vitest.yml', () => {
     expect(job['timeout-minutes']).toBeGreaterThanOrEqual(
       mainRef['timeout-minutes'] + install['timeout-minutes'] + dataset['timeout-minutes'] + SAFETY_STEP['timeout-minutes'] + 10,
     );
+  });
+
+  it.each([[0, 0], [1, 0], [0, 1]])('runs the isolated drainer and retains suite=%i drainer=%i outcomes', (suite, drainer) => {
+    const mock = [
+      'npx() {',
+      '  printf "vitest invocation %s\\n" "$*"',
+      '  if [ "$3" = tests/translation-state-drainer-v2.test.ts ]; then return "$MOCK_DRAINER"; fi',
+      '  return "$MOCK_SUITE"',
+      '}',
+      'tee() { cat; }',
+    ].join('\n');
+    const result = spawnSync('bash', ['-c', `${mock}\n${SAFETY_STEP.run}`], {
+      encoding: 'utf8',
+      env: { ...process.env, RUNNER_TEMP: '/unused', MOCK_SUITE: String(suite), MOCK_DRAINER: String(drainer) },
+    });
+    const commands = result.stdout.split('\n').filter((line) => line.startsWith('vitest invocation '));
+    expect(commands).toHaveLength(2);
+    expect(commands[0]).not.toContain('tests/translation-state-drainer-v2.test.ts');
+    expect(commands[1]).toMatch(/^vitest invocation vitest run tests\/translation-state-drainer-v2\.test\.ts --maxWorkers=1 /);
+    expect(result.status).toBe(suite || drainer);
   });
 
   it('opens a deduplicated issue for red tests and closes it after recovery', () => {

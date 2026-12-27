@@ -378,3 +378,136 @@ describe('fetchArticleOverlay — the url carries a bounded freshness key', () =
     void fn;
   });
 });
+
+// A recent row cannot discharge the manifest signal: a handoff can still omit
+// another row even when the published total matches the recent index.
+describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
+  beforeEach(() => { vi.restoreAllMocks(); });
+
+  const bundledIds = new Set(Array.from({ length: 15 }, (_, index) => `b${index}`));
+  const row = (id: string) => ({ id, title: id });
+  const recent = { total: 16, articles: [row('nuovo'), row('b0')] };
+  const full = { total: 17, articles: [row('nuovo'), row('b0'), row('fuori-finestra')] };
+
+  type FullReply = { status: number } | { body: unknown } | { hangs: true };
+
+  const stub = (
+    manifestCount: number,
+    opts: { window?: unknown; rotated?: FullReply; bare?: FullReply } = {},
+  ) => {
+    const fn = vi.fn((u: string, init?: RequestInit) => {
+      const url = String(u);
+      const reply: FullReply = url.includes('/manifest.json')
+        ? { body: { counts: { swissArticles: manifestCount } } }
+        : url.includes('-full')
+          ? (url.includes('?v=') ? opts.rotated : opts.bare) ?? { body: full }
+          : { body: opts.window ?? recent };
+      // Never answers: only the caller's abort settles it.
+      if ('hangs' in reply) {
+        return new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+        });
+      }
+      return Promise.resolve(('status' in reply
+        ? { ok: false, status: reply.status }
+        : { ok: true, json: () => Promise.resolve(reply.body) }) as unknown as Response);
+    });
+    vi.stubGlobal('fetch', fn);
+    return fn;
+  };
+
+  const fullReads = (fn: ReturnType<typeof stub>) =>
+    fn.mock.calls.map(([url]) => String(url)).filter((url) => url.includes('-full'));
+  const overlay = (bundledCount = 15, ids: ReadonlySet<string> = bundledIds) =>
+    fetchArticleOverlay('svizzera', 'it', bundledCount, undefined, ids);
+
+  it('reads the full index when recent rows can replace deleted bundle ids at an unchanged manifest count', async () => {
+    const complete = { total: 15, articles: [row('nuovo'), row('fuori-finestra')] };
+    const fn = stub(15, {
+      window: { total: 16, articles: [row('nuovo'), row('b0')] },
+      rotated: { body: complete },
+      bare: { body: complete },
+    });
+    const out = await overlay();
+    expect(out.map((a) => a.id)).toEqual(['nuovo', 'b0', 'fuori-finestra']);
+    expect(fullReads(fn)).toHaveLength(2);
+  });
+
+  it('keeps the fast path when the recent window only repeats bundle ids', async () => {
+    const window = { total: 15, articles: [row('b0'), row('b1')] };
+    const fn = stub(15, { window });
+    const out = await overlay();
+    expect(out.map((a) => a.id)).toEqual(['b0', 'b1']);
+    expect(fullReads(fn)).toEqual([]);
+  });
+
+  it('reads it when the manifest is ahead even if the window covers its reported total', async () => {
+    const fn = stub(17);
+    const out = await overlay();
+    expect(out.map((a) => a.id)).toContain('fuori-finestra');
+    expect(fullReads(fn)).toHaveLength(2);
+  });
+
+  it('reads it when the window only repeats the bundle and the manifest is ahead', async () => {
+    const fn = stub(16, { window: { total: 15, articles: [row('b0'), row('b1')] } });
+    await overlay();
+    expect(fullReads(fn)).toHaveLength(2);
+  });
+
+  it('reads both full-index cache identities and merges unique article ids', async () => {
+    const rotated = { total: 17, articles: [row('a'), row('b'), row('c')] };
+    const bare = { total: 17, articles: [row('a'), row('b'), row('d')] };
+    const fn = stub(17, {
+      window: { total: 17, articles: [row('a'), row('b')] },
+      rotated: { body: rotated },
+      bare: { body: bare },
+    });
+    const out = await overlay();
+    expect(out.map((article) => article.id)).toEqual(['a', 'b', 'd', 'c']);
+    expect(fullReads(fn)).toEqual([
+      expect.stringMatching(/-full\.json$/),
+      expect.stringMatching(/-full\.json\?v=\d+$/),
+    ]);
+  });
+
+  it('tries the bare full index after the rotating identity times out', async () => {
+    vi.useFakeTimers();
+    try {
+      const bare = { total: 17, articles: [row('nuovo'), row('b0'), row('vecchio')] };
+      const fn = stub(17, { rotated: { hangs: true }, bare: { body: bare } });
+      let out: string[] | undefined;
+      void overlay().then((rows) => { out = rows.map((a) => a.id); });
+      await vi.advanceTimersByTimeAsync(4000);
+      expect(out).toEqual(['nuovo', 'b0', 'vecchio']);
+      expect(fullReads(fn)).toHaveLength(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps manifest escalation when the recent index reports the total but omits a row', async () => {
+    const ids = new Set(['a', 'b', 'c']);
+    const window = { total: 4, articles: [row('b'), row('c'), row('e')] };
+    const full = { total: 4, articles: [row('b'), row('c'), row('d'), row('e')] };
+    const fn = stub(4, {
+      window,
+      rotated: { body: full },
+      bare: { body: full },
+    });
+
+    const out = await overlay(3, ids);
+
+    expect(out.map((article) => article.id)).toEqual(['b', 'c', 'e', 'd']);
+    expect(fullReads(fn)).toHaveLength(2);
+  });
+
+  it.each([
+    ['fails', { status: 503 }],
+    ['is behind the expected total', { body: { total: 16, articles: [row('nuovo'), row('b0')] } }],
+  ] as const)('uses bare-index rows when the versioned one %s', async (_label, rotated) => {
+    const fn = stub(17, { rotated });
+    const out = await overlay();
+    expect(out.map((a) => a.id)).toEqual(['nuovo', 'b0', 'fuori-finestra']);
+    expect(fullReads(fn)).toHaveLength(2);
+  });
+});

@@ -18,6 +18,8 @@
 
 import {
   inferAnyCanton,
+  isKnownSwissCity,
+  normalizeCantonCode,
   sameSwissLocalityLabel,
 } from '../../scripts/lib/target-swiss-locations.mjs';
 
@@ -199,17 +201,20 @@ const REGION_NAME_TO_CANTON = {
   'ticino': 'TI', 'tessin': 'TI',
   'grigioni': 'GR', 'graubünden': 'GR', 'graubunden': 'GR', 'grisons': 'GR', 'grischun': 'GR',
   'vallese': 'VS', 'valais': 'VS', 'wallis': 'VS',
+  'kulm': 'AG', 'kulm, aargau': 'AG', 'region aargau': 'AG',
+  'toggenburg': 'SG', 'furttal': 'ZH', 'vs-valais': 'VS',
 };
 
 /**
- * When `city` is actually a REGION name, return the canton-capital address
- * (fully coherent street+CAP+locality) to use instead; `null` when `city`
- * is a real locality (or empty).
+ * When `city` is a canton or region label, return the canton-capital address
+ * (fully coherent street+CAP+locality) to use instead. A real locality wins
+ * first because the canton-name aliases also contain selected city names.
  */
-export function regionLocalityCapital(city) {
+export function regionLocalityCapital(city, cantonHint = '') {
   const raw = String(city || '').trim().toLowerCase();
   if (!raw) return null;
-  const canton = REGION_NAME_TO_CANTON[raw];
+  if (isKnownSwissCity(raw, cantonHint, { allowOfficialLocality: true })) return null;
+  const canton = normalizeCantonCode(raw) || REGION_NAME_TO_CANTON[raw];
   if (!canton) return null;
   return CANTON_CAPITAL_ADDRESSES[canton] || null;
 }

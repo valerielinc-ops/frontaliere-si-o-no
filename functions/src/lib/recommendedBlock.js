@@ -40,7 +40,7 @@ import {
   newsletterRecommendedPlacement,
 } from './newsletterPlacements.js';
 import { buildAffiliateHref, safeAffiliateToken } from './affiliateLinks.js';
-import { APPLICATION_CONCIERGE_PATH, directUrl } from './newsletterUrlPaths.js';
+import { APPLICATION_CONCIERGE_PATH, localizedUrl } from './newsletterUrlPaths.js';
 
 const BRAND_ORANGE = '#f97316';
 const BRAND_DARK = '#0f172a';
@@ -91,7 +91,6 @@ const APPLICATION_CONCIERGE_RECOMMENDATION = {
   id: 'application-concierge',
   name: 'Ricerca lavoro automatizzata',
   emoji: '🎯',
-  url: directUrl(APPLICATION_CONCIERGE_PATH),
   interests: ['general', 'utility', 'jobs', 'articles'],
   copy: {
     it: { title: 'Automatizza la ricerca di lavoro in Svizzera', body: 'Troviamo posizioni compatibili e prepariamo candidature su misura. Una candidatura mirata può aumentare le probabilità di ottenere un colloquio. 39,99 € una tantum, senza rinnovo.', cta: 'Scopri il servizio →' },
@@ -212,6 +211,7 @@ export function pickNewsletterRecommendation({ locale, interest, campaign } = {}
     const c = APPLICATION_CONCIERGE_RECOMMENDATION.copy[loc];
     return {
       ...APPLICATION_CONCIERGE_RECOMMENDATION,
+      url: localizedUrl(APPLICATION_CONCIERGE_PATH, loc) + '/',
       title: c.title,
       body: c.body,
       cta: c.cta,

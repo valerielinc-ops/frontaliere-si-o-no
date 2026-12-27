@@ -106,6 +106,8 @@ jobs:
         # synthetic paths and does not scan changing production exports.
         # The generator and pruner validate their own input/output contracts
         # before this step.
+        env:
+          VITEST_PUBLICATION_SAFETY_MODE: '1'
         run: npx vitest run tests/search-console-compat.test.ts
 
       - name: Commit if changed

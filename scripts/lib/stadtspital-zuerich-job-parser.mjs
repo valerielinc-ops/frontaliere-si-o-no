@@ -210,7 +210,8 @@ async function fetchPage(url) {
  */
 async function fetchHospitalAdTexts(rows, delayMs, { publicationByRef, plainHttpOnly, ...browserFetchers }) {
   const refs = new Set(rows.map((r) => r.ref).filter(Boolean).map(String));
-  const current = await fetchCurrentIndexAdTexts(refs, delayMs, { publicationByRef });
+  const attemptedOfficialDetails = new Set();
+  const current = await fetchCurrentIndexAdTexts(refs, delayMs, { publicationByRef, attemptedOfficialDetails });
   if (plainHttpOnly) {
     if (!current) throw new Error('Stadtspital Zürich: the current official index gave no vacancy text (plain HTTP only)');
     return current.texts;
@@ -220,6 +221,7 @@ async function fetchHospitalAdTexts(rows, delayMs, { publicationByRef, plainHttp
     publicationByRef,
     detailRows: rows.filter((r) => wanted.has(String(r.ref || ''))),
     ...browserFetchers,
+    attemptedOfficialDetails,
   });
   if (!current) return chain(refs);
   const unread = new Set([...current.listed].filter((ref) => !current.texts.has(ref)));
@@ -227,6 +229,7 @@ async function fetchHospitalAdTexts(rows, delayMs, { publicationByRef, plainHttp
     try {
       for (const [ref, text] of await chain(unread)) current.texts.set(String(ref), text);
     } catch (err) {
+      if (err?.code === 'ZURICH_DETAIL_BUDGET') throw err;
       console.warn(`  ⚠️ ${unread.size} listed ad page(s) without text after the fallback chain — ${err?.message || err}`);
     }
   }

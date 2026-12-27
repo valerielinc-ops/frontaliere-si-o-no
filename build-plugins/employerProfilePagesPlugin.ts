@@ -1348,6 +1348,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             label: eocIdentity?.company ?? liveProfile.name,
             title,
             indexable,
+            activeJobs: liveActive,
             companyKey: eocIdentity?.companyKey ?? liveProfile.companyKey ?? null,
             ...(eocIdentity ? { attestedEocIdentity: true } : {}),
           });

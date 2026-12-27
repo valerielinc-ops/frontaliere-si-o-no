@@ -18,6 +18,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   fingerprintJob,
   getRegisteredSlug,
+  getRegisteredSlugForWrite,
   mergeAndDeduplicate,
   registerJobSlug,
   registryPinnedLocaleSlug,
@@ -272,7 +273,13 @@ describe('legacy Sozjobs widget registry migration (#15459)', () => {
       previousSlugs: ['historical-j1', 'previous-j1'],
     };
 
-    const matched = getRegisteredSlug(mapped, registry);
+    const original = structuredClone(mapped);
+    expect(getRegisteredSlug(mapped, registry)?.canonicalSlug).toBe('historical-j1');
+    expect(mapped).toEqual(original);
+    expect(registry[legacyKey]).toBeDefined();
+    expect(registry[fingerprintJob(mapped)]).toBeUndefined();
+
+    const matched = getRegisteredSlugForWrite(mapped, registry);
     expect(matched?.canonicalSlug).toBe('historical-j1');
     expect(mapped.previousSlugs).toEqual(expect.arrayContaining(['legacy-previous-j1']));
     expect(mapped.previousSlugsByLocale?.it).toEqual(expect.arrayContaining(['legacy-previous-it-j1']));

@@ -11,6 +11,7 @@
  *
  * Surface:
  *   recordSlugMutation({ jobId, locale, slug, action, source, reason? })
+ *   applyAttestedSlugOwnershipCorrection(job, correction)
  *   removePreviousSlugRoutes(job, routes, options?)
  *   replaceSlugRouteEverywhere(job, fromRoute, toRoute, options?)
  *   summarize()      → { total, captured, dropped, restored, capTrimmed, capExceeded, sources, jobs }
@@ -145,6 +146,56 @@ export function moveActiveLocaleSlug(job, locale, to, {
   }
   recordSlugMutation({ jobId: job.id || '<unkeyed>', locale, slug: from, action: 'drop', source, reason });
   return true;
+}
+
+/**
+ * Apply a source-posting correction after the caller has verified ownership.
+ * The replaced claims belong outside this job's active and historical URLs.
+ * @param {Record<string, any>} job
+ * @param {import('./slug-registry-corrections.mjs').SlugRegistryCorrection} correction
+ */
+export function applyAttestedSlugOwnershipCorrection(job, correction) {
+  const { locales } = correction;
+  const slots = Object.values(locales);
+  const matches = (slug, slot) => [slot.from].flat().includes(slug);
+  let changed = false;
+  const recordDrop = (slug, locale) => recordSlugMutation({
+    jobId: job.id || correction.key,
+    locale,
+    slug,
+    action: 'drop',
+    source: 'repairSourcePostingSlugOwnership',
+    reason: correction.reason,
+  });
+  const replacement = slots.find((slot) => matches(job.slug, slot));
+  if (replacement) {
+    recordDrop(job.slug, null);
+    job.slug = (locales.it || replacement).to;
+    changed = true;
+  }
+  for (const [locale, slot] of Object.entries(locales)) {
+    if (!matches(job.slugByLocale?.[locale], slot)) continue;
+    recordDrop(job.slugByLocale[locale], locale);
+    job.slugByLocale[locale] = slot.to;
+    changed = true;
+  }
+  const cleanHistory = (owner, key, locale) => {
+    const history = owner[key];
+    if (!Array.isArray(history)) return;
+    const clean = history.filter((slug) => {
+      if (!slots.some((slot) => matches(slug, slot))) return true;
+      recordDrop(slug, locale);
+      return false;
+    });
+    if (clean.length === history.length) return;
+    owner[key] = clean;
+    changed = true;
+  };
+  cleanHistory(job, 'previousSlugs', null);
+  for (const locale of Object.keys(job.previousSlugsByLocale || {})) {
+    cleanHistory(job.previousSlugsByLocale, locale, locale);
+  }
+  return changed;
 }
 
 /**

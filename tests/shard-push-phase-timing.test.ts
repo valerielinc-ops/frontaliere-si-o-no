@@ -63,7 +63,7 @@ describe('push-section-shard.sh phase timing', () => {
       expect(body.slice(next, next + 80), `marker after ${needle}`).toContain(`shard_phase ${marker}`);
     };
     after('cp -al "$dist_dir/$sub" "$stage_src/dist/$sub"', 'stage-source');
-    after('if git clone -q --depth 1 --filter=blob:none --no-checkout', 'clone-previous');
+    after('clone -q --depth 1 --filter=blob:none --no-checkout', 'clone-previous');
     after('cp -al "$stage_src/dist/$sub" "$stage/$sub"', 'overlay-copy');
     after('if ! section_tree_evaluate_and_apply "$section" "$loc" "$stage" "$sub" filesystem', 'tree-fanout');
     after('git add -A', 'git-add');
