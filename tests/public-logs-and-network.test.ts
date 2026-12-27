@@ -5,6 +5,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { redactAddresses } from '../scripts/lib/public-log-redaction.mjs';
 import { RECORD_APPLICATION_INTENT_URL } from '../services/functionsBase';
+import { incrementPublicCounter } from '../services/firestorePublicCounter';
 
 const ROOT = path.resolve(__dirname, '..');
 const GUARD = 'scripts/lib/public-log-redaction.mjs';
@@ -81,5 +82,11 @@ describe('addresses in workflow logs', () => {
 describe('test network', () => {
   it('never reaches a production function', async () => {
     await expect(fetch(RECORD_APPLICATION_INTENT_URL, { method: 'POST' })).rejects.toThrow('blocked in tests');
+  });
+
+  it('never writes a view counter into the production database', async () => {
+    // A collection the rules deny: if the guard ever lets this through, nothing is written.
+    await expect(incrementPublicCounter('test_guard_probe', 'probe', { lastViewed: new Date() }))
+      .rejects.toThrow('blocked in tests');
   });
 });

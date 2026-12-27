@@ -553,11 +553,11 @@ export function createRecoveryPlanReport(items) {
  * @param {Map<string, object>} bySuffixHash stableSlugHash(job) → unambiguous current owner in the selected scope
  * @returns {{ targetJob: object, skip: boolean, redirected: boolean }}
  */
-export function resolveRecoveryTarget(job, slug, bySuffixHash) {
+export function resolveRecoveryTarget(job, slug, bySuffixHash, precomputedHash = undefined) {
   const m = HASH_TAIL_RE.exec(String(slug || ''));
   if (!m) return { targetJob: job, skip: false, redirected: false };
   const tail = m[1];
-  const ownHash = stableSlugHash(job);
+  const ownHash = precomputedHash === undefined ? stableSlugHash(job) : precomputedHash;
   if (!ownHash || tail === ownHash) return { targetJob: job, skip: false, redirected: false };
   const owner = bySuffixHash.get(tail);
   if (owner && owner !== job) {

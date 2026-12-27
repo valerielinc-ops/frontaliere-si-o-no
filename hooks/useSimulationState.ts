@@ -73,7 +73,9 @@ export const SEO_LANDING_PRESETS: Record<SeoLandingId, Partial<SimulationInputs>
 export interface SimulationState {
  inputs: SimulationInputs;
  setInputs: Dispatch<SetStateAction<SimulationInputs>>;
- /** Come setInputs, per la precompilazione dal profilo: da lì, in questa visita, il browser non salva. */
+ /** Come setInputs, per i cambi che la persona non ha chiesto (cambio, profilo): nessun evento di conversione e niente da salvare. */
+ setInputsAutomatic: Dispatch<SetStateAction<SimulationInputs>>;
+ /** Come setInputsAutomatic, per la precompilazione dal profilo: da lì, in questa visita, il browser non salva. */
  applyProfileInputs: Dispatch<SetStateAction<SimulationInputs>>;
  result: SimulationResult | null;
  setResult: Dispatch<SetStateAction<SimulationResult | null>>;
@@ -81,7 +83,13 @@ export interface SimulationState {
  urlHydrated: MutableRefObject<boolean>;
 }
 
-export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingId | null): SimulationState {
+export function useSimulationState(
+ activeTab: ActiveTab,
+ seoLanding: SeoLandingId | null,
+ // Whether this screen shows the result. Where it does not, the calculation
+ // service and its tariff tables stay unloaded.
+ resultNeeded: boolean = activeTab === 'calculator',
+): SimulationState {
  // Restore what this browser remembers, unless the page or the link brings its
  // own figures: an SEO landing preset or shared URL params always start from
  // the defaults.
@@ -102,6 +110,13 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  const hasHydrated = useRef(false);
  const initialCalcDone = useRef(false);
  const initialCalcInFlight = useRef(false);
+ const calculationRequested = useRef(false);
+ // Retry of the effect run now on screen: a calculation still in flight can fail
+ // after the visitor has left the calculator and come back.
+ const retryInitialCalcRef = useRef<() => void>(() => {});
+ // True once a render had no use for the result: the initial calculation is
+ // then run on the way into a screen that shows it, not at first load.
+ const openedWithoutResult = useRef(false);
  const landingAppliedRef = useRef<SeoLandingId | null>(null);
  // True when the next inputs change should be attributed to a user action.
  // Stays false for URL hydration, SEO preset prefill, and the deferred initial
@@ -116,6 +131,7 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  // funnel events. Internal call sites that auto-recalc on hydration /
  // preset / first-interaction pass false to avoid inflating `calculate`.
  const handleCalculate = useCallback(async (userInitiated = true) => {
+ calculationRequested.current = true;
  if (userInitiated) {
  // INP: a user change (preset tap, keystroke, "Calcola") reaches this
  // effect in the same task as the tap, and the calculation, the analytics
@@ -217,7 +233,14 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  // work) mounts the result area while the user is still at the top in the
  // vast majority of sessions, so the growth happens below the fold where
  // layout shifts don't count.
+ // Only where the result is shown: it used to run on every page of the site and
+ // downloaded the withholding tariffs with it.
  useEffect(() => {
+ if (!resultNeeded) {
+  openedWithoutResult.current = true;
+  return;
+ }
+ if (initialCalcDone.current) return;
  let idleId: number | undefined;
  let fallbackTimer: number | undefined;
  let retryTimer: number | undefined;
@@ -238,6 +261,7 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
    runInitialCalc();
   }, INITIAL_CALCULATION_RETRY_DELAY_MS);
  };
+ retryInitialCalcRef.current = scheduleRetry;
 
  const runInitialCalc = () => {
  if (cancelled || initialCalcDone.current || initialCalcInFlight.current) return;
@@ -258,30 +282,35 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
   })
   .catch((e) => {
    reportCaughtError(e, 'simulation.initialCalc');
-   scheduleRetry();
+   retryInitialCalcRef.current();
   })
   .finally(() => {
    initialCalcInFlight.current = false;
   });
  };
- if (typeof requestIdleCallback === 'function') {
- idleId = requestIdleCallback(runInitialCalc, { timeout: INITIAL_CALCULATION_TIMEOUT_MS });
+ if (openedWithoutResult.current) {
+  // Coming from another section: the visitor is already waiting for the figures.
+  runInitialCalc();
+ } else {
+  if (typeof requestIdleCallback === 'function') {
+   idleId = requestIdleCallback(runInitialCalc, { timeout: INITIAL_CALCULATION_TIMEOUT_MS });
+  }
+  // requestIdleCallback is not guaranteed to run in every browser/runtime
+  // (and can be throttled in background tabs), so keep an independent hard
+  // deadline instead of making the initial result depend on it exclusively.
+  fallbackTimer = window.setTimeout(runInitialCalc, INITIAL_CALCULATION_TIMEOUT_MS);
  }
- // requestIdleCallback is not guaranteed to run in every browser/runtime
- // (and can be throttled in background tabs), so keep an independent hard
- // deadline instead of making the initial result depend on it exclusively.
- fallbackTimer = window.setTimeout(runInitialCalc, INITIAL_CALCULATION_TIMEOUT_MS);
  return () => {
  cancelled = true;
  if (idleId !== undefined && typeof cancelIdleCallback === 'function') cancelIdleCallback(idleId);
  clearFallbackTimer();
  if (retryTimer !== undefined) clearTimeout(retryTimer);
  };
- }, []);
+ }, [resultNeeded]);
 
  // Auto-recalculate when inputs change (skip first mount — handled above).
  // Only attribute to user when the prior setInputs was a real user input
- // change (nextRecalcIsUser flipped by handleUserInputChange below).
+ // change (nextRecalcIsUser flipped by setInputsUser below).
  useEffect(() => {
  if (!hasHydrated.current) {
  hasHydrated.current = true;
@@ -289,6 +318,9 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  }
  const userInitiated = nextRecalcIsUser.current;
  nextRecalcIsUser.current = false;
+ // No result asked for yet and none on screen: the initial calculation will
+ // start from these inputs when the calculator opens.
+ if (!resultNeeded && !calculationRequested.current) return;
  // Fire-and-forget from an effect — same unhandled-rejection risk as
  // runInitialCalc above, so the same catch applies here.
  handleCalculate(userInitiated).catch((e) => reportCaughtError(e, 'simulation.autoRecalc'));
@@ -311,10 +343,16 @@ export function useSimulationState(activeTab: ActiveTab, seoLanding: SeoLandingI
  });
  }, []);
 
+ // For what changes without a gesture (exchange rate, profile): the result
+ // follows, but it is not a calculation the visitor asked for.
+ const setInputsAutomatic: SimulationState['setInputs'] = useCallback((next) => {
+  setInputs(prev => withDerivedHousehold(prev, typeof next === 'function' ? next(prev) : next));
+ }, []);
+
  const applyProfileInputs: SimulationState['setInputs'] = useCallback((next) => {
   prefilledFromProfile.current = true;
-  setInputsUser(next);
- }, [setInputsUser]);
+  setInputsAutomatic(next);
+ }, [setInputsAutomatic]);
 
- return { inputs, setInputs: setInputsUser, applyProfileInputs, result, setResult, handleCalculate, urlHydrated };
+ return { inputs, setInputs: setInputsUser, setInputsAutomatic, applyProfileInputs, result, setResult, handleCalculate, urlHydrated };
 }

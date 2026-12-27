@@ -27,6 +27,7 @@ import {
   INTERACTION_MATCH_TOLERANCE_MS,
   buildCwvAttributionEvent,
   getRecordedInteractions,
+  installInteractionRecorder,
   recordInteraction,
   resetRecordedInteractions,
   type CwvAttributionParams,
@@ -336,6 +337,21 @@ describe('webVitals wiring', () => {
     expect(mocks.log.mock.calls.map(([eventName]) => eventName)).toEqual(['web_vitals']);
   });
 
+  it('logs the TTFB diagnosis next to web_vitals for a slow first byte', async () => {
+    await reportThrough({
+      name: 'TTFB', value: 1400, rating: 'poor', id: 'v5-ttfb', navigationType: 'navigate',
+      attribution: {
+        waitingDuration: 900,
+        requestDuration: 200,
+        navigationEntry: { name: 'https://frontaliereticino.ch/?ac=synthetic-code', serverTiming: [{ name: 'fte-cache', description: 'miss' }] },
+      },
+    });
+    await vi.waitFor(() => expect(mocks.log).toHaveBeenCalledWith('ui_interaction', expect.anything()));
+    const [, params] = mocks.log.mock.calls.find(([eventName]) => eventName === 'ui_interaction')!;
+    expect(params).toMatchObject({ page: 'web_vitals_ttfb', component: 'miss', action: 'wait', metric_value: 1400 });
+    expect(JSON.stringify(params)).not.toContain('synthetic-code');
+  });
+
   it('logs neither event without analytics consent', async () => {
     mocks.granted.value = false;
     await reportThrough(cls('poor', footerShift()));
@@ -425,6 +441,21 @@ describe('INP target captured at interaction time (issue 20410)', () => {
     spyAll.mockRestore();
   });
 
+  it('installInteractionRecorder registers once and attributes a tap that precedes initWebVitals', async () => {
+    vi.resetModules();
+    const add = vi.spyOn(document, 'addEventListener');
+    const fresh = await import('@/services/webVitalsAttribution');
+    fresh.installInteractionRecorder();
+    fresh.installInteractionRecorder();
+    expect(add.mock.calls.map(([type]) => type).sort()).toEqual(['click', 'keydown', 'pointerdown']);
+    add.mockRestore();
+
+    const tap = new Event('pointerdown', { bubbles: true });
+    card().dispatchEvent(tap);
+    card().remove();
+    expect(fresh.buildCwvAttributionEvent(emptyTargetInp(tap.timeStamp))).toMatchObject({ component: 'main' });
+  });
+
   it('initWebVitals installs passive capture listeners for pointerdown, keydown and click', async () => {
     vi.resetModules();
     const add = vi.spyOn(document, 'addEventListener');
@@ -434,5 +465,49 @@ describe('INP target captured at interaction time (issue 20410)', () => {
     expect(registered.map(([type]) => type).sort()).toEqual(['click', 'keydown', 'pointerdown']);
     for (const [, , opts] of registered) expect((opts as AddEventListenerOptions).passive).toBe(true);
     add.mockRestore();
+  });
+});
+
+describe('INP longest script (plan item 2.6)', () => {
+  beforeEach(() => { mountPage(); resetRecordedInteractions(); });
+  afterEach(() => { document.body.innerHTML = ''; });
+
+  const withScript = (sourceURL: string | undefined, extra: Record<string, unknown> = {}) => inp('poor', {
+    interactionTarget: 'div#x',
+    interactionType: 'pointer',
+    longAnimationFrameEntries: [{}],
+    longestScript: sourceURL === undefined ? undefined : { entry: { sourceURL } },
+    ...extra,
+  });
+  const token = (sourceURL: string | undefined) => /\|js([\w-]+)$/.exec(buildCwvAttributionEvent(withScript(sourceURL))!.details)?.[1];
+
+  it('names the file or the host, never a path, a query or the URL', () => {
+    expect(token('https://cdn.frontaliereticino.ch/assets/vendor-react.js')).toBe('vendor-react');
+    expect(token('https://www.googletagmanager.com/gtag/js?id=G-SYNTHETIC')).toBe('googletagmanager');
+    expect(token('https://connect.facebook.net/en_US/fbevents.js')).toBe('fbevents');
+    expect(token('chrome-extension://abcdefgh/content.js')).toBe('extension');
+    expect(token('')).toBe('unnamed');
+    expect(token(undefined)).toBe('none');
+    // An inline script reports the document URL: only the label leaves the page.
+    const inline = buildCwvAttributionEvent(withScript(`${window.location.origin}/newsletter/?ne=candidate%40example.test&ac=synthetic-code`))!;
+    expect(inline.details).toMatch(/\|jsinline$/);
+    expect(JSON.stringify(inline)).not.toMatch(/candidate|synthetic-code|newsletter/);
+  });
+
+  it('adds nothing without a long animation frame, and never to CLS', () => {
+    expect(buildCwvAttributionEvent(withScript('https://x.test/a.js', { longAnimationFrameEntries: [] }))!.details)
+      .not.toContain('|js');
+    const clsEvent = buildCwvAttributionEvent(cls('poor', { ...footerShift(), longAnimationFrameEntries: [{}] }))!;
+    expect(clsEvent.details).not.toContain('|js');
+  });
+
+  it('keeps the token within the GA4 limit by shortening the selector', () => {
+    const event = buildCwvAttributionEvent(withScript('https://x.test/a-very-long-script-file-name.js', {
+      interactionTarget: `button.${'x'.repeat(200)}`,
+      inputDelay: 300,
+      loadState: 'complete',
+    }))!;
+    expect(event.details.length).toBeLessThanOrEqual(100);
+    expect(event.details).toMatch(/\|phin\|lsc\|jsa-very-long-scri$/);
   });
 });

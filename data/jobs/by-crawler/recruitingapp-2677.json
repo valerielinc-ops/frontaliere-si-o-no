@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-2677",
-  "assembledAt": "2026-12-26T10:19:49.842Z",
-  "runId": "179827561829971260",
+  "assembledAt": "2026-12-26T22:15:46.298Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "recruitingapp-2677-b1e84cb2af91",
@@ -34,12 +34,12 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:40.247Z",
+      "crawledAt": "2026-12-26T22:15:34.922Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "finance",
+      "category": "Altro",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -72,23 +72,23 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:21:34.826Z",
-      "salaryMin": 80500,
-      "salaryMax": 171500,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 80500,
-          "maxValue": 171500,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:19:40.247Z",
+      "validThrough": "2027-02-23T22:15:34.922Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -106,15 +106,15 @@
       "title": "Platform Engineer Banking Operations",
       "titleByLocale": {
         "it": "Platform Engineer Operazioni Bancarie",
-        "en": "Platform Engineer Banking Operations",
+        "en": "Platform Engineer, Banking Operations",
         "de": "Platform Engineer Banking Operations",
         "fr": "Ingénieur de plateforme Opérations bancaires"
       },
       "description": "Platform Engineer Banking Operations\n80-100% ◆ Eschen oder Zürich ◆ w / m / d\nIhre Rolle:\n• Sie stellen den stabilen Betrieb und die kontinuierliche Weiterentwicklung unserer containerisierten Bankenplattform sowie angebundener Avaloq- und Drittsysteme sicher (inkl. Release- und Incident-Management)\n• Sie bauen Monitoring und Logging mit Prometheus, Grafana und dem ELK Stack aus und erhöhen damit Transparenz, Verfügbarkeit und Betriebsqualität\n• Sie entwickeln CI/CD-Pipelines, automatisierte Deployments und Integrationstests mit GitLab, Argo CD und Infrastructure as Code weiter\n• Sie beraten Entwicklung, Betrieb und Fachbereiche und bringen technische Anforderungen in eine sichere, skalierbare und betreibbare Plattformarchitektur ein\nIhre Ausbildung und Erfahrung:\n• Abgeschlossene Informatikausbildung oder vergleichbare Qualifikation mit mehrjähriger Berufserfahrung im Plattform- oder Applikationsbetrieb\n• Praxis mit GitLab, Argo CD, CI/CD, sowie Erfahrung mit autom. Release- und Deploymentprozessen und Verständnis für Hochverfügbarkeit, Skalierung, Performance und Security\n• Fundierte Erfahrung mit OpenShift/Kubernetes und Kafka bzw. Event-Streaming/Messaging und Rest APIs - sowie mit Monitoring und Observability. Avaloq Know How ist ein Plus\nIhre Arbeitsweise:\n• Sie übernehmen Verantwortung, zeigen Eigeninitiative und arbeiten strukturiert und lösungsorientiert, sowie qualitätsbewusst.\n• Sie bringen Ihre Position klar ein, handeln kooperativ und erzielen tragfähige Lösungen mit unterschiedlichen Anspruchsgruppen\nIhr Team:\nSie arbeiten in einem erfahrenen und engagierten Team innerhalb von IT Application Operations. Das Team agiert an zwei Standorten (Eschen bzw. Zürich) und verantwortet zentrale Plattformen und Integrationskomponenten. Wir freuen uns, mit Ihnen unsere moderne Plattform gemeinsam weiterzuentwickeln.\nIhre Perspektive bei uns:\nDie LLB bietet Ihnen die Möglichkeit, ein technisch anspruchsvolles und abwechslungsreiches Aufgabenfeld aktiv mitzugestalten. Sie verbinden operativen Plattformbetrieb mit moderner Automatisierung, Observability und leisten damit einen direkten Beitrag zu Stabilität, Sicherheit und Weiterentwicklung unserer Bankenplattform.\nDabei können Sie Ihren breiten Erfahrungsschatz einbringen und sich fachlich kontinuierlich weiterentwickeln.\nSie sind dabei?\nNachfolgend finden Sie mehr zu uns als Arbeitgeberin und Thomas Kornexl (+423 236 95 02) aus dem HR Team beantwortet gerne Ihre Fragen.\nJetzt online bewerben\nDie LLB als Arbeitgeberin\nUnsere Benefits\nIhre Ansprechpartner",
       "descriptionByLocale": {
         "it": "Operazioni bancarie dell'ingegnere della piattaforma\n\n80-100% ◆ Eschen o Zurigo ◆ m/f/d\n\nIl tuo ruolo\n\n- Garantisci il funzionamento stabile e lo sviluppo continuo della nostra piattaforma bancaria containerizzata, nonché dei sistemi Avaloq e di terze parti collegati (inclusa la gestione dei rilasci e degli incidenti)\n- Espandi il monitoraggio e la registrazione con Prometheus, Grafana e lo stack ELK, aumentando così la trasparenza, la disponibilità e la qualità operativa\n- Svilupperai ulteriormente pipeline CI/CD, implementazioni automatizzate e test di integrazione con GitLab, Argo CD e Infrastructure as Code\n- Fornisci consulenza ai dipartimenti di sviluppo, operazioni e specialisti e integri i requisiti tecnici in un'architettura della piattaforma sicura, scalabile e operativa\n\nLa tua formazione ed esperienza\n\n- Formazione IT completata o qualifica comparabile con diversi anni di esperienza professionale nelle operazioni di piattaforma o applicazione\n- Esercitazioni con GitLab, Argo CD, CI/CD, nonché esperienza con l'automazione. Processi di rilascio e distribuzione e comprensione di alta disponibilità, scalabilità, prestazioni e sicurezza\n- Esperienza approfondita con OpenShift/Kubernetes e Kafka o streaming/messaggistica di eventi e API Rest, nonché con monitoraggio e osservabilità. Il know-how di Avaloq è un vantaggio\n\nIl tuo modo di lavorare\n\n- Ti assumi la responsabilità, mostri iniziativa e lavori in modo strutturato e orientato alla soluzione, oltre ad essere attento alla qualità.\n- Presenti la tua posizione in modo chiaro, agisci in modo cooperativo e raggiungi soluzioni praticabili con diversi gruppi di stakeholder\n\nLa tua squadra\n\nLavorerai in un team esperto e impegnato all'interno delle operazioni delle applicazioni IT. Il team opera in due sedi (Eschen e Zurigo) ed è responsabile delle piattaforme centrali e dei componenti di integrazione. Non vediamo l'ora di sviluppare ulteriormente la nostra moderna piattaforma insieme a voi.\n\nLa tua prospettiva con noi\n\nIl LLB ti offre l'opportunità di plasmare attivamente un campo di compiti tecnicamente impegnativo e vario. Combinate le operazioni della piattaforma operativa con l'automazione e l'osservabilità moderne e fornite così un contributo diretto alla stabilità, alla sicurezza e all'ulteriore sviluppo della nostra piattaforma bancaria.\n\nPuoi apportare il tuo ampio bagaglio di esperienza e sviluppare continuamente le tue capacità professionali.\n\nSei qui?\n\nDi seguito troverai maggiori informazioni su di noi come datore di lavoro e Thomas Kornexl (+423 236 95 02) del team Risorse umane sarà felice di rispondere alle tue domande.\n\n- Candidati online adesso\n- La LLB come datore di lavoro\n- I nostri vantaggi\n- Il tuo referente",
-        "en": "Platform Engineer Banking Operations\n80-100% ◆ Eschen or Zurich ◆ m/f/d\nHer role:\n• They ensure the stable operation and continuous development of our containerized banking platform as well as connected Avaloq and third-party systems (including release and incident management)\n• They extend monitoring and logging with Prometheus, Grafana and the ELKStack, thus increasing transparency, availability and operational quality\n• They continue to develop CI/CD-Pipelines, automated deployments and integration tests with GitLab, Argo CD and Infrastructure as Code\n• They advise development, operation and specialist areas and bring technical requirements into a secure, scalable and manageable platform architecture\nYour training and experience:\n• Completed computer training or comparable qualification with multi-year professional experience in platform or application operation\n• Practice with GitLab, Argo CD, CI/CD, as well as experience with autom. release and deployment processes and understanding for high availability, scaling, performance and security\n• Well-founded experience with OpenShift/Kirnetes and Kafka, event streaming/messaging and rest APIs - as well as monitoring and visibility. Avaloq Know How is a plus\nYour way of working:\n• They take responsibility, show initiative and work in a structured and solution-oriented manner, as well as in a quality-conscious manner.\n• You clearly put your position in place, act cooperatively and achieve viable solutions with different stakeholders\nYour team:\nYou work in an experienced and committed team within IT Application Operations. The team operates at two locations (Eschen and Zurich) and is responsible for central platforms and integration components. We are pleased to be able to develop our modern platform together with you.\nYour perspective with us:\nLLB offers you the opportunity to actively shape a technically demanding and varied field of work. They combine operational platform operation with modern automation, visibility and thus make a direct contribution to the stability, security and further development of our banking platform.\nYou can contribute your wide range of experience and continuously develop your professional skills.\nYou're in?\nBelow you will find more information about us as an employer and Thomas Kornexl (+423 236 95 02) from the HR team will be happy to answer your questions.\nApply online now\nThe LLL as an employer\nOurs\nYour contacts",
-        "de": "Platform Engineer Banking Operations\n80-100% ◆ Eschen oder Zürich ◆ w / m / d\nIhre Rolle:\n• Sie stellen den stabilen Betrieb und die kontinuierliche Weiterentwicklung unserer containerisierten Bankenplattform sowie angebundener Avaloq- und Drittsysteme sicher (inkl. Release- und Incident-Management)\n• Sie bauen Monitoring und Logging mit Prometheus, Grafana und dem ELK Stack aus und erhöhen damit Transparenz, Verfügbarkeit und Betriebsqualität\n• Sie entwickeln CI/CD-Pipelines, automatisierte Deployments und Integrationstests mit GitLab, Argo CD und Infrastructure as Code weiter\n• Sie beraten Entwicklung, Betrieb und Fachbereiche und bringen technische Anforderungen in eine sichere, skalierbare und betreibbare Plattformarchitektur ein\nIhre Ausbildung und Erfahrung:\n• Abgeschlossene Informatikausbildung oder vergleichbare Qualifikation mit mehrjähriger Berufserfahrung im Plattform- oder Applikationsbetrieb\n• Praxis mit GitLab, Argo CD, CI/CD, sowie Erfahrung mit autom. Release- und Deploymentprozessen und Verständnis für Hochverfügbarkeit, Skalierung, Performance und Security\n• Fundierte Erfahrung mit OpenShift/Kubernetes und Kafka bzw. Event-Streaming/Messaging und Rest APIs - sowie mit Monitoring und Observability. Avaloq Know How ist ein Plus\nIhre Arbeitsweise:\n• Sie übernehmen Verantwortung, zeigen Eigeninitiative und arbeiten strukturiert und lösungsorientiert, sowie qualitätsbewusst.\n• Sie bringen Ihre Position klar ein, handeln kooperativ und erzielen tragfähige Lösungen mit unterschiedlichen Anspruchsgruppen\nIhr Team:\nSie arbeiten in einem erfahrenen und engagierten Team innerhalb von IT Application Operations. Das Team agiert an zwei Standorten (Eschen bzw. Zürich) und verantwortet zentrale Plattformen und Integrationskomponenten. Wir freuen uns, mit Ihnen unsere moderne Plattform gemeinsam weiterzuentwickeln.\nIhre Perspektive bei uns:\nDie LLB bietet Ihnen die Möglichkeit, ein technisch anspruchsvolles und abwechslungsreiches Aufgabenfeld aktiv mitzugestalten. Sie verbinden operativen Plattformbetrieb mit moderner Automatisierung, Observability und leisten damit einen direkten Beitrag zu Stabilität, Sicherheit und Weiterentwicklung unserer Bankenplattform.\nDabei können Sie Ihren breiten Erfahrungsschatz einbringen und sich fachlich kontinuierlich weiterentwickeln.\nSie sind dabei?\nNachfolgend finden Sie mehr zu uns als Arbeitgeberin und Thomas Kornexl (+423 236 95 02) aus dem HR Team beantwortet gerne Ihre Fragen.\nJetzt online bewerben\nDie LLB als Arbeitgeberin\nUnsere Benefits\nIhre Ansprechpartner",
+        "en": "Description\nPlatform Engineer, Banking Operations\n80-100% ◆ Eschen or Zurich ◆ m/f/d\n\nYour team:\nYou work in an experienced and committed team within IT Application Operations. The team operates at two locations (Eschen and Zurich) and is responsible for central platforms and integration components. We are pleased to be able to develop our modern platform together with you.\n\nResponsibilities\n- They ensure the stable operation and continuous development of our containerized banking platform as well as connected Avaloq and third-party systems (including release and incident management)\n- They extend monitoring and logging with Prometheus, Grafana and the ELKStack, thus increasing transparency, availability and operational quality\n- They continue to develop CI/CD-Pipelines, automated deployments and integration tests with GitLab, Argo CD and Infrastructure as Code\n- They advise development, operation and specialist areas and bring technical requirements into a secure, scalable and manageable platform architecture\n\nRequirements\n- Completed computer training or comparable qualification with multi-year professional experience in platform or application operation\n- Practice with GitLab, Argo CD, CI/CD, as well as experience with autom. release and deployment processes and understanding for high availability, scaling, performance and security\n- Well-founded experience with OpenShift/Kirnetes and Kafka, event streaming/messaging and rest APIs - as well as monitoring and visibility. Avaloq Know How is a plus\n- They take responsibility, show initiative and work in a structured and solution-oriented manner, as well as in a quality-conscious manner.\n- You clearly put your position in place, act cooperatively and achieve viable solutions with different stakeholders\n\nWe offer\n- LLB offers you the opportunity to actively shape a technically demanding and varied field of work. They combine operational platform operation with modern automation, visibility and thus make a direct contribution to the stability, security and further development of our banking platform.\n- You can contribute your wide range of experience and continuously develop your professional skills.\n- Ours\n\nContact\n- Thomas Kornexl (+423 236 95 02) from the HR team will be happy to answer your questions.\n- Apply online now\n- The LLL as an employer\n- Your contacts",
+        "de": "## Beschreibung\nPlatform Engineer Banking Operations  \n80-100% ◆ Eschen oder Zürich ◆ w / m / d  \n\nIhr Team:  \nSie arbeiten in einem erfahrenen und engagierten Team innerhalb von IT Application Operations. Das Team agiert an zwei Standorten (Eschen bzw. Zürich) und verantwortet zentrale Plattformen und Integrationskomponenten. Wir freuen uns, mit Ihnen unsere moderne Plattform gemeinsam weiterzuentwickeln.\n\n## Aufgaben\n- Sie stellen den stabilen Betrieb und die kontinuierliche Weiterentwicklung unserer containerisierten Bankenplattform sowie angebundener Avaloq- und Drittsysteme sicher (inkl. Release- und Incident-Management)\n- Sie bauen Monitoring und Logging mit Prometheus, Grafana und dem ELK Stack aus und erhöhen damit Transparenz, Verfügbarkeit und Betriebsqualität\n- Sie entwickeln CI/CD-Pipelines, automatisierte Deployments und Integrationstests mit GitLab, Argo CD und Infrastructure as Code weiter\n- Sie beraten Entwicklung, Betrieb und Fachbereiche und bringen technische Anforderungen in eine sichere, skalierbare und betreibbare Plattformarchitektur ein\n\n## Anforderungen\n- Abgeschlossene Informatikausbildung oder vergleichbare Qualifikation mit mehrjähriger Berufserfahrung im Plattform- oder Applikationsbetrieb\n- Praxis mit GitLab, Argo CD, CI/CD, sowie Erfahrung mit autom. Release- und Deploymentprozessen und Verständnis für Hochverfügbarkeit, Skalierung, Performance und Security\n- Fundierte Erfahrung mit OpenShift/Kubernetes und Kafka bzw. Event-Streaming/Messaging und Rest APIs - sowie mit Monitoring und Observability. Avaloq Know How ist ein Plus\n- Sie übernehmen Verantwortung, zeigen Eigeninitiative und arbeiten strukturiert und lösungsorientiert, sowie qualitätsbewusst.\n- Sie bringen Ihre Position klar ein, handeln kooperativ und erzielen tragfähige Lösungen mit unterschiedlichen Anspruchsgruppen\n\n## Wir bieten\n- Die LLB bietet Ihnen die Möglichkeit, ein technisch anspruchsvolles und abwechslungsreiches Aufgabenfeld aktiv mitzugestalten. Sie verbinden operativen Plattformbetrieb mit moderner Automatisierung, Observability und leisten damit einen direkten Beitrag zu Stabilität, Sicherheit und Weiterentwicklung unserer Bankenplattform.\n- Dabei können Sie Ihren breiten Erfahrungsschatz einbringen und sich fachlich kontinuierlich weiterentwickeln.\n- Unsere Benefits\n\n## Kontakt\n- Thomas Kornexl (+423 236 95 02) aus dem HR Team beantwortet gerne Ihre Fragen.\n- Jetzt online bewerben\n- Die LLB als Arbeitgeberin\n- Ihre Ansprechpartner",
         "fr": "Ingénieur Plateforme Opérations Bancaires\n\n80-100% ◆ Eschen ou Zurich ◆ h/f/d\n\nVotre rôle\n\n- Vous assurez le fonctionnement stable et le développement continu de notre plateforme bancaire conteneurisée ainsi que des systèmes connectés Avaloq et tiers (y compris la gestion des releases et des incidents)\n- Vous développez la surveillance et la journalisation avec Prometheus, Grafana et la pile ELK, augmentant ainsi la transparence, la disponibilité et la qualité opérationnelle\n- Vous développerez davantage les pipelines CI/CD, les déploiements automatisés et les tests d'intégration avec GitLab, Argo CD et Infrastructure as Code.\n- Vous conseillez les départements de développement, d'exploitation et spécialisés et intégrez les exigences techniques dans une architecture de plateforme sécurisée, évolutive et exploitable.\n\nVotre formation et votre expérience\n\n- Formation informatique complétée ou qualification comparable avec plusieurs années d'expérience professionnelle dans les opérations de plateforme ou d'application\n- Pratique avec GitLab, Argo CD, CI/CD, ainsi qu'une expérience en automatisation. Processus de publication et de déploiement et compréhension de la haute disponibilité, de l'évolutivité, des performances et de la sécurité\n- Expérience approfondie avec OpenShift/Kubernetes et Kafka ou avec les API de streaming/messagerie d'événements et Rest - ainsi qu'avec la surveillance et l'observabilité. Le savoir-faire Avaloq est un plus\n\nVotre façon de travailler\n\n- Vous prenez des responsabilités, faites preuve d'initiative et travaillez de manière structurée et orientée vers les solutions, tout en étant soucieux de la qualité.\n- Vous présentez clairement votre position, agissez en coopération et parvenez à des solutions viables avec différents groupes de parties prenantes.\n\nVotre équipe\n\nVous travaillerez au sein d’une équipe expérimentée et engagée au sein des opérations d’applications informatiques. L'équipe opère sur deux sites (Eschen et Zurich) et est responsable des plates-formes centrales et des composants d'intégration. Nous sommes impatients de développer davantage notre plateforme moderne avec vous.\n\nVotre point de vue avec nous\n\nLe LLB vous offre la possibilité de façonner activement un domaine de tâches techniquement exigeant et varié. Vous combinez les opérations opérationnelles de la plateforme avec une automatisation et une observabilité modernes et apportez ainsi une contribution directe à la stabilité, à la sécurité et au développement futur de notre plateforme bancaire.\n\nVous pouvez apporter votre vaste expérience et développer continuellement vos compétences professionnelles.\n\nEs-tu là?\n\nCi-dessous, vous en apprendrez davantage sur nous en tant qu'employeur et Thomas Kornexl (+423 236 95 02) de l'équipe RH se fera un plaisir de répondre à vos questions.\n\n- Postulez en ligne maintenant\n- Le LLB en tant qu'employeur\n- Nos avantages\n- Votre personne de contact"
       },
       "location": "Eschen oder Zürich",
@@ -122,7 +122,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:39.945Z",
+      "crawledAt": "2026-12-26T22:15:34.620Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -203,8 +203,9 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:19:39.945Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-02-25T22:15:34.620Z",
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "recruitingapp-2677-63bacefcb175",
@@ -237,7 +238,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2034/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:39.643Z",
+      "crawledAt": "2026-12-26T22:15:34.317Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -291,7 +292,7 @@
       "postalCode": "7320",
       "streetAddress": "Sargans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:19:39.643Z",
+      "validThrough": "2027-03-19T22:15:34.317Z",
       "validThroughSource": "last-observed-window"
     }
   ]

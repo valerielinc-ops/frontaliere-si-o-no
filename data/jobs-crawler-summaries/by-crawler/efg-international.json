@@ -1,130 +1,20 @@
 {
   "key": "efg-international",
   "label": "EFG",
-  "generatedAt": "2026-12-26T10:09:44.597Z",
+  "generatedAt": "2026-12-26T22:03:10.020Z",
   "total": 24,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 24,
-  "durationMs": 16816,
-  "avgDurationMs": 16816,
+  "durationMs": 16748,
+  "avgDurationMs": 16748,
   "durationHistory": [
-    16816
+    16748
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "efg-6456",
-      "slug": "responsabile-del-rischio-efg-international-ag-geneve",
-      "company": "EFG International AG",
-      "title": "Risk Manager",
-      "location": "Geneve",
-      "canton": "GE",
-      "category": "finance",
-      "contract": "permanent",
-      "currency": "CHF",
-      "featured": false,
-      "postedDate": "2026-08-14T16:10:22+00:00",
-      "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6456",
-      "source": "Oracle HCM API",
-      "sourceLang": "en",
-      "companyKey": "efg-international",
-      "companyDomain": "efginternational.com",
-      "canonicalContent": {
-        "byLocale": {
-          "en": {
-            "summary": [],
-            "responsibilities": [],
-            "requirements": [
-              "At least 5 years of experience as a Risk Manager or Auditor in a financial institution, a Swiss bank, or an audit firm in the relevant areas;",
-              "Excellent knowledge of the banking regulatory framework; experience in managing audits related to the above domains is a plus;",
-              "Strong understanding of financial instruments and operational technical aspects of banking;",
-              "Excellent command of Excel and proficiency in Microsoft Office tools;",
-              "Methodical, rigorous, and autonomous work approach;",
-              "Strong interpersonal skills and effective communication;",
-              "Fluency in French and English; German would be an asset;"
-            ],
-            "benefits": [
-              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement.",
-              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results.",
-              "<strong>Passionate</strong>: Being committed and striving for excellence.",
-              "<strong>Solution-driven</strong>: Focusing on client outcomes and treating clients fairly with a risk-aware mindset.",
-              "<strong>Partnership-oriented</strong>: Promoting collaboration and teamwork. Working together with an entrepreneurial spirit.<br>"
-            ],
-            "process": [],
-            "highlights": [
-              "At least 5 years of experience as a Risk Manager or Auditor in a financial institution, a Swiss bank, or an audit firm in the relevant areas;",
-              "Excellent knowledge of the banking regulatory framework; experience in managing audits related to the above domains is a plus;",
-              "Strong understanding of financial instruments and operational technical aspects of banking;",
-              "<strong>Accountability</strong>: Taking ownership for tasks and challenges, as well as seeking continuous improvement.",
-              "<strong>Hands-on</strong>: Being proactive to rapidly deliver high-quality results."
-            ],
-            "keywords": [
-              "At least 5 years of experience as a Risk Manager or Auditor in a financial institution",
-              "Excellent knowledge of the banking regulatory framework",
-              "Strong understanding of financial instruments and operational technical aspects of banking",
-              "Excellent command of Excel and proficiency in Microsoft Office tools",
-              "Methodical"
-            ],
-            "sections": [
-              {
-                "id": "company",
-                "heading": "Our Company",
-                "paragraphs": [
-                  "<br>EFG International is a global private banking group, offering private banking and asset management services. We serve clients in over 40 locations worldwide. EFG International offers a stimulating and dynamic work environment and strives to be an employer of choice.",
-                  "<br>EFG is committed to providing an equitable and inclusive working environment that is founded on the principle of mutual respect. Joining our team means experiencing a supportive environment, where your contributions are valued and recognised. We strongly believe that the diversity of our teams gives us a competitive advantage by fostering better decision-making and greater innovation.",
-                  "<br><strong>Our Purpose and Mission</strong>",
-                  "<br>Empowering entrepreneurial minds to create value – today and for the future.",
-                  "We are a private bank, offering personalised solutions on a global scale to private and institutional clients. Our sustainable success is based on our talents and on how we partner with our clients and communities to create lasting value.",
-                  "<br><span><strong>Job Description</strong></span>",
-                  "<span>As part of our talent pool, your profile will be reviewed for a variety of Risk opportunities as they become available. </span>",
-                  "<span><strong>Main Responsibilities</strong></span>",
-                  "Participate in the Second Line of Defense (SLOD) function by providing independent oversight of operational, market, and financial risks. Contribute to fostering a pragmatic and effective risk culture, while ensuring robust design and effectiveness of the control framework. You will work within a team of specialists and handle the following tasks:"
-                ],
-                "bullets": [
-                  "Independent controls of investment risks such as suitability and appropriateness: analyse portfolios by identifying concentrations and deviations from risk profiles; perform risk due diligence on specific products; monitor investment constraints for client portfolios and financial products (UCITS funds, certificates, life insurance, etc.);",
-                  "Independent oversight of operational risk controls, including IT security, transaction monitoring, fraud prevention, and key risk processes; execution of thematic reviews and deep-dive analyses on high-risk areas, and validation of control design and operating effectiveness;",
-                  "Management of direct financial risks such as balance sheet management risks (Treasury & ALM - liquidity and interest rates), credit risks arising from Lombard loans, guarantees, and the use of derivatives and margin-call products;",
-                  "Comprehensive management and independent monitoring of financial risks, including balance sheet risks (Treasury, ALM - liquidity and interest rate risk), credit risks (Lombard lending, guarantees), and risks related to derivatives and margin products, including regular challenge of methodologies, limits, and usage practices;",
-                  "Regulatory watch and impact analysis of regulatory developments in the context of risk management;",
-                  "Support and backup for the Head of Risk in preparing risk management reports, dashboards, and audits;",
-                  "Training and awareness for first-line control staff and promotion of a strong risk culture;"
-                ]
-              }
-            ],
-            "readingMinutes": 3
-          }
-        }
-      },
-      "crawledAt": "2026-10-27T09:22:17.154Z",
-      "addressLocality": "Geneve",
-      "addressCountry": "CH",
-      "datePosted": "2026-08-14T16:10:22+00:00",
-      "salaryMin": 85000,
-      "salaryMax": 180500,
-      "addressRegion": "GE",
-      "employmentType": "FULL_TIME",
-      "firstSeenAt": "2026-08-14T21:27:59.827Z",
-      "salarySource": "estimated",
-      "applyUrl": "https://www.efginternational.com/us/about/careers",
-      "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6456",
-      "postingDateSource": "reported",
-      "postalCode": "1201",
-      "streetAddress": "Geneve",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:24:23.836Z",
-      "validThroughSource": "build-clock-fallback",
-      "_qualityScore": 100,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 25,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "efg-6613",
@@ -212,7 +102,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.841Z",
+      "crawledAt": "2026-12-26T22:03:06.324Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "salaryMin": 49500,
@@ -223,7 +113,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T10:09:40.841Z",
+      "validThrough": "2027-02-24T22:03:06.324Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.234Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6613",
@@ -336,7 +226,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.839Z",
+      "crawledAt": "2026-12-26T22:03:06.322Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "salaryMin": 115500,
@@ -347,7 +237,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T10:09:40.839Z",
+      "validThrough": "2027-03-01T22:03:06.322Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.654Z",
       "experienceLevel": "senior",
@@ -396,7 +286,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.837Z",
+      "crawledAt": "2026-12-26T22:03:06.320Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 97500,
@@ -407,7 +297,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T10:09:40.837Z",
+      "validThrough": "2027-02-18T22:03:06.320Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:19:37.019Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6562",
@@ -457,7 +347,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.835Z",
+      "crawledAt": "2026-12-26T22:03:06.318Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -468,7 +358,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:09:40.835Z",
+      "validThrough": "2027-02-03T22:03:06.318Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-05T21:13:58.262Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6560",
@@ -518,7 +408,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.833Z",
+      "crawledAt": "2026-12-26T22:03:06.316Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 106000,
@@ -540,7 +430,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T10:09:40.833Z",
+      "validThrough": "2027-01-25T22:03:06.316Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T22:20:59.183Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6550",
@@ -589,7 +479,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.831Z",
+      "crawledAt": "2026-12-26T22:03:06.314Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 141500,
@@ -600,7 +490,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T10:09:40.831Z",
+      "validThrough": "2027-02-01T22:03:06.314Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.747Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6549",
@@ -650,7 +540,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.829Z",
+      "crawledAt": "2026-12-26T22:03:06.312Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 85000,
@@ -661,7 +551,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T10:09:40.829Z",
+      "validThrough": "2027-02-01T22:03:06.312Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.740Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6548",
@@ -711,7 +601,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.827Z",
+      "crawledAt": "2026-12-26T22:03:06.310Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -722,7 +612,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T10:09:40.827Z",
+      "validThrough": "2027-02-11T22:03:06.310Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.873Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6541",
@@ -772,7 +662,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.826Z",
+      "crawledAt": "2026-12-26T22:03:06.309Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -783,7 +673,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T10:09:40.826Z",
+      "validThrough": "2027-02-11T22:03:06.309Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.870Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6515",
@@ -833,7 +723,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.825Z",
+      "crawledAt": "2026-12-26T22:03:06.308Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -844,7 +734,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:09:40.825Z",
+      "validThrough": "2027-02-24T22:03:06.308Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.211Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6496",
@@ -891,7 +781,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.823Z",
+      "crawledAt": "2026-12-26T22:03:06.306Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-09-14T14:56:06+00:00",
@@ -907,7 +797,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:09:40.823Z",
+      "validThrough": "2027-01-25T22:03:06.306Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "_qualityScore": 99,
@@ -1034,7 +924,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.821Z",
+      "crawledAt": "2026-12-26T22:03:06.304Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-09-16T14:22:35+00:00",
@@ -1050,7 +940,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6436",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T10:09:40.821Z",
+      "validThrough": "2027-01-25T22:03:06.304Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 100,
@@ -1162,7 +1052,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.816Z",
+      "crawledAt": "2026-12-26T22:03:06.298Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 176500,
@@ -1184,7 +1074,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T10:09:40.816Z",
+      "validThrough": "2027-03-02T22:03:06.298Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.635Z",
       "experienceLevel": "senior",
@@ -1233,7 +1123,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.814Z",
+      "crawledAt": "2026-12-26T22:03:06.297Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 75500,
@@ -1244,7 +1134,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:09:40.814Z",
+      "validThrough": "2027-02-21T22:03:06.297Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:47.178Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6349",
@@ -1361,7 +1251,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.813Z",
+      "crawledAt": "2026-12-26T22:03:06.296Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-01-19T13:28:38+00:00",
@@ -1378,7 +1268,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6066",
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:09:40.813Z",
+      "validThrough": "2027-01-25T22:03:06.296Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 100,
@@ -1423,7 +1313,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.812Z",
+      "crawledAt": "2026-12-26T22:03:06.294Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-07-20T07:37:07+00:00",
@@ -1440,7 +1330,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6039",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T10:09:40.812Z",
+      "validThrough": "2027-01-25T22:03:06.294Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
       "_qualityScore": 97,
@@ -1558,7 +1448,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.809Z",
+      "crawledAt": "2026-12-26T22:03:06.291Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "sourceLang": "en",
@@ -1586,7 +1476,7 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T10:09:40.809Z",
+      "validThrough": "2027-01-25T22:03:06.291Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "_qualityScore": 100,
@@ -1695,7 +1585,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.807Z",
+      "crawledAt": "2026-12-26T22:03:06.289Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 106000,
@@ -1717,7 +1607,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T10:09:40.807Z",
+      "validThrough": "2027-03-18T22:03:06.289Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T01:04:49.546Z",
       "experienceLevel": "senior",
@@ -1826,7 +1716,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.805Z",
+      "crawledAt": "2026-12-26T22:03:06.286Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 76000,
@@ -1848,7 +1738,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T10:09:40.805Z",
+      "validThrough": "2027-03-15T22:03:06.286Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:50:03.050Z",
       "experienceLevel": "mid",
@@ -1897,7 +1787,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.801Z",
+      "crawledAt": "2026-12-26T22:03:06.283Z",
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "experienceLevel": "intern",
@@ -1909,7 +1799,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T10:09:40.801Z",
+      "validThrough": "2027-02-02T22:03:06.283Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-10T21:30:00.911Z",
       "_qualityScore": 99,
@@ -1957,7 +1847,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-26T10:09:40.798Z",
+      "crawledAt": "2026-12-26T22:03:06.280Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "salaryMin": 76000,
@@ -1979,7 +1869,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T10:09:40.798Z",
+      "validThrough": "2027-03-23T22:03:06.280Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T13:45:08.842Z",
       "_qualityScore": 99,
@@ -2185,5 +2075,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

@@ -82,6 +82,9 @@ function initializeAndTrackPageView(): void {
   }
 
   if (!pixelWindow.__ftMetaPixelInitialized) {
+    // No automatic click or metadata events (they cost 66-164 ms per tap): must precede `init`,
+    // as in META_PIXEL_LOADER_CONTENT.
+    fbq('set', 'autoConfig', false, META_PIXEL_ID);
     fbq('init', META_PIXEL_ID);
     pixelWindow.__ftMetaPixelInitialized = true;
   }

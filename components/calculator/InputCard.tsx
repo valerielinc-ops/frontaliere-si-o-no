@@ -94,7 +94,7 @@ const SectionHeader = ({ title, icon: Icon, isOpen, onToggle, subtext, iconColor
 
 const StepperInput = ({ value, onChange, min = 0, max, label, icon: Icon, iconColor ="text-muted", tooltip, inputId }: any) => (
  <div className="space-y-2 min-w-0">
- {label && <label htmlFor={inputId} className="text-sm font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 min-h-4">{Icon && <Icon size={12} className={`${iconColor} shrink-0`}/>} <span className="truncate">{label}</span> {tooltip && <InfoTooltip text={tooltip} />}</label>}
+ {label && <label htmlFor={inputId} className="text-sm font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 min-h-4">{Icon && <Icon size={12} className={`${iconColor} shrink-0`}/>} <span className="min-w-0">{label}</span> {tooltip && <InfoTooltip text={tooltip} />}</label>}
  <div className="flex items-center bg-surface-alt border border-edge rounded-xl overflow-hidden h-12 shadow-sm focus-within:ring-2 focus-within:ring-accent/20 focus-within:border-accent transition-[color,border-color,box-shadow]">
  <button 
  onClick={() => onChange(Math.max(min, value - 1))}
@@ -193,6 +193,24 @@ const TechInput: React.FC<{
  </div>
  );
 };
+
+// Il nome di una spesa va a capo: in un input di una riga le voci lunghe
+// («Miete/Hypothek (variiert nach Haushaltsgröße)») restavano tagliate a 320-390 px.
+// La copia invisibile in ::after dà alla casella l'altezza del testo: deve avere
+// gli stessi caratteri, compreso il minimo di 16 px sotto i 768 px (index.css).
+const ExpenseNameField = ({ value, onChange, ariaLabel }: { value: string; onChange: (value: string) => void; ariaLabel: string }) => (
+ <div data-value={value} className="grid flex-1 min-w-0 after:invisible after:[grid-area:1/1] after:content-[attr(data-value)] after:whitespace-pre-wrap after:break-words after:border after:px-1.5 sm:after:px-2 after:py-2 after:text-xs max-md:after:text-base after:leading-snug after:font-bold">
+ <textarea
+ rows={1}
+ value={value}
+ onChange={e => onChange(e.target.value.replace(/\n/g, ' '))}
+ onKeyDown={e => { if (e.key === 'Enter') e.preventDefault(); }}
+ className="[grid-area:1/1] w-full min-w-0 resize-none overflow-hidden break-words bg-surface-alt border border-edge rounded-lg px-1.5 sm:px-2 py-2 text-xs leading-snug font-bold outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20 transition-colors"
+ title={value}
+ aria-label={ariaLabel}
+ />
+ </div>
+);
 
 const SALARY_MIN = 0;
 const SALARY_MAX = 1_000_000;
@@ -649,11 +667,11 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  </div>
 
  {/* Demographics Grid */}
- <div className="grid grid-cols-2 gap-4 items-end">
+ <div className="grid grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))] gap-4 items-end">
  <StepperInput inputId="input-age" label={t('input.age')} value={inputs.age} onChange={(v: number) => handleChange('age', v)} min={18} max={99} icon={User} iconColor="text-accent" tooltip={t('input.ageTooltip')} />
  {/* Marital Status */}
  <div className="space-y-1.5">
- <label htmlFor="maritalStatus" className="text-sm font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 h-4">
+ <label htmlFor="maritalStatus" className="text-sm font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 min-h-4">
  <Heart size={12} className="text-danger"/> {t('input.maritalStatus')}
  <InfoTooltip text={t('input.maritalStatusTooltip')} />
  </label>
@@ -662,7 +680,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  id="maritalStatus"
  value={inputs.maritalStatus} 
  onChange={(e) => handleChange('maritalStatus', e.target.value)}
- className="w-full h-12 pl-3 pr-8 bg-surface-alt border border-edge rounded-xl text-sm font-bold uppercase appearance-none outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/10 transition-[color,border-color,box-shadow] cursor-pointer text-body"
+ className="w-full h-12 pl-3 pr-8 bg-surface-alt border border-edge rounded-xl text-sm font-bold appearance-none outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/10 transition-[color,border-color,box-shadow] cursor-pointer text-body"
  >
  <option value="SINGLE">{t('input.single')}</option>
  <option value="MARRIED">{t('input.married')}</option>
@@ -739,7 +757,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  <div className="bg-surface rounded-2xl border border-edge shadow-sm p-5 space-y-5">
  <h3 className="text-sm font-bold text-subtle uppercase tracking-widest flex items-center gap-2"><Castle size={14} className="text-accent"/> {t('input.familyHealth')}</h3>
  
- <div className="grid grid-cols-2 gap-4">
+ <div className="grid grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))] gap-4 items-end">
  <StepperInput inputId="input-familyMembers" label={t('input.familyMembers')} value={inputs.familyMembers} onChange={(v: number) => handleChange('familyMembers', v)} min={1} max={20} icon={Users} iconColor="text-info" tooltip={t('input.familyMembersTooltip')} />
  <StepperInput inputId="input-children" label={t('input.dependentChildren')} value={inputs.children} onChange={(v: number) => handleChange('children', v)} min={0} max={20} icon={Baby} iconColor="text-danger" tooltip={t('input.childrenTooltip')} />
  </div>
@@ -761,7 +779,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  <ChevronDown size={14} className="absolute right-3 top-4 text-muted pointer-events-none" />
  </div>
  {effectiveOtherParentWork(inputs) === 'IT' && (
- <p className="text-xs text-subtle leading-relaxed">{t('calc.notes.familyAllowanceDifferential')}</p>
+ <p className="text-xs text-subtle leading-relaxed">{t('calc.notes.familyAllowanceHousehold')}</p>
  )}
  </div>
  )}
@@ -772,10 +790,10 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  <SectionHeader title={t('input.fixedExpenses')} icon={Receipt} isOpen={openSections.expenses} onToggle={() => toggleSection('expenses')} iconColor="text-info" />
  
  {openSections.expenses && (
- <div className="p-5 pt-0 space-y-6 animate-fade-in border-t border-edge mt-2 pt-4">
+ <div className="px-3 sm:px-5 pb-5 pt-4 space-y-6 animate-fade-in border-t border-edge mt-2">
  {/* Switzerland Expenses */}
  <div className="space-y-3">
- <div className="flex items-center justify-between gap-2">
+ <div className="flex flex-wrap items-center justify-between gap-2">
  <div className="flex items-center gap-2">
  <div className="text-sm font-bold text-accent uppercase flex items-center gap-1.5">
  <Home size={12}/> {t('input.liveInCH')}
@@ -819,20 +837,17 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  </div>
  )}
 
- <div className="space-y-2">
+ <div className="space-y-2 @container">
  {inputs.expensesCH.map(exp => (
- <div key={exp.id} className="flex gap-2 items-center group/exp animate-fade-in">
- <div className="flex items-center flex-1 min-w-0">
- <input 
- type="text" 
- value={t(exp.label)} 
- onChange={e => updateExpense('CH', exp.id, { label: e.target.value })} 
- className="flex-1 min-w-0 bg-surface-alt border border-edge rounded-lg px-2 py-2 text-xs font-bold outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20 transition-colors truncate"
- title={t(exp.label)}
- aria-label={t('input.expenseName') || 'Nome spesa CH'}
+ <div key={exp.id} className="flex flex-wrap gap-2 items-center justify-end group/exp animate-fade-in">
+ <div className="flex basis-full min-w-0 @[28rem]:basis-0 @[28rem]:grow">
+ <ExpenseNameField
+ value={t(exp.label)}
+ onChange={label => updateExpense('CH', exp.id, { label })}
+ ariaLabel={t('input.expenseName') || 'Nome spesa CH'}
  />
- {exp.tooltip && <InfoTooltip text={t(exp.tooltip)} />}
  </div>
+ {exp.tooltip && <InfoTooltip text={t(exp.tooltip)} />}
  <input type="number" inputMode="numeric" value={exp.amount || ''} onChange={e => updateExpense('CH', exp.id, { amount: Number(e.target.value) })} placeholder="0" aria-label={t('input.expenseAmount') || 'Importo spesa CH'} className="w-14 sm:w-16 bg-surface-alt border border-edge rounded-lg px-1 sm:px-2 py-2 text-xs font-mono font-bold outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20 text-right transition-colors" />
  <button onClick={() => updateExpense('CH', exp.id, { frequency: exp.frequency === 'MONTHLY' ? 'ANNUAL' : 'MONTHLY' })} className="px-1.5 sm:px-2 py-2 min-h-[44px] bg-surface-raised rounded-lg text-xs font-bold uppercase text-subtle w-10 sm:w-12 text-center hover:bg-surface-raised transition-colors flex-shrink-0" aria-label={t('input.toggleFrequency') || 'Cambia frequenza mensile/annuale'}>{exp.frequency === 'MONTHLY' ? '/m' : '/a'}</button>
  <button onClick={() => removeExpense('CH', exp.id)} className="p-2 sm:p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-muted hover:text-danger transition-colors flex-shrink-0" aria-label={t('input.removeExpense')}><X size={14}/></button>
@@ -844,7 +859,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  
  {/* Italy Expenses */}
  <div className="space-y-3">
- <div className="flex items-center justify-between gap-2">
+ <div className="flex flex-wrap items-center justify-between gap-2">
  <div className="flex items-center gap-2">
  <div className="text-sm font-bold text-danger uppercase flex items-center gap-1.5">
  <Car size={12}/> {t('input.liveInIT')}
@@ -888,20 +903,17 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  </div>
  )}
 
- <div className="space-y-2">
+ <div className="space-y-2 @container">
  {inputs.expensesIT.map(exp => (
- <div key={exp.id} className="flex gap-2 items-center group/exp animate-fade-in">
- <div className="flex items-center flex-1 min-w-0">
- <input 
- type="text" 
- value={t(exp.label)} 
- onChange={e => updateExpense('IT', exp.id, { label: e.target.value })} 
- className="flex-1 min-w-0 bg-surface-alt border border-edge rounded-lg px-2 py-2 text-xs font-bold outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20 transition-colors truncate"
- title={t(exp.label)}
- aria-label={t('input.expenseName') || 'Nome spesa IT'}
+ <div key={exp.id} className="flex flex-wrap gap-2 items-center justify-end group/exp animate-fade-in">
+ <div className="flex basis-full min-w-0 @[28rem]:basis-0 @[28rem]:grow">
+ <ExpenseNameField
+ value={t(exp.label)}
+ onChange={label => updateExpense('IT', exp.id, { label })}
+ ariaLabel={t('input.expenseName') || 'Nome spesa IT'}
  />
- {exp.tooltip && <InfoTooltip text={t(exp.tooltip)} />}
  </div>
+ {exp.tooltip && <InfoTooltip text={t(exp.tooltip)} />}
  <input type="number" inputMode="numeric" value={exp.amount || ''} onChange={e => updateExpense('IT', exp.id, { amount: Number(e.target.value) })} placeholder="0" aria-label={t('input.expenseAmount') || 'Importo spesa IT'} className="w-14 sm:w-16 bg-surface-alt border border-edge rounded-lg px-1 sm:px-2 py-2 text-xs font-mono font-bold outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20 text-right transition-colors" />
  <button onClick={() => updateExpense('IT', exp.id, { frequency: exp.frequency === 'MONTHLY' ? 'ANNUAL' : 'MONTHLY' })} className="px-1.5 sm:px-2 py-2 min-h-[44px] bg-surface-raised rounded-lg text-xs font-bold uppercase text-subtle w-10 sm:w-12 text-center hover:bg-surface-raised transition-colors flex-shrink-0" aria-label={t('input.toggleFrequency') || 'Cambia frequenza mensile/annuale'}>{exp.frequency === 'MONTHLY' ? '/m' : '/a'}</button>
  <button onClick={() => removeExpense('IT', exp.id)} className="p-2 sm:p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-muted hover:text-danger transition-colors flex-shrink-0" aria-label={t('input.removeExpense')}><X size={14}/></button>
@@ -920,9 +932,9 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  
  {openSections.settings && (
  <div className="p-5 pt-0 space-y-5 animate-fade-in border-t border-edge mt-2 pt-4">
- <div className="grid grid-cols-2 gap-4 items-end">
+ <div className="grid grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))] gap-4 items-end">
  <div className="space-y-2">
- <div className="flex justify-between items-center h-4">
+ <div className="flex flex-wrap justify-between items-center min-h-4">
  <label className="text-sm font-bold text-subtle uppercase flex items-center gap-1">
  <Coins size={10} className="text-warning" /> {t('input.exchangeRate')}
  <InfoTooltip text={t('input.exchangeRateTooltip')} />
@@ -946,7 +958,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  
  {/* Cassa Malati Moved Here */}
  <div className="space-y-2 pt-2">
- <label className="text-sm font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 h-4">
+ <label className="text-sm font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 min-h-4">
  <Bandage size={12} className="text-danger"/> {t('input.healthInsurance')}
  <InfoTooltip text={t('input.healthInsuranceTooltip')} />
  </label>
@@ -958,7 +970,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  
  {/* Wealth Tax (CH residents only) */}
  <div className="space-y-2 pt-2">
- <label className="text-sm font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 h-4">
+ <label className="text-sm font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 min-h-4">
  <Landmark size={12} className="text-success"/> {t('input.netWealth')}
  <InfoTooltip text={t('input.netWealthTooltip')} />
  </label>

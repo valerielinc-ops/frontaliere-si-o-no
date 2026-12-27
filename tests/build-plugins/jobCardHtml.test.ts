@@ -36,7 +36,7 @@ describe('jobCardHtml — save bookmark island', () => {
 
   it('emits the placeholder as a sibling of the link, never inside it', () => {
     const html = renderJobCardHtml({ ...baseJob, id: 'alten-1', slug: 'full-stack', category: 'it' }, { href, locale: 'it' });
-    expect(html).toContain('</a><span data-job-save="alten-1" data-slug="full-stack" data-company="ALTEN Switzerland" data-canton="TI" data-category="it"></span></article>');
+    expect(html).toContain('</a><span data-job-save="alten-1" data-slug="full-stack" data-company="ALTEN Switzerland" data-company-key="alten-switzerland" data-canton="TI" data-category="it"></span></article>');
   });
 
   it('escapes crawler text in the attributes', () => {

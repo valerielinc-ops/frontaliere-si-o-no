@@ -861,6 +861,60 @@ describe('delta push degli shard', () => {
     }
   }, 30_000);
 
+  it('la pubblicazione completa non cancella le pagine che il canale veloce ha aggiunto dopo i suoi dati', () => {
+    const scenario = createScenario('fast-added-pages');
+    const sectionTarget = {
+      script: PUSH_SECTION,
+      args: (current: Scenario) => ['ticino', 'en', current.dist],
+      deployKey: 'SHARD_TICINO_EN_DEPLOY_KEY',
+      label: 'section',
+    };
+    const publish = (version: string, pages: string[], mode: string, extra: Record<string, string> = {}) => {
+      writeSectionPayload(scenario, Object.fromEntries(pages.map((page) => [page, `<html>${page} ${version}</html>`])));
+      writeManifest(scenario, pages.map((page) => page), version, 'en/find-jobs-ticino');
+      const result = runPush(scenario, mode, { GITHUB_SHA: 'abcdef0123456789', ...extra }, sectionTarget);
+      expect(result.status, result.output).toBe(0);
+      return result;
+    };
+    const page = (name: string) => ticinoPhysicalPath(`en/find-jobs-ticino/${name}/index.html`);
+    const listed = () => (treeFiles(scenario.remote).includes('.shard-fast-added')
+      ? git(['-C', scenario.remote, 'show', 'main:.shard-fast-added']).split('\n').map((line) => line.split('\t')[1])
+      : []);
+    try {
+      publish('v1', ['old'], 'delta');
+      publish('v1', ['fresh'], 'fast-overlay', { SHARD_FAST_OVERLAY_ONLY: '1' });
+      expect(listed()).toEqual(['fresh/index.html']);
+
+      // A build whose data is older than the fast page: it renders neither it
+      // nor the page it really dropped.
+      // Through the full-rewrite path, the one that deleted the pages on 2026-12-27.
+      const next = publish('v2', ['other'], 'delta', { SHARD_DELTA_FULL_REWRITE_THRESHOLD: '0.01' });
+      expect(next.output).toContain('manifest delta selected full-rewrite fast path');
+      expect(next.output).toContain('delta indexed tree');
+      expect(next.output).toContain('kept 1 page(s) the fast lane added');
+      expect(treeFiles(scenario.remote)).toContain(page('fresh'));
+      expect(treeFiles(scenario.remote)).not.toContain(page('old'));
+      assertContent(scenario.remote, page('fresh'), '<html>fresh v1</html>');
+      expect(listed()).toEqual(['fresh/index.html']);
+
+      // The next build has it: the page is the build's again.
+      publish('v3', ['other', 'fresh'], 'delta');
+      assertContent(scenario.remote, page('fresh'), '<html>fresh v3</html>');
+      expect(listed()).toEqual([]);
+      publish('v4', ['other'], 'delta');
+      expect(treeFiles(scenario.remote)).not.toContain(page('fresh'));
+
+      // Past the window the list no longer holds a page.
+      publish('v4', ['stale'], 'fast-overlay', { SHARD_FAST_OVERLAY_ONLY: '1' });
+      injectRemoteFile(scenario, '.shard-fast-added', '1\tstale/index.html\n');
+      publish('v5', ['other'], 'delta');
+      expect(treeFiles(scenario.remote)).not.toContain(page('stale'));
+      expect(listed()).toEqual([]);
+    } finally {
+      rmSync(scenario.root, { recursive: true, force: true });
+    }
+  }, 90_000);
+
   it('applica add/change/delete sul remoto hash-v1 con lo stesso payload tree del full overlay', () => {
     const deltaScenario = createScenario('section-hash-delta');
     const fullScenario = createScenario('section-hash-full');

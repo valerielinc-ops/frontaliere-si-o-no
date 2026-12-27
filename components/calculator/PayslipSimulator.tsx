@@ -140,7 +140,7 @@ const InfoTooltip = ({ text }: { text: string }) => {
 
 const StepperInput = ({ value, onChange, min = 0, max, label, icon: Icon, iconColor ="text-muted", tooltip, inputId, ariaLabel }: any) => (
  <div className="space-y-2">
- {label && <label htmlFor={inputId} className="text-xs font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 h-4">{Icon && <Icon size={12} className={iconColor}/>} {label} {tooltip && <InfoTooltip text={tooltip} />}</label>}
+ {label && <label htmlFor={inputId} className="text-xs font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 min-h-4">{Icon && <Icon size={12} className={iconColor}/>} {label} {tooltip && <InfoTooltip text={tooltip} />}</label>}
  <div className="flex items-center bg-surface-alt border border-edge rounded-xl overflow-hidden h-12 shadow-sm focus-within:ring-2 focus-within:ring-accent/20 focus-within:border-accent transition-[color,background-color,border-color,box-shadow,transform]">
  <button
  onClick={() => onChange(Math.max(min, value - 1))}
@@ -352,7 +352,7 @@ const PayslipSimulator: React.FC<PayslipProps> = ({ userProfile, frontierWorkerT
  <StepperInput inputId="payslip-age" label={t('payslip.age')} value={age} onChange={setAge} min={18} max={65} icon={User} iconColor="text-accent" tooltip={t('payslip.lppAgeRates')} />
  {/* Marital Status */}
  <div className="space-y-1.5">
- <label htmlFor="payslip-status" className="text-xs font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 h-4">
+ <label htmlFor="payslip-status" className="text-xs font-bold text-subtle uppercase tracking-wide flex items-center gap-1.5 min-h-4">
  <Heart size={12} className="text-danger"/> {t('payslip.maritalStatus')}
  </label>
  <div className="relative">

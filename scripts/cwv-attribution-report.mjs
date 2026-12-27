@@ -39,6 +39,7 @@ import {
   missingInpSelectorCount,
   inpUnknownShare,
   inpPhasesByTemplate,
+  inpScriptsByTemplate,
   inpTargetsByTemplate,
   valuedInpTargets,
 } from './lib/cwv-attribution.mjs';
@@ -166,6 +167,17 @@ export function renderReport(report, { runUrl } = {}) {
     for (const row of phases) {
       lines.push(`| ${cell(row.template)} | ${cell(row.device)} | ${PHASE_LABELS[row.phase]} | ${LOAD_LABELS[row.loadState] ?? 'n/d'} | ${fmtMs(row.inpP75)} | ${row.count} |`);
     }
+  }
+  lines.push('', '#### INP per script responsabile', '');
+  const scripts = inpScriptsByTemplate(valuedSelectors);
+  if (!scripts.length) {
+    lines.push('_Nessun evento INP con lo script nella finestra._');
+  } else {
+    lines.push('| script | template | device | INP p75 | n | con bersaglio sconosciuto |', '|---|---|---|---:|---:|---:|');
+    for (const row of scripts) {
+      lines.push(`| ${cell(row.script)} | ${cell(row.template)} | ${cell(row.device)} | ${fmtMs(row.inpP75)} | ${row.count} | ${row.unknownCount} |`);
+    }
+    lines.push('', '_`vendor-react` = gestori ed elaborazione React del sito, `inline` = script nella pagina, `none` = nessuno script visibile nel frame lungo._');
   }
   lines.push('', '#### p75 INP per bersaglio e device', '');
   const valuedTargets = valuedInpTargets(valuedSelectors);

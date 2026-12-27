@@ -493,6 +493,20 @@ function evaluate(
   return { unresolved, outcomes, pages };
 }
 
+/**
+ * The slugs whose page is not the same `after` as `before`. A given address may
+ * change only if no archived posting served it in any language: the row that
+ * loses it may have served it in one language alone, which the checks on the row
+ * that receives it (its own languages) would not see.
+ */
+export function changedPages(
+  before: Pick<Evaluation, 'pages' | 'outcomes'>, after: Pick<Evaluation, 'pages'>, given: ReadonlySet<string>,
+): string[] {
+  return [...before.pages]
+    .filter(([slug, page]) => after.pages.get(slug) !== page && !(given.has(slug) && !before.outcomes.get(slug)?.state.includes('O')))
+    .map(([slug]) => slug);
+}
+
 /** Why a slug that nobody owns did not go to the row added for it. */
 function refusalCause(row: Row, slug: string, registry: Registry): string {
   const placed = (row.canton ? row : withInferredCanton(row as never) as Row | null) ?? null;
@@ -880,7 +894,7 @@ export function runApply(root: string, out: string, write: boolean): void {
   // So can the address of a row that loses one of its old slugs.
   const offered = givenBy(allRows, allAliases);
   for (const { row, crawler } of archivedRows(root)) if (withoutGiven(row, crawler, offered) !== row) changing.add(rowKey(row));
-  const before = evaluate(root, registry, active, NOTHING, new Set(), changing);
+  const before = evaluate(root, registry, active, NOTHING, offered.slugs, changing);
   const free = (slugs: readonly string[]): boolean => slugs.every((slug) => /^[-N]+$/u.test(before.unresolved.get(slug) ?? ''));
   // The crawlers may have run since the plan: a posting that came back, or a slug someone owns by now, needs nothing.
   const named = allRows.filter(({ crawler, entry }) => namesEmployer(entry) && crawlers.has(crawler));
@@ -911,7 +925,7 @@ export function runApply(root: string, out: string, write: boolean): void {
         if (reason) failures.push(slug);
       }
     }
-    const changed = [...before.pages].filter(([slug, page]) => !moved.has(slug) && after.pages.get(slug) !== page).map(([slug]) => slug);
+    const changed = changedPages(before, after, moved);
     const report = {
       rows: { rows: rows.length, slugs: rows.flatMap(({ slugs }) => slugs).length, pages, mb: megabytes(rows), noLongerNeeded: noLongerNeeded.rows, noEmployer: allRows.length - named.length, leftOut: leftOut.rows },
       aliases: { rows: aliases.length, slugs: aliases.flatMap(({ slugs }) => slugs).length, addresses: aliases.flatMap(({ routes }) => routes).length, mb: megabytes(aliases), noLongerNeeded: noLongerNeeded.aliases, leftOut: leftOut.aliases },

@@ -12,7 +12,7 @@ let held: HTMLElement | null = null;
 let linkWorks = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
-function showBusy(link: HTMLElement, busy: boolean): void {
+export function showBusy(link: HTMLElement, busy: boolean): void {
   if (busy) link.setAttribute('aria-busy', 'true');
   else link.removeAttribute('aria-busy');
   link.classList.toggle('animate-pulse', busy);

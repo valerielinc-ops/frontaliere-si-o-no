@@ -48,7 +48,7 @@ function calcNetIT(gross: number): number {
 type InternalTab = 'sectors' | 'professions' | 'survey';
 
 export default function SalaryCompare() {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const { rate: exchangeRate } = useExchangeRate();
  const [selectedSector, setSelectedSector] = useState<string | null>(null);
  const [selectedLevel, setSelectedLevel] = useState<SalaryLevel>('mid');
@@ -89,7 +89,7 @@ export default function SalaryCompare() {
  professions: s.professions,
  };
  });
- }, [selectedSector, selectedLevel, t, exchangeRate, cantonScale, selectedCanton]);
+ }, [selectedSector, selectedLevel, t, exchangeRate, cantonScale, selectedCanton, translationRevision]);
 
  // ── Per-canton net comparison ──
  // Reuses the same national gross baseline (currently filtered sector/level)
@@ -124,7 +124,7 @@ export default function SalaryCompare() {
  professionName: profName(p.id),
  })),
  );
- }, [t]);
+ }, [t, translationRevision]);
 
  const filteredProfessions = useMemo(() => {
  let profs = allProfessions;

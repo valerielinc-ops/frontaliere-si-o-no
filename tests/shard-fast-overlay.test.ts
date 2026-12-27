@@ -141,4 +141,32 @@ describe("append-only fast shard overlay", () => {
       else process.env.SECTION_TREE_LAYOUT_SECTIONS_JSON = previous;
     }
   });
+
+  it("lists only the pages it adds, by canonical path, and forgets the old ones", () => {
+    const sub = "cerca-lavoro-ticino";
+    const { root, source } = makeRemote("ticino", sub, {
+      [ticinoTreePhysicalPath("existing/index.html")]: "existing page",
+    });
+    const now = Math.floor(Date.now() / 1000);
+    writeFileSync(path.join(root, ".shard-fast-added"), `1\tgone/index.html\n${now - 60}\tearlier/index.html\n`);
+    git(root, "add", ".shard-fast-added");
+    git(root, "commit", "-qm", "seed list");
+    writeSource(source, "existing/index.html", "rewritten");
+    writeSource(source, "new-offer/index.html", "offer html");
+
+    applyFastShardOverlay({
+      stage: root,
+      source,
+      section: "ticino",
+      sub,
+      "previous-count": "1",
+      "source-count": "2",
+      "next-deploy-count": "2",
+      "source-sha": "abcdef0123456789",
+      out: path.join(root, "receipt.json"),
+    });
+
+    const listed = git(root, "show", ":.shard-fast-added").split("\n").map((line) => line.split("\t")[1]);
+    expect(listed).toEqual(["earlier/index.html", "new-offer/index.html"]);
+  });
 });

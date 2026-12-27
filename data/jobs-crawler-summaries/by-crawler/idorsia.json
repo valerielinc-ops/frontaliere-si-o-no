@@ -1,7 +1,7 @@
 {
   "key": "idorsia",
   "label": "Idorsia Pharmaceuticals",
-  "generatedAt": "2026-12-26T10:18:58.170Z",
+  "generatedAt": "2026-12-26T22:14:52.613Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 13073,
-  "avgDurationMs": 13073,
+  "durationMs": 11126,
+  "avgDurationMs": 11126,
   "durationHistory": [
-    13073
+    11126
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Senior-SAP-Business-Analyst-Finance-Specialist-BL/1446562533/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:18:46.097Z",
+      "crawledAt": "2026-12-26T22:14:42.710Z",
       "addressLocality": "Allschwil, Basel Area",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:18:46.097Z",
+      "validThrough": "2027-01-25T22:14:42.710Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Drug-Safety-Physician-BL/1435848933/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:18:45.742Z",
+      "crawledAt": "2026-12-26T22:14:42.382Z",
       "addressLocality": "Allschwil, Basel Area",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -107,7 +107,7 @@
       "salarySource": "estimated",
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:18:45.742Z",
+      "validThrough": "2027-01-25T22:14:42.382Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -129,7 +129,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Senior-Global-Medical-Director-BL/1444192433/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:18:45.396Z",
+      "crawledAt": "2026-12-26T22:14:42.010Z",
       "addressLocality": "Allschwil, Basel Area",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -152,7 +152,7 @@
       "salarySource": "estimated",
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:18:45.396Z",
+      "validThrough": "2027-01-25T22:14:42.010Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -174,7 +174,7 @@
       "url": "https://careers.idorsia.com/job/Basel-Senior-Manager%2C-Global-Supply-Chain-Operations/1468757433/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:18:45.071Z",
+      "crawledAt": "2026-12-26T22:14:41.682Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -197,7 +197,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:18:45.071Z",
+      "validThrough": "2027-03-22T22:14:41.682Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -219,7 +219,7 @@
       "url": "https://careers.idorsia.com/job/Basel-Payroll-Specialist/1464132933/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:18:44.706Z",
+      "crawledAt": "2026-12-26T22:14:41.316Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -253,7 +253,7 @@
       },
       "streetAddress": "Hegenheimermattweg 91",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T10:18:44.706Z",
+      "validThrough": "2027-03-08T22:14:41.316Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -264,5 +264,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

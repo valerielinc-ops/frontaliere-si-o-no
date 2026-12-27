@@ -19,6 +19,9 @@ const FALLBACK_FUEL_PRICE_CH = 1.85; // CHF/litro
 const CHF_TO_EUR = carFuel ? 1 / carFuel.chfPerEur : DEFAULT_EXCHANGE_RATE;
 const toPrice = (value: number): number => Math.round(value * 1000) / 1000;
 
+const LIFD_URL = 'https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/it';
+const TUIR_URL = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art15!vig=2026-12-31';
+
 const EBIKE_PURCHASE_EUR = 2500;
 const EBIKE_AMORTISATION_MONTHS = 60;
 const EBIKE_RUNNING_EUR_PER_MONTH = 50; // manutenzione + ricarica batteria
@@ -39,7 +42,7 @@ const transportOptions: TransportOption[] = [
 ];
 
 const TransportCalculator: React.FC = () => {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const [kmOneWay, setKmOneWay] = useState<number>(30);
  const [workDaysPerMonth, setWorkDaysPerMonth] = useState<number>(20);
  const [fuelPriceCH, setFuelPriceCH] = useState<number>(toPrice(carFuel?.swiss?.pricePerLitreCHF ?? FALLBACK_FUEL_PRICE_CH)); // CHF/litro benzina
@@ -172,7 +175,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: null
  },
  {
- name: t('transport.option.ebikeTrain'),
+ name: t('transport.option.ebike'),
  type: 'ebike',
  costPerMonth: ebikeCostPerMonth,
  costPerYear: ebikeCostPerMonth * 12,
@@ -182,7 +185,7 @@ const TransportCalculator: React.FC = () => {
  fuelLocation: null
  }
  ].sort((a, b) => a.costPerMonth - b.costPerMonth);
- }, [kmOneWay, workDaysPerMonth, fuelPriceIT, fuelPriceCH, consumptionPer100km, tollsCost, parkingCost, t, locale]);
+ }, [kmOneWay, workDaysPerMonth, fuelPriceIT, fuelPriceCH, consumptionPer100km, tollsCost, parkingCost, t, locale, translationRevision]);
 
  const cheapest = results[0];
  const mostExpensive = results[results.length - 1];
@@ -533,6 +536,9 @@ const TransportCalculator: React.FC = () => {
  <li>{t('transport.taxTip2')}</li>
  <li>{t('transport.taxTip3')}</li>
  </ul>
+ <p className="mt-2 text-xs text-subtle">
+ {t('transport.taxSources')}: <a className="underline" href={LIFD_URL} target="_blank" rel="noopener noreferrer">Fedlex</a>, <a className="underline" href={TUIR_URL} target="_blank" rel="noopener noreferrer">Normattiva</a>
+ </p>
  </div>
  </div>
  </div>

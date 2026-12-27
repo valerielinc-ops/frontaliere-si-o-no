@@ -21,10 +21,10 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { carryForwardMarks } from './lib/job-mark-persistence.mjs';
 import { textHasPlaceholderArtifact, slugHasPlaceholderArtifact } from './lib/placeholder-artifact.mjs';
-import { addPreviousSlugForLocale, repairPlaceholderArtifactsInPlace, promotePreviousSlugToLegacy, restoreLocaleSlug, DEFAULT_PREV_SLUG_CAP, LEGACY_PREV_SLUGS_CAP, LOCALES, stableSlugHash, isSelfCanonicalPreviousSlug } from './lib/dedicated-crawler-common.mjs';
+import { addPreviousSlugForLocale, repairPlaceholderArtifactsInPlace, promotePreviousSlugToLegacy, restoreLocaleSlug, DEFAULT_PREV_SLUG_CAP, LEGACY_PREV_SLUGS_CAP, LOCALES, isSelfCanonicalPreviousSlug } from './lib/dedicated-crawler-common.mjs';
 import { extractStableJobId, resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { localeMapsEqual } from './lib/locale-map-diff.mjs';
-import { resolveRecoveryTarget } from './backfill-prev-slugs-from-loss-events.mjs';
+import { buildUniqueSuffixOwnerMap, resolveRecoveryTarget } from './backfill-prev-slugs-from-loss-events.mjs';
 import { decontaminateEntries, decontaminateJobs } from './decontaminate-prev-slugs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -129,30 +129,10 @@ function sliceEntryJobs(entry) {
 }
 
 function buildSliceOwnershipIndex(sliceEntries) {
-  const entries = (Array.isArray(sliceEntries) ? sliceEntries : [])
-    .filter((entry) => sliceEntryJobs(entry).length > 0);
-  const globalOwners = new Map();
-  for (const entry of entries) {
-    for (const job of sliceEntryJobs(entry)) {
-      const hash = stableSlugHash(job);
-      if (!hash) continue;
-      if (!globalOwners.has(hash)) globalOwners.set(hash, []);
-      globalOwners.get(hash).push(job);
-    }
-  }
-
-  const globallyUnique = new Map(
-    [...globalOwners]
-      .filter(([, jobs]) => jobs.length === 1)
-      .map(([hash, jobs]) => [hash, jobs[0]]),
-  );
-  const ownersByEntry = new Map();
-  for (const entry of entries) {
-    // Keep ownership global: a hash excluded as ambiguous across slices must
-    // not become unique again just because it has one owner in this slice.
-    ownersByEntry.set(entry, new Map(globallyUnique));
-  }
-  return { entries, ownersByEntry };
+  // Bridge checks are read-only and every slice uses the same global proof.
+  // Retaining a copy of the entire owner map per slice multiplies heap usage.
+  const entries = Array.isArray(sliceEntries) ? sliceEntries : [];
+  return buildUniqueSuffixOwnerMap(entries.flatMap(sliceEntryJobs));
 }
 
 function targetAlreadyServesBridge(job, slug) {
@@ -181,9 +161,7 @@ function assembledBridgeSlugs(assembled) {
   return slugs;
 }
 
-function bridgesOwnedByAnotherSlice(sliceJob, entry, assembled, ownership) {
-  const owners = ownership?.ownersByEntry?.get(entry);
-  if (!owners) return new Set();
+function bridgesOwnedByAnotherSlice(sliceJob, assembled, owners) {
   const owned = new Set();
   for (const slug of assembledBridgeSlugs(assembled)) {
     const { targetJob, redirected } = resolveRecoveryTarget(sliceJob, slug, owners);
@@ -338,7 +316,7 @@ export function verifyScatterParity(assembledJobs, sliceEntries) {
       const preserveLocationSpecificSlugs = isSourceBackedLocationVariant(sliceJob, assembled);
       const skipBridges = preserveLocationSpecificSlugs
         ? assembledBridgeSlugs(assembled)
-        : bridgesOwnedByAnotherSlice(sliceJob, entry, assembled, ownership);
+        : bridgesOwnedByAnotherSlice(sliceJob, assembled, ownership);
       if (!preserveLocationSpecificSlugs) {
         missingBridges += collectMissingAssembledBridges(sliceJob, assembled, { skipBridges }).length;
       }
@@ -702,7 +680,7 @@ export function diagnoseScatterParity(assembledJobs, sliceEntries, { projectionE
       const preserveLocationSpecificSlugs = isSourceBackedLocationVariant(sliceJob, assembled);
       const skipBridges = preserveLocationSpecificSlugs
         ? assembledBridgeSlugs(assembled)
-        : bridgesOwnedByAnotherSlice(sliceJob, entry, assembled, ownership);
+        : bridgesOwnedByAnotherSlice(sliceJob, assembled, ownership);
       const missing = preserveLocationSpecificSlugs
         ? []
         : collectMissingAssembledBridges(sliceJob, assembled, { skipBridges });
@@ -1175,7 +1153,7 @@ export function scatterAssembledIntoSliceEntries(assembledJobs, sliceEntries, { 
       const preserveLocationSpecificSlugs = isSourceBackedLocationVariant(sliceJob, assembled);
       const skipBridges = preserveLocationSpecificSlugs
         ? assembledBridgeSlugs(assembled)
-        : bridgesOwnedByAnotherSlice(sliceJob, entry, assembled, ownershipBefore);
+        : bridgesOwnedByAnotherSlice(sliceJob, assembled, ownershipBefore);
       const { job, changed } = applyAssembledToSliceJob(sliceJob, assembled, {
         skipBridges,
         preserveLocationSpecificSlugs,

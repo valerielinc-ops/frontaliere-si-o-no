@@ -311,16 +311,18 @@ describe('decontaminate-prev-slugs: flat previousSlugs redirect', () => {
       id: 'claimant',
       url: 'https://claimant.example/jobs/retry-claimant',
       previousSlugs: [] as string[],
+      descriptionByLocale: { it: 'Testo da preservare', de: 'Text zum Bewahren' },
     };
     const owner = {
       id: 'owner',
       url: 'https://owner.example/jobs/retry-owner',
       previousSlugs: [] as string[],
+      descriptionByLocale: { it: 'Testo da preservare', de: 'Text zum Bewahren' },
     };
     const ownerSlug = `retry-owner-route-${stableSlugHash(owner)}`;
     claimant.previousSlugs.push(ownerSlug);
-    fs.writeFileSync(claimantFile, JSON.stringify({ jobs: [claimant] }));
-    fs.writeFileSync(ownerFile, JSON.stringify({ jobs: [owner] }));
+    fs.writeFileSync(claimantFile, JSON.stringify({ jobs: [claimant], generatedAt: '2026-12-26T00:00:00.000Z' }));
+    fs.writeFileSync(ownerFile, JSON.stringify({ jobs: [owner], generatedAt: '2026-12-26T00:00:00.000Z' }));
 
     const writeSlice = (filePath: string, slice: unknown, context: { phase: string }) => {
       if (context.phase === 'final') throw new Error('injected final write failure');
@@ -332,11 +334,17 @@ describe('decontaminate-prev-slugs: flat previousSlugs redirect', () => {
         .toThrow('injected final write failure');
       expect(JSON.parse(fs.readFileSync(claimantFile, 'utf8')).jobs[0].previousSlugs)
         .toContain(ownerSlug);
-      expect(JSON.parse(fs.readFileSync(ownerFile, 'utf8')).jobs[0].previousSlugs)
-        .toContain(ownerSlug);
+      expect(JSON.parse(fs.readFileSync(ownerFile, 'utf8'))).toEqual({
+        jobs: [{ ...owner, previousSlugs: [ownerSlug] }],
+        generatedAt: '2026-12-26T00:00:00.000Z',
+      });
 
       expect(processFiles([claimantFile, ownerFile], { apply: true }).moved).toBe(1);
       expect(processFiles([claimantFile, ownerFile], { apply: false }).affected).toEqual([]);
+      expect(JSON.parse(fs.readFileSync(claimantFile, 'utf8'))).toEqual({
+        jobs: [{ ...claimant, previousSlugs: [] }],
+        generatedAt: '2026-12-26T00:00:00.000Z',
+      });
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

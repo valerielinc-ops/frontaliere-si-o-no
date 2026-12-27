@@ -1,7 +1,7 @@
 {
   "key": "recruitingapp-2677",
   "label": "E-Recruiting LLB-Gruppe Stellen",
-  "generatedAt": "2026-12-26T10:19:50.142Z",
+  "generatedAt": "2026-12-26T22:15:46.548Z",
   "total": 3,
   "discovered": 22,
   "parsed": 3,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 35579,
-  "avgDurationMs": 35579,
+  "unchangedCount": 2,
+  "durationMs": 37470,
+  "avgDurationMs": 37470,
   "durationHistory": [
-    35579
+    37470
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "recruitingapp-2677-b1e84cb2af91",
       "slug": "valutatore-trice-immobiliare-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
@@ -38,12 +36,12 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:40.247Z",
+      "crawledAt": "2026-12-26T22:15:34.922Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "finance",
+      "category": "Altro",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -55,13 +53,13 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "firstSeenAt": "2026-11-25T21:21:34.826Z",
-      "salaryMin": 80500,
-      "salaryMax": 171500,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:19:40.247Z",
+      "validThrough": "2027-02-23T22:15:34.922Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -70,7 +68,10 @@
         "translation": 25,
         "completeness": 23
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "recruitingapp-2677-964bf0b0da88",
       "slug": "platform-engineer-operazioni-bancarie-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich",
@@ -83,7 +84,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:39.945Z",
+      "crawledAt": "2026-12-26T22:15:34.620Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -107,7 +108,7 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:19:39.945Z",
+      "validThrough": "2027-02-25T22:15:34.620Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -129,7 +130,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2034/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:19:39.643Z",
+      "crawledAt": "2026-12-26T22:15:34.317Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -152,7 +153,7 @@
       "postalCode": "7320",
       "streetAddress": "Sargans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:19:39.643Z",
+      "validThrough": "2027-03-19T22:15:34.317Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -163,5 +164,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

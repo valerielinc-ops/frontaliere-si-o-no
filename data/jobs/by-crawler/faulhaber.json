@@ -1,7 +1,7 @@
 {
   "crawlerKey": "faulhaber",
-  "assembledAt": "2026-12-25T10:51:08.695Z",
-  "runId": "179818921829969820",
+  "assembledAt": "2026-12-26T22:44:48.786Z",
+  "runId": "179832497848824557",
   "jobs": [
     {
       "id": "faulhaber-028f09a2a95b",
@@ -50,7 +50,7 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/59216/Stage",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-25T10:50:55.496Z",
+      "crawledAt": "2026-12-26T22:44:35.179Z",
       "previousSlugs": [
         "internship-faulhaber-croglio",
         "phase-faulhaber-croglio",
@@ -91,7 +91,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T10:50:55.496Z",
+      "validThrough": "2027-02-22T22:44:35.179Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -141,7 +141,7 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/59562/Sachbearbeiter-in-operativer-Einkauf-80-100",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T10:50:46.211Z",
+      "crawledAt": "2026-12-26T22:44:24.599Z",
       "previousSlugs": [
         "sachbearbeiter-in-operativer-einkauf-80-100-grenchen-faulhaber"
       ],
@@ -172,7 +172,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T10:50:46.211Z",
+      "validThrough": "2027-03-08T22:44:24.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +222,7 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/58860/Technical-Buyer-Category-Buyer-m-f-d",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T10:50:36.260Z",
+      "crawledAt": "2026-12-26T22:44:14.796Z",
       "requirementsByLocale": {
         "it": [
           "Laurea in Ingegneria Elettrica, Elettronica, Meccatronica, Meccanica o Industriale",
@@ -285,7 +285,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:50:36.260Z",
+      "validThrough": "2027-03-14T22:44:14.796Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -87,6 +87,25 @@ export function hasFirebaseAuthSessionMarker(
 }
 
 /**
+ * Any Firebase Auth user record in storage, even one without the marker or read
+ * before the runtime key is known. It does not prove a session for this site:
+ * use it only where a wrong "maybe" costs speed and nothing else.
+ */
+export function hasStoredFirebaseAuthUser(storage: Pick<Storage, 'length' | 'key'> | null | undefined): boolean {
+  if (!storage) return false;
+
+  try {
+    for (let index = 0; index < storage.length; index += 1) {
+      if (storage.key(index)?.startsWith(FIREBASE_AUTH_STORAGE_PREFIX)) return true;
+    }
+  } catch {
+    // localStorage may be disabled, blocked, or throw in privacy mode.
+  }
+
+  return false;
+}
+
+/**
  * Detect a persisted Firebase Auth session.
  *
  * Once runtime configuration is known, only the active project's exact key is

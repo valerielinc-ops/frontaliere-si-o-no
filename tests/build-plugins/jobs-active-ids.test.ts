@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { localeJobsSplitPlugin } from '../../build-plugins/localeJobsSplitPlugin';
+import { decodeJobBoardCatalog } from '../../services/jobBoardCatalog';
 import { clearJobCanonOrderingFields, getJobCanonOrderingFields } from '../../build-plugins/shared/jobCanonInputs';
 
 const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_000).toISOString();
@@ -92,5 +93,37 @@ describe('published active job ID index', () => {
     expect(italianIndex.find((job: { id: string }) => job.id === 'active-job-1').title)
       .toBe(newerDuplicate.title);
     expect(slugMapEntry.slug).toBe(newerDuplicate.slug);
+  });
+
+  it('writes a compact catalogue and a live-jobs popularity map per locale, next to the untouched index', async () => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-board-catalog-'));
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    const job = (id: string) => ({
+      id, slug: id, title: 'Engineer', company: 'Acme SA', canton: 'TI', location: 'Lugano',
+      url: `https://jobs.example.test/${id}`, description: 'Ruolo inventato per il test.', datePosted: daysAgo(2).slice(0, 10),
+    });
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([job('viewed-job'), job('seen-once-job')]));
+    fs.writeFileSync(path.join(root, 'data/job-popularity.json'), JSON.stringify({
+      'viewed-job': 12, 'seen-once-job': 1, 'expired-long-ago': 300,
+    }));
+    (localeJobsSplitPlugin(root).closeBundle as () => void)();
+
+    const read = (file: string) => JSON.parse(fs.readFileSync(path.join(root, 'dist/data', file), 'utf8'));
+    for (const locale of ['it', 'en', 'de', 'fr']) {
+      const index = read(`jobs-${locale}-index.json`);
+      expect(index[0]).toHaveProperty('descriptionPreview');
+      expect(index[0]).toHaveProperty('url');
+      const board = await decodeJobBoardCatalog(read(`jobs-${locale}-board.json`));
+      expect(board.map((entry) => entry.id)).toEqual(index.map((entry: { id: string }) => entry.id));
+      expect(read(`job-popularity-${locale}.json`)).toEqual({ 'viewed-job': 12 });
+    }
+  });
+
+  it('builds with empty popularity maps when the source file is missing', () => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-no-popularity-'));
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), '[]');
+    (localeJobsSplitPlugin(root).closeBundle as () => void)();
+    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/data/job-popularity-it.json'), 'utf8'))).toEqual({});
   });
 });

@@ -841,6 +841,8 @@ const translations: Record<string, string> = {
  'jobBoard.contract.fixedTerm': 'Tempo determinato',
  'jobBoard.resultsCount': '{count} offerte trovate',
  'jobBoard.loadingResults': 'Caricamento offerte…',
+ 'jobBoard.catalog.failed': 'Non siamo riusciti a caricare tutti gli annunci.',
+ 'jobBoard.catalog.retry': 'Riprova',
  'jobBoard.loading.aria': 'Caricamento delle offerte in corso',
  'jobBoard.loading.step1': 'Cerchiamo le offerte migliori in Svizzera…',
  'jobBoard.loading.step2': 'Confrontiamo gli stipendi netti per frontalieri…',
@@ -1836,6 +1838,7 @@ const translations: Record<string, string> = {
  'jobBoard.pricing.premium': 'Premium/mese',
  'jobBoard.footerLink': 'Lavoro {canton}',
  'jobBoard.loadMore': 'Carica altri annunci',
+ 'jobBoard.snapshot.open': 'Cerca e filtra',
  'jobBoard.moreJobs': 'altri annunci',
  'jobBoard.showingNJobs': 'Mostrando {count} di {total} annunci',
 
@@ -3572,6 +3575,9 @@ Regole:
  'notFound.desc.shopping': 'Confronta i prezzi tra Italia e Svizzera',
  'notFound.desc.borderMap': 'Mappa interattiva dei valichi e tempi di attesa',
  'notFound.desc.taxReturn': 'Guida alla dichiarazione dei redditi per frontalieri',
+ 'notFound.link.firstDay': 'Primo giorno',
+ 'notFound.link.permits': 'Permessi di lavoro',
+ 'notFound.link.withholding': 'Aliquote alla fonte',
 
  // Companies
  'companies.sortBy': 'Ordina per',

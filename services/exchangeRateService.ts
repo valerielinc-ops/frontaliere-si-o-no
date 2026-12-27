@@ -15,7 +15,6 @@
 import { readPublicDocument } from '@/services/firestorePublicRead';
 import { useState, useEffect, useCallback } from 'react';
 import { reportCaughtError } from '@/services/errorReporter';
-import { resilientImport } from '@/services/resilientImport';
 import { DEFAULT_EXCHANGE_RATE } from '@/constants';
 
 const CACHE_KEY = 'exchange_rate_cache';
@@ -384,30 +383,12 @@ function setLocalHistory(period: HistoryPeriod, points: HistoryPoint[]): void {
 async function getHistoryFromFirestore(period: HistoryPeriod): Promise<{ points: HistoryPoint[]; lastDate: string } | null> {
  firestoreHistoryCalls++;
  if (IS_TEST_ENV) return null;
- try {
- const { getFirestore, doc, getDoc } = await resilientImport(
- () => import('firebase/firestore'),
- (m) => typeof m.getFirestore === 'function' && typeof m.doc === 'function' && typeof m.getDoc === 'function',
- );
- const { getApp } = await resilientImport(
- () => import('@/services/firebase'),
- (m) => typeof m.getApp === 'function',
- );
- const db = getFirestore(await getApp());
- const snap = await getDoc(doc(db, 'exchangeHistory', `chf-eur-${period}`));
- if (snap.exists()) {
- const data = snap.data();
- if (Array.isArray(data?.points) && data.points.length > 0 && data?.lastDate) {
+ const data = await readPublicDocument(`exchangeHistory/chf-eur-${period}`, (error) => {
+ // Without this a denied or over-quota read looks like a missing document.
+ reportCaughtError(error, 'exchangeRate.firestoreHistoryRead', { apiEndpoint: `exchangeHistory/chf-eur-${period}` });
+ });
+ if (data && Array.isArray(data.points) && data.points.length > 0 && typeof data.lastDate === 'string' && data.lastDate) {
  return { points: data.points as HistoryPoint[], lastDate: data.lastDate };
- }
- }
- } catch (e) {
- const msg = e instanceof Error ? e.message : String(e);
- if (msg.includes('permission') || msg.includes('Permission') || msg.includes('PERMISSION_DENIED')) {
- console.warn('[ExchangeRate] Firestore history read blocked: insufficient permissions');
- } else {
- reportCaughtError(e, 'exchangeRate.firestoreHistoryRead', { apiEndpoint: `exchangeHistory/chf-eur-${period}` });
- }
  }
  return null;
 }

@@ -148,6 +148,10 @@ describe('metaPixelBaseCodePlugin', () => {
       const pixel = (dom.window as unknown as { fbq?: ((...args: string[]) => void) & { queue?: IArguments[] } }).fbq;
       const queuedCalls = pixel?.queue?.map((call) => Array.from(call));
       expect(queuedCalls).toContainEqual(['init', '1090503593451766']);
+      const names = queuedCalls?.map((call) => call.join(' ')) ?? [];
+      expect(names).toContain('set autoConfig false 1090503593451766');
+      expect(names.indexOf('set autoConfig false 1090503593451766'))
+        .toBeLessThan(names.indexOf('init 1090503593451766'));
       expect(queuedCalls).toContainEqual(['consent', 'grant']);
       expect(queuedCalls).toContainEqual(['track', 'PageView']);
       expect(dom.window.document.querySelector('script[src="https://connect.facebook.net/en_US/fbevents.js"]'))

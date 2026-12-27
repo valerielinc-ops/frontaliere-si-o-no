@@ -1340,7 +1340,7 @@ function BlogArticlesContent({
  : { activeTab: 'blog', blogArticle: id as BlogArticleId }
  ), [section]);
  const nav = useNavigation();
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const [locale] = useLocale();
  const staticPageFrame = useStaticPageFrame();
  const [blogReady, setBlogReady] = useState(false);
@@ -2261,7 +2261,7 @@ function BlogArticlesContent({
   ? articleById.get(selectedArticle) ?? runtimeSelectedArticle
   : null;
  // Lazy body chunks populate the stable translation store before readiness changes.
- const articleCTAs = useMemo(() => selectedArticle && bodyReady ? getArticleCTAs(selectedArticle) : [], [selectedArticle, bodyReady, navigators, articles, t]);
+ const articleCTAs = useMemo(() => selectedArticle && bodyReady ? getArticleCTAs(selectedArticle) : [], [selectedArticle, bodyReady, navigators, articles, t, translationRevision]);
  const sidePartners = useMemo(() => selectedArticleObj ? getPartnersForCategory(selectedArticleObj.category, 4) : [], [selectedArticleObj?.category]);
  const articleTitleKey = selectedArticle ? `blog.article.${selectedArticle}.title` : '';
  const articleTitleForHandoff = articleTitleKey ? t(articleTitleKey) : '';

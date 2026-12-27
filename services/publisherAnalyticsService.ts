@@ -14,9 +14,26 @@
 
 import type { Firestore } from 'firebase/firestore';
 import { createAnalyticsEmissionId } from '@/services/analytics';
+import { incrementPublicCounter } from '@/services/firestorePublicCounter';
 
-let _db: Firestore | null = null;
-let _dbInit = false;
+let _client: Promise<{ sdk: typeof import('firebase/firestore'); db: Firestore }> | null = null;
+
+/**
+ * One client, shared by every call: a click that arrives while it loads waits
+ * for it. `getApp()` and not the `app` proxy, which is still empty when nothing
+ * else has initialised Firebase on the page.
+ */
+function getClient(): NonNullable<typeof _client> {
+  _client ??= (async () => {
+    const sdk = await import('firebase/firestore');
+    const { getApp } = await import('@/services/firebase');
+    return { sdk, db: sdk.getFirestore(await getApp()) };
+  })().catch((error) => {
+    _client = null; // the next click tries again
+    throw error;
+  });
+  return _client;
+}
 
 interface PublisherTrackable {
   publisherJobId?: string | null;
@@ -119,19 +136,8 @@ async function incrementView(eventDocId: string): Promise<void> {
   }
 
   try {
-    if (!_dbInit) {
-      _dbInit = true;
-      const { getFirestore } = await import('firebase/firestore');
-      const { app } = await import('@/services/firebase');
-      _db = getFirestore(app);
-    }
-    if (!_db) return;
-    const { doc, setDoc, increment: fsIncrement } = await import('firebase/firestore');
-    await setDoc(
-      doc(_db, 'publisher_job_events', eventDocId),
-      { jobId: eventDocId, views: fsIncrement(1), updatedAt: new Date() },
-      { merge: true },
-    );
+    // REST, without the SDK: see firestorePublicCounter.ts
+    await incrementPublicCounter('publisher_job_events', eventDocId, { jobId: eventDocId, updatedAt: new Date() });
   } catch {
     // Non-blocking — analytics must never break the page.
   }
@@ -188,17 +194,10 @@ export function createPublisherApplyEventId(): string {
 async function incrementApplyClick(eventDocId: string, eventId: string): Promise<void> {
   if (!eventDocId) return;
   try {
-    if (!_dbInit) {
-      _dbInit = true;
-      const { getFirestore } = await import('firebase/firestore');
-      const { app } = await import('@/services/firebase');
-      _db = getFirestore(app);
-    }
-    if (!_db) return;
-    const { doc, increment: fsIncrement, runTransaction } = await import('firebase/firestore');
+    const { sdk: { doc, increment: fsIncrement, runTransaction }, db } = await getClient();
     const nowMs = Date.now();
-    await runTransaction(_db, async (transaction) => {
-      const reference = doc(_db!, 'publisher_job_events', eventDocId);
+    await runTransaction(db, async (transaction) => {
+      const reference = doc(db, 'publisher_job_events', eventDocId);
       const snapshot = await transaction.get(reference);
       const data = snapshot.exists() ? snapshot.data() : {};
       const seenEventIds = Array.isArray(data.applyClickEmissionIds)
@@ -236,7 +235,11 @@ async function incrementApplyClick(eventDocId: string, eventId: string): Promise
 
 /** Count one view of a publisher ad (once per session). No-op for crawled jobs. */
 export async function trackPublisherJobView(job: PublisherTrackable | string): Promise<void> {
-  return incrementView(publisherJobId(job));
+  const eventDocId = publisherJobId(job);
+  // The apply click still needs the SDK (a transaction), and it opens a new tab:
+  // on a paid ad the client is loaded ahead of it. Crawled jobs never load it.
+  if (eventDocId) void getClient().catch(() => {});
+  return incrementView(eventDocId);
 }
 
 /** Count one apply-click on a publisher ad. No-op for crawled jobs. */

@@ -1,7 +1,7 @@
 {
   "key": "medics-labor",
   "label": "Medics Labor AG",
-  "generatedAt": "2026-12-26T10:42:44.894Z",
+  "generatedAt": "2026-12-26T22:43:46.454Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -15,66 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 8806,
-  "avgDurationMs": 8806,
+  "durationMs": 11137,
+  "avgDurationMs": 11137,
   "durationHistory": [
-    8806
+    11137
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "medics-labor-586233e3475e",
-      "slug": "analista-biomedico-principale-clinico-immunologia-medics-labor-ag-bern",
-      "company": "Medics Labor AG",
-      "companyKey": "medics-labor",
-      "companyDomain": "medics.ch",
-      "title": "Leitende:r Biomedizinische:r Analytiker:in Klin. Immunologie",
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://app.reflinejobs.io/1474/0156/pub/113/index.html",
-      "source": "Medics Labor Dedicated Parser (Refline 1474)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:24.111Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23T08:08:00+00:00",
-      "postedDate": "2026-11-23T08:08:00+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://app.reflinejobs.io/1474/0156/pub/113/index.html",
-      "externalId": "0156",
-      "firstSeenAt": "2026-11-23T09:34:50.902Z",
-      "salaryMin": 114000,
-      "salaryMax": 161500,
-      "salarySource": "estimated",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:09:24.111Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-25T11:14:18.007Z",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "medics-labor-02acae239835",
@@ -89,7 +39,7 @@
       "url": "https://app.reflinejobs.io/1474/0150/pub/115/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:42:36.142Z",
+      "crawledAt": "2026-12-26T22:43:35.324Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -112,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:42:36.142Z",
+      "validThrough": "2027-03-18T22:43:35.324Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -123,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

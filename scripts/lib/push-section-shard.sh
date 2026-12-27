@@ -124,6 +124,7 @@ manifest_dir="${SHARD_INCREMENTAL_MANIFEST_DIR:-$repo_root/.cache/incremental-ma
 manifest_tool="$repo_root/scripts/ci/shard-manifest-delta.mjs"
 verify_tool="$repo_root/scripts/ci/shard-push-verify.mjs"
 retained_tool="$repo_root/scripts/ci/shard-retained.mjs"
+fast_added_tool="$repo_root/scripts/lib/shard-fast-added.mjs"
 # shard_read_counter / shard_orphan_init / shard_push_with_retry /
 # shard_orphan_flatten_and_push — shared with push-locale-shard.sh and
 # compact-article-shard-history.sh (issue #4881, AGENTS.md #6).
@@ -711,6 +712,19 @@ push_section_shard() {
         remote_layout_fanned="$SHARD_DELTA_REMOTE_LAYOUT_FANNED"
         delta_path_layout="$SHARD_DELTA_PATH_LAYOUT"
         delta_apply_ok=1
+        # Pages the fast lane added that this build does not have yet: their
+        # absence from the payload is no removal (scripts/lib/shard-fast-added.mjs).
+        rm -f "$delta_output/fast-added-before.txt" "$delta_output/fast-added.txt"
+        if [ -n "$(git -C "$stage" ls-tree HEAD -- .shard-fast-added)" ]; then
+          if git -C "$stage" show HEAD:.shard-fast-added > "$delta_output/fast-added-before.txt" \
+             && node "$fast_added_tool" --ledger="$delta_output/fast-added-before.txt" \
+                  --payload="$delta_output/payload-files.txt" --kept="$delta_kept_files" --out="$delta_output"; then
+            delta_kept_files="$delta_output/kept-with-fast.txt"
+          else
+            delta_apply_ok=0
+            delta_fallback_reason='list of the pages the fast lane added unreadable'
+          fi
+        fi
         if [ "$SHARD_DELTA_FULL_REWRITE" = 1 ]; then
           echo "$section-$loc shard: manifest delta selected full-rewrite fast path"
           if [ "$cdn_rewrite_deferred" = 1 ]; then
@@ -807,6 +821,11 @@ push_section_shard() {
               if ! shard_delta_add_file "$stage" "$delta_output/fast-kept.txt" .shard-fast-pages; then delta_apply_ok=0; fi
             elif [ -f "$delta_output/fast-pages.txt" ]; then
               if ! shard_delta_remove_file "$stage" .shard-fast-pages; then delta_apply_ok=0; fi
+            fi
+            if [ -s "$delta_output/fast-added.txt" ]; then
+              if ! shard_delta_add_file "$stage" "$delta_output/fast-added.txt" .shard-fast-added; then delta_apply_ok=0; fi
+            elif [ -f "$delta_output/fast-added-before.txt" ]; then
+              if ! shard_delta_remove_file "$stage" .shard-fast-added; then delta_apply_ok=0; fi
             fi
             if ! archive_mark_delta "$stage"; then delta_apply_ok=0; fi
           fi

@@ -802,6 +802,8 @@ const enCore: Record<string, string> = {
  'jobBoard.contract.fixedTerm': 'Fixed-term',
  'jobBoard.resultsCount': '{count} offers found',
  'jobBoard.loadingResults': 'Loading offers…',
+ 'jobBoard.catalog.failed': 'We could not load all the job ads.',
+ 'jobBoard.catalog.retry': 'Retry',
  'jobBoard.loading.aria': 'Loading job offers',
  'jobBoard.loading.step1': 'Finding the best openings across Switzerland…',
  'jobBoard.loading.step2': 'Comparing net salaries for cross-border workers…',
@@ -1797,6 +1799,7 @@ const enCore: Record<string, string> = {
  'jobBoard.pricing.premium': 'Premium/month',
  'jobBoard.footerLink': 'Jobs {canton}',
  'jobBoard.loadMore': 'Load more jobs',
+ 'jobBoard.snapshot.open': 'Search and filter',
  'jobBoard.moreJobs': 'more jobs',
  'jobBoard.showingNJobs': 'Showing {count} of {total} jobs',
 
@@ -3483,6 +3486,9 @@ Rules:
  'notFound.desc.shopping': 'Compare prices between Italy and Switzerland',
  'notFound.desc.borderMap': 'Interactive map of border crossings and wait times',
  'notFound.desc.taxReturn': 'Tax return guide for cross-border workers',
+ 'notFound.link.firstDay': 'First day',
+ 'notFound.link.permits': 'Work permits',
+ 'notFound.link.withholding': 'Withholding tax rates',
 
  // Companies
  'companies.sortBy': 'Sort by',

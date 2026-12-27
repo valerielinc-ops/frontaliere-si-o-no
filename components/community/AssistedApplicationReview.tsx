@@ -265,7 +265,7 @@ function EditField({ field, value, onChange, disabled, error }: {
 }
 
 export default function AssistedApplicationReview({ token }: { token: string }) {
-  const { t, locale } = useTranslation();
+  const { t, locale, revision: translationRevision } = useTranslation();
   const [data, setData] = useState<ReviewPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   // What the server refused on save, per question id.
@@ -529,7 +529,7 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
       if (!result.ok) errors[field.key] = answerMessage(result, view, locale || 'it');
     }
     return errors;
-  }, [editing, data, edits, shownFields, t, locale]);
+  }, [editing, data, edits, shownFields, t, locale, translationRevision]);
 
   const editError = (key: string) => editServerErrors[key] || (editTouched[key] ? editErrors[key] : '');
 

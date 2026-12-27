@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { Search, X, ArrowRight, Calculator, Layers, PiggyBank, BookOpen, BarChart2, HelpCircle, ArrowRightLeft, Phone, Car, Heart, Building2, AlertTriangle, Briefcase, ShoppingCart, Euro, TrendingUp, Sparkles, MapPin, Calendar, PartyPopper, FileText, GraduationCap, Building, Compass, BriefcaseBusiness, MessageSquare, Map as MapIcon, Baby, Award, Scale, Home, Mail, Handshake, Video, Sunrise, User as UserIcon, Gift, Hammer, BookA, BarChart3, Wrench, Users, Clock, Newspaper, Receipt, Banknote, Coins, Star } from 'lucide-react';
+import { Search, X, ArrowRight, Calculator, Layers, PiggyBank, BookOpen, BarChart2, HelpCircle, ArrowRightLeft, Phone, Car, Heart, Building2, AlertTriangle, Briefcase, ShoppingCart, Euro, TrendingUp, Sparkles, MapPin, Calendar, PartyPopper, FileText, GraduationCap, Building, Compass, BriefcaseBusiness, MessageSquare, Map as MapIcon, Baby, Award, Scale, Home, Mail, Handshake, Video, Sunrise, User as UserIcon, Gift, Hammer, BookA, BarChart3, Wrench, Users, Clock, Newspaper, Receipt, Banknote, Coins, Star, Info } from 'lucide-react';
 import { useTranslation, loadAllTranslations, loadBlogMeta, getCantonI18nParams } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import { resilientImport } from '@/services/resilientImport';
@@ -15,6 +15,7 @@ import { onOpenSiteSearch } from './siteSearchBus';
 import { rankSearchEntries, type SearchKind } from './siteSearchRanking';
 import { normalizeSearchText } from '@/services/searchText';
 import type { SearchPlace } from './siteSearchPlaces';
+import { trustPageSearchEntries } from './siteSearchTrustPages';
 
 interface SearchResult {
  id: string;
@@ -55,7 +56,7 @@ interface SiteSearchProps {
 }
 
 const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const [isOpen, setIsOpen] = useState(false);
  const [query, setQuery] = useState('');
  const inputRef = useRef<HTMLInputElement>(null);
@@ -173,7 +174,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  { label: 'Stipendio netto 80.000 CHF', tab: 'calculator', subTab: undefined },
  { label: 'Nuovo accordo frontalieri 2026', tab: 'fisco', subTab: 'tax-return' },
  { label: 'Permesso G vs B', tab: 'guida', subTab: 'permit-compare' },
- { label: 'LAMal: franchigia 2500', tab: 'confronti', subTab: 'health' },
+ { label: 'LAMal frontalieri: franchigia 300', tab: 'confronti', subTab: 'health' },
  { label: 'Cambio CHF/EUR', tab: 'confronti', subTab: 'exchange' },
  { label: 'Ristorni', tab: 'fisco', subTab: 'ristorni' },
  ], []);
@@ -962,17 +963,8 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  color: 'text-accent',
  keywords: ['contattaci', 'contact', 'email', 'scrivici', 'domanda', 'question', 'kontakt', 'contactez', 'messaggio', 'message', 'nachricht'],
  },
- // ─── Email Confirmed / Welcome ───
- {
- id: 'email-confirmed',
- title: t('emailConfirmed.title') || 'Benvenuto, frontaliere!',
- description: t('emailConfirmed.subtitle') || 'Conferma email e pagina di benvenuto',
- section: t('emailConfirmed.title') || 'Benvenuto',
- tab: 'email-confirmed',
- icon: Star,
- color: 'text-success',
- keywords: ['benvenuto', 'welcome', 'conferma email', 'iscritto', 'newsletter', 'willkommen', 'bienvenue'],
- },
+ // ─── Who is behind the site ───
+ ...trustPageSearchEntries(locale).map((page): SearchResult => ({ ...page, icon: page.tab === 'chi-siamo' ? Users : Info, color: 'text-accent' })),
  // ─── Forum ───
  {
  id: 'forum',
@@ -1277,7 +1269,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  }
 
  return entries;
- }, [t, blogArticleIds, articleTitlesVersion]);
+ }, [t, blogArticleIds, articleTitlesVersion, translationRevision]);
 
  // Combined search index: static entries, dynamic entries, static pages and
  // the articles published after this build (skipped when already listed).
@@ -1296,7 +1288,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
    ...cantonSearchResults,
    ...recentArticles.filter((entry) => !listed.has(entry.id)),
   ];
- }, [searchIndex, places, dynamicEntries, cantonSearchResults, recentArticles, t]);
+ }, [searchIndex, places, dynamicEntries, cantonSearchResults, recentArticles, t, translationRevision]);
 
  const searchResults = useMemo(() => rankSearchEntries(fullSearchIndex, query), [query, fullSearchIndex]);
 
@@ -1329,7 +1321,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  { label: t('nav.guida') || 'Guida', tab: 'guida', icon: BookOpen, color: 'text-accent' },
  { label: t('nav.vita') || 'Vita', tab: 'vita', subTab: 'transport' as string | undefined, icon: Home, color: 'text-info' },
  { label: t('nav.stats') || 'Statistiche', tab: 'stats', subTab: 'overview' as string | undefined, icon: BarChart2, color: 'text-accent' },
- ], [t]);
+ ], [t, translationRevision]);
 
  // Keyboard shortcut: Cmd+K / Ctrl+K to open
  useEffect(() => {

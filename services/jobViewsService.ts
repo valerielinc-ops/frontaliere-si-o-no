@@ -12,11 +12,7 @@
  * Debounced: max 1 increment per session per job via sessionStorage.
  */
 
-import type { Firestore } from 'firebase/firestore';
-import { resilientImport } from '@/services/resilientImport';
-
-let _db: Firestore | null = null;
-let _dbInit = false;
+import { incrementPublicCounter } from '@/services/firestorePublicCounter';
 
 type LocaleSlugMap = Partial<Record<'it' | 'en' | 'de' | 'fr', string>>;
 
@@ -68,29 +64,7 @@ export async function trackJobView(slugOrJob: string | TrackableJob): Promise<vo
   }
 
   try {
-    if (!_dbInit) {
-      _dbInit = true;
-      const { getFirestore } = await resilientImport(
-        () => import('firebase/firestore'),
-        (m) => typeof m.getFirestore === 'function',
-      );
-      const { app } = await resilientImport(
-        () => import('@/services/firebase'),
-        (m) => m.app !== undefined,
-      );
-      _db = getFirestore(app);
-    }
-    if (!_db) return;
-
-    const { doc, setDoc, increment } = await resilientImport(
-      () => import('firebase/firestore'),
-      (m) => typeof m.doc === 'function',
-    );
-    await setDoc(
-      doc(_db, 'job_views', writeSlug),
-      { views: increment(1), lastViewed: new Date() },
-      { merge: true },
-    );
+    await incrementPublicCounter('job_views', writeSlug, { lastViewed: new Date() });
   } catch {
     // Non-blocking — never break job page loading
   }

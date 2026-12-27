@@ -1,7 +1,7 @@
 {
   "crawlerKey": "entero",
-  "assembledAt": "2026-12-25T22:36:16.545Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-26T22:45:50.643Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "entero-2d25a530d43f",
@@ -34,7 +34,7 @@
       "url": "https://www.entero.ch/de/karriere/diplomierte-pflegfachperson-hf-psychiatrie-60-80",
       "source": "entero Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:36:07.231Z",
+      "crawledAt": "2026-12-26T22:45:34.464Z",
       "addressLocality": "Neuenhof",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Neuenhof",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:36:07.231Z",
+      "validThrough": "2027-01-28T22:45:34.464Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://www.entero.ch/de/karriere/dauernachtwache-dipl-pflegefachperson-hf-fh-100",
       "source": "entero Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:36:06.710Z",
+      "crawledAt": "2026-12-26T22:45:33.973Z",
       "addressLocality": "Neuenhof",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
       },
       "streetAddress": "Neuenhof",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:36:06.710Z",
+      "validThrough": "2027-01-28T22:45:33.973Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://www.entero.ch/de/karriere/psycholog-in-psychotherapeut-in-80-neuenhof",
       "source": "entero Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:36:06.221Z",
+      "crawledAt": "2026-12-26T22:45:33.481Z",
       "addressLocality": "Neuenhof",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -250,7 +250,7 @@
       },
       "streetAddress": "Neuenhof",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:36:06.221Z",
+      "validThrough": "2027-03-07T22:45:33.481Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -284,7 +284,7 @@
       "url": "https://www.entero.ch/de/karriere/dipl-pflegefachperson-hf-fh-psychiatrie-60-100-niederlenz",
       "source": "entero Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:36:05.735Z",
+      "crawledAt": "2026-12-26T22:45:32.993Z",
       "addressLocality": "Niederlenz",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -333,7 +333,7 @@
       },
       "streetAddress": "Niederlenz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:36:05.735Z",
+      "validThrough": "2027-03-18T22:45:32.993Z",
       "validThroughSource": "last-observed-window"
     }
   ]

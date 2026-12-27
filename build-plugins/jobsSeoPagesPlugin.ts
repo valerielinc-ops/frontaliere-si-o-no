@@ -483,6 +483,7 @@ import { JOB_RECENCY_RESERVED_SLUGS } from './jobRecencyLanding';
 import { HUB_SLUG_BY_LOCALE, SEO_HUB_RESERVED_SLUGS, hubSlugFor } from './seoHubsData';
 import { buildCantonHubArchiveNavigation, buildCantonHubEditorial, buildCantonRealDataBlock } from './shared/cantonHubEditorial';
 import { renderCantonJobListingGrid } from './shared/cantonJobListingGrid';
+import { renderJobCardsWithInfeedAds } from './shared/jobCardsWithInfeedAds';
 import { RECENCY_HUB_LINK_LABEL, recencyHubPath } from './shared/recencyHubLink';
 import { isRegionalJobGuidanceTarget, renderRegionalJobGuidance, type RegionalGuidanceCanton } from './shared/regionalJobGuidance';
 // Issue #4303 item 1 — real BFS/BAG-sourced axes for the cathedral canton
@@ -4254,6 +4255,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    tiBlocks[locale] = renderTiHubLatestJobsBlock({
     locale,
     jobs: linkable,
+    cardsHtml: renderJobCardsWithInfeedAds({ locale, canton: 'TI', jobs: linkable }),
     // The tile names the same employer, with the same count, as the answer above it.
     stats: { ...tiStats, topEmployer: tiFacts.employers[0] ?? tiStats.topEmployer },
     todayHref: `${tiSectionPath}${getJobTodayLandingSlug(locale, 'TI')}/`,

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swiss-re",
-  "assembledAt": "2026-12-25T22:32:11.978Z",
-  "runId": "179823241829970540",
+  "assembledAt": "2026-12-26T22:22:23.958Z",
+  "runId": "179831881829971980",
   "jobs": [
     {
       "id": "swiss-re-d43dbc5ab6ba",
@@ -34,7 +34,7 @@
       "url": "https://www.swissre.com/careers/job/Underwriting-Initiatives-Manager-Hybrid-m-f-x-d-80-100-/1461524933",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:55.784Z",
+      "crawledAt": "2026-12-26T22:22:07.797Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -90,7 +90,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T22:31:55.784Z",
+      "validThrough": "2027-02-26T22:22:07.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://www.swissre.com/careers/job/Teamlead-Real-Estate-Projects-Hybrid-m-f-x-d-100-/1461460733",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:55.133Z",
+      "crawledAt": "2026-12-26T22:22:07.151Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -173,7 +173,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:31:55.133Z",
+      "validThrough": "2027-02-25T22:22:07.151Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +207,7 @@
       "url": "https://www.swissre.com/careers/job/Senior-Auditor-P-and-C-Actuary-Quantitative-expert-Hybrid-m-f-x-d-80-100-/1461649633",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:52.707Z",
+      "crawledAt": "2026-12-26T22:22:04.580Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -246,16 +246,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:11.579Z",
-      "salaryMin": 176500,
-      "salaryMax": 375000,
-      "salarySource": "estimated",
+      "salaryMin": 128000,
+      "salaryMax": 192000,
+      "salarySource": "reported",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 176500,
-          "maxValue": 375000,
+          "minValue": 128000,
+          "maxValue": 192000,
           "unitText": "YEAR"
         }
       },
@@ -263,7 +263,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:31:52.707Z",
+      "validThrough": "2027-03-02T22:22:04.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -297,7 +297,7 @@
       "url": "https://www.swissre.com/careers/job/Claims-Expert-Engineering-100-m-f-x-d-/1462176233",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:52.127Z",
+      "crawledAt": "2026-12-26T22:22:04.013Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -326,16 +326,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:10.874Z",
-      "salaryMin": 79000,
-      "salaryMax": 116000,
-      "salarySource": "estimated",
+      "salaryMin": 118000,
+      "salaryMax": 178000,
+      "salarySource": "reported",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 116000,
+          "minValue": 118000,
+          "maxValue": 178000,
           "unitText": "YEAR"
         }
       },
@@ -343,7 +343,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:31:52.127Z",
+      "validThrough": "2027-03-02T22:22:04.013Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -377,7 +377,7 @@
       "url": "https://www.swissre.com/careers/job/Economist-Swiss-Re-Institute-Hybrid-m-f-x-d-80-100-/1463409133",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:51.427Z",
+      "crawledAt": "2026-12-26T22:22:03.345Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -426,7 +426,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:31:51.427Z",
+      "validThrough": "2027-03-04T22:22:03.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +460,7 @@
       "url": "https://www.swissre.com/careers/job/Junior-Economist-Temporary-Role-Swiss-Re-Institute/1463475533",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:50.767Z",
+      "crawledAt": "2026-12-26T22:22:02.674Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -509,7 +509,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:31:50.767Z",
+      "validThrough": "2027-03-04T22:22:02.674Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -543,7 +543,7 @@
       "url": "https://www.swissre.com/careers/job/-Senior-Structurer-and-Transaction-Manager-Hybrid-m-f-x-d-80-100-/1435157333",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:49.494Z",
+      "crawledAt": "2026-12-26T22:22:01.321Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -575,16 +575,16 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:18:38.898Z",
-      "salaryMin": 176500,
-      "salaryMax": 375000,
-      "salarySource": "estimated",
+      "salaryMin": 136000,
+      "salaryMax": 204000,
+      "salarySource": "reported",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 176500,
-          "maxValue": 375000,
+          "minValue": 136000,
+          "maxValue": 204000,
           "unitText": "YEAR"
         }
       },
@@ -592,7 +592,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:31:49.494Z",
+      "validThrough": "2027-02-24T22:22:01.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -626,7 +626,7 @@
       "url": "https://www.swissre.com/careers/job/P-and-C-Senior-Actuary-Actuarial-Control-Hybrid-m-f-x-d-80-100-/1466144633",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:48.278Z",
+      "crawledAt": "2026-12-26T22:21:59.939Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -687,7 +687,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:31:48.278Z",
+      "validThrough": "2027-03-15T22:21:59.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -721,7 +721,7 @@
       "url": "https://www.swissre.com/careers/job/Underwriting-Initiatives-Manager-Hybrid-m-f-x-d-/1466591233",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:47.701Z",
+      "crawledAt": "2026-12-26T22:21:59.280Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -770,90 +770,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:31:47.701Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "swiss-re-363a7f16878e",
-      "slug": "senior-underwriter-proprieta-facoltativa-uki-market-hybrid-m-f-x-d-80-100-swiss-re-zurich-ch",
-      "slugByLocale": {
-        "it": "senior-underwriter-proprieta-facoltativa-uki-market-hybrid-m-f-x-d-80-100-swiss-re-zurich-ch",
-        "en": "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch",
-        "de": "senior-underwriter-fur-fakultative-sachversicherung-uki-markt-hybrid-m-w-x-d-80-100-swiss-re-zurich-ch",
-        "fr": "titres-de-propriete-principale-marche-uki-hybrid-h-f-x-j-80-100-swiss-re-zurich-ch"
-      },
-      "company": "Swiss Re",
-      "companyKey": "swiss-re",
-      "companyDomain": "swissre.com",
-      "title": "Senior Underwriter Facultative Property - UKI Market (Hybrid; m/f/x/d; 80-100%)",
-      "titleByLocale": {
-        "it": "Senior Underwriter Proprietà facoltativa - UKI Market (Hybrid; m/f/x/d; 80-100%)",
-        "en": "Senior Underwriter Facultative Property - UKI Market (Hybrid; m/f/x/d; 80-100%)",
-        "de": "Senior Underwriter für fakultative Sachversicherung - UKI-Markt (Hybrid; m/w/x/d; 80-100%)",
-        "fr": "Titres de propriété principale - Marché UKI (Hybrid; h/f/x/j; 80-100%)"
-      },
-      "description": "Shape a leading UK&I Property Facultative franchise. We are looking for an experienced underwriter combining technical depth, commercial judgement and a collaborative mindset to originate business, structure complex solutions and help shape our portfolio and market presence. You will have meaningful underwriting autonomy, supported by a highly experienced and internationally connected team.\n\nAbout the Role\n As a Senior Property Facultative Underwriter, you will cover both the domestic UK&I market and, more significantly, international risks placed through the London market. You will be at the heart of our facultative property business, originating, evaluating and underwriting complex risks and facilities with real commercial impact.\n Based in Zurich and part of our Global Facultative Market Unit, you will combine deep technical expertise with entrepreneurial drive to grow and shape a high-performing portfolio. The role offers meaningful underwriting autonomy and market visibility, with scope to influence portfolio strategy, broker engagement and the continued development of our UK&I franchise.\n Key Responsibilities:\n\n• Underwrite simple and complex single risks and facilities, supported by advanced modelling and analytics\n\n• Originate new business and channels, develop & deepen broker and client relationships\n\n• Own and develop the portfolio in line with risk appetite, return targets and strategic priorities\n\n• Translate market and portfolio insights into decisive underwriting actions\n\n• Leverage and develop the wider team, sharing expertise and collaborating across the organisation\n\nAbout the Team\n You will combine the strength, data and global reach of a leading reinsurer with the pace, ownership and direct market access of a specialist facultative team.\n You will join the Global Fac Market Unit, a highly experienced, internationally connected department with a well-established UK market franchise. We are recognised for our expertise in single-risk and facility underwriting, strong broker and insurer relationships, and high service quality in a fast-paced market.\n The role sits within a dedicated team of five more underwriters covering UK&I, reporting to the Head of Facultative Property UK&I & MEA. You’ll join a collaborative, intellectually curious team that values technical rigour and commercial creativity.\n About You\n You are a seasoned Property Fac underwriter combining technical judgement, commercial drive and strong market relationships. You take ownership, collaborate naturally and thrive in a client-facing environment.\n We are looking for candidates who meet these requirements:\n\n• Commercial, entrepreneurial mindset with disciplined underwriting judgement\n\n• Significant property underwriting experience (5 to 10 years) , ideally in the UK market\n\n• Proven new business origination and broker/client relationship development\n\n• Strong risk assessment and pricing skills, including catastrophe modelling and analytics for single risks and facilities\n\n• Collaborative mindset, leveraging team expertise to deliver stronger underwriting outcomes\n\n• Ability to translate data into clear underwriting actions and strategic insights\n\n• Excellent written and verbal English\n\nThese are additional nice to haves:\n\n• Curiosity, adaptability and a continuous learning mindset\n\n• Professional e xperience in primary insurance, and /or broking\n\n• Relevant degree or equivalent professional experience\n\n• Experience mentoring junior underwriters\n\nSalary Information\n\nFor Switzerland, the base salary range for this position is between 136,000 CHF and 204,000 CHF for a full-time role.\n\nThe specific salary offered considers:\n\n• The requirements, scope, complexity and responsibilities of the role\n\n• The applicant's own profile including education/qualifications, expertise, specialisation, skills and experience\n\nIn the situation where you do not meet all the requirements or you significantly exceed these, the offered salary may be below or above the advertised range. In addition to your base salary, you may be eligible for additional rewards and benefits including an attractive performance-based annual bonus.\n\nOur company has a hybrid work model where the expectation is that you will be in the office at least three days per week.\n\nAbout Swiss Re\n Swiss Re is one of the world’s leading providers of reinsurance, insurance and other forms of insurance-based risk transfer, working to make the world more resilient. We anticipate and manage a wide variety of risks, from natural catastrophes and climate change to cybercrime. We cover both Property & Casualty and Life & Health. Combining experience with creative thinking and cutting-edge expertise, we create new opportunities and solutions for our clients. This is possible thanks to the collaboration of more than 15,000 employees across the world.\n\nOur success depends on our ability to build an inclusive culture encouraging fresh perspectives and innovative thinking. We embrace a workplace where everyone has equal opportunities to thrive and develop professionally regardless of their age, gender, race, ethnicity, gender identity and/or expression, sexual orientation, physical or mental ability, skillset, thought or other characteristics. In our inclusive and flexible environment everyone can bring their authentic selves to work and their passion for sustainability.\n\nIf you are an experienced professional returning to the workforce after a career break, we encourage you to apply for open positions that match your skills and experience.\n We may use AI-powered tools to support the review and evaluation of applications for this position. These tools provide additional insights to our recruitment teams, but all hiring decisions are carefully reviewed and made by people. To learn more about how we use AI in recruitment and how we handle your personal data, please review our Data Privacy Statement before applying.\n\nKeywords:\n Reference Code: 139881",
-      "descriptionByLocale": {
-        "it": "Forma un franchise di primo piano di proprietà UK&I. Siamo alla ricerca di un sottoscritto esperto che combina profondità tecnica, giudizio commerciale e una mentalità collaborativa per originare soluzioni complesse di business, struttura e contribuire a modellare il nostro portafoglio e la presenza di mercato. Avrai una significativa autonomia di sottoscrizione, supportata da un team altamente esperto e connesso a livello internazionale.\n\nInformazioni sul ruolo\nIn qualità di Senior Property Facultative Underwriter, coprirete sia il mercato nazionale UK&I che, più significativamente, i rischi internazionali posti attraverso il mercato di Londra. Sarete al centro della nostra attività di proprietà facoltativa, che origina, valuta e sottoscrive rischi complessi e strutture con impatto commerciale reale.\nCon sede a Zurigo e parte della nostra Global Facultative Market Unit, unirete competenze tecniche profonde con l'iniziativa imprenditoriale per crescere e formare un portafoglio di alto livello. Il ruolo offre una significativa autonomia di sottoscrizione e visibilità del mercato, con la possibilità di influenzare la strategia del portafoglio, l'impegno dei broker e il continuo sviluppo del nostro franchise UK&I.\nResponsabilità chiave:\n\n• Sottoscrivi semplici e complessi rischi e strutture singole, supportati da modellistica avanzata e analisi\n\n• Originare nuovi business e canali, sviluppare e approfondire i rapporti di broker e clienti\n\n• Possedere e sviluppare il portafoglio in linea con l'appetito di rischio, obiettivi di ritorno e priorità strategiche\n\n• Tradurre intuizioni di mercato e portafoglio in azioni di sottoscrizione decisive\n\n• Levare e sviluppare il team più ampio, condividere competenze e collaborare in tutta l'organizzazione\n\nInformazioni sulla squadra\nSi unirà la forza, i dati e la portata globale di un riassicuratore leader con il ritmo, la proprietà e l'accesso diretto del mercato di un team specializzato di facoltà.\nTi unirai alla Global Fac Market Unit, un reparto altamente esperto e collegato a livello internazionale con un consolidato franchise di mercato britannico. Siamo riconosciuti per la nostra esperienza nella sottoscrizione a singolo rischio e struttura, forti rapporti broker e assicuratori, e alta qualità di servizio in un mercato veloce.\nIl ruolo si trova all'interno di un team dedicato di altri cinque sottoscritti che coprono UK&I, segnalando al Capo della Proprietà Facoltativa UK&I & MEA. Ti unirai a un team collaborativo e intellettuale curioso che valorizza rigore tecnico e creatività commerciale.\nA proposito di te\nSei un sottoscrittore di Property Fac condito che combina giudizio tecnico, unità commerciale e forti relazioni di mercato. Prendere la proprietà, collaborare naturalmente e prosperare in un ambiente cliente-faccia.\nSiamo alla ricerca di candidati che soddisfano questi requisiti:\n\n• mentalità commerciale e imprenditoriale con giudizio di sottoscrizione disciplinato\n\n• Esperienza di sottoscrizione di proprietà significativa (5-10 anni) , idealmente nel mercato del Regno Unito\n\n• Prove nuove origini aziendali e sviluppo di relazioni broker/client\n\n• Forte capacità di valutazione del rischio e dei prezzi, tra cui la modellazione e l'analisi catastrofe per i singoli rischi e strutture\n\n• Mindset collaborativo, sfruttando le competenze del team per fornire risultati di scrittura più forti\n\n• Capacità di tradurre i dati in chiare azioni di sottoscrizione e intuizioni strategiche\n\n• Ottimo scritto e verbale inglese\n\nQuesti sono ulteriori bello da avere:\n\n• Curiosità, adattabilità e una mentalità continua di apprendimento\n\n• Professionale e xperience in assicurazione primaria, e /o broking\n\n• Grado rilevante o esperienza professionale equivalente\n\n• Esperienza di mentoring junior underwriters\n\nInformazioni sulla salatura\n\nPer la Svizzera, la fascia salariale di base per questa posizione è compresa tra 136.000 CHF e 204.000 CHF per un ruolo a tempo pieno.\n\nLo stipendio specifico offerto considera:\n\n• I requisiti, la portata, la complessità e le responsabilità del ruolo\n\n• Il proprio profilo del richiedente, tra cui istruzione/qualifica, competenza, specializzazione, competenze ed esperienza\n\nNella situazione in cui non si soddisfano tutti i requisiti o si superano significativamente questi, lo stipendio offerto può essere inferiore o superiore alla gamma pubblicizzata. Oltre al tuo stipendio base, potresti essere idoneo per ulteriori ricompense e benefici, tra cui un attraente bonus annuale basato sulle prestazioni.\n\nLa nostra azienda ha un modello di lavoro ibrido in cui l'aspettativa è che sarete in ufficio almeno tre giorni alla settimana.\n\nInformazioni su Swiss Re\nSvizzera Re è uno dei principali fornitori mondiali di riassicurazione, assicurazione e altre forme di trasferimento di rischio basato su assicurazione, lavorando per rendere il mondo più resiliente. Aspettiamo e gestiamo una vasta gamma di rischi, dalle catastrofi naturali e dai cambiamenti climatici al cybercrimine. Copriamo sia Proprietà & Casuale e Vita & Salute. Combinando l'esperienza con il pensiero creativo e l'esperienza all'avanguardia, creiamo nuove opportunità e soluzioni per i nostri clienti. Questo è possibile grazie alla collaborazione di oltre 15.000 dipendenti in tutto il mondo.\n\nIl nostro successo dipende dalla nostra capacità di costruire una cultura inclusiva che incoraggia prospettive fresche e pensiero innovativo. Abbracciamo un posto di lavoro dove ognuno ha pari opportunità per prosperare e sviluppare professionalmente indipendentemente dalla loro età, sesso, razza, etnia, identità di genere e/o espressione, orientamento sessuale, capacità fisica o mentale, abilità, pensiero o altre caratteristiche. Nel nostro ambiente inclusivo e flessibile tutti possono portare il proprio sé autentico al lavoro e alla loro passione per la sostenibilità.\n\nSe sei un professionista esperto di ritorno alla forza lavoro dopo una pausa di carriera, ti invitiamo a candidarti per posizioni aperte che corrispondono alle tue competenze e esperienza.\nPossiamo utilizzare strumenti basati su AI per supportare la revisione e la valutazione delle applicazioni per questa posizione. Questi strumenti forniscono ulteriori informazioni ai nostri team di reclutamento, ma tutte le decisioni di assunzione sono attentamente esaminate e fatte dalle persone. Per saperne di più su come utilizziamo l'IA nel reclutamento e come gestiamo i tuoi dati personali, si prega di rivedere la nostra Informativa sulla privacy dei dati prima di applicare.\n\nParole chiave:\nCodice di riferimento: 139881",
-        "en": "Shape a leading UK&I Property Facultative franchise. We are looking for an experienced underwriter combining technical depth, commercial judgement and a collaborative mindset to originate business, structure complex solutions and help shape our portfolio and market presence. You will have meaningful underwriting autonomy, supported by a highly experienced and internationally connected team.\n\nAbout the Role\nAs a Senior Property Facultative Underwriter, you will cover both the domestic UK&I market and, more significantly, international risks placed through the London market. You will be at the heart of our facultative property business, originating, evaluating and underwriting complex risks and facilities with real commercial impact.\nBased in Zurich and part of our Global Facultative Market Unit, you will combine deep technical expertise with entrepreneurial drive to grow and shape a high-performing portfolio. The role offers meaningful underwriting autonomy and market visibility, with scope to influence portfolio strategy, broker engagement and the continued development of our UK&I franchise.\nKey Responsibilities:\n\n• Underwrite simple and complex single risks and facilities, supported by advanced modelling and analytics\n\n• Originate new business and channels, develop & deepen broker and client relationships\n\n• Own and develop the portfolio in line with risk appetite, return targets and strategic priorities\n\n• Translate market and portfolio insights into decisive underwriting actions\n\n• Leverage and develop the wider team, sharing expertise and collaborating across the organisation\n\nAbout the Team\nYou will combine the strength, data and global reach of a leading reinsurer with the pace, ownership and direct market access of a specialist facultative team.\nYou will join the Global Fac Market Unit, a highly experienced, internationally connected department with a well-established UK market franchise. We are recognised for our expertise in single-risk and facility underwriting, strong broker and insurer relationships, and high service quality in a fast-paced market.\nThe role sits within a dedicated team of five more underwriters covering UK&I, reporting to the Head of Facultative Property UK&I & MEA. You’ll join a collaborative, intellectually curious team that values technical rigour and commercial creativity.\nAbout You\nYou are a seasoned Property Fac underwriter combining technical judgement, commercial drive and strong market relationships. You take ownership, collaborate naturally and thrive in a client-facing environment.\nWe are looking for candidates who meet these requirements:\n\n• Commercial, entrepreneurial mindset with disciplined underwriting judgement\n\n• Significant property underwriting experience (5 to 10 years) , ideally in the UK market\n\n• Proven new business origination and broker/client relationship development\n\n• Strong risk assessment and pricing skills, including catastrophe modelling and analytics for single risks and facilities\n\n• Collaborative mindset, leveraging team expertise to deliver stronger underwriting outcomes\n\n• Ability to translate data into clear underwriting actions and strategic insights\n\n• Excellent written and verbal English\n\nThese are additional nice to haves:\n\n• Curiosity, adaptability and a continuous learning mindset\n\n• Professional e xperience in primary insurance, and /or broking\n\n• Relevant degree or equivalent professional experience\n\n• Experience mentoring junior underwriters\n\nSalary Information\n\nFor Switzerland, the base salary range for this position is between 136,000 CHF and 204,000 CHF for a full-time role.\n\nThe specific salary offered considers:\n\n• The requirements, scope, complexity and responsibilities of the role\n\n• The applicant's own profile including education/qualifications, expertise, specialisation, skills and experience\n\nIn the situation where you do not meet all the requirements or you significantly exceed these, the offered salary may be below or above the advertised range. In addition to your base salary, you may be eligible for additional rewards and benefits including an attractive performance-based annual bonus.\n\nOur company has a hybrid work model where the expectation is that you will be in the office at least three days per week.\n\nAbout Swiss Re\nSwiss Re is one of the world’s leading providers of reinsurance, insurance and other forms of insurance-based risk transfer, working to make the world more resilient. We anticipate and manage a wide variety of risks, from natural catastrophes and climate change to cybercrime. We cover both Property & Casualty and Life & Health. Combining experience with creative thinking and cutting-edge expertise, we create new opportunities and solutions for our clients. This is possible thanks to the collaboration of more than 15,000 employees across the world.\n\nOur success depends on our ability to build an inclusive culture encouraging fresh perspectives and innovative thinking. We embrace a workplace where everyone has equal opportunities to thrive and develop professionally regardless of their age, gender, race, ethnicity, gender identity and/or expression, sexual orientation, physical or mental ability, skillset, thought or other characteristics. In our inclusive and flexible environment everyone can bring their authentic selves to work and their passion for sustainability.\n\nIf you are an experienced professional returning to the workforce after a career break, we encourage you to apply for open positions that match your skills and experience.\nWe may use AI-powered tools to support the review and evaluation of applications for this position. These tools provide additional insights to our recruitment teams, but all hiring decisions are carefully reviewed and made by people. To learn more about how we use AI in recruitment and how we handle your personal data, please review our Data Privacy Statement before applying.\n\nKeywords:\nReference Code: 139881",
-        "de": "Gestalten Sie ein führendes UK & I Property Facultative Franchise. Wir suchen einen erfahrenen Underwriter, der technische Tiefe, kaufmännisches Urteilsvermögen und eine kollaborative Denkweise kombiniert, um Unternehmen zu gründen, komplexe Lösungen zu strukturieren und unsere Portfolio- und Marktpräsenz zu gestalten. Sie haben eine sinnvolle Underwriting-Autonomie, unterstützt von einem sehr erfahrenen und international vernetzten Team.\n\nÜber die Rolle\nAls Senior Property Facultative Underwriter decken Sie sowohl den inländischen UK & I-Markt als auch, was noch wichtiger ist, internationale Risiken ab, die über den Londoner Markt platziert werden. Sie stehen im Mittelpunkt unseres fakultativen Immobiliengeschäfts, das komplexe Risiken und Einrichtungen mit echten wirtschaftlichen Auswirkungen erstellt, bewertet und zeichnet.\nMit Sitz in Zürich und Teil unserer Global Facultative Market Unit verbinden Sie fundiertes technisches Know-how mit unternehmerischem Antrieb, um zu wachsen und ein leistungsstarkes Portfolio zu gestalten. Die Rolle bietet eine sinnvolle Underwriting-Autonomie und Marktsichtbarkeit, mit Möglichkeiten, die Portfoliostrategie, das Broker-Engagement und die Weiterentwicklung unseres UK & I-Franchise zu beeinflussen.\nHauptzuständigkeiten:\n\n• Versichern Sie einfache und komplexe einzelne Risiken und Einrichtungen, unterstützt durch fortschrittliche Modellierung und Analyse\n\n• Originieren Sie neue Geschäfte und Kanäle, entwickeln und vertiefen Sie Broker- und Kundenbeziehungen\n\n• Eigenes Portfolio und Entwicklung im Einklang mit Risikobereitschaft, Renditezielen und strategischen Prioritäten\n\n• Übersetzen von Markt- und Portfolio-Einblicken in entscheidende Zeichnungsmaßnahmen\n\n• Nutzen und entwickeln Sie das breitere Team, teilen Sie Fachwissen und arbeiten Sie unternehmensweit zusammen\n\nÜber das Team\nSie kombinieren die Stärke, Daten und globale Reichweite eines führenden Rückversicherers mit dem Tempo, dem Besitz und dem direkten Marktzugang eines spezialisierten fakultativen Teams.\nSie werden der Global Fac Market Unit beitreten, einer sehr erfahrenen, international vernetzten Abteilung mit einem etablierten britischen Markt-Franchise. Wir sind für unsere Expertise im Single-Risk- und Fazilitäts-Charging, starke Makler- und Versicherungsbeziehungen und hohe Servicequalität in einem schnelllebigen Markt anerkannt.\nDie Rolle liegt in einem engagierten Team von fünf weiteren Underwritern, die UK & I abdecken und dem Head of Facultative Property UK & I & MEA Bericht erstatten. Sie werden einem kollaborativen, intellektuell neugierigen Team beitreten, das Wert auf technische Strenge und kommerzielle Kreativität legt.\nÜber dich\nSie sind ein erfahrener Property Fac Underwriter, der technisches Urteilsvermögen, kommerziellen Antrieb und starke Marktbeziehungen kombiniert. Sie übernehmen Eigenverantwortung, arbeiten auf natürliche Weise zusammen und gedeihen in einer kundenorientierten Umgebung.\nWir suchen Kandidaten, die diese Anforderungen erfüllen:\n\n• Kommerzielle, unternehmerische Denkweise mit diszipliniertem Underwriting-Urteil\n\n• Bedeutende Erfahrung im Immobiliengeschäft (5 bis 10 Jahre), idealerweise auf dem britischen Markt\n\n• Bewährte New Business Origination und Broker / Client Relationship Entwicklung\n\n• Starke Risikobeurteilungs- und Preiskompetenzen, einschließlich Katastrophenmodellierung und -analysen für einzelne Risiken und Anlagen\n\n• Kollaborative Denkweise, Nutzung von Team-Expertise, um stärkere Underwriting-Ergebnisse zu liefern\n\n• Fähigkeit, Daten in klare Underwriting-Maßnahmen und strategische Erkenntnisse zu übersetzen\n\n• Ausgezeichnetes schriftliches und verbales Englisch\n\nDies sind zusätzliche nett zu haben:\n\n• Neugier, Anpassungsfähigkeit und ein Continuous Learning Mindset\n\n• Professionelle e xperience in der Primärversicherung und / oder Vermittlung\n\n• Relevanter Abschluss oder gleichwertige Berufserfahrung\n\n• Erfahrung Mentoring Junior Underwriter\n\nGehaltsangaben\n\nFür die Schweiz liegt die Grundgehaltsspanne für diese Position zwischen 136.000 CHF und 204.000 CHF für eine Vollzeitstelle.\n\nDas angebotene spezifische Gehalt berücksichtigt:\n\n• Anforderungen, Umfang, Komplexität und Verantwortlichkeiten der Rolle\n\n• Eigenes Profil des Antragstellers, einschließlich Ausbildung/Qualifikationen, Fachwissen, Spezialisierung, Fähigkeiten und Erfahrung\n\nWenn Sie nicht alle Anforderungen erfüllen oder diese deutlich übertreffen, kann das angebotene Gehalt unter oder über dem angegebenen Bereich liegen. Zusätzlich zu Ihrem Grundgehalt haben Sie möglicherweise Anspruch auf zusätzliche Belohnungen und Vorteile, einschließlich eines attraktiven leistungsbezogenen Jahresbonus.\n\nUnser Unternehmen hat ein hybrides Arbeitsmodell, bei dem erwartet wird, dass Sie mindestens drei Tage pro Woche im Büro sind.\n\nÜber Swiss Re\nSchweizer Re ist einer der weltweit führenden Anbieter von Rückversicherungen, Versicherungen und anderen Formen des versicherungsbasierten Risikotransfers und arbeitet daran, die Welt widerstandsfähiger zu machen. Wir antizipieren und managen eine Vielzahl von Risiken, von Naturkatastrophen und Klimawandel bis hin zu Cyberkriminalität. Wir decken sowohl Eigentum & Unfall und Leben & Gesundheit. Durch die Kombination von Erfahrung mit kreativem Denken und modernster Expertise schaffen wir neue Möglichkeiten und Lösungen für unsere Kunden. Dies ist dank der Zusammenarbeit von mehr als 15.000 Mitarbeitern auf der ganzen Welt möglich.\n\nUnser Erfolg hängt von unserer Fähigkeit ab, eine integrative Kultur aufzubauen, die neue Perspektiven und innovatives Denken fördert. Wir nehmen einen Arbeitsplatz an, an dem jeder die gleichen Chancen hat, beruflich zu gedeihen und sich zu entwickeln, unabhängig von Alter, Geschlecht, Rasse, ethnischer Zugehörigkeit, Geschlechtsidentität und / oder Ausdruck, sexueller Orientierung, körperlicher oder geistiger Fähigkeit, Fähigkeiten, Gedanken oder anderen Eigenschaften. In unserem integrativen und flexiblen Umfeld kann jeder sein authentisches Selbst und seine Leidenschaft für Nachhaltigkeit mitbringen.\n\nWenn Sie ein erfahrener Profi sind, der nach einer Berufspause in die Belegschaft zurückkehrt, empfehlen wir Ihnen, sich für offene Stellen zu bewerben, die Ihren Fähigkeiten und Ihrer Erfahrung entsprechen.\nWir können KI-basierte Tools verwenden, um die Überprüfung und Bewertung von Anwendungen für diese Position zu unterstützen. Diese Tools bieten unseren Rekrutierungsteams zusätzliche Einblicke, aber alle Einstellungsentscheidungen werden sorgfältig überprüft und von Menschen getroffen. Um mehr darüber zu erfahren, wie wir KI bei der Rekrutierung einsetzen und wie wir mit Ihren personenbezogenen Daten umgehen, lesen Sie bitte unsere Datenschutzerklärung, bevor Sie sich bewerben.\n\nSchlüsselwörter:\nBezugscode: 139881",
-        "fr": "Formez une franchise principale de la Faculté de la propriété du Royaume-Uni et de l'I. Nous sommes à la recherche d'un souscripteur expérimenté combinant profondeur technique, jugement commercial et esprit de collaboration pour créer des solutions d'affaires, structurer des solutions complexes et aider à façonner notre portefeuille et notre présence sur le marché. Vous aurez une autonomie de souscription significative, soutenue par une équipe hautement expérimentée et internationalement connectée.\n\nÀ propos du rôle\nEn tant qu'assureur principal de la Faculté de la propriété, vous couvrirez à la fois le marché national du Royaume-Uni et, plus significativement, les risques internationaux posés par le marché de Londres. Vous serez au cœur de notre activité de propriété facultative, à l'origine, à l'évaluation et à la souscription de risques complexes et d'installations ayant un impact commercial réel.\nBasé à Zurich et faisant partie de notre Global Facultative Market Unit, vous alliez une expertise technique profonde à un effort entrepreneurial pour développer et façonner un portefeuille performant. Ce rôle offre une autonomie de souscription significative et une visibilité du marché, avec une marge d'influence sur la stratégie du portefeuille, l'engagement des courtiers et le développement continu de notre franchise au Royaume-Uni et I.\nPrincipales responsabilités :\n\n• Inscrire des risques et des installations simples et complexes, appuyés par une modélisation et une analyse avancées\n\n• Origine de nouvelles affaires et de nouveaux canaux, développer et approfondir les relations avec les courtiers et les clients\n\n• Propre et développer le portefeuille en fonction de l'appétit pour les risques, des objectifs de rendement et des priorités stratégiques\n\n• Traduire les perspectives du marché et du portefeuille en actions décisives de souscription\n\n• Exploiter et développer l'équipe élargie, partager l'expertise et collaborer à travers l'organisation\n\nÀ propos de l'équipe\nVous combinerez la force, les données et la portée mondiale d'un réassureur de premier plan avec le rythme, la propriété et l'accès direct au marché d'une équipe de spécialistes.\nVous rejoindrez la Global Fac Market Unit, un département hautement expérimenté et international avec une franchise de marché britannique bien établie. Nous sommes reconnus pour notre expertise dans le domaine de la souscription d'un seul risque et d'une seule installation, de solides relations de courtier et d'assureur, et de la qualité de service élevée dans un marché à rythme rapide.\nCe rôle fait partie d'une équipe dédiée de cinq souscripteurs de plus couvrant le Royaume-Uni et l'I, qui relève du responsable de la propriété facultative UK&I & MEA. Vous rejoindrez une équipe collaborative et intellectuellement curieuse qui valorise la rigueur technique et la créativité commerciale.\nÀ propos de toi\nVous êtes un souscripteur de propriété chevronnée qui combine le jugement technique, la motivation commerciale et de solides relations de marché. Vous vous appropriez, collaborez naturellement et prospèrez dans un environnement orienté vers le client.\nNous cherchons des candidats qui répondent à ces exigences :\n\n• Une attitude commerciale et entrepreneuriale avec un jugement de souscription discipliné\n\n• Expérience importante de souscription de biens (5 à 10 ans), idéalement sur le marché britannique\n\n• Création de nouvelles entreprises et développement de relations entre courtiers et clients\n\n• Fortes compétences en matière d ' évaluation des risques et de tarification, y compris la modélisation des catastrophes et l ' analyse des risques et des installations\n\n• L'esprit de collaboration, en tirant parti de l'expertise de l'équipe pour obtenir des résultats de souscription plus solides\n\n• Capacité de traduire les données en actions de souscription claires et en perspectives stratégiques\n\n• Excellent anglais écrit et verbal\n\nCeux-ci sont supplémentaires agréables à avoir:\n\n• Curiosité, adaptabilité et mentalité d'apprentissage continu\n\n• E xperience professionnelle dans l'assurance primaire, et /ou broking\n\n• Diplôme pertinent ou expérience professionnelle équivalente\n\n• Expérience en matière de mentorat de jeunes souscripteurs\n\nRenseignements sur les salaires\n\nPour la Suisse, l'échelle salariale de base pour ce poste se situe entre 136 000 CHF et 204 000 CHF pour un poste à temps plein.\n\nLe salaire spécifique offert tient compte:\n\n• Exigences, portée, complexité et responsabilités du rôle\n\n• Profil propre du candidat, y compris éducation/qualifications, expertise, spécialisation, compétences et expérience\n\nLorsque vous ne répondez pas à toutes les exigences ou que vous les dépassez de façon significative, le salaire offert peut être inférieur ou supérieur à la fourchette annoncée. En plus de votre salaire de base, vous pourriez être admissible à des récompenses et des avantages supplémentaires, y compris une prime annuelle axée sur le rendement attrayante.\n\nNotre entreprise a un modèle de travail hybride où l'on s'attend à ce que vous soyez au bureau au moins trois jours par semaine.\n\nÀ propos de Swiss Re\nSuisse Re est l'un des principaux fournisseurs mondiaux de réassurance, d'assurance et d'autres formes de transfert de risque fondé sur l'assurance, travaillant à rendre le monde plus résilient. Nous anticipons et gérons une grande variété de risques, allant des catastrophes naturelles et du changement climatique à la cybercriminalité. Nous couvrons à la fois Propriété & Casualty et Vie & Santé. Combinant l'expérience avec la pensée créative et l'expertise de pointe, nous créons de nouvelles opportunités et solutions pour nos clients. Cela est possible grâce à la collaboration de plus de 15 000 employés à travers le monde.\n\nNotre succès dépend de notre capacité à bâtir une culture inclusive favorisant de nouvelles perspectives et une pensée novatrice. Nous embrassons un lieu de travail où chacun a les mêmes chances de prospérer et de se développer professionnellement, indépendamment de son âge, de son sexe, de sa race, de son appartenance ethnique, de son identité et/ou de son expression, de son orientation sexuelle, de ses aptitudes physiques ou mentales, de ses compétences, de sa pensée ou de toute autre caractéristique. Dans notre environnement inclusif et flexible, chacun peut apporter son authentique soi au travail et sa passion pour la durabilité.\n\nSi vous êtes un professionnel expérimenté qui revient au marché du travail après une interruption de carrière, nous vous encourageons à postuler à des postes ouverts qui correspondent à vos compétences et à votre expérience.\nNous pouvons utiliser des outils alimentés par l'IA pour appuyer l'examen et l'évaluation des demandes pour ce poste. Ces outils fournissent des renseignements supplémentaires à nos équipes de recrutement, mais toutes les décisions d'embauche sont soigneusement examinées et prises par les gens. Pour en savoir plus sur la façon dont nous utilisons l'IA dans le recrutement et comment nous traitons vos données personnelles, veuillez consulter notre Déclaration de confidentialité des données avant de postuler.\n\nMots clés :\nCode de référence : 139881"
-      },
-      "location": "Zurich, CH",
-      "canton": "ZH",
-      "url": "https://www.swissre.com/careers/job/Senior-Underwriter-Facultative-Property-UKI-Market-Hybrid-m-f-x-d-80-100-/1457732333",
-      "source": "Swiss Re Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-25T22:31:47.137Z",
-      "addressLocality": "Zurich, CH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Marketing",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.swissre.com/careers/job/Senior-Underwriter-Facultative-Property-UKI-Market-Hybrid-m-f-x-d-80-100-/1457732333",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch"
-        ],
-        "de": [
-          "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch"
-        ],
-        "fr": [
-          "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-17T09:23:06.738Z",
-      "salaryMin": 112500,
-      "salaryMax": 181000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 112500,
-          "maxValue": 181000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "addressRegion": "ZH",
-      "streetAddress": "Zurich, CH",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:31:47.137Z",
+      "validThrough": "2027-03-18T22:21:59.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -887,7 +804,7 @@
       "url": "https://www.swissre.com/careers/job/Projekt-und-Fachspezialist-Environment-and-Risk-Governance-befristet-Hybrid-m-f-x-d-80-100-/1466680533",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:31:46.571Z",
+      "crawledAt": "2026-12-26T22:21:58.694Z",
       "addressLocality": "Zurich, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -938,7 +855,90 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:31:46.571Z",
+      "validThrough": "2027-03-18T22:21:58.694Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "swiss-re-363a7f16878e",
+      "slug": "senior-underwriter-proprieta-facoltativa-uki-market-hybrid-m-f-x-d-80-100-swiss-re-zurich-ch",
+      "slugByLocale": {
+        "it": "senior-underwriter-proprieta-facoltativa-uki-market-hybrid-m-f-x-d-80-100-swiss-re-zurich-ch",
+        "en": "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch",
+        "de": "senior-underwriter-fur-fakultative-sachversicherung-uki-markt-hybrid-m-w-x-d-80-100-swiss-re-zurich-ch",
+        "fr": "titres-de-propriete-principale-marche-uki-hybrid-h-f-x-j-80-100-swiss-re-zurich-ch"
+      },
+      "company": "Swiss Re",
+      "companyKey": "swiss-re",
+      "companyDomain": "swissre.com",
+      "title": "Senior Underwriter Facultative Property - UKI Market (Hybrid; m/f/x/d; 80-100%)",
+      "titleByLocale": {
+        "it": "Senior Underwriter Proprietà facoltativa - UKI Market (Hybrid; m/f/x/d; 80-100%)",
+        "en": "Senior Underwriter Facultative Property - UKI Market (Hybrid; m/f/x/d; 80-100%)",
+        "de": "Senior Underwriter für fakultative Sachversicherung - UKI-Markt (Hybrid; m/w/x/d; 80-100%)",
+        "fr": "Titres de propriété principale - Marché UKI (Hybrid; h/f/x/j; 80-100%)"
+      },
+      "description": "Shape a leading UK&I Property Facultative franchise. We are looking for an experienced underwriter combining technical depth, commercial judgement and a collaborative mindset to originate business, structure complex solutions and help shape our portfolio and market presence. You will have meaningful underwriting autonomy, supported by a highly experienced and internationally connected team.\n\nAbout the Role\n As a Senior Property Facultative Underwriter, you will cover both the domestic UK&I market and, more significantly, international risks placed through the London market. You will be at the heart of our facultative property business, originating, evaluating and underwriting complex risks and facilities with real commercial impact.\n Based in Zurich and part of our Global Facultative Market Unit, you will combine deep technical expertise with entrepreneurial drive to grow and shape a high-performing portfolio. The role offers meaningful underwriting autonomy and market visibility, with scope to influence portfolio strategy, broker engagement and the continued development of our UK&I franchise.\n Key Responsibilities:\n\n• Underwrite simple and complex single risks and facilities, supported by advanced modelling and analytics\n\n• Originate new business and channels, develop & deepen broker and client relationships\n\n• Own and develop the portfolio in line with risk appetite, return targets and strategic priorities\n\n• Translate market and portfolio insights into decisive underwriting actions\n\n• Leverage and develop the wider team, sharing expertise and collaborating across the organisation\n\nAbout the Team\n You will combine the strength, data and global reach of a leading reinsurer with the pace, ownership and direct market access of a specialist facultative team.\n You will join the Global Fac Market Unit, a highly experienced, internationally connected department with a well-established UK market franchise. We are recognised for our expertise in single-risk and facility underwriting, strong broker and insurer relationships, and high service quality in a fast-paced market.\n The role sits within a dedicated team of five more underwriters covering UK&I, reporting to the Head of Facultative Property UK&I & MEA. You’ll join a collaborative, intellectually curious team that values technical rigour and commercial creativity.\n About You\n You are a seasoned Property Fac underwriter combining technical judgement, commercial drive and strong market relationships. You take ownership, collaborate naturally and thrive in a client-facing environment.\n We are looking for candidates who meet these requirements:\n\n• Commercial, entrepreneurial mindset with disciplined underwriting judgement\n\n• Significant property underwriting experience (5 to 10 years) , ideally in the UK market\n\n• Proven new business origination and broker/client relationship development\n\n• Strong risk assessment and pricing skills, including catastrophe modelling and analytics for single risks and facilities\n\n• Collaborative mindset, leveraging team expertise to deliver stronger underwriting outcomes\n\n• Ability to translate data into clear underwriting actions and strategic insights\n\n• Excellent written and verbal English\n\nThese are additional nice to haves:\n\n• Curiosity, adaptability and a continuous learning mindset\n\n• Professional e xperience in primary insurance, and /or broking\n\n• Relevant degree or equivalent professional experience\n\n• Experience mentoring junior underwriters\n\nSalary Information\n\nFor Switzerland, the base salary range for this position is between 136,000 CHF and 204,000 CHF for a full-time role.\n\nThe specific salary offered considers:\n\n• The requirements, scope, complexity and responsibilities of the role\n\n• The applicant's own profile including education/qualifications, expertise, specialisation, skills and experience\n\nIn the situation where you do not meet all the requirements or you significantly exceed these, the offered salary may be below or above the advertised range. In addition to your base salary, you may be eligible for additional rewards and benefits including an attractive performance-based annual bonus.\n\nOur company has a hybrid work model where the expectation is that you will be in the office at least three days per week.\n\nAbout Swiss Re\n Swiss Re is one of the world’s leading providers of reinsurance, insurance and other forms of insurance-based risk transfer, working to make the world more resilient. We anticipate and manage a wide variety of risks, from natural catastrophes and climate change to cybercrime. We cover both Property & Casualty and Life & Health. Combining experience with creative thinking and cutting-edge expertise, we create new opportunities and solutions for our clients. This is possible thanks to the collaboration of more than 15,000 employees across the world.\n\nOur success depends on our ability to build an inclusive culture encouraging fresh perspectives and innovative thinking. We embrace a workplace where everyone has equal opportunities to thrive and develop professionally regardless of their age, gender, race, ethnicity, gender identity and/or expression, sexual orientation, physical or mental ability, skillset, thought or other characteristics. In our inclusive and flexible environment everyone can bring their authentic selves to work and their passion for sustainability.\n\nIf you are an experienced professional returning to the workforce after a career break, we encourage you to apply for open positions that match your skills and experience.\n We may use AI-powered tools to support the review and evaluation of applications for this position. These tools provide additional insights to our recruitment teams, but all hiring decisions are carefully reviewed and made by people. To learn more about how we use AI in recruitment and how we handle your personal data, please review our Data Privacy Statement before applying.\n\nKeywords:\n Reference Code: 139881",
+      "descriptionByLocale": {
+        "it": "Forma un franchise di primo piano di proprietà UK&I. Siamo alla ricerca di un sottoscritto esperto che combina profondità tecnica, giudizio commerciale e una mentalità collaborativa per originare soluzioni complesse di business, struttura e contribuire a modellare il nostro portafoglio e la presenza di mercato. Avrai una significativa autonomia di sottoscrizione, supportata da un team altamente esperto e connesso a livello internazionale.\n\nInformazioni sul ruolo\nIn qualità di Senior Property Facultative Underwriter, coprirete sia il mercato nazionale UK&I che, più significativamente, i rischi internazionali posti attraverso il mercato di Londra. Sarete al centro della nostra attività di proprietà facoltativa, che origina, valuta e sottoscrive rischi complessi e strutture con impatto commerciale reale.\nCon sede a Zurigo e parte della nostra Global Facultative Market Unit, unirete competenze tecniche profonde con l'iniziativa imprenditoriale per crescere e formare un portafoglio di alto livello. Il ruolo offre una significativa autonomia di sottoscrizione e visibilità del mercato, con la possibilità di influenzare la strategia del portafoglio, l'impegno dei broker e il continuo sviluppo del nostro franchise UK&I.\nResponsabilità chiave:\n\n• Sottoscrivi semplici e complessi rischi e strutture singole, supportati da modellistica avanzata e analisi\n\n• Originare nuovi business e canali, sviluppare e approfondire i rapporti di broker e clienti\n\n• Possedere e sviluppare il portafoglio in linea con l'appetito di rischio, obiettivi di ritorno e priorità strategiche\n\n• Tradurre intuizioni di mercato e portafoglio in azioni di sottoscrizione decisive\n\n• Levare e sviluppare il team più ampio, condividere competenze e collaborare in tutta l'organizzazione\n\nInformazioni sulla squadra\nSi unirà la forza, i dati e la portata globale di un riassicuratore leader con il ritmo, la proprietà e l'accesso diretto del mercato di un team specializzato di facoltà.\nTi unirai alla Global Fac Market Unit, un reparto altamente esperto e collegato a livello internazionale con un consolidato franchise di mercato britannico. Siamo riconosciuti per la nostra esperienza nella sottoscrizione a singolo rischio e struttura, forti rapporti broker e assicuratori, e alta qualità di servizio in un mercato veloce.\nIl ruolo si trova all'interno di un team dedicato di altri cinque sottoscritti che coprono UK&I, segnalando al Capo della Proprietà Facoltativa UK&I & MEA. Ti unirai a un team collaborativo e intellettuale curioso che valorizza rigore tecnico e creatività commerciale.\nA proposito di te\nSei un sottoscrittore di Property Fac condito che combina giudizio tecnico, unità commerciale e forti relazioni di mercato. Prendere la proprietà, collaborare naturalmente e prosperare in un ambiente cliente-faccia.\nSiamo alla ricerca di candidati che soddisfano questi requisiti:\n\n• mentalità commerciale e imprenditoriale con giudizio di sottoscrizione disciplinato\n\n• Esperienza di sottoscrizione di proprietà significativa (5-10 anni) , idealmente nel mercato del Regno Unito\n\n• Prove nuove origini aziendali e sviluppo di relazioni broker/client\n\n• Forte capacità di valutazione del rischio e dei prezzi, tra cui la modellazione e l'analisi catastrofe per i singoli rischi e strutture\n\n• Mindset collaborativo, sfruttando le competenze del team per fornire risultati di scrittura più forti\n\n• Capacità di tradurre i dati in chiare azioni di sottoscrizione e intuizioni strategiche\n\n• Ottimo scritto e verbale inglese\n\nQuesti sono ulteriori bello da avere:\n\n• Curiosità, adattabilità e una mentalità continua di apprendimento\n\n• Professionale e xperience in assicurazione primaria, e /o broking\n\n• Grado rilevante o esperienza professionale equivalente\n\n• Esperienza di mentoring junior underwriters\n\nInformazioni sulla salatura\n\nPer la Svizzera, la fascia salariale di base per questa posizione è compresa tra 136.000 CHF e 204.000 CHF per un ruolo a tempo pieno.\n\nLo stipendio specifico offerto considera:\n\n• I requisiti, la portata, la complessità e le responsabilità del ruolo\n\n• Il proprio profilo del richiedente, tra cui istruzione/qualifica, competenza, specializzazione, competenze ed esperienza\n\nNella situazione in cui non si soddisfano tutti i requisiti o si superano significativamente questi, lo stipendio offerto può essere inferiore o superiore alla gamma pubblicizzata. Oltre al tuo stipendio base, potresti essere idoneo per ulteriori ricompense e benefici, tra cui un attraente bonus annuale basato sulle prestazioni.\n\nLa nostra azienda ha un modello di lavoro ibrido in cui l'aspettativa è che sarete in ufficio almeno tre giorni alla settimana.\n\nInformazioni su Swiss Re\nSvizzera Re è uno dei principali fornitori mondiali di riassicurazione, assicurazione e altre forme di trasferimento di rischio basato su assicurazione, lavorando per rendere il mondo più resiliente. Aspettiamo e gestiamo una vasta gamma di rischi, dalle catastrofi naturali e dai cambiamenti climatici al cybercrimine. Copriamo sia Proprietà & Casuale e Vita & Salute. Combinando l'esperienza con il pensiero creativo e l'esperienza all'avanguardia, creiamo nuove opportunità e soluzioni per i nostri clienti. Questo è possibile grazie alla collaborazione di oltre 15.000 dipendenti in tutto il mondo.\n\nIl nostro successo dipende dalla nostra capacità di costruire una cultura inclusiva che incoraggia prospettive fresche e pensiero innovativo. Abbracciamo un posto di lavoro dove ognuno ha pari opportunità per prosperare e sviluppare professionalmente indipendentemente dalla loro età, sesso, razza, etnia, identità di genere e/o espressione, orientamento sessuale, capacità fisica o mentale, abilità, pensiero o altre caratteristiche. Nel nostro ambiente inclusivo e flessibile tutti possono portare il proprio sé autentico al lavoro e alla loro passione per la sostenibilità.\n\nSe sei un professionista esperto di ritorno alla forza lavoro dopo una pausa di carriera, ti invitiamo a candidarti per posizioni aperte che corrispondono alle tue competenze e esperienza.\nPossiamo utilizzare strumenti basati su AI per supportare la revisione e la valutazione delle applicazioni per questa posizione. Questi strumenti forniscono ulteriori informazioni ai nostri team di reclutamento, ma tutte le decisioni di assunzione sono attentamente esaminate e fatte dalle persone. Per saperne di più su come utilizziamo l'IA nel reclutamento e come gestiamo i tuoi dati personali, si prega di rivedere la nostra Informativa sulla privacy dei dati prima di applicare.\n\nParole chiave:\nCodice di riferimento: 139881",
+        "en": "Shape a leading UK&I Property Facultative franchise. We are looking for an experienced underwriter combining technical depth, commercial judgement and a collaborative mindset to originate business, structure complex solutions and help shape our portfolio and market presence. You will have meaningful underwriting autonomy, supported by a highly experienced and internationally connected team.\n\nAbout the Role\nAs a Senior Property Facultative Underwriter, you will cover both the domestic UK&I market and, more significantly, international risks placed through the London market. You will be at the heart of our facultative property business, originating, evaluating and underwriting complex risks and facilities with real commercial impact.\nBased in Zurich and part of our Global Facultative Market Unit, you will combine deep technical expertise with entrepreneurial drive to grow and shape a high-performing portfolio. The role offers meaningful underwriting autonomy and market visibility, with scope to influence portfolio strategy, broker engagement and the continued development of our UK&I franchise.\nKey Responsibilities:\n\n• Underwrite simple and complex single risks and facilities, supported by advanced modelling and analytics\n\n• Originate new business and channels, develop & deepen broker and client relationships\n\n• Own and develop the portfolio in line with risk appetite, return targets and strategic priorities\n\n• Translate market and portfolio insights into decisive underwriting actions\n\n• Leverage and develop the wider team, sharing expertise and collaborating across the organisation\n\nAbout the Team\nYou will combine the strength, data and global reach of a leading reinsurer with the pace, ownership and direct market access of a specialist facultative team.\nYou will join the Global Fac Market Unit, a highly experienced, internationally connected department with a well-established UK market franchise. We are recognised for our expertise in single-risk and facility underwriting, strong broker and insurer relationships, and high service quality in a fast-paced market.\nThe role sits within a dedicated team of five more underwriters covering UK&I, reporting to the Head of Facultative Property UK&I & MEA. You’ll join a collaborative, intellectually curious team that values technical rigour and commercial creativity.\nAbout You\nYou are a seasoned Property Fac underwriter combining technical judgement, commercial drive and strong market relationships. You take ownership, collaborate naturally and thrive in a client-facing environment.\nWe are looking for candidates who meet these requirements:\n\n• Commercial, entrepreneurial mindset with disciplined underwriting judgement\n\n• Significant property underwriting experience (5 to 10 years) , ideally in the UK market\n\n• Proven new business origination and broker/client relationship development\n\n• Strong risk assessment and pricing skills, including catastrophe modelling and analytics for single risks and facilities\n\n• Collaborative mindset, leveraging team expertise to deliver stronger underwriting outcomes\n\n• Ability to translate data into clear underwriting actions and strategic insights\n\n• Excellent written and verbal English\n\nThese are additional nice to haves:\n\n• Curiosity, adaptability and a continuous learning mindset\n\n• Professional e xperience in primary insurance, and /or broking\n\n• Relevant degree or equivalent professional experience\n\n• Experience mentoring junior underwriters\n\nSalary Information\n\nFor Switzerland, the base salary range for this position is between 136,000 CHF and 204,000 CHF for a full-time role.\n\nThe specific salary offered considers:\n\n• The requirements, scope, complexity and responsibilities of the role\n\n• The applicant's own profile including education/qualifications, expertise, specialisation, skills and experience\n\nIn the situation where you do not meet all the requirements or you significantly exceed these, the offered salary may be below or above the advertised range. In addition to your base salary, you may be eligible for additional rewards and benefits including an attractive performance-based annual bonus.\n\nOur company has a hybrid work model where the expectation is that you will be in the office at least three days per week.\n\nAbout Swiss Re\nSwiss Re is one of the world’s leading providers of reinsurance, insurance and other forms of insurance-based risk transfer, working to make the world more resilient. We anticipate and manage a wide variety of risks, from natural catastrophes and climate change to cybercrime. We cover both Property & Casualty and Life & Health. Combining experience with creative thinking and cutting-edge expertise, we create new opportunities and solutions for our clients. This is possible thanks to the collaboration of more than 15,000 employees across the world.\n\nOur success depends on our ability to build an inclusive culture encouraging fresh perspectives and innovative thinking. We embrace a workplace where everyone has equal opportunities to thrive and develop professionally regardless of their age, gender, race, ethnicity, gender identity and/or expression, sexual orientation, physical or mental ability, skillset, thought or other characteristics. In our inclusive and flexible environment everyone can bring their authentic selves to work and their passion for sustainability.\n\nIf you are an experienced professional returning to the workforce after a career break, we encourage you to apply for open positions that match your skills and experience.\nWe may use AI-powered tools to support the review and evaluation of applications for this position. These tools provide additional insights to our recruitment teams, but all hiring decisions are carefully reviewed and made by people. To learn more about how we use AI in recruitment and how we handle your personal data, please review our Data Privacy Statement before applying.\n\nKeywords:\nReference Code: 139881",
+        "de": "Gestalten Sie ein führendes UK & I Property Facultative Franchise. Wir suchen einen erfahrenen Underwriter, der technische Tiefe, kaufmännisches Urteilsvermögen und eine kollaborative Denkweise kombiniert, um Unternehmen zu gründen, komplexe Lösungen zu strukturieren und unsere Portfolio- und Marktpräsenz zu gestalten. Sie haben eine sinnvolle Underwriting-Autonomie, unterstützt von einem sehr erfahrenen und international vernetzten Team.\n\nÜber die Rolle\nAls Senior Property Facultative Underwriter decken Sie sowohl den inländischen UK & I-Markt als auch, was noch wichtiger ist, internationale Risiken ab, die über den Londoner Markt platziert werden. Sie stehen im Mittelpunkt unseres fakultativen Immobiliengeschäfts, das komplexe Risiken und Einrichtungen mit echten wirtschaftlichen Auswirkungen erstellt, bewertet und zeichnet.\nMit Sitz in Zürich und Teil unserer Global Facultative Market Unit verbinden Sie fundiertes technisches Know-how mit unternehmerischem Antrieb, um zu wachsen und ein leistungsstarkes Portfolio zu gestalten. Die Rolle bietet eine sinnvolle Underwriting-Autonomie und Marktsichtbarkeit, mit Möglichkeiten, die Portfoliostrategie, das Broker-Engagement und die Weiterentwicklung unseres UK & I-Franchise zu beeinflussen.\nHauptzuständigkeiten:\n\n• Versichern Sie einfache und komplexe einzelne Risiken und Einrichtungen, unterstützt durch fortschrittliche Modellierung und Analyse\n\n• Originieren Sie neue Geschäfte und Kanäle, entwickeln und vertiefen Sie Broker- und Kundenbeziehungen\n\n• Eigenes Portfolio und Entwicklung im Einklang mit Risikobereitschaft, Renditezielen und strategischen Prioritäten\n\n• Übersetzen von Markt- und Portfolio-Einblicken in entscheidende Zeichnungsmaßnahmen\n\n• Nutzen und entwickeln Sie das breitere Team, teilen Sie Fachwissen und arbeiten Sie unternehmensweit zusammen\n\nÜber das Team\nSie kombinieren die Stärke, Daten und globale Reichweite eines führenden Rückversicherers mit dem Tempo, dem Besitz und dem direkten Marktzugang eines spezialisierten fakultativen Teams.\nSie werden der Global Fac Market Unit beitreten, einer sehr erfahrenen, international vernetzten Abteilung mit einem etablierten britischen Markt-Franchise. Wir sind für unsere Expertise im Single-Risk- und Fazilitäts-Charging, starke Makler- und Versicherungsbeziehungen und hohe Servicequalität in einem schnelllebigen Markt anerkannt.\nDie Rolle liegt in einem engagierten Team von fünf weiteren Underwritern, die UK & I abdecken und dem Head of Facultative Property UK & I & MEA Bericht erstatten. Sie werden einem kollaborativen, intellektuell neugierigen Team beitreten, das Wert auf technische Strenge und kommerzielle Kreativität legt.\nÜber dich\nSie sind ein erfahrener Property Fac Underwriter, der technisches Urteilsvermögen, kommerziellen Antrieb und starke Marktbeziehungen kombiniert. Sie übernehmen Eigenverantwortung, arbeiten auf natürliche Weise zusammen und gedeihen in einer kundenorientierten Umgebung.\nWir suchen Kandidaten, die diese Anforderungen erfüllen:\n\n• Kommerzielle, unternehmerische Denkweise mit diszipliniertem Underwriting-Urteil\n\n• Bedeutende Erfahrung im Immobiliengeschäft (5 bis 10 Jahre), idealerweise auf dem britischen Markt\n\n• Bewährte New Business Origination und Broker / Client Relationship Entwicklung\n\n• Starke Risikobeurteilungs- und Preiskompetenzen, einschließlich Katastrophenmodellierung und -analysen für einzelne Risiken und Anlagen\n\n• Kollaborative Denkweise, Nutzung von Team-Expertise, um stärkere Underwriting-Ergebnisse zu liefern\n\n• Fähigkeit, Daten in klare Underwriting-Maßnahmen und strategische Erkenntnisse zu übersetzen\n\n• Ausgezeichnetes schriftliches und verbales Englisch\n\nDies sind zusätzliche nett zu haben:\n\n• Neugier, Anpassungsfähigkeit und ein Continuous Learning Mindset\n\n• Professionelle e xperience in der Primärversicherung und / oder Vermittlung\n\n• Relevanter Abschluss oder gleichwertige Berufserfahrung\n\n• Erfahrung Mentoring Junior Underwriter\n\nGehaltsangaben\n\nFür die Schweiz liegt die Grundgehaltsspanne für diese Position zwischen 136.000 CHF und 204.000 CHF für eine Vollzeitstelle.\n\nDas angebotene spezifische Gehalt berücksichtigt:\n\n• Anforderungen, Umfang, Komplexität und Verantwortlichkeiten der Rolle\n\n• Eigenes Profil des Antragstellers, einschließlich Ausbildung/Qualifikationen, Fachwissen, Spezialisierung, Fähigkeiten und Erfahrung\n\nWenn Sie nicht alle Anforderungen erfüllen oder diese deutlich übertreffen, kann das angebotene Gehalt unter oder über dem angegebenen Bereich liegen. Zusätzlich zu Ihrem Grundgehalt haben Sie möglicherweise Anspruch auf zusätzliche Belohnungen und Vorteile, einschließlich eines attraktiven leistungsbezogenen Jahresbonus.\n\nUnser Unternehmen hat ein hybrides Arbeitsmodell, bei dem erwartet wird, dass Sie mindestens drei Tage pro Woche im Büro sind.\n\nÜber Swiss Re\nSchweizer Re ist einer der weltweit führenden Anbieter von Rückversicherungen, Versicherungen und anderen Formen des versicherungsbasierten Risikotransfers und arbeitet daran, die Welt widerstandsfähiger zu machen. Wir antizipieren und managen eine Vielzahl von Risiken, von Naturkatastrophen und Klimawandel bis hin zu Cyberkriminalität. Wir decken sowohl Eigentum & Unfall und Leben & Gesundheit. Durch die Kombination von Erfahrung mit kreativem Denken und modernster Expertise schaffen wir neue Möglichkeiten und Lösungen für unsere Kunden. Dies ist dank der Zusammenarbeit von mehr als 15.000 Mitarbeitern auf der ganzen Welt möglich.\n\nUnser Erfolg hängt von unserer Fähigkeit ab, eine integrative Kultur aufzubauen, die neue Perspektiven und innovatives Denken fördert. Wir nehmen einen Arbeitsplatz an, an dem jeder die gleichen Chancen hat, beruflich zu gedeihen und sich zu entwickeln, unabhängig von Alter, Geschlecht, Rasse, ethnischer Zugehörigkeit, Geschlechtsidentität und / oder Ausdruck, sexueller Orientierung, körperlicher oder geistiger Fähigkeit, Fähigkeiten, Gedanken oder anderen Eigenschaften. In unserem integrativen und flexiblen Umfeld kann jeder sein authentisches Selbst und seine Leidenschaft für Nachhaltigkeit mitbringen.\n\nWenn Sie ein erfahrener Profi sind, der nach einer Berufspause in die Belegschaft zurückkehrt, empfehlen wir Ihnen, sich für offene Stellen zu bewerben, die Ihren Fähigkeiten und Ihrer Erfahrung entsprechen.\nWir können KI-basierte Tools verwenden, um die Überprüfung und Bewertung von Anwendungen für diese Position zu unterstützen. Diese Tools bieten unseren Rekrutierungsteams zusätzliche Einblicke, aber alle Einstellungsentscheidungen werden sorgfältig überprüft und von Menschen getroffen. Um mehr darüber zu erfahren, wie wir KI bei der Rekrutierung einsetzen und wie wir mit Ihren personenbezogenen Daten umgehen, lesen Sie bitte unsere Datenschutzerklärung, bevor Sie sich bewerben.\n\nSchlüsselwörter:\nBezugscode: 139881",
+        "fr": "Formez une franchise principale de la Faculté de la propriété du Royaume-Uni et de l'I. Nous sommes à la recherche d'un souscripteur expérimenté combinant profondeur technique, jugement commercial et esprit de collaboration pour créer des solutions d'affaires, structurer des solutions complexes et aider à façonner notre portefeuille et notre présence sur le marché. Vous aurez une autonomie de souscription significative, soutenue par une équipe hautement expérimentée et internationalement connectée.\n\nÀ propos du rôle\nEn tant qu'assureur principal de la Faculté de la propriété, vous couvrirez à la fois le marché national du Royaume-Uni et, plus significativement, les risques internationaux posés par le marché de Londres. Vous serez au cœur de notre activité de propriété facultative, à l'origine, à l'évaluation et à la souscription de risques complexes et d'installations ayant un impact commercial réel.\nBasé à Zurich et faisant partie de notre Global Facultative Market Unit, vous alliez une expertise technique profonde à un effort entrepreneurial pour développer et façonner un portefeuille performant. Ce rôle offre une autonomie de souscription significative et une visibilité du marché, avec une marge d'influence sur la stratégie du portefeuille, l'engagement des courtiers et le développement continu de notre franchise au Royaume-Uni et I.\nPrincipales responsabilités :\n\n• Inscrire des risques et des installations simples et complexes, appuyés par une modélisation et une analyse avancées\n\n• Origine de nouvelles affaires et de nouveaux canaux, développer et approfondir les relations avec les courtiers et les clients\n\n• Propre et développer le portefeuille en fonction de l'appétit pour les risques, des objectifs de rendement et des priorités stratégiques\n\n• Traduire les perspectives du marché et du portefeuille en actions décisives de souscription\n\n• Exploiter et développer l'équipe élargie, partager l'expertise et collaborer à travers l'organisation\n\nÀ propos de l'équipe\nVous combinerez la force, les données et la portée mondiale d'un réassureur de premier plan avec le rythme, la propriété et l'accès direct au marché d'une équipe de spécialistes.\nVous rejoindrez la Global Fac Market Unit, un département hautement expérimenté et international avec une franchise de marché britannique bien établie. Nous sommes reconnus pour notre expertise dans le domaine de la souscription d'un seul risque et d'une seule installation, de solides relations de courtier et d'assureur, et de la qualité de service élevée dans un marché à rythme rapide.\nCe rôle fait partie d'une équipe dédiée de cinq souscripteurs de plus couvrant le Royaume-Uni et l'I, qui relève du responsable de la propriété facultative UK&I & MEA. Vous rejoindrez une équipe collaborative et intellectuellement curieuse qui valorise la rigueur technique et la créativité commerciale.\nÀ propos de toi\nVous êtes un souscripteur de propriété chevronnée qui combine le jugement technique, la motivation commerciale et de solides relations de marché. Vous vous appropriez, collaborez naturellement et prospèrez dans un environnement orienté vers le client.\nNous cherchons des candidats qui répondent à ces exigences :\n\n• Une attitude commerciale et entrepreneuriale avec un jugement de souscription discipliné\n\n• Expérience importante de souscription de biens (5 à 10 ans), idéalement sur le marché britannique\n\n• Création de nouvelles entreprises et développement de relations entre courtiers et clients\n\n• Fortes compétences en matière d ' évaluation des risques et de tarification, y compris la modélisation des catastrophes et l ' analyse des risques et des installations\n\n• L'esprit de collaboration, en tirant parti de l'expertise de l'équipe pour obtenir des résultats de souscription plus solides\n\n• Capacité de traduire les données en actions de souscription claires et en perspectives stratégiques\n\n• Excellent anglais écrit et verbal\n\nCeux-ci sont supplémentaires agréables à avoir:\n\n• Curiosité, adaptabilité et mentalité d'apprentissage continu\n\n• E xperience professionnelle dans l'assurance primaire, et /ou broking\n\n• Diplôme pertinent ou expérience professionnelle équivalente\n\n• Expérience en matière de mentorat de jeunes souscripteurs\n\nRenseignements sur les salaires\n\nPour la Suisse, l'échelle salariale de base pour ce poste se situe entre 136 000 CHF et 204 000 CHF pour un poste à temps plein.\n\nLe salaire spécifique offert tient compte:\n\n• Exigences, portée, complexité et responsabilités du rôle\n\n• Profil propre du candidat, y compris éducation/qualifications, expertise, spécialisation, compétences et expérience\n\nLorsque vous ne répondez pas à toutes les exigences ou que vous les dépassez de façon significative, le salaire offert peut être inférieur ou supérieur à la fourchette annoncée. En plus de votre salaire de base, vous pourriez être admissible à des récompenses et des avantages supplémentaires, y compris une prime annuelle axée sur le rendement attrayante.\n\nNotre entreprise a un modèle de travail hybride où l'on s'attend à ce que vous soyez au bureau au moins trois jours par semaine.\n\nÀ propos de Swiss Re\nSuisse Re est l'un des principaux fournisseurs mondiaux de réassurance, d'assurance et d'autres formes de transfert de risque fondé sur l'assurance, travaillant à rendre le monde plus résilient. Nous anticipons et gérons une grande variété de risques, allant des catastrophes naturelles et du changement climatique à la cybercriminalité. Nous couvrons à la fois Propriété & Casualty et Vie & Santé. Combinant l'expérience avec la pensée créative et l'expertise de pointe, nous créons de nouvelles opportunités et solutions pour nos clients. Cela est possible grâce à la collaboration de plus de 15 000 employés à travers le monde.\n\nNotre succès dépend de notre capacité à bâtir une culture inclusive favorisant de nouvelles perspectives et une pensée novatrice. Nous embrassons un lieu de travail où chacun a les mêmes chances de prospérer et de se développer professionnellement, indépendamment de son âge, de son sexe, de sa race, de son appartenance ethnique, de son identité et/ou de son expression, de son orientation sexuelle, de ses aptitudes physiques ou mentales, de ses compétences, de sa pensée ou de toute autre caractéristique. Dans notre environnement inclusif et flexible, chacun peut apporter son authentique soi au travail et sa passion pour la durabilité.\n\nSi vous êtes un professionnel expérimenté qui revient au marché du travail après une interruption de carrière, nous vous encourageons à postuler à des postes ouverts qui correspondent à vos compétences et à votre expérience.\nNous pouvons utiliser des outils alimentés par l'IA pour appuyer l'examen et l'évaluation des demandes pour ce poste. Ces outils fournissent des renseignements supplémentaires à nos équipes de recrutement, mais toutes les décisions d'embauche sont soigneusement examinées et prises par les gens. Pour en savoir plus sur la façon dont nous utilisons l'IA dans le recrutement et comment nous traitons vos données personnelles, veuillez consulter notre Déclaration de confidentialité des données avant de postuler.\n\nMots clés :\nCode de référence : 139881"
+      },
+      "location": "Zurich, CH",
+      "canton": "ZH",
+      "url": "https://www.swissre.com/careers/job/Senior-Underwriter-Facultative-Property-UKI-Market-Hybrid-m-f-x-d-80-100-/1457732333",
+      "source": "Swiss Re Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-26T22:21:57.980Z",
+      "addressLocality": "Zurich, CH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Marketing",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.swissre.com/careers/job/Senior-Underwriter-Facultative-Property-UKI-Market-Hybrid-m-f-x-d-80-100-/1457732333",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        ],
+        "de": [
+          "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        ],
+        "fr": [
+          "senior-underwriter-facultative-property-uki-market-hybrid-m-f-x-d-80-100-swiss-re-ch"
+        ]
+      },
+      "firstSeenAt": "2026-11-17T09:23:06.738Z",
+      "salaryMin": 112500,
+      "salaryMax": 181000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 112500,
+          "maxValue": 181000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "addressRegion": "ZH",
+      "streetAddress": "Zurich, CH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-15T22:21:57.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -972,7 +972,7 @@
       "url": "https://www.swissre.com/careers/job/Restaurationsfachfrau-mann-100-m-f-x-d-/1449936033",
       "source": "Swiss Re Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-25T22:31:45.354Z",
+      "crawledAt": "2026-12-26T22:21:56.661Z",
       "addressLocality": "Rüschlikon, CH",
       "addressCountry": "CH",
       "country": "CH",
@@ -1023,7 +1023,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Rüschlikon, CH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:31:45.354Z",
+      "validThrough": "2027-01-25T22:21:56.661Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,0 +1,175 @@
+/**
+ * What the job board, mounted hidden under the static listing, asks of App:
+ * nothing while the reader only reads, the page when the URL needs it.
+ */
+import React from 'react';
+import { cleanup, render, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('@/components/shared/AdSenseBanner', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/components/shared/AdSenseBanner')>()),
+  default: () => null,
+}));
+
+// The real module: the global mock misses exports the list reads.
+vi.mock('@/services/analytics', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/services/analytics')>()),
+}));
+
+// No test may reach the production database.
+vi.mock('firebase/firestore', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('firebase/firestore')>()),
+  getFirestore: () => { throw new Error('no Firestore in tests'); },
+  initializeFirestore: () => { throw new Error('no Firestore in tests'); },
+}));
+
+const pool = vi.hoisted(() => {
+  const make = (n: number) => ({
+    id: `job-fixture-${n}`,
+    slug: `addetto-logistica-esempio-mendrisio-${n}`,
+    slugByLocale: { it: `addetto-logistica-esempio-mendrisio-${n}` },
+    title: `Addetto logistica ${n}`,
+    titleByLocale: { it: `Addetto logistica ${n}` },
+    company: 'Esempio Logistica SA',
+    companyKey: 'esempio-logistica',
+    location: 'Mendrisio',
+    addressLocality: 'Mendrisio',
+    canton: 'TI',
+    url: `https://jobs.example.ch/addetto-${n}`,
+    description: 'Preparazione degli ordini in magazzino e controllo delle consegne in uscita.',
+    descriptionByLocale: { it: 'Preparazione degli ordini in magazzino e controllo delle consegne in uscita.' },
+    category: 'logistics',
+    postedDate: new Date().toISOString().slice(0, 10),
+    crawledAt: new Date().toISOString(),
+  });
+  return { jobs: Array.from({ length: 14 }, (_, index) => make(index + 1)) };
+});
+
+const fetchJobsForCanton = vi.hoisted(() => vi.fn());
+vi.mock('@/services/jobsService', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/services/jobsService')>()),
+  fetchJobsForCanton,
+  fetchAllJobs: vi.fn(async () => pool.jobs.map((job) => ({ ...job }))),
+  fetchJobDetailData: vi.fn(async () => ({})),
+}));
+
+import JobBoard from '@/components/community/JobBoard';
+import { NavigationContext } from '@/services/NavigationContext';
+import { muteLateActWarnings } from './helpers/muteLateActWarnings';
+
+muteLateActWarnings();
+
+const LIST = '/cerca-lavoro-ticino/';
+const navigation = new Proxy({}, { get: () => vi.fn() }) as never;
+let serveFirstPage = false;
+
+const onInitialContentReady = vi.fn();
+const onBoardRequested = vi.fn();
+
+function board(snapshotReleased = false) {
+  return (
+    <NavigationContext.Provider value={navigation}>
+      <React.Suspense fallback={null}>
+        <JobBoard
+          initialFilterCanton="TI"
+          authLoading={false}
+          isLoggedIn={false}
+          authUser={null}
+          onInitialContentReady={onInitialContentReady}
+          onBoardRequested={onBoardRequested}
+          snapshotReleased={snapshotReleased}
+        />
+      </React.Suspense>
+    </NavigationContext.Provider>
+  );
+}
+
+const cards = (container: HTMLElement) =>
+  container.querySelectorAll('article a[href*="addetto-logistica-esempio"]');
+
+const listReturn = () => ({
+  listUrl: LIST, page: 1, mobileJobLimit: 12, scrollY: 640, query: '', category: 'all', contract: 'all',
+  company: 'all', dateRange: 'all', location: 'all', sector: 'all', newOnly: false, sinceLastVisitOnly: false,
+  savedOnly: false, jobPaths: [], at: Date.now(),
+});
+
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  window.history.replaceState({}, '', LIST);
+  // A phone: the board waits for the reader before it takes the page.
+  vi.stubGlobal('innerWidth', 393);
+  serveFirstPage = false;
+  onInitialContentReady.mockClear();
+  onBoardRequested.mockClear();
+  fetchJobsForCanton.mockReset();
+  fetchJobsForCanton.mockImplementation(async () => pool.jobs.map((job) => ({ ...job })));
+  vi.stubGlobal('fetch', vi.fn(async (url: unknown) => {
+    const ok = serveFirstPage && String(url).includes('index-first');
+    const body = ok ? JSON.stringify(pool.jobs) : '{}';
+    return {
+      ok, status: ok ? 200 : 404, url: '', headers: new Headers(),
+      json: async () => JSON.parse(body), text: async () => body,
+      arrayBuffer: async () => new TextEncoder().encode(body).buffer,
+    };
+  }));
+  vi.stubGlobal('scrollTo', vi.fn());
+});
+
+afterEach(() => {
+  cleanup();
+  window.dispatchEvent(new Event('keydown'));
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe('the board under the static listing', () => {
+  it('asks for nothing on a plain listing, and reports ready once released', async () => {
+    const view = render(board());
+    await waitFor(() => expect(cards(view.container).length).toBeGreaterThan(0), { timeout: 8000 });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(onInitialContentReady).not.toHaveBeenCalled();
+    expect(onBoardRequested).not.toHaveBeenCalled();
+
+    view.rerender(board(true));
+    await waitFor(() => expect(onInitialContentReady).toHaveBeenCalled(), { timeout: 8000 });
+  });
+
+  it.each(['?q=addetto', '?ordina=data', '?periodo=30d'])('asks for the board when the URL is %s', async (search) => {
+    window.history.replaceState({}, '', `${LIST}${search}`);
+    render(board());
+    await waitFor(() => expect(onBoardRequested).toHaveBeenCalled(), { timeout: 8000 });
+  });
+
+  it('asks for the board when a list has to be put back where the reader left it', async () => {
+    sessionStorage.setItem('frontaliere_job_list_return_v1', JSON.stringify(listReturn()));
+    vi.spyOn(performance, 'getEntriesByType').mockReturnValue([
+      { type: 'back_forward', name: new URL(LIST, window.location.origin).href } as unknown as PerformanceEntry,
+    ]);
+    render(board());
+    await waitFor(() => expect(onBoardRequested).toHaveBeenCalled(), { timeout: 8000 });
+  });
+
+  // The controls of the static listing take the reader to these two blocks: a
+  // tap before the first jobs are in must find them already there.
+  it('draws the search and results blocks while the jobs are still loading', async () => {
+    fetchJobsForCanton.mockImplementation(() => new Promise(() => {}));
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    const view = render(board(true));
+    await waitFor(() => expect(view.container.querySelector('#job-board-search input')).not.toBeNull(), { timeout: 8000 });
+    expect(view.container.querySelector('#job-board-results')).not.toBeNull();
+    expect(cards(view.container).length).toBe(0);
+  });
+
+  it('shows the loader, not the first page, when released before the catalog', async () => {
+    serveFirstPage = true;
+    fetchJobsForCanton.mockImplementation(() => new Promise(() => {}));
+    const view = render(board());
+    await waitFor(() => expect(cards(view.container).length).toBeGreaterThan(0), { timeout: 8000 });
+
+    view.rerender(board(true));
+    await waitFor(() => expect(cards(view.container).length).toBe(0));
+    expect(view.container.querySelector('#job-board-results [aria-busy="true"]')).not.toBeNull();
+    expect(view.container.querySelector('#job-board-search input')).not.toBeNull();
+  });
+});

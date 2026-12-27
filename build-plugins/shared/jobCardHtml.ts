@@ -306,7 +306,7 @@ function renderSaveIsland(job: JobCardJob, company: string): string {
   if (!id) return '';
   const attr = (name: string, value: unknown) =>
     typeof value === 'string' && value ? ` data-${name}="${escHtml(value)}"` : '';
-  return `<span data-job-save="${escHtml(id)}"${attr('slug', job.slug)}${attr('company', company)}${attr('canton', job.canton)}${attr('category', job.category)}></span>`;
+  return `<span data-job-save="${escHtml(id)}"${attr('slug', job.slug)}${attr('company', company)}${attr('company-key', job.companyKey)}${attr('canton', job.canton)}${attr('category', job.category)}></span>`;
 }
 
 /**

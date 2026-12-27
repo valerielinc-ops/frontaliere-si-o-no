@@ -1,7 +1,7 @@
 {
   "key": "stryker",
   "label": "Stryker",
-  "generatedAt": "2026-12-26T10:43:14.087Z",
+  "generatedAt": "2026-12-26T22:44:16.715Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 10884,
-  "avgDurationMs": 10884,
+  "unchangedCount": 2,
+  "durationMs": 16861,
+  "avgDurationMs": 16861,
   "durationHistory": [
-    10884
+    16861
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "stryker-b91369d6d475",
       "slug": "lean-specialista-m-w-d-process-improvement-stryker-selzach",
@@ -33,13 +31,13 @@
       "companyKey": "stryker",
       "companyDomain": "stryker.com",
       "title": "Lean Specialist (m/w/d) - Process Improvement",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Selzach",
       "canton": "SO",
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Lean-Specialist--m-w-d----Process-Improvement_R566531",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:43:04.452Z",
+      "crawledAt": "2026-12-26T22:44:00.855Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -56,8 +54,6 @@
       "postingDateSource": "reported",
       "applyUrl": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Lean-Specialist--m-w-d----Process-Improvement_R566531",
       "jobReqId": "R566531",
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 3925,
       "firstSeenAt": "2026-07-09T12:28:38.174Z",
       "salaryMin": 73500,
       "salaryMax": 107500,
@@ -79,7 +75,7 @@
       },
       "streetAddress": "Bohnackerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T10:43:04.452Z",
+      "validThrough": "2027-01-25T22:44:00.855Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -88,7 +84,10 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "stryker-982b7c26fc9b",
       "slug": "formazione-professionale-m-f-d-stryker-selzach",
@@ -102,7 +101,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Berufsbildner--m-w-d-_R574592",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:43:04.049Z",
+      "crawledAt": "2026-12-26T22:44:00.452Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -140,7 +139,7 @@
       },
       "streetAddress": "Bohnackerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T10:43:04.049Z",
+      "validThrough": "2027-01-25T22:44:00.452Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -162,7 +161,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Bern-Switzerland/Talent-Pool--Product-Specialist--m-w-d--Deutschschweiz_R578410",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:43:03.644Z",
+      "crawledAt": "2026-12-26T22:44:00.047Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -186,7 +185,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:43:03.644Z",
+      "validThrough": "2027-02-23T22:44:00.047Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -197,5 +196,5 @@
       }
     }
   ],
-  "codeCommit": "5ccc66f17cc193b373df7229abdf7ce28ab3a05b"
+  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
 }

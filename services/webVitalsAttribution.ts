@@ -113,8 +113,8 @@ function attributedNode(a: Record<string, unknown>, isCls: boolean): unknown {
  * Recent-interaction buffer. web-vitals only fills `interactionTarget` when the
  * entry's `target` is still set at report time; on the job board a click
  * re-renders the list, the node is gone and ~77% of the INP events (GA4,
- * 20-26/11/2026) went out as `unknown`. Passive capture listeners (installed by
- * `services/webVitals.ts`) therefore remember the target of the last few
+ * 20-26/11/2026) went out as `unknown`. Passive capture listeners
+ * (`installInteractionRecorder`) therefore remember the target of the last few
  * interactions at the moment they happen, and `buildCwvAttributionEvent` falls
  * back to the entry closest to `attribution.interactionTime`.
  *
@@ -167,6 +167,20 @@ export function recordInteraction(event: { target?: unknown; timeStamp?: number 
     if (interactionBuffer.length > INTERACTION_BUFFER_SIZE) interactionBuffer.shift();
   } catch {
     // Telemetry only: never interfere with the interaction being measured.
+  }
+}
+
+let recorderInstalled = false;
+
+/**
+ * Idempotent. Runs at app mount, before `initWebVitals` (idle, consent-gated): a tap in between
+ * would otherwise report as `unknown`. In memory only, nothing is sent from here.
+ */
+export function installInteractionRecorder(): void {
+  if (recorderInstalled || typeof document === 'undefined') return;
+  recorderInstalled = true;
+  for (const type of INTERACTION_EVENT_TYPES) {
+    document.addEventListener(type, (event) => recordInteraction(event, location.pathname), { capture: true, passive: true });
   }
 }
 
@@ -278,6 +292,35 @@ function inpPhaseSuffix(a: Record<string, unknown>): string {
   return `${longest && `|ph${longest}`}${loadState ? `|ls${loadState}` : ''}`;
 }
 
+const SCRIPT_TOKEN_MAX_LENGTH = 16;
+
+/**
+ * File of the script that ran longest during the interaction (Long Animation Frames). '' when the
+ * browser reported no long frame (Safari, Firefox, short frames); `none` when a long frame had no
+ * script: browser rendering or a cross-origin iframe. Only a file name or a host label leaves this
+ * function: an inline script's `sourceURL` is the document URL, which can carry personal data.
+ */
+function inpScriptToken(a: Record<string, unknown>, doc: Document): string {
+  const frames = a.longAnimationFrameEntries;
+  if (!Array.isArray(frames) || !frames.length) return '';
+  const entry = (a.longestScript as { entry?: { sourceURL?: unknown } } | undefined)?.entry;
+  if (!entry) return 'none';
+  try {
+    const url = new URL(String(entry.sourceURL || ''));
+    if (url.protocol.endsWith('-extension:')) return 'extension';
+    const file = /([^/]+)\.m?js$/.exec(url.pathname)?.[1];
+    const raw = file ?? (url.hostname === doc.location?.hostname ? 'inline' : url.hostname.replace(/^www\./, '').split('.')[0]);
+    return raw.replace(/[^\w-]/g, '').slice(0, SCRIPT_TOKEN_MAX_LENGTH) || 'unnamed';
+  } catch {
+    return 'unnamed';
+  }
+}
+
+function inpSuffix(a: Record<string, unknown>, doc: Document): string {
+  const script = inpScriptToken(a, doc);
+  return `${inpPhaseSuffix(a)}${script && `|js${script}`}`;
+}
+
 function buildDetails(
   section: CwvAttributionSection,
   component: CwvAttributionComponent,
@@ -285,10 +328,10 @@ function buildDetails(
   selector: string,
   autoAds: number,
   collapsedAutoAds: number,
-  phaseSuffix: string,
+  inpTokens: string,
 ): string {
   const prefix = `${CWV_ATTRIBUTION_DETAILS_PREFIX}${section}:${component}:${action}:`;
-  const suffix = `|ac${Math.min(autoAds, 9999)}|cc${Math.min(collapsedAutoAds, 9999)}${phaseSuffix}`;
+  const suffix = `|ac${Math.min(autoAds, 9999)}|cc${Math.min(collapsedAutoAds, 9999)}${inpTokens}`;
   const selectorBudget = Math.max(0, Math.min(SELECTOR_MAX_LENGTH, PARAM_MAX_LENGTH - prefix.length - suffix.length));
   return `${prefix}${selector.slice(0, selectorBudget)}${suffix}`;
 }
@@ -349,6 +392,6 @@ export function buildCwvAttributionEvent(
     // The marker lets the reader select only value-bearing CWV attribution
     // events without spending another GA4 dimension on eventName/cta_id. The
     // selector remains bounded and the suffix keeps the existing ad context.
-    details: buildDetails(section, component, action, selector, autoAds, collapsedAutoAds, isCls ? '' : inpPhaseSuffix(a)),
+    details: buildDetails(section, component, action, selector, autoAds, collapsedAutoAds, isCls ? '' : inpSuffix(a, doc)),
   };
 }

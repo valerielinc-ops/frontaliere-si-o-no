@@ -397,7 +397,7 @@ interface AiChatbotProps {
 }
 
 const AiChatbot: React.FC<AiChatbotProps> = ({ isLoggedIn, onSignIn, onSignInFacebook, onContinueWithEmail, hideOnMobile }) => {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const [isOpen, setIsOpen] = useState(false);
  const [isGamificationToastVisible, setIsGamificationToastVisible] = useState(false);
  const [messages, setMessages] = useState<Message[]>([]);
@@ -435,7 +435,7 @@ const AiChatbot: React.FC<AiChatbotProps> = ({ isLoggedIn, onSignIn, onSignInFac
 
 
  // Build locale-aware system prompt from i18n knowledge base
- const systemPrompt = useMemo(() => buildSystemPrompt(t, locale), [t, locale]);
+ const systemPrompt = useMemo(() => buildSystemPrompt(t, locale), [t, locale, translationRevision]);
 
 
  // Auto-scroll to bottom
