@@ -140,12 +140,20 @@ describe('JobBoard, two ways to pay', () => {
     expect(source).toContain("payment_option: 'now' as const,");
   });
 
-  it('hands the panel both checkouts: the chosen option\'s and the other one, ready ahead, so the radio never remounts a form', () => {
+  it('hands the panel only the selected checkout while keeping the other checkout prepared for a later choice', () => {
     const panel = between('<AssistedApplicationCardPanel', '</Suspense>');
     expect(panel).toContain("checkoutId={assistedPayOption === 'on_submission' ? registerCheckoutId : payCheckoutId}");
-    expect(panel).toContain("standbyCheckoutId={assistedPayOption === 'on_submission' ? payCheckoutId : registerCheckoutId}");
+    expect(panel).not.toContain('standbyCheckoutId');
     expect(source).toMatch(/const registerCheckoutId = !activeSumUpPayment \|\| sheetCheckoutNeedsRefresh\s*\? null : cardSetup\?\.orderId === activeSumUpPayment\.orderId \? cardSetup\.checkoutId : null;/);
     expect(source).toMatch(/const payCheckoutId = !activeSumUpPayment \|\| cardCheckoutFailed \|\| sheetCheckoutNeedsRefresh\s*\? null : activeSumUpPayment\.checkoutId;/);
+  });
+
+  it('receives SumUp response details and records invalid input reasons plus a missing-response timeout', () => {
+    const response = between('const handleSumUpResponse = useCallback(', 'const handleSumUpReady = useCallback(');
+    expect(response).toContain('(type: string, body: unknown)');
+    expect(response).toContain("trackAssistedApplicationEvent('checkout_invalid'");
+    expect(response).toContain('getAssistedApplicationSumUpResponseReason(body)');
+    expect(response).toContain("reason: 'no_response'");
   });
 
   it('does not create the registration ahead of need: it is prepared only at the second option (pointer, focus) or when chosen', () => {
@@ -157,7 +165,7 @@ describe('JobBoard, two ways to pay', () => {
     expect(select).toContain("if (option === 'on_submission') void prepareCardSetup();");
   });
 
-  it('reports the readiness of the form that is ready, not of the chosen one, and once per checkout', () => {
+  it('reports the selected form ready once per checkout', () => {
     const ready = between('const handleSumUpReady = useCallback(', 'const handleSumUpWidgetError');
     expect(ready).toContain('(readyOption: AssistedApplicationPaymentOption = assistedPayOption)');
     expect(ready).toContain("const registering = readyOption === 'on_submission';");
