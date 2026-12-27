@@ -712,7 +712,7 @@
       "slugByLocale": {
         "it": "responsabile-ehs-huntsman-corporation-monthey",
         "en": "ehs-manager-huntsman-ch",
-        "de": "ehs-manager-huntsman-ch",
+        "de": "ehs-verwaltung-huntsman-corporation-monthey",
         "fr": "responsable-ehs-huntsman-corporation-monthey"
       },
       "company": "Huntsman Corporation",
@@ -767,6 +767,9 @@
           "ehs-manager-huntsman-corporation-monthey"
         ],
         "fr": [
+          "ehs-manager-huntsman-ch"
+        ],
+        "de": [
           "ehs-manager-huntsman-ch"
         ]
       },

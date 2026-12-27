@@ -244,9 +244,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-holding-gmbh-porza-955e7ca026",
-        "en": "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca",
-        "de": "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca",
-        "fr": "consultant-en-securite-sociale-h-f-d-entree-sans-formation-ote-jusqu-a-7-500-chf-convit-holding-gmbh-biasca"
+        "en": "m-f-d-experienceless-entry-hybrid-with-homeoffice-convit-holding-gmbh-porza",
+        "de": "m-w-d-erlebnisloser-einstieg-hybrid-mit-homeoffice-convit-holding-gmbh-porza",
+        "fr": "h-f-d-entree-sans-experience-hybride-avec-homeoffice-convit-holding-gmbh-porza"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -256,23 +256,29 @@
         "en": [
           "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
           "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-porza",
-          "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-holding-gmbh-porza-955e7ca026"
+          "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-holding-gmbh-porza-955e7ca026",
+          "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca"
         ],
         "de": [
           "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
           "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-porza",
-          "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-holding-gmbh-porza-955e7ca026"
+          "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-holding-gmbh-porza-955e7ca026",
+          "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca"
         ],
         "fr": [
           "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
           "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-porza",
-          "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-holding-gmbh-porza-955e7ca026"
+          "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-holding-gmbh-porza-955e7ca026",
+          "consultant-en-securite-sociale-h-f-d-entree-sans-formation-ote-jusqu-a-7-500-chf-convit-holding-gmbh-biasca"
         ]
       },
       "previousSlugs": [
         "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-porza",
         "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-holding-gmbh-porza-955e7ca026",
-        "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca"
+        "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
+        "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca",
+        "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca",
+        "consultant-en-securite-sociale-h-f-d-entree-sans-formation-ote-jusqu-a-7-500-chf-convit-holding-gmbh-biasca"
       ],
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -337,9 +343,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
-        "en": "social-security-consultant-for-old-age-3a-lateral-entry-indefinite-time-convit-holding-gmbh-biasca",
-        "de": "vorsorgeberater-fur-alter-3-nebeneintritt-unbefristet-convit-holding-gmbh-biasca",
-        "fr": "conseiller-en-prevoyance-vieillesse-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-biasca"
+        "en": "social-security-consultant-with-or-without-vbv-including-training-hybrid-convit-holding-gmbh-isone",
+        "de": "sozialversicherungsberater-mit-oder-ohne-vbv-inklusive-ausbildung-hybrid-convit-holding-gmbh-isone",
+        "fr": "consultant-en-securite-sociale-avec-ou-sans-vbv-y-compris-formation-hybride-convit-holding-gmbh-isone"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -357,7 +363,8 @@
           "consulente-previdenziale-con-o-senza-vbv-formazione-inclusa-ibrido-convit-isone",
           "consulente-previdenziale-con-o-senza-vbv-formazione-inclusa-ibrido-convit-holding-gmbh-isone-d30e8897b8",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
-          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947"
+          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947",
+          "social-security-consultant-for-old-age-3a-lateral-entry-indefinite-time-convit-holding-gmbh-biasca"
         ],
         "de": [
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
@@ -366,7 +373,8 @@
           "consulente-previdenziale-con-o-senza-vbv-formazione-inclusa-ibrido-convit-isone",
           "consulente-previdenziale-con-o-senza-vbv-formazione-inclusa-ibrido-convit-holding-gmbh-isone-d30e8897b8",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
-          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947"
+          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947",
+          "vorsorgeberater-fur-alter-3-nebeneintritt-unbefristet-convit-holding-gmbh-biasca"
         ],
         "fr": [
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
@@ -375,7 +383,8 @@
           "consulente-previdenziale-con-o-senza-vbv-formazione-inclusa-ibrido-convit-isone",
           "consulente-previdenziale-con-o-senza-vbv-formazione-inclusa-ibrido-convit-holding-gmbh-isone-d30e8897b8",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
-          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947"
+          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947",
+          "conseiller-en-prevoyance-vieillesse-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-biasca"
         ]
       },
       "previousSlugs": [
@@ -385,7 +394,10 @@
         "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947",
         "consulente-previdenziale-con-o-senza-vbv-formazione-inclusa-ibrido-convit-isone",
         "consulente-previdenziale-con-o-senza-vbv-formazione-inclusa-ibrido-convit-holding-gmbh-isone-d30e8897b8",
-        "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca"
+        "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
+        "social-security-consultant-for-old-age-3a-lateral-entry-indefinite-time-convit-holding-gmbh-biasca",
+        "vorsorgeberater-fur-alter-3-nebeneintritt-unbefristet-convit-holding-gmbh-biasca",
+        "conseiller-en-prevoyance-vieillesse-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-biasca"
       ],
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -517,9 +529,9 @@
       },
       "slugByLocale": {
         "it": "vendite-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco",
-        "en": "sales-finanza-previdenza-entrata-laterale-fisso-bonus-convit-giubiasco",
-        "de": "umsatz-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco",
-        "fr": "ventes-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco"
+        "en": "prevident-advisor-entry-without-experience-vbv-appreciated-hybrid-with-homeoffice-convit-holding-gmbh-capriasca",
+        "de": "bisheriger-berater-einstieg-ohne-erfahrung-vbv-geschatzt-hybrid-mit-homeoffice-convit-holding-gmbh-capriasca",
+        "fr": "conseiller-precedent-entree-sans-experience-vbv-apprecie-hybride-avec-homeoffice-convit-holding-gmbh-capriasca"
       },
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -549,14 +561,16 @@
           "real-estate-expansion-specialista-visilabgroup-sa-meyrin-392ed75c36",
           "real-estate-amp-expansion-specialist-1217-meyrin-visilabgroup-ch-ch",
           "real-estate-expansion-specialista-visilabgroup-sa-1217-meyrin",
-          "real-estate-expansion-specialist-visilabgroup-sa-1217-meyrin"
+          "real-estate-expansion-specialist-visilabgroup-sa-1217-meyrin",
+          "sales-finanza-previdenza-entrata-laterale-fisso-bonus-convit-giubiasco"
         ],
         "de": [
           "consulente-previdenziale-ingresso-senza-esperienza-vbv-gradita-ibrido-con-homeoffice-convit-capriasca",
           "real-estate-amp-expansion-specialist-1217-meyrin-visilabgroup-ch-ch",
           "vendite-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco",
           "real-estate-expansion-specialista-visilabgroup-sa-meyrin-392ed75c36",
-          "real-estate-expansion-specialista-visilabgroup-sa-1217-meyrin"
+          "real-estate-expansion-specialista-visilabgroup-sa-1217-meyrin",
+          "umsatz-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco"
         ],
         "fr": [
           "consulente-previdenziale-ingresso-senza-esperienza-vbv-gradita-ibrido-con-homeoffice-convit-capriasca",
@@ -564,7 +578,8 @@
           "real-estate-expansion-specialista-visilabgroup-sa-meyrin-392ed75c36",
           "real-estate-amp-expansion-specialist-1217-meyrin-visilabgroup-ch-ch",
           "real-estate-expansion-specialista-visilabgroup-sa-1217-meyrin",
-          "real-estate-expansion-specialiste-visilabgroup-sa-1217-meyrin"
+          "real-estate-expansion-specialiste-visilabgroup-sa-1217-meyrin",
+          "ventes-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco"
         ],
         "it": [
           "real-estate-amp-expansion-specialist-1217-meyrin-visilabgroup-ch-ch",
@@ -580,7 +595,10 @@
         "vendite-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco",
         "real-estate-expansion-specialista-visilabgroup-sa-1217-meyrin",
         "real-estate-expansion-specialist-visilabgroup-sa-1217-meyrin",
-        "real-estate-expansion-specialiste-visilabgroup-sa-1217-meyrin"
+        "real-estate-expansion-specialiste-visilabgroup-sa-1217-meyrin",
+        "sales-finanza-previdenza-entrata-laterale-fisso-bonus-convit-giubiasco",
+        "umsatz-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco",
+        "ventes-finanza-previdenza-entrata-laterale-fisso-bonus-convit-holding-gmbh-giubiasco"
       ],
       "sourceIdentity": "url:https://www.careers-page.com/convit-holding-gmbh/job/93vrxxv4"
     },
@@ -624,9 +642,9 @@
       },
       "slugByLocale": {
         "it": "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
-        "en": "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino",
-        "de": "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
-        "fr": "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
+        "en": "customer-advisor-pension-finance-entrance-vbv-an-advantage-hybrid-convit-holding-gmbh-novaggio",
+        "de": "kundenberater-pension-finanzierung-eintritt-vbv-ein-vorteil-hybrid-convit-holding-gmbh-novaggio",
+        "fr": "conseiller-client-pension-finance-entree-vbv-un-avantage-hybride-convit-holding-gmbh-novaggio"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -648,7 +666,8 @@
           "consulente-budget-pianificazione-junior-convit-cadempino",
           "consulente-previdenziale-vbv-vita-zona-pregassona-convit-pregassona",
           "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-novaggio",
-          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9"
+          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
+          "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino"
         ],
         "de": [
           "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
@@ -657,7 +676,8 @@
           "consulente-budget-pianificazione-junior-convit-cadempino",
           "consulente-previdenziale-vbv-vita-zona-pregassona-convit-pregassona",
           "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-novaggio",
-          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9"
+          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
+          "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino"
         ],
         "fr": [
           "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
@@ -666,7 +686,8 @@
           "consulente-budget-pianificazione-junior-convit-cadempino",
           "consulente-previdenziale-vbv-vita-zona-pregassona-convit-pregassona",
           "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-novaggio",
-          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9"
+          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
+          "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
         ]
       },
       "previousSlugs": [
@@ -680,7 +701,10 @@
         "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979",
         "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-novaggio",
         "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
-        "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino"
+        "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
+        "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino",
+        "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
+        "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
       ],
       "salaryMin": 69500,
       "salaryMax": 147500,
@@ -745,9 +769,9 @@
       },
       "slugByLocale": {
         "it": "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
-        "en": "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone",
-        "de": "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone",
-        "fr": "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
+        "en": "previdential-consultant-entry-position-training-included-hybrid-with-homeoffice-convit-holding-gmbh-carona",
+        "de": "vorherige-berater-einstiegsposition-training-inklusive-hybrid-mit-homeoffice-convit-holding-gmbh-carona",
+        "fr": "consultant-prioritaire-entree-formation-incluse-hybride-avec-homeoffice-convit-holding-gmbh-carona"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -770,7 +794,8 @@
           "consulente-previdenziale-posizione-di-ingresso-formazione-inclusa-ibrido-con-homeoffice-convit-holding-gmbh-carona-4c551612a0",
           "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff",
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0",
-          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1"
+          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1",
+          "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone"
         ],
         "de": [
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
@@ -781,7 +806,8 @@
           "consulente-previdenziale-posizione-di-ingresso-formazione-inclusa-ibrido-con-homeoffice-convit-holding-gmbh-carona-4c551612a0",
           "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff",
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0",
-          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1"
+          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1",
+          "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone"
         ],
         "fr": [
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
@@ -792,7 +818,8 @@
           "consulente-previdenziale-posizione-di-ingresso-formazione-inclusa-ibrido-con-homeoffice-convit-holding-gmbh-carona-4c551612a0",
           "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff",
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0",
-          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1"
+          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1",
+          "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
         ]
       },
       "previousSlugs": [
@@ -805,7 +832,10 @@
         "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1",
         "consulente-previdenziale-posizione-di-ingresso-formazione-inclusa-ibrido-con-homeoffice-convit-carona",
         "consulente-previdenziale-posizione-di-ingresso-formazione-inclusa-ibrido-con-homeoffice-convit-holding-gmbh-carona-4c551612a0",
-        "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone"
+        "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
       ],
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -1020,9 +1050,9 @@
       },
       "slugByLocale": {
         "it": "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1",
-        "en": "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone",
-        "de": "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone",
-        "fr": "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
+        "en": "customer-advisor-pension-finance-without-experience-hybrid-convit-holding-gmbh-ascona",
+        "de": "kundenberater-pension-finanzierung-ohne-erfahrung-hybrid-convit-holding-gmbh-ascona",
+        "fr": "conseiller-client-pension-finance-sans-experience-hybride-convit-holding-gmbh-ascona"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -1042,7 +1072,8 @@
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-posizione-di-ingresso-formazione-inclusa-ibrido-con-homeoffice-convit-carona",
           "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-ascona",
-          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1"
+          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1",
+          "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone"
         ],
         "de": [
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
@@ -1050,7 +1081,8 @@
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-posizione-di-ingresso-formazione-inclusa-ibrido-con-homeoffice-convit-carona",
           "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-ascona",
-          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1"
+          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1",
+          "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone"
         ],
         "fr": [
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
@@ -1058,7 +1090,8 @@
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-posizione-di-ingresso-formazione-inclusa-ibrido-con-homeoffice-convit-carona",
           "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-ascona",
-          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1"
+          "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1",
+          "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
         ]
       },
       "previousSlugs": [
@@ -1071,7 +1104,10 @@
         "consulente-previdenziale-posizione-di-ingresso-formazione-inclusa-ibrido-con-homeoffice-convit-holding-gmbh-carona-4c551612a0",
         "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-ascona",
         "consulente-clienti-previdenza-finanza-senza-esperienza-ibrido-convit-holding-gmbh-ascona-7b96f043b1",
-        "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone"
+        "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
       ],
       "salaryMin": 69500,
       "salaryMax": 147500,
@@ -1136,9 +1172,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
-        "en": "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino",
-        "de": "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
-        "fr": "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
+        "en": "private-consultant-with-or-without-vbv-qualification-zone-lugano-convit-holding-gmbh-lugano",
+        "de": "privatberater-mit-oder-ohne-vbv-qualifikation-zone-lugano-convit-holding-gmbh-lugano",
+        "fr": "consultant-prive-avec-ou-sans-qualification-vbv-zone-lugano-convit-holding-gmbh-lugano"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -1163,7 +1199,8 @@
           "consulente-previdenziale-con-o-senza-qualifica-vbv-zona-lugano-convit-holding-gmbh-lugano-282ed090eb",
           "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413",
           "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979",
-          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9"
+          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
+          "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino"
         ],
         "de": [
           "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
@@ -1175,7 +1212,8 @@
           "consulente-previdenziale-con-o-senza-qualifica-vbv-zona-lugano-convit-holding-gmbh-lugano-282ed090eb",
           "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413",
           "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979",
-          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9"
+          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
+          "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino"
         ],
         "fr": [
           "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
@@ -1187,7 +1225,8 @@
           "consulente-previdenziale-con-o-senza-qualifica-vbv-zona-lugano-convit-holding-gmbh-lugano-282ed090eb",
           "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413",
           "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979",
-          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9"
+          "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
+          "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
         ]
       },
       "previousSlugs": [
@@ -1201,7 +1240,10 @@
         "consulente-clienti-previdenza-finanza-ingresso-vbv-un-vantaggio-ibrido-convit-holding-gmbh-novaggio-72fc93f3a9",
         "consulente-previdenziale-con-o-senza-qualifica-vbv-zona-lugano-convit-lugano",
         "consulente-previdenziale-con-o-senza-qualifica-vbv-zona-lugano-convit-holding-gmbh-lugano-282ed090eb",
-        "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino"
+        "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
+        "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino",
+        "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
+        "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
       ],
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -1331,9 +1373,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947",
-        "en": "social-security-consultant-for-old-age-3a-lateral-entry-indefinite-time-convit-holding-gmbh-biasca",
-        "de": "vorsorgeberater-fur-alter-3-nebeneintritt-unbefristet-convit-holding-gmbh-biasca",
-        "fr": "conseiller-en-prevoyance-vieillesse-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-biasca"
+        "en": "social-security-consultant-vbv-life-profile-barbengo-area-convit-holding-gmbh-barbengo",
+        "de": "sozialversicherungsberater-vbv-lebensprofil-barbengo-bereich-convit-holding-gmbh-barbengo",
+        "fr": "consultant-en-securite-sociale-vbv-life-profile-region-de-barbengo-convit-holding-gmbh-barbengo"
       },
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -1364,19 +1406,22 @@
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-barbengo",
-          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947"
+          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947",
+          "social-security-consultant-for-old-age-3a-lateral-entry-indefinite-time-convit-holding-gmbh-biasca"
         ],
         "de": [
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-barbengo",
-          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947"
+          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947",
+          "vorsorgeberater-fur-alter-3-nebeneintritt-unbefristet-convit-holding-gmbh-biasca"
         ],
         "fr": [
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-barbengo",
-          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947"
+          "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947",
+          "conseiller-en-prevoyance-vieillesse-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-biasca"
         ]
       },
       "previousSlugs": [
@@ -1384,7 +1429,10 @@
         "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
         "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-barbengo",
         "consulente-previdenziale-vbv-profilo-vita-zona-barbengo-convit-holding-gmbh-barbengo-415c2c8947",
-        "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca"
+        "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
+        "social-security-consultant-for-old-age-3a-lateral-entry-indefinite-time-convit-holding-gmbh-biasca",
+        "vorsorgeberater-fur-alter-3-nebeneintritt-unbefristet-convit-holding-gmbh-biasca",
+        "conseiller-en-prevoyance-vieillesse-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-biasca"
       ],
       "streetAddress": "Barbengo",
       "streetAddressSource": "to-enrich",
@@ -1881,9 +1929,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
-        "en": "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca",
-        "de": "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca",
-        "fr": "consultant-en-securite-sociale-h-f-d-entree-sans-formation-ote-jusqu-a-7-500-chf-convit-holding-gmbh-biasca"
+        "en": "private-consultant-with-or-without-vbv-qualification-chiasso-area-convit-holding-gmbh-chiasso",
+        "de": "privatberater-mit-oder-ohne-vbv-qualifikation-chiasso-bereich-convit-holding-gmbh-chiasso",
+        "fr": "consultant-prive-avec-ou-sans-qualification-vbv-region-de-chiasso-convit-holding-gmbh-chiasso"
       },
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -1926,7 +1974,8 @@
           "optometriste-h-f-mcoptic-crissier-1217-meyrin-visilabgroup-ch-ch",
           "responsable-de-magasin-h-f-1217-meyrin-visilabgroup-ch-ch",
           "gestione-negozio-m-f-visilabgroup-sa-1217-meyrin",
-          "store-manager-m-f-visilabgroup-sa-1217-meyrin"
+          "store-manager-m-f-visilabgroup-sa-1217-meyrin",
+          "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca"
         ],
         "de": [
           "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
@@ -1939,7 +1988,8 @@
           "optometriste-h-f-mcoptic-crissier-1217-meyrin-visilabgroup-ch-ch",
           "responsable-de-magasin-h-f-1217-meyrin-visilabgroup-ch-ch",
           "gestione-negozio-m-f-visilabgroup-sa-1217-meyrin",
-          "store-manager-m-w-visilabgroup-sa-1217-meyrin"
+          "store-manager-m-w-visilabgroup-sa-1217-meyrin",
+          "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca"
         ],
         "fr": [
           "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
@@ -1951,7 +2001,8 @@
           "consulente-previdenziale-con-o-senza-qualifica-vbv-zona-chiasso-convit-holding-gmbh-chiasso-1eb9bc6f00",
           "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-holding-gmbh-cadempino-366a69bd43",
           "consulente-previdenziale-m-f-d-ingresso-senza-esperienza-ibrido-con-homeoffice-convit-holding-gmbh-porza-955e7ca026",
-          "gestione-negozio-m-f-visilabgroup-sa-1217-meyrin"
+          "gestione-negozio-m-f-visilabgroup-sa-1217-meyrin",
+          "consultant-en-securite-sociale-h-f-d-entree-sans-formation-ote-jusqu-a-7-500-chf-convit-holding-gmbh-biasca"
         ]
       },
       "previousSlugs": [
@@ -1966,7 +2017,10 @@
         "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
         "gestione-negozio-m-f-visilabgroup-sa-1217-meyrin",
         "store-manager-m-f-visilabgroup-sa-1217-meyrin",
-        "store-manager-m-w-visilabgroup-sa-1217-meyrin"
+        "store-manager-m-w-visilabgroup-sa-1217-meyrin",
+        "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca",
+        "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca",
+        "consultant-en-securite-sociale-h-f-d-entree-sans-formation-ote-jusqu-a-7-500-chf-convit-holding-gmbh-biasca"
       ],
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
@@ -2013,9 +2067,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979",
-        "en": "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino",
-        "de": "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
-        "fr": "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
+        "en": "vbv-life-pregassona-area-convit-holding-gmbh-pregassona",
+        "de": "vbv-life-gebiet-pregassona-convit-holding-gmbh-pregassona",
+        "fr": "vbv-life-region-de-pregassona-convit-holding-gmbh-pregassona"
       },
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -2049,21 +2103,24 @@
           "consulente-previdenziale-zona-lugano-convit-lugano",
           "consulente-budget-pianificazione-junior-convit-cadempino",
           "consulente-previdenziale-vbv-vita-zona-pregassona-convit-pregassona",
-          "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979"
+          "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979",
+          "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino"
         ],
         "de": [
           "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
           "consulente-previdenziale-zona-lugano-convit-lugano",
           "consulente-budget-pianificazione-junior-convit-cadempino",
           "consulente-previdenziale-vbv-vita-zona-pregassona-convit-pregassona",
-          "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979"
+          "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979",
+          "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino"
         ],
         "fr": [
           "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
           "consulente-previdenziale-zona-lugano-convit-lugano",
           "consulente-budget-pianificazione-junior-convit-cadempino",
           "consulente-previdenziale-vbv-vita-zona-pregassona-convit-pregassona",
-          "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979"
+          "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979",
+          "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
         ]
       },
       "previousSlugs": [
@@ -2073,7 +2130,10 @@
         "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413",
         "consulente-previdenziale-vbv-vita-zona-pregassona-convit-pregassona",
         "consulente-previdenziale-vbv-vita-zona-pregassona-convit-holding-gmbh-pregassona-fa1b53a979",
-        "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino"
+        "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
+        "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino",
+        "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
+        "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
       ],
       "streetAddress": "Pregassona",
       "streetAddressSource": "to-enrich",
@@ -2565,9 +2625,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
-        "en": "consultant-previdenza-3a-3b-ibrido-convit-gentilino",
-        "de": "berater-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
-        "fr": "consultant-prevention-3a-3b-ibrido-convit-holding-gmbh-gentilino"
+        "en": "vbv-life-profile-locarno-area-convit-holding-gmbh-locarno",
+        "de": "vbv-lebensprofil-gebiet-locarno-convit-holding-gmbh-locarno",
+        "fr": "vbv-profil-de-vie-region-de-locarno-convit-holding-gmbh-locarno"
       },
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -2606,7 +2666,8 @@
           "store-construction-amp-maintenance-specialist-1217-meyrin-visilabgroup-ch-ch",
           "optometriste-h-f-mcoptic-crissier-1217-meyrin-visilabgroup-ch-ch",
           "optometrist-m-f-crissier-mcoptic-visilabgroup-sa-1217-meyrin",
-          "optometrist-m-f-mcoptic-crissier-visilabgroup-sa-1217-meyrin"
+          "optometrist-m-f-mcoptic-crissier-visilabgroup-sa-1217-meyrin",
+          "consultant-previdenza-3a-3b-ibrido-convit-gentilino"
         ],
         "de": [
           "consulente-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
@@ -2617,7 +2678,8 @@
           "consulente-previdenziale-junior-3a-3b-ibrido-convit-holding-gmbh-cadempino-b56d0f9513",
           "optometriste-h-f-mcoptic-crissier-1217-meyrin-visilabgroup-ch-ch",
           "optometrist-m-f-crissier-mcoptic-visilabgroup-sa-1217-meyrin",
-          "optometrist-m-w-mcoptic-crissier-visilabgroup-sa-1217-meyrin"
+          "optometrist-m-w-mcoptic-crissier-visilabgroup-sa-1217-meyrin",
+          "berater-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino"
         ],
         "fr": [
           "consulente-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
@@ -2627,7 +2689,8 @@
           "consulente-previdenziale-vbv-profilo-vita-zona-locarno-convit-holding-gmbh-locarno-5b67f4f9f6",
           "consulente-previdenziale-junior-3a-3b-ibrido-convit-holding-gmbh-cadempino-b56d0f9513",
           "store-construction-amp-maintenance-specialist-1217-meyrin-visilabgroup-ch-ch",
-          "optometrist-m-f-crissier-mcoptic-visilabgroup-sa-1217-meyrin"
+          "optometrist-m-f-crissier-mcoptic-visilabgroup-sa-1217-meyrin",
+          "consultant-prevention-3a-3b-ibrido-convit-holding-gmbh-gentilino"
         ]
       },
       "previousSlugs": [
@@ -2640,7 +2703,10 @@
         "consulente-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
         "optometrist-m-f-crissier-mcoptic-visilabgroup-sa-1217-meyrin",
         "optometrist-m-f-mcoptic-crissier-visilabgroup-sa-1217-meyrin",
-        "optometrist-m-w-mcoptic-crissier-visilabgroup-sa-1217-meyrin"
+        "optometrist-m-w-mcoptic-crissier-visilabgroup-sa-1217-meyrin",
+        "consultant-previdenza-3a-3b-ibrido-convit-gentilino",
+        "berater-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
+        "consultant-prevention-3a-3b-ibrido-convit-holding-gmbh-gentilino"
       ],
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
@@ -2934,9 +3000,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0",
-        "en": "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone",
-        "de": "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone",
-        "fr": "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
+        "en": "old-age-pension-advisor-3a-side-entrance-indefinite-time-convit-holding-gmbh-cadempino",
+        "de": "altersrentenberater-3a-seiteneingang-unbestimmte-zeit-convit-holding-gmbh-cadempino",
+        "fr": "conseiller-en-pensions-de-vieillesse-et-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-cadempino"
       },
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -2968,19 +3034,22 @@
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
           "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-cadempino",
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
-          "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0"
+          "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0",
+          "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone"
         ],
         "de": [
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
           "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-cadempino",
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
-          "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0"
+          "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0",
+          "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone"
         ],
         "fr": [
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
           "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-cadempino",
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
-          "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0"
+          "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0",
+          "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
         ]
       },
       "previousSlugs": [
@@ -2989,7 +3058,10 @@
         "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff",
         "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
         "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-holding-gmbh-cadempino-3c126c07b0",
-        "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone"
+        "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
       ],
       "streetAddress": "Cadempino",
       "streetAddressSource": "to-enrich",
@@ -3038,9 +3110,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenziale-junior-3a-3b-ibrido-convit-holding-gmbh-cadempino-b56d0f9513",
-        "en": "consultant-previdenza-3a-3b-ibrido-convit-gentilino",
-        "de": "berater-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
-        "fr": "consultant-prevention-3a-3b-ibrido-convit-holding-gmbh-gentilino"
+        "en": "prevident-adviser-junior-3a-3b-hybrid-convit-holding-gmbh-cadempino",
+        "de": "fruherer-berater-junior-3a-3b-hybrid-convit-holding-gmbh-cadempino",
+        "fr": "conseiller-precedent-junior-3a-3b-hybride-convit-holding-gmbh-cadempino"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -3052,26 +3124,32 @@
           "consulente-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
           "consulente-previdenziale-junior-3a-3b-ibrido-convit-cadempino",
           "consulente-previdenziale-junior-3a-3b-ibrido-convit-holding-gmbh-cadempino-b56d0f9513",
-          "social-security-advisor-junior-3a-3b-hybrid-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "social-security-advisor-junior-3a-3b-hybrid-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "consultant-previdenza-3a-3b-ibrido-convit-gentilino"
         ],
         "de": [
           "consulente-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
           "consulente-previdenziale-junior-3a-3b-ibrido-convit-cadempino",
           "consulente-previdenziale-junior-3a-3b-ibrido-convit-holding-gmbh-cadempino-b56d0f9513",
-          "social-security-advisor-junior-3a-3b-hybrid-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "social-security-advisor-junior-3a-3b-hybrid-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "berater-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino"
         ],
         "fr": [
           "consulente-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
           "consulente-previdenziale-junior-3a-3b-ibrido-convit-cadempino",
           "consulente-previdenziale-junior-3a-3b-ibrido-convit-holding-gmbh-cadempino-b56d0f9513",
-          "social-security-advisor-junior-3a-3b-hybrid-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "social-security-advisor-junior-3a-3b-hybrid-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "consultant-prevention-3a-3b-ibrido-convit-holding-gmbh-gentilino"
         ]
       },
       "previousSlugs": [
         "consulente-previdenziale-junior-3a-3b-ibrido-convit-cadempino",
         "consulente-previdenziale-junior-3a-3b-ibrido-convit-holding-gmbh-cadempino-b56d0f9513",
         "consulente-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
-        "social-security-advisor-junior-3a-3b-hybrid-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+        "social-security-advisor-junior-3a-3b-hybrid-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+        "consultant-previdenza-3a-3b-ibrido-convit-gentilino",
+        "berater-previdenza-3a-3b-ibrido-convit-holding-gmbh-gentilino",
+        "consultant-prevention-3a-3b-ibrido-convit-holding-gmbh-gentilino"
       ],
       "salaryMin": 46000,
       "salaryMax": 71500,
@@ -3223,9 +3301,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenziale-pianificazione-ibrido-convit-montagnola",
-        "en": "social-security-consultant-hybrid-planning-convit-holding-gmbh-montagnola",
-        "de": "vorsorgeberater-hybridplanung-convit-holding-gmbh-montagnola",
-        "fr": "conseiller-en-prevoyance-planification-hybride-convit-holding-gmbh-montagnola"
+        "en": "previdential-consultant-3a-side-entrance-indefinite-time-convit-holding-gmbh-cadempino",
+        "de": "bisheriger-berater-3a-seiteneingang-unbestimmte-zeit-convit-holding-gmbh-cadempino",
+        "fr": "consultant-predictif-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-cadempino"
       },
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -3254,17 +3332,20 @@
         "en": [
           "consulente-previdenziale-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-pianificazione-ibrido-convit-montagnola",
-          "social-security-consultant-3a-lateral-entry-indefinite-time-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "social-security-consultant-3a-lateral-entry-indefinite-time-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "social-security-consultant-hybrid-planning-convit-holding-gmbh-montagnola"
         ],
         "de": [
           "consulente-previdenziale-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-pianificazione-ibrido-convit-montagnola",
-          "social-security-consultant-3a-lateral-entry-indefinite-time-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "social-security-consultant-3a-lateral-entry-indefinite-time-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "vorsorgeberater-hybridplanung-convit-holding-gmbh-montagnola"
         ],
         "fr": [
           "consulente-previdenziale-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-pianificazione-ibrido-convit-montagnola",
-          "social-security-consultant-3a-lateral-entry-indefinite-time-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "social-security-consultant-3a-lateral-entry-indefinite-time-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "conseiller-en-prevoyance-planification-hybride-convit-holding-gmbh-montagnola"
         ],
         "it": [
           "social-security-consultant-3a-lateral-entry-indefinite-time-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
@@ -3274,7 +3355,10 @@
       "previousSlugs": [
         "consulente-previdenziale-3a-entrata-laterale-tempo-indeterminato-convit-cadempino",
         "consulente-previdenziale-pianificazione-ibrido-convit-montagnola",
-        "social-security-consultant-3a-lateral-entry-indefinite-time-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+        "social-security-consultant-3a-lateral-entry-indefinite-time-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+        "social-security-consultant-hybrid-planning-convit-holding-gmbh-montagnola",
+        "vorsorgeberater-hybridplanung-convit-holding-gmbh-montagnola",
+        "conseiller-en-prevoyance-planification-hybride-convit-holding-gmbh-montagnola"
       ],
       "sourceIdentity": "url:https://www.careers-page.com/convit-holding-gmbh/job/63v65yrr"
     },
@@ -3318,9 +3402,9 @@
       },
       "slugByLocale": {
         "it": "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
-        "en": "social-security-consultant-for-old-age-3a-lateral-entry-indefinite-time-convit-holding-gmbh-biasca",
-        "de": "vorsorgeberater-fur-alter-3-nebeneintritt-unbefristet-convit-holding-gmbh-biasca",
-        "fr": "conseiller-en-prevoyance-vieillesse-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-biasca"
+        "en": "previdential-consultant-3a-3b-indefinite-time-convit-holding-gmbh-cadempino",
+        "de": "bisheriger-berater-3a-3b-unbestimmte-zeit-convit-holding-gmbh-cadempino",
+        "fr": "consultant-prioritaire-3a-3b-duree-indeterminee-convit-holding-gmbh-cadempino"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -3332,26 +3416,32 @@
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
-          "social-security-advisor-3a-3b-open-ended-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "social-security-advisor-3a-3b-open-ended-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "social-security-consultant-for-old-age-3a-lateral-entry-indefinite-time-convit-holding-gmbh-biasca"
         ],
         "de": [
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
-          "social-security-advisor-3a-3b-open-ended-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "social-security-advisor-3a-3b-open-ended-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "vorsorgeberater-fur-alter-3-nebeneintritt-unbefristet-convit-holding-gmbh-biasca"
         ],
         "fr": [
           "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-cadempino",
           "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
-          "social-security-advisor-3a-3b-open-ended-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "social-security-advisor-3a-3b-open-ended-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "conseiller-en-prevoyance-vieillesse-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-biasca"
         ]
       },
       "previousSlugs": [
         "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-cadempino",
         "consulente-previdenziale-3a-3b-tempo-indeterminato-convit-holding-gmbh-cadempino-5c0a2d9484",
         "consulente-previdenziale-per-la-vecchiaia-3a-entrata-laterale-tempo-indeterminato-convit-biasca",
-        "social-security-advisor-3a-3b-open-ended-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+        "social-security-advisor-3a-3b-open-ended-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+        "social-security-consultant-for-old-age-3a-lateral-entry-indefinite-time-convit-holding-gmbh-biasca",
+        "vorsorgeberater-fur-alter-3-nebeneintritt-unbefristet-convit-holding-gmbh-biasca",
+        "conseiller-en-prevoyance-vieillesse-3a-entree-laterale-duree-indeterminee-convit-holding-gmbh-biasca"
       ],
       "salaryMin": 59000,
       "salaryMax": 92500,
@@ -3416,9 +3506,9 @@
       },
       "slugByLocale": {
         "it": "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-holding-gmbh-cadempino-366a69bd43",
-        "en": "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca",
-        "de": "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca",
-        "fr": "consultant-en-securite-sociale-h-f-d-entree-sans-formation-ote-jusqu-a-7-500-chf-convit-holding-gmbh-biasca"
+        "en": "adviser-pension-planning-budget-side-entrance-homeoffice-possible-convit-holding-gmbh-cadempino",
+        "de": "berater-pensionsplanung-budget-nebeneingang-homeoffice-moglich-convit-holding-gmbh-cadempino",
+        "fr": "conseil-en-planification-des-pensions-et-budget-entree-laterale-homeoffice-possible-convit-holding-gmbh-cadempino"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -3430,26 +3520,32 @@
           "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
           "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-cadempino",
           "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-holding-gmbh-cadempino-366a69bd43",
-          "pension-planning-budget-consultant-side-entry-home-office-possible-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "pension-planning-budget-consultant-side-entry-home-office-possible-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca"
         ],
         "de": [
           "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
           "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-cadempino",
           "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-holding-gmbh-cadempino-366a69bd43",
-          "pension-planning-budget-consultant-side-entry-home-office-possible-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "pension-planning-budget-consultant-side-entry-home-office-possible-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca"
         ],
         "fr": [
           "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
           "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-cadempino",
           "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-holding-gmbh-cadempino-366a69bd43",
-          "pension-planning-budget-consultant-side-entry-home-office-possible-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+          "pension-planning-budget-consultant-side-entry-home-office-possible-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+          "consultant-en-securite-sociale-h-f-d-entree-sans-formation-ote-jusqu-a-7-500-chf-convit-holding-gmbh-biasca"
         ]
       },
       "previousSlugs": [
         "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-cadempino",
         "consulente-pianificazione-pensionistica-budget-entrata-laterale-homeoffice-possibile-convit-holding-gmbh-cadempino-366a69bd43",
         "consulente-previdenziale-m-f-d-ingresso-senza-formazione-ote-fino-a-7-500-chf-convit-biasca",
-        "pension-planning-budget-consultant-side-entry-home-office-possible-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino"
+        "pension-planning-budget-consultant-side-entry-home-office-possible-convit-holding-gmbh-via-al-mulino-22a-6814-cadempino",
+        "social-security-advisor-m-f-d-untrained-entry-ote-up-to-chf-7-500-convit-holding-gmbh-biasca",
+        "vorsorgeberater-m-w-d-eintritt-ohne-ausbildung-ote-bis-7-500-chf-convit-holding-gmbh-biasca",
+        "consultant-en-securite-sociale-h-f-d-entree-sans-formation-ote-jusqu-a-7-500-chf-convit-holding-gmbh-biasca"
       ],
       "salaryMin": 69500,
       "salaryMax": 147500,
@@ -3959,9 +4055,9 @@
       },
       "slugByLocale": {
         "it": "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413",
-        "en": "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino",
+        "en": "budget-consultant-planning-junior-convit-holding-gmbh-cadempino",
         "de": "berater-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
-        "fr": "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
+        "fr": "consultant-en-budget-et-planification-junior-convit-holding-gmbh-cadempino"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -3971,7 +4067,8 @@
         "en": [
           "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
           "consulente-budget-pianificazione-junior-convit-cadempino",
-          "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413"
+          "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413",
+          "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino"
         ],
         "de": [
           "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
@@ -3981,13 +4078,16 @@
         "fr": [
           "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
           "consulente-budget-pianificazione-junior-convit-cadempino",
-          "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413"
+          "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413",
+          "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
         ]
       },
       "previousSlugs": [
         "consulente-budget-pianificazione-junior-convit-cadempino",
         "consulente-budget-pianificazione-junior-convit-holding-gmbh-cadempino-5c9be51413",
-        "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino"
+        "consulente-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-holding-gmbh-lumino",
+        "consultant-previdenza-risparmio-entrata-laterale-ote-fino-a-7500-chf-convit-lumino",
+        "consultant-prevention-et-remboursement-entree-laterale-ote-jusqu-a-7500-chf-convit-holding-gmbh-lumino"
       ],
       "salaryMin": 48000,
       "salaryMax": 102500,
@@ -4052,9 +4152,9 @@
       },
       "slugByLocale": {
         "it": "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff",
-        "en": "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone",
-        "de": "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone",
-        "fr": "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
+        "en": "adviser-budget-heritage-junior-possible-part-time-convit-holding-gmbh-cadempino",
+        "de": "berater-budget-erbe-junior-mogliche-teilzeit-convit-holding-gmbh-cadempino",
+        "fr": "budget-conseiller-patrimoine-junior-possible-a-temps-partiel-convit-holding-gmbh-cadempino"
       },
       "previousSlugsByLocale": {
         "it": [
@@ -4065,24 +4165,30 @@
         "en": [
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
           "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-cadempino",
-          "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff"
+          "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff",
+          "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone"
         ],
         "de": [
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
           "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-cadempino",
-          "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff"
+          "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff",
+          "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone"
         ],
         "fr": [
           "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
           "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-cadempino",
-          "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff"
+          "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff",
+          "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
         ]
       },
       "previousSlugs": [
         "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-hohte6",
         "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-cadempino",
         "consulente-budget-patrimonio-junior-tempo-parziale-possibile-convit-holding-gmbh-cadempino-369d341fff",
-        "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone"
+        "consulenza-finanziaria-entrata-laterale-fissa-bonus-part-time-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-lateral-fisso-bonus-part-time-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-laterale-fisso-bonus-teilzeit-o-100-convit-holding-gmbh-losone",
+        "consulenza-finanziaria-entrata-laterale-fisso-bonus-part-time-o-100-convit-losone"
       ],
       "salaryMin": 46000,
       "salaryMax": 71500,
