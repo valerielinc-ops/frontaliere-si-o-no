@@ -57,7 +57,8 @@
       "name": "Farmacia Centrale",
       "address": "Via della Posta 8",
       "postalCode": "6900",
-      "retiredAt": "2026-12-26T08:17:09.199Z"
+      "retiredAt": "2026-12-26T08:17:09.199Z",
+      "unresolved": "nessun record attuale con nome compatibile e stesso CAP, né con nome, via e civico identici"
     },
     {
       "slug": "farmacia-della-stazione-lugano-2",
@@ -162,7 +163,8 @@
       "name": "Santa Chiara",
       "address": "Via Generale Guisan 2",
       "postalCode": "6833",
-      "retiredAt": "2026-12-26T08:17:09.199Z"
+      "retiredAt": "2026-12-26T08:17:09.199Z",
+      "unresolved": "indirizzo diverso: «Via Generale Guisan 2» contro «Piazza S. Simone» (farmacia-santa-chiara-sa-vacallo)"
     },
     {
       "slug": "stazione-biasca",
