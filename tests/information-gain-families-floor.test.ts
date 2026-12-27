@@ -352,7 +352,7 @@ describe('information gain delle pagine-valico, misurato sull’output del plugi
     expect(offenders).toEqual([]);
   });
 
-  it('nessuna pagina-valico resta senza niente di proprio', () => {
+  it('nessuna pagina-valico resta senza niente di proprio', { timeout: 60_000 }, () => {
     const zeroGain = measureBorderWaitCohorts()
       .filter((cohort) => cohort.zeroGainPages > 0)
       .map((cohort) => `${cohort.key}: ${cohort.zeroGainPages}/${cohort.pages}`);

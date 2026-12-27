@@ -1,6 +1,6 @@
 {
   "crawlerKey": "unispital-basel",
-  "assembledAt": "2026-12-27T09:42:30.055Z",
+  "assembledAt": "2026-12-27T11:58:07.596Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -84,7 +84,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T09:03:05.734Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-19703e8669b2",
@@ -264,7 +265,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T09:03:05.734Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-70340fdf94ac",
@@ -347,7 +349,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T09:03:05.733Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-060d3af500a7",
@@ -1372,7 +1375,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:03:05.730Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-72970c57e7db",
@@ -1455,7 +1459,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-19T09:03:05.730Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-29c0af022bb2",
@@ -1538,7 +1543,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:03:05.729Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-81b2b2b0bf17",
@@ -1621,7 +1627,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:03:05.729Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-5ad32d21faad",
@@ -2294,7 +2301,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.728Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-f9b7da751ead",
@@ -2713,7 +2721,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.728Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-d8cc6f9a9688",
@@ -3092,7 +3101,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T09:03:05.727Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-ea7b30f0bf81",
@@ -3302,7 +3312,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.727Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-338c34b1603b",
@@ -3478,7 +3489,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.727Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-d71c4f3935a6",
@@ -3561,7 +3573,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T09:03:05.726Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-189b79eb186c",
@@ -3649,7 +3662,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.726Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-44dc762dcce4",
@@ -3825,7 +3839,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.726Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-3ef18f88ddb1",
@@ -3913,7 +3928,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.726Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-929a749b6b50",
@@ -4083,7 +4099,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.726Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-60fc983f61f9",
@@ -4599,7 +4616,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.725Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-50f443dec3dd",
@@ -4769,7 +4787,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.725Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-6180182ad0fd",
@@ -4962,7 +4981,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.724Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-60f47fce7245",
@@ -5245,7 +5265,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.724Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-b3a721d576e8",
@@ -5429,7 +5450,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.724Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-804fa89ea43b",
@@ -6013,7 +6035,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T09:03:05.723Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-97273665c00a",
@@ -6096,7 +6119,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:03:05.723Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-a3bd25b0236d",
@@ -6179,7 +6203,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:03:05.722Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-65ef3c39d85b",
@@ -6511,7 +6536,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:03:05.722Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-88b0f6ce20d9",
@@ -6766,7 +6792,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T09:03:05.721Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-064a4abd3123",
@@ -6939,7 +6966,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T09:03:05.721Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-aeb772f24f74",
@@ -7026,7 +7054,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T09:03:05.721Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-35aabd976330",
@@ -7369,7 +7398,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.720Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-87c45ebee0b1",
@@ -7486,7 +7516,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.720Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-ba8368b6c967",
@@ -7582,7 +7613,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.720Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-872432470983",
@@ -8315,7 +8347,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.719Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-b04eae5e3978",
@@ -8404,7 +8437,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.718Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-653957aa477e",
@@ -8511,7 +8545,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.718Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-1132d231237c",
@@ -8684,7 +8719,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T09:03:05.718Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-1eb347fe25ed",
@@ -8776,7 +8812,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.718Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-697af666e99c",
@@ -8863,7 +8900,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T09:03:05.717Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-e4d5a4c00e27",
@@ -9033,7 +9071,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T09:03:05.717Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-6e873ca01d07",
@@ -9128,7 +9167,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.717Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-59a69a37f556",
@@ -9298,7 +9338,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T09:03:05.716Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-cfa22c4a316a",
@@ -9552,7 +9593,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T09:03:05.716Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-c7e9180f1aec",
@@ -9639,7 +9681,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T09:03:05.716Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-f37eb31c58cb",
@@ -9976,7 +10019,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.714Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-f93f2a14c0c0",
@@ -10068,7 +10112,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.714Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-c8ec372fc3d6",
@@ -10151,7 +10196,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:03:05.713Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-61e77866113a",
@@ -10410,7 +10456,7 @@
       "slugByLocale": {
         "it": "system-engineer-rete-universitatsspital-basel-basel",
         "en": "system-engineer-network-universitatsspital-basel-basel",
-        "de": "system-engineer-netzwerk-unispital-basel-ch",
+        "de": "system-engineer-netzwerk-universitatsspital-basel-basel",
         "fr": "ingenieur-systeme-reseau-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
@@ -10466,6 +10512,9 @@
         ],
         "fr": [
           "system-engineer-netzwerk-unispital-basel-ch"
+        ],
+        "de": [
+          "system-engineer-netzwerk-unispital-basel-ch"
         ]
       },
       "firstSeenAt": "2026-12-24T21:03:26.348Z",
@@ -10485,7 +10534,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:03:05.711Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-2f2476d5d336",
@@ -10493,7 +10543,7 @@
       "slugByLocale": {
         "it": "medico-senior-pneumologia-medico-senior-universitatsspital-basel-basel",
         "en": "senior-physician-senior-physician-pneumology-universitatsspital-basel-basel",
-        "de": "oberarztin-oberarzt-pneumologie-unispital-basel-ch",
+        "de": "oberarztin-oberarzt-pneumologie-universitatsspital-basel-basel",
         "fr": "pneumologie-du-medecin-ou-du-medecin-principal-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
@@ -10549,6 +10599,9 @@
         ],
         "fr": [
           "oberarztin-oberarzt-pneumologie-unispital-basel-ch"
+        ],
+        "de": [
+          "oberarztin-oberarzt-pneumologie-unispital-basel-ch"
         ]
       },
       "firstSeenAt": "2026-12-24T21:03:26.346Z",
@@ -10568,7 +10621,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:03:05.710Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "unispital-basel-ecd31b5a4021",
@@ -10576,7 +10630,7 @@
       "slugByLocale": {
         "it": "analista-biomedico-a-hf-patologia-molecolare-universitatsspital-basel-basel",
         "en": "biomedical-analyst-hf-molecular-pathology-universitatsspital-basel-basel",
-        "de": "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch",
+        "de": "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel",
         "fr": "analyste-biomedical-e-es-pathologie-moleculaire-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
@@ -10634,7 +10688,7 @@
           "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel"
         ],
         "de": [
-          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-universitatsspital-basel-basel"
+          "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch"
         ],
         "fr": [
           "biomedizinische-r-analytiker-in-hf-molekular-pathologie-unispital-basel-ch",
@@ -10666,7 +10720,7 @@
       "slugByLocale": {
         "it": "dipl-specialista-infermieristico-specialista-in-allattamento-chirurgia-clinica-diurna-universitatsspital-basel-basel",
         "en": "dipl-nursing-specialist-nursing-specialist-day-clinic-surgery-universitatsspital-basel-basel",
-        "de": "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch",
+        "de": "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-universitatsspital-basel-basel",
         "fr": "dipl-specialiste-des-soins-infirmiers-specialiste-des-soins-infirmiers-chirurgie-clinique-de-jour-universitatsspital"
       },
       "company": "Universitätsspital Basel",
@@ -10721,6 +10775,9 @@
           "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch"
         ],
         "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch"
+        ],
+        "de": [
           "dipl-pflegefachfrau-pflegefachmann-tagesklinik-chirurgie-unispital-basel-ch"
         ]
       },

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "shieldtec",
-  "assembledAt": "2026-12-27T09:11:50.199Z",
+  "assembledAt": "2026-12-27T11:55:14.654Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -85,12 +85,12 @@
     },
     {
       "id": "shieldtec-ee882440581f",
-      "slug": "industrial-engineer-m-w-d-sevelen-shieldtec-ch",
+      "slug": "industrial-ingegnere-m-w-d-shieldtec-ag-sevelen",
       "slugByLocale": {
         "de": "industrial-engineer-m-w-d-sevelen-shieldtec-ch",
-        "it": "industrial-engineer-m-w-d-sevelen-shieldtec-ch",
+        "it": "industrial-ingegnere-m-w-d-shieldtec-ag-sevelen",
         "en": "industrial-engineer-m-w-d-sevelen-shieldtec-ch",
-        "fr": "industrial-engineer-m-w-d-sevelen-shieldtec-ch"
+        "fr": "industrial-ingenieur-m-w-d-shieldtec-ag-sevelen"
       },
       "company": "SHIELDTEC AG",
       "companyKey": "shieldtec",
@@ -153,13 +153,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:11:38.474Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:11:38.474Z"
+      "firstSeenAt": "2026-12-27T09:11:38.474Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "industrial-engineer-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "fr": [
+          "industrial-engineer-m-w-d-sevelen-shieldtec-ch"
+        ]
+      },
+      "previousSlugs": [
+        "industrial-engineer-m-w-d-sevelen-shieldtec-ch"
+      ]
     },
     {
       "id": "shieldtec-608d0c974cf3",
       "slug": "schichtfuhrer-m-w-d-sevelen-shieldtec-ch",
       "slugByLocale": {
-        "de": "schichtfuhrer-m-w-d-sevelen-shieldtec-ch",
+        "de": "schichtfuhrer-m-w-d-shieldtec-ag-sevelen",
         "it": "schichtfuhrer-m-w-d-sevelen-shieldtec-ch",
         "en": "schichtfuhrer-m-w-d-sevelen-shieldtec-ch",
         "fr": "schichtfuhrer-m-w-d-sevelen-shieldtec-ch"
@@ -225,13 +236,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:11:38.473Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:11:38.473Z"
+      "firstSeenAt": "2026-12-27T09:11:38.473Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "schichtfuhrer-m-w-d-sevelen-shieldtec-ch"
+        ]
+      },
+      "previousSlugs": [
+        "schichtfuhrer-m-w-d-sevelen-shieldtec-ch"
+      ]
     },
     {
       "id": "shieldtec-28e9d22b013f",
       "slug": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen",
       "slugByLocale": {
-        "de": "reklamationsmanager-m-w-d-sevelen-shieldtec-ch",
+        "de": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen",
         "it": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen",
         "en": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen",
         "fr": "reklamationsmanager-m-w-d-shieldtec-ag-sevelen"
@@ -290,6 +309,9 @@
         ],
         "fr": [
           "reklamationsmanager-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "de": [
+          "reklamationsmanager-m-w-d-sevelen-shieldtec-ch"
         ]
       },
       "previousSlugs": [
@@ -317,7 +339,7 @@
       "id": "shieldtec-31366a4014b0",
       "slug": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen",
       "slugByLocale": {
-        "de": "qualitatsplaner-m-w-d-sevelen-shieldtec-ch",
+        "de": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen",
         "it": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen",
         "en": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen",
         "fr": "qualitatsplaner-m-w-d-shieldtec-ag-sevelen"
@@ -376,6 +398,9 @@
         ],
         "fr": [
           "qualitatsplaner-m-w-d-sevelen-shieldtec-ch"
+        ],
+        "de": [
+          "qualitatsplaner-m-w-d-sevelen-shieldtec-ch"
         ]
       },
       "previousSlugs": [
@@ -403,7 +428,7 @@
       "id": "shieldtec-9b8152566fa8",
       "slug": "messtechniker-m-w-d-sevelen-shieldtec-ch",
       "slugByLocale": {
-        "de": "messtechniker-m-w-d-sevelen-shieldtec-ch",
+        "de": "messtechniker-m-w-d-shieldtec-ag-sevelen",
         "it": "messtechniker-m-w-d-sevelen-shieldtec-ch",
         "en": "messtechniker-m-w-d-sevelen-shieldtec-ch",
         "fr": "messtechniker-m-w-d-sevelen-shieldtec-ch"
@@ -469,13 +494,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:11:38.472Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:11:38.472Z"
+      "firstSeenAt": "2026-12-27T09:11:38.472Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "messtechniker-m-w-d-sevelen-shieldtec-ch"
+        ]
+      },
+      "previousSlugs": [
+        "messtechniker-m-w-d-sevelen-shieldtec-ch"
+      ]
     },
     {
       "id": "shieldtec-f3ca1da72ec4",
       "slug": "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch",
       "slugByLocale": {
-        "de": "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch",
+        "de": "anlagenfuhrer-m-w-d-shieldtec-ag-sevelen",
         "it": "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch",
         "en": "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch",
         "fr": "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch"
@@ -541,7 +574,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:11:38.471Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:11:38.471Z"
+      "firstSeenAt": "2026-12-27T09:11:38.471Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch"
+        ]
+      },
+      "previousSlugs": [
+        "anlagenfuhrer-m-w-d-sevelen-shieldtec-ch"
+      ]
     }
   ]
 }

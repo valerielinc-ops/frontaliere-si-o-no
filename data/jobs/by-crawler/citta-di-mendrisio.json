@@ -1,7 +1,7 @@
 {
   "crawlerKey": "citta-di-mendrisio",
-  "assembledAt": "2026-12-26T22:31:12.081Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T11:45:51.075Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "url": "https://mendrisio.ch/downloadConcorsiPdf?uuid=95457070-9745-4dcf-9ebc-01be0cdc7d60",
@@ -28,16 +28,16 @@
       "slug": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio",
       "slugByLocale": {
         "it": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio",
-        "en": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio",
-        "de": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio",
-        "fr": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
+        "en": "apprentice-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
+        "de": "lernende-r-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
+        "fr": "apprenti-e-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:03.132Z",
+      "crawledAt": "2026-12-27T10:37:55.990Z",
       "validThrough": "2027-01-04T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -73,26 +73,25 @@
       "previousSlugsByLocale": {
         "en": [
           "cfp-apprentice-gardener-landscape-architect-citta-di-mendrisio-mendrisio",
-          "apprentice-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
+          "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
         ],
         "de": [
           "cfp-ausbildung-als-gartner-landschaftsarchitekt-citta-di-mendrisio-mendrisio",
-          "lernende-r-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
+          "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
         ],
         "fr": [
           "apprenti-jardinier-paysagiste-cfp-citta-di-mendrisio-mendrisio",
-          "apprenti-e-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
+          "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
         ]
       },
       "previousSlugs": [
         "cfp-apprentice-gardener-landscape-architect-citta-di-mendrisio-mendrisio",
         "cfp-ausbildung-als-gartner-landschaftsarchitekt-citta-di-mendrisio-mendrisio",
         "apprenti-jardinier-paysagiste-cfp-citta-di-mendrisio-mendrisio",
-        "apprentice-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
-        "lernende-r-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
-        "apprenti-e-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
+        "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
       ],
-      "requirementsByLocale": {}
+      "requirementsByLocale": {},
+      "needsRetranslation": true
     },
     {
       "url": "https://mendrisio.ch/downloadConcorsiPdf?uuid=c7309ca1-2c66-4d29-8a82-cfb8bd9916bb",
@@ -116,9 +115,9 @@
         "de": "Praktikant 52 Wochen",
         "fr": "Stagiaire 52 semaines"
       },
-      "slug": "stagista-52-settimane-mendrisio",
+      "slug": "stagista-52-settimane-citta-di-mendrisio-mendrisio",
       "slugByLocale": {
-        "it": "stagista-52-settimane-mendrisio",
+        "it": "stagista-52-settimane-citta-di-mendrisio-mendrisio",
         "en": "intern-52-weeks-citta-di-mendrisio-mendrisio",
         "de": "praktikant-52-wochen-citta-di-mendrisio-mendrisio",
         "fr": "stagiaire-52-semaines-citta-di-mendrisio-mendrisio"
@@ -128,7 +127,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:03.110Z",
+      "crawledAt": "2026-12-27T10:37:55.903Z",
       "validThrough": "2027-01-04T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -162,12 +161,12 @@
       "firstSeenAt": "2026-10-30T09:49:09.896Z",
       "previousSlugsByLocale": {
         "it": [
-          "stagista-52-settimane-citta-di-mendrisio-mendrisio",
           "stagiaire-52-semaines-citta-di-mendrisio-mendrisio",
           "stagist-52-weeks-citta-di-mendrisio-mendrisio",
           "stagist-52-wochen-citta-di-mendrisio-mendrisio",
           "intern-52-weeks-citta-di-mendrisio-mendrisio",
-          "praktikant-52-wochen-citta-di-mendrisio-mendrisio"
+          "praktikant-52-wochen-citta-di-mendrisio-mendrisio",
+          "stagista-52-settimane-mendrisio"
         ],
         "en": [
           "stagista-52-settimane-citta-di-mendrisio-mendrisio",
@@ -190,7 +189,8 @@
         "stagist-52-weeks-citta-di-mendrisio-mendrisio",
         "stagist-52-wochen-citta-di-mendrisio-mendrisio",
         "intern-52-weeks-citta-di-mendrisio-mendrisio",
-        "praktikant-52-wochen-citta-di-mendrisio-mendrisio"
+        "praktikant-52-wochen-citta-di-mendrisio-mendrisio",
+        "stagista-52-settimane-mendrisio"
       ]
     },
     {
@@ -218,16 +218,16 @@
       "slug": "apprendista-afc-giardiniere-a-paesaggista-mendrisio",
       "slugByLocale": {
         "it": "apprendista-afc-giardiniere-a-paesaggista-mendrisio",
-        "en": "apprendista-afc-giardiniere-a-paesaggista-mendrisio",
-        "de": "apprendista-afc-giardiniere-a-paesaggista-mendrisio",
-        "fr": "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
+        "en": "apprentice-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
+        "de": "lernende-r-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
+        "fr": "apprenti-e-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:03.060Z",
+      "crawledAt": "2026-12-27T10:37:55.973Z",
       "validThrough": "2027-01-04T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -266,17 +266,17 @@
         "en": [
           "apprendista-afc-giardiniere-paesaggista-mendrisio",
           "afc-apprentice-gardener-landscape-designer-citta-di-mendrisio-mendrisio",
-          "apprentice-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
         ],
         "de": [
           "apprendista-afc-giardiniere-paesaggista-mendrisio",
           "afc-auszubildender-zum-gartner-landschaftsarchitekten-citta-di-mendrisio-mendrisio",
-          "lernende-r-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
         ],
         "fr": [
           "apprendista-afc-giardiniere-paesaggista-mendrisio",
           "apprenti-jardinier-paysagiste-afc-citta-di-mendrisio-mendrisio",
-          "apprenti-e-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
         ]
       },
       "previousSlugs": [
@@ -284,12 +284,11 @@
         "afc-apprentice-gardener-landscape-designer-citta-di-mendrisio-mendrisio",
         "afc-auszubildender-zum-gartner-landschaftsarchitekten-citta-di-mendrisio-mendrisio",
         "apprenti-jardinier-paysagiste-afc-citta-di-mendrisio-mendrisio",
-        "apprentice-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
-        "lernende-r-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
-        "apprenti-e-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
+        "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
       ],
       "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=f7b9cd9f-87fa-4a61-a44f-0c25b276ff25",
-      "requirementsByLocale": {}
+      "requirementsByLocale": {},
+      "needsRetranslation": true
     },
     {
       "url": "https://mendrisio.ch/downloadConcorsiPdf?uuid=2c54b20f-7155-43ef-833d-21c92b6aaa78",
@@ -325,7 +324,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:03.024Z",
+      "crawledAt": "2026-12-27T10:37:56.018Z",
       "validThrough": "2027-01-04T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -404,16 +403,16 @@
       "slug": "apprendista-afc-operatore-trice-informatico-a-mendrisio",
       "slugByLocale": {
         "it": "apprendista-afc-operatore-trice-informatico-a-mendrisio",
-        "en": "apprendista-afc-operatore-trice-informatico-a-mendrisio",
-        "de": "apprendista-afc-operatore-trice-informatico-a-mendrisio",
-        "fr": "apprendista-afc-operatore-trice-informatico-a-mendrisio"
+        "en": "apprentice-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio",
+        "de": "lernende-r-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio",
+        "fr": "apprenti-e-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:02.989Z",
+      "crawledAt": "2026-12-27T10:37:56.029Z",
       "validThrough": "2027-02-26T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -452,17 +451,17 @@
         "en": [
           "apprendista-afc-operatore-informatico-mendrisio",
           "afc-apprentice-it-operator-citta-di-mendrisio-mendrisio",
-          "apprentice-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-operatore-trice-informatico-a-mendrisio"
         ],
         "de": [
           "apprendista-afc-operatore-informatico-mendrisio",
           "afc-auszubildender-zum-it-bediener-citta-di-mendrisio-mendrisio",
-          "lernende-r-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-operatore-trice-informatico-a-mendrisio"
         ],
         "fr": [
           "apprendista-afc-operatore-informatico-mendrisio",
           "afc-apprenti-operateur-informatique-citta-di-mendrisio-mendrisio",
-          "apprenti-e-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-operatore-trice-informatico-a-mendrisio"
         ]
       },
       "previousSlugs": [
@@ -470,12 +469,11 @@
         "afc-apprentice-it-operator-citta-di-mendrisio-mendrisio",
         "afc-auszubildender-zum-it-bediener-citta-di-mendrisio-mendrisio",
         "afc-apprenti-operateur-informatique-citta-di-mendrisio-mendrisio",
-        "apprentice-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio",
-        "lernende-r-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio",
-        "apprenti-e-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio"
+        "apprendista-afc-operatore-trice-informatico-a-mendrisio"
       ],
       "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=c0f7e46e-5597-4f4e-98fb-813ff4249354",
-      "requirementsByLocale": {}
+      "requirementsByLocale": {},
+      "needsRetranslation": true
     },
     {
       "url": "https://mendrisio.ch/downloadConcorsiPdf?uuid=e1621104-771a-475a-be31-d834c7ff772b",
@@ -511,7 +509,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:02.948Z",
+      "crawledAt": "2026-12-27T10:37:55.955Z",
       "validThrough": "2027-02-26T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -590,16 +588,16 @@
       "slug": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio",
       "slugByLocale": {
         "it": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio",
-        "en": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio",
-        "de": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio",
-        "fr": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
+        "en": "apprentice-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio",
+        "de": "lernende-r-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio",
+        "fr": "apprenti-e-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-26T22:31:02.718Z",
+      "crawledAt": "2026-12-27T10:37:56.008Z",
       "validThrough": "2027-02-26T23:59:59.999Z",
       "source": "mendrisio-concorsi-crawler",
       "employmentType": "FULL_TIME",
@@ -635,26 +633,25 @@
       "previousSlugsByLocale": {
         "en": [
           "afc-apprentice-electrician-for-distribution-networks-citta-di-mendrisio-mendrisio",
-          "apprentice-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
         ],
         "de": [
           "afc-lehrling-zum-elektriker-fur-verteilungsnetze-citta-di-mendrisio-mendrisio",
-          "lernende-r-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
         ],
         "fr": [
           "apprenti-electricien-afc-pour-les-reseaux-de-distribution-citta-di-mendrisio-mendrisio",
-          "apprenti-e-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio"
+          "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
         ]
       },
       "previousSlugs": [
         "afc-apprentice-electrician-for-distribution-networks-citta-di-mendrisio-mendrisio",
         "afc-lehrling-zum-elektriker-fur-verteilungsnetze-citta-di-mendrisio-mendrisio",
         "apprenti-electricien-afc-pour-les-reseaux-de-distribution-citta-di-mendrisio-mendrisio",
-        "apprentice-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio",
-        "lernende-r-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio",
-        "apprenti-e-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio"
+        "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
       ],
-      "requirementsByLocale": {}
+      "requirementsByLocale": {},
+      "needsRetranslation": true
     }
   ]
 }

@@ -116,16 +116,11 @@ describe('index built from the real corpus', () => {
     }
   });
 
-  it('resolves a key defined in two shards to the LAST one, matching the spread merge', () => {
-    // 983 keys are duplicated across shards. loadBlogSeoChunk merges with
-    // `{ ...blog, ...blog-2, … }`, so the later shard wins; single-shard routing has
-    // to reproduce that or a duplicated article silently gets its stale record.
-    //
-    // Audited 2026-08-07: 982 of those 983 carry byte-identical records, so
-    // precedence is unobservable for them. Exactly ONE differs —
-    // `blog-laghi-lombardi-sicurezza-estate-2026` (seo-blog vs seo-blog-5) — which is
-    // the single article where getting this order wrong would actually change the
-    // rendered title/description. It is covered by the loop below.
+  it('routes any real cross-shard duplicate to the LAST shard, matching the spread merge', () => {
+    // The checked-in corpus can lose or gain duplicates as shards are consolidated.
+    // Whenever a duplicate exists, the index must preserve the later-shard-wins
+    // behavior of `{ ...blog, ...blog-2, … }`. The synthetic test below always pins
+    // that precedence even when the live corpus has no duplicates.
     const seen = new Map<string, BlogSeoShardId[]>();
     for (const id of BLOG_SEO_SHARD_IDS) {
       for (const k of keysByShard.get(id)!) {
@@ -134,7 +129,6 @@ describe('index built from the real corpus', () => {
       }
     }
     const duplicated = [...seen.entries()].filter(([, ids]) => ids.length > 1);
-    expect(duplicated.length, 'expected the corpus to still contain cross-shard duplicates').toBeGreaterThan(0);
     for (const [key, ids] of duplicated) {
       const last = ids[ids.length - 1];
       expect(BLOG_SEO_SHARD_IDS[index[key]], `${key} should resolve to ${last}`).toBe(last);

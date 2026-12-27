@@ -1,7 +1,7 @@
 {
   "key": "privatklinik-hohenegg",
   "label": "Privatklinik Hohenegg",
-  "generatedAt": "2026-12-26T21:44:49.627Z",
+  "generatedAt": "2026-12-27T09:46:25.299Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 14264,
-  "avgDurationMs": 14264,
+  "durationMs": 11813,
+  "avgDurationMs": 11813,
   "durationHistory": [
-    14264
+    11813
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://apply.refline.ch/640332/0038/pub/18/index.html",
       "source": "Privatklinik Hohenegg Dedicated Parser (Refline 640332)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:44:35.718Z",
+      "crawledAt": "2026-12-27T09:46:13.806Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -78,7 +78,7 @@
       },
       "streetAddress": "Hohenegg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T21:44:35.718Z",
+      "validThrough": "2027-01-26T09:46:13.806Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -100,7 +100,7 @@
       "url": "https://apply.refline.ch/640332/0055/pub/2/index.html",
       "source": "Privatklinik Hohenegg Dedicated Parser (Refline 640332)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:44:35.389Z",
+      "crawledAt": "2026-12-27T09:46:13.476Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -140,7 +140,7 @@
       },
       "streetAddress": "Hohenegg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T21:44:35.389Z",
+      "validThrough": "2027-01-26T09:46:13.476Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -163,7 +163,7 @@
       "url": "https://apply.refline.ch/640332/0052/pub/3/index.html",
       "source": "Privatklinik Hohenegg Dedicated Parser (Refline 640332)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T21:44:35.056Z",
+      "crawledAt": "2026-12-27T09:46:13.142Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -203,7 +203,7 @@
       },
       "streetAddress": "Hohenegg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T21:44:35.056Z",
+      "validThrough": "2027-01-26T09:46:13.142Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -214,5 +214,5 @@
       }
     }
   ],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }

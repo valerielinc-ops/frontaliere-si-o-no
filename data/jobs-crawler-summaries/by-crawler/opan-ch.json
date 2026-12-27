@@ -1,7 +1,7 @@
 {
   "key": "opan-ch",
   "label": "OPAN concept SA",
-  "generatedAt": "2026-12-26T22:17:15.178Z",
+  "generatedAt": "2026-12-27T11:09:19.982Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -54,19 +54,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 11692,
-  "avgDurationMs": 11692,
+  "durationMs": 17405,
+  "avgDurationMs": 17405,
   "durationHistory": [
-    11692
+    17405
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "opan-ch-1d7c8cb67168",
-      "slug": "ingenieur-e-senior-e-pour-mission-de-bamo-pour-les-projets-d-infrastructures-neuchatel-ne",
+      "slug": "ingegnere-senior-per-la-missione-bamo-per-progetti-infrastrutturali-opan-concept-sa-neuchatel",
       "company": "OPAN concept SA",
       "companyKey": "opan-ch",
       "companyDomain": "opan.ch",
@@ -76,7 +77,7 @@
       "url": "https://opan.ch/job/ingenieure-seniore-pour-mission-de-bamo-pour-les-projets-dinfrastructures-6",
       "source": "OPAN concept SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:17:11.086Z",
+      "crawledAt": "2026-12-27T11:09:10.988Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -94,25 +95,24 @@
       "postedDate": "2025-02-04T12:47:50+00:00",
       "postingDateSource": "reported",
       "applyUrl": "https://opan.ch/job/ingenieure-seniore-pour-mission-de-bamo-pour-les-projets-dinfrastructures-6",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-26T22:17:11.086Z",
       "salaryMin": 119000,
       "salaryMax": 174500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:17:11.086Z",
+      "validThrough": "2027-01-26T11:09:10.988Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:17:11.086Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     },
     {
       "id": "opan-ch-dbd8e786b952",
-      "slug": "dessinateur-trice-en-genie-civil-neuchatel-ne-opan-ch-ch",
+      "slug": "progettista-di-ingegneria-civile-opan-concept-sa-neuchatel",
       "company": "OPAN concept SA",
       "companyKey": "opan-ch",
       "companyDomain": "opan.ch",
@@ -122,7 +122,7 @@
       "url": "https://opan.ch/job/dessinateur%c2%b7trice-en-genie-civil",
       "source": "OPAN concept SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:17:11.084Z",
+      "crawledAt": "2026-12-27T11:09:10.987Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -140,25 +140,23 @@
       "postedDate": "2026-12-03T10:09:08+00:00",
       "postingDateSource": "reported",
       "applyUrl": "https://opan.ch/job/dessinateur%c2%b7trice-en-genie-civil",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-26T22:17:11.084Z",
       "salaryMin": 68500,
       "salaryMax": 100000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:17:11.084Z",
+      "validThrough": "2027-03-03T11:09:10.987Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:17:11.084Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }

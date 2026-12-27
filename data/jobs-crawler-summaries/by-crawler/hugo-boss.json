@@ -1,29 +1,26 @@
 {
   "key": "hugo-boss",
   "label": "Hugo Boss",
-  "generatedAt": "2026-12-26T22:22:00.138Z",
+  "generatedAt": "2026-12-27T09:50:23.301Z",
   "total": 3,
-  "discovered": 782,
+  "discovered": 781,
   "parsed": 3,
   "written": 3,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 15375,
-  "avgDurationMs": 15375,
+  "removedCount": 1,
+  "unchangedCount": 2,
+  "durationMs": 13341,
+  "avgDurationMs": 13341,
   "durationHistory": [
-    15375
+    13341
   ],
   "coverage": "complete",
   "terminationReason": null,
-  "sourceRecordsSeen": 782,
-  "sourceTotalHits": 782,
+  "sourceRecordsSeen": 781,
+  "sourceTotalHits": 781,
   "authoritativeSnapshotVerified": true,
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "newJobs": [
     {
       "url": "https://careers.hugoboss.com/global/en/job/HUBOGLOBAL145631EXTERNALENGLOBAL/sales-supervisor-floor-manager-boss-shop-w-m-d",
       "applyUrl": "https://careers.hugoboss.com/global/en/job/HUBOGLOBAL145631EXTERNALENGLOBAL/sales-supervisor-floor-manager-boss-shop-w-m-d",
@@ -49,10 +46,10 @@
       "experienceLevel": "SENIOR",
       "sector": "Moda / Lusso",
       "firstSeenAt": "2026-12-15T19:02:05.689Z",
-      "crawledAt": "2026-12-26T22:21:58.455Z",
+      "crawledAt": "2026-12-27T09:50:21.924Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:21:58.455Z",
+      "validThrough": "2027-03-16T09:50:21.924Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 74500,
       "salaryMax": 116000,
@@ -65,7 +62,54 @@
         "translation": 25,
         "completeness": 17
       }
-    },
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [
+    {
+      "url": "https://careers.hugoboss.com/global/en/job/HUBOGLOBAL145631EXTERNALENGLOBAL/sales-supervisor-floor-manager-boss-shop-w-m-d",
+      "applyUrl": "https://careers.hugoboss.com/global/en/job/HUBOGLOBAL145631EXTERNALENGLOBAL/sales-supervisor-floor-manager-boss-shop-w-m-d",
+      "title": "Sales Supervisor/ Floor Manager BOSS Shop (w/m/d)",
+      "company": "Hugo Boss",
+      "companyKey": "hugo-boss",
+      "location": "Wallisellen",
+      "canton": "AG",
+      "country": "CH",
+      "addressLocality": "Wallisellen",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "postalCode": "",
+      "streetAddress": "Wallisellen",
+      "slug": "supervisore-di-vendita-responsabile-del-pavimento-boss-shop-m-f-d-hugo-boss-wallisellen",
+      "category": "sales",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "source": "hugo-boss-careers-crawler",
+      "sourceLang": "de",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "SENIOR",
+      "sector": "Moda / Lusso",
+      "firstSeenAt": "2026-12-15T19:02:05.689Z",
+      "crawledAt": "2026-12-26T09:02:40.039Z",
+      "crawledAtSource": "slice-writer",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-16T09:02:40.039Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 74500,
+      "salaryMax": 116000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "_qualityScore": 85,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 25,
+        "completeness": 17
+      }
+    }
+  ],
+  "unchangedJobs": [
     {
       "url": "https://careers.hugoboss.com/global/en/job/HUBOGLOBAL145674EXTERNALENGLOBAL/sales-associate-boss-shop-st-gallen-w-m-d",
       "applyUrl": "https://careers.hugoboss.com/global/en/job/HUBOGLOBAL145674EXTERNALENGLOBAL/sales-associate-boss-shop-st-gallen-w-m-d",
@@ -91,10 +135,10 @@
       "experienceLevel": "MID",
       "sector": "Moda / Lusso",
       "firstSeenAt": "2026-12-18T23:01:58.113Z",
-      "crawledAt": "2026-12-26T22:21:58.455Z",
+      "crawledAt": "2026-12-27T09:50:21.924Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:21:58.455Z",
+      "validThrough": "2027-03-19T09:50:21.924Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 69000,
       "salaryMax": 107500,
@@ -134,10 +178,10 @@
       "sector": "Moda / Lusso",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:01:58.113Z",
-      "crawledAt": "2026-12-26T22:21:58.455Z",
+      "crawledAt": "2026-12-27T09:50:21.924Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:21:58.455Z",
+      "validThrough": "2027-03-19T09:50:21.924Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 74500,
       "salaryMax": 116000,
@@ -152,5 +196,5 @@
       }
     }
   ],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }

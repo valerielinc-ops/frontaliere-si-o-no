@@ -1,6 +1,6 @@
 {
   "crawlerKey": "klinik-adelheid",
-  "assembledAt": "2026-12-26T21:07:10.082Z",
+  "assembledAt": "2026-12-27T11:50:39.959Z",
   "runId": "179831881829971980",
   "jobs": [
     {
@@ -87,7 +87,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T21:06:59.016Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "klinik-adelheid-db72af368191",
@@ -190,7 +191,7 @@
       "slugByLocale": {
         "it": "studiare-per-dipl-professionista-hf-klinik-adelheid-unterageri",
         "en": "studying-for-dipl-care-professional-hf-klinik-adelheid-unterageri",
-        "de": "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unteraegeri",
+        "de": "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri",
         "fr": "etudier-pour-dipl-soins-professionnels-hf-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -250,7 +251,7 @@
           "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unteraegeri"
         ],
         "de": [
-          "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri"
+          "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unteraegeri"
         ],
         "fr": [
           "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri",
@@ -363,7 +364,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T21:06:58.127Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "klinik-adelheid-81cdbc92c9ee",

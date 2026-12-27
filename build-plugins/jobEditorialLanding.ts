@@ -14,6 +14,7 @@ import { buildCityHubPath, buildCityHubSeo, CITY_HUB_DISPLAY_NAME, CITY_HUB_KEYS
 import { cantonPlacePhrase } from '../services/cantonList';
 import { CANTON_DISPLAY } from './shared/cantonDisplay';
 import { composePlaceTitle, escapeForBudget, TITLE_MAX_CHARS } from './shared/titleSuffix';
+import { schoolCompetitionsLink } from './careerLandingsData';
 import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
 import { PUBLIC_LISTING_MAX_AGE_DAYS, publicListingDeadline, swissDay } from './shared/publicSectorListings';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
@@ -1850,6 +1851,7 @@ export function buildJobOfficialGazetteLandingModel(options: {
  const baseUrl = options.baseUrl.replace(/\/+$/, '');
  const landingHref = ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${JOB_OFFICIAL_GAZETTE_LANDING_SLUGS[locale]}`.replace(/\/+/g, '/')}`);
  const officialJobs = openGazetteCompetitions(options.jobs, now);
+ const schoolCompetitions = schoolCompetitionsLink(locale);
  const latestJobs = officialJobs.filter((job) => isInLast3Days(getJobFreshnessDate(job, now), now));
  const allJobsHref = ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}`.replace(/\/+/g, '/')}`);
  const feedJobs = toLinkedJobs(officialJobs, now, locale, { ...options, baseUrl }, 18);
@@ -1874,6 +1876,7 @@ export function buildJobOfficialGazetteLandingModel(options: {
  officialSourceUrl: 'https://www.concorsi.ti.ch/',
  internalLinks: [
  { label: publicCompetitionsLink(locale).label, href: `${baseUrl}${publicCompetitionsLink(locale).href}` },
+ { label: schoolCompetitions.label, href: `${baseUrl}${schoolCompetitions.href}` },
  { label: copy.internalLinks[0], href: `${landingHref}#official-competitions` },
  { label: copy.internalLinks[1], href: allJobsHref },
  ],

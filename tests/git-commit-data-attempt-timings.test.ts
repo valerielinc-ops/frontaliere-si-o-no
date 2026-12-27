@@ -16,6 +16,7 @@ import { delimiter, join, resolve } from 'node:path';
 const ROOT = resolve(import.meta.dirname, '..');
 const SCRIPT_PATH = resolve(ROOT, 'scripts/lib/git-commit-data.sh');
 const BASH_BIN = ['/opt/homebrew/bin/bash', '/usr/local/bin/bash'].find(existsSync) ?? 'bash';
+const BASH_HAS_ASSOCIATIVE_ARRAYS = spawnSync(BASH_BIN, ['-c', 'declare -A supported=()']).status === 0;
 const SLICE_DIR = 'data/jobs/by-crawler';
 const PHASES = ['fetch', 'history-guard', 'skip-scan', 'seed-index', 'ownership-view', 'files', 'tree', 'commit', 'push'];
 const TIMING_LINE = /^⏱️ grouped-isolated attempt (\d+) timings: (.+)$/gmu;
@@ -119,7 +120,7 @@ function setup(keys: string[]) {
 const edit = (repoDir: string, key: string, jobs: Array<Record<string, unknown>>) =>
   writeFileSync(join(repoDir, SLICE_DIR, `${key}.json`), slice(key, jobs));
 
-describe('git-commit-data: every isolated attempt says where its time went', () => {
+describe.skipIf(!BASH_HAS_ASSOCIATIVE_ARRAYS)('git-commit-data: every isolated attempt says where its time went', () => {
   it('prints one timing line per attempt, for the rejected push and for the one that lands', () => {
     const t = setup(['a', 'b', 'c']);
     try {

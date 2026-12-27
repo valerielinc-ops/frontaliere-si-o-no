@@ -120,6 +120,8 @@ beforeAll(() => {
     GIT_COMMITTER_EMAIL: 'fixture@example.invalid',
     FAKE_GH_FIXTURE: path.join(ws, 'gh-fixture.json'),
     FAKE_LSOF_CWDS: '',
+    // This suite exercises the normal safety sweep, not the separate low-disk reclaim path.
+    PRUNE_RECLAIM_MIN_FREE_BYTES: '1',
     // This suite tests content proofs, not the separate three-day expiry rule.
     PRUNE_WORKTREE_EXPIRY_DAYS: '10',
   };

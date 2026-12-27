@@ -207,11 +207,13 @@ describe('index.tsx mount order', () => {
   it('keeps the homepage loading shell until the hydrated heading is ready', () => {
     const paintAt = mountApp.lastIndexOf('await waitForFirstPaint();');
     const handoffAt = mountApp.indexOf('await waitForHomepageContentHandoff(rootElement);');
-    const removeShellAt = mountApp.indexOf("document.getElementById('loading-shell')?.remove()");
+    const adoptNoticeAt = mountApp.indexOf('staticHandoff.adoptCalculatorScopeNotice(loadingShell, rootElement);');
+    const removeShellAt = mountApp.indexOf('loadingShell.remove();');
 
     expect(paintAt).toBeGreaterThan(-1);
     expect(handoffAt).toBeGreaterThan(paintAt);
-    expect(removeShellAt).toBeGreaterThan(handoffAt);
+    expect(adoptNoticeAt).toBeGreaterThan(handoffAt);
+    expect(removeShellAt).toBeGreaterThan(adoptNoticeAt);
     const guardAt = mountApp.lastIndexOf('if (homeCritical && !staticPage)', handoffAt);
     expect(guardAt).toBeGreaterThan(paintAt);
     expect(guardAt).toBeLessThan(handoffAt);

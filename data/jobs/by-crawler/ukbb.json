@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ukbb",
-  "assembledAt": "2026-12-26T22:02:00.383Z",
+  "assembledAt": "2026-12-27T11:57:53.186Z",
   "runId": "179831881829971980",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "stagista-hr-100-a-tempo-determinato-per-1-anno-universitats-kinderspital-beider-basel-basel",
         "en": "hr-intern-100-fixed-term-for-1-year-universitats-kinderspital-beider-basel-basel",
-        "de": "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
+        "de": "hr-praktikant-in-100-befristet-fur-1-jahr-universitats-kinderspital-beider-basel-basel",
         "fr": "stagiaire-rh-100-pour-une-duree-determinee-d-un-an-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -57,8 +57,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
-        "risorse-umane-praktikant-in-100-befristet-per-1-jahr-universitats-kinderspital-beider-basel",
-        "hr-praktikant-in-100-befristet-fur-1-jahr-universitats-kinderspital-beider-basel-basel"
+        "risorse-umane-praktikant-in-100-befristet-per-1-jahr-universitats-kinderspital-beider-basel"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -69,7 +68,7 @@
           "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
         ],
         "de": [
-          "hr-praktikant-in-100-befristet-fur-1-jahr-universitats-kinderspital-beider-basel-basel"
+          "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
         ],
         "fr": [
           "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
@@ -286,7 +285,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T22:01:48.528Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ukbb-33d9950a30b1",
@@ -488,7 +488,7 @@
       "slugByLocale": {
         "it": "medico-a-capoclinica-di-cardiologia-pediatrica-70-universitats-kinderspital-beider-basel-basel",
         "en": "senior-physician-in-pediatric-cardiology-70-universitats-kinderspital-beider-basel-basel",
-        "de": "oberarzt-in-kinderkardiologie-70-ukbb-basel",
+        "de": "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel",
         "fr": "medecin-adjoint-e-en-cardiologie-pediatrique-70-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -548,7 +548,7 @@
           "oberarzt-in-kinderkardiologie-70-ukbb-basel"
         ],
         "de": [
-          "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel"
+          "oberarzt-in-kinderkardiologie-70-ukbb-basel"
         ],
         "fr": [
           "oberarzt-in-kinderkardiologie-70-universitats-kinderspital-beider-basel-basel",
@@ -579,7 +579,7 @@
       "slugByLocale": {
         "it": "responsabile-di-clinica-40-universitats-kinderspital-beider-basel-basel",
         "en": "clinic-manager-40-universitats-kinderspital-beider-basel-basel",
-        "de": "klinikmanager-in-40-ukbb-basel",
+        "de": "klinikmanager-in-40-universitats-kinderspital-beider-basel-basel",
         "fr": "responsable-de-clinique-40-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -626,8 +626,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "klinikmanager-in-40-ukbb-basel",
-        "klinikmanager-in-40-universitats-kinderspital-beider-basel-basel"
+        "klinikmanager-in-40-ukbb-basel"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -637,7 +636,7 @@
           "klinikmanager-in-40-ukbb-basel"
         ],
         "de": [
-          "klinikmanager-in-40-universitats-kinderspital-beider-basel-basel"
+          "klinikmanager-in-40-ukbb-basel"
         ],
         "fr": [
           "klinikmanager-in-40-ukbb-basel"
@@ -764,7 +763,7 @@
       "slugByLocale": {
         "it": "gestione-del-reparto-di-chirurgia-pediatrica-50-universitats-kinderspital-beider-basel-basel",
         "en": "ward-management-pediatric-surgery-50-universitats-kinderspital-beider-basel-basel",
-        "de": "stationsmanagement-kinderchirurgie-50-ukbb-basel",
+        "de": "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel",
         "fr": "gestion-de-l-unite-de-chirurgie-pediatrique-50-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -824,7 +823,7 @@
           "stationsmanagement-kinderchirurgie-50-ukbb-basel"
         ],
         "de": [
-          "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel"
+          "stationsmanagement-kinderchirurgie-50-ukbb-basel"
         ],
         "fr": [
           "stationsmanagement-kinderchirurgie-50-universitats-kinderspital-beider-basel-basel",
@@ -946,7 +945,7 @@
       "slugByLocale": {
         "it": "dipl-pflegefachperson-hf-fh-universitats-kinderspital-beider-basel-basel",
         "en": "dipl-care-professional-hf-fh-universitats-kinderspital-beider-basel-basel",
-        "de": "dipl-pflegefachperson-hf-fh-ukbb-basel",
+        "de": "dipl-pflegefachperson-hf-fh-universitats-kinderspital-beider-basel-basel",
         "fr": "dipl-soins-professionnels-hf-fh-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -1007,6 +1006,9 @@
         "fr": [
           "dipl-pflegefachperson-hf-fh-ukbb-basel",
           "dipl-pflegefachperson-hf-fh-universitats-kinderspital-beider-basel-basel"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-ukbb-basel"
         ]
       },
       "firstSeenAt": "2026-12-22T10:48:54.869Z",
@@ -1198,7 +1200,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T22:01:43.805Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ukbb-9f0513a679a3",
@@ -1372,7 +1375,7 @@
       "slugByLocale": {
         "it": "assistente-di-ambulatorio-medico-in-mpa-o-operatore-sanitario-fage-afc-60-80-universitats-kinderspital-beider-basel",
         "en": "medical-practice-assistant-mpa-or-health-assistant-fage-efz-60-80-universitats-kinderspital-beider-basel-basel",
-        "de": "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-ukbb",
+        "de": "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-universitats-kinderspital-beider",
         "fr": "assistant-e-medical-e-mpa-ou-assistant-e-specialise-e-en-sante-assc-cfc-60-80-universitats-kinderspital-beider-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -1432,7 +1435,7 @@
           "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-ukbb"
         ],
         "de": [
-          "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-universitats-kinderspital-beider"
+          "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-ukbb"
         ],
         "fr": [
           "medizinische-r-praxisassistent-in-mpa-oder-fachangestellte-gesundheit-fage-efz-60-80-universitats-kinderspital-beider",
@@ -1455,7 +1458,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T22:01:42.713Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ukbb-385454083d30",
@@ -1463,7 +1467,7 @@
       "slugByLocale": {
         "it": "coordinatore-trice-degli-appuntamenti-dei-policlinici-80-100-a-tempo-determinato-universitats-kinderspital-beider-basel",
         "en": "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel",
-        "de": "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel",
+        "de": "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel",
         "fr": "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -1511,8 +1515,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel",
-        "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel",
-        "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel"
+        "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1523,7 +1526,7 @@
           "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel"
         ],
         "de": [
-          "terminkoordinator-in-polikliniken-80-100-befristet-universitats-kinderspital-beider-basel-basel"
+          "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel"
         ],
         "fr": [
           "terminkoordinator-in-polikliniken-80-100-befristet-ukbb-basel"
@@ -1632,7 +1635,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T22:01:41.882Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ukbb-841ebbcbf944",
@@ -2087,7 +2091,7 @@
       "slugByLocale": {
         "it": "segretario-medico-a-in-pediatria-ambulatoriale-80-sostituto-maternita-universitats-kinderspital-beider-basel-basel",
         "en": "physiciansecretary-outpatient-pediatrics-80-maternity-substitute-universitats-kinderspital-beider-basel-basel",
-        "de": "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-ukbb-basel",
+        "de": "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel",
         "fr": "secretaire-medical-en-pediatrie-ambulatoire-80-remplacement-de-la-maternite-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -2147,7 +2151,7 @@
           "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-ukbb-basel"
         ],
         "de": [
-          "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel"
+          "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-ukbb-basel"
         ],
         "fr": [
           "arztsekretar-in-ambulante-padiatrie-80-mutterschaftsvertretung-universitats-kinderspital-beider-basel-basel",
@@ -2178,7 +2182,7 @@
       "slugByLocale": {
         "it": "tecnica-tecnico-di-radiologia-diplomata-o-sss-60-80-universitats-kinderspital-beider-basel-basel",
         "en": "dipl-radiology-specialist-hf-60-80-universitats-kinderspital-beider-basel-basel",
-        "de": "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel",
+        "de": "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel",
         "fr": "technicienne-technicien-en-radiologie-medicale-diplomee-diplome-es-60-80-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -2239,7 +2243,7 @@
           "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel"
         ],
         "de": [
-          "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel"
+          "dipl-radiologiefachfrau-mann-hf-60-80-ukbb-basel"
         ],
         "fr": [
           "dipl-radiologiefachfrau-mann-hf-60-80-universitats-kinderspital-beider-basel-basel",
@@ -2270,7 +2274,7 @@
       "slugByLocale": {
         "it": "gestione-del-reparto-di-ematologia-oncologia-50-universitats-kinderspital-beider-basel-basel",
         "en": "hematology-oncology-ward-management-50-universitats-kinderspital-beider-basel-basel",
-        "de": "stationsmanagement-hamatologie-onkologie-50-ukbb-basel",
+        "de": "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel",
         "fr": "gestion-de-l-unite-d-hematologie-oncologie-50-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
@@ -2330,7 +2334,7 @@
           "stationsmanagement-hamatologie-onkologie-50-ukbb-basel"
         ],
         "de": [
-          "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel"
+          "stationsmanagement-hamatologie-onkologie-50-ukbb-basel"
         ],
         "fr": [
           "stationsmanagement-hamatologie-onkologie-50-universitats-kinderspital-beider-basel-basel",

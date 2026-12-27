@@ -1,16 +1,10 @@
 // @vitest-environment node
-//
-// P1 noindex plan (2026-10-24): an upcoming event detail stays indexable while
-// Search Console has shown one of its four locale URLs in 90 days, or while it
-// belongs to a border canton (TI/GR/VS). Past details are the permanent event
-// archive and remain indexable regardless of demand when they clear the shared
-// content floor.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BUILD_DATE_STAMP } from '../build-plugins/constants';
-import { eventsSeoPagesPlugin, pathForEventDetail } from '../build-plugins/eventsSeoPagesPlugin';
+import { assignLiveEventSlugs, eventDetailDemandGate, eventsSeoPagesPlugin, pathForEventDetail } from '../build-plugins/eventsSeoPagesPlugin';
 import { reset } from '../build-plugins/sharedWriteRegistry';
 import { replaceEmittedEventArchivePaths } from '../build-plugins/shared/eventArchiveCompat';
 import { _resetForTests as resetTrafficEvidence, GSC_DEMAND_MIN_IMPRESSED_PATHS, GSC_DEMAND_WINDOW_DAYS } from '../build-plugins/shared/trafficEvidenceFilter';
@@ -46,9 +40,9 @@ const FIXTURE = [
   event('ge-past', 'GE', 'Lancy', -30),
 ];
 
-async function emit(root: string) {
+async function emit(root: string, events = FIXTURE) {
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
-  fixtures.events = FIXTURE.map((ev) => ({ ...ev }));
+  fixtures.events = events.map((ev) => ({ ...ev }));
   reset();
   replaceEmittedEventArchivePaths([]);
   resetTrafficEvidence();
@@ -58,8 +52,10 @@ async function emit(root: string) {
 }
 
 /** Italian detail pages by fixture key → { urlPath, html }. */
-function itDetails(distDir: string): Map<string, { urlPath: string; html: string }> {
+function itDetails(distDir: string, events = FIXTURE): Map<string, { urlPath: string; html: string }> {
   const out = new Map<string, { urlPath: string; html: string }>();
+  const slugs = assignLiveEventSlugs(events);
+  const keysBySlug = new Map(events.map((ev) => [slugs.get(ev.id), ev.id.split(':')[1]]));
   const walk = (dir: string) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
@@ -69,7 +65,7 @@ function itDetails(distDir: string): Map<string, { urlPath: string; html: string
       if (!/data-events-page=["']?event_detail\b/.test(html)) continue;
       const urlPath = `/${path.relative(distDir, path.dirname(full)).split(path.sep).join('/')}/`;
       if (/^\/(en|de|fr)\//.test(urlPath)) continue;
-      const key = FIXTURE.map((ev) => ev.id.split(':')[1]).find((k) => urlPath.includes(`/rassegna-${k}-`));
+      const key = keysBySlug.get(path.basename(path.dirname(full)));
       if (key) out.set(key, { urlPath, html });
     }
   };
@@ -79,8 +75,8 @@ function itDetails(distDir: string): Map<string, { urlPath: string; html: string
 
 const robotsOf = (html: string) => html.match(/<meta[^>]*\bname=["']?robots["']?[^>]*\bcontent=["']?([^"'>]+)/i)?.[1]?.replace(/\s+/g, '');
 
-describe('event detail demand gate (P1 noindex plan)', () => {
-  it('keeps every detail indexable while the demand evidence is dormant', async () => {
+describe('event detail indexability', () => {
+  it('keeps genuine event details indexable without demand evidence', async () => {
     const root = temporary();
     await emit(root);
     const details = itDetails(path.join(root, 'dist'));
@@ -88,12 +84,12 @@ describe('event detail demand gate (P1 noindex plan)', () => {
     for (const [key, { html }] of details) expect(robotsOf(html), key).not.toMatch(/noindex/);
   });
 
-  it('noindexes upcoming details without demand, while keeping rich past archive entries indexable', async () => {
+  it('lists genuine upcoming details regardless of demand and keeps rich past details in the archive', async () => {
     const discovery = temporary();
     await emit(discovery);
     const shownIt = itDetails(path.join(discovery, 'dist')).get('ge-shown')!.urlPath;
-    // Search Console showed the EN alternate of ge-shown only: the whole
-    // hreflang group must stay indexable.
+    // Only the EN alternate of ge-shown has Search Console demand.
+    const upcomingIt = itDetails(path.join(discovery, 'dist')).get('ge-upcoming')!.urlPath;
     const shownSlug = shownIt.split('/').filter(Boolean).pop()!;
     expect(pathForEventDetail('it', 'Lancy', shownSlug, 'GE')).toBe(shownIt);
     const shownEn = pathForEventDetail('en', 'Lancy', shownSlug, 'GE');
@@ -105,6 +101,9 @@ describe('event detail demand gate (P1 noindex plan)', () => {
     fs.writeFileSync(path.join(root, 'data', 'evidence-index.json'), JSON.stringify({ windowDays: GSC_DEMAND_WINDOW_DAYS, gsc: { pages } }));
     await emit(root);
 
+    const legacyGate = eventDetailDemandGate(root, true);
+    expect(legacyGate({ canton: 'GE', comune: 'Lancy', slug: shownSlug }, false)).toBe(true);
+    expect(legacyGate({ canton: 'GE', comune: 'Lancy', slug: upcomingIt.split('/').filter(Boolean).pop()! }, false)).toBe(false);
     const details = itDetails(path.join(root, 'dist'));
     const upcomingSitemap = fs.readFileSync(path.join(root, 'dist', 'sitemap-eventi.xml'), 'utf8');
     const historicalSitemap = fs.readFileSync(path.join(root, 'dist', 'sitemap-eventi-storici.xml'), 'utf8');
@@ -112,27 +111,39 @@ describe('event detail demand gate (P1 noindex plan)', () => {
     const inHistoricalSitemap = (urlPath: string) => historicalSitemap.includes(`<loc>https://frontaliereticino.ch${urlPath}</loc>`);
     // Every locale of an upcoming event is listed, not only the Italian one.
     expect(inUpcomingSitemap(shownEn)).toBe(true);
-    const expected: Record<string, boolean> = {
-      'ti-upcoming': true, // border canton, upcoming
-      'ge-shown': true, // Search Console demand on one locale
-      'ti-past': true, // historical archive is exempt from the demand gate
-      'ge-upcoming': false,
-      'ge-past': true, // historical archive is exempt from the demand gate
-    };
-    // Ended events stay indexable in the archive sitemap and leave the upcoming one.
     const ended = new Set(['ti-past', 'ge-past']);
-    for (const [key, indexable] of Object.entries(expected)) {
-      const detail = details.get(key);
-      expect(detail, key).toBeDefined();
-      if (indexable) {
-        expect(robotsOf(detail!.html), key).not.toMatch(/noindex/);
-        expect(inUpcomingSitemap(detail!.urlPath), key).toBe(!ended.has(key));
-        expect(inHistoricalSitemap(detail!.urlPath), key).toBe(ended.has(key));
-      } else {
-        expect(robotsOf(detail!.html), key).toBe('noindex,follow');
-        expect(inUpcomingSitemap(detail!.urlPath), key).toBe(false);
-        expect(inHistoricalSitemap(detail!.urlPath), key).toBe(false);
-      }
+    expect([...details.keys()].sort()).toEqual(['ge-past', 'ge-shown', 'ge-upcoming', 'ti-past', 'ti-upcoming']);
+    for (const [key, detail] of details) {
+      expect(robotsOf(detail.html), key).not.toMatch(/noindex/);
+      expect(inUpcomingSitemap(detail.urlPath), key).toBe(!ended.has(key));
+      expect(inHistoricalSitemap(detail.urlPath), key).toBe(ended.has(key));
     }
+  });
+
+  it('keeps source test records out of the upcoming sitemap while listing a ski test event', async () => {
+    const root = temporary();
+    const events = [
+      { ...event('source-test', 'ZH', 'Zurich', 5), title: 'TEST - Wein' },
+      { ...event('ski-test', 'ZH', 'Zurich', 6), title: 'Test sci Stöckli' },
+      { ...event('exact-title', 'ZH', '', 7), title: 'Test Veranstaltung' },
+      { ...event('border-test', 'TI', 'Lugano', 8), title: 'Test Event' },
+      { ...event('past-test', 'ZH', 'Zurich', -30), title: 'Test Event' },
+    ];
+    await emit(root, events);
+
+    const distDir = path.join(root, 'dist');
+    const details = itDetails(distDir, events);
+    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-eventi.xml'), 'utf8');
+    for (const key of ['source-test', 'exact-title']) {
+      const detail = details.get(key)!;
+      expect(robotsOf(detail.html), key).toBe('noindex,follow');
+      expect(sitemap).not.toContain(`<loc>https://frontaliereticino.ch${detail.urlPath}</loc>`);
+    }
+    for (const key of ['ski-test', 'border-test']) {
+      const detail = details.get(key)!;
+      expect(robotsOf(detail.html), key).not.toMatch(/noindex/);
+      expect(sitemap).toContain(`<loc>https://frontaliereticino.ch${detail.urlPath}</loc>`);
+    }
+    expect(robotsOf(details.get('past-test')!.html)).not.toMatch(/noindex/);
   });
 });

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "pemsa",
-  "assembledAt": "2026-12-27T09:12:34.542Z",
+  "assembledAt": "2026-12-27T11:53:30.940Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -75,7 +75,8 @@
         "fr": [
           "giardiniere-afc-pemsa-lugano"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Aiuto Giardiniere",
@@ -152,7 +153,8 @@
         "fr": [
           "aiuto-giardiniere-pemsa-lugano"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Installatore/montatore di elettrodomestici",
@@ -624,7 +626,8 @@
         "fr": [
           "progettista-bim-specializzato-in-impianti-elettrici-pemsa-geneve"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Elettricista per riparazioni e piccoli lavori",
@@ -1287,27 +1290,31 @@
       },
       "slugByLocale": {
         "it": "tecnico-dell-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve",
-        "en": "tecnico-dell-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve",
-        "de": "tecnico-dell-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve",
-        "fr": "tecnico-dell-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
+        "en": "technician-dell-assistenza-post-sales-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve",
+        "de": "techniker-dell-assistenza-post-verkauf-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve",
+        "fr": "technicien-dell-assistenza-post-vente-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
       },
       "id": "pemsa-262febcc33c3",
       "previousSlugsByLocale": {
         "en": [
-          "tecnico-dell-amp-8217-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
+          "tecnico-dell-amp-8217-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve",
+          "tecnico-dell-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
         ],
         "de": [
-          "tecnico-dell-amp-8217-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
+          "tecnico-dell-amp-8217-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve",
+          "tecnico-dell-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
         ],
         "fr": [
-          "tecnico-dell-amp-8217-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
+          "tecnico-dell-amp-8217-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve",
+          "tecnico-dell-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
         ],
         "it": [
           "tecnico-dell-amp-8217-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
         ]
       },
       "previousSlugs": [
-        "tecnico-dell-amp-8217-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
+        "tecnico-dell-amp-8217-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve",
+        "tecnico-dell-assistenza-post-vendita-per-impianti-antincendio-a-sprinkler-m-f-d-pemsa-geneve"
       ],
       "salaryMin": 80000,
       "salaryMax": 102500,
@@ -1477,7 +1484,8 @@
         "electric-designer-pemsa-geneve",
         "elektrischer-designer-pemsa-geneve",
         "designer-electrique-pemsa-geneve"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Elettricista autonomo specializzato in lavori di ristrutturazione",
@@ -1930,7 +1938,8 @@
       },
       "previousSlugs": [
         "saldatore-tubista-per-inizio-2027-pemsa-mezzovico"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Idraulico impianti Riscaldamento",
@@ -2687,7 +2696,8 @@
         "fr": [
           "meccanico-tornitore-fresatore-convenzionale-m-f-d-pemsa-geneve"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Installatore di quadri elettrici / Cablatore di officina (M/F/D)",
@@ -2835,7 +2845,7 @@
     },
     {
       "title": "TECNICO ELETTRONICO",
-      "slug": "tecnico-elettronico-pemsa-s",
+      "slug": "tecnico-elettronico-pemsa-s-antonino",
       "url": "https://www.pemsa.ch/it/job/tecnico-elettronico-2710680/",
       "applyUrl": "https://www.pemsa.ch/it/job/tecnico-elettronico-2710680/",
       "company": "PEMSA",
@@ -2871,7 +2881,7 @@
         "fr": "Industrie - Électronique\nTECHNIQUE ÉLECTRIQUE\nContrat à temps plein Interne à temps fixe\nCandidat\nPostulez à ce poste\nTECHNIQUE ÉLECTRIQUE\n* indique les champs obligatoires\nVoulez-vous la liberté du travail temporaire et la sécurité d'un permanent?\nDepuis 30 ans, nous avons vu des centaines d'entreprises dans les domaines techniques de la construction, de la construction et de l'industrie en Suisse, en leur offrant les meilleurs talents.\nNous ne vous mentirons pas, mais nous exigeons. Donc, si vous êtes une personne motivée et enthousiaste, rejoignez le clan pour la position de TECHNIQUE ÉLECTRIQUE\nMission :\n- Le mariage d'un mois, par agence, avec possibilité de prolongation.\n- Conception de cartes et câbles électroniques.\n- Création de bases de composants séparés.\nProfil :\n- Formation électronique ou électromécanique.\n- Connaissance approfondie du logiciel Altium pour la définition des câbles et des circuits imprimés.\n- Connaissance des pneumatiques.\n- Licence B – Automunito.\n- Disponibilité immédiate.\nVotre personne-ressource:\nVotre contact pour cet emplacement est Maximilian. Avec plus de 15 ans d'expérience de recrutement, vous pourrez accompagner, conseiller et répondre à toutes vos questions sur l'emplacement. Ce travail n'est pas exactement ce qu'il cherche, mais tu aimes nos valeurs ? N'hésitez pas à nous envoyer votre candidature spontanée!\nLieu de travail\nS. Antonino\nType de travail\nTemps plein - Contrat à temps fixe - Interinale"
       },
       "slugByLocale": {
-        "it": "tecnico-elettronico-pemsa-s",
+        "it": "tecnico-elettronico-pemsa-s-antonino",
         "en": "technician-elettronico-pemsa-s",
         "de": "techniker-elettronico-pemsa-s",
         "fr": "technicien-elettronico-pemsa-s"
@@ -2912,7 +2922,7 @@
           "tecnico-elettronico-pemsa-s"
         ],
         "it": [
-          "tecnico-elettronico-pemsa-s-antonino"
+          "tecnico-elettronico-pemsa-s"
         ]
       },
       "previousSlugs": [
@@ -2984,7 +2994,8 @@
       "streetAddress": "Vernier",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-22T23:14:10.418Z"
+      "firstSeenAt": "2026-12-22T23:14:10.418Z",
+      "needsRetranslation": true
     },
     {
       "title": "Impermeabilizzatore (M/F)",
@@ -3116,7 +3127,8 @@
       "streetAddress": "Satigny",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-22T23:14:10.418Z"
+      "firstSeenAt": "2026-12-22T23:14:10.418Z",
+      "needsRetranslation": true
     },
     {
       "title": "Tecnico della qualità (M/F)",
@@ -3853,7 +3865,8 @@
       "streetAddress": "Rue des Marchandises 2",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-09-23T23:48:15.835Z"
+      "firstSeenAt": "2026-09-23T23:48:15.835Z",
+      "needsRetranslation": true
     },
     {
       "title": "Pavimentatore Stradale",
@@ -4105,7 +4118,8 @@
         "it": [
           "ferraiolo-pemsa-lugano-e35dae61e5"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Ferraiolo",
@@ -4191,7 +4205,8 @@
         "it": [
           "ferraiolo-pemsa-bellinzona-3b9b2376e7"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Operatore conducente di Rullo compattatore – M6",
@@ -4239,10 +4254,12 @@
       "id": "pemsa-6bde797ecb9a",
       "previousSlugsByLocale": {
         "en": [
-          "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano"
+          "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano",
+          "compactor-roller-driver-m6-pemsa-lugano"
         ],
         "de": [
-          "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano"
+          "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano",
+          "compactor-roller-driver-m6-pemsa-lugano"
         ],
         "fr": [
           "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano"
@@ -4252,7 +4269,8 @@
         ]
       },
       "previousSlugs": [
-        "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano"
+        "operatore-conducente-di-rullo-compattatore-amp-8211-m6-pemsa-lugano",
+        "compactor-roller-driver-m6-pemsa-lugano"
       ],
       "salaryMin": 65500,
       "salaryMax": 84000,
@@ -5178,7 +5196,8 @@
       },
       "previousSlugs": [
         "idraulico-inizio-2027-pemsa-lugano"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Operatore/Operatrice addetto/a alla produzione di stampi",
@@ -5346,7 +5365,8 @@
         "fr": [
           "caposquadra-montatore-di-ponteggi-m-f-pemsa-neuchatel"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "PREPARATORE AUTOMOBILISTICO (M/F) – MANUTENZIONE DI PRIMO LIVELLO",
@@ -5423,7 +5443,8 @@
       "streetAddress": "Rue des Marchandises 2",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-21T21:52:19.192Z"
+      "firstSeenAt": "2026-12-21T21:52:19.192Z",
+      "needsRetranslation": true
     },
     {
       "title": "STUCCATORE ESPERTO (M/F) – CONOSCENZA DEL TEDESCO OBBLIGATORIA",
@@ -5976,7 +5997,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T23:50:45.694Z"
+      "firstSeenAt": "2026-12-18T23:50:45.694Z",
+      "needsRetranslation": true
     },
     {
       "title": "Installatore di impianti di riscaldamento",
@@ -6186,7 +6208,8 @@
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-18T23:50:45.694Z"
+      "firstSeenAt": "2026-12-18T23:50:45.694Z",
+      "needsRetranslation": true
     },
     {
       "title": "IDRAULICO (Per inizio 2027)",
@@ -6273,7 +6296,8 @@
         "it": [
           "idraulico-per-inizio-2027-pemsa-lugano"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Muratore edile",
@@ -6720,7 +6744,8 @@
       },
       "previousSlugs": [
         "maurerhelfer-pemsa-lugano"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Aiuto muratore",
@@ -6786,7 +6811,8 @@
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "needsRetranslation": true
     },
     {
       "title": "Carpentiere",
@@ -6864,7 +6890,8 @@
       "previousSlugs": [
         "carpenter-pemsa-lugano",
         "charpentier-pemsa-lugano"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Carpentiere",
@@ -6942,7 +6969,8 @@
       "previousSlugs": [
         "carpenter-pemsa-bellinzona",
         "charpentier-pemsa-bellinzona"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "PONTEGGISTA",
@@ -7048,7 +7076,8 @@
           "ponteggista-pemsa-locarno-e8b4964a19": "TI",
           "ponteggista-pemsa-locarno": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "FERRAIOLO",
@@ -7404,7 +7433,8 @@
       },
       "previousSlugs": [
         "plasterer-renderer-pemsa-muralto"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Pittore/Gessatore",
@@ -7486,7 +7516,8 @@
         "painter-gessator-pemsa-lugano",
         "maler-gessator-pemsa-lugano",
         "peintre-gessateur-pemsa-lugano"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Pittore/Gessatore",
@@ -7568,7 +7599,8 @@
         "painter-gessator-pemsa-bellinzona",
         "maler-gessator-pemsa-bellinzona",
         "peintre-gessateur-pemsa-bellinzona"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Metalcostruttre/Saldatore",
@@ -8084,7 +8116,8 @@
         "clamp-dispenser-pemsa-bellinzona",
         "klammerspender-pemsa-bellinzona",
         "distributeur-de-pinces-pemsa-bellinzona"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Montatore di ponteggi",
@@ -8150,7 +8183,8 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T21:56:00.636Z"
+      "firstSeenAt": "2026-12-23T21:56:00.636Z",
+      "needsRetranslation": true
     },
     {
       "title": "Montatore di ponteggi",
@@ -10250,7 +10284,8 @@
         "fr": [
           "addetta-alle-pulizie-50-pemsa-riddes"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Installatore elettricista AFC (u/d/t)",
@@ -13288,7 +13323,8 @@
         "workshop-carpenter-m-f-d-pemsa-collombey",
         "werkstattzimmermann-m-w-d-pemsa-collombey",
         "charpentier-d-atelier-h-f-d-pemsa-collombey"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Progettista di strutture metalliche AFC – Edilizia (M/F/D)",
@@ -13381,7 +13417,8 @@
         "afc-metal-structure-designer-construction-m-f-d-pemsa-martigny",
         "afc-metal-structure-designer-bau-m-w-d-pemsa-martigny",
         "afc-designer-de-structure-metallique-construction-h-f-d-pemsa-martigny"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "MURATORE – INGEGNERIA CIVILE",
@@ -13709,7 +13746,8 @@
         "sanitari-cfc-industry-pemsa-montreux",
         "cfc-industrie-sanitari-pemsa-montreux",
         "industrie-des-cfc-du-sanitari-pemsa-montreux"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "PIASTRELLISTA ESPERTO",
@@ -13791,7 +13829,8 @@
         "expertive-piastrellist-pemsa-morges",
         "piastrellist-pemsa-morges",
         "piastreliste-expertive-pemsa-morges"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "MACCHINISTA M2",
@@ -13873,7 +13912,8 @@
         "machinery-m2-pemsa-ecublens-vd",
         "maschinen-m2-pemsa-ecublens-vd",
         "machinerie-m2-pemsa-ecublens-vd"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "OPERAIO ESPERTO NEL SETTORE DELL’ASFALTO",
@@ -14447,7 +14487,8 @@
         "afc-electrical-installer-pemsa-romont-fr",
         "afc-elektroinstallateur-pemsa-romont-fr",
         "afc-installateur-electrique-pemsa-romont-fr"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Installatore elettricista AFC",
@@ -14513,7 +14554,8 @@
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-09T21:26:01.911Z"
+      "firstSeenAt": "2026-11-09T21:26:01.911Z",
+      "needsRetranslation": true
     },
     {
       "title": "Carpentiere del legno",
@@ -15038,7 +15080,8 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T15:02:32.924Z"
+      "firstSeenAt": "2026-12-02T15:02:32.924Z",
+      "needsRetranslation": true
     },
     {
       "title": "Tecnico di strumentazione per il vuoto (M/F/D) – URGENTE",
@@ -16296,7 +16339,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-18T21:30:15.288Z",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/addetto-a-alla-finitura-di-orologi-m-f-d-2705951"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/addetto-a-alla-finitura-di-orologi-m-f-d-2705951",
+      "needsRetranslation": true
     },
     {
       "title": "Idraulico",
@@ -16695,7 +16739,8 @@
           "soudeur-specialise-dans-les-tuyaux-pemsa-lugano": "TI",
           "saldatore-tubista-pemsa-lugano": "TI"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Muratore specializzato in rifiniture (M/F)",
@@ -16896,7 +16941,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-14T09:27:04.805Z",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operaio-addetto-alla-demolizione-m-f-2705183"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operaio-addetto-alla-demolizione-m-f-2705183",
+      "needsRetranslation": true
     },
     {
       "title": "Operatore di perforazione (M/F)",
@@ -17030,7 +17076,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-14T09:27:04.805Z",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/addetto-alla-bonifica-dallamianto-m-f-2705177"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/addetto-alla-bonifica-dallamianto-m-f-2705177",
+      "needsRetranslation": true
     },
     {
       "title": "IDRAULICO CON AFC",
@@ -17519,7 +17566,8 @@
       "firstSeenAt": "2026-11-06T21:38:03.790Z",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/saldatore-135-certificato-bw-2704237"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/saldatore-135-certificato-bw-2704237",
+      "needsRetranslation": true
     },
     {
       "title": "Idraulico impianti Sanitari",
@@ -17807,7 +17855,8 @@
       "firstSeenAt": "2026-11-04T21:36:10.669Z",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-addetto-alla-sonda-e-alla-carotatura-m-f-2703896"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-addetto-alla-sonda-e-alla-carotatura-m-f-2703896",
+      "needsRetranslation": true
     },
     {
       "title": "Installatore di impianti di riscaldamento AFC",
@@ -17941,7 +17990,8 @@
       "firstSeenAt": "2026-10-03T09:25:00.674Z",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-di-impianti-idraulici-afc-uomo-donna-2703819"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-di-impianti-idraulici-afc-uomo-donna-2703819",
+      "needsRetranslation": true
     },
     {
       "title": "Falegname AFC",
@@ -18008,7 +18058,8 @@
       "firstSeenAt": "2026-11-04T21:36:10.669Z",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/falegname-afc-2703816"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/falegname-afc-2703816",
+      "needsRetranslation": true
     },
     {
       "title": "Saldatore Tubista (in cantiere)",
@@ -18182,7 +18233,8 @@
           "soudeur-tuyauteur-pemsa-lugano",
           "saldatore-tubista-pemsa-lugano-eeb9b80d9b"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Montatori di strutture in legno (M/F)",
@@ -18450,7 +18502,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/falegname-di-officina-m-f-2702561"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/falegname-di-officina-m-f-2702561",
+      "needsRetranslation": true
     },
     {
       "title": "Fabbro (M/F)",
@@ -18734,7 +18787,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-di-cartongesso-m-f-2702422"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-di-cartongesso-m-f-2702422",
+      "needsRetranslation": true
     },
     {
       "title": "Intonacatore (M/F)",
@@ -18801,7 +18855,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/intonacatore-m-f-2702419"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/intonacatore-m-f-2702419",
+      "needsRetranslation": true
     },
     {
       "title": "Specialista in facciate – Installatore di isolamento perimetrale (M/F)",
@@ -18958,7 +19013,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/saldatore-tubista-2702308"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/saldatore-tubista-2702308",
+      "needsRetranslation": true
     },
     {
       "title": "Installatore Impianti Sprinkler",
@@ -19100,7 +19156,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-di-piallatrice-stradale-2701734"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-di-piallatrice-stradale-2701734",
+      "needsRetranslation": true
     },
     {
       "title": "Operatore ecoscandaglio (M/F)",
@@ -20507,7 +20564,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/muratore-edile-m-f-2698189"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/muratore-edile-m-f-2698189",
+      "needsRetranslation": true
     },
     {
       "title": "Operatore gru a terra (M/F)",
@@ -20724,7 +20782,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/capocantiere-elettricista-2697767"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/capocantiere-elettricista-2697767",
+      "needsRetranslation": true
     },
     {
       "title": "Installatore – Cablatore di quadri elettrici",
@@ -20925,7 +20984,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/autista-ampliroll-m-f-2695093"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/autista-ampliroll-m-f-2695093",
+      "needsRetranslation": true
     },
     {
       "title": "Autista SPL / CE (M/F)",
@@ -21126,7 +21186,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/progettista-edile-m-f-2694200"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/progettista-edile-m-f-2694200",
+      "needsRetranslation": true
     },
     {
       "title": "Caposquadra per l’installazione di cavi elettrici",
@@ -21426,7 +21487,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/macchinista-m5-2693998"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/macchinista-m5-2693998",
+      "needsRetranslation": true
     },
     {
       "title": "Macchinista M3",
@@ -21726,7 +21788,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-gru-su-camion-patente-suva-a-m-f-2693568"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-gru-su-camion-patente-suva-a-m-f-2693568",
+      "needsRetranslation": true
     },
     {
       "title": "Tecnico senior di manutenzione HVAC (M/F)",
@@ -22018,7 +22081,8 @@
       ],
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/costruttore-di-strade-m-f-2692521"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/costruttore-di-strade-m-f-2692521",
+      "needsRetranslation": true
     },
     {
       "title": "Saldatore 121 (M/F)",
@@ -22152,7 +22216,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-operatrice-addetto-a-alla-levigatura-2692509"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-operatrice-addetto-a-alla-levigatura-2692509",
+      "needsRetranslation": true
     },
     {
       "title": "Aiuto piastrellista (M/F)",
@@ -22219,7 +22284,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/aiuto-piastrellista-m-f-2692505"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/aiuto-piastrellista-m-f-2692505",
+      "needsRetranslation": true
     },
     {
       "title": "Assistente montatore di impianti di ventilazione",
@@ -22286,7 +22352,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/assistente-montatore-di-impianti-di-ventilazione-2692502"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/assistente-montatore-di-impianti-di-ventilazione-2692502",
+      "needsRetranslation": true
     },
     {
       "title": "Operai metallurgici AFC",
@@ -22420,7 +22487,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-m3-caricatrice-m-f-2692496"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-m3-caricatrice-m-f-2692496",
+      "needsRetranslation": true
     },
     {
       "title": "Operatore/Operatrice addetto/a alla piegatura della lamiera",
@@ -22822,7 +22890,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/echolodista-assistente-ecolodista-2690236"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/echolodista-assistente-ecolodista-2690236",
+      "needsRetranslation": true
     },
     {
       "title": "Caldaista / Installatore di tubazioni",
@@ -23023,7 +23092,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-cnc-tornitore-fresatore-cnc-2690220"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-cnc-tornitore-fresatore-cnc-2690220",
+      "needsRetranslation": true
     },
     {
       "title": "Saldatore TIG / MIG / MAG – Acciaio inossidabile / Alluminio",
@@ -23090,7 +23160,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/saldatore-tig-mig-mag-acciaio-inossidabile-alluminio-2690214"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/saldatore-tig-mig-mag-acciaio-inossidabile-alluminio-2690214",
+      "needsRetranslation": true
     },
     {
       "title": "Applicatore di resina",
@@ -23654,7 +23725,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-montatore-elettricista-afc-2685202"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-montatore-elettricista-afc-2685202",
+      "needsRetranslation": true
     },
     {
       "title": "Responsabile di progetto nel settore elettrico – È richiesto il diploma federale di esperto.",
@@ -23917,7 +23989,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-di-impianti-idraulici-afc-2685186"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-di-impianti-idraulici-afc-2685186",
+      "needsRetranslation": true
     },
     {
       "title": "Piastrellista qualificato",
@@ -24119,7 +24192,8 @@
         "de": {
           "elektroinstallateur-afc-reparaturen-after-sales-service-pemsa-lausanne": "VD"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Tecnico elettromeccanico polivalente – macchine agricole e macchine per la cura del verde",
@@ -24418,7 +24492,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-gruista-suva-a-2685085"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-gruista-suva-a-2685085",
+      "needsRetranslation": true
     },
     {
       "title": "Elettricista industriale",
@@ -24506,7 +24581,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/elettricista-industriale-2685073"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/elettricista-industriale-2685073",
+      "needsRetranslation": true
     },
     {
       "title": "Posatore di pavimentazione",
@@ -24683,7 +24759,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operario-addetto-alla-gru-a-torre-2684772"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operario-addetto-alla-gru-a-torre-2684772",
+      "needsRetranslation": true
     },
     {
       "title": "Elettricista – Lavori di integrazione e impianti elettrici",
@@ -25260,7 +25337,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/manovra-della-nave-2683944"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/manovra-della-nave-2683944",
+      "needsRetranslation": true
     },
     {
       "title": "Pavimentista / Posatore di pavimenti",
@@ -25863,7 +25941,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/assistente-installatore-di-impianti-idraulici-2682968"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/assistente-installatore-di-impianti-idraulici-2682968",
+      "needsRetranslation": true
     },
     {
       "title": "Responsabile di squadra – Infrastrutture industriali / Linee elettriche ferroviarie",
@@ -26140,7 +26219,8 @@
           "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne",
           "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774"
         ]
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Piastrellista qualificato",
@@ -26296,7 +26376,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/progettista-elettricista-afc-2682593"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/progettista-elettricista-afc-2682593",
+      "needsRetranslation": true
     },
     {
       "title": "Installatore di impianti sanitari AFC",
@@ -26363,7 +26444,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-di-impianti-sanitari-afc-2682590"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/installatore-di-impianti-sanitari-afc-2682590",
+      "needsRetranslation": true
     },
     {
       "title": "Lattoniere AFC",
@@ -26751,7 +26833,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/capocantiere-elettricista-2681256"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/capocantiere-elettricista-2681256",
+      "needsRetranslation": true
     },
     {
       "title": "Macchinista M1/M2/M3/M6/M7",
@@ -26909,7 +26992,8 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-27T09:12:32.577Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-suva-2680780"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-suva-2680780",
+      "needsRetranslation": true
     },
     {
       "title": "Nacellista Ingegneria civile",

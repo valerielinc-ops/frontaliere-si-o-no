@@ -69,16 +69,9 @@ describe('job-board catalog loading after the first listing paint', () => {
     expect(JOB_BOARD_SOURCE).toMatch(/fullLoadPending && \(activeFilterCount > 0 \|\| salaryRangeFilter\.min !== null\)/);
   });
 
-  it('keeps the external static page until non-empty listing results are renderable', () => {
-    const readinessStart = JOB_BOARD_SOURCE.indexOf('const initialContentReadyRef = useRef(false)');
-    const readinessEnd = JOB_BOARD_SOURCE.indexOf('// The canonical unfiltered TI/aggregate listing', readinessStart);
-    const readiness = JOB_BOARD_SOURCE.slice(readinessStart, readinessEnd);
-
-    expect(JOB_BOARD_SOURCE).toContain('onInitialContentReady?: () => void');
-    expect(readiness).toContain('(deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved)');
-    expect(readiness).toContain('|| fullLoadPending');
-    expect(readiness).toContain('[deferJobBoardCatalogUntilInteraction, fullLoadPending, jobBoardInteractionObserved, jobs.length, jobsLoading, onInitialContentReady, resultsResolving]');
-    expect(readiness).toContain('onInitialContentReady?.()');
+  it('waits for the catalogue after the reader has requested the live board', () => {
+    expect(JOB_BOARD_SOURCE).toContain('|| (snapshotReleased && fullLoadPending && !catalogLoadFailed)');
+    expect(JOB_BOARD_SOURCE).toContain('onBoardRequested?.()');
   });
 
   it('leaves the static listing alone when the reader only scrolls or taps it', () => {

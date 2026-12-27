@@ -1162,9 +1162,7 @@ const IT_SHELL: LocaleShell = {
   // The live count says both "there is something here" and "this is current",
   // which is what a guide-shaped title failed to do at position 5,7.
   titleTemplate: (role, liveCount) =>
-    liveCount > 0
-      ? `Lavoro da ${role} in Ticino: ${liveCount} offerte`
-      : `Lavoro da ${role} in Ticino 2026`,
+    `Lavoro da ${role} in Ticino: ${liveCount} offerte`,
   // Keep the live count, salary estimate, CCL and Italian-title recognition
   // complete inside the shared 150-character SERP budget.
   descriptionTemplate: (role, median, liveCount) =>
@@ -1230,9 +1228,7 @@ const IT_SHELL: LocaleShell = {
 
 const EN_SHELL: LocaleShell = {
   titleTemplate: (role, liveCount) =>
-    liveCount > 0
-      ? `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs Ticino: ${liveCount} openings`
-      : `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs Ticino 2026`,
+    `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs Ticino: ${liveCount} openings`,
   descriptionTemplate: (role, median, liveCount) =>
     liveCount > 0
       ? `${liveCount} ${role} jobs in Ticino (${buildMonthYearLabel('en')}). Estimated gross CHF ${median.toLocaleString('en-CH')}/year; collective agreement, Italian diploma recognition.`
@@ -1297,7 +1293,7 @@ const EN_SHELL: LocaleShell = {
 
 const DE_SHELL: LocaleShell = {
   titleTemplate: (role, liveCount) =>
-    liveCount > 0 ? `${role} im Tessin: ${liveCount} Stellen` : `${role} im Tessin 2026`,
+    `${role} im Tessin: ${liveCount} Stellen`,
   descriptionTemplate: (role, median, liveCount) =>
     liveCount > 0
       ? `${liveCount} Stellen für ${role} im Tessin (${buildMonthYearLabel('de')}). Brutto CHF ${median.toLocaleString('de-CH')}/Jahr; GAV, ital. Diplomanerkennung.`
@@ -1361,9 +1357,7 @@ const DE_SHELL: LocaleShell = {
 
 const FR_SHELL: LocaleShell = {
   titleTemplate: (role, liveCount) =>
-    liveCount > 0
-      ? `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : ${liveCount} offres`
-      : `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin 2026`,
+    `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : ${liveCount} offres`,
   // Leads with the role rather than "offres de ${role}": French role nouns here
   // are long ("assistant en soins et santé communautaire", 41 chars) and the
   // "de + vowel" form would also need elision. Fronting the role avoids both,
@@ -1812,11 +1806,47 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
 // Public API — assemble copy for (locale, id).
 // ─────────────────────────────────────────────────────────────────
 
+export const PROFESSION_SPARSE_COPY = {
+  it: {
+    metaTitle: (role: string) => `${role.charAt(0).toUpperCase()}${role.slice(1)} in Ticino: stipendio e requisiti`,
+    guideTitle: (role: string, swissJobs: boolean) => `Lavoro come ${role} in Ticino: ${swissJobs ? 'requisiti, stipendio e posti in Svizzera' : 'requisiti e stipendio'}`,
+    switzerland: 'Posti in Svizzera fuori dal Ticino',
+    graubunden: 'Offerte nei Grigioni',
+    otherCantons: 'Offerte negli altri cantoni',
+    employers: 'Datori ticinesi che hanno cercato di recente',
+  },
+  en: {
+    metaTitle: (role: string) => `${role.charAt(0).toUpperCase()}${role.slice(1)} in Ticino: pay and requirements`,
+    guideTitle: (role: string, swissJobs: boolean) => `${role.charAt(0).toUpperCase()}${role.slice(1)} in Ticino: ${swissJobs ? 'requirements, pay and jobs in Switzerland' : 'job requirements and pay'}`,
+    switzerland: 'Jobs in Switzerland outside Ticino',
+    graubunden: 'Openings in Graubünden',
+    otherCantons: 'Openings in other cantons',
+    employers: 'Ticino employers that recruited recently',
+  },
+  de: {
+    metaTitle: (role: string) => `${role} im Tessin: Lohn und Berufszugang`,
+    guideTitle: (role: string, swissJobs: boolean) => `${role} im Tessin: ${swissJobs ? 'Voraussetzungen, Lohn und Stellen in der Schweiz' : 'Voraussetzungen und Lohn'}`,
+    switzerland: 'Stellen in der Schweiz ausserhalb des Tessins',
+    graubunden: 'Offene Stellen in Graubünden',
+    otherCantons: 'Offene Stellen in anderen Kantonen',
+    employers: 'Tessiner Arbeitgeber, die kürzlich Personal gesucht haben',
+  },
+  fr: {
+    metaTitle: (role: string) => `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : salaire`,
+    guideTitle: (role: string, swissJobs: boolean) => `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : ${swissJobs ? 'conditions, salaire et emplois en Suisse' : 'conditions et salaire'}`,
+    switzerland: 'Emplois en Suisse hors du Tessin',
+    graubunden: 'Offres dans les Grisons',
+    otherCantons: 'Offres dans les autres cantons',
+    employers: 'Employeurs tessinois qui ont recruté récemment',
+  },
+};
+
 export interface ProfessionLandingCopySnapshot {
   /** Live aggregate count from professionJobsAggregate (NOT the frozen jobsCount). */
   readonly liveCount: number;
   /** New jobs in the last 30 days, from aggregate. */
   readonly fresh30Count: number;
+  readonly hasOutsideTicinoJobs?: boolean;
 }
 
 export function buildProfessionLandingCopy(
@@ -1832,11 +1862,16 @@ export function buildProfessionLandingCopy(
   // A genuine zero must render as zero (with zero-aware copy below), not as
   // a stale count that promises openings the page doesn't have (#5365).
   const displayCount = snapshot.liveCount;
+  const sparseCopy = PROFESSION_SPARSE_COPY[locale];
 
   return {
-    title: shell.titleTemplate(strings.role, displayCount),
+    title: displayCount === 0
+      ? sparseCopy.metaTitle(strings.role)
+      : shell.titleTemplate(strings.role, displayCount),
     description: shell.descriptionTemplate(strings.role, facts.medianSalaryChf, displayCount),
-    h1: shell.h1Template(strings.role),
+    h1: displayCount === 0
+      ? sparseCopy.guideTitle(strings.role, snapshot.hasOutsideTicinoJobs ?? false)
+      : shell.h1Template(strings.role),
     lede: shell.ledeTemplate(strings, facts.medianSalaryChf, displayCount),
     denseLede: shell.denseLedeTemplate({
       role: strings.role,

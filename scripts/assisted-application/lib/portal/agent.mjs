@@ -1197,6 +1197,29 @@ function snapshotLinkEntries(snapshot = '') {
   return entries;
 }
 
+async function locatorFrameIndex(page, locator) {
+  // Playwright always exposes `frames()` and `Locator.elementHandle()`. Small
+  // page doubles in unit tests model one main frame and may omit either API;
+  // keep those callers on frame 0 while retaining the real same-frame check
+  // whenever the Playwright APIs are available.
+  if (typeof page?.frames !== 'function') return 0;
+  const frames = page.frames();
+  let handle = null;
+  try {
+    if (typeof locator?.elementHandle === 'function') handle = await locator.elementHandle();
+  } catch {
+    // A missing or stale handle cannot identify a child frame.
+  }
+  let frame = null;
+  try {
+    frame = await handle?.ownerFrame?.();
+  } catch {
+    // Fall back to the page's main frame when the handle is unavailable.
+  }
+  if (!frame && typeof page.mainFrame === 'function') frame = page.mainFrame();
+  return frame ? frames.indexOf(frame) : -1;
+}
+
 export async function runAction(page, action, files = {}, { reservedButtons = [], navigationEnabled = true, allowApplicationEntry = false, snapshot = '', posting = {}, context = null, workdayActionGuard = null } = {}) {
   try {
     const guardWorkdayAction = async (actionInfo = {}, actionLocator = null) => {
@@ -1221,11 +1244,9 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
         const locator = page.locator(`aria-ref=${entry.ref}`);
         const described = await describe(locator).catch(() => null);
         if (!described) return { entry, info: null };
-        const handle = await locator.elementHandle().catch(() => null);
-        const frame = await handle?.ownerFrame().catch(() => null) || page.mainFrame();
         return {
           entry,
-          info: { ...described, frame: page.frames().indexOf(frame), pageUrl: page.url() },
+          info: { ...described, frame: await locatorFrameIndex(page, locator), pageUrl: page.url() },
         };
       }));
       const link = matchingLinkRecords[0]?.entry || null;
@@ -1316,9 +1337,7 @@ export async function runAction(page, action, files = {}, { reservedButtons = []
     const locator = page.locator(`aria-ref=${action.ref}`);
     let info = await describe(locator);
     if (info.button || info.href || action.action === 'press' && action.value === 'Enter') {
-      const handle = await locator.elementHandle().catch(() => null);
-      const frame = await handle?.ownerFrame().catch(() => null) || page.mainFrame();
-      info = { ...info, frame: page.frames().indexOf(frame), pageUrl: page.url() };
+      info = { ...info, frame: await locatorFrameIndex(page, locator), pageUrl: page.url() };
     }
     const enterSubmitsForm = action.action === 'press' && action.value === 'Enter'
       && info.inForm && (info.tag === 'input' || info.inList);
@@ -1465,8 +1484,8 @@ export async function submitLocator(page, ref) {
     };
   }).catch(() => null);
   if (!binding?.buttonId || (!binding.formId && !binding.roleFormId)) return null;
-  const handle = await locator.elementHandle().catch(() => null);
-  const frame = await handle?.ownerFrame().catch(() => null) || page.mainFrame();
+  const frameIndex = await locatorFrameIndex(page, locator);
+  const frame = typeof page.frames === 'function' ? page.frames()[frameIndex] : null;
   return { locator, frame, name: info.name, ...binding };
 }
 

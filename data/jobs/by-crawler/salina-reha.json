@@ -1,6 +1,6 @@
 {
   "crawlerKey": "salina-reha",
-  "assembledAt": "2026-12-26T21:07:15.991Z",
+  "assembledAt": "2026-12-27T11:54:57.459Z",
   "runId": "179831881829971980",
   "jobs": [
     {
@@ -252,7 +252,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:07:02.122Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "salina-reha-5e2671b526bb",
@@ -458,7 +459,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:07:00.513Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "salina-reha-135e8fb34536",
@@ -552,7 +554,7 @@
       "slugByLocale": {
         "it": "terapista-occupazionale-salina-rehaklinik-rheinfelden-rheinfelden",
         "en": "occupational-therapist-salina-rehaklinik-rheinfelden-rheinfelden",
-        "de": "ergotherapeut-in-salina-rheinfelden",
+        "de": "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden",
         "fr": "ergotherapeute-salina-rehaklinik-rheinfelden-rheinfelden"
       },
       "company": "Salina Rehaklinik Rheinfelden",
@@ -597,8 +599,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ergotherapeut-in-salina-rheinfelden",
-        "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
+        "ergotherapeut-in-salina-rheinfelden"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -608,7 +609,7 @@
           "ergotherapeut-in-salina-rheinfelden"
         ],
         "de": [
-          "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden"
+          "ergotherapeut-in-salina-rheinfelden"
         ],
         "fr": [
           "ergotherapeut-in-salina-rheinfelden"
@@ -631,7 +632,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:06:58.983Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "salina-reha-6e027cacfca4",
@@ -716,7 +718,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T21:06:58.236Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "salina-reha-faa86d7f81ae",
@@ -801,7 +804,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:06:57.439Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

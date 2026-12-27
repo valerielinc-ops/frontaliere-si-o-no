@@ -1,7 +1,7 @@
 {
   "crawlerKey": "eoc-ente-ospedaliero-cantonale",
-  "assembledAt": "2026-12-26T22:43:50.757Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T11:47:07.703Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "company-fefpsa",
@@ -24,7 +24,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-09-11T13:45:31.457Z",
       "titleByLocale": {
         "it": "Medico assistente di cardiologia - area clinica (100%)",
@@ -99,9 +99,10 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:43:50.297Z",
+      "validThrough": "2027-01-26T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-uilqcx",
@@ -124,7 +125,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-05-21T11:53:54.295Z",
       "slugByLocale": {
         "it": "medico-specialista-in-medicina-della-riproduzione-80-100-eoc-ente-ospedaliero-cantonale-locarno",
@@ -200,7 +201,7 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:43:50.297Z",
+      "validThrough": "2027-01-26T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid"
     },
@@ -230,7 +231,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-10-10T09:30:43.399Z",
       "titleByLocale": {
         "it": "Medico Perito SAM con specializzazione in Neurologia (percentuale lavorativa da definire ma comunque minimo 30-40%)",
@@ -300,7 +301,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:43:50.297Z",
+      "validThrough": "2027-01-26T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2816/description/4",
       "experienceLevel": "mid"
@@ -328,7 +329,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-10-20T09:25:43.847Z",
       "titleByLocale": {
         "it": "Neuropsicologo/a oppure Psicoterapeuta (50-80%)",
@@ -393,9 +394,10 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:43:50.297Z",
+      "validThrough": "2027-01-26T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2818/description/4"
+      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2818/description/4",
+      "needsRetranslation": true
     },
     {
       "id": "company-feeyzw",
@@ -415,7 +417,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-09-03T13:47:07.687Z",
       "titleByLocale": {
         "it": "Stagiaire per l'ottenimento della maturità professionale commerciale - 52 settimane (100%)",
@@ -438,14 +440,14 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-bel",
-          "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-",
-          "praktikum-fur-kaufmannische-berufsreife-52-wochen-100-eoc-ente-ospedaliero-cantonale-locarno",
-          "internship-for-commercial-professional-maturity-52-weeks-100-eoc-ente-ospedaliero-cantonale-locarno",
           "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-bellinzona",
           "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-feeyzw",
           "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-locarno",
-          "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-locarno-uil0fk"
+          "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-locarno-uil0fk",
+          "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-",
+          "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-bel",
+          "praktikum-fur-kaufmannische-berufsreife-52-wochen-100-eoc-ente-ospedaliero-cantonale-locarno",
+          "internship-for-commercial-professional-maturity-52-weeks-100-eoc-ente-ospedaliero-cantonale-locarno"
         ],
         "en": [
           "internship-for-commercial-professional-maturity-52-weeks-100-eoc-ente-ospedaliero-cantonale-locarno",
@@ -462,16 +464,16 @@
         ]
       },
       "previousSlugs": [
-        "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-",
-        "staging-pour-obtenir-la-maturite-professionnelle-commerciale-52-semaines-100-eoc-ente-ospedaliero-cantonale-locarno",
-        "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-locarno",
         "internship-for-commercial-professional-maturity-52-weeks-100-eoc-ente-ospedaliero-cantonale-locarno",
         "praktikum-fur-kaufmannische-berufsreife-52-wochen-100-eoc-ente-ospedaliero-cantonale-locarno",
         "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-bel",
         "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-bellinzona",
-        "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-bellinzona-feeyzw",
         "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-locarno-uil0fk",
-        "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-feeyzw"
+        "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-feeyzw",
+        "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-locarno",
+        "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-",
+        "stagiaire-per-l-ottenimento-della-maturita-professionale-commerciale-52-settimane-100-eoc-ente-ospedaliero-cantonale-bellinzona-feeyzw",
+        "staging-pour-obtenir-la-maturite-professionnelle-commerciale-52-semaines-100-eoc-ente-ospedaliero-cantonale-locarno"
       ],
       "sourceLang": "it",
       "salaryMin": 16900,
@@ -497,7 +499,7 @@
       "postalCode": "6600",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:43:50.297Z",
+      "validThrough": "2027-01-26T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -524,7 +526,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-11-09T21:32:34.050Z",
       "titleByLocale": {
         "it": "MEDICO CAPOCLINICA (o eventualmente medico sostituto Capoclinica) in Geriatria o Medicina interna con formazione approfondita in Geriatria (SIWF) (60% - 100%)",
@@ -591,7 +593,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T22:43:50.297Z",
+      "validThrough": "2027-02-08T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2834/description/4",
       "experienceLevel": "senior"
@@ -619,7 +621,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-10-09T09:28:14.539Z",
       "titleByLocale": {
         "it": "Psicologo/a assistente IPSI per l'abilitazione cantonale (100%)",
@@ -684,9 +686,10 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:43:50.297Z",
+      "validThrough": "2027-01-26T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2811/description/4"
+      "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2811/description/4",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqeu",
@@ -714,7 +717,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-11-19T09:35:26.010Z",
       "titleByLocale": {
         "it": "Medico assistente oftalmologia (100%)",
@@ -789,10 +792,11 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:43:50.297Z",
+      "validThrough": "2027-02-17T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-2761.umantis.com/vacancies/2847/description/4",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqfk",
@@ -819,7 +823,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-07-10T10:26:53.151Z",
       "titleByLocale": {
         "it": "Medico capoclinica di pronto soccorso (100%)",
@@ -887,7 +891,7 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:43:50.297Z",
+      "validThrough": "2027-01-26T10:43:23.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -915,7 +919,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-03T21:32:34.535Z",
       "titleByLocale": {
         "it": "Medico caposervizio in Angiologia (80-100%)",
@@ -987,9 +991,10 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:43:50.297Z",
+      "validThrough": "2027-03-04T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
-      "experienceLevel": "senior"
+      "experienceLevel": "senior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqfl",
@@ -1018,7 +1023,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-03T21:32:34.535Z",
       "titleByLocale": {
         "it": "Medico assistente in Angiologia (80-100%)",
@@ -1092,9 +1097,10 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:43:50.297Z",
+      "validThrough": "2027-03-04T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqgg",
@@ -1119,7 +1125,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-18T14:42:50.651Z",
       "titleByLocale": {
         "it": "Assistente di studio medico (50%)",
@@ -1151,7 +1157,7 @@
       "addressRegion": "TI",
       "streetAddress": "Locarno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:43:50.297Z",
+      "validThrough": "2027-03-19T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 34800,
       "salaryMax": 49500,
@@ -1189,7 +1195,8 @@
         "assistente-di-studio-medico-50-eoc-ente-ospedaliero-cantonale-centro-cantonale-di-medicina-dello-sport"
       ],
       "sourceLang": "it",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqgh",
@@ -1214,7 +1221,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-18T14:42:50.651Z",
       "titleByLocale": {
         "it": "Infermiere/a (50% - 100%)",
@@ -1246,7 +1253,7 @@
       "addressRegion": "TI",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:43:50.297Z",
+      "validThrough": "2027-03-19T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -1284,7 +1291,8 @@
         "infermiere-a-50-100-eoc-ente-ospedaliero-cantonale-bellinzona"
       ],
       "sourceLang": "it",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqgi",
@@ -1310,7 +1318,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-18T14:42:50.651Z",
       "titleByLocale": {
         "it": "Medico assistente (100%)",
@@ -1343,7 +1351,7 @@
       "addressRegion": "TI",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:43:50.297Z",
+      "validThrough": "2027-03-19T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -1381,7 +1389,8 @@
         "medico-assistente-100-eoc-ente-ospedaliero-cantonale-bellinzona"
       ],
       "sourceLang": "it",
-      "experienceLevel": "junior"
+      "experienceLevel": "junior",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqgf",
@@ -1408,7 +1417,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-18T14:42:50.651Z",
       "titleByLocale": {
         "it": "Assistenti di studio medico (50%)",
@@ -1442,7 +1451,7 @@
       "addressRegion": "TI",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:43:50.297Z",
+      "validThrough": "2027-03-19T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 34800,
       "salaryMax": 49500,
@@ -1505,7 +1514,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-18T14:42:50.651Z",
       "titleByLocale": {
         "it": "Ergoterapista diplomata/o (60-90%)",
@@ -1537,7 +1546,7 @@
       "addressRegion": "TI",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:43:50.297Z",
+      "validThrough": "2027-03-19T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62600,
       "salaryMax": 89100,
@@ -1575,7 +1584,8 @@
         "ergoterapista-diplomata-o-60-90-eoc-ente-ospedaliero-cantonale-bellinzona"
       ],
       "sourceLang": "it",
-      "experienceLevel": "mid"
+      "experienceLevel": "mid",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqfp",
@@ -1602,7 +1612,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-18T14:42:50.651Z",
       "titleByLocale": {
         "it": "Preparatore/trice di medicamenti sterili (50%)",
@@ -1636,7 +1646,7 @@
       "addressRegion": "TI",
       "streetAddress": "Viale Officina 3",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-18T22:43:50.297Z",
+      "validThrough": "2027-03-19T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 24800,
       "salaryMax": 37300,
@@ -1698,7 +1708,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-18T14:42:50.651Z",
       "titleByLocale": {
         "it": "Assistente di Direzione (80-100%)",
@@ -1734,7 +1744,7 @@
       "addressRegion": "TI",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:43:50.297Z",
+      "validThrough": "2027-03-19T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -1772,7 +1782,8 @@
         "assistente-di-direzione-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
       ],
       "sourceLang": "it",
-      "experienceLevel": "mid"
+      "experienceLevel": "mid",
+      "needsRetranslation": true
     },
     {
       "id": "company-fefqfo",
@@ -1799,7 +1810,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-12-18T14:42:50.651Z",
       "titleByLocale": {
         "it": "Impiegato/a amministrativo/a (80-100%)",
@@ -1833,7 +1844,7 @@
       "addressRegion": "TI",
       "streetAddress": "Viale Officina 3",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-18T22:43:50.297Z",
+      "validThrough": "2027-03-19T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -1866,7 +1877,8 @@
       },
       "previousSlugs": [
         "impiegato-a-amministrativo-a-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "company-fefp1q",
@@ -1894,7 +1906,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-05-26T22:48:33.043Z",
       "slugByLocale": {
         "de": "medico-perito-sam-con-specializzazione-in-medicina-interna-generale-percentuale-lavorativa-da-definire-eoc-ente-ospedaliero-cantonale-bellinzona",
@@ -1929,7 +1941,7 @@
       "addressRegion": "TI",
       "streetAddress": "Viale Officina 3",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-25T22:43:50.297Z",
+      "validThrough": "2027-01-26T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -1979,7 +1991,7 @@
     },
     {
       "id": "company-fefqh9",
-      "slug": "tecnico-a-di-sala-operatoria-o-infermiere-a-strumentista-80-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+      "slug": "tecnico-a-di-sala-operatoria-o-infermiere-a-strumentista-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqh9",
       "company": "EOC – Ente Ospedaliero Cantonale",
       "title": "Tecnico/a di sala operatoria o Infermiere/a strumentista (80%-100%)",
       "location": "Bellinzona",
@@ -1998,7 +2010,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "titleByLocale": {
         "it": "Tecnico/a di sala operatoria o Infermiere/a strumentista (80%-100%)",
         "en": "Technician/a di sala operatoria o Infermiere/a strumentista (80%-100%)",
@@ -2024,7 +2036,7 @@
       "addressRegion": "TI",
       "streetAddress": "Viale Officina 3",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-03-26T22:43:50.297Z",
+      "validThrough": "2027-03-27T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 69500,
       "salaryMax": 147500,
@@ -2048,12 +2060,19 @@
         ],
         "fr": [
           "tecnico-a-di-sala-operatoria-o-infermiere-a-strumentista-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+        ],
+        "it": [
+          "tecnico-a-di-sala-operatoria-o-infermiere-a-strumentista-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
         ]
-      }
+      },
+      "needsRetranslation": true,
+      "previousSlugs": [
+        "tecnico-a-di-sala-operatoria-o-infermiere-a-strumentista-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+      ]
     },
     {
       "id": "company-fefr1z",
-      "slug": "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+      "slug": "sviluppatore-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1z",
       "company": "EOC – Ente Ospedaliero Cantonale",
       "title": "Developer (100%)",
       "location": "Bellinzona",
@@ -2074,7 +2093,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "eoc-ente-ospedaliero-cantonale",
       "companyDomain": "eoc.ch",
-      "crawledAt": "2026-12-26T22:43:50.297Z",
+      "crawledAt": "2026-12-27T10:43:23.053Z",
       "firstSeenAt": "2026-10-04T09:27:23.379Z",
       "titleByLocale": {
         "en": "Developer (100%)",
@@ -2108,7 +2127,7 @@
       "addressRegion": "TI",
       "streetAddress": "Viale Officina 3",
       "streetAddressSource": "curated-company-city",
-      "validThrough": "2027-01-25T22:43:50.297Z",
+      "validThrough": "2027-01-26T10:43:23.053Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 61500,
       "salaryMax": 106500,
@@ -2132,10 +2151,14 @@
         ],
         "fr": [
           "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+        ],
+        "it": [
+          "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona"
         ]
       },
       "previousSlugs": [
-        "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1z"
+        "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1z",
+        "developer-100-eoc-ente-ospedaliero-cantonale-bellinzona"
       ]
     }
   ]

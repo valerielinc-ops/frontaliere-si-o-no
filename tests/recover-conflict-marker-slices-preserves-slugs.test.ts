@@ -15,6 +15,7 @@ describe('conflict-marker recovery slug preservation (#12498)', () => {
       const sliceDir = join(dir, 'data/jobs/by-crawler');
       const slicePath = join(sliceDir, 'acme.json');
       mkdirSync(sliceDir, { recursive: true });
+      writeFileSync(join(dir, 'data/prev-slug-restore-denylist.json'), '{"entries":[]}\n');
       writeFileSync(slicePath, `{
   "crawlerKey": "acme",
   "assembledAt": "2026-10-10T00:00:00.000Z",

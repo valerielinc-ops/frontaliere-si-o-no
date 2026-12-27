@@ -283,6 +283,15 @@ import { SECTOR_HUB_KEYS, SECTOR_HUB_SLUG, type SectorHubKey } from './jobSector
 import { getCantonCities, normalizeCitySlug } from './shared/cantonCities';
 import { CITY_HUB_KEYS, CITY_HUB_DISPLAY_NAME, buildCityHubPath } from './cityJobsHub';
 import { careerDiscoveryLinks, localizeHomeShell } from './shared/localeHomeShell';
+import {
+ CALCULATOR_SCOPE_NOTICE_CLASS,
+ CALCULATOR_SCOPE_NOTICE_ID,
+ CALCULATOR_SCOPE_NOTICE_TEST_ID,
+} from '../services/staticFallbackHandoff';
+import itCalculator from '../services/locales/it-calculator';
+import enCalculator from '../services/locales/en-calculator';
+import deCalculator from '../services/locales/de-calculator';
+import frCalculator from '../services/locales/fr-calculator';
 
 // ── SPA shell <title> handling ────────────────────────────────────────
 // Universal rule: keep the source headline in page content; the SERP title is
@@ -1218,7 +1227,18 @@ function buildHomepageBreadcrumbJsonLd(locale: HpSeoLocale): string {
  });
 }
 
+const HOME_CALCULATOR_TRANSLATIONS = {
+ it: itCalculator, en: enCalculator, de: deCalculator, fr: frCalculator,
+};
+
 export function injectHomepageSeoContent(html: string, locale: HpSeoLocale): string {
+ // Localized roots can mirror an already-rendered Italian root. Replace both
+ // the template marker and an earlier notice so each locale has one copy.
+ const notice = esc(HOME_CALCULATOR_TRANSLATIONS[locale]['calculator.regimeScope.notice']);
+ html = html.replace(
+  new RegExp(`<(template|p) id="${CALCULATOR_SCOPE_NOTICE_ID}"[^>]*>[^<]*</\\1>`),
+  () => `<p id="${CALCULATOR_SCOPE_NOTICE_ID}" class="${CALCULATOR_SCOPE_NOTICE_CLASS}" data-testid="${CALCULATOR_SCOPE_NOTICE_TEST_ID}">${notice}</p>`,
+ );
  // Inject only once: skip if already present. An older incremental artifact
  // can already carry the SEO block without the directory rail, so repair that
  // specific missing sibling before returning instead of treating the marker

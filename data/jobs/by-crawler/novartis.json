@@ -1,6 +1,6 @@
 {
   "crawlerKey": "novartis",
-  "assembledAt": "2026-12-26T22:14:19.522Z",
+  "assembledAt": "2026-12-27T11:52:46.045Z",
   "runId": "179831881829971980",
   "jobs": [
     {
@@ -84,7 +84,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:14:04.075Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-a22bd282af90",
@@ -167,7 +168,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:14:03.674Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-9fe5f74454ff",
@@ -250,7 +252,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:14:03.273Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-abfa88e2981c",
@@ -333,7 +336,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:14:02.871Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-39b695a97fc8",
@@ -499,7 +503,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:14:02.068Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-08b7341c75f7",
@@ -595,7 +600,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:14:01.665Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-f6cb43f04e3d",
@@ -678,7 +684,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:14:01.263Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-0aa229cdc5b2",
@@ -925,7 +932,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T22:14:00.055Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-c57a869ea22d",
@@ -1427,7 +1435,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:13:57.643Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-b3f86b0fc364",
@@ -1840,7 +1849,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T22:13:55.624Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "novartis-b41a79ed3418",
@@ -2597,7 +2607,7 @@
       "slug": "responsabile-del-marchio-novartis-rotkreuz-office-based",
       "slugByLocale": {
         "it": "responsabile-del-marchio-novartis-rotkreuz-office-based",
-        "en": "brand-manager-novartis-ch",
+        "en": "brand-manager-novartis-rotkreuz-office-based",
         "de": "markenmanager-novartis-rotkreuz-office-based",
         "fr": "gestionnaire-de-marques-novartis-rotkreuz-office-based"
       },
@@ -2651,6 +2661,9 @@
           "brand-manager-novartis-ch"
         ],
         "fr": [
+          "brand-manager-novartis-ch"
+        ],
+        "en": [
           "brand-manager-novartis-ch"
         ]
       },
@@ -3088,7 +3101,8 @@
       "streetAddress": "Basel (City)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T22:13:49.563Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

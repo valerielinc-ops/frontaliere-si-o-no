@@ -1,7 +1,7 @@
 {
   "key": "assura-ch",
   "label": "Assura, l’assicurazione malattie al suo fianco",
-  "generatedAt": "2026-12-26T22:41:36.823Z",
+  "generatedAt": "2026-12-27T11:05:32.646Z",
   "total": 2,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 19736,
-  "avgDurationMs": 19736,
+  "durationMs": 22752,
+  "avgDurationMs": 22752,
   "durationHistory": [
-    19736
+    22752
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/infirmier-conseil-psy-ma",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T22:41:26.614Z",
+      "crawledAt": "2026-12-27T11:05:19.415Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T22:41:26.614Z",
+      "validThrough": "2027-02-06T11:05:19.415Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -111,9 +111,7 @@
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 2,
       "crawlerUnlistedSince": "2026-12-25T22:30:15.598Z",
-      "crawlerClosureCheckedAt": "2026-12-25T22:30:15.598Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T10:50:57.293Z",
+      "crawlerClosureCheckedAt": "2026-12-27T11:05:27.524Z",
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -123,5 +121,5 @@
       }
     }
   ],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T09:19:59.976Z",
+  "generatedAt": "2026-12-27T11:23:04.217Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-27T09:19:12.867Z",
+      "fetchedAt": "2026-12-27T11:22:14.507Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
@@ -129,7 +129,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-27T09:19:58.870Z",
+      "fetchedAt": "2026-12-27T11:23:02.682Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -197,7 +197,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-27T09:19:59.976Z",
+      "fetchedAt": "2026-12-27T11:23:04.217Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -254,7 +254,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-27T09:19:59.976Z",
+      "fetchedAt": "2026-12-27T11:23:04.217Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
@@ -311,37 +311,10 @@
         "SO"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-27T09:19:59.976Z",
+      "fetchedAt": "2026-12-27T11:23:04.217Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
       "duties": [
-        {
-          "pharmacy": "Saner Apotheke Dornach",
-          "city": "Dornach",
-          "coverageName": "Dorneck-Thierstein",
-          "dutyType": "holiday",
-          "startsAt": "2026-12-27T08:00:00.000Z",
-          "endsAt": "2026-12-27T11:00:00.000Z",
-          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
-        },
-        {
-          "pharmacy": "Amavita Derendingen",
-          "city": "Derendingen",
-          "coverageName": "Solothurn",
-          "dutyType": "holiday",
-          "startsAt": "2026-12-27T09:00:00.000Z",
-          "endsAt": "2026-12-27T11:00:00.000Z",
-          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
-        },
-        {
-          "pharmacy": "Jura Apotheke Eichenberger",
-          "city": "Dulliken",
-          "coverageName": "Olten",
-          "dutyType": "holiday",
-          "startsAt": "2026-12-27T09:00:00.000Z",
-          "endsAt": "2026-12-27T11:00:00.000Z",
-          "sourceUrl": "https://avso.ch/notfalldienst-apotheken/"
-        },
         {
           "pharmacy": "Saner Apotheke Dornach",
           "city": "Dornach",

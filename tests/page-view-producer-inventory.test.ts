@@ -125,14 +125,34 @@ function pageViewOccurrences(file: string, text: string): Occurrence[] {
     if (inCommentLine(text, match.index)) continue;
     const before = text.slice(Math.max(0, match.index - 120), match.index);
     const isProducer = PRODUCER_CALL_BEFORE.some((pattern) => pattern.test(before));
+    const paramsStart = match.index + match[0].length;
+    const params = isProducer
+      ? balancedSpan(text, paramsStart, '{', '}') || inlineObjectInCurrentCall(text, paramsStart)
+      : null;
     out.push({
       file,
       line: text.slice(0, match.index).split('\n').length,
       kind: isProducer ? 'producer' : 'other',
-      params: isProducer ? balancedSpan(text, match.index + match[0].length, '{', '}') : null,
+      params,
     });
   }
   return out;
+}
+
+/**
+ * A producer may pass its inline object through a shared sanitizer first,
+ * e.g. `gtag(..., sanitize({ page_path, emission_id }))`. Find that object
+ * only inside the current call so a later object cannot satisfy the ratchet.
+ */
+function inlineObjectInCurrentCall(text: string, from: number): string | null {
+  const callEnd = text.indexOf(');', from);
+  if (callEnd < 0) return null;
+  for (let objectStart = text.indexOf('{', from); objectStart >= 0 && objectStart < callEnd;) {
+    const object = balancedSpan(text, objectStart, '{', '}');
+    if (object && objectStart + object.length <= callEnd && carriesEmissionId(object)) return object;
+    objectStart = text.indexOf('{', objectStart + 1);
+  }
+  return null;
 }
 
 function gtagConfigCalls(file: string, text: string): Array<{ file: string; line: number; call: string | null }> {

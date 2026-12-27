@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mueller-frauenfeld",
-  "assembledAt": "2026-12-26T22:46:50.440Z",
+  "assembledAt": "2026-12-27T11:52:37.419Z",
   "runId": "179831881829971980",
   "jobs": [
     {
@@ -169,7 +169,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T22:46:38.366Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mueller-frauenfeld-13a6bfffa913",
@@ -594,7 +595,7 @@
       "slugByLocale": {
         "it": "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld",
         "en": "track-builder-m-f-d-mueller-frauenfeld-frauenfeld-thurgau",
-        "de": "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch",
+        "de": "gleisbauer-m-w-d-mueller-frauenfeld-frauenfeld",
         "fr": "constructeur-de-piste-h-f-d-mueller-frauenfeld-frauenfeld-thurgau"
       },
       "company": "mueller-frauenfeld",
@@ -641,8 +642,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch",
-        "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld-thurgau",
-        "gleisbauer-m-w-d-mueller-frauenfeld-frauenfeld"
+        "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld-thurgau"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -653,7 +653,7 @@
           "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
         ],
         "de": [
-          "gleisbauer-m-w-d-mueller-frauenfeld-frauenfeld"
+          "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
         ],
         "fr": [
           "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
@@ -675,7 +675,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T22:46:38.363Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mueller-frauenfeld-dd361ff568e8",

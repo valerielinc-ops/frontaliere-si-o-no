@@ -1,6 +1,6 @@
 {
   "crawlerKey": "apleona-schweiz-ag",
-  "assembledAt": "2026-12-26T22:10:25.265Z",
+  "assembledAt": "2026-12-27T11:44:27.963Z",
   "runId": "179831881829971980",
   "jobs": [
     {
@@ -447,10 +447,10 @@
     },
     {
       "id": "apleona-schweiz-ag-e266b542b1ee",
-      "slug": "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung",
+      "slug": "pulitori-speciali-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
       "slugByLocale": {
         "de": "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
-        "it": "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung",
+        "it": "pulitori-speciali-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
         "en": "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
         "fr": "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung"
       },
@@ -496,7 +496,18 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung"
+          "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
+          "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung"
+        ],
+        "en": [
+          "special-cleaners-m-f-d-apleona-schweiz-ag-basel-und-umgebung",
+          "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung"
+        ],
+        "de": [
+          "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung"
+        ],
+        "fr": [
+          "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung"
         ]
       },
       "firstSeenAt": "2026-10-19T09:34:21.871Z",
@@ -517,7 +528,13 @@
       "streetAddress": "Basel und Umgebung",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:10:10.211Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugs": [
+        "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
+        "special-cleaners-m-f-d-apleona-schweiz-ag-basel-und-umgebung",
+        "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung"
+      ]
     },
     {
       "id": "apleona-schweiz-ag-bed593f7a6cb",
@@ -570,7 +587,9 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
-        "mitarbeiter-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
+        "mitarbeiter-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
+        "employee-home-maintenance-m-f-d-apleona-schweiz-ag-spreitenbach",
+        "maintenance-a-domicile-des-employes-h-f-d-apleona-schweiz-ag-spreitenbach"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -578,13 +597,15 @@
           "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
         ],
         "en": [
-          "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
+          "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
+          "employee-home-maintenance-m-f-d-apleona-schweiz-ag-spreitenbach"
         ],
         "de": [
           "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
         ],
         "fr": [
-          "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach"
+          "collaboratore-trice-hauswartung-m-w-d-apleona-schweiz-ag-spreitenbach",
+          "maintenance-a-domicile-des-employes-h-f-d-apleona-schweiz-ag-spreitenbach"
         ]
       },
       "firstSeenAt": "2026-10-26T09:41:46.723Z",
@@ -659,6 +680,12 @@
       "previousSlugsByLocale": {
         "it": [
           "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich"
+        ],
+        "en": [
+          "technical-object-manager-technical-housekeeper-m-f-d-apleona-schweiz-ag-zurich-oerlikon"
+        ],
+        "fr": [
+          "technical-object-manager-technical-housekeeper-h-f-d-apleona-schweiz-ag-zurich-oerlikon"
         ]
       },
       "firstSeenAt": "2026-11-05T09:39:36.414Z",
@@ -679,7 +706,13 @@
       "streetAddress": "Zürich Oerlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:10:09.609Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich",
+        "technical-object-manager-technical-housekeeper-m-f-d-apleona-schweiz-ag-zurich-oerlikon",
+        "technical-object-manager-technical-housekeeper-h-f-d-apleona-schweiz-ag-zurich-oerlikon"
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "apleona-schweiz-ag-7f30491be288",
@@ -733,6 +766,12 @@
       "previousSlugsByLocale": {
         "it": [
           "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "en": [
+          "real-estate-manager-m-f-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "fr": [
+          "directeur-immobilier-h-f-d-apleona-schweiz-ag-wallisellen"
         ]
       },
       "firstSeenAt": "2026-08-25T10:06:15.264Z",
@@ -753,7 +792,12 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:10:09.308Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen",
+        "real-estate-manager-m-f-d-apleona-schweiz-ag-wallisellen",
+        "directeur-immobilier-h-f-d-apleona-schweiz-ag-wallisellen"
+      ]
     },
     {
       "id": "apleona-schweiz-ag-c11256aaf7ed",
@@ -1142,6 +1186,12 @@
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "en": [
+          "team-leader-real-estate-accounting-m-f-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "fr": [
+          "chef-d-equipe-comptabilite-immobiliere-h-f-d-apleona-schweiz-ag-wallisellen"
         ]
       },
       "firstSeenAt": "2026-11-25T21:42:43.806Z",
@@ -1162,7 +1212,12 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:10:07.802Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
+        "team-leader-real-estate-accounting-m-f-d-apleona-schweiz-ag-wallisellen",
+        "chef-d-equipe-comptabilite-immobiliere-h-f-d-apleona-schweiz-ag-wallisellen"
+      ]
     },
     {
       "id": "apleona-schweiz-ag-7a5d761597e3",
@@ -1336,7 +1391,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T22:10:07.200Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "apleona-schweiz-ag-5b1bb9567696",
@@ -1419,7 +1475,8 @@
       "streetAddress": "Basel oder Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:10:06.899Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "apleona-schweiz-ag-6c46bf489785",
@@ -1499,7 +1556,8 @@
       "streetAddress": "Oerlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:10:06.598Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "apleona-schweiz-ag-a1c59e5b22e5",
@@ -2727,7 +2785,9 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "servicetechniker-elektro-im-service-und-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
+        "servicetechniker-elektro-im-service-und-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
+        "service-technician-electrical-in-service-and-maintenance-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "technicien-de-service-electrique-en-service-et-entretien-h-f-d-apleona-schweiz-ag-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2735,13 +2795,15 @@
           "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
         ],
         "en": [
-          "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
+          "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
+          "service-technician-electrical-in-service-and-maintenance-m-f-d-apleona-schweiz-ag-schaffhausen"
         ],
         "de": [
           "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
         ],
         "fr": [
-          "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen"
+          "servicetechniker-elektro-im-service-e-unterhalt-m-w-d-apleona-schweiz-ag-schaffhausen",
+          "technicien-de-service-electrique-en-service-et-entretien-h-f-d-apleona-schweiz-ag-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-10-28T20:50:45.086Z",

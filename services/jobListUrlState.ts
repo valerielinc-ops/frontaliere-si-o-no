@@ -15,6 +15,10 @@ export interface JobListUrlState {
 const DATE_RANGES: ReadonlySet<string> = new Set(['24h', '3d', '7d', '30d', '90d']);
 const SORT_PARAMS = { date: 'data', salary: 'stipendio' } as const;
 
+export function parseJobListSearchQuery(params: URLSearchParams): string {
+  return (params.get('q') ?? '').trim();
+}
+
 export function parseJobListUrlState(search: string): JobListUrlState {
   const params = new URLSearchParams(search);
   const location = (params.get('localita') || '').trim().slice(0, 80);

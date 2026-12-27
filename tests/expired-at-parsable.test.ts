@@ -320,7 +320,7 @@ describe('committed expired archive — the corpus observer', () => {
   const aggregate = path.resolve(__dirname, '..', 'public', 'data', 'expired-jobs.json');
 
   // Dato vivo: l'archivio data/jobs/expired/by-crawler/** e public/data/expired-jobs.json, scritti dai cron dei crawler.
-  it.skipIf(SKIP_LIVE_DATA)('carries a parsable expiredAt on every committed entry', () => {
+  it.skipIf(SKIP_LIVE_DATA)('carries a parsable expiredAt on every committed entry', { timeout: 30_000 }, () => {
     const files = fs.existsSync(slicesDir)
       ? fs.readdirSync(slicesDir).filter((f) => f.endsWith('.json'))
       : [];

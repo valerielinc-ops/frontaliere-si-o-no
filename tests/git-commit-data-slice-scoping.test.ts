@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
@@ -21,6 +21,7 @@ const REGISTERED_SLICE_FILE = basename(REGISTERED_SLICE_PATH);
 // as the default `/bin/bash` for licensing reasons — prefer a Homebrew bash
 // if present so this test also runs for real on a macOS dev machine.
 const BASH_BIN = ['/opt/homebrew/bin/bash', '/usr/local/bin/bash'].find(existsSync) ?? 'bash';
+const BASH_HAS_ASSOCIATIVE_ARRAYS = spawnSync(BASH_BIN, ['-c', 'declare -A supported=()']).status === 0;
 
 function installHistoryApiStub(): string {
   const binDir = mkdtempSync(join(tmpdir(), 'git-commit-data-gh-stub-'));
@@ -55,7 +56,7 @@ function installHistoryApiStub(): string {
 // rather than this crawler's own file. The fix scopes staging to exactly the
 // invoking crawler's own file via JOBS_SLICE_FILE (already exported into every
 // crawler-group background step's env for the crawler's own pipeline).
-describe('git-commit-data.sh --slice-only scoping via JOBS_SLICE_FILE', () => {
+describe.skipIf(!BASH_HAS_ASSOCIATIVE_ARRAYS)('git-commit-data.sh --slice-only scoping via JOBS_SLICE_FILE', () => {
   it('commits only the invoking crawler\'s own slice, leaving a concurrently-dirty sibling slice uncommitted', () => {
     const originDir = mkdtempSync(join(tmpdir(), 'git-commit-data-origin-'));
     const repoDir = mkdtempSync(join(tmpdir(), 'git-commit-data-repo-'));

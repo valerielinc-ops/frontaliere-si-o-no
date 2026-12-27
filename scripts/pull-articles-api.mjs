@@ -40,6 +40,7 @@
  * Usage:
  *   node scripts/pull-articles-api.mjs                 # write public/
  *   node scripts/pull-articles-api.mjs --check         # verify only, write nothing
+ *   node scripts/pull-articles-api.mjs --sitemaps-only # validate/write only sitemaps
  *   node scripts/pull-articles-api.mjs --require-new   # treat the migration
  *       artifacts (hero-image manifest, sitemap-news candidates) as mandatory
  *       rather than not-yet-published. Set this once nanako's generator is live;
@@ -82,6 +83,7 @@ import {
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const CHECK_ONLY = process.argv.includes('--check');
+const SITEMAPS_ONLY = process.argv.includes('--sitemaps-only');
 const BLOG_CREDITS_ARTIFACT = 'data/image-credits-blog.json';
 const SLUGS_ARTIFACT = 'slugs.json';
 const BLOG_GENERATED_EVIDENCE_SNAPSHOT = path.join(ROOT, 'data/published-blog-generated-image-evidence.json');
@@ -694,6 +696,7 @@ function assertSitemapUsesPublishedSlugMap(name, xml, slugDocument) {
   if (!sectionName) return new Set();
 
   const cfg = SECTION_SITEMAPS[name];
+  const localRegistry = readSlugRegistry(...cfg.registry);
   const rows = slugDocument?.[sectionName];
   if (!rows || typeof rows !== 'object' || Array.isArray(rows)) {
     fail(`${SLUGS_ARTIFACT} has no ${sectionName} slug registry — refusing ${name}`);
@@ -761,12 +764,19 @@ function assertSitemapUsesPublishedSlugMap(name, xml, slugDocument) {
 
   const missing = [];
   for (const [itSlug, row] of byItSlug) {
-    if (
-      isExpectedInSitemap(name, row, slugDocument, retiredDailySlugs, indexExcludedIds)
-      && !seenItSlugs.has(itSlug)
-    ) {
-      missing.push(`${row.id} (${itSlug})`);
-    }
+    if (!isExpectedInSitemap(name, row, slugDocument, retiredDailySlugs, indexExcludedIds)
+      || seenItSlugs.has(itSlug)) continue;
+
+    // The upstream publisher can omit an entry from a sitemap even when the
+    // same release's slug map contains it. Reinstatement below already owns
+    // site-local rows; allow an upstream row through that same safe path only
+    // when this checkout has the exact same locale slugs. A missing local row
+    // or any slug disagreement still refuses the batch, so this cannot turn a
+    // publisher mismatch into a guessed URL.
+    const localSlugs = localRegistry?.get(row.id);
+    const matchesLocal = localSlugs
+      && ['it', 'en', 'de', 'fr'].every((locale) => localSlugs[locale] === row.slugs[locale]);
+    if (!matchesLocal) missing.push(`${row.id} (${itSlug})`);
   }
   if (missing.length > 0) {
     fail(`${name}: ${missing.join(', ')} absent from the sitemap — refusing`);
@@ -1177,6 +1187,40 @@ for (const name of SITEMAPS) {
     log(`${name}: ${urls} urls, ${alts} alternates (new)`);
   }
   staged.set(dest, xml);
+}
+
+// The three sitemaps form an independently validated publication surface. A
+// missing image/feed artifact elsewhere in the API must not prevent this
+// explicitly scoped update from restoring known-live article routes. All
+// sitemap, slug-map, shrink, and final-manifest checks above still apply, and
+// this mode writes no other staged artifact.
+if (SITEMAPS_ONLY) {
+  let finalManifest;
+  try {
+    finalManifest = JSON.parse(await get('manifest.json'));
+  } catch (err) {
+    fail(`final manifest unavailable after sitemap validation, keeping the committed copy: ${err.message}`);
+  }
+  const finalPin = pinVerdict({ pinned: manifest.commit, manifestCommit: finalManifest.commit });
+  if (!finalPin.ok) {
+    emitSkip('pull-articles-api', finalPin.reason);
+    process.exit(0);
+  }
+
+  if (CHECK_ONLY) {
+    log(`--check: validated ${SITEMAPS.length} sitemaps, wrote nothing`);
+    process.exit(0);
+  }
+
+  for (const name of SITEMAPS) {
+    const dest = path.join(PUBLIC_DIR, name);
+    const body = staged.get(dest);
+    if (typeof body !== 'string') fail(`${name} was not staged — refusing partial sitemap update`);
+    fs.writeFileSync(dest, body);
+    log(`wrote ${path.relative(ROOT, dest)}`);
+  }
+  log(`done — ${SITEMAPS.length} sitemap artifact(s) from ${API_BASE}`);
+  process.exit(0);
 }
 
 // ── RSS feeds ────────────────────────────────────────────────────────

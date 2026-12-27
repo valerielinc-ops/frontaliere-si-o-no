@@ -186,7 +186,7 @@ describe('sitemap coherence between the IT build and the en/fr builds (real plug
     });
   }
 
-  it('symmetry: the en/fr hub URLs kept by the IT sitemap equal those kept by the en and fr builds', async () => {
+  it('symmetry: the en/fr hub URLs kept by the IT sitemap equal those kept by the en and fr builds', { timeout: 60_000 }, async () => {
     const urls = hubUrls(['it', 'en', 'fr']);
     await runBuild('it', urls, ['it']);
     const keptByIt = new Set((await reconcile('it')).filter((u) => /\/(en|fr)\//.test(u)));

@@ -11,7 +11,7 @@
  * tests/build-plugins/localeHomeShell.test.ts checks them against the route
  * tables that produce those alternates.
  */
-import { buildCareerLandingPath, CAREER_LANDING_IDS, type CareerLandingId } from '../careerLandingsData';
+import { buildCareerLandingPath, CAREER_LANDING_IDS, schoolCompetitionsLink, type CareerLandingId } from '../careerLandingsData';
 import { buildComparisonsHubPath } from '../comparisonsHubData';
 import { SECTION_LEGACY_TI_PATH } from './cantonSection';
 
@@ -174,7 +174,7 @@ const CAREER_LINK_LABELS: Record<'it' | ShellLocale, Record<CareerLandingId, str
 
 /** The career landings of one language, with names a reader understands. */
 export function careerDiscoveryLinks(locale: 'it' | ShellLocale): Array<{ href: string; label: string }> {
-  return CAREER_LANDING_IDS.map((id) => ({ href: buildCareerLandingPath(locale, id), label: CAREER_LINK_LABELS[locale][id] }));
+  return [...CAREER_LANDING_IDS.map((id) => ({ href: buildCareerLandingPath(locale, id), label: CAREER_LINK_LABELS[locale][id] })), schoolCompetitionsLink(locale)];
 }
 
 function translate(value: string, locale: ShellLocale): string | undefined {

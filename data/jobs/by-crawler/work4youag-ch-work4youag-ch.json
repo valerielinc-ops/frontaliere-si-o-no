@@ -1,7 +1,7 @@
 {
   "crawlerKey": "work4youag-ch-work4youag-ch",
-  "assembledAt": "2026-12-26T22:30:44.160Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T10:36:40.944Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "work4youag-ch-work4youag-ch-107abba8f4d9",
@@ -34,7 +34,7 @@
       "url": "https://work4youag.ch/stelleninserat/work4-ms-11559-sps-programmierer-a-steuerungstechnik-industrieautomation",
       "source": "Work4You AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:30:33.879Z",
+      "crawledAt": "2026-12-27T10:36:31.727Z",
       "addressLocality": "Goldach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -53,9 +53,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-ms-11559-sps-programmierer-a-steuerungstechnik-industrieautomation",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "sps-programmierer-a-steuerungstechnik-industrieautomation-goldach-thurgau-bodensee",
@@ -90,7 +88,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:30:33.879Z",
+      "validThrough": "2027-02-28T10:36:31.727Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T22:30:33.879Z"
     },
@@ -100,7 +98,7 @@
       "slugByLocale": {
         "de": "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil",
         "it": "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil",
-        "en": "senior-system-engineer-mechanical-100-plant-construction-cad-technical-project-management-work4you-ag-hinwil-zurcher",
+        "en": "senior-system-engineer-mechanical-100-plant-construction-cad-technical-project-management-work4you-ag-hinwil",
         "fr": "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil"
       },
       "company": "Work4You AG",
@@ -125,7 +123,7 @@
       "url": "https://work4youag.ch/stelleninserat/work4-ms-11708-senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung",
       "source": "Work4You AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:30:33.878Z",
+      "crawledAt": "2026-12-27T10:36:31.726Z",
       "addressLocality": "Hinwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -144,9 +142,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-ms-11708-senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "needsRetranslation": true,
       "salaryMin": 138000,
       "salaryMax": 202000,
@@ -162,23 +158,28 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:30:33.878Z",
+      "validThrough": "2027-02-28T10:36:31.726Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T22:30:33.878Z",
       "previousSlugsByLocale": {
         "en": [
-          "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil"
+          "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil",
+          "senior-system-engineer-mechanical-100-plant-construction-cad-technical-project-management-work4you-ag-hinwil-zurcher"
         ]
-      }
+      },
+      "previousSlugs": [
+        "senior-system-engineer-mechanical-100-anlagenbau-cad-technische-projektleitung-hinwil",
+        "senior-system-engineer-mechanical-100-plant-construction-cad-technical-project-management-work4you-ag-hinwil-zurcher"
+      ]
     },
     {
       "id": "work4youag-ch-work4youag-ch-bbe941eeee89",
-      "slug": "sviluppatore-trice-plc-in-automazione-esperto-a-al-100-work4you-ag-leibstadt-region-mittelland-ag-so",
+      "slug": "sviluppatore-trice-plc-in-automazione-esperto-a-al-100-work4you-ag-leibstadt",
       "slugByLocale": {
         "de": "sps-entwickler-in-automation-100-experte-work4you-ag-leibstadt",
-        "it": "sviluppatore-trice-plc-in-automazione-esperto-a-al-100-work4you-ag-leibstadt-region-mittelland-ag-so",
-        "en": "plc-developer-automation-100-expert-work4you-ag-leibstadt-region-mittelland-ag-so",
-        "fr": "developpeur-euse-sps-en-automatisation-expert-e-a-100-work4you-ag-leibstadt-region-mittelland-ag-so"
+        "it": "sviluppatore-trice-plc-in-automazione-esperto-a-al-100-work4you-ag-leibstadt",
+        "en": "plc-developer-automation-100-expert-work4you-ag-leibstadt",
+        "fr": "developpeur-euse-sps-en-automatisation-expert-e-a-100-work4you-ag-leibstadt"
       },
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
@@ -202,7 +203,7 @@
       "url": "https://work4youag.ch/stelleninserat/work4-rr-11616-sps-entwickler-in-automation-100-experte",
       "source": "Work4You AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:30:33.874Z",
+      "crawledAt": "2026-12-27T10:36:31.723Z",
       "addressLocality": "Leibstadt",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -221,9 +222,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://work4youag.ch/stelleninserat/work4-rr-11616-sps-entwickler-in-automation-100-experte",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
@@ -238,25 +238,31 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:30:33.874Z",
+      "validThrough": "2027-02-28T10:36:31.723Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T22:30:33.874Z",
       "previousSlugsByLocale": {
         "it": [
-          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch",
+          "sviluppatore-trice-plc-in-automazione-esperto-a-al-100-work4you-ag-leibstadt-region-mittelland-ag-so"
         ],
         "en": [
-          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch",
+          "plc-developer-automation-100-expert-work4you-ag-leibstadt-region-mittelland-ag-so"
         ],
         "de": [
           "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
         ],
         "fr": [
-          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+          "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch",
+          "developpeur-euse-sps-en-automatisation-expert-e-a-100-work4you-ag-leibstadt-region-mittelland-ag-so"
         ]
       },
       "previousSlugs": [
-        "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch"
+        "sps-entwickler-in-automation-100-experte-leibstadt-region-mittelland-ag-so-work4youag-ch",
+        "sviluppatore-trice-plc-in-automazione-esperto-a-al-100-work4you-ag-leibstadt-region-mittelland-ag-so",
+        "plc-developer-automation-100-expert-work4you-ag-leibstadt-region-mittelland-ag-so",
+        "developpeur-euse-sps-en-automatisation-expert-e-a-100-work4you-ag-leibstadt-region-mittelland-ag-so"
       ]
     }
   ]

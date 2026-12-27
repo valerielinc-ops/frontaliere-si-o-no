@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// @manual-tool — this read-only check needs an owner-selected uploaded run ID and gcloud credentials; no stable snapshot exists for CI.
 /**
  * Verify one uploaded residential snapshot with the same integrity reader used
  * by the crawler, plus the host/role handoff required from the owner Mac.

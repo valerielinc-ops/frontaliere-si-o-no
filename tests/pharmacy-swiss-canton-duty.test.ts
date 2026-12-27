@@ -160,7 +160,7 @@ describe('Swiss canton duty coverage', () => {
     expect(result.diagnostics[0]).toContain('JU: snapshot freshness is stale');
   });
 
-  it('accepts the checked-in Jura release at its own fetch timestamp', () => {
+  it('keeps the checked-in stale Jura release out while accepting fresh canton releases', () => {
     const fetchedAt = liveSnapshot.generatedAt;
     const result = buildSwissCantonDutyCoverage({
       now: new Date(fetchedAt),
@@ -170,10 +170,13 @@ describe('Swiss canton duty coverage', () => {
       includeGeneva: false,
     });
 
-    // The checked-in release can move a canton into the following calendar
-    // window between refreshes; keep this assertion focused on the Jura
-    // release covered by the test instead of pinning another canton's dates.
-    expect(result.operationalCantons.map((canton) => canton.code)).toContain('JU');
+    // Jura's checked-in snapshot was last fetched on 10 December, while the
+    // current release is 26 December. Its rows may cover the selected week,
+    // but stale source data must not be published as current duty coverage.
+    expect(result.operationalCantons.map((canton) => canton.code)).not.toContain('JU');
+    expect(result.diagnostics.join('\n')).toContain('JU: snapshot is not release-ready');
+    expect(result.diagnostics.join('\n')).toContain('snapshot state is stale');
+    expect(result.operationalCantons.map((canton) => canton.code)).toContain('BS');
     expect(result.operationalCantons.every((canton) => canton.duties.length > 0)).toBe(true);
   });
 });

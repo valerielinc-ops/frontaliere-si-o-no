@@ -1,7 +1,7 @@
 {
   "key": "moncucco",
   "label": "Gruppo Ospedaliero Moncucco",
-  "generatedAt": "2026-12-26T22:27:18.587Z",
+  "generatedAt": "2026-12-27T10:32:50.631Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 2796,
-  "avgDurationMs": 2796,
+  "durationMs": 2866,
+  "avgDurationMs": 2866,
   "durationHistory": [
-    2796
+    2866
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -53,7 +53,7 @@
       "applyUrl": "https://www.moncucco.ch/medici_pronto_soccorso_interessati_completare_formazione_medicina_demergenza_urgenza_intraospedaliera.php5",
       "source": "Gruppo Ospedaliero Moncucco Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T22:27:15.986Z",
+      "crawledAt": "2026-12-27T10:32:47.995Z",
       "firstSeenAt": "2026-10-19T21:14:20.071Z",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -72,7 +72,7 @@
       },
       "streetAddress": "Via Soldino 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T22:27:15.986Z",
+      "validThrough": "2027-01-26T10:32:47.995Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -83,5 +83,5 @@
       }
     }
   ],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }

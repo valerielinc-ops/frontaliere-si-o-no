@@ -28,7 +28,6 @@ const consumers = [
   // which an absent directory is a broken checkout rather than a fact about the
   // data, so it must be able to tell 'missing' from 'empty' (#6781).
   ['scripts/send-newsletter.mjs', 'readSliceDirectory(slicesDirPath)'],
-  ['scripts/update-swiss-medical-network-jobs.mjs', 'listSliceFileNames(dir)'],
 ] as const;
 
 describe('crawler-slice listing siblings', () => {

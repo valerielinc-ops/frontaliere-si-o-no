@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T12:00:33.015Z",
+  "updatedAt": "2026-12-27T12:11:31.857Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -25539,20 +25539,9 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/anybotics/9236afb8-8439-4dee-98e9-9a2fe7e5dbcd/apply",
         "jobUrl": "https://jobs.lever.co/anybotics/9236afb8-8439-4dee-98e9-9a2fe7e5dbcd",
-        "checkedAt": "2026-11-26T15:55:52.849Z",
+        "checkedAt": "2026-12-27T12:11:21.868Z",
         "stage": "Head of Design",
         "fields": [
-          {
-            "label": "Which location are you applying for?",
-            "type": "select",
-            "required": false,
-            "kind": "question",
-            "options": [
-              "Select...",
-              "Zurich",
-              "Any available EOR location"
-            ]
-          },
           {
             "label": "Resume/CV",
             "type": "file",
@@ -25619,7 +25608,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/anybotics/8ba02712-b54a-4447-a73e-6384563feda1/apply",
         "jobUrl": "https://jobs.lever.co/anybotics/8ba02712-b54a-4447-a73e-6384563feda1",
-        "checkedAt": "2026-11-26T15:55:52.852Z",
+        "checkedAt": "2026-12-27T12:11:21.869Z",
         "stage": "Senior Procurement Specialist",
         "fields": [
           {
@@ -25780,7 +25769,7 @@
         "provider": "teamtailor",
         "sourceUrl": "https://ckw.teamtailor.com/jobs/8796166-sales-manager-in-abrechnungsloesungen-zev-vewa-w-m-d/applications/new",
         "jobUrl": "https://ckw.teamtailor.com/jobs/8796166-sales-manager-in-abrechnungsloesungen-zev-vewa-w-m-d",
-        "checkedAt": "2026-11-26T15:55:52.851Z",
+        "checkedAt": "2026-12-27T12:11:21.848Z",
         "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
         "fields": [
           {
@@ -33511,228 +33500,6 @@
               "Nein",
               "Teilweise"
             ]
-          }
-        ]
-      }
-    },
-    "recruitee:climeworks-47b3e9a35b28:eac8c3e51e04": {
-      "provider": "recruitee",
-      "jobId": "climeworks-47b3e9a35b28",
-      "jobSlug": "procurement-intern-80-100-climeworks-zurich",
-      "jobUrl": "https://climeworks.recruitee.com/o/procurement-intern-80-100",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://climeworks.recruitee.com/o/procurement-intern-80-100",
-        "jobUrl": "https://climeworks.recruitee.com/o/procurement-intern-80-100",
-        "checkedAt": "2026-12-18T02:12:28.836Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Why do you think you are a good fit for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "As of when are you available / What is your notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What is your highest educational qualification and when did you graduate? (Please indicate month and year)",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Transcript of Records, Degrees and Certificates",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Further documents (cover letter, work certificates, etc.)",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Our salaries during BSc & MSc are CHF 2,000 per month and after completion of MSc CHF 2,500 per month. Please confirm that you have taken note of this.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "I confirm to have read the Privacy Notice.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
-    "recruitee:climeworks-a6c5439c4965:4b5895c1b09e": {
-      "provider": "recruitee",
-      "jobId": "climeworks-a6c5439c4965",
-      "jobSlug": "intern-in-carbon-dioxide-removals-cdr-verification-80-100-climeworks-zurich",
-      "jobUrl": "https://climeworks.recruitee.com/o/intern-in-carbon-dioxide-removals-cdr-verification-80-100",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://climeworks.recruitee.com/o/intern-in-carbon-dioxide-removals-cdr-verification-80-100",
-        "jobUrl": "https://climeworks.recruitee.com/o/intern-in-carbon-dioxide-removals-cdr-verification-80-100",
-        "checkedAt": "2026-12-18T02:12:30.797Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Why do you think you are a good fit for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "As of when are you available / What is your notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What is your highest educational qualification and when did you graduate? (Please indicate month and year)",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Transcript of Records, Degrees and Certificates",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Further documents (cover letter, work certificates, etc.)",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Our salaries during BSc & MSc are CHF 2,000 per month and after completion of MSc CHF 2,500 per month. Please confirm that you have taken note of this.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "I confirm to have read the Privacy Notice.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
           }
         ]
       }
@@ -41665,25 +41432,25 @@
     "lever:anybotics-3991b2593ad8:57fe37ed937b": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/anybotics/9236afb8-8439-4dee-98e9-9a2fe7e5dbcd",
-      "attemptedAt": "2026-11-26T15:55:52.849Z",
-      "nextAttemptAt": "2026-12-26T15:55:55.582Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-27T12:11:21.868Z",
+      "nextAttemptAt": "2027-01-26T12:11:25.064Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "lever:anybotics-896bf8fdbb13:1a8b9cfde710": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/anybotics/8ba02712-b54a-4447-a73e-6384563feda1",
-      "attemptedAt": "2026-11-26T15:55:52.852Z",
-      "nextAttemptAt": "2026-12-26T15:55:57.515Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-27T12:11:21.869Z",
+      "nextAttemptAt": "2027-01-26T12:11:31.854Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "teamtailor:axpo-group-e59d33810f0b:55be3f9fc5c6": {
       "provider": "teamtailor",
       "jobUrl": "https://ckw.teamtailor.com/jobs/8796166-sales-manager-in-abrechnungsloesungen-zev-vewa-w-m-d",
-      "attemptedAt": "2026-11-26T15:55:52.851Z",
-      "nextAttemptAt": "2026-12-26T15:55:58.487Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-27T12:11:21.848Z",
+      "nextAttemptAt": "2027-01-26T12:11:25.641Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "greenhouse:proton-9e830e6cdea2:77f15ee95424": {
@@ -42236,22 +42003,6 @@
       "attemptedAt": "2026-12-19T11:06:19.903Z",
       "nextAttemptAt": "2027-01-18T11:06:26.773Z",
       "attemptCount": 3,
-      "outcome": "captured"
-    },
-    "recruitee:climeworks-47b3e9a35b28:eac8c3e51e04": {
-      "provider": "recruitee",
-      "jobUrl": "https://climeworks.recruitee.com/o/procurement-intern-80-100",
-      "attemptedAt": "2026-12-18T02:12:28.836Z",
-      "nextAttemptAt": "2027-01-17T02:12:31.390Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
-    "recruitee:climeworks-a6c5439c4965:4b5895c1b09e": {
-      "provider": "recruitee",
-      "jobUrl": "https://climeworks.recruitee.com/o/intern-in-carbon-dioxide-removals-cdr-verification-80-100",
-      "attemptedAt": "2026-12-18T02:12:30.797Z",
-      "nextAttemptAt": "2027-01-17T02:12:31.390Z",
-      "attemptCount": 1,
       "outcome": "captured"
     },
     "recruitee:tether-4354a8bcbb17:0630d260063a": {

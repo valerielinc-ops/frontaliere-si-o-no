@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { jobsSeoSourceHtmlDigest } from '../build-plugins/shared/incrementalHtmlReuse.mjs';
 import { expiredCrossLocaleAliasTarget, mayNeedCrossLocaleAlias } from '../build-plugins/shared/expiredCrossLocaleAlias';
 
 const english = 'recycling-worker-example-lausanne';
@@ -38,5 +40,26 @@ describe('slug of one language registered under another in a wrong canton', () =
   it('refuses a destination whose town contradicts the recorded canton', () => {
     expect(target({ ...archive, canton: 'ZH' }).target).toBeNull();
     expect(target({ ...archive, location: 'Alzenau', canton: 'SG' }).target).toBeNull();
+  });
+});
+
+describe('reuse of an expired alias whose base route serves an active job', () => {
+  it('keeps the expired manifest hash when present and otherwise keys on the copied HTML', () => {
+    const emitter = readFileSync(new URL('../build-plugins/jobsSeoPagesPlugin.ts', import.meta.url), 'utf8');
+    const start = emitter.indexOf('let crossLocaleExpiredCount = 0;');
+    const end = emitter.indexOf('const crossLocaleExpiredReuse =', start);
+    const expiredAliasLoop = emitter.slice(start, end);
+    expect(expiredAliasLoop).toMatch(/let baseReuseHash = incrementalManifests\?\.get\(baseLocale\)\?\.getReuseHash\(\s*baseRoutePath,\s*'expired-soft-landing',\s*\) \?\? null;/);
+    expect(expiredAliasLoop.slice(expiredAliasLoop.indexOf('const crossLocaleExpiredReuseInput'))).toContain(
+      'sourceInputHash: (baseReuseHash ??= jobsSeoSourceHtmlDigest(baseHtml))',
+    );
+  });
+
+  it('changes the source key for changed active HTML and reuses it for the same page across builds', () => {
+    const activePage = (title: string, buildId: string) =>
+      `<meta name="ft-build-id" content="${buildId}"><main><h1>${title}</h1></main>`;
+    const original = jobsSeoSourceHtmlDigest(activePage('Collaborateur déchetterie', 'build-1'));
+    expect(jobsSeoSourceHtmlDigest(activePage('Collaborateur déchetterie', 'build-2'))).toBe(original);
+    expect(jobsSeoSourceHtmlDigest(activePage('Responsable déchetterie', 'build-2'))).not.toBe(original);
   });
 });

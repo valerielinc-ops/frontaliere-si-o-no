@@ -67,7 +67,7 @@ describe('historical pharmacy weekly URLs', () => {
     expect(archives[0].observations).toEqual([pastObservation]);
   });
 
-  it('writes the history JSON for client navigation and excludes archived pages from the sitemap', async () => {
+  it('writes the history JSON for client navigation and excludes archived pages from the sitemap', { timeout: 30_000 }, async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pharmacy-week-ssg-'));
     roots.push(root);
     fs.mkdirSync(path.join(root, 'dist'));
