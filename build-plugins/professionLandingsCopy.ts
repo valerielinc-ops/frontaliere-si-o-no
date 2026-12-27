@@ -1808,32 +1808,32 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
 
 export const PROFESSION_SPARSE_COPY = {
   it: {
-    guideTitle: (role: string) => `Lavoro come ${role} in Ticino: requisiti e stipendio`,
-    swissJobsSuffix: 'e posti in Svizzera',
+    metaTitle: (role: string) => `${role.charAt(0).toUpperCase()}${role.slice(1)} in Ticino: stipendio e requisiti`,
+    guideTitle: (role: string, swissJobs: boolean) => `Lavoro come ${role} in Ticino: ${swissJobs ? 'requisiti, stipendio e posti in Svizzera' : 'requisiti e stipendio'}`,
     switzerland: 'Posti in Svizzera fuori dal Ticino',
     graubunden: 'Offerte nei Grigioni',
     otherCantons: 'Offerte negli altri cantoni',
     employers: 'Datori ticinesi che hanno cercato di recente',
   },
   en: {
-    guideTitle: (role: string) => `${role.charAt(0).toUpperCase()}${role.slice(1)} in Ticino: job requirements and pay`,
-    swissJobsSuffix: 'and jobs in Switzerland',
+    metaTitle: (role: string) => `${role.charAt(0).toUpperCase()}${role.slice(1)} in Ticino: pay and requirements`,
+    guideTitle: (role: string, swissJobs: boolean) => `${role.charAt(0).toUpperCase()}${role.slice(1)} in Ticino: ${swissJobs ? 'requirements, pay and jobs in Switzerland' : 'job requirements and pay'}`,
     switzerland: 'Jobs in Switzerland outside Ticino',
     graubunden: 'Openings in Graubünden',
     otherCantons: 'Openings in other cantons',
     employers: 'Ticino employers that recruited recently',
   },
   de: {
-    guideTitle: (role: string) => `${role} im Tessin: Voraussetzungen und Lohn`,
-    swissJobsSuffix: 'und Stellen in der Schweiz',
+    metaTitle: (role: string) => `${role} im Tessin: Lohn und Berufszugang`,
+    guideTitle: (role: string, swissJobs: boolean) => `${role} im Tessin: ${swissJobs ? 'Voraussetzungen, Lohn und Stellen in der Schweiz' : 'Voraussetzungen und Lohn'}`,
     switzerland: 'Stellen in der Schweiz ausserhalb des Tessins',
     graubunden: 'Offene Stellen in Graubünden',
     otherCantons: 'Offene Stellen in anderen Kantonen',
     employers: 'Tessiner Arbeitgeber, die kürzlich Personal gesucht haben',
   },
   fr: {
-    guideTitle: (role: string) => `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : conditions et salaire`,
-    swissJobsSuffix: 'et emplois en Suisse',
+    metaTitle: (role: string) => `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : salaire`,
+    guideTitle: (role: string, swissJobs: boolean) => `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : ${swissJobs ? 'conditions, salaire et emplois en Suisse' : 'conditions et salaire'}`,
     switzerland: 'Emplois en Suisse hors du Tessin',
     graubunden: 'Offres dans les Grisons',
     otherCantons: 'Offres dans les autres cantons',
@@ -1866,10 +1866,12 @@ export function buildProfessionLandingCopy(
 
   return {
     title: displayCount === 0
-      ? `${sparseCopy.guideTitle(strings.role)}${snapshot.hasOutsideTicinoJobs ? ` ${sparseCopy.swissJobsSuffix}` : ''}`
+      ? sparseCopy.metaTitle(strings.role)
       : shell.titleTemplate(strings.role, displayCount),
     description: shell.descriptionTemplate(strings.role, facts.medianSalaryChf, displayCount),
-    h1: shell.h1Template(strings.role),
+    h1: displayCount === 0
+      ? sparseCopy.guideTitle(strings.role, snapshot.hasOutsideTicinoJobs ?? false)
+      : shell.h1Template(strings.role),
     lede: shell.ledeTemplate(strings, facts.medianSalaryChf, displayCount),
     denseLede: shell.denseLedeTemplate({
       role: strings.role,
