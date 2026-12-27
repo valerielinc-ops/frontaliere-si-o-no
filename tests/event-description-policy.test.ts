@@ -175,6 +175,19 @@ describe('event description publication policy', () => {
     };
     expect(publishedDescriptionsMatchRewriteCacheEntry(normalizedBundle, entry)).toBe(true);
 
+    const sourceOnlyFallback = applyDescriptionRewrite({ ...event, descriptionByLocale: undefined }, {
+      entries: {
+        [rewriteCacheKey(event.id, hash)]: {
+          ...entry,
+          descriptionByLocale: { ...descriptions, fr: '' },
+        },
+      },
+    });
+    expect(sourceOnlyFallback.description).toBeUndefined();
+    expect(sourceOnlyFallback.descriptionByLocale).toBeUndefined();
+    expect(sourceOnlyFallback.descriptionRewriteValidated).toBeUndefined();
+    expect(sourceOnlyFallback.descriptionNamesVerified).toBeUndefined();
+
     for (const promptVersion of ['event-description-rewrite-v1', 'event-description-rewrite-v2']) {
       const legacyEntry = { ...entry, promptVersion };
       const legacy = applyDescriptionRewrite(event, { entries: { [rewriteCacheKey(event.id, hash)]: legacyEntry } });
