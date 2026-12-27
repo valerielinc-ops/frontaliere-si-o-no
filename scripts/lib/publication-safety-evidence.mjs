@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { appendLogExcerpt } from './github-issue-creator.mjs';
+import { isInvokedDirectly } from './is-invoked-directly.mjs';
 
 const MAX_FAILURE_LINES = 10;
 
@@ -46,6 +46,6 @@ export function buildPublicationSafetyEvidence(prefix, suiteStatus, drainerStatu
   return output.join('\n\n');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   console.log(buildPublicationSafetyEvidence(...process.argv.slice(2)));
 }
