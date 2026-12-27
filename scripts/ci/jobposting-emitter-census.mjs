@@ -7,11 +7,11 @@ import ts from 'typescript';
  * declare JobPosting; list/hub surfaces call the linked-page builder.
  *
  * The seven build/runtime modules named by issue #10501 are joined by the
- * hydrated JobBoard component: it is a public JSON-LD path too, and its
- * source must use the same canonical builder as the static paths. Keeping the
- * runtime entry in this inventory makes that otherwise easy-to-miss path part
- * of the same source contract. The archive wrapper is registered as well so
- * its closed-offer schema remains canonical-builder-backed.
+ * hydrated JobBoard detail (services/jobs/jobDetailRuntime.ts): it is a public
+ * JSON-LD path too, and its source must use the same canonical builder as the
+ * static paths. Keeping the runtime entry in this inventory makes that otherwise
+ * easy-to-miss path part of the same source contract. The archive wrapper is
+ * registered as well so its closed-offer schema remains canonical-builder-backed.
  */
 export const JOBPOSTING_EMITTER_MANIFEST_VERSION = 3;
 
@@ -102,7 +102,7 @@ export const JOBPOSTING_EMITTER_MANIFEST = Object.freeze({
     ),
     emitter(
       'job-board-runtime',
-      'components/community/JobBoard.tsx',
+      'services/jobs/jobDetailRuntime.ts',
       ['buildJobPostingSchema'],
       ['active', 'list', 'hub', 'runtime'],
       'runtime',

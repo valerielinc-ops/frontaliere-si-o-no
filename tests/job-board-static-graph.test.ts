@@ -15,6 +15,11 @@ const FORBIDDEN: Record<string, string> = {
   'pdf-lib': '500 KB, needed only to build the postal packet on the review page',
   'services/assistedApplicationReviewService.ts': 'carries pdf-lib; the token reader has its own module',
   'services/employerBrands.ts': '190 KB of copy for seven company pages; useEmployerBrand loads it',
+  'services/jobs/jobDetailRuntime.ts': 'only an open ad needs it; useJobDetailRuntime loads it',
+  'build-plugins/shared/jobPostingSchema.ts': 'the JobPosting builder of an open ad, with its address tables',
+  'build-plugins/shared/jobPostingFaq.ts': 'the FAQ of an open ad',
+  'build-plugins/shared/postalCodes.ts': 'normalizes 4,000 localities as soon as it is imported',
+  'data/borderCrossings.ts': 'the crossings listed beside an open ad',
 };
 
 function resolveFile(specifier: string, from: string): string | null {
@@ -70,6 +75,7 @@ describe('static import graph of JobBoard', () => {
     expect(graph.files).toBeGreaterThan(300);
     expect(graph.reached.has('services/assistedApplicationReviewToken.ts')).toBe(true);
     expect(graph.reached.has('hooks/useEmployerBrand.ts')).toBe(true);
+    expect(graph.reached.has('hooks/useJobDetailRuntime.ts')).toBe(true);
   });
 
   it.each(Object.entries(FORBIDDEN))('does not reach %s', (target, why) => {

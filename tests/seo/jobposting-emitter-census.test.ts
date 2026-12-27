@@ -39,7 +39,7 @@ describe('public JobPosting emitter census', () => {
   it('keeps the hydrated JobBoard address tuple aligned with static output', () => {
     // Both paths hand the canonical builder the source street/CAP and internal
     // provenance; one shared resolver applies the same-city enrichment (#9108).
-    const jobBoardSource = readFileSync('components/community/JobBoard.tsx', 'utf8');
+    const jobBoardSource = readFileSync('services/jobs/jobDetailRuntime.ts', 'utf8');
     expect(jobBoardSource).toContain("const postalCode = String(job.postalCode || '').trim();");
     expect(jobBoardSource).toContain("streetAddress: isValidAddr(rawStreet) ? rawStreet : ''");
     expect(jobBoardSource).not.toMatch(/resolveJobPostingPostalCode\(/);
