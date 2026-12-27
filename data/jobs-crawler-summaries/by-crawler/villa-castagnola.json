@@ -1,7 +1,7 @@
 {
   "key": "villa-castagnola",
   "label": "Grand Hotel Villa Castagnola",
-  "generatedAt": "2026-12-26T21:10:33.974Z",
+  "generatedAt": "2026-12-27T09:13:16.831Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4003,
-  "avgDurationMs": 4003,
+  "durationMs": 4545,
+  "avgDurationMs": 4545,
   "durationHistory": [
-    4003
+    4545
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=cc822222db47349f#:~:text=Concierge%20notturno%20%2F%20Night%20Auditor%2050%25",
       "source": "villa-castagnola-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T21:10:30.673Z",
+      "crawledAt": "2026-12-27T09:13:13.066Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:10:30.673Z",
+      "validThrough": "2027-03-21T09:13:13.066Z",
       "firstSeenAt": "2026-12-20T09:17:33.695Z",
       "category": "hospitality",
       "experienceLevel": "junior",
@@ -69,5 +69,5 @@
       }
     }
   ],
-  "codeCommit": "577f31d3fde0c65f603d6fcba70c84c014c76394"
+  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
 }

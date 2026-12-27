@@ -1,78 +1,8 @@
 {
   "crawlerKey": "chopard",
-  "assembledAt": "2026-12-26T21:09:51.442Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T09:12:16.357Z",
+  "runId": "179836201829972700",
   "jobs": [
-    {
-      "id": "chopard-cc64eb02f9cf",
-      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
-      "slugByLocale": {
-        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
-        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
-        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
-        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "Constructeur Mouvements (H/F/D)",
-      "titleByLocale": {
-        "it": "Constructeur Mouvements (f/m/d)",
-        "en": "Manufacturer Movements (M/F/D)",
-        "de": "Hersteller Uhrwerke (M/W/D)",
-        "fr": "Constructeur Mouvements (H/F/D)"
-      },
-      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
-      "descriptionByLocale": {
-        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
-        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
-        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
-        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
-      },
-      "location": "Fleurier",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.865Z",
-      "addressLocality": "Fleurier",
-      "addressRegion": "Genève",
-      "streetAddress": "Fleurier",
-      "postalCode": "",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06",
-      "postedDate": "2026-10-06",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
-      "jobReqId": "2644",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-10-07T09:23:31.807Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:09:40.865Z",
-      "validThroughSource": "last-observed-window"
-    },
     {
       "id": "chopard-cbc25eff9178",
       "slug": "assistente-esecutivo-di-comunicazione-m-f-chopard-meyrin",
@@ -104,7 +34,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2607?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.865Z",
+      "crawledAt": "2026-12-27T09:12:02.302Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -160,91 +90,77 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:09:40.865Z",
+      "validThrough": "2027-01-26T09:12:02.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "chopard-80b28dd23a0d",
-      "slug": "apprentice-clothes-machine-cfc-watchmaker-macchine-di-lucidatura-chopard-meyrin",
+      "id": "chopard-cc64eb02f9cf",
+      "slug": "constructeur-mouvements-h-f-d-chopard-fleurier",
       "slugByLocale": {
-        "it": "apprentice-clothes-machine-cfc-watchmaker-macchine-di-lucidatura-chopard-meyrin",
-        "en": "apprentice-clothes-machine-cfc-watchmaker-polishing-machines-chopard-meyrin",
-        "de": "auszubildende-bekleidungsmaschine-cfc-uhrmacher-poliermaschinen-chopard-meyrin",
-        "fr": "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
+        "it": "constructeur-mouvements-h-f-d-chopard-fleurier",
+        "en": "manufacturer-movements-m-f-d-chopard-fleurier",
+        "de": "hersteller-uhrwerke-m-w-d-chopard-fleurier",
+        "fr": "constructeur-mouvements-h-f-d-chopard-fleurier"
       },
       "company": "Chopard",
       "companyKey": "chopard",
       "companyDomain": "chopard.com",
-      "title": "Apprenti(e) Termineur(euse) en Habillage Horloger CFC (Métiers du polissage)",
+      "title": "Constructeur Mouvements (H/F/D)",
       "titleByLocale": {
-        "it": "Apprentice Clothes machine CFC Watchmaker (macchine di lucidatura)",
-        "en": "Apprentice Clothes machine CFC Watchmaker (polishing machines)",
-        "de": "Auszubildende Bekleidungsmaschine CFC Uhrmacher (Poliermaschinen)",
-        "fr": "Apprenti(e) Termineur(euse) en Habillage Horloger CFC (Métiers du polissage)"
+        "it": "Constructeur Mouvements (f/m/d)",
+        "en": "Manufacturer Movements (M/F/D)",
+        "de": "Hersteller Uhrwerke (M/W/D)",
+        "fr": "Constructeur Mouvements (H/F/D)"
       },
-      "description": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Vous êtes habile, patient(e) et avez un très bon sens esthétique. Vous êtes amené(e) à effectuer des opérations de terminaison telles que polissage et avivage sur les différentes pièces d'une montre ou d'un bijou pour leur donner leur aspect esthétique final. \n• Vos responsabilités majeures Réaliser des opérations manuelles de préparation et de finition de surface telles que bouchonnage/perlage, satinage, polissage, avivage, etc. Réaliser des opérations simples de préparation de surface à l'aide de machines CNC de terminaison et sur différents matériaux : or jaune, or rouge, or gris, platine, acier, titane, laiton, etc. Effectuer le contrôle esthétique de ses réalisations Participer à la réalisation et l'évaluation des processus, ce qui permet d'être innovant et de se développer continuellement Concevoir et réaliser des outillages et des posages Des vidéos de présentation du métier sont disponibles en cliquant sur les liens suivants : http://www.lemanbleu.ch/replay/video.html?VideoID=44242 Artisan en polissage de montres - Rodeline | Chopard®",
+      "description": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation.",
       "descriptionByLocale": {
-        "it": "Informazioni importanti in anticipo Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento? Sei esperto, paziente e hai un buon senso estetico. È necessario eseguire operazioni di finitura come lucidatura e avivage sulle diverse parti di un orologio o gioiello per dare loro il loro aspetto estetico finale.\n• Le vostre principali responsabilità Eseguire la preparazione manuale della superficie e le operazioni di finitura come tappatura / guida, raso, lucidatura, vibrante, ecc. Eseguire semplici operazioni di preparazione della superficie utilizzando macchine di terminazione CNC e materiali diversi: oro giallo, oro rosso, oro grigio, platino, acciaio, titanio, ottone, ecc. Eseguire il controllo estetico delle sue realizzazioni Partecipare alla realizzazione e alla valutazione dei processi, che permette di essere innovativi e di sviluppare continuamente strumenti di progettazione e realizzazione e positing Una presentazione video del mestiere è disponibile cliccando sul seguente link: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
-        "en": "Important information in advance Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training? You are skilled, patient and have a very good aesthetic sense. You are required to perform finishing operations such as polishing and avivage on the different parts of a watch or jewel to give them their final aesthetic appearance.\n• Your major responsibilities Carry out manual surface preparation and finishing operations such as capping/drilling, satining, polishing, vibrating, etc. Perform simple surface preparation operations using CNC termination machines and different materials: yellow gold, red gold, grey gold, platinum, steel, titanium, brass, etc. Performing aesthetic control of its achievements Participate in the realization and evaluation of processes, which allows to be innovative and to continually develop Design and realize tools and positing A video presentation of the trade is available by clicking on the following link: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
-        "de": "Wichtige Informationen im Voraus Kommunikationen über die Nachverfolgung Ihrer Datei sind im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung? Sie sind geschickt, geduldig und haben einen sehr guten ästhetischen Sinn. Sie müssen Finishing-Operationen wie Polieren und Avivage an den verschiedenen Teilen einer Uhr oder eines Juwels durchführen, um ihnen ihr endgültiges ästhetisches Aussehen zu verleihen.\n• Ihre Hauptaufgaben Führen Sie manuelle Oberflächenvorbereitungs- und Endbearbeitungsoperationen wie Kappen / Bohren, Satinieren, Polieren, Vibrieren usw. durch. Führen Sie einfache Oberflächenvorbereitungsoperationen mit CNC-Terminierungsmaschinen und verschiedenen Materialien durch: Gelbgold, Rotgold, Graugold, Platin, Stahl, Titan, Messing usw. Ästhetische Kontrolle seiner Leistungen Beteiligen Sie sich an der Realisierung und Bewertung von Prozessen, die es ermöglichen, innovativ zu sein und das Design und die Realisierung von Werkzeugen kontinuierlich zu entwickeln und zu postulieren Eine Videopräsentation des Handels ist verfügbar, indem Sie auf den folgenden Link klicken: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
-        "fr": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Vous êtes habile, patient(e) et avez un très bon sens esthétique. Vous êtes amené(e) à effectuer des opérations de terminaison telles que polissage et avivage sur les différentes pièces d'une montre ou d'un bijou pour leur donner leur aspect esthétique final. \n• Vos responsabilités majeures Réaliser des opérations manuelles de préparation et de finition de surface telles que bouchonnage/perlage, satinage, polissage, avivage, etc. Réaliser des opérations simples de préparation de surface à l'aide de machines CNC de terminaison et sur différents matériaux : or jaune, or rouge, or gris, platine, acier, titane, laiton, etc. Effectuer le contrôle esthétique de ses réalisations Participer à la réalisation et l'évaluation des processus, ce qui permet d'être innovant et de se développer continuellement Concevoir et réaliser des outillages et des posages Des vidéos de présentation du métier sont disponibles en cliquant sur les liens suivants : http://www.lemanbleu.ch/replay/video.html?VideoID=44242 Artisan en polissage de montres - Rodeline | Chopard®"
+        "it": "La tua missione Sviluppare movimenti di orologi al fine di tradurli in documentazione e piani per consentire loro di essere realizzati, in conformità con i processi SQS in vigore.\n• Costruire e sviluppare calibri di orologi meccanici e moduli aggiuntivi. Eseguire calcoli operativi e simulazioni. Stabilire, monitorare e gestire i file di piano. Partecipate allo sviluppo dei prodotti fino alla loro produzione. Miglioramento tecnico dei nostri calibri esistenti. Partecipa a varie fasi di sviluppo e collabora con i vari dipartimenti interessati. Scrivi report e report di stato.",
+        "en": "Your mission To develop watch movements in order to translate them into documentation and plans to enable them to be realized, in accordance with the SQS processes in force.\n• Your major responsibilities Build and develop mechanical watch calibres and additional modules. Perform operating calculations and simulations. Establish, track and manage plan files. Participate in the development of products until they are put into production. Make technical improvements on our existing calibres. Participate in various stages of development and collaborate with the various departments concerned. Write reports and status reports.",
+        "de": "Deine Mission Entwicklung von Uhrwerken, um sie in Dokumentationen und Pläne zu übersetzen, damit sie gemäß den geltenden SQS-Prozessen realisiert werden können.\n• Ihre Hauptaufgaben Bauen und entwickeln mechanische Uhrenkaliber und zusätzliche Module. Durchführung von Betriebsberechnungen und Simulationen. Erstellen, verfolgen und verwalten Sie Plandateien. Beteiligen Sie sich an der Entwicklung von Produkten, bis sie in Produktion gehen. Führen Sie technische Verbesserungen an unseren vorhandenen Kalibern durch. Beteiligen Sie sich an verschiedenen Entwicklungsphasen und arbeiten Sie mit den verschiedenen betroffenen Abteilungen zusammen. Schreiben Sie Berichte und Statusberichte.",
+        "fr": "Votre mission Développer des mouvements horlogers afin de les concrétiser en documentation et plans pour permettre leur réalisation, dans le respect des processus SQS en vigueur. \n• Vos responsabilités majeures Construire et développer des calibres horlogers mécaniques et modules additionnels. Réaliser des calculs de fonctionnement et des simulations. Etablir les dossiers de plans, en assurer le suivi et la gestion des modifications. Participer à la mise au point des produits jusqu'à leur mise en production. Réaliser les améliorations techniques sur nos calibres existants. Participer aux différentes phases de développements et collaborer avec les divers départements concernés. Rédiger les rapports et compte-rendu de situation."
       },
-      "location": "Meyrin",
+      "location": "Fleurier",
       "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.863Z",
-      "addressLocality": "Meyrin",
+      "crawledAt": "2026-12-27T09:12:02.301Z",
+      "addressLocality": "Fleurier",
       "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
+      "streetAddress": "Fleurier",
+      "postalCode": "",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Produzione / Manifattura",
+      "category": "Amministrazione",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "intern",
+      "experienceLevel": "mid",
       "sector": "Orologeria / Gioielleria",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-10-13",
-      "postedDate": "2026-10-13",
+      "datePosted": "2026-10-06",
+      "postedDate": "2026-10-06",
       "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
-      "jobReqId": "2584",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2644?c=chopard&lang=en-US",
+      "jobReqId": "2644",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
-        ],
-        "en": [
-          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
-        ],
-        "de": [
-          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-10-13T21:17:23.966Z",
-      "salaryMin": 7200,
-      "salaryMax": 21500,
+      "firstSeenAt": "2026-10-07T09:23:31.807Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 7200,
-          "maxValue": 21500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:09:40.863Z",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-26T09:12:02.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +194,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2583?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.863Z",
+      "crawledAt": "2026-12-27T09:12:02.294Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -328,85 +244,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:09:40.863Z",
+      "validThrough": "2027-01-26T09:12:02.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "chopard-40b35ab83eb5",
-      "slug": "responsabile-fiscale-senior-m-f-chopard-meyrin",
+      "id": "chopard-80b28dd23a0d",
+      "slug": "apprentice-clothes-machine-cfc-watchmaker-macchine-di-lucidatura-chopard-meyrin",
       "slugByLocale": {
-        "it": "responsabile-fiscale-senior-m-f-chopard-meyrin",
-        "en": "senior-tax-manager-h-f-chopard-meyrin",
-        "de": "senior-tax-manager-h-f-chopard-meyrin",
-        "fr": "senior-tax-manager-h-f-chopard-meyrin"
+        "it": "apprentice-clothes-machine-cfc-watchmaker-macchine-di-lucidatura-chopard-meyrin",
+        "en": "apprentice-clothes-machine-cfc-watchmaker-polishing-machines-chopard-meyrin",
+        "de": "auszubildende-bekleidungsmaschine-cfc-uhrmacher-poliermaschinen-chopard-meyrin",
+        "fr": "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
       },
       "company": "Chopard",
       "companyKey": "chopard",
       "companyDomain": "chopard.com",
-      "title": "Senior Tax Manager (H/F)",
+      "title": "Apprenti(e) Termineur(euse) en Habillage Horloger CFC (Métiers du polissage)",
       "titleByLocale": {
-        "it": "Responsabile fiscale senior (M/F)",
-        "en": "Senior Tax Manager (M/F)",
-        "de": "Senior Tax Manager (M/W)",
-        "fr": "Senior Tax Manager (H/F)"
+        "it": "Apprentice Clothes machine CFC Watchmaker (macchine di lucidatura)",
+        "en": "Apprentice Clothes machine CFC Watchmaker (polishing machines)",
+        "de": "Auszubildende Bekleidungsmaschine CFC Uhrmacher (Poliermaschinen)",
+        "fr": "Apprenti(e) Termineur(euse) en Habillage Horloger CFC (Métiers du polissage)"
       },
-      "description": "Mission du poste Nous cherchons un candidat motivé à assumer la responsabilité des aspects fiscaux du groupe Chopard tant pour la fiscalité directe, la problématique des prix de transfert et la fiscalité indirecte (TVA, retenues à la source), soit en assumant la tâche en interne soit en collaborant avec divers consultants externes auxquels nous faisons appel sur le sujet. Tâches principales Elaboration et mise en place de la stratégie fiscale pour le groupe dans son ensemble, analyse, planification et suivi de l’activité de compliance fiscale du groupe Maintenance et mise à jour de la politique des prix de transfert pour le groupe Chopard en s’assurant de la validité de la création de chaine de valeur pour le groupe. Surveillance des évolutions législatives en matière de prix de transfert tant au niveau OCDE que par juridictions concernées. Collaboration avec les consultants afin de coordonner la préparation annuelle de la documentation prix de transfert selon les exigences légales (Master file et Local files) et identifier les pays qui rentrent dans le champ d’application en matière d’obligation de documentation. Gérer les aspects de reporting spécifiques liés aux exigences OCDE, UE et Suisse tels que CBCR et/ou PCBCR reports, DAC(6), DAC (7) etc... BEPS Pillar 2 : planifier, coordonner et mise en place des procédures de collection et de consolidation des données suivi de leur validation. Préparation du reporting (incluant tax packs, calcul des impôts différés) nécessaire aux calculs de l’impôt minimum global et des exemptions applicables (Safe harbour). S’assurer de l’implémentation et de l’exécution des obligations déclaratives et de compliance pour BEPS P2 (enregistrement local, Global Information Return, déclarations locales) Assistance aux diverses entités du groupe dans le cadre des contrôles fiscaux locaux et coordination des intervenants externes sur le dossier Etablissement des déclarations fiscales des entités suisses ayant leur sièges ou succursales dans divers cantons et revue des déclarations fiscales des filiales étrangères en lien avec les équipes locales Gestion des formalités fiscales liées aux distributions de dividende au sein du groupe (formulaires relatifs à l’impôt anticipé et récupération d’impôts étrangers à la source) Assistance aux diverses entités du groupe pour les questions de fiscalité indirecte (TVA, retenues à la source) en collaboration avec nos consultants sur le sujet Maintien d’une veille fiscale pour tous les pays concernés par le groupe Chopard pour les impôts directs et indirects afin de pouvoir anticiper toute modification de réglementation pouvant impacter les obligations de compliance globales et/ou locales Etre le référent spécialiste pour toutes questions fiscales relatives à l’opérationnel en lien avec le business Tâches spécifiques Participation à des missions d’audit interne pour s’assurer de la compliance fiscale de l’entité concernée Contribution à des échanges sur les optimisations des taxes indirectes telles que TVA et droit de douanes avec les personnes en charges en interne et des consultants externes Support fiscal en lien avec des projets de restructurations, transfert d’actifs ou autres",
+      "description": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Vous êtes habile, patient(e) et avez un très bon sens esthétique. Vous êtes amené(e) à effectuer des opérations de terminaison telles que polissage et avivage sur les différentes pièces d'une montre ou d'un bijou pour leur donner leur aspect esthétique final. \n• Vos responsabilités majeures Réaliser des opérations manuelles de préparation et de finition de surface telles que bouchonnage/perlage, satinage, polissage, avivage, etc. Réaliser des opérations simples de préparation de surface à l'aide de machines CNC de terminaison et sur différents matériaux : or jaune, or rouge, or gris, platine, acier, titane, laiton, etc. Effectuer le contrôle esthétique de ses réalisations Participer à la réalisation et l'évaluation des processus, ce qui permet d'être innovant et de se développer continuellement Concevoir et réaliser des outillages et des posages Des vidéos de présentation du métier sont disponibles en cliquant sur les liens suivants : http://www.lemanbleu.ch/replay/video.html?VideoID=44242 Artisan en polissage de montres - Rodeline | Chopard®",
       "descriptionByLocale": {
-        "it": "Missione post\n• Stiamo cercando un candidato motivato ad assumerci la responsabilità per gli aspetti fiscali del Gruppo Chopard, sia per la tassazione diretta, il trasferimento dei prezzi e la tassazione indiretta (VAT, ritenuta fiscale), sia assumendo il compito internamente che collaborando con vari consulenti esterni sull'argomento. Sviluppo e attuazione della strategia fiscale per il gruppo nel suo complesso, analisi, pianificazione e monitoraggio dell'attività di compliance fiscale del Gruppo di Manutenzione e aggiornamento della politica di trasferimento dei prezzi per il Gruppo Chopard assicurando la validità della creazione di catena di valore per il gruppo. Monitoraggio degli sviluppi legislativi in materia di prezzi di trasferimento sia nell'OCSE che nelle competenze pertinenti. Collaborazione con i consulenti per coordinare la preparazione annuale della documentazione dei prezzi di trasferimento secondo i requisiti legali (file Master e file locali) e identificare i paesi che rientrano nel campo di applicazione dei requisiti di documentazione. Gestisci specifici aspetti di reportistica relativi ai requisiti OCSE, UE e Svizzera, quali i rapporti CBCR e/o PCBCR, DAC(6), DAC (7) ecc. BEPS Pillar 2: pianificazione, coordinamento e attuazione delle procedure di raccolta e consolidamento dei dati seguite dalla loro convalida. Preparazione della segnalazione (comprese le imposte, il calcolo delle imposte differite) necessaria per il calcolo dell'imposta minima generale e le esenzioni applicabili (Porto di Sicurezza). Assicurare l'attuazione e l'applicazione degli obblighi di reporting e di conformità per BEPS P2 (registrazione locale, Global Information Return, dichiarazioni locali) Assistenza alle varie entità del gruppo nel quadro dei controlli fiscali locali e del coordinamento delle parti interessate esterne sul file Preparazione dei rendimenti fiscali delle entità svizzere con la loro sede o filiali in vari Cantoni e revisione dei rendimenti fiscali delle affiliate estere in relazione alle squadre locali Gestione delle formalità fiscali relative alle distribuzioni dividendi all'interno del gruppo (forme relative alla tassa di anticipo e al recupero delle imposte estere alla fonte) Assistenza ai diversi enti del gruppo in materia fiscale indiretta (VAT, ritenuta alla fonte) in collaborazione con i nostri consulenti sul tema Manutenzione di un orologio fiscale per tutti i paesi interessati dal gruppo Chopard per imposte dirette e indirette al fine di anticipare eventuali modifiche normative che possono incidere sugli obblighi globali e/o di conformità locali Essere lo specialista in tutte le questioni fiscali relative all'operazione in relazione al business Compiti specifici Partecipazione in missioni di audit interno per garantire la conformità fiscale dell'ente interessato Contributo agli scambi sulle ottimizzazioni delle imposte indirette quali IVA e legge doganale con persone in-house e consulenti esterni Supporto fiscale in relazione a progetti di ristrutturazione, trasferimento di beni o altro",
-        "en": "Post mission We are looking for a motivated candidate to take responsibility for the tax aspects of the Chopard Group, both for direct taxation, transfer pricing and indirect taxation (VAT, withholding tax), either by taking on the task internally or by collaborating with various external consultants on the subject. Main tasks Development and implementation of the tax strategy for the group as a whole, analysis, planning and monitoring of the fiscal compliance activity of the Maintenance Group and updating of the transfer pricing policy for the Chopard Group by ensuring the validity of the creation of value chain for the group. Monitoring of legislative developments in transfer pricing at both OECD and relevant jurisdictions. Collaboration with consultants to coordinate the annual preparation of transfer pricing documentation according to legal requirements (Master file and Local files) and identify countries that fall within the scope of documentation requirements. Manage specific reporting aspects related to OECD, EU and Switzerland requirements such as CBCR and/or PCBCR reports, DAC(6), DAC (7) etc. BEPS Pillar 2: planning, coordinating and implementing data collection and consolidation procedures followed by their validation. Preparation of the reporting (including tax packs, calculation of deferred taxes) necessary for the calculation of the overall minimum tax and the applicable exemptions (Safe Harbour). Ensure implementation and enforcement of reporting and compliance obligations for BEPS P2 (local registration, Global Information Return, local declarations) Assistance to the various entities of the group in the framework of local tax controls and coordination of external stakeholders on the file Preparation of tax returns of Swiss entities with their headquarters or branches in various cantons and review of tax returns of foreign affiliates in connection with local teams Management of tax formalities related to dividend distributions within the group (forms relating to advance tax and recovery of foreign taxes at source) Assistance to the various entities of the group on indirect tax matters (VAT, withholding tax) in collaboration with our consultants on the topic Maintenance of a tax watch for all the countries concerned by the Chopard group for direct and indirect taxes in order to anticipate any regulatory changes that may impact overall and/or local compliance obligations Be the specialist in all tax matters related to the operation in connection with the business Specific tasks Participation in internal audit missions to ensure the tax compliance of the entity concerned Contribution to exchanges on the optimizations of indirect taxes such as VAT and customs law with in-house expense persons and external consultants Tax support in connection with restructuring projects, transfer of assets or other",
-        "de": "Nachmission Wir suchen einen motivierten Kandidaten, der die Verantwortung für die steuerlichen Aspekte der Chopard-Gruppe sowohl für die direkte Besteuerung, die Verrechnungspreise als auch für die indirekte Besteuerung (MwSt., Quellensteuer) übernimmt, indem er die Aufgabe intern übernimmt oder mit verschiedenen externen Beratern zu diesem Thema zusammenarbeitet. Hauptaufgaben Entwicklung und Umsetzung der Steuerstrategie für den Konzern als Ganzes, Analyse, Planung und Überwachung der Fiskal-Compliance-Aktivitäten der Maintenance-Gruppe und Aktualisierung der Verrechnungspreispolitik für die Chopard-Gruppe durch Gewährleistung der Gültigkeit der Schaffung einer Wertschöpfungskette für den Konzern. Überwachung der rechtlichen Entwicklungen bei den Verrechnungspreisen sowohl in der OECD als auch in den relevanten Rechtsordnungen. Zusammenarbeit mit Beratern, um die jährliche Erstellung der Verrechnungspreisdokumentation nach den gesetzlichen\n• Anforderungen (Master File und Local Files) zu koordinieren und Länder zu identifizieren, die unter die Dokumentationspflicht fallen. Verwalten Sie spezifische Berichtsaspekte im Zusammenhang mit OECD-, EU- und Schweiz-\n• Anforderungen wie CBCR- und/oder PCBCR-Berichte, DAC(6), DAC (7) usw. BEPS Säule 2: Planung, Koordinierung und Implementierung von Datenerhebungs- und Konsolidierungsverfahren, gefolgt von ihrer Validierung. Vorbereitung der Berichterstattung (einschließlich Steuerpakete, Berechnung der latenten Steuern), die für die Berechnung der gesamten Mindeststeuer und der anwendbaren Befreiungen (Safe Harbour) erforderlich sind. Umsetzung und Durchsetzung der Berichts- und Compliance-Pflichten für BEPS P2 (lokale Registrierung, Global Information Return, lokale Erklärungen) Unterstützung der verschiedenen Einheiten der Gruppe im Rahmen der lokalen Steuerkontrollen und Koordination externer Stakeholder in der Datei Vorbereitung der Steuererklärungen von Schweizer Einheiten mit Sitz oder Zweigniederlassungen in verschiedenen Kantonen und Überprüfung der Steuererklärungen von ausländischen Tochtergesellschaften im Zusammenhang mit lokalen Teams Management der Steuerformalitäten im Zusammenhang mit Dividendenausschüttungen innerhalb der Gruppe (Formulare betreffend Voraussteuer und Einziehung ausländischer Steuern an der Quelle) Unterstützung der verschiedenen Einheiten der Gruppe in indirekten Steuerangelegenheiten (MwSt., Quellensteuer) in Zusammenarbeit mit unseren Beratern zum Thema Wartung einer Steuerwache für alle von der Chopard-Gruppe betroffenen Länder für direkte und indirekte Steuern, um regulatorische Änderungen zu antizipieren, die sich auf die allgemeinen und / oder lokalen Compliance-Pflichten auswirken können Spezialist für alle Steuerfragen im Zusammenhang mit der Operation im Zusammenhang mit den geschäftsspezifischen\n• Aufgaben Teilnahme an internen Auditmissionen zur Sicherstellung der Steuerkonformität des betreffenden Unternehmens Beitrag zum Austausch über die Optimierung indirekter Steuern wie Mehrwertsteuer und Zollrecht mit internen Aufwandspersonen und externen Beratern Steuerliche Unterstützung im Zusammenhang mit Restrukturierungsprojekten, Übertragung von Vermögenswerten oder anderen",
-        "fr": "Mission du poste Nous cherchons un candidat motivé à assumer la responsabilité des aspects fiscaux du groupe Chopard tant pour la fiscalité directe, la problématique des prix de transfert et la fiscalité indirecte (TVA, retenues à la source), soit en assumant la tâche en interne soit en collaborant avec divers consultants externes auxquels nous faisons appel sur le sujet. Tâches principales Elaboration et mise en place de la stratégie fiscale pour le groupe dans son ensemble, analyse, planification et suivi de l’activité de compliance fiscale du groupe Maintenance et mise à jour de la politique des prix de transfert pour le groupe Chopard en s’assurant de la validité de la création de chaine de valeur pour le groupe. Surveillance des évolutions législatives en matière de prix de transfert tant au niveau OCDE que par juridictions concernées. Collaboration avec les consultants afin de coordonner la préparation annuelle de la documentation prix de transfert selon les exigences légales (Master file et Local files) et identifier les pays qui rentrent dans le champ d’application en matière d’obligation de documentation. Gérer les aspects de reporting spécifiques liés aux exigences OCDE, UE et Suisse tels que CBCR et/ou PCBCR reports, DAC(6), DAC (7) etc... BEPS Pillar 2 : planifier, coordonner et mise en place des procédures de collection et de consolidation des données suivi de leur validation. Préparation du reporting (incluant tax packs, calcul des impôts différés) nécessaire aux calculs de l’impôt minimum global et des exemptions applicables (Safe harbour). S’assurer de l’implémentation et de l’exécution des obligations déclaratives et de compliance pour BEPS P2 (enregistrement local, Global Information Return, déclarations locales) Assistance aux diverses entités du groupe dans le cadre des contrôles fiscaux locaux et coordination des intervenants externes sur le dossier Etablissement des déclarations fiscales des entités suisses ayant leur sièges ou succursales dans divers cantons et revue des déclarations fiscales des filiales étrangères en lien avec les équipes locales Gestion des formalités fiscales liées aux distributions de dividende au sein du groupe (formulaires relatifs à l’impôt anticipé et récupération d’impôts étrangers à la source) Assistance aux diverses entités du groupe pour les questions de fiscalité indirecte (TVA, retenues à la source) en collaboration avec nos consultants sur le sujet Maintien d’une veille fiscale pour tous les pays concernés par le groupe Chopard pour les impôts directs et indirects afin de pouvoir anticiper toute modification de réglementation pouvant impacter les obligations de compliance globales et/ou locales Etre le référent spécialiste pour toutes questions fiscales relatives à l’opérationnel en lien avec le business Tâches spécifiques Participation à des missions d’audit interne pour s’assurer de la compliance fiscale de l’entité concernée Contribution à des échanges sur les optimisations des taxes indirectes telles que TVA et droit de douanes avec les personnes en charges en interne et des consultants externes Support fiscal en lien avec des projets de restructurations, transfert d’actifs ou autres"
+        "it": "Informazioni importanti in anticipo Le comunicazioni relative al follow-up del file sono essenzialmente via e-mail. Pertanto, vi chiediamo di controllare regolarmente la vostra casella di posta e qualsiasi posta indesiderata. Le domande saranno ricevute fino al 15.03.2027 e il processo di reclutamento terminerà alla fine del maggio 2027. Stai cercando un allenamento? Sei esperto, paziente e hai un buon senso estetico. È necessario eseguire operazioni di finitura come lucidatura e avivage sulle diverse parti di un orologio o gioiello per dare loro il loro aspetto estetico finale.\n• Le vostre principali responsabilità Eseguire la preparazione manuale della superficie e le operazioni di finitura come tappatura / guida, raso, lucidatura, vibrante, ecc. Eseguire semplici operazioni di preparazione della superficie utilizzando macchine di terminazione CNC e materiali diversi: oro giallo, oro rosso, oro grigio, platino, acciaio, titanio, ottone, ecc. Eseguire il controllo estetico delle sue realizzazioni Partecipare alla realizzazione e alla valutazione dei processi, che permette di essere innovativi e di sviluppare continuamente strumenti di progettazione e realizzazione e positing Una presentazione video del mestiere è disponibile cliccando sul seguente link: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
+        "en": "Important information in advance Communications regarding the follow-up of your file are essentially via email. Therefore, we ask you to check your inbox and any unwanted mail regularly. Applications will be received until 15.03.2027 and the recruitment process will end at the end of May 2027. Are you looking for training? You are skilled, patient and have a very good aesthetic sense. You are required to perform finishing operations such as polishing and avivage on the different parts of a watch or jewel to give them their final aesthetic appearance.\n• Your major responsibilities Carry out manual surface preparation and finishing operations such as capping/drilling, satining, polishing, vibrating, etc. Perform simple surface preparation operations using CNC termination machines and different materials: yellow gold, red gold, grey gold, platinum, steel, titanium, brass, etc. Performing aesthetic control of its achievements Participate in the realization and evaluation of processes, which allows to be innovative and to continually develop Design and realize tools and positing A video presentation of the trade is available by clicking on the following link: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
+        "de": "Wichtige Informationen im Voraus Kommunikationen über die Nachverfolgung Ihrer Datei sind im Wesentlichen per E-Mail. Daher bitten wir Sie, Ihren Posteingang und unerwünschte Post regelmäßig zu überprüfen. Bewerbungen gehen bis zum 15.03.2027 ein und das Rekrutierungsverfahren endet Ende Mai 2027. Suchen Sie eine Ausbildung? Sie sind geschickt, geduldig und haben einen sehr guten ästhetischen Sinn. Sie müssen Finishing-Operationen wie Polieren und Avivage an den verschiedenen Teilen einer Uhr oder eines Juwels durchführen, um ihnen ihr endgültiges ästhetisches Aussehen zu verleihen.\n• Ihre Hauptaufgaben Führen Sie manuelle Oberflächenvorbereitungs- und Endbearbeitungsoperationen wie Kappen / Bohren, Satinieren, Polieren, Vibrieren usw. durch. Führen Sie einfache Oberflächenvorbereitungsoperationen mit CNC-Terminierungsmaschinen und verschiedenen Materialien durch: Gelbgold, Rotgold, Graugold, Platin, Stahl, Titan, Messing usw. Ästhetische Kontrolle seiner Leistungen Beteiligen Sie sich an der Realisierung und Bewertung von Prozessen, die es ermöglichen, innovativ zu sein und das Design und die Realisierung von Werkzeugen kontinuierlich zu entwickeln und zu postulieren Eine Videopräsentation des Handels ist verfügbar, indem Sie auf den folgenden Link klicken: http://www.lemanbleu.ch/replay/video.html?VideoID=44242",
+        "fr": "Information importante au préalable Les communications quant au suivi de votre dossier se font essentiellement par courriel. Dès lors, nous vous demandons de régulièrement contrôler votre boîte de réception ainsi que les courriers indésirables. Les candidatures seront reçues jusqu'au 15.03.2027 et le processus de recrutement se terminera à la fin du mois de mai 2027. Vous êtes à la recherche d'une formation ? Vous êtes habile, patient(e) et avez un très bon sens esthétique. Vous êtes amené(e) à effectuer des opérations de terminaison telles que polissage et avivage sur les différentes pièces d'une montre ou d'un bijou pour leur donner leur aspect esthétique final. \n• Vos responsabilités majeures Réaliser des opérations manuelles de préparation et de finition de surface telles que bouchonnage/perlage, satinage, polissage, avivage, etc. Réaliser des opérations simples de préparation de surface à l'aide de machines CNC de terminaison et sur différents matériaux : or jaune, or rouge, or gris, platine, acier, titane, laiton, etc. Effectuer le contrôle esthétique de ses réalisations Participer à la réalisation et l'évaluation des processus, ce qui permet d'être innovant et de se développer continuellement Concevoir et réaliser des outillages et des posages Des vidéos de présentation du métier sont disponibles en cliquant sur les liens suivants : http://www.lemanbleu.ch/replay/video.html?VideoID=44242 Artisan en polissage de montres - Rodeline | Chopard®"
       },
       "location": "Meyrin",
       "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.861Z",
+      "crawledAt": "2026-12-27T09:12:02.293Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
       "postalCode": "1217",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Management",
+      "category": "Produzione / Manifattura",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "senior",
+      "experienceLevel": "intern",
       "sector": "Orologeria / Gioielleria",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-10-27",
-      "postedDate": "2026-10-27",
+      "datePosted": "2026-10-13",
+      "postedDate": "2026-10-13",
       "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
-      "jobReqId": "2687",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2584?c=chopard&lang=en-US",
+      "jobReqId": "2584",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "senior-tax-manager-h-f-chopard-meyrin"
+        "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "senior-tax-manager-h-f-chopard-meyrin"
+          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
+        ],
+        "en": [
+          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
+        ],
+        "de": [
+          "apprenti-e-termineur-euse-en-habillage-horloger-cfc-metiers-du-polissage-chopard-meyrin"
         ]
       },
-      "firstSeenAt": "2026-10-27T09:23:43.720Z",
-      "salaryMin": 91500,
-      "salaryMax": 147500,
+      "firstSeenAt": "2026-10-13T21:17:23.966Z",
+      "salaryMin": 7200,
+      "salaryMax": 21500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 147500,
+          "minValue": 7200,
+          "maxValue": 21500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:09:40.861Z",
+      "validThrough": "2027-01-26T09:12:02.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -440,7 +362,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2640?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.861Z",
+      "crawledAt": "2026-12-27T09:12:02.291Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -490,91 +412,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:09:40.861Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "chopard-1bc91b2cdfbd",
-      "slug": "m-f-collaboratore-esportatore-chopard-meyrin",
-      "slugByLocale": {
-        "it": "m-f-collaboratore-esportatore-chopard-meyrin",
-        "en": "m-f-collaborator-export-chopard-meyrin",
-        "de": "m-w-mitarbeiter-export-chopard-meyrin",
-        "fr": "h-f-collaborateur-trice-export-chopard-meyrin"
-      },
-      "company": "Chopard",
-      "companyKey": "chopard",
-      "companyDomain": "chopard.com",
-      "title": "(H/F) Collaborateur(trice) Export",
-      "titleByLocale": {
-        "it": "(M/F) Collaboratore Esportatore",
-        "en": "(M/F) Collaborator Export",
-        "de": "(M/W) Mitarbeiter Export",
-        "fr": "(H/F) Collaborateur(trice) Export"
-      },
-      "description": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)",
-      "descriptionByLocale": {
-        "it": "La vostra missione Assicura la fatturazione e l'esportazione di formalità all'interno di un settore di mercato definito.\n• Le vostre principali responsabilità Billing Shipping, che coinvolge la preparazione di documenti necessari come dichiarazioni di esportazione, ordini di trasporto, legalizzazioni, Cites, assicurazioni Coordinamento con spedizionieri Collaborazione con i dipartimenti ordini, vendite e spedizione Partecipazione in compiti condivisi (depacking di carico, stoccaggio di magazzino, inventori, ecc.)",
-        "en": "Your Mission Ensure invoicing and export formalities within a defined market area.\n• Your major responsibilities Billing Shipping, involving the preparation of necessary documents such as export declarations, transport orders, legalizations, Cites, insurances Coordination with freight forwarders Collaboration with departments orders, sales and shipping Participation in shared tasks (depacking of cargo, storage of stock, inventories, etc.)",
-        "de": "Ihre Mission Sicherstellen von Rechnungsstellungs- und Exportformalitäten innerhalb eines definierten Marktgebiets.\n• Ihre Hauptverantwortung für die Abrechnung des Versands, einschließlich der Erstellung notwendiger Dokumente wie Ausfuhrerklärungen, Transportaufträge, Legalisierungen, Cites, Versicherungen Koordination mit Spediteuren Zusammenarbeit mit Abteilungen Bestellungen, Verkauf und Versand Teilnahme an gemeinsamen Aufgaben (Depacken von Fracht, Lagerung von Lagerbeständen, etc.)",
-        "fr": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)"
-      },
-      "location": "Meyrin",
-      "canton": "GE",
-      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
-      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.860Z",
-      "addressLocality": "Meyrin",
-      "addressRegion": "Genève",
-      "streetAddress": "Route de Veyrot 8",
-      "postalCode": "1217",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Orologeria / Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23",
-      "postedDate": "2026-11-23",
-      "postingDateSource": "reported",
-      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
-      "jobReqId": "2740",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "h-f-collaborateur-trice-export-chopard-meyrin"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ],
-        "en": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ],
-        "de": [
-          "h-f-collaborateur-trice-export-chopard-meyrin"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T09:25:29.797Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:09:40.860Z",
+      "validThrough": "2027-01-26T09:12:02.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -608,7 +446,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2693?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.860Z",
+      "crawledAt": "2026-12-27T09:12:02.290Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -658,7 +496,85 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T21:09:40.860Z",
+      "validThrough": "2027-02-07T09:12:02.290Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-40b35ab83eb5",
+      "slug": "responsabile-fiscale-senior-m-f-chopard-meyrin",
+      "slugByLocale": {
+        "it": "responsabile-fiscale-senior-m-f-chopard-meyrin",
+        "en": "senior-tax-manager-h-f-chopard-meyrin",
+        "de": "senior-tax-manager-h-f-chopard-meyrin",
+        "fr": "senior-tax-manager-h-f-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "Senior Tax Manager (H/F)",
+      "titleByLocale": {
+        "it": "Responsabile fiscale senior (M/F)",
+        "en": "Senior Tax Manager (M/F)",
+        "de": "Senior Tax Manager (M/W)",
+        "fr": "Senior Tax Manager (H/F)"
+      },
+      "description": "Mission du poste Nous cherchons un candidat motivé à assumer la responsabilité des aspects fiscaux du groupe Chopard tant pour la fiscalité directe, la problématique des prix de transfert et la fiscalité indirecte (TVA, retenues à la source), soit en assumant la tâche en interne soit en collaborant avec divers consultants externes auxquels nous faisons appel sur le sujet. Tâches principales Elaboration et mise en place de la stratégie fiscale pour le groupe dans son ensemble, analyse, planification et suivi de l’activité de compliance fiscale du groupe Maintenance et mise à jour de la politique des prix de transfert pour le groupe Chopard en s’assurant de la validité de la création de chaine de valeur pour le groupe. Surveillance des évolutions législatives en matière de prix de transfert tant au niveau OCDE que par juridictions concernées. Collaboration avec les consultants afin de coordonner la préparation annuelle de la documentation prix de transfert selon les exigences légales (Master file et Local files) et identifier les pays qui rentrent dans le champ d’application en matière d’obligation de documentation. Gérer les aspects de reporting spécifiques liés aux exigences OCDE, UE et Suisse tels que CBCR et/ou PCBCR reports, DAC(6), DAC (7) etc... BEPS Pillar 2 : planifier, coordonner et mise en place des procédures de collection et de consolidation des données suivi de leur validation. Préparation du reporting (incluant tax packs, calcul des impôts différés) nécessaire aux calculs de l’impôt minimum global et des exemptions applicables (Safe harbour). S’assurer de l’implémentation et de l’exécution des obligations déclaratives et de compliance pour BEPS P2 (enregistrement local, Global Information Return, déclarations locales) Assistance aux diverses entités du groupe dans le cadre des contrôles fiscaux locaux et coordination des intervenants externes sur le dossier Etablissement des déclarations fiscales des entités suisses ayant leur sièges ou succursales dans divers cantons et revue des déclarations fiscales des filiales étrangères en lien avec les équipes locales Gestion des formalités fiscales liées aux distributions de dividende au sein du groupe (formulaires relatifs à l’impôt anticipé et récupération d’impôts étrangers à la source) Assistance aux diverses entités du groupe pour les questions de fiscalité indirecte (TVA, retenues à la source) en collaboration avec nos consultants sur le sujet Maintien d’une veille fiscale pour tous les pays concernés par le groupe Chopard pour les impôts directs et indirects afin de pouvoir anticiper toute modification de réglementation pouvant impacter les obligations de compliance globales et/ou locales Etre le référent spécialiste pour toutes questions fiscales relatives à l’opérationnel en lien avec le business Tâches spécifiques Participation à des missions d’audit interne pour s’assurer de la compliance fiscale de l’entité concernée Contribution à des échanges sur les optimisations des taxes indirectes telles que TVA et droit de douanes avec les personnes en charges en interne et des consultants externes Support fiscal en lien avec des projets de restructurations, transfert d’actifs ou autres",
+      "descriptionByLocale": {
+        "it": "Missione post\n• Stiamo cercando un candidato motivato ad assumerci la responsabilità per gli aspetti fiscali del Gruppo Chopard, sia per la tassazione diretta, il trasferimento dei prezzi e la tassazione indiretta (VAT, ritenuta fiscale), sia assumendo il compito internamente che collaborando con vari consulenti esterni sull'argomento. Sviluppo e attuazione della strategia fiscale per il gruppo nel suo complesso, analisi, pianificazione e monitoraggio dell'attività di compliance fiscale del Gruppo di Manutenzione e aggiornamento della politica di trasferimento dei prezzi per il Gruppo Chopard assicurando la validità della creazione di catena di valore per il gruppo. Monitoraggio degli sviluppi legislativi in materia di prezzi di trasferimento sia nell'OCSE che nelle competenze pertinenti. Collaborazione con i consulenti per coordinare la preparazione annuale della documentazione dei prezzi di trasferimento secondo i requisiti legali (file Master e file locali) e identificare i paesi che rientrano nel campo di applicazione dei requisiti di documentazione. Gestisci specifici aspetti di reportistica relativi ai requisiti OCSE, UE e Svizzera, quali i rapporti CBCR e/o PCBCR, DAC(6), DAC (7) ecc. BEPS Pillar 2: pianificazione, coordinamento e attuazione delle procedure di raccolta e consolidamento dei dati seguite dalla loro convalida. Preparazione della segnalazione (comprese le imposte, il calcolo delle imposte differite) necessaria per il calcolo dell'imposta minima generale e le esenzioni applicabili (Porto di Sicurezza). Assicurare l'attuazione e l'applicazione degli obblighi di reporting e di conformità per BEPS P2 (registrazione locale, Global Information Return, dichiarazioni locali) Assistenza alle varie entità del gruppo nel quadro dei controlli fiscali locali e del coordinamento delle parti interessate esterne sul file Preparazione dei rendimenti fiscali delle entità svizzere con la loro sede o filiali in vari Cantoni e revisione dei rendimenti fiscali delle affiliate estere in relazione alle squadre locali Gestione delle formalità fiscali relative alle distribuzioni dividendi all'interno del gruppo (forme relative alla tassa di anticipo e al recupero delle imposte estere alla fonte) Assistenza ai diversi enti del gruppo in materia fiscale indiretta (VAT, ritenuta alla fonte) in collaborazione con i nostri consulenti sul tema Manutenzione di un orologio fiscale per tutti i paesi interessati dal gruppo Chopard per imposte dirette e indirette al fine di anticipare eventuali modifiche normative che possono incidere sugli obblighi globali e/o di conformità locali Essere lo specialista in tutte le questioni fiscali relative all'operazione in relazione al business Compiti specifici Partecipazione in missioni di audit interno per garantire la conformità fiscale dell'ente interessato Contributo agli scambi sulle ottimizzazioni delle imposte indirette quali IVA e legge doganale con persone in-house e consulenti esterni Supporto fiscale in relazione a progetti di ristrutturazione, trasferimento di beni o altro",
+        "en": "Post mission We are looking for a motivated candidate to take responsibility for the tax aspects of the Chopard Group, both for direct taxation, transfer pricing and indirect taxation (VAT, withholding tax), either by taking on the task internally or by collaborating with various external consultants on the subject. Main tasks Development and implementation of the tax strategy for the group as a whole, analysis, planning and monitoring of the fiscal compliance activity of the Maintenance Group and updating of the transfer pricing policy for the Chopard Group by ensuring the validity of the creation of value chain for the group. Monitoring of legislative developments in transfer pricing at both OECD and relevant jurisdictions. Collaboration with consultants to coordinate the annual preparation of transfer pricing documentation according to legal requirements (Master file and Local files) and identify countries that fall within the scope of documentation requirements. Manage specific reporting aspects related to OECD, EU and Switzerland requirements such as CBCR and/or PCBCR reports, DAC(6), DAC (7) etc. BEPS Pillar 2: planning, coordinating and implementing data collection and consolidation procedures followed by their validation. Preparation of the reporting (including tax packs, calculation of deferred taxes) necessary for the calculation of the overall minimum tax and the applicable exemptions (Safe Harbour). Ensure implementation and enforcement of reporting and compliance obligations for BEPS P2 (local registration, Global Information Return, local declarations) Assistance to the various entities of the group in the framework of local tax controls and coordination of external stakeholders on the file Preparation of tax returns of Swiss entities with their headquarters or branches in various cantons and review of tax returns of foreign affiliates in connection with local teams Management of tax formalities related to dividend distributions within the group (forms relating to advance tax and recovery of foreign taxes at source) Assistance to the various entities of the group on indirect tax matters (VAT, withholding tax) in collaboration with our consultants on the topic Maintenance of a tax watch for all the countries concerned by the Chopard group for direct and indirect taxes in order to anticipate any regulatory changes that may impact overall and/or local compliance obligations Be the specialist in all tax matters related to the operation in connection with the business Specific tasks Participation in internal audit missions to ensure the tax compliance of the entity concerned Contribution to exchanges on the optimizations of indirect taxes such as VAT and customs law with in-house expense persons and external consultants Tax support in connection with restructuring projects, transfer of assets or other",
+        "de": "Nachmission Wir suchen einen motivierten Kandidaten, der die Verantwortung für die steuerlichen Aspekte der Chopard-Gruppe sowohl für die direkte Besteuerung, die Verrechnungspreise als auch für die indirekte Besteuerung (MwSt., Quellensteuer) übernimmt, indem er die Aufgabe intern übernimmt oder mit verschiedenen externen Beratern zu diesem Thema zusammenarbeitet. Hauptaufgaben Entwicklung und Umsetzung der Steuerstrategie für den Konzern als Ganzes, Analyse, Planung und Überwachung der Fiskal-Compliance-Aktivitäten der Maintenance-Gruppe und Aktualisierung der Verrechnungspreispolitik für die Chopard-Gruppe durch Gewährleistung der Gültigkeit der Schaffung einer Wertschöpfungskette für den Konzern. Überwachung der rechtlichen Entwicklungen bei den Verrechnungspreisen sowohl in der OECD als auch in den relevanten Rechtsordnungen. Zusammenarbeit mit Beratern, um die jährliche Erstellung der Verrechnungspreisdokumentation nach den gesetzlichen\n• Anforderungen (Master File und Local Files) zu koordinieren und Länder zu identifizieren, die unter die Dokumentationspflicht fallen. Verwalten Sie spezifische Berichtsaspekte im Zusammenhang mit OECD-, EU- und Schweiz-\n• Anforderungen wie CBCR- und/oder PCBCR-Berichte, DAC(6), DAC (7) usw. BEPS Säule 2: Planung, Koordinierung und Implementierung von Datenerhebungs- und Konsolidierungsverfahren, gefolgt von ihrer Validierung. Vorbereitung der Berichterstattung (einschließlich Steuerpakete, Berechnung der latenten Steuern), die für die Berechnung der gesamten Mindeststeuer und der anwendbaren Befreiungen (Safe Harbour) erforderlich sind. Umsetzung und Durchsetzung der Berichts- und Compliance-Pflichten für BEPS P2 (lokale Registrierung, Global Information Return, lokale Erklärungen) Unterstützung der verschiedenen Einheiten der Gruppe im Rahmen der lokalen Steuerkontrollen und Koordination externer Stakeholder in der Datei Vorbereitung der Steuererklärungen von Schweizer Einheiten mit Sitz oder Zweigniederlassungen in verschiedenen Kantonen und Überprüfung der Steuererklärungen von ausländischen Tochtergesellschaften im Zusammenhang mit lokalen Teams Management der Steuerformalitäten im Zusammenhang mit Dividendenausschüttungen innerhalb der Gruppe (Formulare betreffend Voraussteuer und Einziehung ausländischer Steuern an der Quelle) Unterstützung der verschiedenen Einheiten der Gruppe in indirekten Steuerangelegenheiten (MwSt., Quellensteuer) in Zusammenarbeit mit unseren Beratern zum Thema Wartung einer Steuerwache für alle von der Chopard-Gruppe betroffenen Länder für direkte und indirekte Steuern, um regulatorische Änderungen zu antizipieren, die sich auf die allgemeinen und / oder lokalen Compliance-Pflichten auswirken können Spezialist für alle Steuerfragen im Zusammenhang mit der Operation im Zusammenhang mit den geschäftsspezifischen\n• Aufgaben Teilnahme an internen Auditmissionen zur Sicherstellung der Steuerkonformität des betreffenden Unternehmens Beitrag zum Austausch über die Optimierung indirekter Steuern wie Mehrwertsteuer und Zollrecht mit internen Aufwandspersonen und externen Beratern Steuerliche Unterstützung im Zusammenhang mit Restrukturierungsprojekten, Übertragung von Vermögenswerten oder anderen",
+        "fr": "Mission du poste Nous cherchons un candidat motivé à assumer la responsabilité des aspects fiscaux du groupe Chopard tant pour la fiscalité directe, la problématique des prix de transfert et la fiscalité indirecte (TVA, retenues à la source), soit en assumant la tâche en interne soit en collaborant avec divers consultants externes auxquels nous faisons appel sur le sujet. Tâches principales Elaboration et mise en place de la stratégie fiscale pour le groupe dans son ensemble, analyse, planification et suivi de l’activité de compliance fiscale du groupe Maintenance et mise à jour de la politique des prix de transfert pour le groupe Chopard en s’assurant de la validité de la création de chaine de valeur pour le groupe. Surveillance des évolutions législatives en matière de prix de transfert tant au niveau OCDE que par juridictions concernées. Collaboration avec les consultants afin de coordonner la préparation annuelle de la documentation prix de transfert selon les exigences légales (Master file et Local files) et identifier les pays qui rentrent dans le champ d’application en matière d’obligation de documentation. Gérer les aspects de reporting spécifiques liés aux exigences OCDE, UE et Suisse tels que CBCR et/ou PCBCR reports, DAC(6), DAC (7) etc... BEPS Pillar 2 : planifier, coordonner et mise en place des procédures de collection et de consolidation des données suivi de leur validation. Préparation du reporting (incluant tax packs, calcul des impôts différés) nécessaire aux calculs de l’impôt minimum global et des exemptions applicables (Safe harbour). S’assurer de l’implémentation et de l’exécution des obligations déclaratives et de compliance pour BEPS P2 (enregistrement local, Global Information Return, déclarations locales) Assistance aux diverses entités du groupe dans le cadre des contrôles fiscaux locaux et coordination des intervenants externes sur le dossier Etablissement des déclarations fiscales des entités suisses ayant leur sièges ou succursales dans divers cantons et revue des déclarations fiscales des filiales étrangères en lien avec les équipes locales Gestion des formalités fiscales liées aux distributions de dividende au sein du groupe (formulaires relatifs à l’impôt anticipé et récupération d’impôts étrangers à la source) Assistance aux diverses entités du groupe pour les questions de fiscalité indirecte (TVA, retenues à la source) en collaboration avec nos consultants sur le sujet Maintien d’une veille fiscale pour tous les pays concernés par le groupe Chopard pour les impôts directs et indirects afin de pouvoir anticiper toute modification de réglementation pouvant impacter les obligations de compliance globales et/ou locales Etre le référent spécialiste pour toutes questions fiscales relatives à l’opérationnel en lien avec le business Tâches spécifiques Participation à des missions d’audit interne pour s’assurer de la compliance fiscale de l’entité concernée Contribution à des échanges sur les optimisations des taxes indirectes telles que TVA et droit de douanes avec les personnes en charges en interne et des consultants externes Support fiscal en lien avec des projets de restructurations, transfert d’actifs ou autres"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T09:12:02.290Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Management",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-27",
+      "postedDate": "2026-10-27",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2687?c=chopard&lang=en-US",
+      "jobReqId": "2687",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-tax-manager-h-f-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-tax-manager-h-f-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-10-27T09:23:43.720Z",
+      "salaryMin": 91500,
+      "salaryMax": 147500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 147500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-26T09:12:02.290Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -692,7 +608,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2713?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.859Z",
+      "crawledAt": "2026-12-27T09:12:02.289Z",
       "addressLocality": "Fleurier",
       "addressRegion": "Genève",
       "streetAddress": "Fleurier",
@@ -742,7 +658,91 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:09:40.859Z",
+      "validThrough": "2027-02-22T09:12:02.289Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "chopard-1bc91b2cdfbd",
+      "slug": "m-f-collaboratore-esportatore-chopard-meyrin",
+      "slugByLocale": {
+        "it": "m-f-collaboratore-esportatore-chopard-meyrin",
+        "en": "m-f-collaborator-export-chopard-meyrin",
+        "de": "m-w-mitarbeiter-export-chopard-meyrin",
+        "fr": "h-f-collaborateur-trice-export-chopard-meyrin"
+      },
+      "company": "Chopard",
+      "companyKey": "chopard",
+      "companyDomain": "chopard.com",
+      "title": "(H/F) Collaborateur(trice) Export",
+      "titleByLocale": {
+        "it": "(M/F) Collaboratore Esportatore",
+        "en": "(M/F) Collaborator Export",
+        "de": "(M/W) Mitarbeiter Export",
+        "fr": "(H/F) Collaborateur(trice) Export"
+      },
+      "description": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)",
+      "descriptionByLocale": {
+        "it": "La vostra missione Assicura la fatturazione e l'esportazione di formalità all'interno di un settore di mercato definito.\n• Le vostre principali responsabilità Billing Shipping, che coinvolge la preparazione di documenti necessari come dichiarazioni di esportazione, ordini di trasporto, legalizzazioni, Cites, assicurazioni Coordinamento con spedizionieri Collaborazione con i dipartimenti ordini, vendite e spedizione Partecipazione in compiti condivisi (depacking di carico, stoccaggio di magazzino, inventori, ecc.)",
+        "en": "Your Mission Ensure invoicing and export formalities within a defined market area.\n• Your major responsibilities Billing Shipping, involving the preparation of necessary documents such as export declarations, transport orders, legalizations, Cites, insurances Coordination with freight forwarders Collaboration with departments orders, sales and shipping Participation in shared tasks (depacking of cargo, storage of stock, inventories, etc.)",
+        "de": "Ihre Mission Sicherstellen von Rechnungsstellungs- und Exportformalitäten innerhalb eines definierten Marktgebiets.\n• Ihre Hauptverantwortung für die Abrechnung des Versands, einschließlich der Erstellung notwendiger Dokumente wie Ausfuhrerklärungen, Transportaufträge, Legalisierungen, Cites, Versicherungen Koordination mit Spediteuren Zusammenarbeit mit Abteilungen Bestellungen, Verkauf und Versand Teilnahme an gemeinsamen Aufgaben (Depacken von Fracht, Lagerung von Lagerbeständen, etc.)",
+        "fr": "Votre mission Assurer la facturation et les formalités d’exportation sur un périmètre de marchés défini. \n• Vos responsabilités majeures Facturation Envoi, impliquant l’établissement des documents nécessaires tels que déclarations d’exportation, ordres de transports, légalisations, Cites, assurances Coordination avec les transitaires Collaboration avec les départements commandes, ventes et expédition Participation à des tâches partagées (déballage du fret, rangement du stock, inventaires, etc.)"
+      },
+      "location": "Meyrin",
+      "canton": "GE",
+      "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
+      "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T09:12:02.289Z",
+      "addressLocality": "Meyrin",
+      "addressRegion": "Genève",
+      "streetAddress": "Route de Veyrot 8",
+      "postalCode": "1217",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Orologeria / Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-23",
+      "postedDate": "2026-11-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2740?c=chopard&lang=en-US",
+      "jobReqId": "2740",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "h-f-collaborateur-trice-export-chopard-meyrin"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "h-f-collaborateur-trice-export-chopard-meyrin"
+        ],
+        "en": [
+          "h-f-collaborateur-trice-export-chopard-meyrin"
+        ],
+        "de": [
+          "h-f-collaborateur-trice-export-chopard-meyrin"
+        ]
+      },
+      "firstSeenAt": "2026-11-24T09:25:29.797Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-21T09:12:02.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -776,7 +776,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2769?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.856Z",
+      "crawledAt": "2026-12-27T09:12:02.279Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -857,7 +857,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:09:40.856Z",
+      "validThrough": "2027-03-09T09:12:02.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +891,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2363?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T21:09:40.855Z",
+      "crawledAt": "2026-12-27T09:12:02.278Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -941,7 +941,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:09:40.855Z",
+      "validThrough": "2027-03-17T09:12:02.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2767?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.854Z",
+      "crawledAt": "2026-12-27T09:12:02.277Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1022,7 +1022,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:09:40.854Z",
+      "validThrough": "2027-03-18T09:12:02.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1056,7 +1056,7 @@
       "url": "https://chopard.csod.com/ux/ats/careersite/1/home/requisition/2772?c=chopard&lang=en-US",
       "source": "Chopard Dedicated Parser (Cornerstone OnDemand)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-26T21:09:40.852Z",
+      "crawledAt": "2026-12-27T09:12:02.272Z",
       "addressLocality": "Meyrin",
       "addressRegion": "Genève",
       "streetAddress": "Route de Veyrot 8",
@@ -1103,7 +1103,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:09:40.852Z",
+      "validThrough": "2027-03-18T09:12:02.272Z",
       "validThroughSource": "last-observed-window"
     }
   ]

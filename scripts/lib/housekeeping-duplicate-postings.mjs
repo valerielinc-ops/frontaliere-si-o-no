@@ -23,8 +23,8 @@
  * FFS lists several at its Bern head office under one title, and each weekly
  * pass removed some 500 adverts that the next crawl brought back, their
  * addresses redirected to a twin meanwhile (#23573). Two adverts that one
- * source numbers differently AND describes differently are distinct, whatever
- * else they share. With the same words and numbers, or none to compare, the full
+ * source publishes under different numbers (or, without a number, different
+ * addresses) AND describes differently are distinct, whatever else they share. With the same words and numbers, or none to compare, the full
  * workplace still proves a repost: punctuation, dates, times and counters do not
  * count.
  *
@@ -77,7 +77,32 @@ function shortAdvertNumber({ pathname, search }) {
   return number ? `num:${number}` : null;
 }
 
-/** The number the source gives an advert, with the host that gives it; null when the URL has none. */
+// Query parameters that change the address of a page without changing the advert.
+const PASSING_PARAM = /^(?:utm_\w+|gclid|fbclid|msclkid|mc_[a-z]+|mkt_tok|_hsenc|_hsmi|ved|_ga|s?sid|sess_?id|session_?id|phpsessid|jsessionid|token|lang|lng|language|locale|sprache|hl|source)$/i;
+
+/**
+ * The address of an advert on its host, for sources that number none: without
+ * the session and tracking parts, the language, and the publication revisions
+ * seen in the data (`…/pub/2/…` on Refline, `…/sikn4317.10/`). The fragment
+ * stays: some career pages name the advert there and nowhere else.
+ */
+function advertAddress({ pathname, search, hash }) {
+  const path = pathname
+    .replace(/;jsessionid=[^/]*/i, '')
+    .replace(/^\/(?:de|fr|it|en|rm)(?:-[a-z]{2})?(?=\/)/i, '')
+    .replace(/\/pub\/\d+(?=\/|$)/i, '/pub')
+    .replace(/\.\d{1,3}(?=\/?$)/, '')
+    .replace(/\/index\.html?$/i, '')
+    .replace(/\/+$/, '');
+  const query = [...new URLSearchParams(search)]
+    .filter(([name]) => !PASSING_PARAM.test(name))
+    .map(([name, value]) => `${name}=${value}`)
+    .sort()
+    .join('&');
+  return `${path}?${query}${hash}`.toLowerCase();
+}
+
+/** Where a source publishes an advert: its host, the number it gives it (or null) and the address. */
 function sourceAdvert(job) {
   const url = String(job?.url || '');
   const key = mergeUrlKey(url);
@@ -85,8 +110,8 @@ function sourceAdvert(job) {
   try {
     const parsed = new URL(url);
     // `url:` is the whole address, not a number: two languages of one page differ there too.
-    const id = key.startsWith('url:') ? shortAdvertNumber(parsed) : key;
-    return id ? { host: parsed.host.toLowerCase().replace(/^www\./, ''), id } : null;
+    const number = key.startsWith('url:') ? shortAdvertNumber(parsed) : key;
+    return { host: parsed.host.toLowerCase().replace(/^www\./, ''), number, address: advertAddress(parsed) };
   } catch {
     return null;
   }
@@ -140,11 +165,13 @@ function textOf(job) {
     .join(' ');
 }
 
-/** Two vacancies of one source: its numbers differ and so do the texts. */
+/** Two vacancies of one source: its numbers, or else its addresses, differ and so do the texts. */
 export function areDistinctSourceAdverts(a, b) {
   const first = sourceAdvert(a);
   const second = sourceAdvert(b);
-  if (!first || !second || first.host !== second.host || first.id === second.id) return false;
+  if (!first || !second || first.host !== second.host) return false;
+  const samePlace = first.number && second.number ? first.number === second.number : first.address === second.address;
+  if (samePlace) return false;
   const texts = [textOf(a), textOf(b)];
   return Boolean(texts[0] && texts[1]) && texts[0] !== texts[1];
 }
