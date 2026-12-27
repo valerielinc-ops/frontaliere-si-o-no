@@ -20,7 +20,7 @@ import { jobDisplayTitle } from '../scripts/lib/job-title-identity.mjs';
 import { activeJobPersistedSlugForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import { buildPath } from '@/services/router';
 import { resolveJobCanton } from '@/build-plugins/shared/cantonSection';
-import { cdnDataUrl } from '@/services/cdnDataBase';
+import { fetchAllJobs } from '@/services/jobsService';
 import { expandKeywordsWithSynonyms } from '@/services/professionSynonyms';
 
 // ─── Types ────────────────────────────────────────────────────────────────
@@ -259,10 +259,7 @@ export function buildJobUrl(job: JobRecord, locale: Locale): string {
  * acceptable degradation for the chat search vs. pulling ~10MB-gz on open. */
 async function loadJobs(locale: Locale): Promise<JobRecord[]> {
  try {
- const res = await fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`), { cache: 'force-cache' });
- if (!res.ok) return [];
- const data = await res.json();
- return Array.isArray(data) ? (data as JobRecord[]) : [];
+ return await fetchAllJobs(locale) as unknown as JobRecord[];
  } catch {
  return [];
  }

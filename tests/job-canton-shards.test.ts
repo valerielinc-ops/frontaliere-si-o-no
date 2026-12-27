@@ -397,7 +397,9 @@ describe('SEO surfaces that must survive the shard (the traffic the owner asked 
     expect(jobBoardSrc).toContain('crossLocaleFetchAttempted');
     expect(jobBoardSrc).toContain('const otherLocales = allLocales.filter((l) => l !== locale)');
     expect(jobBoardSrc).toContain('otherLocales.map(fetchAllJobs)');
-    expect(jobsServiceSrc).toMatch(/export function fetchAllJobs\(locale: Locale\)[\s\S]*?fetch\(cdnDataUrl\(`\/data\/jobs-\$\{locale\}-index\.json`\)\)/);
+    // The inventory is the compact catalogue, with the slim index behind it.
+    expect(jobsServiceSrc).toMatch(/export function fetchAllJobs\(locale: Locale\)[\s\S]*?fetchJobBoardCatalog\(locale\)[\s\S]*?fetchJobIndex\(locale\)/);
+    expect(jobsServiceSrc).toContain('fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`))');
   });
 
   it('historical slugs resolve through the slug-map shard, independent of the canton shard', () => {

@@ -5,6 +5,8 @@ import {
   isShieldtecJob,
   isTrustedDomain,
 } from '../scripts/lib/shieldtec-job-parser.mjs';
+import { loadSpec, runSpecInProduction } from '../scripts/lib/prospector/spec-crawler.mjs';
+import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
 describe('SHIELDTEC AG crawler parser', () => {
@@ -125,5 +127,81 @@ describe('SHIELDTEC AG crawler parser', () => {
     it('slug is URL-safe', () => {
       expect(validJob.slug).toMatch(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/);
     });
+  });
+});
+
+// The live pages of 2026-12-27: workplace above the ad, slogan in the <h1>,
+// «Details» as the listing link text.
+describe('SHIELDTEC vacancy pages', () => {
+  const origin = 'https://shieldtec.com';
+  const body = 'Sie bedienen vollautomatisierte Anlagen, prüfen die gefertigten Teile und dokumentieren jeden Auftrag sorgfältig. '.repeat(5);
+  const page = (title: string, header: string) => `<html><head><title>${title} - Shieldtec</title></head><body>
+    <h1>Deine Stärke.<br>Dein Team.</h1><h2>Stellenbeschreibung</h2>
+    <div class="elementor-shortcode">${header}</div>
+    <main><p>${body}</p></main>
+    <footer><p>SHIELDTEC AG<br>Schildstrasse 20<br>CH-9475 Sevelen</p></footer></body></html>`;
+
+  async function crawl(pages: Record<string, string>) {
+    clearPoliteFetchStateForTests();
+    const listing = Object.keys(pages).map((slug) => `<a href="${origin}/karriere-archive/${slug}/">
+      <span><svg viewBox="0 0 24 24"><path d="M8 8C14 8 14 16 8 16"></path></svg></span><span>Details</span></a>`).join('');
+    return runSpecInProduction(loadSpec(SHIELDTEC_KEY), {
+      fetchImpl: async (input: string | URL | Request) => {
+        const { pathname } = new URL(String(input));
+        if (pathname === '/robots.txt') return new Response('User-agent: *\nDisallow:');
+        if (pathname === '/karriere/') return new Response(listing);
+        return new Response(pages[pathname.split('/')[2]] || '', { status: 200 });
+      },
+      lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
+      sleepImpl: async () => {},
+      hostDelayMs: 0,
+      retries: 0,
+      disableWafProxy: true,
+      returnObservation: true,
+    } as any) as Promise<any>;
+  }
+
+  it('publishes the workplace and title each page declares, and leaves the US one out', async () => {
+    const { vacancies, observation } = await crawl({
+      anlagenfuehrer: page('Anlagenführer (m/w/d)', 'Ab sofort | Sevelen, CH'),
+      messtechniker: page('Messtechniker (m/w/d)', 'Ab sofort | Sevelen, CH'),
+      coordinator: page('Logistics Coordinator (m/w/d)', 'Ab sofort | Vollzeit | Buford, USA'),
+    });
+    expect(vacancies.map((row: any) => [row.title, row.location, row.canton])).toEqual([
+      ['Anlagenführer (m/w/d)', 'Sevelen', 'SG'],
+      ['Messtechniker (m/w/d)', 'Sevelen', 'SG'],
+    ]);
+    expect(observation.expectedFilters.source_geography).toBe(1);
+    expect(observation.dropCounts.source_backed_geography_missing).toBe(0);
+    expect(vacancies.listedVacancyUrls).toEqual([
+      `${origin}/karriere-archive/anlagenfuehrer/`,
+      `${origin}/karriere-archive/messtechniker/`,
+    ]);
+  });
+
+  it.each(['Sevelen, SG', 'Sevelen, Suisse', 'Sevelen, Svizzera', 'Sevelen, Schweiz'])(
+    'reads «%s» as a Swiss workplace', async (place) => {
+      const { vacancies } = await crawl({ anlagenfuehrer: page('Anlagenführer (m/w/d)', `Ab sofort | ${place}`) });
+      expect(vacancies.map((row: any) => [row.location, row.canton, row.country])).toEqual([['Sevelen', 'SG', 'CH']]);
+    },
+  );
+
+  // `FR` is France or Fribourg: a town outside that canton decides neither.
+  it('neither places nor disowns a town that is not in the canton written', async () => {
+    const { vacancies, observation } = await crawl({
+      anlagenfuehrer: page('Anlagenführer (m/w/d)', 'Ab sofort | Sevelen, SG'),
+      lyon: page('Logistics Coordinator (m/w/d)', 'Ab sofort | Lyon, FR'),
+    });
+    expect(vacancies).toHaveLength(1);
+    expect(observation.expectedFilters.source_geography).toBe(0);
+    expect(observation.dropCounts.source_backed_geography_missing).toBe(1);
+    expect(vacancies.listedVacancyUrls).toHaveLength(2);
+  });
+
+  it('does not place a page without the workplace line on the footer address', async () => {
+    const { vacancies } = await crawl({
+      anlagenfuehrer: page('Anlagenführer (m/w/d)', 'Ab sofort'),
+    }).catch((error) => ({ vacancies: error.specRuntimeObservation.publishableCount === 0 ? [] : null }));
+    expect(vacancies).toEqual([]);
   });
 });

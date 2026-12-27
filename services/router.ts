@@ -19,6 +19,7 @@ import { resilientImport } from './resilientImport';
 import { seededExpiredDocumentMatchesSlug } from './seededExpiredJob';
 import { STABIO_DOSSO_PETITION_PATHS } from './petitionRoute';
 import { EVENTS_ARCHIVE_SEGMENT } from './eventsArchivePaths';
+import { EVENTS_UNRESOLVED_CANTON_SEGMENT } from '../scripts/lib/eventsSections.mjs';
 import { SLUG_TABLES, type SlugTable } from './routeSlugs.data';
 import { isCalculatorIndexPath } from './calculatorIndexPath';
 import { isServedStaticPage } from './servedStaticPage';
@@ -1145,6 +1146,8 @@ const EVENTS_CANTON_SLUGS: Record<Locale, ReadonlySet<string>> = (() => {
    if (slug) out[loc].add(slug);
   });
  }
+ // Events whose canton is unresolved have their own pages under a segment that is no canton.
+ (['it', 'en', 'de', 'fr'] as const).forEach((loc) => out[loc].add(EVENTS_UNRESOLVED_CANTON_SEGMENT[loc]));
  return out;
 })();
 

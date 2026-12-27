@@ -410,7 +410,7 @@ function safeCompanyFollowPath(value: unknown): string | null {
 }
 
 const App: React.FC = () => {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const jobsNavLabel = JOBS_NAV_LABEL[locale];
  const companyFollowupCopy = COMPANY_FOLLOWUP_COPY[locale] || COMPANY_FOLLOWUP_COPY.it;
  const {
@@ -819,12 +819,15 @@ const App: React.FC = () => {
  useLayoutEffect(() => {
    const body = document.body;
    if (!body) return;
+   // The job board draws no SubTabNav of its own: on its static pages the served
+   // bar is the only one, and removing it pulled the whole page up by 69px.
+   if (activeTab === 'job-board' && staticOverlay) return;
    for (const nav of Array.from(body.children)) {
      if (nav.tagName === 'NAV' && (nav as HTMLElement).classList.contains('seo-hub-subnav')) {
        nav.remove();
      }
    }
- }, []);
+ }, [activeTab, staticOverlay]);
  // Runtime kill-switches (Firebase Remote Config) for the 5 SEO feature link
  // surfaces. When a flag is flipped to true in the RC console, every SPA link
  // to that feature is hidden within ~1 minute (RC cache). Default-safe:
@@ -2384,7 +2387,7 @@ const App: React.FC = () => {
  return [];
  };
 
- const ctaItemsBase = useMemo(() => getCtaItems(), [activeTab, calcolatoreSubTab, confrontiSubTab, fiscoSubTab, guidaSubTab, vitaSubTab, statsSubTab, glossaryTerm, t]);
+ const ctaItemsBase = useMemo(() => getCtaItems(), [activeTab, calcolatoreSubTab, confrontiSubTab, fiscoSubTab, guidaSubTab, vitaSubTab, statsSubTab, glossaryTerm, t, translationRevision]);
 
  const buildCtaItems = (baseItems: CtaItem[]): CtaItem[] => {
  const extras: CtaItem[] = [];
@@ -2438,7 +2441,7 @@ const App: React.FC = () => {
  });
  };
 
- const ctaItems = useMemo(() => buildCtaItems(ctaItemsBase), [ctaItemsBase, activeTab, t]);
+ const ctaItems = useMemo(() => buildCtaItems(ctaItemsBase), [ctaItemsBase, activeTab, t, translationRevision]);
 
  const ctaRotationKey = useMemo(() => ctaItems.map(i => i.analyticsLabel).join('|'), [ctaItems]);
 
@@ -2789,7 +2792,7 @@ const App: React.FC = () => {
  <div className="max-w-[2400px] w-[95%] mx-auto px-4 sm:px-6">
  <div className="flex justify-between h-14 md:h-20 items-center">
  {/* Logo Section */}
- <a href={buildPath({ activeTab: 'calculator' })} onClick={(e) => { e.preventDefault(); handleLogoClick(); handleTabChange('calculator'); }} className="flex items-center gap-3 cursor-pointer no-underline" aria-label="Frontaliere Ticino — Analisi Fiscale 2026">
+ <a href={buildPath({ activeTab: 'calculator' })} onClick={(e) => { e.preventDefault(); handleLogoClick(); handleTabChange('calculator'); }} className="flex items-center gap-3 max-[375px]:gap-2 cursor-pointer no-underline" aria-label="Frontaliere Ticino — Analisi Fiscale 2026">
  <div className="relative group">
  <div className="absolute -inset-1 bg-gradient-to-r from-accent-strong to-accent-strong rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-200"></div>
  <div className="relative bg-surface p-2 rounded-xl text-accent ring-1 ring-edge">
@@ -2812,7 +2815,7 @@ const App: React.FC = () => {
  </div>
  </div>
  <div>
- <span className="text-base sm:text-lg font-bold text-strong leading-none tracking-tight whitespace-nowrap">
+ <span className="text-base sm:text-lg font-bold text-strong leading-none tracking-tight whitespace-nowrap max-[375px]:block max-[375px]:w-min max-[375px]:whitespace-normal max-[375px]:text-sm max-[375px]:leading-tight">
  {t('app.title')}
  </span>
  <p className="hidden sm:block text-xs text-muted font-bold uppercase tracking-widest mt-0.5">{t('nav.subtitle')}</p>
@@ -3514,6 +3517,7 @@ const App: React.FC = () => {
  onInitialContentReady={markJobBoardSnapshotReady}
  onBoardRequested={openJobBoardFromSnapshot}
  snapshotReleased={jobBoardSnapshotReadyPath === contextualPath}
+ snapshotOwnsBody={jobBoardStaticFallback}
  isLoggedIn={!!authUser}
  authUser={authUser}
  authLoading={authLoading}

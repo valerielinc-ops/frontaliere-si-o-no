@@ -99,22 +99,25 @@ describe('TicinoCompanies con una voce senza sede', () => {
 
   it('conta gli annunci di ogni azienda, anche se cambiano nome scritto e indirizzo', async () => {
     const job = (company: string, url: string) => ({ company, companyKey: '', companyDomain: '', url });
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => [
+    // The board's loader: the CDN copy every visitor shares, no cache-buster.
+    const fetchMock = vi.fn(async (url: unknown) => (String(url).endsWith('/data/jobs-it-index.json')
+      ? new Response(JSON.stringify([
         job('Prova Bernese', 'https://lavoro.example.ch/1'),
         job('Prova Bernese', 'https://lavoro.example.ch/2'),
         job('PROVA  BERNESE', 'https://altro.example.ch/3'),
         job('Prova Estera', 'https://lavoro.example.ch/4'),
         job('Azienda mai censita', 'https://sconosciuta.example.ch/5'),
-      ],
-    }));
+      ]))
+      : new Response('', { status: 404 })));
+    vi.stubGlobal('fetch', fetchMock);
     render(<TicinoCompanies />);
     search('Prova Bernese');
     const [link] = await screen.findAllByRole('link', { name: 'companies.jobsPublishedPlural 3' });
     expect(link.getAttribute('href')).toMatch(/azienda-prova-bernese$/);
     search('Prova Estera');
     expect(screen.getAllByRole('link', { name: 'companies.jobsPublishedSingle 1' }).length).toBeGreaterThan(0);
+    expect(fetchMock.mock.calls.map(([url]) => String(url)))
+      .toEqual(['/data/jobs-it-board.json', '/data/jobs-it-index.json']);
   });
 
   it('mentre l’elenco cresce la mappa non si ridisegna, e il puntatore cambia una sola icona', () => {

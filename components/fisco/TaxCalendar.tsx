@@ -78,10 +78,10 @@ const CHECKLIST_PREFS_KEY = 'ft_tax_checklist_prefs_v1';
 const SUBSCRIBED_KEY = 'newsletter_subscribed';
 
 const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const { user, signIn: googleSignIn, signInFacebook: facebookSignIn } = useAuth();
- const CATEGORY_CONFIG = useMemo(() => getCategoryConfig(t), [t]);
- const deadlines = useMemo(() => getTaxCalendarDeadlines(t), [t]);
+ const CATEGORY_CONFIG = useMemo(() => getCategoryConfig(t), [t, translationRevision]);
+ const deadlines = useMemo(() => getTaxCalendarDeadlines(t), [t, translationRevision]);
  const { months: MONTH_NAMES, days: DAY_NAMES } = useMemo(() => calendarNames(locale), [locale]);
  const [activeTab, setActiveTab] = useState<'fiscal' | 'holidays'>(initialTab || 'fiscal');
  const [filterCategory, setFilterCategory] = useState<string>('all');
