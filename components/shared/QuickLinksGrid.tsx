@@ -22,12 +22,14 @@ import React from 'react';
 import {
   Car,
   Fuel,
+  Map,
   MapPin,
 } from 'lucide-react';
 import { useTranslation, type Locale } from '@/services/i18n';
 import { buildFuelTodayPath } from '@/build-plugins/fuelDailyData';
 import {
   buildRootHubPath as buildBorderRootHubPath,
+  buildBorderWaitMapPath,
   buildOggiPath as buildBorderOggiPath,
   BORDER_CROSSING_DISPLAY,
   type BorderCrossingSlug,
@@ -75,6 +77,13 @@ export default function QuickLinksGrid({
     label: t('seoLinks.quickLinks.trafficHub'),
     description: t('seoLinks.quickLinks.trafficHubDesc'),
     Icon: Car,
+  });
+
+  links.push({
+    href: buildBorderWaitMapPath(borderLocale),
+    label: t('seoLinks.quickLinks.crossingsMap'),
+    description: t('seoLinks.quickLinks.crossingsMapDesc'),
+    Icon: Map,
   });
 
   // Fuel today — gated by KILL_FUEL_DAILY_LINKS.

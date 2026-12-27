@@ -18,6 +18,7 @@ import { render, screen, cleanup } from '@testing-library/react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import QuickLinksGrid from '@/components/shared/QuickLinksGrid';
 import {
+  buildBorderWaitMapPath,
   BORDER_WAIT_ROUTES,
 } from '@/build-plugins/borderWaitData';
 
@@ -59,6 +60,14 @@ describe('QuickLinksGrid — homepage depth-2 SEO grid', () => {
     expect(hrefs).toContain('/traffico-dogane/');
   });
 
+  it('links to the Ticino crossings map from the homepage', () => {
+    render(<QuickLinksGrid />);
+    const nav = screen.getByTestId('home-quick-links');
+    const hrefs = Array.from(nav.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain(buildBorderWaitMapPath('it'));
+    expect(hrefs).toContain('/guida-frontaliere/mappa-live-valichi/');
+  });
+
   it('links to the prezzi-diesel today hub (IT default)', () => {
     render(<QuickLinksGrid />);
     const nav = screen.getByTestId('home-quick-links');
@@ -79,11 +88,11 @@ describe('QuickLinksGrid — homepage depth-2 SEO grid', () => {
     expect(hrefs.has('/traffico-dogane/chiasso-strada/oggi/')).toBe(true);
   });
 
-  it('renders 7 anchors total (1 hub + 1 fuel + 5 crossings)', () => {
+  it('renders 8 anchors total (2 hubs + 1 fuel + 5 crossings)', () => {
     render(<QuickLinksGrid />);
     const nav = screen.getByTestId('home-quick-links');
     const links = nav.querySelectorAll('a');
-    expect(links.length).toBe(7);
+    expect(links.length).toBe(8);
   });
 
   it('every anchor has an accessible name (aria-label or text)', () => {
@@ -103,6 +112,7 @@ describe('QuickLinksGrid — homepage depth-2 SEO grid', () => {
     for (const href of hrefs) {
       expect(href.startsWith('/en/')).toBe(true);
     }
+    expect(hrefs).toContain('/en/cross-border-guide/live-border-crossings-map/');
   });
 
   it('emits no dark: color prefixes in the rendered markup', () => {

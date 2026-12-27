@@ -29,6 +29,8 @@ const translations: Record<string, string> = {
   'seoLinks.quickLinks.ariaLabel': 'Link veloci alle pagine più richieste',
   'seoLinks.quickLinks.trafficHub': 'Traffico dogane',
   'seoLinks.quickLinks.trafficHubDesc': 'Ultime misure disponibili ai valichi',
+  'seoLinks.quickLinks.crossingsMap': 'Mappa dei valichi',
+  'seoLinks.quickLinks.crossingsMapDesc': 'Elenco dei passaggi in Ticino',
   'seoLinks.quickLinks.fuelToday': 'Prezzi diesel oggi',
   'seoLinks.quickLinks.fuelTodayDesc': 'Aggiornati ogni mattina',
   'seoLinks.quickLinks.crossingDesc': 'Tempi di attesa oggi',

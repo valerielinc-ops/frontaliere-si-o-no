@@ -23,6 +23,8 @@ const frSeoLinks: Record<string, string> = {
   'seoLinks.quickLinks.ariaLabel': 'Liens rapides vers les pages les plus consultées',
   'seoLinks.quickLinks.trafficHub': 'Temps d\'attente aux douanes',
   'seoLinks.quickLinks.trafficHubDesc': 'Dernières mesures disponibles aux passages frontaliers',
+  'seoLinks.quickLinks.crossingsMap': 'Carte des passages frontaliers',
+  'seoLinks.quickLinks.crossingsMapDesc': 'Liste des passages au Tessin',
   'seoLinks.quickLinks.fuelToday': 'Prix du gasoil aujourd\'hui',
   'seoLinks.quickLinks.fuelTodayDesc': 'Mis à jour chaque matin',
   'seoLinks.quickLinks.crossingDesc': 'Temps d\'attente aujourd\'hui',
