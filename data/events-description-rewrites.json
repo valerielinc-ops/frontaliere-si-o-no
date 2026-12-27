@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-27T19:20:32.545Z",
+  "generatedAt": "2026-12-27T22:21:38.864Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -245761,27 +245761,27 @@
     "fr-agenda:45-images-150-ans-de-photographie-fribourgeoise::02242d80034ba8139d72d63f5049143ac82af8495908be42b45c48ddd0928d7a": {
       "id": "fr-agenda:45-images-150-ans-de-photographie-fribourgeoise",
       "sourceDescriptionHash": "02242d80034ba8139d72d63f5049143ac82af8495908be42b45c48ddd0928d7a",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T19:22:47.855Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "fr-agenda:albanien-wir-uberlebten-dank-deiner-menschlichkeit::2d681dce4f3d0218ecdf89860271f98a96ac19b4ab9e4639626cf1af7aae41e4": {
       "id": "fr-agenda:albanien-wir-uberlebten-dank-deiner-menschlichkeit",
       "sourceDescriptionHash": "2d681dce4f3d0218ecdf89860271f98a96ac19b4ab9e4639626cf1af7aae41e4",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:39:45.551Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.381Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "fr-agenda:bessere-bilder-die-freiburger-fotoindustrie-im-20-jahrhundert::b2031e993cee58bf7bdb7b317bbf666b4a44a31e2dadaf4015c96d7f95640569": {
       "id": "fr-agenda:bessere-bilder-die-freiburger-fotoindustrie-im-20-jahrhundert",
       "sourceDescriptionHash": "b2031e993cee58bf7bdb7b317bbf666b4a44a31e2dadaf4015c96d7f95640569",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T19:25:41.790Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245815,45 +245815,45 @@
     "fr-agenda:fini-de-rire-lhumour-politique-au-garde-a-vous::c5355aa5c44848e2da22244cf9e7452ff8eec925667a610939bf9da72b1d1a3f": {
       "id": "fr-agenda:fini-de-rire-lhumour-politique-au-garde-a-vous",
       "sourceDescriptionHash": "c5355aa5c44848e2da22244cf9e7452ff8eec925667a610939bf9da72b1d1a3f",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:27:29.049Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.507Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "fr-agenda:giuliano-musio-literarische-begegnung::89ee5d0ae3830ecec3120f084747371ff393c7aa2f0aee2572d3ed4e0a98facd": {
       "id": "fr-agenda:giuliano-musio-literarische-begegnung",
       "sourceDescriptionHash": "89ee5d0ae3830ecec3120f084747371ff393c7aa2f0aee2572d3ed4e0a98facd",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T18:23:22.424Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "fr-agenda:la-memoire-paysanne-en-image::111d3d83b0fb64cf10bd1583b7bd26049bc239c811992076a6deae2a9b127212": {
       "id": "fr-agenda:la-memoire-paysanne-en-image",
       "sourceDescriptionHash": "111d3d83b0fb64cf10bd1583b7bd26049bc239c811992076a6deae2a9b127212",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T18:18:23.603Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "fr-agenda:la-romance-comprendre-le-succes-dun-genre-litteraire-malmene-conference::e187ef1a8521a312792cc54324b6ebd9291f99ca4a8f94dda6c01dde47eeab13": {
       "id": "fr-agenda:la-romance-comprendre-le-succes-dun-genre-litteraire-malmene-conference",
       "sourceDescriptionHash": "e187ef1a8521a312792cc54324b6ebd9291f99ca4a8f94dda6c01dde47eeab13",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:34:15.920Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.571Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "fr-agenda:lannee-du-livre-suisse-elisa-shua-dusapin::ad357539e4e91aed3ddbdc5ba0793141316bdd7949a66ed78188b94c27fe7af6": {
       "id": "fr-agenda:lannee-du-livre-suisse-elisa-shua-dusapin",
       "sourceDescriptionHash": "ad357539e4e91aed3ddbdc5ba0793141316bdd7949a66ed78188b94c27fe7af6",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:43:21.310Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245869,36 +245869,36 @@
     "fr-agenda:lannee-du-livre-suisse-thierry-raboud::8c97cf27af8b168a9c21916578361557a94b1723d5571c837e20756623e08b05": {
       "id": "fr-agenda:lannee-du-livre-suisse-thierry-raboud",
       "sourceDescriptionHash": "8c97cf27af8b168a9c21916578361557a94b1723d5571c837e20756623e08b05",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T18:27:45.321Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.733Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "fr-agenda:le-sort-des-bibliotheques-dans-le-contexte-de-la-reforme-et-des-guerres-en-europe-du-nord::651aeaaf104d1f254fbdda9da68871099a81073b7b2d98d1449d313e42338f9b": {
       "id": "fr-agenda:le-sort-des-bibliotheques-dans-le-contexte-de-la-reforme-et-des-guerres-en-europe-du-nord",
       "sourceDescriptionHash": "651aeaaf104d1f254fbdda9da68871099a81073b7b2d98d1449d313e42338f9b",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T07:32:29.561Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "fr-agenda:les-30-ans-de-lenquete-photographique-fribourgeoise::d10e8387e56d5720e4a436411aa58f7889724bd0a17c772c490fa788c25dfe82": {
       "id": "fr-agenda:les-30-ans-de-lenquete-photographique-fribourgeoise",
       "sourceDescriptionHash": "d10e8387e56d5720e4a436411aa58f7889724bd0a17c772c490fa788c25dfe82",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:22:41.599Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.353Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "fr-agenda:les-70-ans-de-la-sfe::5d18ac796d851fec3cc82a03b302ebf805b5336610f067a1f9f300fee958ad7c": {
       "id": "fr-agenda:les-70-ans-de-la-sfe",
       "sourceDescriptionHash": "5d18ac796d851fec3cc82a03b302ebf805b5336610f067a1f9f300fee958ad7c",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T23:24:54.206Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.594Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -245923,9 +245923,9 @@
     "fr-agenda:satire-a-boulets-rouges::9b5ce96a738c0ab216613ec6436b41adeb32e68937fe5efd3d9493cb18d03f13": {
       "id": "fr-agenda:satire-a-boulets-rouges",
       "sourceDescriptionHash": "9b5ce96a738c0ab216613ec6436b41adeb32e68937fe5efd3d9493cb18d03f13",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-19T17:22:54.545Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.546Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246643,9 +246643,9 @@
     "guidle:A1U8FHs::dd00af60879e9ecaeaac7d52bff982efd3d12ceb51de73c883b6032bb4a786c1": {
       "id": "guidle:A1U8FHs",
       "sourceDescriptionHash": "dd00af60879e9ecaeaac7d52bff982efd3d12ceb51de73c883b6032bb4a786c1",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:30:30.465Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.381Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -246841,9 +246841,9 @@
     "guidle:A4YMZCp::296c1d18accc5e5ae6e5c7e0738a536bd710bfeb95b59a73c807782b44c80a67": {
       "id": "guidle:A4YMZCp",
       "sourceDescriptionHash": "296c1d18accc5e5ae6e5c7e0738a536bd710bfeb95b59a73c807782b44c80a67",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T21:42:25.835Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247030,9 +247030,9 @@
     "guidle:A8HydKP::16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e": {
       "id": "guidle:A8HydKP",
       "sourceDescriptionHash": "16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-27T18:20:13.501Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247129,9 +247129,9 @@
     "guidle:A9aWPiY::2bf4438264dbdbd5b532876691f41094d649ad4ee21cdd0f5c0d2f7dca0ae620": {
       "id": "guidle:A9aWPiY",
       "sourceDescriptionHash": "2bf4438264dbdbd5b532876691f41094d649ad4ee21cdd0f5c0d2f7dca0ae620",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T07:26:50.748Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.596Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247237,9 +247237,9 @@
     "guidle:AB6Hbyy::5613aa0646477634348dd75a7b2e0ffdda35fc5685ecfa7f6bc098520774b2c6": {
       "id": "guidle:AB6Hbyy",
       "sourceDescriptionHash": "5613aa0646477634348dd75a7b2e0ffdda35fc5685ecfa7f6bc098520774b2c6",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:19:13.759Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.732Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247327,9 +247327,9 @@
     "guidle:ACAHDUC::42f7aaccf7aaed06f9e6bac81a3e4be8c90a2827b27767894416fcc00a66022c": {
       "id": "guidle:ACAHDUC",
       "sourceDescriptionHash": "42f7aaccf7aaed06f9e6bac81a3e4be8c90a2827b27767894416fcc00a66022c",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T07:23:02.940Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.596Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247399,9 +247399,9 @@
     "guidle:AcNH4M1::16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e": {
       "id": "guidle:AcNH4M1",
       "sourceDescriptionHash": "16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-27T18:22:32.874Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.547Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247507,9 +247507,9 @@
     "guidle:AdQ51ER::1f5f1eb352e7a9cc885801dc19a446666c2524770bc8d6dd6a2581001369e214": {
       "id": "guidle:AdQ51ER",
       "sourceDescriptionHash": "1f5f1eb352e7a9cc885801dc19a446666c2524770bc8d6dd6a2581001369e214",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:23:54.990Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.733Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247570,9 +247570,9 @@
     "guidle:Adw4Ae6::30b38f6e14f0792849ec7016358f663a8829753d33faa9dbb71f1e7f802718fa": {
       "id": "guidle:Adw4Ae6",
       "sourceDescriptionHash": "30b38f6e14f0792849ec7016358f663a8829753d33faa9dbb71f1e7f802718fa",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T07:26:19.262Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.596Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247957,9 +247957,9 @@
     "guidle:AHKswwj::c3ecfc33c6b8f91f577d6ad59d3e0c81da09d3be050e3752fc42b101b6141ea6": {
       "id": "guidle:AHKswwj",
       "sourceDescriptionHash": "c3ecfc33c6b8f91f577d6ad59d3e0c81da09d3be050e3752fc42b101b6141ea6",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T00:18:35.954Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.594Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -247984,9 +247984,9 @@
     "guidle:AHT3bJ5::fd3e80fa617b045e8b5c6070f50b9e4adfb55857b0a3a27b39811c316d352c60": {
       "id": "guidle:AHT3bJ5",
       "sourceDescriptionHash": "fd3e80fa617b045e8b5c6070f50b9e4adfb55857b0a3a27b39811c316d352c60",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T18:43:36.373Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.733Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248218,9 +248218,9 @@
     "guidle:AKfdnFm::25d3459960157db92ee7892f78a76c2792eea4907319ef658011b926d58a516a": {
       "id": "guidle:AKfdnFm",
       "sourceDescriptionHash": "25d3459960157db92ee7892f78a76c2792eea4907319ef658011b926d58a516a",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T06:18:41.625Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248344,9 +248344,9 @@
     "guidle:ALc1S1Q::7ed4b824127e2eee246aebb4d49285d2d1eeb70f1d66d0169cd90ecb828ab1c7": {
       "id": "guidle:ALc1S1Q",
       "sourceDescriptionHash": "7ed4b824127e2eee246aebb4d49285d2d1eeb70f1d66d0169cd90ecb828ab1c7",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:36:48.127Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248362,9 +248362,9 @@
     "guidle:ALDyXZ5::7001b47ba34f3c1c9cf96c5e7ecc646454a023673d00a35f0cde94601bdadfe5": {
       "id": "guidle:ALDyXZ5",
       "sourceDescriptionHash": "7001b47ba34f3c1c9cf96c5e7ecc646454a023673d00a35f0cde94601bdadfe5",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T06:27:28.966Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248398,9 +248398,9 @@
     "guidle:ALj4LPM::67e1e80b4b2fb8654fb2a429531e2c0e4480a24932c9c7301d9060de5249718b": {
       "id": "guidle:ALj4LPM",
       "sourceDescriptionHash": "67e1e80b4b2fb8654fb2a429531e2c0e4480a24932c9c7301d9060de5249718b",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-16T03:36:35.776Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248560,9 +248560,9 @@
     "guidle:AMssGCJ::647b5a5d485e1f52550271b9ad0e1f3727bb49edf9d0489b741ed58e231bd6c9": {
       "id": "guidle:AMssGCJ",
       "sourceDescriptionHash": "647b5a5d485e1f52550271b9ad0e1f3727bb49edf9d0489b741ed58e231bd6c9",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:44:54.137Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.381Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248650,9 +248650,9 @@
     "guidle:AnEVJa4::328009f8803248b2e47cb7ddddbe476ccd545ff040f59105b1d46064c2636a1b": {
       "id": "guidle:AnEVJa4",
       "sourceDescriptionHash": "328009f8803248b2e47cb7ddddbe476ccd545ff040f59105b1d46064c2636a1b",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T04:36:54.007Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.596Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248686,9 +248686,9 @@
     "guidle:AnnXa93::7e429557b81bc6d3c9aedff811755b766d4f8ed4293807423eadf7dca8dd4614": {
       "id": "guidle:AnnXa93",
       "sourceDescriptionHash": "7e429557b81bc6d3c9aedff811755b766d4f8ed4293807423eadf7dca8dd4614",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:18:03.629Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.570Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248902,9 +248902,9 @@
     "guidle:AQCvqQu::99683c4babb4821a4275f7f486ca9d153d096d8a2f50b4e8c37fad5da0848c71": {
       "id": "guidle:AQCvqQu",
       "sourceDescriptionHash": "99683c4babb4821a4275f7f486ca9d153d096d8a2f50b4e8c37fad5da0848c71",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T09:19:26.046Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248929,9 +248929,9 @@
     "guidle:AQDUuup::ac06397128a6c2635e4019fa764c78a7c01816cbd408e5ce1c147b8422db0aa1": {
       "id": "guidle:AQDUuup",
       "sourceDescriptionHash": "ac06397128a6c2635e4019fa764c78a7c01816cbd408e5ce1c147b8422db0aa1",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T06:24:18.863Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248947,9 +248947,9 @@
     "guidle:AQhTuKh::7001b47ba34f3c1c9cf96c5e7ecc646454a023673d00a35f0cde94601bdadfe5": {
       "id": "guidle:AQhTuKh",
       "sourceDescriptionHash": "7001b47ba34f3c1c9cf96c5e7ecc646454a023673d00a35f0cde94601bdadfe5",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:17:20.224Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -248992,9 +248992,9 @@
     "guidle:AQWmDxe::135ce7fcec004e9a3f2302a7f187b4087be5995744896d775d64684daa54ca0e": {
       "id": "guidle:AQWmDxe",
       "sourceDescriptionHash": "135ce7fcec004e9a3f2302a7f187b4087be5995744896d775d64684daa54ca0e",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-16T05:32:45.477Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249073,9 +249073,9 @@
     "guidle:ARutaww::5cb6da0afe8ca4856276e44c7703d6cc8b450b4a35233cc8f8153e1ed4274cce": {
       "id": "guidle:ARutaww",
       "sourceDescriptionHash": "5cb6da0afe8ca4856276e44c7703d6cc8b450b4a35233cc8f8153e1ed4274cce",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T13:45:51.905Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249226,18 +249226,18 @@
     "guidle:ASwME6S::25ffc93607d42e550a07dbe4bb3c5e1dda676325683ad134e8f9f612dd2b0c57": {
       "id": "guidle:ASwME6S",
       "sourceDescriptionHash": "25ffc93607d42e550a07dbe4bb3c5e1dda676325683ad134e8f9f612dd2b0c57",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:34:09.090Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.507Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "guidle:AsxUR1r::152db6c4a7f43f2307f1f4ec77109481aa42d28a37e28b688ad694927967c6ac": {
       "id": "guidle:AsxUR1r",
       "sourceDescriptionHash": "152db6c4a7f43f2307f1f4ec77109481aa42d28a37e28b688ad694927967c6ac",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T09:28:11.293Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.689Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249397,18 +249397,18 @@
     "guidle:Au6PpUG::10f4ab4a896cf880fe45712b58e33edb641dd18b8f52a055b13c41fbe993aac4": {
       "id": "guidle:Au6PpUG",
       "sourceDescriptionHash": "10f4ab4a896cf880fe45712b58e33edb641dd18b8f52a055b13c41fbe993aac4",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T23:19:27.767Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.594Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "guidle:AuiUtqJ::647b5a5d485e1f52550271b9ad0e1f3727bb49edf9d0489b741ed58e231bd6c9": {
       "id": "guidle:AuiUtqJ",
       "sourceDescriptionHash": "647b5a5d485e1f52550271b9ad0e1f3727bb49edf9d0489b741ed58e231bd6c9",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:21:21.170Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.594Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249433,9 +249433,9 @@
     "guidle:Aum1dtV::16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e": {
       "id": "guidle:Aum1dtV",
       "sourceDescriptionHash": "16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-27T18:31:58.500Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249460,9 +249460,9 @@
     "guidle:AuUXPxL::130ba8affce3ec70995eb52be956a8c968b4a09e347d294ac03f23cc87e00a1e": {
       "id": "guidle:AuUXPxL",
       "sourceDescriptionHash": "130ba8affce3ec70995eb52be956a8c968b4a09e347d294ac03f23cc87e00a1e",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T17:24:45.143Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.733Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -249811,9 +249811,9 @@
     "guidle:AWZjb5j::457a9139856f39bd738d77c0ec1e577678d1f6068908e0f2e13bfd27e8f919dd": {
       "id": "guidle:AWZjb5j",
       "sourceDescriptionHash": "457a9139856f39bd738d77c0ec1e577678d1f6068908e0f2e13bfd27e8f919dd",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:28:39.098Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250054,18 +250054,18 @@
     "guidle:AY3K7gC::37f1f6c0cbdeb0f50652a64e548c4056a6c78148d5df0aab739ad6d782784513": {
       "id": "guidle:AY3K7gC",
       "sourceDescriptionHash": "37f1f6c0cbdeb0f50652a64e548c4056a6c78148d5df0aab739ad6d782784513",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T04:41:44.174Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.596Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "guidle:AY8GZsM::84e9681e601f7e4758037ba4aca1a8c1bbc69dc8d12e15ecbfd2edaab50592fd": {
       "id": "guidle:AY8GZsM",
       "sourceDescriptionHash": "84e9681e601f7e4758037ba4aca1a8c1bbc69dc8d12e15ecbfd2edaab50592fd",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-12-27T18:22:44.115Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250162,9 +250162,9 @@
     "guidle:AZBxHB4::3bab54c718696da83183cd75d18bea35a6bda8a60599b29fa8e134f86c3aa8d8": {
       "id": "guidle:AZBxHB4",
       "sourceDescriptionHash": "3bab54c718696da83183cd75d18bea35a6bda8a60599b29fa8e134f86c3aa8d8",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:24:26.180Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.732Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250243,9 +250243,9 @@
     "myswitzerland:0001d480fd814d9a87fb11903e62b925::26758b301fac8517e007c805e1bfd81e0b8403cac991dcc7ec684f6c56dea332": {
       "id": "myswitzerland:0001d480fd814d9a87fb11903e62b925",
       "sourceDescriptionHash": "26758b301fac8517e007c805e1bfd81e0b8403cac991dcc7ec684f6c56dea332",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T21:38:31.131Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.690Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250288,18 +250288,18 @@
     "myswitzerland:0363732fffe144ff8b77a2b1e9394d1e::73899bd9a51f9a20211cb136f8876000317beae3d2562864b07dcd80b6b3e74d": {
       "id": "myswitzerland:0363732fffe144ff8b77a2b1e9394d1e",
       "sourceDescriptionHash": "73899bd9a51f9a20211cb136f8876000317beae3d2562864b07dcd80b6b3e74d",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T17:19:49.236Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.733Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:046dc5bbbef544ad8d841408d0b480f3::699b92d822d8939eb56b474fe3dd154fb9050ca342c195a849afcc9d3636464f": {
       "id": "myswitzerland:046dc5bbbef544ad8d841408d0b480f3",
       "sourceDescriptionHash": "699b92d822d8939eb56b474fe3dd154fb9050ca342c195a849afcc9d3636464f",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:21:09.613Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.395Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250333,18 +250333,18 @@
     "myswitzerland:065ba815733649f08edf66cd05201546::e26cf6ea3495723355fee49d7a04f7e7c6f15ec9398244fff4ad58e46023cb86": {
       "id": "myswitzerland:065ba815733649f08edf66cd05201546",
       "sourceDescriptionHash": "e26cf6ea3495723355fee49d7a04f7e7c6f15ec9398244fff4ad58e46023cb86",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T15:20:21.155Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:0809b2eee36f48beb505ed29292fed60::9556b9a891ca131fca15d54943f178378e671d9011a8af1f8932d79c803f4b40": {
       "id": "myswitzerland:0809b2eee36f48beb505ed29292fed60",
       "sourceDescriptionHash": "9556b9a891ca131fca15d54943f178378e671d9011a8af1f8932d79c803f4b40",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T21:45:44.909Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.711Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250396,9 +250396,9 @@
     "myswitzerland:0ac712acf03a4fc7804170272e747396::d9d24e80da9c97c4e867d858792c1ea8989d22095fa6ae4a7ad24a47bfd3dea4": {
       "id": "myswitzerland:0ac712acf03a4fc7804170272e747396",
       "sourceDescriptionHash": "d9d24e80da9c97c4e867d858792c1ea8989d22095fa6ae4a7ad24a47bfd3dea4",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:37:24.359Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.571Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250531,9 +250531,9 @@
     "myswitzerland:13c3ba1eb6f64f18aa767fb8c030512c::2e4c1048007df16e23916b5cfa91e3c45dc9991eea8888abf3745d1ff6fefcc1": {
       "id": "myswitzerland:13c3ba1eb6f64f18aa767fb8c030512c",
       "sourceDescriptionHash": "2e4c1048007df16e23916b5cfa91e3c45dc9991eea8888abf3745d1ff6fefcc1",
-      "code": "markup",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:30:25.564Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.722Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250612,9 +250612,9 @@
     "myswitzerland:1cd646fa40334461b460b19a16b88dec::c0c96cb456d49744244d1e7d5c3b9679579799f917b5febec9358a34232abc3c": {
       "id": "myswitzerland:1cd646fa40334461b460b19a16b88dec",
       "sourceDescriptionHash": "c0c96cb456d49744244d1e7d5c3b9679579799f917b5febec9358a34232abc3c",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:33:40.615Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250630,18 +250630,18 @@
     "myswitzerland:1d9e79c0953741d3b7beab25eb1d6701::7f956f8878fe14a09b715f69f4a48403e06433b2e5eeea68e862d2222187045b": {
       "id": "myswitzerland:1d9e79c0953741d3b7beab25eb1d6701",
       "sourceDescriptionHash": "7f956f8878fe14a09b715f69f4a48403e06433b2e5eeea68e862d2222187045b",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T17:24:12.956Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.733Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:1e20a9d8906b481c86617bb841a10e70::f836f5ab16acaa9e41ce0345bafc70c99f4e7c9195b37b1e25caf9ab9a19758c": {
       "id": "myswitzerland:1e20a9d8906b481c86617bb841a10e70",
       "sourceDescriptionHash": "f836f5ab16acaa9e41ce0345bafc70c99f4e7c9195b37b1e25caf9ab9a19758c",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T21:34:44.258Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.546Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250675,9 +250675,9 @@
     "myswitzerland:201a663b4ee748dba68272f74651d03d::f9a52008a62c737a23de20580dc5f11bd7f4328c9371040da0cbd512705a0f5e": {
       "id": "myswitzerland:201a663b4ee748dba68272f74651d03d",
       "sourceDescriptionHash": "f9a52008a62c737a23de20580dc5f11bd7f4328c9371040da0cbd512705a0f5e",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T18:37:44.616Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.594Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250693,9 +250693,9 @@
     "myswitzerland:216893a36fa34e23ba7e8fe474d46aee::1dee32610b8a1d95595d2413c2f57c172123d400f614cafafe6aac2ceb05eede": {
       "id": "myswitzerland:216893a36fa34e23ba7e8fe474d46aee",
       "sourceDescriptionHash": "1dee32610b8a1d95595d2413c2f57c172123d400f614cafafe6aac2ceb05eede",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T15:13:10.381Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.690Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250747,9 +250747,9 @@
     "myswitzerland:252d3baeb6354a6d9ec7a345aca2e79c::1d6e68f82fcde6b324713f037a33134a131f6d4cb4f8855b0303d37033cdc58b": {
       "id": "myswitzerland:252d3baeb6354a6d9ec7a345aca2e79c",
       "sourceDescriptionHash": "1d6e68f82fcde6b324713f037a33134a131f6d4cb4f8855b0303d37033cdc58b",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T06:25:33.696Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.353Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250774,27 +250774,27 @@
     "myswitzerland:26276a2a6d2149558ceddfc472e7346d::ffd41322348e507cafc98c80486435d7f6f6507edb8434c444de28f29777a8d1": {
       "id": "myswitzerland:26276a2a6d2149558ceddfc472e7346d",
       "sourceDescriptionHash": "ffd41322348e507cafc98c80486435d7f6f6507edb8434c444de28f29777a8d1",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:19:58.326Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.382Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:26d821d9b32244208163981a96bde7f6::e27b468e2dc10a3ec4d0cece81e3d40f5363ea587da8c5ade54da3a0ed203e43": {
       "id": "myswitzerland:26d821d9b32244208163981a96bde7f6",
       "sourceDescriptionHash": "e27b468e2dc10a3ec4d0cece81e3d40f5363ea587da8c5ade54da3a0ed203e43",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T13:30:01.891Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:2714e92bef65484fb3755d1bbf3e9e33::520406c6e008912c03aaa076171a52cabcea08ee83e1dfa86310cda57dc2b21a": {
       "id": "myswitzerland:2714e92bef65484fb3755d1bbf3e9e33",
       "sourceDescriptionHash": "520406c6e008912c03aaa076171a52cabcea08ee83e1dfa86310cda57dc2b21a",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T13:28:03.188Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250882,9 +250882,9 @@
     "myswitzerland:2b3cc809cfd7418a89841eb5b4ec5e9d::62e3807803498b778482929efaf997999fc81ca517650b02c624e2d1b592c85e": {
       "id": "myswitzerland:2b3cc809cfd7418a89841eb5b4ec5e9d",
       "sourceDescriptionHash": "62e3807803498b778482929efaf997999fc81ca517650b02c624e2d1b592c85e",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:26:01.248Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.381Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250963,9 +250963,9 @@
     "myswitzerland:2de87c0ca1694b97889903d8e504823e::62e3807803498b778482929efaf997999fc81ca517650b02c624e2d1b592c85e": {
       "id": "myswitzerland:2de87c0ca1694b97889903d8e504823e",
       "sourceDescriptionHash": "62e3807803498b778482929efaf997999fc81ca517650b02c624e2d1b592c85e",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:39:19.679Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.594Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -250990,9 +250990,9 @@
     "myswitzerland:2efe39d91e864a9aaf9cc144da7194a2::dea23d2925e9926bc2349d01ce14c7d77f8cb31ff6c4e05b6a1737b8e4060c79": {
       "id": "myswitzerland:2efe39d91e864a9aaf9cc144da7194a2",
       "sourceDescriptionHash": "dea23d2925e9926bc2349d01ce14c7d77f8cb31ff6c4e05b6a1737b8e4060c79",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T06:22:56.458Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251026,9 +251026,9 @@
     "myswitzerland:2feab0ca31384c8b8c9846006474aef0::441a43107c57337dfdb0b6d90f1f8538e44e445bf24616aa05ac5d78736f9108": {
       "id": "myswitzerland:2feab0ca31384c8b8c9846006474aef0",
       "sourceDescriptionHash": "441a43107c57337dfdb0b6d90f1f8538e44e445bf24616aa05ac5d78736f9108",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T00:18:27.905Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251107,18 +251107,18 @@
     "myswitzerland:326ce392f45549a3b7f27ce102da8f51::7fadc1784e0e5fc06af569f80e485fa0b38a68f256191141ba418139375fc9c9": {
       "id": "myswitzerland:326ce392f45549a3b7f27ce102da8f51",
       "sourceDescriptionHash": "7fadc1784e0e5fc06af569f80e485fa0b38a68f256191141ba418139375fc9c9",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:23:11.030Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.381Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:32f5916827644f35b4bc60f398145620::18355e17fffc3c965e5890fab60925e662340eaad003e256c4b3a35737749880": {
       "id": "myswitzerland:32f5916827644f35b4bc60f398145620",
       "sourceDescriptionHash": "18355e17fffc3c965e5890fab60925e662340eaad003e256c4b3a35737749880",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T06:20:13.323Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.507Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251134,18 +251134,18 @@
     "myswitzerland:33f5456ecf3c426b81a0902e8f9e444c::21bbe052d00d170b67ee3bc8de0da5ddfc695cd5e756d1fb926287939f1135ea": {
       "id": "myswitzerland:33f5456ecf3c426b81a0902e8f9e444c",
       "sourceDescriptionHash": "21bbe052d00d170b67ee3bc8de0da5ddfc695cd5e756d1fb926287939f1135ea",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:35:39.176Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.594Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:3400c060e5e74836aedd09d7ef3d7405::c069ac7a528e59684a72c4ba4bd83128d424a8ab0277835d819fa0259134338f": {
       "id": "myswitzerland:3400c060e5e74836aedd09d7ef3d7405",
       "sourceDescriptionHash": "c069ac7a528e59684a72c4ba4bd83128d424a8ab0277835d819fa0259134338f",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T23:23:11.048Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.732Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251179,9 +251179,9 @@
     "myswitzerland:360fabb1d9ca49ac82f31146398a6c00::970e903fbc47a0650bd3c928ca1441a89a0183f12c5405065493b52b83922777": {
       "id": "myswitzerland:360fabb1d9ca49ac82f31146398a6c00",
       "sourceDescriptionHash": "970e903fbc47a0650bd3c928ca1441a89a0183f12c5405065493b52b83922777",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T15:16:38.322Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251197,18 +251197,18 @@
     "myswitzerland:36f3429d7bdc49e4b793951adfb20c00::3a63688076e98bbd77a04c0146e529c3a450c4748a442dc9b7559e83191f4164": {
       "id": "myswitzerland:36f3429d7bdc49e4b793951adfb20c00",
       "sourceDescriptionHash": "3a63688076e98bbd77a04c0146e529c3a450c4748a442dc9b7559e83191f4164",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T18:28:59.831Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:3769d18b53ab4816ab08ca408965daa5::8650b273871bf81af6f975597cbbfe9105886d270dbb5fb46ff6c3c500a2c506": {
       "id": "myswitzerland:3769d18b53ab4816ab08ca408965daa5",
       "sourceDescriptionHash": "8650b273871bf81af6f975597cbbfe9105886d270dbb5fb46ff6c3c500a2c506",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T06:20:07.140Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.353Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251332,9 +251332,9 @@
     "myswitzerland:40a2f0811b154f2c9c7ef699edcf747c::5d8aca3ee096af9b0c62e862052b41cea96236ff7bea9981f134edd1548f64ab": {
       "id": "myswitzerland:40a2f0811b154f2c9c7ef699edcf747c",
       "sourceDescriptionHash": "5d8aca3ee096af9b0c62e862052b41cea96236ff7bea9981f134edd1548f64ab",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:31:02.033Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.381Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251512,18 +251512,18 @@
     "myswitzerland:4dfbc77159474792b561a3c32b8de759::29821f372414e801758bba3740ec43c560f913104e313f22d892ff084b033066": {
       "id": "myswitzerland:4dfbc77159474792b561a3c32b8de759",
       "sourceDescriptionHash": "29821f372414e801758bba3740ec43c560f913104e313f22d892ff084b033066",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-16T03:27:46.114Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.711Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:4fbdde131a4f4a7d92c0ba31f8ccc798::330b54531f594b59b699f9524346cf70b08a5327084e497cf1a8acb305c88cce": {
       "id": "myswitzerland:4fbdde131a4f4a7d92c0ba31f8ccc798",
       "sourceDescriptionHash": "330b54531f594b59b699f9524346cf70b08a5327084e497cf1a8acb305c88cce",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T04:40:36.402Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.596Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251539,9 +251539,9 @@
     "myswitzerland:5021c1ce763f49aab371dd27595c06f1::a58ef1cde4e225bac11844f823390eb6ed6a443f84bc62a0d62d4b2bf21dbcb2": {
       "id": "myswitzerland:5021c1ce763f49aab371dd27595c06f1",
       "sourceDescriptionHash": "a58ef1cde4e225bac11844f823390eb6ed6a443f84bc62a0d62d4b2bf21dbcb2",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:16:28.590Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.570Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251638,9 +251638,9 @@
     "myswitzerland:5496dda19d9a46f3b0eeb24b97bb7076::07cd29c3253888f9fa5c589e7f720b099d05fdebad642db850b66de0415a6674": {
       "id": "myswitzerland:5496dda19d9a46f3b0eeb24b97bb7076",
       "sourceDescriptionHash": "07cd29c3253888f9fa5c589e7f720b099d05fdebad642db850b66de0415a6674",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:19:22.149Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251656,9 +251656,9 @@
     "myswitzerland:56afc85ac39e4822a41e477a9faead82::1e35dcfca35a615da2a874aba39c542feb609a7714772d384cf88688dc8d9a55": {
       "id": "myswitzerland:56afc85ac39e4822a41e477a9faead82",
       "sourceDescriptionHash": "1e35dcfca35a615da2a874aba39c542feb609a7714772d384cf88688dc8d9a55",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T11:27:57.657Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.690Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251674,9 +251674,9 @@
     "myswitzerland:57bce48a6c4c4eabb4d44268e6199af5::2d9463d20a478686146a21a1ed746a89721b65c0bb96b0f8285323ffbdc0243b": {
       "id": "myswitzerland:57bce48a6c4c4eabb4d44268e6199af5",
       "sourceDescriptionHash": "2d9463d20a478686146a21a1ed746a89721b65c0bb96b0f8285323ffbdc0243b",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T21:37:43.198Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.546Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251863,9 +251863,9 @@
     "myswitzerland:619660b01b1f4bfba2cd608b0a14f9f9::7efe46d814713c1c2357bad691e5b8a6d8303ae7c300d9a3532a447a9d6261c4": {
       "id": "myswitzerland:619660b01b1f4bfba2cd608b0a14f9f9",
       "sourceDescriptionHash": "7efe46d814713c1c2357bad691e5b8a6d8303ae7c300d9a3532a447a9d6261c4",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T11:21:37.085Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.690Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251917,9 +251917,9 @@
     "myswitzerland:6447faf099ff4f5d828e469e0b14d95f::4b6c6c110db3ee2dba53a1fd98faa20eeea5d90fbd47b1be703dc7373777bd26": {
       "id": "myswitzerland:6447faf099ff4f5d828e469e0b14d95f",
       "sourceDescriptionHash": "4b6c6c110db3ee2dba53a1fd98faa20eeea5d90fbd47b1be703dc7373777bd26",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:38:36.626Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -251989,9 +251989,9 @@
     "myswitzerland:6a50f094161f4ea19c2d2d3221471242::236aef2f6751b18b80d67feb6c3ec2f77f98075cbdae866a3e392812192c5d10": {
       "id": "myswitzerland:6a50f094161f4ea19c2d2d3221471242",
       "sourceDescriptionHash": "236aef2f6751b18b80d67feb6c3ec2f77f98075cbdae866a3e392812192c5d10",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-16T03:17:35.125Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.546Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252133,9 +252133,9 @@
     "myswitzerland:70b88835fc484c21974aab1c15a116ca::8ea87eadf95b3a774510b5321d8f77f9155c7318e4e29509d0c054d636d19e49": {
       "id": "myswitzerland:70b88835fc484c21974aab1c15a116ca",
       "sourceDescriptionHash": "8ea87eadf95b3a774510b5321d8f77f9155c7318e4e29509d0c054d636d19e49",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:24:44.385Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252160,18 +252160,18 @@
     "myswitzerland:740340e465194b8d95d44dbf9c838055::a58ef1cde4e225bac11844f823390eb6ed6a443f84bc62a0d62d4b2bf21dbcb2": {
       "id": "myswitzerland:740340e465194b8d95d44dbf9c838055",
       "sourceDescriptionHash": "a58ef1cde4e225bac11844f823390eb6ed6a443f84bc62a0d62d4b2bf21dbcb2",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:36:24.283Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.334Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:741c83f7a79748f0a2d539278d3eb144::06097185f240dca47053c6865ac127578fd81ef5f658c172e77ea2f8f9cb878c": {
       "id": "myswitzerland:741c83f7a79748f0a2d539278d3eb144",
       "sourceDescriptionHash": "06097185f240dca47053c6865ac127578fd81ef5f658c172e77ea2f8f9cb878c",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T17:22:25.090Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.733Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252241,9 +252241,9 @@
     "myswitzerland:77bd8144077d47778e1e83cf778cda38::2d7577e6b2ecb77e50c83da2382944fe621c3ed7b53824a5894f09760dc641ea": {
       "id": "myswitzerland:77bd8144077d47778e1e83cf778cda38",
       "sourceDescriptionHash": "2d7577e6b2ecb77e50c83da2382944fe621c3ed7b53824a5894f09760dc641ea",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:27:04.177Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.570Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252268,9 +252268,9 @@
     "myswitzerland:790efbb76de74573bf312f5cd9983141::70c9abbbda6cd5d304513156c6e913f0f0b7c8b5e6a514aa8ae70cada2f3cede": {
       "id": "myswitzerland:790efbb76de74573bf312f5cd9983141",
       "sourceDescriptionHash": "70c9abbbda6cd5d304513156c6e913f0f0b7c8b5e6a514aa8ae70cada2f3cede",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:28:54.355Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.732Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252331,9 +252331,9 @@
     "myswitzerland:7bd810e214e14a48b13c19df306175b2::a87f2bd262e86b009690349f6ce7d921c269c5d911cb5c7dece55b6ec401c95b": {
       "id": "myswitzerland:7bd810e214e14a48b13c19df306175b2",
       "sourceDescriptionHash": "a87f2bd262e86b009690349f6ce7d921c269c5d911cb5c7dece55b6ec401c95b",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-16T05:20:24.836Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252394,9 +252394,9 @@
     "myswitzerland:82bbd9ec5bb74c07b27f38545024d3c3::9d7f0d108fb0d76b82dc12fbff39712cd946ca9de9883c2ce41184c608c96df5": {
       "id": "myswitzerland:82bbd9ec5bb74c07b27f38545024d3c3",
       "sourceDescriptionHash": "9d7f0d108fb0d76b82dc12fbff39712cd946ca9de9883c2ce41184c608c96df5",
-      "code": "new-number",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:17:55.817Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252466,9 +252466,9 @@
     "myswitzerland:87a97b599a7a4dd1a69913a4735a3da7::2e2c7e869061841142549bd67cff92da94f857a0a13d0d6a529c9b10a2348d3a": {
       "id": "myswitzerland:87a97b599a7a4dd1a69913a4735a3da7",
       "sourceDescriptionHash": "2e2c7e869061841142549bd67cff92da94f857a0a13d0d6a529c9b10a2348d3a",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:31:21.958Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.334Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252538,9 +252538,9 @@
     "myswitzerland:8c20470574c743f1880b73bf79708a5b::dfe5865156905bfde54ef5394ea69022b07cefef0fc292ad3f46fdc7fd923ff3": {
       "id": "myswitzerland:8c20470574c743f1880b73bf79708a5b",
       "sourceDescriptionHash": "dfe5865156905bfde54ef5394ea69022b07cefef0fc292ad3f46fdc7fd923ff3",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T09:39:20.226Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.690Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252601,18 +252601,18 @@
     "myswitzerland:939fdcd07b634d0294e4468d530df0fa::8da2a4b28eaff737820d1bcaa83269bdd9fda521cea3e2f196d96490e9dabb2e": {
       "id": "myswitzerland:939fdcd07b634d0294e4468d530df0fa",
       "sourceDescriptionHash": "8da2a4b28eaff737820d1bcaa83269bdd9fda521cea3e2f196d96490e9dabb2e",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T09:22:39.642Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:94a2d4ed53ef48d59528775d539aedde::8c7c43ac8298628be7e750d71ccb55b33b6c46b0cbdacc4116a5310997adc6ee": {
       "id": "myswitzerland:94a2d4ed53ef48d59528775d539aedde",
       "sourceDescriptionHash": "8c7c43ac8298628be7e750d71ccb55b33b6c46b0cbdacc4116a5310997adc6ee",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:23:21.482Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252637,18 +252637,18 @@
     "myswitzerland:953f8badd40b4fa3acf25e81c71cf8ad::0ce8e83f6a63f8f33552602a22ef20d06d13528c36188173b9ca865cf0eea24b": {
       "id": "myswitzerland:953f8badd40b4fa3acf25e81c71cf8ad",
       "sourceDescriptionHash": "0ce8e83f6a63f8f33552602a22ef20d06d13528c36188173b9ca865cf0eea24b",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T11:18:43.304Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:95bec7c63f2b4028bd51523c9aa30a69::7d6f485b1a517c5354a40c2ab6e59d08a7d248ed709eb5e20ab8142ac9f13abb": {
       "id": "myswitzerland:95bec7c63f2b4028bd51523c9aa30a69",
       "sourceDescriptionHash": "7d6f485b1a517c5354a40c2ab6e59d08a7d248ed709eb5e20ab8142ac9f13abb",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:24:06.806Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.732Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252673,9 +252673,9 @@
     "myswitzerland:96c61bbf5dc74477acdeb51a65404d02::5e354a8e143b3c9055a15c971e35969c6f14fdf779d042470281dc012feff3c3": {
       "id": "myswitzerland:96c61bbf5dc74477acdeb51a65404d02",
       "sourceDescriptionHash": "5e354a8e143b3c9055a15c971e35969c6f14fdf779d042470281dc012feff3c3",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T09:22:35.935Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.353Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252835,9 +252835,9 @@
     "myswitzerland:a4265f904291405fb4c72cc6bdbef862::5c7665e4911702697580fea6aac11e98db3c86621790a3c8b7f9e7a4da5cd74c": {
       "id": "myswitzerland:a4265f904291405fb4c72cc6bdbef862",
       "sourceDescriptionHash": "5c7665e4911702697580fea6aac11e98db3c86621790a3c8b7f9e7a4da5cd74c",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T13:18:05.035Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -252853,9 +252853,9 @@
     "myswitzerland:a5d41dc368bf4baaad3eb3da2eec4db7::5032f01012f2e39efe1c9f10fbc1edb1f35926c006bf9b6dbc36e728b100e7d1": {
       "id": "myswitzerland:a5d41dc368bf4baaad3eb3da2eec4db7",
       "sourceDescriptionHash": "5032f01012f2e39efe1c9f10fbc1edb1f35926c006bf9b6dbc36e728b100e7d1",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T21:43:30.456Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.546Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253024,9 +253024,9 @@
     "myswitzerland:ae88f1c78b0d43a2ac6c7c68207b04ed::c79b3379da6127247776b0f159be616e883d5edb7c769f5da093086f967a0069": {
       "id": "myswitzerland:ae88f1c78b0d43a2ac6c7c68207b04ed",
       "sourceDescriptionHash": "c79b3379da6127247776b0f159be616e883d5edb7c769f5da093086f967a0069",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T21:21:37.144Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.733Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253096,9 +253096,9 @@
     "myswitzerland:b305bd372048461f99cfe7bf91a25c9d::c94cfe3ca2eb9ea7d84e8b75a96b5375900047cbd62a6416f29f73d35d70e3bb": {
       "id": "myswitzerland:b305bd372048461f99cfe7bf91a25c9d",
       "sourceDescriptionHash": "c94cfe3ca2eb9ea7d84e8b75a96b5375900047cbd62a6416f29f73d35d70e3bb",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T23:18:26.554Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253186,18 +253186,18 @@
     "myswitzerland:b93d93d664504c22be22656cf9ec1bb0::d76918d553c32dbe411266f78b47afc35d1d51e488f1e13526331d596654b3e5": {
       "id": "myswitzerland:b93d93d664504c22be22656cf9ec1bb0",
       "sourceDescriptionHash": "d76918d553c32dbe411266f78b47afc35d1d51e488f1e13526331d596654b3e5",
-      "code": "source-ngram-8",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:31:17.578Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.369Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:bafa87c8c68e443c82bc4ed695418ce6::a87f2bd262e86b009690349f6ce7d921c269c5d911cb5c7dece55b6ec401c95b": {
       "id": "myswitzerland:bafa87c8c68e443c82bc4ed695418ce6",
       "sourceDescriptionHash": "a87f2bd262e86b009690349f6ce7d921c269c5d911cb5c7dece55b6ec401c95b",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-16T03:23:39.388Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.546Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253519,9 +253519,9 @@
     "myswitzerland:ca501def2ae34f0186deee2494b7477b::a87f2bd262e86b009690349f6ce7d921c269c5d911cb5c7dece55b6ec401c95b": {
       "id": "myswitzerland:ca501def2ae34f0186deee2494b7477b",
       "sourceDescriptionHash": "a87f2bd262e86b009690349f6ce7d921c269c5d911cb5c7dece55b6ec401c95b",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T11:18:54.776Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253600,18 +253600,18 @@
     "myswitzerland:cdd1ad98018e451c909109a93420b8f9::50da6f71127300df7c0043d6ca9cd5ac4255e8639ec054457217f32e6f7eb497": {
       "id": "myswitzerland:cdd1ad98018e451c909109a93420b8f9",
       "sourceDescriptionHash": "50da6f71127300df7c0043d6ca9cd5ac4255e8639ec054457217f32e6f7eb497",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-16T03:30:25.724Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:ce5d2e9cf83247b7a990ff00f0885615::bee074f5ea63d3390b61f067fa86bb51070a2701e7ab738bdd802183caaaa202": {
       "id": "myswitzerland:ce5d2e9cf83247b7a990ff00f0885615",
       "sourceDescriptionHash": "bee074f5ea63d3390b61f067fa86bb51070a2701e7ab738bdd802183caaaa202",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:40:44.531Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.353Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253636,9 +253636,9 @@
     "myswitzerland:cf3de44cddb7454a81986f34efdc7626::2f01d134c14e5e0cbcc515cd6fb63dcf5d39b5b8fb2579bc62a2d4d5b8a41719": {
       "id": "myswitzerland:cf3de44cddb7454a81986f34efdc7626",
       "sourceDescriptionHash": "2f01d134c14e5e0cbcc515cd6fb63dcf5d39b5b8fb2579bc62a2d4d5b8a41719",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T02:28:46.172Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.593Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253744,9 +253744,9 @@
     "myswitzerland:d2743e2d13ec42a08213320202e33f4f::60763d7e607ea9d4402bbcaecf1c07a4b4099c7966b7eeea02d37a9cd0d10151": {
       "id": "myswitzerland:d2743e2d13ec42a08213320202e33f4f",
       "sourceDescriptionHash": "60763d7e607ea9d4402bbcaecf1c07a4b4099c7966b7eeea02d37a9cd0d10151",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T13:38:01.341Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.595Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253843,27 +253843,27 @@
     "myswitzerland:d7bd42d0e2224352b805ac76cf0d9da8::84edfb923b62746dac5616cb2e4e49015b87370b90b16782d76fb44a15129170": {
       "id": "myswitzerland:d7bd42d0e2224352b805ac76cf0d9da8",
       "sourceDescriptionHash": "84edfb923b62746dac5616cb2e4e49015b87370b90b16782d76fb44a15129170",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T21:32:25.989Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.690Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:d7c4e68799f44a4fb0dca985067ab5ed::d7f6a94815b6c26683647294e63ac63741773d18486d245accaa2e6dab530652": {
       "id": "myswitzerland:d7c4e68799f44a4fb0dca985067ab5ed",
       "sourceDescriptionHash": "d7f6a94815b6c26683647294e63ac63741773d18486d245accaa2e6dab530652",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T15:11:21.354Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:d83b8c99779442a49a49cfaea8f43c44::800168f09ecd2515101005d308210d763d4736137b6b8907309a21e46c61ad54": {
       "id": "myswitzerland:d83b8c99779442a49a49cfaea8f43c44",
       "sourceDescriptionHash": "800168f09ecd2515101005d308210d763d4736137b6b8907309a21e46c61ad54",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:26:36.447Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.547Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -253933,18 +253933,18 @@
     "myswitzerland:dbe380ef586f410c85e8bb85d6fe1acb::001d98f5a8d73382fe527d0a81ceb54363f229102e641c74145048063c089992": {
       "id": "myswitzerland:dbe380ef586f410c85e8bb85d6fe1acb",
       "sourceDescriptionHash": "001d98f5a8d73382fe527d0a81ceb54363f229102e641c74145048063c089992",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T09:37:17.203Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.545Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "myswitzerland:dc3c23ebfc0d4b3d846374ae0e773563::2611acc701c3bce78e2e98296aa6bbff8c2b600203f806eaf265388eaf2dff88": {
       "id": "myswitzerland:dc3c23ebfc0d4b3d846374ae0e773563",
       "sourceDescriptionHash": "2611acc701c3bce78e2e98296aa6bbff8c2b600203f806eaf265388eaf2dff88",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T09:25:38.430Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -254005,9 +254005,9 @@
     "myswitzerland:e2c800d564d14bb3aa3c4e818ce7e54d::23acf239ca0e6c03c0e507e44a3328d50153ec3557f3626f3dd8f08a4c3c2d10": {
       "id": "myswitzerland:e2c800d564d14bb3aa3c4e818ce7e54d",
       "sourceDescriptionHash": "23acf239ca0e6c03c0e507e44a3328d50153ec3557f3626f3dd8f08a4c3c2d10",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T09:33:14.967Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -254041,9 +254041,9 @@
     "myswitzerland:e4ea9ce0181d4c14a585f346fdd0f2d1::dcb4102aa50787834935dfe61ca7b3f182ca19485d789c99fa61543b14004150": {
       "id": "myswitzerland:e4ea9ce0181d4c14a585f346fdd0f2d1",
       "sourceDescriptionHash": "dcb4102aa50787834935dfe61ca7b3f182ca19485d789c99fa61543b14004150",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T21:36:24.503Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.690Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -254059,9 +254059,9 @@
     "myswitzerland:e55d37b9d4a743daabdd1ae3a4323556::21bbe052d00d170b67ee3bc8de0da5ddfc695cd5e756d1fb926287939f1135ea": {
       "id": "myswitzerland:e55d37b9d4a743daabdd1ae3a4323556",
       "sourceDescriptionHash": "21bbe052d00d170b67ee3bc8de0da5ddfc695cd5e756d1fb926287939f1135ea",
-      "code": "sentence-count",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T09:20:08.766Z",
+      "lastAttemptAt": "2026-12-27T22:15:53.712Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -254086,9 +254086,9 @@
     "myswitzerland:e644736b6766456186ed6d2c63e92f98::034c38fcdac2fd25d603bdd46ffb06f2677cab7cfec9ddde73e5500744d0e5be": {
       "id": "myswitzerland:e644736b6766456186ed6d2c63e92f98",
       "sourceDescriptionHash": "034c38fcdac2fd25d603bdd46ffb06f2677cab7cfec9ddde73e5500744d0e5be",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T04:42:48.542Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.353Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -254356,9 +254356,9 @@
     "myswitzerland:f4803d37f8e04d3d839ec30aac46ee50::5936338ee8e84324c24a85e17e0394bc8467a245cda3c8d9ef297f1b8d28cc1c": {
       "id": "myswitzerland:f4803d37f8e04d3d839ec30aac46ee50",
       "sourceDescriptionHash": "5936338ee8e84324c24a85e17e0394bc8467a245cda3c8d9ef297f1b8d28cc1c",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T18:29:31.669Z",
+      "lastAttemptAt": "2026-12-27T22:16:41.594Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -254509,9 +254509,9 @@
     "myswitzerland:fc1c1320433e4595b7ed427703ed4bd9::dd86e1aa71f9c750c902e7cf19441a673e5e28c5e67fdfbfd7e3100cafe1b140": {
       "id": "myswitzerland:fc1c1320433e4595b7ed427703ed4bd9",
       "sourceDescriptionHash": "dd86e1aa71f9c750c902e7cf19441a673e5e28c5e67fdfbfd7e3100cafe1b140",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-15T21:32:09.179Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.368Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -254590,9 +254590,9 @@
     "myswitzerland:fe608ba2ed1b4b4cb386f104034a383a::be1b6a051ee789f1050b13b1cd0183f0157c70e7915a4200190b9f9972a9f94d": {
       "id": "myswitzerland:fe608ba2ed1b4b4cb386f104034a383a",
       "sourceDescriptionHash": "be1b6a051ee789f1050b13b1cd0183f0157c70e7915a4200190b9f9972a9f94d",
-      "code": "new-name",
+      "code": "parked-unchanged",
       "rejectedRuns": 3,
-      "lastAttemptAt": "2026-10-14T23:24:01.266Z",
+      "lastAttemptAt": "2026-12-27T22:15:58.381Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
