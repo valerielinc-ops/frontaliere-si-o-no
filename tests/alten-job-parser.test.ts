@@ -191,8 +191,25 @@ describe('alten-job-parser', () => {
     ['St. Gallen.Trailing prose', 'St. Gallen'],
     ['Ste. Croix, Switzerland. More text', 'Ste. Croix, Switzerland'],
     ['Ticino, Switzerland.Availability', 'Ticino, Switzerland'],
+    ['S. Antonino', 'S. Antonino'],
+    ['Sta. Maria Val Müstair', 'Sta. Maria Val Müstair'],
+    ['Affoltern a. A.', 'Affoltern a. A'],
+    ['Lugano. We offer a permanent role', 'Lugano'],
   ])('splitSwissLocalitySentences cuts %s to the bare locality', (input, expected) => {
     expect(splitSwissLocalitySentences(input)[0].trim()).toBe(expected);
+  });
+
+  it.each([
+    ['Affoltern a. A. Ulteriori informazioni.', ['Affoltern a. A', 'Ulteriori informazioni']],
+    ['Muri b. Bern. Weitere Angaben', ['Muri b. Bern', 'Weitere Angaben']],
+    ['Langnau i. E. Wir bieten', ['Langnau i. E', 'Wir bieten']],
+    ['Langnau i.E.Wir bieten', ['Langnau i.E', 'Wir bieten']],
+    ['Wangen a.d. Aare. Apply now', ['Wangen a.d. Aare', 'Apply now']],
+    ['Küsnacht a. S. Ulteriori informazioni', ['Küsnacht a. S', 'Ulteriori informazioni']],
+    ['Appenzell A. Rh. More text', ['Appenzell A. Rh', 'More text']],
+    ['S. Antonino. Offriamo un posto', ['S. Antonino', 'Offriamo un posto']],
+  ])('splitSwissLocalitySentences ends the sentence after the name in %s', (input, expected) => {
+    expect(splitSwissLocalitySentences(input).map((part) => part.trim()).filter(Boolean)).toEqual(expected);
   });
 
   // Markup 2026-12: label and value live in sibling <div>s inside one block.

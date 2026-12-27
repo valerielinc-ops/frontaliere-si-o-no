@@ -10,7 +10,7 @@
 import { hubShownPostingMs } from './hubLatestOrder';
 import { escHtml } from './htmlEscape';
 import { formatPostingDay } from './jobPostedDate';
-import { latestReportedPostingDay } from './latestPostingDate';
+import { latestReportedPostingDay, showsLaterUndatedDay } from './latestPostingDate';
 
 export type HubAnswerLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -20,7 +20,7 @@ export interface HubAnswerItem {
   href?: string;
 }
 
-type HubAnswerNumbers = Pick<HubJobFacts, 'active' | 'recent' | 'newest'>;
+type HubAnswerNumbers = Pick<HubJobFacts, 'active' | 'recent' | 'newest' | 'newerUndated'>;
 
 export interface HubJobFacts {
   active: number;
@@ -28,6 +28,11 @@ export interface HubJobFacts {
   recent: number;
   /** Day (YYYY-MM-DD) of the newest reported posting date, as in the page kicker. */
   newest: string | null;
+  /**
+   * A card shows a later day than `newest`: the day a job without a reported
+   * date was first seen. The sentence then says which date it means.
+   */
+  newerUndated?: boolean;
   /** Fields with at least two jobs, most jobs first. */
   sectors: Array<{ key: string; count: number }>;
   /** Employers with at least two jobs, most jobs first. `id` is the slug of the employer page. */
@@ -79,10 +84,12 @@ export function summarizeHubJobs<T extends HubAnswerJob>(jobs: readonly T[], { f
   // A job without a reported date counts as recent by its first sighting: next to
   // it, an older reported date would contradict the count.
   const reported = latestReportedPostingDay(jobs);
+  const newest = reported && recent > 0 && Date.parse(reported) + DAY_MS < since ? null : reported;
   return {
     active: jobs.length,
     recent,
-    newest: reported && recent > 0 && Date.parse(reported) + DAY_MS < since ? null : reported,
+    newest,
+    ...(showsLaterUndatedDay(jobs, newest) ? { newerUndated: true } : {}),
     sectors: top(sectors),
     // The spelling most of its jobs use.
     employers: top(employers).map(({ id, names, count }) => ({
@@ -108,7 +115,7 @@ const EMPLOYERS: Record<HubAnswerLocale, string> = {
 const formatCount = (n: number): string => n.toLocaleString('de-CH');
 const capitalize = (phrase: string): string => phrase.charAt(0).toUpperCase() + phrase.slice(1);
 
-function opening(locale: HubAnswerLocale, where: string, { active, recent, newest }: HubAnswerNumbers): string {
+function opening(locale: HubAnswerLocale, where: string, { active, recent, newest, newerUndated }: HubAnswerNumbers): string {
   const n = formatCount(active);
   const r = `<strong>${formatCount(recent)}</strong>`;
   const place = escHtml(where);
@@ -119,21 +126,24 @@ function opening(locale: HubAnswerLocale, where: string, { active, recent, newes
       if (active === 1) return `${capitalize(place)} c’è <strong>1 offerta di lavoro attiva</strong>${day ? `, pubblicata ${elided ? 'l’' : 'il '}${day}` : ''}.`;
       return `${capitalize(place)} ci sono <strong>${n} offerte di lavoro attive</strong>`
         + (recent > 0 ? `, di cui ${r} ${recent === 1 ? 'pubblicata' : 'pubblicate'} negli ultimi 7 giorni` : '')
-        + (day ? `; la più recente è ${elided ? 'dell’' : 'del '}${day}.` : '.');
+        + (day ? `; la più recente ${newerUndated ? 'con data dichiarata ' : ''}è ${elided ? 'dell’' : 'del '}${day}.` : '.');
     }
     case 'en':
       if (active === 1) return `There is <strong>1 open job</strong> ${place}${day ? `, posted on ${day}` : ''}.`;
       return `There are <strong>${n} open jobs</strong> ${place}`
-        + (recent > 0 ? `, ${r} of them posted in the last 7 days` : '') + (day ? `; the newest is from ${day}.` : '.');
+        + (recent > 0 ? `, ${r} of them posted in the last 7 days` : '')
+        + (day ? `; the newest ${newerUndated ? 'with a stated date ' : ''}is from ${day}.` : '.');
     case 'de':
       if (active === 1) return `${capitalize(place)} ist <strong>1 Stelle</strong> offen${day ? `, ausgeschrieben am ${day}` : ''}.`;
       return `${capitalize(place)} sind <strong>${n} Stellen</strong> offen`
-        + (recent > 0 ? `, davon ${r} aus den letzten 7 Tagen` : '') + (day ? `; die neueste ist vom ${day}.` : '.');
+        + (recent > 0 ? `, davon ${r} aus den letzten 7 Tagen` : '')
+        + (day ? `; die neueste ${newerUndated ? 'mit angegebenem Datum ' : ''}ist vom ${day}.` : '.');
     case 'fr':
     default:
       if (active === 1) return `${capitalize(place)}, <strong>1 offre d’emploi</strong> est ouverte${day ? `, publiée le ${day}` : ''}.`;
       return `${capitalize(place)}, <strong>${n} offres d’emploi</strong> sont ouvertes`
-        + (recent > 0 ? `, dont ${r} ${recent === 1 ? 'publiée' : 'publiées'} ces 7 derniers jours` : '') + (day ? `\u00a0; la plus récente date du ${day}.` : '.');
+        + (recent > 0 ? `, dont ${r} ${recent === 1 ? 'publiée' : 'publiées'} ces 7 derniers jours` : '')
+        + (day ? `\u00a0; la plus récente ${newerUndated ? 'avec une date indiquée ' : ''}date du ${day}.` : '.');
   }
 }
 
