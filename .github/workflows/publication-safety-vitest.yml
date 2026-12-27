@@ -268,7 +268,7 @@ jobs:
             --reporter=dot --hookTimeout=60000 2>&1 | tee "$RUNNER_TEMP/publication-safety-vitest.log"
 
       - name: Open or update an issue when safety tests fail
-        if: always() && (steps.install.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
+        if: github.ref == 'refs/heads/main' && always() && (steps.install.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
@@ -299,7 +299,7 @@ jobs:
           node scripts/lib/github-issue-creator.mjs "${args[@]}"
 
       - name: Resolve the safety issue after a green run
-        if: steps.install.outcome == 'success' && steps.publication-tests.outcome == 'success'
+        if: github.ref == 'refs/heads/main' && steps.install.outcome == 'success' && steps.publication-tests.outcome == 'success'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

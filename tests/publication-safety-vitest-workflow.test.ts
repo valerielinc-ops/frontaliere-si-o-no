@@ -137,10 +137,12 @@ describe('publication-safety-vitest.yml', () => {
     const failure = DOC.jobs['publication-safety'].steps.find((step: any) => step.name.includes('Open or update'));
     const recovery = DOC.jobs['publication-safety'].steps.find((step: any) => step.name.includes('Resolve'));
     expect(String(failure.if)).toContain("steps.publication-tests.outcome == 'failure'");
+    expect(String(failure.if)).toContain("github.ref == 'refs/heads/main'");
     expect(String(failure.run)).toContain('scripts/lib/github-issue-creator.mjs');
     expect(String(failure.run)).toContain('--require-persisted');
     expect(failure['continue-on-error']).toBeUndefined();
     expect(String(recovery.run)).toContain('--resolve');
+    expect(String(recovery.if)).toContain("github.ref == 'refs/heads/main'");
     expect(String(recovery.if)).toContain("steps.publication-tests.outcome == 'success'");
   });
 
