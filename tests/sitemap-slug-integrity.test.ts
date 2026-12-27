@@ -22,6 +22,11 @@ import {
   PUBLISHED_ARTICLE_SITEMAP_ARTIFACTS,
   validatePublishedArticleSitemapRelease,
 } from '../scripts/lib/published-article-sitemap-release.mjs';
+import {
+  frontierOf,
+  parseSitemapEntries,
+  partitionStaleUrls,
+} from './helpers/sitemapTransitWindow';
 
 const root = resolve(__dirname, '..');
 
@@ -109,6 +114,33 @@ function articleUrlBases(section: ArticleSection): Record<SitemapLocale, string>
   ) as Record<SitemapLocale, string>;
 }
 
+function articleUrlPatterns(section: ArticleSection): Record<SitemapLocale, RegExp> {
+  return Object.fromEntries(
+    (['it', ...ALT_LOCALES] as SitemapLocale[]).map((locale) => {
+      const escapedBase = articleUrlBase(section, locale).replaceAll('.', '\\.');
+      return [locale, new RegExp(`^${escapedBase}([^/]+)/$`)];
+    }),
+  ) as Record<SitemapLocale, RegExp>;
+}
+
+function buildValidLocaleSlugSets(registries: readonly ArticleSlugRegistry[]) {
+  const result: Record<SitemapLocale, Set<string>> = {
+    it: new Set(),
+    en: new Set(),
+    de: new Set(),
+    fr: new Set(),
+  };
+  for (const { articleIds, slugs } of registries) {
+    for (const id of articleIds) {
+      for (const locale of ['it', ...ALT_LOCALES] as SitemapLocale[]) {
+        const slug = slugs[id]?.[locale];
+        if (slug) result[locale].add(slug);
+      }
+    }
+  }
+  return result;
+}
+
 function extractHreflangSlugs(xml: string, section: ArticleSection, locale: AltLocale): string[] {
   const base = hreflangBase(section, locale);
   const escapedBase = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -179,6 +211,41 @@ function registerHreflangIntegrityChecks(opts: {
           ).toBe(true);
         });
       }
+    });
+  }
+}
+
+function registerSitemapTransitWindowChecks(opts: {
+  section: ArticleSection;
+  sitemapLabel: string;
+  sitemapXml: string;
+  registries: readonly ArticleSlugRegistry[];
+  registryFrontier: string | undefined;
+}): void {
+  const { section, sitemapLabel, sitemapXml, registries, registryFrontier } = opts;
+  const { reported, inTransit } = partitionStaleUrls({
+    entries: parseSitemapEntries(sitemapXml),
+    validSlugs: buildValidLocaleSlugSets(registries),
+    patterns: articleUrlPatterns(section),
+    registryFrontier,
+  });
+  if (inTransit.length > 0) {
+    console.info(
+      '[sitemap-slug-integrity] ' + inTransit.length + ' ' + section
+        + ' sitemap URL(s) beyond registry frontier (' + registryFrontier + ') — in transit, not asserted',
+    );
+  }
+
+  for (const locale of ['it', ...ALT_LOCALES] as SitemapLocale[]) {
+    const kind = locale === 'it' ? '<loc>' : 'hreflang href';
+    const staleUrls = reported.filter((line) => line.startsWith('[' + locale + '] ' + kind + ':'));
+    describe('every ' + sitemapLabel + ' ' + locale + ' URL maps to a real article', () => {
+      it('has no stale URL beyond the producer transit window', () => {
+        expect(
+          staleUrls,
+          sitemapLabel + ' has stale ' + locale + ' URLs older than the registry frontier: ' + staleUrls.join(' | '),
+        ).toEqual([]);
+      });
     });
   }
 }
@@ -494,6 +561,16 @@ describe('Blog sitemap slug integrity', () => {
 });
 
 describe('Blog sitemap hreflang alternate integrity (EN/DE/FR)', () => {
+  registerSitemapTransitWindowChecks({
+    section: 'frontaliere',
+    sitemapLabel: 'sitemap-blog.xml',
+    sitemapXml: blogSitemap,
+    registries: [
+      { articleIds: ALL_BLOG_ARTICLE_IDS, slugs: BLOG_SLUGS },
+      ...publishedBlogReverseRegistries,
+    ],
+    registryFrontier: frontierOf(ARTICLES.map((article) => article.date)),
+  });
   registerHreflangIntegrityChecks({
     section: 'frontaliere',
     sitemapLabel: 'sitemap-blog.xml',
@@ -706,6 +783,16 @@ describe('Swiss article sitemap slug integrity', () => {
 });
 
 describe('Swiss article sitemap hreflang alternate integrity (EN/DE/FR)', () => {
+  registerSitemapTransitWindowChecks({
+    section: 'svizzera',
+    sitemapLabel: 'sitemap-blog-ch.xml',
+    sitemapXml: swissSitemap,
+    registries: [
+      { articleIds: ALL_SWISS_ARTICLE_IDS, slugs: SWISS_SLUGS },
+      ...publishedSwissReverseRegistries,
+    ],
+    registryFrontier: frontierOf(SWISS_ARTICLES.map((article) => article.date)),
+  });
   registerHreflangIntegrityChecks({
     section: 'svizzera',
     sitemapLabel: 'sitemap-blog-ch.xml',
