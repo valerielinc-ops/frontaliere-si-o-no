@@ -136,13 +136,13 @@ const BreakdownTable: React.FC<{ data: TaxBreakdownItem[]; currency: string; sho
  e.stopPropagation();
  setExpandedIdx(prev => prev === idx ? null : idx);
  } : undefined}
- className={`flex items-center justify-between py-3 border-b border-dashed border-edge last:border-0 hover:bg-surface-raised px-3 rounded-lg transition-colors group relative ${isNet ? 'bg-success-subtle/50 mt-2 rounded-xl border-none' : ''} ${hasSubItems ? 'cursor-pointer' : 'cursor-default'}`}
+ className={`flex flex-wrap items-center justify-between gap-y-1 py-3 border-b border-dashed border-edge last:border-0 hover:bg-surface-raised px-3 rounded-lg transition-colors group relative ${isNet ? 'bg-success-subtle/50 mt-2 rounded-xl border-none' : ''} ${hasSubItems ? 'cursor-pointer' : 'cursor-default'}`}
  >
  {/* Label Section */}
- <div className="flex-1 pr-3 flex items-center gap-2 min-w-0">
+ <div className="grow pr-3 flex items-center gap-2 min-w-0">
  {!isTotal && !isNet && <div className={`w-2 h-2 rounded-full flex-shrink-0 ${dotColor}`}></div>}
  <div className="flex items-center gap-1.5 min-w-0">
- <div className={`truncate transition-colors ${isTotal || isNet ? 'font-bold text-base text-heading' : 'font-medium text-subtle group-hover:text-heading'}`}>
+ <div className={`min-w-0 break-words transition-colors ${isTotal || isNet ? 'font-bold text-base text-heading' : 'font-medium text-subtle group-hover:text-heading'}`}>
  {translateKey(item.label)}
  </div>
 
@@ -163,7 +163,7 @@ const BreakdownTable: React.FC<{ data: TaxBreakdownItem[]; currency: string; sho
  </div>
 
  {/* Value Section */}
- <div className="text-right flex items-center justify-end gap-3 flex-shrink-0">
+ <div className="ml-auto text-right flex items-center justify-end gap-3 flex-shrink-0">
  {item.percentage !== 0 && !isNet && (
  <div className="w-10 sm:w-12 text-xs font-bold text-subtle bg-surface-raised group-hover:bg-surface-raised/70 rounded px-1 py-0.5 text-center flex-shrink-0 transition-colors hidden sm:block">
  {Math.abs(item.percentage).toFixed(1)}%
@@ -620,12 +620,12 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  aria-label={tag.label}
  >
  <tag.icon size={12} strokeWidth={2.5} />
- <span className={`truncate ${tag.field === 'maritalStatus' ? 'max-w-[130px] sm:max-w-none' : 'max-w-[150px] sm:max-w-none'}`}>{tag.label}</span>
+ <span className="min-w-0 text-left break-words">{tag.label}</span>
  </button>
  ) : (
  <div key={idx} className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide border border-transparent ${tag.bg} ${tag.color}`}>
  <tag.icon size={12} strokeWidth={2.5} />
- <span className={`truncate ${tag.field === 'maritalStatus' ? 'max-w-[130px] sm:max-w-none' : 'max-w-[150px] sm:max-w-none'}`}>{tag.label}</span>
+ <span className="min-w-0 text-left break-words">{tag.label}</span>
  </div>
  )
  ))}
