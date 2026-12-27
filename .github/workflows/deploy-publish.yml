@@ -238,9 +238,6 @@ jobs:
       mode: ${{ steps.plan.outputs.mode }}
       build_id: ${{ steps.plan.outputs.build_id }}
       source_run_attempt: ${{ needs.validate-source-build.outputs.source_run_attempt }}
-      # The build left expired pages to their published copy (its plan is an
-      # artifact), so its dist is not the whole site.
-      partial_dist: ${{ steps.source-artifacts.outputs.partial_dist }}
       # Resolve once outside any locale/Pages environment. The protected
       # Forgejo transport is opt-in: it needs EDITORIAL_MARKER_PUBLIC_KEYS and
       # EDITORIAL_MARKER_TARGETS, which exist only once the owner has set them
@@ -353,7 +350,6 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}/jobs?per_page=100" > "$RUNNER_TEMP/source-jobs.json"
 
       - name: Read source artifact inventory
-        id: source-artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_RUN_ID: ${{ inputs.source_run_id }}
@@ -363,7 +359,6 @@ jobs:
             "repos/${GITHUB_REPOSITORY}/actions/runs/${SOURCE_RUN_ID}/artifacts?per_page=100" \
             | jq '{artifacts: [ .[] | .artifacts[] | {name, expired} ]}' \
             > "$RUNNER_TEMP/source-artifacts.json"
-          echo "partial_dist=$(jq 'any(.artifacts[]; .name | startswith("expired-archive-plan"))' "$RUNNER_TEMP/source-artifacts.json")" >> "$GITHUB_OUTPUT"
 
       # A cancelled leg can stop before its final `always()` step, so missing
       # receipts are a valid input to the resolver. Successful legs, however,
@@ -1493,10 +1488,6 @@ jobs:
           mkdir -p .cache/incremental-manifest .cache/og-jobs
           if [ -d "$RUNNER_TEMP/it-publish-plan/incremental-manifest" ]; then
             cp -a "$RUNNER_TEMP/it-publish-plan/incremental-manifest/." .cache/incremental-manifest/
-          fi
-          # Pages the build left to their published copy (shard-retained.mjs).
-          if [ -d "$RUNNER_TEMP/it-publish-plan/expired-archive-lists" ]; then
-            echo "SHARD_RETAINED_DIR=$RUNNER_TEMP/it-publish-plan/expired-archive-lists" >> "$GITHUB_ENV"
           fi
           if [ -f "$RUNNER_TEMP/it-publish-plan/og-jobs/.deferred-fallbacks.json" ]; then
             cp "$RUNNER_TEMP/it-publish-plan/og-jobs/.deferred-fallbacks.json" .cache/og-jobs/.deferred-fallbacks.json
@@ -2780,10 +2771,6 @@ jobs:
               fail "unsupported incremental manifest handoff state: $manifest_state"
               ;;
           esac
-          # Pages the build left to their published copy (shard-retained.mjs).
-          if [ -d "$RUNNER_TEMP/locale-shard-source/expired-archive-lists" ]; then
-            echo "SHARD_RETAINED_DIR=$RUNNER_TEMP/locale-shard-source/expired-archive-lists" >> "$GITHUB_ENV"
-          fi
           [ -s dist/build-id.txt ] || fail "dist/build-id.txt missing or empty"
           [ "$(cat dist/build-id.txt)" = "$DEPLOY_BUILD_ID" ] || fail "build id $(cat dist/build-id.txt) != $DEPLOY_BUILD_ID"
           [ -s "dist/${BUILD_LOCALE}/index.html" ] || fail "dist/${BUILD_LOCALE}/index.html missing or empty"
@@ -3293,7 +3280,6 @@ jobs:
           mapfile -t ordered_sections <<< "$order"
           bp_run_bounded 4 push_one "${ordered_sections[@]}" || fail=1
           publish_disk_log "$loc-after-section-push"
-          node "$PUBLISHER_ROOT/scripts/ci/report-shard-push-failure.mjs" --locale "$loc" --archive-notices || true
           # Same visibility contract as the IT leg above — see that comment.
           if [ -s "$BP_FAILED_FILE" ]; then
             node "$PUBLISHER_ROOT/scripts/ci/report-shard-push-failure.mjs" \
@@ -5556,10 +5542,8 @@ jobs:
       # The publisher is itself started with GITHUB_TOKEN, so GitHub suppresses
       # the downstream workflow_run event. Dispatch the published-dist audit
       # explicitly with the immutable source build and publisher identities.
-      # Link depth, orphan pages and the baselines of both audits are of the
-      # whole site: only a build that rendered it can be compared with them.
       - name: Dispatch published dist audit
-        if: ${{ needs.publish.result == 'success' && needs.resolve-publish-plan.outputs.partial_dist != 'true' }}
+        if: ${{ needs.publish.result == 'success' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUBLISHER_RUN_ID: ${{ github.run_id }}
@@ -5577,7 +5561,6 @@ jobs:
       - name: Dispatch exact published dist to Cathedral SEO gates
         if: >-
           ${{ needs.publish.result == 'success' &&
-              needs.resolve-publish-plan.outputs.partial_dist != 'true' &&
               needs.validate-dist.result == 'success' &&
               needs.validate-live.result == 'success' }}
         env:

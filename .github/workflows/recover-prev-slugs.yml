@@ -466,6 +466,7 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then DRY_RUN_FLAG="--dry-run"; fi
           node scripts/backfill-prev-slugs-from-loss-events.mjs \
             --input /tmp/prev-slug-recovery/recoverable.json \
+            --events /tmp/prev-slug-recovery/events.jsonl \
             $DRY_RUN_FLAG \
             | tee -a /tmp/prev-slug-recovery/scan-report.txt
           {

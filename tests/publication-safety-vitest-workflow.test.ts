@@ -37,11 +37,8 @@ const REQUIRED_PUBLICATION_SOURCES = [
   'scripts/ci/verify-checkout-profiles.mjs',
   'scripts/lib/source-comments.mjs',
   'scripts/ci/shard-*.mjs',
-  'scripts/ci/expired-archive-*.mjs',
-  'scripts/lib/expired-archive-lane.mjs',
   'scripts/lib/expired-job-edge-dataset.mjs',
   'build-plugins/jobsSeoPagesPlugin.ts',
-  'build-plugins/shared/expiredArchiveReuse.ts',
   'scripts/lib/push-article-shard-incremental.sh',
   'scripts/lib/main-push-guard.mjs',
   'scripts/lib/workday-wave-store.mjs',
@@ -65,8 +62,7 @@ const REQUIRED_PUBLICATION_SOURCES = [
 ];
 
 const REQUIRED_PUBLICATION_TESTS = [
-  'tests/expired-archive-lane.test.ts',
-  'tests/shard-retained-pages.test.ts',
+  'tests/shard-push-gate.test.ts',
   'tests/shard-delta-push.test.ts',
   'tests/shard-git-helpers.test.ts',
   'tests/section-tree-layout.test.ts',
@@ -113,8 +109,6 @@ const ADDITIONAL_DATA_PUBLICATION_TESTS = [
   'tests/crawler-group-early-commit.test.ts',
   'tests/crawler-group-generation-finalizer.test.ts',
   'tests/deploy-host-heartbeat.test.ts',
-  'tests/expired-archive-ledger.test.ts',
-  'tests/expired-archive-revision.test.ts',
   'tests/expired-sweep-parse-once.test.ts',
   'tests/expired-sweep-route-claims-cost.test.ts',
   'tests/git-commit-data-job-slice-ceiling.test.ts',

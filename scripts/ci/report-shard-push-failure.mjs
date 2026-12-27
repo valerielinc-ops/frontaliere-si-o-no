@@ -17,10 +17,9 @@ import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
  *
  * Usage:
  *   node scripts/ci/report-shard-push-failure.mjs --locale it --shards uri,vaud
- *   node scripts/ci/report-shard-push-failure.mjs --locale it --archive-notices
  */
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createGithubIssue } from '../lib/github-issue-creator.mjs';
 
@@ -108,52 +107,13 @@ export function readShardFailureReasons({ locale, shards, runnerTemp = process.e
   return reasons;
 }
 
-/** What shards published although someone should look (`--notice` of shard-retained.mjs). */
-export function readArchiveNotices({ locale, runnerTemp = process.env.RUNNER_TEMP || '/tmp' }) {
-  const prefix = 'shard-archive-notice-';
-  const notices = {};
-  for (const name of readdirSync(runnerTemp).sort()) {
-    if (!name.startsWith(prefix) || !name.endsWith(`-${locale}`)) continue;
-    const text = readFileSync(join(runnerTemp, name), 'utf8').trim();
-    if (text) notices[name.slice(prefix.length, -locale.length - 1)] = text.split('\n');
-  }
-  return notices;
-}
-
-/** One issue per language, like the failures: stable title, the rest is a comment. */
-export function buildArchiveNoticeIssue({ locale, notices, runUrl }) {
-  return {
-    title: `Shard archive pages beyond the usual margin (${locale})`,
-    description: [
-      `## Pagine d'annunci scaduti oltre il margine, locale \`${locale}\``,
-      '',
-      'La pubblicazione non si è fermata per questo, ma ci sono meno pagine d\'archivio',
-      'del solito, un conteggio che non torna, o una build corta che ha tolto molte',
-      'altre pagine:',
-      '',
-      ...Object.entries(notices).flatMap(([section, lines]) => lines.map((line) => `- \`${section}-${locale}\`: ${line}`)),
-      '',
-      ...(runUrl ? [`Run: ${runUrl}`, ''] : []),
-      'Molti annunci tornati attivi in una notte lo spiegano: controlla che gli indirizzi',
-      'elencati rispondano 200 o 301. Se rispondono 404, l\'archivio di quella build era',
-      'incompleto (`data/expired-jobs.json`, `data/jobs/expired/by-crawler/`).',
-      'Se le pagine tolte non sono d\'archivio, un plugin può averle contate solo in',
-      '`dist`, dove una build corta non ha quelle lasciate online: le rimette la build',
-      'completa della notte.',
-      '',
-      '_Aperta da `scripts/ci/report-shard-push-failure.mjs --archive-notices`._',
-    ].join('\n'),
-  };
-}
-
 async function main() {
   const locale = arg('locale');
   const shards = (arg('shards') || '')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
-  const noticesOnly = process.argv.includes('--archive-notices');
-  if (!locale || (!shards.length && !noticesOnly)) {
+  if (!locale || !shards.length) {
     console.warn('⚠️  --locale and --shards are required — nothing to report');
     return 0;
   }
@@ -161,13 +121,6 @@ async function main() {
     process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID
       ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
       : undefined;
-
-  if (noticesOnly) {
-    const notices = readArchiveNotices({ locale });
-    if (Object.keys(notices).length === 0) return 0;
-    await createGithubIssue({ ...buildArchiveNoticeIssue({ locale, notices, runUrl }), priority: 2, labels: ['automation'], workflow: 'Deploy to GitHub Pages' });
-    return 0;
-  }
 
   // The push helpers drop one line per shard they refused, naming the real
   // cause. Absent file = cause not recorded (e.g. an auth failure inside the

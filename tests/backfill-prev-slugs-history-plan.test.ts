@@ -5,6 +5,7 @@ import {
   buildRecoveryEvidenceIndex,
   createRecoveryPlanReport,
   denylistKey,
+  describeRecoveryNoopRoutes,
   planSliceSlugRecovery,
 } from '../scripts/backfill-prev-slugs-from-loss-events.mjs';
 
@@ -204,8 +205,100 @@ describe('previousSlugs Git recovery plan', () => {
     const afterFirst = JSON.stringify(current);
 
     const [second] = plan({ currentJobs: [current], revisions });
-    expect(second).toMatchObject({ decision: 'noop', reason: 'already_present' });
+    expect(second).toMatchObject({ decision: 'noop', reason: 'already_present_in_record' });
     expect(JSON.stringify(current)).toBe(afterFirst);
+  });
+
+  it.each([
+    { name: 'exact locale and path', historicalCanton: 'TI', locale: 'it', status: 'matching_record_path' },
+    { name: 'same slug in a different canton', historicalCanton: 'BE', locale: 'it', status: 'different_record_path' },
+    { name: 'missing historical locale', historicalCanton: 'TI', locale: 'fr', status: 'missing_historical_path' },
+    { name: 'explicit multi-locale history', historicalCanton: 'TI', locale: 'it', multiple: true, status: 'multiple_historical_routes' },
+    { name: 'flat history', historicalCanton: 'TI', locale: 'it', flat: true, status: 'multiple_historical_routes' },
+  ])('reports $name without asserting publication', async ({ historicalCanton, locale, multiple, flat, status }) => {
+    const parent = {
+      id: 'stale-id',
+      url: RITTMEYER_URL,
+      canton: historicalCanton,
+      slug: 'old-master',
+      ...(flat
+        ? { previousSlugs: [RITTMEYER_SLUG] }
+        : { previousSlugsByLocale: multiple ? { it: [RITTMEYER_SLUG], fr: [RITTMEYER_SLUG] } : { it: [RITTMEYER_SLUG] } }),
+    };
+    const current = {
+      id: 'current',
+      url: RITTMEYER_URL,
+      canton: 'TI',
+      slug: 'current-master',
+      previousSlugsByLocale: { [locale]: [RITTMEYER_SLUG] },
+    };
+    const planned = plan({
+      currentJobs: [current],
+      revisions: [{
+        commit: '2'.repeat(40),
+        jobs: [{ ...current, slugByLocale: { [locale]: RITTMEYER_SLUG } }],
+      }],
+    });
+    const events = [{ commit: '3'.repeat(10), jobId: 'stale-id', lost: [RITTMEYER_SLUG] }];
+    const [item] = await describeRecoveryNoopRoutes(planned, events, async (commit: string) => {
+      expect(commit).toBe(events[0].commit);
+      return [{ ...parent, id: 'unrelated' }, parent];
+    });
+    expect(item).toMatchObject({
+      decision: 'noop',
+      reason: 'already_present_in_record',
+      localeRouteEvidence: { status },
+    });
+    if (status === 'different_record_path') {
+      expect(item.localeRouteEvidence.currentPaths).toEqual([`/cerca-lavoro-ticino/${RITTMEYER_SLUG}`]);
+      expect(item.localeRouteEvidence.unmatchedPaths).toContain(`/cerca-lavoro-berna/${RITTMEYER_SLUG}`);
+    }
+  });
+
+  it('includes loss events for the same job and slug from different slices in the same commit', async () => {
+    const job = {
+      id: 'stale-id',
+      url: RITTMEYER_URL,
+      canton: 'TI',
+      slug: 'master',
+      previousSlugsByLocale: { it: [RITTMEYER_SLUG] },
+    };
+    const planned = plan({
+      currentJobs: [job],
+      revisions: [{ commit: '2'.repeat(40), jobs: [job] }],
+    });
+    const events = [FILE, 'previous-slice.json'].map((file) => ({
+      commit: '3'.repeat(10),
+      file,
+      jobId: job.id,
+      lost: [RITTMEYER_SLUG],
+    }));
+    const [item] = await describeRecoveryNoopRoutes(planned, events, async (_commit: string, file: string) => (
+      file === FILE ? [job] : [{ ...job, canton: 'BE' }]
+    ));
+    expect(item.localeRouteEvidence).toMatchObject({
+      status: 'multiple_historical_routes',
+      unmatchedPaths: expect.arrayContaining([`/cerca-lavoro-berna/${RITTMEYER_SLUG}`]),
+    });
+  });
+
+  it('keeps the address unresolved when one loss event has no unique historical claimant', async () => {
+    const job = {
+      id: 'stale-id',
+      url: RITTMEYER_URL,
+      canton: 'TI',
+      slug: 'master',
+      previousSlugsByLocale: { it: [RITTMEYER_SLUG] },
+    };
+    const planned = plan({
+      currentJobs: [job],
+      revisions: [{ commit: '2'.repeat(40), jobs: [job] }],
+    });
+    const events = ['matched', 'ambiguous'].map((commit) => ({ commit, jobId: job.id, lost: [RITTMEYER_SLUG] }));
+    const [item] = await describeRecoveryNoopRoutes(planned, events, async (commit: string) => (
+      commit === 'matched' ? [job] : [job, { ...job }]
+    ));
+    expect(item.localeRouteEvidence).toMatchObject({ status: 'incomplete_historical_paths' });
   });
 
   it('emits the same report regardless of input ordering and omits mutable job objects', () => {
@@ -222,7 +315,7 @@ describe('previousSlugs Git recovery plan', () => {
       inputJobId: 'a',
       slug: 'slug-a',
       decision: 'noop',
-      reason: 'already_present',
+      reason: 'already_present_in_record',
       targetJob: { id: 'also-private' },
     };
 

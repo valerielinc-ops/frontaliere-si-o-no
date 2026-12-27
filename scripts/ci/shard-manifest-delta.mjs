@@ -7,7 +7,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadManifest } from './incremental-manifest-report.mjs';
-import { ARCHIVE_KIND, CARRIED_OID_DIGITS, entryFiles, findLostEntries, loadRetainedList, readFastPages, renderedArchive, treeFiles } from './shard-retained.mjs';
 import { collectSourceModuleFiles } from '../../build-plugins/shared/incrementalHtmlReuse.mjs';
 import {
   LEGACY_OPTIONAL_KINDS,
@@ -126,9 +125,6 @@ function parseArgs(argv) {
     else if (arg.startsWith('--source-root=')) args.sourceRoot = arg.slice('--source-root='.length);
     else if (arg.startsWith('--out=')) args.out = arg.slice('--out='.length);
     else if (arg.startsWith('--full-rewrite-threshold=')) args.fullRewriteThreshold = arg.slice('--full-rewrite-threshold='.length);
-    else if (arg.startsWith('--stage=')) args.stage = arg.slice('--stage='.length);
-    else if (arg.startsWith('--fast-pages=')) args.fastPages = arg.slice('--fast-pages='.length);
-    else if (arg.startsWith('--archive-changed=')) args.archiveChanged = arg.slice('--archive-changed='.length);
     else if (arg === '--snapshot-only') args.snapshotOnly = true;
     else if (arg === '--help' || arg === '-h') args.help = true;
   }
@@ -272,28 +268,7 @@ function writePathList(outputFile, paths) {
   fs.writeFileSync(outputFile, paths.length ? `${paths.join('\0')}\0` : '');
 }
 
-/**
- * Published entries whose page this build declared retained instead of
- * rendering it. They stay in the snapshot, so the next build does not take
- * their absence for a removal. Throws when a retained path is published as
- * something else than an archive page: keeping it would leave, say, an open
- * job on the address of a closed one. `published`: files online and their blob
- * ids; the next publication checks that nobody changed the page meanwhile.
- */
-function carriedEntries(previousEntries, currentEntries, retained, scope, published) {
-  const carried = new Map();
-  for (const [pagePath, entry] of previousEntries) {
-    if (currentEntries.has(pagePath)) continue;
-    const kept = entryFiles(relativeManifestPath(pagePath, scope)).find((file) => retained.has(file));
-    if (!kept) continue;
-    if (entry.kind !== ARCHIVE_KIND) throw new Error(`pagina conservata pubblicata come ${entry.kind}: ${pagePath}`);
-    if (!published.has(kept)) throw new Error(`pagina conservata assente dal pubblicato: ${pagePath}`);
-    carried.set(pagePath, { ...entry, carried: published.get(kept).slice(0, CARRIED_OID_DIGITS) });
-  }
-  return carried;
-}
-
-function writeSnapshot(manifest, entries, outputFile, renderFingerprint, carriedKinds = {}) {
+function writeSnapshot(manifest, entries, outputFile, renderFingerprint) {
   const byKind = Object.fromEntries(PAGE_KINDS.map((kind) => [kind, []]));
   for (const entry of entries.values()) byKind[entry.kind].push(entry);
   const lines = [JSON.stringify({
@@ -305,14 +280,13 @@ function writeSnapshot(manifest, entries, outputFile, renderFingerprint, carried
   for (const kind of PAGE_KINDS) {
     const kindEntries = byKind[kind].sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0);
     if (kindEntries.length === 0) continue;
-    const metadata = manifest.data.kinds[kind] ?? carriedKinds[kind];
+    const metadata = manifest.data.kinds[kind];
     lines.push(JSON.stringify({ type: 'kind', kind, ...metadata }));
     for (const entry of kindEntries) {
       lines.push(JSON.stringify({
         path: entry.path,
         hash: entry.inputHash,
         ...(entry.reuseHash !== undefined ? { reuseHash: entry.reuseHash } : {}),
-        ...(entry.carried ? { carried: entry.carried } : {}),
       }));
     }
   }
@@ -370,16 +344,6 @@ async function main() {
   )));
   assertPayload(currentEntries, args.sourceRoot, payloadPaths);
 
-  // Set by push-section-shard.sh when the build left archive pages out of this
-  // shard. A page that is in the payload anyway wins over its retained line.
-  const retainedList = process.env.SHARD_RETAINED_LIST
-    ? loadRetainedList(process.env.SHARD_RETAINED_LIST, { locale: current.data.locale, scope })
-    : null;
-  if (retainedList) {
-    const payload = new Set(payloadFiles);
-    for (const file of retainedList.R) if (payload.has(file)) retainedList.R.delete(file);
-  }
-
   const currentRenderFingerprint = renderFingerprints(current);
   let previousEntries = new Map();
   let changed = [...currentEntries.keys()].sort();
@@ -388,9 +352,6 @@ async function main() {
   // renderer changed. Decides whether writing every blob up front pays off.
   let dataChangedCount = 0;
   const renderStale = {};
-  let carried = new Map();
-  let carriedKinds = {};
-  let published = null;
   if (!args.snapshotOnly) {
     const previous = await loadManifest(args.previous);
     validateManifest(previous, 'previous');
@@ -402,12 +363,9 @@ async function main() {
     for (const entry of currentEntries.values()) {
       if (staleKinds.has(entry.kind)) renderStale[entry.kind] = (renderStale[entry.kind] || 0) + 1;
     }
-    const fast = readFastPages(args.fastPages);
     const dataChanged = (pagePath, currentEntry) => {
       const previousEntry = previousEntries.get(pagePath);
       return !previousEntry
-        // Online is the fast lane's file, not the one the entry describes.
-        || (fast.size > 0 && entryFiles(relativeManifestPath(pagePath, scope)).some((file) => fast.has(file)))
         || previousEntry.inputHash !== currentEntry.inputHash
         || previousEntry.kind !== currentEntry.kind;
     };
@@ -418,27 +376,7 @@ async function main() {
       if (moved || staleKinds.has(currentEntry.kind)) changed.push(pagePath);
     }
     changed.sort();
-    if (retainedList) {
-      if (retainedList.R.size > 0) {
-        if (!args.stage) throw new Error('le pagine conservate richiedono --stage');
-        published = treeFiles(args.stage, 'HEAD', scope);
-        carried = carriedEntries(previousEntries, currentEntries, retainedList.R, scope, published);
-      }
-      carriedKinds = previous.data.kinds;
-      // The carried pages keep the bytes of an earlier renderer: the snapshot
-      // must not vouch for them under the current one.
-      for (const { kind } of carried.values()) if (staleKinds.has(kind)) delete currentRenderFingerprint[kind];
-    }
-    removed = [...previousEntries.keys()]
-      .filter((pagePath) => !currentEntries.has(pagePath) && !carried.has(pagePath)).sort();
-    // Kept by an earlier publication, and now neither rendered, kept nor dropped
-    // on purpose. The full overlay the publisher tries next stops on it too.
-    const { losses: lost } = findLostEntries({
-      entries: removed.map((pagePath) => previousEntries.get(pagePath)).filter((entry) => entry.carried
-        && !entryFiles(relativeManifestPath(entry.path, scope)).some((file) => retainedList?.D.has(file))),
-      scope, payload: new Set(payloadFiles), list: null,
-    });
-    if (lost.length > 0 && !renderedArchive(current, scope)) throw new Error(`${lost.length} pagine conservate sparite senza dichiarazione, per esempio ${lost[0][0]}`);
+    removed = [...previousEntries.keys()].filter((pagePath) => !currentEntries.has(pagePath)).sort();
   }
 
   fs.mkdirSync(args.out, { recursive: true });
@@ -490,30 +428,7 @@ async function main() {
       }
     }
   }
-  writeSnapshot(
-    current,
-    carried.size > 0 ? new Map([...currentEntries, ...carried]) : currentEntries,
-    path.join(args.out, 'snapshot.jsonl'),
-    currentRenderFingerprint,
-    carriedKinds,
-  );
-  fs.writeFileSync(path.join(args.out, 'carried.txt'), `${carried.size}\n`);
-  const fastKept = [...readFastPages(args.fastPages)].filter((file) => retainedList?.R.has(file));
-  fs.writeFileSync(path.join(args.out, 'fast-kept.txt'), fastKept.map((file) => `${file}\n`).join(''));
-  if (retainedList) {
-    // Archive pages online that the ledger of the last complete build does not
-    // describe any more. The next plan has them rendered; so does a page the
-    // fast lane wrote, whatever this build made of it, and a page to keep that
-    // an earlier publication had removed.
-    const changedNow = new Set(changedFiles);
-    const gone = published ? [...retainedList.R].filter((file) => !published.has(file)) : [];
-    fs.writeFileSync(path.join(args.out, 'archive-changed.txt'), [...new Set([
-      ...readFastPages(args.archiveChanged), ...readFastPages(args.fastPages), ...retainedList.D, ...gone,
-      ...[...retainedList.W].filter((file) => changedNow.has(file)),
-    ])].sort().map((file) => `${file}\n`).join(''));
-    writePathList(path.join(args.out, 'kept-files.txt'), [...payloadFiles, ...retainedList.R].sort());
-    console.log(`manifest delta: retained files=${retainedList.R.size} carried entries=${carried.size}`);
-  }
+  writeSnapshot(current, currentEntries, path.join(args.out, 'snapshot.jsonl'), currentRenderFingerprint);
   writePathList(path.join(args.out, 'changed.txt'), changed);
   writePathList(path.join(args.out, 'removed.txt'), removed);
   writePathList(path.join(args.out, 'payload-files.txt'), payloadFiles);

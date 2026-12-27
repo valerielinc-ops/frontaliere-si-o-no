@@ -275,27 +275,10 @@ shard_delta_clone_and_prepare() {
     return 1
   fi
 
-  # Pages the fast lane wrote since a build last rendered them: their snapshot
-  # entry describes other bytes. Only shards with kept pages have the file.
-  rm -f "$out_dir/fast-pages.txt" "$out_dir/fast-kept.txt" "$out_dir/archive-changed-before.txt" "$out_dir/archive-changed.txt"
-  if [ -n "$(git -C "$stage" ls-tree HEAD -- .shard-fast-pages)" ] \
-     && ! git -C "$stage" show HEAD:.shard-fast-pages > "$out_dir/fast-pages.txt"; then
-    SHARD_DELTA_REASON='list of the fast lane pages unreadable'
-    return 1
-  fi
-  if [ -n "$(git -C "$stage" ls-tree HEAD -- .shard-archive-changed)" ] \
-     && ! git -C "$stage" show HEAD:.shard-archive-changed > "$out_dir/archive-changed-before.txt"; then
-    SHARD_DELTA_REASON='list of the changed archive pages unreadable'
-    return 1
-  fi
-
   if [ -n "$full_rewrite_threshold" ] && [ "$full_rewrite_threshold" != 0 ]; then
     if ! node "$tool" \
         --current="$current" \
         --previous="$previous_manifest" \
-        --stage="$stage" \
-        --fast-pages="$out_dir/fast-pages.txt" \
-        --archive-changed="$out_dir/archive-changed-before.txt" \
         --scope="$scope" \
         --source-root="$source_root" \
         --out="$out_dir" \
@@ -329,9 +312,6 @@ shard_delta_clone_and_prepare() {
     if ! node "$tool" \
         --current="$current" \
         --previous="$previous_manifest" \
-        --stage="$stage" \
-        --fast-pages="$out_dir/fast-pages.txt" \
-        --archive-changed="$out_dir/archive-changed-before.txt" \
         --scope="$scope" \
         --source-root="$source_root" \
         --out="$out_dir"; then
@@ -1875,13 +1855,15 @@ shard_refspec_has_source() {
   return 0
 }
 
-# Exact CDN sends pin both sides of the main update, including the PAT lane.
+# Exact sends pin both sides of the main update, including the PAT lane.
+# "absent" requests branch creation and rejects any existing main tip.
 shard_exact_main_lease_flag() {
   local refspec="$1" expected="$2"
-  [[ "$refspec" =~ ^[0-9a-f]{40}:refs/heads/main$ && "$expected" =~ ^[0-9a-f]{40}$ ]] || {
+  [[ "$refspec" =~ ^[0-9a-f]{40}:refs/heads/main$ && ( "$expected" = absent || "$expected" =~ ^[0-9a-f]{40}$ ) ]] || {
     echo "::error::refusing an invalid exact main push lease" >&2
     return 1
   }
+  if [ "$expected" = absent ]; then expected=''; fi
   printf '%s\n' "--force-with-lease=refs/heads/main:$expected"
 }
 

@@ -490,11 +490,9 @@ function makeCheckout(opts: {
       }),
     );
   }
-  if (opts.articleIndexExclusions?.length) {
-    const ledger = path.join(dir, 'content', 'article-index-exclusions.json');
-    fs.mkdirSync(path.dirname(ledger), { recursive: true });
-    fs.writeFileSync(ledger, JSON.stringify({ excluded: opts.articleIndexExclusions }, null, 2));
-  }
+  const ledger = path.join(dir, 'content', 'article-index-exclusions.json');
+  fs.mkdirSync(path.dirname(ledger), { recursive: true });
+  fs.writeFileSync(ledger, JSON.stringify({ excluded: opts.articleIndexExclusions ?? [] }, null, 2));
   if (opts.localBlogSlugs) {
     const registry = path.join(dir, 'packages', 'articles', 'content', 'routerBlogData.ts');
     fs.mkdirSync(path.dirname(registry), { recursive: true });
@@ -635,6 +633,22 @@ describe('pull-articles-api: sitemap/slug-map source parity', () => {
     expect(result.code).toBe(0);
     expect(readPub(dir, 'sitemap-blog.xml')).toContain('https://frontaliereticino.ch/articoli-frontaliere/b/');
     expect(readPub(dir, 'rss.xml')).toBe('keep the current feed');
+  });
+
+  it('refuses to rewrite sitemaps when the checkout lacks the index exclusions ledger', async () => {
+    routes = baseRoutes(PUBLISHED_SLUGS_A_B);
+    const dir = makeCheckout({
+      localBlogSlugs: { b: { it: 'b', en: 'b-en', de: 'b-de', fr: 'b-fr' } },
+      localBlogBodies: { b: ['it', 'en', 'de', 'fr'] },
+    });
+    const before = readPub(dir, 'sitemap-blog.xml');
+    fs.unlinkSync(path.join(dir, 'content', 'article-index-exclusions.json'));
+
+    const result = await run(dir, ['--sitemaps-only']);
+
+    expect(result.code).toBe(1);
+    expect(result.out).toContain('article index exclusions ledger missing');
+    expect(readPub(dir, 'sitemap-blog.xml')).toBe(before);
   });
 
   it('still refuses an upstream omission when the local slug for that id disagrees', async () => {

@@ -18,7 +18,7 @@ import { identityUrlKey } from '../../scripts/lib/job-url-key.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 
 /** `aliases`: how many keys still point at the record. */
-type Entry = { offset: number; length: number; recency: number; aliases: number; digest?: string };
+type Entry = { offset: number; length: number; recency: number; aliases: number };
 
 /** A record averages 16 KB, but one with a long history reaches megabytes. */
 const READ_AHEAD_MAX_BYTES = 32 * 1024 * 1024;
@@ -42,8 +42,7 @@ export class ExpiredSliceOverflow<T> {
   // Bytes read by readAhead() and not yet asked for by get().
   private ahead = new Map<Entry, Buffer>();
 
-  /** `digestOf`: also keep a digest of each record's JSON; see recordDigest(). */
-  constructor(private readonly tempRoot = os.tmpdir(), private readonly digestOf?: (json: Buffer) => string) {}
+  constructor(private readonly tempRoot = os.tmpdir()) {}
 
   get size(): number { return this.entries.size; }
   get cacheMissCount(): number { return this.cacheMisses; }
@@ -109,9 +108,6 @@ export class ExpiredSliceOverflow<T> {
    */
   recordKey(slug: string): object | undefined { return this.entries.get(slug); }
 
-  /** Digest of the record's JSON, taken when it was written: no disk read. */
-  recordDigest(slug: string): string | undefined { return this.entries.get(slug)?.digest; }
-
   /** Token for the object a get() would return from the existing parse cache. */
   cachedReferenceFor(slug: string, referenceOf: (record: T) => number): number | undefined {
     const entry = this.entries.get(slug);
@@ -139,8 +135,7 @@ export class ExpiredSliceOverflow<T> {
       this.fd = fs.openSync(path.join(this.dir, 'records.jsonl'), 'wx+', 0o600);
     }
     const bytes = Buffer.from(JSON.stringify(job) + '\n');
-    const entry: Entry = { offset: this.end, length: bytes.length, recency, aliases: missing.length };
-    if (this.digestOf) entry.digest = this.digestOf(bytes.subarray(0, -1));
+    const entry = { offset: this.end, length: bytes.length, recency, aliases: missing.length };
     let written = 0;
     while (written < bytes.length) {
       const count = fs.writeSync(this.fd, bytes, written, bytes.length - written, this.end + written);
@@ -357,7 +352,6 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
   // archiveIdentity() -> a small number. Shared with `inferred`, whose claims
   // and owners move here in adoptInferred().
   private identityNumbers = new Map<number, number>();
-  private identityKeys: number[] = [];
   // Small, optional plans for downstream route consumers. Values are supplied
   // only for selected owners and must not retain archive rows.
   private selectedMetadata = new Map<string, unknown>();
@@ -911,28 +905,6 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     const route = path.replace(/^\/+|\/+$/g, '');
     const claim = this.pathScopedOwners.get(route);
     return Boolean(claim);
-  }
-
-  /**
-   * The posting that `path` belongs to, when another one could own it: by exact
-   * address or, if the address ends in another slug, by that slug. A name that
-   * is the same at every build, '' when nobody claims it.
-   */
-  addressOwner(path: string, slug: string): string {
-    const route = path.replace(/^\/+|\/+$/g, '');
-    const exact = this.pathScopedOwners.get(route);
-    if (exact) return `${this.identityKey(exact.identity)}${exact.ambiguous ? '?' : ''}`;
-    const leaf = route.slice(route.lastIndexOf('/') + 1);
-    if (leaf === slug) return '';
-    if (this.pathScopedSlugs.has(leaf)) return '*';
-    const claim = this.claims.get(leaf);
-    return claim ? `${this.identityKey(claim.identity)}${claim.verified ? '' : '?'}` : '';
-  }
-
-  /** The archiveIdentity() behind one of our small numbers. */
-  private identityKey(identity: number): number {
-    if (this.identityKeys.length !== this.identityNumbers.size) this.identityKeys = [...this.identityNumbers.keys()];
-    return this.identityKeys[identity];
   }
 
   isPathScoped(job: T): boolean {
