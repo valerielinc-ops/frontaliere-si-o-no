@@ -9393,8 +9393,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (type === 'invalid') {
    clearSumUpPaymentResponseTimeout();
    sumUpPaymentRecoveryRequestRef.current += 1;
-   // The marker was written before the SDK call. Keep the checkout blocked until the provider
-   // confirms retryability; an `invalid` widget callback is not a settlement signal.
+   // Keep the order-level lock pending so a remounted panel, changed option, or re-entry cannot
+   // inherit the acknowledged marker. The current panel alone may reuse it after native invalid.
    sumUpPaymentSubmissionLockRef.current = true;
    updateSumUpPaymentRecoveryStatus('pending');
    setSumUpPaymentBusy(false);

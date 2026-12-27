@@ -623,6 +623,8 @@ export default function AssistedApplicationUpload({
       return;
     }
     if (type === 'invalid') {
+      // The current panel may correct native validation using its acknowledged marker; keep the order
+      // pending here so another panel instance or a reload cannot inherit that local exception.
       sumUpPaymentSubmissionLockRef.current = true;
       setSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);

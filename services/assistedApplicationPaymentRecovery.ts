@@ -148,7 +148,9 @@ export async function resumeAssistedApplicationPayment(
 
 /**
  * Record that this browser is about to submit the exact SumUp checkout. Submit is allowed only after the
- * transactionally persisted server marker is confirmed; an older or mismatched response stays locked.
+ * transactionally persisted server marker is confirmed; an older or mismatched response stays locked. If the
+ * server commits the marker but its acknowledgement is lost, do not submit and keep recovery pending: there is
+ * no safe client-side proof that SumUp received a payment request.
  */
 export async function markAssistedApplicationPaymentAttempt(
   orderId: string,

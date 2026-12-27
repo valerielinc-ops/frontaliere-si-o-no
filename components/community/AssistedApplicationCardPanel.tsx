@@ -46,6 +46,8 @@ export interface AssistedApplicationCardWidgetContext {
   option: AssistedApplicationPaymentOption;
   checkoutId: string;
   widgetResetKey: number;
+  /** Native validation for a submit whose exact server marker was acknowledged. */
+  markedAttemptInvalid?: boolean;
   /** Direct SumUp widgets use the order's immediate-payment checkout regardless of the optional later-payment choice. */
   directPayment?: boolean;
 }
@@ -87,7 +89,18 @@ export default function AssistedApplicationCardPanel({
   const previousWidgetResetKeyRef = useRef(widgetResetKey);
   const widgetContextKey = `${option}:${checkoutId || ''}:${widgetResetKey}`;
   const activeWidgetContextKeyRef = useRef(widgetContextKey);
+  const confirmedMarkerContextKeyRef = useRef<string | null>(null);
+  const invalidRetryContextKeyRef = useRef<string | null>(null);
+  const nativeSubmitPendingContextKeyRef = useRef<string | null>(null);
+  const authChallengeContextKeyRef = useRef<string | null>(null);
   useLayoutEffect(() => {
+    if (activeWidgetContextKeyRef.current !== widgetContextKey) {
+      // The acknowledgement belongs to this mounted option/checkout/widget context only.
+      confirmedMarkerContextKeyRef.current = null;
+      invalidRetryContextKeyRef.current = null;
+      nativeSubmitPendingContextKeyRef.current = null;
+      authChallengeContextKeyRef.current = null;
+    }
     activeWidgetContextKeyRef.current = widgetContextKey;
   }, [widgetContextKey]);
   const actionSlot = useContext(AssistedApplicationActionSlotContext);
@@ -116,7 +129,9 @@ export default function AssistedApplicationCardPanel({
   useEffect(() => {
     const confirmedReset = previousWidgetResetKeyRef.current !== widgetResetKey;
     previousWidgetResetKeyRef.current = widgetResetKey;
-    if (paymentCheckStatus === 'pending') setPaymentCheckAvailable(true);
+    if (paymentCheckStatus === 'pending' && invalidRetryContextKeyRef.current !== widgetContextKey) {
+      setPaymentCheckAvailable(true);
+    }
     if (!confirmedReset && (paymentCheckStatus !== 'idle' || submittingRef.current || paymentCheckRequired)) return;
     clearResponseTimeout();
     submittingRef.current = false;
@@ -124,7 +139,7 @@ export default function AssistedApplicationCardPanel({
     setLocalError(null);
     setPaymentCheckRequired(false);
     setPaymentCheckAvailable(false);
-  }, [checkoutId, clearResponseTimeout, option, paymentCheckRequired, paymentCheckStatus, widgetResetKey]);
+  }, [checkoutId, clearResponseTimeout, option, paymentCheckRequired, paymentCheckStatus, widgetContextKey, widgetResetKey]);
 
   useEffect(() => {
     setLoadedForms({ now: null, on_submission: null });
@@ -145,11 +160,32 @@ export default function AssistedApplicationCardPanel({
 
   const handleResponse = useCallback((type: string, body: unknown) => {
     if (activeWidgetContextKeyRef.current !== widgetContextKey) return;
+    let markedAttemptInvalid = false;
     if (type === 'invalid') {
       clearResponseTimeout();
+      markedAttemptInvalid = confirmedMarkerContextKeyRef.current === widgetContextKey
+        && nativeSubmitPendingContextKeyRef.current === widgetContextKey
+        && authChallengeContextKeyRef.current !== widgetContextKey;
+      nativeSubmitPendingContextKeyRef.current = null;
       submittingRef.current = false;
       setSubmitting(false);
-      setPaymentCheckRequired(false);
+      if (markedAttemptInvalid) {
+        // A definitive validation result means no provider payment was sent. The mounted form may
+        // correct the card and reuse only the marker acknowledged for this exact context.
+        invalidRetryContextKeyRef.current = widgetContextKey;
+        setPaymentCheckRequired(false);
+        setPaymentCheckAvailable(false);
+      } else if (confirmedMarkerContextKeyRef.current === widgetContextKey) {
+        // A late invalid after auth-screen, fail, or timeout must not clear the uncertain lock.
+        invalidRetryContextKeyRef.current = null;
+        setPaymentCheckRequired(true);
+        setPaymentCheckAvailable(true);
+      } else {
+        // Callers without a transactional marker keep their existing local validation behavior.
+        invalidRetryContextKeyRef.current = null;
+        setPaymentCheckRequired(false);
+        setPaymentCheckAvailable(false);
+      }
       const reason = getAssistedApplicationSumUpResponseReason(body);
       setLocalError(t(reason === 'payment_cancelled'
         ? 'jobBoard.assisted.card.errorCancelled'
@@ -160,11 +196,15 @@ export default function AssistedApplicationCardPanel({
     } else if (type === 'auth-screen') {
       // The bank's 3-D Secure step opens inside the form: show it (the bar would otherwise hide its button).
       // A client timeout cannot prove the challenge ended; keep submit locked and offer a read-only status check.
+      authChallengeContextKeyRef.current = widgetContextKey;
+      invalidRetryContextKeyRef.current = null;
       clearResponseTimeout();
       setPaymentCheckAvailable(true);
       showForm();
     } else if (type === 'fail' || type === 'error') {
       clearResponseTimeout();
+      nativeSubmitPendingContextKeyRef.current = null;
+      invalidRetryContextKeyRef.current = null;
       // A widget failure callback is not the backend's final checkout status.
       // Keep submit locked until recovery verifies this order and checkout.
       setPaymentCheckRequired(true);
@@ -174,10 +214,17 @@ export default function AssistedApplicationCardPanel({
       }
     } else if (type === 'success') {
       clearResponseTimeout();
+      nativeSubmitPendingContextKeyRef.current = null;
+      invalidRetryContextKeyRef.current = null;
       setPaymentCheckRequired(false);
       setPaymentCheckAvailable(false);
     }
-    onResponse(type, body, { option, checkoutId: checkoutId || '', widgetResetKey });
+    onResponse(type, body, {
+      option,
+      checkoutId: checkoutId || '',
+      widgetResetKey,
+      ...(markedAttemptInvalid ? { markedAttemptInvalid: true } : {}),
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkoutId, clearResponseTimeout, onResponse, option, registering, t, widgetContextKey, widgetResetKey]);
 
@@ -196,23 +243,40 @@ export default function AssistedApplicationCardPanel({
   const submit = async () => {
     // One press at a time: the ref answers before React re-renders the disabled button.
     const submitForm = (registering ? submitRegisterRef : submitNowRef).current;
-    if (activeWidgetContextKeyRef.current !== widgetContextKey || submittingRef.current || busy
-      || paymentCheckRequired || paymentCheckStatus !== 'idle' || !loaded || !submitForm) return;
+    const reusingConfirmedInvalidMarker = confirmedMarkerContextKeyRef.current === widgetContextKey
+      && invalidRetryContextKeyRef.current === widgetContextKey;
+    if (activeWidgetContextKeyRef.current !== widgetContextKey || submittingRef.current
+      || ((busy || paymentCheckRequired || paymentCheckStatus !== 'idle') && !reusingConfirmedInvalidMarker)
+      || !loaded || !submitForm) return;
     submittingRef.current = true;
     setSubmitting(true);
     setLocalError(null);
     try {
-      // Record the exact order/checkout before SumUp receives submit().
-      const allowed = await onSubmitStart?.(widgetContext);
-      if (allowed === false || !mountedRef.current || activeWidgetContextKeyRef.current !== widgetContextKey) {
+      if (!reusingConfirmedInvalidMarker) {
+        // Record the exact order/checkout before SumUp receives submit().
+        const allowed = await onSubmitStart?.(widgetContext);
+        if (allowed === false || !mountedRef.current || activeWidgetContextKeyRef.current !== widgetContextKey) {
+          submittingRef.current = false;
+          setSubmitting(false);
+          return;
+        }
+        if (allowed === true) confirmedMarkerContextKeyRef.current = widgetContextKey;
+      }
+      if (!mountedRef.current || activeWidgetContextKeyRef.current !== widgetContextKey) {
         submittingRef.current = false;
         setSubmitting(false);
         return;
       }
       clearResponseTimeout();
+      // Consume the one-use local exception; another retry requires another native invalid result.
+      invalidRetryContextKeyRef.current = null;
+      nativeSubmitPendingContextKeyRef.current = widgetContextKey;
+      authChallengeContextKeyRef.current = null;
       responseTimeoutRef.current = window.setTimeout(() => {
         responseTimeoutRef.current = null;
         if (!submittingRef.current) return;
+        nativeSubmitPendingContextKeyRef.current = null;
+        invalidRetryContextKeyRef.current = null;
         setPaymentCheckRequired(true);
         setPaymentCheckAvailable(true);
         onResponse('timeout', { reason: 'no_response' }, widgetContext);
@@ -227,7 +291,9 @@ export default function AssistedApplicationCardPanel({
   };
 
   const message = localError || error || (paymentCheckRequired ? t('jobBoard.assisted.card.errorNoResponse') : null);
-  const waiting = submitting || busy || paymentCheckRequired || paymentCheckStatus !== 'idle';
+  const reusingConfirmedInvalidMarker = confirmedMarkerContextKeyRef.current === widgetContextKey
+    && invalidRetryContextKeyRef.current === widgetContextKey;
+  const waiting = submitting || (!reusingConfirmedInvalidMarker && (busy || paymentCheckRequired || paymentCheckStatus !== 'idle'));
   const heading = t(registering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.card.payTitle');
 
   const ctaLabel = registering

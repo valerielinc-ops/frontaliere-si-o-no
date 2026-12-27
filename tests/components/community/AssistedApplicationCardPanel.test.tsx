@@ -164,6 +164,93 @@ describe('AssistedApplicationCardPanel', () => {
     expect(screen.queryByTestId('assisted-application-card-error')).toBeNull();
   });
 
+  it('reuses one acknowledged marker after a native invalid only in the same mounted panel context', async () => {
+    const onSubmitStart = vi.fn(async () => true);
+    const { props, rerender } = renderPanel({ onSubmitStart });
+    await formOnScreen();
+    const button = screen.getByTestId('assisted-application-card-submit');
+    await act(async () => {
+      fireEvent.click(button);
+      await Promise.resolve();
+    });
+    expect(submit).toHaveBeenCalledTimes(1);
+
+    act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+    expect(props.onResponse).toHaveBeenCalledWith('invalid', {}, expect.objectContaining({
+      option: 'now', checkoutId: 'checkout-now', widgetResetKey: 0, markedAttemptInvalid: true,
+    }));
+
+    // The parent retains its uncertain order lock; this one mounted panel has the sole local retry exception.
+    rerender(<AssistedApplicationCardPanel {...props} paymentCheckStatus="pending" busy />);
+    expect(button).toBeEnabled();
+    await act(async () => {
+      fireEvent.click(button);
+      await Promise.resolve();
+    });
+    expect(submit).toHaveBeenCalledTimes(2);
+    expect(onSubmitStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not carry the invalid retry marker to another panel instance', async () => {
+    const onSubmitStart = vi.fn(async () => true);
+    const first = renderPanel({ onSubmitStart });
+    await formOnScreen();
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      await Promise.resolve();
+    });
+    act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+    first.unmount();
+
+    renderPanel({ onSubmitStart, paymentCheckStatus: 'pending', busy: true });
+    await formOnScreen();
+    const button = screen.getByTestId('assisted-application-card-submit');
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(onSubmitStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps an invalid callback after 3-D Secure locked and unqualified for marker reuse', async () => {
+    const onSubmitStart = vi.fn(async () => true);
+    const { props } = renderPanel({ onSubmitStart });
+    await formOnScreen();
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      await Promise.resolve();
+    });
+    act(() => mount.mock.calls[0][0].onResponse('auth-screen', {}));
+    act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+
+    expect(screen.getByTestId('assisted-application-card-submit')).toBeDisabled();
+    expect(props.onResponse).toHaveBeenCalledWith('invalid', {}, expect.not.objectContaining({ markedAttemptInvalid: true }));
+    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(onSubmitStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignores a late invalid event from the previous checkout context', async () => {
+    const onSubmitStart = vi.fn(async () => true);
+    const { props, rerender } = renderPanel({ onSubmitStart });
+    await formOnScreen();
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      await Promise.resolve();
+    });
+    const oldContextResponse = mount.mock.calls[0][0].onResponse;
+    act(() => oldContextResponse('invalid', {}));
+    expect(props.onResponse).toHaveBeenCalledTimes(1);
+
+    rerender(<AssistedApplicationCardPanel {...props} option="on_submission" checkoutId="checkout-setup" paymentCheckStatus="pending" busy />);
+    await settle();
+    const newButton = screen.getByTestId('assisted-application-card-submit');
+    act(() => oldContextResponse('invalid', {}));
+
+    expect(newButton).toBeDisabled();
+    expect(props.onResponse).toHaveBeenCalledTimes(1);
+    expect(submit).toHaveBeenCalledTimes(1);
+  });
+
   it('registers a card at 0 €: no Google Pay, no «save for future payments» switch, the authorization text', async () => {
     renderPanel({ option: 'on_submission', checkoutId: 'checkout-setup' });
     await formOnScreen();
