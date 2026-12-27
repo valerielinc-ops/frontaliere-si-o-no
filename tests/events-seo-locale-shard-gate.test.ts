@@ -92,7 +92,7 @@ describe('#5130 — events-seo-pages does not render locales this shard discards
     // truncated hreflang alternates — the exact failure localeEmitFilter's
     // docblock warns about. They are built from perCantonSitemap/detailSlugs,
     // never inside a gated loop.
-    const sitemapAt = CODE.indexOf('const sitemapXml = buildSitemap(');
+    const sitemapAt = CODE.indexOf('const eventSitemaps = buildEventSitemaps(');
     const historicalSitemapAt = CODE.indexOf('const historicalSitemapXml = buildHistoricalSitemap(');
     const gateAt = CODE.indexOf('if (!shouldEmitLocale(locale))');
     expect(sitemapAt).toBeGreaterThan(-1);

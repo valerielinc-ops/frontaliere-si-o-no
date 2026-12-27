@@ -94,6 +94,20 @@ function htmlExpressions(src: string): string[] {
     const end = rest.search(/,?\s*\}\}/);
     found.push(rest.slice(0, end < 0 ? rest.length : end).replace(/\s+/g, ' ').trim());
   }
+
+  // Keep the inventory tied to the actual __html expression when a component
+  // parks the React markup object in useMemo before passing it to the prop.
+  const prop = /dangerouslySetInnerHTML=\{\s*([A-Za-z_$][\w$]*)\s*\}/g;
+  while ((m = prop.exec(src)) !== null) {
+    const variable = m[1];
+    const escaped = variable.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const declaration = new RegExp(
+      String.raw`\b(?:const|let|var)\s+${escaped}\s*=\s*useMemo\s*\(\s*\(\)\s*=>\s*\(\s*\{\s*__html:\s*([^}]+)\}`,
+    ).exec(src);
+    if (declaration && declaration.index < m.index) {
+      found.push(declaration[1].replace(/\s+/g, ' ').trim());
+    }
+  }
   return found;
 }
 
