@@ -92,6 +92,10 @@ on:
       - 'tests/article-prompt-placeholder-robots.test.ts'
       - 'tests/article-shard-monotonic-push.test.ts'
       - 'tests/assisted-application-privacy-preflight.test.ts'
+      - 'tests/assisted-application-portal-auth-agent-fallback.test.ts'
+      - 'tests/assisted-application-portal-question-batching.test.ts'
+      - 'tests/assisted-application-portal-sf-registration.test.ts'
+      - 'tests/assisted-application-portal.test.ts'
       - 'tests/border-wait-og-webcam.test.ts'
       - 'tests/border-wait-pages.test.ts'
       - 'tests/border-wait-snapshot-script.test.ts'
@@ -212,6 +216,10 @@ jobs:
             tests/article-prompt-placeholder-robots.test.ts \
             tests/article-shard-monotonic-push.test.ts \
             tests/assisted-application-privacy-preflight.test.ts \
+            tests/assisted-application-portal-auth-agent-fallback.test.ts \
+            tests/assisted-application-portal-question-batching.test.ts \
+            tests/assisted-application-portal-sf-registration.test.ts \
+            tests/assisted-application-portal.test.ts \
             tests/backfill-expired-route-preservation.test.ts \
             tests/border-wait-og-webcam.test.ts \
             tests/border-wait-pages.test.ts \
