@@ -94,23 +94,6 @@ export function resolveSwissLocalityCanton(locality = '', { postalCode = '', can
 }
 
 /**
- * Canton of a town named without any qualifier and with no CAP or region to go
- * by, or ''. Stricter than `resolveSwissLocalityCanton`: a longer official name
- * in another canton counts as a doubt. «Muri» is listed alone only in Aargau,
- * yet a source writing «Muri» may mean «Muri b. Bern».
- */
-export function resolveUnqualifiedSwissLocalityCanton(locality = '') {
-  const key = directoryKey(locality);
-  const canton = resolveSwissLocalityCanton(locality);
-  if (!canton) return '';
-  const prefix = `${key} `;
-  for (const [name, entries] of swissLocalityDirectory().byName) {
-    if (name.startsWith(prefix) && entries.some((entry) => entry.canton !== canton)) return '';
-  }
-  return canton;
-}
-
-/**
  * CAP of a Swiss locality from the official directory (one per canton-scoped
  * name), or '' when the directory does not list the name, or lists it in
  * several cantons and `canton` does not pick one. For crawlers whose source

@@ -1,6 +1,5 @@
 // Sentence-boundary split that preserves the abbreviation period in Swiss city
-// names beginning with "St."/"Ste." (St. Moritz, St. Gallen, Ste. Croix) or with
-// another abbreviation (S. Antonino, Sta. Maria).
+// names beginning with "St."/"Ste." (St. Moritz, St. Gallen, Ste. Croix).
 //
 // A blanket `.split('.')` truncated "St. Moritz" → "St" / "St. Gallen" → "St",
 // which then failed the Swiss-municipality whitelist downstream and silently
@@ -37,11 +36,6 @@ export function splitSwissLocalitySentences(value = '') {
     const followsSaintAbbreviation = tokenStart >= 0
       && (tokenStart === 0 || !/\w/.test(text[tokenStart - 1]));
     if (followsSaintAbbreviation) continue;
-    // «S. Antonino», «Sta. Maria», «Affoltern a. A.»: an initial or a short
-    // place abbreviation followed by a capitalised name is not a sentence end.
-    // Cut there, «S. Antonino» was published as the town «S».
-    const abbreviated = /(?<![\p{L}\p{N}])(?:\p{L}|Sta|Ss|Mt)$/u.test(text.slice(0, index));
-    if (abbreviated && /^[ \t]*\p{Lu}/u.test(text.slice(index + 1))) continue;
 
     parts.push(text.slice(start, index));
     start = index + 1;

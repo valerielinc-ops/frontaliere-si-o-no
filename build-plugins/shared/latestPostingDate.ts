@@ -19,7 +19,6 @@
  * a substitute date.
  */
 import { resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.mjs';
-import { hubShownPostingMs } from './hubLatestOrder';
 import type { LandingLocale } from './humanDate';
 import { escHtml } from './htmlEscape';
 import { formatPostingDay, postingCalendarDay } from './jobPostedDate';
@@ -35,46 +34,30 @@ export function latestReportedPostingDay(jobs: Iterable<unknown>): string | null
 }
 
 /**
- * Whether a card of these jobs prints a later day than `day`, the newest stated
- * one: a job without a stated date shows the day it was first seen. A sentence
- * about the newest offer then has to say which date it means.
- */
-export function showsLaterUndatedDay(jobs: Iterable<unknown>, day: string | null): boolean {
-  if (!day) return false;
-  for (const job of jobs) {
-    const ms = hubShownPostingMs(job as Parameters<typeof hubShownPostingMs>[0]);
-    const shown = ms ? postingCalendarDay(new Date(ms).toISOString()) : null;
-    if (shown && shown > day) return true;
-  }
-  return false;
-}
-
-/**
  * "Offerta più recente pubblicata il 6 novembre 2026" / "Most recent offer
  * published on 6 November 2026" / "Neuestes Angebot veröffentlicht am
  * 6. November 2026" / "Offre la plus récente publiée le 6 novembre 2026".
  * Italian elides the article before l'1, l'8, l'11.
  */
-export function formatLatestPostingSentence(day: string, locale: LandingLocale, newerUndated = false): string {
+export function formatLatestPostingSentence(day: string, locale: LandingLocale): string {
   const date = formatPostingDay(day, locale);
   switch (locale) {
     case 'it':
-      return `Offerta più recente ${newerUndated ? 'con data dichiarata: ' : ''}pubblicata ${[1, 8, 11].includes(Number(day.slice(8, 10))) ? "l'" : 'il '}${date}`;
+      return `Offerta più recente pubblicata ${[1, 8, 11].includes(Number(day.slice(8, 10))) ? "l'" : 'il '}${date}`;
     case 'en':
-      return `Most recent offer ${newerUndated ? 'with a stated date ' : ''}published on ${date}`;
+      return `Most recent offer published on ${date}`;
     case 'de':
-      return `Neuestes Angebot ${newerUndated ? 'mit angegebenem Datum ' : ''}veröffentlicht am ${date}`;
+      return `Neuestes Angebot veröffentlicht am ${date}`;
     case 'fr':
-      return `Offre la plus récente ${newerUndated ? 'avec une date indiquée, ' : ''}publiée le ${date}`;
+      return `Offre la plus récente publiée le ${date}`;
   }
 }
 
 /** `<time datetime="YYYY-MM-DD">…</time>` for the most recent reported publication, or ''. */
 export function renderLatestPostingTime(jobs: Iterable<unknown>, locale: LandingLocale): string {
-  const listed = [...jobs];
-  const day = latestReportedPostingDay(listed);
+  const day = latestReportedPostingDay(jobs);
   if (!day) return '';
-  return `<time datetime="${day}">${escHtml(formatLatestPostingSentence(day, locale, showsLaterUndatedDay(listed, day)))}</time>`;
+  return `<time datetime="${day}">${escHtml(formatLatestPostingSentence(day, locale))}</time>`;
 }
 
 /**

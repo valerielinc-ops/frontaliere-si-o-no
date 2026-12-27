@@ -10,7 +10,7 @@ import { TITLE_MAX_CHARS, visibleLength } from '../../services/seo/job-board-tit
 import { resolveJobCanton } from './cantonSection';
 import { localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
 import { formatDeadlineDay } from './jobPostedDate';
-import { formatLatestPostingSentence, latestReportedPostingDay, showsLaterUndatedDay } from './latestPostingDate';
+import { formatLatestPostingSentence, latestReportedPostingDay } from './latestPostingDate';
 import { titleCaseLocalityIfLowercase } from './jobCardHtml';
 import { openListingDeadline, type PublicListingInput } from './publicSectorListings';
 import type { PublicEmployer, PublicEmployerLocale } from './publicEmployers';
@@ -148,7 +148,7 @@ function describe(input: PublicEmployerHubInput, name: string, at: string): stri
 
   // Too short: the render layer would append generic filler. Say one more fact.
   const latest = latestReportedPostingDay(jobs);
-  const latestSentence = latest ? `${formatLatestPostingSentence(latest, locale, showsLaterUndatedDay(jobs, latest))}.` : '';
+  const latestSentence = latest ? `${formatLatestPostingSentence(latest, locale)}.` : '';
   const dated = latestSentence ? `${base} ${latestSentence}` : '';
   const fits = (text: string) => text.length >= DESCRIPTION_MIN && text.length <= DESCRIPTION_MAX;
   const fitting = dated ? [`${out} ${latestSentence}`, dated].find(fits) : undefined;

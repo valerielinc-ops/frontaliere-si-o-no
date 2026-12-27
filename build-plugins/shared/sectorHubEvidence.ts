@@ -6,7 +6,7 @@
  * the employers that really published in that sector, with the number of ads,
  * the towns and the date of the newest one.
  */
-import { formatLatestPostingSentence, latestReportedPostingDay, showsLaterUndatedDay } from './latestPostingDate';
+import { formatLatestPostingSentence, latestReportedPostingDay } from './latestPostingDate';
 
 type EvidenceLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -27,8 +27,6 @@ export interface SectorHubEvidence {
   readonly topCities: readonly string[];
   /** Newest employer-reported publication day (YYYY-MM-DD), or null. */
   readonly latestDay: string | null;
-  /** A card shows a later day than `latestDay` (a job without a stated date). */
-  readonly newerUndated?: boolean;
 }
 
 /** Case-insensitive ranking that keeps the most common spelling; ties are alphabetical, never input-ordered. */
@@ -53,14 +51,12 @@ function rank(values: ReadonlyArray<string | undefined>): Array<{ name: string; 
 
 export function sectorHubEvidence(jobs: ReadonlyArray<EvidenceJob>): SectorHubEvidence {
   const employers = rank(jobs.map((job) => job.company));
-  const latestDay = latestReportedPostingDay(jobs);
   return {
     jobCount: jobs.length,
     employerCount: employers.length,
     topEmployers: employers.slice(0, 3),
     topCities: rank(jobs.map((job) => job.addressLocality || job.location)).slice(0, 5).map((city) => city.name),
-    latestDay,
-    ...(showsLaterUndatedDay(jobs, latestDay) ? { newerUndated: true } : {}),
+    latestDay: latestReportedPostingDay(jobs),
   };
 }
 
@@ -71,7 +67,7 @@ function joinNames(names: readonly string[], conjunction: string): string {
 
 /** One or two sentences, plain text. With no ads it says so instead of naming anyone. */
 export function sectorEvidenceSentence(evidence: SectorHubEvidence, locale: EvidenceLocale): string {
-  const { jobCount, employerCount, topEmployers, latestDay, newerUndated } = evidence;
+  const { jobCount, employerCount, topEmployers, latestDay } = evidence;
   if (jobCount === 0) {
     return {
       it: 'Oggi non ci sono annunci attivi.',
@@ -86,7 +82,7 @@ export function sectorEvidenceSentence(evidence: SectorHubEvidence, locale: Evid
     topEmployers.map(({ name, count }) => (count > 1 && employerCount > 1 ? `${name} (${count})` : name)),
     conjunction,
   );
-  const latest = latestDay ? ` ${formatLatestPostingSentence(latestDay, locale, newerUndated)}.` : '';
+  const latest = latestDay ? ` ${formatLatestPostingSentence(latestDay, locale)}.` : '';
   const one = jobCount === 1;
   if (locale === 'it') {
     const ads = one ? 'Oggi contiene un annuncio attivo' : `Oggi contiene ${jobCount} annunci attivi`;
