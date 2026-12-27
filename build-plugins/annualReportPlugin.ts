@@ -717,6 +717,7 @@ function renderReport(opts: {
     jsonLdScripts: [breadcrumbLd, articleLd, datasetLd],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'stats', activeSubTab: 'overview' },
   });
 
   return { urlPath, html, wordCount };

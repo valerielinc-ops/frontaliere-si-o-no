@@ -683,6 +683,7 @@ ${prose}</div>`;
     ogLocale: OG_LOCALE[locale],
     robots: 'index,follow',
     distDir,
+    hubChrome: { hubKey: 'stats', activeSubTab: 'salary-compare' },
   });
 
   return { html, words: countHtmlBodyWords(html) };

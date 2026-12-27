@@ -586,6 +586,7 @@ export function renderLandingHtml(distDir?: string): { html: string; wordCount: 
     jsonLdScripts: [breadcrumbLd, articleLd, faqLd],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'guida', activeSubTab: 'first-day' },
   });
 
   return { html, wordCount };
