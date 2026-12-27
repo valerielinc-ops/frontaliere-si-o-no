@@ -71,6 +71,14 @@ describe('job-board catalog loading after the first listing paint', () => {
     expect(readiness).toContain('onInitialContentReady?.()');
   });
 
+  it('leaves the static listing alone when the reader only scrolls or taps it', () => {
+    // Its events are not board intent: App releases it from its own controls.
+    expect(JOB_BOARD_SOURCE).toContain("const interactionSurface = '#main-content';");
+    expect(JOB_BOARD_SOURCE).not.toContain('JOB_BOARD_STATIC_CONTENT_SELECTOR');
+    expect(JOB_BOARD_SOURCE).toContain('if (snapshotReleased) noteJobBoardInteraction();');
+    expect(JOB_BOARD_SOURCE).toContain("if (targetElement?.closest('[data-bottom-prompt]')) return;");
+  });
+
   it('keeps the mobile handoff footprint aligned with the static latest-jobs block', () => {
     expect(JOB_BOARD_SOURCE).toContain("import { TI_HUB_LATEST_JOBS_LIMIT } from '@/build-plugins/shared/tiHubLatestJobs';");
     expect(JOB_BOARD_SOURCE).toContain('const firstPageCardCount = isCanonicalFirstPageListing ? TI_HUB_LATEST_JOBS_LIMIT : pageSize;');

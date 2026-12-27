@@ -1797,6 +1797,7 @@ const enCore: Record<string, string> = {
  'jobBoard.pricing.premium': 'Premium/month',
  'jobBoard.footerLink': 'Jobs {canton}',
  'jobBoard.loadMore': 'Load more jobs',
+ 'jobBoard.snapshot.open': 'Search and filter',
  'jobBoard.moreJobs': 'more jobs',
  'jobBoard.showingNJobs': 'Showing {count} of {total} jobs',
 

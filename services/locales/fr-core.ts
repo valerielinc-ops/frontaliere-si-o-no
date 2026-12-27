@@ -1774,6 +1774,7 @@ const frCore: Record<string, string> = {
  'jobBoard.pricing.premium': 'Premium/mois',
  'jobBoard.footerLink': 'Emplois {canton}',
  'jobBoard.loadMore': 'Charger plus d\'offres',
+ 'jobBoard.snapshot.open': 'Rechercher et filtrer',
  'jobBoard.moreJobs': 'autres offres',
  'jobBoard.showingNJobs': 'Affichage de {count} sur {total} offres',
 

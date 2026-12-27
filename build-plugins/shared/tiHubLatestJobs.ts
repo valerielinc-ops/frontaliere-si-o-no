@@ -63,6 +63,12 @@ export interface TiHubLatestJobsInput {
    * Optional only so older callers keep rendering; the build always passes it.
    */
   recencyHref?: string;
+  /**
+   * The cards of `jobs` already rendered, in-feed ads included
+   * (`renderJobCardsWithInfeedAds`). The build passes it; without it the grid
+   * has the cards alone.
+   */
+  cardsHtml?: string;
 }
 
 function esc(s: string): string {
@@ -222,9 +228,9 @@ export function renderTiHubLatestJobsBlock(input: TiHubLatestJobsInput): string 
     `<p class="s-ziawP1"><a class="s-yy370N" data-primary-cta href="${esc(input.todayHref)}">${esc(c.today)}</a> ` +
     `<a href="${esc(input.allHref)}">${esc(c.all)}</a>${recencyLink}</p>`;
   const grid =
-    `<div data-listing-grid class="space-y-3 min-h-[600px] my-6 [content-visibility:auto] [contain-intrinsic-size:auto_1800px]">` +
+    `<div data-listing-grid class="space-y-3 min-h-[600px] my-6 [content-visibility:auto] [contain-intrinsic-size:auto_2900px]">` +
     JOB_CARD_ICON_SYMBOLS +
-    cards.map(({ job, href }) => renderJobCardHtml(job, { href, locale: input.locale })).join('') +
+    (input.cardsHtml ?? cards.map(({ job, href }) => renderJobCardHtml(job, { href, locale: input.locale })).join('')) +
     `</div>`;
   return (
     `<section ${TI_HUB_LATEST_JOBS_MARKER}>` +

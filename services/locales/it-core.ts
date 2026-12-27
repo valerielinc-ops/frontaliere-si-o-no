@@ -1836,6 +1836,7 @@ const translations: Record<string, string> = {
  'jobBoard.pricing.premium': 'Premium/mese',
  'jobBoard.footerLink': 'Lavoro {canton}',
  'jobBoard.loadMore': 'Carica altri annunci',
+ 'jobBoard.snapshot.open': 'Cerca e filtra',
  'jobBoard.moreJobs': 'altri annunci',
  'jobBoard.showingNJobs': 'Mostrando {count} di {total} annunci',
 
