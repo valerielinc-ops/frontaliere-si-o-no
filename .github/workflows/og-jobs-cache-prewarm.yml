@@ -13,6 +13,12 @@ on:
       - Deploy to GitHub Pages
     types: [completed]
   workflow_dispatch:
+    inputs:
+      format:
+        description: Image format to prewarm
+        type: choice
+        default: portrait
+        options: [portrait, landscape]
 
 permissions:
   contents: read
@@ -105,7 +111,9 @@ jobs:
 
       - name: Plan missing OG cards across four shards
         id: plan
-        run: ./node_modules/.bin/tsx scripts/ci/prepare-job-og-cache-prewarm.ts "$RUNNER_TEMP/og-job-prewarm-inputs"
+        env:
+          JOB_OG_PREWARM_FORMAT: ${{ inputs.format || 'portrait' }}
+        run: ./node_modules/.bin/tsx scripts/ci/prepare-job-og-cache-prewarm.ts "$RUNNER_TEMP/og-job-prewarm-inputs" "$JOB_OG_PREWARM_FORMAT"
 
       - name: Upload shard render plans
         if: steps.plan.outputs.has_missing == 'true'
@@ -261,7 +269,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          count="$(find .cache/og-jobs -maxdepth 1 -type f -name '*.webp' | wc -l | tr -d '[:space:]')"
+          count="$(find .cache/og-jobs -maxdepth 2 -type f -name '*.webp' | wc -l | tr -d '[:space:]')"
           if [ "$count" -lt 1 ]; then
             echo "No rendered job OG cache files were merged" >&2
             exit 1

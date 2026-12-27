@@ -265,7 +265,7 @@ async function recordPublishedProgress({ candidatePath, previousPath, changedPat
   );
 }
 
-async function readDeferredSlugs(filePath) {
+async function readDeferredPaths(filePath, family) {
   if (!filePath) return [];
   let parsed;
   try {
@@ -275,17 +275,17 @@ async function readDeferredSlugs(filePath) {
     throw new Error(`could not read deferred OG slug list: ${error.message}`);
   }
   if (!Array.isArray(parsed)) throw new Error('deferred OG slug list must be a JSON array');
-  const slugs = [];
+  const paths = new Set();
   for (const slug of parsed) {
-    if (typeof slug !== 'string' || !slug || !isSafeRelativePath(`jobs/${slug}.webp`)) {
+    if (typeof slug !== 'string' || !slug || !isSafeRelativePath(`${family}/${slug}.webp`)) {
       throw new Error(`unsafe deferred OG slug: ${String(slug)}`);
     }
-    slugs.push(slug);
+    paths.add(`${family}/${slug}.webp`);
   }
-  return [...new Set(slugs)].sort();
+  return [...paths].sort();
 }
 
-async function prepareDelta(sourceDir, previousManifestPath, changedFilesPath, candidatePath, deferredSlugsPath) {
+async function prepareDelta(sourceDir, previousManifestPath, changedFilesPath, candidatePath, deferredSlugsPath, deferredLandscapeSlugsPath) {
   const sourceRoot = path.resolve(sourceDir);
   const sourceStat = await fs.stat(sourceRoot);
   if (!sourceStat.isDirectory()) throw new Error(`OG source is not a directory: ${sourceDir}`);
@@ -310,16 +310,18 @@ async function prepareDelta(sourceDir, previousManifestPath, changedFilesPath, c
     previous = await restoreDurableManifest(previousManifestPath);
   }
   const fullPublish = previous.files === null;
-  const deferredSlugs = await readDeferredSlugs(deferredSlugsPath);
+  const deferredPaths = [
+    ...await readDeferredPaths(deferredSlugsPath, 'jobs'),
+    ...await readDeferredPaths(deferredLandscapeSlugsPath, 'jobs-landscape'),
+  ];
   const changedFiles = fullPublish
     ? currentFiles
     : currentFiles.filter((file) => previous.files.get(file.path)?.sha256 !== file.sha256);
   const currentPaths = new Set(currentFiles.map((file) => file.path));
   const preservedDeferredFiles = fullPublish
     ? []
-    : deferredSlugs
-      .map((slug) => {
-        const filePath = `jobs/${slug}.webp`;
+    : deferredPaths
+      .map((filePath) => {
         const previousFile = previous.files.get(filePath);
         if (!previousFile || currentPaths.has(filePath)) return null;
         return previousFile;
@@ -358,11 +360,11 @@ async function main() {
     return;
   }
 
-  const [sourceDir, previousManifestPath, changedFilesPath, candidatePath, deferredSlugsPath] = process.argv.slice(2);
+  const [sourceDir, previousManifestPath, changedFilesPath, candidatePath, deferredSlugsPath, deferredLandscapeSlugsPath] = process.argv.slice(2);
   if (!sourceDir || !previousManifestPath || !changedFilesPath || !candidatePath) {
-    throw new Error('usage: prepare-r2-og-delta.mjs <source-dir> <previous-manifest> <changed-files> <candidate-manifest> [deferred-slugs.json]');
+    throw new Error('usage: prepare-r2-og-delta.mjs <source-dir> <previous-manifest> <changed-files> <candidate-manifest> [deferred-slugs.json] [deferred-landscape-slugs.json]');
   }
-  await prepareDelta(sourceDir, previousManifestPath, changedFilesPath, candidatePath, deferredSlugsPath);
+  await prepareDelta(sourceDir, previousManifestPath, changedFilesPath, candidatePath, deferredSlugsPath, deferredLandscapeSlugsPath);
 }
 
 main().catch((error) => fail(error instanceof Error ? error.message : String(error)));

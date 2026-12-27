@@ -154,6 +154,13 @@ describe('deploy IT build-to-publish handoff', () => {
     expect(sourcePackager).toContain('cannot compute the IT section set from the full deploy contract');
     expect(sourcePackager).toContain('the full deploy contract produced an empty IT section set');
     expect(sourcePackager).not.toContain('list-live-shard-sections.mjs');
+    const cdnPublisher = readFileSync(resolve(root, 'scripts/lib/deploy-it-pages-prep.sh'), 'utf8');
+    for (const cache of ['.cache/og-jobs', '.cache/og-jobs/landscape']) {
+      const receipt = `${cache}/.deferred-r2-og.json`;
+      expect(sourcePackager).toContain(receipt);
+      expect(cdnPublisher).toContain(receipt);
+    }
+    expect(sourcePackager).toContain('root_members+=("$og_deferred")');
 
     const assembler = readFileSync(resolve(root, 'scripts/ci/assemble-it-publish-root.sh'), 'utf8');
     expect(assembler).toContain('--validate-plan "$plan_dir/it-shard-group-plan.json"');

@@ -57,6 +57,11 @@ for section in "${live_sections[@]}"; do
 done
 
 root_members=(public/images data/dist-size-history.jsonl)
+for og_deferred in .cache/og-jobs/.deferred-r2-og.json .cache/og-jobs/landscape/.deferred-r2-og.json; do
+  if [ -f "$og_deferred" ]; then
+    root_members+=("$og_deferred")
+  fi
+done
 vacancy_scope="${RUNNER_TEMP:-}/job-canon-vacancy-source.json"
 if [ -n "${RUNNER_TEMP:-}" ] && [ -f "$vacancy_scope" ]; then
   mkdir -p "$repo_root/.cache"

@@ -1734,7 +1734,7 @@ step_push_cdn() {
   local r2_og_delta_ready=0
   if { [ "$cdn_target" = "r2" ] || [ "$cdn_target" = "both" ]; } && [ -d dist/og ]; then
     local r2_og_summary=""
-    if r2_og_summary="$(node scripts/ci/prepare-r2-og-delta.mjs dist/og .cache/r2-og-published-manifest.json "$r2_og_changed_files" "$r2_og_candidate" .cache/og-jobs/.deferred-r2-og.json)"; then
+    if r2_og_summary="$(node scripts/ci/prepare-r2-og-delta.mjs dist/og .cache/r2-og-published-manifest.json "$r2_og_changed_files" "$r2_og_candidate" .cache/og-jobs/.deferred-r2-og.json .cache/og-jobs/landscape/.deferred-r2-og.json)"; then
       echo "[r2-og] $r2_og_summary"
       case "$r2_og_summary" in
         mode=full\ *|mode=delta\ *) r2_og_delta_ready=1 ;;

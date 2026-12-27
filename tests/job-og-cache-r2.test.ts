@@ -52,20 +52,24 @@ function writeMarker(cache: string, deferred: number, liveEntries: string[]) {
 }
 
 describe('job OG cache R2 tier', () => {
-  it('round-trips the live cards byte for byte and leaves orphans behind', async () => {
+  it.each(['portrait', 'landscape'])('round-trips live %s cards and leaves orphans behind', async (format) => {
     const { env, build } = fixture();
     const source = build('source');
+    const sourceCache = format === 'landscape' ? path.join(source.cache, 'landscape') : source.cache;
+    fs.mkdirSync(sourceCache, { recursive: true });
     const bytesA = Buffer.from([0, 1, 2, 255, 10, 13]);
-    fs.writeFileSync(path.join(source.cache, A), bytesA);
-    fs.writeFileSync(path.join(source.cache, B), 'card-b');
-    fs.writeFileSync(path.join(source.cache, 'closed-job.photo.no-logo.v-test.webp'), 'orphan');
-    writeMarker(source.cache, 0, [A, B, 'never-rendered.photo.no-logo.v-test.webp']);
-    await expect(saveToR2({ rootDir: source.rootDir, env, version: VERSION })).resolves.toEqual({ saved: 2 });
+    fs.writeFileSync(path.join(sourceCache, A), bytesA);
+    fs.writeFileSync(path.join(sourceCache, B), 'card-b');
+    fs.writeFileSync(path.join(sourceCache, 'closed-job.photo.no-logo.v-test.webp'), 'orphan');
+    writeMarker(sourceCache, 0, [A, B, 'never-rendered.photo.no-logo.v-test.webp']);
+    await expect(saveToR2({ rootDir: source.rootDir, env, version: VERSION, format })).resolves.toEqual({ saved: 2 });
 
     const target = build('target');
-    await expect(restoreFromR2({ rootDir: target.rootDir, env, version: VERSION })).resolves.toEqual({ restored: 2 });
-    expect(fs.readdirSync(target.cache).sort()).toEqual([A, B]);
-    expect(fs.readFileSync(path.join(target.cache, A)).equals(bytesA)).toBe(true);
+    const targetCache = format === 'landscape' ? path.join(target.cache, 'landscape') : target.cache;
+    await expect(restoreFromR2({ rootDir: target.rootDir, env, version: VERSION, format })).resolves.toEqual({ restored: 2 });
+    expect(fs.readdirSync(targetCache).sort()).toEqual([A, B]);
+    expect(fs.readFileSync(path.join(targetCache, A)).equals(bytesA)).toBe(true);
+    if (format === 'landscape') expect(fs.readdirSync(target.cache)).toEqual(['landscape']);
     expect(fs.readdirSync(path.join(target.rootDir, '.cache'))).toEqual(['og-jobs']);
   });
 
@@ -109,7 +113,7 @@ describe('job OG cache R2 tier', () => {
 describe('deploy.yml wiring of the R2 tier', () => {
   const steps: any[] = YAML.parse(fs.readFileSync(path.resolve('.github/workflows/deploy.yml'), 'utf8'))
     .jobs['build-locale'].steps;
-  const index = (command: string) => steps.findIndex((step) => step.run === `node scripts/ci/job-og-cache-r2.mjs ${command}`);
+  const index = (command: string) => steps.findIndex((step) => step.run?.split('\n')[0] === `node scripts/ci/job-og-cache-r2.mjs ${command}`);
 
   it('hydrates only on an actions/cache miss, before the build, and never blocks it', () => {
     const restore = index('restore');

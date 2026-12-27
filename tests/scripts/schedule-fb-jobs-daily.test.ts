@@ -8,7 +8,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { JOB_OG_IMAGE_VERSION } from '../../build-plugins/shared/jobOgImageVersion.mjs';
+import { JOB_OG_IMAGE_VERSION, JOB_OG_LANDSCAPE_IMAGE_VERSION } from '../../build-plugins/shared/jobOgImageVersion.mjs';
 
 // Pure-ESM script. The CLI block is gated on `import.meta.url ===
 // file://${process.argv[1]}`, so importing is side-effect-free.
@@ -747,7 +747,10 @@ describe('run() — DRY_RUN mode', () => {
     expect(result.payloads.map((payload) => payload.jobId)).toEqual(['job-it']);
   });
 
-  it('emits a real POST per job and updates the ledger when DRY_RUN is unset', async () => {
+  it.each([
+    { directory: 'jobs', version: JOB_OG_IMAGE_VERSION },
+    { directory: 'jobs-landscape', version: JOB_OG_LANDSCAPE_IMAGE_VERSION },
+  ])('uses the portrait photo with a $directory link preview', async ({ directory, version }) => {
     const tmp = setupTmp([
       {
         id: 'job-X',
@@ -773,7 +776,7 @@ describe('run() — DRY_RUN mode', () => {
       // OG rescrape verify GET call (checks og_object.image resolved).
       if (u.includes('graph.facebook.com') && !init?.method) {
         return new Response(
-          JSON.stringify({ og_object: { image: [{ url: `https://cdn.frontaliereticino.ch/og/jobs/operaio-mendrisio.webp?v=${JOB_OG_IMAGE_VERSION}` }] } }),
+          JSON.stringify({ og_object: { image: [{ url: `https://cdn.frontaliereticino.ch/og/${directory}/operaio-mendrisio.webp?v=${version}&photo=trades&logo=fixture` }] } }),
           { status: 200 },
         );
       }
@@ -782,18 +785,23 @@ describe('run() — DRY_RUN mode', () => {
       return new Response(JSON.stringify({ id: 'pid_postid_1' }), { status: 200 });
     });
 
+    const upload = vi.fn(async () => 'pid_photo_1');
     const result = await run({
       env: { FB_JOB_VOLUME: '24', FB_PAGE_ID: 'pid', FB_PAGE_ACCESS_TOKEN: 'tok' },
       now: new Date(Date.UTC(2026, 4, 5, 6, 0, 0)),
       repoRoot: tmp,
       fetchImpl: fetchSpy as unknown as typeof fetch,
-      uploadFacebookPhotoImpl: async () => 'pid_photo_1',
+      uploadFacebookPhotoImpl: upload,
       log: () => {},
       warn: () => {},
     });
 
     expect(result.scheduled).toBe(1);
     expect(result.ok).toBe(true);
+    expect(upload).toHaveBeenCalledWith(expect.objectContaining({
+      imageUrl: `https://cdn.frontaliereticino.ch/og/jobs/operaio-mendrisio.webp?v=${JOB_OG_IMAGE_VERSION}&photo=trades&logo=fixture`,
+      requiredImagePath: '/og/jobs/operaio-mendrisio.webp',
+    }));
     // Pre-flight + OG rescrape POST + OG rescrape verify GET + /feed POST = 4 fetch calls.
     expect(fetchSpy).toHaveBeenCalledTimes(4);
     const feedCall = fetchSpy.mock.calls.find(([url]) => String(url).endsWith('/feed'));

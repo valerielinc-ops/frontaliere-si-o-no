@@ -168,7 +168,7 @@ describe('durable R2 OG manifest', () => {
 });
 
 describe('job OG cache prewarm and deferred publication', () => {
-  it('retains an already published R2 card in the candidate manifest when its render is deferred', () => {
+  it('retains each published R2 format only when that format is deferred', () => {
     const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'job-og-r2-delta-'));
     try {
       const sourceDir = path.join(workspace, 'source');
@@ -176,6 +176,7 @@ describe('job OG cache prewarm and deferred publication', () => {
       const changedFiles = path.join(workspace, 'changed.txt');
       const candidateManifest = path.join(workspace, 'candidate.json');
       const deferredSlugs = path.join(workspace, 'deferred.json');
+      const deferredLandscapeSlugs = path.join(workspace, 'deferred-landscape.json');
       fs.mkdirSync(path.join(sourceDir, 'jobs'), { recursive: true });
       fs.writeFileSync(path.join(sourceDir, 'jobs/archive-landing-card.webp'), 'archive');
       fs.writeFileSync(path.join(sourceDir, 'jobs/new-card.webp'), 'new');
@@ -183,9 +184,14 @@ describe('job OG cache prewarm and deferred publication', () => {
       const oldHash = 'a'.repeat(64);
       fs.writeFileSync(previousManifest, JSON.stringify({
         version: 1,
-        files: [{ path: 'jobs/deferred-card.webp', sha256: oldHash, size: oldBytes.length }],
+        files: [
+          { path: 'jobs/deferred-card.webp', sha256: oldHash, size: oldBytes.length },
+          { path: 'jobs-landscape/deferred-card.webp', sha256: oldHash, size: oldBytes.length },
+          { path: 'jobs-landscape/other-card.webp', sha256: oldHash, size: oldBytes.length },
+        ],
       }));
       fs.writeFileSync(deferredSlugs, JSON.stringify(['deferred-card']));
+      fs.writeFileSync(deferredLandscapeSlugs, JSON.stringify(['other-card']));
 
       const output = execFileSync(process.execPath, [
         R2_DELTA,
@@ -194,17 +200,20 @@ describe('job OG cache prewarm and deferred publication', () => {
         changedFiles,
         candidateManifest,
         deferredSlugs,
+        deferredLandscapeSlugs,
       ], { encoding: 'utf8' });
 
       const candidate = JSON.parse(fs.readFileSync(candidateManifest, 'utf8')) as {
         files: Array<{ path: string; sha256: string }>;
       };
       expect(candidate.files.find((file) => file.path === 'jobs/deferred-card.webp')?.sha256).toBe(oldHash);
+      expect(candidate.files.find((file) => file.path === 'jobs-landscape/other-card.webp')?.sha256).toBe(oldHash);
+      expect(candidate.files.some((file) => file.path === 'jobs-landscape/deferred-card.webp')).toBe(false);
       expect(fs.readFileSync(changedFiles, 'utf8').trim().split('\n')).toEqual([
         'jobs/archive-landing-card.webp',
         'jobs/new-card.webp',
       ]);
-      expect(output).toContain('preserved_deferred=1');
+      expect(output).toContain('preserved_deferred=2');
     } finally {
       fs.rmSync(workspace, { recursive: true, force: true });
     }

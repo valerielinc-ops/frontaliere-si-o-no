@@ -226,7 +226,13 @@ import {
  localizedActiveJobSlug,
  ACTIVE_JOB_PAGE_LOCALES,
 } from './shared/activeJobPageSelection';
-import { archivedJobOgImageUrl, versionedJobOgImageUrl } from './shared/jobOgImageVersion.mjs';
+import {
+ archivedJobOgImageUrl,
+ versionedJobOgImageUrl,
+ versionedJobOgLandscapeImageUrl,
+} from './shared/jobOgImageVersion.mjs';
+import { readPublishedR2OgPaths } from './jobOgImagesPlugin';
+import { JOB_OG_LANDSCAPE_HEIGHT, JOB_OG_LANDSCAPE_WIDTH } from './shared/jobOgLandscapeCard';
 import { createJobOgLogoFingerprintResolver } from './shared/jobOgLogoFingerprint.mjs';
 import { selectJobOgPhoto } from './shared/jobPhotoClassification';
 import { getItalianJobTitle } from './shared/italianJobTitle.mjs';
@@ -2134,6 +2140,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   fs.rmSync(np.join(distDir, JOB_PAGES_MANIFEST_FILE), { force: true });
  }
  const jobOgLogoFingerprint = createJobOgLogoFingerprintResolver(rootDir);
+ const publishedJobOgPaths = readPublishedR2OgPaths(rootDir, process.env.JOB_OG_PUBLISH_TARGET || 'pages');
  const knownEmployerProfileSlugs = loadKnownEmployerProfileSlugs(rootDir);
  const jobsPath = np.resolve(rootDir, 'data/jobs.json');
  const jobsSeoEmitterFingerprints = (
@@ -4500,8 +4507,13 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const italianJobPhoto = italianJobTitle
   ? selectJobOgPhoto(job, perLocaleSlug.it)
   : null;
+ const hasLandscapeJobImage = Boolean(italianJobPhoto)
+  && publishedJobOgPaths.has(`jobs-landscape/${perLocaleSlug.it}.webp`);
+ const versionedJobImageUrl = hasLandscapeJobImage
+  ? versionedJobOgLandscapeImageUrl
+  : versionedJobOgImageUrl;
  const italianJobImageUrl = italianJobPhoto
-  ? versionedJobOgImageUrl(
+  ? versionedJobImageUrl(
     BASE_URL,
     perLocaleSlug.it,
     italianJobPhoto.urlPhotoKey,
@@ -4830,7 +4842,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    // Resolved values: the renderer omits the <img> without a curated logo and
    // stashes an external one, and the generic share image is one shared file.
    logo: perJob_logoUrl === COMPANY_LOGO_JSONLD_FALLBACK ? 'none' : isLocalLogo(perJob_logoUrl) ? 'local' : 'external',
-   socialImage: italianJobImageUrl ? 'job' : 'generic',
+   socialImage: hasLandscapeJobImage ? 'job-landscape' : italianJobImageUrl ? 'job' : 'generic',
   },
   {
    reuseInput: activeJobReuseInput,
@@ -5302,8 +5314,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  <meta property="og:description" content="${esc(clampMetaDescription(description, undefined, locale))}">
  <meta property="og:url" content="${effectiveCanonicalUrl}">
  <meta property="og:image" content="${socialImage}">
- <meta property="og:image:width" content="${italianJobImageUrl ? '1080' : '1200'}">
- <meta property="og:image:height" content="${italianJobImageUrl ? '1350' : '630'}">
+ <meta property="og:image:width" content="${!italianJobImageUrl || hasLandscapeJobImage ? JOB_OG_LANDSCAPE_WIDTH : 1080}">
+ <meta property="og:image:height" content="${!italianJobImageUrl || hasLandscapeJobImage ? JOB_OG_LANDSCAPE_HEIGHT : 1350}">
  <meta property="og:image:type" content="${italianJobImageUrl ? 'image/webp' : 'image/png'}">
  <meta property="og:image:alt" content="${esc(ogTitle)}">
  ${buildTwitterCardMetaTags({ title: ogTitle, description, locale, image: socialImage })}

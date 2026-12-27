@@ -47,9 +47,11 @@ export const RECORDED_CDN_IMAGE_PREFIXES = Object.freeze([
 export const SITE_OWNED_OG_IMAGE_ALLOWLIST = Object.freeze([
   `${SITE_ORIGIN}/og-image.png`,
   `${SITE_ORIGIN}/og/jobs/`,
+  `${SITE_ORIGIN}/og/jobs-landscape/`,
   `${SITE_ORIGIN}/og/seo/`,
   `${SITE_ORIGIN}/og/border-wait/`,
   `${IMAGE_CDN_ORIGIN}/og/jobs/`,
+  `${IMAGE_CDN_ORIGIN}/og/jobs-landscape/`,
   `${IMAGE_CDN_ORIGIN}/og/seo/`,
   `${IMAGE_CDN_ORIGIN}/og/border-wait/`,
   `${SITE_ORIGIN}/images/events/catalog/`,

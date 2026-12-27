@@ -24,7 +24,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { JOB_OG_IMAGE_VERSION } from '../../build-plugins/shared/jobOgImageVersion.mjs';
+import { JOB_OG_IMAGE_VERSION, JOB_OG_LANDSCAPE_IMAGE_VERSION } from '../../build-plugins/shared/jobOgImageVersion.mjs';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 
 const CACHE_DIR = '.cache/og-jobs';
@@ -94,9 +94,10 @@ function awsCopy(env, from, to, extraArgs = []) {
   };
 }
 
-export async function restoreFromR2({ rootDir = process.cwd(), env = process.env, version = JOB_OG_IMAGE_VERSION } = {}) {
-  const cacheDir = path.join(rootDir, CACHE_DIR);
-  mkdirSync(cacheDir, { recursive: true });
+export async function restoreFromR2({ rootDir = process.cwd(), env = process.env, format = 'portrait',
+  version = format === 'landscape' ? JOB_OG_LANDSCAPE_IMAGE_VERSION : JOB_OG_IMAGE_VERSION } = {}) {
+  const cacheDir = path.join(rootDir, CACHE_DIR, format === 'landscape' ? 'landscape' : '');
+  mkdirSync(path.dirname(cacheDir), { recursive: true });
   // Sibling of the cache directory: same filesystem for the rename, and never
   // picked up by the actions/cache save.
   const staging = mkdtempSync(`${cacheDir}-r2-`);
@@ -116,6 +117,7 @@ export async function restoreFromR2({ rootDir = process.cwd(), env = process.env
         throw new Error(`archive does not match its manifest at ${JSON.stringify(file?.name)}`);
       }
     }
+    mkdirSync(cacheDir, { recursive: true });
     let restored = 0;
     for (const file of manifest.files) {
       const target = path.join(cacheDir, file.name);
@@ -129,8 +131,9 @@ export async function restoreFromR2({ rootDir = process.cwd(), env = process.env
   }
 }
 
-export async function saveToR2({ rootDir = process.cwd(), env = process.env, version = JOB_OG_IMAGE_VERSION } = {}) {
-  const cacheDir = path.join(rootDir, CACHE_DIR);
+export async function saveToR2({ rootDir = process.cwd(), env = process.env, format = 'portrait',
+  version = format === 'landscape' ? JOB_OG_LANDSCAPE_IMAGE_VERSION : JOB_OG_IMAGE_VERSION } = {}) {
+  const cacheDir = path.join(rootDir, CACHE_DIR, format === 'landscape' ? 'landscape' : '');
   const marker = JSON.parse(readFileSync(path.join(cacheDir, COMPLETION_MARKER), 'utf-8'));
   // A partial pass must not replace the last complete set.
   if (marker.deferred !== 0 || marker.errors !== 0) {
@@ -166,9 +169,9 @@ export async function saveToR2({ rootDir = process.cwd(), env = process.env, ver
   }
 }
 
-async function main(command) {
-  if (command !== 'restore' && command !== 'save') {
-    console.error('Usage: job-og-cache-r2.mjs <restore|save>');
+async function main(command, format = 'portrait') {
+  if ((command !== 'restore' && command !== 'save') || (format !== 'portrait' && format !== 'landscape')) {
+    console.error('Usage: job-og-cache-r2.mjs <restore|save> [portrait|landscape]');
     process.exitCode = 2;
     return;
   }
@@ -179,7 +182,7 @@ async function main(command) {
   }
   const startedAt = Date.now();
   try {
-    const result = command === 'restore' ? await restoreFromR2() : await saveToR2();
+    const result = command === 'restore' ? await restoreFromR2({ format }) : await saveToR2({ format });
     console.log(`[job-og-cache-r2] ${command} ${JSON.stringify(result)} seconds=${Math.round((Date.now() - startedAt) / 1000)}`);
   } catch (error) {
     console.log(`::warning::[job-og-cache-r2] ${command} failed after ${Math.round((Date.now() - startedAt) / 1000)}s: ${error.message}`);
@@ -187,5 +190,5 @@ async function main(command) {
 }
 
 if (isInvokedDirectly(import.meta.url)) {
-  await main(process.argv[2]);
+  await main(process.argv[2], process.argv[3]);
 }

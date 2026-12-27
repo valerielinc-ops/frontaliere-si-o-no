@@ -12,16 +12,17 @@ const ACTIVE_JOB_HEAD_END = SOURCE.indexOf('<link rel="canonical" href="${effect
 const ACTIVE_JOB_HEAD = SOURCE.slice(ACTIVE_JOB_HEAD_START, ACTIVE_JOB_HEAD_END);
 
 describe('active job social image metadata', () => {
-  it('uses the vertical job image only when the Italian title is usable', () => {
+  it('uses an image for a verified Italian title and requires publication proof for the landscape variant', () => {
     expect(SOURCE).toContain('const italianJobTitle = getItalianJobTitle(job)');
     expect(SOURCE).toContain('const italianJobPhoto = italianJobTitle');
     expect(SOURCE).toContain('const italianJobImageUrl = italianJobPhoto');
-    expect(SOURCE).toContain('versionedJobOgImageUrl(');
+    expect(SOURCE).toContain('publishedJobOgPaths.has(`jobs-landscape/${perLocaleSlug.it}.webp`)');
+    expect(SOURCE).toMatch(/hasLandscapeJobImage\s*\? versionedJobOgLandscapeImageUrl\s*:\s*versionedJobOgImageUrl/);
     expect(SOURCE).toContain('jobOgLogoFingerprint(job.companyKey)');
     expect(SOURCE).toContain('const socialImage = italianJobImageUrl || `${BASE_URL}/og-image.png`');
     expect(ACTIVE_JOB_HEAD).toContain('<meta property="og:image" content="${socialImage}">');
-    expect(ACTIVE_JOB_HEAD).toContain('<meta property="og:image:width" content="${italianJobImageUrl ? \'1080\' : \'1200\'}">');
-    expect(ACTIVE_JOB_HEAD).toContain('<meta property="og:image:height" content="${italianJobImageUrl ? \'1350\' : \'630\'}">');
+    expect(ACTIVE_JOB_HEAD).toContain('<meta property="og:image:width" content="${!italianJobImageUrl || hasLandscapeJobImage ? JOB_OG_LANDSCAPE_WIDTH : 1080}">');
+    expect(ACTIVE_JOB_HEAD).toContain('<meta property="og:image:height" content="${!italianJobImageUrl || hasLandscapeJobImage ? JOB_OG_LANDSCAPE_HEIGHT : 1350}">');
   });
 
   it('uses a verified Italian title in the Italian link preview', () => {
