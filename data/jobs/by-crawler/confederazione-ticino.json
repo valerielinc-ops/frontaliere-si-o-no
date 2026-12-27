@@ -1,6 +1,6 @@
 {
   "crawlerKey": "confederazione-ticino",
-  "assembledAt": "2026-12-27T10:00:04.442Z",
+  "assembledAt": "2026-12-27T11:46:07.711Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -183,7 +183,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:11:08.172Z"
+      "firstSeenAt": "2026-12-24T09:11:08.172Z",
+      "needsRetranslation": true
     },
     {
       "title": "Verfahrensassistent/-in (RTVC)",
@@ -269,7 +270,8 @@
       "previousSlugs": [
         "verfahrensassistent-in-rtvc-confederazione-bern",
         "assistente-procedure-rtvc-confederazione-svizzera-bern"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "ICT-Helpdesk-Mitarbeiter/-in Junior",
@@ -353,7 +355,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-10T23:24:09.818Z"
+      "firstSeenAt": "2026-09-10T23:24:09.818Z",
+      "needsRetranslation": true
     },
     {
       "title": "Jurist/in",
@@ -625,7 +628,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-29T21:40:06.658Z"
+      "firstSeenAt": "2026-09-29T21:40:06.658Z",
+      "needsRetranslation": true
     },
     {
       "title": "Mitarbeiter/-in Ein- und Ausfuhrkontrolle",
@@ -979,7 +983,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T21:13:43.192Z"
+      "firstSeenAt": "2026-12-23T21:13:43.192Z",
+      "needsRetranslation": true
     },
     {
       "title": "Personal- und Sozialberater/-in der Bundesverwaltung (PSB)",
@@ -1687,7 +1692,8 @@
       "previousSlugs": [
         "assistent-in-betrieb-confederazione-basel",
         "assistente-operativo-confederazione-svizzera-basel"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Vizedirektor/-in und Chef/-in Direktionsbereich Bundesasylzentren",
@@ -3166,7 +3172,8 @@
         "ict-business-analyst-in-senior-confederazione-guisanplatz-1b-3014-bern",
         "analista-aziendale-ict-senior-confederazione-svizzera-guisanplatz-1b-3014-bern",
         "ict-business-analyst-in-senior-confederazione-bern"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Datenbank-Spezialist/-in Senior (1291)",
@@ -4232,7 +4239,8 @@
         "architetto-di-sistema-confederazione-svizzera-zollikofen-mobiles-arbeiten",
         "system-architekt-confederazione-zollikofen"
       ],
-      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/system-architekt/c34a711d-b59f-4b08-8022-cb75bfef235f"
+      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/system-architekt/c34a711d-b59f-4b08-8022-cb75bfef235f",
+      "needsRetranslation": true
     },
     {
       "title": "Intelligence Officer: Analyst/-in Russland & Stellvertreter/in",
@@ -5914,7 +5922,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:14:50.938Z"
+      "firstSeenAt": "2026-12-17T21:14:50.938Z",
+      "needsRetranslation": true
     },
     {
       "title": "DIENSTCHEF/-IN BVM (BEKÄMPFUNG DES VERSICHERUNGSMISSBRAUCHS) / IVSTA",
@@ -6087,7 +6096,8 @@
       "previousSlugs": [
         "service-owner-gever-confederazione-bern",
         "titolare-del-servizio-gever-confederazione-svizzera-bern"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Jurist/-in Umweltrecht",
@@ -6526,7 +6536,8 @@
       "streetAddress": "Zollikofen BE",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T13:24:18.485Z"
+      "firstSeenAt": "2026-12-23T13:24:18.485Z",
+      "needsRetranslation": true
     },
     {
       "title": "Sektionsleiter/-in Märkte",
@@ -7850,7 +7861,8 @@
         "apprentice-koch-kochin-efz-confederazione-svizzera-tenero",
         "apprenti-e-koch-kochin-efz-confederazione-svizzera-tenero",
         "apprendista-cuoco-a-afc-confederazione-svizzera-tenero"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Hochschulpraktikant/in KI-gestützte Umweltberichterstattung",
@@ -8311,7 +8323,8 @@
         "fr": {
           "assistent-in-confederazione-bern": "BE"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "title": "Projektkauffrau/-mann Kommerz Wirkung Boden",
@@ -9008,7 +9021,8 @@
         "apprentice-landmaschinenmechaniker-in-efz-confederazione-svizzera-tenero",
         "apprenti-e-landmaschinenmechaniker-in-efz-confederazione-svizzera-tenero",
         "apprendista-meccanico-a-di-macchine-agricole-afc-confederazione-svizzera-tenero"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Stellvertretende/-r Kommissariatsleiter/-in",
@@ -9360,7 +9374,8 @@
       "streetAddress": "Tenero",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-13T21:54:10.886Z"
+      "firstSeenAt": "2026-11-13T21:54:10.886Z",
+      "needsRetranslation": true
     },
     {
       "title": "Product Owner Communication (1356)",
@@ -9712,7 +9727,8 @@
       "previousSlugs": [
         "gerichtsschreiberin-gerichtsschreiber-der-strafkammer-confederazione-bellinzona",
         "cancelliera-cancelliere-della-camera-penale-confederazione-svizzera-bellinzona"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "SEKRETÄRIN / SEKRETÄR, Arbeitssprache Französisch",
@@ -12150,7 +12166,8 @@
       "previousSlugs": [
         "jurist-in-rechtsdienst-ndb-confederazione-bern",
         "giurista-presso-il-servizio-giuridico-ndb-confederazione-svizzera-bern"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Hochschulpraktikant/-in Projekte und Betrieb",
@@ -12498,7 +12515,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-06-10T22:26:55.170Z"
+      "firstSeenAt": "2026-06-10T22:26:55.170Z",
+      "needsRetranslation": true
     },
     {
       "title": "Gerichtsschreiber/-in Abt. II mit Hauptsprache Deutsch",
@@ -13519,7 +13537,8 @@
       "previousSlugs": [
         "product-owner-portalplattform-easygov-confederazione-bern",
         "portal-platform-easygov-confederazione-svizzera-bern"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Fachexperte/in Informations-Sicherheit",
@@ -13960,7 +13979,8 @@
         "manager-della-sicurezza-delle-informazioni-e-dei-fornitori-confederazione-svizzera-schweiz-bern",
         "informationssicherheitsmanager-in-lieferantensicherheit-confederazione-bern"
       ],
-      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/informationssicherheitsmanager-in-lieferantensicherheit/e7b1ca97-5c92-4044-9b03-01afaf54a3a0"
+      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/informationssicherheitsmanager-in-lieferantensicherheit/e7b1ca97-5c92-4044-9b03-01afaf54a3a0",
+      "needsRetranslation": true
     },
     {
       "title": "Steuerprüfer/-in Externe Prüfung MWST (Bern / Seeland)",
@@ -14047,7 +14067,8 @@
         "steuerprufer-in-externe-prufung-mwst-bern-seeland-confederazione-bern",
         "revisore-a-fiscale-verifica-esterna-iva-berna-seeland-confederazione-svizzera-bern"
       ],
-      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/steuerpruefer-in-externe-pruefung-mwst-bern-seeland/e00b32e1-922e-40a6-bb3a-18442ea13d3e"
+      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/steuerpruefer-in-externe-pruefung-mwst-bern-seeland/e00b32e1-922e-40a6-bb3a-18442ea13d3e",
+      "needsRetranslation": true
     },
     {
       "title": "Wirtschaftsinformatiker/-in Professional (1253)",
@@ -15611,7 +15632,8 @@
         "product-manager-professional-iam-confederazione-bern",
         "product-manager-professionale-iam-confederazione-svizzera-bern"
       ],
-      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/product-manager-professional-iam/014bc88e-e233-4c8e-b385-837e2e4a864d"
+      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/product-manager-professional-iam/014bc88e-e233-4c8e-b385-837e2e4a864d",
+      "needsRetranslation": true
     },
     {
       "title": "Scrum-Master Senior",
@@ -17104,7 +17126,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T21:34:02.159Z",
-      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/lernende-r-kauffrau-mann-efz-ausbildung-hauptsaechlich-in-franzoesischer-sprache/9e3e3b37-3236-47dc-8a03-32df8d4231e5"
+      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/lernende-r-kauffrau-mann-efz-ausbildung-hauptsaechlich-in-franzoesischer-sprache/9e3e3b37-3236-47dc-8a03-32df8d4231e5",
+      "needsRetranslation": true
     },
     {
       "title": "Projektleiter/-in Bauherrschaft",
@@ -17974,7 +17997,8 @@
         "projektmanager-in-hlks-heizung-luftung-klima-sanitar-confederazione-bern",
         "project-manager-hlks-riscaldamento-ventilazione-climatizzazione-impianti-sanitari-confederazione-svizzera-bern"
       ],
-      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/projektmanager-in-hlks-heizung-lueftung-klima-sanitaer/6858ec34-7100-48ba-aa1b-e12fc5f6540c"
+      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/projektmanager-in-hlks-heizung-lueftung-klima-sanitaer/6858ec34-7100-48ba-aa1b-e12fc5f6540c",
+      "needsRetranslation": true
     },
     {
       "title": "Projektmanager/-in Bauten",
@@ -18061,7 +18085,8 @@
         "projektmanager-in-bauten-confederazione-bern",
         "project-manager-nel-settore-delle-costruzioni-confederazione-svizzera-bern"
       ],
-      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/projektmanager-in-bauten/48d6b56b-8334-45d7-bfc1-f549fd41485f"
+      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/projektmanager-in-bauten/48d6b56b-8334-45d7-bfc1-f549fd41485f",
+      "needsRetranslation": true
     },
     {
       "title": "Product Owner Operational IT Service Management (915)",
@@ -18852,7 +18877,8 @@
       "previousSlugs": [
         "sap-btp-frontend-spezialist-fiori-build-workzone-wirtschaftsinformatiker-professional-confederazione-zollikofen",
         "sap-btp-frontend-specialist-fiori-build-workzone-business-informatics-professional-confederazione-svizzera-zollikofen"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "Product Owner SAP Front-End Technologie (889)",
@@ -19459,7 +19485,8 @@
         "produktmanager-in-expert-996-confederazione-zollikofen",
         "product-manager-expert-996-confederazione-svizzera-zollikofen"
       ],
-      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/produktmanager-in-expert-996/2a9acfa9-e730-4e49-9834-6ef5454e5837"
+      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/produktmanager-in-expert-996/2a9acfa9-e730-4e49-9834-6ef5454e5837",
+      "needsRetranslation": true
     },
     {
       "title": "WMS/HMS-Praktikant/-in EFZ in Chiasso",
@@ -19546,7 +19573,8 @@
       "previousSlugs": [
         "wms-hms-praktikant-in-cfc-in-chiasso-confederazione-svizzera-chiasso",
         "wms-hms-praktikant-in-efz-in-chiasso-confederazione-chiasso"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "PKI Operations Specialist",
@@ -20261,7 +20289,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "crawledAt": "2026-12-27T10:00:01.523Z",
-      "crawledAtSource": "slice-writer"
+      "crawledAtSource": "slice-writer",
+      "needsRetranslation": true
     },
     {
       "title": "ICT-Architekt/-in Senior (999)",
@@ -20510,7 +20539,8 @@
       "validThroughSource": "last-observed-window",
       "crawledAt": "2026-12-27T10:00:01.523Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/schnuppertag-informatik-efz-plattformentwicklung/fa7d66b2-eb98-4e63-80b7-fa8d654ea94b"
+      "sourceIdentity": "url:https://jobs.admin.ch/posti-vacanti/schnuppertag-informatik-efz-plattformentwicklung/fa7d66b2-eb98-4e63-80b7-fa8d654ea94b",
+      "needsRetranslation": true
     },
     {
       "title": "ICT-Netzwerkspezialist/-in (724-27, 1155)",
@@ -21758,7 +21788,7 @@
     },
     {
       "title": "Senior Data Architect & Data Engineer",
-      "slug": "senior-data-architect-data-engineer-confederazione-liebefeld",
+      "slug": "senior-data-architetto-data-ingegnere-confederazione-svizzera-liebefeld",
       "url": "https://jobs.admin.ch/posti-vacanti/senior-data-architect-data-engineer/0a4a426f-b233-4128-a6f3-89469c2381d3",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21050",
       "company": "Confederazione Svizzera",
@@ -21795,9 +21825,9 @@
       },
       "slugByLocale": {
         "de": "senior-data-architect-data-engineer-confederazione-liebefeld",
-        "it": "senior-data-architect-data-engineer-confederazione-liebefeld",
+        "it": "senior-data-architetto-data-ingegnere-confederazione-svizzera-liebefeld",
         "en": "senior-data-architect-data-engineer-confederazione-liebefeld",
-        "fr": "senior-data-architect-data-engineer-confederazione-liebefeld"
+        "fr": "senior-data-architecte-data-ingenieur-confederazione-svizzera-liebefeld"
       },
       "id": "confederazione-ticino-2054f89847e5",
       "needsRetranslation": true,
@@ -21821,7 +21851,18 @@
       "streetAddress": "Liebefeld",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T10:00:01.523Z"
+      "firstSeenAt": "2026-12-27T10:00:01.523Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-data-architect-data-engineer-confederazione-liebefeld"
+        ],
+        "fr": [
+          "senior-data-architect-data-engineer-confederazione-liebefeld"
+        ]
+      },
+      "previousSlugs": [
+        "senior-data-architect-data-engineer-confederazione-liebefeld"
+      ]
     },
     {
       "title": "Lehrstellen als Geomatiker/-in EFZ mit Schwerpunkt Geoinformation",

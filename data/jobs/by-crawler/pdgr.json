@@ -1,6 +1,6 @@
 {
   "crawlerKey": "pdgr",
-  "assembledAt": "2026-12-27T10:55:58.020Z",
+  "assembledAt": "2026-12-27T11:53:27.124Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -88,7 +88,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:55:45.824Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-f5bd59e961b0",
@@ -188,7 +189,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:55:44.872Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-a093480a1d37",
@@ -1027,7 +1029,7 @@
       "slugByLocale": {
         "it": "medico-senior-medico-senior-psychiatrische-dienste-graubunden-chur",
         "en": "senior-physician-senior-physician-psychiatrische-dienste-graubunden-chur",
-        "de": "oberarztin-oberarzt-pdgr-ch",
+        "de": "oberarztin-oberarzt-psychiatrische-dienste-graubunden-chur",
         "fr": "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-chur"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -1087,6 +1089,9 @@
           "oberarztin-oberarzt-pdgr-ch"
         ],
         "fr": [
+          "oberarztin-oberarzt-pdgr-ch"
+        ],
+        "de": [
           "oberarztin-oberarzt-pdgr-ch"
         ]
       },
@@ -1591,7 +1596,8 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-26T10:55:28.434Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-de1a80dcb27b",
@@ -1776,7 +1782,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:55:26.473Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-3d7333a27d5b",
@@ -1864,7 +1871,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:55:25.495Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-6718300e4f28",
@@ -2064,7 +2072,8 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-26T10:55:23.621Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-4ea604a5bda9",
@@ -2667,7 +2676,8 @@
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T10:55:17.563Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-a87434f6e16d",
@@ -2859,7 +2869,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T10:55:15.693Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-4e69f437387b",
@@ -3254,7 +3265,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T10:55:11.789Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-84768395e5d1",
@@ -3563,7 +3575,7 @@
       "slugByLocale": {
         "it": "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
         "en": "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
-        "de": "dipl-pflegefachperson-hf-pdgr-ch",
+        "de": "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
         "fr": "dipl-soins-professionnels-hf-psychiatrische-dienste-graubunden-cazis"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -3625,7 +3637,7 @@
           "dipl-pflegefachperson-hf-pdgr-ch"
         ],
         "de": [
-          "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis"
+          "dipl-pflegefachperson-hf-pdgr-ch"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
@@ -3863,7 +3875,8 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-17T10:55:05.818Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-a40e90f5a071",

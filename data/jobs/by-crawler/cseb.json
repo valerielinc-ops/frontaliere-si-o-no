@@ -1,6 +1,6 @@
 {
   "crawlerKey": "cseb",
-  "assembledAt": "2026-12-27T09:48:42.587Z",
+  "assembledAt": "2026-12-27T11:46:21.736Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -91,7 +91,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T09:48:31.654Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-0c12e0367f46",
@@ -344,7 +345,7 @@
       "slugByLocale": {
         "it": "chirurgia-medica-senior-75-80-center-da-sanadad-engiadina-bassa-scuol",
         "en": "senior-physician-senior-physician-surgery-75-80-center-da-sanadad-engiadina-bassa-scuol",
-        "de": "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-cseb",
+        "de": "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-center-da-sanadad-engiadina-bassa",
         "fr": "medecin-principal-medecin-principal-chirurgie-75-80-center-da-sanadad-engiadina-bassa-scuol"
       },
       "company": "Center da Sanadad Engiadina Bassa",
@@ -394,8 +395,7 @@
       "contactPerson": "Corsina Feuerstein Betschart",
       "previousSlugs": [
         "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch",
-        "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-cseb",
-        "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-center-da-sanadad-engiadina-bassa"
+        "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-cseb"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -408,7 +408,7 @@
         ],
         "de": [
           "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch",
-          "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-center-da-sanadad-engiadina-bassa"
+          "leitende-arztin-leitender-arzt-allgemeinchirurgie-mit-schwerpunkt-traumatologie-75-80-cseb"
         ],
         "fr": [
           "leitende-arztin-leitender-arzt-chirurgie-75-80-cseb-ch",
@@ -432,7 +432,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T09:48:31.653Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-04a1d26ffed4",
@@ -440,7 +441,7 @@
       "slugByLocale": {
         "it": "dipl-cura-di-anestesia-esperto-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol",
         "en": "dipl-expert-anesthesia-care-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol",
-        "de": "dipl-experte-expertin-anasthesiepflege-nds-hf-40-cseb-ch",
+        "de": "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol",
         "fr": "dipl-soins-anesthesiques-specialises-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol"
       },
       "company": "Center da Sanadad Engiadina Bassa",
@@ -502,7 +503,7 @@
           "dipl-experte-expertin-anasthesiepflege-nds-hf-40-cseb-ch"
         ],
         "de": [
-          "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol"
+          "dipl-experte-expertin-anasthesiepflege-nds-hf-40-cseb-ch"
         ],
         "fr": [
           "dipl-experte-expertin-anasthesiepflege-nds-hf-40-center-da-sanadad-engiadina-bassa-scuol",
@@ -613,7 +614,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.652Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-2fc6aed46f6d",
@@ -890,7 +892,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.651Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-5fa447124a26",
@@ -989,7 +992,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.651Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-3e74b504b5fc",
@@ -1355,7 +1359,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.650Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-af45cb1ba821",
@@ -1541,7 +1546,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.649Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-e8ed71fb8165",
@@ -1725,7 +1731,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.648Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-85f3ce228e5b",
@@ -1913,7 +1920,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.648Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-52167726eb87",
@@ -2097,7 +2105,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.647Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-62814af0ac8f",
@@ -2280,7 +2289,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.647Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-c39c5502febb",
@@ -2466,7 +2476,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.646Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-781bb83526e4",
@@ -2653,7 +2664,8 @@
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:48:31.645Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "cseb-be71dc9f1257",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "soh-solothurner-spitaeler",
-  "assembledAt": "2026-12-27T09:09:46.437Z",
+  "assembledAt": "2026-12-27T11:55:32.482Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -156,7 +156,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:09:28.559Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-9fe31f74b090",
@@ -919,7 +920,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:09:22.109Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-5a958329572b",
@@ -1295,7 +1297,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:09:06.044Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-169f78967809",
@@ -1940,7 +1943,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:08:46.923Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-be32772eb97f",
@@ -2686,7 +2690,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:08:40.807Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-b9c0662678cf",
@@ -2848,7 +2853,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:08:36.020Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-7a9fdd2810ed",
@@ -3725,7 +3731,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:08:23.597Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-95e0e52438ec",
@@ -4523,7 +4530,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:08:01.102Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-96e573376b0b",
@@ -4749,7 +4757,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:07:50.098Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-6a860b131323",
@@ -5289,7 +5298,8 @@
       "streetAddress": "Dornach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:07:31.002Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-8bdf7178a4dc",
@@ -5386,7 +5396,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:07:30.647Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-fbf4f94c85b8",
@@ -5662,7 +5673,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:07:10.129Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-c27b6bf5bd8a",
@@ -5814,7 +5826,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:07:00.247Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-4b4d3d7005df",
@@ -5897,7 +5910,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:06:59.771Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-517fc2192152",
@@ -6611,7 +6625,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:06:48.043Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-3332e34f90b1",
@@ -7032,7 +7047,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:06:19.537Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-96b767ec890a",
@@ -7542,7 +7558,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:05:44.117Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-edaf2f62a58b",
@@ -8250,7 +8267,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:05:17.261Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-f32087ed409c",
@@ -8498,7 +8516,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:05:11.072Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-212bc8cec1e9",
@@ -9442,7 +9461,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T09:04:29.453Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-e1c7963c015b",
@@ -9611,7 +9631,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T09:04:27.640Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-53ae10bfcaa7",
@@ -10116,7 +10137,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T09:04:05.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-a007e33d649b",
@@ -10716,7 +10738,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T09:03:47.579Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-2355ae0b1061",
@@ -10799,7 +10822,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T09:03:47.210Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-aa64efca5ee8",
@@ -10882,7 +10906,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:03:43.047Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-ff75c414f12e",
@@ -11051,7 +11076,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T09:03:36.862Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-3dd81a33147b",
@@ -11059,7 +11085,7 @@
       "slugByLocale": {
         "it": "dipl-infermieristica-professional-station-d-imc-m-f-d-solothurner-spitaler-ag-soh-dornach",
         "en": "dipl-nursing-professional-station-d-imc-m-f-d-solothurner-spitaler-ag-soh-dornach",
-        "de": "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler",
+        "de": "dipl-pflegefachfrau-pflegefachmann-station-d-imc-w-m-d-solothurner-spitaler-ag-soh-dornach",
         "fr": "dipl-poste-professionnel-de-soins-infirmiers-d-imc-h-f-d-solothurner-spitaler-ag-soh-dornach"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -11104,8 +11130,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler",
-        "dipl-pflegefachfrau-pflegefachmann-station-d-imc-w-m-d-solothurner-spitaler-ag-soh-dornach"
+        "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -11115,7 +11140,7 @@
           "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-station-d-imc-w-m-d-solothurner-spitaler-ag-soh-dornach"
+          "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler"
@@ -11221,7 +11246,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:03:32.527Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-15f766ecc6d0",
@@ -11493,7 +11519,7 @@
       "slugByLocale": {
         "it": "medico-senior-medico-senior-psichiatria-ambulatorium-olten-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "en": "senior-physician-senior-physician-psychiatry-ambulatorium-olten-m-f-d-solothurner-spitaler-ag-soh-solothurn",
-        "de": "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler",
+        "de": "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-solothurner-spitaler-ag-soh-solothurn",
         "fr": "medecin-principal-medecin-principal-psychiatrie-ambulatoire-olten-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -11539,8 +11565,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler",
-        "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -11550,7 +11575,7 @@
           "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler"
         ],
         "de": [
-          "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+          "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler"
         ],
         "fr": [
           "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler"
@@ -11581,7 +11606,7 @@
       "slugByLocale": {
         "it": "coordinatore-dipartimento-coordinatore-dipartimento-medicina-m-f-d-solothurner-spitaler-ag-soh-olten",
         "en": "department-coordinator-department-coordinator-medicine-m-f-d-solothurner-spitaler-ag-soh-olten",
-        "de": "departementskoordinatorin-departmentskoordinator-medizin-w-m-d-soh-solothurner-spitaeler",
+        "de": "departementskoordinatorin-departmentskoordinator-medizin-w-m-d-solothurner-spitaler-ag-soh-olten",
         "fr": "coordonnateur-de-departement-coordonnateur-de-departement-medecine-h-f-d-solothurner-spitaler-ag-soh-olten"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -11640,7 +11665,7 @@
           "departementskoordinatorin-departmentskoordinator-medizin-w-m-d-soh-solothurner-spitaeler"
         ],
         "de": [
-          "departementskoordinatorin-departmentskoordinator-medizin-w-m-d-solothurner-spitaler-ag-soh-olten"
+          "departementskoordinatorin-departmentskoordinator-medizin-w-m-d-soh-solothurner-spitaeler"
         ],
         "fr": [
           "departementskoordinatorin-departmentskoordinator-medizin-w-m-d-solothurner-spitaler-ag-soh-olten",
@@ -11672,7 +11697,7 @@
       "slugByLocale": {
         "it": "docente-responsabile-del-corso-di-terapia-del-movimento-e-dello-sport-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "en": "course-instructor-course-instructor-movement-and-sports-therapy-m-f-d-solothurner-spitaler-ag-soh-solothurn",
-        "de": "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler",
+        "de": "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-solothurner-spitaler-ag-soh-solothurn",
         "fr": "instructeur-instructeur-de-cours-mouvement-et-therapie-sportive-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -11719,8 +11744,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler",
-        "kursleiterin-kursleiter-bewegungs-e-sporttherapie-m-w-d-solothurner-spitaler-ag-soh-solothurn",
-        "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        "kursleiterin-kursleiter-bewegungs-e-sporttherapie-m-w-d-solothurner-spitaler-ag-soh-solothurn"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -11731,7 +11755,7 @@
           "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler"
         ],
         "de": [
-          "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+          "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler"
         ],
         "fr": [
           "kursleiterin-kursleiter-bewegungs-und-sporttherapie-w-m-d-soh-solothurner-spitaeler"
@@ -12007,7 +12031,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T09:02:26.221Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-c9a0300b9ace",
@@ -12090,7 +12115,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:02:25.848Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-085cec9aae74",
@@ -12173,7 +12199,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:02:25.475Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-8a4c0412c65e",
@@ -12265,7 +12292,7 @@
       "slugByLocale": {
         "it": "responsabile-delle-applicazioni-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "en": "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn",
-        "de": "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler",
+        "de": "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn",
         "fr": "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -12322,7 +12349,7 @@
           "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler"
         ],
         "de": [
-          "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+          "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler"
         ],
         "fr": [
           "applikationsverantwortliche-applikationsverantwortlicher-w-m-d-soh-solothurner-spitaeler"
@@ -12345,7 +12372,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T09:02:24.751Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-e67e1ab9d799",
@@ -12430,7 +12458,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:02:24.383Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-1ec61a235544",
@@ -12686,9 +12715,9 @@
     },
     {
       "id": "soh-solothurner-spitaeler-10577d4fbd8c",
-      "slug": "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag",
+      "slug": "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag-soh-d77d3b39d0",
       "slugByLocale": {
-        "it": "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag",
+        "it": "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag-soh-d77d3b39d0",
         "en": "nurse-nurse-specialist-hf-in-training-somatic-part-time-70-reduced-2-3-4-years-m-f-d-solothurner-spitaler-ag-soh-olten",
         "de": "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w",
         "fr": "infirmiere-infirmiere-specialiste-hf-en-formation-somatique-a-temps-partiel-70-reduite-2-3-4-ans-h-f-d-solothurner"
@@ -12736,17 +12765,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w"
+        "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w",
+        "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w"
+          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w",
+          "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag"
         ],
         "en": [
+          "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag",
           "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w"
         ],
         "fr": [
+          "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag",
           "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w"
+        ],
+        "de": [
+          "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag"
         ]
       },
       "firstSeenAt": "2026-12-21T09:38:21.684Z",
@@ -12770,11 +12806,11 @@
     },
     {
       "id": "soh-solothurner-spitaeler-4253897fee8c",
-      "slug": "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-72db26",
+      "slug": "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag-soh-6563f35875",
       "slugByLocale": {
-        "it": "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-72db26",
+        "it": "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag-soh-6563f35875",
         "en": "nurse-nurse-specialist-hf-in-training-somatic-part-time-70-reduced-2-3-4-years-m-f-d-solothurner-spitaler-ag-soh",
-        "de": "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-6tnel2",
+        "de": "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-m-d-solothurner-spitaler-ag",
         "fr": "infirmiere-infirmiere-specialiste-hf-en-formation-somatique-a-temps-partiel-70-reduite-2-3-4-ans-h-f-d-72db26"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -12821,24 +12857,33 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w",
-        "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-2"
+        "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-2",
+        "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-72db26",
+        "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-6tnel2",
+        "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag"
       ],
       "previousSlugsByLocale": {
         "it": [
           "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-2",
-          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w"
+          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w",
+          "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-72db26",
+          "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-spitaler-ag"
         ],
         "en": [
           "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-2",
-          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w"
+          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w",
+          "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-72db26"
         ],
         "de": [
           "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w",
-          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-2"
+          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-2",
+          "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-72db26",
+          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-6tnel2"
         ],
         "fr": [
           "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w-2",
-          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w"
+          "pflegefachfrau-pflegefachmann-hf-in-ausbildung-somatik-teilzeit-70-verkurzt-2-3-4-jahre-w",
+          "infermiera-infermiera-specialista-hf-in-formazione-somatic-part-time-70-ridotto-2-3-4-anni-m-f-d-solothurner-72db26"
         ]
       },
       "firstSeenAt": "2026-12-21T09:38:21.332Z",
@@ -12866,7 +12911,7 @@
       "slugByLocale": {
         "it": "addetto-a-amministrazione-hr-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "en": "personnel-personnel-hr-administration-m-f-d-solothurner-spitaler-ag-soh-solothurn",
-        "de": "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler",
+        "de": "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn",
         "fr": "gestionnaire-administration-rh-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -12925,7 +12970,7 @@
           "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn"
         ],
         "de": [
-          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+          "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler"
         ],
         "fr": [
           "sachbearbeiterin-sachbearbeiter-hr-administration-w-m-d-soh-solothurner-spitaeler",
@@ -13354,7 +13399,8 @@
       "validThrough": "2027-01-25T21:06:19.285Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T09:09:28.587Z"
+      "crawlerMissAt": "2026-12-27T09:09:28.587Z",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-8b2f510fcb03",
@@ -13497,7 +13543,8 @@
       "validThrough": "2027-01-25T21:05:07.093Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T09:09:28.587Z"
+      "crawlerMissAt": "2026-12-27T09:09:28.587Z",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-66229b9b1920",
@@ -13606,7 +13653,8 @@
       "validThrough": "2027-01-25T21:04:58.032Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T09:09:28.587Z"
+      "crawlerMissAt": "2026-12-27T09:09:28.587Z",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-e88f18c2840a",
@@ -14335,7 +14383,7 @@
       "slugByLocale": {
         "it": "psicologa-psicologo-di-psichiatria-infantile-e-adolescenziale-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "en": "psychologist-child-and-adolescent-psychiatry-m-f-d-solothurner-spitaler-ag-soh-solothurn",
-        "de": "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-soh-solothurner-spitaeler",
+        "de": "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-solothurner-spitaler-ag-soh-solothurn",
         "fr": "psychologue-psychiatrie-des-enfants-et-des-adolescents-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -14395,7 +14443,7 @@
           "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-soh-solothurner-spitaeler"
         ],
         "de": [
-          "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+          "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-soh-solothurner-spitaeler"
         ],
         "fr": [
           "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-solothurner-spitaler-ag-soh-solothurn",
@@ -14429,7 +14477,7 @@
       "slugByLocale": {
         "it": "dipl-specialista-esperto-di-infermieristica-esperto-tecnico-station-d-imc-m-f-d-solothurner-spitaler-ag-soh-dornach",
         "en": "dipl-nursing-specialist-nursing-expert-technical-expert-station-d-imc-m-f-d-solothurner-spitaler-ag-soh-dornach",
-        "de": "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-amp-imc-w-m-d-soh",
+        "de": "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-imc-w-m-d-solothurner-spitaler-ag-soh-dornach",
         "fr": "dipl-specialiste-des-soins-infirmiers-expert-en-soins-infirmiers-expert-technique-station-d-imc-h-f-d-solothurner"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -14474,8 +14522,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-amp-imc-w-m-d-soh",
-        "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-imc-w-m-d-solothurner-spitaler-ag-soh-dornach"
+        "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-amp-imc-w-m-d-soh"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -14485,7 +14532,7 @@
           "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-amp-imc-w-m-d-soh"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-imc-w-m-d-solothurner-spitaler-ag-soh-dornach"
+          "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-amp-imc-w-m-d-soh"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-amp-imc-w-m-d-soh"

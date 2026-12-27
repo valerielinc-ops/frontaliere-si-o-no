@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ksa",
-  "assembledAt": "2026-12-27T10:17:15.278Z",
+  "assembledAt": "2026-12-27T11:51:07.445Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -1251,7 +1251,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-aa29810575fc",
@@ -1587,7 +1588,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-c214320eacf6",
@@ -1671,7 +1673,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-2031d1fa41c6",
@@ -1755,7 +1758,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-194d8d1b11a3",
@@ -1839,7 +1843,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-e8e487f4b01a",
@@ -1923,7 +1928,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-80b8c722afbe",
@@ -2007,7 +2013,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-44888a620a6a",
@@ -2091,7 +2098,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-1c4076e392eb",
@@ -2175,7 +2183,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-e866d2c908f0",
@@ -2259,7 +2268,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.861Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-57a2762e5a94",
@@ -2597,7 +2607,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:17:03.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-455217732b9e",
@@ -2952,7 +2963,7 @@
         "it": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
         "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
         "de": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
+        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -3017,7 +3028,7 @@
         ],
         "fr": [
           "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
         ],
         "en": [
           "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
@@ -3302,7 +3313,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T10:17:03.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-a12ffcf3c070",
@@ -3386,7 +3398,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T10:17:03.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-8b062307778a",
@@ -3834,7 +3847,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T10:17:03.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-efaa616bf2a8",
@@ -4103,7 +4117,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T10:17:03.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-26266faec94b",
@@ -4189,7 +4204,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T10:17:03.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-e757110d087f",
@@ -4903,7 +4919,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.860Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-100ee2829b2a",
@@ -5071,7 +5088,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T10:17:03.858Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-b253b9617964",
@@ -5155,7 +5173,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T10:17:03.858Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-8a8f9b393946",
@@ -5323,7 +5342,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T10:17:03.858Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-d83f82387818",
@@ -5500,7 +5520,7 @@
         "it": "med-assistente-pratico-kantonsspital-aarau-ksa-aarau",
         "en": "med-practical-assistant-kantonsspital-aarau-ksa-aarau",
         "de": "med-praxisassistent-in-ksa-ch",
-        "fr": "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlty"
+        "fr": "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -5546,7 +5566,8 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
         "med-praxisassistent-in-ksa-ch",
-        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlty"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5559,7 +5580,7 @@
         ],
         "fr": [
           "med-praxisassistent-in-ksa-ch",
-          "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+          "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlty"
         ]
       },
       "firstSeenAt": "2026-08-07T01:20:17.707Z",
@@ -5579,7 +5600,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T10:17:03.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-55683cc68584",
@@ -5747,7 +5769,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:17:03.858Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-a7d610ce6ee0",
@@ -6115,7 +6138,7 @@
       "slugByLocale": {
         "it": "chirurgia-per-esperti-kantonsspital-aarau-ksa-aarau-f5d79f",
         "en": "expert-expert-care-surgery-kantonsspital-aarau-ksa-aarau-f5d79f",
-        "de": "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-9zt0f7",
+        "de": "fachexpertin-fachexperte-pflege-chirurgie-kantonsspital-aarau-ksa-aarau",
         "fr": "chirurgie-de-soins-d-experts-kantonsspital-aarau-ksa-aarau-f5d79f"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -6162,7 +6185,8 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
         "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch",
-        "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-2"
+        "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-2",
+        "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-9zt0f7"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6175,7 +6199,8 @@
         ],
         "de": [
           "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch",
-          "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-2"
+          "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-2",
+          "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-9zt0f7"
         ],
         "fr": [
           "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-2",
@@ -6633,7 +6658,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:17:03.857Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-9ece1922bb8d",
@@ -6969,7 +6995,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:17:03.857Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-d7d7b4941ce0",
@@ -7053,7 +7080,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:17:03.857Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-aa02ea919b6b",
@@ -7061,7 +7089,7 @@
       "slugByLocale": {
         "it": "farmacista-kantonsspital-aarau-ksa-aarau",
         "en": "pharmacist-kantonsspital-aarau-ksa-aarau",
-        "de": "apotheker-in-ksa-ch",
+        "de": "apotheker-in-kantonsspital-aarau-ksa-aarau",
         "fr": "pharmacien-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -7118,6 +7146,9 @@
         ],
         "fr": [
           "apotheker-in-ksa-ch"
+        ],
+        "de": [
+          "apotheker-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-12-22T10:51:23.894Z",
@@ -7137,7 +7168,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:17:03.857Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-59b5d924a5ff",
@@ -7221,7 +7253,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:17:03.857Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-0a4de05a0de6",
@@ -7396,7 +7429,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:17:03.857Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-3f282f6b5d41",
@@ -7484,7 +7518,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T10:17:03.857Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-b25f82d4c485",
@@ -7572,7 +7607,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T10:17:03.858Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-917a360f4605",
@@ -9183,7 +9219,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:17:03.856Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-02e9b6136f48",
@@ -9360,7 +9397,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:17:03.856Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-fd3acb1567f5",
@@ -9450,7 +9488,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T10:17:03.855Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-6b6960a4b173",

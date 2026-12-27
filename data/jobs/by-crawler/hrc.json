@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hrc",
-  "assembledAt": "2026-12-27T11:06:08.383Z",
+  "assembledAt": "2026-12-27T11:49:42.655Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -10,7 +10,7 @@
         "it": "ergoterapista-m-f-all-80-hopital-riviera-chablais-hrc-rennaz",
         "en": "ergotherapist-m-f-at-80-hopital-riviera-chablais-hrc-rennaz",
         "de": "ergotherapeut-m-w-bei-80-hopital-riviera-chablais-hrc-rennaz",
-        "fr": "ergotherapeute-h-f-a-80-hrc-rennaz"
+        "fr": "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
       },
       "company": "Hôpital Riviera-Chablais (HRC)",
       "companyKey": "hrc",
@@ -55,8 +55,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ergotherapeute-h-f-a-80-hrc-rennaz",
-        "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
+        "ergotherapeute-h-f-a-80-hrc-rennaz"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -69,7 +68,7 @@
           "ergotherapeute-h-f-a-80-hrc-rennaz"
         ],
         "fr": [
-          "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
+          "ergotherapeute-h-f-a-80-hrc-rennaz"
         ]
       },
       "firstSeenAt": "2026-11-16T21:30:41.783Z",
@@ -363,7 +362,8 @@
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-16T11:05:55.902Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hrc-fe8fa2cd51a8",

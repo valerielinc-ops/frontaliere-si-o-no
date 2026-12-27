@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ikea",
-  "assembledAt": "2026-12-27T10:14:11.801Z",
+  "assembledAt": "2026-12-27T11:49:49.865Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -178,7 +178,8 @@
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T10:14:00.422Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-405983cb598f",
@@ -648,7 +649,7 @@
         "it": "collaboratore-trice-logistico-a-70-ikea-vernier-geneve",
         "en": "logistics-associate-70-ikea-vernier-geneve",
         "de": "logistikmitarbeiter-in-70-ikea-vernier-geneve",
-        "fr": "cariste-h-f-70-ikea-ch"
+        "fr": "cariste-h-f-70-ikea-vernier"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -709,7 +710,8 @@
           "cariste-h-f-70-ikea-ch"
         ],
         "fr": [
-          "collaborateur-trice-logistique-70-ikea-ch"
+          "collaborateur-trice-logistique-70-ikea-ch",
+          "cariste-h-f-70-ikea-ch"
         ]
       },
       "firstSeenAt": "2026-12-18T01:45:23.708Z",
@@ -740,7 +742,8 @@
       "streetAddress": "route de Vernier 156",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-15T10:14:00.419Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-ca4472106d22",
@@ -1461,7 +1464,8 @@
       "streetAddress": "Basel-Pratteln",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T10:14:00.415Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-d7eed08195d4",
@@ -2558,7 +2562,8 @@
       "streetAddress": "Bernstrasse 25",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T10:14:00.398Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-e05ccc299534",
@@ -3030,7 +3035,8 @@
       "streetAddress": "Müslistrasse 16",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T10:14:00.394Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-64978b79d78f",
@@ -3124,7 +3130,8 @@
       "streetAddress": "route de Vernier 156",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-24T10:14:00.393Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-0d6f3958dede",
@@ -3301,7 +3308,8 @@
       "streetAddress": "Aubonne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:14:00.391Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ikea-b02d0a26c111",
@@ -3494,7 +3502,8 @@
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T10:14:00.386Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

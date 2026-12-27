@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lups",
-  "assembledAt": "2026-12-27T10:14:07.156Z",
+  "assembledAt": "2026-12-27T11:51:44.484Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -116,7 +116,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:55.546Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-04f1d8b2ec45",
@@ -220,7 +221,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:55.124Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-d39f593fe2b4",
@@ -332,7 +334,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:54.748Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-875d3f7069d5",
@@ -415,7 +418,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:54.346Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-6e8410dbf351",
@@ -535,7 +539,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:53.597Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-c0a6c42baa0f",
@@ -723,7 +728,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:52.816Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-396ac3487c42",
@@ -943,7 +949,8 @@
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:51.674Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-9c2dba1717d1",
@@ -1135,7 +1142,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:50.745Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-c2f541da527e",
@@ -1363,7 +1371,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:49.887Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-97c7d4d6524f",
@@ -1543,7 +1552,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:49.034Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-0deb2baf70bf",
@@ -1652,7 +1662,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:48.643Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-91fe31593a81",
@@ -1919,7 +1930,8 @@
       "streetAddress": "Wolhusen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:47.357Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-f2bc06743e8c",
@@ -2295,7 +2307,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:45.616Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-2b7976f21bf1",
@@ -2520,7 +2533,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:44.731Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-35dbf98f38fb",
@@ -2603,7 +2617,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:44.280Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-fe57f5b504e8",
@@ -2691,7 +2706,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:43.897Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-33655047a82f",
@@ -2774,7 +2790,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:43.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-4ac9a7082b04",
@@ -3131,7 +3148,8 @@
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:13:41.764Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-e41df639369c",
@@ -3734,7 +3752,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T10:13:38.645Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-d88bc9162094",
@@ -3817,7 +3836,8 @@
       "streetAddress": "Wolhusen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T10:13:38.244Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-d66aacc25934",
@@ -4242,7 +4262,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T10:13:36.147Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-bdf43f7d808d",
@@ -4493,7 +4514,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:13:34.991Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-c570701f6f44",
@@ -4662,7 +4684,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T10:13:34.242Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-1b0dbffcb3e9",
@@ -5155,7 +5178,8 @@
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T10:13:32.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-d09023f3955c",
@@ -5245,7 +5269,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T10:13:31.827Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-921fe90e6312",
@@ -5330,7 +5355,8 @@
       "streetAddress": "Hochdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T10:13:31.459Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-56a86c098585",
@@ -5416,7 +5442,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T10:13:31.102Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-1c6af31b535d",
@@ -5615,7 +5642,8 @@
       "streetAddress": ".",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T10:13:30.204Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-e2878618088a",
@@ -5697,7 +5725,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:13:29.789Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-8091b7568d71",
@@ -5780,7 +5809,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T10:13:29.411Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-cd8800cd773f",
@@ -5788,7 +5818,7 @@
       "slugByLocale": {
         "it": "dottore-notturno-m-f-d-40-80-luzerner-psychiatrie-lups-st-urban",
         "en": "night-doctor-m-f-d-40-80-luzerner-psychiatrie-lups-st-urban",
-        "de": "nachtarztin-w-m-d-40-80-lups-st-urban",
+        "de": "nachtarztin-w-m-d-40-80-luzerner-psychiatrie-lups-st-urban",
         "fr": "docteur-de-nuit-h-f-d-40-80-luzerner-psychiatrie-lups-st-urban"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
@@ -5844,6 +5874,9 @@
           "nachtarztin-w-m-d-40-80-lups-st-urban"
         ],
         "fr": [
+          "nachtarztin-w-m-d-40-80-lups-st-urban"
+        ],
+        "de": [
           "nachtarztin-w-m-d-40-80-lups-st-urban"
         ]
       },
@@ -5950,7 +5983,8 @@
       "streetAddress": "Hochdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:13:28.615Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-4dda8fa2e938",
@@ -6040,7 +6074,8 @@
       "streetAddress": "Hochdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:13:28.252Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-9adfc937f0ad",
@@ -6125,9 +6160,9 @@
     },
     {
       "id": "lups-126f1bf7e01c",
-      "slug": "sub-assistante-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
+      "slug": "sub-assistante-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
       "slugByLocale": {
-        "it": "sub-assistante-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
+        "it": "sub-assistante-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
         "en": "sub-assistant-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
         "de": "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens",
         "fr": "sous-assistant-h-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
@@ -6175,23 +6210,28 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
-        "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens"
+        "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens",
+        "sub-assistante-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
       ],
       "previousSlugsByLocale": {
         "it": [
           "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens",
-          "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
+          "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
+          "sub-assistante-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
         ],
         "en": [
           "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
-          "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens"
+          "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens",
+          "sub-assistante-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
         ],
         "de": [
-          "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
+          "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
+          "sub-assistante-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
         ],
         "fr": [
           "unterassistent-m-w-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens",
-          "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens"
+          "unterassistent-m-w-d-100-lups-st-urban-luzern-oder-kriens",
+          "sub-assistante-m-f-d-100-luzerner-psychiatrie-lups-st-urban-luzern-oder-kriens"
         ]
       },
       "firstSeenAt": "2026-12-24T10:02:32.753Z",
@@ -6211,7 +6251,8 @@
       "streetAddress": "St. Urban, Luzern oder Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:13:27.432Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-f4dd04ab1b08",
@@ -6219,7 +6260,7 @@
       "slugByLocale": {
         "it": "lavoratore-sociale-m-f-d-60-80-luzerner-psychiatrie-lups-st-urban",
         "en": "social-worker-m-f-d-60-80-luzerner-psychiatrie-lups-st-urban",
-        "de": "sozialarbeiterin-w-m-d-60-80-lups-st-urban",
+        "de": "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban",
         "fr": "travailleur-social-h-f-d-60-80-luzerner-psychiatrie-lups-st-urban"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
@@ -6278,7 +6319,7 @@
           "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban"
         ],
         "de": [
-          "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban"
+          "sozialarbeiterin-w-m-d-60-80-lups-st-urban"
         ],
         "fr": [
           "sozialarbeiterin-w-m-d-60-80-lups-st-urban",
@@ -6426,7 +6467,8 @@
       "validThrough": "2027-01-25T22:09:19.591Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:13:55.558Z"
+      "crawlerMissAt": "2026-12-27T10:13:55.558Z",
+      "needsRetranslation": true
     },
     {
       "id": "lups-f4afd9601355",
@@ -6544,7 +6586,8 @@
       "validThrough": "2027-01-25T10:16:24.150Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T22:09:22.727Z"
+      "crawlerMissAt": "2026-12-26T22:09:22.727Z",
+      "needsRetranslation": true
     }
   ]
 }

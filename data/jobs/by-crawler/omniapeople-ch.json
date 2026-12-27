@@ -1,6 +1,6 @@
 {
   "crawlerKey": "omniapeople-ch",
-  "assembledAt": "2026-12-27T10:57:49.678Z",
+  "assembledAt": "2026-12-27T11:53:00.775Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -546,7 +546,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:57:38.133Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:48:48.589Z"
+      "firstSeenAt": "2026-12-26T22:48:48.589Z",
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-5a498b177c1f",
@@ -818,7 +819,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:57:38.132Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:48:48.588Z"
+      "firstSeenAt": "2026-12-26T22:48:48.588Z",
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-75c94eb857b0",
@@ -1003,7 +1005,8 @@
         "elettricista-di-rete-afc-omnia-people-ag-zurich-zh",
         "grid-electrician-efz-omnia-people-ag-zurich-zh",
         "electricien-ne-de-reseau-cfc-omnia-people-ag-zurich-zh"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-d0cd8af3a169",
@@ -1280,7 +1283,8 @@
         "carpentiere-metallico-a-omnia-people-ag-winterthur-zh",
         "metal-fabricator-omnia-people-ag-winterthur-zh",
         "constructeur-trice-metallique-omnia-people-ag-winterthur-zh"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-a2efdf7501d3",
@@ -1372,7 +1376,8 @@
         "assistente-automobilistico-a-omnia-people-ag-dubendorf-zh",
         "automotive-assistant-omnia-people-ag-dubendorf-zh",
         "assistant-e-automobile-omnia-people-ag-dubendorf-zh"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-373558ef32a8",
@@ -1461,7 +1466,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:57:38.131Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:48:48.586Z"
+      "firstSeenAt": "2026-12-26T22:48:48.586Z",
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-ce2cb785e087",
@@ -1557,10 +1563,10 @@
     },
     {
       "id": "omniapeople-ch-30a200cbacf2",
-      "slug": "elektriker-im-costruzione-gallerie-omnia-people-ag-airolo",
+      "slug": "elettricista-nella-costruzione-di-gallerie-omnia-people-ag-airolo",
       "slugByLocale": {
         "de": "elektriker-im-tunnelbau-omnia-people-ag-airolo",
-        "it": "elektriker-im-costruzione-gallerie-omnia-people-ag-airolo",
+        "it": "elettricista-nella-costruzione-di-gallerie-omnia-people-ag-airolo",
         "en": "electricians-in-tunnel-construction-omnia-people-ag-airolo",
         "fr": "electriciens-dans-la-construction-de-tunnels-omnia-people-ag-airolo"
       },
@@ -1609,24 +1615,29 @@
       "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
-          "elektriker-im-tunnelbau-airolo-ti-omniapeople-ch-ch"
+          "elektriker-im-tunnelbau-airolo-ti-omniapeople-ch-ch",
+          "elektriker-im-costruzione-gallerie-omnia-people-ag-airolo"
         ],
         "en": [
           "elektriker-im-tunnelbau-airolo-ti-omniapeople-ch-ch",
-          "electricians-in-tunnel-construction-omnia-people-ag-airolo-ti"
+          "electricians-in-tunnel-construction-omnia-people-ag-airolo-ti",
+          "elektriker-im-costruzione-gallerie-omnia-people-ag-airolo"
         ],
         "de": [
-          "elektriker-im-tunnelbau-airolo-ti-omniapeople-ch-ch"
+          "elektriker-im-tunnelbau-airolo-ti-omniapeople-ch-ch",
+          "elektriker-im-costruzione-gallerie-omnia-people-ag-airolo"
         ],
         "fr": [
           "elektriker-im-tunnelbau-airolo-ti-omniapeople-ch-ch",
-          "electriciens-dans-la-construction-de-tunnels-omnia-people-ag-airolo-ti"
+          "electriciens-dans-la-construction-de-tunnels-omnia-people-ag-airolo-ti",
+          "elektriker-im-costruzione-gallerie-omnia-people-ag-airolo"
         ]
       },
       "previousSlugs": [
         "elektriker-im-tunnelbau-airolo-ti-omniapeople-ch-ch",
         "electricians-in-tunnel-construction-omnia-people-ag-airolo-ti",
-        "electriciens-dans-la-construction-de-tunnels-omnia-people-ag-airolo-ti"
+        "electriciens-dans-la-construction-de-tunnels-omnia-people-ag-airolo-ti",
+        "elektriker-im-costruzione-gallerie-omnia-people-ag-airolo"
       ],
       "salaryMin": 56000,
       "salaryMax": 82000,
@@ -1739,7 +1750,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:57:38.128Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:48:48.584Z"
+      "firstSeenAt": "2026-12-26T22:48:48.584Z",
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-6dfd6c562f53",
@@ -1827,7 +1839,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:57:38.129Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:48:48.584Z"
+      "firstSeenAt": "2026-12-26T22:48:48.584Z",
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-61d772efef67",
@@ -2006,7 +2019,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:57:38.127Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T22:48:48.583Z"
+      "firstSeenAt": "2026-12-26T22:48:48.583Z",
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-8c6ea93ae27d",
@@ -2188,7 +2202,8 @@
         "preventivista-nel-settore-della-tecnica-sanitaria-omnia-people-ag-zurich-zh",
         "plumbing-estimator-omnia-people-ag-zurich-zh",
         "calculateur-trice-en-technique-sanitaire-omnia-people-ag-zurich-zh"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "omniapeople-ch-c397ee7d9b6e",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lindenhofgruppe",
-  "assembledAt": "2026-12-27T10:06:34.604Z",
+  "assembledAt": "2026-12-27T11:51:34.003Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -266,7 +266,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.606Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-f1a78639ecdf",
@@ -349,7 +350,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.606Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-2bc572a2d7f6",
@@ -446,7 +448,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.606Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-174d4fa3603a",
@@ -721,7 +724,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.604Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-f8c54c4e1f22",
@@ -897,7 +901,8 @@
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.601Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-78faf7c3ce7f",
@@ -1159,7 +1164,8 @@
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.603Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-962861755592",
@@ -1817,7 +1823,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.600Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-f79aaf0121c7",
@@ -1902,7 +1909,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.599Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-210ace30fe46",
@@ -2070,7 +2078,8 @@
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.598Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-a45342cbf714",
@@ -2306,7 +2315,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:03.598Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-81b9f163858a",
@@ -2399,7 +2409,7 @@
       "slugByLocale": {
         "it": "codificatore-medico-lindenhofgruppe-muristalden",
         "en": "medizinische-r-codierer-in-lindenhofgruppe-muristalden",
-        "de": "medizinische-r-codierer-in-lindenhofgruppe-ch",
+        "de": "medizinische-r-codierer-in-lindenhofgruppe-muristalden",
         "fr": "medizinische-r-codierer-in-lindenhofgruppe-muristalden"
       },
       "company": "Lindenhofgruppe",
@@ -2459,7 +2469,7 @@
           "medizinische-r-codierer-in-lindenhofgruppe-ch"
         ],
         "de": [
-          "medizinische-r-codierer-in-lindenhofgruppe-muristalden"
+          "medizinische-r-codierer-in-lindenhofgruppe-ch"
         ],
         "fr": [
           "codeur-medical-lindenhofgruppe-muristalden",
@@ -2743,7 +2753,8 @@
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T09:59:03.596Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-b133dd9cc9a8",
@@ -2828,7 +2839,8 @@
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T09:59:03.594Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lindenhofgruppe-9e092b3b79c9",
@@ -3688,9 +3700,9 @@
     },
     {
       "id": "lindenhofgruppe-884765204d7f",
-      "slug": "dipl-pflegefachfrau-mann-con-zusatzfunktion-berufsbildner-in-lindenhofgruppe-lindenhofspital",
+      "slug": "dipl-specialista-in-infermieristica-con-ruolo-aggiuntivo-come-formatore-professionale-lindenhofgruppe-lindenhofspital",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-con-zusatzfunktion-berufsbildner-in-lindenhofgruppe-lindenhofspital",
+        "it": "dipl-specialista-in-infermieristica-con-ruolo-aggiuntivo-come-formatore-professionale-lindenhofgruppe-lindenhofspital",
         "en": "dipl-nursing-specialist-with-additional-role-as-vocational-trainer-lindenhofgruppe-lindenhofspital",
         "de": "dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in-lindenhofgruppe-ch",
         "fr": "specialiste-infirmier-dipl-avec-un-role-supplementaire-de-formateur-professionnel-lindenhofgruppe-lindenhofspital"
@@ -3737,17 +3749,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in-lindenhofgruppe-ch"
+        "dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in-lindenhofgruppe-ch",
+        "dipl-pflegefachfrau-mann-con-zusatzfunktion-berufsbildner-in-lindenhofgruppe-lindenhofspital"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in-lindenhofgruppe-ch"
+          "dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in-lindenhofgruppe-ch",
+          "dipl-pflegefachfrau-mann-con-zusatzfunktion-berufsbildner-in-lindenhofgruppe-lindenhofspital"
         ],
         "en": [
-          "dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in-lindenhofgruppe-ch"
+          "dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in-lindenhofgruppe-ch",
+          "dipl-pflegefachfrau-mann-con-zusatzfunktion-berufsbildner-in-lindenhofgruppe-lindenhofspital"
         ],
         "fr": [
-          "dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in-lindenhofgruppe-ch"
+          "dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in-lindenhofgruppe-ch",
+          "dipl-pflegefachfrau-mann-con-zusatzfunktion-berufsbildner-in-lindenhofgruppe-lindenhofspital"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-mann-con-zusatzfunktion-berufsbildner-in-lindenhofgruppe-lindenhofspital"
         ]
       },
       "firstSeenAt": "2026-12-22T21:52:26.415Z",

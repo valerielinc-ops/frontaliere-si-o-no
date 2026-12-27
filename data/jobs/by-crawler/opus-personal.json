@@ -1,6 +1,6 @@
 {
   "crawlerKey": "opus-personal",
-  "assembledAt": "2026-12-27T10:59:24.273Z",
+  "assembledAt": "2026-12-27T11:53:10.016Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -177,7 +177,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.579Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-642c851609bc",
@@ -1589,7 +1590,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.575Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-3a0d9e589e3d",
@@ -1675,7 +1677,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.575Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-1e8d39092df7",
@@ -2293,7 +2296,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.576Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-157750eed9b6",
@@ -2462,7 +2466,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.576Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-a9377839086d",
@@ -2545,7 +2550,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.576Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-6eb5ce3ef96a",
@@ -3178,7 +3184,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.574Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-a1c7d97516c8",
@@ -3860,7 +3867,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.573Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-1d270a5d635f",
@@ -4335,7 +4343,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.571Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-74e61863473a",
@@ -4425,7 +4434,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.571Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-cfb4f7b3ee60",
@@ -4515,7 +4525,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.571Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-61bf35755e20",
@@ -4605,7 +4616,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.572Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-6739c2d199b3",
@@ -4692,7 +4704,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.572Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-d9f94c679831",
@@ -5144,7 +5157,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.572Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-c779f641882e",
@@ -6384,7 +6398,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.571Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-b1cd6834fd52",
@@ -6813,7 +6828,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.569Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-a83422893966",
@@ -6903,7 +6919,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.569Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-a5b8d5965128",
@@ -6993,7 +7010,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.569Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-d3da3d321717",
@@ -7076,7 +7094,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.569Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-52be8197c01b",
@@ -7417,7 +7436,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.569Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-1749765df5ed",
@@ -7500,7 +7520,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.569Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-ca1301a038c6",
@@ -7592,7 +7613,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.570Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-e0a5c46851be",
@@ -7893,7 +7915,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.568Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-c72f5f7b4b75",
@@ -7976,7 +7999,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.568Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-8245b108d421",
@@ -8066,7 +8090,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.568Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-3c3c7209119e",
@@ -8149,7 +8174,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.568Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-ddbe857e5422",
@@ -8232,7 +8258,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.568Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-9cab3c003744",
@@ -8346,7 +8373,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.568Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-267b250b5739",
@@ -8699,7 +8727,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-88f5dd4d819a",
@@ -8789,7 +8818,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-3150fe846add",
@@ -8872,7 +8902,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-e169d4e96200",
@@ -9032,7 +9063,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-a132ab3eb66a",
@@ -9115,7 +9147,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-7765a3df30e8",
@@ -9281,7 +9314,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-c9121de8fa75",
@@ -9364,7 +9398,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-0fc21ec0db63",
@@ -9976,7 +10011,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.565Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-2d59e77c8b81",
@@ -10575,7 +10611,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.565Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-900125bd8117",
@@ -10658,7 +10695,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-d891edf10935",
@@ -10827,7 +10865,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-8206171f9d56",
@@ -10999,7 +11038,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.564Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-10e6500b1a02",
@@ -11254,7 +11294,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.564Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-b12ddbe0951c",
@@ -11344,7 +11385,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.564Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-70e264b79f7b",
@@ -11688,7 +11730,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.564Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-78fc23d81fd2",
@@ -12032,7 +12075,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.564Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-cbb7412bc3ae",
@@ -12118,7 +12162,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.565Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-7e89cbf1a83e",
@@ -12476,7 +12521,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.562Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-9f4be50e3fe7",
@@ -12560,7 +12606,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T10:59:05.563Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-182dcc44d571",
@@ -12653,7 +12700,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.563Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-6c4040a73cce",
@@ -13035,7 +13083,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T10:59:05.563Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-0573e331b850",
@@ -13297,7 +13346,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.561Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-641b992555de",
@@ -13480,7 +13530,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T10:59:05.561Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-0cc5420467aa",
@@ -13570,7 +13621,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T10:59:05.561Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-208f84a5454e",
@@ -13832,7 +13884,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T10:59:05.562Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-d0f4b4b2599d",
@@ -14174,7 +14227,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.562Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-1b531cc7f606",
@@ -14264,7 +14318,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.562Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-1ace14d95c97",
@@ -14525,7 +14580,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-ba5636ba48d0",
@@ -14783,7 +14839,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-2ede6541f6df",
@@ -14866,7 +14923,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-d59c0c256d66",
@@ -15038,7 +15096,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-5989abafd2ab",
@@ -15207,7 +15266,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T10:59:05.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-51a7c60b9233",
@@ -15551,7 +15611,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-3098418357f0",
@@ -15823,7 +15884,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.561Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-f359b496b094",
@@ -15913,7 +15975,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.561Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-85bd779ac9be",
@@ -16003,7 +16066,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-c592b4eba5af",
@@ -16089,7 +16153,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-764a5d86310a",
@@ -16430,7 +16495,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.559Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-7dee9b2d2668",
@@ -16774,7 +16840,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.559Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-227a67791168",
@@ -16860,7 +16927,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.559Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-304991abaf3c",
@@ -17287,7 +17355,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.559Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-6b9f6f3b8076",
@@ -17459,7 +17528,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-28314909252b",
@@ -17639,7 +17709,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.557Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-0887ff1c835a",
@@ -17989,7 +18060,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-dd3f1146900f",
@@ -18079,7 +18151,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-14d5ae53e5cd",
@@ -18165,7 +18238,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-aec4552ebd44",
@@ -18251,7 +18325,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-fc4e7ab86de8",
@@ -18341,7 +18416,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-022d40f2aeac",
@@ -18427,7 +18503,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-05501f934d47",
@@ -18519,7 +18596,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-b02b07ab0340",
@@ -18611,7 +18689,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-ac5d13be07b8",
@@ -18703,7 +18782,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-065d722221e0",
@@ -19228,7 +19308,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.556Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-2cdc2b71880a",
@@ -19318,7 +19399,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.556Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-3d084fb5db76",
@@ -19952,7 +20034,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.557Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-09d95731763b",
@@ -20222,7 +20305,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-06a2018c0ab0",
@@ -20494,7 +20578,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-093dec8251e9",
@@ -20584,7 +20669,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-3607b8252dca",
@@ -20670,7 +20756,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-602a5552df01",
@@ -20760,7 +20847,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-05fcd7b33996",
@@ -20850,7 +20938,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.556Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-6777b4241881",
@@ -20940,7 +21029,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.556Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-da4e49d96c39",
@@ -21296,7 +21386,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.556Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-dc4ba8c2c7a3",
@@ -21748,7 +21839,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.554Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-510342f09db7",
@@ -21836,7 +21928,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-2f3b745806a2",
@@ -21924,7 +22017,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-cc8abafccd9e",
@@ -22012,7 +22106,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-c8dbacaaa88b",
@@ -22458,7 +22553,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-72eb520a2248",
@@ -22544,7 +22640,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-0151516ef794",
@@ -22634,7 +22731,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-da0a97ddf083",
@@ -22724,7 +22822,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-26db81f55771",
@@ -22814,7 +22913,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-393885f26979",
@@ -23200,7 +23300,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.554Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-f14924bccb83",
@@ -23648,7 +23749,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-bb3c77abfd06",
@@ -24008,7 +24110,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-7733e639943c",
@@ -24098,7 +24201,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-9a7a8d09db76",
@@ -24188,7 +24292,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-fa331f433127",
@@ -24278,7 +24383,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-8f58788c6c13",
@@ -24368,7 +24474,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-427e12d74d46",
@@ -24454,7 +24561,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-6ebcbdc63cce",
@@ -24544,7 +24652,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-c4d768764d08",
@@ -24724,7 +24833,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.550Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-985b13c03057",
@@ -24814,7 +24924,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-5cb2b009a1fb",
@@ -24900,7 +25011,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-ad79f353429b",
@@ -24990,7 +25102,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-48a434a02965",
@@ -25080,7 +25193,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-52f2a7cfec72",
@@ -25252,7 +25366,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T10:59:05.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-ae1f5b76a497",
@@ -25505,7 +25620,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T10:59:05.547Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-0a7edc5cb9e2",
@@ -25588,7 +25704,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T10:59:05.545Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-646050863b74",
@@ -25671,7 +25788,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T10:59:05.546Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-62dadf27bdc2",
@@ -25846,7 +25964,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:59:05.545Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-bd61bb7791eb",
@@ -25938,7 +26057,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:59:05.543Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "opus-personal-8bf247d64f0c",
@@ -26139,10 +26259,10 @@
     },
     {
       "id": "opus-personal-cbceb6fa5aa7",
-      "slug": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch",
+      "slug": "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
       "slugByLocale": {
         "de": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch",
-        "it": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch",
+        "it": "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "en": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch",
         "fr": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch"
       },
@@ -26194,11 +26314,13 @@
       "previousSlugs": [
         "disegno-edilizio-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "drawer-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-        "tiroir-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+        "tiroir-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+        "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "disegno-edilizio-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "disegno-edilizio-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+          "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch"
         ],
         "en": [
           "drawer-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
@@ -26442,12 +26564,12 @@
     },
     {
       "id": "opus-personal-0d3074021637",
-      "slug": "flugzeugelektriker-fse-field-service-engineer-pc-24-m-w-nw-nidwalden-opus-personal-ch",
+      "slug": "flugzeugelektriker-fse-field-service-ingegnere-pc-24-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
       "slugByLocale": {
         "de": "flugzeugelektriker-fse-field-service-engineer-pc-24-m-w-nw-nidwalden-opus-personal-ch",
-        "it": "flugzeugelektriker-fse-field-service-engineer-pc-24-m-w-nw-nidwalden-opus-personal-ch",
+        "it": "flugzeugelektriker-fse-field-service-ingegnere-pc-24-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
         "en": "flugzeugelektriker-fse-field-service-engineer-pc-24-m-w-nw-nidwalden-opus-personal-ch",
-        "fr": "flugzeugelektriker-fse-field-service-engineer-pc-24-m-w-nw-nidwalden-opus-personal-ch"
+        "fr": "flugzeugelektriker-fse-field-service-ingenieur-pc-24-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -26495,19 +26617,18 @@
       },
       "needsRetranslation": true,
       "previousSlugs": [
-        "flugzeugelektriker-fse-field-service-ingegnere-pc-24-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
         "fse-field-service-engineer-pc-24-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "flugzeugelektriker-fse-field-service-ingenieur-pc-24-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+        "flugzeugelektriker-fse-field-service-engineer-pc-24-m-w-nw-nidwalden-opus-personal-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "flugzeugelektriker-fse-field-service-ingegnere-pc-24-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "flugzeugelektriker-fse-field-service-engineer-pc-24-m-w-nw-nidwalden-opus-personal-ch"
         ],
         "en": [
           "fse-field-service-engineer-pc-24-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
         ],
         "fr": [
-          "flugzeugelektriker-fse-field-service-ingenieur-pc-24-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "flugzeugelektriker-fse-field-service-engineer-pc-24-m-w-nw-nidwalden-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,

@@ -1,14 +1,14 @@
 {
   "crawlerKey": "coople-com",
-  "assembledAt": "2026-12-27T10:00:07.934Z",
+  "assembledAt": "2026-12-27T11:46:15.501Z",
   "runId": "179836201829972700",
   "jobs": [
     {
       "id": "coople-com-b381577cf30d",
-      "slug": "capopartita-coople-ag-frauenfeld-a0ddafe5b9",
+      "slug": "capopartita-coople-ag-frauenfeld",
       "slugByLocale": {
         "de": "chef-de-partie-frauenfeld-coople-com-ch",
-        "it": "capopartita-coople-ag-frauenfeld-a0ddafe5b9",
+        "it": "capopartita-coople-ag-frauenfeld",
         "en": "party-boss-coople-ag-frauenfeld",
         "fr": "chef-de-parti-coople-ag-frauenfeld"
       },
@@ -57,23 +57,27 @@
       "previousSlugsByLocale": {
         "it": [
           "chef-de-partie-frauenfeld-coople-com-ch",
-          "capopartita-coople-ag-frauenfeld"
+          "capopartita-coople-ag-frauenfeld-a0ddafe5b9"
         ],
         "en": [
           "capopartita-coople-ag-frauenfeld",
-          "chef-de-partie-frauenfeld-coople-com-ch"
+          "chef-de-partie-frauenfeld-coople-com-ch",
+          "capopartita-coople-ag-frauenfeld-a0ddafe5b9"
         ],
         "fr": [
           "capopartita-coople-ag-frauenfeld",
-          "chef-de-partie-frauenfeld-coople-com-ch"
+          "chef-de-partie-frauenfeld-coople-com-ch",
+          "capopartita-coople-ag-frauenfeld-a0ddafe5b9"
         ],
         "de": [
-          "capopartita-coople-ag-frauenfeld"
+          "capopartita-coople-ag-frauenfeld",
+          "capopartita-coople-ag-frauenfeld-a0ddafe5b9"
         ]
       },
       "previousSlugs": [
         "chef-de-partie-frauenfeld-coople-com-ch",
-        "capopartita-coople-ag-frauenfeld"
+        "capopartita-coople-ag-frauenfeld",
+        "capopartita-coople-ag-frauenfeld-a0ddafe5b9"
       ],
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -93,7 +97,8 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-25T21:25:14.051Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T21:53:46.862Z"
+      "crawlerMissAt": "2026-12-26T21:53:46.862Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-ca19e2bdb615",
@@ -178,7 +183,8 @@
       "validThrough": "2027-03-25T21:53:46.851Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T09:59:49.567Z"
+      "crawlerMissAt": "2026-12-27T09:59:49.567Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-7394c447bc77",
@@ -268,7 +274,8 @@
         "pflegehelfer-in-altendorf-coople-com-ch"
       ],
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T21:53:46.862Z"
+      "crawlerMissAt": "2026-12-26T21:53:46.862Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-f38d8e7a6cc3",
@@ -528,7 +535,8 @@
       "validThrough": "2027-03-26T09:59:37.869Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T21:53:46.862Z"
+      "crawlerMissAt": "2026-12-26T21:53:46.862Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-32fdb68b31c5",
@@ -699,7 +707,8 @@
       "validThrough": "2027-03-21T09:59:37.869Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T21:53:46.862Z"
+      "crawlerMissAt": "2026-12-26T21:53:46.862Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-d3f3e2945894",
@@ -964,7 +973,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:59:49.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-7a9212a18b1f",
@@ -1052,7 +1062,8 @@
       "validThrough": "2027-03-17T09:59:37.868Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T21:53:46.862Z"
+      "crawlerMissAt": "2026-12-26T21:53:46.862Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-6e1ae685b48e",
@@ -1394,7 +1405,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-12T09:59:49.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-858f9c14047f",
@@ -1653,7 +1665,8 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T09:59:37.866Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T21:53:46.862Z"
+      "crawlerMissAt": "2026-12-26T21:53:46.862Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-20505677e35e",
@@ -2084,7 +2097,8 @@
       "validThrough": "2027-02-03T09:59:37.865Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T21:53:46.862Z"
+      "crawlerMissAt": "2026-12-26T21:53:46.862Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-19b7eb22d048",
@@ -2343,7 +2357,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T09:59:49.554Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-bbb080e240ee",
@@ -2435,7 +2450,8 @@
       "validThrough": "2027-03-26T09:59:37.851Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T21:53:46.862Z"
+      "crawlerMissAt": "2026-12-26T21:53:46.862Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-62fec063ad41",
@@ -3305,7 +3321,8 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T21:53:46.847Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T09:59:49.567Z"
+      "crawlerMissAt": "2026-12-27T09:59:49.567Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-8f6eb449d2ff",
@@ -3395,7 +3412,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:59:49.547Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T21:53:46.846Z"
+      "firstSeenAt": "2026-12-26T21:53:46.846Z",
+      "needsRetranslation": true
     },
     {
       "id": "coople-com-c60974267bd4",

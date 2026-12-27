@@ -1,6 +1,6 @@
 {
   "crawlerKey": "psgn",
-  "assembledAt": "2026-12-27T10:31:48.785Z",
+  "assembledAt": "2026-12-27T11:54:09.165Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -194,7 +194,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers",
         "en": "dipl-nurse-hf-fh-night-service-psychiatrie-st-gallen-pfafers",
-        "de": "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
+        "de": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
         "fr": "dipl-infirmiere-hf-service-de-nuit-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -257,6 +257,9 @@
           "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
           "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
           "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers-lzqwjh"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
         ]
       },
       "firstSeenAt": "2026-11-05T21:15:15.819Z",
@@ -276,7 +279,8 @@
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T10:31:36.575Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-5f0fefec55c3",
@@ -284,7 +288,7 @@
       "slugByLocale": {
         "it": "membro-dello-staff-delle-pulizie-psychiatrie-st-gallen-wil",
         "en": "cleaning-staff-member-psychiatrie-st-gallen-wil",
-        "de": "mitarbeiter-in-reinigung-psgn-wil",
+        "de": "mitarbeiter-in-reinigung-psychiatrie-st-gallen-wil",
         "fr": "membre-du-personnel-de-nettoyage-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -345,7 +349,8 @@
           "mitarbeiter-in-reinigung-psychiatrie-st-gallen-wil"
         ],
         "de": [
-          "collaboratore-trice-reinigung-psychiatrie-st-gallen-wil"
+          "collaboratore-trice-reinigung-psychiatrie-st-gallen-wil",
+          "mitarbeiter-in-reinigung-psgn-wil"
         ],
         "fr": [
           "collaboratore-trice-reinigung-psychiatrie-st-gallen-wil",
@@ -378,7 +383,7 @@
       "slugByLocale": {
         "it": "salute-professionale-psychiatrie-st-gallen-pfafers",
         "en": "health-professional-psychiatrie-st-gallen-pfafers",
-        "de": "fachperson-gesundheit-psgn-pfafers",
+        "de": "fachperson-gesundheit-psychiatrie-st-gallen-pfafers",
         "fr": "professionnels-de-la-sante-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -435,6 +440,9 @@
         ],
         "fr": [
           "fachperson-gesundheit-psgn-pfafers"
+        ],
+        "de": [
+          "fachperson-gesundheit-psgn-pfafers"
         ]
       },
       "firstSeenAt": "2026-12-22T10:58:45.382Z",
@@ -461,9 +469,9 @@
       "slug": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "it": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "de": "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "en": "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers",
+        "de": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "fr": "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -520,15 +528,17 @@
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-4b297673ab",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-4b297673ab",
-          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-4b297673ab",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:38.959Z",
@@ -555,9 +565,9 @@
       "slug": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-45613f",
       "slugByLocale": {
         "it": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-45613f",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "de": "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "en": "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers",
+        "de": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "fr": "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -617,17 +627,19 @@
         "en": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-694e4d9e5b",
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-694e4d9e5b",
-          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-694e4d9e5b",
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:38.959Z",
@@ -654,9 +666,9 @@
       "slug": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-e8cbfd",
       "slugByLocale": {
         "it": "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-pfafers-e8cbfd",
-        "en": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "de": "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "fr": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "en": "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers",
+        "de": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "fr": "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -704,7 +716,8 @@
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -716,18 +729,20 @@
         "en": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
-          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:38.959Z",
@@ -850,7 +865,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-hf-fh-servizio-notturno-psychiatrie-st-gallen-pfafers-eeca5e",
         "en": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
-        "de": "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers",
+        "de": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
         "fr": "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -910,8 +925,8 @@
           "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
         ],
         "de": [
-          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
-          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2",
@@ -935,7 +950,8 @@
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T10:31:33.535Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

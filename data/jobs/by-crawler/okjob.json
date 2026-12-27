@@ -1,6 +1,6 @@
 {
   "crawlerKey": "okjob",
-  "assembledAt": "2026-12-27T09:46:02.799Z",
+  "assembledAt": "2026-12-27T11:52:59.958Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -1489,7 +1489,8 @@
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T09:45:49.388Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "okjob-c18f0b3c90b4",
@@ -2067,9 +2068,9 @@
       "slug": "addetto-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-e406fe25",
       "slugByLocale": {
         "it": "addetto-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-e406fe25",
-        "en": "addetto-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-e406fe25",
-        "de": "addetto-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-e406fe25",
-        "fr": "addetto-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-e406fe25"
+        "en": "associate-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-mendrisio-e406fe25",
+        "de": "mitarbeiter-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-mendrisio-e406fe25",
+        "fr": "prepose-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-mendrisio-e406fe25"
       },
       "slugDisambiguator": "e406fe25",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -2133,16 +2134,30 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:45:49.396Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:45:49.396Z"
+      "firstSeenAt": "2026-12-27T09:45:49.396Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "addetto-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-e406fe25"
+        ],
+        "de": [
+          "addetto-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-e406fe25"
+        ],
+        "fr": [
+          "addetto-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-e406fe25"
+        ]
+      },
+      "previousSlugs": [
+        "addetto-al-controllo-qualita-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-e406fe25"
+      ]
     },
     {
       "id": "okjob-3f154cecbf4f",
       "slug": "addetto-alla-galvanica-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-3f154cec",
       "slugByLocale": {
         "it": "addetto-alla-galvanica-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-3f154cec",
-        "en": "addetto-alla-galvanica-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-3f154cec",
-        "de": "addetto-alla-galvanica-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-3f154cec",
-        "fr": "addetto-alla-galvanica-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-3f154cec"
+        "en": "associate-alla-galvanica-ok-job-sa-succursale-di-mendrisio-mendrisio-3f154cec",
+        "de": "mitarbeiter-alla-galvanica-ok-job-sa-succursale-di-mendrisio-mendrisio-3f154cec",
+        "fr": "prepose-alla-galvanica-ok-job-sa-succursale-di-mendrisio-mendrisio-3f154cec"
       },
       "slugDisambiguator": "3f154cec",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -2206,7 +2221,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T09:45:49.396Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:45:49.396Z"
+      "firstSeenAt": "2026-12-27T09:45:49.396Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "addetto-alla-galvanica-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-3f154cec"
+        ],
+        "de": [
+          "addetto-alla-galvanica-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-3f154cec"
+        ],
+        "fr": [
+          "addetto-alla-galvanica-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-3f154cec"
+        ]
+      },
+      "previousSlugs": [
+        "addetto-alla-galvanica-ok-job-sa-succursale-di-mendrisio-6850-mendrisio-3f154cec"
+      ]
     },
     {
       "id": "okjob-4513f21a4e42",

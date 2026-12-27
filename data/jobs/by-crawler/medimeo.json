@@ -1,6 +1,6 @@
 {
   "crawlerKey": "medimeo",
-  "assembledAt": "2026-12-27T09:22:46.663Z",
+  "assembledAt": "2026-12-27T11:52:11.703Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -974,7 +974,7 @@
       "slugByLocale": {
         "it": "neuropsichiatria-50-100-nuove-vie-per-la-depressione-maggiore-medimeo-ag-bern",
         "en": "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-medimeo-ag-bern",
-        "de": "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-region",
+        "de": "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-medimeo-ag-bern",
         "fr": "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-medimeo-ag-bern"
       },
       "company": "Medimeo AG",
@@ -1019,7 +1019,9 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-medimeo-ag-bern",
-        "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-region"
+        "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-region",
+        "neuropsychiatry-50-100-new-pathways-for-major-depression-medimeo-ag-bern",
+        "neuropsychiatrie-50-a-100-nouvelles-voies-pour-la-depression-majeure-medimeo-ag-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1027,13 +1029,15 @@
           "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-medimeo-ag-bern"
         ],
         "en": [
-          "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-region"
+          "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-region",
+          "neuropsychiatry-50-100-new-pathways-for-major-depression-medimeo-ag-bern"
         ],
         "de": [
-          "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-medimeo-ag-bern"
+          "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-region"
         ],
         "fr": [
-          "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-region"
+          "oberarztin-oberarzt-neuropsychiatrie-50-100-neue-wege-bei-schweren-depressionen-region",
+          "neuropsychiatrie-50-a-100-nouvelles-voies-pour-la-depression-majeure-medimeo-ag-bern"
         ]
       },
       "firstSeenAt": "2026-11-26T21:16:51.845Z",
@@ -1384,7 +1388,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T09:22:27.088Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-322e8698eae7",
@@ -1823,9 +1828,9 @@
     },
     {
       "id": "medimeo-512b4606bc2b",
-      "slug": "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-region-basel",
+      "slug": "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-baselbiet",
       "slugByLocale": {
-        "it": "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-region-basel",
+        "it": "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-baselbiet",
         "en": "senior-physician-senior-physician-addiction-psychiatry-80-100-in-the-basel-region-medimeo-ag-baselbiet",
         "de": "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-baselbiet-medimeo-ch",
         "fr": "medecin-principal-medecin-superieur-psychiatrie-de-la-toxicomanie-80-100-dans-la-region-de-bale-medimeo-ag-baselbiet"
@@ -1874,25 +1879,30 @@
         "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-region-basel-medimeo-ch",
         "senior-physician-senior-physician-addiction-psychiatry-80-100-in-the-basel-region-medimeo-ag-basel",
         "medecin-principal-medecin-superieur-psychiatrie-de-la-toxicomanie-80-100-dans-la-region-de-bale-medimeo-ag-basel",
-        "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-baselbiet-medimeo-ch"
+        "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-baselbiet-medimeo-ch",
+        "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-region-basel"
       ],
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-region-basel-medimeo-ch",
-          "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-baselbiet-medimeo-ch"
+          "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-baselbiet-medimeo-ch",
+          "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-region-basel"
         ],
         "en": [
           "senior-physician-senior-physician-addiction-psychiatry-80-100-in-the-basel-region-medimeo-ag-basel",
           "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-baselbiet-medimeo-ch",
-          "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-region-basel-medimeo-ch"
+          "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-region-basel-medimeo-ch",
+          "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-region-basel"
         ],
         "de": [
-          "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-region-basel-medimeo-ch"
+          "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-region-basel-medimeo-ch",
+          "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-region-basel"
         ],
         "fr": [
           "medecin-principal-medecin-superieur-psychiatrie-de-la-toxicomanie-80-100-dans-la-region-de-bale-medimeo-ag-basel",
           "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-baselbiet-medimeo-ch",
-          "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-region-basel-medimeo-ch"
+          "oberarztin-oberarzt-suchtpsychiatrie-80-100-in-der-region-basel-region-basel-medimeo-ch",
+          "medico-senior-senior-tossicodipendenza-psichiatria-80-100-nella-regione-di-basilea-medimeo-ag-region-basel"
         ]
       },
       "firstSeenAt": "2026-10-29T09:22:24.651Z",
@@ -2891,7 +2901,7 @@
       "slugByLocale": {
         "it": "capo-medico-psichiatria-e-psicoterapia-80-100-medimeo-ag-region-bern-berner-oberland-emmental",
         "en": "senior-physician-psychiatry-and-psychotherapy-80-100-medimeo-ag-region-bern-berner-oberland-emmental",
-        "de": "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner",
+        "de": "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-medimeo-ag-bern",
         "fr": "medecin-principal-psychiatrie-et-psychotherapie-80-100-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
@@ -2948,7 +2958,8 @@
           "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
         ],
         "de": [
-          "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern"
+          "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern",
+          "leitende-arztin-leitender-arzt-psychiatrie-und-psychotherapie-80-100-region-bern-berner"
         ],
         "fr": [
           "leitende-arztin-leitender-arzt-psychiatrie-e-psychotherapie-80-100-medimeo-ag-bern",
@@ -2973,7 +2984,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T09:22:27.080Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-5178a9dbbc5e",
@@ -3147,7 +3159,7 @@
       "slugByLocale": {
         "it": "senior-medico-senior-medico-interdisciplinare-emergenza-medimeo-ag-region-bern-berner-oberland-emmental",
         "en": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
-        "de": "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental",
+        "de": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
         "fr": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
       },
       "company": "Medimeo AG",
@@ -3203,7 +3215,7 @@
           "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
         ],
         "de": [
-          "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
+          "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
         ],
         "fr": [
           "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
@@ -3390,7 +3402,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T09:22:27.078Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-7f0f46e1fe8a",
@@ -4598,7 +4611,7 @@
       "slugByLocale": {
         "it": "medico-senior-anestesia-medico-senior-50-100-ampia-area-di-responsabilita-direttamente-sul-lago-di-zurigo-medimeo-ag",
         "en": "senior-physician-senior-physician-anesthesia-50-100-broad-area-of-responsibility-directly-on-lake-zurich-medimeo-ag",
-        "de": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region",
+        "de": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-medimeo-ag-zurich",
         "fr": "anesthesie-medecin-senior-medecin-senior-50-100-vaste-zone-de-responsabilite-directement-sur-le-lac-zurich-medimeo-ag"
       },
       "company": "Medimeo AG",
@@ -4652,6 +4665,9 @@
           "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
         ],
         "fr": [
+          "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
+        ],
+        "de": [
           "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
         ]
       },
@@ -5030,7 +5046,7 @@
       "slugByLocale": {
         "it": "principale-medico-principale-psichiatria-medica-80-100-accompagnamento-di-pazienti-a-casa-medimeo-ag-bern",
         "en": "principal-physician-principal-physician-psychiatry-80-100-accompaniment-of-patients-at-home-medimeo-ag-region-bern",
-        "de": "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region",
+        "de": "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-medimeo-ag-bern",
         "fr": "medecin-principal-medecin-principal-psychiatrie-80-100-accompagnement-des-patients-a-domicile-medimeo-ag-region-bern"
       },
       "company": "Medimeo AG",
@@ -5084,6 +5100,9 @@
           "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region"
         ],
         "fr": [
+          "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region"
+        ],
+        "de": [
           "leitende-arztin-leitender-arzt-psychiatrie-80-100-begleitung-von-patienten-zu-hause-region"
         ]
       },
@@ -5464,7 +5483,7 @@
       "slugByLocale": {
         "it": "dermatologia-specialistica-60-100-inizio-pratica-ideale-in-svizzera-medimeo-ag-region-zurich",
         "en": "specialist-dermatology-60-100-ideal-practice-start-in-switzerland-medimeo-ag-region-zurich",
-        "de": "facharzt-facharztin-dermatologie-60-100-idealer-praxiseinstieg-in-der-schweiz-region",
+        "de": "facharzt-facharztin-dermatologie-60-100-idealer-praxiseinstieg-in-der-schweiz-medimeo-ag-zurich",
         "fr": "dermatologie-specialisee-60-a-100-debut-de-pratique-ideal-en-suisse-medimeo-ag-region-zurich"
       },
       "company": "Medimeo AG",
@@ -5518,6 +5537,9 @@
           "facharzt-facharztin-dermatologie-60-100-idealer-praxiseinstieg-in-der-schweiz-region"
         ],
         "fr": [
+          "facharzt-facharztin-dermatologie-60-100-idealer-praxiseinstieg-in-der-schweiz-region"
+        ],
+        "de": [
           "facharzt-facharztin-dermatologie-60-100-idealer-praxiseinstieg-in-der-schweiz-region"
         ]
       },
@@ -5727,7 +5749,7 @@
       "slugByLocale": {
         "it": "ginecologia-specialistica-ostetricia-40-100-medimeo-ag-region-bern-berner-oberland-emmental",
         "en": "specialist-gynecology-obstetrics-40-100-medimeo-ag-region-bern-berner-oberland-emmental",
-        "de": "facharztin-facharzt-gynakologie-geburtshilfe-40-100-region-bern-berner-oberland-emmental",
+        "de": "facharztin-facharzt-gynakologie-geburtshilfe-40-100-medimeo-ag-bern",
         "fr": "gynecologie-et-obstetrique-specialisees-40-a-100-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
@@ -5781,6 +5803,9 @@
           "facharztin-facharzt-gynakologie-geburtshilfe-40-100-region-bern-berner-oberland-emmental"
         ],
         "fr": [
+          "facharztin-facharzt-gynakologie-geburtshilfe-40-100-region-bern-berner-oberland-emmental"
+        ],
+        "de": [
           "facharztin-facharzt-gynakologie-geburtshilfe-40-100-region-bern-berner-oberland-emmental"
         ]
       },
@@ -6245,7 +6270,8 @@
       "streetAddress": "Kanton Aargau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T09:22:27.066Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-c60f852747ab",
@@ -6343,7 +6369,7 @@
       "slugByLocale": {
         "it": "pediatra-50-80-piu-tempo-per-i-bambini-meno-per-l-amministrazione-medimeo-ag-region-zurich",
         "en": "pediatrician-50-80-more-time-for-children-less-for-administration-medimeo-ag-region-zurich",
-        "de": "kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-region",
+        "de": "kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-medimeo-ag-zurich",
         "fr": "pediatrie-50-80-plus-de-temps-pour-les-enfants-moins-pour-l-administration-medimeo-ag-region-zurich"
       },
       "company": "Medimeo AG",
@@ -6400,7 +6426,8 @@
           "kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-region"
         ],
         "de": [
-          "kinderarztin-kinderarzt-50-80-mehr-zeit-per-kinder-weniger-per-administration-medimeo-ag-zurich"
+          "kinderarztin-kinderarzt-50-80-mehr-zeit-per-kinder-weniger-per-administration-medimeo-ag-zurich",
+          "kinderarztin-kinderarzt-50-80-mehr-zeit-fur-kinder-weniger-fur-administration-region"
         ],
         "fr": [
           "kinderarztin-kinderarzt-50-80-mehr-zeit-per-kinder-weniger-per-administration-medimeo-ag-zurich",
@@ -6856,7 +6883,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T09:22:27.063Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-072a53395044",
@@ -6950,9 +6978,9 @@
     },
     {
       "id": "medimeo-d111793c844a",
-      "slug": "specialisti-in-disturbi-alimentari-e-obesita-50-60-ambulatoriali-pianificabili-adatti-alla-famiglia-medimeo-ag-olten",
+      "slug": "specialisti-in-disturbi-alimentari-e-obesita-50-60-ambulatoriali-pianificabili-adatti-alla-famiglia-medimeo-ag-region",
       "slugByLocale": {
-        "it": "specialisti-in-disturbi-alimentari-e-obesita-50-60-ambulatoriali-pianificabili-adatti-alla-famiglia-medimeo-ag-olten",
+        "it": "specialisti-in-disturbi-alimentari-e-obesita-50-60-ambulatoriali-pianificabili-adatti-alla-famiglia-medimeo-ag-region",
         "en": "specialist-eating-disorders-and-obesity-50-60-outpatient-predictable-family-friendly-medimeo-ag-olten-aargau",
         "de": "facharztin-facharzt-essstorungen-und-adipositas-50-60-ambulant-planbar-familienfreundlich",
         "fr": "specialiste-troubles-de-l-alimentation-et-de-l-obesite-50-60-ambulatoire-previsible-familial-medimeo-ag-olten-aargau"
@@ -6999,23 +7027,28 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "facharztin-facharzt-essstorungen-e-adipositas-50-60-ambulant-planbar-familienfreundlich-medimeo-ag-olten",
-        "facharztin-facharzt-essstorungen-und-adipositas-50-60-ambulant-planbar-familienfreundlich"
+        "facharztin-facharzt-essstorungen-und-adipositas-50-60-ambulant-planbar-familienfreundlich",
+        "specialisti-in-disturbi-alimentari-e-obesita-50-60-ambulatoriali-pianificabili-adatti-alla-famiglia-medimeo-ag-olten"
       ],
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-essstorungen-und-adipositas-50-60-ambulant-planbar-familienfreundlich",
-          "facharztin-facharzt-essstorungen-e-adipositas-50-60-ambulant-planbar-familienfreundlich-medimeo-ag-olten"
+          "facharztin-facharzt-essstorungen-e-adipositas-50-60-ambulant-planbar-familienfreundlich-medimeo-ag-olten",
+          "specialisti-in-disturbi-alimentari-e-obesita-50-60-ambulatoriali-pianificabili-adatti-alla-famiglia-medimeo-ag-olten"
         ],
         "en": [
           "facharztin-facharzt-essstorungen-e-adipositas-50-60-ambulant-planbar-familienfreundlich-medimeo-ag-olten",
-          "facharztin-facharzt-essstorungen-und-adipositas-50-60-ambulant-planbar-familienfreundlich"
+          "facharztin-facharzt-essstorungen-und-adipositas-50-60-ambulant-planbar-familienfreundlich",
+          "specialisti-in-disturbi-alimentari-e-obesita-50-60-ambulatoriali-pianificabili-adatti-alla-famiglia-medimeo-ag-olten"
         ],
         "de": [
-          "facharztin-facharzt-essstorungen-e-adipositas-50-60-ambulant-planbar-familienfreundlich-medimeo-ag-olten"
+          "facharztin-facharzt-essstorungen-e-adipositas-50-60-ambulant-planbar-familienfreundlich-medimeo-ag-olten",
+          "specialisti-in-disturbi-alimentari-e-obesita-50-60-ambulatoriali-pianificabili-adatti-alla-famiglia-medimeo-ag-olten"
         ],
         "fr": [
           "facharztin-facharzt-essstorungen-e-adipositas-50-60-ambulant-planbar-familienfreundlich-medimeo-ag-olten",
-          "facharztin-facharzt-essstorungen-und-adipositas-50-60-ambulant-planbar-familienfreundlich"
+          "facharztin-facharzt-essstorungen-und-adipositas-50-60-ambulant-planbar-familienfreundlich",
+          "specialisti-in-disturbi-alimentari-e-obesita-50-60-ambulatoriali-pianificabili-adatti-alla-famiglia-medimeo-ag-olten"
         ]
       },
       "firstSeenAt": "2026-12-24T21:19:26.898Z",
@@ -7729,7 +7762,7 @@
       "slugByLocale": {
         "it": "radiologia-specialistica-80-100-la-vostra-esperienza-nella-sonografia-e-richiesta-medimeo-ag-region-bern-berner-oberland",
         "en": "specialist-radiology-80-100-your-expertise-in-sonography-is-in-demand-medimeo-ag-region-bern-berner-oberland-emmental",
-        "de": "facharztin-facharzt-radiologie-80-100-ihre-expertise-in-der-sonografie-ist-gefragt-region",
+        "de": "facharztin-facharzt-radiologie-80-100-ihre-expertise-in-der-sonografie-ist-gefragt-medimeo-ag-bern",
         "fr": "radiologie-specialisee-80-100-votre-expertise-en-sonographie-est-en-demande-medimeo-ag-region-bern-berner-oberland"
       },
       "company": "Medimeo AG",
@@ -7783,6 +7816,9 @@
           "facharztin-facharzt-radiologie-80-100-ihre-expertise-in-der-sonografie-ist-gefragt-region"
         ],
         "fr": [
+          "facharztin-facharzt-radiologie-80-100-ihre-expertise-in-der-sonografie-ist-gefragt-region"
+        ],
+        "de": [
           "facharztin-facharzt-radiologie-80-100-ihre-expertise-in-der-sonografie-ist-gefragt-region"
         ]
       },
@@ -9704,7 +9740,8 @@
       "streetAddress": "Oberaargau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T09:22:27.050Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-3b841216504f",
@@ -10506,7 +10543,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:22:27.046Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-ch-fb088acc5bb8",
@@ -10884,7 +10922,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:22:27.044Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-d1f2b49132d7",
@@ -11518,7 +11557,7 @@
       "slugByLocale": {
         "it": "medico-specialista-in-psichiatria-40-100-attivita-indipendente-come-utente-dell-infrastruttura-medimeo-ag-region-zurich",
         "en": "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-medimeo-ag-zurich",
-        "de": "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-region",
+        "de": "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-medimeo-ag-zurich",
         "fr": "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-medimeo-ag-zurich"
       },
       "company": "Medimeo AG",
@@ -11574,6 +11613,9 @@
           "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-region"
         ],
         "fr": [
+          "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-region"
+        ],
+        "de": [
           "facharztin-facharzt-psychiatrie-40-100-selbstandigkeit-als-infrastrukturnutzer-in-region"
         ]
       },
@@ -12135,7 +12177,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:22:27.037Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-7dbb6c6e2e87",

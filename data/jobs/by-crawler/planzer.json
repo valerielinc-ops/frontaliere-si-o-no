@@ -1,6 +1,6 @@
 {
   "crawlerKey": "planzer",
-  "assembledAt": "2026-12-27T09:49:43.111Z",
+  "assembledAt": "2026-12-27T11:53:45.644Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -353,7 +353,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-24T09:49:30.388Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "planzer-28e8caea40eb",
@@ -411,7 +412,9 @@
       "previousSlugs": [
         "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen",
         "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen-2",
-        "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen"
+        "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen",
+        "employee-picking-m-f-d-planzer-villmergen",
+        "selection-des-employes-h-f-d-planzer-villmergen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -421,7 +424,8 @@
         ],
         "en": [
           "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen",
-          "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen"
+          "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen",
+          "employee-picking-m-f-d-planzer-villmergen"
         ],
         "de": [
           "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen",
@@ -429,7 +433,8 @@
         ],
         "fr": [
           "collaboratore-trice-kommissionierung-m-w-d-planzer-villmergen",
-          "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen"
+          "mitarbeiter-kommissionierung-m-w-d-planzer-villmergen",
+          "selection-des-employes-h-f-d-planzer-villmergen"
         ]
       },
       "firstSeenAt": "2026-09-17T03:46:30.166Z",
@@ -534,7 +539,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:49:29.388Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "planzer-0534f9e49132",
@@ -794,10 +800,10 @@
     },
     {
       "id": "planzer-6d09c8171ed7",
-      "slug": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
+      "slug": "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen",
       "slugByLocale": {
         "de": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
-        "it": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
+        "it": "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen",
         "en": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
         "fr": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
       },
@@ -863,7 +869,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-27T09:49:27.578Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:49:27.578Z"
+      "firstSeenAt": "2026-12-27T09:49:27.578Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
+        ]
+      },
+      "previousSlugs": [
+        "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
+      ]
     },
     {
       "id": "planzer-6608bc4ed1c0",

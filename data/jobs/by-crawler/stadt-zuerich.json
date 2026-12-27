@@ -1,6 +1,6 @@
 {
   "crawlerKey": "stadt-zuerich",
-  "assembledAt": "2026-12-26T18:31:31.563Z",
+  "assembledAt": "2026-12-27T11:56:42.902Z",
   "runId": "179830921525445582",
   "jobs": [
     {
@@ -90,7 +90,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.374Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-92e7313505c2",
@@ -554,7 +555,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.374Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-84d122a907de",
@@ -1314,7 +1316,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.373Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-8d43b9bf86bd",
@@ -1580,7 +1583,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.372Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-499ffd8cab29",
@@ -1886,7 +1890,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.372Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-f19d304d3f6e",
@@ -2603,7 +2608,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-a4c48a16bd57",
@@ -2691,7 +2697,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-d10211e05448",
@@ -3146,7 +3153,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T18:31:00.370Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-db78f3fde998",
@@ -4183,7 +4191,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.369Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-28b85edf1250",
@@ -5195,7 +5204,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.368Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-31d6af149a70",
@@ -5658,7 +5668,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T18:31:00.368Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-8e60128d4570",
@@ -6690,7 +6701,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.366Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-8f04885328c8",
@@ -6968,7 +6980,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T18:31:00.366Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-7470c0d8b000",
@@ -7148,7 +7161,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T18:31:00.366Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-3b2126765f0f",
@@ -7790,7 +7804,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.365Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-4f1967c87325",
@@ -7881,7 +7896,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T18:31:00.365Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-33a543b40b59",
@@ -9071,7 +9087,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-1e8f77f7dbee",
@@ -9159,7 +9176,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-1d0f5a03960f",
@@ -9249,7 +9267,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-8a507d0c470f",
@@ -9690,7 +9709,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.363Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-448a884a34bf",
@@ -9969,7 +9989,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.363Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-5bf05f1ec4d7",
@@ -11317,7 +11338,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.361Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-1d08f1409d65",
@@ -11417,7 +11439,7 @@
       "slugByLocale": {
         "it": "addetto-a-al-centro-di-raccolta-dei-rifiuti-speciali-80-100-stadt-zurich-zurich",
         "en": "mitarbeiter-in-sonderabfallsammelstelle-80-100-stadt-zurich-zurich",
-        "de": "mitarbeiter-in-sonderabfallsammelstelle-80-100-stadt-zuerich-zurigo-52238",
+        "de": "mitarbeiter-in-sonderabfallsammelstelle-80-100-stadt-zurich-zurich",
         "fr": "mitarbeiter-in-sonderabfallsammelstelle-80-100-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -11479,7 +11501,8 @@
           "mitarbeiter-in-sonderabfallsammelstelle-80-100-stadt-zuerich-zurigo-52238"
         ],
         "de": [
-          "collaboratore-trice-in-sonderabfallsammelstelle-80-100-stadt-zurich"
+          "collaboratore-trice-in-sonderabfallsammelstelle-80-100-stadt-zurich",
+          "mitarbeiter-in-sonderabfallsammelstelle-80-100-stadt-zuerich-zurigo-52238"
         ],
         "fr": [
           "collaboratore-trice-in-sonderabfallsammelstelle-80-100-stadt-zurich",
@@ -12235,7 +12258,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T18:31:00.360Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-604c219d6896",
@@ -13379,7 +13403,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.359Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-dd6d74bb3e7d",
@@ -13649,7 +13674,7 @@
       "slugByLocale": {
         "it": "meccanico-a-meccatronico-a-stadt-zurich-zurich",
         "en": "mechanic-mechatronics-technician-stadt-zurich-zurich",
-        "de": "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576",
+        "de": "mechaniker-in-mechatroniker-in-stadt-zurich-zurich",
         "fr": "mecanicien-ne-mecatronicien-ne-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -13708,6 +13733,9 @@
           "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576"
         ],
         "fr": [
+          "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576"
+        ],
+        "de": [
           "mechaniker-in-mechatroniker-in-stadt-zuerich-zurigo-52576"
         ]
       },
@@ -13817,7 +13845,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.358Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-e1b18835d06d",
@@ -13916,7 +13945,7 @@
       "slugByLocale": {
         "it": "specialista-gis-80-100-stadt-zurich-zurich",
         "en": "gis-specialist-80-100-stadt-zurich-zurich",
-        "de": "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579",
+        "de": "spezialist-in-gis-80-100-stadt-zurich-zurich",
         "fr": "specialiste-sig-80-100-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -13976,6 +14005,9 @@
         ],
         "fr": [
           "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579"
+        ],
+        "de": [
+          "spezialist-in-gis-80-100-stadt-zuerich-zurigo-52579"
         ]
       },
       "firstSeenAt": "2026-12-21T09:36:31.171Z",
@@ -14002,7 +14034,7 @@
       "slugByLocale": {
         "it": "operatore-logistico-paperier-80-100-posizione-temporanea-per-6-mesi-stadt-zurich-zurich",
         "en": "logistics-paper-worker-80-100-temporary-position-for-6-months-stadt-zurich-zurich",
-        "de": "betriebsarbeiter-in-logistik-papier-80-100-befristet-fur-6-monate-stadt-zuerich-zurigo",
+        "de": "betriebsarbeiter-in-logistik-papier-80-100-befristet-fur-6-monate-stadt-zurich-zurich",
         "fr": "travailleur-de-papier-logistique-80-100-poste-temporaire-de-6-mois-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -14066,7 +14098,8 @@
           "betriebsarbeiter-in-logistik-papier-80-100-befristet-fur-6-monate-stadt-zurich-zurich"
         ],
         "de": [
-          "betriebsarbeiter-in-logistik-papier-80-100-befristet-per-6-monate-stadt-zurich"
+          "betriebsarbeiter-in-logistik-papier-80-100-befristet-per-6-monate-stadt-zurich",
+          "betriebsarbeiter-in-logistik-papier-80-100-befristet-fur-6-monate-stadt-zuerich-zurigo"
         ],
         "fr": [
           "betriebsarbeiter-in-logistik-papier-80-100-befristet-per-6-monate-stadt-zurich",
@@ -14438,7 +14471,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.358Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-2fd4b9c99082",
@@ -14671,14 +14705,18 @@
       "referenceNumber": "52236",
       "previousSlugs": [
         "abteilungsleiter-in-sap-competence-center-stadt-zuerich-zurigo-52236",
-        "abteilungsleiter-in-sap-competence-center-stadt-zurich-zurich"
+        "abteilungsleiter-in-sap-competence-center-stadt-zurich-zurich",
+        "responsabile-di-reparto-sap-competence-center-stadt-zurich-zurich",
+        "head-of-department-sap-competence-center-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "abteilungsleiter-in-sap-competence-center-stadt-zuerich-zurigo-52236"
+          "abteilungsleiter-in-sap-competence-center-stadt-zuerich-zurigo-52236",
+          "responsabile-di-reparto-sap-competence-center-stadt-zurich-zurich"
         ],
         "en": [
-          "abteilungsleiter-in-sap-competence-center-stadt-zuerich-zurigo-52236"
+          "abteilungsleiter-in-sap-competence-center-stadt-zuerich-zurigo-52236",
+          "head-of-department-sap-competence-center-stadt-zurich-zurich"
         ],
         "fr": [
           "abteilungsleiter-in-sap-competence-center-stadt-zurich-zurich",
@@ -15251,7 +15289,7 @@
       "slugByLocale": {
         "it": "responsabile-di-portafoglio-dei-diritti-edificatori-stadt-zurich-zurich",
         "en": "portfolio-manager-building-rights-stadt-zurich-zurich",
-        "de": "portfoliomanager-in-baurechte-stadt-zuerich-zurigo-52619",
+        "de": "portfoliomanager-in-baurechte-stadt-zurich-zurich",
         "fr": "gestionnaire-de-portefeuille-de-droits-de-superficie-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -15314,6 +15352,9 @@
         ],
         "fr": [
           "portfoliomanager-in-baurechte-stadt-zurich-zurich",
+          "portfoliomanager-in-baurechte-stadt-zuerich-zurigo-52619"
+        ],
+        "de": [
           "portfoliomanager-in-baurechte-stadt-zuerich-zurigo-52619"
         ]
       },
@@ -15782,7 +15823,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T18:31:00.356Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-973b28502f96",
@@ -15868,7 +15910,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T18:31:00.356Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-920ab8fb1480",
@@ -15954,7 +15997,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T18:31:00.356Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-774e841fe4bc",
@@ -16278,17 +16322,23 @@
       "unit": "Städtische Gesundheitsdienste",
       "referenceNumber": "52595",
       "previousSlugs": [
-        "projektassistenz-stadt-zuerich-zurigo-52595"
+        "projektassistenz-stadt-zuerich-zurigo-52595",
+        "assistenza-ai-progetti-stadt-zurich-zurich",
+        "project-assistance-stadt-zurich-zurich",
+        "aide-aux-projets-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "projektassistenz-stadt-zuerich-zurigo-52595"
+          "projektassistenz-stadt-zuerich-zurigo-52595",
+          "assistenza-ai-progetti-stadt-zurich-zurich"
         ],
         "en": [
-          "projektassistenz-stadt-zuerich-zurigo-52595"
+          "projektassistenz-stadt-zuerich-zurigo-52595",
+          "project-assistance-stadt-zurich-zurich"
         ],
         "fr": [
-          "projektassistenz-stadt-zuerich-zurigo-52595"
+          "projektassistenz-stadt-zuerich-zurigo-52595",
+          "aide-aux-projets-stadt-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-10-09T21:48:44.305Z",
@@ -16393,7 +16443,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T18:31:00.355Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-e6f5cc86b9ce",
@@ -17729,7 +17780,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T18:31:00.354Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-e26c3082341b",
@@ -18259,7 +18311,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T18:31:00.353Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-b125d544c936",
@@ -18521,7 +18574,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T18:31:00.353Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-6beb9f052535",
@@ -18969,7 +19023,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T18:31:00.352Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-1e0fdbdfa016",
@@ -19337,7 +19392,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T18:31:00.352Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-f597814072a5",
@@ -21120,7 +21176,7 @@
       "slugByLocale": {
         "it": "verkaufsberater-in-thermische-netze-fernwarme-stadt-zurich-zurich",
         "en": "verkaufsberater-in-thermische-netze-fernwarme-stadt-zurich-zurich",
-        "de": "verkaufsberater-in-thermische-netze-fernwarme-stadt-zuerich-zurigo-52656",
+        "de": "verkaufsberater-in-thermische-netze-fernwarme-stadt-zurich-zurich",
         "fr": "verkaufsberater-in-thermische-netze-fernwarme-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -21179,6 +21235,9 @@
           "verkaufsberater-in-thermische-netze-fernwarme-stadt-zuerich-zurigo-52656"
         ],
         "fr": [
+          "verkaufsberater-in-thermische-netze-fernwarme-stadt-zuerich-zurigo-52656"
+        ],
+        "de": [
           "verkaufsberater-in-thermische-netze-fernwarme-stadt-zuerich-zurigo-52656"
         ]
       },
@@ -21377,7 +21436,7 @@
       "slugByLocale": {
         "it": "membro-dello-staff-studentesco-cafm-e-documentazione-dell-edificio-stadt-zurich-zurich",
         "en": "student-staff-member-cafm-building-documentation-stadt-zurich-zurich",
-        "de": "studentische-r-mitarbeiter-in-cafm-gebaudedokumentation-stadt-zuerich-zurigo-52661",
+        "de": "studentische-r-mitarbeiter-in-cafm-gebaudedokumentation-stadt-zurich-zurich",
         "fr": "membre-du-personnel-etudiant-cafm-et-documentation-du-batiment-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -21428,7 +21487,8 @@
       "previousSlugs": [
         "studentische-r-collaboratore-trice-in-cafm-gebaudedokumentation-stadt-zurich",
         "studentische-r-mitarbeiter-in-cafm-gebaudedokumentation-stadt-zuerich-zurigo-52661",
-        "studentische-r-mitarbeiter-in-cafm-gebaudedokumentation-stadt-zurich-zurich"
+        "studentische-r-mitarbeiter-in-cafm-gebaudedokumentation-stadt-zurich-zurich",
+        "membro-dello-staff-studentesco-cafm-e-documentazione-dell-edificio-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -21443,7 +21503,8 @@
         ],
         "de": [
           "studentische-r-collaboratore-trice-in-cafm-gebaudedokumentation-stadt-zurich",
-          "membro-dello-staff-studentesco-cafm-e-documentazione-dell-edificio-stadt-zurich-zurich"
+          "membro-dello-staff-studentesco-cafm-e-documentazione-dell-edificio-stadt-zurich-zurich",
+          "studentische-r-mitarbeiter-in-cafm-gebaudedokumentation-stadt-zuerich-zurigo-52661"
         ],
         "fr": [
           "studentische-r-collaboratore-trice-in-cafm-gebaudedokumentation-stadt-zurich",
@@ -21566,7 +21627,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.349Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-ac3fdab0287f",
@@ -22746,7 +22808,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.348Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-bda8a44022d0",
@@ -22942,7 +23005,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-per-la-riduzione-dell-inquinamento-atmosferico-contratto-a-tempo-determinato-di-1-anno-stadt",
         "en": "project-manager-air-pollution-control-fixed-term-for-1-year-stadt-zurich-zurich",
-        "de": "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zuerich-zurigo-52668",
+        "de": "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich-zurich",
         "fr": "responsable-de-projet-en-protection-de-l-air-poste-a-duree-determinee-d-un-an-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23007,6 +23070,9 @@
         "fr": [
           "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zurich-zurich",
           "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zuerich-zurigo-52668"
+        ],
+        "de": [
+          "projektleiter-in-luftreinhaltung-1-jahr-befristet-stadt-zuerich-zurigo-52668"
         ]
       },
       "firstSeenAt": "2026-12-21T09:36:31.160Z",
@@ -23033,7 +23099,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-per-la-rappresentanza-della-proprieta-e-la-gestione-stadt-zurich-zurich",
         "en": "projektleiter-in-eigentumervertretung-und-betrieb-stadt-zurich-zurich",
-        "de": "projektleiter-in-eigentumervertretung-und-betrieb-stadt-zuerich-zurigo-52667",
+        "de": "projektleiter-in-eigentumervertretung-und-betrieb-stadt-zurich-zurich",
         "fr": "projektleiter-in-eigentumervertretung-und-betrieb-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23083,7 +23149,8 @@
       "referenceNumber": "52667",
       "previousSlugs": [
         "projektleiter-in-eigentumervertretung-und-betrieb-stadt-zuerich-zurigo-52667",
-        "projektleiter-in-eigentumervertretung-e-betrieb-stadt-zurich"
+        "projektleiter-in-eigentumervertretung-e-betrieb-stadt-zurich",
+        "project-manager-owner-representation-and-operations-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -23091,9 +23158,13 @@
           "projektleiter-in-eigentumervertretung-e-betrieb-stadt-zurich"
         ],
         "en": [
-          "projektleiter-in-eigentumervertretung-und-betrieb-stadt-zuerich-zurigo-52667"
+          "projektleiter-in-eigentumervertretung-und-betrieb-stadt-zuerich-zurigo-52667",
+          "project-manager-owner-representation-and-operations-stadt-zurich-zurich"
         ],
         "fr": [
+          "projektleiter-in-eigentumervertretung-und-betrieb-stadt-zuerich-zurigo-52667"
+        ],
+        "de": [
           "projektleiter-in-eigentumervertretung-und-betrieb-stadt-zuerich-zurigo-52667"
         ]
       },
@@ -23121,7 +23192,7 @@
       "slugByLocale": {
         "it": "specialista-di-salute-posizione-mathysweg-stadt-zurich-zurich",
         "en": "health-specialist-location-mathysweg-stadt-zurich-zurich",
-        "de": "fachperson-gesundheit-standort-mathysweg-stadt-zuerich-zurigo-52682",
+        "de": "fachperson-gesundheit-standort-mathysweg-stadt-zurich-zurich",
         "fr": "specialiste-de-la-sante-emplacement-mathysweg-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23181,6 +23252,9 @@
         ],
         "fr": [
           "fachperson-gesundheit-standort-mathysweg-stadt-zuerich-zurigo-52682"
+        ],
+        "de": [
+          "fachperson-gesundheit-standort-mathysweg-stadt-zuerich-zurigo-52682"
         ]
       },
       "firstSeenAt": "2026-12-21T21:16:54.065Z",
@@ -23207,7 +23281,7 @@
       "slugByLocale": {
         "it": "specialista-del-supporto-alle-simulazioni-tecniche-stadt-zurich-zurich",
         "en": "technical-simulation-support-specialist-stadt-zurich-zurich",
-        "de": "fachbearbeiter-in-simulationssupport-technik-stadt-zuerich-zurigo-52685",
+        "de": "fachbearbeiter-in-simulationssupport-technik-stadt-zurich-zurich",
         "fr": "collaborateur-trice-specialise-e-en-support-de-simulation-technique-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23271,6 +23345,9 @@
         "fr": [
           "fachbearbeiter-in-simulationssupport-technik-stadt-zurich-zurich",
           "fachbearbeiter-in-simulationssupport-technik-stadt-zuerich-zurigo-52685"
+        ],
+        "de": [
+          "fachbearbeiter-in-simulationssupport-technik-stadt-zuerich-zurigo-52685"
         ]
       },
       "firstSeenAt": "2026-12-21T21:16:54.065Z",
@@ -23297,7 +23374,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-pulizie-scuola-letten-stadt-zurich-zurich",
         "en": "cleaning-staff-member-letten-school-stadt-zurich-zurich",
-        "de": "reinigungsmitarbeiter-in-schule-letten-stadt-zuerich-zurigo-52670",
+        "de": "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich",
         "fr": "agent-de-nettoyage-ecole-letten-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23361,6 +23438,9 @@
         "fr": [
           "reinigungsmitarbeiter-in-schule-letten-stadt-zurich-zurich",
           "reinigungsmitarbeiter-in-schule-letten-stadt-zuerich-zurigo-52670"
+        ],
+        "de": [
+          "reinigungsmitarbeiter-in-schule-letten-stadt-zuerich-zurigo-52670"
         ]
       },
       "firstSeenAt": "2026-12-21T09:36:31.160Z",
@@ -23379,7 +23459,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T18:31:00.347Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-da13e3d15fc5",
@@ -23387,7 +23468,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-per-la-pianificazione-del-drenaggio-80-stadt-zurich-zurich",
         "en": "project-manager-drainage-planning-80-stadt-zurich-zurich",
-        "de": "projektleiter-in-entwasserungsplanung-80-stadt-zuerich-zurigo-52673",
+        "de": "projektleiter-in-entwasserungsplanung-80-stadt-zurich-zurich",
         "fr": "responsable-de-projet-en-planification-de-l-evacuation-des-eaux-80-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23452,6 +23533,9 @@
         "fr": [
           "projektleiter-in-entwasserungsplanung-80-stadt-zurich-zurich",
           "projektleiter-in-entwasserungsplanung-80-stadt-zuerich-zurigo-52673"
+        ],
+        "de": [
+          "projektleiter-in-entwasserungsplanung-80-stadt-zuerich-zurigo-52673"
         ]
       },
       "firstSeenAt": "2026-12-21T09:36:31.160Z",
@@ -23478,7 +23562,7 @@
       "slugByLocale": {
         "it": "specialista-di-staff-vice-capo-di-staff-stadt-zurich-zurich",
         "en": "staff-specialist-deputy-chief-of-staff-stadt-zurich-zurich",
-        "de": "fachspezialist-in-stab-stellverteter-in-stabschef-stadt-zuerich-zurigo-52674",
+        "de": "fachspezialist-in-stab-stellverteter-in-stabschef-stadt-zurich-zurich",
         "fr": "specialiste-d-etat-major-remplacant-e-du-chef-d-etat-major-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23538,6 +23622,9 @@
         ],
         "fr": [
           "fachspezialist-in-stab-stellverteter-in-stabschef-stadt-zuerich-zurigo-52674"
+        ],
+        "de": [
+          "fachspezialist-in-stab-stellverteter-in-stabschef-stadt-zuerich-zurigo-52674"
         ]
       },
       "firstSeenAt": "2026-12-21T21:16:54.062Z",
@@ -23564,7 +23651,7 @@
       "slugByLocale": {
         "it": "controllo-di-installazione-del-group-leader-stadt-zurich-zurich",
         "en": "group-leader-installation-control-stadt-zurich-zurich",
-        "de": "gruppenleiter-in-installationskontrolle-stadt-zuerich-zurigo-52676",
+        "de": "gruppenleiter-in-installationskontrolle-stadt-zurich-zurich",
         "fr": "controle-d-installation-du-chef-de-groupe-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23626,7 +23713,7 @@
           "gruppenleiter-in-installationskontrolle-stadt-zurich-zurich"
         ],
         "de": [
-          "gruppenleiter-in-installationskontrolle-stadt-zurich-zurich"
+          "gruppenleiter-in-installationskontrolle-stadt-zuerich-zurigo-52676"
         ],
         "fr": [
           "gruppenleiter-in-installationskontrolle-stadt-zuerich-zurigo-52676",
@@ -23657,7 +23744,7 @@
       "slugByLocale": {
         "it": "ausbildung-zum-zur-transportsanitater-in-eidg-fa-stadt-zurich-zurich",
         "en": "ausbildung-zum-zur-transportsanitater-in-eidg-fa-stadt-zurich-zurich",
-        "de": "ausbildung-zum-zur-transportsanitater-in-eidg-fa-stadt-zuerich-zurigo-52678",
+        "de": "ausbildung-zum-zur-transportsanitater-in-eidg-fa-stadt-zurich-zurich",
         "fr": "ausbildung-zum-zur-transportsanitater-in-eidg-fa-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23717,6 +23804,9 @@
         ],
         "fr": [
           "ausbildung-zum-zur-transportsanitater-in-eidg-fa-stadt-zuerich-zurigo-52678"
+        ],
+        "de": [
+          "ausbildung-zum-zur-transportsanitater-in-eidg-fa-stadt-zuerich-zurigo-52678"
         ]
       },
       "firstSeenAt": "2026-09-01T16:12:36.164Z",
@@ -23743,7 +23833,7 @@
       "slugByLocale": {
         "it": "responsabile-del-doposcuola-pedagogista-sociale-scuola-vogtsrain-stadt-zurich-zurich",
         "en": "after-school-care-manager-social-pedagogue-vogtsrain-school-stadt-zurich-zurich",
-        "de": "hortleiter-in-sozialpadagog-in-schule-vogtsrain-stadt-zuerich-zurigo-52680",
+        "de": "hortleiter-in-sozialpadagog-in-schule-vogtsrain-stadt-zurich-zurich",
         "fr": "responsable-de-l-accueil-parascolaire-educateur-trice-social-e-ecole-vogtsrain-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23803,6 +23893,9 @@
         ],
         "fr": [
           "hortleiter-in-sozialpadagog-in-schule-vogtsrain-stadt-zuerich-zurigo-52680"
+        ],
+        "de": [
+          "hortleiter-in-sozialpadagog-in-schule-vogtsrain-stadt-zuerich-zurigo-52680"
         ]
       },
       "firstSeenAt": "2026-12-21T21:16:54.063Z",
@@ -23829,7 +23922,7 @@
       "slugByLocale": {
         "it": "assistenza-flessibile-cura-psicosociale-in-salari-orali-stadt-zurich-zurich",
         "en": "flexible-assistance-psychosocial-care-in-hourly-wages-stadt-zurich-zurich",
-        "de": "flexible-aushilfe-psychosoziale-betreuung-im-stundenlohn-stadt-zuerich-zurigo-52683",
+        "de": "flexible-aushilfe-psychosoziale-betreuung-im-stundenlohn-stadt-zurich-zurich",
         "fr": "assistance-psychosociale-flexible-en-salaire-horaire-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23889,6 +23982,9 @@
         ],
         "fr": [
           "flexible-aushilfe-psychosoziale-betreuung-im-stundenlohn-stadt-zuerich-zurigo-52683"
+        ],
+        "de": [
+          "flexible-aushilfe-psychosoziale-betreuung-im-stundenlohn-stadt-zuerich-zurigo-52683"
         ]
       },
       "firstSeenAt": "2026-12-21T21:16:54.064Z",
@@ -23915,7 +24011,7 @@
       "slugByLocale": {
         "it": "capo-del-distretto-sud-2-stadt-zurich-zurich",
         "en": "head-of-district-south-2-stadt-zurich-zurich",
-        "de": "leiter-in-bezirk-sud-2-stadt-zuerich-zurigo-52632",
+        "de": "leiter-in-bezirk-sud-2-stadt-zurich-zurich",
         "fr": "chef-du-district-sud-2-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -23977,7 +24073,8 @@
           "leiter-in-bezirk-sud-2-stadt-zuerich-zurigo-52632"
         ],
         "de": [
-          "leiter-in-bezirk-sud-2-stadt-zurich"
+          "leiter-in-bezirk-sud-2-stadt-zurich",
+          "leiter-in-bezirk-sud-2-stadt-zuerich-zurigo-52632"
         ],
         "fr": [
           "leiter-in-bezirk-sud-2-stadt-zurich",
@@ -24000,7 +24097,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T18:31:00.346Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-3661758b3509",
@@ -24008,7 +24106,7 @@
       "slugByLocale": {
         "it": "baumpfleger-in-o-baumpflegespezialist-in-stadt-zurich",
         "en": "arborist-or-tree-care-specialist-stadt-zurich-zurich",
-        "de": "baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52638",
+        "de": "baumpfleger-in-oder-baumpflegespezialist-in-stadt-zurich-zurich",
         "fr": "arboriste-ou-specialiste-en-entretien-des-arbres-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -24071,6 +24169,9 @@
         "fr": [
           "baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52638",
           "baumpfleger-in-oder-baumpflegespezialist-in-stadt-zurich-zurich"
+        ],
+        "de": [
+          "baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52638"
         ]
       },
       "firstSeenAt": "2026-12-22T10:16:50.571Z",
@@ -24097,7 +24198,7 @@
       "slugByLocale": {
         "it": "data-analytics-consulente-stadt-zurich-zurich",
         "en": "data-analytics-consultant-stadt-zuerich-zurigo-52540",
-        "de": "data-analytics-consultant-stadt-zuerich-zurigo-52540",
+        "de": "data-analytics-consultant-stadt-zurich-zurich",
         "fr": "consultant-en-donnees-et-analyses-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -24146,7 +24247,8 @@
       "unit": "Organisation und Informatik",
       "referenceNumber": "52540",
       "previousSlugs": [
-        "data-analytics-consultant-stadt-zuerich-zurigo-52540"
+        "data-analytics-consultant-stadt-zuerich-zurigo-52540",
+        "data-analytics-consulente-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -24160,7 +24262,8 @@
           "data-analytics-consulente-stadt-zurich-zurich"
         ],
         "de": [
-          "data-analytics-consulente-stadt-zurich-zurich"
+          "data-analytics-consulente-stadt-zurich-zurich",
+          "data-analytics-consultant-stadt-zuerich-zurigo-52540"
         ]
       },
       "needsRetranslation": true,
@@ -24188,7 +24291,7 @@
       "slugByLocale": {
         "it": "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zurich-zurich",
         "en": "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zurich-zurich",
-        "de": "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zuerich-zurigo-52688",
+        "de": "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zurich-zurich",
         "fr": "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -24237,16 +24340,21 @@
       "unit": "Elektrizitätswerk",
       "referenceNumber": "52688",
       "previousSlugs": [
-        "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zuerich-zurigo-52688"
+        "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zuerich-zurigo-52688",
+        "network-information-systems-specialist-gis-cad-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
           "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zuerich-zurigo-52688"
         ],
         "en": [
-          "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zuerich-zurigo-52688"
+          "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zuerich-zurigo-52688",
+          "network-information-systems-specialist-gis-cad-stadt-zurich-zurich"
         ],
         "fr": [
+          "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zuerich-zurigo-52688"
+        ],
+        "de": [
           "fachspezialist-in-netzinformationssysteme-gis-cad-stadt-zuerich-zurigo-52688"
         ]
       },
@@ -24598,7 +24706,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.346Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-1d7a4299e0d8",
@@ -24606,7 +24715,7 @@
       "slugByLocale": {
         "it": "capo-del-distretto-nord-2-stadt-zurich-zurich",
         "en": "head-of-district-north-2-stadt-zurich-zurich",
-        "de": "leiter-in-bezirk-nord-2-stadt-zuerich-zurigo-52630",
+        "de": "leiter-in-bezirk-nord-2-stadt-zurich-zurich",
         "fr": "chef-du-district-nord-2-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -24668,7 +24777,8 @@
           "leiter-in-bezirk-nord-2-stadt-zuerich-zurigo-52630"
         ],
         "de": [
-          "leiter-in-bezirk-nord-2-stadt-zurich"
+          "leiter-in-bezirk-nord-2-stadt-zurich",
+          "leiter-in-bezirk-nord-2-stadt-zuerich-zurigo-52630"
         ],
         "fr": [
           "leiter-in-bezirk-nord-2-stadt-zurich",
@@ -24691,7 +24801,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T18:31:00.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-0be32d357f3b",
@@ -24699,7 +24810,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-stadt-zurich-zurich-f2ef04",
         "en": "gardener-m-f-gardening-and-landscaping-stadt-zurich-zurich",
-        "de": "gartner-in-garten-und-landschaftsbau-stadt-zuerich-zurigo-52635",
+        "de": "gartner-in-garten-und-landschaftsbau-stadt-zurich-zurich",
         "fr": "jardinier-jardiniere-en-amenagement-paysager-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -24765,7 +24876,8 @@
         ],
         "de": [
           "gartner-in-garten-e-landschaftsbau-stadt-zurich-zurich-f0769a4987",
-          "gartner-in-garten-e-landschaftsbau-stadt-zurich"
+          "gartner-in-garten-e-landschaftsbau-stadt-zurich",
+          "gartner-in-garten-und-landschaftsbau-stadt-zuerich-zurigo-52635"
         ],
         "fr": [
           "gartner-in-garten-e-landschaftsbau-stadt-zurich-zurich-f0769a4987",
@@ -24797,7 +24909,7 @@
       "slugByLocale": {
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-stadt-zurich-zurich",
         "en": "gardener-m-f-gardening-and-landscaping-stadt-zurich-zurich",
-        "de": "gartner-in-garten-und-landschaftsbau-stadt-zuerich-zurigo-52639",
+        "de": "gartner-in-garten-und-landschaftsbau-stadt-zurich-zurich",
         "fr": "jardinier-jardiniere-en-amenagement-paysager-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -24863,7 +24975,8 @@
         ],
         "de": [
           "gartner-in-garten-e-landschaftsbau-stadt-zurich-zurich-45d131e5db",
-          "gartner-in-garten-e-landschaftsbau-stadt-zurich"
+          "gartner-in-garten-e-landschaftsbau-stadt-zurich",
+          "gartner-in-garten-und-landschaftsbau-stadt-zuerich-zurigo-52639"
         ],
         "fr": [
           "gartner-in-garten-e-landschaftsbau-stadt-zurich-zurich-45d131e5db",
@@ -24895,7 +25008,7 @@
       "slugByLocale": {
         "it": "capo-gruppo-stadt-zurich-zurich",
         "en": "group-leader-stadt-zurich-zurich",
-        "de": "gruppenleiter-in-stadt-zuerich-zurigo-52637",
+        "de": "gruppenleiter-in-stadt-zurich-zurich",
         "fr": "chef-de-groupe-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -24955,6 +25068,9 @@
         ],
         "fr": [
           "gruppenleiter-in-stadt-zuerich-zurigo-52637"
+        ],
+        "de": [
+          "gruppenleiter-in-stadt-zuerich-zurigo-52637"
         ]
       },
       "firstSeenAt": "2026-12-22T10:16:50.571Z",
@@ -24973,7 +25089,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T18:31:00.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-ce017edd3733",
@@ -24981,7 +25098,7 @@
       "slugByLocale": {
         "it": "editor-specializzato-stadt-zurich-zurich",
         "en": "specialist-editor-stadt-zurich-zurich",
-        "de": "fachbearbeiter-in-stadt-zuerich-zurigo-52545",
+        "de": "fachbearbeiter-in-stadt-zurich-zurich",
         "fr": "redacteur-specialise-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -25041,6 +25158,9 @@
         ],
         "fr": [
           "fachbearbeiter-in-stadt-zuerich-zurigo-52545"
+        ],
+        "de": [
+          "fachbearbeiter-in-stadt-zuerich-zurigo-52545"
         ]
       },
       "firstSeenAt": "2026-12-22T10:16:50.571Z",
@@ -25067,7 +25187,7 @@
       "slugByLocale": {
         "it": "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich-f98ab63e74",
         "en": "specialist-child-care-efz-stadt-zurich-zurich",
-        "de": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52687",
+        "de": "fachperson-betreuung-kinder-efz-stadt-zurich-zurich",
         "fr": "soins-specialises-pour-enfants-efz-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -25129,7 +25249,8 @@
           "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52687"
         ],
         "de": [
-          "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich"
+          "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich",
+          "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52687"
         ],
         "fr": [
           "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich",
@@ -25152,7 +25273,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T18:31:00.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-d484509d67d0",
@@ -25160,7 +25282,7 @@
       "slugByLocale": {
         "it": "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich-3adf4dc7bf",
         "en": "specialist-child-care-efz-stadt-zurich-zurich",
-        "de": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52689",
+        "de": "fachperson-betreuung-kinder-efz-stadt-zurich-zurich",
         "fr": "soins-specialises-pour-enfants-efz-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -25222,7 +25344,8 @@
           "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52689"
         ],
         "de": [
-          "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich"
+          "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich",
+          "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52689"
         ],
         "fr": [
           "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich",
@@ -25245,7 +25368,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T18:31:00.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-702b66031554",
@@ -25253,7 +25377,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-assistenza-sociale-e-protezione-degli-adulti-stadt-zurich-zurich",
         "en": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich-dnyy0f",
-        "de": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zuerich-zurigo-52693",
+        "de": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich",
         "fr": "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich-dnyy0f"
       },
       "company": "Stadt Zürich",
@@ -25304,7 +25428,10 @@
       "previousSlugs": [
         "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich-1e2ffb3613",
         "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zuerich-zurigo-52693",
-        "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich"
+        "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich",
+        "assistente-sociale-assistenza-sociale-e-protezione-degli-adulti-stadt-zurich-zurich",
+        "social-worker-social-welfare-adult-protection-stadt-zurich-zurich",
+        "assistant-e-social-e-aide-sociale-et-protection-des-adultes-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -25316,18 +25443,20 @@
           "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich-1e2ffb3613",
           "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zuerich-zurigo-52693",
           "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich",
-          "assistente-sociale-assistenza-sociale-e-protezione-degli-adulti-stadt-zurich-zurich"
+          "assistente-sociale-assistenza-sociale-e-protezione-degli-adulti-stadt-zurich-zurich",
+          "social-worker-social-welfare-adult-protection-stadt-zurich-zurich"
         ],
         "de": [
           "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich-1e2ffb3613",
-          "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich",
-          "assistente-sociale-assistenza-sociale-e-protezione-degli-adulti-stadt-zurich-zurich"
+          "assistente-sociale-assistenza-sociale-e-protezione-degli-adulti-stadt-zurich-zurich",
+          "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zuerich-zurigo-52693"
         ],
         "fr": [
           "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich-1e2ffb3613",
           "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zuerich-zurigo-52693",
           "sozialarbeiter-in-sozialhilfe-erwachsenenschutz-stadt-zurich-zurich",
-          "assistente-sociale-assistenza-sociale-e-protezione-degli-adulti-stadt-zurich-zurich"
+          "assistente-sociale-assistenza-sociale-e-protezione-degli-adulti-stadt-zurich-zurich",
+          "assistant-e-social-e-aide-sociale-et-protection-des-adultes-stadt-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-09-19T23:10:09.897Z",
@@ -25354,7 +25483,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-per-l-assistenza-sociale-e-la-tutela-dei-minori-stadt-zurich-zurich",
         "en": "social-worker-for-social-welfare-and-child-protection-stadt-zurich-zurich",
-        "de": "sozialarbeiter-in-sozialhilfe-und-kindesschutz-stadt-zuerich-zurigo-52694",
+        "de": "sozialarbeiter-in-sozialhilfe-und-kindesschutz-stadt-zurich-zurich",
         "fr": "assistant-e-social-e-aide-sociale-et-protection-de-l-enfance-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -25416,7 +25545,8 @@
           "sozialarbeiter-in-sozialhilfe-und-kindesschutz-stadt-zuerich-zurigo-52694"
         ],
         "de": [
-          "sozialarbeiter-in-sozialhilfe-e-kindesschutz-stadt-zurich"
+          "sozialarbeiter-in-sozialhilfe-e-kindesschutz-stadt-zurich",
+          "sozialarbeiter-in-sozialhilfe-und-kindesschutz-stadt-zuerich-zurigo-52694"
         ],
         "fr": [
           "sozialarbeiter-in-sozialhilfe-e-kindesschutz-stadt-zurich",
@@ -25527,7 +25657,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.344Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-5f63689478ec",
@@ -25805,7 +25936,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.344Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-bc8d4a038700",
@@ -25895,7 +26027,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T18:31:00.344Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-d6676a493848",
@@ -26466,7 +26599,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.343Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-3beabda7a7a2",
@@ -26564,7 +26698,7 @@
       "slugByLocale": {
         "it": "responsabile-del-caso-dipartimento-delle-licenze-commerciali-stadt-zurich-zurich",
         "en": "case-officer-trade-licensing-department-stadt-zurich-zurich",
-        "de": "sachbearbeiter-in-fachbereich-bewilligung-gewerbe-stadt-zuerich-zurigo-52703",
+        "de": "sachbearbeiter-in-fachbereich-bewilligung-gewerbe-stadt-zurich-zurich",
         "fr": "agent-de-cas-departement-des-licences-commerciales-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -26626,7 +26760,7 @@
           "sachbearbeiter-in-fachbereich-bewilligung-gewerbe-stadt-zurich-zurich"
         ],
         "de": [
-          "sachbearbeiter-in-fachbereich-bewilligung-gewerbe-stadt-zurich-zurich"
+          "sachbearbeiter-in-fachbereich-bewilligung-gewerbe-stadt-zuerich-zurigo-52703"
         ],
         "fr": [
           "sachbearbeiter-in-fachbereich-bewilligung-gewerbe-stadt-zuerich-zurigo-52703",
@@ -26657,7 +26791,7 @@
       "slugByLocale": {
         "it": "consulente-per-l-amministrazione-digitale-stadt-zurich-zurich",
         "en": "digital-administration-consultant-stadt-zurich-zurich",
-        "de": "berater-in-digitale-verwaltung-stadt-zuerich-zurigo-52709",
+        "de": "berater-in-digitale-verwaltung-stadt-zurich-zurich",
         "fr": "consultant-en-administration-numerique-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -26717,6 +26851,9 @@
         ],
         "fr": [
           "berater-in-digitale-verwaltung-stadt-zuerich-zurigo-52709"
+        ],
+        "de": [
+          "berater-in-digitale-verwaltung-stadt-zuerich-zurigo-52709"
         ]
       },
       "firstSeenAt": "2026-12-23T17:02:16.668Z",
@@ -26743,7 +26880,7 @@
       "slugByLocale": {
         "it": "team-leader-ufficio-e-infrastruttura-operativa-stadt-zurich-zurich",
         "en": "team-leader-office-and-operational-infrastructure-stadt-zurich-zurich",
-        "de": "teamleiter-in-buro-und-betriebsinfrastruktur-stadt-zuerich-zurigo-52704",
+        "de": "teamleiter-in-buro-und-betriebsinfrastruktur-stadt-zurich-zurich",
         "fr": "bureau-de-chef-d-equipe-et-infrastructure-operationnelle-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -26807,7 +26944,8 @@
           "teamleiter-in-buro-und-betriebsinfrastruktur-stadt-zurich-zurich"
         ],
         "de": [
-          "teamleiter-in-buro-e-betriebsinfrastruktur-stadt-zurich"
+          "teamleiter-in-buro-e-betriebsinfrastruktur-stadt-zurich",
+          "teamleiter-in-buro-und-betriebsinfrastruktur-stadt-zuerich-zurigo-52704"
         ],
         "fr": [
           "teamleiter-in-buro-e-betriebsinfrastruktur-stadt-zurich",
@@ -26839,7 +26977,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-nella-protezione-dell-infanzia-stadt-zurich-zurich",
         "en": "social-worker-in-child-protection-stadt-zurich-zurich",
-        "de": "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52700",
+        "de": "sozialarbeiter-in-kindesschutz-stadt-zurich-zurich",
         "fr": "travailleur-social-en-protection-de-l-enfance-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -26899,6 +27037,9 @@
         ],
         "fr": [
           "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52700"
+        ],
+        "de": [
+          "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52700"
         ]
       },
       "firstSeenAt": "2026-12-23T17:02:16.668Z",
@@ -26925,7 +27066,7 @@
       "slugByLocale": {
         "it": "archiviazione-associata-di-ricerca-stadt-zurich-zurich",
         "en": "research-associate-archiving-stadt-zurich-zurich",
-        "de": "wissenschaftliche-r-mitarbeiter-in-archivierung-stadt-zuerich-zurigo-52701",
+        "de": "wissenschaftliche-r-mitarbeiter-in-archivierung-stadt-zurich-zurich",
         "fr": "archivage-associe-de-recherche-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -26989,7 +27130,8 @@
           "wissenschaftliche-r-mitarbeiter-in-archivierung-stadt-zurich-zurich"
         ],
         "de": [
-          "wissenschaftliche-r-collaboratore-trice-in-archivierung-stadt-zurich"
+          "wissenschaftliche-r-collaboratore-trice-in-archivierung-stadt-zurich",
+          "wissenschaftliche-r-mitarbeiter-in-archivierung-stadt-zuerich-zurigo-52701"
         ],
         "fr": [
           "wissenschaftliche-r-collaboratore-trice-in-archivierung-stadt-zurich",
@@ -27021,7 +27163,7 @@
       "slugByLocale": {
         "it": "capo-dipartimento-isr-stadt-zurich-zurich",
         "en": "head-of-department-isr-stadt-zurich-zurich",
-        "de": "fachbereichsleiter-in-isr-stadt-zuerich-zurigo-52708",
+        "de": "fachbereichsleiter-in-isr-stadt-zurich-zurich",
         "fr": "chef-de-departement-isr-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -27083,7 +27225,7 @@
           "fachbereichsleiter-in-isr-stadt-zurich-zurich"
         ],
         "de": [
-          "fachbereichsleiter-in-isr-stadt-zurich-zurich"
+          "fachbereichsleiter-in-isr-stadt-zuerich-zurigo-52708"
         ],
         "fr": [
           "fachbereichsleiter-in-isr-stadt-zuerich-zurigo-52708",
@@ -27114,7 +27256,7 @@
       "slugByLocale": {
         "it": "senior-project-manager-stadt-zurich-zurich",
         "en": "senior-project-manager-stadt-zurich-zurich",
-        "de": "senior-projektleiter-in-stadt-zuerich-zurigo-52710",
+        "de": "senior-projektleiter-in-stadt-zurich-zurich",
         "fr": "chef-de-projet-senior-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -27176,7 +27318,8 @@
           "senior-projektleiter-in-stadt-zuerich-zurigo-52710"
         ],
         "de": [
-          "senior-projektleiter-in-stadt-zurich"
+          "senior-projektleiter-in-stadt-zurich",
+          "senior-projektleiter-in-stadt-zuerich-zurigo-52710"
         ],
         "fr": [
           "senior-projektleiter-in-stadt-zurich",
@@ -27199,7 +27342,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T18:31:00.343Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-9dd7a07dc9a9",
@@ -27207,7 +27351,7 @@
       "slugByLocale": {
         "it": "istruttore-di-corsi-di-danza-nello-sport-scolastico-volontario-stadt-zurich-zurich",
         "en": "dance-course-instructor-in-voluntary-school-sports-stadt-zurich-zurich",
-        "de": "tanzkursleiter-in-im-freiwilligen-schulsport-stadt-zuerich-zurigo-52712",
+        "de": "tanzkursleiter-in-im-freiwilligen-schulsport-stadt-zurich-zurich",
         "fr": "instructeur-de-cours-de-danse-en-sports-scolaires-benevoles-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -27266,6 +27410,9 @@
           "tanzkursleiter-in-im-freiwilligen-schulsport-stadt-zuerich-zurigo-52712"
         ],
         "fr": [
+          "tanzkursleiter-in-im-freiwilligen-schulsport-stadt-zuerich-zurigo-52712"
+        ],
+        "de": [
           "tanzkursleiter-in-im-freiwilligen-schulsport-stadt-zuerich-zurigo-52712"
         ]
       },
@@ -27374,7 +27521,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.342Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-c9ee943891a3",
@@ -27953,7 +28101,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T18:31:00.341Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-6e4a075df91e",
@@ -28779,7 +28928,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.340Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-4de499245608",
@@ -29016,7 +29166,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.340Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-7aadf973320c",
@@ -29122,7 +29273,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.340Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-acb5576b08d6",
@@ -29320,7 +29472,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.340Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-6c0b0c8ce1b9",
@@ -29812,7 +29965,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.338Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-78e546819cef",
@@ -29992,7 +30146,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-25T18:31:00.338Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stadt-zuerich-e7f5ebc7c209",
@@ -30738,7 +30893,7 @@
       "slugByLocale": {
         "it": "assistente-scolastico-scuola-apfelbaum-stadt-zurich-zurich",
         "en": "school-assistant-school-apfelbaum-stadt-zurich-zurich",
-        "de": "schulassistenz-schule-apfelbaum-stadt-zuerich-zurigo-52677",
+        "de": "schulassistenz-schule-apfelbaum-stadt-zurich-zurich",
         "fr": "assistant-de-l-ecole-apfelbaum-de-l-ecole-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -30798,6 +30953,9 @@
         ],
         "fr": [
           "schulassistenz-schule-apfelbaum-stadt-zuerich-zurigo-52677"
+        ],
+        "de": [
+          "schulassistenz-schule-apfelbaum-stadt-zuerich-zurigo-52677"
         ]
       },
       "firstSeenAt": "2026-12-21T21:16:54.063Z",
@@ -30818,7 +30976,8 @@
       "validThrough": "2027-03-21T23:30:18.054Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T18:31:00.456Z"
+      "crawlerMissAt": "2026-12-26T18:31:00.456Z",
+      "needsRetranslation": true
     }
   ]
 }

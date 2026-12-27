@@ -1,6 +1,6 @@
 {
   "crawlerKey": "recruitingapp-1154",
-  "assembledAt": "2026-12-27T10:44:42.822Z",
+  "assembledAt": "2026-12-27T11:54:20.749Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -625,7 +625,7 @@
       "slugByLocale": {
         "it": "consulente-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen-0da17c3d6c",
         "en": "private-customer-advisor-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "de": "berater-in-privatkunden-80-100-recruitingapp-1154-ch",
+        "de": "berater-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "fr": "conseiller-ere-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -671,7 +671,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "berater-in-privatkunden-80-100-recruitingapp-1154-ch-2",
-        "consulente-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+        "consulente-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+        "berater-in-privatkunden-80-100-recruitingapp-1154-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -684,7 +685,8 @@
         ],
         "de": [
           "consulente-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-          "berater-in-privatkunden-80-100-recruitingapp-1154-ch-2"
+          "berater-in-privatkunden-80-100-recruitingapp-1154-ch-2",
+          "berater-in-privatkunden-80-100-recruitingapp-1154-ch"
         ],
         "fr": [
           "consulente-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
@@ -894,7 +896,7 @@
       "slugByLocale": {
         "it": "specialista-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "en": "private-client-specialist-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "de": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
+        "de": "fachspezialist-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "fr": "specialiste-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -946,6 +948,9 @@
           "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
         ],
         "fr": [
+          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "de": [
           "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
         ]
       },
@@ -1153,10 +1158,10 @@
     },
     {
       "id": "recruitingapp-1154-baad5e3d6ec4",
-      "slug": "studentische-r-collaboratore-trice-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9-monate-sgkb-bewerbermanagement-stellen-st-gallen",
+      "slug": "collaboratore-trice-studentesco-a-nell-architettura-it-centrale-30-50-a-tempo-determinato-per-6-9-mesi-sgkb-bewerbermanagement-stellen-st-gallen",
       "slugByLocale": {
         "de": "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9",
-        "it": "studentische-r-collaboratore-trice-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9-monate-sgkb-bewerbermanagement-stellen-st-gallen",
+        "it": "collaboratore-trice-studentesco-a-nell-architettura-it-centrale-30-50-a-tempo-determinato-per-6-9-mesi-sgkb-bewerbermanagement-stellen-st-gallen",
         "en": "student-assistant-in-central-it-architecture-30-50-fixed-term-for-6-9-months-sgkb-bewerbermanagement-stellen-st-gallen",
         "fr": "etudiant-e-collaborateur-rice-au-sein-de-l-architecture-informatique-centrale-30-50-pour-une-duree-determinee-de-6-9"
       },
@@ -1204,17 +1209,24 @@
       "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
-          "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9"
+          "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9",
+          "studentische-r-collaboratore-trice-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9-monate-sgkb-bewerbermanagement-stellen-st-gallen"
         ],
         "en": [
-          "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9"
+          "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9",
+          "studentische-r-collaboratore-trice-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9-monate-sgkb-bewerbermanagement-stellen-st-gallen"
         ],
         "fr": [
-          "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9"
+          "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9",
+          "studentische-r-collaboratore-trice-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9-monate-sgkb-bewerbermanagement-stellen-st-gallen"
+        ],
+        "de": [
+          "studentische-r-collaboratore-trice-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9-monate-sgkb-bewerbermanagement-stellen-st-gallen"
         ]
       },
       "previousSlugs": [
-        "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9"
+        "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9",
+        "studentische-r-collaboratore-trice-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9-monate-sgkb-bewerbermanagement-stellen-st-gallen"
       ],
       "salaryMin": 35800,
       "salaryMax": 61800,
@@ -1589,7 +1601,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://recruitingapp-1154.umantis.com/vacancies/3817/description/1",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T19:38:17.609Z"
+      "crawlerMissAt": "2026-12-26T19:38:17.609Z",
+      "needsRetranslation": true
     },
     {
       "id": "recruitingapp-1154-6486ed8038c6",
@@ -1852,7 +1865,8 @@
       "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://recruitingapp-1154.umantis.com/vacancies/3825/description/1",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T19:38:17.609Z"
+      "crawlerMissAt": "2026-12-26T19:38:17.609Z",
+      "needsRetranslation": true
     },
     {
       "id": "recruitingapp-1154-341ba52713ce",

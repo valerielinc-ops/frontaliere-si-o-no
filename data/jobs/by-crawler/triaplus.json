@@ -1,6 +1,6 @@
 {
   "crawlerKey": "triaplus",
-  "assembledAt": "2026-12-26T21:26:51.889Z",
+  "assembledAt": "2026-12-27T11:57:43.711Z",
   "runId": "179831881829971980",
   "jobs": [
     {
@@ -88,7 +88,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:26:42.472Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-e5579e5d579c",
@@ -173,7 +174,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:26:41.780Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-c500bf0db7c0",
@@ -258,7 +260,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:26:40.072Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-7110ecc670e3",
@@ -978,7 +981,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:26:34.115Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-1a38c2c92214",
@@ -1654,7 +1658,7 @@
       "slugByLocale": {
         "it": "cappellano-m-f-d-triaplus-ag-oberwil",
         "en": "chaplain-m-f-d-triaplus-ag-oberwil",
-        "de": "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d",
+        "de": "seelsorgerin-w-m-d-triaplus-ag-oberwil",
         "fr": "aumonier-h-f-d-triaplus-ag-oberwil"
       },
       "company": "Triaplus AG",
@@ -1699,8 +1703,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d",
-        "seelsorgerin-w-m-d-triaplus-ag-oberwil"
+        "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1710,7 +1713,7 @@
           "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"
         ],
         "de": [
-          "seelsorgerin-w-m-d-triaplus-ag-oberwil"
+          "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"
         ],
         "fr": [
           "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"
@@ -1733,7 +1736,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:26:28.495Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-c98a95ca64ea",

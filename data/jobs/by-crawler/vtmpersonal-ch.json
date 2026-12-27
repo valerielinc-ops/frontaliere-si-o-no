@@ -1,6 +1,6 @@
 {
   "crawlerKey": "vtmpersonal-ch",
-  "assembledAt": "2026-12-27T09:59:54.549Z",
+  "assembledAt": "2026-12-27T11:58:34.763Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -87,7 +87,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.173Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vtmpersonal-ch-d288f908e6a8",
@@ -259,7 +260,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.173Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vtmpersonal-ch-ceba523acb95",
@@ -267,7 +269,7 @@
       "slugByLocale": {
         "it": "isoleur-100-m-f-montaggio-isolamento-termico-vtm-dienstleistung-ag-4852-rothrist",
         "en": "isoleur-100-m-f-assembly-ventilation-insulation-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "isoleur-100-m-w-montage-luftungsdammungen-4852-rothrist-vtmpersonal-ch-ch",
+        "de": "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist",
         "fr": "isoleur-100-h-f-isolation-par-ventilation-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -326,7 +328,7 @@
           "isoleur-100-m-w-montage-luftungsdammungen-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "de": [
-          "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist"
+          "isoleur-100-m-w-montage-luftungsdammungen-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "fr": [
           "isoleur-100-m-w-montage-luftungsdammungen-vtm-dienstleistung-ag-rothrist",
@@ -439,7 +441,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.172Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vtmpersonal-ch-d056fbd572aa",
@@ -716,7 +719,7 @@
       "slugByLocale": {
         "it": "lattoniere-isolatore-afc-100-m-f-montaggio-industria-vtm-dienstleistung-ag-4852-rothrist",
         "en": "efz-100-m-f-assembly-industry-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "isolierspengler-efz-100-m-w-montage-industrie-4852-rothrist-vtmpersonal-ch-ch",
+        "de": "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist",
         "fr": "efz-100-h-f-assemblage-industrie-vtm-dienstleistung-ag-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -775,7 +778,7 @@
           "isolierspengler-efz-100-m-w-montage-industrie-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "de": [
-          "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist"
+          "isolierspengler-efz-100-m-w-montage-industrie-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "fr": [
           "isolierspengler-efz-100-m-w-montage-industrie-vtm-dienstleistung-ag-rothrist",
@@ -798,7 +801,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vtmpersonal-ch-d39ed6872880",
@@ -889,7 +893,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vtmpersonal-ch-b2de0ae72cdb",
@@ -1064,7 +1069,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vtmpersonal-ch-5eef2b9ea7f8",
@@ -1244,7 +1250,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.170Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vtmpersonal-ch-f45f38a32a95",
@@ -1252,7 +1259,7 @@
       "slugByLocale": {
         "it": "montaggio-isoleur-tecnologia-domestica-100-m-f-vtm-dienstleistung-ag-4852-rothrist",
         "en": "isoleur-assembly-house-technology-100-m-f-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch",
+        "de": "isoleur-montage-haustechnik-100-m-w-vtm-dienstleistung-ag-rothrist",
         "fr": "montage-isoleur-technologie-maison-100-h-f-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1298,8 +1305,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch",
-        "isoleur-montage-haustechnik-100-m-w-vtm-dienstleistung-ag-rothrist"
+        "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1309,7 +1315,7 @@
           "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "de": [
-          "isoleur-montage-haustechnik-100-m-w-vtm-dienstleistung-ag-rothrist"
+          "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "fr": [
           "isoleur-montage-haustechnik-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
@@ -1331,7 +1337,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.170Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vtmpersonal-ch-5160b674ad96",
@@ -1425,7 +1432,7 @@
       "slugByLocale": {
         "it": "professionisti-70-100-m-f-vtm-dienstleistung-ag-4852-rothrist",
         "en": "care-professionals-70-100-m-f-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "pflegefachpersonen-70-100-m-w-4852-rothrist-vtmpersonal-ch-ch",
+        "de": "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist",
         "fr": "professionnels-de-soins-70-100-h-f-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1484,7 +1491,7 @@
           "pflegefachpersonen-70-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "de": [
-          "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist"
+          "pflegefachpersonen-70-100-m-w-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "fr": [
           "pflegefachpersonen-70-100-m-w-vtm-dienstleistung-ag-rothrist",
@@ -1515,7 +1522,7 @@
       "slugByLocale": {
         "it": "agente-di-fieldsale-m-f-100-vtm-dienstleistung-ag-4852-rothrist",
         "en": "fieldsale-agent-m-f-100-vtm-dienstleistung-ag-4852-rothrist",
-        "de": "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch",
+        "de": "fieldsales-agent-m-w-100-vtm-dienstleistung-ag-rothrist",
         "fr": "agent-de-vente-sur-le-terrain-h-f-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1561,8 +1568,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch",
-        "fieldsales-agent-m-w-100-vtm-dienstleistung-ag-rothrist"
+        "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1572,7 +1578,7 @@
           "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "de": [
-          "fieldsales-agent-m-w-100-vtm-dienstleistung-ag-rothrist"
+          "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "fr": [
           "fieldsales-agent-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
@@ -1685,7 +1691,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.167Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "vtmpersonal-ch-210747dbd705",
@@ -1693,7 +1700,7 @@
       "slugByLocale": {
         "it": "plaster-dry-builder-m-f-100-vtm-dienstleistung-ag-4852-rothrist",
         "en": "plaster-dry-builder-m-f-100-vtm-dienstleistung-ag-rothrist",
-        "de": "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch",
+        "de": "gipser-trockenbauer-m-w-100-vtm-dienstleistung-ag-rothrist",
         "fr": "constructeur-de-plaques-dry-h-f-100-vtm-dienstleistung-ag-4852-rothrist"
       },
       "company": "VTM Dienstleistung AG",
@@ -1739,8 +1746,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch",
-        "gipser-trockenbauer-m-w-100-vtm-dienstleistung-ag-rothrist"
+        "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1750,7 +1756,7 @@
           "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "de": [
-          "gipser-trockenbauer-m-w-100-vtm-dienstleistung-ag-rothrist"
+          "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
         ],
         "fr": [
           "gipser-trockenbauer-m-w-100-4852-rothrist-vtmpersonal-ch-ch"
@@ -1772,7 +1778,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T09:59:41.165Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

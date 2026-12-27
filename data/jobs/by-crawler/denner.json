@@ -1,6 +1,6 @@
 {
   "crawlerKey": "denner",
-  "assembledAt": "2026-12-27T09:53:10.960Z",
+  "assembledAt": "2026-12-27T11:46:58.789Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -416,7 +416,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:41.998Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-bcb350c0ad8c",
@@ -621,7 +622,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:41.994Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-b04870f51a4d",
@@ -1652,7 +1654,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:41.499Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-d88042b8f032",
@@ -1760,7 +1763,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:41.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-1ecc80ff026a",
@@ -2209,7 +2213,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:41.129Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-65de65d0f95a",
@@ -7620,7 +7625,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:38.248Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-0f13c61b036b",
@@ -7943,7 +7949,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:38.084Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-5e5dce6a469d",
@@ -8062,7 +8069,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:37.878Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-5c0d83687252",
@@ -9229,7 +9237,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-con-retribuzione-oraria-denner-kirchberg",
         "en": "hourly-paid-salesperson-denner-kirchberg",
-        "de": "verkaufer-in-im-stundenlohn-denner",
+        "de": "verkaufer-in-im-stundenlohn-denner-kirchberg",
         "fr": "vendeur-se-paye-e-a-l-heure-denner-kirchberg"
       },
       "company": "Denner",
@@ -9297,7 +9305,7 @@
           "verkaufer-in-im-stundenlohn-denner"
         ],
         "de": [
-          "verkaufer-in-im-stundenlohn-denner-kirchberg"
+          "verkaufer-in-im-stundenlohn-denner"
         ],
         "fr": [
           "verkaufer-in-im-stundenlohn-denner-kirchberg",
@@ -9661,7 +9669,7 @@
       "slugByLocale": {
         "it": "assistente-alla-direzione-di-filiale-denner-berg",
         "en": "assistant-branch-manager-denner-berg",
-        "de": "assistent-in-filialleitung-denner",
+        "de": "assistent-in-filialleitung-denner-berg",
         "fr": "assistant-e-a-la-direction-d-agence-denner-berg"
       },
       "company": "Denner",
@@ -9718,8 +9726,7 @@
       "postingDateSource": "unknown",
       "previousSlugs": [
         "assistent-in-filialleitung-denner",
-        "assistent-in-filialleitung-denner-4",
-        "assistent-in-filialleitung-denner-berg"
+        "assistent-in-filialleitung-denner-4"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -9731,7 +9738,7 @@
           "assistent-in-filialleitung-denner"
         ],
         "de": [
-          "assistent-in-filialleitung-denner-berg"
+          "assistent-in-filialleitung-denner"
         ],
         "fr": [
           "assistent-in-filialleitung-denner-4",
@@ -9964,7 +9971,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:36.897Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-0587e02ac86f",
@@ -10167,7 +10175,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T09:52:36.892Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-491b0418c963",
@@ -10269,7 +10278,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:36.724Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "company-wwdtv1",
@@ -14032,7 +14042,7 @@
       "slugByLocale": {
         "it": "venditore-denner-kirchberg",
         "en": "shop-assistant-denner-kirchberg",
-        "de": "verkaufer-in-denner",
+        "de": "verkaufer-in-denner-kirchberg",
         "fr": "vendeur-denner-kirchberg"
       },
       "company": "Denner",
@@ -14119,7 +14129,7 @@
           "verkaufer-in-denner"
         ],
         "de": [
-          "verkaufer-in-denner-kirchberg"
+          "verkaufer-in-denner"
         ],
         "fr": [
           "verkaufer-in-denner-kirchberg",
@@ -14142,7 +14152,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:35.048Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-b65a196aaf79",
@@ -14363,7 +14374,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:34.844Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-29240f893274",
@@ -14589,7 +14601,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:34.687Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-eaf92c7e2352",
@@ -16453,7 +16466,7 @@
       "slugByLocale": {
         "it": "vice-responsabile-di-filiale-denner-kirchberg",
         "en": "deputy-branch-manager-denner-kirchberg",
-        "de": "stv-filialleiter-in-denner",
+        "de": "stv-filialleiter-in-denner-kirchberg",
         "fr": "adjoint-e-au-poste-de-responsable-de-succursale-denner-kirchberg"
       },
       "company": "Denner",
@@ -16535,11 +16548,11 @@
           "directeur-adjoint-de-la-succursale-denner-kirchberg"
         ],
         "de": [
-          "stv-filialleiter-in-denner-kirchberg",
           "stv-filialleiter-in-denner-2",
           "responsable-adjoint-e-de-succursale-denner-kirchberg",
           "vice-direttore-di-filiale-denner-kirchberg",
-          "directeur-adjoint-de-la-succursale-denner-kirchberg"
+          "directeur-adjoint-de-la-succursale-denner-kirchberg",
+          "stv-filialleiter-in-denner"
         ],
         "fr": [
           "stv-filialleiter-in-denner",
@@ -19872,7 +19885,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:32.329Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-487e0b2e1d49",
@@ -20183,7 +20197,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:32.084Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-be4882824caf",
@@ -20302,7 +20317,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:32.081Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-1c235706b279",
@@ -20747,7 +20763,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:31.910Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-9d9ac7459f42",
@@ -20961,7 +20978,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:31.761Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-c1c8a410a4e9",
@@ -21411,7 +21429,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:31.611Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-6d4b20488901",
@@ -21520,7 +21539,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:31.609Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-cdfd6cc48b6b",
@@ -24658,7 +24678,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:29.669Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-459db46ed8ac",
@@ -26809,7 +26830,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:28.299Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-edc7d7646ed8",
@@ -27014,7 +27036,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T09:52:28.128Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-7aea69c98370",
@@ -27877,7 +27900,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:27.734Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-2585a98901d2",
@@ -28093,7 +28117,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:27.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-fd63d6e06caa",
@@ -28295,7 +28320,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T09:52:27.349Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "denner-c109ea5efbc6",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "livit",
-  "assembledAt": "2026-12-27T09:58:57.944Z",
+  "assembledAt": "2026-12-27T11:51:36.318Z",
   "runId": "179836201829972700",
   "jobs": [
     {
@@ -258,7 +258,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T09:54:14.038Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "livit-fc037459acd4",
@@ -447,8 +448,8 @@
       "slugByLocale": {
         "de": "teamleiter-in-bewirtschaftung-livit-zurich",
         "it": "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich-2415126d6e",
-        "en": "teamleiter-in-bewirtschaftung-livit-zurich",
-        "fr": "teamleiter-in-bewirtschaftung-livit-zurich"
+        "en": "property-management-team-leader-livit-ag-zurich",
+        "fr": "responsable-d-equipe-de-gerance-immobiliere-livit-ag-zurich"
       },
       "company": "Livit AG",
       "companyKey": "livit",
@@ -499,13 +500,15 @@
           "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich"
         ],
         "en": [
-          "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich"
+          "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich",
+          "teamleiter-in-bewirtschaftung-livit-zurich"
         ],
         "de": [
           "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich"
         ],
         "fr": [
-          "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich"
+          "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich",
+          "teamleiter-in-bewirtschaftung-livit-zurich"
         ]
       },
       "previousSlugs": [
@@ -963,9 +966,9 @@
       "slug": "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich-310ac42997",
       "slugByLocale": {
         "it": "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich-310ac42997",
-        "en": "teamleiter-in-bewirtschaftung-livit-zurich",
+        "en": "property-management-team-leader-livit-ag-zurich",
         "de": "teamleiter-in-bewirtschaftung-livit-zurich",
-        "fr": "teamleiter-in-bewirtschaftung-livit-zurich"
+        "fr": "responsable-d-equipe-de-gerance-immobiliere-livit-ag-zurich"
       },
       "company": "Livit AG",
       "companyKey": "livit",
@@ -1020,13 +1023,15 @@
           "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich"
         ],
         "en": [
-          "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich"
+          "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich",
+          "teamleiter-in-bewirtschaftung-livit-zurich"
         ],
         "de": [
           "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich"
         ],
         "fr": [
-          "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich"
+          "responsabile-del-team-di-gestione-immobiliare-livit-ag-zurich",
+          "teamleiter-in-bewirtschaftung-livit-zurich"
         ]
       },
       "firstSeenAt": "2026-10-01T21:27:18.048Z",
