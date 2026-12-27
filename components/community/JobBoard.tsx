@@ -34,7 +34,7 @@ import {
  isListingInventoryJob,
  normalizeListingIdentity,
 } from '@/services/jobBoardInventory';
-import React, { startTransition, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, Suspense } from 'react';
+import React, { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, Suspense } from 'react';
 import { useSyncExternalStore } from 'react';
 import { lazyRetry } from '@/services/lazyRetry';
 import { resilientImport } from '@/services/resilientImport';
@@ -883,6 +883,8 @@ interface JobBoardFilterParams {
 }
 
 interface JobBoardProps {
+ /** Notifies a host once the first authoritative view has committed. */
+ onInitialContentReady?: () => void;
  /** The URL, or a list to put back, asks for what the static snapshot cannot show. */
  onBoardRequested?: () => void;
  /** The static snapshot of this page has given way to the board. */
@@ -2883,6 +2885,7 @@ function isUnifiedCheckoutStartTrigger(value: unknown): boolean {
 }
 
 const JobBoard: React.FC<JobBoardProps> = ({
+ onInitialContentReady,
  onBoardRequested,
  snapshotReleased = false,
  snapshotOwnsBody = false,
@@ -6753,6 +6756,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Asked for before the catalog landed: the first page would give the count,
  // the map and the menus of 50 jobs.
  || (snapshotReleased && fullLoadPending && !catalogLoadFailed);
+ const initialContentReadyRef = useRef(false);
+ useLayoutEffect(() => {
+  // Readiness is a notification. The listing snapshot changes ownership only
+  // through onBoardRequested or a dedicated control in App.
+  if (!onInitialContentReady
+    || initialContentReadyRef.current
+    || (deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved)
+    || jobsLoading
+    || fullLoadPending
+    || jobs.length === 0
+    || resultsResolving) return;
+  initialContentReadyRef.current = true;
+  onInitialContentReady();
+ }, [deferJobBoardCatalogUntilInteraction, fullLoadPending, jobBoardInteractionObserved, jobs.length, jobsLoading, onInitialContentReady, resultsResolving]);
+
  // The canonical unfiltered TI/aggregate listing has a deterministic first
  // viewport: its static fallback emits the shared latest-jobs limit. Reserve
  // that same footprint while the asset is pending so the cards and in-feed ad

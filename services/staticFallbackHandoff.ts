@@ -26,8 +26,8 @@
  * Pure DOM, no React: index.tsx owns the timing (after App has loaded, before
  * the crossfade reserve is measured).
  */
-import type { AppRoute, ParseResult } from '@/services/router';
-import type { ArticleSection } from '@/services/articleSections';
+import type { AppRoute, ParseResult } from './router';
+import type { ArticleSection } from './articleSections';
 
 export type StaticFallbackKind = 'article' | 'canton-topic' | 'job-board' | 'generic';
 
