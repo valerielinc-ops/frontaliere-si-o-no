@@ -207,7 +207,7 @@ describe('github-pages artifact resolve has exactly one implementation', () => {
     expect(offenders).toEqual([]);
     // And the walk-back itself, positively — the regex above only proves the
     // absence of the shape, not that this loop is still the one being read.
-    expect(codeOnly(ACTION_PATH)).toMatch(/while IFS=\$'\\t' read -r -u 9 cand created sha; do/);
+    expect(codeOnly(ACTION_PATH)).toMatch(/while IFS=\$'\\t' read -r -u 9 cand created sha source_run; do/);
     expect(codeOnly(ACTION_PATH)).toMatch(/done 9< "\$CANDS"/);
   });
 

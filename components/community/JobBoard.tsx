@@ -283,7 +283,7 @@ import Callout from '@/components/shared/Callout';
 import { SkeletonJobDetail, SkeletonJobBoard, SkeletonLine } from '@/components/shared/Skeletons';
 import { StaticOfferLinks, StaticPageView } from '@/components/shared/StaticPageFrame';
 import { useHeldApplyTap } from '@/hooks/useHeldApplyTap';
-import { dropHeldApplyTap } from '@/services/heldApplyTap';
+import { dropHeldApplyTap, HELD_APPLY_MAX_MS, showBusy } from '@/services/heldApplyTap';
 import { useExpiredJob, hasSeededExpiredData, seededJobMatchesSlug, type ExpiredJob } from '@/hooks/useExpiredJob';
 import { readClusterSearchSeed } from '@/services/clusterSearchSeed';
 import { useKillSwitches } from '@/hooks/useKillSwitches';
@@ -645,6 +645,10 @@ export interface JobListing {
  currency: 'CHF' | 'EUR';
  description: string;
  descriptionPreview?: string;
+ /** Stands for the preview in the compact catalogue (services/jobListGrouping.ts). */
+ descriptionGroup?: number;
+ /** A compact-catalogue row: `url` and `applyUrl` come with job-detail. */
+ addressInDetail?: boolean;
  descriptionByLocale?: Partial<Record<Locale, string>>;
  requirements: string[];
  requirementsByLocale?: Partial<Record<Locale, string[]>>;
@@ -747,8 +751,10 @@ function fetchJobDetail(jobId: string): Promise<Partial<JobListing>> {
  if (!jobDetailCache.has(jobId)) {
  const promise = fetchJobDetailData(jobId)
  .then((data: unknown) => {
- const detail = (data && typeof data === 'object' ? data : {}) as Partial<JobListing>;
- if (Object.keys(detail).length > 0) rememberInDetailCache(resolvedJobDetail, jobId, detail);
+ const found = (data && typeof data === 'object' ? data : {}) as Partial<JobListing>;
+ if (Object.keys(found).length === 0) return found;
+ const detail: Partial<JobListing> = { ...found, addressInDetail: false };
+ rememberInDetailCache(resolvedJobDetail, jobId, detail);
  return detail;
  })
  .catch(() => {
@@ -885,6 +891,8 @@ interface JobBoardProps {
  onBoardRequested?: () => void;
  /** The static snapshot of this page has given way to the board. */
  snapshotReleased?: boolean;
+ /** The static snapshot holds the page: the board is mounted under it, unseen. */
+ snapshotOwnsBody?: boolean;
  onPostJob?: () => void;
  initialJobSlug?: string;
  /** Query changes must also invalidate the memoized job-detail view. */
@@ -2882,6 +2890,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onInitialContentReady,
  onBoardRequested,
  snapshotReleased = false,
+ snapshotOwnsBody = false,
  onPostJob,
  initialJobSlug,
  locationSearch,
@@ -2900,7 +2909,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  userProfile = null,
  initialFilterCanton = null,
 }) => {
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const [locale] = useLocale();
  const { variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
  const killSwitches = useKillSwitches();
@@ -3122,6 +3131,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // the slug), so we ALSO suppress at render: while this is true a search/company
  // view shows the loading skeleton instead of the provisional count + cards.
  const [fullLoadPending, setFullLoadPending] = useState(true);
+ // The catalogue did not arrive: the first page stays, and `fullLoadPending`
+ // with it (its jobs are not the count), until the reader asks again.
+ const [catalogLoadFailed, setCatalogLoadFailed] = useState(false);
+ const [catalogAttempt, setCatalogAttempt] = useState(0);
  const [jobBoardInteractionObserved, setJobBoardInteractionObserved] = useState(false);
  // Read once: `innerWidth` forces a layout each time, here at every render.
  const [openedNarrow] = useState(() => typeof window !== 'undefined' && shouldWaitForJobBoardLcp(window.innerWidth));
@@ -3145,6 +3158,18 @@ const JobBoard: React.FC<JobBoardProps> = ({
  useEffect(() => {
   if (snapshotReleased) noteJobBoardInteraction();
  }, [snapshotReleased, noteJobBoardInteraction]);
+ // The national catalogue is megabytes: on a phone, while the static listing
+ // holds the page, whoever only reads it would pay for a board never shown.
+ const catalogAwaitsReader = snapshotOwnsBody && deferJobBoardCatalogUntilInteraction && !jobBoardInteractionObserved;
+ const catalogAwaitsReaderRef = useRef(catalogAwaitsReader);
+ const releaseCatalogDemandRef = useRef<(() => void) | null>(null);
+ // The running load is waiting for the reader: the jobs are the first page alone.
+ const [catalogHeld, setCatalogHeld] = useState(false);
+ // Through a ref: as a dependency of the load effect it would restart the load.
+ useEffect(() => {
+  catalogAwaitsReaderRef.current = catalogAwaitsReader;
+  if (!catalogAwaitsReader) releaseCatalogDemandRef.current?.();
+ }, [catalogAwaitsReader]);
  useEffect(() => {
   // Not the static snapshot: who scrolls or taps it is reading it, and putting
   // the board (another, shorter list) in its place lost where they were.
@@ -3631,15 +3656,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  // Popularity only changes the below-fold recommendation order. Require a
  // real interaction with the board as well as proximity to that section, so
- // the ~600 KB map is not fetched for a reader who only needs the first page.
+ // the map is not fetched for a reader who only needs the first page.
  useEffect(() => {
  if (!enablePersonalization || !jobBoardInteractionObserved) return;
+ // Another locale's slugs: never rank with them.
+ setPopularity(EMPTY_JOB_POPULARITY);
  let cancelled = false;
  let observer: IntersectionObserver | null = null;
  let idleHandle: number | null = null;
  let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
  const start = (): void => {
- loadJobPopularity()
+ loadJobPopularity(locale)
  .then((data) => {
  if (cancelled) return;
  // Keep the frozen empty map on a miss so memo deps stay stable.
@@ -3678,7 +3705,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (idleHandle !== null) w.cancelIdleCallback?.(idleHandle);
   if (fallbackTimer !== null) clearTimeout(fallbackTimer);
  };
- }, [enablePersonalization, jobBoardInteractionObserved]);
+ }, [enablePersonalization, jobBoardInteractionObserved, locale]);
 
  // Keep one previous-visit boundary stable across board remounts in this tab.
  // The snapshot expires 30 minutes after the last board mount. The existing
@@ -3791,6 +3818,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // deferred search keystroke (trackSearch refreshes behaviorData).
  const [scheduledPersonalScores, setScheduledPersonalScores] = useState<{
  scores: Map<JobListing, PersonalScore>;
+ /** The list these scores were computed on. */
+ jobs: typeof jobs;
  personalization: boolean;
  applicationIntent: boolean;
  } | null>(null);
@@ -3811,7 +3840,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    personalizationEnabled: enablePersonalization,
   },
  ), scores => startTransition(() => setScheduledPersonalScores({
-  scores, personalization: enablePersonalization, applicationIntent: enableApplicationIntentRanking,
+  scores, jobs, personalization: enablePersonalization, applicationIntent: enableApplicationIntentRanking,
  })));
  }, [enablePersonalization, enableApplicationIntentRanking, deferredBehaviorData, jobs, deferredUserProfile, deferredJobMatchProfile]);
  const matchedJobCount = useMemo(() => {
@@ -3836,12 +3865,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [enablePersonalization, enableApplicationIntentRanking, behaviorData]);
 
  // Analytics: track personalization state
+ // Matches counted on the first page alone, while the catalogue is held, are not
+ // the matches of the board. A cold start does not depend on it.
+ // The catalogue lands one render before its scores: until then the count is
+ // still the first page's.
+ const matchesAwaitCatalog = catalogHeld && (fullLoadPending || scheduledPersonalScores?.jobs !== jobs);
  useEffect(() => {
- if (!enablePersonalization || !behaviorData) return;
- if (isPersonalizationActive) {
+ if (!enablePersonalization || !behaviorData || !isPersonalizationActive || matchesAwaitCatalog) return;
  Analytics.trackSelectContent('personalization_active', 'job_board');
  Analytics.trackJobMatchImpression(matchedJobCount);
- } else if (behaviorData.viewedJobs.length === 0 && behaviorData.searches.length === 0) {
+ // Counted once on the catalogue: from here a new list is an ordinary one.
+ if (catalogHeld) setCatalogHeld(false);
+ }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount, matchesAwaitCatalog]);
+ useEffect(() => {
+ if (!enablePersonalization || !behaviorData || isPersonalizationActive) return;
+ if (behaviorData.viewedJobs.length === 0 && behaviorData.searches.length === 0) {
  Analytics.trackSelectContent('personalization_cold_start', 'job_board');
  }
  }, [enablePersonalization, isPersonalizationActive, behaviorData, matchedJobCount]);
@@ -4153,7 +4191,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   swisstopoAttribution: t('jobBoard.map.swisstopoAttribution'),
   commonsAttribution: t('jobBoard.map.commonsAttribution'),
   symbolSource: t('jobBoard.map.symbolSource'),
- }), [t]);
+ }), [t, translationRevision]);
  const buildSwissCityMapHref = useCallback((cantonCode: string, cityName: string) => (
   buildSwissCityMapRoute(cantonCode, cityName, locale)
  ), [locale]);
@@ -4295,6 +4333,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  let cancelCatalogBackgroundWait: (() => void) | null = null;
  // Fresh load for this locale/canton → the authoritative index is pending again.
  setFullLoadPending(true);
+ setCatalogLoadFailed(false);
+ setCatalogHeld(false);
 
  const waitForCatalogBackground = (): Promise<void> => new Promise((resolve) => {
   let settled = false;
@@ -4315,6 +4355,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
    cancelScheduled?.();
    finish();
   };
+ });
+ const waitForCatalogDemand = (): Promise<void> => new Promise((resolve) => {
+  setCatalogHeld(true);
+  releaseCatalogDemandRef.current = resolve;
+  cancelCatalogBackgroundWait = resolve;
  });
 
  /**
@@ -4337,17 +4382,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }
  };
 
- /** Legacy slim-index fallback (FRO-386). The full `jobs-{locale}.json`
-  * monolith tier was removed (its descriptions duplicated job-detail and are
-  * never needed for listing); the slim index is now the sole listing source. */
- const loadLegacyLocaleJobs = async (): Promise<JobListing[]> => {
- try {
- return await fetchAllJobs(locale) as unknown as JobListing[];
- } catch {
- // Retry once after a transient failure. The shared loader evicts rejections.
- return await fetchAllJobs(locale).catch(() => []) as unknown as JobListing[];
- }
- };
+ /** Legacy locale-wide fallback (FRO-386): the whole inventory. `fetchAllJobs`
+  * retries once by itself (compact catalogue, then slim index). */
+ const loadLegacyLocaleJobs = async (): Promise<JobListing[]> =>
+ await fetchAllJobs(locale) as unknown as JobListing[];
 
  const finalize = async (
   raw: ReadonlyArray<JobListing>,
@@ -4404,6 +4442,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const targetCanton = initialFilterCanton || getDefaultCantonForVisit();
  let deferAuthoritativeCommit = false;
  let fullLoadCommitQueued = false;
+ let catalogFailed = false;
 
  // Wrap the whole load so `fullLoadPending` clears once the authoritative
  // index settles via ANY exit (full shard, legacy fallback, empty-legacy
@@ -4437,7 +4476,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  await finalize(scopeJobsToCanton(firstPage, targetCanton));
  if (!cancelled) {
   deferAuthoritativeCommit = true;
-  await waitForCatalogBackground();
+  if (targetCanton === AGGREGATE_CANTON_CODE && catalogAwaitsReaderRef.current) await waitForCatalogDemand();
+  else await waitForCatalogBackground();
  }
  }
  }
@@ -4446,13 +4486,22 @@ const JobBoard: React.FC<JobBoardProps> = ({
  try {
  // The aggregate sentinel resolves to the complete locale index in the
  // service; a top-canton sample would disagree with the national SEO count.
- const shardJobs = await fetchJobsForCanton(targetCanton, locale);
+ let shardJobs: ReadonlyArray<unknown> = [];
+ try {
+ shardJobs = await fetchJobsForCanton(targetCanton, locale);
+ } catch (err: unknown) {
+ // The national inventory has had its one retry inside the service:
+ // asking again would only repeat a large download.
+ if (targetCanton === AGGREGATE_CANTON_CODE) throw err;
+ console.warn('Failed to load jobs from shards:', err);
+ reportCaughtError(err, 'jobBoard.loadJobs.shards');
+ }
 
- // Shards not yet deployed (every shard 404'd / empty) → legacy loader.
- // The legacy payload is the locale-wide monolith (~13 MB, all 26 cantons
- // mixed, TI-dominant). Without a post-filter the canton SERP degenerates
- // to a TI-biased listing — visible on every non-TI /cerca-lavoro-{canton}/
- // page until shards land. Aggregator keeps the full list.
+ // Shards not yet deployed (every shard 404'd / empty) or unreadable →
+ // legacy loader. The legacy payload is the locale-wide inventory (all 26
+ // cantons mixed, TI-dominant). Without a post-filter the canton SERP
+ // degenerates to a TI-biased listing — visible on every non-TI
+ // /cerca-lavoro-{canton}/ page until shards land. Aggregator keeps the full list.
  if (shardJobs.length === 0) {
  const legacy = await loadLegacyLocaleJobs();
  const legacyArr = Array.isArray(legacy) ? legacy : [];
@@ -4477,29 +4526,19 @@ const JobBoard: React.FC<JobBoardProps> = ({
  });
  fullLoadCommitQueued = deferAuthoritativeCommit;
  } catch (err: unknown) {
- // Service-level failure → try legacy path before giving up.
- console.warn('Failed to load jobs from shards:', err);
- reportCaughtError(err, 'jobBoard.loadJobs.shards');
- try {
- const legacy = await loadLegacyLocaleJobs();
- const legacyArr = Array.isArray(legacy) ? legacy : [];
- const isAggregate = targetCanton === AGGREGATE_CANTON_CODE;
- await finalize(
-  scopeJobsToCanton(legacyArr, targetCanton),
-  isAggregate ? undefined : legacyArr,
-  { deferCommit: deferAuthoritativeCommit, clearFullLoadPending: deferAuthoritativeCommit },
- );
- fullLoadCommitQueued = deferAuthoritativeCommit;
- } catch (legacyErr: unknown) {
- console.warn('Legacy locale-jobs fallback also failed:', legacyErr);
- reportCaughtError(legacyErr, 'jobBoard.loadJobs.legacy');
- if (!cancelled) setJobsLoading(false);
+ // Nothing to replace the first page with: an empty commit would wipe it.
+ console.warn('Failed to load the job catalogue:', err);
+ reportCaughtError(err, 'jobBoard.loadJobs.legacy');
+ if (!cancelled) {
+ catalogFailed = true;
+ setCatalogLoadFailed(true);
+ setJobsLoading(false);
  }
  }
  } finally {
  // Authoritative index settled (or failed) — the count is no longer
  // provisional, so search/company views can stop holding the skeleton.
- if (!cancelled && !fullLoadCommitQueued) {
+ if (!cancelled && !fullLoadCommitQueued && !catalogFailed) {
   const clearFullLoadPending = (): void => setFullLoadPending(false);
   if (deferAuthoritativeCommit) startTransition(clearFullLoadPending);
   else clearFullLoadPending();
@@ -4531,7 +4570,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  cancelled = true;
   cancelCatalogBackgroundWait?.();
  };
- }, [locale, initialFilterCanton]);
+ }, [locale, initialFilterCanton, catalogAttempt]);
 
  const categories: { value: JobCategory | 'all'; labelKey: string }[] = [
  { value: 'all', labelKey: 'jobBoard.filter.all' },
@@ -4742,7 +4781,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ...((sectorLabel || categoryLabel) ? { role: sectorLabel || categoryLabel } : {}),
    ...(place ? { place } : {}),
   };
- }, [selectedJob, initialFilterCanton, locale, locationSlugFilter, boardRouteAlertLocation, selectedLocation, uniqueLocalities, selectedCategory, selectedSector, t]);
+ }, [selectedJob, initialFilterCanton, locale, locationSlugFilter, boardRouteAlertLocation, selectedLocation, uniqueLocalities, selectedCategory, selectedSector, t, translationRevision]);
 
  // Profession landing links use `?alert=1`; query state is reliable even if
  // SPA boot has already discarded the URL hash. Queue the open request before
@@ -4871,7 +4910,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // resolution instead of leaving the body empty. See fetchJobDetailResilient.
  fetchJobDetailResilient(selectedJobId, selectedJobSlug).then((detail) => {
  if (Object.keys(detail).length === 0) return;
- setJobs((prev) => prev.map((j) => (j.id === selectedJobId ? { ...j, ...detail } : j)));
+ const merge = (prev: JobListing[]) => (prev.some((j) => j.id === selectedJobId)
+ ? prev.map((j) => (j.id === selectedJobId ? { ...j, ...detail } : j))
+ : prev);
+ setJobs(merge);
+ setUnscopedJobs(merge);
  }).catch(() => {
  // Silently ignore — slim data already shown, detail enrichment is best-effort
  }).finally(() => {
@@ -4889,7 +4932,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   syncQueryParamsToUrl(jobListUrlParams({ location: selectedLocation, dateRange: selectedDateRange, sort: sortMode }));
  }, [isJobDetailView, selectedLocation, selectedDateRange, sortMode]);
  const candidateProposalId = selectedJob ? candidateProposalIdFromSearch(locationSearch || '') : null;
- const candidateProposalJobPanel = selectedJob && candidateProposalId && (
+ const candidateProposalJobPanel = selectedJob && !selectedJob.addressInDetail && candidateProposalId && (
   <Suspense fallback={null}>
    <CandidateProposalJobPanel jobId={String(selectedJob.id)} jobUrl={selectedJob.applyUrl || selectedJob.url || ''} proposalId={candidateProposalId}
     user={authUser} authLoading={authLoading} onSignIn={onGoogleAuthRequired} />
@@ -5210,7 +5253,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // job-detail one-tap prompt already uses. The sector label is the next
  // strongest signal; free-text search remains the fallback.
  return categoryLabel || boardFilterAlertSectorLabel || searchQuery.trim();
- }, [boardFilterAlertSectorLabel, searchQuery, selectedCategory, t]);
+ }, [boardFilterAlertSectorLabel, searchQuery, selectedCategory, t, translationRevision]);
 
  // null = still checking (existing alerts / quota), false = hide, true = show.
  const [boardFilterAlertEligible, setBoardFilterAlertEligible] = useState<boolean | null>(null);
@@ -6130,7 +6173,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  useEffect(() => {
  if (!unseededSearchPipelineEnabled) return;
  if (crossLocaleFetchAttempted.current) return;
- if (jobsLoading) return;
+ if (jobsLoading || catalogLoadFailed) return;
  if (inCantonDerivation.pending || crossCantonDerivation.pending) return;
  // The zero below is only an answer once the index covers the corpus.
  if (searchIndexPending) return;
@@ -6203,7 +6246,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // never change when the index completes, so without this dep the effect
  // would not re-run and the fallback would never fire at all.
  searchIndexPending, fallbackSearchIndexPending,
- inCantonDerivation.pending, crossCantonDerivation.pending,
+ inCantonDerivation.pending, crossCantonDerivation.pending, catalogLoadFailed,
  ]);
 
  // Shared locale-wide pool loader (slim index). Used by BOTH the company-hub
@@ -6224,7 +6267,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // the empty-state. One-shot after settlement; cancellation re-arms the attempt.
  useEffect(() => {
  if (companyBroadenFetchAttempted.current) return;
- if (jobsLoading) return;
+ if (jobsLoading || catalogLoadFailed) return;
  if (inCantonDerivation.pending) return;
  if (!companySlugFilter) return;
  if (deferredSearchQuery.trim()) return; // search active → cross-locale tier owns the pool fetch
@@ -6256,7 +6299,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    cancelled = true;
    if (shouldRearmCancelledFetchAttempt(cancelled, attemptSettled)) companyBroadenFetchAttempted.current = false;
  };
- }, [companySlugFilter, deferredSearchQuery, jobsLoading, strictFilteredJobs.length, unscopedJobs.length, locale, loadUnscopedPool, inCantonDerivation.pending]);
+ }, [companySlugFilter, deferredSearchQuery, jobsLoading, strictFilteredJobs.length, unscopedJobs.length, locale, loadUnscopedPool, inCantonDerivation.pending, catalogLoadFailed]);
 
  // Search-broaden trigger: a canton-scoped SEARCH whose in-canton tiers are
  // thin (< BROADEN_BELOW) needs the locale-wide pool so the city-aware cross-
@@ -6269,7 +6312,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // A→B→A, so the current query still receives the shared pool result.
  useEffect(() => {
  if (!unseededSearchPipelineEnabled) return;
- if (jobsLoading) return;
+ if (jobsLoading || catalogLoadFailed) return;
  if (inCantonDerivation.pending) return;
  // The in-canton counts below are provisional until the index is complete.
  if (searchIndexPending) return;
@@ -6317,7 +6360,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // `searchIndexPending` is load-bearing, same reason as the cross-locale tier:
  // a genuinely thin search leaves every other dep unchanged when the index
  // completes, so the broaden would never fire without it.
- }, [companySlugFilter, deferredSearchQuery, jobsLoading, initialFilterCanton, strictFilteredJobs.length, orFallbackInCantonJobs.length, unscopedJobs.length, locale, loadUnscopedPool, searchIndexPending, searchBroadenSettledQueries, inCantonDerivation.pending, unseededSearchPipelineEnabled]);
+ }, [companySlugFilter, deferredSearchQuery, jobsLoading, initialFilterCanton, strictFilteredJobs.length, orFallbackInCantonJobs.length, unscopedJobs.length, locale, loadUnscopedPool, searchIndexPending, searchBroadenSettledQueries, inCantonDerivation.pending, unseededSearchPipelineEnabled, catalogLoadFailed]);
 
  // Tier 4: cross-locale OR fallback. Same scoring as Tier 3, run against the
  // lazily-loaded DE/FR/EN pool. Job ID + slug are canonical across locale
@@ -6734,10 +6777,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
    || fallbackResultsResolving
    || filterAwaitsCatalog)
    && !clusterSeedApplies
+   && !catalogLoadFailed
  ) || returnVisitResultsPending || employerBrandPending
  // Asked for before the catalog landed: the first page would give the count,
  // the map and the menus of 50 jobs.
- || (snapshotReleased && fullLoadPending);
+ || (snapshotReleased && fullLoadPending && !catalogLoadFailed);
  const initialContentReadyRef = useRef(false);
  useLayoutEffect(() => {
  // The slim first page is enough to paint the SPA, but not enough to release
@@ -7334,7 +7378,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const relatedArticles = useMemo(() => {
  if (!selectedJob || !blogMetaReady || blogArticles.length === 0) return [];
  return getRelatedArticlesForJob(selectedJob, blogArticles, locale, t);
- }, [selectedJob, blogMetaReady, blogArticles, locale, t]);
+ }, [selectedJob, blogMetaReady, blogArticles, locale, t, translationRevision]);
 
  const detailDescription = useMemo(() => {
  if (!selectedJob) return '';
@@ -9497,6 +9541,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
   openDetail(rewardedApplicationJob, true);
  }, [rewardedApplicationJob, authResolved, isJobDetailView]);
 
+ const [tapAwaitingAddress, setTapAwaitingAddress] = useState<{ jobId: string; surface: string; detail: Partial<JobListing> } | null>(null);
+ // The command just clicked: a tap held for the address shows its activity there.
+ const tappedCommandRef = useRef<HTMLElement | null>(null);
+ useEffect(() => {
+  if (!selectedJob?.addressInDetail) return;
+  const remember = (event: Event) => {
+   tappedCommandRef.current = (event.target as Element).closest<HTMLElement>('button, a');
+  };
+  document.addEventListener('click', remember, true);
+  return () => document.removeEventListener('click', remember, true);
+ }, [selectedJob?.addressInDetail]);
  // True only while handleApply answers a held tap (useHeldApplyTap below).
  const answeringHeldTapRef = useRef(false);
  // The employer opens in a new tab, never in this one (owner decision
@@ -9532,6 +9587,20 @@ const JobBoard: React.FC<JobBoardProps> = ({
    const panel = document.getElementById(CANDIDATE_PROPOSAL_ANCHOR);
    panel?.focus({ preventScroll: true });
    panel?.scrollIntoView({ block: 'start' });
+   return;
+  }
+  // A compact-catalogue row has no application address until job-detail
+  // answers: hold the tap rather than open an empty or guessed one.
+  if (job.addressInDetail && isExternalApplicationJob(job)) {
+   const command = tappedCommandRef.current;
+   if (command) showBusy(command, true);
+   const found = fetchJobDetailResilient(job.id, job.slug).catch((): Partial<JobListing> => ({}));
+   // Waited for as long as a held tap on the served link, then given up.
+   const giveUp = new Promise<Partial<JobListing>>((resolve) => setTimeout(resolve, HELD_APPLY_MAX_MS, {}));
+   void Promise.race([found, giveUp]).then((detail) => {
+    if (command) showBusy(command, false);
+    setTapAwaitingAddress({ jobId: job.id, surface, detail });
+   });
    return;
   }
   if (conciergeAction.apply(job)) return;
@@ -9625,6 +9694,24 @@ const JobBoard: React.FC<JobBoardProps> = ({
  openEmployer(job, surface);
  };
 
+ // The held «Candidati» tap, answered once job-detail has brought the address.
+ useEffect(() => {
+  if (!tapAwaitingAddress) return;
+  setTapAwaitingAddress(null);
+  const { jobId, surface, detail } = tapAwaitingAddress;
+  if (selectedJob?.id !== jobId) return; // the visitor moved on
+  // No detail: the served job page carries the address in its seed.
+  if (!detail.url && !detail.applyUrl) {
+   Analytics.trackJobApplicationStep({ jobId, jobSlug: selectedJob.slugByLocale?.it || selectedJob.slug || '', employerKey: selectedJob.companyKey || undefined }, 'handoff_error', { transport_type: 'beacon' });
+   window.location.reload();
+   return;
+  }
+  answeringHeldTapRef.current = true;
+  handleApply({ ...selectedJob, ...detail }, surface);
+  answeringHeldTapRef.current = false;
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ }, [tapAwaitingAddress]);
+
  // Receipts of earlier rewarded grants (services/rewardedHandoffLedger.ts)
  // leave from a visible job-board page: the visitor who never came back to
  // the tab after the employer's page opened is counted on the next visit.
@@ -9637,7 +9724,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // signals and intent were recorded before the reload; only the offer reopens.
  const offerwallResumeCheckedRef = useRef(false);
  useEffect(() => {
-  if (offerwallResumeCheckedRef.current || !selectedJob || !authResolved || !assistedApplicationVariantReady) return;
+  if (offerwallResumeCheckedRef.current || !selectedJob || selectedJob.addressInDetail
+  || !authResolved || !assistedApplicationVariantReady) return;
   offerwallResumeCheckedRef.current = true;
   const resume = takeOfferwallResume(String(selectedJob.id));
   if (!resume) return;
@@ -9705,7 +9793,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    ? marker.job as JobListing | undefined
    : selectedJob && String(selectedJob.id) === marker.jobId ? selectedJob : undefined;
   // Wait for the switches that decide what the offer looks like.
-  if (!job || boardSingleScreenEnabled === null || !assistedApplicationPaymentProviderReady) return;
+  if (!job || job.addressInDetail || boardSingleScreenEnabled === null || !assistedApplicationPaymentProviderReady) return;
   if (spontaneous) {
    if (!spontaneousOfferAvailable) return;
   } else if (!isExternalApplicationJob(job)) {
@@ -9738,6 +9826,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   offerwallPaidFallbackEnabled,
   spontaneousOfferAvailable,
   selectedJob?.id,
+  selectedJob?.addressInDetail,
  ]);
 
  // The offers with a pay button have no automatic start: after the sign-in the order is opened here.
@@ -10683,6 +10772,21 @@ const JobBoard: React.FC<JobBoardProps> = ({
  );
  }
 
+ const retryCatalog = () => {
+ // Nothing on screen to keep: wait again, rather than answer «no results».
+ if (jobs.length === 0) setJobsLoading(true);
+ setCatalogAttempt((attempt) => attempt + 1);
+ };
+ // Said on every listing view, editorial landings included.
+ const catalogFailedNoticeJsx = catalogLoadFailed ? (
+ <div role="alert" data-testid="job-board-catalog-failed" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-warning-border bg-warning-subtle px-4 py-3 text-sm text-body">
+ <p>{t('jobBoard.catalog.failed')}</p>
+ <button type="button" onClick={retryCatalog} className="min-h-11 rounded-xl px-3 font-semibold text-link underline">
+ {t('jobBoard.catalog.retry')}
+ </button>
+ </div>
+ ) : null;
+
  const authPendingNoticeJsx = authNotice?.kind === 'pending' ? (
  // Mobile-collapsed by design: the user is at the top of a job-detail page
  // and the auth-pending banner pushed the actual content below the fold on
@@ -10799,6 +10903,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <h2 className="text-lg font-bold font-display text-heading mb-4">{section.label}</h2>
@@ -10889,6 +10994,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  ))}
  </section>
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -10993,6 +11099,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  ))}
  </section>
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11101,6 +11208,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11210,6 +11318,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11303,6 +11412,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11396,6 +11506,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -11489,6 +11600,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
  )}
 
+ {catalogFailedNoticeJsx}
  {editorialLandingSections.map((section) => (
  <section key={section.id} id={section.id} className="rounded-2xl border border-edge bg-surface p-5">
  <div className="flex items-center justify-between gap-4 mb-4">
@@ -13307,7 +13419,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  {/* Single search-utility mount remains the 0-results alert scroll target. */}
  <div id="jobboard-search-utilities">
- <PopularSearchChips onSelect={commitSearchQuery} activeTerm={searchQuery} />
+ <PopularSearchChips onSelect={commitSearchQuery} activeTerm={searchQuery} canton={currentJobBoardCanton} />
  </div>
 
  {enableJobAlerts && (
@@ -13931,6 +14043,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {!isMobile && renderPagination()}
  </div>
 
+ {catalogFailedNoticeJsx}
+
  {searchCorrection && !resultsResolving && (
   <p data-testid="job-board-search-corrected" className="text-xs sm:text-sm text-body">
    {t('jobBoard.search.corrected', {
@@ -14097,7 +14211,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  )}
 
- {filteredJobs.length === 0 && !resultsResolving && !showSavedOnly && (
+ {filteredJobs.length === 0 && !resultsResolving && !showSavedOnly && !catalogLoadFailed && (
  <div className="text-center py-12 text-muted">
  <Briefcase className="w-10 h-10 mx-auto mb-3 opacity-30" />
  <p className="font-medium">{t('jobBoard.noResults')}</p>

@@ -473,6 +473,7 @@ function renderPage(opts: {
     jsonLdScripts: [JSON.stringify(breadcrumbLd), JSON.stringify(pageLd), JSON.stringify(faqLd)],
     bodyHtml,
     distDir,
+    hubChrome: { hubKey: 'vita', activeSubTab: 'living-ch' },
   });
 
   return { urlPath, html, wordCount };

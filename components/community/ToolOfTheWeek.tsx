@@ -59,7 +59,7 @@ interface ToolOfTheWeekProps {
 }
 
 const ToolOfTheWeek: React.FC<ToolOfTheWeekProps> = ({ compact = false, onNavigate }) => {
- const { t } = useTranslation();
+ const { t, revision: translationRevision } = useTranslation();
  const nav = useNavigationOptional();
  const [copied, setCopied] = useState(false);
  const [showShareOptions, setShowShareOptions] = useState(false);
@@ -85,7 +85,7 @@ const ToolOfTheWeek: React.FC<ToolOfTheWeekProps> = ({ compact = false, onNaviga
 
  const shareText = useMemo(() =>
  `${t('toolOfWeek.sharePrefix')} ${toolTitle}\n\n${toolDesc}\n\n${t('toolOfWeek.shareSuffix')}\n${toolUrl}`,
- [t, toolTitle, toolDesc, toolUrl]
+ [t, toolTitle, toolDesc, toolUrl, translationRevision]
  );
 
  // ─── Share handlers ─────────────────────────────────────────────────

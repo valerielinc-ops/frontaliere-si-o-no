@@ -21,6 +21,7 @@ import {
   resolveSourceBackedSwissGeography,
 } from './location-evidence.mjs';
 import { extractPageExecutiveDetailFields } from './pageexecutive-detail.mjs';
+import { applyShieldtecVacancyHeader } from './shieldtec-detail.mjs';
 import { extractUmantisDetailFields, umantisDetailFallbackUrl } from './umantis-detail.mjs';
 import { readAttr, scanMarkupStartTags } from '../html-attr.mjs';
 import { extractBalancedTagBlockWithStatus } from '../hospital-custom-html-helpers.mjs';
@@ -458,6 +459,7 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
   const preLabelCountryEvidence = [detail.addressCountry, detail.country]
     .map((value) => String(value || '').trim())
     .filter(Boolean);
+  if (spec?.companyKey === 'shieldtec') return applyShieldtecVacancyHeader(detail, html);
   if (spec?.companyKey === 'csem') {
     const location = extractCsemVacancyLocation(html, url, opts.recordUrl);
     // The vacancy header supplies the complete location verdict. A missing

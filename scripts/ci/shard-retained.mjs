@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { ARCHIVE_KIND, describeRetainedList, isRunId, parseArchiveSignature, RETAINED_LIST_VERSION, undeclaredLimit } from '../lib/expired-archive-lane.mjs';
+import { ARCHIVE_KIND, describeRetainedList, isRunId, ordinaryLimit, parseArchiveSignature, RETAINED_LIST_VERSION, undeclaredLimit } from '../lib/expired-archive-lane.mjs';
 
 /**
  * Archive pages a build deliberately did not render, declared one file per line
@@ -236,6 +236,7 @@ export function findLosses({ head, next, list, payload, entries, scope, fast = n
   const dropped = [];
   const undeclared = [];
   const gone = [];
+  const ordinary = [];
   const counts = { retained: 0, fast: 0, gone: 0, overridden: 0, declared: 0, undeclared: 0, ordinary: 0 };
   const archiveFiles = new Map();
   let archivePages = 0;
@@ -264,13 +265,14 @@ export function findLosses({ head, next, list, payload, entries, scope, fast = n
     else if (archiveFiles.get(file) && rendered) dropped.push(file);
     else if (archiveFiles.get(file)) losses.push([file, 'conservata finora, non rifatta e non dichiarata']);
     else if (archiveFiles.has(file)) undeclared.push(file);
-    else counts.ordinary++;
+    else ordinary.push(file);
   }
   counts.undeclared = undeclared.length;
+  counts.ordinary = ordinary.length;
   counts.gone = gone.length;
   if (gone.length > undeclaredLimit(archivePages)) losses.push(...gone);
   if (!rendered) losses.push(...judgeUndeclared(undeclared, archivePages, list));
-  return { losses, counts, undeclared, dropped, gone: gone.map(([file]) => file) };
+  return { losses, counts, undeclared, dropped, gone: gone.map(([file]) => file), ordinary, published: head.size };
 }
 
 /**
@@ -353,7 +355,7 @@ async function main() {
     result = findLostEntries({ entries, scope: args.scope, payload: next, list, rendered });
     console.log(`[shard-retained] ${args.scope}: ${list ? 'list without kept pages' : 'no list'}, archive rendered=${rendered ? 'yes' : 'not declared'}, losses=${result.losses.length}`);
   }
-  const { losses, undeclared, dropped = [], gone = [] } = result;
+  const { losses, undeclared, dropped = [], gone = [], ordinary = [], published = 0 } = result;
   const report = (pages, text) => {
     if (pages.length > 0) console.log(`[shard-retained] ${args.scope}: ${pages.length} ${text}, first ${Math.min(20, pages.length)}: ${pages.slice(0, 20).join(' ')}`);
   };
@@ -367,6 +369,14 @@ async function main() {
   if (dropped.length > limit) {
     console.log(`::warning::${args.scope}: ${dropped.length} archive pages kept so far were not rendered by a build of the whole archive (usually up to ${limit}) — published without them, addresses in the log`);
     notice(`${dropped.length} pagine d'archivio conservate finora non sono state rifatte da una build completa (di solito al massimo ${limit}), prime ${Math.min(20, dropped.length)}: ${dropped.slice(0, 20).join(' ')}`);
+  }
+  // Another plugin that counts pages on disk writes less when some are only
+  // online. Not a refusal either: the open jobs of the shard would stop too.
+  if (losses.length === 0 && ordinary.length > ordinaryLimit(published)) {
+    const share = `${(100 * ordinary.length / published).toFixed(2)}%`;
+    console.log(`::warning::${args.scope}: ${ordinary.length} pages that are not archive ones removed by a build that kept some of those online (${share} of ${published} files, usually up to ${ordinaryLimit(published)}) — published without them, addresses in the log`);
+    report(ordinary, 'pages that are not archive ones are gone');
+    notice(`${ordinary.length} pagine che non sono d'archivio tolte da una build corta (${share} di ${published} file, di solito al massimo ${ordinaryLimit(published)}), prime ${Math.min(20, ordinary.length)}: ${ordinary.slice(0, 20).map((file) => `${args.scope}/${file}`).join(' ')}`);
   }
   if (losses.length === 0) return;
   for (const [file, reason] of losses.slice(0, 10)) console.error(`[shard-retained] ${file}: ${reason}`);

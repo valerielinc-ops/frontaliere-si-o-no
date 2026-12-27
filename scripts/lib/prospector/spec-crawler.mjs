@@ -3331,7 +3331,8 @@ export async function runSpecInProduction(spec, runtime = {}) {
               }) === true;
             // An ad that only names a multi-canton region was read correctly:
             // it is filtered, and must not count against the source.
-            if (expectedDetailFilter || decision.declaredMacroRegion === true) {
+            if (expectedDetailFilter || decision.declaredMacroRegion === true
+              || detail.declaredForeignWorkplace === true) {
               expectedGeographyFilters++;
             } else {
               geographyDrops++;

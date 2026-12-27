@@ -17,7 +17,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import {
-  resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
   sourceBackedSwissGeographyFields,
 } from './prospector/location-evidence.mjs';
 import { coerceCountryField, isChCountry } from './ch-country-guard.mjs';
@@ -63,7 +63,7 @@ export function resolveYellowsharkListingAdmission(listing = {}) {
     postalCode: listing.postalCode,
     streetAddress: listing.streetAddress,
   };
-  const resolvedGeography = resolveSourceBackedSwissGeography({
+  const resolvedGeography = resolveSpecRowSwissGeography({
     ...listing,
     addressLocality: listing.addressLocality,
     addressRegion: listing.addressRegion,

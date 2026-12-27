@@ -52,6 +52,11 @@ export function undeclaredLimit(archivePages) {
   return Math.max(10, Math.floor(archivePages * 0.0025));
 }
 
+/** Pages of other kinds that a short build removes from a shard, over its published files, before someone is told. */
+export function ordinaryLimit(files) {
+  return Math.max(100, Math.floor(files * 0.01));
+}
+
 export function isRunId(value) {
   return typeof value === 'string' && /^[1-9]\d{0,18}$/.test(value);
 }

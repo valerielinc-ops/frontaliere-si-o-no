@@ -176,7 +176,7 @@ export default function ApplicationConciergePortal({
   onRequireAuth,
   previewService,
 }: ApplicationConciergePortalProps) {
-  const { t } = useTranslation();
+  const { t, revision: translationRevision } = useTranslation();
   const [locale] = useLocale();
   const contactsPromise = useApplicationContactsPromise();
   const formattedPrice = useMemo(
@@ -474,7 +474,7 @@ export default function ApplicationConciergePortal({
     const key = `jobBoard.concierge.errors.${error}`;
     const translated = t(key);
     return translated === key ? t('jobBoard.concierge.errors.generic') : translated;
-  }, [error, t]);
+  }, [error, t, translationRevision]);
 
   useEffect(() => {
     let cancelled = false;

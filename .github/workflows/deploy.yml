@@ -613,6 +613,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/expired-archive-plan"
           node scripts/ci/expired-archive-plan.mjs --out="$RUNNER_TEMP/expired-archive-plan/plan.json"
       # Without it every language renders every page, as with the lane off.
+      # Its presence is also how others tell this build from one of the whole site,
+      # and an artifact past its retention is no longer listed: it must outlive
+      # those published from this build, which appear up to a day later.
       - name: Upload the expired-job page plan
         id: upload-archive-plan
         if: steps.archive_lane.outputs.mode == 'reuse'
@@ -621,7 +624,7 @@ jobs:
         with:
           name: expired-archive-plan
           path: ${{ runner.temp }}/expired-archive-plan/plan.json
-          retention-days: 2
+          retention-days: 10
           if-no-files-found: error
       - name: Retry upload the expired-job page plan
         id: upload-archive-plan-retry
@@ -631,7 +634,7 @@ jobs:
         with:
           name: expired-archive-plan
           path: ${{ runner.temp }}/expired-archive-plan/plan.json
-          retention-days: 2
+          retention-days: 10
           if-no-files-found: error
           overwrite: true
 
@@ -2095,6 +2098,8 @@ jobs:
       # It reads entry NAMES and types only, and no later step adds or removes a
       # file under a section (the hreflang rewrite replaces files in place), so
       # the value is the same as when it ran after that rewrite.
+      # The expired pages this build left to their published copy are not in
+      # dist, but the push measures the tree with them: count them from its list.
       - name: Measure section tree layouts for cross-locale preflight
         env:
           SECTION_TREE_METRICS_LOCALE: ${{ matrix.locale }}
@@ -2113,6 +2118,7 @@ jobs:
             --source-run-attempt "$SECTION_TREE_METRICS_SOURCE_RUN_ATTEMPT" \
             --source-sha "$SECTION_TREE_METRICS_SOURCE_SHA" \
             --tree-limit "$SHARD_REMOTE_TREE_LIMIT_BYTES" \
+            --retained ".cache/expired-archive-lists/$SECTION_TREE_METRICS_LOCALE.txt" \
             --out "$SECTION_TREE_METRICS_OUT"
 
       # First publish only this leg's complete manifest. Non-IT source artifacts

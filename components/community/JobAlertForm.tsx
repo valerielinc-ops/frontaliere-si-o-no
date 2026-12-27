@@ -206,7 +206,7 @@ export default function JobAlertForm({
  initialCantonCode = null,
  initialLocations = [],
 }: JobAlertFormProps) {
- const { t, locale } = useTranslation();
+ const { t, locale, revision: translationRevision } = useTranslation();
  const [expanded, setExpanded] = useState(false);
  // 2026-05-19 simplification: open→accept funnel was 0/29 across all surfaces
  // because the form asked for 6 filters before submission. Default to
@@ -422,7 +422,7 @@ export default function JobAlertForm({
     ? t('jobAlert.placeHintTicino', { town })
     : t('jobAlert.placeHintCanton', { town, canton: typedLocale === 'fr' ? frenchCantonNoun(canton) : canton })),
   };
- }, [wantsPlaceOffer, placeOfferModule, selectedLocations, keyword, selectedCantons, typedLocale, t]);
+ }, [wantsPlaceOffer, placeOfferModule, selectedLocations, keyword, selectedCantons, typedLocale, t, translationRevision]);
 
  // Issue 10529 — the board's always-available utility card has two view
  // classes. An explicit search keyword is actionable funnel context; the

@@ -611,6 +611,7 @@ export function renderAboveFloorPage(params: {
     bodyHtml: bodyWithAd,
     distDir,
     skipMainWrap: true,
+    hubChrome: { hubKey: 'vita', activeSubTab: 'living-ch' },
   });
 
   return { urlPath: canonicalPath, html, wordCount };
@@ -655,6 +656,7 @@ export function renderBridgePage(params: {
     bodyHtml: body,
     distDir,
     skipMainWrap: true,
+    hubChrome: { hubKey: 'vita', activeSubTab: 'living-ch' },
   });
 }
 
@@ -753,6 +755,7 @@ export function renderHubPage(params: { locale: GermanLocale; dateStamp: string;
     bodyHtml: bodyWithAd,
     distDir,
     skipMainWrap: true,
+    hubChrome: { hubKey: 'vita', activeSubTab: 'living-ch' },
   });
 
   return { urlPath: canonicalPath, html };
