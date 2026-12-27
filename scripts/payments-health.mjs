@@ -8,7 +8,10 @@ import { getServiceAccountAccessToken } from './lib/google-service-account-token
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { withSingleFlightLockAsync } from './lib/single-flight-lock.mjs';
 import { fetchRemoteConfigTemplate } from './load-rc-env.mjs';
-import { readPaymentRecords, reconcilePayments, writePaymentsHealth } from './lib/payments-health-data.mjs';
+import {
+  CARD_ATTEMPT_MIN_ORDERS, CARD_ATTEMPT_WINDOW_MS, countOpenedOrders, evaluateExplicitCheckoutStalls,
+  readPaymentRecords, reconcilePayments, writePaymentsHealth,
+} from './lib/payments-health-data.mjs';
 
 const MINUTE_MS = 60_000;
 const WINDOW_MS = 48 * 60 * MINUTE_MS;
@@ -221,26 +224,29 @@ function sumUpNext(source, links, initialUrl, pageLength) {
     fail(source, 'invalid_pagination');
   }
   if (params.has('oldest_ref') === params.has('newest_ref')) fail(source, 'invalid_pagination');
-  for (const [name, value] of initialUrl.searchParams) {
-    if (!params.has(name)) params.set(name, value);
+  for (const name of new Set(initialUrl.searchParams.keys())) {
+    if (!params.has(name)) {
+      for (const value of initialUrl.searchParams.getAll(name)) params.append(name, value);
+    }
   }
-  params.delete('types[]');
-  for (const type of SUMUP_TYPES) params.append('types[]', type);
   params.sort();
   return candidate;
 }
 
-async function sumUpHistory(request, merchantCode, start, nowMs) {
-  const source = 'sumup.transactions';
+async function sumUpHistory(request, merchantCode, start, nowMs, typedCardOnly = false) {
+  const source = typedCardOnly ? 'sumup.typed_card_attempts' : 'sumup.transactions';
+  const types = typedCardOnly ? ['PAYMENT'] : SUMUP_TYPES;
   const initialUrl = new URL(`/v2.1/merchants/${merchantCode}/transactions/history`, SUMUP_ORIGIN);
   initialUrl.search = new URLSearchParams({
     limit: String(PAGE_SIZE), order: 'descending',
     oldest_time: new Date(start).toISOString(), newest_time: new Date(nowMs).toISOString(),
   }).toString();
-  for (const type of SUMUP_TYPES) initialUrl.searchParams.append('types[]', type);
+  for (const type of types) initialUrl.searchParams.append('types[]', type);
+  // History includes failed attempts. No success/status filter is applied.
+  if (typedCardOnly) initialUrl.searchParams.append('entry_modes[]', 'customer entry');
   initialUrl.searchParams.sort();
   const seen = new Set();
-  const counts = { REFUND: 0, CHARGE_BACK: 0 };
+  const counts = Object.fromEntries(types.map((type) => [type, 0]));
   let url = initialUrl;
   for (let page = 0; page < MAX_PAGES; page++) {
     if (seen.has(url.href)) fail(source, 'pagination_stalled');
@@ -253,7 +259,11 @@ async function sumUpHistory(request, merchantCode, start, nowMs) {
         fail(source, 'invalid_response');
       }
       if (timestamp < start || timestamp >= nowMs) continue;
-      if (!SUMUP_TYPES.includes(row.type)) fail(source, 'invalid_response');
+      if (!types.includes(row.type) || (typedCardOnly && row.entry_mode !== 'customer entry')) {
+        fail(source, 'invalid_response');
+      }
+      // Card registration can be reported as a PAYMENT without collecting money.
+      if (typedCardOnly && (row.amount === 0 || row.product_summary === 'Candidatura assistita: registrazione carta')) continue;
       counts[row.type]++;
     }
     url = sumUpNext(source, body.links, initialUrl, body.items.length);
@@ -278,6 +288,9 @@ async function sumUpCheckouts(request, merchantCode, ids, onIncomplete) {
       status: SUMUP_STATES.includes(status) ? status : 'unknown',
       createdMs: Number.isFinite(timestamp) ? timestamp : null,
       checkoutReference: reference(row.checkout_reference, 64),
+      transactionEvidence: !Array.isArray(row.transactions) ? 'unknown'
+        : row.transactions.length === 0 ? 'empty'
+          : row.transactions.some((item) => identifier(item?.id)) ? 'present' : 'unknown',
     };
   };
   for (let offset = 0; offset < ids.length; offset += 4) {
@@ -436,11 +449,16 @@ export async function runPaymentsHealth({
     firestoreToken, options,
   );
   const onIncomplete = (code) => incomplete.add(code);
-  const [stripe, records] = await Promise.all([
+  let assistedRecordsComplete = Boolean(firestoreToken);
+  const [stripe, records, openedOrders] = await Promise.all([
     attempt('stripe.unavailable', () => collectStripeSignals({
       apiKey: secret('STRIPE_SECRET_KEY'), nowMs, fetchImpl, onIncomplete,
     })),
-    firestoreToken ? readPaymentRecords(firestore, nowMs, onIncomplete) : [],
+    firestoreToken ? readPaymentRecords(firestore, nowMs, (code) => {
+      if (code.startsWith('firestore.assisted_applications.')) assistedRecordsComplete = false;
+      onIncomplete(code);
+    }) : [],
+    firestoreToken ? countOpenedOrders(firestore, nowMs, onIncomplete) : null,
   ]);
   if (stripe) {
     const listed = new Set(Object.values(stripe.details).flat().filter(Boolean).map((row) => row.id));
@@ -459,6 +477,20 @@ export async function runPaymentsHealth({
     apiKey: secret('SUMUP_API_KEY'), merchantCode: secret('SUMUP_MERCHANT_CODE'),
     checkoutIds: checkoutIds.slice(0, 200), nowMs, fetchImpl, onIncomplete,
   }));
+  const explicitCheckoutStalls = assistedRecordsComplete
+    ? evaluateExplicitCheckoutStalls(records, sumup?.details.checkouts, nowMs) : 'unknown';
+  let typedCardAttempts = openedOrders === null ? 'unknown' : 'below_volume';
+  if (openedOrders >= CARD_ATTEMPT_MIN_ORDERS) {
+    const history = await attempt('sumup.typed_card_attempts.unavailable', () => {
+      const apiKey = secret('SUMUP_API_KEY');
+      const merchantCode = secret('SUMUP_MERCHANT_CODE');
+      windowStart('sumup.typed_card_attempts', apiKey, nowMs, fetchImpl);
+      if (!identifier(merchantCode) || nowMs < CARD_ATTEMPT_WINDOW_MS) fail('sumup.typed_card_attempts', 'invalid_scope');
+      const request = (source, url) => requestJson(source, fetchImpl, url, apiKey);
+      return sumUpHistory(request, merchantCode, nowMs - CARD_ATTEMPT_WINDOW_MS, nowMs, true);
+    });
+    typedCardAttempts = history === null ? 'unknown' : history.PAYMENT === 0 ? 'alert' : 'ok';
+  }
   const reconciliation = reconcilePayments(records, stripe?.details, sumup?.details, nowMs);
   if (reconciliation.unknown) incomplete.add('reconciliation.insufficient_evidence');
 
@@ -471,15 +503,26 @@ export async function runPaymentsHealth({
     sumupWebhookFailures: logging,
     openStripeDisputes: openDisputes,
     reconciliation,
+    checkoutSignals: { explicitCheckoutStalls, typedCardAttempts },
     incomplete: [],
   };
 
   const report = (title, sources) => attempt('github.report_failed', async () => {
     const description = sources.filter(([, count]) => count > 0)
-      .map(([source, count]) => `- ${source}: ${count}`).join('\n');
+      .map(([source]) => `- ${source}`).join('\n');
     if (description) return reportIssue({ title, description });
   });
   if (notify) {
+    if (explicitCheckoutStalls === 'alert') {
+      await report('Payments health: checkout esplicito senza tentativi', [
+        ['Un checkout esplicito risulta aperto senza attività oltre il periodo di attesa.', true],
+      ]);
+    }
+    if (typedCardAttempts === 'alert') {
+      await report('Payments health: tentativi con carta digitata sotto soglia', [
+        ['Il traffico è sopra la soglia e i tentativi con carta digitata sono sotto la soglia.', true],
+      ]);
+    }
     await report('Payments health: webhook falliti non rilevati', [
       ['Stripe webhook failures', stripe?.counts.failedEvents],
       ['SumUp webhook failures (Cloud Logging)', logging],
@@ -518,7 +561,8 @@ if (isInvokedDirectly(import.meta.url)) {
     if (!acquired) {
       console.log(JSON.stringify({ incomplete: ['payments_health.already_running'] }));
     } else {
-      console.log(JSON.stringify(result));
+      // Actions logs are public. The Firestore snapshot retains aggregate diagnostics.
+      console.log(JSON.stringify({ checkoutSignals: result.checkoutSignals, incomplete: result.incomplete }));
       process.exitCode = paymentsHealthExitCode(result);
     }
   } catch {

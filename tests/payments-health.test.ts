@@ -136,7 +136,7 @@ describe('SumUp signals', () => {
       checkouts: { OPEN: 0, PENDING: 0, PAID: 1, FAILED: 0, EXPIRED: 0, CANCELLED: 0, unknown: 1 },
     });
     expect(result.details.checkouts[0]).toEqual({
-      id: 'co_1', status: 'PAID', createdMs: nowMs - 1, checkoutReference: 'order_1~sumup~2',
+      id: 'co_1', status: 'PAID', createdMs: nowMs - 1, checkoutReference: 'order_1~sumup~2', transactionEvidence: 'unknown',
     });
     expect(JSON.stringify(result)).not.toMatch(/amount|currency|private@|card-fixture|provider-extra/);
     expect(JSON.stringify(result.counts)).not.toMatch(/co_1|order_1/);
@@ -268,12 +268,12 @@ const older = new Date(nowMs - 30 * minute).toISOString();
 const recent = new Date(nowMs - minute).toISOString();
 const fsRoot = 'projects/frontaliere-ticino/databases/(default)/documents';
 
-function paymentDoc(collection: string, id: string, fields: Record<string, string>, timestamp = older) {
+function paymentDoc(collection: string, id: string, fields: Record<string, string>, timestamp = older, dateField?: string) {
   return { document: {
     name: `${fsRoot}/${collection}/${id}`,
     fields: {
       ...Object.fromEntries(Object.entries(fields).map(([name, value]) => [name, { stringValue: value }])),
-      [collection === 'reader_checkout_claims' ? 'claimedAt' : collection === 'consulting_orders' ? 'createdAt' : 'updatedAt']:
+      [dateField ?? (collection === 'reader_checkout_claims' ? 'claimedAt' : collection === 'consulting_orders' ? 'createdAt' : 'updatedAt')]:
         { timestampValue: timestamp },
     },
   } };
@@ -299,7 +299,8 @@ function runtimeFixture({ webhook = false, orders = false, incomplete = false } 
       const collection = body.structuredQuery.from[0].collectionId;
       expect(body.structuredQuery.select.fields.map(({ fieldPath }: { fieldPath: string }) => fieldPath))
         .not.toEqual(expect.arrayContaining(['uid']));
-      if (!orders) return json([{ readTime: older }]);
+      if (!orders || body.structuredQuery.orderBy[0].field.fieldPath === 'createdAt'
+          && collection === 'assisted_applications') return json([{ readTime: older }]);
       if (collection === 'assisted_applications') return json([
         paymentDoc(collection, 'app_1', { paymentStatus: 'unpaid', stripeCheckoutSessionId: 'cs_assisted' }),
         paymentDoc(collection, 'app_2', { paymentStatus: 'paid', stripeSessionId: 'cs_async' }),
@@ -372,12 +373,12 @@ function runtimeFixture({ webhook = false, orders = false, incomplete = false } 
 }
 
 describe('payments health runtime', () => {
-  it('reports one confirmed webhook failure with only its aggregate and records by UTC hour', async () => {
+  it('reports a confirmed webhook failure without publishing its count and records by UTC hour', async () => {
     const fixture = runtimeFixture({ webhook: true });
     const summary = await runPaymentsHealth({ ...fixture, nowMs, record: true, notify: true });
     expect(fixture.reportIssue).toHaveBeenCalledExactlyOnceWith({
       title: 'Payments health: webhook falliti non rilevati',
-      description: '- Stripe webhook failures: 1',
+      description: '- Stripe webhook failures',
     });
     expect(summary.incomplete).toEqual([]);
     expect(paymentsHealthExitCode(summary)).toBe(0);
@@ -401,7 +402,7 @@ describe('payments health runtime', () => {
     expect(paymentsHealthExitCode(summary)).toBe(0);
     expect(fixture.reportIssue).toHaveBeenCalledExactlyOnceWith({
       title: 'Payments health: payment reconciliation gaps',
-      description: '- Provider paid, application unpaid: 2\n- Application paid, provider incompatible: 2',
+      description: '- Provider paid, application unpaid\n- Application paid, provider incompatible',
     });
     expect(JSON.stringify(summary)).not.toMatch(/cs_|app_\d|su_checkout|owner_fixture|publisher_order/);
   });
@@ -528,6 +529,100 @@ describe('payments health runtime', () => {
   });
 });
 
+
+describe('checkout alerts', () => {
+  const overdue = new Date(nowMs - 31 * minute).toISOString();
+  const alertA = 'Payments health: checkout esplicito senza tentativi';
+  const alertB = 'Payments health: tentativi con carta digitata sotto soglia';
+
+  it.each([
+    { label: 'empty', transactions: [], date: overdue, initiation: 'explicit', expected: 'alert' },
+    { label: 'transaction exists', transactions: [{ id: 'txn_fixture' }], date: overdue, initiation: 'explicit', expected: 'ok' },
+    { label: 'no transaction field', transactions: undefined, date: overdue, initiation: 'explicit', expected: 'unknown' },
+    { label: 'malformed transaction array', transactions: [{}], date: overdue, initiation: 'explicit', expected: 'unknown' },
+    { label: 'automatic', transactions: [], date: overdue, initiation: 'auto', expected: 'ok' },
+    { label: 'still in grace', transactions: [], date: recent, initiation: 'explicit', expected: 'ok' },
+    { label: 'wrong reference kind', transactions: [], date: overdue, initiation: 'explicit', reference: 'fixture_order~setup~1', expected: 'unknown' },
+  ])('evaluates explicit checkouts with $label', async ({ transactions, date, initiation, expected, reference }) => {
+    const fixture = runtimeFixture();
+    const summary = await runPaymentsHealth({
+      ...fixture, nowMs, notify: true,
+      fetchImpl: async (input, init) => {
+        const url = new URL(input);
+        if (url.pathname.endsWith(':runQuery')) {
+          const { structuredQuery } = JSON.parse(String(init?.body));
+          const collection = structuredQuery.from[0].collectionId;
+          if (collection === 'assisted_applications' && structuredQuery.orderBy[0].field.fieldPath === 'updatedAt') {
+            return json([paymentDoc(collection, 'fixture_order', {
+              checkoutInitiation: initiation, paymentStatus: 'pending', paymentProvider: 'sumup',
+              sumupCheckoutId: 'fixture_checkout',
+            }, overdue)]);
+          }
+        }
+        if (url.pathname.endsWith('/checkouts/fixture_checkout')) {
+          return json({ id: 'fixture_checkout', checkout_reference: reference ?? 'fixture_order',
+            status: 'PENDING', date, transactions });
+        }
+        return fixture.fetchImpl(input, init);
+      },
+    });
+    expect(summary.checkoutSignals.explicitCheckoutStalls).toBe(expected);
+    expect(fixture.reportIssue.mock.calls.map(([issue]) => issue.title)).toEqual(expected === 'alert' ? [alertA] : []);
+    expect(JSON.stringify(fixture.reportIssue.mock.calls)).not.toMatch(/fixture|\d/);
+  });
+
+  it.each([
+    { volume: 200, response: 'empty', expected: 'alert' },
+    { volume: 200, response: 'failed_card', expected: 'ok' },
+    { volume: 200, response: 'card_registration', expected: 'alert' },
+    { volume: 200, response: 'incomplete', expected: 'unknown' },
+    { volume: 200, response: 'ambiguous_mode', expected: 'unknown' },
+    { volume: 199, response: 'empty', expected: 'below_volume' },
+  ])('evaluates the card signal with $volume openings and $response history', async ({ volume, response, expected }) => {
+    const fixture = runtimeFixture();
+    let pages = 0;
+    let historyCalls = 0;
+    const windowStart = new Date(nowMs - 5 * 24 * 60 * minute).toISOString();
+    const summary = await runPaymentsHealth({
+      ...fixture, nowMs, notify: true,
+      fetchImpl: async (input, init) => {
+        const url = new URL(input);
+        if (url.pathname.endsWith(':runQuery')) {
+          const { structuredQuery } = JSON.parse(String(init?.body));
+          const collection = structuredQuery.from[0].collectionId;
+          if (collection === 'assisted_applications' && structuredQuery.orderBy[0].field.fieldPath === 'createdAt') {
+            expect(structuredQuery.where.compositeFilter.filters[0].fieldFilter.value.timestampValue).toBe(windowStart);
+            expect(structuredQuery.select.fields).toEqual([{ fieldPath: 'createdAt' }]);
+            const offset = pages++ * 100;
+            return json(Array.from({ length: Math.min(volume - offset, 101) }, (_, index) =>
+              paymentDoc(collection, `fixture_order_${offset + index}`, {}, overdue, 'createdAt')));
+          }
+        }
+        if (url.searchParams.get('types[]') === 'PAYMENT') {
+          historyCalls++;
+          expect(url.searchParams.get('entry_modes[]')).toBe('customer entry');
+          expect(url.searchParams.get('oldest_time')).toBe(windowStart);
+          if (response === 'incomplete') return new Response('private@example.invalid', { status: 503 });
+          if (response === 'ambiguous_mode') return json({ items: [{ type: 'PAYMENT', timestamp: older }] });
+          if (response === 'card_registration') {
+            return json({ items: [{ type: 'PAYMENT', timestamp: older, entry_mode: 'customer entry', amount: 0 }] });
+          }
+          if (response === 'failed_card') {
+            return url.searchParams.has('oldest_ref')
+              ? json({ items: [{ type: 'PAYMENT', status: 'FAILED', timestamp: older, entry_mode: 'customer entry' }] })
+              : json({ items: [], links: [{ rel: 'next', href: 'oldest_ref=fixture_ref' }] });
+          }
+          return json({ items: [] });
+        }
+        return fixture.fetchImpl(input, init);
+      },
+    });
+    expect(summary.checkoutSignals.typedCardAttempts).toBe(expected);
+    expect(historyCalls).toBe(volume < 200 ? 0 : response === 'failed_card' ? 2 : 1);
+    expect(fixture.reportIssue.mock.calls.map(([issue]) => issue.title)).toEqual(expected === 'alert' ? [alertB] : []);
+    expect(JSON.stringify(fixture.reportIssue.mock.calls)).not.toMatch(/fixture|\d/);
+  });
+});
 
 describe('reconciliation evidence', () => {
   const record = (over: Record<string, unknown>) => ({

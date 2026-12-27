@@ -1,12 +1,16 @@
 import { matchesSumUpCheckoutReference } from '../../functions/src/sumupCheckoutReference.js';
 
 const WINDOW_MS = 48 * 60 * 60_000;
+export const CARD_ATTEMPT_WINDOW_MS = 5 * 24 * 60 * 60_000;
+export const CARD_ATTEMPT_MIN_ORDERS = 200;
+const EXPLICIT_CHECKOUT_GRACE_MS = 30 * 60_000;
+
 const GRACE_MS = 15 * 60_000;
 const PAGE_SIZE = 100;
 const MAX_PAGES = 10;
 
 const SOURCES = {
-  assisted_applications: { date: 'updatedAt', fields: ['paymentStatus', 'paymentProvider', 'stripeSessionId', 'stripeCheckoutSessionId', 'sumupCheckoutId'] },
+  assisted_applications: { date: 'updatedAt', fields: ['paymentStatus', 'paymentProvider', 'stripeSessionId', 'stripeCheckoutSessionId', 'sumupCheckoutId', 'checkoutInitiation'] },
   application_concierge_services: { date: 'updatedAt', fields: ['paymentStatus', 'paymentProvider', 'stripeCheckoutSessionId', 'sumupCheckoutId'] },
   orders: { date: 'updatedAt', fields: ['status', 'stripeCheckoutSessionId'] },
   consulting_orders: { date: 'createdAt', fields: ['status', 'stripeSessionId'] },
@@ -18,8 +22,8 @@ const json = (body, method) => ({
 });
 const validId = (value) => typeof value === 'string' && /^[A-Za-z0-9_-]{1,200}$/u.test(value);
 
-async function readCollection(firestore, collection, { date, fields }, nowMs, incomplete) {
-  const start = nowMs - WINDOW_MS;
+async function readCollection(firestore, collection, { date, fields }, nowMs, incomplete, windowMs = WINDOW_MS) {
+  const start = nowMs - windowMs;
   const structuredQuery = {
     select: { fields: [date, ...fields].map((fieldPath) => ({ fieldPath })) },
     from: [{ collectionId: collection }],
@@ -61,6 +65,7 @@ async function readCollection(firestore, collection, { date, fields }, nowMs, in
           || (!provider && stripeId && sumup);
         result.push({
           collection, id,
+          ...(fields.includes('checkoutInitiation') && { checkoutInitiation: string('checkoutInitiation'), provider }),
           modified: Math.max(timestamp, Date.parse(doc.updateTime) || timestamp),
           state: string(fields.includes('paymentStatus') ? 'paymentStatus' : 'status'),
           stripeId: collection === 'reader_checkout_claims' ? id
@@ -88,6 +93,39 @@ async function readCollection(firestore, collection, { date, fields }, nowMs, in
 export async function readPaymentRecords(firestore, nowMs, incomplete) {
   return (await Promise.all(Object.entries(SOURCES).map(([collection, schema]) =>
     readCollection(firestore, collection, schema, nowMs, incomplete)))).flat();
+}
+
+// Separate creation window: edits to an existing order never count as a new opening.
+export async function countOpenedOrders(firestore, nowMs, incomplete) {
+  let complete = true;
+  const records = await readCollection(firestore, 'assisted_applications',
+    { date: 'createdAt', fields: [] }, nowMs, (code) => {
+      complete = false;
+      incomplete(code.replace('firestore.assisted_applications.', 'firestore.checkout_openings.'));
+    }, CARD_ATTEMPT_WINDOW_MS);
+  return complete ? records.length : null;
+}
+
+export function evaluateExplicitCheckoutStalls(records, checkouts, nowMs) {
+  const byId = new Map(checkouts?.map((row) => [row.id, row]));
+  let unknown = false;
+  for (const record of records) {
+    if (record.collection !== 'assisted_applications' || record.checkoutInitiation !== 'explicit'
+        || record.provider === 'stripe' || record.stripeId || record.delegated) continue;
+    const app = applicationState(record);
+    if (app === 'paid' || app === 'refunded' || nowMs - record.modified < EXPLICIT_CHECKOUT_GRACE_MS) continue;
+    const checkout = byId.get(record.sumupId);
+    if (app !== 'unpaid' || !checkout || !matchesSumUpCheckoutReference(checkout.checkoutReference, record.id)
+        || !Number.isFinite(checkout.createdMs) || checkout.createdMs > nowMs
+        || checkout.transactionEvidence === 'unknown') {
+      unknown = true;
+      continue;
+    }
+    if (checkout.transactionEvidence === 'present' || nowMs - checkout.createdMs < EXPLICIT_CHECKOUT_GRACE_MS) continue;
+    if (checkout.transactionEvidence === 'empty' && ['OPEN', 'PENDING'].includes(checkout.status)) return 'alert';
+    unknown = true;
+  }
+  return unknown ? 'unknown' : 'ok';
 }
 
 function stripeCollection(row) {
