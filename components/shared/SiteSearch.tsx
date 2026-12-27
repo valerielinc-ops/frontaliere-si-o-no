@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { Search, X, ArrowRight, Calculator, Layers, PiggyBank, BookOpen, BarChart2, HelpCircle, ArrowRightLeft, Phone, Car, Heart, Building2, AlertTriangle, Briefcase, ShoppingCart, Euro, TrendingUp, Sparkles, MapPin, Calendar, PartyPopper, FileText, GraduationCap, Building, Compass, BriefcaseBusiness, MessageSquare, Map as MapIcon, Baby, Award, Scale, Home, Mail, Handshake, Video, Sunrise, User as UserIcon, Gift, Hammer, BookA, BarChart3, Wrench, Users, Clock, Newspaper, Receipt, Banknote, Coins, Star } from 'lucide-react';
+import { Search, X, ArrowRight, Calculator, Layers, PiggyBank, BookOpen, BarChart2, HelpCircle, ArrowRightLeft, Phone, Car, Heart, Building2, AlertTriangle, Briefcase, ShoppingCart, Euro, TrendingUp, Sparkles, MapPin, Calendar, PartyPopper, FileText, GraduationCap, Building, Compass, BriefcaseBusiness, MessageSquare, Map as MapIcon, Baby, Award, Scale, Home, Mail, Handshake, Video, Sunrise, User as UserIcon, Gift, Hammer, BookA, BarChart3, Wrench, Users, Clock, Newspaper, Receipt, Banknote, Coins, Star, Info } from 'lucide-react';
 import { useTranslation, loadAllTranslations, loadBlogMeta, getCantonI18nParams } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import { resilientImport } from '@/services/resilientImport';
@@ -15,6 +15,7 @@ import { onOpenSiteSearch } from './siteSearchBus';
 import { rankSearchEntries, type SearchKind } from './siteSearchRanking';
 import { normalizeSearchText } from '@/services/searchText';
 import type { SearchPlace } from './siteSearchPlaces';
+import { trustPageSearchEntries } from './siteSearchTrustPages';
 
 interface SearchResult {
  id: string;
@@ -962,17 +963,8 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  color: 'text-accent',
  keywords: ['contattaci', 'contact', 'email', 'scrivici', 'domanda', 'question', 'kontakt', 'contactez', 'messaggio', 'message', 'nachricht'],
  },
- // ─── Email Confirmed / Welcome ───
- {
- id: 'email-confirmed',
- title: t('emailConfirmed.title') || 'Benvenuto, frontaliere!',
- description: t('emailConfirmed.subtitle') || 'Conferma email e pagina di benvenuto',
- section: t('emailConfirmed.title') || 'Benvenuto',
- tab: 'email-confirmed',
- icon: Star,
- color: 'text-success',
- keywords: ['benvenuto', 'welcome', 'conferma email', 'iscritto', 'newsletter', 'willkommen', 'bienvenue'],
- },
+ // ─── Who is behind the site ───
+ ...trustPageSearchEntries(locale).map((page): SearchResult => ({ ...page, icon: page.tab === 'chi-siamo' ? Users : Info, color: 'text-accent' })),
  // ─── Forum ───
  {
  id: 'forum',

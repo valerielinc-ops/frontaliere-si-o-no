@@ -13358,7 +13358,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  {/* Single search-utility mount remains the 0-results alert scroll target. */}
  <div id="jobboard-search-utilities">
- <PopularSearchChips onSelect={commitSearchQuery} activeTerm={searchQuery} />
+ <PopularSearchChips onSelect={commitSearchQuery} activeTerm={searchQuery} canton={currentJobBoardCanton} />
  </div>
 
  {enableJobAlerts && (

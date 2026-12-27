@@ -3463,6 +3463,9 @@ Règles :
  'notFound.desc.shopping': 'Comparez les prix entre l\'Italie et la Suisse',
  'notFound.desc.borderMap': 'Carte interactive des postes frontière et temps d\'attente',
  'notFound.desc.taxReturn': 'Guide de la déclaration d\'impôts pour les frontaliers',
+ 'notFound.link.firstDay': 'Premier jour',
+ 'notFound.link.permits': 'Permis de travail',
+ 'notFound.link.withholding': 'Barèmes de l’impôt à la source',
 
  // Companies
  'companies.sortBy': 'Trier par',

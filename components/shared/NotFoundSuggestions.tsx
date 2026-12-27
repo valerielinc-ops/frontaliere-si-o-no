@@ -68,7 +68,9 @@ function scoreMatch(keywords: string[], targets: string[]): number {
  return score;
 }
 
-// Static search index for suggestions (mirrors top-level SiteSearch items)
+// Static search index for suggestions (mirrors top-level SiteSearch items).
+// Core-chunk keys only: a 404 loads no page chunk, so a `guide.*` or `fisco`
+// key printed the Italian fallback, or the key itself, on /de/ and /fr/.
 function buildSuggestionIndex(t: (key: string, params?: Record<string, string>) => string): Suggestion[] {
  return [
  { title: t('nav.simulator') || 'Simulatore', description: t('app.subtitle'), tab: 'calculator', icon: Calculator, color: 'text-accent', score: 0 },
@@ -76,10 +78,10 @@ function buildSuggestionIndex(t: (key: string, params?: Record<string, string>) 
  { title: t('comparators.health') || 'Assicurazione Sanitaria', description: t('notFound.desc.health'), tab: 'confronti', subTab: 'health', icon: Calculator, color: 'text-success', score: 0 },
  { title: t('comparators.jobs') || 'Offerte Lavoro', description: t('notFound.desc.jobs', getCantonI18nParams()), tab: 'job-board', icon: Briefcase, color: 'text-warning', score: 0 },
  { title: t('nav.blog') || 'Articoli', description: t('notFound.desc.articles'), tab: 'blog', icon: FileText, color: 'text-danger', score: 0 },
- { title: t('guide.tabs.firstDay') || 'Primo Giorno', description: t('notFound.desc.guide'), tab: 'guida', subTab: 'first-day', icon: BookOpen, color: 'text-accent', score: 0 },
- { title: t('guide.tabs.permits') || 'Permessi', description: t('notFound.desc.permits'), tab: 'guida', subTab: 'permits', icon: BookOpen, color: 'text-accent', score: 0 },
+ { title: t('notFound.link.firstDay'), description: t('notFound.desc.guide'), tab: 'guida', subTab: 'first-day', icon: BookOpen, color: 'text-accent', score: 0 },
+ { title: t('notFound.link.permits'), description: t('notFound.desc.permits'), tab: 'guida', subTab: 'permits', icon: BookOpen, color: 'text-accent', score: 0 },
  { title: t('nav.pension') || 'Pensione', description: t('notFound.desc.pension'), tab: 'fisco', subTab: 'pension', icon: Calculator, color: 'text-success', score: 0 },
- { title: t('withholdingRates.navLabel') || 'Aliquote alla Fonte', description: t('notFound.desc.withholding'), tab: 'fisco', subTab: 'withholding-rates', icon: Calculator, color: 'text-success', score: 0 },
+ { title: t('notFound.link.withholding'), description: t('notFound.desc.withholding'), tab: 'fisco', subTab: 'withholding-rates', icon: Calculator, color: 'text-success', score: 0 },
  { title: t('comparators.shopping') || 'Spesa Transfrontaliera', description: t('notFound.desc.shopping'), tab: 'confronti', subTab: 'shopping', icon: Calculator, color: 'text-accent', score: 0 },
  { title: t('comparators.borderMap') || 'Mappa Dogane', description: t('notFound.desc.borderMap'), tab: 'guida', subTab: 'border-map', icon: BookOpen, color: 'text-accent', score: 0 },
  { title: t('comparators.taxReturn') || 'Dichiarazione Fiscale', description: t('notFound.desc.taxReturn'), tab: 'fisco', subTab: 'tax-return', icon: Calculator, color: 'text-success', score: 0 },
@@ -256,7 +258,7 @@ const NotFoundSuggestions: React.FC<NotFoundSuggestionsProps> = ({ path, onNavig
  { label: t('nav.simulator') || 'Simulatore', tab: 'calculator', icon: Calculator },
  { label: t('comparators.jobs') || 'Lavoro Ticino', tab: 'job-board', icon: Briefcase },
  { label: t('nav.blog') || 'Articoli', tab: 'blog', icon: FileText },
- { label: t('guide.tabs.firstDay') || 'Guida', tab: 'guida', subTab: 'first-day', icon: BookOpen },
+ { label: t('notFound.link.firstDay'), tab: 'guida', subTab: 'first-day', icon: BookOpen },
  ].map(item => (
  <button
  key={item.tab}
