@@ -7903,10 +7903,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [authResolved, selectedJob?.id, hasAccess, jobGate.ready, gateVariant, gateExperimentId, newsletterAutologinInFlight]);
 
  useEffect(() => {
- // Wait for auth to resolve before rendering GIS buttons.
- // This ensures onAuthStateChanged listener is active, so when GIS
- // signs in via handleOneTapResponse → signInWithCredential, the
- // useAuth hook captures the state change and updates the UI.
+ // Wait for auth to resolve before rendering GIS buttons: a stored session
+ // must not flash them. For an anonymous visitor the listener may not be
+ // active yet; handleOneTapResponse starts it when GIS signs in.
  if (!authResolved) return;
 
  let cancelled = false;
