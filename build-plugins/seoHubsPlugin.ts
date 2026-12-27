@@ -20,6 +20,7 @@
 // Must run before the package module below is evaluated — it wires the real
 // site values into configureSiteShell() that the package's render functions
 // read via getSiteShell(). Same contract as build-plugins/ogPagesPlugin.ts.
+import { localeHomeUrl } from './shared/breadcrumbHome';
 import './articlesSiteShellBootstrap';
 import { ticinoSectorMedian } from './shared/lseSentences';
 import { getCantonDisplayName } from './shared/cantonDisplay';
@@ -1337,12 +1338,11 @@ function buildHtml(args: BuildHtmlArgs): string {
     ? SECTION_LABEL[locale].articles
     : SECTION_LABEL[locale].jobBoard;
 
-  const homePath = hubKey === 'articles' && locale !== 'it' ? `/${locale}/` : '/';
   const breadcrumbLd = inlineScriptJson({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${homePath}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: sectionLabel, item: `${BASE_URL}${basePath}` },
       ...(page > 1
         ? [{ '@type': 'ListItem', position: 3, name: pageLabel(locale, page), item: canonicalUrl }]
@@ -1797,7 +1797,7 @@ export function buildPaginationIndexHtml(args: PaginationIndexPageArgs): string 
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: parentLabel, item: `${BASE_URL}${parentPath}` },
       { '@type': 'ListItem', position: 3, name: archiveTitle, item: `${BASE_URL}${basePath}` },
       { '@type': 'ListItem', position: 4, name: rangeLabel, item: canonicalUrl },
@@ -2337,7 +2337,7 @@ export function buildThinCantonHubHtml(args: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: homeLabel, item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: homeLabel, item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: hubCrumbName, item: `${BASE_URL}${basePath}` },
       ...(page > 1
         ? [{

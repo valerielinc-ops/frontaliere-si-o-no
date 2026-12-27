@@ -2542,7 +2542,10 @@ describe('event Facebook OG previews', () => {
       renderHistoricalEventsArchivePage({ locale: 'en', entries: [{ event: publishedImageEvent, canton: 'TI', comune: 'Lugano', slug: 'concerto-estate' }], page: 1, pageCount: 1, distDir }),
     ];
 
-    for (const page of pages) expectFacebookJpegPreview(page.html, 'Summer concert in Lugano — Illustrative image generated with AI');
+    for (const page of pages) {
+      expectFacebookJpegPreview(page.html, 'Summer concert in Lugano — Illustrative image generated with AI');
+      expect(page.html).toMatch(/"@type":"BreadcrumbList","itemListElement":\[\{"@type":"ListItem","position":1,"name":"[^"]+","item":"https:\/\/frontaliereticino\.ch\/en\/"\}/);
+    }
   });
 
   it('uses the same Facebook-safe preview on event detail pages', () => {
@@ -2558,6 +2561,7 @@ describe('event Facebook OG previews', () => {
     });
 
     expectFacebookJpegPreview(page.html, 'Summer concert in Lugano — Illustrative image generated with AI');
+    expect(page.html).toContain('"position":1,"name":"Home","item":"https://frontaliereticino.ch/en/"');
   });
 
   it('binds assigned event previews to the selected registry WebP SHA-256', () => {

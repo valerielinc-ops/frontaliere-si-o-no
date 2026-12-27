@@ -55,6 +55,7 @@
  * `../build-plugins/*`.
  */
 
+import { articleBreadcrumbHomePath } from './shared/articleBreadcrumbs';
 import type fsT from 'node:fs';
 import type npT from 'node:path';
 import { getSiteShell, type ArticleLocale } from './siteShell';
@@ -902,7 +903,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${articleBreadcrumbHomePath(locale)}` },
       { '@type': 'ListItem', position: 2, name: sectionLabel, item: `${BASE_URL}${basePath}` },
       ...(page > 1
         ? [{ '@type': 'ListItem', position: 3, name: pageLabel(locale, page), item: canonicalUrl }]
