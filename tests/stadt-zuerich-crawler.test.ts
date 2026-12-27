@@ -303,6 +303,7 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
   it('publishes the tile with its official ad and skips the one without, never inventing text', async () => {
     mockPortal({ indexOk: true });
     const jobs = await fetchAllStadtZuerichJobs({
+      requireListedOfficialDetails: true,
       // The legacy index is intentionally partial; keep the missing tile's
       // final browser-backed fallback deterministic and offline.
       fetchCurrentDetailPage: async () => ({ html: '', descriptionHtml: '' }),
@@ -398,6 +399,59 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     expect(urls.filter((url) => url.startsWith('https://career2.successfactors.eu/career?'))
       .map((url) => new URL(url).searchParams.get('career_job_req_id'))).toEqual(['99999']);
   }, 20_000);
+
+  it('reuses an exact official ref and URL attempt and rejects unresolved production snapshots', async () => {
+    const fetchMock = mockPortal({
+      indexOk: false,
+      currentOfficialHtml: CURRENT_OFFICIAL_FIXTURE,
+      currentIndexRefs: ['51726', '99999'],
+    });
+
+    await expect(fetchAllStadtZuerichJobs({
+      requireListedOfficialDetails: true,
+      fetchCurrentOfficialIndexPage: async () => '<a href="/jobs/de/gsz-99999.html">same detail</a>',
+      fetchCurrentDetailPage: async () => '',
+    })).rejects.toThrow('1/2 listed official references unresolved');
+
+    const attempts = fetchMock.mock.calls.filter(([url]) => String(url).endsWith('/jobs/de/gsz-99999.html'));
+    expect(attempts).toHaveLength(1);
+  }, 20_000);
+
+  it('withholds a partial SuccessFactors snapshot when an untried detail has no fallback', async () => {
+    const refs = Array.from({ length: 25 }, (_, index) => String(61000 + index));
+    const fetchMock = mockPortal({
+      indexOk: false,
+      listingHtml: refs.map((ref, index) => tile(String(2100 + index), 'Test posting', ref)).join(''),
+      successFactorsRefs: refs,
+    });
+    const fetchCurrentDetailPage = vi.fn(async () => '');
+
+    await expect(fetchAllStadtZuerichJobs({
+      fetchCurrentOfficialIndexPage: async () => '',
+      fetchCurrentDetailPage,
+    })).rejects.toMatchObject({ code: 'ZURICH_DETAIL_BUDGET' });
+    const attempts = fetchMock.mock.calls.filter(([url]) => String(url).startsWith('https://career2.successfactors.eu/'));
+    expect(attempts).toHaveLength(24);
+    expect(fetchCurrentDetailPage).toHaveBeenCalledTimes(1);
+  }, 30_000);
+
+  it('withholds a partial snapshot when the rendered detail attempt limit is exhausted', async () => {
+    const extraTiles = Array.from({ length: 25 }, (_, index) =>
+      tile(String(2100 + index), 'Test posting', String(61000 + index)));
+    mockPortal({
+      indexOk: false,
+      currentOfficialHtml: CURRENT_OFFICIAL_FIXTURE,
+      currentIndexRefs: ['51726'],
+      listingHtml: [tile('1101', 'Gärtner*in', '51726'), ...extraTiles].join(''),
+    });
+    const fetchCurrentDetailPage = vi.fn(async () => '');
+
+    await expect(fetchAllStadtZuerichJobs({
+      fetchCurrentOfficialIndexPage: async () => '',
+      fetchCurrentDetailPage,
+    })).rejects.toMatchObject({ code: 'ZURICH_DETAIL_BUDGET' });
+    expect(fetchCurrentDetailPage).toHaveBeenCalledTimes(24);
+  }, 30_000);
 
   it('parses only current official detail links bound to requested references', () => {
     const links = parseCurrentOfficialJobLinks(`

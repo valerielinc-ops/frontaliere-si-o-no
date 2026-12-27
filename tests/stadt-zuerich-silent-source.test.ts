@@ -42,11 +42,11 @@ describe('Stadt Zürich: a source that never answers', () => {
     expect(portal).toHaveBeenCalledTimes(5);
   }, 120_000);
 
-  it('reads every reference of a source that answers without the text', async () => {
+  it('bounds attempts even when a source answers without vacancy text', async () => {
     const portal = vi.fn(async () => ({ html: '', descriptionHtml: '' }));
     const { calls, result } = run(portal);
-    await expect(result).rejects.toThrow(/no vacancy text/);
-    expect(calls.successFactors).toBe(40);
-    expect(portal).toHaveBeenCalledTimes(40);
+    await expect(result).rejects.toMatchObject({ code: 'ZURICH_DETAIL_BUDGET' });
+    expect(calls.successFactors).toBe(24);
+    expect(portal).toHaveBeenCalledTimes(24);
   }, 120_000);
 });
