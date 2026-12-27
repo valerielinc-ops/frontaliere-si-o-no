@@ -155,6 +155,7 @@ on:
       - 'tests/public-employer-hub.test.ts'
       - 'tests/r2-calls-bounded.test.ts'
       - 'tests/render-article-pages-single-vs-full.test.ts'
+      - 'tests/render-article-hub-pages-narrow-vs-full.test.ts'
       - 'tests/run-related-tests-selection.test.ts'
       - 'tests/search-console-compat.test.ts'
       - 'tests/scripts/prompt-placeholder-guard.test.ts'
@@ -329,6 +330,7 @@ jobs:
             tests/public-employer-hub.test.ts \
             tests/r2-calls-bounded.test.ts \
             tests/render-article-pages-single-vs-full.test.ts \
+            tests/render-article-hub-pages-narrow-vs-full.test.ts \
             tests/run-related-tests-selection.test.ts \
             tests/search-console-compat.test.ts \
             tests/scripts/prompt-placeholder-guard.test.ts \

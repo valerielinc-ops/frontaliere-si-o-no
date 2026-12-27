@@ -159,7 +159,7 @@ export function stripJobTitleMarkdown(value: string): string {
 }
 
 // Runtime fallback for already-published records. The corpus owns the richer
-// build-time normalizer (`build-plugins/shared/job-title-normalization.mjs`); this copy
+// build-time normalizer (`scripts/lib/job-title-normalization.mjs`); this copy
 // keeps its client path free of regex lookbehind but MUST reach the same
 // decision, because `jobPostingSchema.ts` feeds it the same title that
 // `sanitizeJobTitleForDisplay()` renders in the visible H1. A looser prefix
