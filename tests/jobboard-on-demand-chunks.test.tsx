@@ -126,6 +126,7 @@ afterEach(() => {
   cleanup();
   brandLoad.fails = false;
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe('tax tables of the salary box', () => {
@@ -159,7 +160,9 @@ describe('curated employer page', () => {
   it('releases the static snapshot, and scrolls back, only with the curated hero on screen', async () => {
     pool.jobs = [job({ company: 'Lidl Svizzera', companyKey: 'lidl' })];
     parkListReturn('/cerca-lavoro-ticino/azienda-lidl/', 1200);
-    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {
+      vi.stubGlobal('scrollY', 1200);
+    });
     const scrolledBack = () => scrollTo.mock.calls.some(([to]) => (to as unknown as ScrollToOptions).top === 1200);
     let h1AtRelease: string | null = null;
     const root = mount('azienda-lidl', {
