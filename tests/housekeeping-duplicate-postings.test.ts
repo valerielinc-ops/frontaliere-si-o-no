@@ -199,3 +199,45 @@ describe('advert numbers shorter than the shared URL key reads (#23573)', () => 
     }
   });
 });
+
+describe('adverts whose source numbers none of them (#23573)', () => {
+  // Invented addresses, shaped like the ones in the data.
+  const base = 'https://jobs.example-works.test';
+  const advert = (path: string, description: string) => ({
+    url: `${base}${path}`, description, title: 'Example Fitter', company: 'Example Works AG', location: 'Chur',
+    postalCode: '7000', streetAddress: 'Example Street 3', crawledAt: daysAgo(1),
+  });
+  const pair = (one: string, two: string, words = ['Fits the invented pumps.', 'Fits the invented turbines.']) => [
+    advert(one, words[0]), advert(two, words[1]),
+  ];
+
+  it.each([
+    ['path', '/jobs/example-fitter', '/jobs/example-fitter-2'],
+    ['fragment', '/careers#example-fitter', '/careers#example-fitter-turbines'],
+    ['a query parameter that names the advert', '/job?ref=ab12', '/job?ref=cd34'],
+  ])('keeps two that differ in the %s and in the text', (_label, one, two) => {
+    const adverts = pair(one, two);
+
+    expect(dropHousekeepingDuplicatePostings(adverts).kept).toEqual(adverts);
+  });
+
+  it('still merges one address published twice, whatever the text', () => {
+    expect(dropHousekeepingDuplicatePostings(pair('/jobs/example-fitter', '/jobs/example-fitter')).kept).toHaveLength(1);
+  });
+
+  it('still merges two addresses with the same text', () => {
+    const same = ['Fits the invented pumps.', 'Fits the invented pumps.'];
+
+    expect(dropHousekeepingDuplicatePostings(pair('/jobs/example-fitter', '/jobs/example-fitter-2', same)).kept).toHaveLength(1);
+  });
+
+  it.each([
+    ['tracking parameters', '/jobs/fitter?utm_source=a&utm_content=de', '/jobs/fitter?utm_source=b&fbclid=x'],
+    ['a session', '/jobs/fitter;jsessionid=AAA?sessionid=1a', '/jobs/fitter?sessionid=9z'],
+    ['the language', '/de/jobs/fitter?lang=de', '/fr/jobs/fitter?lang=ru'],
+    ['a publication revision', '/878019/0489/pub/1/index.html', '/878019/0489/pub/3/index.html'],
+    ['a revision suffix', '/offene-stellen/abcd4317.9/', '/offene-stellen/abcd4317.10/'],
+  ])('still merges two addresses that differ only in %s', (_label, one, two) => {
+    expect(dropHousekeepingDuplicatePostings(pair(one, two)).kept).toHaveLength(1);
+  });
+});
