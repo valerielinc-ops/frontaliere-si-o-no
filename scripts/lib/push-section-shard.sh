@@ -245,38 +245,32 @@ refuse_unread() {
   printf '%s' "$1" > "${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc" 2>/dev/null || true
 }
 
-# main_push_gate <dir>
+# main_push_gate
 # The one check before anything reaches main, whichever way the tree was built.
-# It reads the commit online now (`main_tip`). A shard is replaced only by a
-# publication that read it at the start: with no such commit, only a branch that
-# is certainly missing may be written (first push). When the branch cannot be
-# read now, the push may only replace the commit read at the start: `main_lease`
-# holds it. Otherwise `main_lease` is empty and the push is the ordinary one.
+# It reads the commit online now into `main_tip`. A shard is replaced only when
+# that read works and this publication cloned the shard at the start. With no
+# clone, only a branch that is certainly missing may be written (first push).
 main_push_gate() {
-  local dir="$1" tip='' unread='' base="${delta_base_sha:-$remote_base_sha}"
-  local tip_file="$RUNNER_TEMP/shard-tip-$section-$loc.txt"
-  if shard_git_read "$clone_repo" ls-remote "$clone_repo" refs/heads/main > "$tip_file"; then
-    read -r tip _ < "$tip_file" || true
-    main_tip="$tip"
-    main_lease=''
-    if [ -n "$tip" ] && [ -z "$base" ]; then unread='the published tree could not be read'; fi
-  elif [ -n "$base" ]; then
-    main_tip="$base"
-    main_lease="$base"
-  else
+  local unread='' tip_file="$RUNNER_TEMP/shard-tip-$section-$loc.txt"
+  main_tip=''
+  if ! shard_git_read "$clone_repo" ls-remote "$clone_repo" refs/heads/main > "$tip_file"; then
     unread='the published branch could not be read'
+  else
+    read -r main_tip _ < "$tip_file" || true
+    if [ -n "$main_tip" ] && [ -z "${delta_base_sha:-$remote_base_sha}" ]; then
+      unread='the published tree could not be read'
+    fi
   fi
   rm -f "$tip_file"
   if [ -n "$unread" ]; then refuse_unread "$unread"; return 1; fi
 }
 
-# publish_main <commit|resumable|pat|flatten> <label or message> [seed]
+# publish_main <commit|resumable|pat|flatten> <label or message> [object] [seed]
 # Every push of this script to main. Returns the push's own code; a refusal of
-# the gate ends the shard, so no retry can go around it. When the branch could
-# not be read before the first try or the second, the second ends the shard too
-# rather than replace a commit that arrived in between.
+# the gate ends the shard, so no retry can go around it. `flatten` is the second
+# try: it never replaces a commit that arrived since the first one.
 publish_main() {
-  local kind="$1" text="$2" object="${3:-HEAD}" label="$section-$loc shard" checked="$main_lease" checked_tip="$main_tip" tree rc=0
+  local kind="$1" text="$2" object="${3:-HEAD}" label="$section-$loc shard" checked_tip="$main_tip" tree ours rc=0
   tree="$(git -C "$stage" rev-parse --verify "$object^{tree}")" || return 1
   if [ "$kind" != flatten ]; then
     # A tree too large for the remote is no failed push: nothing to retry.
@@ -285,15 +279,10 @@ publish_main() {
     [ "$rc" -eq 0 ] || return "$rc"
     _push_attempted=1
   fi
-  main_push_gate "$stage" || exit 1
-  if [ -n "$main_lease" ] && [ "$kind" != resumable ]; then
-    object="$(git -C "$stage" rev-parse --verify "$object")" || return 1
-  fi
+  main_push_gate || exit 1
   case "$kind" in
     commit)
-      if [ -n "$main_lease" ]; then
-        shard_push_with_retry "$stage" "$SHARD_REPO" "$object:refs/heads/main" "$label" "$main_lease"
-      elif [ "$object" = HEAD ]; then
+      if [ "$object" = HEAD ]; then
         shard_push_with_retry "$stage" "$SHARD_REPO" main "$label"
       else
         shard_push_with_retry "$stage" "$SHARD_REPO" "$object:main" "$label"
@@ -307,20 +296,18 @@ publish_main() {
         "${SHARD_DELTA_CHECKPOINT_FILES:-10000}" "$4"
       ;;
     pat)
-      if [ -n "$main_lease" ]; then
-        shard_pat_push "$stage" "$SHARD_REPO" "$object:refs/heads/main" "$label" 1 "$text" "$main_lease"
-      else
-        shard_pat_push "$stage" "$SHARD_REPO" main "$label" 1 "$text"
-      fi
+      shard_pat_push "$stage" "$SHARD_REPO" main "$label" 1 "$text"
       ;;
     flatten)
-      # A second try: not over a commit that arrived since the first one.
-      if [ -n "$checked$main_lease" ] && [ "$checked_tip" != "$main_tip" ]; then
+      # `object` is what the first try pushed: it may be online even though that
+      # push reported a failure. The lease covers what lands after this read.
+      ours="$(git -C "$stage" rev-parse --verify "$object")" || return 1
+      if [ -z "$main_tip" ] || { [ "$main_tip" != "$checked_tip" ] && [ "$main_tip" != "$ours" ]; }; then
         echo "::error::$label: another publication arrived in the meantime — refusing to replace it" >&2
         printf 'another publication arrived in the meantime' > "${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc" 2>/dev/null || true
         exit 1
       fi
-      shard_orphan_flatten_and_push "$stage" "$SHARD_REPO" "$text" "$label flatten" "$main_lease"
+      shard_orphan_flatten_and_push "$stage" "$SHARD_REPO" "$text" "$label flatten" "$main_tip"
       ;;
   esac
 }
@@ -436,8 +423,7 @@ push_section_shard() {
     dcount=0
     prev_n=0
     remote_base_sha=''
-    # Set by main_push_gate when the push must replace exactly that commit.
-    main_lease=''
+    # The commit online, as main_push_gate last read it.
     main_tip=''
     clone_repo="$SHARD_REPO"
     remote_layout_fanned=0

@@ -169,8 +169,8 @@ const failing = (calls: string, times: number) => (_real: string, run: string) =
   echo x >> '${run}/failed'; if [ "$(wc -l < '${run}/failed')" -le ${times} ]; then echo 'fatal: early EOF' >&2; exit 128; fi;; esac`;
 const noBranch = failing('*" ls-remote "*', 99);
 
-/** A clone with one more commit, ready to land just before the publisher's push. */
-function otherWriter(): { theirs: string; lands: NonNullable<Push['gitShim']> } {
+/** A clone with one more commit, and the shell that publishes it. */
+function otherWriter() {
   const other = path.join(root, 'other');
   git('clone', '-q', `file://${remote}`, other);
   fs.writeFileSync(path.join(other, 'theirs.txt'), 'published meanwhile');
@@ -178,8 +178,7 @@ function otherWriter(): { theirs: string; lands: NonNullable<Push['gitShim']> } 
   git('-C', other, '-c', 'user.email=o@example.com', '-c', 'user.name=o', 'commit', '-qm', 'other writer');
   return {
     theirs: git('-C', other, 'rev-parse', 'HEAD'),
-    lands: (real, run) => `case " $* " in *" push "*)
-  if [ ! -e '${run}/raced' ]; then : > '${run}/raced'; ${real} -C '${other}' push -q origin HEAD:main >/dev/null 2>&1; fi;; esac`,
+    land: (real: string) => `${real} -C '${other}' push -q origin HEAD:main >/dev/null 2>&1`,
   };
 }
 
@@ -219,16 +218,22 @@ describe('section shard push gate', () => {
     expect(new Set(trees).size).toBe(1);
   }, 180_000);
 
-  it('publishes when the branch cannot be read, over the commit it started from', () => {
-    seed();
-    const blind = push({ ...FIRST, job: active('b') }, { gitShim: noBranch });
-    expect(blind.status, blind.output).toBe(0);
-    expect([commits(), published().job]).toEqual(['2', 'b']);
-    // At the cap the stage no longer holds that commit.
-    const flat = push({ ...FIRST, job: active('c') }, { gitShim: noBranch, env: { SHARD_HISTORY_CAP: '1' } });
-    expect(flat.status, flat.output).toBe(0);
-    expect([commits(), published().job]).toEqual(['1', 'c']);
-  }, 120_000);
+  // The clone works, so the shrink guard has its count: a small loss passes it.
+  it.each([
+    ['delta', 'delta', {}],
+    ['full', 'full', {}],
+    ['at the history cap', 'delta', { SHARD_HISTORY_CAP: '1' }],
+    ['in resumable steps', 'delta', { SHARD_DELTA_RESUME_THRESHOLD: '1' }],
+  ] as const)('leaves alone a shard it cloned when the branch cannot be read (%s)', (_, mode, extra) => {
+    const before = seed();
+    const { old3: _gone, ...smaller } = FIRST;
+    for (const pages of [smaller, { ...FIRST, job: active('b') }]) {
+      const result = push(pages, { mode, gitShim: noBranch, env: { SHARD_PUSH_VERIFY: '0', ...extra } });
+      expect(result.output).toContain('::error::uri-en shard: the published branch could not be read — refusing to replace it');
+      expect([result.status, result.pushed, result.reason]).toEqual([1, false, 'the published branch could not be read']);
+      expect(head()).toBe(before);
+    }
+  }, 180_000);
 
   /** Smaller than what is online: with the count read, the shrink guard would stop it. */
   const PARTIAL: Pages = { job: active('partial build') };
@@ -280,28 +285,39 @@ describe('section shard push gate', () => {
     expect([commits(), published().job]).toEqual(['1', 'open job']);
   }, 120_000);
 
-  it.each(['delta', 'full'])('never replaces a commit it did not see while the branch cannot be read (%s)', (mode) => {
+  /** Run `then` at the publisher's nth push; the first three, one whole try, fail. */
+  const atPush = (nth: number, then: string) => (_real: string, run: string) => `case " $* " in *" push "*)
+  echo x >> '${run}/pushes'; n=$(wc -l < '${run}/pushes'); if [ "$n" -eq ${nth} ]; then ${then}; fi
+  if [ "$n" -le 3 ]; then echo 'fatal: the remote end hung up unexpectedly' >&2; exit 128; fi;; esac`;
+
+  it.each([
+    ['delta', 1, 'another publication arrived in the meantime'],
+    ['full', 1, 'another publication arrived in the meantime'],
+    // After the second try has read the branch: the push itself refuses.
+    ['delta', 4, 'stale info'],
+    ['full', 4, 'stale info'],
+  ])('never replaces on its second try a commit that arrived meanwhile (%s, push %i)', (mode, nth, why) => {
     seed();
-    const { theirs, lands } = otherWriter();
+    const { theirs, land } = otherWriter();
     const result = push({ ...FIRST, job: active('b') }, {
-      mode, env: { SHARD_PUSH_VERIFY: '0' }, gitShim: (real, run) => `${noBranch(real, run)}\n${lands(real, run)}`,
+      mode, env: { SHARD_PUSH_VERIFY: '0' }, gitShim: (real, run) => atPush(nth, land(real))(real, run),
     });
-    expect(result.output).toContain('stale info');
+    expect(result.output).toContain('flattening to a fresh orphan commit');
+    expect(result.output).toContain(why);
     expect([result.status === 0, result.pushed]).toEqual([false, false]);
     expect(head()).toBe(theirs);
   }, 120_000);
 
-  it('does not flatten over a publication that arrived after a push without the branch', () => {
+  it.each(['delta', 'full'])('tries again when the push failed, or landed and said it failed (%s)', (mode) => {
     seed();
-    const { theirs, lands } = otherWriter();
-    // Three rounds without an answer, then the branch can be read again.
-    const result = push({ ...FIRST, job: active('b') }, {
-      gitShim: (real, run) => `${failing('*" ls-remote "*', 3)(real, run)}\n${lands(real, run)}`,
-    });
-    expect(result.output).toContain('another publication arrived in the meantime');
-    expect(result.reason).toBe('another publication arrived in the meantime');
-    expect([result.status, result.pushed]).toEqual([1, false]);
-    expect(head()).toBe(theirs);
+    for (const [text, landed] of [['b', false], ['c', true]] as const) {
+      const result = push({ ...FIRST, job: active(text) }, {
+        mode, env: { SHARD_PUSH_VERIFY: '0' }, gitShim: (real, run) => atPush(1, landed ? `${real} "$@" >/dev/null 2>&1` : ':')(real, run),
+      });
+      expect(result.status, result.output).toBe(0);
+      expect(result.output).toContain('flattening to a fresh orphan commit');
+      expect([commits(), published().job]).toEqual(['1', text]);
+    }
   }, 120_000);
 
   it.each([
@@ -312,7 +328,7 @@ describe('section shard push gate', () => {
     const next = push({ ...FIRST, job: active('b') }, { sshError });
     expect(next.status, next.output).toBe(0);
     expect(next.output).toContain('pushed via the PAT fallback');
-    expect(next.output).not.toContain('cannot be read');
+    expect(next.output).not.toContain('could not be read');
     expect(next.output).not.toContain('test-pat ');
     expect(published()).toMatchObject({ job: 'b', old1: 'closed 1' });
   }, 120_000);
