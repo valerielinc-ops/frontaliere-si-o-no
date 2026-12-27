@@ -151,9 +151,10 @@ async function clickChoiceLabel(locator, observation, attempt, fallbackError = n
  * script click (career-ops, Lever: a programmatic click on a box pops an
  * hCaptcha challenge in the middle of the form).
  */
-async function setChoice(locator, checked, observation = null) {
+async function setChoice(locator, checked, { observation = null, kind = 'checkbox' } = {}) {
+  const readChecked = () => locator.isChecked({ timeout: 2000 }).catch(() => null);
   const verifyChoice = async () => {
-    const current = await locator.isChecked({ timeout: 2000 }).catch(() => null);
+    const current = await readChecked();
     if (current !== checked) throw new Error('choice_not_registered');
   };
   let lastActionReturned = false;
@@ -177,9 +178,14 @@ async function setChoice(locator, checked, observation = null) {
       await verifyChoice();
       return;
     } catch {
-      if (lastActionReturned) throw new Error('choice_not_registered');
-      // If the visible label is no longer actionable after a redraw, retain
-      // the native paths below so the action can still fail closed.
+      if (lastActionReturned) {
+        if (kind !== 'radio') throw new Error('choice_not_registered');
+        // Some radio labels return before the native control registers a choice.
+        // Only try the native path if the radio can be read and is still unchecked.
+        const current = await readChecked();
+        if (current === checked) return;
+        if (current !== false) throw new Error('choice_not_registered');
+      }
     }
   }
   try {
@@ -1435,7 +1441,7 @@ export async function applyActions(page, fields, actions, files, {
         const frames = page.frames();
         const frame = frames[field.frame || 0] || page.mainFrame();
         choiceObservation = await beginChoiceObservation(locator, wanted, frame, frames.indexOf(frame));
-        if (usual('choice')) await setChoice(locator, wanted, choiceObservation);
+        if (usual('choice')) await setChoice(locator, wanted, { observation: choiceObservation });
         else await setChoiceByMethod(locator, wanted, method, { timeout: ACTION_TIMEOUT_MS });
         const registered = await locator.isChecked({ timeout: 2000 }).catch(() => null);
         choiceObservation.registeredChecked = registered;
@@ -1443,7 +1449,7 @@ export async function applyActions(page, fields, actions, files, {
       } else if (field.kind === 'radio') {
         const option = field.options.find((item) => item.label === action.value || item.value === action.value);
         if (!option) throw new Error('radio_option_missing');
-        await setChoice(await radioLocator(page, field, option), true);
+        await setChoice(await radioLocator(page, field, option), true, { kind: 'radio' });
       } else if (['select', 'listbox', 'combobox'].includes(field.kind || field.inputType)) {
         const effectiveKind = field.kind || field.inputType;
         if (field.ownedListAmbiguous) throw new Error('option_owner_ambiguous');
