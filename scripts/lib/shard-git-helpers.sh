@@ -1875,13 +1875,15 @@ shard_refspec_has_source() {
   return 0
 }
 
-# Exact CDN sends pin both sides of the main update, including the PAT lane.
+# Exact sends pin both sides of the main update, including the PAT lane.
+# "absent" requests branch creation and rejects any existing main tip.
 shard_exact_main_lease_flag() {
   local refspec="$1" expected="$2"
-  [[ "$refspec" =~ ^[0-9a-f]{40}:refs/heads/main$ && "$expected" =~ ^[0-9a-f]{40}$ ]] || {
+  [[ "$refspec" =~ ^[0-9a-f]{40}:refs/heads/main$ && ( "$expected" = absent || "$expected" =~ ^[0-9a-f]{40}$ ) ]] || {
     echo "::error::refusing an invalid exact main push lease" >&2
     return 1
   }
+  if [ "$expected" = absent ]; then expected=''; fi
   printf '%s\n' "--force-with-lease=refs/heads/main:$expected"
 }
 
