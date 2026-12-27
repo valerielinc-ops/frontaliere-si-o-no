@@ -8,7 +8,8 @@
  *  - per-locale history moves to an active job only on proof that both records
  *    are the same single posting, from the identity each declares for ITSELF;
  *  - nothing is ever evicted to make room. What does not fit stays on the
- *    archive record, which the caller then keeps.
+ *    archive record, which the caller then keeps;
+ *  - so does an old address of a town that neither record knows (#23573).
  */
 import {
   addPreviousSlugForLocale,
@@ -21,6 +22,7 @@ import {
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
 } from './published-slug-stability.mjs';
+import { namesTownOfNeither } from './other-town-addresses.mjs';
 import {
   hasSinglePostingToken, ownPostingIdentities, postingIdentityRouteKey,
 } from './single-posting-identity.mjs';
@@ -116,7 +118,7 @@ function transferUnattributedSlugs(match, ghost, added) {
   );
   for (const slug of unattributed) {
     // Already attributed to a locale on the match: do not widen or narrow it.
-    if (isInSomeBucket(match, slug)) continue;
+    if (isInSomeBucket(match, slug) || namesTownOfNeither(slug, ghost, match)) continue;
     const routeTransferable = LOCALES.every((locale) => {
       const archivedOwnership = jobDetailOwnershipPathsFor(locale, slug, ghost, { expired: true });
       const activeOwnership = jobDetailOwnershipPathsFor(locale, slug, match, { expired: false });
@@ -145,8 +147,10 @@ function currentRoutes(ghost) {
 }
 
 /** Per-locale history. Only the proven path may call this. */
-function historyRoutes(ghost) {
-  return LOCALES.flatMap((locale) => (ghost.previousSlugsByLocale?.[locale] || []).map((slug) => [locale, slug]));
+function historyRoutes(ghost, match) {
+  return LOCALES.flatMap((locale) => (ghost.previousSlugsByLocale?.[locale] || [])
+    .filter((slug) => !namesTownOfNeither(slug, ghost, match))
+    .map((slug) => [locale, slug]));
 }
 
 /**
@@ -163,7 +167,7 @@ export function mergeGhostRoutes(match, ghost, { proven = false } = {}) {
   const heldRoutes = new Set(jobDetailOwnershipRouteClaimsFor(match, { expired: false })
     .filter((claim) => claim.resolved && claim.path)
     .map((claim) => claim.path));
-  const routes = proven ? [...currentRoutes(ghost), ...historyRoutes(ghost)] : currentRoutes(ghost);
+  const routes = proven ? [...currentRoutes(ghost), ...historyRoutes(ghost, match)] : currentRoutes(ghost);
   for (const [locale, slug] of routes) {
     if (!slug) continue;
     const archivedOwnership = jobDetailOwnershipPathsFor(locale, slug, ghost, { expired: true });
