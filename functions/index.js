@@ -190,7 +190,10 @@ import { sendEmailCascade as sendAssistedApplicationCascade } from './src/emailC
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './src/assistedApplicationCvCheck.js';
 import { getStorage as getAssistedApplicationStorage } from 'firebase-admin/storage';
 import { resolveCvLink as resolveAssistedApplicationFileLink } from './src/publisherApplicationsCore.js';
-import { handleCreateAssistedApplicationCardSetup } from './src/assistedApplicationCardSetup.js';
+import {
+  handleCreateAssistedApplicationCardSetup,
+  handleVerifyAssistedApplicationCardSetup,
+} from './src/assistedApplicationCardSetup.js';
 import { purgeExpiredApplicationIntents } from './src/applicationIntentRetention.js';
 import {
   handleGetPermanentEmployers,
@@ -2710,6 +2713,35 @@ export const createAssistedApplicationCardSetup = onRequest(
     } catch (error) {
       console.error(
         '[createAssistedApplicationCardSetup]',
+        error instanceof Error ? error.name : 'error',
+      );
+      res.status(500).json({ ok: false, error: 'internal_error' });
+    }
+  },
+);
+
+// Versioned status-check route for a SumUp setup widget with a lost callback. It is separate from creation so
+// an old deployment returns 404 without invoking the legacy replacement behavior for an unknown checkout state.
+export const verifyAssistedApplicationCardSetup = onRequest(
+  {
+    region: 'europe-west6',
+    memory: '256MiB',
+    timeoutSeconds: 60,
+    cors: [
+      'https://frontaliereticino.ch',
+      'https://www.frontaliereticino.ch',
+      'https://frontaliere-ticino.web.app',
+      'https://frontaliere-ticino.firebaseapp.com',
+      /^http:\/\/localhost(:\d+)?$/,
+    ],
+  },
+  async (req, res) => {
+    try {
+      const { status, body } = await handleVerifyAssistedApplicationCardSetup(req);
+      res.status(status).json(body);
+    } catch (error) {
+      console.error(
+        '[verifyAssistedApplicationCardSetup]',
         error instanceof Error ? error.name : 'error',
       );
       res.status(500).json({ ok: false, error: 'internal_error' });
