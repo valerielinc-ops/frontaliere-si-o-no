@@ -361,9 +361,8 @@ async function main() {
   } finally {
     if (crawlUrls.length !== detailUrls.length) ensureAdapterSeedUrls(detailUrls);
   }
-  summaryCounts.parsed = Array.isArray(crawlResult?.observedJobs)
-    ? crawlResult.observedJobs.length
-    : null;
+  const observedJobs = Array.isArray(crawlResult?.observedJobs) ? crawlResult.observedJobs : null;
+  summaryCounts.parsed = observedJobs?.length ?? null;
 
   // Step 3b: Stamp sourceLang on JYSK jobs
   if (fs.existsSync(DATA_JOBS)) {
@@ -399,7 +398,7 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isJyskJob) : [];
-  const observed = new Set((crawlResult?.observedJobs ?? []).map(({ url }) => url));
+  const observed = new Set(observedJobs?.map((job) => job?.url).filter(Boolean));
   const closedUrls = new Set(lifecycle.closed.map(({ url }) => url).filter((url) => !observed.has(url)));
   const verifiedLiveUrls = new Set(checkUnlisted ? crawlUrls : []);
   const kept = _sliceJobs.filter(({ url }) => !closedUrls.has(url));
