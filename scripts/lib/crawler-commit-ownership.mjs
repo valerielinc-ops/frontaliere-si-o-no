@@ -16,6 +16,7 @@ import { realpathSync } from 'node:fs';
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { repairSourcePostingSlugOwnership } from './slug-registry-corrections.mjs';
 import { removePreviousSlugRoutes } from './slug-history-journal.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 import { isUnknownEmployer } from './unknown-employer.mjs';
@@ -347,6 +348,14 @@ export function releaseSiblingOwnedRoutes(mergedPayload, { base, remote, local }
  * @param {unknown} [remotePayload]
  * @returns {{ payload: unknown, dropped: {url: string, owner: string}[], droppedHistorical: {slug: string, owner: string}[] }}
  */
+/**
+ * Remove reintroduced wrong route claims from attested postings after the merge.
+ * @param {unknown} payload
+ */
+export function repairAttestedPostingSlugs(payload) {
+  for (const job of jobsFromPayload(payload, 'merged slice')) repairSourcePostingSlugOwnership(job);
+}
+
 /**
  * Jobs of `payload` that the writer's base snapshot did not already publish.
  * A base URL is already published by this crawler from the writer's point of

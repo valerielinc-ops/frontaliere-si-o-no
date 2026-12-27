@@ -73,7 +73,7 @@ import {
   trailingDigitRunFromLeaf,
 } from './job-url-key.mjs';
 import { recordSlugMutation, capSlugArray } from './slug-history-journal.mjs';
-import { SLUG_REGISTRY_CORRECTIONS } from './slug-registry-corrections.mjs';
+import { SLUG_REGISTRY_CORRECTIONS, repairSourcePostingSlugOwnership } from './slug-registry-corrections.mjs';
 import {
   isAcceptableTranslation,
   hasConcatenatedWords,
@@ -6616,7 +6616,7 @@ export function fingerprintJob(job, { wholeOpaqueIds = true } = {}) {
 /**
  * The fingerprint as it was while opaque ids were cut at their first letter.
  *
- * Two readers need it: the registry fallback in `getRegisteredSlug`, and
+ * Two readers need it: the ambiguity guard in `registerJobSlug`, and
  * `stableSlugHash`, a suffix of published URLs, which must not move. Not an
  * identity: do not merge or deduplicate on it.
  */
@@ -6907,36 +6907,27 @@ function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
 }
 
 /**
- * Copy to `fp` the entry filed under the truncated id, if it is this job's.
- *
- * The truncated key was shared by unrelated ads, so the entry is taken only
- * when it carries a slug the job serves NOW (`previousSlugs` do not count: a
- * cross-pinned sibling has the other ad's slug there). Otherwise the job is
- * registered afresh with its own current slugs. The old entry stays, for the
- * sibling that owns it and for its old routes.
+ * An older writer could already have copied a sibling's pin into the stored
+ * job. A matching current slug therefore cannot prove posting identity.
  */
-function migrateTruncatedIdRegistryEntry(job, fp, registry) {
+function overlapsTruncatedRegistryEntry(job, fp, registry) {
   const legacy = legacyFingerprintJob(job);
-  if (legacy === fp) return null;
-  const entry = registry[legacy];
-  if (!entry || typeof entry !== 'object') return null;
-  const served = new Set();
-  addSlugEvidence(served, job.slug);
-  for (const value of Object.values(job.slugByLocale || {})) addSlugEvidence(served, value);
-  const owned = new Set();
-  addSlugEvidence(owned, entry.canonicalSlug);
-  for (const value of Object.values(entry.slugByLocale || {})) addSlugEvidence(owned, value);
-  if (![...served].some((slug) => owned.has(slug))) return null;
-  registry[fp] = structuredClone(entry);
-  return registry[fp];
+  const entry = legacy !== fp ? registry[legacy] : null;
+  if (!entry || typeof entry !== 'object') return false;
+  const legacySlugs = registrySlugEvidence(entry);
+  const currentSlugs = new Set();
+  addSlugEvidence(currentSlugs, job.slug);
+  for (const value of Object.values(job.slugByLocale || {})) addSlugEvidence(currentSlugs, value);
+  return [...currentSlugs].some((slug) => legacySlugs.has(slug));
 }
 
 export function getRegisteredSlug(job, registry) {
   const fp = fingerprintJob(job);
   if (!fp) return null;
+  repairSourcePostingSlugOwnership(job);
   if (registry[fp]) return registry[fp];
-  return migrateTruncatedIdRegistryEntry(job, fp, registry)
-    || migrateLegacySozjobsRegistryEntry(job, fp, registry);
+  // A truncated key has no independent evidence linking it to a full posting.
+  return migrateLegacySozjobsRegistryEntry(job, fp, registry);
 }
 
 /**
@@ -7417,9 +7408,11 @@ export function pruneSourceCopySlots(entryLike, canonicalValue, sourceLang) {
 export function registerJobSlug(job, registry) {
   const fp = fingerprintJob(job);
   if (!fp || fp.startsWith('tl|')) return;
+  repairSourcePostingSlugOwnership(job);
   const slug = String(job.slug || '').trim();
   if (!slug || slugHasPlaceholderArtifact(slug, job)) return;
   if (registry[fp]) return; // Never overwrite — immutable
+  if (overlapsTruncatedRegistryEntry(job, fp, registry)) return;
   // Persist canton at registration time so downstream consumers (and the
   // cathedral-slug-registry-canton-backfill test gate) don't see new
   // entries without canton. Falls back to TI when neither job.canton nor
@@ -10942,6 +10935,7 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
       registryHits += 1;
       continue;
     }
+    const ambiguousBeforeSuffix = overlapsTruncatedRegistryEntry(job, fingerprintJob(job), slugRegistry);
     let slug = normalizeSpace(job.slug || ensureJobSlug(job));
     if (!slug) slug = `job-${job.id}`;
     let candidate = slug;
@@ -10958,7 +10952,7 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
     // and mine-all-job-slugs would turn the registry entry into an expired
     // soft-landing for a route nobody was ever served — even after the job has
     // left its slice. It is registered on the first pass after release.
-    if (awaitingAdmission(job)) continue;
+    if (ambiguousBeforeSuffix || awaitingAdmission(job)) continue;
     const sizeBefore = Object.keys(slugRegistry).length;
     registerJobSlug(job, slugRegistry);
     if (Object.keys(slugRegistry).length > sizeBefore) registryNewEntries += 1;

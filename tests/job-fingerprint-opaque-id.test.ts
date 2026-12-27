@@ -14,6 +14,13 @@ import {
   stableSlugHash,
 } from '../scripts/lib/dedicated-crawler-common.mjs';
 
+import { SLUG_REGISTRY_CORRECTIONS } from '../scripts/lib/slug-registry-corrections.mjs';
+import { buildSlug } from '../scripts/lib/regenerate-slugs-helpers.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
+import { buildActiveJobBridgePathPlan, planActiveJobCanonAliases } from '../build-plugins/shared/jobCanonBridgePaths';
+import { repairAttestedPostingSlugs } from '../scripts/lib/crawler-commit-ownership.mjs';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+
 const HASH_A = '1af0aaaaaaaaaaaaaaaaaaaaaaaaaaaa';
 const HASH_B = '1dd0bbbbbbbbbbbbbbbbbbbbbbbbbbbb';
 const HASH_LETTER = 'fa00cccccccccccccccccccccccccccc';
@@ -98,14 +105,29 @@ describe('opaque ids in job URLs', () => {
 });
 
 describe('registry entries filed under a truncated id', () => {
-  it('serves the entry to the job that carries its slug, under the new key', () => {
+  it('does not copy or re-register an overlapping pin without full posting identity', () => {
     const registry: Record<string, any> = { 'id|jobalino.ch|1': legacyEntry() };
-    const found = getRegisteredSlug(cook, registry);
+    const polluted = { ...care, slug: cook.slug, slugByLocale: cook.slugByLocale };
 
-    expect(found?.canonicalSlug).toBe('cuoco-esempio-berna');
-    expect(registry[fingerprintJob(cook)]).toEqual(legacyEntry());
+    expect(getRegisteredSlug(polluted, registry)).toBeNull();
+    registerJobSlug(polluted, registry);
+    expect(registry[fingerprintJob(care)]).toBeUndefined();
     expect(registry['id|jobalino.ch|1']).toEqual(legacyEntry());
-    expect(found).not.toBe(registry['id|jobalino.ch|1']);
+
+    // A regular numeric posting ID is not rewritten or discarded.
+    const numeric = job('1', cook.slug);
+    expect(fingerprintJob(numeric)).toBe(legacyFingerprintJob(numeric));
+    expect(getRegisteredSlug(numeric, registry)).toEqual(legacyEntry());
+  });
+
+  it('refuses a locale-only overlap and keeps a registry entry already keyed by the full ID', () => {
+    const registry: Record<string, any> = { 'id|jobalino.ch|1': legacyEntry() };
+    registerJobSlug({ ...care, slugByLocale: { ...care.slugByLocale, en: cook.slug } }, registry);
+    expect(registry[fingerprintJob(care)]).toBeUndefined();
+
+    registerJobSlug(care, registry);
+    expect(getRegisteredSlug({ ...care, slug: cook.slug }, registry)?.canonicalSlug).toBe(care.slug);
+    expect(registry['id|jobalino.ch|1']).toEqual(legacyEntry());
   });
 
   it('does not hand it to another ad, which is registered with its own slug', () => {
@@ -118,4 +140,74 @@ describe('registry entries filed under a truncated id', () => {
     expect(registry[fingerprintJob(care)].canonicalSlug).toBe('apprendista-cura-clinica-thun');
     expect(registry['id|jobalino.ch|1']).toEqual(legacyEntry());
   });
+});
+
+
+it('restores the attested MPA posting and all eight historic paths without claiming hospitality paths', () => {
+  const locales = ['it', 'en', 'de', 'fr'] as const;
+  const correction = SLUG_REGISTRY_CORRECTIONS.find((entry) => entry.sourcePosting)!;
+  const contaminated = Object.fromEntries(locales.map((locale) => [locale, String(correction.locales[locale]!.from)]));
+  const oldRoutes = [
+    'medizinische-r-praxisassistentin-80-100-jobsharing-moglich-vitrea-gesundheit-fischingen',
+    'medizinische-r-praxisassistentin-80-100-jobsharing-moglich-vitrea-gesundheit-dussnang',
+  ];
+  const titleByLocale = {
+    it: 'Assistente medico 80-100% (condivisione possibile)',
+    en: 'Medical assistant 80-100% (job sharing possible)',
+    de: 'Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)',
+    fr: 'Assistant médical 80-100% (part de travail possible)',
+  };
+  const row = {
+    url: 'https://vamed-ag-ch.onlyfy.jobs/de/job/7fucdjp7605ic6xi6wk5yn527vbbrr9',
+    id: 'vitrea-gesundheit-0496669fb737',
+    company: 'Vitrea Gesundheit',
+    location: 'Dussnang',
+    canton: 'TG',
+    sourceLang: 'de',
+    title: titleByLocale.de,
+    titleByLocale,
+    slug: contaminated.it,
+    slugByLocale: { ...contaminated },
+    previousSlugs: [...oldRoutes, contaminated.it],
+    previousSlugsByLocale: Object.fromEntries(locales.map((locale) => [locale, [...oldRoutes, contaminated[locale]]])),
+  };
+  const legacy = { ...legacyEntry(), canton: 'TG', canonicalSlug: contaminated.de, slugByLocale: contaminated };
+  const registry: Record<string, any> = { 'id|onlyfy.jobs|7': structuredClone(legacy) };
+  expect(fingerprintJob(row)).toBe(correction.key);
+  expect(getRegisteredSlug(row, registry)).toBeNull();
+  registerJobSlug(row, registry);
+  expect(registry['id|onlyfy.jobs|7']).toEqual(legacy);
+
+  // A three-way publish can bank an outgoing current slug from its remote side.
+  const resurrected = {
+    ...structuredClone(row),
+    previousSlugs: [...row.previousSlugs, contaminated.it],
+    previousSlugsByLocale: { ...row.previousSlugsByLocale, en: [...oldRoutes, contaminated.en] },
+  };
+  const unrelated = { ...structuredClone(resurrected), url: row.url.replace('vamed-ag-ch', 'other-employer') };
+  const unrelatedSnapshot = structuredClone(unrelated);
+  repairAttestedPostingSlugs({ jobs: [resurrected, unrelated] });
+  expect(resurrected.previousSlugs).toEqual(oldRoutes);
+  expect(resurrected.previousSlugsByLocale.en).toEqual(oldRoutes);
+  expect(unrelated).toEqual(unrelatedSnapshot);
+
+  const plan = buildActiveJobBridgePathPlan([row], { winners: {}, reservedHubSlugs: new Set() });
+  const aliases = planActiveJobCanonAliases(plan, () => undefined).aliases;
+  const claims = jobDetailOwnershipRouteClaimsFor(row, { expired: false });
+  expect(claims.some(({ slug }) => Object.values(contaminated).includes(slug))).toBe(false);
+  expect(row.previousSlugs).toEqual(oldRoutes);
+  for (const locale of locales) {
+    const canonical = buildSlug(titleByLocale[locale], row.company, row.location);
+    expect(row.slugByLocale[locale]).toBe(canonical);
+    expect(registry[correction.key].slugByLocale[locale]).toBe(canonical);
+    expect(row.previousSlugsByLocale[locale]).toEqual(oldRoutes);
+    const target = buildCanonicalJobDetailPath(locale, row, canonical);
+    for (const old of oldRoutes) {
+      if (old === canonical) {
+        expect(claims.find((claim) => claim.locale === locale && claim.slug === old)?.path).toBe(target.replace(/\/$/, ''));
+      } else {
+        expect(aliases.find((alias) => alias.locale === locale && alias.slug === old)?.targetPath).toBe(target);
+      }
+    }
+  }
 });
