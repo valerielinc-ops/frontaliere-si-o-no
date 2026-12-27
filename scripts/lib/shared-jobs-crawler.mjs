@@ -76,7 +76,7 @@ import {
   buildStableId as _buildStableId,
   loadSlugRegistry as _loadSlugRegistry,
   saveSlugRegistry as _saveSlugRegistry,
-  getRegisteredSlug as _getRegisteredSlug,
+  getRegisteredSlugForWrite as _getRegisteredSlug,
   registryPinnedLocaleSlug as _registryPinnedLocaleSlug,
   sourceSlugPinContext as _sourceSlugPinContext,
   registerJobSlug as _registerJobSlug,
@@ -217,7 +217,7 @@ const isSlugStable = _isSlugStable;
 const buildStableId = _buildStableId;
 const loadSlugRegistry = _loadSlugRegistry;
 const saveSlugRegistry = _saveSlugRegistry;
-const getRegisteredSlug = _getRegisteredSlug;
+const getRegisteredSlugForWrite = _getRegisteredSlug;
 const registryPinnedLocaleSlug = _registryPinnedLocaleSlug;
 const sourceSlugPinContext = _sourceSlugPinContext;
 const registerJobSlug = _registerJobSlug;
@@ -6809,7 +6809,7 @@ async function main(runtimeOptions = {}) {
             // slug (no real translation was registered) so AI's new
             // translation isn't reverted to the source slug.
             if (enriched) {
-              const pin = getRegisteredSlug(enriched, postAiRegistry);
+              const pin = getRegisteredSlugForWrite(enriched, postAiRegistry);
               if (pin && pin.canonicalSlug) {
                 const aiSlugByLocale = enriched.slugByLocale ? { ...enriched.slugByLocale } : {};
                 const aiSlug = enriched.slug || '';

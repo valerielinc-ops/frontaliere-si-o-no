@@ -2059,10 +2059,11 @@ async function main() {
   // another posting of the same slice, so it gives both back (issue 22758).
   if (/^data\/jobs\/by-crawler\/[^/]+\.json$/.test(String(label).replace(/\\/g, '/'))
     && (Array.isArray(merged) || Array.isArray(merged?.jobs))) {
-    const { releaseSiblingOwnedRoutes } = await import(
+    const { releaseSiblingOwnedRoutes, repairAttestedPostingSlugs } = await import(
       pathToFileURL(process.env.CRAWLER_COMMIT_OWNERSHIP_SCRIPT).href
     );
     const released = releaseSiblingOwnedRoutes(merged, { base, remote, local });
+    repairAttestedPostingSlugs(merged);
     if (released.length > 0) {
       console.log(`  🧭 ${released.length} route(s) left with the posting that owns them in ${label}`);
     }

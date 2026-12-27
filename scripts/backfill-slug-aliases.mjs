@@ -17,7 +17,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getRegisteredSlug, loadSlugRegistry } from './lib/dedicated-crawler-common.mjs';
+import { getRegisteredSlugForWrite, loadSlugRegistry } from './lib/dedicated-crawler-common.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { iterateCompatPaths } from './lib/compat-paths-store.mjs';
 import { JOB_BOARD_SEGMENT_RX } from './lib/jobBoardSections.mjs';
@@ -270,7 +270,7 @@ function main() {
   for (const job of jobs) {
     // Through the helper, not `registry[fingerprint]`: it also finds an entry
     // still filed under an older key, and only when it is this job's.
-    const registryEntry = getRegisteredSlug(job, registry);
+    const registryEntry = getRegisteredSlugForWrite(job, registry);
     if (!registryEntry) continue;
     const registrySlugs = registryEntry.slugByLocale || {};
 
