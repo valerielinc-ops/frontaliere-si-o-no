@@ -534,7 +534,9 @@ const ICON_PATH: Record<string, string> = {
 };
 
 function renderIcon(key: string): string {
-  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATH[key] ?? ''}"/></svg>`;
+  // The size the classes set, for the paint without them: a returning visitor may
+  // hold a cached critical.css older than the page.
+  return `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATH[key] ?? ''}"/></svg>`;
 }
 
 // ── Sub-tab config per hub ─────────────────────────────────────

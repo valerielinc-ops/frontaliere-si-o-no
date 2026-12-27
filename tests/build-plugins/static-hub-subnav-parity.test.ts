@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { CRITICAL_CSS } from '@/build-plugins/shared/criticalCss';
 import { renderHubChromeSplit, type HubKey, type HubLocale } from '@/build-plugins/shared/hubChrome';
 import { lookupStaticOverlayHubChrome } from '@/build-plugins/staticPagesPlugin';
+import { renderPage } from '@/build-plugins/legacyAliasPlugin';
 import { TOPIC_CLUSTERS } from '@/packages/articles/engine/topicTaxonomy';
 import { buildTopicHubPath, buildTopicIndexPath, TOPIC_HUB_LOCALES, TOPIC_HUB_SECTIONS } from '@/build-plugins/topicClusterHubsData';
 import { buildPath, parsePath, type AppRoute } from '@/services/router';
@@ -100,11 +101,14 @@ describe('served hub bar = bar of the app', () => {
     ['faqHubPlugin', '/domande-frequenti-frontalieri/'],
     ['fiscalMunicipalityPagesPlugin', '/tasse-frontalieri-comune/'],
     ['frSalaireNetLandingPlugin', '/fr/calculer-salaire/calcul-salaire-net-frontalier-suisse/'],
+    ['frontalierePillarPlugin', '/frontaliere/'],
     ['frenchBorderMunicipalityPagesPlugin', '/vivere-in-francia-lavorare-in-svizzera/'],
+    ['fuelDailyPagesPlugin', '/prezzi-benzina/chiasso/oggi/'],
     ['fuelStationIndexPages', '/prezzi-diesel/stazioni-svizzere/'],
     ['germanBorderMunicipalityPagesPlugin', '/vivere-in-germania-lavorare-in-svizzera/'],
     ['healthPremiumsLandingPlugin', '/premi-cassa-malati/'],
     ['holidaysLandingsPlugin', '/giorni-festivi-ticino/'],
+    ['jobMarketSnapshotChCantonPages', '/cerca-lavoro-zurigo/snapshot/'],
     ['jobMarketSnapshotPlugin', '/mercato-lavoro-ticino/'],
     ['liechtensteinBorderMunicipalityPagesPlugin', '/vivere-in-liechtenstein-lavorare-in-svizzera/'],
     ['marketReportPlugin', '/reports/mercato-lavoro-frontalieri-ticino-2026/'],
@@ -128,6 +132,80 @@ describe('served hub bar = bar of the app', () => {
     // A new page renderer in the same file needs its bar too.
     expect(declared.length).toBeGreaterThanOrEqual(source.split('buildSeoPageHtml({').length - 1);
     expect([...new Set(declared)]).toEqual([appBar(path)]);
+  });
+
+  /**
+   * Callers of the page shell whose pages need no served bar, with a URL that
+   * shows why: on the job board the app draws none and keeps the served one, on
+   * other tabs it draws none, and outside `staticOverlay` it redraws the body.
+   */
+  const NO_BAR: Readonly<Record<string, string>> = {
+    autoSectorHubPagesPlugin: '/cerca-lavoro-ticino/settore/meccanica/',
+    calculatorLegacyAliasPlugin: '/en/calcola-stipendio/', // not an overlay
+    careerLandingsPlugin: '/lavoro-ticino-infermiere/',
+    communicationsPagePlugin: '/comunicazioni/', // privacy tab
+    companyHubBridgePlugin: '/cerca-lavoro-ticino/azienda-acme/',
+    employerProfilePagesPlugin: '/aziende/acme/',
+    expiredArchiveIndexPlugin: '/archivio-annunci-scaduti/',
+    healthFacilitiesPlugin: '/strutture-sanitarie/hirslanden/',
+    jobOrphanBridgePlugin: '/cerca-lavoro-ticino/annuncio-acme/',
+    jobsSeoPagesPlugin: '/cerca-lavoro-ticino/',
+    locationHubBridgePlugin: '/cerca-lavoro-ticino/localita-lugano/',
+    newsletterPreferencesPagesPlugin: '/preferenze-newsletter/', // its own tab
+    nursingLandingsPlugin: '/lavoro-infermieri-svizzera/',
+    orphanQueryLandingPlugin: '/ricerca/case-anziani-ticino-offerte-di-lavoro/',
+    pharmacyDirectoryPagesPlugin: '/farmacie/italia/', // not an overlay
+    pharmacyHubPlugin: '/farmacie/', // not an overlay
+    plateAuctionsPagesPlugin: '/aste-targhe-svizzera/', // its own tab
+    professionCantonLandings: '/lavoro-zurigo-infermiere/',
+    professionCityLandings: '/lavoro-lugano-infermiere/',
+    professionLandingsPlugin: '/lavoro-ticino-infermiere/',
+    publicAdminCantonPages: '/cerca-lavoro-zurigo/amministrazione-pubblica/',
+    publisherAdPagesPlugin: '/lavoro/annuncio-acme/',
+    relatedSearchClustersPlugin: '/cerca-lavoro-ticino/infermiere-lugano/',
+    seoHubsPlugin: '/cerca-lavoro-ticino/tutti/',
+    'shared/locationFilterRoutes': '/cerca-lavoro-ticino/localita-lugano/',
+    socialHubPlugin: '/social/', // its own tab
+    weeklyEmployersChCantonPages: '/cerca-lavoro-zurigo/aziende-che-assumono/',
+    weeklyEmployersPlugin: '/aziende-che-assumono/ticino/settimana-corrente/',
+  };
+  /** Their pages load no app (no `distDir`), so nothing is ever drawn above them. */
+  const NO_APP = ['videoPageShell'];
+  /** Checked by their own test below. */
+  const OWN_TEST = ['legacyAliasPlugin', 'topicClusterHubsPlugin'];
+
+  const withoutComments = (source: string): string => source.replace(/^\s*(\/\/|\/\*|\*).*$/gm, '');
+
+  it('every caller of the page shell declares its bar or says why it needs none', () => {
+    const callers = (readdirSync(resolve(ROOT, 'build-plugins'), { recursive: true }) as string[])
+      .filter((file) => file.endsWith('.ts') && file !== 'shared/seoPageShell.ts')
+      .filter((file) => /buildSeoPageHtml\(/.test(withoutComments(read(`build-plugins/${file}`))))
+      .map((file) => file.replace(/\.ts$/, ''));
+    const listed = [...new Set(GENERATORS.map(([generator]) => generator)), ...Object.keys(NO_BAR), ...NO_APP, ...OWN_TEST];
+    expect(callers.sort()).toEqual(listed.sort());
+  });
+
+  it.each(Object.entries(NO_BAR))('%s needs no served bar: %s', (_generator, path) => {
+    const { route, notFoundPath } = parsePath(path);
+    expect(notFoundPath, path).toBeUndefined();
+    const appDrawsBarAboveServedBody = route.staticOverlay === true
+      && (route.activeTab === 'blog' || route.activeTab in SUB_TAB_FIELD);
+    expect(appDrawsBarAboveServedBody, path).toBe(false);
+  });
+
+  it.each(NO_APP)('%s gives the page shell no distDir', (generator) => {
+    expect(withoutComments(read(`build-plugins/${generator}.ts`))).not.toMatch(/\bdistDir\b/);
+  });
+
+  it('legacyAliasPlugin serves the bar of the page a station alias rewrites to', () => {
+    const alias = {
+      orphanPath: '/prezzi-benzina/chiasso/stazioni/acme/', locale: 'it', kind: 'matched',
+      canonicalPath: '/prezzi-benzina/chiasso/oggi/', cohort: 'fuelStation',
+    } as const;
+    const html = renderPage(alias, resolve(ROOT, 'no-dist'));
+    expect(appBar(alias.canonicalPath)).toBe('stats/fuel-prices');
+    expect(html).toMatch(/aria-current="?page"?[^>]*data-subtab-key="?fuel-prices/);
+    expect(renderPage({ ...alias, kind: 'unmatched' }, resolve(ROOT, 'no-dist'))).not.toContain('seo-hub-subnav');
   });
 
   // One renderer serves both article sections, so the bar it declares is a variable.
@@ -173,6 +251,13 @@ describe('served hub bar = bar of the app', () => {
     }
     const { subnavHtml } = renderHubChromeSplit({ hubKey: 'job-board', activeSubTab: 'jobs', locale: 'it', innerHtml: '' });
     expect(subnavHtml).toMatch(/data-subtab-active="true" aria-current="page"[^>]*data-subtab-key="jobs"/);
+  });
+
+  // Without the `.hn-*` rules (cached critical.css of the previous deploy) an
+  // unsized svg grows to its container.
+  it('every icon keeps its size without any stylesheet', () => {
+    const { subnavHtml } = renderHubChromeSplit({ hubKey: 'vita', activeSubTab: 'places', locale: 'it', innerHtml: '' });
+    expect(subnavHtml.match(/<svg width="16" height="16" /g)).toHaveLength(8);
   });
 
   it('every class of the bar is declared for the first paint and for the loaded page', () => {

@@ -534,6 +534,7 @@ function renderSnapshotPage(inp: RenderInputs): string {
     ogLocale: OG_LOCALE[inp.locale],
     robots: robotsValue,
     distDir: inp.distDir,
+    hubChrome: { hubKey: 'stats', activeSubTab: 'jobs-observatory' },
   });
 }
 
