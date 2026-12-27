@@ -634,8 +634,8 @@ describe('plate-auction canton pages answer «asta targhe <cantone>»', () => {
     const snapshotFile = join(rootDir, 'public', 'data', 'plate-auctions.json');
     const snapshot = JSON.parse(readFileSync(snapshotFile, 'utf8'));
     snapshot.sources.ti = { canton: 'Ticino', plateCode: 'TI', officialUrl: 'https://www.carieauktion.ti.ch/ecari-auktion/', status: 'degraded', lastSuccessAt: '2026-09-10T10:00:00.000Z' };
-    for (const [plate, price] of [['TI100', 650], ['TI200', 1900]] as const) {
-      snapshot.history.push({ id: plate.toLowerCase(), sourceKey: 'TI', canton: 'Ticino', platePrefix: 'TI', normalizedPlate: plate, currentBidChf: price, auctionStatus: 'closed', dataConfidence: 'partial', officialAuctionUrl: 'https://www.carieauktion.ti.ch/ecari-auktion/' });
+    for (const [plate, price] of [['TI100', 650], ['TI200', 1900], ['TI300', 600]] as const) {
+      snapshot.history.push({ id: plate.toLowerCase(), sourceKey: 'TI', canton: 'Ticino', platePrefix: 'TI', normalizedPlate: plate, currentBidChf: price, bidCount: plate === 'TI300' ? 0 : 2, closedAt: '2026-09-09T18:00:00Z', auctionStatus: 'closed', dataConfidence: 'partial', officialAuctionUrl: 'https://www.carieauktion.ti.ch/ecari-auktion/' });
     }
     writeFileSync(snapshotFile, JSON.stringify(snapshot), 'utf8');
     const registryFile = join(rootDir, 'data', 'plate-auction-sources-registry.json');
@@ -644,6 +644,14 @@ describe('plate-auction canton pages answer «asta targhe <cantone>»', () => {
     writeFileSync(registryFile, JSON.stringify(registry), 'utf8');
     return rootDir;
   }
+
+  it('prints past offers and closing dates next to the plate links', () => {
+    const { html } = renderPlateAuctionPage({ locale: 'it', view: 'canton', canton: 'TI', rootDir: ticinoRoot() });
+    expect(html).toMatch(/>TI100<\/a> · Ultimo prezzo letto CHF\s650 · Chiusura/);
+    expect(html).toMatch(/>TI300<\/a> · Chiusura/);
+    expect(html).toContain('Prossima asta: ');
+    expect(html).toContain('non ancora annunciata');
+  });
 
   it('titles every canton after the search and keeps descriptions at 120-150 characters', () => {
     const titles = { it: 'Asta targhe Grigioni', en: 'Graubünden plate auction', de: 'Kontrollschildauktion in Graubünden', fr: 'Enchères de plaques aux Grisons' } as const;

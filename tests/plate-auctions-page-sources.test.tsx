@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PlateAuctionsPage } from '@/components/pages/PlateAuctionsPage';
 import { fetchPlateAuctionSnapshot, parsePlateAuctionApiSnapshot, PLATE_AUCTION_DETAIL_SEED_ID } from '@/services/plateAuctions/api';
 import { buildPlateAuctionPath } from '@/services/plateAuctions/paths';
-import { plateCantonHeading, plateDetailHeading, plateDirectoryHeading, plateRankingsHeading } from '@/services/plateAuctions/cantonPage';
+import { plateCantonHeading, plateDetailHeading, plateDirectoryHeading, plateRankingsHeading, ticinoNextAuction } from '@/services/plateAuctions/cantonPage';
 
 const row = (sourceKey: string, plate: string, price: number) => ({
   id: plate.toLowerCase(), sourceKey, canton: sourceKey, platePrefix: sourceKey, normalizedPlate: plate, currentBidChf: price,
@@ -69,6 +69,27 @@ describe('plate auctions page and source states', () => {
     expect(summary).toContain('16 dic 2026');
     expect(container.textContent).toContain('TI100');
     unmount();
+  });
+
+  it('lists the feed reading and the official next-auction status on the Ticino page', async () => {
+    vi.mocked(fetchPlateAuctionSnapshot).mockImplementationOnce(async () => {
+      const snapshot = await fetchPlateAuctionSnapshot();
+      return { ...snapshot, auctions: [
+        { ...final('TI', 'TI100', 950), closedAt: '2026-12-19T09:00:00Z' },
+        { ...row('TI', 'TI200', 600), auctionStatus: 'closed', bidCount: 0, closedAt: '2026-12-19T09:00:00Z' },
+      ] } as typeof snapshot;
+    });
+    await open({ locale: 'it', view: 'canton', canton: 'TI' });
+    expect(screen.getByRole('link', { name: 'TI100' }).closest('li')?.textContent).toMatch(/Ultimo prezzo letto CHF\s950 · Chiusura/);
+    expect(screen.getByRole('link', { name: 'TI200' }).closest('li')?.textContent).toBe('TI200 · Chiusura 19 dic 2026');
+    expect(screen.getByRole('link', { name: 'non ancora annunciata' }).getAttribute('href')).toBe('https://www.carieauktion.ti.ch/ecari-auktion/');
+  });
+
+  it('expires a published date after midnight in Switzerland', () => {
+    const date = new Date().getUTCFullYear() + '-12-27';
+    const schedule = { date, verifiedOn: date, url: 'https://example.ch/' };
+    expect(ticinoNextAuction('it', new Date(date + 'T22:59:00Z'), schedule).status).toContain('27 dic');
+    expect(ticinoNextAuction('it', new Date(date + 'T23:00:00Z'), schedule).status).toBe('non ancora annunciata');
   });
 
   it('neither lists, summarises nor counts a blocked source that still has rows', async () => {

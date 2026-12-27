@@ -5,6 +5,9 @@
  * static one as soon as the feed answers: whatever is written only in the
  * plugin disappears for the reader.
  */
+import { buildPlateAuctionPath, PLATE_AUCTION_INDEX_PAGE_SIZE } from './paths';
+import type { PlateVehicleType } from './types';
+import { ticinoSchedule } from './ticinoSchedule';
 import { cantonPlacePhrase } from '../cantonList';
 import { escapeForBudget, normalizeShellTitle, TITLE_MAX_CHARS } from '../../build-plugins/shared/titleSuffix';
 
@@ -162,10 +165,12 @@ export interface PlateSnapshotRow extends PlatePriceRow {
   sourceKey?: string;
   platePrefix?: string;
   normalizedPlate: string;
-  vehicleType?: string;
+  vehicleType?: PlateVehicleType;
   dataConfidence?: string;
   auctionStatus: string;
   endsAt?: string;
+  closedAt?: string;
+  listingType?: string;
   sourceFetchedAt?: string;
 }
 
@@ -237,6 +242,58 @@ function chf(value: number, locale: PlateCantonLocale): string {
 
 function day(value: string, locale: PlateCantonLocale): string {
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium', timeZone: 'Europe/Zurich' }).format(new Date(value));
+}
+
+export const PLATE_READING_COPY = {
+  it: { other: 'Altre aste pubblicate', price: 'Ultimo prezzo letto', closed: 'Chiusura', next: 'Prossima asta', pending: 'non ancora annunciata', checked: 'Verifica del' },
+  en: { other: 'More published auctions', price: 'Last price read', closed: 'Closing date', next: 'Next auction', pending: 'not yet announced', checked: 'Checked on' },
+  de: { other: 'Weitere veröffentlichte Auktionen', price: 'Zuletzt erfasster Preis', closed: 'Auktionsende', next: 'Nächste Auktion', pending: 'noch nicht angekündigt', checked: 'Geprüft am' },
+  fr: { other: 'Autres enchères publiées', price: 'Dernier prix relevé', closed: 'Clôture', next: 'Prochaine enchère', pending: 'pas encore annoncée', checked: 'Vérifié le' },
+};
+
+export const CANTON_INDEX_MAX_ROWS = 24;
+
+export function otherPlateAuctions(
+  rows: readonly PlateSnapshotRow[], listedRows: readonly PlateSnapshotRow[], locale: PlateCantonLocale,
+) {
+  const path = (row: PlateSnapshotRow) => buildPlateAuctionPath({
+    locale, view: 'detail', canton: row.sourceKey || row.platePrefix, plate: row.normalizedPlate, vehicleType: row.vehicleType,
+  });
+  const seen = new Set(listedRows.map(path));
+  const result = [];
+  for (const row of rows) {
+    if (result.length >= PLATE_AUCTION_INDEX_PAGE_SIZE) break;
+    if (row.dataConfidence === 'conflicting' || !row.normalizedPlate) continue;
+    const href = path(row);
+    if (seen.has(href)) continue;
+    seen.add(href);
+    result.push({ href, plate: row.normalizedPlate, reading: plateAuctionReading(row, locale) });
+  }
+  return result;
+}
+
+export function plateAuctionReading(row: PlateSnapshotRow, locale: PlateCantonLocale): string {
+  if ((row.listingType && row.listingType !== 'auction') || !['closed', 'sold', 'unsold'].includes(row.auctionStatus)) return '';
+  const copy = PLATE_READING_COPY[locale];
+  const price = offerOf(row);
+  const closing = [row.closedAt, row.endsAt].find((value) => value && Number.isFinite(Date.parse(value)));
+  return [
+    price === undefined ? '' : `${copy.price} ${chf(price, locale)}`,
+    closing ? `${copy.closed} ${day(closing, locale)}` : '',
+  ].filter(Boolean).join(' · ');
+}
+
+const swissDay = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeZone: 'Europe/Zurich' });
+
+export function ticinoNextAuction(locale: PlateCantonLocale, now = new Date(), schedule = ticinoSchedule) {
+  const copy = PLATE_READING_COPY[locale];
+  const { date, url, verifiedOn } = schedule;
+  return {
+    label: `${copy.next}: `,
+    status: date && Number.isFinite(Date.parse(date)) && date >= swissDay.format(now) ? day(date, locale) : copy.pending,
+    url,
+    checked: `${copy.checked} ${day(verifiedOn, locale)}`,
+  };
 }
 
 /** Sentences of the price summary; empty when nothing was read for the canton. */

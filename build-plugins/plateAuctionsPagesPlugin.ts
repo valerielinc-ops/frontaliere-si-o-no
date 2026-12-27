@@ -34,6 +34,9 @@ import {
   plateCantonPagedTitle,
   plateCantonTitle,
   platePriceSummary,
+  otherPlateAuctions,
+  CANTON_INDEX_MAX_ROWS,
+  ticinoNextAuction,
   TICINO_PLATE_COPY,
 } from '../services/plateAuctions/cantonPage';
 import { isPublishedPlateSource, plateSourceStates, publishedSourceRows } from '../services/plateAuctions/sourceStatus';
@@ -52,7 +55,6 @@ const LOCALES: readonly PlateLocale[] = ['it', 'en', 'de', 'fr'];
 // 16k rows). Keep the static index useful to crawlers without serialising the
 // whole data set into one HTML document; every detail page remains emitted and
 // listed in the plate-auction sitemap below.
-const CANTON_INDEX_MAX_ROWS = 24;
 // A directory is only an entry point to the paginated canton catalogue. Keep
 // its visible links and ItemList projection bounded: the sitemap and the
 // canton pages still expose every published detail URL without turning one
@@ -203,19 +205,6 @@ function tableRows(rows: SnapshotRow[], locale: PlateLocale, copy: typeof COPY.i
     return `<tr><td><a href="${esc(href)}" style="${LINK_ACCENT_STYLE}">${esc(row.normalizedPlate)}</a></td><td>${esc(vehicleTypeLabel(row.vehicleType, locale))}</td><td>${esc(listingTypeLabel(row.listingType, locale))}</td><td>${esc(formatMoney(row.finalPriceChf ?? row.currentBidChf ?? row.startingPriceChf, locale))}</td><td>${row.bidCount ?? '—'}</td><td>${esc(formatDate(row.endsAt || row.closedAt, locale))}</td></tr>`;
   }).join('');
   return `<div class="plate-auction-table-wrap"><table class="plate-auction-table"><thead><tr><th>${esc(headers.plate)}</th><th>${esc(headers.vehicle)}</th><th>${esc(headers.type)}</th><th>${esc(headers.price)}</th><th>${esc(headers.bids)}</th><th>${esc(headers.ends)}</th></tr></thead><tbody>${body}</tbody></table></div>`;
-}
-function unlistedDetailLinks(rows: SnapshotRow[], locale: PlateLocale, listedRows: SnapshotRow[], maxLinks: number): string {
-  const listedPaths = new Set(listedRows.map((row) => detailPathForRow(row, locale)));
-  const links: string[] = [];
-  for (const row of rows) {
-    if (links.length >= maxLinks) break;
-    if (row.dataConfidence === 'conflicting') continue;
-    const href = detailPathForRow(row, locale);
-    if (listedPaths.has(href)) continue;
-    listedPaths.add(href);
-    links.push(`<li><a href="${esc(href)}" style="${LINK_ACCENT_STYLE}">${esc(row.normalizedPlate)}</a></li>`);
-  }
-  return links.join('');
 }
 function publishedDetailRows(rows: SnapshotRow[], locale: PlateLocale): SnapshotRow[] {
   const seen = new Set<string>();
@@ -430,7 +419,8 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
     return `<li><a href="${esc(cantonPath)}" style="${LINK_ACCENT_STYLE}">${esc(code)} — ${esc(CANTON_NAMES[code]?.[locale] || code)}</a>${directoryLink}</li>`;
   }).join('');
   const detailLinks = view === 'canton' && !pageNumber
-    ? unlistedDetailLinks(publishedCantonDetailRows, locale, rows, PLATE_AUCTION_INDEX_PAGE_SIZE)
+    ? otherPlateAuctions(publishedCantonDetailRows, rows, locale).map(({ href, plate, reading }) =>
+      `<li><a href="${esc(href)}" style="${LINK_ACCENT_STYLE}">${esc(plate)}</a>${reading ? ` · ${esc(reading)}` : ''}</li>`).join('')
     : '';
   const paginationLinks = view === 'canton' && canton
     ? cantonPaginationLinks(locale, canton, pageNumber, Math.ceil(publishedCantonDetailRows.length / PLATE_AUCTION_INDEX_PAGE_SIZE), copy)
@@ -483,9 +473,14 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
     return sentences.length > 0 ? `<p data-plate-price-summary>${esc(sentences.join(' '))}</p>` : '';
   };
   const cantonSummary = view === 'canton' && canton && !pageNumber ? summaryFor(canton) : '';
+  const showTicinoSchedule = view === 'canton' && canton?.toUpperCase() === 'TI' && !pageNumber;
+  const nextAuction = showTicinoSchedule || view === 'hub' ? ticinoNextAuction(locale) : undefined;
+  const nextAuctionHtml = nextAuction
+    ? `<p data-plate-next-auction>${esc(nextAuction.label)}<a href="${esc(nextAuction.url)}" style="${LINK_ACCENT_STYLE}">${esc(nextAuction.status)}</a> · ${esc(nextAuction.checked)}</p>`
+    : '';
   const ticinoEntry = view === 'hub' ? coverage.entries.find((entry) => entry.plateCode.toUpperCase() === 'TI') : undefined;
   const ticinoSection = ticinoEntry
-    ? `<section data-plate-ticino><h2 style="${H2_STYLE}">${esc(TICINO_PLATE_COPY[locale].heading)}</h2>${summaryFor('TI')}<ul><li><a href="${esc(pathFor(locale, 'canton', 'TI'))}" style="${LINK_ACCENT_STYLE}">${esc(plateCantonTitle(locale, TICINO_PLATE_COPY[locale].cantonName))}</a></li><li><a href="${esc(ticinoEntry.officialUrl)}" style="${LINK_ACCENT_STYLE}" rel="noopener noreferrer" target="_blank">${esc(TICINO_PLATE_COPY[locale].official)}</a></li></ul></section>`
+    ? `<section data-plate-ticino><h2 style="${H2_STYLE}">${esc(TICINO_PLATE_COPY[locale].heading)}</h2>${summaryFor('TI')}${nextAuctionHtml}<ul><li><a href="${esc(pathFor(locale, 'canton', 'TI'))}" style="${LINK_ACCENT_STYLE}">${esc(plateCantonTitle(locale, TICINO_PLATE_COPY[locale].cantonName))}</a></li><li><a href="${esc(ticinoEntry.officialUrl)}" style="${LINK_ACCENT_STYLE}" rel="noopener noreferrer" target="_blank">${esc(TICINO_PLATE_COPY[locale].official)}</a></li></ul></section>`
     : '';
   const hasActiveSource = coverage.entries.some((entry) => isPublishedPlateSource(entry.status));
   const listingHeading = view === 'rankings' ? copy.rankings : view === 'detail' ? copy.detail : pageNumber ? copy.allListings : copy.current;
@@ -504,7 +499,7 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
     : '';
   const editorialContext = `<p>${esc(copy.context)}</p>`;
   const primaryLinks = `<nav class="plate-auction-static-nav" aria-label="${esc(copy.title)}"><a href="${esc(pathFor(locale, 'hub'))}">${esc(copy.current)}</a><a href="${esc(pathFor(locale, 'rankings'))}">${esc(copy.rankings)}</a></nav>`;
-  const body = `<main><nav aria-label="breadcrumb">${breadcrumbTrail} / <span>${esc(title)}</span></nav><div data-plate-auctions-static="true" data-generated-at="${esc(snapshot.generatedAt || '')}"><h1 style="${H1_STYLE}">${esc(h1)}</h1><p style="${LEDE_STYLE}">${esc(description)}</p>${cantonSummary}${primaryLinks}${ticinoSection}${coverageSection}${listingSection}${editorialContext}${detailGuideSection}${topAdHtml}${sourceSection}</div></main>`;
+  const body = `<main><nav aria-label="breadcrumb">${breadcrumbTrail} / <span>${esc(title)}</span></nav><div data-plate-auctions-static="true" data-generated-at="${esc(snapshot.generatedAt || '')}"><h1 style="${H1_STYLE}">${esc(h1)}</h1><p style="${LEDE_STYLE}">${esc(description)}</p>${cantonSummary}${showTicinoSchedule ? nextAuctionHtml : ''}${primaryLinks}${ticinoSection}${coverageSection}${listingSection}${editorialContext}${detailGuideSection}${topAdHtml}${sourceSection}</div></main>`;
   // buildSeoPageHtml owns the single outer <main> in outside-root mode. Keep
   // this page-specific string as inner content so React mounts only its lite
   // chrome in #root and cannot replace the crawler-facing table.
