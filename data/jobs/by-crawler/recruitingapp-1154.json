@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-1154",
-  "assembledAt": "2026-12-26T19:38:34.823Z",
-  "runId": "179831380849243108",
+  "assembledAt": "2026-12-27T10:44:42.822Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "recruitingapp-1154-651d33174530",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3821/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:17.302Z",
+      "crawledAt": "2026-12-27T10:44:29.571Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T19:38:17.302Z",
+      "validThrough": "2027-01-26T10:44:29.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3820/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:17.000Z",
+      "crawledAt": "2026-12-27T10:44:29.271Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -140,9 +140,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3820/Description/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 134000,
       "salaryMax": 284500,
       "salarySource": "estimated",
@@ -158,7 +156,7 @@
       },
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T19:38:17.000Z",
+      "validThrough": "2027-03-27T10:44:29.271Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T19:38:17.000Z",
       "previousSlugsByLocale": {
@@ -210,7 +208,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3816/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:16.699Z",
+      "crawledAt": "2026-12-27T10:44:28.969Z",
       "addressLocality": "Gams",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -264,7 +262,7 @@
       },
       "streetAddress": "Gams",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T19:38:16.699Z",
+      "validThrough": "2027-01-26T10:44:28.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -298,7 +296,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3835/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:16.398Z",
+      "crawledAt": "2026-12-27T10:44:28.668Z",
       "addressLocality": "St. Margrethen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -352,7 +350,7 @@
       },
       "streetAddress": "St. Margrethen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T19:38:16.398Z",
+      "validThrough": "2027-01-26T10:44:28.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -386,7 +384,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3838/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:16.097Z",
+      "crawledAt": "2026-12-27T10:44:28.367Z",
       "addressLocality": "Teufen",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -404,9 +402,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3838/Description/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 93500,
       "salaryMax": 198500,
       "salarySource": "estimated",
@@ -422,7 +418,7 @@
       },
       "streetAddress": "Teufen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T19:38:16.097Z",
+      "validThrough": "2027-01-26T10:44:28.367Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-26T21:50:10.353Z",
       "previousSlugsByLocale": {
@@ -474,7 +470,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3845/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:15.795Z",
+      "crawledAt": "2026-12-27T10:44:28.066Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -492,9 +488,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3845/Description/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "kundenberater-in-beratungszentrum-gewerbekunden-80-100-recruitingapp-1154-ch",
@@ -531,7 +525,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T19:38:15.795Z",
+      "validThrough": "2027-03-27T10:44:28.066Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T19:38:15.795Z"
     },
@@ -566,7 +560,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3826/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:15.494Z",
+      "crawledAt": "2026-12-27T10:44:27.765Z",
       "addressLocality": "Wittenbach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -622,16 +616,16 @@
       },
       "streetAddress": "Wittenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T19:38:15.494Z",
+      "validThrough": "2027-01-26T10:44:27.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "recruitingapp-1154-286be3e18454",
       "slug": "consulente-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen-0da17c3d6c",
       "slugByLocale": {
-        "de": "berater-in-privatkunden-80-100-recruitingapp-1154-ch",
         "it": "consulente-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen-0da17c3d6c",
         "en": "private-customer-advisor-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+        "de": "berater-in-privatkunden-80-100-recruitingapp-1154-ch",
         "fr": "conseiller-ere-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -656,7 +650,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3847/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:15.193Z",
+      "crawledAt": "2026-12-27T10:44:27.463Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -675,6 +669,10 @@
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3847/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "berater-in-privatkunden-80-100-recruitingapp-1154-ch-2",
+        "consulente-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "berater-in-privatkunden-80-100-recruitingapp-1154-ch-2",
@@ -693,10 +691,7 @@
           "berater-in-privatkunden-80-100-recruitingapp-1154-ch-2"
         ]
       },
-      "previousSlugs": [
-        "berater-in-privatkunden-80-100-recruitingapp-1154-ch-2",
-        "consulente-per-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
-      ],
+      "firstSeenAt": "2026-10-26T21:50:10.353Z",
       "salaryMin": 80500,
       "salaryMax": 171500,
       "salarySource": "estimated",
@@ -712,9 +707,8 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T19:38:15.193Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-26T21:50:10.353Z"
+      "validThrough": "2027-01-26T10:44:27.463Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "recruitingapp-1154-2ecaf9db0e20",
@@ -747,7 +741,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3850/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:14.892Z",
+      "crawledAt": "2026-12-27T10:44:27.162Z",
       "addressLocality": "Sevelen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -765,9 +759,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3850/Description/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 80500,
       "salaryMax": 171500,
       "salarySource": "estimated",
@@ -783,7 +775,7 @@
       },
       "streetAddress": "Sevelen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T19:38:14.892Z",
+      "validThrough": "2027-01-26T10:44:27.162Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-26T21:50:10.353Z",
       "previousSlugsByLocale": {
@@ -837,7 +829,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3851/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:14.590Z",
+      "crawledAt": "2026-12-27T10:44:26.861Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -855,9 +847,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3851/Description/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-bereichsentwicklung-private-banking-80-100-recruitingapp-1154-ch",
@@ -894,7 +884,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T19:38:14.590Z",
+      "validThrough": "2027-03-27T10:44:26.861Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T19:38:14.590Z"
     },
@@ -902,9 +892,9 @@
       "id": "recruitingapp-1154-8bec2445278c",
       "slug": "specialista-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
       "slugByLocale": {
-        "de": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
         "it": "specialista-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "en": "private-client-specialist-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
+        "de": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
         "fr": "specialiste-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -912,16 +902,16 @@
       "companyDomain": "recruitingapp-1154.umantis.com",
       "title": "Fachspezialist*in Privatkunden 80 – 100%",
       "titleByLocale": {
-        "de": "Fachspezialist*in Privatkunden 80 – 100%",
         "it": "Specialista clienti privati 80 – 100%",
         "en": "Private Client Specialist 80 – 100%",
+        "de": "Fachspezialist*in Privatkunden 80 – 100%",
         "fr": "Spécialiste clientèle privée 80 – 100%"
       },
       "description": "Für unsere Kundinnen und Kunden sind wir die erste Bank. Die erste Bank bedeutet für uns, unsere Kundschaft stets aufs Neue zu begeistern, indem wir deren Bedürfnisse ins Zentrum stellen. Dazu brauchen wir dich! Hast du Lust, unser Team in der Niederlassung St. Gallen zu verstärken? Dann komm zu uns!\n\nDas wirst du bewirken\n• Du unterstützt unsere Kundenberaterinnen und Kundenberater bei deren administrativen Aufgaben zu den Themen Finanzieren, Anlegen, Vorsorge und Basisprodukte.\n• Du begleitest die Kundenberatenden an Termine, hilfst bei der Vor- wie auch der Nachbearbeitung von Kundengesprächen und übernimmst aktiv Gesprächsanteile.\n• Bei deiner Weiterentwicklung liegt der Fokus auf einer Funktion mit eigener Kundenbuchverantwortung.\n\nDas bringst du mit\n• Du hast eine abgeschlossene Banklehre und verfügst über einige Jahre Berufserfahrung in Eigenheimfinanzierungen bei einer Bank.\n• Du pflegst einen sympathischen und professionellen Umgang mit internen und externen Kundinnen und Kunden.\n• Zu deinen Eigenschaften zählen Zuverlässigkeit, hohe Eigenverantwortung sowie eine exakte Arbeitsweise.\n• Du bist eine sympathische, kommunikative Person mit einem sicheren Auftreten, die gerne selbstständig arbeitet.\n\nAuskünfte\nGerne beantwortet Vincent Tobler, Stv. Teamleiter Privatkunden, Telefon 071 231 36 27, deine Fragen.\n\nBewerbung\nwww.sgkb.ch/karriere, Sandra Schefer, Stv. Leiterin Personal Betreuung\nFür diese Stelle werden keine Bewerbungen von externen Personaldienstleistern berücksichtigt.\n\nIch bin interessiert und möchte mich bewerben",
       "descriptionByLocale": {
-        "de": "Für unsere Kundinnen und Kunden sind wir die erste Bank. Die erste Bank bedeutet für uns, unsere Kundschaft stets aufs Neue zu begeistern, indem wir deren Bedürfnisse ins Zentrum stellen. Dazu brauchen wir dich! Hast du Lust, unser Team in der Niederlassung St. Gallen zu verstärken? Dann komm zu uns!\n\nDas wirst du bewirken\n• Du unterstützt unsere Kundenberaterinnen und Kundenberater bei deren administrativen Aufgaben zu den Themen Finanzieren, Anlegen, Vorsorge und Basisprodukte.\n• Du begleitest die Kundenberatenden an Termine, hilfst bei der Vor- wie auch der Nachbearbeitung von Kundengesprächen und übernimmst aktiv Gesprächsanteile.\n• Bei deiner Weiterentwicklung liegt der Fokus auf einer Funktion mit eigener Kundenbuchverantwortung.\n\nDas bringst du mit\n• Du hast eine abgeschlossene Banklehre und verfügst über einige Jahre Berufserfahrung in Eigenheimfinanzierungen bei einer Bank.\n• Du pflegst einen sympathischen und professionellen Umgang mit internen und externen Kundinnen und Kunden.\n• Zu deinen Eigenschaften zählen Zuverlässigkeit, hohe Eigenverantwortung sowie eine exakte Arbeitsweise.\n• Du bist eine sympathische, kommunikative Person mit einem sicheren Auftreten, die gerne selbstständig arbeitet.\n\nAuskünfte\nGerne beantwortet Vincent Tobler, Stv. Teamleiter Privatkunden, Telefon 071 231 36 27, deine Fragen.\n\nBewerbung\nwww.sgkb.ch/karriere, Sandra Schefer, Stv. Leiterin Personal Betreuung\nFür diese Stelle werden keine Bewerbungen von externen Personaldienstleistern berücksichtigt.\n\nIch bin interessiert und möchte mich bewerben",
         "it": "Per le nostre clienti e i nostri clienti siamo la prima banca. Per noi, essere la prima banca significa entusiasmare sempre di nuovo la nostra clientela, mettendo al centro le sue esigenze. Per questo abbiamo bisogno di te! Ti piacerebbe entrare a far parte del nostro team nella filiale di St. Gallen? Allora vieni da noi!\n\nCosa farai\n• Supporterai le nostre consulenti e i nostri consulenti alla clientela nelle loro attività amministrative relative a finanziamenti, investimenti, previdenza e prodotti di base.\n• Accompagnerai i consulenti alla clientela agli appuntamenti, li aiuterai nella preparazione e nel follow-up dei colloqui con la clientela e parteciperai attivamente alle conversazioni.\n• Nel tuo percorso di sviluppo, l'obiettivo è ricoprire una funzione con responsabilità su un portafoglio clienti proprio.\n\nCosa porti con te\n• Hai completato un apprendistato in banca e hai maturato alcuni anni di esperienza professionale nei finanziamenti immobiliari presso una banca.\n• Mantieni rapporti cordiali e professionali con la clientela interna ed esterna.\n• Tra le tue qualità figurano affidabilità, un elevato senso di responsabilità e precisione nello svolgimento del lavoro.\n• Sei una persona cordiale e comunicativa, sicura di sé, a cui piace lavorare in autonomia.\n\nInformazioni\nVincent Tobler, vice responsabile del team Clienti privati, sarà lieto di rispondere alle tue domande al numero 071 231 36 27.\n\nCandidatura\nwww.sgkb.ch/karriere, Sandra Schefer, vice responsabile del servizio di assistenza del personale\nPer questa posizione non saranno prese in considerazione candidature presentate da agenzie di reclutamento esterne.\n\nMi interessa e desidero candidarmi",
         "en": "For our customers, we are the first bank. Being the first bank means continually delighting our customers by putting their needs at the center. We need you for that! Would you like to strengthen our team at the St. Gallen branch? Then join us!\n\nWhat you will achieve\n• You support our client advisors with their administrative tasks relating to financing, investments, pension planning and basic products.\n• You accompany the client advisors to appointments, help with both the preparation and follow-up of customer conversations, and actively take part in the conversations.\n• As you develop, the focus is on a role with responsibility for your own client portfolio.\n\nWhat you bring\n• You have completed a banking apprenticeship and have several years of professional experience in home financing at a bank.\n• You maintain a friendly and professional relationship with internal and external customers.\n• Your qualities include reliability, a high degree of personal responsibility, and an accurate approach to work.\n• You are a friendly, communicative person with a confident manner who enjoys working independently.\n\nInformation\nVincent Tobler, Deputy Team Leader, Private Customers, will be happy to answer your questions. Phone 071 231 36 27.\n\nApplication\nwww.sgkb.ch/karriere, Sandra Schefer, Deputy Head of HR Support\nApplications from external recruitment agencies will not be considered for this position.\n\nI am interested and would like to apply",
+        "de": "Für unsere Kundinnen und Kunden sind wir die erste Bank. Die erste Bank bedeutet für uns, unsere Kundschaft stets aufs Neue zu begeistern, indem wir deren Bedürfnisse ins Zentrum stellen. Dazu brauchen wir dich! Hast du Lust, unser Team in der Niederlassung St. Gallen zu verstärken? Dann komm zu uns!\n\nDas wirst du bewirken\n• Du unterstützt unsere Kundenberaterinnen und Kundenberater bei deren administrativen Aufgaben zu den Themen Finanzieren, Anlegen, Vorsorge und Basisprodukte.\n• Du begleitest die Kundenberatenden an Termine, hilfst bei der Vor- wie auch der Nachbearbeitung von Kundengesprächen und übernimmst aktiv Gesprächsanteile.\n• Bei deiner Weiterentwicklung liegt der Fokus auf einer Funktion mit eigener Kundenbuchverantwortung.\n\nDas bringst du mit\n• Du hast eine abgeschlossene Banklehre und verfügst über einige Jahre Berufserfahrung in Eigenheimfinanzierungen bei einer Bank.\n• Du pflegst einen sympathischen und professionellen Umgang mit internen und externen Kundinnen und Kunden.\n• Zu deinen Eigenschaften zählen Zuverlässigkeit, hohe Eigenverantwortung sowie eine exakte Arbeitsweise.\n• Du bist eine sympathische, kommunikative Person mit einem sicheren Auftreten, die gerne selbstständig arbeitet.\n\nAuskünfte\nGerne beantwortet Vincent Tobler, Stv. Teamleiter Privatkunden, Telefon 071 231 36 27, deine Fragen.\n\nBewerbung\nwww.sgkb.ch/karriere, Sandra Schefer, Stv. Leiterin Personal Betreuung\nFür diese Stelle werden keine Bewerbungen von externen Personaldienstleistern berücksichtigt.\n\nIch bin interessiert und möchte mich bewerben",
         "fr": "Pour nos clientes et clients, nous sommes la première banque. Être la première banque signifie pour nous enthousiasmer sans cesse notre clientèle en plaçant ses besoins au centre de nos préoccupations. Nous avons besoin de vous pour cela ! Vous souhaitez rejoindre notre équipe à la succursale de St. Gallen ? Alors rejoignez-nous !\n\nCe que vous accomplirez\n• Vous soutenez nos conseillères et conseillers à la clientèle dans leurs tâches administratives concernant les thèmes du financement, des placements, de la prévoyance et des produits de base.\n• Vous accompagnez les conseillères et conseillers à la clientèle lors de rendez-vous, les aidez à préparer et à assurer le suivi des entretiens avec la clientèle et prenez activement part aux échanges.\n• Votre développement professionnel sera axé sur une fonction impliquant la gestion de votre propre portefeuille de clientèle.\n\nCe que vous apportez\n• Vous avez achevé un apprentissage bancaire et disposez de plusieurs années d’expérience professionnelle dans le financement de logements en propriété au sein d’une banque.\n• Vous entretenez des relations agréables et professionnelles avec la clientèle interne et externe.\n• Vous vous distinguez par votre fiabilité, votre sens aigu des responsabilités et votre méthode de travail rigoureuse.\n• Vous êtes une personne agréable et communicative, à l’aise dans vos fonctions et appréciant de travailler de manière autonome.\n\nRenseignements\nVincent Tobler, directeur adjoint de l’équipe Clientèle privée, répondra volontiers à vos questions. Téléphone : 071 231 36 27.\n\nCandidature\nwww.sgkb.ch/karriere, Sandra Schefer, directrice adjointe des ressources humaines – accompagnement\nLes candidatures transmises par des agences de placement externes ne seront pas prises en considération pour ce poste.\n\nJe suis intéressé(e) et souhaite postuler"
       },
       "location": "St. Gallen",
@@ -929,7 +919,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3852/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:14.289Z",
+      "crawledAt": "2026-12-27T10:44:26.560Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -947,9 +937,22 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3852/Description/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "en": [
+          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ],
+        "fr": [
+          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
+        ]
       },
+      "previousSlugs": [
+        "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
+      ],
+      "firstSeenAt": "2026-09-19T23:05:57.852Z",
       "salaryMin": 80500,
       "salaryMax": 171500,
       "salarySource": "estimated",
@@ -965,28 +968,16 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T19:38:14.289Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T23:05:57.852Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
-        ],
-        "en": [
-          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
-        ],
-        "fr": [
-          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
-        ]
-      }
+      "validThrough": "2027-01-26T10:44:26.560Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "recruitingapp-1154-9864826ea8e0",
       "slug": "copywriter-con-focus-su-geo-80-100-a-tempo-determinato-per-1-anno-da-subito-o-previo-accordo-sgkb-bewerbermanagement",
       "slugByLocale": {
-        "de": "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung",
         "it": "copywriter-con-focus-su-geo-80-100-a-tempo-determinato-per-1-anno-da-subito-o-previo-accordo-sgkb-bewerbermanagement",
         "en": "copywriter-focusing-on-geo-80-100-fixed-term-for-1-year-starting-immediately-or-by-agreement-sgkb-bewerbermanagement",
+        "de": "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung",
         "fr": "redacteur-rice-specialise-e-en-geo-80-100-contrat-a-duree-determinee-d-1-an-des-que-possible-ou-a-convenir-sgkb"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -994,16 +985,16 @@
       "companyDomain": "recruitingapp-1154.umantis.com",
       "title": "Texter*in mit Fokus GEO 80 – 100%, befristet auf 1 Jahr, ab sofort oder nach Vereinbarung",
       "titleByLocale": {
-        "de": "Texter*in mit Fokus GEO 80 – 100%, befristet auf 1 Jahr, ab sofort oder nach Vereinbarung",
         "it": "Copywriter con focus su GEO 80 – 100%, a tempo determinato per 1 anno, da subito o previo accordo",
         "en": "Copywriter focusing on GEO 80 – 100%, fixed-term for 1 year, starting immediately or by agreement",
+        "de": "Texter*in mit Fokus GEO 80 – 100%, befristet auf 1 Jahr, ab sofort oder nach Vereinbarung",
         "fr": "Rédacteur·rice spécialisé·e en GEO 80 – 100%, contrat à durée déterminée d’1 an, dès que possible ou à convenir"
       },
       "description": "«Wir begeistern unsere Kundinnen und Kunden – persönlich und digital». Dazu gehören Inhalte, die unsere Marke erlebbar machen, komplexe Themen verständlich vermitteln und auf digitalen Kanälen optimal gefunden werden. Für die Weiterentwicklung unserer digitalen Inhalte suchen wir für ein Jahr eine erfahrene Texterin oder einen erfahrenen Texter mit fundierten Kenntnissen in der Generative Engine Optimization (GEO).\n\nDas wirst du bewirken\n• Du überarbeitest bestehende Texte, insbesondere für unsere digitalen Kanäle, und entwickelst neue, zielgruppengerechte Inhalte. Dabei stellst du sicher, dass diese unserer Tonalität und unseren Qualitätsstandards entsprechen.\n• Mit gezielten GEO-Optimierungen sorgst du dafür, dass unsere Sichtbarkeit in Suchmaschinen und KI-gestützten Suchsystemen nachhaltig ausgebaut wird.\n• Du analysierst relevante SEO- und GEO-Kennzahlen, identifizierst Potenziale und leitest daraus konkrete Optimierungsmassnahmen für unsere Inhalte ab.\n• In enger Zusammenarbeit mit unseren Fachspezialistinnen und Fachspezialisten bereitest du komplexe Themen verständlich, kundenorientiert und zielgruppengerecht auf.\n• Du verfolgst Entwicklungen bei KI-basierten Suchsystemen aktiv, leitest daraus GEO-Massnahmen ab und bringst neue Erkenntnisse in unsere Content-Strategie ein.\n• Du identifizierst technische SEO- und GEO-Potenziale auf unserer Website und arbeitest gemeinsam mit internen Fachstellen sowie externen Partnern an deren Priorisierung und Umsetzung.\n\nDas bringst du mit\n• Mehrere Jahre Berufserfahrung als Texterin, Redaktorin oder in einer vergleichbaren redaktionellen Funktion bringst du ebenso mit wie aussagekräftige Arbeitsproben und einen entsprechenden Abschluss. Erfahrung im Finanz- oder Wirtschaftsbereich ist von Vorteil.\n• Mit deinem ausgezeichneten Sprachgefühl verstehst du es, anspruchsvolle Themen verständlich, präzise und zielgruppengerecht aufzubereiten.\n• Du verfügst über fundierte Kenntnisse in SEO und GEO und verstehst, wie sich Inhalte gezielt für die Sichtbarkeit in Suchmaschinen sowie in KI-gestützten Such- und Antwortsystemen ausrichten lassen.\n• Im Umgang mit GEO-, Analyse- und Content-Tools bist du routiniert und nutzt Daten, um Optimierungspotenziale zu erkennen und den Erfolg von Inhalten messbar zu machen.\n• Eine selbstständige, strukturierte und qualitätsbewusste Arbeitsweise zeichnet dich aus. Auch bei mehreren Projekten behältst du den Überblick und nutzt KI gezielt zur Unterstützung von Recherche, Analyse und Textarbeit.\n\nAuskünfte\nGerne beantwortet Roger Signer, Leiter Kampagnen- und Channel-Management, 071 231 38 95, deine Fragen.\n\nBewerbung\nwww.sgkb.ch/karriere, Dominique Zannol, HR Business Partnerin\n\nIch bin interessiert und möchte mich bewerben",
       "descriptionByLocale": {
-        "de": "«Wir begeistern unsere Kundinnen und Kunden – persönlich und digital». Dazu gehören Inhalte, die unsere Marke erlebbar machen, komplexe Themen verständlich vermitteln und auf digitalen Kanälen optimal gefunden werden. Für die Weiterentwicklung unserer digitalen Inhalte suchen wir für ein Jahr eine erfahrene Texterin oder einen erfahrenen Texter mit fundierten Kenntnissen in der Generative Engine Optimization (GEO).\n\nDas wirst du bewirken\n• Du überarbeitest bestehende Texte, insbesondere für unsere digitalen Kanäle, und entwickelst neue, zielgruppengerechte Inhalte. Dabei stellst du sicher, dass diese unserer Tonalität und unseren Qualitätsstandards entsprechen.\n• Mit gezielten GEO-Optimierungen sorgst du dafür, dass unsere Sichtbarkeit in Suchmaschinen und KI-gestützten Suchsystemen nachhaltig ausgebaut wird.\n• Du analysierst relevante SEO- und GEO-Kennzahlen, identifizierst Potenziale und leitest daraus konkrete Optimierungsmassnahmen für unsere Inhalte ab.\n• In enger Zusammenarbeit mit unseren Fachspezialistinnen und Fachspezialisten bereitest du komplexe Themen verständlich, kundenorientiert und zielgruppengerecht auf.\n• Du verfolgst Entwicklungen bei KI-basierten Suchsystemen aktiv, leitest daraus GEO-Massnahmen ab und bringst neue Erkenntnisse in unsere Content-Strategie ein.\n• Du identifizierst technische SEO- und GEO-Potenziale auf unserer Website und arbeitest gemeinsam mit internen Fachstellen sowie externen Partnern an deren Priorisierung und Umsetzung.\n\nDas bringst du mit\n• Mehrere Jahre Berufserfahrung als Texterin, Redaktorin oder in einer vergleichbaren redaktionellen Funktion bringst du ebenso mit wie aussagekräftige Arbeitsproben und einen entsprechenden Abschluss. Erfahrung im Finanz- oder Wirtschaftsbereich ist von Vorteil.\n• Mit deinem ausgezeichneten Sprachgefühl verstehst du es, anspruchsvolle Themen verständlich, präzise und zielgruppengerecht aufzubereiten.\n• Du verfügst über fundierte Kenntnisse in SEO und GEO und verstehst, wie sich Inhalte gezielt für die Sichtbarkeit in Suchmaschinen sowie in KI-gestützten Such- und Antwortsystemen ausrichten lassen.\n• Im Umgang mit GEO-, Analyse- und Content-Tools bist du routiniert und nutzt Daten, um Optimierungspotenziale zu erkennen und den Erfolg von Inhalten messbar zu machen.\n• Eine selbstständige, strukturierte und qualitätsbewusste Arbeitsweise zeichnet dich aus. Auch bei mehreren Projekten behältst du den Überblick und nutzt KI gezielt zur Unterstützung von Recherche, Analyse und Textarbeit.\n\nAuskünfte\nGerne beantwortet Roger Signer, Leiter Kampagnen- und Channel-Management, 071 231 38 95, deine Fragen.\n\nBewerbung\nwww.sgkb.ch/karriere, Dominique Zannol, HR Business Partnerin\n\nIch bin interessiert und möchte mich bewerben",
         "it": "“Ispiriamo i nostri clienti – personalmente e digitalmente.” Questo include contenuti che rendono il nostro marchio tangibile, comunica argomenti complessi in modo comprensibile e si trova in modo ottimale sui canali digitali. Per l'ulteriore sviluppo del nostro contenuto digitale, siamo alla ricerca di un copywriter esperto con una conoscenza approfondita dell'ottimizzazione genetica del motore (GEO) per un anno.\n\nQuesto è quello che farai.\n• È possibile rivedere i testi esistenti, in particolare per i nostri canali digitali e sviluppare nuovi contenuti orientati al gruppo target. Assicurati che questi soddisfino la nostra tonalità e i nostri standard di qualità.\n• Grazie alle ottimizzazioni GEO mirate, garantisci che la nostra visibilità nei motori di ricerca e nei sistemi di ricerca supportati dall'IA è in modo sostenibile.\n• Analizzi gli indicatori SEO e GEO rilevanti, identifichi il potenziale e trae misure di ottimizzazione concrete per i nostri contenuti.\n• In stretta collaborazione con i nostri specialisti, preparerete argomenti complessi in modo comprensibile, orientato al cliente e orientato al target.\n• Segua attivamente gli sviluppi nei sistemi di ricerca basati su AI, ne derivi le misure GEO e ne porti nuovi spunti nella nostra strategia dei contenuti.\n• Identificare il potenziale tecnico SEO e GEO sul nostro sito web e lavorare insieme a uffici specializzati interni e partner esterni sulla loro priorità e implementazione.\n\nLo porti con te.\n• Diversi anni di esperienza professionale come copywriter, editor o in una funzione editoriale comparabile ti portano così come campioni di lavoro significativi e un grado corrispondente. L'esperienza finanziaria o economica è utile.\n• Con il vostro eccellente senso del linguaggio, capirete come preparare argomenti impegnativi in modo comprensibile, preciso e orientato al gruppo.\n• Hai una conoscenza approfondita di SEO e GEO e capire come i contenuti possono essere mirati per la visibilità nei motori di ricerca e sistemi di ricerca e risposta supportati da AI.\n• Quando si tratta di GEO, strumenti di analisi e contenuti, si sono routine e utilizzare i dati per identificare il potenziale di ottimizzazione e rendere il successo dei contenuti misurabili.\n• Un metodo di lavoro indipendente, strutturato e di qualità-cosciente ti distingue. Si tiene anche traccia di diversi progetti e utilizzare AI specificamente per sostenere la ricerca, l'analisi e il lavoro di testo.\n\nInformazioni\nRoger Signer, responsabile della campagna e della gestione del canale, 071 231 38 95, è felice di rispondere alle vostre domande.\n\nApplicazione\nwww.sgkb.ch/karriere, Dominique Zannol, HR Business Partner\n\nSono interessato e vorrei candidarmi",
         "en": "“We inspire our customers – personally and digitally.” This includes content that makes our brand tangible, communicates complex topics in an understandable way and is found optimally on digital channels. For the further development of our digital content, we are looking for an experienced copywriter with in-depth knowledge of Generative Engine Optimization (GEO) for one year.\n\nThis is what you will do.\n• You revise existing texts, especially for our digital channels, and develop new, target-group-oriented content. You make sure that these meet our tonality and our quality standards.\n• With targeted GEO optimizations, you ensure that our visibility in search engines and AI-supported search systems is sustainably expanded.\n• You analyze relevant SEO and GEO indicators, identify potential and derive concrete optimization measures for our content.\n• In close cooperation with our specialists, you will prepare complex topics in an understandable, customer-oriented and target-group-oriented manner.\n• You actively follow developments in AI-based search systems, derive GEO measures from them and bring new insights into our content strategy.\n• You identify technical SEO and GEO potential on our website and work together with internal specialist offices and external partners on their prioritization and implementation.\n\nYou bring that with you\n• Several years of professional experience as a copywriter, editor or in a comparable editorial function bring you as well as meaningful work samples and a corresponding degree. Financial or economic experience is beneficial.\n• With your excellent sense of language, you understand how to prepare challenging topics in a comprehensible, precise and target group-oriented way.\n• You have in-depth knowledge of SEO and GEO and understand how content can be targeted for visibility in search engines and AI-supported search and response systems.\n• When dealing with GEO, analytics and content tools, you are routine and use data to identify optimization potential and make the success of content measurable.\n• An independent, structured and quality-conscious working method distinguishes you. You also keep track of several projects and use AI specifically to support research, analysis and text work.\n\nInformation\nRoger Signer, Head of Campaign and Channel Management, 071 231 38 95, is happy to answer your questions.\n\nApplication\nwww.sgkb.ch/karriere, Dominique Zannol, HR Business Partner\n\nI am interested and would like to apply",
+        "de": "«Wir begeistern unsere Kundinnen und Kunden – persönlich und digital». Dazu gehören Inhalte, die unsere Marke erlebbar machen, komplexe Themen verständlich vermitteln und auf digitalen Kanälen optimal gefunden werden. Für die Weiterentwicklung unserer digitalen Inhalte suchen wir für ein Jahr eine erfahrene Texterin oder einen erfahrenen Texter mit fundierten Kenntnissen in der Generative Engine Optimization (GEO).\n\nDas wirst du bewirken\n• Du überarbeitest bestehende Texte, insbesondere für unsere digitalen Kanäle, und entwickelst neue, zielgruppengerechte Inhalte. Dabei stellst du sicher, dass diese unserer Tonalität und unseren Qualitätsstandards entsprechen.\n• Mit gezielten GEO-Optimierungen sorgst du dafür, dass unsere Sichtbarkeit in Suchmaschinen und KI-gestützten Suchsystemen nachhaltig ausgebaut wird.\n• Du analysierst relevante SEO- und GEO-Kennzahlen, identifizierst Potenziale und leitest daraus konkrete Optimierungsmassnahmen für unsere Inhalte ab.\n• In enger Zusammenarbeit mit unseren Fachspezialistinnen und Fachspezialisten bereitest du komplexe Themen verständlich, kundenorientiert und zielgruppengerecht auf.\n• Du verfolgst Entwicklungen bei KI-basierten Suchsystemen aktiv, leitest daraus GEO-Massnahmen ab und bringst neue Erkenntnisse in unsere Content-Strategie ein.\n• Du identifizierst technische SEO- und GEO-Potenziale auf unserer Website und arbeitest gemeinsam mit internen Fachstellen sowie externen Partnern an deren Priorisierung und Umsetzung.\n\nDas bringst du mit\n• Mehrere Jahre Berufserfahrung als Texterin, Redaktorin oder in einer vergleichbaren redaktionellen Funktion bringst du ebenso mit wie aussagekräftige Arbeitsproben und einen entsprechenden Abschluss. Erfahrung im Finanz- oder Wirtschaftsbereich ist von Vorteil.\n• Mit deinem ausgezeichneten Sprachgefühl verstehst du es, anspruchsvolle Themen verständlich, präzise und zielgruppengerecht aufzubereiten.\n• Du verfügst über fundierte Kenntnisse in SEO und GEO und verstehst, wie sich Inhalte gezielt für die Sichtbarkeit in Suchmaschinen sowie in KI-gestützten Such- und Antwortsystemen ausrichten lassen.\n• Im Umgang mit GEO-, Analyse- und Content-Tools bist du routiniert und nutzt Daten, um Optimierungspotenziale zu erkennen und den Erfolg von Inhalten messbar zu machen.\n• Eine selbstständige, strukturierte und qualitätsbewusste Arbeitsweise zeichnet dich aus. Auch bei mehreren Projekten behältst du den Überblick und nutzt KI gezielt zur Unterstützung von Recherche, Analyse und Textarbeit.\n\nAuskünfte\nGerne beantwortet Roger Signer, Leiter Kampagnen- und Channel-Management, 071 231 38 95, deine Fragen.\n\nBewerbung\nwww.sgkb.ch/karriere, Dominique Zannol, HR Business Partnerin\n\nIch bin interessiert und möchte mich bewerben",
         "fr": "Nous inspirons nos clients – personnellement et numériquement. Cela inclut le contenu qui rend notre marque tangible, communique des sujets complexes d'une manière compréhensible et est trouvé de manière optimale sur les canaux numériques. Pour le développement ultérieur de notre contenu numérique, nous recherchons un rédacteur expérimenté avec une connaissance approfondie de l'optimisation du moteur Generative (GEO) pendant un an.\n\nC'est ce que vous allez faire.\n• Vous révisez les textes existants, en particulier pour nos canaux numériques, et développez de nouveaux contenus axés sur les groupes cibles. Assurez-vous qu'ils répondent à notre tonalité et à nos normes de qualité.\n• Avec des optimisations GEO ciblées, vous assurez que notre visibilité dans les moteurs de recherche et les systèmes de recherche soutenus par l'IA est durablement élargie.\n• Vous analysez les indicateurs SEO et GEO pertinents, identifiez le potentiel et dérivez des mesures d'optimisation concrètes pour notre contenu.\n• En étroite collaboration avec nos spécialistes, vous préparerez des sujets complexes d'une manière compréhensible, orientée vers le client et orientée vers le groupe cible.\n• Vous suivez activement les développements dans les systèmes de recherche basés sur l'IA, en tirez des mesures GEO et apportez de nouveaux aperçus dans notre stratégie de contenu.\n• Vous identifiez le référencement technique et le potentiel GEO sur notre site Web et travaillez avec des bureaux spécialisés internes et des partenaires externes sur leur priorisation et leur mise en œuvre.\n\nApporte ça avec toi.\n• Plusieurs années d'expérience professionnelle en tant que rédacteur, éditeur ou dans une fonction éditoriale comparable vous apportent ainsi que des échantillons de travail significatifs et un diplôme correspondant. L'expérience financière ou économique est bénéfique.\n• Avec votre excellent sens du langage, vous comprenez comment préparer des sujets difficiles d'une manière compréhensible, précise et orientée vers le groupe cible.\n• Vous avez une connaissance approfondie du référencement et du GEO et comprenez comment le contenu peut être ciblé pour la visibilité dans les moteurs de recherche et les systèmes de recherche et de réponse soutenus par l'IA.\n• Lorsque vous traitez de GEO, d'analyse et d'outils de contenu, vous êtes routinier et utilisez les données pour identifier le potentiel d'optimisation et rendre le succès du contenu mesurable.\n• Une méthode de travail indépendante, structurée et soucieuse de la qualité vous distingue. Vous surveillez également plusieurs projets et utilisez l'IA spécifiquement pour soutenir la recherche, l'analyse et le travail de texte.\n\nInformations\nRoger Signer, responsable de la campagne et de la gestion des canaux, 071 231 38 95, est heureux de répondre à vos questions.\n\nDemande\nwww.sgkb.ch/karriere, Dominique Zannol, partenaire d'affaires RH\n\nJe suis intéressé et je voudrais m'inscrire"
       },
       "location": "St. Gallen",
@@ -1011,7 +1002,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3853/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:13.988Z",
+      "crawledAt": "2026-12-27T10:44:26.259Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1029,9 +1020,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3853/Description/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen",
+        "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung",
@@ -1041,18 +1034,15 @@
           "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen",
           "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung"
         ],
+        "de": [
+          "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen"
+        ],
         "fr": [
           "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen",
           "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung"
-        ],
-        "de": [
-          "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "texter-in-con-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-o-nach-vereinbarung-sgkb-bewerbermanagement-stellen-st-gallen",
-        "texter-in-mit-fokus-geo-80-100-befristet-auf-1-jahr-ab-sofort-oder-nach-vereinbarung"
-      ],
+      "firstSeenAt": "2026-12-26T19:38:13.988Z",
       "salaryMin": 58000,
       "salaryMax": 86500,
       "salarySource": "estimated",
@@ -1068,9 +1058,8 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T19:38:13.988Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-26T19:38:13.988Z"
+      "validThrough": "2027-03-27T10:44:26.259Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "recruitingapp-1154-2f0f1885259c",
@@ -1103,7 +1092,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3854/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:13.686Z",
+      "crawledAt": "2026-12-27T10:44:25.957Z",
       "addressLocality": "Gossau",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1121,9 +1110,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3854/Description/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "leiter-in-privatkunden-80-100-recruitingapp-1154-ch",
@@ -1160,7 +1147,7 @@
       },
       "streetAddress": "Gossau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T19:38:13.686Z",
+      "validThrough": "2027-03-27T10:44:25.957Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T19:38:13.686Z"
     },
@@ -1195,7 +1182,7 @@
       "url": "https://recruitingapp-1154.umantis.com/Vacancies/3849/Description/1",
       "source": "SGKB Bewerbermanagement Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T19:38:13.384Z",
+      "crawledAt": "2026-12-27T10:44:25.654Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1213,9 +1200,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-1154.umantis.com/Vacancies/3849/Description/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "needsRetranslation": false,
       "previousSlugsByLocale": {
         "it": [
           "studentische-r-mitarbeiter-in-in-der-zentralen-it-architektur-30-50-befristet-auf-6-9"
@@ -1245,7 +1231,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T19:38:13.384Z",
+      "validThrough": "2027-03-27T10:44:25.654Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T19:38:13.384Z"
     },

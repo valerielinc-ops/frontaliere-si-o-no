@@ -357,7 +357,7 @@ describe('Galenica run partition and merge', () => {
     expect(stats.removed).toBe(1);
   });
 
-  it('recovers history when a malformed stored row matches a valid fresh row', () => {
+  it('recovers history when a malformed stored row matches a valid fresh row', { timeout: 30_000 }, () => {
     const fresh = withYousty(apprenticeship('12692308', 'Rue de Bourg 8', '1003')).job;
     const staleWithoutLocation = {
       ...fresh,

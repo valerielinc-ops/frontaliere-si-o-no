@@ -896,22 +896,22 @@
     "slugByLocale": {
       "it": "tecnologia-chirurgica-professionale-specialistica-spital-oberengadin-samedan",
       "en": "professional-specialist-surgical-technology-spital-oberengadin-samedan",
-      "de": "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan",
+      "de": "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan-8fc8769e",
       "fr": "technologie-chirurgicale-professionnelle-specialisee-spital-oberengadin-samedan"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-22T21:22:19.324Z",
-    "previousSlugs": [
-      "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan-8fc8769e",
         "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan"
       ],
       "en": [
+        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan-8fc8769e",
         "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan"
       ],
       "fr": [
+        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan-8fc8769e",
         "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan"
       ]
     },
@@ -926,15 +926,21 @@
     "canton": "GR",
     "previousSlugCantonByLocale": {
       "it": {
-        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan": "GR"
+        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan-8fc8769e": "GR"
       },
       "en": {
-        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan": "GR"
+        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan-8fc8769e": "GR"
       },
       "fr": {
-        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan": "GR"
+        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan-8fc8769e": "GR"
+      },
+      "de": {
+        "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan-8fc8769e": "GR"
       }
-    }
+    },
+    "previousSlugs": [
+      "fachfrau-fachmann-operationstechnik-spital-oberengadin-samedan"
+    ]
   },
   {
     "slug": "specialista-specialist-operations-technology-season-spital-oberengadin-samedan",

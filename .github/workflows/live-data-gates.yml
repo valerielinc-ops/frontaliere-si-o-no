@@ -4,6 +4,8 @@ name: live-data gates
 # `scripts/ci/live-data-test-guard.mjs --monitor-files`), tolti dal job
 # bloccante delle PR il 2026-09-19. Questo file è l'indirizzo nuovo: non è una cancellazione, è un
 # trasloco, e la differenza sta tutta in chi paga il rosso.
+# I file oltre il limite owner di 30s sono filtrati anche dall'elenco passato a
+# Vitest, che qui riceve i path espliciti dalla CLI.
 #
 # ─── PERCHÉ NON POSSONO STARE NEL GATE DELLE PR ───────────────────────────
 #
@@ -27,7 +29,7 @@ name: live-data gates
 #
 # ─── COSA NON GIRA QUI ────────────────────────────────────────────────────
 #
-# I sei gate corpus-wide. Hanno già un indirizzo (`corpus-wide-gates.yml`) e
+# I gate corpus-wide registrati. Hanno già un indirizzo (`corpus-wide-gates.yml`) e
 # quel workflow è `workflow_dispatch` per una decisione del proprietario scritta
 # nel suo header: il corpus appartiene a `nanakokyobashi-rgb/frontaliere-articles`
 # e non deve più consumare CI su `main` di questo repo. Ripescarli in un cron

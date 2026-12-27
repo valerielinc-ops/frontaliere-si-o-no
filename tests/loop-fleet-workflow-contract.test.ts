@@ -455,6 +455,8 @@ describe('loop fleet workflow contract', () => {
   it('gates repaired loops on a runner-local fail-closed outcome export', () => {
     const contracts = [
       ['loop-l5-decision-moments.yml', 'l5-outcome.json', 'publishedDataUntouched', 'validate_l5_outcome'],
+      ['loop-l6-content-factuality.yml', 'l6-outcome.json', 'publishedContentUntouched', 'validate_l6_outcome'],
+      ['loop-l7-experiment-allocator.yml', 'l7-outcome.json', 'noAutomaticPriceChange', 'validate_l7_outcome'],
       ['loop-l10-fleet-control.yml', 'l10-outcome.json', 'ledgerWriteMode', 'validate_l10_outcome'],
     ];
     for (const [name, outcomeFile, marker, validatorId] of contracts) {

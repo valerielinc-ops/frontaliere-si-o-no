@@ -5359,6 +5359,34 @@
       "queueId": "article-2026-12-24",
       "via": "playwright-robot",
       "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; captions=absent; ai-label=not-required"
+    },
+    {
+      "id": "atti-cooperazione-ticino",
+      "kind": "article",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/atti-cooperazione-ticino/?utm_source=tiktok&utm_medium=social&utm_campaign=tiktok_daily_article&utm_content=explainer-v1--atti-cooperazione-ticino",
+      "day": "2026-12-26",
+      "views": 7,
+      "creativeId": "explainer-v1",
+      "creativeBaseId": "explainer",
+      "creativeVariant": "explainer-v1",
+      "creativeLabel": "Video explainer con voce",
+      "kitVersion": "2.0.0+e173d959",
+      "voiceId": "cedar",
+      "voiceDirection": "openai-realtime-direction-1/naturale",
+      "hookMotif": "question",
+      "hookType": "titolo",
+      "qaOutcome": "ok · 17/17 superati",
+      "aiDisclosureInVideo": false,
+      "searchKeyword": "Atti fiscali tra Svizzera e Italia: 1976 o 2020?",
+      "searchKeywordSource": "domanda",
+      "hookFamily": "confronto-it-ch",
+      "theme": "attuale",
+      "creativeObjective": "attention-retention",
+      "creativeFormat": "video",
+      "ts": "2026-12-27T10:48:53.523Z",
+      "queueId": "article-2026-12-26",
+      "via": "playwright-robot",
+      "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; captions=absent; ai-label=not-required"
     }
   ]
 }

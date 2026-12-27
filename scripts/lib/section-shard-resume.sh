@@ -273,7 +273,7 @@ section_shard_publish_resumable() {
     fi
     echo "[$label] checkpoint $chunk_number/$chunk_count index-update $((SECONDS - phase_started))s"
     phase_started=$SECONDS
-    if ! partial_tree="$(GIT_INDEX_FILE="$partial_index" git -C "$stage" write-tree --missing)"; then
+    if ! partial_tree="$(GIT_INDEX_FILE="$partial_index" git -C "$stage" write-tree --missing-ok)"; then
       echo "::error::$label: writing checkpoint tree $chunk_number/$chunk_count failed" >&2
       rm -rf "$work" "$final_index" "$partial_index"
       return 1
@@ -304,7 +304,7 @@ section_shard_publish_resumable() {
     rm -rf "$work" "$final_index" "$partial_index"
     return 1
   fi
-  if ! actual_tree="$(GIT_INDEX_FILE="$partial_index" git -C "$stage" write-tree --missing)" \
+  if ! actual_tree="$(GIT_INDEX_FILE="$partial_index" git -C "$stage" write-tree --missing-ok)" \
      || [ "$actual_tree" != "$target_tree" ]; then
     echo "::error::$label: checkpoint tree does not match complete target tree" >&2
     rm -rf "$work" "$final_index" "$partial_index"

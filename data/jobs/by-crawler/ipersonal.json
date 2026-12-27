@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ipersonal",
-  "assembledAt": "2026-12-26T22:33:24.897Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T10:40:15.243Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "ipersonal-b14d0297131a",
@@ -34,7 +34,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-fachpersonen-langzeitpflege-betreuung-in-littenheid-jetzt-bewerben/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:12.513Z",
+      "crawledAt": "2026-12-27T10:40:01.144Z",
       "addressLocality": "Littenheid",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -92,7 +92,7 @@
       },
       "streetAddress": "Littenheid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:33:12.513Z",
+      "validThrough": "2027-01-26T10:40:01.144Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "url": "https://med-ipersonal.ch/jobs/advanced-practice-nurse-apn-master-of-science-in-pflege-80-100-in-sursee-und-umgebung-gesucht/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:12.212Z",
+      "crawledAt": "2026-12-27T10:40:00.843Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -204,7 +204,7 @@
       },
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:33:12.212Z",
+      "validThrough": "2027-01-26T10:40:00.843Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 5,
       "localeMismatchSuppressed": true,
@@ -242,7 +242,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-betreuung-in-aarberg-werde-teil-eines-engagierten-teams/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:11.911Z",
+      "crawledAt": "2026-12-27T10:40:00.542Z",
       "addressLocality": "Aarberg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -323,7 +323,7 @@
       "postalCode": "3270",
       "streetAddress": "Aarberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:33:11.911Z",
+      "validThrough": "2027-01-26T10:40:00.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -357,7 +357,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-pflege-in-langenthal-dein-engagement-zaehlt/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:11.610Z",
+      "crawledAt": "2026-12-27T10:40:00.241Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -434,7 +434,7 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:33:11.610Z",
+      "validThrough": "2027-01-26T10:40:00.241Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +468,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-fachfrau-gesundheit-efz-m-w-d-temporaerstellen-fuer-pflege-st-gallen-mit-zukunft/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:11.309Z",
+      "crawledAt": "2026-12-27T10:39:59.940Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -538,7 +538,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:33:11.309Z",
+      "validThrough": "2027-01-26T10:39:59.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -572,7 +572,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-betreuung-in-bern-werde-teil-eines-engagierten-teams/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:11.008Z",
+      "crawledAt": "2026-12-27T10:39:59.639Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -653,7 +653,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:33:11.008Z",
+      "validThrough": "2027-01-26T10:39:59.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -687,7 +687,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-pflege-in-frauenfeld-dein-engagement-zaehlt/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:10.707Z",
+      "crawledAt": "2026-12-27T10:39:59.338Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -762,7 +762,7 @@
       },
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:33:10.707Z",
+      "validThrough": "2027-01-26T10:39:59.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -796,7 +796,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-bern-i-2026-0006/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:10.406Z",
+      "crawledAt": "2026-12-27T10:39:59.037Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -858,7 +858,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T22:33:10.406Z",
+      "validThrough": "2027-01-27T10:39:59.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -892,7 +892,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-100-flawil-i-2026-0009/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:10.105Z",
+      "crawledAt": "2026-12-27T10:39:58.736Z",
       "addressLocality": "Flawil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -956,7 +956,7 @@
       },
       "streetAddress": "Flawil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:33:10.105Z",
+      "validThrough": "2027-02-01T10:39:58.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -990,7 +990,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-stein-am-rhein-i-2026-0026/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:09.804Z",
+      "crawledAt": "2026-12-27T10:39:58.435Z",
       "addressLocality": "Stein am Rhein",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1058,7 +1058,7 @@
       },
       "streetAddress": "Stein am Rhein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:33:09.804Z",
+      "validThrough": "2027-02-04T10:39:58.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1092,7 +1092,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-biel-bienne-i-2026-0027/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:09.500Z",
+      "crawledAt": "2026-12-27T10:39:58.134Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1156,7 +1156,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:33:09.500Z",
+      "validThrough": "2027-02-04T10:39:58.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1190,7 +1190,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-rain-i-2026-0045/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:09.199Z",
+      "crawledAt": "2026-12-27T10:39:57.833Z",
       "addressLocality": "Rain",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1239,7 +1239,7 @@
       },
       "streetAddress": "Rain",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:33:09.199Z",
+      "validThrough": "2027-02-09T10:39:57.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1273,7 +1273,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-50-70-koppigen-i-2026-0044/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:08.898Z",
+      "crawledAt": "2026-12-27T10:39:57.532Z",
       "addressLocality": "Koppigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1322,7 +1322,7 @@
       },
       "streetAddress": "Koppigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:33:08.898Z",
+      "validThrough": "2027-02-09T10:39:57.532Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1356,7 +1356,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-langnau-im-emmental-i-2026-0046/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:08.597Z",
+      "crawledAt": "2026-12-27T10:39:57.231Z",
       "addressLocality": "Langnau im Emmental",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1407,7 +1407,7 @@
       },
       "streetAddress": "Langnau im Emmental",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:33:08.597Z",
+      "validThrough": "2027-02-09T10:39:57.231Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1441,7 +1441,7 @@
       "url": "https://med-ipersonal.ch/jobs/personalvermittler-in-100-personalberater-in-gesundheitswesen-wallisellen-i-2026-0039/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:08.294Z",
+      "crawledAt": "2026-12-27T10:39:56.930Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1495,7 +1495,7 @@
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:33:08.294Z",
+      "validThrough": "2027-02-10T10:39:56.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1529,7 +1529,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-stein-am-rhein-i-2026-0059/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:07.993Z",
+      "crawledAt": "2026-12-27T10:39:56.629Z",
       "addressLocality": "Stein am Rhein",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1580,7 +1580,7 @@
       },
       "streetAddress": "Stein am Rhein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:33:07.993Z",
+      "validThrough": "2027-02-15T10:39:56.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1614,7 +1614,7 @@
       "url": "https://med-ipersonal.ch/jobs/experte-in-anaesthesiepflege-nds-hf-50-brugg-ag-i-2026-0062/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:07.691Z",
+      "crawledAt": "2026-12-27T10:39:56.328Z",
       "addressLocality": "Brugg AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1661,7 +1661,7 @@
       "postalCode": "5000",
       "streetAddress": "Brugg AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:33:07.691Z",
+      "validThrough": "2027-02-16T10:39:56.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1695,7 +1695,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-olten-i-2026-0067/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:07.390Z",
+      "crawledAt": "2026-12-27T10:39:56.027Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1755,7 +1755,7 @@
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:33:07.390Z",
+      "validThrough": "2027-02-18T10:39:56.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1789,7 +1789,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-ziefen-i-2026-0073/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:07.089Z",
+      "crawledAt": "2026-12-27T10:39:55.726Z",
       "addressLocality": "Ziefen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1858,7 +1858,7 @@
       "postalCode": "4417",
       "streetAddress": "Ziefen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:33:07.089Z",
+      "validThrough": "2027-02-22T10:39:55.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1892,7 +1892,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-evilard-i-2026-0074/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:06.787Z",
+      "crawledAt": "2026-12-27T10:39:55.425Z",
       "addressLocality": "Evilard",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1947,7 +1947,7 @@
       "postalCode": "2533",
       "streetAddress": "Evilard",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:33:06.787Z",
+      "validThrough": "2027-02-22T10:39:55.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1981,7 +1981,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-graenichen-i-2026-0081/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:06.487Z",
+      "crawledAt": "2026-12-27T10:39:55.124Z",
       "addressLocality": "Gränichen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2030,7 +2030,7 @@
       },
       "streetAddress": "Gränichen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:33:06.487Z",
+      "validThrough": "2027-02-28T10:39:55.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2064,7 +2064,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-sekretaer-in-80-kuessnacht-am-rigi-i-2026-0084/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:06.186Z",
+      "crawledAt": "2026-12-27T10:39:54.823Z",
       "addressLocality": "Küssnacht am Rigi",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2111,7 +2111,7 @@
       },
       "streetAddress": "Küssnacht am Rigi",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:33:06.186Z",
+      "validThrough": "2027-02-28T10:39:54.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2145,7 +2145,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-aarau-i-2026-0082/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:05.885Z",
+      "crawledAt": "2026-12-27T10:39:54.522Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2196,7 +2196,7 @@
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:33:05.885Z",
+      "validThrough": "2027-02-28T10:39:54.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2230,7 +2230,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-50-100-graenichen-i-2026-0080/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:05.581Z",
+      "crawledAt": "2026-12-27T10:39:54.221Z",
       "addressLocality": "Gränichen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2281,7 +2281,7 @@
       },
       "streetAddress": "Gränichen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:33:05.581Z",
+      "validThrough": "2027-02-28T10:39:54.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2315,7 +2315,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-ostermundigen-i-2026-0087/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:05.280Z",
+      "crawledAt": "2026-12-27T10:39:53.920Z",
       "addressLocality": "Ostermundigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2364,7 +2364,7 @@
       },
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:33:05.280Z",
+      "validThrough": "2027-03-01T10:39:53.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2398,7 +2398,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-wil-sg-i-2026-0085/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:04.979Z",
+      "crawledAt": "2026-12-27T10:39:53.619Z",
       "addressLocality": "Wil (SG)",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2447,7 +2447,7 @@
       "postalCode": "9500",
       "streetAddress": "Wil (SG)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:33:04.979Z",
+      "validThrough": "2027-03-01T10:39:53.619Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2481,7 +2481,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-ostermundigen-i-2026-0086/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:04.678Z",
+      "crawledAt": "2026-12-27T10:39:53.318Z",
       "addressLocality": "Ostermundigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2532,7 +2532,7 @@
       },
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:33:04.678Z",
+      "validThrough": "2027-03-01T10:39:53.318Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2566,7 +2566,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-60-100-bern-i-2026-0092/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:04.377Z",
+      "crawledAt": "2026-12-27T10:39:53.017Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2617,7 +2617,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:33:04.377Z",
+      "validThrough": "2027-03-01T10:39:53.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2651,7 +2651,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-burgdorf-i-2026-0093/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:04.076Z",
+      "crawledAt": "2026-12-27T10:39:52.716Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2700,7 +2700,7 @@
       "postalCode": "3400",
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:33:04.076Z",
+      "validThrough": "2027-03-02T10:39:52.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2734,7 +2734,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-zuchwil-i-2026-0112/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:03.775Z",
+      "crawledAt": "2026-12-27T10:39:52.415Z",
       "addressLocality": "Zuchwil",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -2783,7 +2783,7 @@
       },
       "streetAddress": "Zuchwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:33:03.775Z",
+      "validThrough": "2027-03-07T10:39:52.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2817,7 +2817,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-zuchwil-i-2026-0111/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:03.471Z",
+      "crawledAt": "2026-12-27T10:39:52.114Z",
       "addressLocality": "Zuchwil",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -2868,7 +2868,7 @@
       },
       "streetAddress": "Zuchwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:33:03.471Z",
+      "validThrough": "2027-03-07T10:39:52.114Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2902,7 +2902,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-unterseen-i-2026-0113/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:03.170Z",
+      "crawledAt": "2026-12-27T10:39:51.813Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2951,7 +2951,7 @@
       "postalCode": "3800",
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:33:03.170Z",
+      "validThrough": "2027-03-08T10:39:51.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2985,7 +2985,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-betreuung-efz-80-weinfelden-i-2026-0115/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:02.869Z",
+      "crawledAt": "2026-12-27T10:39:51.512Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -3036,7 +3036,7 @@
       },
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:33:02.869Z",
+      "validThrough": "2027-03-08T10:39:51.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3070,7 +3070,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-thun-i-2026-0126/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:02.565Z",
+      "crawledAt": "2026-12-27T10:39:51.211Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3143,7 +3143,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:33:02.565Z",
+      "validThrough": "2027-03-10T10:39:51.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3177,7 +3177,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-kreuzlingen-i-2026-0139/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:02.264Z",
+      "crawledAt": "2026-12-27T10:39:50.910Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -3253,7 +3253,7 @@
       },
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:33:02.264Z",
+      "validThrough": "2027-03-14T10:39:50.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3287,7 +3287,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-steinhausen-i-2026-0143/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:01.963Z",
+      "crawledAt": "2026-12-27T10:39:50.609Z",
       "addressLocality": "Steinhausen",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -3336,7 +3336,7 @@
       "postalCode": "6312",
       "streetAddress": "Steinhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:33:01.963Z",
+      "validThrough": "2027-03-15T10:39:50.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3370,7 +3370,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegehelfer-in-80-100-wimmis-i-2026-0148/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:01.661Z",
+      "crawledAt": "2026-12-27T10:39:50.308Z",
       "addressLocality": "Wimmis",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3417,7 +3417,7 @@
       },
       "streetAddress": "Wimmis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:33:01.661Z",
+      "validThrough": "2027-03-16T10:39:50.308Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3451,7 +3451,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-wimmis-i-2026-0149/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:01.360Z",
+      "crawledAt": "2026-12-27T10:39:50.007Z",
       "addressLocality": "Wimmis",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3502,7 +3502,7 @@
       "postalCode": "3752",
       "streetAddress": "Wimmis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:33:01.360Z",
+      "validThrough": "2027-03-16T10:39:50.007Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3536,7 +3536,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-dietlikon-i-2026-0161/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:01.058Z",
+      "crawledAt": "2026-12-27T10:39:49.706Z",
       "addressLocality": "Dietlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3585,7 +3585,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:33:01.058Z",
+      "validThrough": "2027-03-17T10:39:49.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3614,12 +3614,12 @@
         "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Einträge im Pflegeinformationssystem oder Kliniksystem erfassen\n• Lernende und Fachpersonen Gesundheit in ihrer Arbeit begleiten und anleiten\n• Eintritte und Austritte der Patientinnen und Patienten begleiten\n• Absprachen treffen mit dem ärztlichen Team, den Therapien und dem Sozialdienst\nIhre Stärken\n• Abschluss als Pflegefachmann/frau HF, bei ausländischem Diplom mit Anerkennung durch das SRK\n• Sicher im Pflegeprozess arbeiten\n• Gute Kenntnisse der deutschen Sprache, mindestens Niveau B2\n• Sie sind bereit, Dienste gemäss Dienstplan zu leisten\nIhre Vorteile mit MediPersonal\n• Der Lohn wird wöchentlich ausbezahlt, auch bei kurzen Einsätzen\n• Eine feste Ansprechperson von MediPersonal betreut Sie persönlich, von der ersten Besprechung bis zum letzten Einsatztag\n• Dienste, Pensum und Einsatzort werden gemeinsam mit Ihnen geplant\n• Möglichkeit einer späteren Festanstellung im Betrieb, sofern beide Seiten dies wünschen\n• Hilfe bei der Anerkennung Ihres Diploms durch das SRK sowie bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden über die Anstellungsgesellschaft abgewickelt\n• Für Fachpersonen ist die Vermittlung kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
         "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez postuler de toute façon. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Enregistrement des entrées dans le système d'information infirmière ou le système clinique\n• Les apprenants et les professionnels accompagnent et guident la santé dans leur travail\n• Accompagner les entrées et sorties des patients\n• Prendre des dispositions avec l'équipe médicale, les thérapies et le service social\nLeurs forces\n• Diplômé en sciences infirmières, dans le cas d'un diplôme étranger reconnu par le SRC\n• Travailler en toute sécurité dans le processus de soins\n• Bonne connaissance de la langue allemande, au moins niveau B2\n• Vous êtes prêt à fournir des services selon le plan de service\nVos avantages avec MediPersonal\n• Le salaire est payé chaque semaine, même pour les affectations de courte durée\n• Une personne de contact permanente de MediPersonal s'occupera de vous personnellement, de la première réunion au dernier jour de déploiement.\n• Les services, la charge de travail et l'emplacement sont planifiés avec vous\n• Possibilité d'un emploi permanent ultérieur dans l'entreprise, si les deux parties le souhaitent\n• Aide à la reconnaissance de votre diplôme par le SRC ainsi qu'à l'approbation\n• Les contrats, la paie et l'assurance sont traités par l'intermédiaire de l'entreprise d'emploi\n• Pour les professionnels, le placement est gratuit\nVotre environnement de travail\nSoins de groupe professionnels\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: infirmière n/femme\nEn tant qu'infirmière ou infirmière qualifiée HF ou FH, vous êtes responsable du processus infirmier. Ils enregistrent les besoins en soins, planifient les mesures, effectuent des soins exigeants, surveillent les patients et travaillent en étroite collaboration avec la profession médicale, les thérapies et les proches."
       },
-      "location": "Hergiswil b",
+      "location": "Hergiswil b. Willisau, LU",
       "canton": "LU",
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-hergiswil-b-willisau-i-2026-0154/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:00.754Z",
+      "crawledAt": "2026-12-27T10:39:49.405Z",
       "addressLocality": "Hergiswil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3675,7 +3675,7 @@
       "postalCode": "6052",
       "streetAddress": "Hergiswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:33:00.754Z",
+      "validThrough": "2027-03-17T10:39:49.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3704,13 +3704,13 @@
         "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Medikamente richten und verabreichen, im Rahmen Ihrer Kompetenzen\n• Sie unterstützen beim On- und Offboarding\n• Im Pflegeteam arbeiten Sie eng mit Ihren Kolleginnen und Kollegen zusammen\n• Verwaltungsarbeiten auf der Abteilung übernehmen\nIhre Stärken\n• Abschluss als Fachmann/Fachfrau Gesundheit EFZ oder eine durch das SRK anerkannte Ausbildung\n• Sie gehen freundlich auf Patientinnen, Patienten und deren Angehörige zu\n• Sie bringen Teamgeist mit\n• Sie sind sicher im Umgang mit der Pflegedokumentation\nIhre Vorteile mit MediPersonal\n• Der Lohn wird jede Woche ausbezahlt, auch bei kurzen Einsätzen\n• Ihre Ansprechperson bei MediPersonal betreut Sie persönlich, von der Erstbesprechung bis zum letzten Einsatztag\n• Einsatzzeiten, Arbeitspensum und Standort stimmen wir gemeinsam mit Ihnen ab\n• Ein Übertritt in ein Festanstellungsverhältnis bei der Institution ist möglich, sofern beide Parteien dies wünschen\n• Wir helfen Ihnen, Ihr Diplom beim SRK anerkennen zu lassen, und begleiten Sie bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden über die Verleihfirma abgewickelt\n• Die Vermittlung ist für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
         "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez postuler de toute façon. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Diriger et administrer des médicaments dans le cadre de vos compétences\n• Soutien à l'embarquement et à l'embarquement\n• Dans l'équipe de soins, vous travaillez en étroite collaboration avec vos collègues.\n• Reprise du travail administratif dans le département\nLeurs forces\n• Achèvement en tant qu'expert/expert en matière de santé EFZ ou formation reconnue par le SRC\n• Ils sont amis des patients et de leurs proches.\n• Ils apportent l'esprit d'équipe\n• Vous êtes en sécurité dans le traitement de la documentation de soins\nVos avantages avec MediPersonal\n• Le salaire est payé chaque semaine, même pour les affectations courtes\n• Votre contact chez MediPersonal s'occupe de vous personnellement, de la réunion initiale au dernier jour de déploiement\n• Heures de travail, charge de travail et emplacement nous coordonnons avec vous\n• Un transfert à une relation de travail permanente à l'institution est possible, si les deux parties le souhaitent.\n• Nous vous aidons à faire reconnaître votre diplôme par le SRC et vous accompagnons avec l'approbation\n• Le contrat, la paie et l'assurance sont traités par la société de location\n• Le placement est gratuit pour les spécialistes\nVotre environnement de travail\nSoins de groupe professionnels\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: la santé professionnelle / féminine\nEn tant que spécialiste ou de soins de santé EFZ, vous êtes proche des gens. Ils aident aux soins personnels, mesurent les signes vitaux, dirigent et administrent les médicaments selon les prescriptions médicales, changent les pansements et documentent soigneusement ce que vous observez."
       },
-      "location": "Region Hergiswil b",
+      "location": "Region Hergiswil b. Willisau (LU)",
       "canton": "LU",
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-hergiswil-b-willisau-i-2026-0153/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:00.450Z",
-      "addressLocality": "Region Hergiswil b",
+      "crawledAt": "2026-12-27T10:39:49.104Z",
+      "addressLocality": "Region Hergiswil b. Willisau (LU)",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
@@ -3764,9 +3764,9 @@
         }
       },
       "postalCode": "6003",
-      "streetAddress": "Region Hergiswil b",
+      "streetAddress": "Region Hergiswil b. Willisau (LU)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:33:00.450Z",
+      "validThrough": "2027-03-17T10:39:49.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3800,7 +3800,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-dietlikon-i-2026-0162/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:33:00.148Z",
+      "crawledAt": "2026-12-27T10:39:48.802Z",
       "addressLocality": "Dietlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3851,7 +3851,7 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:33:00.148Z",
+      "validThrough": "2027-03-17T10:39:48.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3885,7 +3885,7 @@
       "url": "https://med-ipersonal.ch/jobs/physiotherapeut-in-fh-80-100-horgen-i-2026-0165/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:32:59.845Z",
+      "crawledAt": "2026-12-27T10:39:48.501Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3934,7 +3934,7 @@
       },
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:32:59.845Z",
+      "validThrough": "2027-03-18T10:39:48.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3968,7 +3968,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-grenchen-i-2026-0167/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:32:59.544Z",
+      "crawledAt": "2026-12-27T10:39:48.200Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -4017,7 +4017,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:32:59.544Z",
+      "validThrough": "2027-03-18T10:39:48.200Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4051,7 +4051,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-grenchen-i-2026-0166/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:32:59.242Z",
+      "crawledAt": "2026-12-27T10:39:47.899Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -4102,7 +4102,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:32:59.242Z",
+      "validThrough": "2027-03-18T10:39:47.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4136,7 +4136,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-st-gallen-i-2026-0176/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:32:58.938Z",
+      "crawledAt": "2026-12-27T10:39:47.597Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4190,7 +4190,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:32:58.938Z",
+      "validThrough": "2027-03-23T10:39:47.597Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4224,7 +4224,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-st-gallen-i-2026-0175/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:32:58.636Z",
+      "crawledAt": "2026-12-27T10:39:47.296Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4283,7 +4283,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:32:58.636Z",
+      "validThrough": "2027-03-23T10:39:47.296Z",
       "validThroughSource": "last-observed-window"
     }
   ]

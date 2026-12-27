@@ -12,6 +12,7 @@ const runtimeModuleUrl = pathToFileURL(
 ).href;
 const staticSourceAstPath = path.resolve('packages/articles/engine/shared/staticSourceAst.mjs');
 const typescriptRuntimePath = path.resolve('packages/articles/engine/shared/typescriptRuntime.mjs');
+const tsLiteralsPath = path.resolve('packages/articles/engine/shared/ts-literals.mjs');
 
 function runLoader(compilerEntry: string | undefined, tempDir: string): string {
   const source = [
@@ -115,6 +116,7 @@ describe('article source TypeScript runtime loader', () => {
       const copiedParser = path.join(sharedDir, 'staticSourceAst.mjs');
       fs.copyFileSync(staticSourceAstPath, copiedParser);
       fs.copyFileSync(typescriptRuntimePath, path.join(sharedDir, 'typescriptRuntime.mjs'));
+      fs.copyFileSync(tsLiteralsPath, path.join(sharedDir, 'ts-literals.mjs'));
 
       expect(fs.existsSync(path.join(tempDir, 'node_modules'))).toBe(false);
       expect(JSON.parse(runCopiedStaticParser(copiedParser, require.resolve('typescript'), tempDir))).toEqual({

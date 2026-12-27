@@ -23,22 +23,22 @@
     "slugByLocale": {
       "it": "avvocato-legale-tutti-bkw-bern",
       "en": "legal-counsel-all-bkw-bern",
-      "de": "legal-counsel-alle-bkw-ch",
+      "de": "legal-counsel-alle-bkw-ch-d0620ff9",
       "fr": "conseiller-juridique-tous-bkw-bern"
     },
     "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
     "expiredAt": "2026-12-25T10:19:58.938Z",
-    "previousSlugs": [
-      "legal-counsel-alle-bkw-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "legal-counsel-alle-bkw-ch-d0620ff9",
         "legal-counsel-alle-bkw-ch"
       ],
       "en": [
+        "legal-counsel-alle-bkw-ch-d0620ff9",
         "legal-counsel-alle-bkw-ch"
       ],
       "fr": [
+        "legal-counsel-alle-bkw-ch-d0620ff9",
         "legal-counsel-alle-bkw-ch"
       ]
     },
@@ -75,6 +75,23 @@
         "path": "/fr/trouver-emploi-berne/avvocato-legale-tutti-bkw-bern",
         "canton": "BE"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "legal-counsel-alle-bkw-ch-d0620ff9": "BE"
+      },
+      "en": {
+        "legal-counsel-alle-bkw-ch-d0620ff9": "BE"
+      },
+      "de": {
+        "legal-counsel-alle-bkw-ch-d0620ff9": "BE"
+      },
+      "fr": {
+        "legal-counsel-alle-bkw-ch-d0620ff9": "BE"
+      }
+    },
+    "previousSlugs": [
+      "legal-counsel-alle-bkw-ch"
     ]
   },
   {

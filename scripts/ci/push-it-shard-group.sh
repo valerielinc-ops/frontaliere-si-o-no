@@ -33,7 +33,7 @@ post_push_reserve_seconds=1200
 section_timeout_cap_seconds=3600
 fail=0
 failed_sections=()
-while IFS= read -r section; do
+while IFS= read -r -u 9 section; do
   [[ -n "$section" ]] || continue
   sections_remaining=$((sections_remaining - 1))
   skip_var="$(printf '%s' "$section" | LC_ALL=C tr '[:lower:]' '[:upper:]')_BUILD_EMIT_SKIP"
@@ -78,9 +78,9 @@ while IFS= read -r section; do
     fail=1
     failed_sections+=("$section")
   fi
-done <<< "$group_sections"
+done 9<<< "$group_sections"
 shard_cdn_rewrite_wait_all "$RUNNER_TEMP" || true
-while IFS= read -r section; do
+while IFS= read -r -u 9 section; do
   [[ -n "$section" ]] || continue
   marker="$RUNNER_TEMP/shard-ok-$section-it"
   layout_file="$RUNNER_TEMP/shard-tree-layout-$section-it"
@@ -143,7 +143,7 @@ while IFS= read -r section; do
     fail=1
   fi
   publish_disk_log "$section-it-after-tar"
-done <<< "$group_sections"
+done 9<<< "$group_sections"
 if (( ${#failed_sections[@]} )); then
   node scripts/ci/report-shard-push-failure.mjs --locale it --shards "$(IFS=,; echo "${failed_sections[*]}")" || true
 fi

@@ -66,7 +66,7 @@ describe('renderArticleHubPages — narrow fast-publish render equals full emitS
     // seoHubsPlugin-hub-locale-reciprocity.test.ts measured full-suite runs at
     // ~360s wall on a loaded CI shard; mirror its raised hook budget so real
     // work under load isn't misread as a failure.
-  }, 60_000);
+  }, 600_000);
 
   afterAll(() => {
     fs.rmSync(fullDir, { recursive: true, force: true });

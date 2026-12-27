@@ -32,6 +32,7 @@ import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.m
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { runWithConcurrency } from './live-link-check.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import { launchChromium } from './ensure-chromium.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -598,8 +599,7 @@ export function buildDetailUrl(jobId, jobTitle = '') {
 async function confirmOfficialBoardZero() {
   let browser;
   try {
-    const { chromium } = await import('playwright');
-    browser = await chromium.launch({ headless: true, timeout: 15_000 });
+    browser = await launchChromium({ headless: true, timeout: 15_000 });
     const page = await browser.newPage({ locale: 'de-CH' });
     const response = await page.goto(BOARD_URL, { waitUntil: 'domcontentloaded', timeout: 15_000 });
     if (!response?.ok() || page.url() !== BOARD_URL) return false;

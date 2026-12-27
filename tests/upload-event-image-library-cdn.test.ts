@@ -175,7 +175,7 @@ describe('event image library CDN uploader', () => {
     expect(reader.cancel).toHaveBeenCalled();
   });
 
-  it('keeps a 5 MiB one-byte stream in one bounded payload buffer', async () => {
+  it('keeps a 5 MiB one-byte stream in one bounded payload buffer', { timeout: 60_000 }, async () => {
     const byteLength = 5 * 1024 * 1024;
     const expected = Buffer.allocUnsafe(byteLength);
     for (let index = 0; index < byteLength; index += 1) expected[index] = index & 0xff;

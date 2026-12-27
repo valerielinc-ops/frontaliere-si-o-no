@@ -1,16 +1,16 @@
 {
   "crawlerKey": "pneuhaus-frank",
-  "assembledAt": "2026-12-26T22:18:54.090Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T10:26:06.438Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "id": "pneuhaus-frank-d1653d9c6f7e",
-      "slug": "professionista-del-pneumatico-pneumounteur-60-100-pneuhaus-frank-sursee-lu",
+      "slug": "professionista-del-pneumatico-pneumounteur-60-100-pneuhaus-frank-sursee",
       "slugByLocale": {
         "de": "reifenpraktiker-pneumonteur-60-100-sursee-lu-pneuhaus-frank-ch",
-        "it": "professionista-del-pneumatico-pneumounteur-60-100-pneuhaus-frank-sursee-lu",
-        "en": "tyre-practitioner-pneumounteur-60-100-pneuhaus-frank-sursee-lu",
-        "fr": "operateur-pneumonteur-de-pneumatiques-60-100-pneuhaus-frank-sursee-lu"
+        "it": "professionista-del-pneumatico-pneumounteur-60-100-pneuhaus-frank-sursee",
+        "en": "tyre-practitioner-pneumounteur-60-100-pneuhaus-frank-sursee",
+        "fr": "operateur-pneumonteur-de-pneumatiques-60-100-pneuhaus-frank-sursee"
       },
       "company": "Pneuhaus Frank",
       "companyKey": "pneuhaus-frank",
@@ -34,7 +34,7 @@
       "url": "https://careers.jobeagle.io/de/companies/pneuhausfrank/62264359-1c14-41d9-bede-43d9c2269868",
       "source": "Pneuhaus Frank Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:18:50.747Z",
+      "crawledAt": "2026-12-27T10:25:57.360Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -53,9 +53,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://careers.jobeagle.io/de/companies/pneuhausfrank/62264359-1c14-41d9-bede-43d9c2269868",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 75000,
       "salaryMax": 109500,
       "salarySource": "estimated",
@@ -70,20 +68,29 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:18:50.747Z",
+      "validThrough": "2027-01-26T10:25:57.360Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-26T22:18:50.747Z",
       "previousSlugsByLocale": {
         "it": [
-          "reifenpraktiker-pneumonteur-60-100-sursee-lu-pneuhaus-frank-ch"
+          "reifenpraktiker-pneumonteur-60-100-sursee-lu-pneuhaus-frank-ch",
+          "professionista-del-pneumatico-pneumounteur-60-100-pneuhaus-frank-sursee-lu"
         ],
         "en": [
-          "reifenpraktiker-pneumonteur-60-100-sursee-lu-pneuhaus-frank-ch"
+          "reifenpraktiker-pneumonteur-60-100-sursee-lu-pneuhaus-frank-ch",
+          "tyre-practitioner-pneumounteur-60-100-pneuhaus-frank-sursee-lu"
         ],
         "fr": [
-          "reifenpraktiker-pneumonteur-60-100-sursee-lu-pneuhaus-frank-ch"
+          "reifenpraktiker-pneumonteur-60-100-sursee-lu-pneuhaus-frank-ch",
+          "operateur-pneumonteur-de-pneumatiques-60-100-pneuhaus-frank-sursee-lu"
         ]
-      }
+      },
+      "previousSlugs": [
+        "reifenpraktiker-pneumonteur-60-100-sursee-lu-pneuhaus-frank-ch",
+        "professionista-del-pneumatico-pneumounteur-60-100-pneuhaus-frank-sursee-lu",
+        "tyre-practitioner-pneumounteur-60-100-pneuhaus-frank-sursee-lu",
+        "operateur-pneumonteur-de-pneumatiques-60-100-pneuhaus-frank-sursee-lu"
+      ]
     }
   ]
 }

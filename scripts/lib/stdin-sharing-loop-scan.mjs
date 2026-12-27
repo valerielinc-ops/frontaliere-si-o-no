@@ -55,16 +55,17 @@ export function consumersRe() {
 }
 
 /**
- * `while …` line, body, and a `done` at the SAME indentation whose redirect is
- * a plain file or a here-string, not a process substitution (`< <(…)`, left
- * alone: same defect, same fix, but none of the current ones has a consumer in
- * the body). The lookahead sits right after the redirect operator and swallows
- * the spacing ITSELF — `<[ \t]*(?!\()` lets the engine backtrack `[ \t]*` to
- * zero and pass on the space — and it refuses the `<` of the substitution, not
- * the `(`, because after the operator of `done < <(…)` comes `<`.
+ * `while …` line, body, and its FIRST `done` at the SAME indentation, when
+ * that `done` redirects from a plain file or a here-string. A same-indent
+ * process-substitution `done` is deliberately skipped as a whole loop: it is
+ * not safe to let the regex pair that loop's `while` with a later `done`.
+ * The lookahead sits right after the redirect operator and swallows the
+ * spacing ITSELF — `<[ \t]*(?!\()` lets the engine backtrack `[ \t]*` to zero
+ * and pass on the space — and it refuses the `<` of the substitution, not the
+ * `(`, because after `done < <(…)` comes `<`.
  */
 export function loopRe() {
-  return /^([ \t]*)while\b[^\n]*\bread\b[^\n]*\n([\s\S]*?)^\1done[ \t]+(\d*)<(?![ \t]*<?\()[^\n]*$/gm;
+  return /^([ \t]*)while\b[^\n]*\bread\b[^\n]*\n((?:(?!^\1done\b)[\s\S])*?)^\1done[ \t]+(\d*)<(?![ \t]*<?\()[^\n]*$/gm;
 }
 
 /**

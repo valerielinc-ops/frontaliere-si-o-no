@@ -1032,6 +1032,7 @@
         "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
         "dipl-pflegefachperson-hf-w-m-d-gesundheitszentrum-fricktal-rheinfelden",
         "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q",
         "dipl-pflegefachperson-w-m-d-pool-gesundheitszentrum-fricktal-rheinfelden"
       ],
       "en": [
@@ -1141,7 +1142,8 @@
         "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
         "dipl-pflegefachperson-hf-w-m-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
         "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
-        "dipl-pflegefachperson-w-m-d-pool-gesundheitszentrum-fricktal-rheinfelden-31b8cf5a": "AG"
+        "dipl-pflegefachperson-w-m-d-pool-gesundheitszentrum-fricktal-rheinfelden-31b8cf5a": "AG",
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q": "AG"
       },
       "en": {
         "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
@@ -1216,6 +1218,30 @@
         "locale": "fr",
         "slug": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-eaffa8",
         "path": "/fr/trouver-emploi-argovie/dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-eaffa8",
+        "canton": "AG"
+      },
+      {
+        "locale": "it",
+        "slug": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "path": "/cerca-lavoro-ticino/dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "path": "/en/find-jobs-aargau/dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "canton": "AG"
+      },
+      {
+        "locale": "de",
+        "slug": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "path": "/de/jobs-im-aargau/dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "canton": "AG"
+      },
+      {
+        "locale": "fr",
+        "slug": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "path": "/fr/trouver-emploi-argovie/dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
         "canton": "AG"
       }
     ]

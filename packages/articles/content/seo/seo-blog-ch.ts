@@ -106772,7 +106772,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-svizzera-vietnam-relazioni-2026': {
     title: 'Svizzera e Vietnam intensificano commercio e investimenti',
-    description: 'I due progetti mirano a migliorare le condizioni quadro e a sostenere uno sviluppo urbano sostenibile.',
+    description: 'La Svizzera e il Vietnam avviano due progetti per migliorare le condizioni quadro e favorire uno sviluppo urbano sostenibile. Il comunicato ne spiega gli obiettivi.',
     keywords: 'frontalieri, ticino, svizzera, italia, vietnam, intensificano, commercio, investimenti',
     ogTitle: 'Svizzera e Vietnam intensificano commercio e investimenti',
     ogDescription: 'Il 17 ottobre 2026, ad Hanoi, il presidente della Confederazione Guy Parmelin è stato ricevuto dal presidente Tô Lâm e dal primo ministro Lê Minh Hưng.',
@@ -106781,7 +106781,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Svizzera e Vietnam intensificano commercio e investimenti",
-      "description": "I due progetti mirano a migliorare le condizioni quadro e a sostenere uno sviluppo urbano sostenibile.",
+      "description": "La Svizzera e il Vietnam sviluppano due progetti per migliorare le condizioni quadro e sostenere uno sviluppo urbano sostenibile. Il comunicato presenta finalità e contesto della cooperazione bilaterale.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://openai.com/policies/terms-of-use/",

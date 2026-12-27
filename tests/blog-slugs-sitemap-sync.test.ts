@@ -25,10 +25,12 @@
  * `scripts/ci/check-blog-slugs-sitemap-sync.mjs`, which has no tolerance at all
  * and runs on every sync, has stayed green across a stretch of them.
  */
-import { readFileSync } from 'node:fs';
+import fs, { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { ARTICLE_SECTION_CORE } from '../build-plugins/shared/articleSectionCore.mjs';
+import { isArticleLocaleEmitted, readArticleBodyIds } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import {
   IN_TRANSIT_WINDOW_MS,
   MAX_PRODUCER_SKEW_MS,
@@ -137,6 +139,27 @@ function datesById(articles: ReadonlyArray<{ id: string; date: string }>): Map<s
   return new Map(articles.map(a => [a.id, a.date]));
 }
 
+/** Keep sitemap expectations aligned with the locale pages the renderer emits. */
+function emittedLocaleSlugs(
+  slugs: Record<string, Record<string, string>>,
+  section: 'frontaliere' | 'svizzera',
+): Record<string, Record<string, string>> {
+  const bodyDir = ARTICLE_SECTION_CORE[section].bodyDir;
+  const bodyIds = readArticleBodyIds(
+    fs,
+    path,
+    path.resolve(__dirname, '..', 'services', 'locales', bodyDir),
+  );
+  return Object.fromEntries(
+    Object.entries(slugs).map(([id, row]) => [
+      id,
+      Object.fromEntries(
+        Object.entries(row).filter(([locale]) => isArticleLocaleEmitted(row, locale, id, bodyIds)),
+      ),
+    ]),
+  );
+}
+
 /**
  * The sitemap's own frontier FOR ONE SECTION: the newest `<url>` block whose
  * `<loc>` belongs to that section's hub. Section-scoped on purpose — the blog
@@ -193,7 +216,7 @@ describe('BLOG_SLUGS ↔ sitemap-blog.xml sync (gate: prevents #3012 class bug)'
     ]);
 
     const { reported, inTransit } = partitionMissingSlugs({
-      slugs: BLOG_SLUGS as Record<string, Record<string, string>>,
+      slugs: emittedLocaleSlugs(BLOG_SLUGS as Record<string, Record<string, string>>, 'frontaliere'),
       dates: datesById(ARTICLES),
       urlBase: BLOG_URL_BASE,
       locUrls,
@@ -248,7 +271,9 @@ describe('BLOG_SLUGS ↔ sitemap-blog.xml sync (gate: prevents #3012 class bug)'
 
     const { reported, inTransit } = partitionStaleUrls({
       entries: parseSitemapEntries(xml),
-      validSlugs: buildValidSlugSets(BLOG_SLUGS as Record<string, Record<string, string>>),
+      validSlugs: buildValidSlugSets(
+        emittedLocaleSlugs(BLOG_SLUGS as Record<string, Record<string, string>>, 'frontaliere'),
+      ),
       patterns: BLOG_LOC_PATTERNS,
       registryFrontier,
     });
@@ -320,7 +345,7 @@ describe('SWISS_SLUGS ↔ sitemap-blog-ch.xml / sitemap-news.xml sync (gate: pre
     ]);
 
     const { reported, inTransit } = partitionMissingSlugs({
-      slugs: SWISS_SLUGS as Record<string, Record<string, string>>,
+      slugs: emittedLocaleSlugs(SWISS_SLUGS as Record<string, Record<string, string>>, 'svizzera'),
       dates: datesById(SWISS_ARTICLES),
       urlBase: SWISS_URL_BASE,
       locUrls,
@@ -374,7 +399,9 @@ describe('SWISS_SLUGS ↔ sitemap-blog-ch.xml / sitemap-news.xml sync (gate: pre
 
     const { reported, inTransit } = partitionStaleUrls({
       entries: parseSitemapEntries(xml),
-      validSlugs: buildValidSlugSets(SWISS_SLUGS as Record<string, Record<string, string>>),
+      validSlugs: buildValidSlugSets(
+        emittedLocaleSlugs(SWISS_SLUGS as Record<string, Record<string, string>>, 'svizzera'),
+      ),
       patterns: SWISS_LOC_PATTERNS,
       registryFrontier,
     });

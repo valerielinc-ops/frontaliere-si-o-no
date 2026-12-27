@@ -10,11 +10,9 @@ import { describe, expect, it } from 'vitest';
  * stringa vuota: il push ripiega sul PAT e, sugli shard di proprieta'
  * nanakokyobashi-rgb (uri, vaud, vallese), riceve 403.
  *
- * Regressione: `publish-nonit-shards` e' stato estratto dal `build-locale` di
- * deploy.yml senza portarsi dietro l'environment. Nella run 37671196544 le tre
- * code non-IT hanno chiuso con sectionPush=failure, la ricevuta e' rimasta
- * `source-ready` e deploy / validate-dist / publish sono stati saltati con la
- * run verde.
+ * Le letture dei secret sono ora nel workflow reusable `deploy-publish.yml`;
+ * `deploy.yml` avvia il handoff ma non legge direttamente le chiavi shard.
+ * Il gate quindi copre i job che consumano davvero le chiavi.
  */
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -22,7 +20,7 @@ const workflowDir = path.join(root, '.github', 'workflows');
 
 const OVERFLOW_ENVIRONMENT = 'shard-secrets-overflow';
 const SECTION_SHARD_KEY_RX = /secrets\.SHARD_[A-Z0-9]+_(?:IT|EN|DE|FR)_DEPLOY_KEY/;
-const SECTION_PUSH_WORKFLOWS = ['deploy.yml', 'deploy-publish.yml'];
+const SECTION_PUSH_WORKFLOWS = ['deploy-publish.yml'];
 
 function environmentName(environment: unknown): string | undefined {
   if (typeof environment === 'string') return environment;
@@ -43,6 +41,11 @@ function jobsReadingSectionShardKeys(file: string): Array<{ job: string; environ
 }
 
 describe('shard-secrets-overflow wiring', () => {
+  it('deploy.yml hands publication to deploy-publish.yml', () => {
+    const source = fs.readFileSync(path.join(workflowDir, 'deploy.yml'), 'utf8');
+    expect(source).toContain('deploy-publish.yml');
+  });
+
   for (const file of SECTION_PUSH_WORKFLOWS) {
     it(`${file}: every job reading section-shard deploy keys declares the overflow environment`, () => {
       const jobs = jobsReadingSectionShardKeys(file);

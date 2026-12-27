@@ -318,7 +318,7 @@ function prepare(argv) {
       changes.delete(diff[i + 1]);
     }
     stage = 'commit';
-    const tree = git(candidateRepo, ['write-tree']).toString().trim();
+    const tree = git(candidateRepo, ['write-tree', '--missing-ok']).toString().trim();
     const timestamp = git(repo, ['show', '-s', '--format=%ct', expected]).toString().trim();
     requireThat(/^\d+$/u.test(timestamp));
     const date = '@' + timestamp + ' +0000';

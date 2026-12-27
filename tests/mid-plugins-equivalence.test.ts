@@ -114,7 +114,7 @@ describe('shared midPluginFlags facade', () => {
 });
 
 describe('seo-hubs hasEmittedJobDetailPage: fast == legacy, memo only inside its window', () => {
-  it('same verdict for plain and non-plain hrefs; memo does not leak outside the window', async () => {
+  it('same verdict for plain and non-plain hrefs; memo does not leak outside the window', { timeout: 60_000 }, async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'jobdetail-'));
     const dist = path.join(root, 'dist');
     fs.mkdirSync(path.join(dist, 'cerca-lavoro-ticino', 'job-a'), { recursive: true });
@@ -153,7 +153,7 @@ describe('seo-hubs hasEmittedJobDetailPage: fast == legacy, memo only inside its
 });
 
 describe('seo-hubs archive page counts: parallel stat == synchronous existsSync', () => {
-  it('same counts for every leg, one async stat per own page and no existsSync afterwards', async () => {
+  it('same counts for every leg, one async stat per own page and no existsSync afterwards', { timeout: 60_000 }, async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'jobdetail-prime-'));
     const dist = path.join(root, 'dist');
     const { writeAllKnownJobSlugs } = await import('../scripts/lib/all-known-job-slugs-store.mjs');

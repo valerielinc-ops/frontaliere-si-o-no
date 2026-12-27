@@ -1,7 +1,7 @@
 {
   "crawlerKey": "julius-baer",
-  "assembledAt": "2026-12-26T21:44:30.803Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T09:46:08.768Z",
+  "runId": "179836201829972700",
   "jobs": [
     {
       "url": "https://juliusbaer.wd3.myworkdayjobs.com/en-US/External/job/Geneva/Mortgage-Advisor-Western-Switzerland-100---w-m-d-_r-20799-1",
@@ -65,9 +65,9 @@
         ]
       },
       "firstSeenAt": "2026-12-24T21:55:46.082Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:44:30.392Z",
+      "validThrough": "2027-03-24T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -152,9 +152,9 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:24:44.056Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:44:30.392Z",
+      "validThrough": "2027-03-23T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -230,9 +230,9 @@
         ]
       },
       "firstSeenAt": "2026-12-23T21:51:52.225Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:44:30.392Z",
+      "validThrough": "2027-03-23T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -301,6 +301,9 @@
         "servicenow-architetto-tecnico-julius-baer-zurich"
       ],
       "previousSlugsByLocale": {
+        "it": [
+          "servicenow-technical-architect-julius-baer"
+        ],
         "en": [
           "servicenow-architetto-tecnico-julius-baer-zurich"
         ],
@@ -311,15 +314,12 @@
         "fr": [
           "servicenow-architetto-tecnico-julius-baer-zurich",
           "servicenow-technical-architect-julius-baer"
-        ],
-        "it": [
-          "servicenow-technical-architect-julius-baer"
         ]
       },
       "firstSeenAt": "2026-12-23T21:51:52.225Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:44:30.392Z",
+      "validThrough": "2027-03-23T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -363,7 +363,7 @@
         "de": "Operations Specialist - Corporate Actions 100% (m/w/d) - (Vertrag über unseren externen Lohnabrechnungspartner, sofortiger Start bis 31.12.2027, mögliche Verlängerung)",
         "fr": "Spécialiste des opérations - Actions d'entreprise 100% (h/f/d) - (Contracter par l'intermédiaire de notre partenaire externe de paie, début immédiat jusqu'au 31.12.2027, extension possible)"
       },
-      "slug": "operazioni-specialist-azioni-aziendali-100-m-f-d-contrassegna-tramite-il-nostro-partner-di-payroll-esterno-partenza",
+      "slug": "operations-specialist-corporate-actions-100-f-m-d-contract-through-our-external-payroll-partner-immediate-start-until-31-12-2027-possible-extension-julius-baer",
       "slugByLocale": {
         "it": "operazioni-specialist-azioni-aziendali-100-m-f-d-contrassegna-tramite-il-nostro-partner-di-payroll-esterno-partenza",
         "en": "operations-specialist-corporate-actions-100-f-m-d-contract-through-our-external-payroll-partner-immediate-start-until-31-12-2027-possible-extension-julius-baer",
@@ -398,15 +398,12 @@
         "fr": [
           "operazioni-specialist-azioni-aziendali-100-m-f-d-contrassegna-tramite-il-nostro-partner-di-payroll-esterno-partenza",
           "operations-specialist-corporate-actions-100-f-m-d-contract-through-our-external-payroll-partner-immediate-start-until-31-12-2027-possible-extension-julius-baer"
-        ],
-        "it": [
-          "operations-specialist-corporate-actions-100-f-m-d-contract-through-our-external-payroll-partner-immediate-start-until-31-12-2027-possible-extension-julius-baer"
         ]
       },
       "firstSeenAt": "2026-12-22T22:00:52.851Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:44:30.392Z",
+      "validThrough": "2027-03-22T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -491,9 +488,9 @@
         ]
       },
       "firstSeenAt": "2026-12-21T22:23:56.195Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:44:30.392Z",
+      "validThrough": "2027-03-21T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -578,9 +575,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:08:03.442Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:44:30.392Z",
+      "validThrough": "2027-03-18T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -651,9 +648,9 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T22:00:52.851Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:44:30.392Z",
+      "validThrough": "2027-03-22T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -724,9 +721,9 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T22:00:52.851Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:44:30.392Z",
+      "validThrough": "2027-03-22T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 87000,
       "salaryMax": 184500,
@@ -794,6 +791,9 @@
         "responsabile-della-conformita-consulenza-sulle-sanzioni-globali-100-m-f-d-julius-baer-zurich"
       ],
       "previousSlugsByLocale": {
+        "it": [
+          "compliance-officer-global-sanctions-advisory-100-f-m-d-julius-baer"
+        ],
         "en": [
           "responsabile-della-conformita-consulenza-sulle-sanzioni-globali-100-m-f-d-julius-baer-zurich"
         ],
@@ -803,16 +803,13 @@
         "fr": [
           "responsabile-della-conformita-consulenza-sulle-sanzioni-globali-100-m-f-d-julius-baer-zurich",
           "compliance-officer-global-sanctions-advisory-100-f-m-d-julius-baer"
-        ],
-        "it": [
-          "compliance-officer-global-sanctions-advisory-100-f-m-d-julius-baer"
         ]
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T22:00:52.851Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:44:30.392Z",
+      "validThrough": "2027-03-22T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -877,9 +874,13 @@
         "location": "Zurich"
       },
       "previousSlugs": [
-        "prezzo-senior-java-sviluppatore-100-zurich-m-f-d-julius-baer-zurich"
+        "prezzo-senior-java-sviluppatore-100-zurich-m-f-d-julius-baer-zurich",
+        "pricing-senior-java-developer-100-zurich-f-m-d-julius-baer"
       ],
       "previousSlugsByLocale": {
+        "it": [
+          "pricing-senior-java-developer-100-zurich-f-m-d-julius-baer"
+        ],
         "en": [
           "prezzo-senior-java-sviluppatore-100-zurich-m-f-d-julius-baer-zurich"
         ],
@@ -888,15 +889,12 @@
         ],
         "fr": [
           "prezzo-senior-java-sviluppatore-100-zurich-m-f-d-julius-baer-zurich"
-        ],
-        "it": [
-          "pricing-senior-java-developer-100-zurich-f-m-d-julius-baer"
         ]
       },
       "firstSeenAt": "2026-12-22T22:00:52.851Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:44:30.392Z",
+      "validThrough": "2027-03-22T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -961,9 +959,9 @@
         "location": "Zurich"
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:44:30.392Z",
+      "validThrough": "2027-03-17T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -1047,9 +1045,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:44:30.392Z",
+      "validThrough": "2027-03-17T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 84000,
       "salaryMax": 131000,
@@ -1133,9 +1131,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:44:30.392Z",
+      "validThrough": "2027-03-17T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -1223,9 +1221,9 @@
         "senior-java-engineer-cloud-native-backend-development-100-f-m-d-contract-through-our-external-payroll-partner-with-immediate-start-for-12-months-with-possible-extension-julius-baer"
       ],
       "firstSeenAt": "2026-09-17T03:45:19.250Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -1290,9 +1288,9 @@
         "location": "Zurich"
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:44:30.392Z",
+      "validThrough": "2027-03-16T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -1377,9 +1375,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:44:30.392Z",
+      "validThrough": "2027-03-16T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -1464,9 +1462,9 @@
         ]
       },
       "firstSeenAt": "2026-11-10T09:15:38.643Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:44:30.392Z",
+      "validThrough": "2027-02-08T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 110500,
       "salaryMax": 178000,
@@ -1550,9 +1548,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:44:30.392Z",
+      "validThrough": "2027-03-16T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60800,
       "salaryMax": 90800,
@@ -1637,9 +1635,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:44:30.392Z",
+      "validThrough": "2027-03-16T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 38000,
       "salaryMax": 56800,
@@ -1722,9 +1720,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:44:30.392Z",
+      "validThrough": "2027-03-14T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -1809,9 +1807,9 @@
         "ingegnere-di-sistema-automazione-delle-infrastrutture-100-f-m-d-julius-baer-zurich"
       ],
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:44:30.392Z",
+      "validThrough": "2027-03-14T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -1876,9 +1874,9 @@
         "location": "Zurich"
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:44:30.392Z",
+      "validThrough": "2027-03-11T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -1943,9 +1941,9 @@
         "location": "Zurich"
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:44:30.392Z",
+      "validThrough": "2027-03-08T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -2030,9 +2028,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:44:30.392Z",
+      "validThrough": "2027-03-07T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 85000,
       "salaryMax": 145000,
@@ -2105,9 +2103,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:44:30.392Z",
+      "validThrough": "2027-03-07T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -2192,9 +2190,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:44:30.392Z",
+      "validThrough": "2027-03-07T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -2259,9 +2257,9 @@
         "location": "Zurich"
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:44:30.392Z",
+      "validThrough": "2027-03-07T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -2345,9 +2343,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:44:30.392Z",
+      "validThrough": "2027-03-07T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -2431,9 +2429,9 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:44:30.392Z",
+      "validThrough": "2027-03-07T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -2518,9 +2516,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:44:30.392Z",
+      "validThrough": "2027-03-07T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -2602,9 +2600,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:44:30.392Z",
+      "validThrough": "2027-03-04T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -2689,9 +2687,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:44:30.392Z",
+      "validThrough": "2027-03-04T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -2776,9 +2774,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:44:30.392Z",
+      "validThrough": "2027-03-04T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -2851,9 +2849,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:44:30.392Z",
+      "validThrough": "2027-03-04T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 110500,
       "salaryMax": 178000,
@@ -2926,9 +2924,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:44:30.392Z",
+      "validThrough": "2027-03-04T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 75200,
       "salaryMax": 130000,
@@ -3012,9 +3010,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:44:30.392Z",
+      "validThrough": "2027-03-01T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 110500,
       "salaryMax": 178000,
@@ -3099,9 +3097,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:44:30.392Z",
+      "validThrough": "2027-03-01T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 85000,
       "salaryMax": 145000,
@@ -3186,9 +3184,9 @@
         ]
       },
       "firstSeenAt": "2026-08-21T21:26:37.240Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:44:30.392Z",
+      "validThrough": "2027-02-25T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -3272,9 +3270,9 @@
         ]
       },
       "firstSeenAt": "2026-11-18T09:35:28.806Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:44:30.392Z",
+      "validThrough": "2027-02-16T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 110500,
       "salaryMax": 178000,
@@ -3347,9 +3345,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:44:30.392Z",
+      "validThrough": "2027-02-22T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -3434,9 +3432,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:44:30.392Z",
+      "validThrough": "2027-02-21T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -3521,9 +3519,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:44:30.392Z",
+      "validThrough": "2027-02-21T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -3607,9 +3605,9 @@
         ]
       },
       "firstSeenAt": "2026-09-08T23:21:09.003Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -3694,9 +3692,9 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:44:30.392Z",
+      "validThrough": "2027-02-21T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -3781,9 +3779,9 @@
         "assistente-esecutivo-senior-100-zurigo-f-m-d-julius-baer-zurich"
       ],
       "firstSeenAt": "2026-12-18T02:09:33.369Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:44:30.392Z",
+      "validThrough": "2027-02-21T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 81500,
       "salaryMax": 122000,
@@ -3871,9 +3869,9 @@
         ]
       },
       "firstSeenAt": "2026-11-13T09:17:04.353Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:44:30.392Z",
+      "validThrough": "2027-02-11T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -3961,9 +3959,9 @@
         ]
       },
       "firstSeenAt": "2026-11-12T09:18:53.888Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:44:30.392Z",
+      "validThrough": "2027-02-10T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -4032,6 +4030,9 @@
         "ingegnere-del-cloud-privato-sdn-pmi-100-m-f-d-julius-baer-zurich"
       ],
       "previousSlugsByLocale": {
+        "it": [
+          "sdn-private-cloud-engineer-sme-100-f-m-d-julius-baer"
+        ],
         "en": [
           "ingegnere-del-cloud-privato-sdn-pmi-100-m-f-d-julius-baer-zurich"
         ],
@@ -4041,15 +4042,12 @@
         "fr": [
           "ingegnere-del-cloud-privato-sdn-pmi-100-m-f-d-julius-baer-zurich",
           "sdn-private-cloud-engineer-sme-100-f-m-d-julius-baer"
-        ],
-        "it": [
-          "sdn-private-cloud-engineer-sme-100-f-m-d-julius-baer"
         ]
       },
       "firstSeenAt": "2026-10-22T09:15:02.620Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -4134,9 +4132,9 @@
         ]
       },
       "firstSeenAt": "2026-09-26T13:54:14.518Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -4220,9 +4218,9 @@
         ]
       },
       "firstSeenAt": "2026-09-29T09:13:05.388Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -4306,9 +4304,9 @@
         ]
       },
       "firstSeenAt": "2026-07-29T11:35:47.890Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:44:30.392Z",
+      "validThrough": "2027-02-08T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -4392,9 +4390,9 @@
         ]
       },
       "firstSeenAt": "2026-06-29T22:17:29.935Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -4478,9 +4476,9 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:17:33.197Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:44:30.392Z",
+      "validThrough": "2027-02-07T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -4575,9 +4573,9 @@
         ]
       },
       "firstSeenAt": "2026-06-29T22:17:29.935Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:44:30.392Z",
+      "validThrough": "2027-01-28T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -4646,6 +4644,9 @@
         "responsabile-delle-relazioni-senior-nri-globale-julius-baer-zurich"
       ],
       "previousSlugsByLocale": {
+        "it": [
+          "senior-relationship-manager-global-nri-julius-baer"
+        ],
         "en": [
           "responsabile-delle-relazioni-senior-nri-globale-julius-baer-zurich"
         ],
@@ -4655,15 +4656,12 @@
         "fr": [
           "responsabile-delle-relazioni-senior-nri-globale-julius-baer-zurich",
           "senior-relationship-manager-global-nri-julius-baer"
-        ],
-        "it": [
-          "senior-relationship-manager-global-nri-julius-baer"
         ]
       },
       "firstSeenAt": "2026-10-28T09:16:21.353Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 176500,
       "salaryMax": 375000,
@@ -4751,9 +4749,9 @@
         "application-support-specialist-2nd-level-support-100-f-m-d-julius-baer"
       ],
       "firstSeenAt": "2026-10-20T21:13:38.037Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -4818,9 +4816,9 @@
         "location": "Zurich"
       },
       "firstSeenAt": "2026-10-27T09:37:08.556Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 110500,
       "salaryMax": 178000,
@@ -4905,9 +4903,9 @@
         ]
       },
       "firstSeenAt": "2026-10-22T09:15:02.620Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -4993,9 +4991,9 @@
         ]
       },
       "firstSeenAt": "2026-06-29T22:17:29.935Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -5081,9 +5079,9 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:01:31.790Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 7600,
       "salaryMax": 11400,
@@ -5169,9 +5167,9 @@
         ]
       },
       "firstSeenAt": "2026-10-12T21:15:14.256Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 106000,
       "salaryMax": 225000,
@@ -5255,9 +5253,9 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:36:02.791Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -5342,9 +5340,9 @@
         ]
       },
       "firstSeenAt": "2026-08-21T21:26:37.240Z",
-      "crawledAt": "2026-12-26T21:44:30.392Z",
+      "crawledAt": "2026-12-27T09:46:08.234Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:44:30.392Z",
+      "validThrough": "2027-01-26T09:46:08.234Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 80500,
       "salaryMax": 129500,

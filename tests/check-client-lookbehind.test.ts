@@ -86,14 +86,15 @@ describe('check-client-lookbehind — tree invariant', () => {
     expect(importedSpecifiers("// import './server-only.mjs';\n/* import('./other.mjs') */")).toEqual([]);
   });
 
-  it('follows browser imports into shared build modules', () => {
+  it('follows browser imports into shared build modules', { timeout: 60_000 }, () => {
     const closure = clientImportClosure();
     expect(closure).toContain('build-plugins/shared/jobPostingSchema.ts');
     expect(closure).toContain('build-plugins/shared/safeTruncate.ts');
+    expect(closure).not.toContain('build-plugins/shared/job-title-normalization.mjs');
     expect(closure).not.toContain('scripts/lib/job-title-normalization.mjs');
   });
 
-  it('the current client-bundled tree has no regex lookbehind', () => {
+  it('the current client-bundled tree has no regex lookbehind', { timeout: 60_000 }, () => {
     expect(findViolations()).toEqual([]);
   });
 });

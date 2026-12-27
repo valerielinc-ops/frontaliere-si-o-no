@@ -131,7 +131,7 @@ describe('loop exporters read only live sources', () => {
 
   it('turns red on a new PostHog reader at a zero rate and on a stale entry', () => {
     const files = {
-      'export-new.mjs': "import { runHogQL } from '../lib/posthog-client.mjs';\nrunHogQL(\"SELECT count() FROM events WHERE event = '$pageview'\");",
+      'export-new.mjs': "import { runHogQL } from '../lib/posthog-client.mjs';\nrunHogQL(\"SELECT count() FROM events WHERE event = 'application_started'\");",
       'export-ga4.mjs': 'export const ok = true;',
     };
     const violations = findPostHogReaderViolations({
@@ -141,7 +141,7 @@ describe('loop exporters read only live sources', () => {
       known: { 'export-ga4.mjs': {} },
     });
     expect(violations).toEqual([
-      expect.stringContaining('export-new.mjs queries PostHog while POSTHOG_EVENT_SAMPLE_RATE = 0 (non-exempt events: $pageview)'),
+      expect.stringContaining('export-new.mjs queries PostHog while POSTHOG_EVENT_SAMPLE_RATE = 0 (non-exempt events: application_started)'),
       expect.stringContaining('export-ga4.mjs no longer queries PostHog'),
     ]);
     // With sampling back on, a reader needs no entry; stale entries still fail.

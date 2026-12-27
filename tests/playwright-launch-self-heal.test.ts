@@ -10,9 +10,10 @@
  * a Crawler Failure issue). The reviewer kept catching this per-crawler — an
  * unbounded manual loop.
  *
- * This guard makes the gap impossible to merge: every browser launch must go
- * through the self-healing `launchChromium`, which installs Chromium on-demand.
- * If you add a new `chromium.launch(...)`, route it through `launchChromium`.
+ * This guard makes the gap impossible to merge: crawler launches go through
+ * the shared launcher, which makes the install policy explicit. The guest-form
+ * probe uses `launchChromiumReadOnly` so it never starts an installer. Manual
+ * performance probes keep their installed Chrome channel for comparable runs.
  */
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
@@ -65,21 +66,32 @@ function rawLaunchCount(code: string): number {
 }
 
 describe('playwright launch self-heal guard', () => {
-  it('every Playwright browser launch in scripts/ routes through ensure-chromium.mjs#launchChromium', () => {
+  it('every crawler Playwright browser launch routes through ensure-chromium.mjs', () => {
     const offenders: string[] = [];
     for (const file of walk(SCRIPTS)) {
       const rel = path.relative(ROOT, file);
       if (rel === HELPER_REL) continue; // the helper itself is the single allowed launch site
+      if (rel.startsWith('scripts/perf/')) continue; // manual browser benchmarks require the machine's Chrome channel
       const code = stripComments(fs.readFileSync(file, 'utf8'));
       const count = rawLaunchCount(code);
       if (count > 0) offenders.push(`${rel} (${count}×)`);
     }
     expect(
       offenders,
-      `Raw chromium.launch() found — route these through launchChromium() from ${HELPER_REL} ` +
-        `so the Chromium binary self-installs on crawler workflows that lack an explicit install step:\n` +
+      `Raw chromium.launch() found — route these through the shared launcher in ${HELPER_REL} ` +
+        `so the install policy is explicit and crawler launches can self-heal:\n` +
         offenders.map((o) => `  - ${o}`).join('\n'),
     ).toEqual([]);
+  });
+
+  it('keeps the public-form Chromium launcher read-only', () => {
+    const source = fs.readFileSync(path.join(SCRIPTS, 'lib/ensure-chromium.mjs'), 'utf8');
+    const start = source.indexOf('export async function launchChromiumReadOnly');
+    const end = source.indexOf('\n}', start);
+    expect(start).toBeGreaterThanOrEqual(0);
+    const declaration = source.slice(start, end);
+    expect(declaration).toContain('return chromium.launch(launchOptions);');
+    expect(declaration).not.toContain('ensureChromiumInstalled');
   });
 
   it('flags aliased/destructured Playwright launches the literal regex would miss', () => {
