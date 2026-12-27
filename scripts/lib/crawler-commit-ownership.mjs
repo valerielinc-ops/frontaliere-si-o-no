@@ -353,7 +353,11 @@ export function releaseSiblingOwnedRoutes(mergedPayload, { base, remote, local }
  * @param {unknown} payload
  */
 export function repairAttestedPostingSlugs(payload) {
-  for (const job of jobsFromPayload(payload, 'merged slice')) repairSourcePostingSlugOwnership(job);
+  let changed = false;
+  for (const job of jobsFromPayload(payload, 'merged slice')) {
+    if (repairSourcePostingSlugOwnership(job)) changed = true;
+  }
+  return changed;
 }
 
 /**
@@ -403,6 +407,12 @@ function main() {
   }
 
   const localPayload = readJson(localPath);
+  const repaired = repairAttestedPostingSlugs(localPayload);
+  const writeOutput = (payload, changed) => {
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    if (repaired || changed) fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+    else fs.copyFileSync(localPath, outputPath);
+  };
   const basePayload = readJson(basePath, { missing: true });
   const remotePayload = readJson(remotePath, { missing: true });
   const hasNewClaims = newClaims(localPayload, basePayload).length > 0;
@@ -415,8 +425,7 @@ function main() {
   // The optional verdict file tells the caller whether the result depended on
   // the ownership view (`consulted`) or only on base+local (`skipped`).
   if (!hasNewClaims && !hasHistoricalCandidates) {
-    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-    fs.copyFileSync(localPath, outputPath);
+    writeOutput(localPayload, false);
     if (verdictPath) fs.writeFileSync(verdictPath, 'skipped\n', 'utf8');
     process.stdout.write(JSON.stringify({ dropped: [] }));
     return;
@@ -431,14 +440,7 @@ function main() {
     remotePayload,
   );
 
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  if (dropped.length === 0 && droppedHistorical.length === 0) {
-    // Preserve the exact blob when the guard is a no-op. This avoids turning a
-    // formatting-only difference into a synthetic data change.
-    fs.copyFileSync(localPath, outputPath);
-  } else {
-    fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  }
+  writeOutput(payload, dropped.length > 0 || droppedHistorical.length > 0);
   process.stdout.write(JSON.stringify({
     dropped,
     ...(droppedHistorical.length > 0 ? { droppedHistorical } : {}),

@@ -287,22 +287,36 @@ const sourcePostingSlugRepairs = new Map(SLUG_REGISTRY_CORRECTIONS.flatMap((corr
  * @param {Record<string, any>} job
  */
 export function repairSourcePostingSlugOwnership(job) {
-  if (!job?.url) return;
+  if (!job?.url) return false;
   const correction = sourcePostingSlugRepairs.get(sourcePostingKey(job.url));
   if (!correction?.sourcePosting ||
-      String(job.canton || '').toUpperCase() !== correction.sourcePosting.canton) return;
+      String(job.canton || '').toUpperCase() !== correction.sourcePosting.canton) return false;
 
   const { locales } = correction;
   const slots = Object.values(locales);
   const matches = (slug, slot) => [slot.from].flat().includes(slug);
+  let changed = false;
   const replacement = slots.find((slot) => matches(job.slug, slot));
-  if (replacement) job.slug = (locales.it || replacement).to;
+  if (replacement) {
+    job.slug = (locales.it || replacement).to;
+    changed = true;
+  }
   for (const [locale, slot] of Object.entries(locales)) {
-    if (matches(job.slugByLocale?.[locale], slot)) job.slugByLocale[locale] = slot.to;
+    if (!matches(job.slugByLocale?.[locale], slot)) continue;
+    job.slugByLocale[locale] = slot.to;
+    changed = true;
   }
-  const keep = (slugs) => slugs.filter((slug) => !slots.some((slot) => matches(slug, slot)));
-  if (Array.isArray(job.previousSlugs)) job.previousSlugs = keep(job.previousSlugs);
-  for (const [locale, slugs] of Object.entries(job.previousSlugsByLocale || {})) {
-    if (Array.isArray(slugs)) job.previousSlugsByLocale[locale] = keep(slugs);
+  const cleanHistory = (owner, key) => {
+    const history = owner[key];
+    if (!Array.isArray(history)) return;
+    const clean = history.filter((slug) => !slots.some((slot) => matches(slug, slot)));
+    if (clean.length === history.length) return;
+    owner[key] = clean;
+    changed = true;
+  };
+  cleanHistory(job, 'previousSlugs');
+  for (const locale of Object.keys(job.previousSlugsByLocale || {})) {
+    cleanHistory(job.previousSlugsByLocale, locale);
   }
+  return changed;
 }

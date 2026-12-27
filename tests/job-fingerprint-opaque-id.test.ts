@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,6 +9,7 @@ import {
   extractJobIdentityFromUrl,
   fingerprintJob,
   getRegisteredSlug,
+  hardenJobLocaleFields,
   legacyFingerprintJob,
   mergeAndDeduplicate,
   registerJobSlug,
@@ -120,6 +122,18 @@ describe('registry entries filed under a truncated id', () => {
     expect(getRegisteredSlug(numeric, registry)).toEqual(legacyEntry());
   });
 
+  it('does not re-pin a poisoned master after a previous write appended collision suffixes', () => {
+    const registry: Record<string, any> = { 'id|jobalino.ch|1': legacyEntry() };
+    let polluted = { ...care, slug: cook.slug, slugByLocale: {} };
+    for (let cycle = 0; cycle < 3; cycle += 1) {
+      expect(getRegisteredSlug(polluted, registry)).toBeNull();
+      registerJobSlug(polluted, registry);
+      expect(registry[fingerprintJob(care)]).toBeUndefined();
+      polluted = { ...polluted, slug: `${polluted.slug}-2` };
+    }
+    expect(registry['id|jobalino.ch|1']).toEqual(legacyEntry());
+  });
+
   it('refuses a locale-only overlap and keeps a registry entry already keyed by the full ID', () => {
     const registry: Record<string, any> = { 'id|jobalino.ch|1': legacyEntry() };
     registerJobSlug({ ...care, slugByLocale: { ...care.slugByLocale, en: cook.slug } }, registry);
@@ -174,7 +188,41 @@ it('restores the attested MPA posting and all eight historic paths without claim
   const legacy = { ...legacyEntry(), canton: 'TG', canonicalSlug: contaminated.de, slugByLocale: contaminated };
   const registry: Record<string, any> = { 'id|onlyfy.jobs|7': structuredClone(legacy) };
   expect(fingerprintJob(row)).toBe(correction.key);
+  const original = structuredClone(row);
   expect(getRegisteredSlug(row, registry)).toBeNull();
+  expect(row).toEqual(original);
+
+  const source = path.join(tmp, 'vitrea-direct-stage.json');
+  const output = path.join(tmp, 'vitrea-direct-stage.out.json');
+  const verdict = path.join(tmp, 'vitrea-direct-stage.verdict');
+  fs.writeFileSync(source, JSON.stringify({ jobs: [original] }));
+  execFileSync(process.execPath, [
+    path.resolve('scripts/lib/crawler-commit-ownership.mjs'),
+    'vitrea-gesundheit', source, source, tmp, output, verdict, source,
+  ]);
+  expect(fs.readFileSync(verdict, 'utf8')).toBe('skipped\n');
+  const prepared = JSON.parse(fs.readFileSync(output, 'utf8')).jobs[0];
+  expect(prepared.slug).toBe(correction.locales.it!.to);
+  expect(prepared.previousSlugs).toEqual(oldRoutes);
+
+  const hardened = path.join(tmp, 'vitrea-harden.json');
+  fs.writeFileSync(hardened, JSON.stringify([original]));
+  expect(hardenJobLocaleFields({ dataJobsPath: hardened }).changed).toBe(true);
+  const persisted = JSON.parse(fs.readFileSync(hardened, 'utf8'))[0];
+  expect(persisted.slug).toBe(correction.locales.it!.to);
+  expect(persisted.previousSlugs).not.toContain(contaminated.it);
+
+  const regenDirectory = path.join(tmp, 'vitrea-regeneration');
+  fs.mkdirSync(regenDirectory);
+  const regenSlice = path.join(regenDirectory, 'vitrea-gesundheit.json');
+  fs.writeFileSync(regenSlice, JSON.stringify({ jobs: [original] }));
+  execFileSync(process.execPath, [path.resolve('scripts/regenerate-slugs-by-locale.mjs')], {
+    env: { ...process.env, SLUG_REGENERATION_SLICES_DIR_OVERRIDE: regenDirectory },
+  });
+  const regenerated = JSON.parse(fs.readFileSync(regenSlice, 'utf8')).jobs[0];
+  expect(regenerated.slug).toBe(correction.locales.it!.to);
+  expect(regenerated.previousSlugs).not.toContain(contaminated.it);
+
   registerJobSlug(row, registry);
   expect(registry['id|onlyfy.jobs|7']).toEqual(legacy);
 

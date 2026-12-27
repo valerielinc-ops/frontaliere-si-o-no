@@ -1553,8 +1553,8 @@ export function hardenJobLocaleFields({ dataJobsPath, fillEmptyWithSourceCopy = 
   const offensiveRepairClaims = buildLocaleSlugClaims(raw);
 
   for (const job of raw) {
-    let jobChanged = false;
-    const registeredSlug = getRegisteredSlug(job, slugRegistry);
+    let jobChanged = repairSourcePostingSlugOwnership(job);
+    const registeredSlug = getRegisteredSlugForWrite(job, slugRegistry);
 
     // Auto-generate id if missing — use url or slug as seed
     if (!job.id) {
@@ -3807,7 +3807,7 @@ function repairItalianSlugAfterTranslation(job, getRegistry) {
   if (!itTitle) return false;
   const titleSourceLang = jobTitleSourceLang(job, job.sourceLang || 'it');
   const pinned = registryPinnedLocaleSlug(
-    getRegisteredSlug(job, getRegistry()), 'it', titleSourceLang, sourceSlugPinContext(job, titleSourceLang),
+    getRegisteredSlugForWrite(job, getRegistry()), 'it', titleSourceLang, sourceSlugPinContext(job, titleSourceLang),
   );
   const slugTitle = titleSourceLang === 'it'
     ? itTitle
@@ -6852,7 +6852,7 @@ function legacySozjobsRegistryKeys(job = {}) {
  * current or historical slug must witness the mapping. Once that witness is
  * unique, remove the old alias so the next sibling cannot inherit it.
  */
-function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
+function findLegacySozjobsRegistryEntry(job, registry) {
   const legacyKeys = legacySozjobsRegistryKeys(job);
   if (legacyKeys.length === 0) return null;
 
@@ -6878,7 +6878,13 @@ function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
   // onto another posting.
   if (matches.length !== 1) return null;
 
-  const { entry } = matches[0];
+  return { entry: matches[0].entry, legacyKeys };
+}
+
+function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
+  const match = findLegacySozjobsRegistryEntry(job, registry);
+  if (!match) return null;
+  const { entry, legacyKeys } = match;
   const legacyPrevious = Array.isArray(entry.previousSlugs) ? entry.previousSlugs : [];
   if (legacyPrevious.length > 0) {
     job.previousSlugs = [...new Set([
@@ -6918,16 +6924,32 @@ function overlapsTruncatedRegistryEntry(job, fp, registry) {
   const currentSlugs = new Set();
   addSlugEvidence(currentSlugs, job.slug);
   for (const value of Object.values(job.slugByLocale || {})) addSlugEvidence(currentSlugs, value);
-  return [...currentSlugs].some((slug) => legacySlugs.has(slug));
+  // The merge can append a numbered collision suffix before the next crawl.
+  // Treat that spelling as the same ambiguous claim, even without locale slugs.
+  return [...currentSlugs].some((slug) => {
+    let candidate = slug;
+    while (candidate) {
+      if (legacySlugs.has(candidate)) return true;
+      const suffix = /-([2-9]|[1-9][0-9]+)$/.exec(candidate);
+      if (!suffix) return false;
+      candidate = candidate.slice(0, suffix.index);
+    }
+    return false;
+  });
 }
 
 export function getRegisteredSlug(job, registry) {
   const fp = fingerprintJob(job);
   if (!fp) return null;
-  repairSourcePostingSlugOwnership(job);
-  if (registry[fp]) return registry[fp];
   // A truncated key has no independent evidence linking it to a full posting.
-  return migrateLegacySozjobsRegistryEntry(job, fp, registry);
+  return registry[fp] || findLegacySozjobsRegistryEntry(job, registry)?.entry || null;
+}
+
+/** Writer boundary for the existing Sozjobs widget migration. */
+export function getRegisteredSlugForWrite(job, registry) {
+  const fp = fingerprintJob(job);
+  if (!fp) return null;
+  return registry[fp] || migrateLegacySozjobsRegistryEntry(job, fp, registry);
 }
 
 /**
@@ -10877,7 +10899,8 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
   let registryBackfills = 0;
   const usedSlugs = new Set();
   for (const job of deduped) {
-    const registered = getRegisteredSlug(job, slugRegistry);
+    repairSourcePostingSlugOwnership(job);
+    const registered = getRegisteredSlugForWrite(job, slugRegistry);
     if (registered && registered.canonicalSlug) {
       // Registry is the immutable canonical slug. When the current job carries
       // a diverging slug (typically because AI re-translated the source title

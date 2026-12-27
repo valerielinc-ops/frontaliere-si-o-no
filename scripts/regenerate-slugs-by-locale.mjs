@@ -20,6 +20,7 @@
  *   - Touches sourceLang or any other job field
  */
 
+import { repairSourcePostingSlugOwnership } from './lib/slug-registry-corrections.mjs';
 import fs from 'node:fs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import path from 'node:path';
@@ -48,7 +49,7 @@ import {
   addPreviousSlugForLocale,
   cleanPreviousSlugsPerLocale,
   repairPlaceholderArtifactsInPlace,
-  getRegisteredSlug,
+  getRegisteredSlugForWrite,
   loadSlugRegistry,
   replaceActiveLocaleSlug,
   replaceItalianMasterSlug,
@@ -543,7 +544,6 @@ async function main() {
   const alignUnservedOnly = process.argv.includes('--align-unserved-only');
   const files = listSliceFileNames(BY_CRAWLER_DIR).sort();
   const slicePaths = files.map((file) => path.join(BY_CRAWLER_DIR, file));
-  const beforeSnapshot = alignUnservedOnly ? null : snapshotSlugCorpus(slicePaths, { root: ROOT });
   console.log(alignUnservedOnly
     ? `🧭 Applying FU-007 served-slug alignment across ${files.length} per-crawler slices...\n`
     : `🔗 Regenerating slugByLocale across ${files.length} per-crawler slices...\n`);
@@ -568,7 +568,9 @@ async function main() {
     const slicePath = path.join(BY_CRAWLER_DIR, file);
     const sliceData = readJson(slicePath);
     const jobs = Array.isArray(sliceData?.jobs) ? sliceData.jobs : [];
+    let postingRepaired = false;
     for (const job of jobs) {
+      if (repairSourcePostingSlugOwnership(job)) postingRepaired = true;
       preScanJobs++;
       if (!hasUsableJobId(job)) continue;
       indexServedSlugCandidateClaims(job, candidateClaims);
@@ -587,8 +589,12 @@ async function main() {
         }
       }
     }
+    if (postingRepaired) writeJson(slicePath, sliceData);
   }
   console.log(`🗺️  Pre-scan: ${preScanJobs} jobs, ${preScanMappings} unique (locale, slug) mappings indexed`);
+  // The preservation proof tracks routes belonging to a posting. Apply the
+  // source-attested repair first, so it cannot restore a different job's slug.
+  const beforeSnapshot = alignUnservedOnly ? null : snapshotSlugCorpus(slicePaths, { root: ROOT });
 
   // Immutable slug-registry: a job already registered with a real per-locale
   // translation must keep that slug even if its title was re-translated into a
@@ -675,7 +681,7 @@ async function main() {
         // Same context as every other pin call site (sourceSlugPinContext), so
         // no pass refuses a pin that another one restores.
         const registeredSlug = registryPinnedLocaleSlug(
-          getRegisteredSlug(job, slugRegistry), locale, sourceLang, sourceSlugPinContext(job, sourceLang),
+          getRegisteredSlugForWrite(job, slugRegistry), locale, sourceLang, sourceSlugPinContext(job, sourceLang),
         );
         const pinnedSlug = registeredSlug && !needsBrandRefresh(registeredSlug) ? registeredSlug : null;
 
