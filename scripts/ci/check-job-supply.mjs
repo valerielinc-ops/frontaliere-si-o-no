@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { pathToFileURL } from 'node:url';
 import { createGithubIssue } from '../lib/github-issue-creator.mjs';
+import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 
 const MIN_NEW_JOBS = 300;
 const HOLIDAYS = new Set(['01-01', '01-06', '12-25', '12-26']);
@@ -103,7 +103,7 @@ export async function checkJobSupply({
   return exitCode;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   const dryRun = process.argv.includes('--dry-run');
   const dateArg = process.argv.find((arg) => arg.startsWith('--as-of='));
   if (dateArg && !dryRun) throw new Error('--as-of richiede --dry-run');
