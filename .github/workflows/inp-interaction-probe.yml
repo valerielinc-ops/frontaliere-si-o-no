@@ -9,9 +9,13 @@ name: INP interaction probe (live)
 #
 # On a PR that touches the probe it runs against production as it is, which is
 # the "before" of that PR; dispatch it on main after the deploy for the "after".
-# The scroll limits fail the run only when `enforce` is ticked: a PR would
-# otherwise be judged on the production it is about to fix.
+# The scroll limits fail the run on the weekly schedule and when `enforce` is
+# ticked, never on a PR: it would be judged on the production it is about to
+# fix. A red scheduled run is picked up by scripts/ci/scan-unreported-failures.mjs.
 on:
+  schedule:
+    # Thursday, the day after cwv-monitor: nothing else runs the probe on its own.
+    - cron: '20 5 * * 4'
   workflow_dispatch:
     inputs:
       runs:
@@ -85,7 +89,7 @@ jobs:
       - name: Probe
         env:
           RUNS: ${{ github.event.inputs.runs || '3' }}
-          ENFORCE: ${{ github.event.inputs.enforce || 'false' }}
+          ENFORCE: ${{ github.event_name == 'schedule' || github.event.inputs.enforce || 'false' }}
         run: |
           set -euo pipefail
           case "$RUNS" in ''|*[!0-9]*) echo "runs must be a number" >&2; exit 2 ;; esac
