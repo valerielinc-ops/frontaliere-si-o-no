@@ -38,7 +38,7 @@ import { loadSavedJobs, SAVED_JOBS_CHANGED_EVENT, type SavedJobEntry } from '@/s
 import { fetchAllJobs } from '@/services/jobsService';
 import SubscriptionPreferencesController from '@/components/preferences/SubscriptionPreferencesController';
 import ResidenceLocationInput from '@/components/community/ResidenceLocationInput';
-import { useAuth, getUserDisplayName, getUserPhotoURL, promptOneTap, renderGoogleButton, cancelOneTap, deleteCurrentUser, signInWithFacebook, reAuthFacebook, getLinkedProviders, getAuthEmail, consumeFacebookProfilePrefill, eagerAuth, signInWithLinkedIn } from '@/services/authService';
+import { useAuth, getUserDisplayName, getUserPhotoURL, promptOneTap, renderGoogleButtonWithReadiness, cancelOneTap, deleteCurrentUser, signInWithFacebook, reAuthFacebook, getLinkedProviders, getAuthEmail, consumeFacebookProfilePrefill, eagerAuth, signInWithLinkedIn } from '@/services/authService';
 import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLinkedInSignInAvailable';
 import { useJournalistRole } from '@/hooks/useJournalistRole';
 import { Analytics } from '@/services/analytics';
@@ -523,7 +523,7 @@ const UserProfile: React.FC = () => {
  const currentProposal = cvProfile?.currentApplicationProposal;
  const selectedProposal = !requestedProposalId || currentProposal?.proposalId === requestedProposalId
    ? currentProposal
-   : Object.hasOwn(cvProfile?.emailedApplicationProposals || {}, requestedProposalId)
+   : Object.prototype.hasOwnProperty.call(cvProfile?.emailedApplicationProposals || {}, requestedProposalId)
      ? cvProfile?.emailedApplicationProposals?.[requestedProposalId] : null;
  const [cvProfileLoadedFor, setCvProfileLoadedFor] = useState<string | null>(null);
  useEffect(() => {
@@ -1007,17 +1007,13 @@ const UserProfile: React.FC = () => {
  // Render the Google button in the container (wait for ref to be available)
  const buttonTimer = setTimeout(() => {
  if (googleButtonRef.current) {
- void renderGoogleButton(googleButtonRef.current, {
+ // Readiness is read after GIS has loaded: the fallback covers the container until then
+ void renderGoogleButtonWithReadiness(googleButtonRef.current, {
  theme: 'outline',
  size: 'large',
  text: 'signin_with',
- }).catch(error => reportCaughtError(error, 'profile.renderGoogleButton'));
- // Check if GIS button was rendered (has child elements)
- setTimeout(() => {
- if (googleButtonRef.current && googleButtonRef.current.children.length > 0) {
- setGisButtonRendered(true);
- }
- }, 500);
+ }).then(setGisButtonRendered)
+ .catch(error => reportCaughtError(error, 'profile.renderGoogleButton'));
  }
  }, 100);
  
@@ -1299,14 +1295,16 @@ const UserProfile: React.FC = () => {
  ))}
  </div>
 
+ {/* One fixed box: the fallback overlays the GIS container, so «LinkedIn» below never moves */}
+ <div className="relative h-[44px]" data-google-signin-slot>
  {/* Google Sign-In Button Container (rendered by Google Identity Services) */}
- <div ref={googleButtonRef} className="flex justify-center" />
+ <div ref={googleButtonRef} className="absolute inset-0 flex w-full items-center justify-center overflow-hidden rounded-xl" />
 
  {/* Fallback button if GIS doesn't load */}
  {!gisButtonRendered && (
  <button
  onClick={handleGoogleSignIn}
- className="group flex min-h-11 w-full items-center justify-center gap-3 rounded-xl border border-edge bg-surface px-6 py-3.5 transition-[border-color,box-shadow] hover:border-accent hover:shadow-stripe-sm"
+ className="group absolute inset-0 flex w-full items-center justify-center gap-3 rounded-xl border border-edge bg-surface px-6 transition-[border-color,box-shadow] hover:border-accent hover:shadow-stripe-sm"
  >
  <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
@@ -1319,6 +1317,7 @@ const UserProfile: React.FC = () => {
  </span>
  </button>
  )}
+ </div>
 
  {/* LinkedIn Sign-In Button (conditional on Remote Config) */}
  {linkedInAvailable !== false && (

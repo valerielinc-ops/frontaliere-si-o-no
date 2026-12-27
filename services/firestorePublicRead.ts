@@ -12,8 +12,8 @@
  * Never throws: every failure means "no value", which is what each caller
  * already handles by falling back to its next source.
  */
-const PROJECT_ID = import.meta.env.VITE_FIREBASE_PROJECT_ID || 'frontaliere-ticino';
-const DOCUMENTS_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
+export const PROJECT_ID = import.meta.env.VITE_FIREBASE_PROJECT_ID || 'frontaliere-ticino';
+export const DOCUMENTS_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const READ_TIMEOUT_MS = 5000;
 
 type RestValue = {
@@ -45,17 +45,33 @@ export function decodeFirestoreFields(fields: Record<string, RestValue> | undefi
   return decoded;
 }
 
-/** The decoded document, or null when it is missing, denied or unreachable. */
-export async function readPublicDocument(path: string): Promise<Record<string, unknown> | null> {
+/**
+ * The decoded document, or null when it is missing, denied or unreachable.
+ * `onFailure` hears of everything but a missing document, for a caller that reports it.
+ */
+export async function readPublicDocument(
+  path: string,
+  onFailure?: (error: unknown) => void,
+): Promise<Record<string, unknown> | null> {
+  // Not AbortSignal.timeout(): Safari before 16 and old WebViews lack it, and
+  // the throw would read as «no value» on every one of their visits.
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), READ_TIMEOUT_MS);
   try {
     const encodedPath = path.split('/').map(encodeURIComponent).join('/');
     const response = await fetch(`${DOCUMENTS_BASE}/${encodedPath}`, {
-      signal: AbortSignal.timeout(READ_TIMEOUT_MS),
+      signal: controller.signal,
     });
-    if (!response.ok) return null;
+    if (!response.ok) {
+      if (response.status !== 404) onFailure?.(new Error(`read ${response.status}`));
+      return null;
+    }
     const document = await response.json() as { fields?: Record<string, RestValue> };
     return decodeFirestoreFields(document.fields);
-  } catch {
+  } catch (error) {
+    onFailure?.(error);
     return null;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
