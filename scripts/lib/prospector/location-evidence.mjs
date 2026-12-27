@@ -885,6 +885,26 @@ const WORKPLACE_LINE_RX = /^[ \t]*(?:[•·▪●*–-][ \t]*)?(?:arbeitsorte?|a
 // A bare slash is left alone: `Biel/Bienne` is one town.
 const SEVERAL_PLACES_RX = /[ \t]+[-–—/&][ \t]+|[ \t]+(?:und|oder)[ \t]+/i;
 
+// A workplace line that says «abroad» without naming the country.
+const ABROAD_VALUE_RX = /^(?:(?:im[ \t]+)?ausland|(?:all['’])?estero|(?:à[ \t]+l['’])?[ée]tranger|abroad)\.?$/i;
+
+/**
+ * A line with a street, a postal code or a list is not read for a canton, but
+ * it still declares a workplace abroad when it ends on a foreign country name
+ * and none of its parts is a Swiss place (`Konstanz, Deutschland`). Country
+ * names only: the canton code of `5734 Reinach AG` reads like a country code.
+ */
+function endsAbroad(value) {
+  const parts = value.split(/[,;|/()]+|[ \t]+(?:[-–—&]|und|oder)[ \t]+/i)
+    .map((part) => part.trim()).filter(Boolean);
+  const country = parts.at(-1) || '';
+  return /^\p{L}[\p{L} .'’-]{3,}$/u.test(country)
+    && hasOnlyExplicitForeignCountry(country)
+    && hasOnlyExplicitForeignCountry(value)
+    && !parts.slice(0, -1).some((part) => isSwissMultiCantonArea(part)
+      || evaluateSourceBackedSwissGeography([{ location: part, addressCountry: '' }]).geography);
+}
+
 const declaredSeveralCantons = (declaredRegion) => ({
   ...noGeography(), hasDeclaredLocation: true, declaredMacroRegion: true, declaredRegion,
 });
@@ -906,17 +926,20 @@ function workplaceValueDecision(value) {
 }
 
 /**
- * Only a plain place name decides. A street address or a composite value is not
- * read here, because its street words can point at another canton; a value the
- * resolver cannot read declares nothing.
+ * Only a plain place name picks a canton. A street address or a composite value
+ * is not read for one, because its street words can point at another canton; a
+ * value the resolver cannot read declares nothing, unless it says the workplace
+ * is abroad.
  */
 function labelledWorkplaceDecision(...descriptions) {
   const places = new Map();
   const written = [];
   for (const description of descriptions) {
     for (const [, value] of String(description || '').matchAll(WORKPLACE_LINE_RX)) {
-      if (/[\d,|]/.test(value)) continue;
-      const decision = workplaceValueDecision(value);
+      const unread = /[\d,|]/.test(value);
+      const decision = ABROAD_VALUE_RX.test(value) || (unread && endsAbroad(value))
+        ? { ...noGeography(), explicitlyForeign: true, hasDeclaredLocation: true }
+        : !unread && workplaceValueDecision(value);
       if (!decision) continue;
       const key = decision.geography?.canton || value.toLowerCase();
       if (!places.has(key)) written.push(value);
