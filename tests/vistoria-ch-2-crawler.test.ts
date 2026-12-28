@@ -20,6 +20,12 @@ describe('Vistoria Group crawler parser', () => {
       expect(isVistoriaCh2Job({ companyKey: 'vistoria-ch-2' })).toBe(true);
     });
 
+    it('rejects another Vistoria crawler key on the shared domain', () => {
+      const url = 'https://vistoria.ch/stellen/existing.html';
+      expect(isVistoriaCh2Job({ companyKey: 'vistoria-ch-3', url })).toBe(false);
+      expect(isVistoriaCh2Job({ companyKey: 'vistoria-ch-3', company: 'Vistoria Group', url })).toBe(false);
+    });
+
     it('matches by company name', () => {
       expect(isVistoriaCh2Job({ company: 'Vistoria Group' })).toBe(true);
     });
