@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-2677",
-  "assembledAt": "2026-12-27T22:09:08.991Z",
-  "runId": "179840527129973421",
+  "assembledAt": "2026-12-28T10:18:32.234Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "recruitingapp-2677-b1e84cb2af91",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:08:55.918Z",
+      "crawledAt": "2026-12-28T10:18:20.304Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:08:55.918Z",
+      "validThrough": "2027-02-24T10:18:20.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:08:55.612Z",
+      "crawledAt": "2026-12-28T10:18:20.002Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -203,7 +203,7 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:08:55.612Z",
+      "validThrough": "2027-02-25T10:18:20.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -237,7 +237,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2034/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:08:55.304Z",
+      "crawledAt": "2026-12-28T10:18:19.700Z",
       "addressLocality": "Sargans",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -291,8 +291,80 @@
       "postalCode": "7320",
       "streetAddress": "Sargans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:08:55.304Z",
+      "validThrough": "2027-03-19T10:18:19.700Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "recruitingapp-2677-51f8629a8a6a",
+      "slug": "application-engineer-ebanking-operations-recruitingapp-2677-ch",
+      "slugByLocale": {
+        "de": "application-engineer-ebanking-operations-recruitingapp-2677-ch",
+        "it": "application-engineer-ebanking-operations-recruitingapp-2677-ch",
+        "en": "application-engineer-ebanking-operations-recruitingapp-2677-ch",
+        "fr": "application-engineer-ebanking-operations-recruitingapp-2677-ch"
+      },
+      "company": "E-Recruiting LLB-Gruppe Stellen",
+      "companyKey": "recruitingapp-2677",
+      "companyDomain": "recruitingapp-2677.umantis.com",
+      "title": "Application Engineer eBanking Operations",
+      "titleByLocale": {
+        "de": "Application Engineer eBanking Operations",
+        "it": "Application Ingegnere eBanking Operations",
+        "en": "Application Engineer eBanking Operations",
+        "fr": "Application Ingénieur eBanking Operations"
+      },
+      "description": "Application Engineer eBanking Operations\n80 - 100% ◆ Eschen (FL) oder Zürich ◆ w / m / d\nIhre Rolle:\n• Betrieb und Incident-Manangement (2nd Level Support) unserer 7x24h verfügbaren eBanking Plattform inklusive relevanter Umsysteme & Koordination 3rd Level Support\n• Weiterentwicklung der eBanking-Plattform mit Fokus auf Monitoring, Observability und Alerting sowie Vulnerability- und Zertifikatsmanagement\n• Automatisierung von Betriebs- und Deploymentprozessen, unter anderem mit GitLab und CI/CD-Pipelines\n• Planung, Koordination und Durchführung von Releases, Deployments und Hotfixes sowie Begleitung von Wartungsfenstern und Tests\n• Enge Zusammenarbeit mit internen Entwicklungs-, Infrastruktur- und Plattformteams sowie externen Partnern und Herstellern\nIhre Ausbildung und Erfahrung:\n• Abgeschlossene Informatikausbildung oder gleichwertige Qualifikation mit mehrjähriger Berufserfahrung im Application Management bzw. Betrieb komplexer IT Plattformen\n• Gute Kenntnisse in OpenShift, sowie praktische Erfahrung mit Oracle/SQL und Automatisierung/Scripting. Avaloq-Erfahrung ist von Vorteil\n• Erfahrung mit Monitoring- und Observability-Lösungen wie Elastic, Grafana oder Prometheus sowie Kenntnisse in Continuous Delivery, GitLab und CI/CD\nIhre Arbeitsweise:\n• Teamplayer mit hohem Qualitäts- und Verantwortungsbewusstsein sowie einer selbstständigen, strukturierten und lösungsorientierten Arbeitsweise\n• Ausgeprägte Eigeninitiative und Bereitschaft zur Übernahme von Verantwortung\nIhr Team:\nEs erwartet Sie ein motivierendes und spannendes Umfeld, in welchem Experten von der Entwicklung und dem Betrieb partnerschaftlich zusammenarbeiten. Sie sind Teil unseres zentralen IT Application Operations, welches sich freut, mit Ihnen die kommenden Herausforderungen anzugehen.\nIhre Perspektive bei uns:\nDie LLB bietet Ihnen die Chance, in einem innovativen und werteorientierten Umfeld zu arbeiten. Als Application Engineer eBanking gestalten Sie den stabilen und sicheren Betrieb unserer eBanking-Plattform aktiv mit und treiben deren technische Weiterentwicklung voran. Dabei wirken Sie insbesondere bei der Automatisierung von Betriebsprozessen, DevOps, CI/CD sowie Monitoring und Observability mit.\nSie sind dabei?\nNachfolgend finden Sie mehr zu uns als Arbeitgeberin und Chiara Kohler (+423 236 94 40) aus dem HR Team beantwortet gerne Ihre Fragen.\nJetzt online bewerben\nDie LLB als Arbeitgeberin\nUnsere Benefits\nIhre Ansprechpartner",
+      "descriptionByLocale": {
+        "de": "Application Engineer eBanking Operations\n80 - 100% ◆ Eschen (FL) oder Zürich ◆ w / m / d\nIhre Rolle:\n• Betrieb und Incident-Manangement (2nd Level Support) unserer 7x24h verfügbaren eBanking Plattform inklusive relevanter Umsysteme & Koordination 3rd Level Support\n• Weiterentwicklung der eBanking-Plattform mit Fokus auf Monitoring, Observability und Alerting sowie Vulnerability- und Zertifikatsmanagement\n• Automatisierung von Betriebs- und Deploymentprozessen, unter anderem mit GitLab und CI/CD-Pipelines\n• Planung, Koordination und Durchführung von Releases, Deployments und Hotfixes sowie Begleitung von Wartungsfenstern und Tests\n• Enge Zusammenarbeit mit internen Entwicklungs-, Infrastruktur- und Plattformteams sowie externen Partnern und Herstellern\nIhre Ausbildung und Erfahrung:\n• Abgeschlossene Informatikausbildung oder gleichwertige Qualifikation mit mehrjähriger Berufserfahrung im Application Management bzw. Betrieb komplexer IT Plattformen\n• Gute Kenntnisse in OpenShift, sowie praktische Erfahrung mit Oracle/SQL und Automatisierung/Scripting. Avaloq-Erfahrung ist von Vorteil\n• Erfahrung mit Monitoring- und Observability-Lösungen wie Elastic, Grafana oder Prometheus sowie Kenntnisse in Continuous Delivery, GitLab und CI/CD\nIhre Arbeitsweise:\n• Teamplayer mit hohem Qualitäts- und Verantwortungsbewusstsein sowie einer selbstständigen, strukturierten und lösungsorientierten Arbeitsweise\n• Ausgeprägte Eigeninitiative und Bereitschaft zur Übernahme von Verantwortung\nIhr Team:\nEs erwartet Sie ein motivierendes und spannendes Umfeld, in welchem Experten von der Entwicklung und dem Betrieb partnerschaftlich zusammenarbeiten. Sie sind Teil unseres zentralen IT Application Operations, welches sich freut, mit Ihnen die kommenden Herausforderungen anzugehen.\nIhre Perspektive bei uns:\nDie LLB bietet Ihnen die Chance, in einem innovativen und werteorientierten Umfeld zu arbeiten. Als Application Engineer eBanking gestalten Sie den stabilen und sicheren Betrieb unserer eBanking-Plattform aktiv mit und treiben deren technische Weiterentwicklung voran. Dabei wirken Sie insbesondere bei der Automatisierung von Betriebsprozessen, DevOps, CI/CD sowie Monitoring und Observability mit.\nSie sind dabei?\nNachfolgend finden Sie mehr zu uns als Arbeitgeberin und Chiara Kohler (+423 236 94 40) aus dem HR Team beantwortet gerne Ihre Fragen.\nJetzt online bewerben\nDie LLB als Arbeitgeberin\nUnsere Benefits\nIhre Ansprechpartner",
+        "it": "Application Engineer eBanking Operations\n80 - 100% ◆ Eschen (FL) oder Zürich ◆ w / m / d\nIhre Rolle:\n• Betrieb und Incident-Manangement (2nd Level Support) unserer 7x24h verfügbaren eBanking Plattform inklusive relevanter Umsysteme & Koordination 3rd Level Support\n• Weiterentwicklung der eBanking-Plattform mit Fokus auf Monitoring, Observability und Alerting sowie Vulnerability- und Zertifikatsmanagement\n• Automatisierung von Betriebs- und Deploymentprozessen, unter anderem mit GitLab und CI/CD-Pipelines\n• Planung, Koordination und Durchführung von Releases, Deployments und Hotfixes sowie Begleitung von Wartungsfenstern und Tests\n• Enge Zusammenarbeit mit internen Entwicklungs-, Infrastruktur- und Plattformteams sowie externen Partnern und Herstellern\nIhre Ausbildung und Erfahrung:\n• Abgeschlossene Informatikausbildung oder gleichwertige Qualifikation mit mehrjähriger Berufserfahrung im Application Management bzw. Betrieb komplexer IT Plattformen\n• Gute Kenntnisse in OpenShift, sowie praktische Erfahrung mit Oracle/SQL und Automatisierung/Scripting. Avaloq-Erfahrung ist von Vorteil\n• Erfahrung mit Monitoring- und Observability-Lösungen wie Elastic, Grafana oder Prometheus sowie Kenntnisse in Continuous Delivery, GitLab und CI/CD\nIhre Arbeitsweise:\n• Teamplayer mit hohem Qualitäts- und Verantwortungsbewusstsein sowie einer selbstständigen, strukturierten und lösungsorientierten Arbeitsweise\n• Ausgeprägte Eigeninitiative und Bereitschaft zur Übernahme von Verantwortung\nIhr Team:\nEs erwartet Sie ein motivierendes und spannendes Umfeld, in welchem Experten von der Entwicklung und dem Betrieb partnerschaftlich zusammenarbeiten. Sie sind Teil unseres zentralen IT Application Operations, welches sich freut, mit Ihnen die kommenden Herausforderungen anzugehen.\nIhre Perspektive bei uns:\nDie LLB bietet Ihnen die Chance, in einem innovativen und werteorientierten Umfeld zu arbeiten. Als Application Engineer eBanking gestalten Sie den stabilen und sicheren Betrieb unserer eBanking-Plattform aktiv mit und treiben deren technische Weiterentwicklung voran. Dabei wirken Sie insbesondere bei der Automatisierung von Betriebsprozessen, DevOps, CI/CD sowie Monitoring und Observability mit.\nSie sind dabei?\nNachfolgend finden Sie mehr zu uns als Arbeitgeberin und Chiara Kohler (+423 236 94 40) aus dem HR Team beantwortet gerne Ihre Fragen.\nJetzt online bewerben\nDie LLB als Arbeitgeberin\nUnsere Benefits\nIhre Ansprechpartner",
+        "en": "Application Engineer eBanking Operations\n80 - 100% ◆ Eschen (FL) oder Zürich ◆ w / m / d\nIhre Rolle:\n• Betrieb und Incident-Manangement (2nd Level Support) unserer 7x24h verfügbaren eBanking Plattform inklusive relevanter Umsysteme & Koordination 3rd Level Support\n• Weiterentwicklung der eBanking-Plattform mit Fokus auf Monitoring, Observability und Alerting sowie Vulnerability- und Zertifikatsmanagement\n• Automatisierung von Betriebs- und Deploymentprozessen, unter anderem mit GitLab und CI/CD-Pipelines\n• Planung, Koordination und Durchführung von Releases, Deployments und Hotfixes sowie Begleitung von Wartungsfenstern und Tests\n• Enge Zusammenarbeit mit internen Entwicklungs-, Infrastruktur- und Plattformteams sowie externen Partnern und Herstellern\nIhre Ausbildung und Erfahrung:\n• Abgeschlossene Informatikausbildung oder gleichwertige Qualifikation mit mehrjähriger Berufserfahrung im Application Management bzw. Betrieb komplexer IT Plattformen\n• Gute Kenntnisse in OpenShift, sowie praktische Erfahrung mit Oracle/SQL und Automatisierung/Scripting. Avaloq-Erfahrung ist von Vorteil\n• Erfahrung mit Monitoring- und Observability-Lösungen wie Elastic, Grafana oder Prometheus sowie Kenntnisse in Continuous Delivery, GitLab und CI/CD\nIhre Arbeitsweise:\n• Teamplayer mit hohem Qualitäts- und Verantwortungsbewusstsein sowie einer selbstständigen, strukturierten und lösungsorientierten Arbeitsweise\n• Ausgeprägte Eigeninitiative und Bereitschaft zur Übernahme von Verantwortung\nIhr Team:\nEs erwartet Sie ein motivierendes und spannendes Umfeld, in welchem Experten von der Entwicklung und dem Betrieb partnerschaftlich zusammenarbeiten. Sie sind Teil unseres zentralen IT Application Operations, welches sich freut, mit Ihnen die kommenden Herausforderungen anzugehen.\nIhre Perspektive bei uns:\nDie LLB bietet Ihnen die Chance, in einem innovativen und werteorientierten Umfeld zu arbeiten. Als Application Engineer eBanking gestalten Sie den stabilen und sicheren Betrieb unserer eBanking-Plattform aktiv mit und treiben deren technische Weiterentwicklung voran. Dabei wirken Sie insbesondere bei der Automatisierung von Betriebsprozessen, DevOps, CI/CD sowie Monitoring und Observability mit.\nSie sind dabei?\nNachfolgend finden Sie mehr zu uns als Arbeitgeberin und Chiara Kohler (+423 236 94 40) aus dem HR Team beantwortet gerne Ihre Fragen.\nJetzt online bewerben\nDie LLB als Arbeitgeberin\nUnsere Benefits\nIhre Ansprechpartner",
+        "fr": "Application Engineer eBanking Operations\n80 - 100% ◆ Eschen (FL) oder Zürich ◆ w / m / d\nIhre Rolle:\n• Betrieb und Incident-Manangement (2nd Level Support) unserer 7x24h verfügbaren eBanking Plattform inklusive relevanter Umsysteme & Koordination 3rd Level Support\n• Weiterentwicklung der eBanking-Plattform mit Fokus auf Monitoring, Observability und Alerting sowie Vulnerability- und Zertifikatsmanagement\n• Automatisierung von Betriebs- und Deploymentprozessen, unter anderem mit GitLab und CI/CD-Pipelines\n• Planung, Koordination und Durchführung von Releases, Deployments und Hotfixes sowie Begleitung von Wartungsfenstern und Tests\n• Enge Zusammenarbeit mit internen Entwicklungs-, Infrastruktur- und Plattformteams sowie externen Partnern und Herstellern\nIhre Ausbildung und Erfahrung:\n• Abgeschlossene Informatikausbildung oder gleichwertige Qualifikation mit mehrjähriger Berufserfahrung im Application Management bzw. Betrieb komplexer IT Plattformen\n• Gute Kenntnisse in OpenShift, sowie praktische Erfahrung mit Oracle/SQL und Automatisierung/Scripting. Avaloq-Erfahrung ist von Vorteil\n• Erfahrung mit Monitoring- und Observability-Lösungen wie Elastic, Grafana oder Prometheus sowie Kenntnisse in Continuous Delivery, GitLab und CI/CD\nIhre Arbeitsweise:\n• Teamplayer mit hohem Qualitäts- und Verantwortungsbewusstsein sowie einer selbstständigen, strukturierten und lösungsorientierten Arbeitsweise\n• Ausgeprägte Eigeninitiative und Bereitschaft zur Übernahme von Verantwortung\nIhr Team:\nEs erwartet Sie ein motivierendes und spannendes Umfeld, in welchem Experten von der Entwicklung und dem Betrieb partnerschaftlich zusammenarbeiten. Sie sind Teil unseres zentralen IT Application Operations, welches sich freut, mit Ihnen die kommenden Herausforderungen anzugehen.\nIhre Perspektive bei uns:\nDie LLB bietet Ihnen die Chance, in einem innovativen und werteorientierten Umfeld zu arbeiten. Als Application Engineer eBanking gestalten Sie den stabilen und sicheren Betrieb unserer eBanking-Plattform aktiv mit und treiben deren technische Weiterentwicklung voran. Dabei wirken Sie insbesondere bei der Automatisierung von Betriebsprozessen, DevOps, CI/CD sowie Monitoring und Observability mit.\nSie sind dabei?\nNachfolgend finden Sie mehr zu uns als Arbeitgeberin und Chiara Kohler (+423 236 94 40) aus dem HR Team beantwortet gerne Ihre Fragen.\nJetzt online bewerben\nDie LLB als Arbeitgeberin\nUnsere Benefits\nIhre Ansprechpartner"
+      },
+      "location": "Eschen (FL) oder Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2677.umantis.com/Vacancies/2033/Description/1",
+      "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T10:18:19.396Z",
+      "addressLocality": "Eschen (FL) oder Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2677.umantis.com/Vacancies/2033/Description/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Eschen (FL) oder Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-28T10:18:19.396Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-28T10:18:19.396Z"
     }
   ]
 }
