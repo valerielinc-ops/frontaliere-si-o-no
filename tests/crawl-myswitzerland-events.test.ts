@@ -27,7 +27,9 @@ import {
   selectMySwitzerlandIndexFallbackRecords,
   buildMySwitzerlandIndexFallbackEvents,
   retainGeoResolvedIndexFallbackEvents,
+  EVENTS_JSON_CEILING_BYTES,
   capMySwitzerlandIndexFallbackEvents,
+  newRowsFittingEventsJson,
   parseMySwitzerlandArgs,
   selectMySwitzerlandRecords,
   targetedMySwitzerlandResumeIndex,
@@ -1475,6 +1477,22 @@ describe('MySwitzerland index-only fallback', () => {
 
     expect(selected.events).toHaveLength(5000);
     expect(selected).toMatchObject({ eligibleNewCount: 5002, selectedNewCount: 5000, deferredNewCount: 2 });
+  });
+
+  it('stops new rows before events.json reaches the size GitHub rejects', () => {
+    expect(EVENTS_JSON_CEILING_BYTES).toBeLessThan(100_000_000);
+    expect(newRowsFittingEventsJson(54_600_000)).toBeGreaterThan(5000);
+    expect(newRowsFittingEventsJson(EVENTS_JSON_CEILING_BYTES - 3_000_000)).toBe(1000);
+    expect(newRowsFittingEventsJson(EVENTS_JSON_CEILING_BYTES)).toBe(0);
+    expect(newRowsFittingEventsJson(EVENTS_JSON_CEILING_BYTES + 1)).toBe(0);
+    expect(newRowsFittingEventsJson(undefined)).toBe(0);
+  });
+
+  it('keeps refreshing published rows when no new row fits', () => {
+    const published = { id: 'myswitzerland:published' };
+    const selected = capMySwitzerlandIndexFallbackEvents([{ id: 'myswitzerland:new' }, published], [published], 0);
+    expect(selected.events).toEqual([published]);
+    expect(selected.deferredNewCount).toBe(1);
   });
 
   it('keeps existing title, comune, and rich detail fields when index values are missing or generic', () => {

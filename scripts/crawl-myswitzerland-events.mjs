@@ -69,7 +69,7 @@ import { realpathSync } from 'node:fs';
  */
 
 import path from 'node:path';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import {
@@ -165,6 +165,12 @@ const configuredMaxNewPerRun = Number(process.env.MYSWITZERLAND_MAX_NEW_PER_RUN)
 const INDEX_MAX_NEW_PER_RUN = Number.isSafeInteger(configuredMaxNewPerRun) && configuredMaxNewPerRun > 0
   ? configuredMaxNewPerRun
   : Infinity;
+// data/events.json is one Git blob and GitHub rejects blobs of 100 MB: past
+// that the whole events workflow stops publishing. New index rows stop at the
+// ceiling below, whatever MYSWITZERLAND_MAX_NEW_PER_RUN says.
+export const EVENTS_JSON_CEILING_BYTES = 85_000_000;
+// Measured 2026-12-28: 2.75 kB per MySwitzerland row in data/events.json.
+export const EVENTS_JSON_BYTES_PER_NEW_ROW = 3_000;
 // Caps the locale-fallback translation pass that runs AFTER the visit loop.
 // RUN_BUDGET_MS never covered it, so the process routinely outlived its stated
 // budget by ~18min and was killed by crawl-events.yml's timeout-minutes before
@@ -523,6 +529,12 @@ export function retainGeoResolvedIndexFallbackEvents(events, existingEvents, geo
     return Number.isFinite(lat) && Number.isFinite(lng)
       && Object.hasOwn(geocodeCache, reverseGeocodeCacheKey(lat, lng));
   });
+}
+
+/** New rows that still fit in data/events.json; none when its size is unknown. */
+export function newRowsFittingEventsJson(publishedBytes) {
+  if (!Number.isFinite(publishedBytes)) return 0;
+  return Math.max(0, Math.floor((EVENTS_JSON_CEILING_BYTES - publishedBytes) / EVENTS_JSON_BYTES_PER_NEW_ROW));
 }
 
 /** Apply the temporary first-run cap only to new rows ready for publication. */
@@ -1392,7 +1404,16 @@ async function main() {
     const mappedBeforeGeoGate = events.length;
     events = retainGeoResolvedIndexFallbackEvents(events, existingSlice.events, geocodeCache);
     indexFallbackWaitingForGeo = mappedBeforeGeoGate - events.length;
-    const staged = capMySwitzerlandIndexFallbackEvents(events, existingSlice.events);
+    const publishedBytes = statSync(path.join(EVENTS_SLICE_DIR, '..', '..', 'events.json'), { throwIfNoEntry: false })?.size;
+    const fittingNewRows = newRowsFittingEventsJson(publishedBytes);
+    if (fittingNewRows < INDEX_MAX_NEW_PER_RUN) {
+      console.warn(`[myswitzerland] events.json is ${publishedBytes ?? 'missing'} bytes: at most ${fittingNewRows} new event(s) this run`);
+    }
+    const staged = capMySwitzerlandIndexFallbackEvents(
+      events,
+      existingSlice.events,
+      Math.min(INDEX_MAX_NEW_PER_RUN, fittingNewRows),
+    );
     events = staged.events;
     detailFailureIds.length = 0;
     detailFailureIds.push(...events.map((event) => event.id));
