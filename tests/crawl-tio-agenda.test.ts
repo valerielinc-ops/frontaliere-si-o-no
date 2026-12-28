@@ -8,7 +8,7 @@ import {
   resolveTioDates,
   scanTioDays,
   shouldRefreshTioDetail,
-  mergeTioObservedEvents,
+  selectTioDetailUpserts,
   mergeTioEventsById,
   parseTioEventIds,
   selectTioEventsByIds,
@@ -160,19 +160,25 @@ describe('Tio schedule and scan', () => {
       .toEqual({ startDate: '2026-05-30', endDate: '2026-12-30' });
   });
 
-  it('scans all 180 days and finds an event after a 30-day empty stretch', async () => {
-    let calls = 0;
+  it('stops at the 60th day when days 31–60 are empty and does not request day 61', async () => {
+    const requestedDays: string[] = [];
     const result = await scanTioDays(new Date('2026-12-27T00:00:00Z'), undefined, async (url) => {
-      calls += 1;
-      if (url.endsWith('/20270327')) {
-        return '<div class="agenda-event"><a href="/agenda/day/20270327/123"><span class="card-title">Mostra di prova</span></a></div>';
-      }
-      return '<main></main>';
+      const date = new URL(url).pathname.split('/').at(-1)!;
+      requestedDays.push(date);
+      const eventId = new Map([['20270125', '123'], ['20270225', '456']]).get(date);
+      return eventId
+        ? `<div class="agenda-event"><a href="/agenda/day/${date}/${eventId}"><span class="card-title">Mostra di prova</span></a></div>`
+        : '<main></main>';
     });
+    expect(requestedDays).toHaveLength(60);
+    expect(requestedDays.at(-1)).toBe('20270224');
+    expect(requestedDays).not.toContain('20270225');
+    expect(result.events.map(({ id }) => id)).toEqual(['tio-agenda:123']);
+  });
 
-    expect(calls).toBe(180);
-    expect(result.pagesOk).toBe(180);
-    expect(result.events).toMatchObject([{ id: 'tio-agenda:123', startDate: '2027-03-27' }]);
+  it('keeps a maximum horizon of 180 days when the empty-day stop never applies', async () => {
+    const result = await scanTioDays(new Date('2026-12-27'), undefined, async () => null);
+    expect(result.pagesFail).toBe(180);
   });
 
   it('refreshes a detail daily or weekly according to its known start date', () => {
@@ -182,38 +188,20 @@ describe('Tio schedule and scan', () => {
     expect(shouldRefreshTioDetail(event, { ...previous, startDate: '2027-01-17' }, '2026-12-27T08:00:00Z')).toBe(true);
   });
 
-  it('writes fresh day-list fields for non-due events without resetting the detail refresh clock', () => {
-    const previous = {
-      ...event,
-      title: 'Titolo precedente',
-      startDate: '2027-02-25',
-      description: 'Descrizione dettagliata conservata',
-      imageUrl: '/images/events/tio-agenda-123.jpg',
-      crawledAt: '2026-12-20T08:00:00Z',
-    };
-    const observed = {
-      ...event,
-      title: 'Titolo aggiornato',
-      startDate: '2027-02-26',
-      imageUrl: 'https://www.tio.ch/images/source.jpg',
-      crawledAt: '2026-12-28T08:00:00Z',
-    };
-    const [merged] = mergeTioObservedEvents([observed], [], new Map([[event.id, previous]]));
-
-    expect(merged).toMatchObject({
-      title: 'Titolo aggiornato',
-      startDate: '2027-02-26',
-      description: 'Descrizione dettagliata conservata',
-      imageUrl: '/images/events/tio-agenda-123.jpg',
-      crawledAt: previous.crawledAt,
-    });
-    expect(shouldRefreshTioDetail(merged, merged, '2026-12-28T08:00:00Z')).toBe(true);
-
-    const noPreviousImage = mergeTioObservedEvents(
-      [{ ...observed, id: 'tio-agenda:456' }],
-      [],
-      new Map([['tio-agenda:456', { id: 'tio-agenda:456', crawledAt: previous.crawledAt }]]),
-    )[0];
-    expect(noPreviousImage.imageUrl).toBeUndefined();
+  it('selects only a due event for detail upsert even when a skipped event has new listing dates', async () => {
+    const crawledAt = '2026-12-27T08:00:00Z';
+    const previous = { ...event, startDate: '2027-02-25', crawledAt: '2026-12-26T08:00:00Z' };
+    const skipped = { ...previous, startDate: '2027-02-26' };
+    const due = { ...event, id: 'tio-agenda:456' };
+    const archive = new Map([[previous.id, previous]]);
+    const detailUpserts = selectTioDetailUpserts([due, skipped], archive, crawledAt);
+    const requestedUrls: string[] = [];
+    const detailRows = await enrichEventsWithPrice(detailUpserts, async (url: string) => {
+      requestedUrls.push(url);
+      return range;
+    }, archive);
+    expect(requestedUrls).toEqual([due.url]);
+    expect(detailRows.map(({ id }) => id)).toEqual([due.id]);
+    expect(Reflect.get(detailRows, 'detailAttemptCount')).toBe(1);
   });
 });

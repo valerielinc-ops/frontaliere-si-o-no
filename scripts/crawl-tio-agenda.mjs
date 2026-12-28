@@ -75,6 +75,8 @@ const FETCH_TIMEOUT_MS = 20000;
 const POLITE_DELAY_MS = 1000;
 const DAY_MS = 86400000;
 const DEFAULT_DAYS = 180;
+const MIN_DAYS_BEFORE_EMPTY_STOP = 60;
+const EMPTY_DAYS_TO_STOP = 30;
 // Politeness delay between per-event flyer-image mirror fetches (a distinct
 // host, biglietteria.ch, from the tio.ch day pages above) — short since
 // mirrorEventImage is idempotent (skips the network call for any id already
@@ -371,26 +373,8 @@ export function shouldRefreshTioDetail(event, previous, crawledAt) {
   return !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= interval;
 }
 
-export function mergeTioObservedEvents(observedEvents, detailedEvents, existingById = new Map()) {
-  const detailedById = new Map(detailedEvents.map((event) => [event.id, event]));
-  return observedEvents.map((observed) => {
-    const previous = existingById.get(observed.id);
-    const detailed = detailedById.get(observed.id);
-    const merged = { ...(previous || {}), ...observed, ...(detailed || {}) };
-    // `crawledAt` also clocks detail refreshes. New listing fields must not
-    // postpone an event's next scheduled detail fetch.
-    if (!detailed) {
-      if (previous?.crawledAt !== undefined) merged.crawledAt = previous.crawledAt;
-      if (previous && Object.prototype.hasOwnProperty.call(previous, 'imageUrl')) {
-        merged.imageUrl = previous.imageUrl;
-      } else {
-        // A non-due listing image is still a source URL. Keep the existing
-        // mirrored asset, or omit it until this event's detail refresh.
-        delete merged.imageUrl;
-      }
-    }
-    return merged;
-  });
+export function selectTioDetailUpserts(events, existingById, crawledAt) {
+  return events.filter((event) => shouldRefreshTioDetail(event, existingById.get(event.id), crawledAt));
 }
 
 /**
@@ -643,21 +627,25 @@ export async function scanTioDays(today, days = DEFAULT_DAYS, fetchFn = fetchHtm
   const byId = new Map();
   let pagesOk = 0;
   let pagesFail = 0;
-  for (let i = 0; i < days; i += 1) {
-    if (i > 0 && fetchFn === fetchHtml) await sleep(POLITE_DELAY_MS);
-    const compact = compactDay(new Date(today.getTime() + i * DAY_MS));
+  let consecutiveEmptyDays = 0;
+  for (let dayNumber = 1; dayNumber <= days; dayNumber += 1) {
+    if (dayNumber > 1 && fetchFn === fetchHtml) await sleep(POLITE_DELAY_MS);
+    const compact = compactDay(new Date(today.getTime() + (dayNumber - 1) * DAY_MS));
     const html = await fetchFn(DAY_URL(compact));
     if (!html) {
       pagesFail += 1;
+      consecutiveEmptyDays = 0;
       continue;
     }
     pagesOk += 1;
     const events = parseDayHtml(html, compact);
+    consecutiveEmptyDays = events.length ? 0 : consecutiveEmptyDays + 1;
     for (const event of events) {
       const existing = byId.get(event.id);
       if (existing) existing.endDate = event.startDate;
       else byId.set(event.id, event);
     }
+    if (dayNumber >= MIN_DAYS_BEFORE_EMPTY_STOP && consecutiveEmptyDays >= EMPTY_DAYS_TO_STOP) break;
   }
   return { events: [...byId.values()], pagesOk, pagesFail };
 }
@@ -719,15 +707,15 @@ async function main() {
   // `enrichEventsWithPrice` above.
   const dueEvents = requestedIds.length
     ? events
-    : events.filter((event) => shouldRefreshTioDetail(event, existingById.get(event.id), crawledAt));
-  if (dueEvents.length && !requestedIds.length) await sleep(POLITE_DELAY_MS);
-  const pricedEvents = dueEvents.length
-    ? await enrichEventsWithPrice(dueEvents, undefined, existingById)
-    : [];
+    : selectTioDetailUpserts(events, existingById, crawledAt);
+  if (!dueEvents.length) {
+    console.log('[tio-agenda] no details due; existing slice left untouched');
+    return;
+  }
+  if (!requestedIds.length) await sleep(POLITE_DELAY_MS);
+  const pricedEvents = await enrichEventsWithPrice(dueEvents, undefined, existingById);
   const detailFailureIds = pricedEvents.detailFailureIds || [];
-  const detailAttemptCount = pricedEvents.detailAttemptCount ?? 0;
-  const mirroredDueEvents = await mirrorEventImages(pricedEvents);
-  const scannedEventsWithDetails = mergeTioObservedEvents(events, mirroredDueEvents, existingById);
+  const detailAttemptCount = pricedEvents.detailAttemptCount;
   const withPrice = pricedEvents.filter((e) => e.price).length;
   const withDescription = pricedEvents.filter((e) => e.description).length;
   const withAddress = pricedEvents.filter((e) => e.address).length;
@@ -736,9 +724,7 @@ async function main() {
       `address ${withAddress}/${dueEvents.length}, price ${withPrice}/${dueEvents.length}`,
   );
 
-  // Due detail rows were mirrored above. Non-due observations retain their
-  // previous site-local image URL and never publish a raw source image URL.
-  const mirroredEvents = scannedEventsWithDetails;
+  const mirroredEvents = await mirrorEventImages(pricedEvents);
 
   // Geo + title-translation enrichment (tio-agenda cards carry neither, see
   // enrichEventsWithGeo/enrichEventsWithTranslations above) — disk-cached so
@@ -762,14 +748,14 @@ async function main() {
     return;
   }
 
-  let eventsToWrite = translatedEvents;
+  let eventUpserts = translatedEvents;
   if (requestedIds.length) {
     const update = mergeTioEventsById(existingTioEvents, translatedEvents);
     if (!update.changedEvents.length) {
       console.log('[tio-agenda] targeted refresh unchanged; source slice and shared caches left untouched');
       return;
     }
-    eventsToWrite = update.changedEvents;
+    eventUpserts = update.changedEvents;
   }
 
   // Targeted historical refreshes update only the event slice. Their shared
@@ -791,13 +777,15 @@ async function main() {
     sourceKey: SOURCE.key,
     sourceName: SOURCE.label,
     canton: SOURCE.canton,
-    freshEvents: eventsToWrite,
+    // The checkpoint carries over skipped rows. Calendar observations never
+    // become upserts or tombstones without a detail refresh.
+    freshEvents: eventUpserts,
     goneIds: [],
     crawledAt,
     detailFailureIds,
     detailAttemptCount,
   });
-  console.log(`[tio-agenda] merged ${eventsToWrite.length} events → ${total} total in ${path.relative(process.cwd(), slicePath)}`);
+  console.log(`[tio-agenda] merged ${eventUpserts.length} events → ${total} total in ${path.relative(process.cwd(), slicePath)}`);
 }
 
 // Only crawl when invoked directly (`node scripts/crawl-tio-agenda.mjs`), so
