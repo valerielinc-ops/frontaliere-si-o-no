@@ -1,7 +1,7 @@
 {
   "key": "unidistance-ch",
   "label": "UniDistance Suisse",
-  "generatedAt": "2026-12-27T11:05:11.660Z",
+  "generatedAt": "2026-12-27T22:18:56.025Z",
   "total": 3,
   "discovered": 4,
   "parsed": 3,
@@ -56,10 +56,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 17923,
-  "avgDurationMs": 17923,
+  "durationMs": 16036,
+  "avgDurationMs": 16036,
   "durationHistory": [
-    17923
+    16036
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -77,7 +77,7 @@
       "url": "https://fernuni.ch/jobs/mehr/faculty-manager-geschichte-befristet",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T11:04:58.819Z",
+      "crawledAt": "2026-12-27T22:18:45.390Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
       "salaryMax": 54600,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T11:04:58.819Z",
+      "validThrough": "2027-02-07T22:18:45.390Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -122,7 +122,7 @@
       "url": "https://fernuni.ch/jobs/mehr/3-doktorandinnen-in-geschichte",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T11:04:58.818Z",
+      "crawledAt": "2026-12-27T22:18:45.387Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -145,7 +145,7 @@
       "salaryMax": 91000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:04:58.818Z",
+      "validThrough": "2027-03-15T22:18:45.387Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -167,7 +167,7 @@
       "url": "https://fernuni.ch/jobs/mehr/lehr-forschungsassistent-staats-verwaltungsrecht",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T11:04:58.816Z",
+      "crawledAt": "2026-12-27T22:18:45.385Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -190,7 +190,7 @@
       "salaryMax": 91000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T11:04:58.816Z",
+      "validThrough": "2027-03-22T22:18:45.385Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -201,5 +201,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
 }

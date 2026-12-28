@@ -22,7 +22,8 @@ describe('house campaign bootstrap entitlement updates', () => {
     const appAuthorityImport = entry.indexOf("const { captureStaticHead }");
     const rootRender = entry.indexOf('root.render(');
     const appFirstPaint = entry.indexOf('await waitForFirstPaint();', rootRender);
-    const loadingShellRemoval = entry.indexOf('loadingShell.remove()', recoveryImport);
+    const loadingShellLookup = entry.indexOf("const loadingShell = document.getElementById('loading-shell')");
+    const loadingShellRemoval = entry.indexOf('loadingShell.remove()', loadingShellLookup);
 
     expect(retryHandler).toBeGreaterThanOrEqual(0);
     expect(recoveryImport).toBeGreaterThan(retryHandler);
@@ -30,7 +31,8 @@ describe('house campaign bootstrap entitlement updates', () => {
     expect(rootRender).toBeGreaterThan(appAuthorityImport);
     expect(appFirstPaint).toBeGreaterThan(rootRender);
     expect(recoveryImport).toBeGreaterThan(appFirstPaint);
-    expect(recoveryImport).toBeLessThan(loadingShellRemoval);
+    expect(recoveryImport).toBeLessThan(loadingShellLookup);
+    expect(loadingShellRemoval).toBeGreaterThan(loadingShellLookup);
     expect(entry.slice(recoveryImport, loadingShellRemoval)).toContain(
       '.then(({ startAdRecovery }) => startAdRecovery())',
     );

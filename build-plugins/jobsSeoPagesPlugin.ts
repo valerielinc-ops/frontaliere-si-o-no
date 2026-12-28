@@ -556,6 +556,8 @@ import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRow
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
 import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
+import { freshLinksPercent, rotationLinksPercent } from './shared/freshLinksExperiment.mjs';
+import { renderFreshJobsBlock, selectFreshJobLinks, selectRotationJobLinks } from './shared/freshJobsBlock';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
@@ -4235,6 +4237,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    ? href
    : null;
  };
+ const hubLinksNowMs = Date.now();
+ const hubFreshLinksPercent = freshLinksPercent();
+ const hubRotationLinksPercent = rotationLinksPercent();
  // Ticino hub data area. /cerca-lavoro-ticino/ (+ locale twins) is emitted by
  // staticPagesPlugin, which has no view of the active-detail registry above,
  // so its HTML linked zero job details. Render the stat tiles + 12 latest
@@ -4258,12 +4263,45 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
     const href = activeCanonicalJobHref(job, locale);
     if (href) linkable.push({ job, href });
    }
+   const freshCandidatePool = visibleIds
+    ? filterFastLaneHubInventory(tiPool, visibleIds)
+    : tiPool;
+   const featuredLinks = linkable.map(({ job, href }) => ({ job, href, id: stableJobId(job) }));
+   const freshLinks = selectFreshJobLinks({
+    jobs: freshCandidatePool,
+    locale,
+    canton: 'TI',
+    percent: hubFreshLinksPercent,
+    nowMs: hubLinksNowMs,
+    excludeIds: new Set(featuredLinks.map(({ id }) => id)),
+    excludeHrefs: new Set(featuredLinks.map(({ href }) => href)),
+    hrefFor: (job) => activeCanonicalJobHref(job, locale),
+   });
+   const openLinks = selectRotationJobLinks({
+    jobs: freshCandidatePool,
+    locale,
+    canton: 'TI',
+    percent: hubRotationLinksPercent,
+    nowMs: hubLinksNowMs,
+    excludeIds: new Set([...featuredLinks, ...freshLinks].map(({ id }) => id)),
+    excludeHrefs: new Set([...featuredLinks, ...freshLinks].map(({ href }) => href)),
+    hrefFor: (job) => activeCanonicalJobHref(job, locale),
+   });
+   const freshHtml = renderFreshJobsBlock({
+    locale,
+    baseUrl: BASE_URL,
+    freshJobs: freshLinks,
+    openJobs: openLinks,
+    featuredJobs: featuredLinks,
+    includeItemList: locale === 'it',
+   });
    const tiSectionPath = withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, 'TI')}`.replace(/\/+/g, '/'));
    const tiFacts = hubJobFacts(tiPool, locale);
    tiBlocks[locale] = renderTiHubLatestJobsBlock({
     locale,
     jobs: linkable,
     cardsHtml: renderJobCardsWithInfeedAds({ locale, canton: 'TI', jobs: linkable }),
+    freshHtml,
     // The tile names the same employer, with the same count, as the answer above it.
     stats: { ...tiStats, topEmployer: tiFacts.employers[0] ?? tiStats.topEmployer },
     todayHref: `${tiSectionPath}${getJobTodayLandingSlug(locale, 'TI')}/`,
@@ -7032,11 +7070,13 @@ ${companyFollowHtml}
      addressLocality?: string;
      companyDomain?: string;
      url?: string;
+     applicationDeadline?: string;
      id?: string;
      slug?: string;
      category?: string;
    }>,
    locale: JobCardLocale = 'it',
+   withDeadline = false,
  ) => {
    if (items.length === 0) {
      return '<p class="s-heE-6f">—</p>';
@@ -7064,7 +7104,11 @@ ${companyFollowHtml}
          companyDomain: item.companyDomain,
          url: item.url,
        };
-       return { job, href: item.href };
+       return {
+         job,
+         href: item.href,
+         ...(withDeadline ? { applicationDeadline: item.applicationDeadline } : {}),
+       };
      }),
      { locale },
    );
@@ -7686,11 +7730,11 @@ ${staticAnalyticsHtml}
  <h2 class="s-CqexyJ">${esc(model.feed.label)}</h2>
  <a class="s-YszcPD" href="${sectionRootUrl}">${esc(model.openAllLabel)}</a>
  </div>
- ${renderJobList(model.feed.jobs)}
+ ${renderJobList(model.feed.jobs, locale, true)}
  </section>
  ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
- ${renderJobList(model.latestJobs)}
+ ${renderJobList(model.latestJobs, locale, true)}
  </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
@@ -13035,6 +13079,38 @@ ${staticAnalyticsHtml}
        jobs: linkableCantonJobs as Array<{ job: JobCardJob; href: string }>,
        adExperimentActive: STATIC_INFEED_AD_EXPERIMENT_ACTIVE,
      });
+     const featuredLinks = linkableCantonJobs.map(({ job, href }) => ({ job, href, id: stableJobId(job) }));
+     const freshLinks = entry.key === AGGREGATE_KEY
+      ? []
+      : selectFreshJobLinks({
+        jobs: cantonJobsAll,
+        locale: entry.locale,
+        canton: entry.key,
+        percent: hubFreshLinksPercent,
+        nowMs: hubLinksNowMs,
+        excludeIds: new Set(featuredLinks.map(({ id }) => id)),
+        excludeHrefs: new Set(featuredLinks.map(({ href }) => href)),
+        hrefFor: (job) => activeCanonicalJobHref(job, entry.locale),
+       });
+     const openLinks = entry.key === AGGREGATE_KEY
+      ? []
+      : selectRotationJobLinks({
+        jobs: cantonJobsAll,
+        locale: entry.locale,
+        canton: entry.key,
+        percent: hubRotationLinksPercent,
+        nowMs: hubLinksNowMs,
+        excludeIds: new Set([...featuredLinks, ...freshLinks].map(({ id }) => id)),
+        excludeHrefs: new Set([...featuredLinks, ...freshLinks].map(({ href }) => href)),
+        hrefFor: (job) => activeCanonicalJobHref(job, entry.locale),
+       });
+     const freshJobsHtml = renderFreshJobsBlock({
+      locale: entry.locale,
+      baseUrl: BASE_URL,
+      freshJobs: freshLinks,
+      openJobs: openLinks,
+      featuredJobs: featuredLinks,
+     });
 
      // buildSeoPageHtml already emits the crawler-facing outer
      // `<main class="seo-static-content">` sibling of `<div id="root">`.
@@ -13525,6 +13601,7 @@ ${staticAnalyticsHtml}
        subPageNav,
        cantonListSection,
        listingGrid,
+       freshJobsHtml,
        // The hub's pages people search for, filled by hubDemandLinksPlugin.
        HUB_DEMAND_LINKS_SLOT,
        // BFS-depth closure — link Phase 8a sub-pages from the canton hub

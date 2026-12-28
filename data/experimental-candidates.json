@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T01:41:04.335Z",
+  "generatedAt": "2026-12-28T01:59:46.512Z",
   "sources": {
     "redditTicino": {
       "ok": false,
@@ -23,7 +23,7 @@
     },
     "googleNewsRss": {
       "ok": true,
-      "candidates": 222
+      "candidates": 217
     }
   },
   "candidates": [
@@ -70,27 +70,6 @@
       "totalScore": 0.35
     },
     {
-      "id": "bbbc1da1",
-      "keyword": "Frontalieri, richieste anomale dell'Agenzia delle Entrate. Consigliere Parodi segnala un errore: \"Importi non dovuti\" - Riviera Time",
-      "normalizedKeyword": "frontalieri, richieste anomale dell'agenzia delle entrate. consigliere parodi segnala un errore: \"importi non dovuti\" - riviera time",
-      "angle": null,
-      "locale": "it",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "Agenzia delle Entrate frontalieri dichiarazione redditi",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNOV9hQ3R4SVEtaEhWb2d5cGQzOUxPSUlBSGF2ak15am45a1RUYnRPOFRoZGYwZHU5N2JlVWRDSktmVHlBZF9iLVJCeEtrcHpXRnZBRUVmdVp6UjRNb2lwTXY5X0dEOTJyYmhIVWhwNzBaRktHZDYwNmpuY3JfU1VPMjJkd3E1LVdJZGIxZG9tekRkZjBhN2Jib1V2N0RGRTd4SGZ2b3d4TjNlek5ERFRFclEzN3NfX0R0WU5OX21tYzRlcXl4QU9sOWRYN1hnaDJtVDdST0xSR1k?oc=5",
-        "googleNewsRssPubDate": "Wed, 25 Mar 2026 07:00:00 GMT",
-        "googleNewsRssSource": "Riviera Time",
-        "googleNewsRssSourceUrl": "https://www.rivieratime.news"
-      },
-      "rationale": "Google News RSS seed \"Agenzia delle Entrate frontalieri dichiarazione redditi\" — Riviera Time",
-      "demandScore": 0,
-      "noveltyScore": 0.875,
-      "totalScore": 0.35
-    },
-    {
       "id": "16cc8203",
       "keyword": "Regio Insubrica: la Lombardia e i Comuni lombardi protagonisti della cooperazione transfrontaliera - Anci Lombardia",
       "normalizedKeyword": "regio insubrica: la lombardia e i comuni lombardi protagonisti della cooperazione transfrontaliera - anci lombardia",
@@ -112,27 +91,6 @@
       "totalScore": 0.347
     },
     {
-      "id": "25798e78",
-      "keyword": "Gli autovelox ticinesi decuplicano gli introiti: italiano il 60% dei multati - Corriere Milano",
-      "normalizedKeyword": "gli autovelox ticinesi decuplicano gli introiti: italiano il 60% dei multati - corriere milano",
-      "angle": null,
-      "locale": "it",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "frontalieri Chiasso permesso lavoro",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNdllEWjU2QlJycU5jRnp0NExzcXZ0UDFKdkpXTWFWY3VFSTl6RTRtdFZpYzFOSzhXaEdaLTg5Z0tFazRmWnFtZEFPSXFiZXJWOWRDUFdpV3l3eDJMaklOdXpWejlYc3g4RG5CYVR4N3J4MHdkekdnaVpMcEZvN0ZtNlpCSHdESWpVS2N4NVdrczg5dk9hWE9zUnFKNXl3QzBkcENyVl9tNWtzTWphYkJQNDBXd0YyMlpySmJwYmt6UG51dGdiT3pNeER1RDI2ZmZBeEtDaHYwN0tqV29LVTRxcGNwOWdlc2lqVGlRaVZLVVA1MVhFYjRfZllRQVU1dw?oc=5",
-        "googleNewsRssPubDate": "Thu, 20 Apr 2017 07:00:00 GMT",
-        "googleNewsRssSource": "Corriere Milano",
-        "googleNewsRssSourceUrl": "http://milano.corriere.it"
-      },
-      "rationale": "Google News RSS seed \"frontalieri Chiasso permesso lavoro\" — Corriere Milano",
-      "demandScore": 0,
-      "noveltyScore": 0.857,
-      "totalScore": 0.343
-    },
-    {
       "id": "96755046",
       "keyword": "Riforma pensioni 2027 | Le novità per gli assegni di invalidità civile (ultime notizie 24 dicembre) - IlSussidiario.net",
       "normalizedKeyword": "riforma pensioni 2027 | le novita per gli assegni di invalidita civile (ultime notizie 24 dicembre) - ilsussidiario.net",
@@ -142,13 +100,13 @@
         "googleNewsRss"
       ],
       "demandSignals": {
-        "googleNewsRssSeed": "matrimonio frontalieri Svizzera Italia fiscale",
+        "googleNewsRssSeed": "INPS pensione frontalieri Svizzera Italia",
         "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQQnJ3ekJjVGt0QV9XZFNucjdkMHFmaUxXeVRIZFE4YUljX0l3Q2dvQnc1NXNJTmhNcWNUejN0UkNsMUE0cEZGbEF6a2VDcWh4RG1jMno2aTZJZWhQUU9mei1Oa1RQUUZUTmpicWhPdFR1Z0dQSTVUdUQ2QTRkMWt4MlJ6RF9tSEdSZi1XU1ZRV0tuNWRqcU5jRE94TGw4SUJVM1EzYnhCMURnVzlEU1U2NXBOdHN0WS1rZXpvUWZxNXBTc1lYUXRkcE9ocmt3eFQzb0JpS0Nn0gHbAUFVX3lxTFBIeE0tMTRjN0d1V0FJbWVSWnQ5RWloMzRFQkpOczVvbmJUNUJUb2Q5ZEJ3VjRxWi1ITVFNOXJ1MGRWbjFBUXRzd0x2U1VyOHgxUlg4NjB1Z1RSTWxlU3MwTTFOM3JMWjkwTXlvUTFEQ0FkZFgxRjJiN2VnUGpxRk5pZGpZMlN2MThtNXFFQlhXQnExWHJ3RGZ3R3RNM1BDX3RjZ2lxOTBNWmVQbklGdHMxbFhKTkVGQmxHLVdoQjhzU2JtMlBGYnV2emxfVUtwdDRtV0V6MlVPZ2RIQQ?oc=5",
         "googleNewsRssPubDate": "Thu, 24 Dec 2026 04:48:52 GMT",
         "googleNewsRssSource": "IlSussidiario.net",
         "googleNewsRssSourceUrl": "https://www.ilsussidiario.net"
       },
-      "rationale": "Google News RSS seed \"matrimonio frontalieri Svizzera Italia fiscale\" — IlSussidiario.net",
+      "rationale": "Google News RSS seed \"INPS pensione frontalieri Svizzera Italia\" — IlSussidiario.net",
       "demandScore": 0,
       "noveltyScore": 0.857,
       "totalScore": 0.343
@@ -173,27 +131,6 @@
       "demandScore": 0,
       "noveltyScore": 0.85,
       "totalScore": 0.34
-    },
-    {
-      "id": "739dad77",
-      "keyword": "Panne in dogana e code sulla Mendrisio-Stabio - TVS tvsvizzera.it",
-      "normalizedKeyword": "panne in dogana e code sulla mendrisio-stabio - tvs tvsvizzera.it",
-      "angle": null,
-      "locale": "it",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "matrimonio frontalieri Svizzera Italia fiscale",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPNGVWRzJkekFlSmxuZk5oOXlyYzRsbUM3NG82T0dIWndmNnhZWFNyMW5mc3lhbFhBUG93SEctdUNOMzRjUUdxR0VwSnhFSGtuZGZHQ0RQOS0tdjUzYnRhUmotYmFCeWR5OFF0bjFYeWFLbE9fQzZnMzVLRXhNcTRhdDJrWUJlU2dDMWZpYmVFWkhSbjBQSjBIdzlYenRRaVk?oc=5",
-        "googleNewsRssPubDate": "Thu, 27 Oct 2016 07:00:00 GMT",
-        "googleNewsRssSource": "TVS tvsvizzera.it",
-        "googleNewsRssSourceUrl": "https://www.tvsvizzera.it"
-      },
-      "rationale": "Google News RSS seed \"matrimonio frontalieri Svizzera Italia fiscale\" — TVS tvsvizzera.it",
-      "demandScore": 0,
-      "noveltyScore": 0.846,
-      "totalScore": 0.338
     },
     {
       "id": "2396e7b1",
@@ -322,27 +259,6 @@
       "totalScore": 0.33
     },
     {
-      "id": "abc65ed7",
-      "keyword": "Assegno di frontiera, è legge: 26 milioni di euro nel 2026 per gli stipendi nelle province di Varese, Como e Sondrio - MoneyMag.ch",
-      "normalizedKeyword": "assegno di frontiera, e legge: 26 milioni di euro nel 2026 per gli stipendi nelle province di varese, como e sondrio - moneymag.ch",
-      "angle": null,
-      "locale": "it",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "busta paga frontalieri Ticino",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQYWd6SElzT3d3MDRBS1A3TW5NTmpzelJWZURvNGFRdExvNEY2YUhKV2pRN3ZOa0NCM25PamsyeklEN1hiOUV2b1hWcjdodWl6NTRId0hPMjlieHhDME5KWkdkRWFKLW1IdEdWNjhBLXNEa2NCZkowLVZSMi1wTTlENlJvd1dxREQ2cEE?oc=5",
-        "googleNewsRssPubDate": "Wed, 18 Nov 2026 08:00:00 GMT",
-        "googleNewsRssSource": "MoneyMag.ch",
-        "googleNewsRssSourceUrl": "https://www.moneymag.ch"
-      },
-      "rationale": "Google News RSS seed \"busta paga frontalieri Ticino\" — MoneyMag.ch",
-      "demandScore": 0,
-      "noveltyScore": 0.818,
-      "totalScore": 0.327
-    },
-    {
       "id": "7c7dd2f7",
       "keyword": "Commercialisti, esordio da tutto esaurito per l’Anc Varese: riflettori sul fisco dei frontalieri - La Prealpina",
       "normalizedKeyword": "commercialisti, esordio da tutto esaurito per l’anc varese: riflettori sul fisco dei frontalieri - la prealpina",
@@ -383,6 +299,27 @@
       "demandScore": 0,
       "noveltyScore": 0.818,
       "totalScore": 0.327
+    },
+    {
+      "id": "a44210fd",
+      "keyword": "È Natale, sembra primavera: oltre 20 gradi in Ticino - TVS tvsvizzera.it",
+      "normalizedKeyword": "e natale, sembra primavera: oltre 20 gradi in ticino - tvs tvsvizzera.it",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "secondo pilastro frontalieri Svizzera",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQUp5QWNyQkUwaG5uRVRyQXQwNjgwbTRaOFVaNjFYQWpnS1ZwQnQ3LV9Ub2NYTTg5M05LbTAyTVFDQ3ZsWDNlb2FOSTJBNlpHUDRIVmtvLUhnaUV5cFZvOFY4TFkta1gwTWtlSi1jOHFJZjVnUFItVWlnWlVsWGRRRndMRnJxR1JrVlpxMGdNbWtvSUpHZk5BUzUtckU1ems2QlE?oc=5",
+        "googleNewsRssPubDate": "Fri, 25 Dec 2026 15:16:30 GMT",
+        "googleNewsRssSource": "TVS tvsvizzera.it",
+        "googleNewsRssSourceUrl": "https://www.tvsvizzera.it"
+      },
+      "rationale": "Google News RSS seed \"secondo pilastro frontalieri Svizzera\" — TVS tvsvizzera.it",
+      "demandScore": 0,
+      "noveltyScore": 0.813,
+      "totalScore": 0.325
     },
     {
       "id": "f63618c5",
@@ -427,27 +364,6 @@
       "totalScore": 0.324
     },
     {
-      "id": "13d9e267",
-      "keyword": "Frontalieri, dopo lo sblocco dei ristorni il solito attacco: \"Boccaloni allo sbaraglio, l'assurda calata di braghe\" - ComoZero",
-      "normalizedKeyword": "frontalieri, dopo lo sblocco dei ristorni il solito attacco: \"boccaloni allo sbaraglio, l'assurda calata di braghe\" - comozero",
-      "angle": null,
-      "locale": "it",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "ristorni frontalieri Ticino",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMW1LX294d3NEWmJEZzFWMHR5RDRpby1LeXN2SW5MUnpoVXBGZE8yTHV1V0I2cHc5RGhyUlE2eEdiSTdQNFRROGlCTU5kZlB4QmQ5X0xZdzNwcnBJUUpNWEs2WDhQY01mNVdQcDBadElObmx3eU1BZTQwT0ZBRnBZRmVoSmhidDIwSXB1dmtxak1SQlZocEpmclVTUDlpRHNhUE9acXBCUWVhdndmQTBGSzNWLW9FTzlFTFh0TjlQbzVrbzhQZ0RxYkx0U0RJSjc2UEFmeWtRNA?oc=5",
-        "googleNewsRssPubDate": "Sun, 20 Dec 2026 15:27:37 GMT",
-        "googleNewsRssSource": "ComoZero",
-        "googleNewsRssSourceUrl": "https://comozero.it"
-      },
-      "rationale": "Google News RSS seed \"ristorni frontalieri Ticino\" — ComoZero",
-      "demandScore": 0,
-      "noveltyScore": 0.81,
-      "totalScore": 0.324
-    },
-    {
       "id": "60a855e2",
       "keyword": "Svizzera, aumenta il salario minimo per migliaia di lavoratori (frontalieri inclusi): le cifre e quanto si guadagna - ComoZero",
       "normalizedKeyword": "svizzera, aumenta il salario minimo per migliaia di lavoratori (frontalieri inclusi): le cifre e quanto si guadagna - comozero",
@@ -464,27 +380,6 @@
         "googleNewsRssSourceUrl": "https://comozero.it"
       },
       "rationale": "Google News RSS seed \"salari frontalieri Ticino\" — ComoZero",
-      "demandScore": 0,
-      "noveltyScore": 0.81,
-      "totalScore": 0.324
-    },
-    {
-      "id": "f0c4f0c6",
-      "keyword": "Vecchi frontalieri, succede l'inaspettato e scoppia la tensione: allarme Irpef, trasmessi per la prima volta quei dati - ComoZero",
-      "normalizedKeyword": "vecchi frontalieri, succede l'inaspettato e scoppia la tensione: allarme irpef, trasmessi per la prima volta quei dati - comozero",
-      "angle": null,
-      "locale": "it",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "Agenzia delle Entrate frontalieri dichiarazione redditi",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOLWtDMVRJWE1TenZ5ZTZEREtsQ0F2RVpQemJTY2d2MFVqYlhKSWJOa3dVMWUyOEtCME1kNkF1S3FfZTR1RUExaFcydW1Ib2FiM2NOMkkwRDZWQy0wSzZ6UlZuN3RyaHBuZkxxTV9qOU5icURFMW9WT0lhN3FPQXRHMjQ0Q2RJTXFYY2JLczJ3?oc=5",
-        "googleNewsRssPubDate": "Tue, 23 Jun 2026 07:00:00 GMT",
-        "googleNewsRssSource": "ComoZero",
-        "googleNewsRssSourceUrl": "https://comozero.it"
-      },
-      "rationale": "Google News RSS seed \"Agenzia delle Entrate frontalieri dichiarazione redditi\" — ComoZero",
       "demandScore": 0,
       "noveltyScore": 0.81,
       "totalScore": 0.324
@@ -548,27 +443,6 @@
         "googleNewsRssSourceUrl": "https://www.prealpina.it"
       },
       "rationale": "Google News RSS seed \"busta paga frontalieri Ticino\" — La Prealpina",
-      "demandScore": 0,
-      "noveltyScore": 0.8,
-      "totalScore": 0.32
-    },
-    {
-      "id": "ccf5766d",
-      "keyword": "Effetti delle deduzioni SMAC per i lavoratori frontalieri con la dichiarazione dei redditi in Italia per il 2025: pubblichiamo le nostre simulazioni - San Marino Rtv",
-      "normalizedKeyword": "effetti delle deduzioni smac per i lavoratori frontalieri con la dichiarazione dei redditi in italia per il 2025: pubblichiamo le nostre simulazioni - san marino rtv",
-      "angle": null,
-      "locale": "it",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "Agenzia delle Entrate frontalieri dichiarazione redditi",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPZGNCNF80YmZ2bWJweGpsQ29rUzNsc1V1eHp4SzRCRXpaR0dJUkpHT2FKSDZWbFpzRnBPSy1oZEtWMWFqMzN4cV9IejhnSEJIWjltY3ZvQVJkUnp6UnpVbmRLTEc5ajgwUkE0T3Y3TmRaS2pBbWE3S2kyMXo2Vl92c3BQN0tqS3Rjc3E3a1VEZ1cyWXl3dEdELXdSRUlVbzJLX3VWYjdRcEZ2VUNXbTQzRWk4WVBVOXdzQ0hLVVgyMFZHYzJ3bl9CR0p0MFVUanc5YnQ3N19YTzNEbl81WkxtTVB5R1RjdU5FM0dxMFkzUGFDaXl5YUlWMnpIVTFEQlM1WXhocFFrLUxBLXl5Q2xzbHZqUTlOM0RXYm1mMDk2MUpzX0praGQ0SUl3?oc=5",
-        "googleNewsRssPubDate": "Thu, 11 Jun 2026 07:00:00 GMT",
-        "googleNewsRssSource": "San Marino Rtv",
-        "googleNewsRssSourceUrl": "https://www.sanmarinortv.sm"
-      },
-      "rationale": "Google News RSS seed \"Agenzia delle Entrate frontalieri dichiarazione redditi\" — San Marino Rtv",
       "demandScore": 0,
       "noveltyScore": 0.8,
       "totalScore": 0.32
@@ -784,27 +658,6 @@
       "totalScore": 0.316
     },
     {
-      "id": "daf352ec",
-      "keyword": "Frontalieri, la Lombardia va avanti sulla tassa sanitaria, ma promette sconti - TVS tvsvizzera.it",
-      "normalizedKeyword": "frontalieri, la lombardia va avanti sulla tassa sanitaria, ma promette sconti - tvs tvsvizzera.it",
-      "angle": null,
-      "locale": "fr",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "matrimonio frontalieri Svizzera Italia fiscale",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQOW1FRDdOaVpicGo1T25NOVl2T3dYZWNpYndPZUJkcFBJM1B1SXlCaEhicENJdlc5QnAzczNIQ0g5VmFKbzRVTFpVN211TmZvc1M3Ukp6NGlfWjlRbnJhSUR6MXhqZ0djdy1ZTDlSb3N1WDRkbjhDRkRiSUtNU1N2OXE0OUt1NGhaa2JIOGRuV0tBOUozR2xxb1E3R2hVRFpjOFA0M3lCR0VWTHBhQmktZWNxeHY5MmtQVU9HMlBIR28wdnU1eGp2MjJRNUpmY29JMEFGWW13?oc=5",
-        "googleNewsRssPubDate": "Wed, 29 Apr 2026 07:00:00 GMT",
-        "googleNewsRssSource": "TVS tvsvizzera.it",
-        "googleNewsRssSourceUrl": "https://www.tvsvizzera.it"
-      },
-      "rationale": "Google News RSS seed \"matrimonio frontalieri Svizzera Italia fiscale\" — TVS tvsvizzera.it",
-      "demandScore": 0,
-      "noveltyScore": 0.789,
-      "totalScore": 0.316
-    },
-    {
       "id": "7fd575a5",
       "keyword": "Frontalieri, pro e contro: attratti dallo stipendio, pesano il traffico e le disparità - La Prealpina",
       "normalizedKeyword": "frontalieri, pro e contro: attratti dallo stipendio, pesano il traffico e le disparita - la prealpina",
@@ -842,27 +695,6 @@
         "googleNewsRssSourceUrl": "https://www.tvsvizzera.it"
       },
       "rationale": "Google News RSS seed \"salari frontalieri Ticino\" — TVS tvsvizzera.it",
-      "demandScore": 0,
-      "noveltyScore": 0.789,
-      "totalScore": 0.316
-    },
-    {
-      "id": "e1594e93",
-      "keyword": "Regione Lombardia e Canton Ticino al lavoro sui ristorni drei frontalieri: presto una lettera di intenti - VareseNews",
-      "normalizedKeyword": "regione lombardia e canton ticino al lavoro sui ristorni drei frontalieri: presto una lettera di intenti - varesenews",
-      "angle": null,
-      "locale": "it",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "ristorni frontalieri Ticino",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPWDNTUHlSLTByYXRkX3dIdWNJTEJJWlFQd0V6ZEZidWpiRDlqZFNObVpiZHhKUnpiR1NQV3V4a1dlQnJqSVBDWlFlQ212RTJXWE52UksyQ3Q4c3hPS2VJTmx3NFBxRmVicktrU3NUZm9JYXJYSVJnRm1XWXhwNWRmZVg5ZmZFeDBKa09CQ0V3a2dvdTBVdTI5Qi0tcFdMc0tEcjN5YnJvZkthc25POVlLbjNJYzA1SF9NQXEySnRUTVBIcnowak9SNzR4c1VTM2VLLTNBeS12cUtqaXJOeEFR?oc=5",
-        "googleNewsRssPubDate": "Fri, 04 Dec 2026 08:00:00 GMT",
-        "googleNewsRssSource": "VareseNews",
-        "googleNewsRssSourceUrl": "https://www.varesenews.it"
-      },
-      "rationale": "Google News RSS seed \"ristorni frontalieri Ticino\" — VareseNews",
       "demandScore": 0,
       "noveltyScore": 0.789,
       "totalScore": 0.316
@@ -1003,13 +835,13 @@
         "googleNewsRss"
       ],
       "demandSignals": {
-        "googleNewsRssSeed": "AVS LPP frontalieri Svizzera",
+        "googleNewsRssSeed": "secondo pilastro frontalieri Svizzera",
         "googleNewsRssLink": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA0cnRwN2FKa05BaE1nc0g5M2JPTVlSQXp2bVpiTURFRUlkamlCbnFwSE42RXg2bG5VcDFqYzMySFZfUVNmeW1qQTJFNTJXc3Y3eWJpRnQ2aEE2TVFhU1M2Y1B1a2MyNkRwRzBneGpxYzF4Ui1U?oc=5",
         "googleNewsRssPubDate": "Fri, 09 Oct 2026 07:00:00 GMT",
         "googleNewsRssSource": "Fiscomania",
         "googleNewsRssSourceUrl": "https://fiscomania.com"
       },
-      "rationale": "Google News RSS seed \"AVS LPP frontalieri Svizzera\" — Fiscomania",
+      "rationale": "Google News RSS seed \"secondo pilastro frontalieri Svizzera\" — Fiscomania",
       "demandScore": 0,
       "noveltyScore": 0.786,
       "totalScore": 0.314
@@ -1078,6 +910,27 @@
       "totalScore": 0.313
     },
     {
+      "id": "519c9357",
+      "keyword": "Ristorni frontalieri, Guerra: “No a decisioni unilaterali. Bene un tavolo istituzionale per tutelare Comuni, lavoratori e territori di confine - Anci Lombardia",
+      "normalizedKeyword": "ristorni frontalieri, guerra: “no a decisioni unilaterali. bene un tavolo istituzionale per tutelare comuni, lavoratori e territori di confine - anci lombardia",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "ristorni frontalieri Ticino",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPLWljTGY1YWVWWkdobFh3a2NFX3QxcUMzYkNIeEl4NzRCdzlSaXZVY2ZteEczMXFWa3g2Z1E4aVVKY3owNElUX21ieDZtbzBCR0UwcDhKZG8tTXMwSG5hd05JLWprRHJqWjQ0bHBiR2tfTFpYX3JLY3JPaFpZcEdZY0o0REhrNkg3WGFuejdvUGxhbi1MdzBHXzRYNEQ2akpmMTBLSC0wT2J1N1o4eHZnVDJrSzYxTEZZTHk5S01nSHQ1Ml9KNTA5bkpuV2xfSmhhN1pDSDNCeFVFY3Z4WS1iRF92dEdBTkJQMUFzMlE3dlYxNmRoYnNkcXkxYU5KNUdRcFpiLVhPeFZkWUFEZlZBLW1IV3MzcTlobGU3TWJvZm1Tcl8zc1E?oc=5",
+        "googleNewsRssPubDate": "Wed, 01 Jul 2026 07:00:00 GMT",
+        "googleNewsRssSource": "Anci Lombardia",
+        "googleNewsRssSourceUrl": "https://anci.lombardia.it"
+      },
+      "rationale": "Google News RSS seed \"ristorni frontalieri Ticino\" — Anci Lombardia",
+      "demandScore": 0,
+      "noveltyScore": 0.783,
+      "totalScore": 0.313
+    },
+    {
       "id": "4eaa169e",
       "keyword": "Frontalieri da remoto al 50% senza impatto su contributi e pensioni - PMI.it",
       "normalizedKeyword": "frontalieri da remoto al 50% senza impatto su contributi e pensioni - pmi.it",
@@ -1115,6 +968,27 @@
         "googleNewsRssSourceUrl": "https://www.tvsvizzera.it"
       },
       "rationale": "Google News RSS seed \"tassazione frontalieri Svizzera Italia 2026\" — TVS tvsvizzera.it",
+      "demandScore": 0,
+      "noveltyScore": 0.778,
+      "totalScore": 0.311
+    },
+    {
+      "id": "7250bf94",
+      "keyword": "Frontalieri, il Ticino blocca i ristorni, Roma e Berna cercano il dialogo - TVS tvsvizzera.it",
+      "normalizedKeyword": "frontalieri, il ticino blocca i ristorni, roma e berna cercano il dialogo - tvs tvsvizzera.it",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "ristorni frontalieri Ticino",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYXZWeTJWeVNnVExZLWJfX2FTN2NERWl0aGJJTl9MS0xqTDByeElOLV96ZHFjNzhJLUFaU0FHSHp1NFliVDNaOUNMZFAtVjNFZXVkNHh5SjNaZmlsNDB4VElnWXllUi1GZEtjNFAwSDY0cHlidVg1LUZibnpuWnYtUzRhd1lnZmNMX2gzakdpVVpRYjkybWFvVU9lUFlMOWZRaHVmeDZMMWk1aGQxR1pNNnlzckVXc0FncG1naHE2bG5ESGFHNU12R2I4S1NfYVJP?oc=5",
+        "googleNewsRssPubDate": "Wed, 01 Jul 2026 07:00:00 GMT",
+        "googleNewsRssSource": "TVS tvsvizzera.it",
+        "googleNewsRssSourceUrl": "https://www.tvsvizzera.it"
+      },
+      "rationale": "Google News RSS seed \"ristorni frontalieri Ticino\" — TVS tvsvizzera.it",
       "demandScore": 0,
       "noveltyScore": 0.778,
       "totalScore": 0.311
@@ -1309,6 +1183,27 @@
       "totalScore": 0.308
     },
     {
+      "id": "6bea61d7",
+      "keyword": "«Frontalieri, anno di svolta E rivediamo l’accordo» - La Provincia di Como",
+      "normalizedKeyword": "«frontalieri, anno di svolta e rivediamo l’accordo» - la provincia di como",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "frontaliere Varese Como Ticino",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeGxjOGhaNFZ5V2EtUTZqWnRFcUVfSW1Cbk5OR2V3THZwcXVaZGs0XzdhaXZNa3o4a1J4bm1VWm0xaFVmUW9zWDU3a210X21IbjZZcWNVQVVLUTM4cXkzckdhWnNRdWNockRUa2dobk1rLUhwY2owZml3bDI2eExTeGJxd2ZZR3g3SlNVR3RVNUV3ejBzX3hwVmlxVEVMQmdtQUFPWXUwRUFuNzA3?oc=5",
+        "googleNewsRssPubDate": "Sat, 07 Jan 2017 08:00:00 GMT",
+        "googleNewsRssSource": "La Provincia di Como",
+        "googleNewsRssSourceUrl": "https://www.laprovinciadicomo.it"
+      },
+      "rationale": "Google News RSS seed \"frontaliere Varese Como Ticino\" — La Provincia di Como",
+      "demandScore": 0,
+      "noveltyScore": 0.765,
+      "totalScore": 0.306
+    },
+    {
       "id": "f18a29b3",
       "keyword": "Anno nuovo, stipendi più alti in Svizzera: ecco dove aumenteranno di più - La Prealpina",
       "normalizedKeyword": "anno nuovo, stipendi piu alti in svizzera: ecco dove aumenteranno di piu - la prealpina",
@@ -1393,27 +1288,6 @@
       "totalScore": 0.306
     },
     {
-      "id": "eb67c0ba",
-      "keyword": "Frontalieri, altra stangata fiscale in arrivo: stavolta tocca a chi è sposato - Corriere del Ticino",
-      "normalizedKeyword": "frontalieri, altra stangata fiscale in arrivo: stavolta tocca a chi e sposato - corriere del ticino",
-      "angle": null,
-      "locale": "it",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "matrimonio frontalieri Svizzera Italia fiscale",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUVBaWDRtaWhCMjdPZW5NUm13YzJmUkJKbGdBR253bnVLdzEwYTVlbmdMMHlXbnQtODJIOUlKM2FlRlpJLXozcU5OTTZsTFNSWWNMMmFSUTZiRjhoMEZrdU05bnJOX3UxYjZ6RVVHc1F1eFdxZkpvbXM1S1Y4c3E3LTdfTkI5UE8zbGcxTjVhbUEtbWlnRHVRdlZLVVFIeWVIRURRbERYRlNiUQ?oc=5",
-        "googleNewsRssPubDate": "Fri, 19 Jan 2024 08:00:00 GMT",
-        "googleNewsRssSource": "Corriere del Ticino",
-        "googleNewsRssSourceUrl": "https://www.cdt.ch"
-      },
-      "rationale": "Google News RSS seed \"matrimonio frontalieri Svizzera Italia fiscale\" — Corriere del Ticino",
-      "demandScore": 0,
-      "noveltyScore": 0.765,
-      "totalScore": 0.306
-    },
-    {
       "id": "f82dccc0",
       "keyword": "I dati sui frontalieri inviati in Italia grazie al nuovo accordo fiscale - TVS tvsvizzera.it",
       "normalizedKeyword": "i dati sui frontalieri inviati in italia grazie al nuovo accordo fiscale - tvs tvsvizzera.it",
@@ -1423,13 +1297,13 @@
         "googleNewsRss"
       ],
       "demandSignals": {
-        "googleNewsRssSeed": "permesso G frontalieri Ticino",
+        "googleNewsRssSeed": "frontalieri Chiasso permesso lavoro",
         "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPRDlnS1JXdllkWnhDRVhXcm5FVGRYbmR6MHdTS185QXNrUk1PRm9aTElVSk9IQlJzSjdLRkNrSDRCQ2drdUVaQnBHaFZXLUJYallQZUpKYUd0R1RSU3RWQU1TNUNTNk9pcFhHYklDSkk2cTNUbG82OUlNTmZCU3luUnA1N2pXc25BOFZJNjdxdzlmRVQwREdHUlE2MmUtSkMzVkdCY1RrVlEtMW5QY0ZlczZzNnVhNjhaaHNvbFh4MlpGNFFXZ3ZsUl8zbDlueFNzSmc?oc=5",
         "googleNewsRssPubDate": "Sun, 30 Mar 2025 07:00:00 GMT",
         "googleNewsRssSource": "TVS tvsvizzera.it",
         "googleNewsRssSourceUrl": "https://www.tvsvizzera.it"
       },
-      "rationale": "Google News RSS seed \"permesso G frontalieri Ticino\" — TVS tvsvizzera.it",
+      "rationale": "Google News RSS seed \"frontalieri Chiasso permesso lavoro\" — TVS tvsvizzera.it",
       "demandScore": 0,
       "noveltyScore": 0.765,
       "totalScore": 0.306
@@ -1508,10 +1382,10 @@
       ],
       "demandSignals": {
         "googleNewsRssSeed": "ristorni frontalieri Ticino",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVGpTMHJJYVBpLURPd1JuX0UweHpraEVmVDh5V0llMzZ6eUNWUkZfd0hjQmRmR0tmT0pUUkUzd0JaaDJEVDkwcTNBQ2dSN0xtTlJLcG9lZzQtQ3BWSnRXeXY0TGdDZXpLU1B4aW1kM2lQM2JNSFZLSy1OclBBSHRpQXdwYUZ5Y1BiWVRneDd2b3pvbjRJV01jYVFYYmtFV2NLRmR3TkVLbHNSMlJna2hkTmQza0xxYXJnRGxURVNrZm9oSWhORWVnSmdPQjF3QQ?oc=5",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPd21LdXU1NGMyYUhDcVBoUkpxMmVaUVMtTThqbmRtUTRDd0N1U3ZIRkpxbGNPZm9JZVIwelJOanBWOUUyOVVxRmg3M3dXNHpvdEY5QXc2ZjdlVGlHaVR5RmR1WVVQLVZMbTRCRUdKVGlEbWJ1U244RW1rODhkUzlrbGM5a0lSQzc5dWM2RFlQM0RSM0FMaHhjek1uQUtndVBmdFdlRWRTNzhPUnpPbm5QcmJGZHlJMThVZU5oYkJGQ29TSW1VcTFlYV83SHVKSUd3QkE?oc=5",
         "googleNewsRssPubDate": "Wed, 23 Dec 2026 15:10:00 GMT",
         "googleNewsRssSource": "Aise.it - Agenzia Internazionale Stampa Estero",
-        "googleNewsRssSourceUrl": "https://aise.it"
+        "googleNewsRssSourceUrl": "https://www.aise.it"
       },
       "rationale": "Google News RSS seed \"ristorni frontalieri Ticino\" — Aise.it - Agenzia Internazionale Stampa Estero",
       "demandScore": 0,
@@ -1719,7 +1593,7 @@
       "demandSignals": {
         "googleNewsRssSeed": "ristorni frontalieri Ticino",
         "googleNewsRssLink": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUkVEU2lWcUJlTWxmZWNMalFPRTZLN3BIcXlPbTRSZkFaV0FTWjBfazlDS2U5S29ndTByMTgxOWxZZ0NNcjZ0LTR5QU1SNWZLMlg0ZFRac2djTXpPME1rMXhRZ3hzcnZybTVWRVNXbVZzaVk0eVNucVJaUWFIZll0eW9IZnRwNkM0TUQ1Q2pfaVJPb0NwSGtPTkFyREx2Tkl2dExONVRR?oc=5",
-        "googleNewsRssPubDate": "Sat, 19 Dec 2026 01:10:00 GMT",
+        "googleNewsRssPubDate": "Sat, 19 Dec 2026 08:00:00 GMT",
         "googleNewsRssSource": "Il Giorno",
         "googleNewsRssSourceUrl": "https://www.ilgiorno.it"
       },
@@ -1845,7 +1719,7 @@
       "demandSignals": {
         "googleNewsRssSeed": "ristorni frontalieri Ticino",
         "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYUZyeEo5VzJSWW5qQTNiTEZGR2ZyWk9KT3NadjJhbXNnQTRVeEtDZklYWHRCNl95WXVwclFwdGQxNUxRbVJaeFU5RG9oTi1qdHhPbDlmMWxQNi13YkNoZHZzcTVxQ08xeUtaWFdEYXB0Y2pwS2ZvZ0dLUU5WNm9CV3RnUElRcG1oUjZBSHRJbWZtRy1FbnNEVEtnaW9Hd1dKMEE?oc=5",
-        "googleNewsRssPubDate": "Fri, 18 Dec 2026 10:44:45 GMT",
+        "googleNewsRssPubDate": "Fri, 18 Dec 2026 08:00:00 GMT",
         "googleNewsRssSource": "VareseNews",
         "googleNewsRssSourceUrl": "https://www.varesenews.it"
       },
@@ -2086,27 +1960,6 @@
       "totalScore": 0.295
     },
     {
-      "id": "566fcff8",
-      "keyword": "Frontalieri disoccupati, la Svizzera dovrà pagare? Il dossier arriva in Parlamento - TVS tvsvizzera.it",
-      "normalizedKeyword": "frontalieri disoccupati, la svizzera dovra pagare? il dossier arriva in parlamento - tvs tvsvizzera.it",
-      "angle": null,
-      "locale": "fr",
-      "sources": [
-        "googleNewsRss"
-      ],
-      "demandSignals": {
-        "googleNewsRssSeed": "frontalieri Ticino disoccupazione",
-        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNbWV2a1lhaHRkWWg4VC1KV3dSMGFaZlB4QW8wX0Rqbk9rYnp5YzV1aU5aS01NRThzR2gxQVRiY2NoeF9zWEFBQ09MYl9JNWdUclluVXlxal9GSk9yVHp3T1BIeFM0YmstYk5Kb3AyVlhUQUIwbGdUWnNDLUFUODRRR0N3N1N6ZjBiQlZKNFF2dC1EbTJqaXROSGhrdFpUYUdXMzRUYXVsUzhvUzQyRGFfRXFIeGFsSDZlUFJLNDJrdW5RaXhiQng5ZWd0blBIOVM4UVhrMTlub2NrRGowbzdoZEItcw?oc=5",
-        "googleNewsRssPubDate": "Mon, 05 Oct 2026 07:00:00 GMT",
-        "googleNewsRssSource": "TVS tvsvizzera.it",
-        "googleNewsRssSourceUrl": "https://www.tvsvizzera.it"
-      },
-      "rationale": "Google News RSS seed \"frontalieri Ticino disoccupazione\" — TVS tvsvizzera.it",
-      "demandScore": 0,
-      "noveltyScore": 0.737,
-      "totalScore": 0.295
-    },
-    {
       "id": "6603819f",
       "keyword": "Frontalieri, Lombardia e Ticino firmano l’intesa: sbloccato il versamento dei ristorni 2025 - Espansione TV",
       "normalizedKeyword": "frontalieri, lombardia e ticino firmano l’intesa: sbloccato il versamento dei ristorni 2025 - espansione tv",
@@ -2126,6 +1979,153 @@
       "demandScore": 0,
       "noveltyScore": 0.737,
       "totalScore": 0.295
+    },
+    {
+      "id": "fea61752",
+      "keyword": "Stipendio dei frontalieri: come leggere la busta paga svizzera se vivi (e spendi) in Italia - Ticinonline",
+      "normalizedKeyword": "stipendio dei frontalieri: come leggere la busta paga svizzera se vivi (e spendi) in italia - ticinonline",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "busta paga frontalieri Ticino",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNY2hnX2l5MERDU3FiWUF5VW43YzFWZ2NHeFZ2SlZSekFHUkVnLU1wekpYeHM5bW9SVnd5QmZEelduQVVFRHhieE41TlBnbVBncUh2RUloUGpKUVdJb2E4QmRwRGl6b3hPQndkMHZKVUlBcHpJcXNDS09vYzZ4THVOT3FyOUdKcjFzS3I3OFpRblJZd1VYeWZkNUtLeGVVTWM5UWtkakhUSnFDVlhtd1VFbkozZkdaSGlnal9tZy0zRXI0SjNNbmNzMzU1YThiWmsxSFFJd1lNS3dzZjQ?oc=5",
+        "googleNewsRssPubDate": "Tue, 25 Nov 2025 08:00:00 GMT",
+        "googleNewsRssSource": "Ticinonline",
+        "googleNewsRssSourceUrl": "https://www.tio.ch"
+      },
+      "rationale": "Google News RSS seed \"busta paga frontalieri Ticino\" — Ticinonline",
+      "demandScore": 0,
+      "noveltyScore": 0.737,
+      "totalScore": 0.295
+    },
+    {
+      "id": "b390d440",
+      "keyword": "Sui frontalieri pesano le disparità. Uno su due si sente pagato meno degli svizzeri - VareseNews",
+      "normalizedKeyword": "sui frontalieri pesano le disparita. uno su due si sente pagato meno degli svizzeri - varesenews",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "frontaliere Varese Como Ticino",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMi1iZnMtVWQyMndKbllBZUpxbFMzZXMxVThHc2t1ZlFTN0g2YzUwdDc4VGlpY2xaeGdsX043c0ExUVg0d3dNbEs1OURBZUdBbVVYSGZ5YzdIV0tpQVgwWFlCeENPTXB5c05jSTM5TTMzc1BuZUJDeGJJeXRyMWt6NThlUHpEdWZRQVZFQ3FHY2dwa0twcWhjUkVwSFppT0h0REFDTDhRSVpRdXQ0T3VXN2xNMi14N01mSC15WDRoMWhrdkU?oc=5",
+        "googleNewsRssPubDate": "Tue, 20 Oct 2026 07:00:00 GMT",
+        "googleNewsRssSource": "VareseNews",
+        "googleNewsRssSourceUrl": "https://www.varesenews.it"
+      },
+      "rationale": "Google News RSS seed \"frontaliere Varese Como Ticino\" — VareseNews",
+      "demandScore": 0,
+      "noveltyScore": 0.737,
+      "totalScore": 0.295
+    },
+    {
+      "id": "947c1911",
+      "keyword": "Frontalieri e smart working nel 2026: la soglia “fiscale” del 25% è confermata. - Ticinonline",
+      "normalizedKeyword": "frontalieri e smart working nel 2026: la soglia “fiscale” del 25% e confermata. - ticinonline",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "telelavoro frontalieri Svizzera Italia",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOMEFGMHlOVUxDYTVobnc3UUFGRm1acDRmY2MwbDllbWNwS0MzOXB0WHBLbi1sck1yRkIyTDJNeU9CX1JCZUxlNE1fNXNwODR2SzhEdzJ6LWlKVlVlaV85MFVaQlpfWndqbmVuSTdYLW9zSVVaSlh2a09jdC1uSUxnWFkwcDU0V3RLTkZhNGhmRHRWdUdla2J2R1FYVi1yUHJ6WVQwejhDZk5PblFYdGRWVVh2Y0JmSEhQREhvNFVPQnhySXI0cGxRRQ?oc=5",
+        "googleNewsRssPubDate": "Mon, 29 Dec 2025 08:00:00 GMT",
+        "googleNewsRssSource": "Ticinonline",
+        "googleNewsRssSourceUrl": "https://www.tio.ch"
+      },
+      "rationale": "Google News RSS seed \"telelavoro frontalieri Svizzera Italia\" — Ticinonline",
+      "demandScore": 0,
+      "noveltyScore": 0.733,
+      "totalScore": 0.293
+    },
+    {
+      "id": "cf7d7125",
+      "keyword": "Frontalieri vecchio ordinamento: cosa fare per la dichiarazione dei redditi? - CambiaValute.ch",
+      "normalizedKeyword": "frontalieri vecchio ordinamento: cosa fare per la dichiarazione dei redditi? - cambiavalute.ch",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "secondo pilastro frontalieri Svizzera",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMUhfYTFzUE1pWlhKSThoMUUtblhoTlA4TkJoTWc3amhMWi05NDB6bldlM2I2bTA5TFVVMGcyMjl6aFZvbEpQMUpZM25ZVVhvTGItY2l6anBlNDM2a0k1VDhTYTFRT1RBRkw3S0Jlc0FqQ2xwSDdlb0NyUXBKUUpVbUN1Q01hOFpMSXpxZ2Jpa09Wc1l3bDd3Tk56LUpob2NLRVZR?oc=5",
+        "googleNewsRssPubDate": "Thu, 03 Sep 2026 16:03:25 GMT",
+        "googleNewsRssSource": "CambiaValute.ch",
+        "googleNewsRssSourceUrl": "https://cambiavalute.ch"
+      },
+      "rationale": "Google News RSS seed \"secondo pilastro frontalieri Svizzera\" — CambiaValute.ch",
+      "demandScore": 0,
+      "noveltyScore": 0.733,
+      "totalScore": 0.293
+    },
+    {
+      "id": "6ccff89b",
+      "keyword": "Frontalieri, un nuovo problema fiscale è realtà: ecco in cosa consiste - ComoZero",
+      "normalizedKeyword": "frontalieri, un nuovo problema fiscale e realta: ecco in cosa consiste - comozero",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "imposta alla fonte frontalieri Ticino",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZmVrQkR5SHFGNGZLOERfa3UtYVhhdER6NFBPNDEycHNNWWtsNHRlRzZmV1FyTjNUcVF4aTJfb3k3cGU2M0xzUHBFYlI2TlpFMldpWnN0aWtQd29COGZhNUpiSmtpUnhJRUR3RXcxaVhWRE5aT0FYeXJYajB5bDZQZmNybFNScWllMzFLRDZHRzZDMnZibFZjaWo4dnZPckxZ?oc=5",
+        "googleNewsRssPubDate": "Wed, 23 Sep 2026 07:00:00 GMT",
+        "googleNewsRssSource": "ComoZero",
+        "googleNewsRssSourceUrl": "https://comozero.it"
+      },
+      "rationale": "Google News RSS seed \"imposta alla fonte frontalieri Ticino\" — ComoZero",
+      "demandScore": 0,
+      "noveltyScore": 0.733,
+      "totalScore": 0.293
+    },
+    {
+      "id": "b8027354",
+      "keyword": "Intesa tra Regione Lombardia e Ticino sui ristorni dei frontalieri - Strade &amp; Autostrade",
+      "normalizedKeyword": "intesa tra regione lombardia e ticino sui ristorni dei frontalieri - strade &amp; autostrade",
+      "angle": null,
+      "locale": "it",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "ristorni frontalieri Ticino",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVjJSczduVWpKNTN5ZHN5SXlZdThEUVlOb1FjcVlHbHZORFp5SXZPaEQzM2dmdGQ1Q1NQdDUyY3hyR0VuQVY5UjltcVk2MDV2RnFFQzF5eUZScEk5QzBvbHprWGZsZ3B6T241OVlvU3pYOVlGRERtMXdsVl9Id3U5OUJPZm1yQ1paVHU4cDlkSkkta2ZIMHJqLVh2V1FnQnJLYjhuN05PaFV5dG5FVXRaOFJGMA?oc=5",
+        "googleNewsRssPubDate": "Wed, 23 Dec 2026 11:47:16 GMT",
+        "googleNewsRssSource": "Strade &amp; Autostrade",
+        "googleNewsRssSourceUrl": "https://www.stradeeautostrade.it"
+      },
+      "rationale": "Google News RSS seed \"ristorni frontalieri Ticino\" — Strade &amp; Autostrade",
+      "demandScore": 0,
+      "noveltyScore": 0.733,
+      "totalScore": 0.293
+    },
+    {
+      "id": "17bb9bb0",
+      "keyword": "Le paghe in Canton Ticino tre volte quelle lombarde - La Prealpina",
+      "normalizedKeyword": "le paghe in canton ticino tre volte quelle lombarde - la prealpina",
+      "angle": null,
+      "locale": "fr",
+      "sources": [
+        "googleNewsRss"
+      ],
+      "demandSignals": {
+        "googleNewsRssSeed": "salari frontalieri Ticino",
+        "googleNewsRssLink": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaVVOYkFDM1Q5NjFsSm5CVDhldjU0bUh4ZVhYSFJDV3hGMjhadWFMNGd3aVZNWHlLNnFQMEdzS1h0dk1ib3pvWWdNb1ZVQU1SSmZJRFYxQnlZb01Vc05kOTBmN2FHVjRCNTZIMGdJWmlLenRQU001Y25JRkY1VVJ3THNrMkRkV1FBSklScERnTWY3RkhGb29fclJfd1RCT1NKTzhRQ0xFNGdHVUk?oc=5",
+        "googleNewsRssPubDate": "Tue, 02 Jun 2026 07:00:00 GMT",
+        "googleNewsRssSource": "La Prealpina",
+        "googleNewsRssSourceUrl": "https://www.prealpina.it"
+      },
+      "rationale": "Google News RSS seed \"salari frontalieri Ticino\" — La Prealpina",
+      "demandScore": 0,
+      "noveltyScore": 0.733,
+      "totalScore": 0.293
     }
   ]
 }

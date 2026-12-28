@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rehaklinik-hasliberg",
-  "assembledAt": "2026-12-26T22:43:04.055Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T22:30:08.803Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "rehaklinik-hasliberg-9cf3b5198245",
@@ -34,7 +34,7 @@
       "url": "https://my.jobalino.ch/job/7f88938b74161e93abe97023bf98d031/assistent-in-der-geschaeftsleitung_1151",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:42:53.804Z",
+      "crawledAt": "2026-12-27T22:29:54.936Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -110,7 +110,7 @@
       },
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:42:53.804Z",
+      "validThrough": "2027-02-15T22:29:54.936Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -145,7 +145,7 @@
       "url": "https://my.jobalino.ch/job/53ff50726a1e24bc7c44745ab07a30a4/assistenzaerztin-assistenzarzt-psychosomatische-medizin-muskuloskelettale-rehabilitation-oder-innere-medizin",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:42:53.511Z",
+      "crawledAt": "2026-12-27T22:29:54.641Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -218,7 +218,7 @@
       },
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:42:53.511Z",
+      "validThrough": "2027-01-26T22:29:54.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -228,7 +228,7 @@
         "it": "medico-specialista-in-medicina-interna-generale-con-focus-su-psicosomatica-e-psicologia-sociale-per-il-centro-di",
         "en": "specialist-in-general-internal-medicine-with-focus-on-psychosomatic-and-psychosocial-medicine-for-the-center-for-pain",
         "de": "facharztin-facharzt-allgemeine-innere-medizin-mit-schwerpunkt-psychosomatische-und",
-        "fr": "medecin-specialiste-en-medecine-interne-generale-avec-specialisation-en-psychosomatique-et-psychosociale-pour-le-centre"
+        "fr": "medecin-specialiste-en-medecine-interne-generale-avec-specialite-en-medecine-psychosomatique-et-psychosociale-pour-le"
       },
       "company": "Rehaklinik Hasliberg",
       "companyKey": "rehaklinik-hasliberg",
@@ -253,7 +253,7 @@
       "url": "https://my.jobalino.ch/job/0798fc0f23c3efe03549d0b768bf7c59/fachaerztin-facharzt-allgemeine-innere-medizin-mit-schwerpunkt-psychosomatische-und-psychosoziale-medizin-fuer-das-zentr",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:42:53.216Z",
+      "crawledAt": "2026-12-27T22:29:54.342Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -304,7 +304,8 @@
       "contractDuration": "permanent",
       "department": "Medizin",
       "previousSlugs": [
-        "facharztin-facharzt-allgemeine-innere-medizin-mit-schwerpunkt-psychosomatische-und"
+        "facharztin-facharzt-allgemeine-innere-medizin-mit-schwerpunkt-psychosomatische-und",
+        "medecin-specialiste-en-medecine-interne-generale-avec-specialisation-en-psychosomatique-et-psychosociale-pour-le-centre"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -314,7 +315,8 @@
           "facharztin-facharzt-allgemeine-innere-medizin-mit-schwerpunkt-psychosomatische-und"
         ],
         "fr": [
-          "facharztin-facharzt-allgemeine-innere-medizin-mit-schwerpunkt-psychosomatische-und"
+          "facharztin-facharzt-allgemeine-innere-medizin-mit-schwerpunkt-psychosomatische-und",
+          "medecin-specialiste-en-medecine-interne-generale-avec-specialisation-en-psychosomatique-et-psychosociale-pour-le-centre"
         ]
       },
       "firstSeenAt": "2026-05-20T06:03:30.029Z",
@@ -333,7 +335,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:42:53.216Z",
+      "validThrough": "2027-01-26T22:29:54.342Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +370,7 @@
       "url": "https://my.jobalino.ch/job/94c876ec822c2a7b70de4943e26ad1c0/fachaerztin-facharzt-psychiatrie-und-psychotherapie-mit-schwerpunkt-psychosomatische-und-psychosoziale-medizin-fuer-das-",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:42:52.908Z",
+      "crawledAt": "2026-12-27T22:29:54.042Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -451,7 +453,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:42:52.908Z",
+      "validThrough": "2027-01-26T22:29:54.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -485,7 +487,7 @@
       "url": "https://my.jobalino.ch/job/611a40b073396ed9ea3b6db4e77091d5/physiotherapeut-in",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:42:52.608Z",
+      "crawledAt": "2026-12-27T22:29:53.743Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -537,7 +539,7 @@
       },
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:42:52.608Z",
+      "validThrough": "2027-01-26T22:29:53.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -547,7 +549,7 @@
         "it": "apprendistato-estivo-2027-assistente-sanitario-efz-tecnico-sanitario-efz-reparto-riabilitazione-100-rehaklinik-hasliberg",
         "en": "summer-2027-healthcare-assistant-efz-healthcare-specialist-efz-rehabilitation-department-100-rehaklinik-hasliberg",
         "de": "sommer-2027-lehrstelle-fachperson-gesundheit-efz-versorgungsbereich-rehabilitation-100",
-        "fr": "ete-2027-apprentissage-sante-professionnelle-efz-sante-professionnelle-efz-soins-de-readaptation-100-rehaklinik"
+        "fr": "etudiant-d-ete-2027-assistant-en-soins-et-sante-efz-specialiste-en-soins-et-sante-efz-service-de-readaptation-100"
       },
       "company": "Rehaklinik Hasliberg",
       "companyKey": "rehaklinik-hasliberg",
@@ -571,7 +573,7 @@
       "url": "https://my.jobalino.ch/job/ed48f951d00e4632c942a146cff54532/sommer-2027-lehrstelle-fachperson-gesundheit-efz-versorgungsbereich-rehabilitation",
       "source": "Rehaklinik Hasliberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:42:52.312Z",
+      "crawledAt": "2026-12-27T22:29:53.455Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -596,7 +598,8 @@
         "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
         "sommer-2027-lehrstelle-fachperson-gesundheit-efz-versorgungsbereich-rehabilitation-100",
         "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-rehabilitation-100-rehaklinik-hasliberg-hohfluh",
-        "summer-2027-apprenticeship-professional-health-efz-professional-health-efz-rehabilitation-care-100-rehaklinik-hasliberg"
+        "summer-2027-apprenticeship-professional-health-efz-professional-health-efz-rehabilitation-care-100-rehaklinik-hasliberg",
+        "ete-2027-apprentissage-sante-professionnelle-efz-sante-professionnelle-efz-soins-de-readaptation-100-rehaklinik"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -614,7 +617,8 @@
         ],
         "fr": [
           "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
-          "sommer-2027-lehrstelle-fachperson-gesundheit-efz-versorgungsbereich-rehabilitation-100"
+          "sommer-2027-lehrstelle-fachperson-gesundheit-efz-versorgungsbereich-rehabilitation-100",
+          "ete-2027-apprentissage-sante-professionnelle-efz-sante-professionnelle-efz-soins-de-readaptation-100-rehaklinik"
         ]
       },
       "firstSeenAt": "2026-05-21T13:04:55.614Z",
@@ -633,7 +637,7 @@
       },
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:42:52.312Z",
+      "validThrough": "2027-01-26T22:29:53.455Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "provia-jobs",
-  "assembledAt": "2026-12-27T10:35:59.007Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-27T22:31:18.813Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "provia-jobs-5a41fa1c2867",
@@ -34,7 +34,7 @@
       "url": "https://www.provia.jobs/executive/jobs/sap_solution_architect_s_4hana_m_w_d__e452",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.882Z",
+      "crawledAt": "2026-12-27T22:31:05.561Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.882Z",
+      "validThrough": "2027-01-26T22:31:05.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.provia.jobs/executive/jobs/oberarzt_ober%c3%a4rztin_m_w_d__e460",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.881Z",
+      "crawledAt": "2026-12-27T22:31:05.560Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -169,7 +169,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.881Z",
+      "validThrough": "2027-01-26T22:31:05.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://www.provia.jobs/executive/jobs/chefarzt_chef%c3%a4rztin_m_w_d__e459",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.881Z",
+      "crawledAt": "2026-12-27T22:31:05.560Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -255,7 +255,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.881Z",
+      "validThrough": "2027-01-26T22:31:05.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://www.provia.jobs/executive/jobs/facharzt_fach%c3%a4rztin_m_w_d__e458",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.881Z",
+      "crawledAt": "2026-12-27T22:31:05.560Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -341,7 +341,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.881Z",
+      "validThrough": "2027-01-26T22:31:05.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -375,7 +375,7 @@
       "url": "https://www.provia.jobs/executive/jobs/leitung_pflege_und_betreuung_m_w_d__e457",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.881Z",
+      "crawledAt": "2026-12-27T22:31:05.560Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -429,7 +429,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.881Z",
+      "validThrough": "2027-01-26T22:31:05.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -463,7 +463,7 @@
       "url": "https://www.provia.jobs/executive/jobs/dipl_pflegefachperson_hf_fh_m_w_d__e456",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.882Z",
+      "crawledAt": "2026-12-27T22:31:05.561Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -519,7 +519,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.882Z",
+      "validThrough": "2027-01-26T22:31:05.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -553,7 +553,7 @@
       "url": "https://www.provia.jobs/executive/jobs/finance_manager_senior_accountant_m_w_d__e453",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.882Z",
+      "crawledAt": "2026-12-27T22:31:05.561Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -600,9 +600,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.882Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2
+      "validThrough": "2027-01-26T22:31:05.561Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "provia-jobs-26a5e550709c",
@@ -635,7 +634,7 @@
       "url": "https://www.provia.jobs/executive/jobs/account_manager_e474",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.880Z",
+      "crawledAt": "2026-12-27T22:31:05.559Z",
       "addressLocality": "Zentralschweiz",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -687,7 +686,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.880Z",
+      "validThrough": "2027-01-26T22:31:05.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -721,7 +720,7 @@
       "url": "https://www.provia.jobs/executive/jobs/inspektor_in_f%c3%bcr_elektroinstallationen_m_w_d__e469",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.881Z",
+      "crawledAt": "2026-12-27T22:31:05.559Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -778,7 +777,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.881Z",
+      "validThrough": "2027-01-26T22:31:05.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +811,7 @@
       "url": "https://www.provia.jobs/executive/jobs/versicherungs_finanzberater_in_quer_und_neueinsteiger_m_w_d__e477",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.872Z",
+      "crawledAt": "2026-12-27T22:31:05.543Z",
       "addressLocality": "Schindellegi",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -867,7 +866,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.872Z",
+      "validThrough": "2027-01-26T22:31:05.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -901,7 +900,7 @@
       "url": "https://www.provia.jobs/executive/jobs/projektleiter_sanit%c3%a4r_m_w_d__e476",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.872Z",
+      "crawledAt": "2026-12-27T22:31:05.543Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -955,7 +954,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.872Z",
+      "validThrough": "2027-01-26T22:31:05.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -989,7 +988,7 @@
       "url": "https://www.provia.jobs/executive/jobs/versicherungs_finanzberater_in_m_w_d__e475",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.872Z",
+      "crawledAt": "2026-12-27T22:31:05.544Z",
       "addressLocality": "Schindellegi",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1041,7 +1040,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.872Z",
+      "validThrough": "2027-01-26T22:31:05.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1075,7 +1074,7 @@
       "url": "https://www.provia.jobs/executive/jobs/verkaufsberater_aussendienst_gesundheitssoftware_100_m_w_d__e492",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.871Z",
+      "crawledAt": "2026-12-27T22:31:05.541Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1131,7 +1130,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:35:46.871Z",
+      "validThrough": "2027-03-22T22:31:05.541Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1165,7 +1164,7 @@
       "url": "https://www.provia.jobs/executive/jobs/mandatsleiter_kmu_versicherungen_m_w__e482",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.871Z",
+      "crawledAt": "2026-12-27T22:31:05.542Z",
       "addressLocality": "Zumikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1218,7 +1217,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.871Z",
+      "validThrough": "2027-01-26T22:31:05.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1252,7 +1251,7 @@
       "url": "https://www.provia.jobs/executive/jobs/mandatsleiter_kmu_versicherungen_m_w__e481",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.871Z",
+      "crawledAt": "2026-12-27T22:31:05.542Z",
       "addressLocality": "Rotkreuz",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1305,7 +1304,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:35:46.871Z",
+      "validThrough": "2027-01-26T22:31:05.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1339,7 +1338,7 @@
       "url": "https://www.provia.jobs/executive/jobs/treuh%c3%a4nder_mit_mandatsverantwortung_80_100_m_w_d__e493",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.870Z",
+      "crawledAt": "2026-12-27T22:31:05.537Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1395,7 +1394,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:35:46.870Z",
+      "validThrough": "2027-03-22T22:31:05.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1429,7 +1428,7 @@
       "url": "https://www.provia.jobs/executive/jobs/senior_projektleiter_heizung_m_w_d__e495",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.868Z",
+      "crawledAt": "2026-12-27T22:31:05.535Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1483,7 +1482,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:35:46.868Z",
+      "validThrough": "2027-03-22T22:31:05.535Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1517,7 +1516,7 @@
       "url": "https://www.provia.jobs/executive/jobs/chief_financial_officer_cfo_bau_immobilien_m_w_d__e494",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.869Z",
+      "crawledAt": "2026-12-27T22:31:05.536Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1571,7 +1570,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:35:46.869Z",
+      "validThrough": "2027-03-22T22:31:05.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1605,7 +1604,7 @@
       "url": "https://www.provia.jobs/executive/jobs/projektleiter_hlks_m_w_d__e497",
       "source": "Provia Executive GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:35:46.866Z",
+      "crawledAt": "2026-12-27T22:31:05.533Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1659,7 +1658,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:35:46.866Z",
+      "validThrough": "2027-03-22T22:31:05.533Z",
       "validThroughSource": "last-observed-window"
     }
   ]

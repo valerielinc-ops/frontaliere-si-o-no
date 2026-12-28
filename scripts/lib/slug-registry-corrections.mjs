@@ -248,8 +248,8 @@ export const SLUG_REGISTRY_CORRECTIONS = Object.freeze([
   },
   {
     key: 'id|jobalino.ch|1af8bea8f78facaf3dc9f46b4b3caf47',
-    // The clinic already served these routes before the Michel cook first
-    // appeared (clinic slice at 3faad0b2927, before the 90adeba3c1a repair).
+    // The clinic served the original routes before the Michel cook first
+    // appeared (3faad0b2927). Its current Italian route has the 277b89430b tail.
     reason: 'Michel: rimuove dal posto da cuoco gli slug dell’apprendistato sanitario della Privatklinik Meiringen',
     sourcePosting: {
       url: 'https://my.jobalino.ch/job/1af8bea8f78facaf3dc9f46b4b3caf47/koechin-koch-efz_1202',
@@ -262,7 +262,10 @@ export const SLUG_REGISTRY_CORRECTIONS = Object.freeze([
     },
     locales: {
       it: {
-        from: 'sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen',
+        from: [
+          'sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen',
+          'estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b',
+        ],
         to: 'cuoca-cuoco-afc-100-michel-gruppe-ag-hasliberg-hohfluh',
       },
       en: {

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "michel-gruppe-ag",
-  "assembledAt": "2026-12-26T22:24:40.471Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T22:11:39.891Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "michel-gruppe-ag-9d236499ebf2",
@@ -35,7 +35,7 @@
       "url": "https://my.jobalino.ch/job/9be7b8b073e814d5748aaab46a79ad13/junior-controller_4164",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:24:28.284Z",
+      "crawledAt": "2026-12-27T22:11:28.184Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -96,7 +96,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:24:28.284Z",
+      "validThrough": "2027-03-16T22:11:28.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://my.jobalino.ch/job/72af1fa63a5671cf1be2ca225432bc6c/mitarbeiter-in-marketing-und-kommunikation_6917",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:24:27.984Z",
+      "crawledAt": "2026-12-27T22:11:27.891Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -183,7 +183,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:24:27.984Z",
+      "validThrough": "2027-03-17T22:11:27.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -217,7 +217,7 @@
       "url": "https://my.jobalino.ch/job/1af8bea8f78facaf3dc9f46b4b3caf47/koechin-koch-efz_1202",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:24:27.693Z",
+      "crawledAt": "2026-12-27T22:11:27.600Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -242,39 +242,25 @@
       "previousSlugs": [
         "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
         "kochin-koch-efz-michel-gruppe-ag-hasliberg-hohfluh",
-        "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
-        "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
-        "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
-        "summer-2027-teaching-department-health-efz-professional-health-efz-care-area-psychiatry-100-privatklinik-meiringen",
-        "ete-2027-departement-d-enseignement-sante-efz-sante-professionnelle-efz-psychiatrie-de-la-zone-de-soins-100-privatklinik"
+        "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
       ],
       "previousSlugsByLocale": {
         "it": [
           "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
           "kochin-koch-efz-michel-gruppe-ag-hasliberg-hohfluh",
-          "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
-          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
-          "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen"
+          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
         ],
         "en": [
           "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
-          "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
-          "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
-          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
-          "summer-2027-teaching-department-health-efz-professional-health-efz-care-area-psychiatry-100-privatklinik-meiringen"
+          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
         ],
         "de": [
           "kochin-koch-efz-michel-gruppe-ag-hasliberg-hohfluh",
-          "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
-          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
-          "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich"
+          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
         ],
         "fr": [
           "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
-          "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
-          "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
-          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
-          "ete-2027-departement-d-enseignement-sante-efz-sante-professionnelle-efz-psychiatrie-de-la-zone-de-soins-100-privatklinik"
+          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
         ]
       },
       "firstSeenAt": "2026-10-09T09:23:51.860Z",
@@ -293,7 +279,7 @@
       },
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:24:27.693Z",
+      "validThrough": "2027-01-26T22:11:27.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -328,7 +314,7 @@
       "url": "https://my.jobalino.ch/job/06b6a6c9a032ee6ce01a4d6d428c62d1/mitarbeiter-in-hotellerie-schwerpunkt-reinigung_488",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:24:27.405Z",
+      "crawledAt": "2026-12-27T22:11:27.312Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -384,7 +370,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:24:27.405Z",
+      "validThrough": "2027-01-28T22:11:27.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -419,7 +405,7 @@
       "url": "https://my.jobalino.ch/job/aff82dad9268305578669c43be1c4d24/mitarbeiter-in-innenbegruenung_5324",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:24:27.115Z",
+      "crawledAt": "2026-12-27T22:11:27.023Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -479,7 +465,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:24:27.115Z",
+      "validThrough": "2027-01-26T22:11:27.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -513,7 +499,7 @@
       "url": "https://my.jobalino.ch/job/4da43dc0116f1c31265b4d1d07b4d31e/sommer-2027-lehrstelle-koechin-efz-koch-efz",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:24:26.820Z",
+      "crawledAt": "2026-12-27T22:11:26.732Z",
       "addressLocality": "Meiringen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -583,7 +569,7 @@
       },
       "streetAddress": "Meiringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:24:26.820Z",
+      "validThrough": "2027-01-26T22:11:26.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -618,7 +604,7 @@
       "url": "https://my.jobalino.ch/job/8533e277f138525befd8580c9b046915/standortleiter-in-kueche-hasliberg-mit-diaetkochausbildung",
       "source": "Michel Gruppe AG Dedicated Parser (Jobalino umbrella)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:24:26.522Z",
+      "crawledAt": "2026-12-27T22:11:26.443Z",
       "addressLocality": "Hasliberg Hohfluh",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -672,7 +658,7 @@
       },
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:24:26.522Z",
+      "validThrough": "2027-01-26T22:11:26.443Z",
       "validThroughSource": "last-observed-window"
     }
   ]
