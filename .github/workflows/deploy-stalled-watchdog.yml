@@ -30,6 +30,7 @@ on:
       - 'public/data/border-wait-averages.json'
       - 'data/road-events.json'
       - 'public/data/road-events.json'
+      - 'data/a9-closures.json'
       - 'data/weather-snapshot.json'
       - 'data/loop-fleet/**'
       - 'data/translation-observability-history.json'

@@ -54,6 +54,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
  * misurata dall'audit Git, non dedotta dal nome.
  */
 export const BOT_AUDIT_LIVE_DATA_ROOTS = Object.freeze([
+  'data/a9-closures.json',
   'data/alert-snoozes.json',
   'data/ats-application-forms.json',
   'data/build-history/memory-peaks.jsonl',
@@ -533,6 +534,13 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
  * classifying them as live-data tests would silently remove useful code gates.
  */
 export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
+  {
+    file: 'tests/workflows/crawl-events-source-isolation.test.ts',
+    roots: ['data/events/'],
+    since: '2026-12-28',
+    evidence: 'review',
+    reason: 'the checkpoint paths are strings it looks for inside the source of crawl-events.yml, the reconcile script and the Guidle crawler; it opens those three files and never a checkpoint',
+  },
   {
     file: 'tests/crawler-group-early-commit.test.ts',
     roots: ['data/jobs/'],
