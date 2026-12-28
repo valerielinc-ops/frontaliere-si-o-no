@@ -3121,6 +3121,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
 
     let items: Array<{ href: string; label: string; logo?: string | null; jobCount?: number; emoji?: string; excerpt?: string }> = [];
     let pageSize = 100;
+    let archiveInventoryTotal: number | undefined;
 
     if (hubKey === 'jobs') {
       pageSize = JOBS_PAGE_SIZE;
@@ -3128,11 +3129,23 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
       // is identical per locale — keeps hreflang alternates consistent. When a
       // locale-specific translated path is missing, fall back to the IT canonical
       // path (item is still browseable; user lands on the IT detail).
-      for (const { slug, href } of emittedJobArchiveItems(
+      const archiveItems = emittedJobArchiveItems(
         fs, np, distDir, jobSlugs, jobPerLocale, locale, INSPECT_FOREIGN_JOB_LOCALES, currentJobCantons,
-      )) {
-        items.push({ href, label: humanizeSlug(slug) });
+      );
+      archiveInventoryTotal = archiveItems.length;
+      // Keep each locale's pre-existing eligible set: Italian can paginate the
+      // full archive, while foreign archives only render their capped first page.
+      // Reorder within that set so entries without a readable name follow named
+      // entries; preserving the selected set keeps every baseline detail URL.
+      const eligibleItems = locale === 'it' ? archiveItems : archiveItems.slice(0, pageSize);
+      const namedItems: typeof items = [];
+      const unnamedItems: typeof items = [];
+      for (const { slug, href } of eligibleItems) {
+        const label = humanizeSlug(slug);
+        const target = /\p{L}/u.test(sanitizeJobTitleForDisplay(label)) ? namedItems : unnamedItems;
+        target.push({ href, label });
       }
+      items = namedItems.concat(unnamedItems);
     } else if (hubKey === 'sectors') {
       const sectionRoot = legacyTiSectionRoot(locale);
       // Sectors with a curated static hub get the canonical URL; the rest fall
@@ -3189,7 +3202,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
       }
     }
 
-    const total = items.length;
+    const total = archiveInventoryTotal ?? items.length;
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
     // Keep the large non-IT job archive cap. Company directories are a
     // separate inventory: truncating them to page 1 made valid company
