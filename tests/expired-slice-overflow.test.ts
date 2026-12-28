@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import ts from 'typescript';
 import { archiveIdentity, ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
 import { expiredSlugRank } from '../build-plugins/shared/expiredArchiveOwner';
 import { withInferredCanton } from '../build-plugins/shared/archivedRecordCanton';
@@ -69,16 +70,55 @@ describe('expired slice overflow', () => {
   });
 
   it('streams each crawler slice instead of materializing its JSON array', () => {
-    const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
-    const sliceReader = source.slice(source.indexOf('function* expiredSliceJobs()'), source.indexOf('const sliceAugmented'));
-    expect(sliceReader).toMatch(/for\s*\(const sliceFile of listJobsSeoExpiredSliceFiles\(expiredSlicesDir\)\)/);
-    const sliceIterator = String.raw`iterateJsonArrayFile\(np\.resolve\(expiredSlicesDir, sliceFile\)\)`;
-    // A row filter needs its own loop. Both forms consume the file iterator directly.
-    expect(sliceReader).toMatch(new RegExp(
-      String.raw`^[ 	]*(?:yield\*\s*${sliceIterator}|for\s*\(const (\w+) of ${sliceIterator}\)\s*\{[^{}]*\byield\s+\1\b)`,
-      'm',
-    ));
-    expect(sliceReader).not.toMatch(/\b(?:readFileSync|readFile)\s*\(/);
+    const file = 'build-plugins/jobsSeoPagesPlugin.ts';
+    const source = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+    const nodes = (root: ts.Node): ts.Node[] => {
+      const found: ts.Node[] = [];
+      const visit = (node: ts.Node) => {
+        found.push(node);
+        ts.forEachChild(node, visit);
+      };
+      visit(root);
+      return found;
+    };
+    const isNamed = (node: ts.Node | undefined, name: string): boolean =>
+      node !== undefined && ts.isIdentifier(node) && node.text === name;
+    const calls = (node: ts.Node | undefined, name: string, receiver?: string): node is ts.CallExpression =>
+      node !== undefined && ts.isCallExpression(node) && (receiver === undefined
+        ? isNamed(node.expression, name)
+        : ts.isPropertyAccessExpression(node.expression) &&
+          isNamed(node.expression.expression, receiver) && isNamed(node.expression.name, name));
+
+    const reader = nodes(source).filter(ts.isFunctionDeclaration).find(node => node.name?.text === 'expiredSliceJobs');
+    expect(reader?.asteriskToken).toBeDefined();
+    expect(reader?.body).toBeDefined();
+    const readerNodes = nodes(reader!.body!);
+    const sliceLoop = readerNodes.filter(ts.isForOfStatement).find(node =>
+      calls(node.expression, 'listJobsSeoExpiredSliceFiles') &&
+      isNamed(node.expression.arguments[0], 'expiredSlicesDir'));
+    expect(sliceLoop).toBeDefined();
+
+    const sliceIterator = (node: ts.Node | undefined): boolean => {
+      if (!calls(node, 'iterateJsonArrayFile')) return false;
+      const filePath = node.arguments[0];
+      return calls(filePath, 'resolve', 'np') &&
+        isNamed(filePath.arguments[0], 'expiredSlicesDir') && isNamed(filePath.arguments[1], 'sliceFile');
+    };
+    const sliceBody = nodes(sliceLoop!.statement);
+    const rowLoop = sliceBody.filter(ts.isForOfStatement).find(node => sliceIterator(node.expression));
+    const directDelegation = sliceBody.filter(ts.isYieldExpression).some(node =>
+      node.asteriskToken && sliceIterator(node.expression));
+    if (rowLoop && ts.isVariableDeclarationList(rowLoop.initializer)) {
+      const row = rowLoop.initializer.declarations[0]?.name;
+      expect(row && ts.isIdentifier(row) && nodes(rowLoop.statement).filter(ts.isYieldExpression).some(node =>
+        !node.asteriskToken && isNamed(node.expression, row.text))).toBe(true);
+    } else {
+      expect(directDelegation).toBe(true);
+    }
+    expect(readerNodes.filter(ts.isCallExpression).some(({ expression }) => {
+      const name = ts.isPropertyAccessExpression(expression) ? expression.name : expression;
+      return isNamed(name, 'readFileSync') || isNamed(name, 'readFile');
+    })).toBe(false);
   });
   it('wires overflow into both native consumers and closes it on build failure', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
