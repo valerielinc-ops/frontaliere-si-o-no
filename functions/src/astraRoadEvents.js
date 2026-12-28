@@ -18,9 +18,44 @@ export const ASTRA_ROAD_EVENTS_CACHE_SECONDS = 300;
 
 const SCHEMA_VERSION = 1;
 const MAX_SERIALIZED_DOCUMENT_BYTES = 700_000;
-const MAX_DECODED_PAYLOAD_BYTES = 3_000_000;
 const MAX_RESPONSE_BYTES = 3_000_000;
+const REVOCATION_RETENTION_MS = 60 * 60_000;
+const POLL_DEDUPE_INTERVAL_MS = 10 * 60_000;
+const MAX_RETAINED_FEED_WINDOWS = Math.ceil(REVOCATION_RETENTION_MS / POLL_DEDUPE_INTERVAL_MS);
+const MAX_NORMALIZED_STATE_BYTES_PER_WINDOW = MAX_RESPONSE_BYTES * 3;
+const DECODED_PAYLOAD_BUDGET_BYTES = MAX_RESPONSE_BYTES
+  + MAX_NORMALIZED_STATE_BYTES_PER_WINDOW * MAX_RETAINED_FEED_WINDOWS;
+const DECODED_PAYLOAD_ROUNDING_BYTES = 8_000_000;
+// Current normalized state and each retained revocation window can contain
+// three times the accepted XML bytes (four locale titles, with the preferred
+// title duplicated by the v1 state shape, plus JSON escaping). Six retained
+// state windows at 9 MB each, plus the current 3 MB XML, total 57 MB. Round
+// that budget up to 64 MB. The serialized Firestore document stays capped at
+// 700 kB; maxOutputLength independently bounds gzip expansion.
+const MAX_DECODED_PAYLOAD_BYTES = Math.ceil(DECODED_PAYLOAD_BUDGET_BYTES / DECODED_PAYLOAD_ROUNDING_BYTES)
+  * DECODED_PAYLOAD_ROUNDING_BYTES;
 const SNAPSHOT_PATH = ['meta', ASTRA_ROAD_EVENTS_DOCUMENT_ID];
+const SNAPSHOT_DIAGNOSTICS = Object.freeze({
+  MISSING: 'missing',
+  FORMAT: 'format',
+  LIMIT: 'limit',
+  STALE: 'stale',
+});
+
+class SnapshotDecodeError extends Error {
+  constructor(diagnostic) {
+    super(diagnostic);
+    this.diagnostic = diagnostic;
+  }
+}
+
+function snapshotDecodeError(diagnostic) {
+  return new SnapshotDecodeError(diagnostic);
+}
+
+function reportSnapshotDiagnostic(diagnostic) {
+  console.warn('ASTRA road events snapshot read diagnostic', { diagnostic });
+}
 
 function sha256(value) {
   return createHash('sha256').update(value).digest('hex');
@@ -39,9 +74,9 @@ function validState(state, publicationTime) {
 }
 
 function encodeSnapshot({ xml, xmlHash, state, requestedAt, fetchedAt }) {
-  const payloadGzipBase64 = gzipSync(Buffer.from(JSON.stringify({ schemaVersion: SCHEMA_VERSION, xml, state })), {
-    level: 9,
-  }).toString('base64');
+  const rawPayload = Buffer.from(JSON.stringify({ schemaVersion: SCHEMA_VERSION, xml, state }), 'utf8');
+  if (rawPayload.byteLength > MAX_DECODED_PAYLOAD_BYTES) throw new Error('snapshot-too-large');
+  const payloadGzipBase64 = gzipSync(rawPayload, { level: 9 }).toString('base64');
   const doc = {
     schemaVersion: SCHEMA_VERSION,
     source: ASTRA_ROAD_EVENTS_SOURCE,
@@ -59,34 +94,80 @@ function encodeSnapshot({ xml, xmlHash, state, requestedAt, fetchedAt }) {
 }
 
 function decodeSnapshot(doc) {
-  if (!doc || doc.schemaVersion !== SCHEMA_VERSION
-    || doc.source !== ASTRA_ROAD_EVENTS_SOURCE
-    || !Number.isSafeInteger(doc.requestedAt) || doc.requestedAt <= 0
-    || !Number.isSafeInteger(doc.fetchedAt) || doc.fetchedAt <= 0
-    || !Number.isSafeInteger(doc.publicationTime) || doc.publicationTime <= 0
-    || typeof doc.xmlSha256 !== 'string'
-    || typeof doc.payloadSha256 !== 'string'
-    || typeof doc.payloadGzipBase64 !== 'string'
-    || Buffer.byteLength(JSON.stringify(doc), 'utf8') > MAX_SERIALIZED_DOCUMENT_BYTES
-    || sha256(doc.payloadGzipBase64) !== doc.payloadSha256) {
-    throw new Error('invalid-snapshot-document');
+  try {
+    if (!doc || typeof doc !== 'object' || Array.isArray(doc)
+      || typeof doc.payloadGzipBase64 !== 'string') {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
+    }
+    if (doc.payloadGzipBase64.length > MAX_SERIALIZED_DOCUMENT_BYTES) {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.LIMIT);
+    }
+
+    let serializedDocument;
+    try {
+      serializedDocument = JSON.stringify(doc);
+    } catch {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
+    }
+    if (Buffer.byteLength(serializedDocument ?? '', 'utf8') > MAX_SERIALIZED_DOCUMENT_BYTES) {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.LIMIT);
+    }
+
+    if (doc.schemaVersion !== SCHEMA_VERSION
+      || doc.source !== ASTRA_ROAD_EVENTS_SOURCE
+      || !Number.isSafeInteger(doc.requestedAt) || doc.requestedAt <= 0
+      || !Number.isSafeInteger(doc.fetchedAt) || doc.fetchedAt <= 0
+      || !Number.isSafeInteger(doc.publicationTime) || doc.publicationTime <= 0
+      || typeof doc.xmlSha256 !== 'string'
+      || typeof doc.payloadSha256 !== 'string'
+      || sha256(doc.payloadGzipBase64) !== doc.payloadSha256) {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
+    }
+
+    const compressedPayload = Buffer.from(doc.payloadGzipBase64, 'base64');
+    if (compressedPayload.toString('base64') !== doc.payloadGzipBase64) {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
+    }
+    let rawPayload;
+    try {
+      rawPayload = gunzipSync(compressedPayload, { maxOutputLength: MAX_DECODED_PAYLOAD_BYTES });
+    } catch (error) {
+      throw snapshotDecodeError(error?.code === 'ERR_BUFFER_TOO_LARGE'
+        ? SNAPSHOT_DIAGNOSTICS.LIMIT
+        : SNAPSHOT_DIAGNOSTICS.FORMAT);
+    }
+
+    let payload;
+    try {
+      payload = JSON.parse(rawPayload.toString('utf8'));
+    } catch {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
+    }
+    if (payload?.schemaVersion !== SCHEMA_VERSION || typeof payload.xml !== 'string') {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
+    }
+    if (Buffer.byteLength(payload.xml, 'utf8') > MAX_RESPONSE_BYTES) {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.LIMIT);
+    }
+    if (sha256(payload.xml) !== doc.xmlSha256) throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
+
+    let publication;
+    try {
+      publication = parseAstraSituations(payload.xml);
+    } catch {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
+    }
+    const state = payload.state;
+    if (publication.publicationTime !== doc.publicationTime
+      || !validState(state, doc.publicationTime)
+      || state.watermark !== doc.requestedAt) {
+      throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
+    }
+    return { ...doc, xml: payload.xml, state };
+  } catch (error) {
+    if (error instanceof SnapshotDecodeError) throw error;
+    throw snapshotDecodeError(SNAPSHOT_DIAGNOSTICS.FORMAT);
   }
-  const rawPayload = gunzipSync(Buffer.from(doc.payloadGzipBase64, 'base64'), {
-    maxOutputLength: MAX_DECODED_PAYLOAD_BYTES,
-  });
-  const payload = JSON.parse(rawPayload.toString('utf8'));
-  if (payload?.schemaVersion !== SCHEMA_VERSION || typeof payload.xml !== 'string'
-    || sha256(payload.xml) !== doc.xmlSha256) {
-    throw new Error('invalid-snapshot-payload');
-  }
-  const publication = parseAstraSituations(payload.xml);
-  const state = payload.state;
-  if (publication.publicationTime !== doc.publicationTime
-    || !validState(state, doc.publicationTime)
-    || state.watermark !== doc.requestedAt) {
-    throw new Error('invalid-snapshot-watermark');
-  }
-  return { ...doc, xml: payload.xml, state };
 }
 
 function refreshObservationTimes(state, requestedAt) {
@@ -109,7 +190,8 @@ export async function storeAstraFullSnapshot(db, xml, {
   fetchedAt = Date.now(),
 } = {}) {
   if (typeof xml !== 'string' || !Number.isSafeInteger(requestedAt) || requestedAt <= 0
-    || !Number.isSafeInteger(fetchedAt) || fetchedAt <= 0 || fetchedAt < requestedAt) {
+    || !Number.isSafeInteger(fetchedAt) || fetchedAt <= 0 || fetchedAt < requestedAt
+    || Buffer.byteLength(xml, 'utf8') > MAX_RESPONSE_BYTES) {
     return { status: 'invalid-input' };
   }
   const publication = parseAstraSituations(xml);
@@ -153,16 +235,26 @@ export async function storeAstraFullSnapshot(db, xml, {
 
 export async function readAstraFullSnapshot(db, { now = Date.now(), maxAgeMs = null } = {}) {
   const current = await snapshotRef(db).get();
-  if (!current.exists) return { status: 'missing', snapshot: null };
+  if (!current.exists) {
+    reportSnapshotDiagnostic(SNAPSHOT_DIAGNOSTICS.MISSING);
+    return { status: 'missing', snapshot: null };
+  }
   let snapshot;
   try {
     snapshot = decodeSnapshot(current.data());
-  } catch {
+  } catch (error) {
+    reportSnapshotDiagnostic(error instanceof SnapshotDecodeError ? error.diagnostic : SNAPSHOT_DIAGNOSTICS.FORMAT);
     return { status: 'invalid', snapshot: null };
   }
   const ageMs = now - snapshot.fetchedAt;
-  if (ageMs < 0) return { status: 'invalid', snapshot: null };
-  if (maxAgeMs !== null && ageMs > maxAgeMs) return { status: 'stale', snapshot: { ...snapshot, ageMs } };
+  if (ageMs < 0) {
+    reportSnapshotDiagnostic(SNAPSHOT_DIAGNOSTICS.FORMAT);
+    return { status: 'invalid', snapshot: null };
+  }
+  if (maxAgeMs !== null && ageMs > maxAgeMs) {
+    reportSnapshotDiagnostic(SNAPSHOT_DIAGNOSTICS.STALE);
+    return { status: 'stale', snapshot: { ...snapshot, ageMs } };
+  }
   return { status: 'ok', snapshot: { ...snapshot, ageMs } };
 }
 
