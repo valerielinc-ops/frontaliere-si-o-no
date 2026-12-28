@@ -21,6 +21,7 @@ import { BORDER_WAIT_CADENCE } from '../scripts/lib/border-wait-cadence.mjs';
 import { ticinoSectorMedian } from './shared/lseSentences';
 import { CLINICS, ROCA, formatChf } from './nursingPayFigures';
 import { EXCHANGE_COMPARISON, EXCHANGE_COMPARISON_PATH } from './comparisons/exchangeComparison';
+import { permitGAnswerHtml } from './shared/permitGGuideLink';
 
 export type SectionEditorialMap = Record<string, Record<string, string[]>>;
 
@@ -1479,16 +1480,19 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  },
  '/guida-frontaliere/permessi-di-lavoro': {
  en: [
+ permitGAnswerHtml('en'),
  'The work permits comparison analyses the operational differences between G permit (cross-border, 5 years with a contract over one year) and B permit (residence, 5 years): taxation, access to services, right of stay, and implications for the family.',
  'The choice between G and B permit depends on distance from the border, family situation, fiscal circumstances, and expected duration of Swiss employment. This tool helps weigh the pros and cons of each scenario.',
  'The comparison also covers pension implications (AVS, LPP, unemployment insurance), family member residence rights, and the impact on both Italian and Swiss taxation.',
  ],
  de: [
+ permitGAnswerHtml('de'),
  'Der Bewilligungsvergleich analysiert die betrieblichen Unterschiede zwischen Ausweis G (Grenzgänger, 5 Jahre bei Vertrag über einem Jahr) und Ausweis B (Aufenthalt, 5 Jahre): Besteuerung, Zugang zu Dienstleistungen, Aufenthaltsrecht und Auswirkungen auf die Familie.',
  'Die Wahl zwischen Ausweis G und B hängt von der Entfernung zur Grenze, der familiären Situation, den steuerlichen Umständen und der erwarteten Dauer der Beschäftigung in der Schweiz ab.',
  'Der Vergleich umfasst auch Vorsorgeaspekte (AHV, BVG, Arbeitslosenversicherung), Aufenthaltsrechte für Familienangehörige und die Auswirkungen auf die Besteuerung in beiden Ländern.',
  ],
  fr: [
+ permitGAnswerHtml('fr'),
  'La comparaison des permis de travail analyse les différences opérationnelles entre le permis G (frontalier, 5 ans avec un contrat de plus d\'un an) et le permis B (séjour, 5 ans) : fiscalité, accès aux services, droit de séjour et implications pour la famille.',
  'Le choix entre permis G et B dépend de la distance de la frontière, de la situation familiale, des circonstances fiscales et de la durée prévue de l\'emploi en Suisse.',
  'La comparaison couvre aussi les implications de prévoyance (AVS, LPP, assurance chômage), les droits de séjour des membres de la famille et l\'impact sur la fiscalité italienne et suisse.',
@@ -2990,6 +2994,8 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  // ─────────────────────────────────────────────────────────────
  '/guida-frontaliere/tassa-salute-frontalieri': {
  it: [
+ "<h2 class=\"s-FoMhWG\">Chi paga, quanto e da quando</h2>",
+ "<ul class=\"list-disc pl-6 space-y-2\"><li><strong>Chi paga:</strong> chi lavora in Svizzera e usa il servizio sanitario italiano, cioè i vecchi frontalieri che lo hanno scelto e chi soggiorna in Svizzera ma risiede in Italia, più chi opta per l'imposta sostitutiva. Chi ha iniziato dopo il 17 luglio 2023 e rientra ogni giorno non paga.</li><li><strong>Quanto:</strong> la legge in vigore nel 2026 indica il 3–6% del salario netto svizzero, da 30 a 200 euro al mese. La manovra 2027, approvata dalla Camera il 22 dicembre 2026, prevede al suo posto un importo fisso da 30 a 150 euro al mese, scelto dalla Regione.</li><li><strong>Da quando:</strong> al 21 dicembre 2026 nessuna Regione lo aveva ancora attuato, secondo la Camera dei deputati. Si versa solo quando la propria Regione pubblica il provvedimento con importo, scadenza e modalità di pagamento.</li></ul>",
  "<h2 class=\"s-FoMhWG\">Normativa e soggetti</h2>",
  "<p>Il contributo al SSN è previsto dalla legge italiana 213/2023, articolo 1, commi 237–239, e dal decreto 14 novembre 2025. Riguarda le categorie previste dalla legge, compresi i vecchi frontalieri dell'articolo 9 che hanno esercitato l'opzione per l'assistenza italiana, e i familiari a carico. Non è un'imposta svizzera sui soli nuovi frontalieri.</p>",
  "<h2 class=\"s-FoMhWG\">Importi e attuazione regionale</h2>",
@@ -3015,6 +3021,8 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  "<p><a href=\"https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg\">Fonte normativa: decreto 14 novembre 2025</a></p>",
  ],
  en: [
+ "<h2 class=\"s-FoMhWG\">Who pays, how much and from when</h2>",
+ "<ul class=\"list-disc pl-6 space-y-2\"><li><strong>Who pays:</strong> people who work in Switzerland and use the Italian health service, meaning old cross-border workers who chose it and residents of Italy who stay in Switzerland, plus those who opt for the substitute tax. Those who started after 17 July 2023 and return home every day do not pay.</li><li><strong>How much:</strong> the law in force in 2026 sets 3–6% of net Swiss salary, from €30 to €200 a month. The 2027 budget, passed by the Chamber of Deputies on 22 December 2026, provides instead for a fixed amount of €30 to €150 a month, chosen by the region.</li><li><strong>From when:</strong> as of 21 December 2026 no region had implemented it yet, according to the Chamber of Deputies. You pay only once your region publishes the measure setting the amount, deadline and payment method.</li></ul>",
  "<h2 class=\"s-FoMhWG\">Legal framework and scope</h2>",
  "<p>The Italian SSN contribution is established by Law 213/2023, Article 1(237–239), and the decree of 14 November 2025. It covers the statutory categories, including existing cross-border workers under Article 9 who opted for Italian healthcare, and dependent family members. It is not a Swiss tax limited to new workers.</p>",
  "<h2 class=\"s-FoMhWG\">Amounts and regional implementation</h2>",
@@ -3040,6 +3048,8 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  "<p><a href=\"https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg\">Legal source: decree of 14 November 2025</a></p>",
  ],
  de: [
+ "<h2 class=\"s-FoMhWG\">Wer zahlt, wie viel und ab wann</h2>",
+ "<ul class=\"list-disc pl-6 space-y-2\"><li><strong>Wer zahlt:</strong> Personen, die in der Schweiz arbeiten und den italienischen Gesundheitsdienst nutzen, also alte Grenzgänger, die ihn gewählt haben, und in Italien Ansässige, die sich in der Schweiz aufhalten, sowie alle, die sich für die Ersatzsteuer entscheiden. Wer nach dem 17. Juli 2023 angefangen hat und täglich zurückkehrt, zahlt nicht.</li><li><strong>Wie viel:</strong> Das 2026 geltende Gesetz sieht 3–6 % des Schweizer Nettolohns vor, 30 bis 200 Euro im Monat. Der Haushalt 2027, von der Abgeordnetenkammer am 22. Dezember 2026 verabschiedet, sieht stattdessen einen festen Betrag von 30 bis 150 Euro im Monat vor, den die Region festlegt.</li><li><strong>Ab wann:</strong> Am 21. Dezember 2026 hatte laut der Abgeordnetenkammer noch keine Region den Beitrag umgesetzt. Sie zahlen erst, wenn Ihre Region Betrag, Frist und Zahlungsweise veröffentlicht.</li></ul>",
  "<h2 class=\"s-FoMhWG\">Rechtsgrundlage und Personengruppen</h2>",
  "<p>Der italienische SSN-Beitrag beruht auf Gesetz 213/2023, Artikel 1 Absätze 237–239, und dem Dekret vom 14. November 2025. Er betrifft die gesetzlich erfassten Gruppen, darunter bisherige Grenzgänger nach Artikel 9 mit Wahl der italienischen Gesundheitsversorgung sowie unterhaltsberechtigte Familienangehörige. Er ist keine Schweizer Steuer nur für neue Grenzgänger.</p>",
  "<h2 class=\"s-FoMhWG\">Beträge und regionale Umsetzung</h2>",
@@ -3065,6 +3075,8 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  "<p><a href=\"https://www.gazzettaufficiale.it/eli/id/2025/12/18/25A06706/sg\">Rechtsquelle: Dekret vom 14. November 2025</a></p>",
  ],
  fr: [
+ "<h2 class=\"s-FoMhWG\">Qui paie, combien et à partir de quand</h2>",
+ "<ul class=\"list-disc pl-6 space-y-2\"><li><strong>Qui paie :</strong> les personnes qui travaillent en Suisse et utilisent le service de santé italien, c’est-à-dire les anciens frontaliers qui l’ont choisi et les résidents d’Italie qui séjournent en Suisse, ainsi que ceux qui optent pour l’impôt substitutif. Les personnes qui ont commencé après le 17 juillet 2023 et rentrent chaque jour ne paient pas.</li><li><strong>Combien :</strong> la loi en vigueur en 2026 prévoit 3 à 6 % du salaire net suisse, de 30 à 200 euros par mois. Le budget 2027, adopté par la Chambre des députés le 22 décembre 2026, prévoit à la place un montant fixe de 30 à 150 euros par mois, choisi par la région.</li><li><strong>À partir de quand :</strong> au 21 décembre 2026, aucune région ne l’avait encore mise en œuvre, selon la Chambre des députés. Vous ne payez que lorsque votre région publie la mesure fixant le montant, l’échéance et le mode de paiement.</li></ul>",
  "<h2 class=\"s-FoMhWG\">Cadre légal et personnes concernées</h2>",
  "<p>La contribution au SSN italien repose sur la loi 213/2023, article 1, alinéas 237–239, et le décret du 14 novembre 2025. Elle concerne les catégories légales, dont les anciens frontaliers de l'article 9 ayant opté pour la couverture italienne, et les membres de famille à charge. Ce n'est pas un impôt suisse réservé aux nouveaux frontaliers.</p>",
  "<h2 class=\"s-FoMhWG\">Montants et application régionale</h2>",

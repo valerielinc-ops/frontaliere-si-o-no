@@ -42,6 +42,7 @@ import {
   buildLocalizedGlossaryMetaDescription,
   truncateForMetaDescription,
 } from '../../services/seo/glossaryTermDefinitions';
+import { permitGGuideLinkHtml } from './permitGGuideLink';
 
 export type GlossaryDetailLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -183,5 +184,6 @@ export function renderGlossaryTermDetail(termId: string, locale: GlossaryDetailL
   if (others.length > 0) {
     blocks.push(`<p class="s-F2hp6o">${esc(COPY.otherLanguages[locale](others.join(', ')))}</p>`);
   }
+  if (termId === 'permessoG') blocks.push(`<p class="s-F2hp6o">${permitGGuideLinkHtml(locale)}</p>`);
   return blocks;
 }

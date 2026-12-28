@@ -128,3 +128,19 @@ describe('stato regionale della tassa salute', () => {
     for (const link of links) expect(link.endsWith('/"')).toBe(true);
   });
 });
+
+describe('the page opens with the answer', () => {
+  it.each([
+    ['it', 'Chi paga, quanto e da quando', /non paga/, 'da 30 a 200 euro', 'da 30 a 150 euro', 'nessuna Regione'],
+    ['en', 'Who pays, how much and from when', /do not pay/, '€30 to €200', '€30 to €150', 'no region'],
+    ['de', 'Wer zahlt, wie viel und ab wann', /zahlt nicht/, '30 bis 200 Euro', '30 bis 150 Euro', 'keine Region'],
+    ['fr', 'Qui paie, combien et à partir de quand', /ne paient pas/, 'de 30 à 200 euros', 'de 30 à 150 euros', 'aucune région'],
+  ] as const)('%s: who, how much and when come before the law', (locale, heading, exempt, inForce, budget2027, notYet) => {
+    const [title, answer, next] = editorial[locale];
+    expect(title).toContain(heading);
+    expect(answer.match(/<li>/g)).toHaveLength(3);
+    expect(answer).toMatch(exempt);
+    for (const value of ['2023', '3', '6', inForce, budget2027, notYet]) expect(answer).toContain(value);
+    expect(next).toContain('<h2');
+  });
+});
