@@ -2998,6 +2998,8 @@ export function isNearDuplicateLocalizedTitle(candidate, source) {
  *   evidence for every removed job when accepting a source-verified shrink or
  *   a deliberate thin-source quarantine. Internal callers only; unproven
  *   removals remain blocked by the byte guard.
+ * @param {boolean} [options.forbidRetirement] - Partial detail runs may upsert
+ *   only while every prior posting keeps its exact identity.
  * @param {boolean} [options.divertSpontaneous] - Default true: titles of a
  *   spontaneous application leave the vacancies for the channel data. Pass
  *   `false` only for a source that is not a crawl (the paid publisher ads).
@@ -3806,6 +3808,18 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     console.warn(`  🧩 placeholder artifacts repaired: ${artifacts.fields} text field(s), ${artifacts.slugs} slug(s) (${crawlerKey})`);
   }
 
+  if (options.forbidRetirement === true) {
+    if (!priorJobs && fs.existsSync(slicePath)) {
+      throw new Error(`[partial-detail] ${crawlerKey}: the existing slice cannot be verified`);
+    }
+    const exactRow = (job) => JSON.stringify([job.id ?? '', job.url ?? '', job.referenceNumber ?? '']);
+    const finalGroups = Map.groupBy(finalJobs, exactRow);
+    const priorGroups = Map.groupBy(priorJobs || [], exactRow);
+    if ([...priorGroups].some(([key, jobs]) => (finalGroups.get(key)?.length || 0) < jobs.length)) {
+      throw new Error(`[partial-detail] ${crawlerKey}: refusing a slice that would remove or rekey an existing posting`);
+    }
+  }
+
   // Every ordinary removal crosses this write boundary, including the many
   // bespoke runners that do not use crawler-template's diff/archive step.
   // Archive the exact prior records before replacing the active slice. The
@@ -3813,7 +3827,7 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // callers may reach the same boundary without duplicating records. Missing
   // title evidence is not repaired with a guessed label: the active write is
   // refused and the previously served row stays on disk.
-  const removedJobs = Array.isArray(existingSlice?.jobs)
+  const removedJobs = options.forbidRetirement !== true && Array.isArray(existingSlice?.jobs)
     ? removedJobsForArchive(existingSlice.jobs, mergedJobs)
     : [];
   assertRemovedJobsArchivable(removedJobs, crawlerKey);
@@ -3844,7 +3858,8 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // twin of a removed row (same posting, new slug) is persisted with it.
   const projectArchiveRow = options.projectArchiveRow;
   const projectedArchive = typeof projectArchiveRow === 'function';
-  const archived = options.skipRetiredArchive || projectedArchive
+  const skipArchive = options.skipRetiredArchive || projectedArchive || options.forbidRetirement === true;
+  const archived = skipArchive
     ? 0
     : archiveRemovedJobsToSlice(
       removedJobs.filter((job) => !archiveExemptKeys.has(shrinkJobKey(job))),
@@ -3956,7 +3971,7 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // (2026-11-10, d2f9db568bf6) dropped postings with GSC clicks that never
   // reached data/jobs/expired/by-crawler. The archive merges by slug, so the
   // callers that already archived see an idempotent write.
-  if (!options.skipRetiredArchive && !projectedArchive) {
+  if (!skipArchive) {
     archiveRetiredSliceRows(
       crawlerKey, priorJobs, currentEntry.slice.jobs, ownershipHandedOver, archiveExemptKeys,
     );

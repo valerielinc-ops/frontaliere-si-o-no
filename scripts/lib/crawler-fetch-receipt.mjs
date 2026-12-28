@@ -150,6 +150,7 @@ export function normalizeCrawlerFetchReceipt(receipt) {
       .filter(Boolean),
   )].slice(0, MAX_PROXY_NAMES);
   const pages = Number(receipt.pages);
+  const detailAttemptSequence = receipt.detailAttemptSequence;
   return {
     specKey: boundedString(receipt.specKey, 120),
     seedUrls: uniqueSafeUrls(receipt.seedUrls),
@@ -158,6 +159,8 @@ export function normalizeCrawlerFetchReceipt(receipt) {
     httpStatuses,
     listingTerminalStatus,
     listingCompletion: boundedString(receipt.listingCompletion, 40),
+    ...(Number.isSafeInteger(detailAttemptSequence) && detailAttemptSequence >= 0
+      ? { detailAttemptSequence } : {}),
     proxiedBy,
     fetchOutcome: boundedString(receipt.fetchOutcome, 120),
     fetchDetail: boundedString(receipt.fetchDetail),
