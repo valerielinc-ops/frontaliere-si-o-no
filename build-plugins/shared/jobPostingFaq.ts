@@ -29,10 +29,11 @@ export interface JobFaqPair {
 
 export interface BuildJobPostingFaqOptions {
   readonly locale: FaqLocale;
-  /** Absolute job listing URL (the employer's original posting, falling back
-   * to our own canonical URL) — its HOSTNAME is cited in the "how to apply"
-   * answer, see {@link buildApplyFaq}. */
+  /** Resolved application destination, or the exact signed notice for a
+   * notice action. The application hostname is cited only for handoffs. */
   readonly jobUrl: string;
+  /** The signed Foglio PDF is an official notice, not an application handoff. */
+  readonly actionKind?: 'application' | 'official-notice';
   /** Localised canton display name (e.g. "Ticino", "Ginevra"). */
   readonly cantonDisplay: string;
   /** True when the job's canton is Ticino — selects the detailed G-permit copy. */
@@ -280,6 +281,30 @@ function buildPermitFaq(opts: BuildJobPostingFaqOptions): JobFaqPair {
 function buildApplyFaq(schema: JobPostingFacts, opts: BuildJobPostingFaqOptions): JobFaqPair {
   const { locale, jobUrl } = opts;
   const company = schema.hiringOrganization.name;
+  if (opts.actionKind === 'official-notice') {
+    if (locale === 'en') {
+      return {
+        q: `Where can I find instructions to apply for this role at ${company}?`,
+        a: `Read the signed official notice linked on this page. It contains the requirements and application instructions. This site does not submit your application.`,
+      };
+    }
+    if (locale === 'de') {
+      return {
+        q: `Wo finde ich die Bewerbungsanweisungen für diese Stelle bei ${company}?`,
+        a: `Lesen Sie die auf dieser Seite verlinkte unterzeichnete amtliche Bekanntmachung. Sie enthält die Anforderungen und die Bewerbungsanweisungen. Diese Website übermittelt keine Bewerbung.`,
+      };
+    }
+    if (locale === 'fr') {
+      return {
+        q: `Où trouver les instructions pour postuler à ce poste chez ${company} ?`,
+        a: `Lisez l’avis officiel signé lié sur cette page. Il contient les exigences et les instructions pour déposer la candidature. Ce site ne transmet pas votre candidature.`,
+      };
+    }
+    return {
+      q: `Dove trovo le istruzioni per candidarmi a questa posizione presso ${company}?`,
+      a: `Leggi l’avviso ufficiale firmato collegato in questa pagina: contiene i requisiti e le modalità per presentare la candidatura. Questo sito non inoltra la candidatura.`,
+    };
+  }
   // Display the SOURCE HOSTNAME, not the raw jobUrl path: third-party ATS
   // systems encode arbitrary characters into their URL slugs (e.g.
   // Rheinmetall's career site turns "/" "(" ")" into literal "_", producing

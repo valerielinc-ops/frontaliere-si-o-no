@@ -1,8 +1,69 @@
 export interface JobApplicationDestinationJob {
+  id?: string;
+  externalId?: string;
+  officialNoticeApplicationDelivery?: string;
   companyKey?: string;
   company?: string;
   url?: string;
   applyUrl?: string;
+}
+
+export type JobActionDestination =
+  | { kind: 'application'; href: string }
+  | { kind: 'official-notice'; href: string };
+
+const FOGLIO_UFFICIALE_TI_KEY = 'foglio-ufficiale-ti';
+const FOGLIO_UFFICIALE_TI_PDF_ORIGIN = 'https://www.amtsblattportal.ch';
+
+function isFoglioOfficialPdfUrl(rawUrl: string): boolean {
+  try {
+    const url = new URL(rawUrl);
+    return url.origin === FOGLIO_UFFICIALE_TI_PDF_ORIGIN
+      && /^\/api\/v1\/publications\/[A-Za-z0-9-]+\/pdf\/?$/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
+function foglioOfficialPdfId(job: JobApplicationDestinationJob): string {
+  if (job.companyKey !== FOGLIO_UFFICIALE_TI_KEY) return '';
+
+  const prefix = `${FOGLIO_UFFICIALE_TI_KEY}-`;
+  const rawJobId = typeof job.id === 'string' ? job.id.trim() : '';
+  const idFromJob = rawJobId.startsWith(prefix)
+    ? rawJobId.slice(prefix.length)
+    : '';
+  const externalId = typeof job.externalId === 'string' ? job.externalId.trim() : '';
+  if (rawJobId && !idFromJob) return '';
+  if (externalId && idFromJob && externalId !== idFromJob) return '';
+
+  const publicationId = externalId || idFromJob;
+  return /^[A-Za-z0-9-]+$/.test(publicationId) ? publicationId : '';
+}
+
+/**
+ * A Foglio listing's `url` is the signed official notice PDF. Treat it as a
+ * notice link only when the employer key, publication ID and exact official
+ * PDF route agree, so a generic URL from another employer cannot be mistaken
+ * for the signed notice.
+ */
+export function isFoglioOfficialNoticePdf(job: JobApplicationDestinationJob): boolean {
+  const publicationId = foglioOfficialPdfId(job);
+  if (!publicationId) return false;
+
+  const rawUrl = String(job.url || '').trim();
+  try {
+    const url = new URL(rawUrl);
+    return url.origin === FOGLIO_UFFICIALE_TI_PDF_ORIGIN
+      && url.pathname === `/api/v1/publications/${encodeURIComponent(publicationId)}/pdf`
+      && !url.username
+      && !url.password
+      && !url.port
+      && !url.search
+      && !url.hash;
+  } catch {
+    return false;
+  }
 }
 
 const KNOWN_DEAD_DESTINATION_HOSTS = new Set([
@@ -112,4 +173,62 @@ export function resolveJobApplicationUrl(
     return normalizeExternalJobDetailUrl(sourceUrl);
   }
   return normalizeExternalJobDetailUrl(employerFallback(job) || String(fallbackUrl || '').trim());
+}
+
+/**
+ * Resolve the static job-detail action without treating the signed Foglio PDF
+ * as an application handoff. Foglio requires a distinct resolved HTTPS
+ * destination; a typed written-delivery mode or a missing, malformed, HTTP or
+ * PDF URL points to the notice. L3 separately validates the crawler value and
+ * typed delivery mode. Other crawlers keep the current application behavior.
+ */
+export function resolveJobActionDestination(
+  job: JobApplicationDestinationJob = {},
+  fallbackUrl = '',
+): JobActionDestination {
+  if (isFoglioOfficialNoticePdf(job)) {
+    if (job.officialNoticeApplicationDelivery === 'writing') {
+      return { kind: 'official-notice', href: String(job.url).trim() };
+    }
+    const applicationUrl = String(job.applyUrl || '').trim();
+    try {
+      const candidate = new URL(applicationUrl);
+      const resolvedHref = resolveJobApplicationUrl(job, fallbackUrl);
+      const resolved = new URL(resolvedHref);
+      const verifiedExternalHandoff = candidate.protocol === 'https:'
+        && !candidate.username
+        && !candidate.password
+        && !isFoglioOfficialPdfUrl(candidate.href)
+        && resolved.protocol === 'https:'
+        && !resolved.username
+        && !resolved.password
+        && !isFoglioOfficialPdfUrl(resolved.href);
+      if (verifiedExternalHandoff) {
+        return { kind: 'application', href: resolvedHref };
+      }
+    } catch {
+      // A missing or malformed applyUrl is not an application handoff. The
+      // exact source PDF remains the truthful destination; L3 owns the bad
+      // crawler value and continues to report it.
+    }
+    return { kind: 'official-notice', href: String(job.url).trim() };
+  }
+  return { kind: 'application', href: resolveJobApplicationUrl(job, fallbackUrl) };
+}
+
+const OFFICIAL_NOTICE_ACTION_LABELS = {
+  it: 'Leggi l’avviso ufficiale',
+  en: 'Read the official notice',
+  de: 'Amtliche Bekanntmachung lesen',
+  fr: 'Lire l’avis officiel',
+} as const;
+
+export type JobActionLocale = keyof typeof OFFICIAL_NOTICE_ACTION_LABELS;
+
+export function jobActionLabel(
+  kind: JobActionDestination['kind'],
+  locale: JobActionLocale,
+  applicationLabel: string,
+): string {
+  return kind === 'official-notice' ? OFFICIAL_NOTICE_ACTION_LABELS[locale] : applicationLabel;
 }

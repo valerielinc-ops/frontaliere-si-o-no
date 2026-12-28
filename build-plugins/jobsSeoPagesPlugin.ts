@@ -376,7 +376,11 @@ import { deriveJobPostalCode } from '../services/jobLocationSnapshot';
 import { isFullyRemoteListing, isSourceStreetAddress } from '../scripts/lib/jobposting-field-provenance.mjs';
 import { formatJobEmploymentTypes, resolveJobEmploymentTypes } from '../scripts/lib/job-employment-type.mjs';
 import { salaryProvenanceSuffix } from './shared/salaryEstimateSuffix';
-import { resolveJobApplicationUrl } from '../services/jobApplicationDestination';
+import {
+ jobActionLabel,
+ resolveJobActionDestination,
+ resolveJobApplicationUrl,
+} from '../services/jobApplicationDestination';
 import { buildFallbackCanonicalContent, canonicalizeFallbackCleaned, localizeFallbackCanonical, type CleanedFallbackContent } from '../services/jobs/canonicalFallback';
 import { jobDisplayTitle, localizedJobDisplayTitle, localizedJobTitleResolution } from '../scripts/lib/job-title-identity.mjs';
 import {
@@ -5238,9 +5242,11 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // (SSG here, SPA JSON-LD, SPA accordion) agreeing on the same canton for
  // the same job.
  const faqResolvedCanton = sharedResolveJobCanton(job).toUpperCase();
+ const jobAction = resolveJobActionDestination(job, canonicalUrl);
  const faqOpts: BuildJobPostingFaqOptions = {
  locale,
- jobUrl: resolveJobApplicationUrl(job, job.url || canonicalUrl),
+ jobUrl: jobAction.href,
+ actionKind: jobAction.kind,
  cantonDisplay: getCantonDisplayLabel(faqResolvedCanton, locale),
  isTicino: faqResolvedCanton === 'TI',
  isRemote,
@@ -5379,6 +5385,10 @@ ${hreflangHtml}
  ${SPA_ACTION_REDIRECT_SCRIPT}
 ${staticAnalyticsHtml}
  </head>`;
+ const jobActionHref = jobAction.kind === 'official-notice'
+  ? jobAction.href
+  : referralUrl(jobAction.href, job);
+ const actionLabel = jobActionLabel(jobAction.kind, locale, localeCopy[locale].applyNow);
  const staticJobMainHtml = `<main class="seo-static-content static-job-page">
  <div class="job-detail-top-row">
  <nav class="bn s-bcr" aria-label="breadcrumb">${jobTrail.map((crumb) => `<a href="${crumb.path}" class="s-bcl">${esc(crumb.name)}</a><span> / </span>`).join('')}<span aria-current="page">${esc(localizedTitle)}</span></nav>
@@ -5401,7 +5411,7 @@ ${staticAnalyticsHtml}
  </section>
  <!-- jobs-seo-reuse:mobile-action:start -->${renderMobileActionBlock({ job, locale, canonicalUrl, addressLocality, salaryMin, salaryText, localeLabels: { applyNow: localeCopy[locale].applyNow, quickDetails: localeCopy[locale].quickDetails, location: localeCopy[locale].location, contract: localeCopy[locale].contract }, referralUrl, esc, now: jobsSeoReuseBuildNow })}<!-- jobs-seo-reuse:mobile-action:end -->
  ${fullJobDescriptionHtml}
- <a href="${referralUrl(job.applyUrl || job.url || canonicalUrl, job)}" rel="noopener noreferrer" class="cta">${esc(localeCopy[locale].applyNow)}</a>
+ <a href="${jobActionHref}" rel="noopener noreferrer" class="cta" data-job-action="${jobAction.kind}">${esc(actionLabel)}</a>
  ${jobFaqHtml}
  </article>
  ${renderRightRail({ job, locale, addressLocality, addressRegion, postalCode, salaryMin, salaryText, canonicalKeywords, esc })}

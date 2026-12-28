@@ -40,7 +40,11 @@ import { lazyRetry } from '@/services/lazyRetry';
 import { resilientImport } from '@/services/resilientImport';
 import { cdnDataUrl } from '@/services/cdnDataBase';
 import { cdnImageUrl } from '@/services/cdnImageBase';
-import { resolveJobApplicationUrl } from '@/services/jobApplicationDestination';
+import {
+ jobActionLabel,
+ resolveJobActionDestination,
+ resolveJobApplicationUrl,
+} from '@/services/jobApplicationDestination';
 import { CompanyDossierCard } from '@/components/community/CompanyDossierCard';
 import { JobPreApplyChecklist, type ATSApplicationFormSnapshot } from '@/components/community/JobPreApplyChecklist';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
@@ -681,6 +685,7 @@ export interface JobListing {
  updatedAt?: JobInput['updatedAt'];
  url?: string;
  applyUrl?: string;
+ officialNoticeApplicationDelivery?: string;
  /** Public first-step fields observed on the employer's ATS page. */
  atsApplicationForm?: ATSApplicationFormSnapshot;
  source?: string;
@@ -1101,6 +1106,7 @@ export function normalizeIncomingJob(raw: any): JobListing {
  // Static SEO and runtime JSON-LD must both use the crawler's raw domain.
  companyDomain: rawCompanyDomain || undefined,
  applyUrl: rawApplyUrl || undefined,
+  officialNoticeApplicationDelivery: String(raw?.officialNoticeApplicationDelivery || '').trim() || undefined,
  sector: String(raw?.sector || '').trim() || undefined,
  };
  return copyListingIdentityProof(identity, normalized);
@@ -2777,6 +2783,7 @@ function readAssistedApplicationOrderId(): string | null {
 }
 
 function isExternalApplicationJob(job: JobListing): boolean {
+ if (resolveJobActionDestination(job).kind === 'official-notice') return false;
  const mode = (job as { applyMode?: string }).applyMode;
  return mode !== 'in_house' && mode !== 'forward_email';
 }
@@ -5011,6 +5018,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
   </Suspense>
  );
  const conciergeAction = useConciergeProposalAction({ user: authUser, authLoading, onRequireAuth, locale, search: locationSearch });
+ const selectedJobAction = selectedJob ? resolveJobActionDestination(selectedJob) : null;
+ const selectedJobActionIsNotice = selectedJobAction?.kind === 'official-notice';
+ const selectedJobActionLabel = jobActionLabel(
+  selectedJobAction?.kind || 'application',
+  locale,
+  t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.apply'),
+ );
  // Facebook can expose the account address only through providerData. The
  // alert prompt and every CTA below use this value to decide whether the user
  // can create directly, so keep the same resolver as JobAlertForm/App.
@@ -9962,6 +9976,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
    panel?.scrollIntoView({ block: 'start' });
    return;
   }
+  const action = resolveJobActionDestination(job);
+  if (action.kind === 'official-notice') {
+   window.open(action.href, '_blank', 'noopener,noreferrer');
+   return;
+  }
   // A compact-catalogue row has no application address until job-detail
   // answers: hold the tap rather than open an empty or guessed one.
   if (job.addressInDetail && isExternalApplicationJob(job)) {
@@ -10380,7 +10399,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <div className="flex flex-wrap gap-2">
  <button
  type="button"
- onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
+ onPointerEnter={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onPointerDown={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onFocus={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
  className="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] text-xs font-medium text-muted hover:text-strong transition-colors"
  >
  {t('jobBoard.applied.reopen')}
@@ -13096,12 +13115,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <button
   type="button"
  className="hybrid-ab-cta"
- onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
+ onPointerEnter={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onPointerDown={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onFocus={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
  >
- {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.apply')}
+ {selectedJobActionLabel}
  </button>
  {renderApplicationIntentConsent('mt-1.5 text-xs text-muted')}
- {rewardedCtaDisclosure && (
+ {!selectedJobActionIsNotice && rewardedCtaDisclosure && (
   <p className="mt-1.5 text-xs text-muted" data-testid="rewarded-cta-disclosure">{rewardedCtaDisclosure}</p>
  )}
  </>
@@ -13130,7 +13149,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
                           company: cj.company, title: cj.title, description: cj.description,
                           category: cj.category, sector: cj.sector, employmentType,
                           contractType: cj.contract, location: cj.location, canton: cj.canton,
-                          applyUrl: cj.applyUrl || cj.url,
+                          applyUrl: selectedJobActionIsNotice ? undefined : cj.applyUrl || cj.url,
                           ...(salaryIsChf && cj.salaryMin != null ? { salaryMin: cj.salaryMin } : {}),
                           ...(salaryIsChf && cj.salaryMax != null ? { salaryMax: cj.salaryMax } : {}),
                         }));
@@ -13210,7 +13229,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  <button
  type="button"
  onClick={() => handleApply(selectedJob, 'job_board_apply_header_logo')}
- aria-label={`${t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.apply')} ${selectedJob.company}`}
+ aria-label={`${selectedJobActionLabel} ${selectedJob.company}`}
  className={`${JOB_DETAIL_HEADER_LOGO_FRAME_CLASS} transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-info`}
  >
  {logo ? (
@@ -13488,11 +13507,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  className="lg:hidden rounded-2xl border border-edge bg-surface p-4 space-y-3"
  >
  <button
- onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
+ onPointerEnter={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onPointerDown={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onFocus={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onClick={() => handleApply(selectedJob)}
  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] text-base font-semibold font-display bg-accent hover:bg-accent-hover text-on-accent rounded-lg transition-colors"
  >
  <ArrowUpRight className="w-4 h-4" />
- {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.apply')}
+ {selectedJobActionLabel}
  </button>
  <JobDetailLinkedInPeopleButton
  companyName={selectedJob.company}
@@ -13576,9 +13595,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  height={28}
  loading="lazy"
  onError={handleCompanyLogoError} /> ) : ( <Building2 className="w-4 h-4 text-muted" /> )} </div> <div className="min-w-0"> <h3 className="text-sm font-bold font-display text-heading">{t('jobBoard.companyHeading')}</h3> <p className="text-sm text-subtle mt-1"> {selectedJob.company} · {selectedJob.location} ({selectedJob.canton}) </p> <p className="text-sm text-muted mt-2"> {/* BLOCK-B: Regionalize for national expansion — currently hardcodes Ticino/Tessin text */} {COMPANY_MONITORING_COPY[locale]} </p> </div> </div> </a> <div className="flex flex-wrap gap-3 pt-1">
- <button onPointerEnter={warmAssistedCheckout} onPointerDown={warmAssistedCheckout} onFocus={warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-sm font-semibold font-display bg-accent hover:bg-accent-hover text-on-accent rounded-lg transition-colors" >
+ <button onPointerEnter={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onPointerDown={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onFocus={selectedJobActionIsNotice ? undefined : warmAssistedCheckout} onClick={() => handleApply(selectedJob)} className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-sm font-semibold font-display bg-accent hover:bg-accent-hover text-on-accent rounded-lg transition-colors" >
  <ArrowUpRight className="w-4 h-4" />
- {t(conciergeAction.active ? conciergeAction.labelKey : 'jobBoard.apply')}
+ {selectedJobActionLabel}
  </button>
  <button type="button" onClick={() => void handleShare(selectedJob)} className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] text-sm font-semibold font-display border border-edge text-body text-strong rounded-lg hover:bg-surface-raised" >
  <ArrowUpRight className="w-4 h-4" />
@@ -13593,7 +13612,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  locale={locale}
  t={t}
  />
- {rewardedCtaDisclosure && ( <p className="mt-2 text-xs text-muted" data-testid="rewarded-cta-disclosure">{rewardedCtaDisclosure}</p> )} {appliedNoticeJsx}
+ {!selectedJobActionIsNotice && rewardedCtaDisclosure && ( <p className="mt-2 text-xs text-muted" data-testid="rewarded-cta-disclosure">{rewardedCtaDisclosure}</p> )} {appliedNoticeJsx}
  {detailAlertCtaJsx}
  {renderApplicationIntentConsent()}
  {detailAlertButtonJsx}

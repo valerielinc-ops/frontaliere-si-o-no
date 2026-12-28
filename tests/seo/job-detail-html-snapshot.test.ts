@@ -39,6 +39,8 @@ const esc = (s: string): string =>
     .replace(/"/g, '&quot;');
 
 const referralUrl = (raw: string): string => raw;
+const foglioNoticeId = 'test-publication-1';
+const foglioNoticeUrl = `https://www.amtsblattportal.ch/api/v1/publications/${foglioNoticeId}/pdf`;
 
 function buildCtx(
   partial: Partial<JobDetailRenderContext> & {
@@ -65,6 +67,69 @@ function buildCtx(
     ...partial,
   } as JobDetailRenderContext;
 }
+
+describe('Foglio official-notice action', () => {
+  it.each([
+    ['it', 'Leggi l’avviso ufficiale'],
+    ['en', 'Read the official notice'],
+    ['de', 'Amtliche Bekanntmachung lesen'],
+    ['fr', 'Lire l’avis officiel'],
+  ] as const)('%s opens the signed PDF as a notice without application referral tracking', (locale, label) => {
+    const html = renderMobileActionBlock(buildCtx({
+      locale,
+      job: {
+        id: `foglio-ufficiale-ti-${foglioNoticeId}`,
+        externalId: foglioNoticeId,
+        companyKey: 'foglio-ufficiale-ti',
+        url: foglioNoticeUrl,
+      },
+      referralUrl: (raw) => `${raw}?utm_source=frontaliereticino&utm_medium=referral`,
+    }));
+
+    expect(html).toContain(`href="${foglioNoticeUrl}"`);
+    expect(html).not.toContain('utm_source=');
+    expect(html).toContain('data-job-action="official-notice"');
+    expect(html).toContain(label);
+  });
+
+  it('keeps a distinct HTTPS application URL and apply label', () => {
+    const html = renderMobileActionBlock(buildCtx({
+      locale: 'it',
+      job: {
+        id: `foglio-ufficiale-ti-${foglioNoticeId}`,
+        externalId: foglioNoticeId,
+        companyKey: 'foglio-ufficiale-ti',
+        url: foglioNoticeUrl,
+        applyUrl: 'https://www.ti.ch/concorsi/candidatura',
+      },
+      referralUrl: (raw) => `${raw}?utm_source=frontaliereticino`,
+    }));
+
+    expect(html).toContain('href="https://www.ti.ch/concorsi/candidatura?utm_source=frontaliereticino"');
+    expect(html).toContain('data-job-action="application"');
+    expect(html).toContain('Vai alla candidatura');
+  });
+
+  it('does not label explicit writing delivery as an HTTPS handoff', () => {
+    const html = renderMobileActionBlock(buildCtx({
+      locale: 'en',
+      job: {
+        id: `foglio-ufficiale-ti-${foglioNoticeId}`,
+        externalId: foglioNoticeId,
+        companyKey: 'foglio-ufficiale-ti',
+        officialNoticeApplicationDelivery: 'writing',
+        url: foglioNoticeUrl,
+        applyUrl: 'https://www.ti.ch/concorsi/candidatura',
+      },
+      referralUrl: (raw) => `${raw}?utm_source=frontaliereticino`,
+    }));
+
+    expect(html).toContain(`href="${foglioNoticeUrl}"`);
+    expect(html).not.toContain('utm_source=');
+    expect(html).toContain('data-job-action="official-notice"');
+    expect(html).toContain('Read the official notice');
+  });
+});
 
 describe('jobDetailHtml emitters — output regression', () => {
   it.each(['it', 'en', 'de', 'fr'] as const)('%s keeps publication badges and mobile dates source-verified while preserving the CTA', (locale) => {
