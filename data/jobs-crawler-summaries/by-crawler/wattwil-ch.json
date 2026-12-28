@@ -1,0 +1,46 @@
+{
+  "detailCandidates": 0,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "key": "wattwil-ch",
+  "label": "Gemeindeverwaltung, Politische Gemeinde Wattwil",
+  "generatedAt": "2026-12-28T11:02:54.000Z",
+  "total": 0,
+  "discovered": 0,
+  "parsed": 0,
+  "lastFetchOutcome": "source_extraction_failed",
+  "fetchReceipt": {
+    "specKey": "wattwil-ch",
+    "seedUrls": [
+      "https://www.wattwil.ch/offenestellen"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://www.wattwil.ch/offenestellen"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "incomplete",
+    "proxiedBy": [],
+    "fetchOutcome": "free_text_llm_failure",
+    "fetchDetail": "[prospector:wattwil-ch] runtime output snapshot incomplete: fetch outcome free_text_llm_failure is not successful"
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "abortKind": "source-extraction-failed",
+  "written": 0,
+  "newCount": 0,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "earlyExit": true,
+  "exitCode": 0,
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+}

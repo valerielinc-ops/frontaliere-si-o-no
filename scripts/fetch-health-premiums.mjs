@@ -43,7 +43,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { httpFetchWithRetry } from './lib/transient-fetch.mjs';
-import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
+import { writeHealthPremiumSnapshot } from './lib/write-health-premium-snapshot.mjs';
 import { buildDomesticHealthQuotes, assertDomesticHealthQuotes } from './lib/domestic-health-premiums.mjs';
 import { assertHealthPremiumYoyScale } from './lib/health-premium-yoy-scale.mjs';
 import { BAG_AGE_CLASSES as AGE_CLASS_MAP, BAG_ACCIDENT_COVER, BAG_MODELS as TARIFF_TYPE_MAP, bagFranchiseAmount, bagSwissRegion, isOrdinaryBagChildTier } from './lib/health-premium-codes.mjs';
@@ -724,23 +724,12 @@ async function main() {
   const resolvedDataOut = path.join(DATA_DIR, `${datasetYear}.json`);
   const resolvedPublicOut = path.join(PUBLIC_DIR, `${datasetYear}.json`);
 
-  writeJsonAtomic(resolvedDataOut, output);
-  const approxKb = (JSON.stringify(output, null, 2).length / 1024).toFixed(0);
-  console.log(`\n✅ Written ${resolvedDataOut} (${approxKb} KB)`);
-
-  writeJsonAtomic(resolvedPublicOut, output);
-  console.log(`✅ Written ${resolvedPublicOut}`);
-
-  // Legacy flat-file alias — keep pre-F2-A3 consumers working. Only refresh
-  // when the dataset corresponds to the *current* calendar year so we never
-  // overwrite production data with a historical backfill.
-  if (datasetYear === CURRENT_YEAR) {
-    writeJsonAtomic(LEGACY_DATA_OUT, output);
-    writeJsonAtomic(LEGACY_PUBLIC_OUT, output);
-    console.log(`✅ Refreshed legacy aliases ${LEGACY_DATA_OUT} + ${LEGACY_PUBLIC_OUT}`);
-  } else {
-    console.log(`ℹ️  Skipped legacy alias refresh (dataset year ${datasetYear} ≠ current ${CURRENT_YEAR}).`);
-  }
+  // Stage the same bytes in both annual mirrors and, for the current edition
+  // only, in the legacy flat aliases used by pre-F2-A3 consumers.
+  const paths = [resolvedDataOut, resolvedPublicOut];
+  if (datasetYear === CURRENT_YEAR) paths.push(LEGACY_DATA_OUT, LEGACY_PUBLIC_OUT);
+  writeHealthPremiumSnapshot(paths, output);
+  console.log(`\n✅ Health premiums ${datasetYear}: wrote ${paths.join(', ')}`);
 
   // Risk-class coverage: percentage of (record × insurer) pairs with an
   // explicit KIN / JUG / ERW block. Useful to detect BAG feed regressions.

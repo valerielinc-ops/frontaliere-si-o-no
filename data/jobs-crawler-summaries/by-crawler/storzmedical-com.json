@@ -1,0 +1,140 @@
+{
+  "key": "storzmedical-com",
+  "label": "Storz Medical AG",
+  "generatedAt": "2026-12-28T10:50:43.070Z",
+  "total": 1,
+  "discovered": 5,
+  "parsed": 4,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "storzmedical-com",
+    "seedUrls": [
+      "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera/"
+    ],
+    "phase": "detail",
+    "pages": 12,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/azienda/chi-siamo/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/azienda/mappa-indirizzo/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/contatto/modulo-di-contatto/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/contatto/modulo-di-assistenza/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera/"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 5,
+  "detailGone": 0,
+  "detailRejected": 1,
+  "listedUnpublishedCount": 4,
+  "listedRetainedCount": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 18154,
+  "avgDurationMs": 18154,
+  "durationHistory": [
+    18154
+  ],
+  "newJobs": [
+    {
+      "id": "storzmedical-com-6f606fa307e3",
+      "slug": "logistik-lernende-tagerwilen-tg-storzmedical-com-ch",
+      "company": "Storz Medical AG",
+      "companyKey": "storzmedical-com",
+      "companyDomain": "storzmedical.com",
+      "title": "Logistik Lernende",
+      "location": "Tägerwilen, TG",
+      "canton": "TG",
+      "url": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera",
+      "source": "Storz Medical AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T10:50:39.262Z",
+      "addressLocality": "Tägerwilen",
+      "addressRegion": "TG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8274",
+      "streetAddress": "Lohstampfestrasse 8",
+      "category": "Logistica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "intern",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-07-29",
+      "postedDate": "2026-07-29",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera",
+      "needsRetranslation": true,
+      "salaryMin": 50000,
+      "salaryMax": 75000,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-27T10:50:39.262Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-28T10:50:39.262Z",
+      "_qualityScore": 93,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 21,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+}

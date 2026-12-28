@@ -1,7 +1,7 @@
 {
   "crawlerKey": "h-ju-hopital-du-jura",
-  "assembledAt": "2026-12-27T22:34:11.388Z",
-  "runId": "179840527129973421",
+  "assembledAt": "2026-12-28T10:51:50.587Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "h-ju-hopital-du-jura-1790b5832a75",
@@ -117,7 +117,9 @@
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:33:58.718Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:51:39.611Z"
     },
     {
       "id": "h-ju-hopital-du-jura-e84fe0c782bb",
@@ -151,7 +153,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4613/medecin-pediatre",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:58.267Z",
+      "crawledAt": "2026-12-28T10:51:39.604Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -201,7 +203,7 @@
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:33:58.267Z",
+      "validThrough": "2027-01-27T10:51:39.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -236,7 +238,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4726/medecin-cadre-en-mpr-avec-expertise-en-neuro-reeducation-hf",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:57.809Z",
+      "crawledAt": "2026-12-28T10:51:39.146Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -286,7 +288,7 @@
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:33:57.809Z",
+      "validThrough": "2027-01-27T10:51:39.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -321,7 +323,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4725/chef-de-clinique-en-medecine-physique-et-reeducation-musculosquelettique-hf",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:57.347Z",
+      "crawledAt": "2026-12-28T10:51:38.689Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -371,7 +373,7 @@
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:33:57.347Z",
+      "validThrough": "2027-01-27T10:51:38.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +408,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4835/instrumentiste-de-bloc-operatoire",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:56.886Z",
+      "crawledAt": "2026-12-28T10:51:38.216Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -473,7 +475,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:33:56.886Z",
+      "validThrough": "2027-01-31T10:51:38.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -555,7 +557,9 @@
       "streetAddress": "Saignelégier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:33:56.428Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:51:39.611Z"
     },
     {
       "id": "h-ju-hopital-du-jura-e439d9bdb415",
@@ -589,7 +593,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5020/responsable-administratiftive",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:55.974Z",
+      "crawledAt": "2026-12-28T10:51:37.756Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -669,7 +673,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:33:55.974Z",
+      "validThrough": "2027-03-10T10:51:37.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -704,7 +708,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5022/dieteticienne",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:55.520Z",
+      "crawledAt": "2026-12-28T10:51:37.301Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -785,7 +789,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:33:55.520Z",
+      "validThrough": "2027-03-11T10:51:37.301Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -820,7 +824,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5053/medecin-cheffe-du-service-du-centre-de-medecine-physique-et-readaptation",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:55.051Z",
+      "crawledAt": "2026-12-28T10:51:36.845Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -870,7 +874,7 @@
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:33:55.051Z",
+      "validThrough": "2027-03-17T10:51:36.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -905,7 +909,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5047/medecin-cheffe-en-chirurgie-chirurgie-generale-viscerale-et-traumatologie-delemont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:54.592Z",
+      "crawledAt": "2026-12-28T10:51:36.371Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -955,7 +959,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:33:54.592Z",
+      "validThrough": "2027-03-17T10:51:36.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -990,7 +994,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5044/medecin-cheffe-du-service-de-chirurgie-chirurgie-generale-viscerae-et-traumatologie",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:54.128Z",
+      "crawledAt": "2026-12-28T10:51:35.899Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -1040,7 +1044,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:33:54.128Z",
+      "validThrough": "2027-03-17T10:51:35.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1074,7 +1078,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5060/medecin-pediatre-mediped-le-noirmont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:53.643Z",
+      "crawledAt": "2026-12-28T10:51:35.437Z",
       "addressLocality": "Le Noirmont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -1124,7 +1128,7 @@
       },
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:33:53.643Z",
+      "validThrough": "2027-03-18T10:51:35.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1158,7 +1162,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5082/responsable-management-bloc-operatoire-delemont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T22:33:53.165Z",
+      "crawledAt": "2026-12-28T10:51:34.933Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -1208,7 +1212,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:33:53.165Z",
+      "validThrough": "2027-03-22T10:51:34.933Z",
       "validThroughSource": "last-observed-window"
     }
   ]

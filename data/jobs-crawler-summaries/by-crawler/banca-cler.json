@@ -1,16 +1,16 @@
 {
   "key": "banca-cler",
   "label": "Cler",
-  "generatedAt": "2026-12-27T22:20:35.160Z",
+  "generatedAt": "2026-12-28T10:48:24.630Z",
   "total": 3,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 68637,
-  "avgDurationMs": 68637,
+  "durationMs": 60147,
+  "avgDurationMs": 60147,
   "durationHistory": [
-    68637
+    60147
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,10 +40,10 @@
       "datePosted": "2026-12-16",
       "postedDate": "2026-12-16",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-16T22:20:24.917Z",
+      "validThrough": "2027-03-16T10:48:13.788Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-27T22:20:24.917Z",
+      "crawledAt": "2026-12-28T10:48:13.788Z",
       "id": "company-uxeser",
       "contract": "part-time",
       "currency": "CHF",
@@ -91,10 +91,10 @@
       "datePosted": "2026-11-09",
       "postedDate": "2026-11-09",
       "postingDateSource": "reported",
-      "validThrough": "2027-02-07T22:20:24.917Z",
+      "validThrough": "2027-02-07T10:48:13.788Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-27T22:20:24.917Z",
+      "crawledAt": "2026-12-28T10:48:13.788Z",
       "id": "company-4w98tr",
       "contract": "part-time",
       "currency": "CHF",
@@ -139,10 +139,10 @@
       "datePosted": "2026-10-19",
       "postedDate": "2026-10-19",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-26T22:20:24.917Z",
+      "validThrough": "2027-01-27T10:48:13.788Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-27T22:20:24.917Z",
+      "crawledAt": "2026-12-28T10:48:13.788Z",
       "id": "company-bjh1s",
       "contract": "full-time",
       "currency": "CHF",
@@ -164,5 +164,5 @@
       }
     }
   ],
-  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }

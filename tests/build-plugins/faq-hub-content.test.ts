@@ -379,3 +379,20 @@ describe('FAQ hub — audited official source URLs remain live', () => {
     }
   });
 });
+
+describe('Swiss motorway vignette FAQ', () => {
+  it.each([
+    ['it', '1° dicembre 2026', '31 gennaio 2028', '31 gennaio 2027', '1° febbraio 2027'],
+    ['en', '1 December 2026', '31 January 2028', '31 January 2027', '1 February 2027'],
+    ['de', '1. Dezember 2026', '31. Januar 2028', '31. Januar 2027', '1. Februar 2027'],
+    ['fr', '1er décembre 2026', '31 janvier 2028', '31 janvier 2027', '1er février 2027'],
+  ] as const)('renders the single price and both editions’ dates in %s', (locale, ...dates) => {
+    const vignette = ALL_FAQ_HUB.find(({ id }) => id === 'trasporti-vignetta-autostradale')!;
+    const italianCar = ALL_FAQ_HUB.find(({ id }) => id === 'trasporti-auto-italiana-lavoro-ch')!;
+    const { html } = __renderFaqEntryPageForTest(vignette, locale, new Set<string>(), new Set([locale]));
+
+    for (const date of dates) expect(html).toContain(date);
+    expect(vignette.answer[locale].match(/CHF 40/g)).toHaveLength(1);
+    expect(italianCar.answer[locale].match(/CHF 40/g)).toHaveLength(1);
+  });
+});

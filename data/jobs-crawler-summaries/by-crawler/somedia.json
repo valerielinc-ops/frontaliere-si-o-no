@@ -1,7 +1,7 @@
 {
   "key": "somedia",
   "label": "Somedia AG",
-  "generatedAt": "2026-12-27T22:40:36.700Z",
+  "generatedAt": "2026-12-28T11:01:50.985Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 13654,
-  "avgDurationMs": 13654,
+  "durationMs": 20754,
+  "avgDurationMs": 20754,
   "durationHistory": [
-    13654
+    20754
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://jobs.somedia.ch/Account-Managerin-Werbekunden-80-100-de-j416.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:40:26.106Z",
+      "crawledAt": "2026-12-28T11:01:33.425Z",
       "addressLocality": "Glarus",
       "addressCountry": "CH",
       "country": "CH",
@@ -88,7 +88,7 @@
       "url": "https://jobs.somedia.ch/Head-of-Business-IT-80-100-de-j440.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:40:25.421Z",
+      "crawledAt": "2026-12-28T11:01:32.696Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -139,7 +139,7 @@
       "url": "https://jobs.somedia.ch/Projektmanagerin-Content-Kampagnen-80-de-j443.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:40:24.740Z",
+      "crawledAt": "2026-12-28T11:01:31.985Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -189,7 +189,7 @@
       "url": "https://jobs.somedia.ch/Redaktorin-Commercial-Content-40-de-j442.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:40:24.059Z",
+      "crawledAt": "2026-12-28T11:01:31.275Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -239,7 +239,7 @@
       "url": "https://jobs.somedia.ch/Senior-Product-Managerin-Abo-Retention-80100-de-j430.html",
       "source": "Somedia AG Dedicated Parser (Rexx Systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T22:40:23.369Z",
+      "crawledAt": "2026-12-28T11:01:30.573Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -278,5 +278,5 @@
       }
     }
   ],
-  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }
