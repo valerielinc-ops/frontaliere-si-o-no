@@ -124,6 +124,36 @@ function loadDefaultIndex() {
 }
 
 /**
+ * Straight-line km from a point abroad to the Swiss border, or null without a
+ * finite coordinate pair. From abroad the nearest ring is always the national
+ * border: a cantonal border inside the country lies behind it. Accurate to the
+ * file's simplification tolerance (about 50 metres).
+ */
+export function distanceToSwissBorderKm(geo, index = loadDefaultIndex()) {
+  const lat = geo?.lat;
+  const lng = geo?.lng;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  // Plane around the point: at these distances the error is below 0.1%.
+  const kmPerLng = 111.32 * Math.cos((lat * Math.PI) / 180);
+  const kmPerLat = 110.57;
+  let nearest = Infinity;
+  for (const { outer, holes } of index) {
+    for (const ring of [outer, ...holes]) {
+      for (let i = 2; i < ring.length; i += 2) {
+        const x = (ring[i - 2] - lng) * kmPerLng;
+        const y = (ring[i - 1] - lat) * kmPerLat;
+        const dx = (ring[i] - ring[i - 2]) * kmPerLng;
+        const dy = (ring[i + 1] - ring[i - 1]) * kmPerLat;
+        const length = dx * dx + dy * dy;
+        const along = length ? Math.min(1, Math.max(0, -(x * dx + y * dy) / length)) : 0;
+        nearest = Math.min(nearest, Math.hypot(x + along * dx, y + along * dy));
+      }
+    }
+  }
+  return nearest;
+}
+
+/**
  * BFS code of the single canton containing `{lat, lng}`, or null (outside
  * every canton, ambiguous, or not a finite coordinate pair). `index` is
  * injectable for tests (`indexCantonBoundaries(fixtureDoc)`).

@@ -37,6 +37,8 @@ import { getCantonDisplayName, type CantonDisplayLocale } from './shared/cantonD
 import { renderNearestComparison } from './shared/nearestMunicipalityComparison';
 import { buildPeerProse, rankPeerRows } from './shared/peerCohortComparison';
 import { haversineKm as sharedHaversineKm } from '../scripts/lib/haversine.mjs';
+import { distanceToSwissBorderKm } from '../scripts/lib/swiss-canton-geo.mjs';
+import { getProvinceName } from '../services/provinceList';
 import { forceGc } from './shared/forceGc';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
@@ -174,8 +176,8 @@ const WAIT_SOURCE_FALLBACK: Record<Locale, string> = {
  * of issue #5434: `eligibleMunicipalities()` emits and sitemaps all 320
  * corridor comuni, while the hub linked these 16, so 304 pages had no inbound
  * link inside `maxDepth` and `audit:max-bfs-depth` counted every one of them.
- * The province-grouped index `buildHubPatch()` now appends below the cards is
- * what carries reachability: it links the FULL `eligibleMunicipalities()` list,
+ * The table `buildHubPatch()` now appends below the cards is what carries
+ * reachability: it links the FULL `eligibleMunicipalities()` list,
  * so this array can be re-ordered or trimmed for editorial reasons without ever
  * orphaning a page again.
  *
@@ -278,6 +280,11 @@ interface Copy {
   hubText: string;
   hubAllTitle: string;
   hubAllText: string;
+  /** Column heads of the full table: comune, province, km to the border, nearest crossing. */
+  hubColumns: readonly [string, string, string, string];
+  hubSnowClosed: string;
+  hubByProvince: string;
+  hubTableLink: string;
   /**
    * `altCantonName`/`altCantonCode` describe whichever canton the closer
    * (non-primary) crossing actually belongs to — currently always Valais/VS
@@ -354,7 +361,11 @@ const COPY = {
     hubTitle: 'Esplora i comuni più cercati',
     hubText: 'Parti da un comune concreto: la scheda mostra cosa cambia su dogana, tempi, tasse locali e collegamenti utili.',
     hubAllTitle: 'Tutti i comuni di frontiera, per provincia',
-    hubAllText: 'L’elenco completo dei comuni con una scheda dedicata. Se il tuo non è tra quelli in evidenza qui sopra, lo trovi qui.',
+    hubAllText: 'Chilometri in linea d’aria dal centro del comune: prima fino al confine svizzero, poi fino al valico stradale più vicino. Su strada la distanza è maggiore.',
+    hubColumns: ['Comune', 'Provincia', 'Km dal confine', 'Valico più vicino (km)'],
+    hubSnowClosed: 'chiuso con la neve',
+    hubByProvince: 'Comuni per provincia:',
+    hubTableLink: 'Vai alla tabella con distanza e valico più vicino',
     vsAlternativeNote: (vsCrossing: string, altCantonName: string, altCantonCode: string, tiCrossing: string) => `Sei più vicino al valico ${vsCrossing} che porta verso il ${altCantonName} (cantone ${altCantonCode}). Se lavori in Ticino il passaggio TI utile resta ${tiCrossing}, usato in tutti i tempi qui sotto.`,
   },
   en: {
@@ -423,7 +434,11 @@ const COPY = {
     hubTitle: 'Explore popular municipalities',
     hubText: 'Start from a concrete municipality: each profile shows border crossing, timing, local taxes and useful links.',
     hubAllTitle: 'Every border municipality, by province',
-    hubAllText: 'The complete list of municipalities with a dedicated profile. If yours is not among the highlights above, it is here.',
+    hubAllText: 'Straight-line kilometres from the centre of the municipality: first to the Swiss border, then to the nearest road crossing. The distance by road is longer.',
+    hubColumns: ['Municipality', 'Province', 'Km to the border', 'Nearest crossing (km)'],
+    hubSnowClosed: 'closed in snow',
+    hubByProvince: 'Municipalities by province:',
+    hubTableLink: 'Go to the table with distance and nearest crossing',
     vsAlternativeNote: (vsCrossing: string, altCantonName: string, altCantonCode: string, tiCrossing: string) => `You are closer to ${vsCrossing}, which leads into ${altCantonName} (canton ${altCantonCode}). If you commute to Ticino the useful TI crossing remains ${tiCrossing}, used in all timings below.`,
   },
   de: {
@@ -492,7 +507,11 @@ const COPY = {
     hubTitle: 'Beliebte Gemeinden erkunden',
     hubText: 'Starte bei einer konkreten Gemeinde: jede Karte zeigt Grenze, Zeiten, lokale Steuern und nützliche Links.',
     hubAllTitle: 'Alle Grenzgemeinden, nach Provinz',
-    hubAllText: 'Die vollständige Liste der Gemeinden mit eigenem Profil. Fehlt deine oben unter den Hervorhebungen, findest du sie hier.',
+    hubAllText: 'Kilometer Luftlinie ab dem Zentrum der Gemeinde: zuerst bis zur Schweizer Grenze, dann bis zum nächsten Strassenübergang. Auf der Strasse ist der Weg länger.',
+    hubColumns: ['Gemeinde', 'Provinz', 'Km bis zur Grenze', 'Nächster Übergang (km)'],
+    hubSnowClosed: 'bei Schnee geschlossen',
+    hubByProvince: 'Gemeinden nach Provinz:',
+    hubTableLink: 'Zur Tabelle mit Distanz und nächstem Übergang',
     vsAlternativeNote: (vsCrossing: string, altCantonName: string, altCantonCode: string, tiCrossing: string) => `Du bist näher an ${vsCrossing}, das ins ${altCantonName} (Kanton ${altCantonCode}) führt. Wer ins Tessin pendelt, nutzt weiterhin den TI-Übergang ${tiCrossing} — er liegt allen Zeiten unten zugrunde.`,
   },
   fr: {
@@ -561,7 +580,11 @@ const COPY = {
     hubTitle: 'Explorer les communes populaires',
     hubText: 'Partez d’une commune concrète: chaque fiche montre douane, temps, taxes locales et liens utiles.',
     hubAllTitle: 'Toutes les communes frontalières, par province',
-    hubAllText: 'La liste complète des communes disposant d’une fiche dédiée. Si la vôtre n’est pas mise en avant ci-dessus, elle est ici.',
+    hubAllText: 'Kilomètres à vol d’oiseau depuis le centre de la commune : d’abord jusqu’à la frontière suisse, puis jusqu’au passage routier le plus proche. Par la route, la distance est plus longue.',
+    hubColumns: ['Commune', 'Province', 'Km de la frontière', 'Passage le plus proche (km)'],
+    hubSnowClosed: 'fermé par la neige',
+    hubByProvince: 'Communes par province :',
+    hubTableLink: 'Voir le tableau avec la distance et le passage le plus proche',
     vsAlternativeNote: (vsCrossing: string, altCantonName: string, altCantonCode: string, tiCrossing: string) => `Vous êtes plus proche du poste ${vsCrossing}, qui mène au ${altCantonName} (canton ${altCantonCode}). Pour le Tessin, le passage TI utile reste ${tiCrossing}, utilisé dans tous les temps ci-dessous.`,
   },
 } satisfies Record<Locale, Copy>;
@@ -729,9 +752,16 @@ function eligibleMunicipalities(): Municipality[] {
   return Number.isFinite(limit) && limit > 0 ? all.slice(0, limit) : all;
 }
 
+/**
+ * Lake Maggiore lies between the provinces of Varese and Verbania: a crossing on
+ * the other shore is close in a straight line (Verbania-Luino) and hours away.
+ */
+const isAcrossLakeMaggiore = (from: string, to: string): boolean =>
+  (from === 'VA' && to === 'VB') || (from === 'VB' && to === 'VA');
+
 function nearestCrossings(municipality: Municipality): Array<{ crossing: BorderCrossing; slug: string; distanceKm: number }> {
   return borderCrossings
-    .filter((crossing) => crossing.trafficLevel !== 'closed')
+    .filter((crossing) => crossing.trafficLevel !== 'closed' && !isAcrossLakeMaggiore(municipality.province, crossing.province))
     .map((crossing) => ({
       crossing,
       slug: crossingSlug(crossing),
@@ -1411,90 +1441,142 @@ function patchSitemapIndex(distDir: string, dateStamp: string): void {
 }
 
 /**
- * Exported for `tests/bfs-depth-hub-link-coverage.test.ts` — the whole point of
- * the #5434 fix is a property of this function's OUTPUT (every input comune is
- * linked), and there is no other seam to assert it from without a full build.
+ * The hub's own section: the shortlist cards and the table of EVERY listed
+ * comune. `linked` are the comuni this plugin emits a page for, `listed` the
+ * whole official list. Exported for `tests/bfs-depth-hub-link-coverage.test.ts`:
+ * the point of the #5434 fix is a property of this output (every emitted comune
+ * is linked), and there is no other seam to assert it from without a full build.
  */
-export function buildHubPatch(municipalities: Municipality[]): string {
-  const byName = new Map(municipalities.map((m) => [m.name, m]));
+export function buildHubPatch(
+  linked: readonly Municipality[],
+  locale: Locale = 'it',
+  listed: readonly Municipality[] = linked,
+): string {
+  const copy = COPY[locale];
+  const byName = new Map(linked.map((m) => [m.name, m]));
   const links = CANDIDATE_HUB_LINKS
     .map((name) => byName.get(name))
     .filter((m): m is Municipality => Boolean(m))
     .map((m) => {
-      const [nearest] = nearestCantonCrossings(m);
-      return `<a class="rounded-md border border-edge bg-surface p-4 hover:border-accent-border" href="${pathFor('it', m)}">
+      const [nearest] = nearestCrossings(m);
+      return `<a class="rounded-md border border-edge bg-surface p-4 hover:border-accent-border" href="${pathFor(locale, m)}">
         <span class="block text-sm font-semibold text-heading">${esc(m.name)}</span>
-        <span class="mt-1 block text-xs text-muted">${esc(m.province)} · ${formatDecimal(m.distanceKm, 'it')} km · ${esc(nearest.crossing.name)}</span>
+        <span class="mt-1 block text-xs text-muted">${esc(m.province)} · ${borderKm(m, locale)} km · ${esc(nearest.crossing.name)}</span>
       </a>`;
     })
     .join('');
 
   return `<section data-border-municipality-links="1" class="my-8 rounded-md border border-edge bg-surface p-5">
-    <h2 class="text-2xl font-bold text-heading">${esc(COPY.it.hubTitle)}</h2>
-    <p class="mt-2 max-w-3xl text-sm leading-6 text-body">${esc(COPY.it.hubText)}</p>
+    <h2 class="text-2xl font-bold text-heading">${esc(copy.hubTitle)}</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-6 text-body">${esc(copy.hubText)}</p>
     <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${links}</div>
-    ${buildHubFullIndex(municipalities)}
+    ${buildHubFullIndex(linked, locale, listed)}
   </section>`;
 }
 
+const HUB_TABLE_ID = 'tabella-comuni';
+
 /**
- * Province-grouped index of EVERY comune this plugin emits — the hub's crawl
- * surface (issue #5434, Causa B).
- *
- * Deliberately a flat run of bare `<a>` separated by "·" rather than the card
- * markup above: at 320 comuni the card form costs ~76 KB of HTML on a single
- * page, this one ~30 KB, and the card's extra fields (distance, nearest
- * crossing) are already on each comune's own page one click away. Grouping by
- * province is free — `corridorMunicipalities()` already sorts by
- * `province, name`, so a single pass produces contiguous groups.
- *
- * Depth budget: the hub sits at depth 2 (home → /vivere-in-ticino/ → hub, and
- * now also home → hub directly via the shell's link section), so the comuni
- * land at 3 — inside `maxDepth: 4` with a hop to spare. That spare hop is why
- * this stays a single flat list instead of an A-Z index page in between.
+ * Km from the border, computed on the official swisstopo border and not read
+ * from `distanceKm`: that field is an estimate on a few hand-picked border
+ * points and is wrong by more than 5 km for 240 of the 518 comuni.
  */
-function buildHubFullIndex(municipalities: Municipality[]): string {
-  if (municipalities.length === 0) return '';
+function borderKm(m: Municipality, locale: Locale): string {
+  const km = distanceToSwissBorderKm(m);
+  if (km === null) return '–';
+  return km < 1 ? '&lt;1' : formatInt(Math.round(km), locale);
+}
+
+const isSnowClosed = (crossing: BorderCrossing): boolean => /chiuso da neve/i.test(crossing.hours ?? '');
+
+/** Listed comuni grouped by province, both levels in alphabetical order of name. */
+function hubProvinceGroups(listed: readonly Municipality[]): Array<[string, Municipality[]]> {
   const byProvince = new Map<string, Municipality[]>();
-  for (const m of municipalities) {
+  for (const m of [...listed].sort((a, b) => a.name.localeCompare(b.name, 'it'))) {
     const bucket = byProvince.get(m.province);
     if (bucket) bucket.push(m);
     else byProvince.set(m.province, [m]);
   }
+  return [...byProvince].sort(([a], [b]) => getProvinceName(a).localeCompare(getProvinceName(b), 'it'));
+}
 
-  const groups = [...byProvince.entries()]
+/**
+ * Table of every listed comune — the hub's crawl surface (issue #5434, Causa B)
+ * and its answer: which comuni, how far from the border, which crossing.
+ *
+ * A row carries no class of its own: 518 rows weigh about 75 KB, against the
+ * 240 bytes each of the card markup above. Only the comuni with a page are
+ * linked; the hub sits at depth 2, so they land at 3, inside `maxDepth: 4`.
+ */
+function buildHubFullIndex(
+  linked: readonly Municipality[],
+  locale: Locale,
+  listed: readonly Municipality[],
+): string {
+  if (listed.length === 0) return '';
+  const copy = COPY[locale];
+  const withPage = new Set(linked);
+  const groups = hubProvinceGroups(listed)
     .map(([province, list]) => {
-      const items = list
-        .map((m) => `<a class="text-link" href="${pathFor('it', m)}">${esc(m.name)}</a>`)
-        .join(' · ');
-      return `<div class="mt-4">
-        <h3 class="text-sm font-semibold uppercase tracking-wide text-muted">${esc(province)} <span class="font-normal normal-case">(${list.length})</span></h3>
-        <p class="mt-1 text-sm leading-7 text-body">${items}</p>
-      </div>`;
+      const rows = list
+        .map((m) => {
+          const [nearest] = nearestCrossings(m);
+          const name = withPage.has(m) ? `<a href="${pathFor(locale, m)}">${esc(m.name)}</a>` : esc(m.name);
+          const snow = isSnowClosed(nearest.crossing) ? `, ${esc(copy.hubSnowClosed)}` : '';
+          const km = nearest.distanceKm < 1 ? '&lt;1' : formatInt(Math.round(nearest.distanceKm), locale);
+          return `<tr><td>${name}</td><td>${esc(m.province)}</td><td>${borderKm(m, locale)}</td><td>${esc(nearest.crossing.name)}${snow} (${km})</td></tr>`;
+        })
+        .join('');
+      return `<tbody><tr><th colspan="4" scope="rowgroup" class="bg-surface-raised">${esc(getProvinceName(province))} (${list.length})</th></tr>${rows}</tbody>`;
     })
     .join('');
 
-  return `<div data-border-municipality-index="1" class="mt-8 border-t border-edge pt-6">
-    <h2 class="text-xl font-bold text-heading">${esc(COPY.it.hubAllTitle)}</h2>
-    <p class="mt-2 max-w-3xl text-sm leading-6 text-body">${esc(COPY.it.hubAllText)}</p>
-    ${groups}
+  return `<div id="${HUB_TABLE_ID}" data-border-municipality-index="1" class="mt-8 border-t border-edge pt-6">
+    <h2 class="text-xl font-bold text-heading">${esc(copy.hubAllTitle)}</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-6 text-body">${esc(copy.hubAllText)}</p>
+    <div class="mt-4 overflow-x-auto"><table class="w-full border-collapse text-left text-sm text-body [&_a]:text-link [&_td]:border-t [&_td]:border-edge [&_td]:py-2 [&_td]:pr-3 [&_th]:py-2 [&_th]:pr-3">
+      <thead><tr>${copy.hubColumns.map((head) => `<th scope="col">${esc(head)}</th>`).join('')}</tr></thead>
+      ${groups}
+    </table></div>
   </div>`;
 }
 
-function patchHubPage(distDir: string, municipalities: Municipality[]): void {
-  const file = path.join(distDir, 'vivere-in-ticino', 'comuni-di-frontiera', 'index.html');
-  if (!fs.existsSync(file)) return;
-  let html = fs.readFileSync(file, 'utf-8');
-  if (html.includes('data-border-municipality-links="1"')) return;
-  const patch = buildHubPatch(municipalities);
-  if (html.includes('<nav class="s-eazYqN">')) {
-    html = html.replace('<nav class="s-eazYqN">', `${patch}<nav class="s-eazYqN">`);
-  } else if (html.includes('</article>')) {
-    html = html.replace('</article>', `${patch}</article>`);
-  } else {
-    html = html.replace('</main>', `${patch}</main>`);
+/** The answer in two lines under the page's first paragraph: how many comuni in each province. */
+export function buildHubAnswer(listed: readonly Municipality[], locale: Locale = 'it'): string {
+  const copy = COPY[locale];
+  const counts = hubProvinceGroups(listed)
+    .sort(([, a], [, b]) => b.length - a.length)
+    .map(([province, list]) => `${esc(getProvinceName(province))} ${list.length}`)
+    .join(', ');
+  return `<p data-border-municipality-answer="1" class="mt-3 text-sm leading-6 text-body">${esc(copy.hubByProvince)} ${counts}. <a class="text-link" href="#${HUB_TABLE_ID}">${esc(copy.hubTableLink)}</a>.</p>`;
+}
+
+/** Puts the answer after the first paragraph and the section before the footer links. */
+export function patchHubHtml(
+  source: string,
+  linked: readonly Municipality[],
+  locale: Locale,
+  listed: readonly Municipality[],
+): string {
+  if (source.includes('data-border-municipality-links="1"')) return source;
+  const answer = buildHubAnswer(listed, locale);
+  const patch = buildHubPatch(linked, locale, listed);
+  const html = source.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\s*<p\b[^>]*>[\s\S]*?<\/p>/, (lead) => `${lead}${answer}`);
+  for (const anchor of ['<nav class="s-eazYqN">', '</article>', '</main>']) {
+    if (html.includes(anchor)) return html.replace(anchor, () => `${patch}${anchor}`);
   }
-  fs.writeFileSync(file, html, 'utf-8');
+  // No place for the table: the answer would link to nothing.
+  return source;
+}
+
+function patchHubPages(distDir: string, linked: readonly Municipality[]): void {
+  for (const locale of LOCALES) {
+    const file = path.join(distDir, MUNICIPALITY_BASE_PATH[locale], 'index.html');
+    if (!fs.existsSync(file)) continue;
+    const source = fs.readFileSync(file, 'utf-8');
+    const html = patchHubHtml(source, linked, locale, MUNICIPALITIES);
+    if (html !== source) fs.writeFileSync(file, html, 'utf-8');
+  }
 }
 
 export function borderMunicipalityPagesPlugin(rootDir: string): Plugin {
@@ -1563,7 +1645,7 @@ export function borderMunicipalityPagesPlugin(rootDir: string): Plugin {
       if (process.env.BORDER_MUNICIPALITY_STANDALONE !== '1') {
         await staticPagesFlushed;
       }
-      patchHubPage(distDir, municipalities);
+      patchHubPages(distDir, municipalities);
 
       console.log(
         `\x1b[36m[border-municipalities]\x1b[0m Generated ${pagesWritten} pages for ${municipalities.length} municipalities — flushed ${flushed} files in ${((Date.now() - t0) / 1000).toFixed(1)}s${thinPages ? ` (${thinPages} thin)` : ''}`,
