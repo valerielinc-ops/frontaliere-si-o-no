@@ -13,6 +13,10 @@ import {
 import { sectionTreePhysicalPath } from "./lib/ticino-tree-fanout.mjs";
 import { purgeCdnAssets } from "./lib/cdn-shell-assets.mjs";
 import { readJsonFile } from "./lib/read-large-json.mjs";
+import {
+  isMedimeoWorkplaceContinuityHtml,
+  readMedimeoWorkplaceContinuity,
+} from "./lib/medimeo-workplace-hold.mjs";
 import { planJobCantonRelocations } from "./lib/job-canton-relocation-plan.mjs";
 import { hasExactCanonicalHref } from "../build-plugins/shared/headLinkPatterns.ts";
 import { sourcePostingUrlHref } from "./lib/job-identity.mjs";
@@ -2385,6 +2389,19 @@ export async function runJobsFastPublish({
       "[jobs-fast] JOBS_SEO_SAMPLE must be unset for production rendering",
     );
 
+  const heldRoutes = readMedimeoWorkplaceContinuity(rootDir);
+  if (heldRoutes.length) {
+    for (const route of heldRoutes) {
+      const html = await fetchLiveText(BASE_URL + route.path, {
+        allowMissing: true, redirect: "manual",
+      }).catch(() => null);
+      if (!isMedimeoWorkplaceContinuityHtml(html, route)) {
+        console.log(`[jobs-fast] Waiting for full release of workplace hold at ${route.path}`);
+        return { outcome: "await-workplace-hold", offers: 0, pages: 0 };
+      }
+    }
+  }
+
   const persistedRetryHubs = await readFastPublishPendingHubs();
   // Pending hubs are durable and acknowledged only after verified publish.
   // Bound the render input so a legacy backlog larger than the page cap is
@@ -2415,8 +2432,10 @@ export async function runJobsFastPublish({
     ]);
   const { jobsSeoPagesPlugin, compareActiveJobsByStableOrder, planFastLaneHubUpdates } = jobRenderer;
   const { employerProfilePagesPlugin } = employerRenderer;
+  const heldOwnerIds = new Set(heldRoutes.map(({ ownerId }) => ownerId));
   const rawJobs = parseJobInput(readJsonFile(dataPath));
   const eligibleJobs = rawJobs
+    .filter((job) => !heldOwnerIds.has(job.id))
     .filter((job) => activeJobLivenessExclusionReason(job) === null)
     .filter((job) => !isFixtureJob(job))
     .filter((job) => isListingInventoryJob(job))

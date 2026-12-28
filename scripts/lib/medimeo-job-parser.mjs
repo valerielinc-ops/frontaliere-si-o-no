@@ -14,6 +14,8 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton, normalizeSwissCantonCode } from './target-swiss-locations.mjs';
+import { sourcePostingUrlHref } from './job-identity.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { classifyCountryValue } from './prospector/country-inventory.mjs';
@@ -239,7 +241,7 @@ export function extractMedimeoDetailFields(html, url, opts) {
       candidate.postalCode && candidate.addressLocality
       && resolveSourceBackedSwissGeography(candidate)?.canton === structured.canton
     ));
-    if (!fullAddress) return { ...fields, unresolvedDeclaredWorkplace: true };
+    if (!fullAddress) return { ...fields, unresolvedDeclaredWorkplace: true, workplaceEvidenceUrl: url };
   }
   if (structured) return fields;
 
@@ -255,7 +257,7 @@ export function extractMedimeoDetailFields(html, url, opts) {
     const placed = { ...fields, location, addressLocality: '', addressRegion: canton, locationCandidates: [address] };
     if (resolveMedimeoGeography(placed)) return placed;
   }
-  return menu ? { ...fields, unresolvedDeclaredWorkplace: true } : fields;
+  return menu ? { ...fields, unresolvedDeclaredWorkplace: true, workplaceEvidenceUrl: url } : fields;
 }
 
 /* ── Category Detection ────────────────────────────────────── */
@@ -296,11 +298,43 @@ function detectEmploymentType(text = '') {
  * Spec: data/prospector/crawlers/{key}.json — seed, modalita' di estrazione e
  * template degli URL di dettaglio, appresi dalla pagina reale.
  */
-async function fetchJobListings() {
+export function medimeoUnresolvedWorkplaceUrl({ row, decision, detail } = {}) {
+  const url = sourcePostingUrlHref(row?.url);
+  if (decision?.explicitlyForeign === true || detail?.unresolvedDeclaredWorkplace !== true
+    || typeof detail.description !== 'string' || !meetsSourceBodyFloor(stripHtml(detail.description))
+    || !url || sourcePostingUrlHref(detail.workplaceEvidenceUrl) !== url) return null;
+  return url;
+}
+
+export function isExactMedimeoDirectDetail(page, requested) {
+  const url = sourcePostingUrlHref(requested);
+  return Boolean(url && page?.ok && page.status === 200
+    && !page.proxiedBy && sourcePostingUrlHref(page.url) === url);
+}
+
+async function fetchJobListings(unresolved, confirmedDetails) {
   const spec = loadSpec(MEDIMEO_KEY);
+  const directPages = new Set();
   return runSpecInProduction(spec, {
-    detailExtractor: extractMedimeoDetailFields,
-    isExpectedDetailFilter: isMedimeoExpectedDetailFilter,
+    onPageFetched: (page, requested) => {
+      if (isExactMedimeoDirectDetail(page, requested)) directPages.add(sourcePostingUrlHref(requested));
+    },
+    detailExtractor: (html, url, options) => {
+      const detail = extractMedimeoDetailFields(html, url, options);
+      const exactUrl = sourcePostingUrlHref(url);
+      const geography = resolveMedimeoGeography(detail);
+      if (geography && exactUrl && directPages.has(exactUrl) && exactUrl === sourcePostingUrlHref(options?.recordUrl)
+        && typeof detail.description === 'string' && meetsSourceBodyFloor(stripHtml(detail.description))) {
+        confirmedDetails.set(exactUrl, geography.canton);
+      }
+      return detail;
+    },
+    isExpectedDetailFilter: (context) => {
+      const expected = isMedimeoExpectedDetailFilter(context);
+      const url = expected && medimeoUnresolvedWorkplaceUrl(context);
+      if (url && directPages.has(url)) unresolved.add(url);
+      return expected;
+    },
   });
 }
 
@@ -311,13 +345,16 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllMedimeoJobs() {
+export async function fetchAllMedimeoJobs({ onWorkplaceEvidence } = {}) {
   console.log(`🔍 Fetching Medimeo AG jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
+  const unresolved = new Set();
+  const confirmedDetails = new Map();
+  const listings = await fetchJobListings(unresolved, confirmedDetails);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
+    onWorkplaceEvidence?.({ unresolved: [...unresolved], confirmed: [] });
     return copySpecFetchMetadata([], listings || []);
   }
 
@@ -417,5 +454,9 @@ export async function fetchAllMedimeoJobs() {
   }
 
   console.log(`\n📋 Total Medimeo AG jobs discovered: ${jobs.length}`);
+  onWorkplaceEvidence?.({
+    unresolved: [...unresolved],
+    confirmed: jobs.filter(({ url, canton }) => confirmedDetails.get(sourcePostingUrlHref(url)) === canton),
+  });
   return copySpecFetchMetadata(jobs, listings || []);
 }
