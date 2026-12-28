@@ -90,10 +90,12 @@ const RECONCILED_SLICES = new WeakSet();
  * Canton scope. The 26 cantons held 75,683 ads on 2026-10-31, 2.5 times the
  * whole corpus: their slice would weigh more than every other crawler together
  * and outrun translate-pending, which already rations the four agency crawlers.
- * The crawl starts on the three cantons bordering Italy (4,567 ads) and is
- * widened through `SECO_JOBROOM_CANTONS` once translation has absorbed them.
+ * The crawl started on the three cantons bordering Italy and widens one group
+ * at a time, once translation and publication have absorbed the previous one:
+ * NE, JU and FR first, GE and VD after them. `SECO_JOBROOM_CANTONS` overrides
+ * the list for a targeted run.
  */
-export const DEFAULT_CANTONS = Object.freeze(['TI', 'GR', 'VS']);
+export const DEFAULT_CANTONS = Object.freeze(['TI', 'GR', 'VS', 'NE', 'JU', 'FR']);
 const KNOWN_CANTON_CODES = new Set(
   Object.keys(CANTON_URL_SLUGS_RAW.cantons).flatMap((code) => {
     const members = CANTON_URL_SLUGS_RAW.cantonGroups?.[code]?.members;
