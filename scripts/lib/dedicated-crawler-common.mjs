@@ -9114,6 +9114,10 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
   const retainedJobs = [];
   for (const [key, old] of existingByKey) {
     if (matchedExistingKeys.has(key)) continue;
+    if (opts.preserveUnobservedOnIncompleteDetail === true) {
+      retainedJobs.push(old);
+      continue;
+    }
     if (isActiveJobPastRetirement(old, nowMs)) continue;
     if (!missesCountable) {
       retainedJobs.push({ ...old, ...mergeSourcePostingDates({}, old) });

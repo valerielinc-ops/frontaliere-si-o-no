@@ -43,6 +43,7 @@ const KEY = 'comune-ritirato';
 type Job = Record<string, any>;
 
 let tmpRoot = '';
+let activeSlicePath: (key: string) => string;
 
 function description(n: number) {
   return [
@@ -109,8 +110,8 @@ function expiredSlice(key = KEY): Job[] {
  * `proof`: the housekeeping path of writeJobsCrawlerSliceVerified.
  */
 function runWriter(fresh: Job[], {
-  seeded = false, proof, key = KEY, exactProof, expectedError,
-}: { seeded?: boolean; proof?: Job[]; key?: string; exactProof?: Job[]; expectedError?: string } = {}) {
+  seeded = false, proof, key = KEY, exactProof, expectedError, observedIds,
+}: { seeded?: boolean; proof?: Job[]; key?: string; exactProof?: Job[]; expectedError?: string; observedIds?: string[] } = {}) {
   fs.writeFileSync(path.join(tmpRoot, 'fresh.json'), JSON.stringify(fresh));
   fs.writeFileSync(path.join(tmpRoot, 'proof.json'), JSON.stringify(exactProof ?? proof ?? []));
   fs.writeFileSync(path.join(tmpRoot, 'write-slice.mjs'), [
@@ -125,6 +126,10 @@ function runWriter(fresh: Job[], {
       ? 'await writeArtificialySlice(fresh, [], proof);'
       : proof
       ? `await writeJobsCrawlerSliceVerified('${key}', fresh, { housekeepingProof: proof.map((job) => ({ job, reason: 'thin-source', definitive: true })) });`
+      : observedIds
+      ? `writeJobsCrawlerSlice('${key}', fresh, {
+          forbidRetirement: true, observedJobs: fresh.filter((job) => ${JSON.stringify(observedIds)}.includes(job.id)),
+        });`
       : `writeJobsCrawlerSlice('${key}', fresh);`,
   ].join('\n'));
   const env: Record<string, string> = {};
@@ -154,7 +159,9 @@ function runWriter(fresh: Job[], {
 }
 
 beforeAll(() => {
-  tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-writer-retired-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-writer-retired-'));
+  tmpRoot = root;
+  activeSlicePath = (key) => path.join(root, 'data', 'jobs', 'by-crawler', `${key}.json`);
   const runner = path.join(REPO_ROOT, 'scripts', 'update-artificialy-jobs.mjs');
   fs.mkdirSync(path.join(tmpRoot, 'bin'));
   fs.writeFileSync(path.join(tmpRoot, 'bin', 'gh'), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
@@ -320,7 +327,7 @@ it('rejects an incomplete Artificialy shrink atomically, then archives only the 
     }),
   ];
   runWriter(previous, { key });
-  const slice = path.join(tmpRoot, 'data', 'jobs', 'by-crawler', `${key}.json`);
+  const slice = activeSlicePath(key);
   const stored = JSON.parse(fs.readFileSync(slice, 'utf8')).jobs as Job[];
   const proof = await confirmArtificialyJazzHrRetirements(stored, {
     fetchReceipt: { listingCompletion: 'complete' }, listedPostingIds: ['ListedRole1'],
@@ -347,4 +354,29 @@ it('rejects an incomplete Artificialy shrink atomically, then archives only the 
   expect(expiredSlice(key)).toEqual([expect.objectContaining({
     id: proof[0].job.id, slug: proof[0].job.slug, title: proof[0].job.title,
   })]);
+});
+
+it('allows a partial detail upsert only when exact prior rows survive with their old heartbeat', () => {
+  const key = 'partial-detail-writer';
+  const previous = [1, 2].map((id) => posting(id, { companyKey: key, referenceNumber: String(id) }));
+  runWriter(previous, { key });
+  const file = path.join(tmpRoot, 'data', 'jobs', 'by-crawler', `${key}.json`);
+  const before = fs.readFileSync(file, 'utf8');
+  const stored = JSON.parse(before).jobs as Job[];
+  const fresh = posting(3, { companyKey: key, referenceNumber: '3' });
+
+  runWriter([stored[0], fresh], {
+    key, observedIds: [fresh.id], expectedError: 'refusing a slice that would remove or rekey an existing posting',
+  });
+  expect(fs.readFileSync(file, 'utf8')).toBe(before);
+  expect(expiredSlice(key)).toEqual([]);
+
+  runWriter([...stored, fresh], { key, observedIds: [fresh.id] });
+  const written = JSON.parse(fs.readFileSync(file, 'utf8')).jobs as Job[];
+  expect(written).toHaveLength(3);
+  expect(written.find((job) => job.id === fresh.id)?.crawledAt).not.toBe(fresh.crawledAt);
+  for (const prior of stored) {
+    expect(written.find((job) => job.id === prior.id)?.crawledAt).toBe(prior.crawledAt);
+  }
+  expect(expiredSlice(key)).toEqual([]);
 });

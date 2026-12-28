@@ -182,7 +182,15 @@ async function fetchIndex(path: string): Promise<OverlayIndex | null> {
  * can reveal that silent handoff. A failed read remains fail-open: the index's
  * existing count/date guards still decide whether to escalate.
  */
-async function fetchPublishedArticleCount(section: OverlaySection): Promise<number | null> {
+interface PublishedOverlayCoverage {
+  count: number | null;
+  membership: { count: number; sha256: string } | null;
+}
+
+async function fetchPublishedOverlayCoverage(
+  section: OverlaySection,
+  path: string,
+): Promise<PublishedOverlayCoverage | null> {
   const countKey = section === 'svizzera'
     ? 'swissArticles'
     : section === 'frontaliere'
@@ -196,13 +204,43 @@ async function fetchPublishedArticleCount(section: OverlaySection): Promise<numb
     const url = cdnFreshUrl(`${articlesApiBase()}/manifest.json`);
     const res = await fetch(url, { signal: controller.signal });
     if (!res.ok) return null;
-    const body = await res.json() as { counts?: Record<string, unknown> };
+    const body = await res.json() as {
+      counts?: Record<string, unknown>;
+      blogIndexMembership?: Record<string, { count?: unknown; sha256?: unknown }>;
+    };
     const count = body?.counts?.[countKey];
-    return typeof count === 'number' && Number.isSafeInteger(count) && count >= 0 ? count : null;
+    const { count: memberCount, sha256 } = body?.blogIndexMembership?.[path.slice(1)] ?? {};
+    const membership = typeof memberCount === 'number' && Number.isSafeInteger(memberCount)
+      && memberCount >= 0 && typeof sha256 === 'string' && /^[a-f0-9]{64}$/.test(sha256)
+      ? { count: memberCount, sha256 } : null;
+    return {
+      count: typeof count === 'number' && Number.isSafeInteger(count) && count >= 0 ? count : null,
+      membership,
+    };
   } catch {
     return null;
   } finally {
     clearTimeout(timer);
+  }
+}
+
+/** Counts alone cannot prove that a deleted row did not mask a missing one. */
+async function coversPublishedMembership(
+  membership: PublishedOverlayCoverage['membership'],
+  bundledIds: ReadonlySet<string> | undefined,
+  recent: OverlayIndex,
+): Promise<boolean> {
+  if (!membership || !bundledIds || !globalThis.crypto?.subtle) return false;
+  const covered = new Set(bundledIds);
+  for (const article of recent.articles) covered.add(article.id);
+  if (covered.size !== membership.count) return false;
+  try {
+    const payload = new TextEncoder().encode(JSON.stringify([...covered].sort()));
+    const bytes = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', payload));
+    const digest = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+    return digest === membership.sha256;
+  } catch {
+    return false;
   }
 }
 
@@ -244,11 +282,13 @@ export async function fetchArticleOverlay(
   bundledNewest?: string,
   bundledIds?: ReadonlySet<string>,
 ): Promise<OverlayArticle[]> {
-  const [recent, publishedCount] = await Promise.all([
-    fetchIndex(`/data/blog-index-${section}-${locale}.json`),
-    typeof bundledCount === 'number' ? fetchPublishedArticleCount(section) : Promise.resolve(null),
+  const path = `/data/blog-index-${section}-${locale}.json`;
+  const [recent, coverage] = await Promise.all([
+    fetchIndex(path),
+    typeof bundledCount === 'number' ? fetchPublishedOverlayCoverage(section, path) : Promise.resolve(null),
   ]);
   if (!recent) return [];
+  const publishedCount = coverage?.count ?? null;
 
   // Two independent triggers, because the count on its own has a blind spot.
   //
@@ -280,7 +320,9 @@ export async function fetchArticleOverlay(
     && freshInWindow !== null && freshInWindow > 0
     && (publishedCount === null || publishedCount <= bundledCount);
 
-  if (countSaysGap || dateSaysGap || manifestSaysGap || replacementMayHideGap) {
+  const membership = coverage?.membership ?? null;
+  if (await coversPublishedMembership(membership, bundledIds, recent)) return recent.articles;
+  if ((membership && bundledIds) || countSaysGap || dateSaysGap || manifestSaysGap || replacementMayHideGap) {
     const full = await fetchFullIndex(`/data/blog-index-${section}-${locale}-full.json`);
     // Still fail-open: a missing or malformed full index leaves the window's
     // entries in place rather than dropping the overlay altogether.
