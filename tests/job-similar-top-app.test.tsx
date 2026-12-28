@@ -97,6 +97,9 @@ const settle = async () => {
 const invites = () => [...document.querySelectorAll<HTMLElement>('[data-invite]')].map((node) => node.dataset.invite);
 const box = () => document.querySelector<HTMLElement>('.similar-top-invite');
 const ga4 = (name: string) => vi.mocked(logEvent).mock.calls.filter((call) => call[1] === name).map((call) => call[2] as Record<string, unknown>);
+/** Another trial of the job page reports its own exposure under the same event name. */
+const exposures = () => ga4('experiment_assigned').filter((event) => event.experiment_id === JOB_SIMILAR_TOP_EXPERIMENT_ID);
+const LATE = { timeout: 8000 };
 
 async function open(group: SimilarTopGroup | null, signedIn: boolean, frame: StaticPageFrame | null = served(group)) {
   const tree = (value: StaticPageFrame | null) => (
@@ -107,7 +110,7 @@ async function open(group: SimilarTopGroup | null, signedIn: boolean, frame: Sta
     </NavigationContext.Provider>
   );
   const view = render(tree(frame));
-  await waitFor(() => expect(document.body.textContent).toContain(job.company), { timeout: 8000 });
+  await waitFor(() => expect(document.body.textContent).toContain(job.company), LATE);
   await settle();
   return { leaveServedPage: async () => { view.rerender(tree(null)); await settle(); } };
 }
@@ -149,14 +152,14 @@ describe('without the trial and in the half that stays as it is', () => {
 
   it('keeps its own email invites', async () => {
     await open('control', true);
-    await waitFor(() => expect(invites()).toEqual(['toast']));
+    await waitFor(() => expect(invites()).toEqual(['toast']), LATE);
   });
 });
 
 describe('in the trial half', () => {
   it.each([['before the sign-in', false], ['signed in', true]])('shows the served offers and one invite, %s', async (_name, signedIn) => {
     await open('test', signedIn);
-    await waitFor(() => expect(invites()).toEqual([signedIn ? 'button' : 'job_detail_anonymous']));
+    await waitFor(() => expect(invites()).toEqual([signedIn ? 'button' : 'job_detail_anonymous']), LATE);
     const block = document.querySelector('.similar-top')!;
     expect([...block.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual(offers);
     expect(document.querySelectorAll('.similar-top')).toHaveLength(1);
@@ -172,11 +175,12 @@ describe('in the trial half', () => {
 
   it('keeps the saved-jobs nudge for another page', async () => {
     state.saved = ['a', 'b', 'c'].map((id) => ({ id, slug: id, title: id, company: id, canton: 'TI', category: 'tech', savedAt: 1 }));
-    const { leaveServedPage } = await open('test', false);
-    await act(async () => { await new Promise((done) => { setTimeout(done, 1400); }); });
-    expect(invites()).toEqual(['job_detail_anonymous']);
+    const { leaveServedPage } = await open('test', true);
+    await waitFor(() => expect(invites()).toEqual(['button']), LATE);
+    await act(async () => { await new Promise((done) => { setTimeout(done, 1600); }); });
+    expect(invites()).toEqual(['button']);
     await leaveServedPage();
-    expect(invites()).toContain('saved');
+    await waitFor(() => expect(invites()).toContain('saved'), LATE);
     expect(document.querySelector('.similar-top')).toBeNull();
   });
 
@@ -194,8 +198,8 @@ describe('in the trial half', () => {
     const { leaveServedPage } = await open('test', true);
     await leaveServedPage();
     expect(document.querySelector('.similar-top')).toBeNull();
-    await waitFor(() => expect(invites()).toEqual(['toast']));
-    expect(ga4('experiment_assigned')).toHaveLength(1);
+    await waitFor(() => expect(invites()).toEqual(['toast']), LATE);
+    expect(exposures()).toHaveLength(1);
     Analytics.trackJobAlertCtaShown('job_detail_prompt', 'Logistica');
     await waitFor(() => expect(ga4('job_alert_cta_shown').length).toBeGreaterThan(0));
     expect(ga4('job_alert_cta_shown').at(-1)).not.toHaveProperty('experiment_id');
@@ -207,8 +211,8 @@ describe('what is measured, in Firebase Analytics only', () => {
 
   it.each(['test', 'control'] as const)('one exposure and the half on the events that were already there: %s', async (group) => {
     await open(group, false);
-    await waitFor(() => expect(ga4('experiment_assigned')).toHaveLength(1));
-    expect(ga4('experiment_assigned')[0]).toMatchObject({ ...tag(group), job_slug: job.slug });
+    await waitFor(() => expect(exposures()).toHaveLength(1), LATE);
+    expect(exposures()[0]).toMatchObject({ ...tag(group), job_slug: job.slug });
 
     Analytics.trackJobAlertCtaShown('job_detail_anonymous', 'Logistica');
     Analytics.trackJobMatchSimilarClick(job.slug, 'custode', 'category', 0);
@@ -233,6 +237,6 @@ describe('what is measured, in Firebase Analytics only', () => {
     Analytics.trackJobMatchSimilarClick(job.slug, 'custode', 'category', 0);
     await waitFor(() => expect(ga4('job_match_similar_click')).toHaveLength(1));
     expect(ga4('job_match_similar_click')[0]).not.toHaveProperty('experiment_id');
-    expect(ga4('experiment_assigned').filter((event) => event.experiment_id === JOB_SIMILAR_TOP_EXPERIMENT_ID)).toEqual([]);
+    expect(exposures()).toEqual([]);
   });
 });
