@@ -1772,6 +1772,7 @@ const translations: Record<string, string> = {
  'jobBoard.authGateOrEmail': 'oppure con email',
  'jobBoard.authGateEmailPlaceholder': 'La tua email',
  'jobBoard.authGateEmailCta': 'Continua con email',
+ 'jobBoard.linkedinReturnEmailHint': 'Non sei riuscito a entrare? Scrivi la tua email',
  'jobBoard.authGateNewsletterNote': 'Inserendo la tua email riceverai anche la newsletter con aggiornamenti per frontalieri.',
  'jobBoard.gate.title': 'Scopri come candidarti a questo lavoro',
  "jobBoard.gate.applicationTitle": "Accedi gratis per leggere l’offerta completa",
