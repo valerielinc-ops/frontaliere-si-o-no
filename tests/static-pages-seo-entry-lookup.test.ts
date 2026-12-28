@@ -244,6 +244,16 @@ describe('seo source files parse contract (real files)', () => {
     expect(branches.filter((branch) => !addresses.some((address) => address.startsWith(branch)))).toEqual(elsewhere);
   });
 
+  // Work done as a cross-border worker before that date keeps the old status:
+  // the day of a later hiring decides nothing.
+  it('never defines a new cross-border worker by the hiring date', () => {
+    const copy = pluginSource + readFileSync(path.resolve(ROOT, 'build-plugins', 'editorialContent.ts'), 'utf-8');
+    for (const wrong of [
+      'assunti dal 17 luglio 2023', 'hired from 17 July 2023',
+      'ab dem 17. Juli 2023 angestellt', 'engagés à partir du 17 juillet 2023',
+    ]) expect(copy).not.toContain(wrong);
+  });
+
   it('describes civil holidays as dated schedules with no unsupported ticket or performer metadata', () => {
     for (const key of ['holidays', 'holidaysDe']) {
       const metadata = SEO_PAGES_METADATA[key] as { structuredData?: Record<string, any>[] };
