@@ -370,14 +370,18 @@ export function createPageReloadGuard(
   expectedHref?: string,
   onNavigation?: (reason: PageReloadCancelReason) => void,
 ): PageReloadGuard {
-  if (typeof window === 'undefined') {
+  if (typeof window === 'undefined'
+    || typeof window.addEventListener !== 'function'
+    || typeof window.removeEventListener !== 'function'
+    || typeof window.setTimeout !== 'function'
+    || typeof window.clearTimeout !== 'function') {
     return { reloadIfCurrent: async () => 'blocked', cancel: () => undefined };
   }
 
   const hrefAtStart = expectedHref ?? window.location.href;
   let cancelled = false;
   let finished = false;
-  let timer: ReturnType<typeof window.setTimeout> | undefined;
+  let timer: number | undefined;
   let resolvePending: ((result: 'cancelled') => void) | undefined;
 
   const removeListeners = () => {

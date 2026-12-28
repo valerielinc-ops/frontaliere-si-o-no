@@ -59,6 +59,19 @@ describe('createPageReloadGuard', () => {
     });
   });
 
+  it('allows imports and blocks reload when navigation events are unavailable', async () => {
+    vi.stubGlobal('window', { location: { href: window.location.href, reload } });
+    try {
+      const allowReload = vi.fn(() => true);
+      await expect(resilientImport(async () => ({ ready: true }))).resolves.toEqual({ ready: true });
+      await expect(createPageReloadGuard().reloadIfCurrent(allowReload)).resolves.toBe('blocked');
+      expect(allowReload).not.toHaveBeenCalled();
+      expect(reload).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('waits three seconds and runs the reload guard only at the final reload', async () => {
     const allowReload = vi.fn(() => true);
     const pending = createPageReloadGuard().reloadIfCurrent(allowReload);
