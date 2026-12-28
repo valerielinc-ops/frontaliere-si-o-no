@@ -92,10 +92,10 @@ const RECONCILED_SLICES = new WeakSet();
  * and outrun translate-pending, which already rations the four agency crawlers.
  * The crawl started on the three cantons bordering Italy and widens one group
  * at a time, once translation and publication have absorbed the previous one:
- * NE, JU and FR first, GE and VD after them. `SECO_JOBROOM_CANTONS` overrides
+ * NE, JU and FR first, then GE and VD. `SECO_JOBROOM_CANTONS` overrides
  * the list for a targeted run.
  */
-export const DEFAULT_CANTONS = Object.freeze(['TI', 'GR', 'VS', 'NE', 'JU', 'FR']);
+export const DEFAULT_CANTONS = Object.freeze(['TI', 'GR', 'VS', 'NE', 'JU', 'FR', 'GE', 'VD']);
 const KNOWN_CANTON_CODES = new Set(
   Object.keys(CANTON_URL_SLUGS_RAW.cantons).flatMap((code) => {
     const members = CANTON_URL_SLUGS_RAW.cantonGroups?.[code]?.members;
