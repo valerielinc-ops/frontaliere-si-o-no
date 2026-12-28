@@ -464,6 +464,36 @@ describe('L3 Job Quality → Apply', () => {
     expect(verdict.candidates[0].issueCodes.join(' ')).toContain('applyUrl');
   });
 
+  it('accepts attested written Foglio notices without relaxing electronic handoff checks', () => {
+    const key = 'foglio-ufficiale-ti';
+    const publicationId = 'b5d59f85-77ed-4487-92b0-190383768d75';
+    const pdf = `https://www.amtsblattportal.ch/api/v1/publications/${publicationId}/pdf`;
+    const written = job({
+      id: `${key}-${publicationId}`, companyKey: key, externalId: publicationId,
+      url: pdf, applyUrl: undefined, officialNoticeApplicationDelivery: 'writing',
+    });
+    const validate = (overrides = {}, file = `${key}.json`) => validateJobSummaries([{
+      ...summary({ key, newJobs: [{ ...written, ...overrides }] }), file,
+    }], { outcomes: outcomes(), now: NOW });
+
+    expect(validate().snapshot.invalidJobs).toBe(0);
+    expect(validate().snapshot.outcomes.validHandoffs).toBe(90);
+    for (const overrides of [
+      { officialNoticeApplicationDelivery: 'electronically' },
+      { officialNoticeApplicationDelivery: 'electronicallyAndWriting' },
+      { officialNoticeApplicationDelivery: undefined },
+      { url: `${pdf}?other=1` },
+      { externalId: 'other-id' },
+      { applyUrl: 'http://example.test/application' },
+      { applyUrl: pdf },
+      { applyUrl: `${pdf}?download=1` },
+      { applyUrl: 'https://www.amtsblattportal.ch/api/v1/publications/another-publication/pdf' },
+    ]) {
+      expect(validate(overrides).candidates[0].issueCodes.join(' ')).toContain('applyUrl');
+    }
+    expect(validate({}, 'other.json').snapshot.invalidJobs).toBe(1);
+  });
+
   it('rejects inconsistent crawler counts and duplicate identities', () => {
     const first = summary({ newJobs: [job(), job({ id: 'job-2', slug: 'job-2' })], newCount: 1 });
     const second = summary({ file: 'other.json', data: { ...summary().data, key: 'other', newJobs: [], newCount: 0, updatedJobs: [job()] } });
