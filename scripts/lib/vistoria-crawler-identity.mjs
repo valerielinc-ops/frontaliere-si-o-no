@@ -16,14 +16,8 @@ export function isVistoriaCrawlerJobForKey(job, expectedCrawlerKey) {
     return companyKey === expectedKey || companyKey.startsWith(`${expectedKey}-`);
   }
 
-  const key = normalizeCrawlerKey(job?.company || '');
-  const company = String(job?.company || '').trim().toLowerCase();
-  const url = String(job?.url || '').trim().toLowerCase();
-
-  return (
-    key === expectedKey ||
-    key.startsWith(`${expectedKey}-`) ||
-    company.includes('vistoria group') ||
-    url.includes('vistoria.ch')
-  );
+  // These Vistoria crawlers share a company name and host, so an unkeyed row
+  // needs its stable crawler-prefixed id before a runner can claim it.
+  const id = normalizeCrawlerKey(job?.id || '');
+  return id === expectedKey || id.startsWith(`${expectedKey}-`);
 }

@@ -28,12 +28,15 @@ describe('Vistoria Group crawler parser', () => {
       })).toBe(false);
     });
 
-    it('matches by company name', () => {
-      expect(isVistoriaCh3Job({ company: 'Vistoria Group' })).toBe(true);
+    it('matches by stable id when companyKey is absent', () => {
+      expect(isVistoriaCh3Job({ id: 'vistoria-ch-3-legacy-job' })).toBe(true);
     });
 
-    it('matches by URL domain', () => {
-      expect(isVistoriaCh3Job({ url: 'https://vistoria.ch/jobs/123' })).toBe(true);
+    it('rejects an unkeyed row with the shared company and domain', () => {
+      expect(isVistoriaCh3Job({
+        company: 'Vistoria Group',
+        url: 'https://vistoria.ch/stellen/other.html',
+      })).toBe(false);
     });
 
     it('rejects unrelated jobs', () => {
