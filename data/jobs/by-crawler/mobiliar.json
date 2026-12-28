@@ -6857,12 +6857,12 @@
     },
     {
       "id": "mobiliar-55f22ae18bbb",
-      "slug": "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-biel-die-mobiliar-biel",
+      "slug": "addetto-a-al-supporto-vendite-m-f-d-agenzia-generale-biel-die-mobiliar-biel",
       "slugByLocale": {
         "de": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-biel-mobiliar-ch",
-        "it": "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-biel-die-mobiliar-biel",
-        "en": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-biel-mobiliar-ch",
-        "fr": "mitarbeiter-verkaufssupport-w-m-d-generalagentur-biel-mobiliar-ch"
+        "it": "addetto-a-al-supporto-vendite-m-f-d-agenzia-generale-biel-die-mobiliar-biel",
+        "en": "employee-sales-support-m-f-d-general-agency-biel-die-mobiliar-biel",
+        "fr": "soutien-aux-ventes-des-employes-h-f-d-agence-generale-biel-die-mobiliar-biel"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -6923,10 +6923,23 @@
       "sfJobId": "1458527274",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-verkaufssupport-w-m-d-generalagentur-biel-mobiliar-ch",
+          "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-biel-die-mobiliar-biel"
+        ],
+        "en": [
+          "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-biel-die-mobiliar-biel",
           "mitarbeiter-verkaufssupport-w-m-d-generalagentur-biel-mobiliar-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-biel-die-mobiliar-biel",
+          "mitarbeiter-verkaufssupport-w-m-d-generalagentur-biel-mobiliar-ch"
+        ],
+        "de": [
+          "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-biel-die-mobiliar-biel"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-verkaufssupport-m-w-d-agenzia-generale-biel-die-mobiliar-biel",
         "mitarbeiter-verkaufssupport-w-m-d-generalagentur-biel-mobiliar-ch"
       ],
       "salaryMin": 77500,
@@ -6951,12 +6964,12 @@
     },
     {
       "id": "mobiliar-c753572084e0",
-      "slug": "collaborateur-du-support-vente-f-h-d-a-l-agence-generale-de-bienne-mobiliar-ch",
+      "slug": "collaboratore-del-supporto-vendite-m-f-d-presso-l-agenzia-generale-di-bienne-die-mobiliar-biel",
       "slugByLocale": {
         "fr": "collaborateur-du-support-vente-f-h-d-a-l-agence-generale-de-bienne-mobiliar-ch",
-        "it": "collaborateur-du-support-vente-f-h-d-a-l-agence-generale-de-bienne-mobiliar-ch",
-        "en": "collaborateur-du-support-vente-f-h-d-a-l-agence-generale-de-bienne-mobiliar-ch",
-        "de": "collaborateur-du-support-vente-f-h-d-a-l-agence-generale-de-bienne-mobiliar-ch"
+        "it": "collaboratore-del-supporto-vendite-m-f-d-presso-l-agenzia-generale-di-bienne-die-mobiliar-biel",
+        "en": "collaborator-of-sales-support-m-f-d-at-the-bienne-general-agency-die-mobiliar-biel",
+        "de": "mitarbeiter-von-sales-support-m-w-d-bei-bienne-general-agency-die-mobiliar-biel"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -7019,7 +7032,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:43:24.033Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:43:24.033Z"
+      "firstSeenAt": "2026-12-28T10:43:24.033Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-du-support-vente-f-h-d-a-l-agence-generale-de-bienne-mobiliar-ch"
+        ],
+        "en": [
+          "collaborateur-du-support-vente-f-h-d-a-l-agence-generale-de-bienne-mobiliar-ch"
+        ],
+        "de": [
+          "collaborateur-du-support-vente-f-h-d-a-l-agence-generale-de-bienne-mobiliar-ch"
+        ]
+      }
     },
     {
       "id": "mobiliar-757903201209",

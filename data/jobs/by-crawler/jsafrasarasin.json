@@ -689,12 +689,12 @@
     },
     {
       "id": "jsafrasarasin-139a57aaa7c5",
-      "slug": "client-relationship-manager-assistant-jsafrasarasin-ch",
+      "slug": "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern-ch",
       "slugByLocale": {
-        "de": "client-relationship-manager-assistant-jsafrasarasin-ch",
-        "it": "client-relationship-manager-assistant-jsafrasarasin-ch",
+        "de": "client-relationship-manager-assistant-j-safra-sarasin-bern",
+        "it": "assistente-responsabile-delle-relazioni-con-i-clienti-j-safra-sarasin-bern-ch",
         "en": "client-relationship-manager-assistant-jsafrasarasin-ch",
-        "fr": "client-relationship-manager-assistant-jsafrasarasin-ch"
+        "fr": "assistant-du-gestionnaire-des-relations-avec-la-clientele-j-safra-sarasin-bern-ch"
       },
       "company": "J. Safra Sarasin",
       "companyKey": "jsafrasarasin",
@@ -756,7 +756,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:05:15.975Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:05:15.975Z"
+      "firstSeenAt": "2026-12-28T09:05:15.975Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "client-relationship-manager-assistant-jsafrasarasin-ch"
+        ],
+        "de": [
+          "client-relationship-manager-assistant-jsafrasarasin-ch"
+        ],
+        "fr": [
+          "client-relationship-manager-assistant-jsafrasarasin-ch"
+        ]
+      }
     }
   ]
 }

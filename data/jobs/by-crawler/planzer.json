@@ -714,10 +714,10 @@
     },
     {
       "id": "planzer-6f9f94b61ee6",
-      "slug": "chauffeur-kat-ce-m-w-d-planzer-zurich",
+      "slug": "chauffeur-cat-ce-m-f-d-z-planzer-zurich",
       "slugByLocale": {
         "de": "chauffeur-kat-ce-m-w-d-planzer-zurich",
-        "it": "chauffeur-kat-ce-m-w-d-planzer-zurich",
+        "it": "chauffeur-cat-ce-m-f-d-z-planzer-zurich",
         "en": "chauffeur-kat-ce-m-w-d-planzer-zurich",
         "fr": "chauffeur-kat-ce-m-w-d-planzer-zurich"
       },
@@ -782,14 +782,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T09:50:19.115Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:50:19.115Z"
+      "firstSeenAt": "2026-12-28T09:50:19.115Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeur-kat-ce-m-w-d-planzer-zurich"
+        ]
+      }
     },
     {
       "id": "planzer-4b87c15879c0",
-      "slug": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
+      "slug": "trainer-truck-tecnologia-del-veicolo-commerciale-m-f-d-planzer-dallikon",
       "slugByLocale": {
         "de": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
-        "it": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
+        "it": "trainer-truck-tecnologia-del-veicolo-commerciale-m-f-d-planzer-dallikon",
         "en": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon",
         "fr": "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon"
       },
@@ -854,7 +859,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T09:50:18.520Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:50:18.520Z"
+      "firstSeenAt": "2026-12-28T09:50:18.520Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ausbildner-lkw-nutzfahrzeugtechnik-m-w-d-planzer-dallikon"
+        ]
+      }
     },
     {
       "id": "planzer-877be905dbd1",

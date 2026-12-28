@@ -2243,8 +2243,8 @@
       "slugByLocale": {
         "de": "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich",
         "it": "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "en": "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "en": "senior-under-path-quality-specialist-m-f-d-zurich-insurance-zurich-1380791957",
+        "fr": "senior-underwriting-qualite-specialiste-m-w-d-zurich-insurance-zurich-1380791957"
       },
       "slugDisambiguator": "1380791957",
       "company": "Zurich Insurance",
@@ -2309,16 +2309,24 @@
       "validThrough": "2027-03-22T11:01:13.619Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-28T11:01:13.619Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "en": [
+          "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "senior-underwriting-quality-specialist-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1380681857",
-      "slug": "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich",
+      "slug": "consulente-del-gruppo-per-lo-sviluppo-e-l-erogazione-dei-talenti-80-100-a-tempo-determinato-da-aprile-a-1380681857",
       "slugByLocale": {
         "en": "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich",
-        "it": "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich",
-        "de": "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich",
-        "fr": "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich"
+        "it": "consulente-del-gruppo-per-lo-sviluppo-e-l-erogazione-dei-talenti-80-100-a-tempo-determinato-da-aprile-a-1380681857",
+        "de": "consultant-fur-talententwicklung-und-bereitstellung-auf-konzernebene-80-100-befristet-von-april-bis-november-1380681857",
+        "fr": "groupe-talent-activement-delivery-consultant-80-100-temporaire-d-avril-a-novembre-2027-zurich-insurance-1380681857"
       },
       "slugDisambiguator": "1380681857",
       "company": "Zurich Insurance",
@@ -2381,7 +2389,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T11:01:13.619Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T11:01:13.619Z"
+      "firstSeenAt": "2026-12-28T11:01:13.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich"
+        ],
+        "de": [
+          "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich"
+        ],
+        "fr": [
+          "group-talent-enablement-delivery-consultant-80-100-temporary-april-to-november-2027-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1380724957",
@@ -2389,8 +2408,8 @@
       "slugByLocale": {
         "de": "technischer-support-vorsorge-investment-operations-m-w-d-zurich-insurance-sede-ticino",
         "it": "technischer-support-previdenza-investment-operations-m-w-d-zurich-insurance-zurich",
-        "en": "technischer-support-vorsorge-investment-operations-m-w-d-zurich-insurance-sede-ticino",
-        "fr": "technischer-support-vorsorge-investment-operations-m-w-d-zurich-insurance-sede-ticino"
+        "en": "technical-support-provision-investment-operations-m-f-d-zurich-insurance-zurich-1380724957",
+        "fr": "fourniture-de-soutien-technique-et-operations-d-investissement-h-f-d-zurich-insurance-zurich-1380724957"
       },
       "slugDisambiguator": "1380724957",
       "company": "Zurich Insurance",
@@ -2440,6 +2459,12 @@
       "previousSlugsByLocale": {
         "it": [
           "technischer-support-vorsorge-investment-operations-m-w-d-zurich-insurance-sede-ticino"
+        ],
+        "en": [
+          "technischer-support-vorsorge-investment-operations-m-w-d-zurich-insurance-sede-ticino"
+        ],
+        "fr": [
+          "technischer-support-vorsorge-investment-operations-m-w-d-zurich-insurance-sede-ticino"
         ]
       },
       "previousSlugs": [
@@ -2465,12 +2490,12 @@
     },
     {
       "id": "zurich-insurance-sede-ticino-1380733057",
-      "slug": "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "pagazzino-di-testa-m-f-d-zurich-insurance-zurich-1380733057",
       "slugByLocale": {
         "de": "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich",
+        "it": "pagazzino-di-testa-m-f-d-zurich-insurance-zurich-1380733057",
         "en": "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "fr": "la-solde-de-la-tete-h-f-d-zurich-insurance-zurich-1380733057"
       },
       "slugDisambiguator": "1380733057",
       "company": "Zurich Insurance",
@@ -2533,7 +2558,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T11:01:13.619Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T11:01:13.619Z"
+      "firstSeenAt": "2026-12-28T11:01:13.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "head-payroll-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1380725257",
@@ -2609,12 +2642,12 @@
     },
     {
       "id": "zurich-insurance-sede-ticino-1380731957",
-      "slug": "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "sottoscrittore-di-responsabilita-internazionale-m-f-d-zurich-insurance-zurich-1380731957",
       "slugByLocale": {
         "de": "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "en": "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "it": "sottoscrittore-di-responsabilita-internazionale-m-f-d-zurich-insurance-zurich-1380731957",
+        "en": "underwriter-liability-international-m-f-d-zurich-insurance-zurich-1380731957",
+        "fr": "responsabilite-des-assureurs-international-h-f-d-zurich-insurance-zurich-1380731957"
       },
       "slugDisambiguator": "1380731957",
       "company": "Zurich Insurance",
@@ -2677,7 +2710,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T11:01:13.619Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T11:01:13.619Z"
+      "firstSeenAt": "2026-12-28T11:01:13.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "en": [
+          "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "junior-underwriter-haftpflicht-international-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1380564757",

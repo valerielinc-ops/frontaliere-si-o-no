@@ -10168,12 +10168,12 @@
     },
     {
       "id": "raiffeisen-b9ca37c17a70",
-      "slug": "risorse-umane-e-fuhrungsunterstutzung-raiffeisen-oberlunkhofen",
+      "slug": "supporto-hr-e-alla-direzione-raiffeisen-oberlunkhofen",
       "slugByLocale": {
         "de": "hr-und-fuhrungsunterstutzung-raiffeisen-oberlunkhofen",
-        "it": "risorse-umane-e-fuhrungsunterstutzung-raiffeisen-oberlunkhofen",
-        "en": "hr-und-fuhrungsunterstutzung-raiffeisen-oberlunkhofen",
-        "fr": "hr-und-fuhrungsunterstutzung-raiffeisen-oberlunkhofen"
+        "it": "supporto-hr-e-alla-direzione-raiffeisen-oberlunkhofen",
+        "en": "hr-and-leadership-support-raiffeisen-oberlunkhofen",
+        "fr": "soutien-rh-et-a-la-direction-raiffeisen-oberlunkhofen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10221,10 +10221,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "hr-und-fuhrungsunterstutzung-raiffeisen-oberlunkhofen",
+          "risorse-umane-e-fuhrungsunterstutzung-raiffeisen-oberlunkhofen"
+        ],
+        "en": [
+          "risorse-umane-e-fuhrungsunterstutzung-raiffeisen-oberlunkhofen",
           "hr-und-fuhrungsunterstutzung-raiffeisen-oberlunkhofen"
+        ],
+        "fr": [
+          "risorse-umane-e-fuhrungsunterstutzung-raiffeisen-oberlunkhofen",
+          "hr-und-fuhrungsunterstutzung-raiffeisen-oberlunkhofen"
+        ],
+        "de": [
+          "risorse-umane-e-fuhrungsunterstutzung-raiffeisen-oberlunkhofen"
         ]
       },
       "previousSlugs": [
+        "risorse-umane-e-fuhrungsunterstutzung-raiffeisen-oberlunkhofen",
         "hr-und-fuhrungsunterstutzung-raiffeisen-oberlunkhofen"
       ],
       "salaryMin": 62500,
@@ -10247,12 +10260,12 @@
     },
     {
       "id": "raiffeisen-23d0b6e9f7f7",
-      "slug": "conseiller-ere-clientele-entreprises-raiffeisen-vionnaz",
+      "slug": "consulente-clienti-aziendale-raiffeisen-vionnaz",
       "slugByLocale": {
         "fr": "conseiller-ere-clientele-entreprises-raiffeisen-vionnaz",
-        "it": "conseiller-ere-clientele-entreprises-raiffeisen-vionnaz",
-        "en": "conseiller-ere-clientele-entreprises-raiffeisen-vionnaz",
-        "de": "conseiller-ere-clientele-entreprises-raiffeisen-vionnaz"
+        "it": "consulente-clienti-aziendale-raiffeisen-vionnaz",
+        "en": "business-customer-advisor-raiffeisen-vionnaz",
+        "de": "geschaftskundenberater-raiffeisen-vionnaz"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10314,7 +10327,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:05:03.221Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:05:03.221Z"
+      "firstSeenAt": "2026-12-28T09:05:03.221Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-clientele-entreprises-raiffeisen-vionnaz"
+        ],
+        "en": [
+          "conseiller-ere-clientele-entreprises-raiffeisen-vionnaz"
+        ],
+        "de": [
+          "conseiller-ere-clientele-entreprises-raiffeisen-vionnaz"
+        ]
+      }
     }
   ]
 }

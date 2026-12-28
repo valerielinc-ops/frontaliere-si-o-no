@@ -3271,12 +3271,12 @@
     },
     {
       "id": "etat-de-vaud-6326",
-      "slug": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "slug": "funzionalita-valutazione-ufficiale-posti-e-organizzazioni-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
         "fr": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne",
-        "it": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne",
-        "de": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne"
+        "it": "funzionalita-valutazione-ufficiale-posti-e-organizzazioni-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "en": "function-evaluation-officer-posts-and-organizations-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "funktion-evaluation-officer-posten-und-organisationen-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -3324,10 +3324,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne",
+          "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+        ],
+        "en": [
+          "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
           "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne"
+        ],
+        "de": [
+          "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+          "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne"
+        ],
+        "fr": [
+          "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
         ]
       },
       "previousSlugs": [
+        "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne"
       ],
       "salaryMin": 61000,

@@ -6631,12 +6631,12 @@
     {
       "id": "stadt-winterthur-8692",
       "externalId": "8692",
-      "slug": "sachbearbeiter-in-sozialversicherungen-80-100-stadt-winterthur-winterthur-405f5939",
+      "slug": "impiegato-a-addetto-a-alle-assicurazioni-sociali-80-100-stadt-winterthur-winterthur-405f5939",
       "slugByLocale": {
         "de": "sachbearbeiter-in-sozialversicherungen-80-100-stadt-winterthur-winterthur-405f5939",
-        "it": "sachbearbeiter-in-sozialversicherungen-80-100-stadt-winterthur-winterthur-405f5939",
-        "en": "sachbearbeiter-in-sozialversicherungen-80-100-stadt-winterthur-winterthur-405f5939",
-        "fr": "sachbearbeiter-in-sozialversicherungen-80-100-stadt-winterthur-winterthur-405f5939"
+        "it": "impiegato-a-addetto-a-alle-assicurazioni-sociali-80-100-stadt-winterthur-winterthur-405f5939",
+        "en": "social-insurance-administrator-80-100-stadt-winterthur-winterthur-405f5939",
+        "fr": "gestionnaire-en-assurances-sociales-80-100-stadt-winterthur-winterthur-405f5939"
       },
       "slugDisambiguator": "405f5939",
       "company": "Stadt Winterthur",
@@ -6702,7 +6702,18 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T10:01:34.115Z"
+      "firstSeenAt": "2026-12-28T10:01:34.115Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-sozialversicherungen-80-100-stadt-winterthur-winterthur-405f5939"
+        ],
+        "en": [
+          "sachbearbeiter-in-sozialversicherungen-80-100-stadt-winterthur-winterthur-405f5939"
+        ],
+        "fr": [
+          "sachbearbeiter-in-sozialversicherungen-80-100-stadt-winterthur-winterthur-405f5939"
+        ]
+      }
     },
     {
       "id": "stadt-winterthur-8469",

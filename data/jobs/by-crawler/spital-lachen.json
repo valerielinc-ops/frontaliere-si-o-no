@@ -3482,12 +3482,12 @@
     },
     {
       "id": "spital-lachen-8031fd71761a",
-      "slug": "mitarbeitende-room-service-50-70-spital-lachen-lachen",
+      "slug": "servizio-in-camera-dei-dipendenti-50-70-spital-lachen-lachen",
       "slugByLocale": {
         "de": "mitarbeitende-room-service-50-70-spital-lachen-lachen",
-        "it": "mitarbeitende-room-service-50-70-spital-lachen-lachen",
+        "it": "servizio-in-camera-dei-dipendenti-50-70-spital-lachen-lachen",
         "en": "mitarbeitende-room-service-50-70-spital-lachen-lachen",
-        "fr": "mitarbeitende-room-service-50-70-spital-lachen-lachen"
+        "fr": "service-en-chambre-des-employes-50-70-spital-lachen-lachen"
       },
       "company": "Spital Lachen",
       "companyKey": "spital-lachen",
@@ -3550,7 +3550,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:27:00.498Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:27:00.498Z"
+      "firstSeenAt": "2026-12-28T10:27:00.498Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeitende-room-service-50-70-spital-lachen-lachen"
+        ],
+        "fr": [
+          "mitarbeitende-room-service-50-70-spital-lachen-lachen"
+        ]
+      }
     }
   ]
 }

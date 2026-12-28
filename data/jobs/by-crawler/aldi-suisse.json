@@ -6180,12 +6180,12 @@
     },
     {
       "id": "aldi-suisse-f8a40c2653b9",
-      "slug": "filialleiter-stellvertreter-aldi-suisse",
+      "slug": "direttore-di-filiale-aggiunto-aldi-suisse-ecublens",
       "slugByLocale": {
         "de": "filialleiter-stellvertreter-aldi-suisse",
-        "it": "filialleiter-stellvertreter-aldi-suisse",
-        "en": "filialleiter-stellvertreter-aldi-suisse",
-        "fr": "filialleiter-stellvertreter-aldi-suisse"
+        "it": "direttore-di-filiale-aggiunto-aldi-suisse-ecublens",
+        "en": "branch-manager-deputy-aldi-suisse-ecublens",
+        "fr": "directeur-adjoint-aldi-suisse-ecublens"
       },
       "company": "ALDI SUISSE",
       "companyKey": "aldi-suisse",
@@ -6284,7 +6284,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T11:03:25.559Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T11:03:25.559Z"
+      "firstSeenAt": "2026-12-28T11:03:25.559Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "filialleiter-stellvertreter-aldi-suisse"
+        ],
+        "en": [
+          "filialleiter-stellvertreter-aldi-suisse"
+        ],
+        "fr": [
+          "filialleiter-stellvertreter-aldi-suisse"
+        ]
+      }
     },
     {
       "id": "aldi-suisse-87b1f6e375b9",

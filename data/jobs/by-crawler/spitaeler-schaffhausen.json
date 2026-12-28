@@ -5060,12 +5060,12 @@
     },
     {
       "id": "spitaeler-schaffhausen-7c34c6c55c4e",
-      "slug": "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen",
+      "slug": "mpa-ambulatorium-centrale-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen",
-        "it": "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen",
-        "en": "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen",
-        "fr": "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
+        "it": "mpa-ambulatorium-centrale-spitaler-schaffhausen-schaffhausen",
+        "en": "mpa-central-ambulatorium-spitaler-schaffhausen-schaffhausen",
+        "fr": "mpa-ambulateur-central-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -5127,16 +5127,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T09:46:50.531Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-17T07:28:05.122Z"
+      "firstSeenAt": "2026-09-17T07:28:05.122Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "en": [
+          "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "fr": [
+          "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
+        ]
+      }
     },
     {
       "id": "spitaeler-schaffhausen-76746329696e",
-      "slug": "dipl-pflegefachperson-hf-fh-vielfalt-erleben-im-flex-pool-spitaeler-schaffhausen",
+      "slug": "dipl-infermiera-hf-fh-prova-la-diversita-nella-piscina-flex-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-vielfalt-erleben-im-flex-pool-spitaeler-schaffhausen",
-        "it": "dipl-pflegefachperson-hf-fh-vielfalt-erleben-im-flex-pool-spitaeler-schaffhausen",
-        "en": "dipl-pflegefachperson-hf-fh-vielfalt-erleben-im-flex-pool-spitaeler-schaffhausen",
-        "fr": "dipl-pflegefachperson-hf-fh-vielfalt-erleben-im-flex-pool-spitaeler-schaffhausen"
+        "it": "dipl-infermiera-hf-fh-prova-la-diversita-nella-piscina-flex-spitaler-schaffhausen-schaffhausen",
+        "en": "dipl-nurse-hf-fh-experience-diversity-in-the-flex-pool-spitaler-schaffhausen-schaffhausen",
+        "fr": "dipl-infirmiere-hf-fh-experience-de-la-diversite-dans-le-bassin-flexible-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -5198,7 +5209,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T09:46:50.526Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:46:50.526Z"
+      "firstSeenAt": "2026-12-28T09:46:50.526Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-vielfalt-erleben-im-flex-pool-spitaeler-schaffhausen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-vielfalt-erleben-im-flex-pool-spitaeler-schaffhausen"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-vielfalt-erleben-im-flex-pool-spitaeler-schaffhausen"
+        ]
+      }
     },
     {
       "id": "spitaeler-schaffhausen-cd8ada951500",

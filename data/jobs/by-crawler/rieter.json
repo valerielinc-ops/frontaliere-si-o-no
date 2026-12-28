@@ -186,12 +186,12 @@
     },
     {
       "id": "rieter-996722f762fd",
-      "slug": "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon",
+      "slug": "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon-zh",
       "slugByLocale": {
         "de": "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh",
-        "it": "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon",
-        "en": "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh",
-        "fr": "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh"
+        "it": "addetto-operativo-al-reparto-tempra-su-3-turni-rieter-pfaffikon-zh",
+        "en": "operational-employee-hardening-in-3-shift-operation-rieter-pfaffikon-zh",
+        "fr": "employe-d-exploitation-hardening-en-3-postes-rieter-pfaffikon-zh"
       },
       "company": "Rieter",
       "companyKey": "rieter",
@@ -241,10 +241,23 @@
       "experienceLevel": "mid",
       "previousSlugsByLocale": {
         "it": [
+          "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh",
+          "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon"
+        ],
+        "en": [
+          "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon",
           "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh"
+        ],
+        "fr": [
+          "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon",
+          "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh"
+        ],
+        "de": [
+          "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon"
         ]
       },
       "previousSlugs": [
+        "operativer-collaboratore-trice-harterei-im-3-schichtberieb-rieter-pfaffikon",
         "operativer-mitarbeiter-harterei-im-3-schichtberieb-rieter-pfaffikon-zh"
       ],
       "salaryMin": 76000,

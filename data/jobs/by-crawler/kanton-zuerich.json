@@ -12820,8 +12820,8 @@
       "slugByLocale": {
         "de": "fachmann-frau-finanz-und-rechnungswesen-kanton-zuerich-zurich",
         "it": "fachmann-frau-finanz-e-rechnungswesen-kantonale-verwaltung-zurich",
-        "en": "fachmann-frau-finanz-und-rechnungswesen-kanton-zuerich-zurich",
-        "fr": "fachmann-frau-finanz-und-rechnungswesen-kanton-zuerich-zurich"
+        "en": "finance-and-accounting-specialist-kantonale-verwaltung-zurich-zurich",
+        "fr": "specialiste-en-finance-et-comptabilite-kantonale-verwaltung-zurich-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -12872,6 +12872,12 @@
       "pensum": "60%",
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-finanz-und-rechnungswesen-kanton-zuerich-zurich"
+        ],
+        "en": [
+          "fachmann-frau-finanz-und-rechnungswesen-kanton-zuerich-zurich"
+        ],
+        "fr": [
           "fachmann-frau-finanz-und-rechnungswesen-kanton-zuerich-zurich"
         ]
       },

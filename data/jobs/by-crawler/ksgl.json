@@ -1120,12 +1120,12 @@
     },
     {
       "id": "ksgl-b5d79c8cd6b6",
-      "slug": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus",
+      "slug": "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
         "de": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus",
-        "it": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus",
+        "it": "dipl-expert-expert-anesthesia-care-nds-hf-kantonsspital-glarus-ksgl-glarus",
         "en": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus",
-        "fr": "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        "fr": "dipl-soins-d-anesthesie-expert-expert-nds-hf-kantonsspital-glarus-ksgl-glarus"
       },
       "company": "Kantonsspital Glarus (KSGL)",
       "companyKey": "ksgl",
@@ -1187,7 +1187,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:11:15.888Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:52:09.569Z"
+      "firstSeenAt": "2026-12-23T13:52:09.569Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        ],
+        "fr": [
+          "dipl-expertin-experte-anasthesiepflege-nds-hf-ksgl-glarus"
+        ]
+      }
     },
     {
       "id": "ksgl-1c1e7de47ee1",
@@ -1283,10 +1291,10 @@
     },
     {
       "id": "ksgl-6b6b0e09d2f7",
-      "slug": "diatkochin-diatkoch-come-stv-abteilungsleiter-in-kuche-kantonsspital-glarus-ksgl-glarus",
+      "slug": "cuoco-a-dietetico-a-in-qualita-di-vice-responsabile-del-reparto-cucina-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
         "de": "diatkochin-diatkoch-als-stv-abteilungsleiter-in-kuche-ksgl-glarus",
-        "it": "diatkochin-diatkoch-come-stv-abteilungsleiter-in-kuche-kantonsspital-glarus-ksgl-glarus",
+        "it": "cuoco-a-dietetico-a-in-qualita-di-vice-responsabile-del-reparto-cucina-kantonsspital-glarus-ksgl-glarus",
         "en": "diatkochin-diatkoch-als-stv-abteilungsleiter-in-kuche-ksgl-glarus",
         "fr": "diatkochin-diatkoch-als-stv-abteilungsleiter-in-kuche-ksgl-glarus"
       },
@@ -1335,10 +1343,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "diatkochin-diatkoch-als-stv-abteilungsleiter-in-kuche-ksgl-glarus"
+          "diatkochin-diatkoch-als-stv-abteilungsleiter-in-kuche-ksgl-glarus",
+          "diatkochin-diatkoch-come-stv-abteilungsleiter-in-kuche-kantonsspital-glarus-ksgl-glarus"
+        ],
+        "en": [
+          "diatkochin-diatkoch-come-stv-abteilungsleiter-in-kuche-kantonsspital-glarus-ksgl-glarus"
+        ],
+        "de": [
+          "diatkochin-diatkoch-come-stv-abteilungsleiter-in-kuche-kantonsspital-glarus-ksgl-glarus"
+        ],
+        "fr": [
+          "diatkochin-diatkoch-come-stv-abteilungsleiter-in-kuche-kantonsspital-glarus-ksgl-glarus"
         ]
       },
       "previousSlugs": [
+        "diatkochin-diatkoch-come-stv-abteilungsleiter-in-kuche-kantonsspital-glarus-ksgl-glarus",
         "diatkochin-diatkoch-als-stv-abteilungsleiter-in-kuche-ksgl-glarus"
       ],
       "salaryMin": 65000,

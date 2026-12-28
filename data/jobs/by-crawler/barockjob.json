@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "barockjob-2d00a72cdeec",
-      "slug": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
+      "slug": "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
       "slugByLocale": {
-        "de": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
-        "it": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
-        "en": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
-        "fr": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
+        "de": "carrosserie-maler-lackierer-in-barock-job-ag-solothurn",
+        "it": "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
+        "en": "carrosserie-painter-painter-in-barock-job-ag-solothurn-ch-so",
+        "fr": "carrosserie-peintre-peintre-en-barock-job-ag-solothurn-ch-so"
       },
       "company": "Barock Job AG",
       "companyKey": "barockjob",
@@ -88,11 +88,9 @@
         "operational-mechanic-maintenance-mechanic-barock-job-ag-olten-ch-so",
         "mecanicien-operationnel-mecanicien-de-maintenance-barock-job-ag-olten-ch-so",
         "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
-        "carrosserie-painter-painter-in-barock-job-ag-solothurn-ch-so",
-        "carrosserie-maler-lackierer-in-barock-job-ag-solothurn",
-        "carrosserie-peintre-peintre-en-barock-job-ag-solothurn-ch-so",
         "betriebselektriker-biel-ch-be-barockjob-ch",
-        "betriebselektriker-barock-job-ag-biel"
+        "betriebselektriker-barock-job-ag-biel",
+        "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -112,9 +110,9 @@
           "carrosserie-pittore-painter-in-barock-job-ag-solothurn",
           "betriebsmechaniker-unterhaltsmechaniker-barock-job-ag-olten",
           "meccanico-operativo-meccanica-di-mantenimento-barock-job-ag-olten-ch-so",
-          "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
           "betriebselektriker-biel-ch-be-barockjob-ch",
-          "betriebselektriker-barock-job-ag-biel"
+          "betriebselektriker-barock-job-ag-biel",
+          "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
         ],
         "en": [
           "baumaschinenfuhrer-in-grossgerate-im-spezialtiefbau-solothurn-ch-so-barockjob-ch",
@@ -133,9 +131,9 @@
           "betriebsmechaniker-unterhaltsmechaniker-barock-job-ag-olten",
           "operational-mechanic-maintenance-mechanic-barock-job-ag-olten-ch-so",
           "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
-          "carrosserie-painter-painter-in-barock-job-ag-solothurn-ch-so",
           "betriebselektriker-biel-ch-be-barockjob-ch",
-          "betriebselektriker-barock-job-ag-biel"
+          "betriebselektriker-barock-job-ag-biel",
+          "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
         ],
         "de": [
           "automatiker-in-ladeinfrastruktur-olten-ch-so-barockjob-ch",
@@ -155,8 +153,8 @@
           "aussendienstmitarbeiter-in-bern-ch-be-barockjob-ch",
           "betriebsmechaniker-unterhaltsmechaniker-barock-job-ag-olten",
           "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
-          "carrosserie-maler-lackierer-in-barock-job-ag-solothurn",
-          "betriebselektriker-biel-ch-be-barockjob-ch"
+          "betriebselektriker-biel-ch-be-barockjob-ch",
+          "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
         ],
         "fr": [
           "baumaschinenfuhrer-in-grossgerate-im-spezialtiefbau-solothurn-ch-so-barockjob-ch",
@@ -175,9 +173,9 @@
           "betriebsmechaniker-unterhaltsmechaniker-barock-job-ag-olten",
           "mecanicien-operationnel-mecanicien-de-maintenance-barock-job-ag-olten-ch-so",
           "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
-          "carrosserie-peintre-peintre-en-barock-job-ag-solothurn-ch-so",
           "betriebselektriker-biel-ch-be-barockjob-ch",
-          "betriebselektriker-barock-job-ag-biel"
+          "betriebselektriker-barock-job-ag-biel",
+          "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
         ]
       },
       "salaryMin": 70500,

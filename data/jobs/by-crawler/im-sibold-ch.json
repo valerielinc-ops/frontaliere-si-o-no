@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "im-sibold-ch-a957a6b24f3f",
-      "slug": "mehr-info-5400-baden-im-sibold-ch-ch",
+      "slug": "maggiori-informazioni-im-sibold-gmbh-5400-baden",
       "slugByLocale": {
         "de": "mehr-info-5400-baden-im-sibold-ch-ch",
-        "it": "mehr-info-5400-baden-im-sibold-ch-ch",
-        "en": "mehr-info-5400-baden-im-sibold-ch-ch",
-        "fr": "mehr-info-5400-baden-im-sibold-ch-ch"
+        "it": "maggiori-informazioni-im-sibold-gmbh-5400-baden",
+        "en": "more-information-im-sibold-gmbh-5400-baden",
+        "fr": "informations-supplementaires-im-sibold-gmbh-5400-baden"
       },
       "company": "IM Sibold GmbH",
       "companyKey": "im-sibold-ch",
@@ -72,16 +72,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:13:02.497Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:13:02.497Z"
+      "firstSeenAt": "2026-12-28T09:13:02.497Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mehr-info-5400-baden-im-sibold-ch-ch"
+        ],
+        "en": [
+          "mehr-info-5400-baden-im-sibold-ch-ch"
+        ],
+        "fr": [
+          "mehr-info-5400-baden-im-sibold-ch-ch"
+        ]
+      }
     },
     {
       "id": "im-sibold-ch-84b67b337974",
-      "slug": "mehr-info-region-baden-brugg-im-sibold-ch-ch",
+      "slug": "maggiori-informazioni-im-sibold-gmbh-region-baden-brugg",
       "slugByLocale": {
         "de": "mehr-info-region-baden-brugg-im-sibold-ch-ch",
-        "it": "mehr-info-region-baden-brugg-im-sibold-ch-ch",
-        "en": "mehr-info-region-baden-brugg-im-sibold-ch-ch",
-        "fr": "mehr-info-region-baden-brugg-im-sibold-ch-ch"
+        "it": "maggiori-informazioni-im-sibold-gmbh-region-baden-brugg",
+        "en": "more-information-im-sibold-gmbh-region-baden-brugg",
+        "fr": "informations-supplementaires-im-sibold-gmbh-region-baden-brugg"
       },
       "company": "IM Sibold GmbH",
       "companyKey": "im-sibold-ch",
@@ -143,16 +154,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:13:02.497Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:13:02.497Z"
+      "firstSeenAt": "2026-12-28T09:13:02.497Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mehr-info-region-baden-brugg-im-sibold-ch-ch"
+        ],
+        "en": [
+          "mehr-info-region-baden-brugg-im-sibold-ch-ch"
+        ],
+        "fr": [
+          "mehr-info-region-baden-brugg-im-sibold-ch-ch"
+        ]
+      }
     },
     {
       "id": "im-sibold-ch-ad3cc14bdad8",
-      "slug": "mehr-info-region-winterthur-im-sibold-ch-ch",
+      "slug": "maggiori-informazioni-im-sibold-gmbh-region-winterthur",
       "slugByLocale": {
-        "de": "mehr-info-region-winterthur-im-sibold-ch-ch",
-        "it": "mehr-info-region-winterthur-im-sibold-ch-ch",
-        "en": "mehr-info-region-winterthur-im-sibold-ch-ch",
-        "fr": "mehr-info-region-winterthur-im-sibold-ch-ch"
+        "de": "mehr-info-im-sibold-gmbh-winterthur",
+        "it": "maggiori-informazioni-im-sibold-gmbh-region-winterthur",
+        "en": "more-information-im-sibold-gmbh-region-winterthur",
+        "fr": "informations-supplementaires-im-sibold-gmbh-region-winterthur"
       },
       "company": "IM Sibold GmbH",
       "companyKey": "im-sibold-ch",
@@ -214,16 +236,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:13:02.496Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:13:02.496Z"
+      "firstSeenAt": "2026-12-28T09:13:02.496Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mehr-info-region-winterthur-im-sibold-ch-ch"
+        ],
+        "en": [
+          "mehr-info-region-winterthur-im-sibold-ch-ch"
+        ],
+        "de": [
+          "mehr-info-region-winterthur-im-sibold-ch-ch"
+        ],
+        "fr": [
+          "mehr-info-region-winterthur-im-sibold-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "mehr-info-region-winterthur-im-sibold-ch-ch"
+      ]
     },
     {
       "id": "im-sibold-ch-c549efcee8be",
-      "slug": "mehr-info-region-baden-brugg-im-sibold-ch-ch-2",
+      "slug": "maggiori-informazioni-im-sibold-gmbh-region-baden-brugg-069afe",
       "slugByLocale": {
         "de": "mehr-info-region-baden-brugg-im-sibold-ch-ch-9tb46d",
-        "it": "mehr-info-region-baden-brugg-im-sibold-ch-ch-2",
-        "en": "mehr-info-region-baden-brugg-im-sibold-ch-ch-2",
-        "fr": "mehr-info-region-baden-brugg-im-sibold-ch-ch-2"
+        "it": "maggiori-informazioni-im-sibold-gmbh-region-baden-brugg-069afe",
+        "en": "more-information-im-sibold-gmbh-region-baden-brugg-069afe",
+        "fr": "informations-supplementaires-im-sibold-gmbh-region-baden-brugg-069afe"
       },
       "company": "IM Sibold GmbH",
       "companyKey": "im-sibold-ch",
@@ -287,22 +326,33 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-28T09:13:02.495Z",
       "previousSlugs": [
-        "mehr-info-region-baden-brugg-im-sibold-ch-ch"
+        "mehr-info-region-baden-brugg-im-sibold-ch-ch",
+        "mehr-info-region-baden-brugg-im-sibold-ch-ch-2"
       ],
       "previousSlugsByLocale": {
         "de": [
-          "mehr-info-region-baden-brugg-im-sibold-ch-ch"
+          "mehr-info-region-baden-brugg-im-sibold-ch-ch",
+          "mehr-info-region-baden-brugg-im-sibold-ch-ch-2"
+        ],
+        "it": [
+          "mehr-info-region-baden-brugg-im-sibold-ch-ch-2"
+        ],
+        "en": [
+          "mehr-info-region-baden-brugg-im-sibold-ch-ch-2"
+        ],
+        "fr": [
+          "mehr-info-region-baden-brugg-im-sibold-ch-ch-2"
         ]
       }
     },
     {
       "id": "im-sibold-ch-52511f11b540",
-      "slug": "mehr-info-region-brugg-baden-im-sibold-ch-ch",
+      "slug": "maggiori-informazioni-im-sibold-gmbh-region-brugg-baden",
       "slugByLocale": {
-        "de": "mehr-info-region-brugg-baden-im-sibold-ch-ch",
-        "it": "mehr-info-region-brugg-baden-im-sibold-ch-ch",
-        "en": "mehr-info-region-brugg-baden-im-sibold-ch-ch",
-        "fr": "mehr-info-region-brugg-baden-im-sibold-ch-ch"
+        "de": "mehr-info-im-sibold-gmbh-brugg",
+        "it": "maggiori-informazioni-im-sibold-gmbh-region-brugg-baden",
+        "en": "more-information-im-sibold-gmbh-region-brugg-baden",
+        "fr": "informations-supplementaires-im-sibold-gmbh-region-brugg-baden"
       },
       "company": "IM Sibold GmbH",
       "companyKey": "im-sibold-ch",
@@ -364,7 +414,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:13:02.494Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:13:02.494Z"
+      "firstSeenAt": "2026-12-28T09:13:02.494Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mehr-info-region-brugg-baden-im-sibold-ch-ch"
+        ],
+        "en": [
+          "mehr-info-region-brugg-baden-im-sibold-ch-ch"
+        ],
+        "de": [
+          "mehr-info-region-brugg-baden-im-sibold-ch-ch"
+        ],
+        "fr": [
+          "mehr-info-region-brugg-baden-im-sibold-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "mehr-info-region-brugg-baden-im-sibold-ch-ch"
+      ]
     }
   ]
 }

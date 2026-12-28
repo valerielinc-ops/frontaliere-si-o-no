@@ -7840,12 +7840,12 @@
     },
     {
       "id": "vz-vermoegenszentrum-5ad59d2d62aa",
-      "slug": "portfolio-analyst-vz-vermogenszentrum-lausanne",
+      "slug": "portfolio-analista-vz-vermogenszentrum-lausanne-vaud",
       "slugByLocale": {
-        "fr": "portfolio-analyst-vz-vermoegenszentrum-ch",
-        "it": "portfolio-analyst-vz-vermogenszentrum-lausanne",
+        "fr": "portfolio-analyst-vz-vermogenszentrum-lausanne",
+        "it": "portfolio-analista-vz-vermogenszentrum-lausanne-vaud",
         "en": "portfolio-analyst-vz-vermogenszentrum-lausanne",
-        "de": "portfolio-analyst-vz-vermoegenszentrum-ch"
+        "de": "portfolioanalyst-vz-vermogenszentrum-lausanne-vaud"
       },
       "company": "VZ VermögensZentrum",
       "companyKey": "vz-vermoegenszentrum",
@@ -7909,13 +7909,22 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "portfolio-analyst-vz-vermoegenszentrum-ch"
+          "portfolio-analyst-vz-vermoegenszentrum-ch",
+          "portfolio-analyst-vz-vermogenszentrum-lausanne"
         ],
         "en": [
+          "portfolio-analyst-vz-vermoegenszentrum-ch"
+        ],
+        "de": [
+          "portfolio-analyst-vz-vermogenszentrum-lausanne",
+          "portfolio-analyst-vz-vermoegenszentrum-ch"
+        ],
+        "fr": [
           "portfolio-analyst-vz-vermoegenszentrum-ch"
         ]
       },
       "previousSlugs": [
+        "portfolio-analyst-vz-vermogenszentrum-lausanne",
         "portfolio-analyst-vz-vermoegenszentrum-ch"
       ],
       "salaryMin": 85000,

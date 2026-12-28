@@ -9019,12 +9019,12 @@
     },
     {
       "id": "rolex-67c2d1a5214b",
-      "slug": "controleur-qualite-h-f-rolex-ch",
+      "slug": "controllo-qualita-m-f-rolex-geneve",
       "slugByLocale": {
         "fr": "controleur-qualite-h-f-rolex-ch",
-        "it": "controleur-qualite-h-f-rolex-ch",
-        "en": "controleur-qualite-h-f-rolex-ch",
-        "de": "controleur-qualite-h-f-rolex-ch"
+        "it": "controllo-qualita-m-f-rolex-geneve",
+        "en": "quality-controller-m-f-rolex-geneve",
+        "de": "qualitatskontroller-m-w-d-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -9085,7 +9085,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T09:49:59.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-06T22:50:20.738Z"
+      "firstSeenAt": "2026-09-06T22:50:20.738Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controleur-qualite-h-f-rolex-ch"
+        ],
+        "en": [
+          "controleur-qualite-h-f-rolex-ch"
+        ],
+        "de": [
+          "controleur-qualite-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-7f0c60e69fa8",

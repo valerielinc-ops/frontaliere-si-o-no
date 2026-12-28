@@ -1951,7 +1951,7 @@
     },
     {
       "id": "spitex-ch-2271a3b72b07",
-      "slug": "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
+      "slug": "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-ce2e015d61",
       "slugByLocale": {
         "it": "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-ce2e015d61",
         "en": "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
@@ -2002,17 +2002,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
         "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+          "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf",
+          "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
         ],
         "en": [
+          "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
           "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
         ],
         "fr": [
+          "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
           "dipl-pflegefachperson-hf-spitex-spitex-ch-regensdorf"
+        ],
+        "de": [
+          "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:27.445Z",

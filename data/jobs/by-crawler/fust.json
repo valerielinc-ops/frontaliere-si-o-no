@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "company-e6j73m",
-      "slug": "leiter-in-werkstatt-fust-oberburen",
+      "slug": "responsabile-werkstatt-fust-oberburen",
       "company": "Fust",
       "title": "Leiter:in Werkstatt",
       "location": "Oberbüren",
@@ -45,9 +45,9 @@
       },
       "slugByLocale": {
         "it": "responsabile-werkstatt-fust-oberburen",
-        "en": "leiter-in-werkstatt-fust-oberburen",
+        "en": "workshop-manager-fust-oberburen",
         "de": "leiter-in-werkstatt-fust-oberburen",
-        "fr": "leiter-in-werkstatt-fust-oberburen"
+        "fr": "responsable-d-atelier-fust-oberburen"
       },
       "requirementsByLocale": {},
       "sourceLang": "de",
@@ -79,11 +79,22 @@
           "maxValue": 115500,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "leiter-in-werkstatt-fust-oberburen"
+        ],
+        "en": [
+          "leiter-in-werkstatt-fust-oberburen"
+        ],
+        "fr": [
+          "leiter-in-werkstatt-fust-oberburen"
+        ]
       }
     },
     {
       "id": "company-j9qwxj",
-      "slug": "verkaufer-in-planer-in-von-kuchen-badern-fust-langnau-im-emmental",
+      "slug": "addetto-a-alla-vendita-progettista-di-cucine-e-bagni-fust-langnau-im-emmental",
       "company": "Fust",
       "title": "Verkäufer:in / Planer:in von Küchen & Bädern",
       "location": "Langnau im Emmental",
@@ -122,10 +133,10 @@
         "fr": "- Ouverture d'emploi: immédiatement ou par accord\n- Spécialisation: Autres spécialisations\n- Lieu: Fust, Sägestrasse 37, 3550 Langnau dans l'Emmental\n\n## La Suisse achète chez Fust ! Nous sommes fiers d'être un leader dans les appareils électroménagers, l'électronique multimédia / divertissement et la rénovation de la cuisine et de la salle de bains, et grâce à notre gamme complète de services et de services uniques, nous créons une réelle valeur ajoutée! Faites partie de notre équipe et aidez-nous à continuer à créer des expériences client! Un boulot à Fust, et il court !\n\n## Tâches\n- Planification et mise en œuvre de projets de cuisine et de salle de bains de haute qualité\n- Conseils et ventes de produits de cuisine et de salle de bains\n- Collaboration au sein d'une équipe avec les responsables de la construction: à l'intérieur et au collège de vente: à l'intérieur\n\n## Exigences\n- Formation professionnelle terminée, idéalement avec expérience de vente\n- Les talents de vente et l'apparence convaincante\n- Permis de conduire de catégorie B\n- Indépendance, orientation de la solution et volonté d'apprendre\nVos contacts chez Fust\nHélène Lelaure\nSpécialiste du recrutement\nThakshan Nagaratnam\nPartenaire d'affaires RH"
       },
       "slugByLocale": {
-        "it": "verkaufer-in-planer-in-von-kuchen-badern-fust-langnau-im-emmental",
-        "en": "verkaufer-in-planer-in-von-kuchen-badern-fust-langnau-im-emmental",
+        "it": "addetto-a-alla-vendita-progettista-di-cucine-e-bagni-fust-langnau-im-emmental",
+        "en": "salesperson-planner-for-kitchens-bathrooms-fust-langnau-im-emmental",
         "de": "verkaufer-in-planer-in-von-kuchen-badern-fust-langnau-im-emmental",
-        "fr": "verkaufer-in-planer-in-von-kuchen-badern-fust-langnau-im-emmental"
+        "fr": "vendeur-euse-planificateur-rice-de-cuisines-salles-de-bains-fust-langnau-im-emmental"
       },
       "requirementsByLocale": {},
       "sourceLang": "de",
@@ -157,6 +168,17 @@
           "maxValue": 105500,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-planer-in-von-kuchen-badern-fust-langnau-im-emmental"
+        ],
+        "en": [
+          "verkaufer-in-planer-in-von-kuchen-badern-fust-langnau-im-emmental"
+        ],
+        "fr": [
+          "verkaufer-in-planer-in-von-kuchen-badern-fust-langnau-im-emmental"
+        ]
       }
     },
     {

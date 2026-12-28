@@ -44,8 +44,8 @@
       },
       "slugByLocale": {
         "it": "collaboratrice-collaborateur-en-administration-des-achats-100-f-h-d-culturefood-cfd-fribourg",
-        "en": "collaboratrice-collaborateur-en-administration-des-achats-100-f-h-d-culturefood-cfd-fribourg",
-        "de": "collaboratrice-collaborateur-en-administration-des-achats-100-f-h-d-culturefood-cfd-fribourg",
+        "en": "collaborator-procurement-administration-collaborator-100-m-f-d-culturefood-cfd-fribourg",
+        "de": "mitarbeiter-procurement-administration-mitarbeiter-100-m-w-d-culturefood-cfd-fribourg",
         "fr": "collaboratrice-collaborateur-en-administration-des-achats-100-f-h-d-culturefood-cfd-fribourg"
       },
       "crawledAt": "2026-12-28T09:02:30.031Z",
@@ -67,11 +67,19 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:02:30.031Z"
+      "firstSeenAt": "2026-12-28T09:02:30.031Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "collaboratrice-collaborateur-en-administration-des-achats-100-f-h-d-culturefood-cfd-fribourg"
+        ],
+        "de": [
+          "collaboratrice-collaborateur-en-administration-des-achats-100-f-h-d-culturefood-cfd-fribourg"
+        ]
+      }
     },
     {
       "title": "Verkäuferin / Verkäufer (m/w/d)",
-      "slug": "verkauferin-verkaufer-m-w-d-volg-oberiberg",
+      "slug": "venditore-venditore-m-f-d-volg-oberiberg",
       "url": "https://jobs.fenaco.com/offene-stellen/verkaeuferin-verkaeufer-m-w-d/3e46001b-0262-4768-a370-c2aa6503be16",
       "applyUrl": "https://jobs.fenaco.com/offene-stellen/verkaeuferin-verkaeufer-m-w-d/3e46001b-0262-4768-a370-c2aa6503be16",
       "company": "VOLG",
@@ -109,10 +117,10 @@
         "fr": "- Firma: Volg Detailhandels AG\n- Arbeitsort: 8843 Oberiberg\n- Berufsfeld: Verkauf\n- Anstellungsart: unbefristet\n\n## Der Volg Oberiberg (SZ) sucht per sofort oder nach Vereinbarung Sie als\n\n## Auf diese Aufgaben freuen Sie sich\n- Freundliche und zuvorkommende Beratung unserer Kundschaft\n- Gewährleistung einer konzepttreuen und ansprechenden Warenpräsentation\n- Sicherstellung der Sortimentsbestellungen und Warenverfügbarkeit\n- Fachgerechter Umgang mit Frischprodukten (Früchte, Gemüse, etc.)\n- Bedienung der Kasse\n- Aktive Mitarbeit in der integrierten Postagentur\n\n## Auf dieses Profil freuen wir uns\n- Freude am aktiven Kundenkontakt\n- Abgeschlossene Ausbildung oder Berufserfahrung im Verkauf oder einem ähnlichen Umfeld (vorzugsweise Lebensmitteldetailhandel)\n- Bereitschaft für flexible Einsatzzeiten (MO-FR zwischen 07:00 - 19:00 Uhr / SA, SO zwischen 07:00 - 18:00 Uhr)\n- Selbstständige und zuverlässige Arbeitsweise\n- Gute Deutschkenntnisse\n\n## Bis 7 Wochen Ferien\n\n## Über uns\nVolg ist der Spezialist für Dorfläden und Kleinflächen in der Deutsch- und der Westschweiz. Wir leben Kundennähe – als nahe Einkaufsgelegenheit sowie im persönlichen Kontakt. Die Mitarbeitenden sind das Herz des Ladens und wir legen grossen Wert auf Individualität und Persönlichkeit. Deshalb heisst unser Motto \"frisch und fründlich\".\n\n## Darauf können Sie sich freuen\n- Bis 7 Wochen Ferien: Unsere Ferienregelung garantiert allen Mitarbeitenden mindestens 25 Tage Ferien. Ab dem 50. Lebensjahr erhalten Sie 30 Ferientage und ab dem 60. Lebensjahr sogar 35 Ferientage. Unsere Kadermitarbeitenden erhalten zum Ausgleich drei zusätzliche Ferientage zur freien Verfügung.\n- Flexible Arbeitsmodelle: Von flexiblen Arbeitszeiten über die transparente elektronische Zeiterfassung bis hin zum Arbeiten im Home Office – bei Volg profitieren Sie je nach Funktion von verschiedenen Möglichkeiten, Ihre Arbeit auf Ihre Bedürfnisse abzustimmen.\n- Vergünstigungen und Personalrabatte: Werden Sie Teil unseres Teams und erhalten Sie attraktive Vergünstigungen und Personalrabatte – etwa auf Mobile – und Prepaid-Abos bei Swisscom für Sie und Ihre Familie, 10% Personalrabatt beim Einkauf im Volg, Vergünstigungen beim Möbel-Einkauf in der Diga oder beim Wein-Kauf bei Rutishauser-Divino. Verschiedene weitere Sonderkonditionen, beispielsweise auf Wellnesangebote, runden unser Angebot ab.\n- Attraktive Weiterbildungsmöglichkeiten: Profitieren Sie von den vielfältigen internen Aus- und Weiterbildungsangeboten der Volg Academy oder individuellen Unterstützungsbeiträgen bzw. bezahlten Schultagen bei externen Weiterbildungen.\n- Entdecke weitere Vorteile bei Volg"
       },
       "slugByLocale": {
-        "it": "verkauferin-verkaufer-m-w-d-volg-oberiberg",
-        "en": "verkauferin-verkaufer-m-w-d-volg-oberiberg",
+        "it": "venditore-venditore-m-f-d-volg-oberiberg",
+        "en": "seller-seller-m-f-d-volg-oberiberg",
         "de": "verkauferin-verkaufer-m-w-d-volg-oberiberg",
-        "fr": "verkauferin-verkaufer-m-w-d-volg-oberiberg"
+        "fr": "vendeur-vendeur-h-f-d-volg-oberiberg"
       },
       "crawledAt": "2026-12-28T09:02:30.031Z",
       "needsRetranslation": true,
@@ -133,11 +141,22 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-21T11:25:05.560Z"
+      "firstSeenAt": "2026-07-21T11:25:05.560Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkauferin-verkaufer-m-w-d-volg-oberiberg"
+        ],
+        "en": [
+          "verkauferin-verkaufer-m-w-d-volg-oberiberg"
+        ],
+        "fr": [
+          "verkauferin-verkaufer-m-w-d-volg-oberiberg"
+        ]
+      }
     },
     {
       "title": "Chauffeuse / Chauffeur Kat. CE Paletten (Anhängerzug) (w/m/d)",
-      "slug": "chauffeuse-chauffeur-kat-ce-paletten-anhangerzug-w-m-d-traveco-transporte-ag-herzogenbuchsee",
+      "slug": "chauffeuse-chauffeur-cat-ce-pallets-treno-ferroviario-m-f-d-traveco-transporte-ag-herzogenbuchsee",
       "url": "https://jobs.fenaco.com/offene-stellen/chauffeuse-chauffeur-kat-ce-paletten-anhaengerzug-w-m-d/418d8bc4-1b0b-4e1f-8632-065650a68d8e",
       "applyUrl": "https://jobs.fenaco.com/offene-stellen/chauffeuse-chauffeur-kat-ce-paletten-anhaengerzug-w-m-d/418d8bc4-1b0b-4e1f-8632-065650a68d8e",
       "company": "TRAVECO Transporte AG",
@@ -175,7 +194,7 @@
         "fr": "- Firma: TRAVECO Transporte AG\n- Arbeitsort: 3360 Herzogenbuchsee\n- Pensum: 20-100 %\n- Position: Mitarbeiterin / Mitarbeiter\n- Anstellungsart: unbefristet\n- Berufsfeld: Transport\n\n## Die Betriebszentrale Nebikon sucht per sofort oder nach Vereinbarung dich als Chauffeuse / Chauffeur Kat. CE.\nNicole Peier\nHR Business Partner\n+41 58 434 41 66\n\n## Diese Aufgaben begeistern dich\n- Du belieferst unsere Kunden in der gesamten Schweiz mit Produkten aus der Agrarwirtschaft auf unseren Anhängerzügen und Sattelschleppern.\n\n## Auf dieses Profil freuen wir uns\n- Führerausweis Kat. CE und CZV-Fahrerqualifizierungsnachweis\n- Zuverlässige, flexible und pflichtbewusste Arbeitsweise\n- Selbständige, sympathische und zuvorkommende Art\n- Gepflegter und sorgfältiger Umgang mit Fahrzeugen und Hilfsmitteln\n- Mehrjährige, unfallfreie Fahrpraxis\n- Gute körperliche Kondition\n- Sehr gute Deutschkenntnisse in Wort und Schrift\n\n## Entdecke deine Vorteile\n- Aus- und Weiterbildung: Wir investieren in die Entwicklung unserer Mitarbeitenden. Ein breites internes Bildungsangebot steht allen offen, und wir unterstützen externe Weiterbildungen.\n- Attraktive Ferienregelung: Unsere Ferienregelung garantiert allen Mitarbeitenden mindestens 5 Wochen Ferien. Ab dem 50. Lebensjahr sind es 6 Wochen und ab dem 60. Lebensjahr sogar 7 Wochen. Zudem ist der Kauf von weiteren Ferientagen möglich.\n- Familienzeit: Mütter erhalten während der 18 Wochen Mutterschaftsurlaub 100 Prozent ihres versicherten Lohns. Der andere Elternteil geniesst 3 Wochen Familienzeit bei vollem Lohn.\n- Versicherungsleistungen: Wir sichern unsere Mitarbeitenden mit überdurchschnittlichen Sozial- und Vorsorgeleistungen ab und bieten Sonderkonditionen auf Zusatzversicherungen bei diversen Krankenkassen für ihre gesamte Familie.\n- Vergünstigungen und Rabatte: Unsere Mitarbeitenden profitieren unter anderem von Rabatten beim Einkaufen und Tanken, von Gutschriften auf REKA-Geld sowie vergünstigten Mobile-Abos für sie und ihre Familien.\n- Für unser Fahrpersonal: Bei uns profitierst du von einer Qualitätsprämie und einer fortschrittlichen Arbeitszeitregelung. Geniesse inte-ressante und abwechslungsreiche Touren mit modernen und bestens ausgestatteten Fahrzeugen."
       },
       "slugByLocale": {
-        "it": "chauffeuse-chauffeur-kat-ce-paletten-anhangerzug-w-m-d-traveco-transporte-ag-herzogenbuchsee",
+        "it": "chauffeuse-chauffeur-cat-ce-pallets-treno-ferroviario-m-f-d-traveco-transporte-ag-herzogenbuchsee",
         "en": "chauffeuse-chauffeur-kat-ce-paletten-anhangerzug-w-m-d-traveco-transporte-ag-herzogenbuchsee",
         "de": "chauffeuse-chauffeur-kat-ce-paletten-anhangerzug-w-m-d-traveco-transporte-ag-herzogenbuchsee",
         "fr": "chauffeuse-chauffeur-kat-ce-paletten-anhangerzug-w-m-d-traveco-transporte-ag-herzogenbuchsee"
@@ -199,11 +218,16 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T09:33:43.953Z"
+      "firstSeenAt": "2026-11-06T09:33:43.953Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeuse-chauffeur-kat-ce-paletten-anhangerzug-w-m-d-traveco-transporte-ag-herzogenbuchsee"
+        ]
+      }
     },
     {
       "title": "Chauffeuse / Chauffeur CE Sattelschlepper (Fleisch hängend) (w/m/d)",
-      "slug": "chauffeuse-chauffeur-ce-sattelschlepper-fleisch-hangend-w-m-d-traveco-transporte-ag-oensingen",
+      "slug": "chauffeuse-chauffeur-ce-semi-trailer-meat-hang-m-f-d-traveco-transporte-ag-oensingen",
       "url": "https://jobs.fenaco.com/offene-stellen/chauffeuse-chauffeur-ce-sattelschlepper-fleisch-haengend-w-m-d/1217a3f9-d63f-4548-8a3b-ca203de33391",
       "applyUrl": "https://jobs.fenaco.com/offene-stellen/chauffeuse-chauffeur-ce-sattelschlepper-fleisch-haengend-w-m-d/1217a3f9-d63f-4548-8a3b-ca203de33391",
       "company": "TRAVECO Transporte AG",
@@ -241,7 +265,7 @@
         "fr": "- Firma: TRAVECO Transporte AG\n- Arbeitsort: 4702 Oensingen\n- Pensum: 20-100 %\n- Position: Mitarbeiterin / Mitarbeiter\n- Anstellungsart: unbefristet\n- Berufsfeld: Transport\n\n## Die Betriebszentrale Nebikon sucht per sofort oder nach Vereinbarung dich als Chauffeuse / Chauffeur Kat. CE für den Bereich Fleisch hängend.\nNicole Peier\nHR Business Partner\n+41 58 434 41 66\n\n## Diese Aufgaben begeistern dich\n- Du belieferst unsere Kunden in der gesamten Schweiz mit Produkten aus der Agrarwirtschaft auf unseren Elektro-Sattelschleppern.\n\n## Auf dieses Profil freuen wir uns\n- Führerausweis Kat. CE und CZV-Fahrerqualifizierungsnachweis\n- Zuverlässige, flexible und pflichtbewusste Arbeitsweise\n- Selbständige, sympathische und zuvorkommende Art\n- Gepflegter und sorgfältiger Umgang mit Fahrzeugen und Hilfsmitteln\n- Mehrjährige, unfallfreie Fahrpraxis\n- Gute körperliche Kondition\n- Sehr gute Deutschkenntnisse in Wort und Schrift\n\n## Entdecke deine Vorteile\n- Aus- und Weiterbildung: Wir investieren in die Entwicklung unserer Mitarbeitenden. Ein breites internes Bildungsangebot steht allen offen, und wir unterstützen externe Weiterbildungen.\n- Attraktive Ferienregelung: Unsere Ferienregelung garantiert allen Mitarbeitenden mindestens 5 Wochen Ferien. Ab dem 50. Lebensjahr sind es 6 Wochen und ab dem 60. Lebensjahr sogar 7 Wochen. Zudem ist der Kauf von weiteren Ferientagen möglich.\n- Familienzeit: Mütter erhalten während der 18 Wochen Mutterschaftsurlaub 100 Prozent ihres versicherten Lohns. Der andere Elternteil geniesst 3 Wochen Familienzeit bei vollem Lohn.\n- Versicherungsleistungen: Wir sichern unsere Mitarbeitenden mit überdurchschnittlichen Sozial- und Vorsorgeleistungen ab und bieten Sonderkonditionen auf Zusatzversicherungen bei diversen Krankenkassen für ihre gesamte Familie.\n- Vergünstigungen und Rabatte: Unsere Mitarbeitenden profitieren unter anderem von Rabatten beim Einkaufen und Tanken, von Gutschriften auf REKA-Geld sowie vergünstigten Mobile-Abos für sie und ihre Familien.\n- Für unser Fahrpersonal: Bei uns profitierst du von einer Qualitätsprämie und einer fortschrittlichen Arbeitszeitregelung. Geniesse interessante, und abwechslungsreiche Touren mit modernen und bestens ausgestatteten Fahrzeugen."
       },
       "slugByLocale": {
-        "it": "chauffeuse-chauffeur-ce-sattelschlepper-fleisch-hangend-w-m-d-traveco-transporte-ag-oensingen",
+        "it": "chauffeuse-chauffeur-ce-semi-trailer-meat-hang-m-f-d-traveco-transporte-ag-oensingen",
         "en": "chauffeuse-chauffeur-ce-sattelschlepper-fleisch-hangend-w-m-d-traveco-transporte-ag-oensingen",
         "de": "chauffeuse-chauffeur-ce-sattelschlepper-fleisch-hangend-w-m-d-traveco-transporte-ag-oensingen",
         "fr": "chauffeuse-chauffeur-ce-sattelschlepper-fleisch-hangend-w-m-d-traveco-transporte-ag-oensingen"
@@ -265,11 +289,16 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-07T21:16:35.117Z"
+      "firstSeenAt": "2026-10-07T21:16:35.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeuse-chauffeur-ce-sattelschlepper-fleisch-hangend-w-m-d-traveco-transporte-ag-oensingen"
+        ]
+      }
     },
     {
       "title": "Chauffeuse / Chauffeur Kat. CE Paletten (Elektro-Sattelschlepper) (w/m/d)",
-      "slug": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach",
+      "slug": "chauffeuse-chauffeur-cat-ce-pallets-semi-trailer-elettrico-m-f-d-traveco-transporte-ag-lyssach",
       "url": "https://jobs.fenaco.com/offene-stellen/chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d/db69f788-19c4-49ef-9477-7fa7cc89ff18",
       "applyUrl": "https://jobs.fenaco.com/offene-stellen/chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d/db69f788-19c4-49ef-9477-7fa7cc89ff18",
       "company": "TRAVECO Transporte AG",
@@ -307,7 +336,7 @@
         "fr": "- Firma: TRAVECO Transporte AG\n- Arbeitsort: 3421 Lyssach\n- Pensum: 100 %\n- Position: Mitarbeiterin / Mitarbeiter\n- Anstellungsart: unbefristet\n- Berufsfeld: Transport\n\n## Die Betriebszentrale Nebikon sucht per sofort oder nach Vereinbarung dich als Chauffeuse / Chauffeur Kat. CE.\nNicole Peier\nHR Business Partner\n+41 58 434 41 66\n\n## Diese Aufgaben begeistern dich\n- Du belieferst unsere Kunden in der gesamten Schweiz mit Produkten aus der Agrarwirtschaft auf unseren Elektro-Sattelschleppern.\n\n## Auf dieses Profil freuen wir uns\n- Führerausweis Kat. CE und CZV-Fahrerqualifizierungsnachweis\n- Zuverlässige, flexible und pflichtbewusste Arbeitsweise\n- Selbständige, sympathische und zuvorkommende Art\n- Gepflegter und sorgfältiger Umgang mit Fahrzeugen und Hilfsmitteln\n- Mehrjährige, unfallfreie Fahrpraxis\n- Gute körperliche Kondition\n- Sehr gute Deutschkenntnisse in Wort und Schrift\n\n## Entdecke deine Vorteile\n- Aus- und Weiterbildung: Wir investieren in die Entwicklung unserer Mitarbeitenden. Ein breites internes Bildungsangebot steht allen offen, und wir unterstützen externe Weiterbildungen.\n- Attraktive Ferienregelung: Unsere Ferienregelung garantiert allen Mitarbeitenden mindestens 5 Wochen Ferien. Ab dem 50. Lebensjahr sind es 6 Wochen und ab dem 60. Lebensjahr sogar 7 Wochen. Zudem ist der Kauf von weiteren Ferientagen möglich.\n- Familienzeit: Mütter erhalten während der 18 Wochen Mutterschaftsurlaub 100 Prozent ihres versicherten Lohns. Der andere Elternteil geniesst 3 Wochen Familienzeit bei vollem Lohn.\n- Versicherungsleistungen: Wir sichern unsere Mitarbeitenden mit überdurchschnittlichen Sozial- und Vorsorgeleistungen ab und bieten Sonderkonditionen auf Zusatzversicherungen bei diversen Krankenkassen für ihre gesamte Familie.\n- Vergünstigungen und Rabatte: Unsere Mitarbeitenden profitieren unter anderem von Rabatten beim Einkaufen und Tanken, von Gutschriften auf REKA-Geld sowie vergünstigten Mobile-Abos für sie und ihre Familien."
       },
       "slugByLocale": {
-        "it": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach",
+        "it": "chauffeuse-chauffeur-cat-ce-pallets-semi-trailer-elettrico-m-f-d-traveco-transporte-ag-lyssach",
         "en": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach",
         "de": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach",
         "fr": "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach"
@@ -331,7 +360,12 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-29T21:11:57.551Z"
+      "firstSeenAt": "2026-09-29T21:11:57.551Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffeuse-chauffeur-kat-ce-paletten-elektro-sattelschlepper-w-m-d-traveco-transporte-ag-lyssach"
+        ]
+      }
     },
     {
       "title": "Verkauf LANDI w/m/d",
@@ -374,14 +408,20 @@
       },
       "slugByLocale": {
         "it": "vendita-landi-m-w-d-landi-sins-zugerland-genossenschaft-risch-rotkreuz",
-        "en": "verkauf-landi-w-m-d-landi-sins-zugerland-genossenschaft-risch-rotkreuz",
+        "en": "sales-landi-w-m-d-landi-sins-zugerland-genossenschaft-risch-rotkreuz",
         "de": "verkauf-landi-w-m-d-landi-sins-zugerland-genossenschaft-risch-rotkreuz",
-        "fr": "verkauf-landi-w-m-d-landi-sins-zugerland-genossenschaft-risch-rotkreuz"
+        "fr": "vente-landi-w-m-d-landi-sins-zugerland-genossenschaft-risch-rotkreuz"
       },
       "crawledAt": "2026-12-28T09:02:30.032Z",
       "id": "volg-fenaco-99f96e3596d4",
       "previousSlugsByLocale": {
         "it": [
+          "verkauf-landi-w-m-d-landi-sins-zugerland-genossenschaft-risch-rotkreuz"
+        ],
+        "en": [
+          "verkauf-landi-w-m-d-landi-sins-zugerland-genossenschaft-risch-rotkreuz"
+        ],
+        "fr": [
           "verkauf-landi-w-m-d-landi-sins-zugerland-genossenschaft-risch-rotkreuz"
         ]
       },
@@ -408,7 +448,7 @@
     },
     {
       "title": "Betriebselektrikerin / Betriebselektriker (w/m/d)",
-      "slug": "betriebselektrikerin-betriebselektriker-w-m-d-fenaco-sursee",
+      "slug": "elettricista-elettricista-commerciale-m-f-d-fenaco-sursee",
       "url": "https://jobs.fenaco.com/offene-stellen/betriebselektrikerin-betriebselektriker-w-m-d/dbb5866e-4a14-465d-ac67-2e343d6c84b9",
       "applyUrl": "https://jobs.fenaco.com/offene-stellen/betriebselektrikerin-betriebselektriker-w-m-d/dbb5866e-4a14-465d-ac67-2e343d6c84b9",
       "company": "fenaco",
@@ -446,10 +486,10 @@
         "fr": "- Firma: fenaco Genossenschaft\n- Arbeitsort: 6210 Sursee\n- Pensum: 80-100 %\n- Position: Mitarbeiterin / Mitarbeiter\n- Anstellungsart: unbefristet\n- Berufsfeld: Technik / Mechanik\n\n## Die fenaco ist die grösste Agrargenossenschaft der Schweiz. Mit mehr als 80 Tochtergesellschaften sind wir in der Schweiz und Europa tätig. Gemeinsam sorgen wir dafür, dass die wertvollen Schweizer Lebensmittel von der Erde auf den Tisch kommen – de la terre à la table.Zur Verstärkung unseres dynamischen Teams im Technischen Dienst in Sursee suchen wir per sofort oder nach Vereinbarung eine motivierte Persönlichkeit, die mit anpackt und Verantwortung übernehmen möchte. Du möchtest dich fachlich weiterentwickeln, eigenständig arbeiten und gleichzeitig Teil eines eingespielten Teams sein? Dann freuen wir uns auf dich!\nVanessa Bucher\nHR Business Partner\n+41 58 434 41 43\n\n## Diese Aufgaben begeistern dich\n- Störungen an unseren Produktionsanlagen erkennen, analysieren und beheben\n- Revisions- und Reparaturarbeiten in allen Bereichen durchführen\n- Eigenständiges umsetzen von Kleinprojekten – du bringst deine Ideen direkt ein!\n- Elektroinstallationen planen und ausführen (inkl. Dokumentation und Schemas)\n- Wartungs- und Instandhaltungsarbeiten sowie Reparaturen für unsere Kunden durchführen\n- Mitwirken bei Neuanlagen-Installationen und Optimierungsprozessen\n- Erste Kenntnisse mit SPS-Steuerungen vertiefen und weiterentwickeln\n\n## Auf dieses Profil freuen wir uns\n- Abgeschlossene Lehre als Elektroinstallateur*in EFZ oder Montage-Elektriker*in EFZ\n- Idealerweise mindestens 3 Jahre Berufserfahrung\n- Erste Erfahrung in der Instandhaltung von Industrieanlagen\n- Bereitschaft für Pikettdienst (ca. 3-4 Mal pro Jahr eine Woche)\n- Selbstständige, sicherheits- und qualitätsorientierte Arbeitsweise\n- Flexibilität, Teamfähigkeit und eine hohe Dienstleistungsbereitschaft\n\n## Entdecke deine Vorteile\n- Aus- und Weiterbildung: Wir investieren in die Entwicklung unserer Mitarbeitenden. Ein breites internes Bildungsangebot steht allen offen, und wir unterstützen externe Weiterbildungen.\n- Familienzeit: Mütter erhalten während der 18 Wochen Mutterschaftsurlaub 100 Prozent ihres versicherten Lohns. Der andere Elternteil geniesst 3 Wochen Familienzeit bei vollem Lohn.\n- Attraktive Ferienregelung: Unsere Ferienregelung garantiert allen Mitarbeitenden mindestens 5 Wochen Ferien. Ab dem 50. Lebensjahr sind es 6 Wochen und ab dem 60. Lebensjahr sogar 7 Wochen. Zudem ist der Kauf von weiteren Ferientagen möglich.\n- Vergünstigungen und Rabatte: Unsere Mitarbeitenden profitieren unter anderem von Rabatten beim Einkaufen und Tanken, von Gutschriften auf REKA-Geld sowie vergünstigten Mobile-Abos für sie und ihre Familien.\n- Versicherungsleistungen: Wir sichern unsere Mitarbeitenden mit überdurchschnittlichen Sozial- und Vorsorgeleistungen ab und bieten Sonderkonditionen auf Zusatzversicherungen bei diversen Krankenkassen für ihre gesamte Familie."
       },
       "slugByLocale": {
-        "it": "betriebselektrikerin-betriebselektriker-w-m-d-fenaco-sursee",
-        "en": "betriebselektrikerin-betriebselektriker-w-m-d-fenaco-sursee",
+        "it": "elettricista-elettricista-commerciale-m-f-d-fenaco-sursee",
+        "en": "business-electrician-business-electrician-m-f-d-fenaco-sursee",
         "de": "betriebselektrikerin-betriebselektriker-w-m-d-fenaco-sursee",
-        "fr": "betriebselektrikerin-betriebselektriker-w-m-d-fenaco-sursee"
+        "fr": "electricien-d-affaires-electricien-d-affaires-h-f-d-fenaco-sursee"
       },
       "crawledAt": "2026-12-28T09:02:30.032Z",
       "needsRetranslation": true,
@@ -470,7 +510,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-19T09:31:11.330Z"
+      "firstSeenAt": "2026-11-19T09:31:11.330Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebselektrikerin-betriebselektriker-w-m-d-fenaco-sursee"
+        ],
+        "en": [
+          "betriebselektrikerin-betriebselektriker-w-m-d-fenaco-sursee"
+        ],
+        "fr": [
+          "betriebselektrikerin-betriebselektriker-w-m-d-fenaco-sursee"
+        ]
+      }
     },
     {
       "title": "Stellvertretende Ladenleitung LANDI Laden (w/m/d)",
@@ -32705,14 +32756,20 @@
       },
       "slugByLocale": {
         "it": "apprendistato-come-detailhandelsfachfrau-mann-cfc-alimentari-volg-weinfelden",
-        "en": "lehrstelle-als-detailhandelsfachfrau-mann-efz-lebensmittel-volg-weinfelden",
+        "en": "apprenticeship-as-a-retail-specialist-efz-food-volg-weinfelden",
         "de": "lehrstelle-als-detailhandelsfachfrau-mann-efz-lebensmittel-volg-weinfelden",
-        "fr": "lehrstelle-als-detailhandelsfachfrau-mann-efz-lebensmittel-volg-weinfelden"
+        "fr": "place-d-apprentissage-de-specialiste-du-commerce-de-detail-cfc-produits-alimentaires-volg-weinfelden"
       },
       "crawledAt": "2026-12-28T09:02:30.037Z",
       "id": "volg-fenaco-1a5ebcccb765",
       "previousSlugsByLocale": {
         "it": [
+          "lehrstelle-als-detailhandelsfachfrau-mann-efz-lebensmittel-volg-weinfelden"
+        ],
+        "en": [
+          "lehrstelle-als-detailhandelsfachfrau-mann-efz-lebensmittel-volg-weinfelden"
+        ],
+        "fr": [
           "lehrstelle-als-detailhandelsfachfrau-mann-efz-lebensmittel-volg-weinfelden"
         ]
       },

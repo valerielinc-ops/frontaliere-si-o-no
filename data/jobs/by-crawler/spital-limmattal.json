@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-efz-intensivstation-spital-limmattal-ch",
         "it": "fachfrau-mann-gesundheit-cfc-intensivstation-spital-limmattal-schlieren",
-        "en": "fachfrau-mann-gesundheit-efz-intensivstation-spital-limmattal-ch",
-        "fr": "fachfrau-mann-gesundheit-efz-intensivstation-spital-limmattal-ch"
+        "en": "healthcare-specialist-efz-intensive-care-unit-spital-limmattal-schlieren",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-unite-de-soins-intensifs-spital-limmattal-schlieren"
       },
       "company": "Spital Limmattal",
       "companyKey": "spital-limmattal",
@@ -57,6 +57,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-efz-intensivstation-spital-limmattal-ch"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-efz-intensivstation-spital-limmattal-ch"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-efz-intensivstation-spital-limmattal-ch"
         ]
       },

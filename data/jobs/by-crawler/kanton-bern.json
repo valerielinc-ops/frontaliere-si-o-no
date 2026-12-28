@@ -10446,8 +10446,8 @@
       "slugByLocale": {
         "de": "projektleiter-in-neu-und-umbau-80-100-kanton-bern-bern-d4ac35c5",
         "it": "projektleiter-in-neu-e-umbau-80-100-kanton-bern",
-        "en": "projektleiter-in-neu-und-umbau-80-100-kanton-bern-bern-d4ac35c5",
-        "fr": "projektleiter-in-neu-und-umbau-80-100-kanton-bern-bern-d4ac35c5"
+        "en": "project-manager-new-construction-and-renovation-80-100-kanton-bern-bern-d4ac35c5",
+        "fr": "chef-fe-de-projet-construction-neuve-et-renovation-80-100-kanton-bern-bern-d4ac35c5"
       },
       "slugDisambiguator": "d4ac35c5",
       "company": "Kanton Bern",
@@ -10500,6 +10500,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-neu-und-umbau-80-100-kanton-bern-bern-d4ac35c5"
+        ],
+        "en": [
+          "projektleiter-in-neu-und-umbau-80-100-kanton-bern-bern-d4ac35c5"
+        ],
+        "fr": [
           "projektleiter-in-neu-und-umbau-80-100-kanton-bern-bern-d4ac35c5"
         ]
       },
@@ -10626,8 +10632,8 @@
       "slugByLocale": {
         "de": "projektleiter-in-baulicher-unterhalt-80-100-kanton-bern-bern-85bfc697",
         "it": "projektleiter-in-baulicher-unterhalt-80-100-kanton-bern",
-        "en": "projektleiter-in-baulicher-unterhalt-80-100-kanton-bern-bern-85bfc697",
-        "fr": "projektleiter-in-baulicher-unterhalt-80-100-kanton-bern-bern-85bfc697"
+        "en": "project-manager-building-maintenance-80-100-kanton-bern-bern-85bfc697",
+        "fr": "chef-fe-de-projet-entretien-des-batiments-80-100-kanton-bern-bern-85bfc697"
       },
       "slugDisambiguator": "85bfc697",
       "company": "Kanton Bern",
@@ -10680,6 +10686,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-baulicher-unterhalt-80-100-kanton-bern-bern-85bfc697"
+        ],
+        "en": [
+          "projektleiter-in-baulicher-unterhalt-80-100-kanton-bern-bern-85bfc697"
+        ],
+        "fr": [
           "projektleiter-in-baulicher-unterhalt-80-100-kanton-bern-bern-85bfc697"
         ]
       },
@@ -11337,12 +11349,12 @@
     {
       "id": "kanton-bern-fe0d8710-1aa5-4952-bfe1-619ff62ae151",
       "externalId": "fe0d8710-1aa5-4952-bfe1-619ff62ae151",
-      "slug": "cheffe-ou-chef-de-la-section-personnes-morales-80-100-kanton-bern-berne-66f8d086",
+      "slug": "responsabile-aziendale-80-100-kanton-bern-berne-66f8d086",
       "slugByLocale": {
         "fr": "cheffe-ou-chef-de-la-section-personnes-morales-80-100-kanton-bern-berne-66f8d086",
-        "it": "cheffe-ou-chef-de-la-section-personnes-morales-80-100-kanton-bern-berne-66f8d086",
-        "en": "cheffe-ou-chef-de-la-section-personnes-morales-80-100-kanton-bern-berne-66f8d086",
-        "de": "cheffe-ou-chef-de-la-section-personnes-morales-80-100-kanton-bern-berne-66f8d086"
+        "it": "responsabile-aziendale-80-100-kanton-bern-berne-66f8d086",
+        "en": "head-of-corporate-80-100-kanton-bern-berne-66f8d086",
+        "de": "leiter-des-unternehmens-80-100-kanton-bern-berne-66f8d086"
       },
       "slugDisambiguator": "66f8d086",
       "company": "Kanton Bern",
@@ -11408,17 +11420,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T09:15:11.374Z"
+      "firstSeenAt": "2026-12-28T09:15:11.374Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cheffe-ou-chef-de-la-section-personnes-morales-80-100-kanton-bern-berne-66f8d086"
+        ],
+        "en": [
+          "cheffe-ou-chef-de-la-section-personnes-morales-80-100-kanton-bern-berne-66f8d086"
+        ],
+        "de": [
+          "cheffe-ou-chef-de-la-section-personnes-morales-80-100-kanton-bern-berne-66f8d086"
+        ]
+      }
     },
     {
       "id": "kanton-bern-6a64c91b-4094-4045-9d54-a95a7c9ba597",
       "externalId": "6a64c91b-4094-4045-9d54-a95a7c9ba597",
-      "slug": "abteilungsleiter-in-jp-kanton-bern-bern-d361eda9",
+      "slug": "responsabile-di-reparto-jp-kanton-bern-bern-d361eda9",
       "slugByLocale": {
         "de": "abteilungsleiter-in-jp-kanton-bern-bern-d361eda9",
-        "it": "abteilungsleiter-in-jp-kanton-bern-bern-d361eda9",
-        "en": "abteilungsleiter-in-jp-kanton-bern-bern-d361eda9",
-        "fr": "abteilungsleiter-in-jp-kanton-bern-bern-d361eda9"
+        "it": "responsabile-di-reparto-jp-kanton-bern-bern-d361eda9",
+        "en": "department-head-jp-kanton-bern-bern-d361eda9",
+        "fr": "responsable-du-departement-jp-kanton-bern-bern-d361eda9"
       },
       "slugDisambiguator": "d361eda9",
       "company": "Kanton Bern",
@@ -11481,7 +11504,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T09:14:43.902Z"
+      "firstSeenAt": "2026-12-28T09:14:43.902Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleiter-in-jp-kanton-bern-bern-d361eda9"
+        ],
+        "en": [
+          "abteilungsleiter-in-jp-kanton-bern-bern-d361eda9"
+        ],
+        "fr": [
+          "abteilungsleiter-in-jp-kanton-bern-bern-d361eda9"
+        ]
+      }
     },
     {
       "id": "kanton-bern-df84ed2c-acca-447b-a1db-f057558ccc7f",

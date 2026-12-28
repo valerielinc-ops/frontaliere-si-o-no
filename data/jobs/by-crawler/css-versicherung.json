@@ -2929,12 +2929,12 @@
     },
     {
       "id": "css-versicherung-d218d1384452",
-      "slug": "fachspezialist-in-fachsupport-kundenservice-css-versicherung-luzern",
+      "slug": "specialista-nel-supporto-specialistico-al-servizio-clienti-css-versicherung-luzern",
       "slugByLocale": {
         "de": "fachspezialist-in-fachsupport-kundenservice-css-versicherung-luzern",
-        "it": "fachspezialist-in-fachsupport-kundenservice-css-versicherung-luzern",
-        "en": "fachspezialist-in-fachsupport-kundenservice-css-versicherung-luzern",
-        "fr": "fachspezialist-in-fachsupport-kundenservice-css-versicherung-luzern"
+        "it": "specialista-nel-supporto-specialistico-al-servizio-clienti-css-versicherung-luzern",
+        "en": "customer-service-technical-support-specialist-css-versicherung-luzern",
+        "fr": "specialiste-du-support-metier-au-service-clientele-css-versicherung-luzern"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -2996,16 +2996,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T09:06:42.789Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:06:42.789Z"
+      "firstSeenAt": "2026-12-28T09:06:42.789Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-fachsupport-kundenservice-css-versicherung-luzern"
+        ],
+        "en": [
+          "fachspezialist-in-fachsupport-kundenservice-css-versicherung-luzern"
+        ],
+        "fr": [
+          "fachspezialist-in-fachsupport-kundenservice-css-versicherung-luzern"
+        ]
+      }
     },
     {
       "id": "css-versicherung-cb12e1bcd506",
-      "slug": "fachspezialist-in-compensation-benefits-e-workforce-planning-css-versicherung-luzern-hybrid",
+      "slug": "specialista-in-retribuzione-e-benefit-e-pianificazione-della-forza-lavoro-css-versicherung-luzern-hybrid",
       "slugByLocale": {
         "de": "fachspezialist-in-compensation-amp-benefits-und-workforce-planning-css-versicherung-luzern",
-        "it": "fachspezialist-in-compensation-benefits-e-workforce-planning-css-versicherung-luzern-hybrid",
+        "it": "specialista-in-retribuzione-e-benefit-e-pianificazione-della-forza-lavoro-css-versicherung-luzern-hybrid",
         "en": "fachspezialist-in-compensation-amp-benefits-und-workforce-planning-css-versicherung-luzern",
-        "fr": "fachspezialist-in-compensation-amp-benefits-und-workforce-planning-css-versicherung-luzern"
+        "fr": "specialiste-en-remuneration-et-avantages-sociaux-et-en-planification-des-effectifs-css-versicherung-luzern-hybrid"
       },
       "company": "CSS Versicherung",
       "companyKey": "css-versicherung",
@@ -3053,10 +3064,22 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachspezialist-in-compensation-amp-benefits-und-workforce-planning-css-versicherung-luzern",
+          "fachspezialist-in-compensation-benefits-e-workforce-planning-css-versicherung-luzern-hybrid"
+        ],
+        "fr": [
+          "fachspezialist-in-compensation-benefits-e-workforce-planning-css-versicherung-luzern-hybrid",
           "fachspezialist-in-compensation-amp-benefits-und-workforce-planning-css-versicherung-luzern"
+        ],
+        "en": [
+          "fachspezialist-in-compensation-benefits-e-workforce-planning-css-versicherung-luzern-hybrid"
+        ],
+        "de": [
+          "fachspezialist-in-compensation-benefits-e-workforce-planning-css-versicherung-luzern-hybrid"
         ]
       },
       "previousSlugs": [
+        "fachspezialist-in-compensation-benefits-e-workforce-planning-css-versicherung-luzern-hybrid",
         "fachspezialist-in-compensation-amp-benefits-und-workforce-planning-css-versicherung-luzern"
       ],
       "salaryMin": 72000,
