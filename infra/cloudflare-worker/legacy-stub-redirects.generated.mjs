@@ -6,7 +6,7 @@
 // Read by infra/cloudflare-worker/locale-router.js: a GET/HEAD on one of these
 // paths that the origin answers 200 with the legacy redirect stub becomes a
 // real 301 to the value. A live page at the same path is served untouched.
-// 4728 entries.
+// 4736 entries.
 export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/about/": "/en/about-us/",
   "/articoli-frontaliere/a9-chiusure-notturne-chiasso-como/": "/articoli-frontaliere/chiasso-como-autostrada-a9-chiusure-notturne-cantieri/",
@@ -78,8 +78,10 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/cerca-lavoro-ticino/azienda-casale-group/": "/cerca-lavoro-ticino/azienda-casale-sa/",
   "/cerca-lavoro-ticino/azienda-casale-lugano/": "/cerca-lavoro-ticino/azienda-casale-sa/",
   "/cerca-lavoro-ticino/azienda-casale/": "/cerca-lavoro-ticino/azienda-casale-sa/",
+  "/cerca-lavoro-ticino/azienda-corner-banca-sa/": "/cerca-lavoro-ticino/azienda-corner-banca/",
   "/cerca-lavoro-ticino/azienda-dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a/": "/cerca-lavoro-ticino/azienda-banca-cler/",
   "/cerca-lavoro-ticino/azienda-diakoniewerk-neumuenster/": "/cerca-lavoro-ticino/azienda-spital-zollikerberg/",
+  "/cerca-lavoro-ticino/azienda-ente-ospedaliero-cantonale-eoc/": "/cerca-lavoro-ticino/azienda-eoc-ente-ospedaliero-cantonale/",
   "/cerca-lavoro-ticino/azienda-gkb-jobservice/": "/cerca-lavoro-ticino/azienda-gkb/",
   "/cerca-lavoro-ticino/azienda-gruppo-migros/": "/cerca-lavoro-ticino/azienda-migros/",
   "/cerca-lavoro-ticino/azienda-guess-europe-switzerland/": "/cerca-lavoro-ticino/azienda-guess-europe-sagl/",
@@ -1249,8 +1251,10 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/de/jobs-im-tessin/unternehmen-casale-group/": "/de/jobs-im-tessin/unternehmen-casale-sa/",
   "/de/jobs-im-tessin/unternehmen-casale-lugano/": "/de/jobs-im-tessin/unternehmen-casale-sa/",
   "/de/jobs-im-tessin/unternehmen-casale/": "/de/jobs-im-tessin/unternehmen-casale-sa/",
+  "/de/jobs-im-tessin/unternehmen-corner-banca-sa/": "/de/jobs-im-tessin/unternehmen-corner-banca/",
   "/de/jobs-im-tessin/unternehmen-dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a/": "/de/jobs-im-tessin/unternehmen-banca-cler/",
   "/de/jobs-im-tessin/unternehmen-diakoniewerk-neumuenster/": "/de/jobs-im-tessin/unternehmen-spital-zollikerberg/",
+  "/de/jobs-im-tessin/unternehmen-ente-ospedaliero-cantonale-eoc/": "/de/jobs-im-tessin/unternehmen-eoc-ente-ospedaliero-cantonale/",
   "/de/jobs-im-tessin/unternehmen-gkb-jobservice/": "/de/jobs-im-tessin/unternehmen-gkb/",
   "/de/jobs-im-tessin/unternehmen-gruppo-migros/": "/de/jobs-im-tessin/unternehmen-migros/",
   "/de/jobs-im-tessin/unternehmen-guess-europe-switzerland/": "/de/jobs-im-tessin/unternehmen-guess-europe-sagl/",
@@ -1541,8 +1545,10 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/en/find-jobs-ticino/company-casale-group/": "/en/find-jobs-ticino/company-casale-sa/",
   "/en/find-jobs-ticino/company-casale-lugano/": "/en/find-jobs-ticino/company-casale-sa/",
   "/en/find-jobs-ticino/company-casale/": "/en/find-jobs-ticino/company-casale-sa/",
+  "/en/find-jobs-ticino/company-corner-banca-sa/": "/en/find-jobs-ticino/company-corner-banca/",
   "/en/find-jobs-ticino/company-dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a/": "/en/find-jobs-ticino/company-banca-cler/",
   "/en/find-jobs-ticino/company-diakoniewerk-neumuenster/": "/en/find-jobs-ticino/company-spital-zollikerberg/",
+  "/en/find-jobs-ticino/company-ente-ospedaliero-cantonale-eoc/": "/en/find-jobs-ticino/company-eoc-ente-ospedaliero-cantonale/",
   "/en/find-jobs-ticino/company-gkb-jobservice/": "/en/find-jobs-ticino/company-gkb/",
   "/en/find-jobs-ticino/company-gruppo-migros/": "/en/find-jobs-ticino/company-migros/",
   "/en/find-jobs-ticino/company-guess-europe-switzerland/": "/en/find-jobs-ticino/company-guess-europe-sagl/",
@@ -3611,8 +3617,10 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/fr/trouver-emploi-tessin/entreprise-casale-group/": "/fr/trouver-emploi-tessin/entreprise-casale-sa/",
   "/fr/trouver-emploi-tessin/entreprise-casale-lugano/": "/fr/trouver-emploi-tessin/entreprise-casale-sa/",
   "/fr/trouver-emploi-tessin/entreprise-casale/": "/fr/trouver-emploi-tessin/entreprise-casale-sa/",
+  "/fr/trouver-emploi-tessin/entreprise-corner-banca-sa/": "/fr/trouver-emploi-tessin/entreprise-corner-banca/",
   "/fr/trouver-emploi-tessin/entreprise-dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a/": "/fr/trouver-emploi-tessin/entreprise-banca-cler/",
   "/fr/trouver-emploi-tessin/entreprise-diakoniewerk-neumuenster/": "/fr/trouver-emploi-tessin/entreprise-spital-zollikerberg/",
+  "/fr/trouver-emploi-tessin/entreprise-ente-ospedaliero-cantonale-eoc/": "/fr/trouver-emploi-tessin/entreprise-eoc-ente-ospedaliero-cantonale/",
   "/fr/trouver-emploi-tessin/entreprise-gkb-jobservice/": "/fr/trouver-emploi-tessin/entreprise-gkb/",
   "/fr/trouver-emploi-tessin/entreprise-gruppo-migros/": "/fr/trouver-emploi-tessin/entreprise-migros/",
   "/fr/trouver-emploi-tessin/entreprise-guess-europe-switzerland/": "/fr/trouver-emploi-tessin/entreprise-guess-europe-sagl/",

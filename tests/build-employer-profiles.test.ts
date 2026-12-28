@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
+import { foldDeclaredAliases, groupJobsByEmployerSlug, withoutRepeatedBoardAds } from '../build-plugins/shared/employerProfileRecords.mjs';
 import { buildTrendMap } from '../scripts/build-employer-profiles.mjs';
 
 describe('build-employer-profiles trend map', () => {
@@ -42,5 +43,53 @@ describe('build-employer-profiles trend map', () => {
       net: -28708,
       windowDays: 28,
     });
+  });
+});
+
+describe('an employer read again on a job board', () => {
+  const own = (ref: string) => ({ company: 'Cornèr Banca', companyKey: 'corner-banca', applyUrl: `https://jobs.corner.ch/o/${ref}` });
+  const copy = (applyUrl: string) => ({ company: 'Cornèr Banca SA', companyKey: 'seco-jobroom', applyUrl });
+
+  it('counts each vacancy once and keeps the ads only the board has', () => {
+    const jobs = [own('risk-manager-ref-1140'), own('it-apprenticeship')];
+    const onlyOnBoard = copy('https://jobs.corner.ch/o/customer-advisor-1');
+    const groups = groupJobsByEmployerSlug([
+      copy('https://jobs.corner.ch/l/it/o/risk-manager-ref-1140/?utm_source=job-room'), ...jobs, onlyOnBoard,
+    ]);
+    expect([...groups.keys()]).toEqual(['corner-banca']);
+    expect(groups.get('corner-banca')).toEqual([...jobs, onlyOnBoard]);
+  });
+
+  it('keeps every ad when the address does not name one vacancy', () => {
+    const portal = 'https://jobs.corner.ch/';
+    const shared = [{ ...own('a'), applyUrl: portal }, { ...own('b'), applyUrl: portal }, copy(portal), copy(''), copy('non un indirizzo')];
+    expect(withoutRepeatedBoardAds(shared)).toEqual(shared);
+  });
+
+  it('moves the jobs of a declared alias to the hub that stays, without touching an umbrella', () => {
+    const group = (name: string, jobs: ReturnType<typeof own>[], raw: string[] = []) => ({ name, jobs, rawSlugs: new Set(raw) });
+    const usi = { company: 'USI', companyKey: 'usi', applyUrl: 'https://jobs.example.ch/usi' };
+    const migros = { company: 'Migros Ticino', companyKey: 'migros-ticino', applyUrl: 'https://jobs.example.ch/migros' };
+    const onlyOnBoard = copy('https://jobs.corner.ch/o/customer-advisor-1');
+    const companies = new Map([
+      ['corner-banca-sa', group('Cornèr Banca SA', [copy('https://jobs.corner.ch/o/a'), onlyOnBoard], ['corner-banca-svizzera'])],
+      ['corner-banca', group('Cornèr Banca', [own('a')])],
+      ['usi', group('USI', [usi])],
+      ['migros-ticino', group('Migros Ticino', [migros])],
+      ['migros', group('Migros', [migros])],
+    ]);
+    foldDeclaredAliases(companies, new Set(['migros']));
+    expect(companies.get('corner-banca')).toEqual(group('Cornèr Banca', [own('a'), onlyOnBoard], ['corner-banca-svizzera']));
+    expect(companies.get('usi-universita-della-svizzera-italiana')).toEqual(group('USI', [usi]));
+    expect(companies.get('migros')?.jobs).toEqual([migros]);
+  });
+
+  it('never drops an ad of an employer without a declared alias', () => {
+    const address = 'https://jobs.example.ch/1';
+    const jobs = [
+      { company: 'Esempio SA', companyKey: 'esempio', applyUrl: address },
+      { company: 'Esempio SA', companyKey: 'seco-jobroom', applyUrl: address },
+    ];
+    expect(groupJobsByEmployerSlug(jobs).get('esempio-sa')).toEqual(jobs);
   });
 });

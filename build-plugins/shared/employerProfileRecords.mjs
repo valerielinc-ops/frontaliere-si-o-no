@@ -19,7 +19,8 @@
  * .ts module (realSalaryMedian.ts) that both consumers already import their
  * own way.
  */
-import { canonicalCompanyProfileSlug } from './companyProfileSlug.mjs';
+import { isBrandAlias, resolveBrandCanonical } from './brandCanonicalMap.mjs';
+import { baseCompanySlug, canonicalCompanyProfileSlug } from './companyProfileSlug.mjs';
 import { BRIDGE_FLOOR, MIN_ACTIVE_JOBS } from './employerProfileConfig.mjs';
 
 /** Max cities / cantons surfaced per profile (kept lean; long tail dropped). */
@@ -75,6 +76,63 @@ export function hasMixedEmployerKeys(jobs) {
   return false;
 }
 
+/** Where a candidate applies, without language prefix, campaign tags or final slash. */
+function vacancyAddress(job) {
+  let url;
+  try {
+    url = new URL(String(job.applyUrl || ''));
+  } catch {
+    return '';
+  }
+  for (const name of [...url.searchParams.keys()]) if (name.startsWith('utm_')) url.searchParams.delete(name);
+  const path = url.pathname.replace(/^\/l\/[a-z]{2}(?=\/)/, '').replace(/\/+$/, '');
+  return `${url.host}${path}${url.search}`.toLowerCase();
+}
+
+/**
+ * The ads of one employer, each vacancy once. A job board publishes some of them
+ * again under a declared alias of the employer: such an ad is left out when it
+ * opens the address of exactly one ad of the employer itself. An address shared
+ * by several ads names no vacancy, so it proves nothing and the ad stays.
+ *
+ * @template {{ company?: string, companyKey?: string | null, applyUrl?: string | null }} T
+ * @param {readonly T[]} jobs
+ * @returns {T[]}
+ */
+export function withoutRepeatedBoardAds(jobs) {
+  const fromBoard = (job) => MULTI_EMPLOYER_SOURCE_KEYS.has(String(job.companyKey || '').trim())
+    && isBrandAlias(baseCompanySlug(job.company, job.companyKey));
+  if (!jobs.some(fromBoard)) return [...jobs];
+  const own = new Map();
+  for (const job of jobs) {
+    const address = fromBoard(job) ? '' : vacancyAddress(job);
+    if (address) own.set(address, (own.get(address) || 0) + 1);
+  }
+  return jobs.filter((job) => !fromBoard(job) || own.get(vacancyAddress(job)) !== 1);
+}
+
+/**
+ * Move the jobs of every declared alias into the group of its canonical employer,
+ * created when only the alias has jobs. The alias keeps its own entry, which the
+ * hub emitter skips. Umbrella groups already hold the jobs of their aliases.
+ *
+ * @template {{ company?: string, companyKey?: string | null, applyUrl?: string | null }} T
+ * @param {Map<string, { name: string, jobs: T[], rawSlugs: Set<string> }>} companies by unfolded slug
+ * @param {ReadonlySet<string>} umbrellas
+ */
+export function foldDeclaredAliases(companies, umbrellas) {
+  for (const [slug, copy] of [...companies]) {
+    const canonical = isBrandAlias(slug) ? resolveBrandCanonical(slug) : null;
+    if (!canonical || umbrellas.has(canonical)) continue;
+    const own = companies.get(canonical);
+    companies.set(canonical, {
+      name: own?.name ?? copy.name,
+      jobs: withoutRepeatedBoardAds([...(own?.jobs ?? []), ...copy.jobs]),
+      rawSlugs: new Set([...(own?.rawSlugs ?? []), ...copy.rawSlugs]),
+    });
+  }
+}
+
 /** Aggregate a field into [{ name, count }] sorted by count desc, name asc. */
 export function topBy(jobs, pick, limit) {
   const counts = new Map();
@@ -126,7 +184,8 @@ export function employerProfileSlugForJob(job) {
 }
 
 /**
- * Group active jobs by canonical employer slug (insertion order preserved).
+ * Group active jobs by canonical employer slug (insertion order preserved),
+ * each vacancy once: see {@link withoutRepeatedBoardAds}.
  *
  * @template {Record<string, unknown> & { company?: string, companyKey?: string }} T
  * @param {readonly T[]} jobs
@@ -141,6 +200,7 @@ export function groupJobsByEmployerSlug(jobs) {
     if (arr) arr.push(j);
     else groups.set(slug, [j]);
   }
+  for (const [slug, group] of groups) groups.set(slug, withoutRepeatedBoardAds(group));
   return groups;
 }
 

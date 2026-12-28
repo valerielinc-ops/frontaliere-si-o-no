@@ -492,6 +492,8 @@ const BRAND_ALIAS_TO_CANONICAL = Object.freeze({
  'ospedale-malcantonese-oscam-fondazione-giuseppe-rossi': 'oscam-ospedale-e-casa-anziani-malcantonese',
  'dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a': 'banca-cler',
  'zurich-insurance-sede-ticino': 'zurich-insurance',
+ 'ente-ospedaliero-cantonale-eoc': 'eoc-ente-ospedaliero-cantonale',
+ 'corner-banca-sa': 'corner-banca',
 });
 
 // Deployment-boundary mirror of build-plugins/shared/companyFollowGroups.mjs

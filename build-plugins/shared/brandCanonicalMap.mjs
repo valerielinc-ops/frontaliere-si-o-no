@@ -76,6 +76,14 @@ export const BRAND_CANONICAL_MAP = {
     aliases: ['dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a'],
   },
   'zurich-insurance': { canonical: 'zurich-insurance', aliases: ['zurich-insurance-sede-ticino'] },
+  // The same employer read twice: by its own crawler and on Job-Room under the
+  // legal name. The Job-Room ads open the employer's own vacancy pages
+  // (recruitingapp-2761.umantis.com and jobs.corner.ch, checked 2026-12-28).
+  'eoc-ente-ospedaliero-cantonale': {
+    canonical: 'eoc-ente-ospedaliero-cantonale',
+    aliases: ['ente-ospedaliero-cantonale-eoc'],
+  },
+  'corner-banca': { canonical: 'corner-banca', aliases: ['corner-banca-sa'] },
 };
 
 /** aliasSlug → canonical slug, built once with the same fail-fast validation. */
