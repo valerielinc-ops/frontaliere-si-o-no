@@ -95,23 +95,28 @@ describe('UTC rollover of the official AVS, LPP and pillar 3a figures', () => {
     }
   });
 
-  it.each([
+  const rolloverDates = [
     ['2026-12-31T23:59:59Z', 2026, 7258],
     ['2027-01-01T00:00:00Z', 2027, 7373],
-  ] as const)('emits the active edition in the static page and llms index at %s', async (clock, year, pillar3a) => {
+  ] as const;
+  const pillar3Route = '/tasse-e-pensione/simula-terzo-pilastro/';
+
+  it.each(rolloverDates)('emits the active edition in the static page at %s', async (clock, year) => {
     vi.useFakeTimers({ now: new Date(clock), toFake: ['Date'] });
     vi.resetModules();
-    const [{ emitStaticPages }, { parseSeoEntries }] = await Promise.all([
-      import('./utils/emitStaticPages'),
-      import('../scripts/lib/llms-txt-generator.mjs'),
-    ]);
-    const route = '/tasse-e-pensione/simula-terzo-pilastro/';
-    const outputPath = route.slice(1, -1);
-    const html = (await emitStaticPages(route, [outputPath]))[outputPath];
+    const { emitStaticPages } = await import('./utils/emitStaticPages');
+    const outputPath = pillar3Route.slice(1, -1);
+    const html = (await emitStaticPages(pillar3Route, [outputPath]))[outputPath];
     expect(html).toContain(`3° pilastro ${year}: limite CHF`);
     expect(html).toContain(`Qual è il limite massimo di versamento nel pilastro 3a nel ${year}?`);
     expect(html).not.toContain('{pension.');
-    const llms = parseSeoEntries(process.cwd(), fs).get(route.slice(0, -1));
+  });
+
+  it.each(rolloverDates)('uses the active edition in the llms index at %s', async (clock, year, pillar3a) => {
+    vi.useFakeTimers({ now: new Date(clock), toFake: ['Date'] });
+    vi.resetModules();
+    const { parseSeoEntries } = await import('../scripts/lib/llms-txt-generator.mjs');
+    const llms = parseSeoEntries(process.cwd(), fs).get(pillar3Route.slice(0, -1));
     expect(llms?.title).toContain(String(year));
     expect(digits(llms?.desc ?? '')).toContain(String(pillar3a));
   });
