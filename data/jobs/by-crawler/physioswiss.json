@@ -18616,10 +18616,10 @@
       "id": "physioswiss-dbd9cb6aa7f4",
       "slug": "physiotherapeute-50-100-physio-swiss-reconvilier",
       "slugByLocale": {
+        "fr": "physiotherapeute-50-100-2732-reconvilier-physioswiss-ch",
         "it": "physiotherapeute-50-100-physio-swiss-reconvilier",
         "en": "physiotherapeute-50-100-physio-swiss-reconvilier",
-        "de": "physiotherapie-50-100-physio-swiss-reconvilier",
-        "fr": "physiotherapeute-50-100-2732-reconvilier-physioswiss-ch"
+        "de": "physiotherapie-50-100-physio-swiss-2732-reconvilier"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18670,11 +18670,13 @@
           "physiotherapeute-50-100-2732-reconvilier-physioswiss-ch"
         ],
         "de": [
-          "physiotherapeute-50-100-2732-reconvilier-physioswiss-ch"
+          "physiotherapeute-50-100-2732-reconvilier-physioswiss-ch",
+          "physiotherapie-50-100-physio-swiss-reconvilier"
         ]
       },
       "previousSlugs": [
-        "physiotherapeute-50-100-2732-reconvilier-physioswiss-ch"
+        "physiotherapeute-50-100-2732-reconvilier-physioswiss-ch",
+        "physiotherapie-50-100-physio-swiss-reconvilier"
       ],
       "salaryMin": 84000,
       "salaryMax": 119000,
@@ -18699,10 +18701,10 @@
       "id": "physioswiss-d6ec68319a5e",
       "slug": "physiotherapeute-h-f-physio-swiss-thonex",
       "slugByLocale": {
+        "fr": "physiotherapeute-h-f-1226-thonex-physioswiss-ch",
         "it": "physiotherapeute-h-f-physio-swiss-thonex",
         "en": "physiotherapeute-h-f-physio-swiss-thonex",
-        "de": "physiotherapie-m-w-physio-swiss-thonex",
-        "fr": "physiotherapeute-h-f-1226-thonex-physioswiss-ch"
+        "de": "physiotherapie-m-w-physio-swiss-1226-thonex"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18753,11 +18755,13 @@
           "physiotherapeute-h-f-1226-thonex-physioswiss-ch"
         ],
         "de": [
-          "physiotherapeute-h-f-1226-thonex-physioswiss-ch"
+          "physiotherapeute-h-f-1226-thonex-physioswiss-ch",
+          "physiotherapie-m-w-physio-swiss-thonex"
         ]
       },
       "previousSlugs": [
-        "physiotherapeute-h-f-1226-thonex-physioswiss-ch"
+        "physiotherapeute-h-f-1226-thonex-physioswiss-ch",
+        "physiotherapie-m-w-physio-swiss-thonex"
       ],
       "salaryMin": 85000,
       "salaryMax": 121000,
@@ -18780,12 +18784,12 @@
     },
     {
       "id": "physioswiss-21933d4234d1",
-      "slug": "fisioterapista-diplomato-a-50-80-presso-bern-physio-swiss-bern",
+      "slug": "fisioterapista-diplomato-a-50-80-presso-bern-physio-swiss-3008-bern",
       "slugByLocale": {
-        "it": "fisioterapista-diplomato-a-50-80-presso-bern-physio-swiss-bern",
-        "en": "qualified-physiotherapist-50-80-in-bern-physio-swiss-bern",
         "de": "dipl-physiotherapeut-in-50-80-in-bern-3008-bern-physioswiss-ch",
-        "fr": "physiotherapeute-diplome-e-50-80-chez-bern-physio-swiss-bern"
+        "it": "fisioterapista-diplomato-a-50-80-presso-bern-physio-swiss-3008-bern",
+        "en": "qualified-physiotherapist-50-80-in-bern-physio-swiss-3008-bern",
+        "fr": "physiotherapeute-diplome-e-50-80-chez-bern-physio-swiss-3008-bern"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18831,15 +18835,18 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-physiotherapeut-in-50-80-in-bern-3008-bern-physioswiss-ch",
-          "dipl-physiotherapeut-in-50-80-in-bern-physio-swiss-bern"
+          "dipl-physiotherapeut-in-50-80-in-bern-physio-swiss-bern",
+          "fisioterapista-diplomato-a-50-80-presso-bern-physio-swiss-bern"
         ],
         "en": [
           "dipl-physiotherapeut-in-50-80-in-bern-3008-bern-physioswiss-ch",
-          "dipl-physiotherapeut-in-50-80-in-bern-physio-swiss-bern"
+          "dipl-physiotherapeut-in-50-80-in-bern-physio-swiss-bern",
+          "qualified-physiotherapist-50-80-in-bern-physio-swiss-bern"
         ],
         "fr": [
           "dipl-physiotherapeut-in-50-80-in-bern-3008-bern-physioswiss-ch",
-          "dipl-physiotherapeut-in-50-80-in-bern-physio-swiss-bern"
+          "dipl-physiotherapeut-in-50-80-in-bern-physio-swiss-bern",
+          "physiotherapeute-diplome-e-50-80-chez-bern-physio-swiss-bern"
         ],
         "de": [
           "dipl-physiotherapeut-in-50-80-in-bern-physio-swiss-bern"
@@ -18847,7 +18854,10 @@
       },
       "previousSlugs": [
         "dipl-physiotherapeut-in-50-80-in-bern-3008-bern-physioswiss-ch",
-        "dipl-physiotherapeut-in-50-80-in-bern-physio-swiss-bern"
+        "dipl-physiotherapeut-in-50-80-in-bern-physio-swiss-bern",
+        "fisioterapista-diplomato-a-50-80-presso-bern-physio-swiss-bern",
+        "qualified-physiotherapist-50-80-in-bern-physio-swiss-bern",
+        "physiotherapeute-diplome-e-50-80-chez-bern-physio-swiss-bern"
       ],
       "salaryMin": 67200,
       "salaryMax": 95200,

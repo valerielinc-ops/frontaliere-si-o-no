@@ -262,23 +262,23 @@
       "country": "CH",
       "description": "Pour chaque nouvelle fonctionnalité, tu définis, maintiens et fais évoluer les plans de test afin de garantir la qualité du produit En préparation des mises en production, tu organises, exécutes ou coordonnes les tests et identifies les scénarios de non-régression nécessaires Avec une approche structurée, tu définis la stratégie de test, les scénarios, les critères d'acceptation et leur traçabilité Pour automatiser les tests de manière pragmatique, tu priorises les scénarios les plus stables ou à forte valeur (non-régression, E2E, API, smoke) et développes, maintiens et fais évoluer les tests automatisés, notamment avec Robot Framework En tant que référent/e qualité, tu contribues à l'intégration des tests dans les pipelines CI/CD, à l'harmonisation des pratiques et des outils, et tu portes la « Definition of Done » ainsi que les « Quality Gates », tout en questionnant les décisions qui augmentent les risques Avec les équipes Dev, BA et RP, tu accompagnes l'adoption des bonnes pratiques et fédères les parties prenantes autour d'une qualité mesurable grâce aux tableaux de bord, aux rituels qualité et à la documentation",
       "descriptionByLocale": {
+        "fr": "Pour chaque nouvelle fonctionnalité, tu définis, maintiens et fais évoluer les plans de test afin de garantir la qualité du produit En préparation des mises en production, tu organises, exécutes ou coordonnes les tests et identifies les scénarios de non-régression nécessaires Avec une approche structurée, tu définis la stratégie de test, les scénarios, les critères d'acceptation et leur traçabilité Pour automatiser les tests de manière pragmatique, tu priorises les scénarios les plus stables ou à forte valeur (non-régression, E2E, API, smoke) et développes, maintiens et fais évoluer les tests automatisés, notamment avec Robot Framework En tant que référent/e qualité, tu contribues à l'intégration des tests dans les pipelines CI/CD, à l'harmonisation des pratiques et des outils, et tu portes la « Definition of Done » ainsi que les « Quality Gates », tout en questionnant les décisions qui augmentent les risques Avec les équipes Dev, BA et RP, tu accompagnes l'adoption des bonnes pratiques et fédères les parties prenantes autour d'une qualité mesurable grâce aux tableaux de bord, aux rituels qualité et à la documentation",
         "it": "Per ogni nuova funzionalità, definisci, mantieni e fai evolvere i piani di test per garantire la qualità del prodotto In vista dei rilasci in produzione, organizzi, esegui o coordini i test e individui gli scenari di non regressione necessari Con un approccio strutturato, definisci la strategia di test, gli scenari, i criteri di accettazione e la loro tracciabilità Per automatizzare i test in modo pragmatico, dai priorità agli scenari più stabili o di maggior valore (non regressione, E2E, API, smoke) e sviluppi, mantieni e fai evolvere i test automatizzati, in particolare con Robot Framework In qualità di referente della qualità, contribuisci all'integrazione dei test nelle pipeline CI/CD, all'armonizzazione delle pratiche e degli strumenti e promuovi la « Definition of Done » e i « Quality Gates », mettendo al contempo in discussione le decisioni che aumentano i rischi Insieme ai team Dev, BA e RP, accompagni l'adozione delle buone pratiche e coinvolgi le parti interessate attorno a una qualità misurabile grazie ai dashboard, ai rituali di qualità e alla documentazione",
         "en": "For each new feature, you define, maintain, and evolve test plans to ensure product quality In preparation for releases, you organize, execute, or coordinate tests and identify the necessary regression scenarios With a structured approach, you define the test strategy, scenarios, acceptance criteria, and their traceability To automate tests pragmatically, you prioritize the most stable or high-value scenarios (regression, E2E, API, smoke) and develop, maintain, and evolve automated tests, particularly with Robot Framework As the quality lead, you contribute to integrating tests into CI/CD pipelines, harmonizing practices and tools, and champion the “Definition of Done” and “Quality Gates,” while challenging decisions that increase risks With the Dev, BA, and RP teams, you support the adoption of best practices and bring stakeholders together around measurable quality through dashboards, quality rituals, and documentation",
-        "de": "Für jede neue Funktionalität definieren, pflegen und entwickeln Sie die Testpläne weiter, um die Produktqualität sicherzustellen Im Vorfeld von Produktivsetzungen organisieren, führen oder koordinieren Sie Tests und identifizieren die erforderlichen Nichtregressionsszenarien Mit einem strukturierten Ansatz definieren Sie die Teststrategie, die Szenarien, die Abnahmekriterien und deren Rückverfolgbarkeit Um Tests pragmatisch zu automatisieren, priorisieren Sie die stabilsten oder wertvollsten Szenarien (Nichtregression, E2E, API, Smoke) und entwickeln, pflegen und erweitern die automatisierten Tests, insbesondere mit Robot Framework Als Qualitätsverantwortliche/r tragen Sie zur Integration von Tests in CI/CD-Pipelines und zur Harmonisierung der Praktiken und Tools bei und vertreten die «Definition of Done» sowie die «Quality Gates», während Sie Entscheidungen hinterfragen, die Risiken erhöhen Gemeinsam mit den Dev-, BA- und RP-Teams unterstützen Sie die Einführung bewährter Praktiken und bringen die Stakeholder rund um messbare Qualität mithilfe von Dashboards, Qualitätsritualen und Dokumentation",
-        "fr": "Pour chaque nouvelle fonctionnalité, tu définis, maintiens et fais évoluer les plans de test afin de garantir la qualité du produit En préparation des mises en production, tu organises, exécutes ou coordonnes les tests et identifies les scénarios de non-régression nécessaires Avec une approche structurée, tu définis la stratégie de test, les scénarios, les critères d'acceptation et leur traçabilité Pour automatiser les tests de manière pragmatique, tu priorises les scénarios les plus stables ou à forte valeur (non-régression, E2E, API, smoke) et développes, maintiens et fais évoluer les tests automatisés, notamment avec Robot Framework En tant que référent/e qualité, tu contribues à l'intégration des tests dans les pipelines CI/CD, à l'harmonisation des pratiques et des outils, et tu portes la « Definition of Done » ainsi que les « Quality Gates », tout en questionnant les décisions qui augmentent les risques Avec les équipes Dev, BA et RP, tu accompagnes l'adoption des bonnes pratiques et fédères les parties prenantes autour d'une qualité mesurable grâce aux tableaux de bord, aux rituels qualité et à la documentation"
+        "de": "Für jede neue Funktionalität definieren, pflegen und entwickeln Sie die Testpläne weiter, um die Produktqualität sicherzustellen Im Vorfeld von Produktivsetzungen organisieren, führen oder koordinieren Sie Tests und identifizieren die erforderlichen Nichtregressionsszenarien Mit einem strukturierten Ansatz definieren Sie die Teststrategie, die Szenarien, die Abnahmekriterien und deren Rückverfolgbarkeit Um Tests pragmatisch zu automatisieren, priorisieren Sie die stabilsten oder wertvollsten Szenarien (Nichtregression, E2E, API, Smoke) und entwickeln, pflegen und erweitern die automatisierten Tests, insbesondere mit Robot Framework Als Qualitätsverantwortliche/r tragen Sie zur Integration von Tests in CI/CD-Pipelines und zur Harmonisierung der Praktiken und Tools bei und vertreten die «Definition of Done» sowie die «Quality Gates», während Sie Entscheidungen hinterfragen, die Risiken erhöhen Gemeinsam mit den Dev-, BA- und RP-Teams unterstützen Sie die Einführung bewährter Praktiken und bringen die Stakeholder rund um messbare Qualität mithilfe von Dashboards, Qualitätsritualen und Dokumentation"
       },
       "titleByLocale": {
+        "fr": "Ingénieur IT Spécialisé Qualité Assurance (h/f) 80-100%",
         "it": "Specializzato IT Engineer Quality Assurance (m/f) 80-100%",
         "en": "Specialized IT Engineer Quality Assurance (m/f) 80-100%",
-        "de": "Spezialisierte IT-Ingenieur Qualitätssicherung (m/w) 80-100%",
-        "fr": "Ingénieur IT Spécialisé Qualité Assurance (h/f) 80-100%"
+        "de": "Spezialisierte IT-Ingenieur Qualitätssicherung (m/w) 80-100%"
       },
       "slug": "specializzato-it-engineer-quality-assurance-m-f-80-100-groupe-mutuel-martigny",
       "slugByLocale": {
-        "it": "specializzato-it-engineer-quality-assurance-m-f-80-100-groupe-mutuel-martigny",
+        "fr": "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel",
         "en": "specialized-it-engineer-quality-assurance-m-f-80-100-groupe-mutuel-martigny",
-        "de": "spezialisierte-it-ingenieur-qualitatssicherung-m-w-80-100-groupe-mutuel-martigny",
-        "fr": "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel"
+        "it": "specializzato-it-engineer-quality-assurance-m-f-80-100-groupe-mutuel-martigny",
+        "de": "spezialisierte-it-ingenieur-qualitatssicherung-m-w-80-100-groupe-mutuel-martigny"
       },
       "category": "insurance",
       "crawledAt": "2026-12-28T10:43:25.926Z",
@@ -296,21 +296,6 @@
       },
       "jobReqId": "4528",
       "id": "groupe-mutuel-16e198a1646f",
-      "firstSeenAt": "2026-12-20T21:37:00.521Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel"
-        ],
-        "en": [
-          "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel"
-        ],
-        "de": [
-          "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel"
-        ]
-      },
-      "previousSlugs": [
-        "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel"
-      ],
       "salaryMin": 70500,
       "salaryMax": 127500,
       "currency": "CHF",
@@ -331,7 +316,22 @@
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:43:25.926Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-20T21:37:00.521Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel"
+        ],
+        "en": [
+          "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel"
+        ],
+        "de": [
+          "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel"
+        ]
+      },
+      "previousSlugs": [
+        "ingenieur-it-specialise-qualite-assurance-h-f-80-100-groupe-mutuel"
+      ]
     },
     {
       "url": "https://groupemutuel.csod.com/ux/ats/careersite/4/home/requisition/4517?c=groupemutuel&lang=fr-FR",
