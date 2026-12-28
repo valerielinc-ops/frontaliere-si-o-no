@@ -1,3 +1,7 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+import { listSliceFilePaths } from './crawler-slice-files.mjs';
 import { addPreviousSlugForLocale } from './dedicated-crawler-common.mjs';
 import { moveActiveLocaleSlug, removePreviousSlugRoutes } from './slug-history-journal.mjs';
 
@@ -34,27 +38,49 @@ function isTaken(slugs, job, jobs) {
 }
 
 /**
+ * Whether the slice of another crawler names one of these addresses, live or
+ * redirected. It reads the text of every other slice, so ask only when an
+ * address is about to move. A slice that cannot be read counts as an owner.
+ */
+export function slugsNamedByOtherSlices(slicesDir, crawlerKey, slugs) {
+  const own = path.join(slicesDir, `${crawlerKey}.json`);
+  const quoted = slugs.map((slug) => JSON.stringify(slug));
+  return listSliceFilePaths(slicesDir).some((file) => {
+    if (file === own) return false;
+    try {
+      const text = fs.readFileSync(file, 'utf8');
+      return quoted.some((slug) => text.includes(slug));
+    } catch {
+      return true;
+    }
+  });
+}
+
+/**
  * Give the current edition of each recurring competition its yearly address, in
  * place. Nothing changes when no vacancy or more than one matches, or when the
- * address belongs to another vacancy. Returns how many vacancies changed.
+ * address belongs to another vacancy, of this slice or, as `takenElsewhere`
+ * reports, of another crawler. Returns how many vacancies changed.
  */
-export function applyAnnualRecurringJobRoutes(jobs, table = ANNUAL_RECURRING_JOB_ROUTES) {
+export function applyAnnualRecurringJobRoutes(jobs, { takenElsewhere, table = ANNUAL_RECURRING_JOB_ROUTES }) {
   let changed = 0;
   for (const { companyKey, titlePattern, slugs } of table) {
     const editions = jobs.filter((job) => job.companyKey === companyKey && titlePattern.test(job.title || ''));
-    if (editions.length !== 1 || isTaken(slugs, editions[0], jobs)) continue;
+    if (editions.length !== 1) continue;
     const [job] = editions;
-    let moved = false;
-    for (const [locale, slug] of Object.entries(slugs)) {
-      const fresh = job.slugByLocale?.[locale];
-      if (!fresh || fresh === slug) continue;
-      addPreviousSlugForLocale(job, locale, fresh, undefined, 'applyAnnualRecurringJobRoutes');
+    const moves = Object.entries(slugs)
+      .filter(([locale, slug]) => job.slugByLocale?.[locale] && job.slugByLocale[locale] !== slug);
+    if (moves.length === 0) continue;
+    if (isTaken(slugs, job, jobs) || takenElsewhere(Object.values(slugs))) {
+      console.warn(`  ⚠️ Yearly address not applied, another vacancy uses it: ${slugs.it}`);
+      continue;
+    }
+    for (const [locale, slug] of moves) {
+      addPreviousSlugForLocale(job, locale, job.slugByLocale[locale], undefined, 'applyAnnualRecurringJobRoutes');
       moveActiveLocaleSlug(job, locale, slug, {
         source: 'applyAnnualRecurringJobRoutes', reason: 'a yearly competition keeps one address',
       });
-      moved = true;
     }
-    if (!moved) continue;
     // The address in use never redirects to itself.
     removePreviousSlugRoutes(job, Object.values(slugs), {
       source: 'applyAnnualRecurringJobRoutes', reason: 'the yearly address is live again',

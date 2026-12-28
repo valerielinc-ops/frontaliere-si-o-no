@@ -77,7 +77,7 @@ import {
   stablePostingIdentities,
 } from './lib/job-identity.mjs';
 import { createAssemblerDedupIdentity } from './lib/assembler-dedup-identity.mjs';
-import { applyAnnualRecurringJobRoutes } from './lib/annual-recurring-job-routes.mjs';
+import { applyAnnualRecurringJobRoutes, slugsNamedByOtherSlices } from './lib/annual-recurring-job-routes.mjs';
 import { deduplicateAssembledJobsBySlug } from './lib/assemble-job-slug-dedup.mjs';
 import {
   applyDeclaredBrandRelabel,
@@ -3774,7 +3774,9 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
 
   // After ownership and duplicates chose the final rows, before the writer
   // archives what left: the yearly address must not look like a removed one.
-  const recurring = applyAnnualRecurringJobRoutes(finalJobs);
+  const recurring = applyAnnualRecurringJobRoutes(finalJobs, {
+    takenElsewhere: (slugs) => slugsNamedByOtherSlices(JOBS_SLICES_DIR, crawlerKey, slugs),
+  });
   if (recurring > 0) console.log(`  🔁 Concorsi annuali: ${recurring} con l'indirizzo dell'edizione precedente`);
 
   // ── Soglia di ammissione agenzie (decisione del proprietario 2026-10-03) ──
