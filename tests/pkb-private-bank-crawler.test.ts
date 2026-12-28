@@ -1,5 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { planPkbAuthoritativeSnapshot } from '../scripts/update-pkb-private-bank-jobs.mjs';
 import {
   PKB_KEY,
   COMPANY_NAME,
@@ -9,6 +10,7 @@ import {
   parsePkbDetailPage,
   buildPkbJob,
   isPkbAuthoritativeEmptyListing,
+  extractExactPkbSourceId,
 } from '../scripts/lib/pkb-private-bank-job-parser.mjs';
 
 const PKB_UPDATER = readFileSync(new URL('../scripts/update-pkb-private-bank-jobs.mjs', import.meta.url), 'utf8');
@@ -226,10 +228,32 @@ describe('PKB Private Bank crawler parser', () => {
     expect(PKB_UPDATER).toContain('publishAuthoritativeEmptySnapshot');
     const emptyWriter = PKB_UPDATER.indexOf('await writeJobsCrawlerSliceVerified(PKB_KEY, [],');
     const emptyGuard = PKB_UPDATER.indexOf("registerCrawlerSummaryGuard(PKB_KEY, 'PKB', summaryCounts)", emptyWriter);
-    const positiveWriter = PKB_UPDATER.indexOf('await writeJobsCrawlerSliceVerified(PKB_KEY, _sliceJobs,');
+    const positiveWriter = PKB_UPDATER.indexOf('await writePkbAuthoritativeSlice(_sliceJobs, priorJobs, activeSourceIds)');
     const positiveGuard = PKB_UPDATER.indexOf("registerCrawlerSummaryGuard(PKB_KEY, 'PKB', summaryCounts)", positiveWriter);
     expect(emptyGuard).toBeGreaterThan(emptyWriter);
     expect(positiveGuard).toBeGreaterThan(positiveWriter);
     expect(PKB_UPDATER).toContain('sourceCoverage: summaryCounts.sourceCoverage');
+  });
+
+  it('fails closed before writing on incomplete coverage or ambiguous prior tenant identity', () => {
+    const job = (id: number) => ({
+      id: `pkb-${id}`,
+      url: `https://careers.pkb.ch/job/view-job.php?id=${id}-job&language=it`,
+    });
+    const [a, old, b] = [31, 32, 33].map(job);
+    const complete = { complete: true, declaredTotal: 2, detailsParsed: 2, detailsBuilt: 2 };
+    expect(() => planPkbAuthoritativeSnapshot([a, old, b], [a, b], { ...complete, complete: false }))
+      .toThrow('snapshot is incomplete');
+    expect(() => planPkbAuthoritativeSnapshot([a, old, b], [a], complete))
+      .toThrow('snapshot is incomplete');
+    expect(() => planPkbAuthoritativeSnapshot([a, old, b], [a, a], complete))
+      .toThrow('identity is missing or ambiguous');
+    expect(() => planPkbAuthoritativeSnapshot(
+      [a, { ...old, url: old.url.replace('careers.pkb.ch', 'other-tenant.example') }, b], [a, b], complete,
+    )).toThrow('identity is missing or ambiguous');
+    expect(() => planPkbAuthoritativeSnapshot([a, old, { ...old, id: 'duplicate' }, b], [a, b], complete))
+      .toThrow('identity is missing or ambiguous');
+    expect(extractExactPkbSourceId(a.url + '&id=99')).toBe('');
+    expect(extractExactPkbSourceId(a.url.replace('/job/view-job.php', '/jobs.php'))).toBe('');
   });
 });

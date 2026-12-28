@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "fr-7356",
+      "id": "fr-7485",
       "sourceKey": "FR",
-      "sourceRecordId": "7356",
+      "sourceRecordId": "7485",
       "canton": "Friburgo",
       "platePrefix": "FR",
       "plateNumber": "267000",
@@ -16,16 +16,16 @@
       "startingPriceChf": 500,
       "bidCount": 0,
       "minimumIncrementChf": 50,
-      "endsAt": "2026-11-16T11:00:00.000Z",
-      "closedAt": "2026-11-16T11:00:00.000Z",
+      "endsAt": "2026-12-28T11:00:00.000Z",
+      "closedAt": "2026-12-28T11:00:00.000Z",
       "officialAuctionUrl": "https://appls.ocn.ch/ecari-auction?locale=fr_ch",
-      "officialDetailUrl": "https://appls.ocn.ch/ecari-auction/ui/app/details/app?id=7356&locale=fr_ch",
-      "sourceFetchedAt": "2026-11-16T05:47:07.356Z",
-      "lastVerifiedAt": "2026-11-16T05:47:07.356Z",
-      "firstSeenAt": "2026-11-09T11:47:05.926Z",
-      "lastSeenAt": "2026-11-16T05:47:07.356Z",
+      "officialDetailUrl": "https://appls.ocn.ch/ecari-auction/ui/app/details/app?id=7485&locale=fr_ch",
+      "sourceFetchedAt": "2026-12-28T05:47:05.960Z",
+      "lastVerifiedAt": "2026-12-28T05:47:05.960Z",
+      "firstSeenAt": "2026-12-21T11:47:06.306Z",
+      "lastSeenAt": "2026-12-28T05:47:05.960Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "428dac443fff"
+      "rawSnapshotHash": "760655779ed6"
     }
   ]
 }
