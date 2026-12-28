@@ -103,6 +103,7 @@ jobs:
             scripts/lib/**
             services/publicConfigConstants.mjs
             infra/cloudflare-worker/**
+            functions/src/borderWaitQuality.js
             build-plugins/shared/cantonResolvers.mjs
             build-plugins/shared/articleSectionCore.mjs
             build-plugins/shared/redirectStubMarker.mjs
