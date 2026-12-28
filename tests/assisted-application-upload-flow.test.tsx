@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   getFirestore: vi.fn(),
   doc: vi.fn(),
   getDoc: vi.fn(),
+  getDocFromServer: vi.fn(),
   updateDoc: vi.fn(),
   serverTimestamp: vi.fn(),
   getStorage: vi.fn(),
@@ -74,6 +75,7 @@ vi.mock('firebase/firestore', () => ({
   getFirestore: mocks.getFirestore,
   doc: mocks.doc,
   getDoc: mocks.getDoc,
+  getDocFromServer: mocks.getDocFromServer,
   updateDoc: mocks.updateDoc,
   serverTimestamp: mocks.serverTimestamp,
 }));
@@ -150,7 +152,9 @@ describe('assisted application consent and CV upload flow', () => {
     });
     mocks.getFirestore.mockReturnValue({});
     mocks.doc.mockReturnValue({ id: ORDER_ID });
-    mocks.getDoc.mockImplementation(async () => ({ exists: () => true, data: () => orderData }));
+    const orderSnapshot = async () => ({ exists: () => true, data: () => orderData });
+    mocks.getDoc.mockImplementation(orderSnapshot);
+    mocks.getDocFromServer.mockImplementation(orderSnapshot);
     mocks.updateDoc.mockResolvedValue(undefined);
     mocks.serverTimestamp.mockReturnValue({ serverTimestamp: true });
     mocks.getStorage.mockReturnValue({});
@@ -434,6 +438,32 @@ describe('assisted application consent and CV upload flow', () => {
     render(<AssistedApplicationUpload orderId="order-completion-reopen" />);
     await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
     expect(completionCount()).toBe(1);
+  });
+
+  it('tracks confirmed-order analytics only from the server read and omits payment details', async () => {
+    const orderId = 'server-confirmed-order';
+    render(<AssistedApplicationUpload orderId={orderId} />);
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
+
+    expect(mocks.getDocFromServer).toHaveBeenCalledOnce();
+    const confirmation = mocks.trackEvent.mock.calls.find(([event]) => event === 'assisted_application_order_confirmed');
+    expect(confirmation).toBeTruthy();
+    expect(confirmation?.[1]).not.toHaveProperty('payment_provider');
+    expect(confirmation?.[1]).not.toHaveProperty('payment_option');
+    expect(confirmation?.[1]).not.toHaveProperty('price_eur_cents');
+    expect(confirmation?.[1]).not.toHaveProperty('orderId');
+    expect(window.localStorage.getItem(`frontaliere_assisted_order_confirmed_v1:${orderId}`)).toBeTruthy();
+  });
+
+  it('keeps the order UI available from cache but does not treat cached payment as confirmation', async () => {
+    const orderId = 'cached-order-no-measure';
+    mocks.getDocFromServer.mockRejectedValueOnce(new Error('offline'));
+    render(<AssistedApplicationUpload orderId={orderId} />);
+
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
+    expect(mocks.getDoc).toHaveBeenCalledOnce();
+    expect(mocks.trackEvent).not.toHaveBeenCalledWith('assisted_application_order_confirmed', expect.anything());
+    expect(mocks.trackEvent).not.toHaveBeenCalledWith('checkout_completed', expect.anything());
   });
 
   it('treats a registered card as "nothing to pay today", and does not count it as revenue', async () => {
