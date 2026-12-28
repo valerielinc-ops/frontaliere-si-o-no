@@ -36,6 +36,7 @@ import { asyncCssHeadBlock, rootShell } from './htmlTemplate';
 import { localeHomeUrl } from './shared/breadcrumbHome';
 import { jobBoardHeadTags } from './jobBoardGpt';
 import {
+  buildJobDetailHref,
   JOB_RECENCY_LANDING_SLUGS,
   RECENCY_HUB_MAX_LINKED_JOBS,
   type JobRecencyVariant,
@@ -44,6 +45,7 @@ import {
 } from './jobRecencyLanding';
 import {
   getActiveJobSitemapLocs,
+  getJobSitemapAllowlist,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
 } from './shared/buildSignals';
@@ -73,6 +75,13 @@ import {
   selectActiveJobDetailInventoryWithRouteOwners,
 } from './shared/activeJobDetailInventory.mjs';
 import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
+import { stableJobId } from './shared/stableJobId.mjs';
+import {
+  freshLinksPercent,
+  inFreshLinksGroup,
+  isFreshLinksHoldout,
+} from './shared/freshLinksExperiment.mjs';
+import { recencyHubPath } from './shared/recencyHubLink';
 import { isListingInventoryJob, type ListingInventoryJob } from '../services/jobBoardInventory';
 import { getSafeDistPageTargets } from './shared/distPathSafety';
 import {
@@ -109,6 +118,20 @@ const LOCALE_PREFIX: Record<JobLandingLocale, string> = {
   fr: '/fr',
 };
 
+const RECENCY_LANGUAGE_NAMES: Record<JobLandingLocale, string> = {
+  it: 'Italiano',
+  en: 'English',
+  de: 'Deutsch',
+  fr: 'Français',
+};
+
+const RECENCY_LANGUAGE_NAV_LABEL: Record<JobLandingLocale, string> = {
+  it: 'Altre lingue',
+  en: 'Other languages',
+  de: 'Weitere Sprachen',
+  fr: 'Autres langues',
+};
+
 const LOCALE_OG: Record<JobLandingLocale, string> = {
   it: 'it_CH',
   en: 'en_US',
@@ -135,10 +158,45 @@ function withSlash(s: string): string {
   return s.endsWith('/') ? s : `${s}/`;
 }
 
+function recencyLocalePath(locale: JobLandingLocale, variant: JobRecencyVariant): string {
+  if (variant === 'last-3-days') return recencyHubPath(locale);
+  return withSlash(
+    `${LOCALE_PREFIX[locale]}/${SECTION_BY_LOCALE[locale]}/${JOB_RECENCY_LANDING_SLUGS[variant][locale]}`
+      .replace(/\/+/g, '/'),
+  );
+}
+
+function renderRecencyLocaleLinks(locale: JobLandingLocale, variant: JobRecencyVariant): string {
+  const links = LOCALES.filter((otherLocale) => otherLocale !== locale).map((otherLocale) => {
+    const href = recencyLocalePath(otherLocale, variant);
+    return `<a data-recency-locale-link href="${esc(href)}" hreflang="${otherLocale}" style="${LINK_ACCENT_STYLE};display:inline-flex;align-items:center;min-height:44px;padding:0 8px">${esc(RECENCY_LANGUAGE_NAMES[otherLocale])}</a>`;
+  }).join('');
+  return `<nav data-recency-locale-links aria-label="${esc(RECENCY_LANGUAGE_NAV_LABEL[locale])}" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px">${links}</nav>`;
+}
+
 const VARIANTS: ReadonlyArray<JobRecencyVariant> = ['last-3-days', 'since-yesterday'];
 
 /** Rich cards at the top of a hub; the rest of the window is the compact list. */
 const RECENCY_HUB_CARD_LIMIT = 30;
+
+/** Upper bound of fresh-language anchors emitted by one recency page. */
+const MAX_FRESH_LANGUAGE_LINKS = 6000;
+
+function capFreshLanguageLinks(
+  rows: ReadonlyArray<RecencyCompactJobLink>,
+  budget: { remaining: number },
+): RecencyCompactJobLink[] {
+  return rows.map((row) => {
+    if (!row.alt?.length) return row;
+    const alt = row.alt.slice(0, budget.remaining);
+    budget.remaining -= alt.length;
+    if (alt.length === row.alt.length) return row;
+    const capped: RecencyCompactJobLink = { ...row };
+    if (alt.length > 0) capped.alt = alt;
+    else delete capped.alt;
+    return capped;
+  });
+}
 
 /** Heading of the link-only list that follows the cards. */
 const ALL_JOBS_HEADING: Record<JobRecencyVariant, Record<JobLandingLocale, string>> = {
@@ -261,6 +319,8 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
       // registry stays null and the hubs keep their unfiltered window.
       if (shouldAwaitJobsSeoPagesFlushed()) await jobsSeoPagesFlushed;
       const activeJobLocs = getActiveJobSitemapLocs();
+      const jobSitemapAllowlist = getJobSitemapAllowlist();
+      const freshPercent = freshLinksPercent();
 
       // `dateStamp` is fixed once per build and baked into JSON-LD/sitemap.
       // One clock for the whole build: the 72-hour edge of the freshness
@@ -351,7 +411,36 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             scopeCanton: 'TI',
             maxOtherCantonJobs: RECENCY_HUB_MAX_LINKED_JOBS,
             isLinkable,
+            // The full sitemap allowlist spans locales. The active-detail
+            // registry above is narrowed to locale shards in this build, so
+            // it cannot prove sibling-locale URLs during an Italian build.
+            altHrefsFor: locale === 'it' && freshPercent > 0 && jobSitemapAllowlist !== null
+              ? (job) => {
+                  const id = stableJobId(job);
+                  if (!inFreshLinksGroup(id, freshPercent)) return [];
+                  return (['fr', 'de', 'en'] as const).flatMap((altLocale) => {
+                    const href = buildJobDetailHref(
+                      BASE_URL,
+                      altLocale,
+                      job,
+                      localizedActiveJobSlug(job, altLocale),
+                      SECTION_BY_LOCALE[altLocale],
+                    );
+                    return jobSitemapAllowlist.has(href) ? [{ locale: altLocale, href }] : [];
+                  });
+                }
+              : undefined,
+            isNofollow: locale !== 'it' && freshPercent === 80
+              ? (job) => isFreshLinksHoldout(stableJobId(job), freshPercent)
+              : undefined,
           });
+
+          // The cap follows rendered section order and trims only optional
+          // locale anchors. Every compact posting row remains in the model.
+          const freshLanguageBudget = { remaining: MAX_FRESH_LANGUAGE_LINKS };
+          const moreJobs = capFreshLanguageLinks(model.moreJobs, freshLanguageBudget);
+          const addedJobs = capFreshLanguageLinks(model.addedJobs, freshLanguageBudget);
+          const otherCantonJobs = capFreshLanguageLinks(model.otherCantonJobs, freshLanguageBudget);
 
           const canonicalPath = withSlash(
             `${LOCALE_PREFIX[locale]}/${SECTION_BY_LOCALE[locale]}/${model.slug}`.replace(/\/+/g, '/'),
@@ -386,18 +475,18 @@ export function jobRecencyPagesPlugin(rootDir: string): Plugin {
             : '';
 
           const allJobsHtml = renderRecencyCompactListHtml(
-            model.moreJobs,
+            moreJobs,
             ALL_JOBS_HEADING[variant][locale],
           );
           const addedJobsHtml = renderRecencyCompactListHtml(
-            model.addedJobs,
+            addedJobs,
             ADDED_JOBS_COPY[locale].heading,
             BASE_URL,
             { marker: 'data-recency-added-jobs', note: ADDED_JOBS_COPY[locale].note },
           );
 
           const otherCantonsHtml = renderRecencyCompactListHtml(
-            model.otherCantonJobs,
+            otherCantonJobs,
             OTHER_CANTONS_COPY[locale].heading,
             BASE_URL,
             { marker: 'data-recency-other-cantons', note: OTHER_CANTONS_COPY[locale].note },
@@ -542,6 +631,7 @@ ${alternates}
       <header class="s-sy52lX">
         ${renderLatestPostingKicker(model.jobs, locale, `style="${HERO_EYEBROW_STYLE}"`)}
         <h1 style="${H1_STYLE}">${esc(model.heading)}</h1>
+        ${renderRecencyLocaleLinks(locale, variant)}
         <p style="${LEDE_STYLE};max-width:860px">${esc(model.description)}</p>
         <p style="${BODY_STYLE};max-width:860px">${esc(model.intro)}</p>
       </header>

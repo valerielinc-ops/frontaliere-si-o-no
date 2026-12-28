@@ -894,6 +894,18 @@ export function attachCantonFromGeo(events, cantonAt = cantonAtPoint) {
   return attached;
 }
 
+export function attachPlaceNames(events, postalCodes) {
+  for (const event of events) {
+    if (event.comune?.trim()) continue;
+    const code = String(event.address?.postalCode ?? '').trim();
+    if (!/^\d{4}$/.test(code)) continue;
+    const match = postalCodes[code];
+    if (!match) continue;
+    const [canton, name] = match;
+    if (!event.canton?.trim() || event.canton.trim().toUpperCase() === canton) event.placeName = name;
+  }
+}
+
 /**
  * Paths are injectable only so tests can assemble into a temp dir
  * (tests/events-private-source-exclusions.test.ts); the CLI uses the defaults.
@@ -959,6 +971,8 @@ export function assemble({
   const mergedAway = fuzzy.mergedAway + twins.mergedAway + organizer.mergedAway;
   const cantonlessBefore = deduped.filter((event) => !(typeof event.canton === 'string' && event.canton.trim())).length;
   const cantonFromGeo = attachCantonFromGeo(deduped);
+  const postalPath = path.join(path.dirname(EVENTS_DATASET_PATH), 'swiss-postal-code-index.json');
+  if (existsSync(postalPath)) attachPlaceNames(deduped, JSON.parse(readFileSync(postalPath, 'utf-8')).postalCodes);
   const frontierAttached = attachItalianFrontierComuni(deduped);
   const withLibraryImages = assignGeneratedEventImages(deduped);
   const withHistory = withLibraryImages.map((event) => {

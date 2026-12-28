@@ -1,0 +1,234 @@
+// @vitest-environment node
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+
+import {
+  fetchAllFoglioUfficialeTiJobs,
+  isFoglioUfficialeTiJob,
+  parseFoglioUfficialeTiPublication,
+  validateFoglioUfficialeTiSnapshot,
+  FOGLIO_UFFICIALE_TI_KEY,
+} from '../scripts/lib/foglio-ufficiale-ti-job-parser.mjs';
+
+const NOW = new Date('2026-12-27T12:00:00.000Z');
+const roots: string[] = [];
+
+function notice(overrides: {
+  id?: string;
+  publicationDate?: string;
+  deadline?: string;
+  body?: string;
+  title?: string;
+  jobInformation?: string;
+  registrationOffice?: string;
+  rubric?: string;
+  subRubric?: string;
+} = {}) {
+  const body = overrides.body ?? [
+    'Il Dipartimento della formazione e dell’apprendimento indice un concorso per un posto nel servizio pubblico ticinese.',
+    'La persona scelta svolgerà attività amministrative e di supporto, collaborando con gli uffici e con il personale delle sedi cantonali.',
+    'Sono richieste capacità organizzative, precisione nella gestione delle pratiche, conoscenza degli strumenti informatici e disponibilità a lavorare in gruppo.',
+    'La candidatura deve includere i documenti richiesti e rispettare le condizioni indicate nell’avviso ufficiale pubblicato nel Foglio ufficiale.',
+    'Per informazioni operative consultare il documento firmato, che contiene i requisiti e le modalità di presentazione della candidatura.',
+    'Contatto: Sig.ra Anna Rossi, +41 91 555 01 02, anna.rossi@example.invalid.',
+  ].join('\n');
+  return {
+    meta: {
+      id: overrides.id ?? 'test-publication-1',
+      publicationDate: overrides.publicationDate ?? '2026-12-20T08:00:00.000+01:00',
+      expirationDate: '2026-12-28T23:59:59.000+01:00',
+      publicationState: 'PUBLISHED',
+      rubric: overrides.rubric ?? 'AI-TI',
+      subRubric: overrides.subRubric ?? 'AI-TI20',
+      language: 'it',
+      publicationNumber: '1/2026',
+      registrationOffice: { displayName: 'Etichetta metadati non usata' },
+      title: { it: overrides.title ?? 'Assunzione di personale', en: 'Personnel recruitment' },
+    },
+    content: {
+      deadlineApplicationDocuments: overrides.deadline ?? '31.01.2027',
+      deliveryOfApplication: { selectType: 'EMAIL' },
+      jobPercentage: '80–100%',
+      jobAdvertisement: body,
+      jobInformation: overrides.jobInformation ?? 'Operatore tecnico comunale',
+      registrationOffice: overrides.registrationOffice ?? 'Sig.ra Anna Rossi\nVia della Prova 1\n6500 Bellinzona',
+      informationMunicipality: { town: 'Bellinzona', swissZipCode: '6500' },
+      url: 'https://www.ti.ch/concorsi/candidatura',
+    },
+  };
+}
+
+function tempRoot() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'foglio-ufficiale-ti-test-'));
+  roots.push(root);
+  fs.mkdirSync(path.join(root, 'data', 'jobs', 'by-crawler'), { recursive: true });
+  return root;
+}
+
+afterEach(() => {
+  for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true });
+});
+
+describe('Foglio ufficiale AI-TI20 parser', () => {
+  it('uses the application deadline, never the portal publication expiry, and keeps the signed PDF URL', () => {
+    const parsed = parseFoglioUfficialeTiPublication(notice(), { now: NOW });
+
+    expect(parsed.reason).toBe('');
+    expect(parsed.job).toMatchObject({
+      company: 'Dipartimento della formazione e dell’apprendimento',
+      companyKey: FOGLIO_UFFICIALE_TI_KEY,
+      title: 'Operatore tecnico comunale',
+      location: '6500 Bellinzona',
+      deadline: '2027-01-31',
+      validThrough: '2027-01-31',
+      validThroughSource: 'source',
+      url: 'https://www.amtsblattportal.ch/api/v1/publications/test-publication-1/pdf',
+      applyUrl: 'https://www.ti.ch/concorsi/candidatura',
+      pensumMin: 80,
+      pensumMax: 100,
+      contract: 'full-time',
+    });
+    expect(parsed.job?.description).toContain('PDF ufficiale firmato, che fa fede:');
+    expect(parsed.job?.description).not.toContain('anna.rossi@example.invalid');
+    expect(parsed.job?.description).not.toContain('+41 91 555 01 02');
+    expect(parsed.job?.description).not.toContain('Anna Rossi');
+    expect(isFoglioUfficialeTiJob(parsed.job)).toBe(true);
+  });
+
+  it('reads a deadline from notice text and bounds undated notices to 30 days', () => {
+    const fromText = parseFoglioUfficialeTiPublication(notice({
+      deadline: '',
+      body: `${notice().content.jobAdvertisement}\nTermine del concorso: entro il 24 gennaio 2027.`,
+    }), { now: NOW });
+    expect(fromText.job?.deadline).toBe('2027-01-24');
+
+    const fresh = parseFoglioUfficialeTiPublication(notice({
+      deadline: '',
+      publicationDate: '2026-12-15T08:00:00.000+01:00',
+      body: notice().content.jobAdvertisement.replace('Contatto:', 'Informazioni:'),
+    }), { now: NOW });
+    expect(fresh.job).not.toHaveProperty('deadline');
+    expect(parseFoglioUfficialeTiPublication(notice({
+      deadline: '',
+      publicationDate: '2026-11-27T08:00:00.000+01:00',
+      body: notice().content.jobAdvertisement.replace('Contatto:', 'Informazioni:'),
+    }), { now: NOW }).reason).toBe('no-deadline-over-30-days');
+  });
+
+  it('rejects an expired notice and one outside the exact personnel rubric', () => {
+    expect(parseFoglioUfficialeTiPublication(notice({ deadline: '26.12.2026' }), { now: NOW }).reason)
+      .toBe('expired-deadline');
+    expect(parseFoglioUfficialeTiPublication(notice({
+      deadline: '',
+      body: `${notice().content.jobAdvertisement}\nTermine del concorso: 26 dicembre 2026.`,
+    }), { now: NOW }).reason).toBe('expired-deadline');
+    expect(parseFoglioUfficialeTiPublication(notice({ subRubric: 'AI-TI10' }), { now: NOW }).reason)
+      .toBe('out-of-rubric');
+  });
+
+  it('uses the notice body when registrationOffice starts with a person and counts unclear employers', () => {
+    const body = notice().content.jobAdvertisement;
+    const parsed = parseFoglioUfficialeTiPublication(notice({
+      registrationOffice: 'Giulia Riva\nUfficio personale',
+      body,
+    }), { now: NOW });
+    expect(parsed.job?.company).toBe('Dipartimento della formazione e dell’apprendimento');
+
+    expect(parseFoglioUfficialeTiPublication(notice({
+      registrationOffice: 'Giulia Riva\nUfficio personale',
+      body: body.replace('Il Dipartimento della formazione e dell’apprendimento indice', 'La persona responsabile comunica'),
+    }), { now: NOW }).reason).toBe('unclear-employer');
+  });
+});
+
+describe('Foglio ufficiale complete reader and duplicate gate', () => {
+  it('reads every page of the public API and validates only a complete snapshot', async () => {
+    const root = tempRoot();
+    fs.writeFileSync(path.join(root, 'data', 'jobs', 'by-crawler', 'mendrisio.json'), '[]');
+    const records = [notice({ id: 'page-a', title: 'Operatore tecnico 1' }), notice({ id: 'page-b', title: 'Operatore tecnico 2' })];
+    const requests: URL[] = [];
+    const fetchImpl = async (input: URL | RequestInfo) => {
+      const url = new URL(String(input));
+      requests.push(url);
+      const page = Number(url.searchParams.get('pageRequest.page'));
+      const record = records[page];
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          total: records.length,
+          pageRequest: { page, size: 1 },
+          content: record ? [record] : [],
+        }),
+      };
+    };
+
+    const result = await fetchAllFoglioUfficialeTiJobs({ root, now: NOW, fetchImpl, pageSize: 1 });
+    expect(requests).toHaveLength(2);
+    expect(requests[0].searchParams.get('tenant')).toBe('kabti');
+    expect(requests[0].searchParams.get('subRubrics')).toBe('AI-TI20');
+    expect(requests[0].searchParams.get('includeContent')).toBe('true');
+    expect(result.jobs).toHaveLength(2);
+    expect(result.stats.received).toBe(2);
+    expect(validateFoglioUfficialeTiSnapshot(result.jobs)).toBe(true);
+  });
+
+  it('fails closed on an incomplete page and drops a matching open employer-role-deadline duplicate', async () => {
+    const root = tempRoot();
+    fs.writeFileSync(path.join(root, 'data', 'jobs', 'by-crawler', 'mendrisio.json'), JSON.stringify([{
+      company: 'Dipartimento della formazione e dell’apprendimento',
+      companyKey: 'mendrisio',
+      title: 'Operatore tecnico comunale',
+      deadline: '2027-01-31',
+      validThrough: '2027-01-31',
+      validThroughSource: 'source',
+      url: 'https://mendrisio.ch/offerte/123',
+    }]));
+    const fetchImpl = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ total: 1, pageRequest: { page: 0, size: 100 }, content: [notice()] }),
+    });
+    const result = await fetchAllFoglioUfficialeTiJobs({ root, now: NOW, fetchImpl });
+    expect(result.jobs).toHaveLength(0);
+    expect(result.stats.duplicates).toBe(1);
+    expect(validateFoglioUfficialeTiSnapshot(result.jobs)).toBe(true);
+
+    const incompleteFetch = async (input: URL | RequestInfo) => {
+      const page = Number(new URL(String(input)).searchParams.get('pageRequest.page'));
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          total: 2,
+          pageRequest: { page, size: 1 },
+          content: page === 0 ? [notice()] : [],
+        }),
+      };
+    };
+    await expect(fetchAllFoglioUfficialeTiJobs({ root, now: NOW, fetchImpl: incompleteFetch, pageSize: 1 }))
+      .rejects.toThrow('0 of 1 expected records');
+  });
+
+  it('does not dedupe two open notices when the source states no deadline', async () => {
+    const root = tempRoot();
+    fs.writeFileSync(path.join(root, 'data', 'jobs', 'by-crawler', 'mendrisio.json'), JSON.stringify([{
+      company: 'Dipartimento della formazione e dell’apprendimento',
+      companyKey: 'mendrisio',
+      title: 'Operatore tecnico comunale',
+      url: 'https://mendrisio.ch/offerte/456',
+    }]));
+    const noDeadline = notice({ deadline: '', body: notice().content.jobAdvertisement.replace('Contatto:', 'Informazioni:') });
+    const fetchImpl = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ total: 1, pageRequest: { page: 0, size: 100 }, content: [noDeadline] }),
+    });
+
+    const result = await fetchAllFoglioUfficialeTiJobs({ root, now: NOW, fetchImpl });
+    expect(result.jobs).toHaveLength(1);
+    expect(result.stats.duplicates).toBe(0);
+  });
+});
