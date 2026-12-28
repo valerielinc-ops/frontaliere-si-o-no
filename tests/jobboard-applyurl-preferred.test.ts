@@ -18,10 +18,10 @@ describe('JobBoard apply URL preference', () => {
     expect(source).toContain("window.open(applyDestination, '_blank', 'noopener,noreferrer');");
   });
 
-  it('opens exact Foglio notice PDFs before any application intent or apply analytics', () => {
+  it('opens official Foglio destinations before any application intent or apply analytics', () => {
     const source = readFileSync(resolve(root, 'components/community/JobBoard.tsx'), 'utf8');
     const handleStart = source.indexOf('const handleApply = (job: JobListing');
-    const noticeBranch = source.indexOf("if (action.kind === 'official-notice')", handleStart);
+    const noticeBranch = source.indexOf("if (action.kind !== 'application')", handleStart);
     const intentCall = source.indexOf('recordJobApplicationIntent(job, surface)', handleStart);
     const applySignals = source.indexOf('trackPublisherApplySignals(job, surface)', handleStart);
     expect(source).toContain('const action = resolveJobActionDestination(job);');
@@ -37,10 +37,10 @@ describe('JobBoard apply URL preference', () => {
     const context = readFileSync(resolve(root, 'build-plugins/shared/jobDetailHtml/context.ts'), 'utf8');
     const mobileBlock = readFileSync(resolve(root, 'build-plugins/shared/jobDetailHtml/mobileActionBlock.ts'), 'utf8');
     expect(plugin).toContain('applyUrl: job.applyUrl,');
-    expect(plugin).toContain('resolveJobActionDestination(job, canonicalUrl)');
-    expect(plugin).toContain('jobAction.kind === \'official-notice\'');
+    expect(plugin).toContain('resolveJobActionDestination(job, canonicalUrl, jobsSeoReuseBuildNow)');
+    expect(plugin).toContain("jobAction.kind === 'application'");
     expect(context).toContain('readonly applyUrl?: string;');
-    expect(mobileBlock).toContain('resolveJobActionDestination(job, canonicalUrl)');
+    expect(mobileBlock).toContain('resolveJobActionDestination(job, canonicalUrl, now)');
     expect(plugin).not.toContain('const referralUrl = (raw: string, job: any): string =>');
   });
 });

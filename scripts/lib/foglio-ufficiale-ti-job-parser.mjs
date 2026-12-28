@@ -23,6 +23,7 @@ import { workloadPercent, PART_TIME_MAX_WORKLOAD } from './employment-workload.m
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { parseMunicipalDate } from './ticino-comuni-job-parser.mjs';
 import { iterateJsonArrayFile } from './read-large-json.mjs';
+import { resolveFoglioOfficialApplicationEvidence } from '../../services/foglioOfficialApplicationEvidence.mjs';
 
 export const FOGLIO_UFFICIALE_TI_KEY = 'foglio-ufficiale-ti';
 export const FOGLIO_UFFICIALE_TI_NAME = 'Foglio ufficiale del Cantone Ticino';
@@ -296,8 +297,23 @@ export function parseFoglioUfficialeTiPublication(record, { now = new Date() } =
   const contract = Number.isFinite(percentValue)
     ? (percentValue < PART_TIME_MAX_WORKLOAD ? 'part-time' : 'full-time')
     : undefined;
-  const applyUrl = safeHttpUrl(content.url);
   const deliveryType = content.deliveryOfApplication?.selectType;
+  const applicationEvidence = resolveFoglioOfficialApplicationEvidence({
+    id: `${FOGLIO_UFFICIALE_TI_KEY}-${id}`,
+    externalId: id,
+    companyKey: FOGLIO_UFFICIALE_TI_KEY,
+    url: pdfUrl,
+    deadline,
+    validThrough: deadline,
+    validThroughSource: deadline ? 'source' : undefined,
+    officialNoticeApplicationDelivery: deliveryType,
+  }, now);
+  const sourceApplyUrl = safeHttpUrl(content.url);
+  const applyUrl = sourceApplyUrl
+    || (applicationEvidence?.kind === 'direct-posting' ? applicationEvidence.targetUrl : '');
+  const officialApplicationEvidenceId = !sourceApplyUrl && applicationEvidence?.kind === 'direct-posting'
+    ? applicationEvidence.externalId
+    : '';
   return {
     job: {
       id: `${FOGLIO_UFFICIALE_TI_KEY}-${id}`,
@@ -321,6 +337,7 @@ export function parseFoglioUfficialeTiPublication(record, { now = new Date() } =
       ...(deadline ? { deadline, validThrough: deadline, validThroughSource: 'source' } : {}),
       url: pdfUrl,
       ...(applyUrl ? { applyUrl } : {}),
+      ...(officialApplicationEvidenceId ? { officialApplicationEvidenceId } : {}),
       ...(APPLICATION_DELIVERY_TYPES.has(deliveryType) ? { officialNoticeApplicationDelivery: deliveryType } : {}),
       source: `${FOGLIO_UFFICIALE_TI_NAME}; avviso ${normalizeSpace(meta.publicationNumber || id)}; PDF firmato, fa fede`,
       sourceLang,

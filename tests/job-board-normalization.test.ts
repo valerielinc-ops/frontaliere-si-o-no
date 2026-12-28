@@ -18,12 +18,20 @@ describe('normalizeIncomingJob source provenance', () => {
       employmentType: 'FULL_TIME',
       contractType: 'full-time',
       validThrough: '2030-01-01',
+      deadline: '2030-01-01',
+      externalId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+      officialApplicationEvidenceId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+      officialNoticeApplicationDelivery: 'electronically',
     });
 
     expect(job).toMatchObject({
       employmentType: 'FULL_TIME',
       contractType: 'full-time',
       validThrough: '2030-01-01',
+      deadline: '2030-01-01',
+      externalId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+      officialApplicationEvidenceId: 'a79965aa-d316-40f9-8e72-d7d4f634c483',
+      officialNoticeApplicationDelivery: 'electronically',
     });
   });
 
