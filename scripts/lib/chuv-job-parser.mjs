@@ -54,6 +54,10 @@ const USER_AGENT = 'FrontaliereTicino-JobCrawler/2.0 (+https://frontaliereticino
 const REQUEST_DELAY_MS = 1000;
 const CHUV_ACCESS_BLOCKED = 'CHUV_ACCESS_BLOCKED';
 const ACCESS_CHALLENGE_RX = /(?:cf-chl-|challenge-platform|cf-turnstile|checking your browser|verify you are (?:a )?human|robot check|unusual traffic|access denied)/i;
+const CONTACT_HEADING_RX = /\b(?:contact|renseignements?|personne\s+de\s+contact|kontakt|ansprechperson)\b/i;
+const CONTACT_LINE_RX = /^\s*(?:personnes?\s+(?:de\s+)?contact\b|contact\b|(?:pour\s+(?:tout|plus de)\s+)?(?:renseignements?|informations?)\b|(?:t[eé]l(?:ephone)?|courriel|e[- ]?mail|fax|kontakt|ansprechperson|phone|email)\b)/i;
+const EMAIL_RX = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
+const PHONE_RX = /(?:\+41|0041)(?:[\s()./-]*0)?(?:[\s()./-]*\d){9}\b|(?<!\d)0\d{2}(?:[\s()./-]*\d){7}(?!\d)/;
 
 /* ── Postal code map for CHUV locations (mostly VD) ────────── */
 
@@ -231,10 +235,10 @@ async function fetchFeed() {
 }
 
 /**
- * Vacancy text of a Hireserve detail page: the `job_description` block
- * (summary, Contexte, Mission, Profil, Nous offrons, Contact) without its
- * title, the classification table (department code, level, reference — the
- * labels are served as mis-declared Latin-1) and the trailing share links.
+ * Vacancy text of a Hireserve detail page: the public job-description sections
+ * without its title, personal contact details, classification table (department
+ * code, level, reference — the labels are served as mis-declared Latin-1) and
+ * trailing share links.
  *
  * The parser used to look for `<main>` or a `.vacancy` wrapper, which these
  * pages do not have, so it converted the WHOLE page (menus, login, the
@@ -248,7 +252,40 @@ export function extractChuvDetailDescription(html = '') {
     .replace(/<h1\b[\s\S]*?<\/h1>/gi, ' ')
     .replace(/<div[^>]*\bclass="job_classifications"[\s\S]*?(?=<h2\b)/i, ' ')
     .replace(/<div[^>]*\bclass="[^"]*\bbottomlinks\b[\s\S]*$/i, ' ');
-  return normalizeSpace(htmlToText(body));
+  const withoutContactSections = stripChuvContactSections(body);
+  const publicText = htmlToText(withoutContactSections)
+    .split(/\r?\n/)
+    .filter((line) => !CONTACT_LINE_RX.test(line) && !EMAIL_RX.test(line) && !PHONE_RX.test(line))
+    .join(' ');
+  return normalizeSpace(publicText);
+}
+
+/** Remove contact sections and direct contact lines before the public body is saved. */
+function stripChuvContactSections(html = '') {
+  const headingRx = /<h([2-6])\b[^>]*>[\s\S]*?<\/h\1\s*>/gi;
+  const ranges = [];
+  let active = null;
+  let match;
+  while ((match = headingRx.exec(html)) !== null) {
+    const level = Number(match[1]);
+    if (active && level <= active.level) {
+      ranges.push([active.start, match.index]);
+      active = null;
+    }
+    if (!active && CONTACT_HEADING_RX.test(htmlToText(match[0]))) {
+      active = { start: match.index, level };
+    }
+  }
+  if (active) ranges.push([active.start, html.length]);
+  if (!ranges.length) return html;
+
+  let result = '';
+  let cursor = 0;
+  for (const [start, end] of ranges) {
+    result += html.slice(cursor, start);
+    cursor = end;
+  }
+  return result + html.slice(cursor);
 }
 
 /**

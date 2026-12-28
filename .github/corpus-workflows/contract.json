@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "68ac7546b7aa013a6808ae71cf817a79a3e06acc",
-  "sourceCommitVerified": true,
+  "sourceCommit": "8780b0110f4d740cb9bc6f9fa0cb49a0ff2a48bd",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "68ac7546b7aa013a6808ae71cf817a79a3e06acc"
+    "sourceCommit": "8780b0110f4d740cb9bc6f9fa0cb49a0ff2a48bd"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 799,
+  "crawlerCount": 800,
   "crawlerRosterCardinality": {
-    "sourceCommit": "68ac7546b7aa013a6808ae71cf817a79a3e06acc",
+    "sourceCommit": "8780b0110f4d740cb9bc6f9fa0cb49a0ff2a48bd",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 799
+    "crawlerCount": 800
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:b81a2cb7b18ce7b8e779f967c75288314577d248dc62259ef40c5f0b6b980afb",
+    "rosterDigest": "sha256:0c1510c3fd1cd49bddb958cf46f0d4699b755bb0c1eeb1e3ec5d5caa95ccc009",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -219,6 +219,7 @@
     "scripts/update-chopard-jobs.mjs",
     "scripts/update-chrampfcheibe-ch-2-jobs.mjs",
     "scripts/update-christinavassalli-jobs.mjs",
+    "scripts/update-chuv-jobs.mjs",
     "scripts/update-cippatrasporti-jobs.mjs",
     "scripts/update-city-pop-jobs.mjs",
     "scripts/update-claraspital-jobs.mjs",
@@ -1566,8 +1567,8 @@
     {
       "file": "crawler-group-18.yml",
       "sourceLogic": "crawler-group-18-logic.yml",
-      "sourceSha256": "daffdfe2b9be27112c4c4168c6e3182ccb65e3c3ca7ec457bdb60b0df05f5c64",
-      "artifactSha256": "fa8ba7592c1aad85fc91cfb6b09ebb62a240ae79bfcdc6f5a0a90e350134dc46",
+      "sourceSha256": "0c920a730dc60ced2a5b9b140aad860b25bfb7ab1c4e97f57ba6c188c775e480",
+      "artifactSha256": "cd332ee9e78a4c4d02c20c013cc6c313b96a62c6d34e902e54a9658063a83fac",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "tertianum",
@@ -1604,7 +1605,8 @@
         "jobmatchpro-ch",
         "monte-tamaro",
         "h2r-ch",
-        "flexsis-ch"
+        "flexsis-ch",
+        "chuv"
       ]
     },
     {

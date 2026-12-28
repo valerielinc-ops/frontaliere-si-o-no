@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 799,
+  "crawlerCount": 800,
   "groups": {
     "10": [
       "atec-personal",
@@ -295,6 +295,7 @@
       "baloise",
       "bobst",
       "canton-valais",
+      "chuv",
       "constellium",
       "empa",
       "etat-de-fribourg",
@@ -987,6 +988,7 @@
     "chopard": "data/jobs/by-crawler/chopard.json",
     "chrampfcheibe-ch-2": "data/jobs/by-crawler/chrampfcheibe-ch-2.json",
     "christinavassalli": "data/jobs/by-crawler/christinavassalli.json",
+    "chuv": "data/jobs/by-crawler/chuv.json",
     "cippatrasporti": "data/jobs/by-crawler/cippatrasporti.json",
     "citta-di-bellinzona": "data/jobs/by-crawler/citta-di-bellinzona.json",
     "citta-di-locarno": "data/jobs/by-crawler/citta-di-locarno.json",
@@ -1654,5 +1656,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:b81a2cb7b18ce7b8e779f967c75288314577d248dc62259ef40c5f0b6b980afb"
+  "digest": "sha256:0c1510c3fd1cd49bddb958cf46f0d4699b755bb0c1eeb1e3ec5d5caa95ccc009"
 }
