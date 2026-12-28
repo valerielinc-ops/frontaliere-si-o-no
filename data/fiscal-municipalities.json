@@ -107,17 +107,6 @@
       "lng": 9.1773
     },
     {
-      "name": "Meda",
-      "slug": "meda",
-      "province": "MB",
-      "irpefAddizionale": 0.7,
-      "distanceKm": 20,
-      "population": 23641,
-      "avgRentMonthly": 620,
-      "lat": 45.6625,
-      "lng": 9.1568
-    },
-    {
       "name": "Sondrio",
       "slug": "sondrio",
       "province": "SO",
@@ -965,6 +954,17 @@
       "avgRentMonthly": 650,
       "lat": 45.6249,
       "lng": 9.0399
+    },
+    {
+      "name": "Meda",
+      "slug": "meda",
+      "province": "MB",
+      "irpefAddizionale": 0.7,
+      "distanceKm": 20,
+      "population": 23641,
+      "avgRentMonthly": 620,
+      "lat": 45.6625,
+      "lng": 9.1568
     },
     {
       "name": "Valmadrera",

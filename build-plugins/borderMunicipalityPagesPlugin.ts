@@ -1470,9 +1470,9 @@ export function buildHubPatch(
 const HUB_TABLE_ID = 'tabella-comuni';
 
 /**
- * Km from the border, computed on the official swisstopo border and not read
- * from `distanceKm`: that field is an estimate on a few hand-picked border
- * points and is wrong by more than 5 km for 240 of the 518 comuni.
+ * Display distance from the official swisstopo border before rounding so
+ * sub-kilometre municipalities keep the `<1 km` label. `distanceKm` is the
+ * rounded dataset value and cannot preserve that distinction.
  */
 function borderKm(m: Municipality, locale: Locale): string {
   const km = distanceToSwissBorderKm(m);

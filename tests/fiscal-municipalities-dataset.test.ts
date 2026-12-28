@@ -76,6 +76,18 @@ describe('municipality border distances (#23915)', () => {
       name: 'Stresa', population: 5000, distanceKm: 23,
     });
   });
+
+  it('does not admit a comune over 20 km when rounded display distance is 20', () => {
+    const meda = all.find((m) => m.name === 'Meda');
+    expect(meda).toBeDefined();
+    if (!meda) return;
+
+    const unroundedDistance = distanceToSwissBorderKm(meda);
+    expect(unroundedDistance).not.toBeNull();
+    expect(unroundedDistance as number).toBeGreaterThan(MAX_DISTANCE_KM);
+    expect(meda.distanceKm).toBe(MAX_DISTANCE_KM);
+    expect(dataset.belowFloor.some((m) => m.slug === 'meda')).toBe(true);
+  });
 });
 
 describe('data/municipalities.ts — no unreplaced population placeholder (issue #4922)', () => {
@@ -158,14 +170,22 @@ describe('fiscal-municipalities floor classification stays correct after the pop
     expect(MAX_DISTANCE_KM).toBe(20);
     for (const m of dataset.aboveFloor) {
       expect(m.population, `above-floor population for "${m.name}"`).toBeGreaterThanOrEqual(MIN_POPULATION);
-      expect(m.distanceKm, `above-floor distanceKm for "${m.name}"`).toBeLessThanOrEqual(MAX_DISTANCE_KM);
+      const unroundedDistance = distanceToSwissBorderKm(m);
+      expect(unroundedDistance, `above-floor border distance for "${m.name}"`).not.toBeNull();
+      expect(
+        unroundedDistance as number,
+        `above-floor border distance for "${m.name}"`,
+      ).toBeLessThanOrEqual(MAX_DISTANCE_KM);
       expect(CORRIDOR_PROVINCES).toContain(m.province);
     }
   });
 
   it('every below-floor record actually fails at least one leg of the floor', () => {
     for (const m of dataset.belowFloor) {
-      const passesFloor = m.population >= MIN_POPULATION && m.distanceKm <= MAX_DISTANCE_KM;
+      const unroundedDistance = distanceToSwissBorderKm(m);
+      expect(unroundedDistance, `below-floor border distance for "${m.name}"`).not.toBeNull();
+      const passesFloor =
+        m.population >= MIN_POPULATION && (unroundedDistance as number) <= MAX_DISTANCE_KM;
       expect(passesFloor, `below-floor "${m.name}" unexpectedly satisfies the floor`).toBe(false);
     }
   });
