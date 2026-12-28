@@ -202,14 +202,14 @@ const PROFESSION_JOURNEY_TARGETS: Partial<Record<SectorHubKey, ProfessionJourney
   impiegati: {
     professionKey: 'impiegato',
     roleLabel: { it: 'impiegati d’ufficio', en: 'office staff', de: 'Büroangestellte', fr: 'employés de bureau' },
-    alertKeyword: { it: 'impiegato', en: 'office', de: 'Sachbearbeiter', fr: 'employé de commerce' },
+    alertKeyword: { it: 'impiegato', en: 'office clerk', de: 'Sachbearbeiter', fr: 'employé de commerce' },
     professionLanding: 'impiegato',
     companyScope: 'sector',
   },
   operai: {
     professionKey: 'operaio',
     roleLabel: { it: 'operai', en: 'factory workers', de: 'Produktionsmitarbeiter', fr: 'ouvriers de production' },
-    alertKeyword: { it: 'operaio', en: 'production', de: 'Produktionsmitarbeiter', fr: 'ouvrier' },
+    alertKeyword: { it: 'operaio', en: 'production worker', de: 'Produktionsmitarbeiter', fr: 'ouvrier' },
     professionLanding: 'operaio',
     companyScope: 'sector',
   },

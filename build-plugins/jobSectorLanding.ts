@@ -679,6 +679,8 @@ const SECTOR_TITLE_ADDITIONS: Partial<Record<SectorHubKey, RegExp>> = {
   'edilizia': /\bmaurer|\bmaler(?:in)?\b|\bgipser|\bdachdecker|\bger[uü]stbau|\bstrassenbau|\btiefbau|\bhochbau|\bpolier\b|\bbaumeister|\bschaler\b|plattenleger|bodenleger|\bma[çc]on\b|\bpeintre\s+en\s+b[âa]timent|\bpl[âa]tri|\bcouvreur|\bmurator|\bimbianchin/i,
   'meccanici': /mechaniker|m[ée]canicien|\bautomatiker|\binstandhalt/i,
   'idraulici': PLUMBING_HEATING_TITLE,
+  // Gardeners have their own hub and stay here too, in every language.
+  'agricoltura': /(?<!\p{L})(?:jardini(?:er|ère)|gardener)|landschaftsgärtner/iu,
   'farmacisti': new RegExp(
     String.raw`\bapotheke|\bpharmacie\b|\bpharma${PHARMA_ASSISTANT_SEP_SRC}assistent|\bdrogist`,
     'iu',
