@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "bs-75755",
+      "sourceKey": "BS",
+      "sourceRecordId": "75755",
+      "canton": "Basilea Città",
+      "platePrefix": "BS",
+      "plateNumber": "75755",
+      "normalizedPlate": "BS75755",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 500,
+      "closedAt": "2026-12-28T06:23:51.893Z",
+      "officialAuctionUrl": "https://www.bs.ch/themen/mobilitaet/kontrollschilder/wunschkontrollschilder",
+      "officialDetailUrl": "https://media.bs.ch/original_file/ae6ea241b71803f6c78c95d4c2082f92bbe9c79e/wuko-pw-39.pdf",
+      "sourceFetchedAt": "2026-12-28T06:23:51.893Z",
+      "lastVerifiedAt": "2026-12-28T06:23:51.893Z",
+      "firstSeenAt": "2026-09-15T06:51:07.559Z",
+      "lastSeenAt": "2026-12-28T06:23:51.893Z",
+      "sourceCategory": "fixed-price-order",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "cbbf05511f30"
+    }
+  ]
+}
