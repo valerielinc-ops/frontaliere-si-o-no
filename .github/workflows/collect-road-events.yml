@@ -13,8 +13,13 @@ name: Collect Road Events (closures, roadworks, transit)
 # closures change over hours, not minutes, and one DATEX pull costs one unit
 # of the shared opentransportdata/traffic-situations quota.
 #
-# Both files are in deploy-request.yml's paths-ignore: no page reads them at build
-# time yet, so a push every 3 hours must not start a full SEO deploy. They
+# Same clock, separate source: scripts/collect-a9-closures.mjs writes the planned
+# closures of the Italian A9 (data/a9-closures.json), read at build time by the
+# Chiasso border pages. It fails on its own: the road events are still committed.
+#
+# The road-events files are in deploy-request.yml's paths-ignore: no page reads them at build
+# time yet, so a push every 3 hours must not start a full SEO deploy. The A9 file
+# is there too, although a page reads it: a change waits for the next build. They
 # reach the CDN with the next deploy triggered by anything else (the same
 # contract as data/border-wait-averages.json).
 
@@ -77,11 +82,18 @@ jobs:
       - name: Gate — road events contract
         run: npx vitest run tests/road-events.test.ts
 
+      # Another operator's site: when it cannot be read the last copy stays, and
+      # the pages stop using it once it is too old.
+      - name: Collect A9 closures
+        id: a9-closures
+        continue-on-error: true
+        run: npx vitest run tests/a9-closures.test.ts && node scripts/collect-a9-closures.mjs
+
       - name: Commit + push (with rebase-retry)
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/road-events.json public/data/road-events.json
+          git add data/road-events.json public/data/road-events.json data/a9-closures.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
             exit 0
@@ -89,7 +101,13 @@ jobs:
           git commit -m "chore(road-events): snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
           bash scripts/lib/git-push-with-retry.sh \
             --branch "${GITHUB_REF_NAME:-main}" \
-            --regenerate-cmd "node scripts/collect-road-events.mjs && git add data/road-events.json public/data/road-events.json"
+            --regenerate-cmd "node scripts/collect-road-events.mjs && { node scripts/collect-a9-closures.mjs || true; } && git add data/road-events.json public/data/road-events.json data/a9-closures.json"
+
+      - name: Surface A9 closures failure
+        if: steps.a9-closures.outcome == 'failure'
+        run: |
+          echo "::error::A9 planned closures not collected: the last copy stays until it is too old"
+          exit 1
 
       # Stable title: github-issue-creator.mjs dedups on it, and
       # close-recovered-failure-issues.mjs closes it on the first green run.
@@ -105,7 +123,7 @@ jobs:
           **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
           **Trigger:** ${{ github.event_name }}
           **Ref:** ${{ github.ref_name }}
-          Riproduci: node scripts/collect-road-events.mjs --check (con OPENTRANSPORTDATA_ASTRA_SITUATION_TOKEN da Remote Config)." \
+          Riproduci: node scripts/collect-road-events.mjs --check (con OPENTRANSPORTDATA_ASTRA_SITUATION_TOKEN da Remote Config), node scripts/collect-a9-closures.mjs --check." \
             --priority 2 \
             --label Bug \
             --workflow "${{ github.workflow }}"

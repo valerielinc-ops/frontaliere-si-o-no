@@ -55,6 +55,8 @@ export const CRON_MANAGED_GLOBS = Object.freeze([
   'data/border-wait-current.json',
   'data/border-wait-history/*',
   'data/border-wait-archive/*',
+  // Chiusure programmate dell'A9 (collect-road-events.yml).
+  'data/a9-closures.json',
   'data/fuel-prices-archive/*',
   'public/data/switzerland-unemployment-rate.json',
   'public/data/plate-auctions-archive/*',

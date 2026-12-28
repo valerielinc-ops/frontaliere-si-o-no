@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "2026-12-28T17:18:17.828Z",
+  "closures": [
+    {
+      "kind": "entry",
+      "direction": "both",
+      "from": "Como Centro",
+      "to": null,
+      "startsAt": "2027-01-11T21:00:00.000Z",
+      "endsAt": "2027-01-12T04:00:00.000Z",
+      "window": "continuous",
+      "cause": "works"
+    },
+    {
+      "kind": "stretch",
+      "direction": "chiasso",
+      "from": "Como Centro",
+      "to": "Chiasso",
+      "startsAt": "2027-01-11T21:00:00.000Z",
+      "endsAt": "2027-01-12T04:00:00.000Z",
+      "window": "continuous",
+      "cause": "works"
+    },
+    {
+      "kind": "stretch",
+      "direction": "lainate",
+      "from": "Lago di Como",
+      "to": "Como Centro",
+      "startsAt": "2027-01-12T21:00:00.000Z",
+      "endsAt": "2027-01-13T04:00:00.000Z",
+      "window": "continuous",
+      "cause": "works"
+    }
+  ],
+  "unreadable": 0
+}
