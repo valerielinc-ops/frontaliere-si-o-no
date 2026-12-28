@@ -1,7 +1,7 @@
 {
   "key": "artisa-group",
   "label": "Artisa Group",
-  "generatedAt": "2026-12-27T22:41:59.653Z",
+  "generatedAt": "2026-12-28T11:03:36.595Z",
   "total": 2,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": true,
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 2850,
-  "avgDurationMs": 2850,
+  "durationMs": 3382,
+  "avgDurationMs": 3382,
   "durationHistory": [
-    2850
+    3382
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-26T22:41:59.358Z",
+      "validThrough": "2027-01-27T11:03:36.380Z",
       "id": "artisa-group-602dc2ab62a9",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -53,7 +53,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-27T22:41:59.358Z",
+      "crawledAt": "2026-12-28T11:03:36.380Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-26T22:41:59.358Z",
+      "validThrough": "2027-01-27T11:03:36.380Z",
       "id": "artisa-group-ce53cb93ea60",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -97,7 +97,7 @@
       "firstSeenAt": "2026-10-07T21:40:39.703Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-27T22:41:59.358Z",
+      "crawledAt": "2026-12-28T11:03:36.380Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://artisagroup.com/carriera",
       "_qualityScore": 95,
@@ -109,5 +109,5 @@
       }
     }
   ],
-  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }
