@@ -63,6 +63,7 @@ import { LOCALE_OG, cantonMethodologyAccordionHtml, cantonTopicHubLinks } from '
 import { rewriteBlogImageRefs } from './blogImageCdnFinalize';
 import { readArticleRegistryMetadata } from './shared/articleRegistryMetadata';
 import { readArticleDates, readArticleMetadata, readBlogUrlSlugs } from './shared/articleReaders';
+import { createFrontaliereArticleRouteResolver, readLatestFrontaliereArticles, renderFrontaliereLatestArticlesBlock, type FrontaliereLatestArticle } from './shared/frontaliereLatestArticles';
 import { isArticleLocaleEmitted, readArticleBodyIds } from './shared/articleReaderSource.mjs';
 import { httpsUrlOrNull } from './shared/httpsUrl.mjs';
 import type { ArticleSection } from '../articleSections';
@@ -399,6 +400,8 @@ export interface CantonSectionLandingInput {
   readonly locale: Locale;
   /** The section's articles, newest first (the order is the caller's). */
   readonly articles: readonly CantonLandingArticle[];
+  /** Cross-border article links shown only on the Ticino landing. */
+  readonly frontaliereArticles?: readonly FrontaliereLatestArticle[];
   /** Cards on the page (default 24); the archive lists the rest. */
   readonly limit?: number;
 }
@@ -455,6 +458,9 @@ export function renderCantonSectionLanding(input: CantonSectionLandingInput): Ca
     `      <section class="cth-section" aria-labelledby="canton-topics"><h2 id="canton-topics" class="s-sXAwQz cth-section-title">${esc(copy.topicsHeading)}</h2><ul class="s-N93mPe cth-topic-list">${hubLinks
       .map((l) => `<li><a class="s-7DS5hj" href="${esc(l.href)}">${esc(l.label)}</a></li>`)
       .join('')}</ul></section>`,
+    section === 'canton-ti'
+      ? renderFrontaliereLatestArticlesBlock(locale, input.frontaliereArticles ?? [])
+      : '',
     `      <section class="cth-section" aria-labelledby="canton-latest"><h2 id="canton-latest" class="s-sXAwQz cth-section-title">${esc(copy.latestHeading)}</h2>${shown.length
       ? `${ARTICLE_HUB_GRID_OPEN}${cardsHtml}</div>`
       : `<p class="s-s6RP5r">${esc(copy.empty)}</p>`}</section>`,
@@ -579,12 +585,18 @@ export async function renderCantonSectionLandingPages(opts: {
 }): Promise<CantonSectionPage[]> {
   const fs = await import('node:fs');
   const np = await import('node:path');
+  const resolveFrontaliereRoute = opts.section === 'canton-ti'
+    ? createFrontaliereArticleRouteResolver(fs as unknown as typeof fsT, np as unknown as typeof npT, opts.rootDir)
+    : undefined;
   return CANTON_SECTION_LOCALES.map((l) => {
     const locale = l as Locale;
     return renderCantonSectionLanding({
       section: opts.section,
       locale,
       articles: readCantonSectionLandingArticles(fs as unknown as typeof fsT, np as unknown as typeof npT, opts.rootDir, opts.section, locale),
+      frontaliereArticles: resolveFrontaliereRoute
+        ? readLatestFrontaliereArticles(fs as unknown as typeof fsT, np as unknown as typeof npT, opts.rootDir, locale, resolveFrontaliereRoute)
+        : undefined,
       limit: opts.limit,
     });
   });

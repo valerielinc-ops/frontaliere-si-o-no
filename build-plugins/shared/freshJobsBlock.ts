@@ -12,6 +12,7 @@ import {
   type FreshLinksRolloutPercent,
   type RotationLinksRolloutPercent,
 } from './freshLinksExperiment.mjs';
+import { inlineScriptJson } from './inlineJsonScript';
 import { stableJobId } from './stableJobId.mjs';
 
 export const TI_HUB_FRESH_ROWS_LIMIT = 400;
@@ -224,7 +225,7 @@ export function renderFreshJobsBlock(input: RenderFreshJobsBlockInput): string {
     ? compactRows([...(input.featuredJobs ?? []), ...input.freshJobs], input.locale)
     : [];
   const itemListHtml = itemRows.length > 0
-    ? `<script type="application/ld+json">${JSON.stringify({
+    ? `<script type="application/ld+json">${inlineScriptJson({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: COPY[input.locale].itemList,
@@ -235,7 +236,7 @@ export function renderFreshJobsBlock(input: RenderFreshJobsBlockInput): string {
         name: row.title,
         url: row.href,
       })),
-    }).replace(/</g, '\\u003c')}</script>`
+    })}</script>`
     : '';
 
   const freshHtml = freshRows.length > 0 || itemListHtml

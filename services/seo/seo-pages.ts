@@ -14,6 +14,7 @@ import { EXCHANGE_METADATA } from './exchangeMetadata.mjs';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
 import { BORDER_MUNICIPALITY_COUNT, NASPI_MAX_MONTHLY_IT, NASPI_REFERENCE_WAGE_IT } from './seoTextConstants';
+import { withCurrentCopyrightNotice } from './copyright';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -2945,7 +2946,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Confronto Permesso G vs B",
  "url": `${BASE_URL}/guida-frontaliere/confronta-permesso-g-vs-b/`,
- "description": "Confronto fiscale tra permesso G (frontaliere) e permesso B (dimora): netto 2026 a parità di lordo",
+ "description": "Confronto fiscale tra permesso G (frontaliere) e permesso B (dimora): netto a parità di lordo",
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -7467,4 +7468,4 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
 };
 
-export default currentPensionContent(SEO_PAGES_METADATA);
+export default currentPensionContent(withCurrentCopyrightNotice(SEO_PAGES_METADATA));

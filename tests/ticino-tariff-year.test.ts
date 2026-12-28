@@ -11,7 +11,6 @@ import { getPermitGSwissTaxRate } from '@/components/guide/PermitCompare';
 import { getWithholdingRate } from '@/components/calculator/PayslipSimulator';
 import { getRalComparatorSwissTaxRate } from '@/components/calculator/RalComparator';
 import { buildChecklist } from '@/components/shared/leadMagnetChecklists';
-import { permitNets } from '../build-plugins/shared/permitBreakEven';
 
 /** Ultimo istante del 2026 e primo del 2027 in Svizzera (CET, UTC+1). */
 const LAST_OF_2026 = '2026-12-31T22:59:59.999Z';
@@ -142,7 +141,7 @@ describe('testi e cifre dello stesso anno', () => {
   });
 
   it('le tabelle dichiarate 2026 restano sulla tariffa 2026', () => {
-    const [before, after] = both(() => ({ examples: buildFiscalExamples2026(), permits: permitNets(60_000, 'OVER_20KM') }));
+    const [before, after] = both(() => buildFiscalExamples2026());
     expect(after).toEqual(before);
   });
 
@@ -164,6 +163,42 @@ describe('testi e cifre dello stesso anno', () => {
       index: buildScenarioIndexHtml({ locale: 'it', allScenarios: [{ salary: 60_000, frontierType: 'NEW', maritalStatus: 'SINGLE', children: 0, distanceZone: 'OVER_20KM' }] }),
     };
   };
+
+  it('il confronto fra permessi cambia premi, netti e anno insieme, in quattro lingue', async () => {
+    const permitsAt = async (instant: string) => {
+      vi.setSystemTime(new Date(instant));
+      vi.resetModules();
+      const [permits, comparison, { buildSalaryLandingBody }] = await Promise.all([
+        import('../build-plugins/shared/permitBreakEven'), import('../build-plugins/comparisons/permitComparison'), import('../build-plugins/shared/salaryLandingShell'),
+      ]);
+      return {
+        breakEven: Object.values(permits.PERMIT_BREAK_EVEN),
+        landing: buildSalaryLandingBody({ canonicalPath: '/calcola-stipendio/simula-cambio-residenza/', h1Text: 'x', seoDesc: 'x', editorialHtml: '', navHtml: '' }),
+        text: (['it', 'en', 'de', 'fr'] as const).map((locale) => JSON.stringify([
+          comparison.renderPermitComparison(`${comparison.PERMIT_COMPARISON_PATH}/`, locale)!,
+          permits.permitBreakEvenCopy(locale, 'WITHIN_20KM'), permits.permitBreakEvenCopy(locale, 'OVER_20KM'),
+        ])),
+      };
+    };
+    // I premi 2027 partono alle 00:00 UTC, un'ora dopo la tariffa: in quell'ora tutto resta 2026.
+    const before = await permitsAt('2026-12-31T23:59:59.999Z');
+    const after = await permitsAt('2027-01-01T00:00:00Z');
+    before.text.forEach((old, index) => {
+      expect(old).toMatch(/2026/);
+      expect(after.text[index]).not.toEqual(old);
+      expect(after.text[index]).toMatch(/2027/);
+      expect(after.text[index]).not.toMatch(/UFSP 2026|FOPH premiums 2026|BAG-Prämien 2026|OFSP 2026/);
+    });
+    expect(before.landing).toContain('512-769 CHF/mese');
+    expect(after.landing).toContain('541-803 CHF/mese');
+    // I testi dicono che con la famiglia il pareggio sale e con la LAMal da frontaliere scende.
+    for (const { single, singleLamal, family } of after.breakEven) {
+      expect(single.low).toBeLessThan(single.high);
+      expect(family.low).toBeGreaterThan(single.high);
+      expect(singleLamal.low).toBeLessThan(single.low);
+      expect(singleLamal.high).toBeLessThan(single.high);
+    }
+  });
 
   it('le pagine di stipendio cambiano cifra, tabella e anno insieme, in quattro lingue', async () => {
     const before = await buildAt(LAST_OF_2026);

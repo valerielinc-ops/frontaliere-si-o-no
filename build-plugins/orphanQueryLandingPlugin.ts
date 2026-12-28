@@ -345,7 +345,7 @@ function buildExtendedFaqAccordion(
       faqs: [
         { q: 'Che stipendio aspettarmi per «' + q + '» per questa ricerca?', a: buildSalaryAnswer(locale, med) },
         { q: 'Permesso G o permesso B: quale conviene per questo profilo?', a: "Il permesso G riguarda chi lavora in Svizzera mantenendo la residenza principale all’estero e rientrando almeno settimanalmente. Il permesso B riguarda il soggiorno in Svizzera: la scelta dipende dalla residenza effettiva, non da una convenienza fiscale automatica. Il limite dei 20 km appartiene alla definizione fiscale dell’accordo, non alla residenza richiesta per il permesso G UE/AELS. In Ticino rilascio e rinnovo del permesso G per cittadini UE/AELS maggiorenni costano CHF 75; altre pratiche e categorie hanno tariffe diverse. https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/" },
-        { q: 'Cosa cambia col Nuovo Accordo 2026 sulla tassazione di un ruolo «' + q + '»?', a: CROSS_BORDER_TAX_FACTS[locale] + ' ' + CROSS_BORDER_TAX_SOURCE },
+        { q: 'Cosa cambia con il Nuovo Accordo sulla tassazione di un ruolo «' + q + '»?', a: CROSS_BORDER_TAX_FACTS[locale] + ' ' + CROSS_BORDER_TAX_SOURCE },
         { q: 'Quali costi nascosti erodono il netto di un\'offerta «' + q + '»' + (city ? ' a ' + city : '') + '?', a: "Confronta il lordo annuo e il netto stimato con le spese effettive della tua situazione: trasporto, parcheggio, copertura sanitaria e gestione familiare. Verifica le trattenute nel contratto e nella simulazione del datore di lavoro. Frequenza dei viaggi, sede e residenza cambiano il risultato: questa selezione non dispone di dati per attribuire una spesa media personale." },
         { q: 'Come faccio a candidarmi efficacemente alle offerte di questa pagina?', a: "Leggi requisiti, mansioni, sede, orari e modalità di candidatura nella fonte originale. Adatta il CV alle competenze richieste e allega i documenti indicati dal datore di lavoro. Verifica direttamente disponibilità del posto, scadenza e requisiti individuali per lavorare in Svizzera. La presenza in questa selezione non garantisce idoneità al permesso G o tempi di assunzione." },
       ],
@@ -356,7 +356,7 @@ function buildExtendedFaqAccordion(
       faqs: [
         { q: 'What salary should I expect for «' + q + '» for this search?', a: buildSalaryAnswer(locale, med) },
         { q: 'G permit or B permit: which fits this profile?', a: "The G permit covers work in Switzerland while keeping the main residence abroad and returning at least weekly. The B permit concerns residence in Switzerland: the choice follows actual residence, not an automatic tax advantage. The 20 km limit belongs to the treaty tax definition, not the residence requirement for an EU/EFTA G permit. In Ticino, issuing or renewing a G permit for an adult EU/EFTA national costs CHF 75; other procedures and categories have different fees. https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/" },
-        { q: 'What does the 2026 New Agreement change about taxation on a «' + q + '» role?', a: CROSS_BORDER_TAX_FACTS[locale] + ' ' + CROSS_BORDER_TAX_SOURCE },
+        { q: 'What does the New Agreement change about taxation on a «' + q + '» role?', a: CROSS_BORDER_TAX_FACTS[locale] + ' ' + CROSS_BORDER_TAX_SOURCE },
         { q: 'Which hidden costs erode the net of a «' + q + '» offer' + (city ? ' in ' + city : '') + '?', a: "Compare annual gross pay and estimated net pay with your actual transport, parking, healthcare and family costs. Check deductions in the contract and employer calculation. Travel frequency, workplace and residence affect the result; this selection has no evidence for assigning a personal average expense." },
         { q: 'How do I apply effectively to the openings on this page?', a: "Read qualifications, responsibilities, location, hours and application instructions in the original listing. Tailor your CV to the requirements and attach the documents requested by the employer. Confirm vacancy status, deadline and your individual eligibility to work in Switzerland. Inclusion here does not guarantee G-permit eligibility or a hiring timeline." },
       ],
@@ -367,7 +367,7 @@ function buildExtendedFaqAccordion(
       faqs: [
         { q: 'Welcher Lohn ist für «' + q + '» bei dieser Suche belegt?', a: buildSalaryAnswer(locale, med) },
         { q: 'G-Bewilligung oder B-Bewilligung: was passt zu diesem Profil?', a: "Die G-Bewilligung betrifft die Arbeit in der Schweiz bei Hauptwohnsitz im Ausland und mindestens wöchentlicher Rückkehr. Die B-Bewilligung betrifft den Aufenthalt in der Schweiz; entscheidend ist der tatsächliche Wohnsitz, kein pauschaler Steuervorteil. Die 20-km-Grenze gehört zur steuerlichen Abkommensdefinition, nicht zur Wohnsitzvoraussetzung der G-Bewilligung für EU/EFTA-Angehörige. Im Tessin kosten Erteilung und Verlängerung für volljährige EU/EFTA-Angehörige CHF 75; andere Verfahren und Kategorien haben andere Gebühren. https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/" },
-        { q: 'Was ändert das Neue Abkommen 2026 für die Besteuerung einer «' + q + '»-Stelle?', a: CROSS_BORDER_TAX_FACTS[locale] + ' ' + CROSS_BORDER_TAX_SOURCE },
+        { q: 'Was ändert das Neue Abkommen für die Besteuerung einer «' + q + '»-Stelle?', a: CROSS_BORDER_TAX_FACTS[locale] + ' ' + CROSS_BORDER_TAX_SOURCE },
         { q: 'Welche versteckten Kosten zehren am Netto einer «' + q + '»-Offerte' + (city ? ' in ' + city : '') + '?', a: "Vergleichen Sie Jahresbruttolohn und geschätzten Nettolohn mit Ihren tatsächlichen Kosten für Fahrt, Parkplatz, Gesundheitsversorgung und Familie. Prüfen Sie Abzüge im Vertrag und in der Arbeitgeberberechnung. Fahrthäufigkeit, Arbeitsort und Wohnsitz beeinflussen das Ergebnis; diese Auswahl enthält keine Daten für persönliche Durchschnittskosten." },
         { q: 'Wie bewerbe ich mich erfolgreich auf die Stellen dieser Seite?', a: "Prüfen Sie Anforderungen, Aufgaben, Arbeitsort, Arbeitszeit und Bewerbungsweg in der Originalanzeige. Passen Sie den Lebenslauf an und reichen Sie die vom Arbeitgeber verlangten Unterlagen ein. Bestätigen Sie Stellenstatus, Frist und Ihre individuellen Voraussetzungen für die Arbeit in der Schweiz. Der Eintrag garantiert weder eine G-Bewilligung noch eine bestimmte Einstellungsdauer." },
       ],
@@ -378,7 +378,7 @@ function buildExtendedFaqAccordion(
       faqs: [
         { q: 'Quel salaire attendre pour «' + q + '» pour cette recherche ?', a: buildSalaryAnswer(locale, med) },
         { q: 'Permis G ou permis B : lequel convient à ce profil ?', a: "Le permis G concerne le travail en Suisse avec résidence principale à l’étranger et retour au moins hebdomadaire. Le permis B concerne le séjour en Suisse; le choix dépend de la résidence effective, non d’un avantage fiscal automatique. La limite de 20 km relève de la définition fiscale de l’accord, non de la condition de résidence du permis G UE/AELE. Au Tessin, délivrance et renouvellement pour un ressortissant UE/AELE majeur coûtent CHF 75; les autres démarches et catégories ont des tarifs différents. https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/" },
-        { q: 'Ce que change le Nouvel Accord 2026 sur la fiscalité d\'un rôle «' + q + '»', a: CROSS_BORDER_TAX_FACTS[locale] + ' ' + CROSS_BORDER_TAX_SOURCE },
+        { q: 'Ce que change le Nouvel Accord sur la fiscalité d\'un rôle «' + q + '»', a: CROSS_BORDER_TAX_FACTS[locale] + ' ' + CROSS_BORDER_TAX_SOURCE },
         { q: 'Quels coûts cachés érodent le net d\'une offre «' + q + '»' + (city ? ' à ' + city : '') + ' ?', a: "Comparez le brut annuel et le net estimé avec vos frais réels de transport, stationnement, santé et famille. Vérifiez les retenues dans le contrat et le calcul de l’employeur. Fréquence des trajets, lieu de travail et résidence changent le résultat ; cette sélection ne fournit pas de données pour calculer vos dépenses moyennes personnelles." },
         { q: 'Comment postuler efficacement aux offres de cette page ?', a: "Consultez qualifications, missions, lieu, horaires et modalités de candidature dans l’annonce originale. Adaptez le CV et joignez les documents demandés par l’employeur. Confirmez la disponibilité du poste, la date limite et vos conditions personnelles pour travailler en Suisse. Cette sélection ne garantit ni l’accès au permis G ni un délai d’embauche." },
       ],
@@ -942,7 +942,7 @@ function renderPage(opts: {
         return `<section class="s-OQInrb">
           <h2 class="s-sOn5-B">Come leggere questa ricerca per un frontaliere italo-svizzero</h2>
           <p class="s-zQltsL">Gli annunci sopra sono selezionati per i termini professionali della ricerca <em>${esc(q)}</em>. Verifica nella scheda originale responsabilità, requisiti, sede e stato della candidatura. Il fatto che una posizione compaia qui non conferma automaticamente il riconoscimento di un titolo di studio estero o il diritto individuale a un permesso di lavoro.</p>
-          <h2 class="s-sOn5-B">Cosa cambia con il Nuovo Accordo 2026</h2>
+          <h2 class="s-sOn5-B">Cosa cambia con il Nuovo Accordo</h2>
           <p class="s-zQltsL">${esc(CROSS_BORDER_TAX_FACTS[locale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>
           <h2 class="s-sOn5-B">Per chi è utile questa selezione</h2>
           <p class="s-AA8lz_">Confronta gli annunci per sede, mansioni e condizioni contrattuali. I dati salariali disponibili descrivono solo il campione corrente; l’assenza di una cifra non significa che la posizione non sia retribuita. Per ampliare la ricerca usa le ricerche correlate o la <a href="${esc(jobBoardRootPath)}" style="${LINK_ACCENT_STYLE}">bacheca delle offerte attive</a>.</p>
@@ -952,7 +952,7 @@ function renderPage(opts: {
         return `<section class="s-OQInrb">
           <h2 class="s-sOn5-B">How to read this search for an Italian-Swiss cross-border worker</h2>
           <p class="s-zQltsL">The listings above are selected for the occupational terms in <em>${esc(q)}</em>. Check the original listing for responsibilities, qualifications, location and application status. Inclusion here does not automatically confirm recognition of a foreign qualification or your individual eligibility for a work permit.</p>
-          <h2 class="s-sOn5-B">What the 2026 New Agreement changes</h2>
+          <h2 class="s-sOn5-B">What the New Agreement changes</h2>
           <p class="s-zQltsL">${esc(CROSS_BORDER_TAX_FACTS[locale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>
           <h2 class="s-sOn5-B">Who this selection is for</h2>
           <p class="s-AA8lz_">Compare location, responsibilities and contractual terms. Available salary data describe only the current sample; a missing amount does not mean a position is unpaid. To broaden your search use the similar searches or the <a href="${esc(jobBoardRootPath)}" style="${LINK_ACCENT_STYLE}">active job board</a>.</p>
@@ -962,7 +962,7 @@ function renderPage(opts: {
         return `<section class="s-OQInrb">
           <h2 class="s-sOn5-B">Wie diese Suche für italo-schweizerische Grenzgänger zu lesen ist</h2>
           <p class="s-zQltsL">Die obigen Anzeigen werden nach den Berufsbegriffen der Suche <em>${esc(q)}</em> ausgewählt. Prüfen Sie Aufgaben, Qualifikationen, Arbeitsort und Bewerbungsstatus in der Originalanzeige. Ein Eintrag bestätigt weder automatisch die Anerkennung eines ausländischen Abschlusses noch den persönlichen Anspruch auf eine Arbeitsbewilligung.</p>
-          <h2 class="s-sOn5-B">Was sich mit dem Neuen Abkommen 2026 ändert</h2>
+          <h2 class="s-sOn5-B">Was sich mit dem Neuen Abkommen ändert</h2>
           <p class="s-zQltsL">${esc(CROSS_BORDER_TAX_FACTS[locale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>
           <h2 class="s-sOn5-B">Für wen diese Auswahl ist</h2>
           <p class="s-AA8lz_">Vergleichen Sie Arbeitsort, Aufgaben und Vertragsbedingungen. Verfügbare Lohndaten beschreiben nur die aktuelle Stichprobe; eine fehlende Angabe bedeutet nicht, dass die Stelle unbezahlt ist. Nutzen Sie verwandte Suchanfragen oder die <a href="${esc(jobBoardRootPath)}" style="${LINK_ACCENT_STYLE}">Jobbörse für offene Stellen</a>.</p>
@@ -971,7 +971,7 @@ function renderPage(opts: {
       return `<section class="s-OQInrb">
         <h2 class="s-sOn5-B">Comment lire cette recherche pour un frontalier italo-suisse</h2>
           <p class="s-zQltsL">Les annonces ci-dessus sont sélectionnées selon les termes professionnels de la recherche <em>${esc(q)}</em>. Vérifiez les missions, qualifications, le lieu et le statut de candidature dans l’annonce originale. Leur présence ici ne confirme pas automatiquement la reconnaissance d’un diplôme étranger ni votre droit individuel à un permis de travail.</p>
-        <h2 class="s-sOn5-B">Ce que change le Nouvel Accord 2026</h2>
+        <h2 class="s-sOn5-B">Ce que change le Nouvel Accord</h2>
         <p class="s-zQltsL">${esc(CROSS_BORDER_TAX_FACTS[locale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>
         <h2 class="s-sOn5-B">À qui s'adresse cette sélection</h2>
           <p class="s-AA8lz_">Comparez lieu, missions et conditions contractuelles. Les données salariales décrivent seulement l’échantillon actuel ; un montant absent ne signifie pas que le poste n’est pas rémunéré. Élargissez la recherche avec les requêtes associées ou les <a href="${esc(jobBoardRootPath)}" style="${LINK_ACCENT_STYLE}">offres actives</a>.</p>

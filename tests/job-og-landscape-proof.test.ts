@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
+import YAML from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { prepareLandscapeOgInventory } from '../build-plugins/jobOgImagesPlugin';
 import { JOB_OG_LANDSCAPE_IMAGE_VERSION } from '../build-plugins/shared/jobOgImageVersion.mjs';
@@ -10,8 +11,10 @@ import { certifyLandscapeCoverage, inspectLandscapeCoverage } from '../build-plu
 import {
   assertPinnedSource,
   assertSourceManifest,
+  landscapeAdmissionManifest,
   partitionMissingDescriptors,
 } from '../scripts/ci/job-og-landscape-proof';
+import { verifyLandscapeOgPublishAssets } from '../scripts/ci/verify-landscape-og-publish-assets.mjs';
 
 const name = (slug: string) => `${slug}.${JOB_OG_LANDSCAPE_IMAGE_VERSION}.webp`;
 const archive = name('archive-landing-card');
@@ -31,6 +34,72 @@ async function withScratch(test: (directory: string) => Promise<void> | void) {
 }
 
 describe('landscape OG coverage', () => {
+  it('rejects changed WebP bytes or the wrong attempt before CDN publication', async () => {
+    await withScratch(async (root) => {
+      const source = { sourceRunId: '10', sourceRunAttempt: '2', sourceSha: 'a'.repeat(40) };
+      expect(verifyLandscapeOgPublishAssets(root, source)).toBe(0);
+      const directory = path.join(root, 'dist/og/jobs-landscape');
+      fs.mkdirSync(directory, { recursive: true });
+      fs.mkdirSync(path.join(root, '.cache'));
+      const bytes = await makeWebp();
+      const names = ['test-job.webp', 'archive-landing-card.webp'];
+      for (const filename of names) fs.writeFileSync(path.join(directory, filename), bytes);
+      const image = { bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+      fs.writeFileSync(path.join(root, '.cache/job-og-landscape-publish.json'), JSON.stringify({
+        ...source, files: Object.fromEntries(names.map((filename) => [filename, image])),
+      }));
+      expect(verifyLandscapeOgPublishAssets(root, source)).toBe(2);
+      expect(() => verifyLandscapeOgPublishAssets(root, { ...source, sourceRunAttempt: '1' })).toThrow(/selected publish source/u);
+      fs.writeFileSync(path.join(directory, names[0]), Buffer.alloc(bytes.length));
+      expect(() => verifyLandscapeOgPublishAssets(root, source)).toThrow(/bytes differ/u);
+    });
+  });
+
+  it('admits one attempt-bound descriptor map without raw job records', () => {
+    const source = { sourceRunId: '52329265442', snapshotSha256: 'a'.repeat(64) };
+    const plan = {
+      directory: 'unused', inventory, jobsByName: new Map(),
+      files: new Map([['test-job', job]]),
+    };
+    expect(landscapeAdmissionManifest(source, '2', 'b'.repeat(40), plan, 'c'.repeat(64))).toEqual({
+      ...source, sourceRunAttempt: '2', sourceSha: 'b'.repeat(40),
+      jobsDescriptorKeys: [job], archiveDescriptorKey: archive,
+      slugToCacheName: { 'test-job': job }, coverageReceiptSha256: 'c'.repeat(64),
+    });
+    expect(() => landscapeAdmissionManifest(source, '02', 'b'.repeat(40), plan, 'c'.repeat(64)))
+      .toThrow('provenance');
+  });
+
+  it('chooses one format before locale fan-out and downloads WebPs only on IT', () => {
+    const workflow = YAML.parse(fs.readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8'));
+    const prep = workflow.jobs.prep;
+    const producer = prep.steps.find((step: { id?: string }) => step.id === 'landscape-og-produce');
+    const mode = prep.steps.find((step: { id?: string }) => step.id === 'landscape-og-mode');
+    const build = workflow.jobs['build-locale'];
+    const bind = build.steps.find((step: { name?: string }) => step.name === 'Bind locale build to same-run OG admission');
+    const bytes = build.steps.find((step: { name?: string }) => step.name === 'Download landscape OG bytes on the root owner');
+    const seed = prep.steps.find((step: { id?: string }) => step.id === 'landscape-og-seed-cache');
+    const save = build.steps.find((step: { name?: string }) => step.name === 'Save landscape descriptor cache for the next full build');
+    const portrait = build.steps.find((step: { id?: string }) => step.id === 'job_og_images_cache');
+    const prune = build.steps.find((step: { name?: string }) => step.name === 'Prune superseded landscape descriptor caches');
+    expect(producer.if).toBe("vars.JOB_OG_LANDSCAPE_ENABLED == '1'");
+    expect(producer.run).toContain('timeout --kill-after=15s 14m');
+    expect(mode.run).toContain('mode=portrait');
+    expect(mode.run).toContain(' -le "$DEADLINE"');
+    expect(mode.env.ADMISSION_UPLOADED).toContain('upload-landscape-og-admission-retry.outcome');
+    expect(build.needs).toContain('prep');
+    expect(bind.env.LANDSCAPE_OG_MODE).toContain('needs.prep.outputs.landscape_og_mode');
+    expect(bytes.if).toContain("matrix.locale == 'it'");
+    expect(bytes.with.name).toContain('${{ github.run_attempt }}');
+    expect(bytes.with.path).toBe(seed.with.path);
+    expect(save.with.path).toBe(seed.with.path);
+    expect(bytes.with.path).not.toContain(`${portrait.with.path}/`);
+    expect(prune.if).toBe(`steps.${save.id}.outcome == 'success'`);
+    expect(prune.env.PRUNE_KEEP).toBe(save.with.key);
+    expect(prune.env.PRUNE_PREFIX).toBe('landscape-og-production-${{ runner.os }}-');
+    expect(prune.run).toBe('bash scripts/ci/prune-actions-cache.sh');
+  });
+
   it('hands off opaque descriptor keys and pins every shard to one immutable source snapshot', () => {
     const snapshotSha256 = 'a'.repeat(64);
     const sourceRunId = '52280012345';

@@ -22,11 +22,14 @@
  */
 
 import {
+  closeSync,
   copyFileSync,
   existsSync,
   mkdirSync,
+  openSync,
   readdirSync,
   readFileSync,
+  readSync,
   renameSync,
   unlinkSync,
   writeFileSync,
@@ -1154,6 +1157,48 @@ export function prepareLandscapeOgInventory(rootDir: string, jobs: Iterable<JobM
   return { directory, inventory, jobsByName, files };
 }
 
+function sha256File(filename: string): string {
+  const hash = createHash('sha256');
+  const buffer = Buffer.allocUnsafe(1024 * 1024);
+  const input = openSync(filename, 'r');
+  try {
+    let bytes: number;
+    while ((bytes = readSync(input, buffer)) > 0) hash.update(buffer.subarray(0, bytes));
+    return hash.digest('hex');
+  } finally {
+    closeSync(input);
+  }
+}
+
+type LandscapeOgPlan = ReturnType<typeof prepareLandscapeOgInventory>;
+
+function verifySameRunLandscapeAdmission(rootDir: string, filename: string, plan: LandscapeOgPlan): void {
+  const proof = JSON.parse(readFileSync(resolveRootPath(rootDir, filename), 'utf8'));
+  if (!process.env.GITHUB_RUN_ID || !process.env.GITHUB_RUN_ATTEMPT || !process.env.GITHUB_SHA
+    || String(proof?.sourceRunId) !== process.env.GITHUB_RUN_ID
+    || String(proof.sourceRunAttempt) !== process.env.GITHUB_RUN_ATTEMPT
+    || proof.sourceSha !== process.env.GITHUB_SHA) {
+    throw new Error('Landscape OG admission does not belong to this build run and attempt.');
+  }
+  if (proof.snapshotSha256 !== sha256File(path.join(rootDir, 'data/jobs.json'))) {
+    throw new Error('Landscape OG admission jobs snapshot does not match this build.');
+  }
+  if (!Array.isArray(proof.jobsDescriptorKeys) || !proof.slugToCacheName
+    || typeof proof.slugToCacheName !== 'object' || Array.isArray(proof.slugToCacheName)
+    || proof.archiveDescriptorKey !== plan.inventory.archive) {
+    throw new Error('Landscape OG admission inventory is invalid.');
+  }
+  const certifiedKeys = new Set(proof.jobsDescriptorKeys);
+  for (const [slug, name] of plan.files) {
+    if (!certifiedKeys.has(name) || !Object.hasOwn(proof.slugToCacheName, slug) || proof.slugToCacheName[slug] !== name) {
+      throw new Error(`Landscape OG descriptor is missing or changed for active slug: ${slug}`);
+    }
+  }
+  if (shouldEmitLocale('it') && proof.coverageReceiptSha256 !== sha256File(path.join(plan.directory, LANDSCAPE_COVERAGE_RECEIPT))) {
+    throw new Error('Landscape OG coverage receipt differs from the admitted receipt.');
+  }
+}
+
 export function copyProvenLandscapeOg(
   rootDir: string,
   jobs: Iterable<unknown>,
@@ -1163,22 +1208,32 @@ export function copyProvenLandscapeOg(
   const copiedSlugs = new Set<string>();
   const landscapeEnabled = process.env.JOB_OG_LANDSCAPE_ENABLED === '1';
   if (!landscapeEnabled) return copiedSlugs;
-  const landscapeDirectory = resolveFormatCacheRoot(rootDir, cacheRoot, 'landscape');
-  if (!existsSync(path.join(landscapeDirectory, LANDSCAPE_COVERAGE_RECEIPT))) return copiedSlugs;
-  let plan: ReturnType<typeof prepareLandscapeOgInventory>;
+  const admissionFile = process.env.JOB_OG_LANDSCAPE_ADMISSION_FILE;
+  const admittedCacheRoot = admissionFile && process.env.JOB_OG_LANDSCAPE_CACHE_ROOT || cacheRoot;
+  const landscapeDirectory = resolveFormatCacheRoot(rootDir, admittedCacheRoot, 'landscape');
+  if (!admissionFile && !existsSync(path.join(landscapeDirectory, LANDSCAPE_COVERAGE_RECEIPT))) return copiedSlugs;
+  let plan: LandscapeOgPlan;
   let coverage: ReturnType<typeof inspectLandscapeCoverage>;
   try {
     // SEO-normalized rows have the same serialized fields but a wider nullable
     // TypeScript shape than the renderer's minimal raw-JSON input interface.
-    plan = prepareLandscapeOgInventory(rootDir, jobs as Iterable<JobMinimal>, cacheRoot);
+    plan = prepareLandscapeOgInventory(rootDir, jobs as Iterable<JobMinimal>, admittedCacheRoot);
+    if (admissionFile) {
+      verifySameRunLandscapeAdmission(rootDir, admissionFile, plan);
+      if (!shouldEmitLocale('it')) return new Set(plan.files.keys());
+    }
     coverage = inspectLandscapeCoverage(plan.directory, plan.inventory);
   } catch (error) {
+    if (admissionFile) throw error;
     console.warn(`[job-og-images] landscape proof unavailable; portrait retained: ${error instanceof Error ? error.message : String(error)}`);
     return copiedSlugs;
   }
   const total = plan.inventory.jobs.length + 1;
   console.log(`[job-og-images] landscape coverage=${total - coverage.missing.length}/${total} bytes_checked=${coverage.bytesRead} verification_ms=${coverage.elapsedMs}`);
-  if (coverage.missing.length) return copiedSlugs;
+  if (coverage.missing.length) {
+    if (admissionFile) throw new Error(`Landscape OG admission lacks ${coverage.missing.length} verified WebP files.`);
+    return copiedSlugs;
+  }
   const absoluteOutDir = resolveRootPath(rootDir, outDir);
   const copy = (slug: string, name: string) => {
     const target = path.join(absoluteOutDir, jobOgOutputPath(slug, 'landscape'));
@@ -1188,6 +1243,18 @@ export function copyProvenLandscapeOg(
   };
   for (const [slug, name] of plan.files) copy(slug, name);
   copy('archive-landing-card', plan.inventory.archive);
+  if (admissionFile) {
+    const files = Object.fromEntries([...plan.files, ['archive-landing-card', plan.inventory.archive]]
+      .map(([slug, name]) => [`${slug}.webp`, coverage.proved[name]]));
+    const receipt = path.join(rootDir, '.cache/job-og-landscape-publish.json');
+    mkdirSync(path.dirname(receipt), { recursive: true });
+    writeFileAtomicallySync(receipt, JSON.stringify({
+      sourceRunId: process.env.GITHUB_RUN_ID,
+      sourceRunAttempt: process.env.GITHUB_RUN_ATTEMPT,
+      sourceSha: process.env.GITHUB_SHA,
+      files,
+    }));
+  }
   return copiedSlugs;
 }
 

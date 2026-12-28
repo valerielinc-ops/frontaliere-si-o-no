@@ -61,21 +61,39 @@ it('emits matching canonical routes, editorial typography and ItemList data in b
     const redirects: Record<string, string> = {};
     for (const { section, router, slugConst, body, meta, overrides } of sections) {
       const base = `/articoli-${section}`;
-      const slugs = { redirected: { it: 'previous-leaf' }, consolidated: { it: 'shadowed-leaf' } };
+      const slugs = {
+        redirected: { it: 'previous-leaf', en: 'latest-cross-border', de: 'aktuell-grenzgaenger', fr: 'dernier-frontalier' },
+        consolidated: { it: 'shadowed-leaf', en: 'older-cross-border', de: 'aelter-grenzgaenger', fr: 'plus-ancien-frontalier' },
+      };
       write(`services/${router}.ts`, `export const ${slugConst} = ${JSON.stringify(slugs)};`);
-      write(`services/locales/${meta}-it.ts`, translation({
-        'blog.article.redirected.title': 'Articolo **aggiornato** a 91\u202fkm',
-        'blog.article.redirected.excerpt': 'Il tragitto è di 91\u202fkm e costa 10\u00a0franchi.',
-        'blog.article.consolidated.excerpt': 'Il permesso vale <<non ancora specificato>>.',
-        'blog.article.consolidated.title': 'Articolo consolidato',
-      }));
-      for (const id of Object.keys(slugs)) {
-        write(`services/locales/${body}/it/${id}.ts`, translation({ [`blog.article.${id}.body1`]: 'Testo di prova.' }));
+      const titles = {
+        it: { redirected: 'Articolo **aggiornato** a 91\u202fkm', consolidated: 'Articolo consolidato' },
+        en: { redirected: 'Latest cross-border article', consolidated: 'Older cross-border article' },
+        de: { redirected: 'Neuester Grenzgängerartikel', consolidated: 'Älterer Grenzgängerartikel' },
+        fr: { redirected: 'Dernier article frontalier', consolidated: 'Article frontalier précédent' },
+      };
+      for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+        const localeEntries: Record<string, string> = {
+          'blog.article.redirected.title': titles[locale].redirected,
+          'blog.article.consolidated.title': titles[locale].consolidated,
+        };
+        if (locale === 'it') {
+          localeEntries['blog.article.redirected.excerpt'] = 'Il tragitto è di 91\u202fkm e costa 10\u00a0franchi.';
+          localeEntries['blog.article.consolidated.excerpt'] = 'Il permesso vale <<non ancora specificato>>.';
+        }
+        write(`services/locales/${meta}-${locale}.ts`, translation(localeEntries));
+        for (const id of Object.keys(slugs)) {
+          write(`services/locales/${body}/${locale}/${id}.ts`, translation({ [`blog.article.${id}.body1`]: 'Testo di prova.' }));
+        }
       }
       redirects[`${base}/previous-leaf/`] = `${base}/current-leaf/`;
       write(overrides, JSON.stringify({ overrides: { 'shadowed-leaf': `${origin}${base}/canonical-leaf/` } }));
     }
     write('data/article-redirects.json', JSON.stringify(redirects));
+    write('data/blog-articles-data.ts', `export const BLOG_ARTICLES = ${JSON.stringify([
+      { id: 'redirected', date: '2026-12-02T00:00:00.000Z' },
+      { id: 'consolidated', date: '2026-12-01T00:00:00.000Z' },
+    ])};`);
 
     const fullDir = path.join(fixtureRoot, 'full');
     emitSeoHubs({ rootDir: fixtureRoot, distDir: fullDir, fs, np: path, ...resolveSpaBundle(fullDir), qw: writeSync });
@@ -100,7 +118,21 @@ it('emits matching canonical routes, editorial typography and ItemList data in b
         expect(html).toContain('Articolo consolidato</a>');
         expect(html).not.toContain('non ancora specificato');
       }
+      const englishArchivePath = narrow.pathsByLocale.en[0];
+      const fullEnglishHtml = fs.readFileSync(path.join(fullDir, englishArchivePath), 'utf8');
+      const narrowEnglishHtml = fs.readFileSync(path.join(narrowDir, englishArchivePath), 'utf8');
+      for (const html of [fullEnglishHtml, narrowEnglishHtml]) {
+        if (section === 'svizzera') {
+          expect(html).toContain('id="hp-latest-articles"');
+          expect(html).toContain('Latest from the border');
+          expect(html).toContain('href="/en/cross-border-articles/latest-cross-border/"');
+          expect(html).toContain('Latest cross-border article');
+        } else {
+          expect(html).not.toContain('id="hp-latest-articles"');
+        }
+      }
       expect(narrowHtml === fullHtml, `byte mismatch in ${archivePath}`).toBe(true);
+      expect(narrowEnglishHtml === fullEnglishHtml, `byte mismatch in ${englishArchivePath}`).toBe(true);
     }
   } finally {
     fs.rmSync(fixtureRoot, { recursive: true, force: true });

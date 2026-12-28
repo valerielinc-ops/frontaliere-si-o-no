@@ -69,6 +69,7 @@ import { isExchangeSsgPath, parseExchangeSsgPath } from './exchangeSsgPaths';
 import { parseOrphanLandingPath as ORPHAN_LANDING_ROUTES } from '../build-plugins/orphanQueryData';
 import { WEEKLY_EMPLOYERS_ROUTES, buildCompanyCityCurrentPath, parseCompanyCityPath, parseWeeklyEmployersPath, parseWeeklyEmployersTopHubPath } from '../build-plugins/weeklyEmployersData';
 import { BORDER_WAIT_ROUTES, buildOggiPath, buildRootHubPath, isBorderWaitPath, parseBorderWaitPath } from '../build-plugins/borderWaitData';
+import { getGottardoTrafficLocale } from './gottardoTrafficPaths';
 import { NURSING_LANDING_ROUTES, isNursingLandingPath, parseNursingLandingPath } from '../build-plugins/nursingLandingsData';
 import { CAREER_LANDING_ROUTES, isCareerLandingPath, parseCareerLandingPath } from '../build-plugins/careerLandingsData';
 import { PROFESSION_LANDING_ROUTES, isProfessionLandingPath, parseProfessionLandingPath } from '../build-plugins/professionLandingsData';
@@ -2779,6 +2780,15 @@ export function parsePath(pathname: string): ParseResult {
    const parsed = parseExpiredArchivePath(pathname);
    if (parsed) {
      return { route: { activeTab: 'job-board', jobBoardCanton: 'TI', staticOverlay: true }, locale: parsed.locale as Locale };
+   }
+ }
+
+ // Dedicated Gotthard/San Bernardino traffic landing, emitted as localized
+ // static HTML by the border-wait page family and kept visible after hydration.
+ {
+   const gottardoLocale = getGottardoTrafficLocale(pathname);
+   if (gottardoLocale) {
+     return { route: { activeTab: 'guida', guidaSubTab: 'border', staticOverlay: true }, locale: gottardoLocale };
    }
  }
 

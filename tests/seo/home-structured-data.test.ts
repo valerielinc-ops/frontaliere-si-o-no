@@ -10,10 +10,11 @@ import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 
-import { injectHomepageSeoContent, renderLocaleRootShell } from '../../build-plugins/staticPagesPlugin';
-import { ORGANIZATION_LD, ORGANIZATION_SAME_AS } from '../../services/seo/organizationLd';
-import { EXCHANGE_RATE_DATE } from '../../services/seo/exchangeRateMeta';
+import { COPYRIGHT_NOTICE, renderCurrentCopyrightHtml } from '../../services/seo/copyright';
 import { jsToJson } from '../../build-plugins/shared/jsToJson';
+import { injectHomepageSeoContent, renderLocaleRootShell } from '../../build-plugins/staticPagesPlugin';
+import { EXCHANGE_RATE_DATE } from '../../services/seo/exchangeRateMeta';
+import { ORGANIZATION_LD, ORGANIZATION_SAME_AS } from '../../services/seo/organizationLd';
 import SEO_PAGES_METADATA from '../../services/seo/seo-pages';
 
 const ROOT = resolve(__dirname, '../..');
@@ -81,6 +82,15 @@ describe('the Italian home template', () => {
     const statistics = JSON.stringify(SEO_PAGES_METADATA.stats.structuredData);
     expect(statistics).toContain('Statistiche frontalieri e osservatorio offerte lavoro Ticino 2026');
     expect(statistics).toContain(`"license":"${dataset.license}"`);
+  });
+
+  it('keeps the source JSON-LD literal and stamps the current UTC copyright year before serving', () => {
+    expect(INDEX_HTML).toContain(
+      'copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati."',
+    );
+    expect(INDEX_HTML).not.toContain('__FT_COPYRIGHT_YEAR__');
+    const [builtOrganization] = byType(jsonLd(renderCurrentCopyrightHtml(INDEX_HTML)), 'Organization');
+    expect((builtOrganization.logo as Node).copyrightNotice).toBe(COPYRIGHT_NOTICE);
   });
 
   it('describes one publisher: logo object, no second profile per network', () => {

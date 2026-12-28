@@ -858,6 +858,12 @@ jobs:
           (( ${#root_parts[@]} > 0 )) || { echo '::error::IT root source archive parts are missing'; exit 1; }
           source scripts/lib/parallel-tar.sh
           ptar_extract "$GITHUB_WORKSPACE" "${root_parts[@]}"
+      - name: Verify certified landscape assets before CDN writes
+        env:
+          EXPECTED_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          EXPECTED_SOURCE_RUN_ATTEMPT: ${{ needs.resolve-publish-plan.outputs.source_run_attempt }}
+          EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
+        run: node scripts/ci/verify-landscape-og-publish-assets.mjs
       - name: Record IT early CDN push start
         id: cdn-push-early-start
         continue-on-error: true

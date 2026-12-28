@@ -1,6 +1,6 @@
 import { FISCAL_EXAMPLES_AGE } from '../../services/fiscalExamples2026';
 import { formatInteger } from '../../services/seo/simulationFaq';
-import { permitBreakEvenCopy, permitNets, type PermitTextFigures } from '../shared/permitBreakEven';
+import { PERMIT_YEAR as YEAR, permitBreakEvenCopy, permitNets, type PermitTextFigures } from '../shared/permitBreakEven';
 import {
   comparisonHeading,
   comparisonParagraph,
@@ -12,7 +12,6 @@ import {
 } from './comparisonTable';
 
 export const PERMIT_COMPARISON_PATH = '/guida-frontaliere/confronta-permesso-g-vs-b';
-const YEAR = 2026;
 /** Lordi annui della tabella; il secondo è l'esempio citato nel verdetto, non una soglia. */
 export const PERMIT_GROSS_CHF = [60000, 80000, 100000] as const;
 const HEADLINE_GROSS_CHF = 80000;

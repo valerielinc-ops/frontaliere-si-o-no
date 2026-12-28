@@ -216,6 +216,35 @@ describe('jobSectorLanding — sector match regex', () => {
     expect(jobMatchesSector({ title: 'Caissier supermarché' }, 'case-anziani')).toBe(false);
   });
 
+  it('keeps LIS care roles in Pregassona and rejects unrelated jobs located there', () => {
+    const relevantTitles = [
+      'Infermieri LIS Lugano Istituti Sociali Pregassona',
+      "Educatori dell'infanzia LIS Lugano Istituti Sociali Pregassona",
+      'Educatori sociali LIS Lugano Istituti Sociali Pregassona',
+      'Operatori settore animazione LIS Lugano Istituti Sociali Pregassona',
+      'Dipl. Pflegefachperson HF/FH (m/w/d) – Alters- und Pflegeheim, Region Graubünden/Chur 10-100% | Bellini Personal AG | Zizers',
+      'Fachperson Gesundheit FaGe EFZ (m/w/d) – Alters- und Pflegeheim, Region Graubünden/Chur 10-100% | Bellini Personal AG | Zizers',
+      'Operatore sociosanitario | Casa Anziani Regionale San Donato | Intragna',
+      'dipl. Pflegefachperson | Evang. Pflege- und Altersheim Thusis | Thusis',
+      'Diplomierte Pflegefachperson mit Schwerpunkt Altenpflege (10% - 100%) | Clienia AG | Pfäffikon',
+    ];
+    for (const item of relevantTitles) {
+      const [title, company, location] = item.split(' | ');
+      expect(jobMatchesSector({ title, company, location }, 'case-anziani'), title).toBe(true);
+    }
+
+    const unrelatedJobs = [
+      { title: 'IDRAULICO', company: 'PEMSA', location: 'Pregassona' },
+      { title: 'Consulente Assicurativo - Agenzia principale', company: 'AXA Svizzera', location: 'Pregassona' },
+      { title: 'Consulente previdenziale VBV Vita (zona Pregassona)', company: 'Convit Holding GmbH', location: 'Pregassona' },
+      { title: 'Consulente previdenziale – con o senza VBV, formazione inclusa, ibrido con Homeoffice', company: 'Convit Holding GmbH', location: 'Pregassona' },
+      { title: 'Responsabile del management della qualità', company: 'FFS Officine (Ferrovie Federali)', location: 'Bern' },
+    ];
+    for (const item of unrelatedJobs) {
+      expect(jobMatchesSector(item, 'case-anziani'), item.title).toBe(false);
+    }
+  });
+
   // ── Lessico cybersecurity vs sicurezza fisica (issue #5321) ──────────────
   //
   // La landing `/cerca-lavoro-ticino/cybersecurity/` risultava a 0 match reali

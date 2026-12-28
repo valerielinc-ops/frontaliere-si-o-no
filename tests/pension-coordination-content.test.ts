@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { injectHomepageSeoContent } from '../build-plugins/staticPagesPlugin';
 import { COMPARISONS_HUB_COPY } from '../build-plugins/comparisonsHubCopy';
 import { SECTION_EDITORIAL } from '../build-plugins/editorialContent';
+import { PENSION_PARAMETERS_YEAR } from '../services/pensionParameters';
 import itFisco from '../services/locales/it-fisco';
 import enFisco from '../services/locales/en-fisco';
 import deFisco from '../services/locales/de-fisco';
@@ -31,6 +32,16 @@ const earlyWithdrawal = { it: /prima del pensionamento/, en: /before retirement/
 const dictionaries = { it: itFisco, en: enFisco, de: deFisco, fr: frFisco };
 
 describe('cross-border pension coordination in published copy', () => {
+  it('renders the active LPP threshold edition and its UFAS source in every locale', () => {
+    for (const locale of locales) {
+      const copy = COMPARISONS_HUB_COPY[locale];
+      expect(copy.tBenefitsRows[1].ch).toContain(String(PENSION_PARAMETERS_YEAR));
+      expect(copy.tBenefitsRows[1].ch).not.toContain('{pension.');
+      expect(copy.tBenefitsFooter).toContain(String(PENSION_PARAMETERS_YEAR));
+      expect(copy.tBenefitsFooter).toContain('admin.ch');
+    }
+  });
+
   for (const locale of locales) {
     it(`renders separate pensions and conditional occupational withdrawal (${locale})`, () => {
       const html = injectHomepageSeoContent('<html><body><main></main></body></html>', locale);

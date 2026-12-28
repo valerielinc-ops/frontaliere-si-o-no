@@ -1,8 +1,9 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   copyProvenLandscapeOg,
   prepareLandscapeOgInventory,
@@ -22,6 +23,49 @@ const ACTIVE_JOB_HEAD_END = SOURCE.indexOf('<link rel="canonical" href="${effect
 const ACTIVE_JOB_HEAD = SOURCE.slice(ACTIVE_JOB_HEAD_START, ACTIVE_JOB_HEAD_END);
 
 describe('active job social image metadata', () => {
+  it('rejects a same-run admission for different jobs data or a previous attempt', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'landscape-admission-'));
+    const slug = 'verified-build-job';
+    const job = {
+      id: slug, slug, slugByLocale: { it: slug },
+      title: 'Tecnico', titleByLocale: { it: 'Tecnico' },
+      company: 'Esempio SA', location: 'Lugano', sourceLang: 'it',
+    };
+    try {
+      fs.symlinkSync(path.join(ROOT, 'public'), path.join(root, 'public'), 'dir');
+      fs.symlinkSync(path.join(ROOT, 'build-plugins'), path.join(root, 'build-plugins'), 'dir');
+      fs.mkdirSync(path.join(root, 'data'));
+      const dataset = JSON.stringify([job]);
+      fs.writeFileSync(path.join(root, 'data/jobs.json'), dataset);
+      const plan = prepareLandscapeOgInventory(root, [job]);
+      const admission = path.join(root, 'admission.json');
+      const proof = {
+        sourceRunId: '123', sourceRunAttempt: '2', sourceSha: 'a'.repeat(40),
+        snapshotSha256: createHash('sha256').update(dataset).digest('hex'),
+        jobsDescriptorKeys: plan.inventory.jobs,
+        archiveDescriptorKey: plan.inventory.archive,
+        slugToCacheName: Object.fromEntries(plan.files),
+        coverageReceiptSha256: '',
+      };
+      const copy = () => copyProvenLandscapeOg(root, [job], path.join(root, 'dist'));
+      vi.stubEnv('JOB_OG_LANDSCAPE_ENABLED', '1');
+      vi.stubEnv('JOB_OG_LANDSCAPE_ADMISSION_FILE', admission);
+      vi.stubEnv('GITHUB_RUN_ID', '123');
+      vi.stubEnv('GITHUB_RUN_ATTEMPT', '2');
+      vi.stubEnv('GITHUB_SHA', proof.sourceSha);
+      fs.writeFileSync(admission, JSON.stringify({ ...proof, sourceRunAttempt: '1' }));
+      expect(copy).toThrow(/build run and attempt/u);
+      fs.writeFileSync(admission, JSON.stringify({ ...proof, snapshotSha256: '0'.repeat(64) }));
+      expect(copy).toThrow(/jobs snapshot/u);
+      fs.writeFileSync(admission, JSON.stringify({ ...proof, slugToCacheName: {} }));
+      expect(copy).toThrow(/descriptor is missing/u);
+      expect(fs.existsSync(path.join(root, 'dist'))).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it('keeps portrait metadata by default and selects landscape only for a proven copied card', () => {
     expect(SOURCE).toContain('const italianJobTitle = getItalianJobTitle(job)');
     expect(SOURCE).toContain('const italianJobPhoto = italianJobTitle');

@@ -60,4 +60,9 @@ describe('public config allowlist', () => {
   it('exposes the fail-closed Chiasso road-events switch', () => {
     expect(PUBLIC_CONFIG_KEYS).toContain('CHIASSO_ROAD_EVENTS_ENABLED');
   });
+
+  it('exposes the separate fail-closed Gotthard road-events switch', () => {
+    expect(PUBLIC_CONFIG_KEYS).toContain('GOTTARDO_ROAD_EVENTS_ENABLED');
+    expect(PUBLIC_CONFIG_KEYS).not.toContain('ASTRA_ROAD_EVENTS_FUNCTION_ENABLED');
+  });
 });

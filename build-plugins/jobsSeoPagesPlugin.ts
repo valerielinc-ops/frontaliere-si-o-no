@@ -121,8 +121,7 @@ import {
 } from './shared/categoryListingInventory';
 import { sortNewestJobs } from './shared/newestJobOrder';
 import { buildSlimSeed } from './shared/slimJobIndex';
-import { normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
-import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
+import { selectJobBoardInventory } from '../services/jobBoardInventory';
 import { iterateCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 import { readAllKnownJobSlugs, writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 import { activeJobEmittedRouteSlugsForLocale } from '../scripts/lib/active-job-route-slug.mjs';
@@ -204,7 +203,7 @@ import {
  RETIRED_JOB_ROUTE_PATHS,
 } from '../scripts/lib/retired-job-postings.mjs';
 import { isFixtureSlug } from '../scripts/lib/fixture-data-filter.mjs';
-import { activeJobDetailInventoryExclusionReason } from './shared/activeJobDetailInventory.mjs';
+import { selectNormalizedActiveJobDetailRows } from './shared/activeJobDetailInventory.mjs';
 import { truncateCodeUnits } from './shared/safeTruncate';
 import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
@@ -367,7 +366,7 @@ import { publicEmployerHubCopy } from './shared/publicEmployerCopy';
 import { publicEmployerOfJobs } from './shared/publicEmployers';
 import { planPublicAdminCantons } from './shared/publicAdminCantons';
 import { publicAdminCantonLink, publicAdminEmployerLink } from './shared/publicAdminLinks';
-import { PUBLIC_ADMIN_SEGMENT, takesPublicAdminSlug } from './shared/publicAdminPaths';
+import { PUBLIC_ADMIN_SEGMENT } from './shared/publicAdminPaths';
 import { openListingDeadline } from './shared/publicSectorListings';
 import { companyFollowMountPlaceholder } from './shared/companyFollowMountPlaceholder';
 import { resolveHubCompanyKey } from './shared/companyFollowIdentity';
@@ -3197,21 +3196,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // Shared active-detail input gate — retired sources, expired rows, fixture
  // seeds, and records outside the visible listing inventory must not enter the
  // validJobs pipeline or leak routes into the active-detail ownership graph.
- let fixtureCount = 0;
- const activeCandidates: NormalizedListingRecord[] = [];
- for (const rawJob of iterateJsonArrayFile(jobsPath)) {
-  const exclusionReason = activeJobDetailInventoryExclusionReason(rawJob);
-  if (exclusionReason === 'fixture') {
-   fixtureCount++;
-   continue;
-  }
-  if (exclusionReason !== null) continue;
-  const normalized = normalizeListingIdentity(rawJob);
-  if (normalized.slug && !takesPublicAdminSlug(normalized)) activeCandidates.push(normalized);
- }
- let validJobs: NormalizedListingRecord[] = dedupeListingInventoryById(
-  activeCandidates.sort(compareActiveJobsByStableOrder),
- );
+ const { jobs, fixtureCount } = selectNormalizedActiveJobDetailRows(iterateJsonArrayFile(jobsPath));
+ let validJobs = jobs as NormalizedListingRecord[];
  if (fixtureCount > 0) {
  console.log(`\x1b[33m[jobs-seo-pages]\x1b[0m Filtered ${fixtureCount} fixture job(s) from input (test/dev seed records)`);
  }
