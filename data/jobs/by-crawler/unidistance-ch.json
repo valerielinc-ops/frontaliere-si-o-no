@@ -1,7 +1,7 @@
 {
   "crawlerKey": "unidistance-ch",
-  "assembledAt": "2026-12-26T22:41:24.596Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-28T10:57:43.448Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "unidistance-ch-a0fe6cb42cc1",
@@ -34,7 +34,7 @@
       "url": "https://fernuni.ch/jobs/mehr/faculty-manager-geschichte-befristet",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:41:15.093Z",
+      "crawledAt": "2026-12-28T10:57:32.815Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:41:15.093Z",
+      "validThrough": "2027-02-07T10:57:32.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://fernuni.ch/jobs/mehr/3-doktorandinnen-in-geschichte",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:41:15.091Z",
+      "crawledAt": "2026-12-28T10:57:32.813Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -189,7 +189,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:41:15.091Z",
+      "validThrough": "2027-03-15T10:57:32.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "url": "https://fernuni.ch/jobs/mehr/lehr-forschungsassistent-staats-verwaltungsrecht",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:41:15.089Z",
+      "crawledAt": "2026-12-28T10:57:32.811Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -289,7 +289,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:41:15.089Z",
+      "validThrough": "2027-03-23T10:57:32.811Z",
       "validThroughSource": "last-observed-window"
     }
   ]
