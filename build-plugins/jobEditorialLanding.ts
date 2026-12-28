@@ -18,7 +18,7 @@ import { schoolCompetitionsLink } from './careerLandingsData';
 import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
 import { PUBLIC_LISTING_MAX_AGE_DAYS, publicListingDeadline, swissDay } from './shared/publicSectorListings';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
-import { SECTOR_MATCHERS } from './jobSectorLanding';
+import { HEALTH_SECTOR_TITLE_MATCHERS } from './shared/healthSectorTitleMatchers';
 import {
  getJobPartTimeLandingSlug,
  isJobPartTimeLandingSlug,
@@ -974,7 +974,7 @@ const CARE_CLUSTER_DEFS: Record<JobCareClusterKey, {
  // free-text descriptions (for example, SAP support notes) and include the
  // established German/French healthcare-assistant titles in the same role
  // pool so they can appear below the nurse results.
- return SECTOR_MATCHERS.oss.test(titleText)
+ return HEALTH_SECTOR_TITLE_MATCHERS.oss.test(titleText)
   || /\b(fachfrau[\s-]+gesundheit|fachmann[\s-]+gesundheit|fachperson(?:en)?[\s-]+gesundheit)\b/i.test(titleText);
  },
  },
@@ -1909,7 +1909,7 @@ const NURSE_ASSISTANT_TITLE_REGEX = /\b(nursing assistant|nurse assistant|nurse 
 
 function isNursesHubNurseTitle(job: JobLike): boolean {
  const title = normalizeSpace(`${job.title || ''}`);
- return !NURSE_ASSISTANT_TITLE_REGEX.test(title) && SECTOR_MATCHERS.infermieri.test(title);
+ return !NURSE_ASSISTANT_TITLE_REGEX.test(title) && HEALTH_SECTOR_TITLE_MATCHERS.infermieri.test(title);
 }
 
 /**
