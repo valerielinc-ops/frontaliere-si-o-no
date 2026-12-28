@@ -15,6 +15,9 @@
  *     module (`ev:startdate` "YYYY-MM-DD[ HH:MM:SS]", `ev:enddate`).
  *     The `<author>` element carries a staff e-mail/phone: never read.
  *
+ * The event page behind an "Anlässe" row adds the time, street and postal
+ * code that the listing lacks (`parseIcmsEventDetail`).
+ *
  * A row/item without a valid start day is skipped and counted, never given a
  * guessed date. Exported pure functions: tests run on fixtures, no network.
  */
@@ -52,6 +55,11 @@ export function parseIcmsTime(raw) {
   return `${String(Number(match[1])).padStart(2, '0')}:${match[2]}`;
 }
 
+/** Today in Switzerland, the calendar the agendas are written in. */
+function zurichToday() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(new Date());
+}
+
 /** "6370 Stans" → "Stans"; trims stray whitespace. */
 function localityName(raw) {
   return cleanEventText(String(raw || '')).replace(/^\d{4,5}\s+/, '').trim();
@@ -83,7 +91,73 @@ const ICMS_EVENT_PATH_BY_SOURCE = Object.freeze({
   'nw-agenda': 'anlaesseaktuelles',
   'ow-agenda': 'anlaesseaktuelles',
   'lu-stadt-agenda': 'sitzung',
+  'chur-agenda': 'anlaesseaktuelles',
+  'herisau-agenda': 'anlaesseaktuelles',
+  'schwyz-agenda': 'anlaesseaktuelles',
 });
+
+/**
+ * Agendas of one municipality. A bare locality there is a place of that
+ * municipality or its canton, never a namesake elsewhere: "Seewen" on
+ * gemeindeschwyz.ch is not Seewen SO, "Rickenbach b. Schwyz" is not
+ * Rickenbach SO. `districts` are the municipality's own villages, listed
+ * under their name instead of the municipality's.
+ */
+const MUNICIPAL_AGENDAS = Object.freeze({
+  'chur-agenda': { comune: 'Chur', districts: ['Haldenstein', 'Maladers', 'Praden', 'Tschiertschen'] },
+  'herisau-agenda': { comune: 'Herisau', districts: [] },
+  'schwyz-agenda': { comune: 'Schwyz', districts: ['Ibach', 'Rickenbach b. Schwyz', 'Seewen', 'Seewen SZ'] },
+});
+
+/** From this many dates on, one title at one venue is a series, not a run of events. */
+const SERIES_MIN_DATES = 4;
+
+// What a municipality files in its agenda without inviting anyone: votes,
+// sessions of its bodies, school holidays, waste collection, closures and
+// cancellations. A collection of art ("Die Sammlung Ulmberg") and a holiday
+// course ("Sportferienkurs") are events: only these exact words are matched.
+const NOT_A_PUBLIC_EVENT_RE = new RegExp([
+  '^(?:abstimmung(?:en)?|wahlen)(?!\\p{L})',
+  '(?<!\\p{L})(?:gemeindeversammlung|einwohnerratssitzung|rechtsberatung)(?!\\p{L})',
+  '(?<!\\p{L})(?:weihnachts|sport|frühlings|sommer|herbst|fasnachts|schul)?ferien$',
+  '(?:papier|karton|grüngut|sperrgut|alteisen|altmetall|kleider)-?sammlung(?!\\p{L})',
+  '(?<!\\p{L})(?:altpapier|christbäume|\\p{L}*abfuhr|recycling)(?!\\p{L})',
+  '(?<!\\p{L})(?:fällt aus|ausfall|abgesagt)(?!\\p{L})',
+].join('|'), 'iu');
+
+/** True when the title of a municipal agenda row names an event people can attend. */
+export function isPublicMunicipalEvent(title) {
+  return !NOT_A_PUBLIC_EVENT_RE.test(String(title || '').normalize('NFC').trim());
+}
+
+function attributeMunicipalLocality(locality, municipality, sourceCanton) {
+  if (municipality.districts.includes(locality)) {
+    return { comune: municipality.comune, comuneMatch: 'exact', canton: sourceCanton };
+  }
+  const { comune, method } = resolveComune({ venue: locality, title: '' }, loadCantonComuni(sourceCanton));
+  return { comune: comune || undefined, comuneMatch: comune ? method : undefined, canton: sourceCanton };
+}
+
+/**
+ * Keep only the next date of a series (same title, same venue). A weekly
+ * meeting listed for a year is one appointment with fifty pages; publishing
+ * it as a range would instead claim that it runs every day of the year.
+ */
+export function keepNextOfSeries(events) {
+  const keyOf = (event) => [event.title, event.venue || ''].join('\u0000');
+  const dates = new Map();
+  for (const event of events) dates.set(keyOf(event), [...(dates.get(keyOf(event)) || []), event.startDate]);
+  const seen = new Set();
+  return [...events]
+    .sort((a, b) => a.startDate.localeCompare(b.startDate))
+    .filter((event) => {
+      const key = keyOf(event);
+      if (dates.get(key).length < SERIES_MIN_DATES) return true;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
 
 /**
  * iCMS exposes event records through `/_rte/anlass/<id>`, but the public
@@ -102,7 +176,8 @@ function canonicalIcmsHref(sourceKey, href, rawId) {
  * @param {string} html
  * @param {{ sourceKey: string, canton: string, origin: string }} source
  */
-export function parseIcmsAnlaesseHtml(html, { sourceKey, canton, origin }) {
+export function parseIcmsAnlaesseHtml(html, { sourceKey, canton, origin, today = zurichToday() }) {
+  const municipality = MUNICIPAL_AGENDAS[sourceKey];
   const dom = new JSDOM(String(html || ''));
   const events = [];
   let skippedNoDate = 0;
@@ -131,6 +206,8 @@ export function parseIcmsAnlaesseHtml(html, { sourceKey, canton, origin }) {
           continue;
         }
         const endDay = validIsoDay(row._datumBis);
+        // A municipal agenda also lists years-old rows and rows that invite nobody.
+        if (municipality && ((endDay || startDate) < today || !isPublicMunicipalEvent(title))) continue;
         const href = nameDom.querySelector('a[href]')?.getAttribute('href') || `/_rte/anlass/${rawId}`;
         const canonicalHref = canonicalIcmsHref(sourceKey, href, rawId);
         const locality = localityName(row._ort || row.ort);
@@ -144,7 +221,9 @@ export function parseIcmsAnlaesseHtml(html, { sourceKey, canton, origin }) {
           ...(endDay && endDay > startDate ? { endDate: endDay } : {}),
           ...(startTime ? { startTime } : {}),
           ...(venueName || locality ? { venue: [venueName, locality].filter(Boolean).join(', ') } : {}),
-          ...attributeLocality(locality || venueName, canton),
+          ...(municipality
+            ? attributeMunicipalLocality(locality, municipality, canton)
+            : attributeLocality(locality || venueName, canton)),
           url: absoluteUrl(canonicalHref, origin),
           ...(locality ? { address: { locality } } : {}),
           ...(organizer ? { organizer: { '@type': 'Organization', name: organizer } } : {}),
@@ -155,7 +234,115 @@ export function parseIcmsAnlaesseHtml(html, { sourceKey, canton, origin }) {
     dom.window.close();
   }
   if (skippedNoDate > 0) console.warn(`[${sourceKey}] skipped ${skippedNoDate} row(s) without a valid _datumVon`);
-  return events;
+  return municipality ? keepNextOfSeries(events) : events;
+}
+
+/**
+ * Facts of one event page (`/anlaesseaktuelles/<id>`). The platform prints
+ * them in one block, one per line: venue, street (optional), "6430 Schwyz",
+ * "14. Jan. 2027, 19.00 Uhr - 21.00 Uhr". The contact person has a block of
+ * its own (`<address>`), which is never read.
+ *
+ * `description` is the organizer's text. The caller asks for it only where
+ * the site allows it, and it goes to the private rewrite input, never to git.
+ * @returns {{ startTime?: string, street?: string, postalCode?: string, locality?: string, description?: string } | null}
+ */
+export function parseIcmsEventDetail(html, { text = false } = {}) {
+  const dom = new JSDOM(String(html || ''));
+  try {
+    const doc = dom.window.document;
+    const lead = doc.querySelector('.icms-lead-container');
+    if (!lead) return null;
+    for (const br of lead.querySelectorAll('br')) br.replaceWith('\n');
+    const lines = lead.textContent.split('\n').map((line) => cleanEventText(line)).filter(Boolean);
+    const placeIndex = lines.findIndex((line) => /^\d{4}\s+\p{L}/u.test(line));
+    const [, postalCode, locality] = /^(\d{4})\s+(.+)$/u.exec(lines[placeIndex] || '') || [];
+    const street = placeIndex >= 2 && !/@|\d{5,}/.test(lines[placeIndex - 1]) ? lines[placeIndex - 1] : undefined;
+    const clock = lines.map((line) => /\b\d{4},\s*(\d{1,2}[.:]\d{2})\s*Uhr/u.exec(line)?.[1]).find(Boolean);
+    const startTime = parseIcmsTime(clock);
+    const description = text
+      ? cleanEventText([...doc.querySelectorAll('.icms-text-container > .icms-wysiwyg')].map((el) => el.innerHTML).join(' '))
+        .replace(/[\w.+-]+@[\w.-]+\.\w+/gu, '')
+        .replace(/(?:\+41|\b0)[\s\d/()-]{8,}\d/gu, '')
+        .replace(/\s{2,}/gu, ' ')
+        .trim()
+      : '';
+    return {
+      ...(startTime && startTime !== '00:00' ? { startTime } : {}),
+      ...(street ? { street } : {}),
+      ...(postalCode ? { postalCode, locality } : {}),
+      ...(description ? { description } : {}),
+    };
+  } finally {
+    dom.window.close();
+  }
+}
+
+/** The listing's own values win; the event page only fills what the listing lacks. */
+function withDetail(event, { startTime, street, postalCode, locality, description }) {
+  const address = {
+    ...(street ? { street } : {}),
+    ...(postalCode ? { postalCode } : {}),
+    ...(event.address?.locality || locality ? { locality: event.address?.locality || locality } : {}),
+  };
+  return {
+    ...event,
+    ...(event.startTime || !startTime ? {} : { startTime }),
+    ...(Object.keys(address).length ? { address } : {}),
+    ...(description ? { description } : {}),
+  };
+}
+
+/** Consecutive unreadable event pages after which the rest waits for the next run. */
+const MAX_CONSECUTIVE_DETAIL_FAILURES = 3;
+
+/**
+ * Add the event-page facts to a listing. A page is read once: `readIds` (the
+ * source's checkpoint) names the pages already read, and their facts are
+ * carried over from the previous slice, because the fresh row replaces it.
+ * Unread events are read nearest first, at most `limit` per run; the rest
+ * waits for the next runs. A page that cannot be read leaves the listing row
+ * as it is and is tried again.
+ * @returns the rows, and the ids whose page is read by now
+ */
+export async function addIcmsEventDetails(events, {
+  sourceKey, previousEvents = [], readIds = [], fetchHtml, text = false, limit = 150, delayMs = 600, today = zurichToday(),
+}) {
+  const previousById = new Map(previousEvents.map((event) => [event.id, event]));
+  const known = new Set(readIds);
+  const isRead = (event) => known.has(event.id) && previousById.has(event.id);
+  const queue = events
+    .filter((event) => event.url && !isRead(event) && (event.endDate || event.startDate) >= today)
+    .sort((a, b) => a.startDate.localeCompare(b.startDate))
+    .slice(0, limit);
+  const details = new Map();
+  let failures = 0;
+  let consecutiveFailures = 0;
+  for (const event of queue) {
+    const html = await fetchHtml(event.url);
+    const detail = html ? parseIcmsEventDetail(html, { text }) : null;
+    if (detail) {
+      details.set(event.id, detail);
+      consecutiveFailures = 0;
+    } else {
+      failures += 1;
+      consecutiveFailures += 1;
+      if (consecutiveFailures >= MAX_CONSECUTIVE_DETAIL_FAILURES) break;
+    }
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+  }
+  console.log(`[${sourceKey}] event pages: ${details.size} read, ${failures} unreadable, ${events.filter(isRead).length} known`);
+  const rows = events.map((event) => {
+    if (details.has(event.id)) return withDetail(event, details.get(event.id));
+    if (!isRead(event)) return event;
+    const { startTime, address, sourceDescriptionHash } = previousById.get(event.id);
+    // The hash ties the row to the description written from its source text.
+    return {
+      ...withDetail(event, { startTime, ...address }),
+      ...(sourceDescriptionHash ? { sourceDescriptionHash } : {}),
+    };
+  });
+  return { events: rows, readIds: rows.filter((event) => details.has(event.id) || isRead(event)).map((event) => event.id) };
 }
 
 function textOf(value) {

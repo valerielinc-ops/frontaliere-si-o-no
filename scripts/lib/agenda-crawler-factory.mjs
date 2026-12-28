@@ -239,6 +239,8 @@ export function createAgendaCrawler(config) {
       try {
         parsed = (await parseDayHtml(html, i)) || [];
       } catch (err) {
+        // A parser may fetch event pages itself: a refusal there ends the run too.
+        if (err instanceof AgendaAccessBlockedError) throw err;
         console.error(`[${sourceKey}] parseDayHtml threw on iteration ${i}: ${err?.message || err}`);
         parsed = [];
       }
