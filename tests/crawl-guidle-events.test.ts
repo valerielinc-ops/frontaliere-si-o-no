@@ -856,3 +856,31 @@ describe('mapGuidleEvent', () => {
     expect(event.category).toBe('Event');
   });
 });
+
+describe('Guidle long source text mapping', () => {
+  it('carries the detail description beside the event for the private rewrite path', () => {
+    const longDescription = 'An invented event description explains the guided activity and the indoor setting.';
+    const startDate = new Date(Date.now() + 3600_000).toISOString();
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: 'Invented indoor workshop',
+      description: 'A short invented summary.',
+      startDate,
+      location: {
+        '@type': 'Place',
+        name: 'Example Hall',
+        address: { '@type': 'PostalAddress', addressLocality: 'Locarno', addressRegion: 'CH-TI' },
+      },
+    };
+    const html = `<html><head><script type="application/ld+json">${JSON.stringify(jsonLd)}</script></head><body><div itemprop="description">${longDescription}</div></body></html>`;
+    const localeData = mapDetailPageToLocaleData(html, 'it', 'https://example.test/event/ef1/');
+    const mapped = mapGuidleEvent('ef1-invented-workshop', {
+      it: { ...localeData, url: 'https://example.test/event/ef1/' },
+    });
+
+    expect(localeData.longDescription).toBe(longDescription);
+    expect(mapped?.longDescription.descriptionByLocale.it).toBe(longDescription);
+    expect(mapped?.event).not.toHaveProperty('longDescription');
+  });
+});
