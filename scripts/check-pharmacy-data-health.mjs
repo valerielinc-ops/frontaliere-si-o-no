@@ -12,7 +12,8 @@ import { realpathSync } from 'node:fs';
  *   2. FRESCHEZZA  — età di `_fetchedAt` di ogni dataset contro il suo SLA:
  *                    l'anagrafica è a bassa volatilità (SLA mensile, policy →
  *                    "SLA di aggiornamento"), i turni contro il
- *                    `fetchFrequency` ISO-8601 dichiarato nel registry.
+ *                    `fetchFrequency` ISO-8601 dichiarato nel registry, con un
+ *                    limite di 36 ore per segnalare un feed fermo.
  *   3. ERRORI FETCH— `_errors[]` che l'importer lascia nel dataset: oggi
  *                    `scripts/import-pharmacies-ticino.mjs` li scrive e
  *                    nessuno li rilegge mai.
@@ -54,10 +55,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
  */
 export const DEFAULT_ANAGRAFICA_MAX_AGE_HOURS = 35 * 24;
 /**
- * Per i turni lo SLA è il `fetchFrequency` del registry, moltiplicato per questa
- * tolleranza: un solo fetch saltato è rumore, due consecutivi sono un guasto.
+ * La cadenza del registry ammette un fetch saltato solo entro il limite
+ * operativo di freschezza dei turni.
  */
 export const DUTIES_SLA_TOLERANCE = 2;
+export const DUTIES_MAX_AGE_HOURS = 36;
 
 /**
  * The border directory has four policy jurisdictions but its source registry
@@ -207,6 +209,9 @@ export function evaluateFreshness(registry, datasets, duties, nowMs, anagraficaM
     }
     const ageHours = (nowMs - parsed) / 3600e3;
     const stale = maxAgeHours !== null && ageHours > maxAgeHours;
+    const reason = kind === 'turni'
+      ? `età ${ageHours.toFixed(1)}h oltre lo SLA di ${maxAgeHours}h`
+      : `età ${Math.round(ageHours / 24)}g oltre lo SLA di ${Math.round(maxAgeHours / 24)}g`;
     entries.push({
       key,
       kind,
@@ -214,14 +219,15 @@ export function evaluateFreshness(registry, datasets, duties, nowMs, anagraficaM
       ageHours: Math.round(ageHours * 10) / 10,
       maxAgeHours,
       stale,
-      reason: stale ? `età ${Math.round(ageHours / 24)}g oltre lo SLA di ${Math.round(maxAgeHours / 24)}g` : null,
+      reason: stale ? reason : null,
     });
   };
 
   for (const key of Object.keys(datasets ?? {})) push(key, 'anagrafica', datasets[key], anagraficaMaxAgeHours);
   for (const key of Object.keys(duties ?? {})) {
     const slaMs = parseIsoDurationMs(sources?.[key]?.fetchFrequency);
-    push(key, 'turni', duties[key], slaMs === null ? null : (slaMs * DUTIES_SLA_TOLERANCE) / 3600e3);
+    const configuredHours = slaMs === null ? DUTIES_MAX_AGE_HOURS : (slaMs * DUTIES_SLA_TOLERANCE) / 3600e3;
+    push(key, 'turni', duties[key], Math.min(configuredHours, DUTIES_MAX_AGE_HOURS));
   }
   return { entries };
 }
@@ -869,8 +875,11 @@ export function formatReport(report) {
     lines.push(`  • ${e.key} [${e.status}] — ${e.pharmacyCount} farmacie in ${e.cityCount} città (${e.regionsConfigured} regioni configurate), turni: ${e.hasDuties ? e.dutyCount : 'assenti'}`);
   }
   for (const f of report.freshness.entries) {
-    const age = f.ageHours === null ? '?' : `${Math.round(f.ageHours / 24)}g`;
-    lines.push(`Freschezza ${f.kind}/${f.key}: ${age} (SLA ${f.maxAgeHours === null ? 'non dichiarato' : `${Math.round(f.maxAgeHours / 24)}g`})${f.stale ? ' ⚠️ STALE' : ''}`);
+    const inHours = f.kind === 'turni';
+    const formatAge = (hours) => inHours ? `${hours}h` : `${Math.round(hours / 24)}g`;
+    const age = f.ageHours === null ? '?' : formatAge(f.ageHours);
+    const sla = f.maxAgeHours === null ? 'non dichiarato' : formatAge(f.maxAgeHours);
+    lines.push(`Freschezza ${f.kind}/${f.key}: ${age} (SLA ${sla})${f.stale ? ' ⚠️ STALE' : ''}`);
   }
   lines.push(`Errori di fetch: ${report.fetchErrors.reduce((n, e) => n + e.count, 0)}`);
   for (const error of report.fetchErrors) lines.push(`  • ${formatFetchErrorProblem(error, `${error.kind} ${error.key}`)}`);

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { assertEventDataGitSize, serializeEventRewriteArchive } from './lib/event-data-json.mjs';
 
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import os from 'node:os';
@@ -349,7 +350,6 @@ function normalizeModelResult(result) {
 }
 
 function writeCache(cachePath, cache) {
-  mkdirSync(path.dirname(cachePath), { recursive: true });
   const tempPath = `${cachePath}.tmp-${process.pid}`;
   const orderedEntries = Object.fromEntries(Object.entries(cache.entries || {}).sort(([left], [right]) => left.localeCompare(right)));
   const orderedRejections = Object.fromEntries(Object.entries(cache.rejections || {}).sort(([left], [right]) => left.localeCompare(right)));
@@ -363,7 +363,10 @@ function writeCache(cachePath, cache) {
     entries: orderedEntries,
     rejections: orderedRejections,
   };
-  writeFileSync(tempPath, `${JSON.stringify(output, null, 2)}\n`, { mode: 0o600 });
+  const json = serializeEventRewriteArchive(output);
+  assertEventDataGitSize(json, 'events-description-rewrites.json');
+  mkdirSync(path.dirname(cachePath), { recursive: true });
+  writeFileSync(tempPath, json, { mode: 0o600 });
   renameSync(tempPath, cachePath);
   return output;
 }

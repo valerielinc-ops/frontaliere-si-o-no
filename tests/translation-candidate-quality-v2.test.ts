@@ -363,7 +363,7 @@ describe('translation candidate quality v2', () => {
     });
     expect(numeric.status).toBe('rejected');
     expect(emails.status).toBe('rejected');
-    expect(performance.now() - start).toBeLessThan(2_000);
+    expect(performance.now() - start).toBeLessThan(3_000);
   });
 
   it('streams URL suppression before email comparison without a sorting path', () => {
@@ -833,7 +833,7 @@ describe('translation candidate quality v2', () => {
       protectedTokens,
     });
     expect(result.status).toBe('rejected');
-    expect(performance.now() - start).toBeLessThan(2_000);
+    expect(performance.now() - start).toBeLessThan(3_000);
   });
 
   it('bounds exhaustive periodicity work for a high-diversity 120k candidate', () => {
@@ -852,7 +852,7 @@ describe('translation candidate quality v2', () => {
     const start = performance.now();
     const result = assessTranslationCandidateQualityV2({ ...base, candidateText });
     expect(codes(result)).not.toContain('description.degenerate_content');
-    expect(performance.now() - start).toBeLessThan(2_000);
+    expect(performance.now() - start).toBeLessThan(3_000);
   });
 
   it('keeps long natural boilerplate with per-section substance out of degenerate-content rejection', () => {

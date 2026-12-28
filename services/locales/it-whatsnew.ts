@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31050.title': 'Feste e tradizioni del Ticino',
+  'whatsNew.v31050.festivals.title': 'Cinque guide nell’agenda del Ticino',
+  'whatsNew.v31050.festivals.desc': 'Consulta le guide alla Fiera di San Martino, alla Sagra dell’Uva, alle castagnate, ai mercatini di Natale e al Locarno Film Festival.',
   'whatsNew.v31042.title': "Comparatore casse malati",
   'whatsNew.v31042.healthPremiums.title': "Premi LAMal per residenti in Italia",
   'whatsNew.v31042.healthPremiums.desc': "Premi LAMal in Italia per anno e copertura infortuni, con importi mensili e annui.",

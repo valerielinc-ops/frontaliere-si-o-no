@@ -92,7 +92,12 @@ import {
   withEventPriceSource,
 } from './lib/events-utils.mjs';
 import { CHECKPOINT_DIR, loadCursor, saveCursor, loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
-import { sanitizeEventForPublication, stripDescriptionTranslationCache } from './lib/event-description-policy.mjs';
+import {
+  loadEventDescriptionRewriteCache,
+  sanitizeEventForPublication,
+  stripDescriptionTranslationCache,
+} from './lib/event-description-policy.mjs';
+import { pickSourceText } from './lib/event-source-text.mjs';
 import { fetchEventBookingPrice, sameVenue, supportedEventBookingUrl } from './lib/event-booking-price.mjs';
 import { parseJsonLdText } from './lib/json-ld-text.mjs';
 import {
@@ -118,6 +123,7 @@ import {
   firstEventImageUrl,
   firstEventImageUrlFromHtml,
   fillEventPeopleDefaults,
+  withoutFalseEventPerformers,
   hasCompleteEventPeopleUrls,
   mergeEventOfferMetadata,
   mergeEventPeopleUrls,
@@ -405,6 +411,21 @@ const REPLACEMENT_CHARACTER = '\uFFFD';
 function cleanSourceField(value) {
   const cleaned = cleanText(value);
   return cleaned && !cleaned.includes(REPLACEMENT_CHARACTER) ? cleaned : undefined;
+}
+
+function combineLongDescription(leadValue, contentValue) {
+  const lead = cleanSourceField(leadValue);
+  const content = cleanSourceField(contentValue);
+  if (!lead) return content;
+  if (!content) return lead;
+
+  const normalizedLead = lead.replace(/\s+/gu, ' ').trim();
+  const normalizedContent = content.replace(/\s+/gu, ' ').trim();
+  const contentPrefix = normalizedContent.slice(0, normalizedLead.length);
+  const samePrefix = contentPrefix.toLocaleLowerCase('und') === normalizedLead.toLocaleLowerCase('und');
+  const nextCharacter = normalizedContent.charAt(normalizedLead.length);
+  if (samePrefix && (!nextCharacter || /[\s.,;:!?…–—-]/u.test(nextCharacter))) return normalizedContent;
+  return `${normalizedLead} ${normalizedContent}`;
 }
 
 function extractGeo(hit) {
@@ -728,22 +749,31 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
 
   const titleByLocale = {};
   const descriptionByLocale = {};
+  const longDescriptionByLocale = {};
   for (const locale of LOCALES) {
     const hit = perLocaleHits[locale];
     if (!hit) continue;
     const title = cleanSourceField(hit.title);
     if (title) titleByLocale[locale] = title;
-    const desc = cleanSourceField(hit.leadText) || cleanSourceField(hit.content);
+    const leadText = cleanSourceField(hit.leadText);
+    const desc = leadText || cleanSourceField(hit.content);
     if (desc) descriptionByLocale[locale] = desc;
+    const longDescription = combineLongDescription(leadText, hit.content);
+    if (longDescription) longDescriptionByLocale[locale] = longDescription;
   }
   const title = titleByLocale.it || titleByLocale.en || titleByLocale.de || titleByLocale.fr;
   if (!title) return null;
   const description = descriptionByLocale.it || descriptionByLocale.en || descriptionByLocale.de || descriptionByLocale.fr;
+  const longDescription = longDescriptionByLocale.it
+    || longDescriptionByLocale.en
+    || longDescriptionByLocale.de
+    || longDescriptionByLocale.fr;
 
   const rawUrl = detailUrl
     || `${SITE_ORIGIN}/${LOCALE_URL_PREFIX[primaryLocale]}${String(primary.url || '').startsWith('/') ? primary.url : `/${primary.url || ''}`}`;
   const indexedPeople = extractEventPeopleFromText(
     LOCALES.flatMap((locale) => [perLocaleHits[locale]?.content, perLocaleHits[locale]?.leadText]).filter(Boolean).join('. '),
+    { includePerformer: 'explicit' },
   );
   const indexedTitlePeople = LOCALES
     .map((locale) => extractEventPeopleFromTitle(perLocaleHits[locale]?.title, {
@@ -751,7 +781,7 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
         || (detailLd?.['@type'] === 'MusicEvent' ? 'MusicEvent' : humanizeCategory(detailLd?.['@type'])),
     }).performer)
     .find(Boolean);
-  const detailPeopleFromHtml = extractEventPeopleFromText(detailHtml);
+  const detailPeopleFromHtml = extractEventPeopleFromText(detailHtml, { includePerformer: 'explicit' });
   const sourcePeople = {
     organizer: detailPeople?.organizer || detailPeopleFromHtml.organizer || indexedPeople.organizer,
     performer: detailPeople?.performer || detailPeopleFromHtml.performer || indexedPeople.performer || indexedTitlePeople,
@@ -761,7 +791,7 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
     || (detailContactName
       ? normalizeEventPeople({ '@type': 'Organization', name: detailContactName }, detailUrl || SITE_ORIGIN)
       : undefined);
-  const performer = normalizeEventPeople(detailLd?.performer, detailUrl || SITE_ORIGIN)
+  const sourcePerformer = normalizeEventPeople(detailLd?.performer, detailUrl || SITE_ORIGIN)
     || normalizeEventPeople(sourcePeople.performer, SITE_ORIGIN);
   const ldAddress = extractAddress(detailLd);
   const htmlAddress = extractDetailAddress(detailHtml);
@@ -774,6 +804,11 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
         region: cleanSourceField(ldAddress?.region || htmlAddress?.region || detailAddress?.region),
       }
     : undefined;
+  const venue = extractVenue(detailLd, primary.place);
+  const { performer } = withoutFalseEventPerformers(
+    { performer: sourcePerformer, venue, address, placeName: primary.place },
+    SOURCE,
+  );
   const imageSourceUrl =
     LOCALES.map((locale) => firstEventImageUrl(perLocaleHits[locale]?.image, SITE_ORIGIN)).find(Boolean)
     || firstEventImageUrl(detailLd?.image, detailUrl || SITE_ORIGIN)
@@ -815,7 +850,7 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
       endDate: dateInfo.endDate,
       startTime: dateInfo.startTime,
       category: humanizeCategory(detailLd?.['@type']) || 'Event',
-      venue: extractVenue(detailLd, primary.place),
+      venue,
       comune: undefined,
       canton: '',
       url: rawUrl,
@@ -830,6 +865,10 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
     }, SOURCE),
     imageSourceUrl,
     place: primary.place || undefined,
+    longDescription: {
+      description: longDescription || undefined,
+      descriptionByLocale: Object.keys(longDescriptionByLocale).length ? longDescriptionByLocale : undefined,
+    },
   };
 }
 
@@ -853,6 +892,7 @@ export async function fetchDetailEnrichment(perLocaleHits, {
   let requests = 0;
   const sourcePeople = extractEventPeopleFromText(
     LOCALES.flatMap((locale) => [perLocaleHits[locale]?.content, perLocaleHits[locale]?.leadText]).filter(Boolean).join('. '),
+    { includePerformer: 'explicit' },
   );
   const sourceTitlePeople = LOCALES
     .map((locale) => extractEventPeopleFromTitle(perLocaleHits[locale]?.title, {
@@ -877,7 +917,7 @@ export async function fetchDetailEnrichment(perLocaleHits, {
     const candidatePrice = extractPrice(ld, html, url);
     const candidateContactName = extractDetailContactName(html);
     const candidateImageSourceUrl = firstEventImageUrlFromHtml(html, url);
-    const candidatePeople = extractEventPeopleFromText(html);
+    const candidatePeople = extractEventPeopleFromText(html, { includePerformer: 'explicit' });
     const hasHtmlMetadata = Boolean(
       candidateAddress
       || candidatePrice
@@ -1039,6 +1079,9 @@ export function commitMySwitzerlandBatch({
 
 async function main() {
   const { dryRun, limit, ids } = parseMySwitzerlandArgs(process.argv.slice(2));
+  const descriptionRewriteCache = loadEventDescriptionRewriteCache(
+    path.join(EVENTS_SLICE_DIR, '..', 'events-description-rewrites.json'),
+  );
   const crawledAt = new Date().toISOString();
   const deadline = Date.now() + RUN_BUDGET_MS;
   const slicePath = path.join(EVENTS_SLICE_DIR, `${SOURCE.key}.json`);
@@ -1089,7 +1132,16 @@ async function main() {
   const prepareEvent = async (rec, enrichment) => {
     const mapped = mapEventRecord(rec.objectID, rec.perLocaleHits, enrichment || {});
     if (!mapped) return null;
-    const { event, imageSourceUrl, place } = mapped;
+    const { event, imageSourceUrl, longDescription, place } = mapped;
+    const selectedSourceText = pickSourceText({
+      id: event.id,
+      short: { description: event.description, descriptionByLocale: event.descriptionByLocale },
+      long: longDescription,
+      cache: descriptionRewriteCache,
+      event,
+    });
+    event.description = selectedSourceText.description;
+    event.descriptionByLocale = selectedSourceText.descriptionByLocale;
     // #3739: myswitzerland's own JSON-LD ships a clean 2-letter canton code
     // as `location.address.addressRegion` (e.g. "SZ") — pass it as the
     // high-confidence cantonHint instead of relying solely on venue/title

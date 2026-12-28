@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -72,7 +72,23 @@ describe('event description assembly boundary', () => {
       expect(byId.get(pendingEvent.id)?.description).toBeUndefined();
       expect(byId.get(pendingEvent.id)?.descriptionByLocale).toBeUndefined();
       expect(byId.get(pendingEvent.id)?.sourceDescriptionHash).toBe(pendingHash);
-      const publicDataset = JSON.parse(readFileSync(path.join(root, 'public', 'data', 'events.json'), 'utf8'));
+      const publicPath = path.join(root, 'public', 'data', 'events.json');
+      const before = readFileSync(datasetPath, 'utf8');
+      expect(readFileSync(publicPath, 'utf8')).toBe(before);
+      const byteLength = Buffer.byteLength;
+      const measure = vi.spyOn(Buffer, 'byteLength').mockImplementation((value, encoding) => (
+        typeof value === 'string' && value.startsWith('{\n  "schemaVersion"') && value.includes('"totalEvents"')
+          ? 95_000_001
+          : byteLength(value, encoding)
+      ));
+      try {
+        expect(() => assemble({ sliceDir, datasetPath, rewriteCachePath: cachePath })).toThrow('95 MB');
+      } finally {
+        measure.mockRestore();
+      }
+      expect(readFileSync(datasetPath, 'utf8')).toBe(before);
+      expect(readFileSync(publicPath, 'utf8')).toBe(before);
+      const publicDataset = JSON.parse(before);
       expect(publicDataset.events.find((event: any) => event.id === pendingEvent.id)?.description).toBeUndefined();
     } finally {
       rmSync(root, { recursive: true, force: true });

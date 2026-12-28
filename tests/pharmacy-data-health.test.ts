@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parse } from 'yaml';
 import {
   BORDER_SLA_TOLERANCE,
   DEFAULT_ANAGRAFICA_MAX_AGE_HOURS,
@@ -115,11 +116,32 @@ describe('evaluateFreshness', () => {
     expect(stale.entries[0].maxAgeHours).toBe(DEFAULT_ANAGRAFICA_MAX_AGE_HOURS);
   });
 
-  it('holds duties to fetchFrequency × tolerance', () => {
-    const ok = evaluateFreshness(registry, {}, { ticino: { _fetchedAt: iso(1), duties: [] } }, NOW);
-    expect(ok.entries[0]).toMatchObject({ kind: 'turni', stale: false });
-    const late = evaluateFreshness(registry, {}, { ticino: { _fetchedAt: iso(3), duties: [] } }, NOW);
-    expect(late.entries[0].stale).toBe(true);
+  it.each([
+    { ageHours: 24, healthy: true },
+    { ageHours: 36, healthy: true },
+    { ageHours: 37, healthy: false },
+  ])('verdict is healthy=$healthy for a daily duty feed aged $ageHours hours', ({ ageHours, healthy }) => {
+    const fetchedAt = new Date(NOW - ageHours * 3600e3).toISOString();
+    const report = buildReport({
+      registry,
+      duties: { ticino: { _fetchedAt: fetchedAt, duties: [] } },
+      nowMs: NOW,
+    });
+    expect(report.healthy).toBe(healthy);
+    expect(report.freshness.entries[0]).toMatchObject({ kind: 'turni', maxAgeHours: 36, stale: !healthy });
+    if (!healthy) {
+      expect(report.problems).toContain('dataset turni ticino stale: età 37.0h oltre lo SLA di 36h');
+    }
+  });
+
+  it('keeps a shorter registry SLA and caps a feed with no declared frequency', () => {
+    const fetchedAt = new Date(NOW - 37 * 3600e3).toISOString();
+    const docs = { fast: { _fetchedAt: fetchedAt }, unknown: { _fetchedAt: fetchedAt } };
+    const { entries } = evaluateFreshness({ sources: { fast: { fetchFrequency: 'PT6H' } } }, {}, docs, NOW);
+    expect(entries).toMatchObject([
+      { key: 'fast', maxAgeHours: 12, stale: true },
+      { key: 'unknown', maxAgeHours: 36, stale: true },
+    ]);
   });
 
   it('flags a missing or unparsable _fetchedAt as stale', () => {
@@ -746,5 +768,22 @@ describe('recovery issue lifecycle', () => {
     const cleanStep = workflow.slice(workflow.indexOf('Resolve issue on clean dashboard'));
     expect(cleanStep).toContain('--title "[pharmacy-data-health] dato farmacie degradato');
     expect(cleanStep).toContain('--title "Workflow Failure: ${{ github.workflow }}"');
+  });
+});
+
+describe('manual health monitor dry run', () => {
+  it('runs the reader with read-only permissions and separates all issue writes into the schedule', () => {
+    const { jobs } = parse(readFileSync(PHARMACY_WORKFLOW, 'utf8'));
+    const dryRun = jobs['dry-run'];
+    expect(jobs.check.if).toBe("github.event_name == 'schedule'");
+    expect(jobs.check.permissions.issues).toBe('write');
+    expect(dryRun.if).toBe("github.event_name == 'workflow_dispatch'");
+    expect(dryRun.permissions).toEqual({ contents: 'read' });
+    expect(dryRun.steps[0].with['persist-credentials']).toBe(false);
+    const scripts = dryRun.steps.flatMap((step: { run?: string }) => step.run ? [step.run] : []);
+    expect(scripts).toHaveLength(1);
+    expect(scripts[0]).toContain('node scripts/check-pharmacy-data-health.mjs');
+    expect(scripts[0]).not.toMatch(/github-issue-creator|gh |git push|GH_TOKEN/);
+    expect(dryRun.steps.at(-1).with.name).toBe('pharmacy-data-health-dry-run');
   });
 });
