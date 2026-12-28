@@ -125,6 +125,14 @@ export interface FeaturedJob {
   readonly url: string | null;
 }
 
+export interface ProfessionEmployerEvidence {
+  readonly name: string;
+  readonly companyKey: string | null;
+  readonly city: string | null;
+  readonly count: number;
+  readonly source: 'active' | 'recently-expired';
+}
+
 export interface ProfessionJobsSnapshot {
   /** Live count of matching jobs in the dataset (all-time, no age filter). */
   readonly liveCount: number;
@@ -144,6 +152,8 @@ export interface ProfessionJobsSnapshot {
   readonly jobs?: readonly FeaturedJob[];
   /** Top 6 employers by job count for this profession. */
   readonly topEmployers: ReadonlyArray<{ name: string; count: number }>;
+  /** Company and municipality evidence taken from one matching listing per row. */
+  readonly employerEvidence?: ReadonlyArray<ProfessionEmployerEvidence>;
   /** City snapshots only: matches the canton family does not count in the city's canton. */
   readonly outsideCantonCount?: number;
   /** City snapshots of city-only professions: matches in the city's canton. */
@@ -454,6 +464,130 @@ function toFeatured(job: JobRecord, now: number): FeaturedJob | null {
   };
 }
 
+function employerEvidenceKey(row: Pick<ProfessionEmployerEvidence, 'name' | 'companyKey'>): string {
+  return (row.companyKey?.trim() || row.name.trim()).normalize('NFC').toLowerCase();
+}
+
+function stableTextCompare(a: string, b: string): number {
+  const left = a.normalize('NFC').toLowerCase();
+  const right = b.normalize('NFC').toLowerCase();
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function listingIdentity(job: JobRecord): string {
+  const id = job.id?.trim();
+  if (id) return `id:${id}`;
+  const sourceIdentity = job.sourceIdentity?.trim();
+  if (sourceIdentity) return `source:${sourceIdentity}`;
+  const route = job.url?.trim() || job.sourceUrl?.trim() || job.slug?.trim();
+  return route ? `route:${route}` : '';
+}
+
+function stableListingCompareKey(job: JobRecord): string {
+  return [
+    listingIdentity(job),
+    job.title ?? '',
+    job.companyKey ?? '',
+    job.company ?? '',
+    job.addressLocality ?? '',
+    job.location ?? '',
+    job.slug ?? '',
+  ].join('\u0000');
+}
+
+function summarizeEmployerListings(
+  jobs: readonly JobRecord[],
+  source: ProfessionEmployerEvidence['source'],
+  timestampFor: (job: JobRecord) => number,
+): ProfessionEmployerEvidence[] {
+  // One employer may have active posts in several municipalities. Keep one
+  // display row and take its city from that employer's newest listing with a
+  // resolved municipality; an equal/missing publication date breaks ties by
+  // municipality name so input order never changes the displayed pair.
+  const seenListings = new Set<string>();
+  const groups = new Map<string, {
+    name: string;
+    companyKey: string | null;
+    city: string | null;
+    cityTimestamp: number;
+    count: number;
+  }>();
+
+  const orderedJobs = [...jobs].sort((a, b) => {
+    const byTimestamp = timestampFor(b) - timestampFor(a);
+    return byTimestamp || stableTextCompare(stableListingCompareKey(a), stableListingCompareKey(b));
+  });
+  for (const job of orderedJobs) {
+    const listingKey = listingIdentity(job);
+    if (listingKey && seenListings.has(listingKey)) continue;
+    if (listingKey) seenListings.add(listingKey);
+
+    const name = job.company?.trim() ?? '';
+    if (!name) continue;
+    // `resolveJobCanton` files a listing without geography under Ticino. That
+    // default is no evidence that the employer hires there.
+    if (!resolveKnownJobCanton(job)) continue;
+    const companyKey = job.companyKey?.trim() || null;
+    const key = (companyKey ?? name).normalize('NFC').toLowerCase();
+    const timestamp = timestampFor(job);
+    const municipality = resolveJobMunicipality(job);
+    const city = municipality?.display ?? null;
+    let group = groups.get(key);
+    if (!group) {
+      group = { name, companyKey, city, cityTimestamp: city ? timestamp : 0, count: 0 };
+      groups.set(key, group);
+    } else {
+      if (stableTextCompare(name, group.name) < 0) group.name = name;
+      if (!group.companyKey && companyKey) group.companyKey = companyKey;
+      const cityIsBetter = city && (
+        !group.city
+        || timestamp > group.cityTimestamp
+        || (timestamp === group.cityTimestamp && stableTextCompare(city, group.city) < 0)
+      );
+      if (cityIsBetter) {
+        group.city = city;
+        group.cityTimestamp = timestamp;
+      }
+    }
+    group.count += 1;
+  }
+
+  return [...groups.values()]
+    .map(({ name, companyKey, city, count }) => ({ name, companyKey, city, count, source }))
+    .sort((a, b) => b.count - a.count || stableTextCompare(a.name, b.name));
+}
+
+function isAdjacentDistinctTitle(id: ProfessionId, title: string): boolean {
+  if (id !== 'autista') return false;
+  return /\b(?:maestr(?:o\/a|o|a)\s+conducente|rull(?:o|ista))\b/iu.test(title.normalize('NFC'));
+}
+
+function stableJobCompareKey(job: JobRecord): string {
+  return (job.id?.trim() || job.slug?.trim() || job.title?.trim() || '').normalize('NFC').toLowerCase();
+}
+
+/** Current evidence wins; recent archive evidence only fills unused slots. */
+export function selectProfessionEmployerEvidence(
+  active: readonly ProfessionEmployerEvidence[],
+  recentlyExpired: readonly ProfessionEmployerEvidence[],
+  limit = 5,
+): ProfessionEmployerEvidence[] {
+  if (limit <= 0) return [];
+  const chosen: ProfessionEmployerEvidence[] = [];
+  const seenKeys = new Set<string>();
+  const seenNames = new Set<string>();
+  for (const row of [...active, ...recentlyExpired]) {
+    const key = employerEvidenceKey(row);
+    const nameKey = row.name.normalize('NFC').toLowerCase();
+    if (!key || seenKeys.has(key) || seenNames.has(nameKey)) continue;
+    seenKeys.add(key);
+    seenNames.add(nameKey);
+    chosen.push(row);
+    if (chosen.length >= limit) break;
+  }
+  return chosen;
+}
+
 function buildSnapshotForProfession(
   jobs: readonly JobRecord[],
   matcher: ProfessionMatcher,
@@ -487,16 +621,22 @@ function buildSnapshotForProfession(
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6)
     .map(([name, count]) => ({ name, count }));
+  const employerEvidence = summarizeEmployerListings(matches, 'active', (job) =>
+    firstParsableMs(resolveReportedPostingDate(job, new Date(now))),
+  );
 
   // Featured: top 3 — prefer `featured: true`, then freshest postedDate.
   // Sort raw matches first so we can read the `featured` flag without losing it.
   const sortedMatches = [...matches].sort((a, b) => {
+    const aAdjacent = matcher === PROFESSION_MATCHERS.autista && isAdjacentDistinctTitle('autista', a.title ?? '');
+    const bAdjacent = matcher === PROFESSION_MATCHERS.autista && isAdjacentDistinctTitle('autista', b.title ?? '');
+    if (aAdjacent !== bAdjacent) return aAdjacent ? 1 : -1;
     const aFeat = a.featured ? 1 : 0;
     const bFeat = b.featured ? 1 : 0;
     if (aFeat !== bFeat) return bFeat - aFeat;
     const aTs = firstParsableMs(resolveReportedPostingDate(a, new Date(now)));
     const bTs = firstParsableMs(resolveReportedPostingDate(b, new Date(now)));
-    return bTs - aTs;
+    return bTs - aTs || stableTextCompare(stableJobCompareKey(a), stableJobCompareKey(b));
   });
   const projectedJobs: FeaturedJob[] = [];
   for (const job of sortedMatches) {
@@ -514,6 +654,7 @@ function buildSnapshotForProfession(
     featured,
     ...(includeAllJobs ? { jobs: projectedJobs } : {}),
     topEmployers,
+    employerEvidence,
   };
 }
 
@@ -614,10 +755,28 @@ function loadRecentTicinoArchive(rootDir: string, withinDays: number, now: numbe
   const cutoff = now - withinDays * DAY_MS;
   return rows.filter((job) => {
     const ts = Date.parse(job?.expiredAt ?? '');
-    if (!Number.isFinite(ts) || ts < cutoff) return false;
+    if (!Number.isFinite(ts) || ts < cutoff || ts > now) return false;
     return resolveJobCanton(job as { canton?: string; location?: string }) === 'TI';
   });
+}
 
+/**
+ * Recent expired listing evidence, with the employer and city preserved from
+ * the same archived row. Invalid, old and future expiry timestamps are omitted.
+ */
+export function aggregateRecentTicinoProfessionEmployerEvidence(
+  rootDir: string,
+  ids: readonly ProfessionId[],
+  withinDays: number,
+  now: number,
+): Partial<Record<ProfessionId, ProfessionEmployerEvidence[]>> {
+  const recentTi = loadRecentTicinoArchive(rootDir, withinDays, now) ?? [];
+  const out: Partial<Record<ProfessionId, ProfessionEmployerEvidence[]>> = {};
+  for (const id of ids) {
+    const matching = recentTi.filter((job) => jobMatchesProfession(job, PROFESSION_MATCHERS[id]));
+    out[id] = summarizeEmployerListings(matching, 'recently-expired', (job) => Date.parse(job.expiredAt ?? ''));
+  }
+  return out;
 }
 
 /** Names only: archived vacancies are evidence of hiring, never offered as links. */
@@ -627,16 +786,10 @@ export function aggregateRecentTicinoProfessionEmployers(
   withinDays: number,
   now: number,
 ): Partial<Record<ProfessionId, string[]>> {
-  const recentTi = (loadRecentTicinoArchive(rootDir, withinDays, now) ?? [])
-    .filter((job) => resolveKnownJobCanton(job) === 'TI');
+  const evidence = aggregateRecentTicinoProfessionEmployerEvidence(rootDir, ids, withinDays, now);
   const out: Partial<Record<ProfessionId, string[]>> = {};
   for (const id of ids) {
-    const names = new Set<string>();
-    for (const job of recentTi) {
-      const name = job.company?.trim();
-      if (name && jobMatchesProfession(job, PROFESSION_MATCHERS[id])) names.add(name);
-    }
-    out[id] = [...names];
+    out[id] = [...new Set((evidence[id] ?? []).map(({ name }) => name))];
   }
   return out;
 }

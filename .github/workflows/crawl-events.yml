@@ -455,6 +455,24 @@ jobs:
         continue-on-error: true
         run: node scripts/crawl-icms-agenda.mjs --source lu-stadt-agenda
 
+      - name: Crawl chur.ch agenda (GR)
+        id: crawl-chur
+        if: ${{ !inputs.myswitzerland_ids && !inputs.guidle_ids && !inputs.tio_ids }}
+        continue-on-error: true
+        run: node scripts/crawl-icms-agenda.mjs --source chur-agenda
+
+      - name: Crawl herisau.ch agenda (AR)
+        id: crawl-herisau
+        if: ${{ !inputs.myswitzerland_ids && !inputs.guidle_ids && !inputs.tio_ids }}
+        continue-on-error: true
+        run: node scripts/crawl-icms-agenda.mjs --source herisau-agenda
+
+      - name: Crawl gemeindeschwyz.ch agenda (SZ)
+        id: crawl-schwyz
+        if: ${{ !inputs.myswitzerland_ids && !inputs.guidle_ids && !inputs.tio_ids }}
+        continue-on-error: true
+        run: node scripts/crawl-icms-agenda.mjs --source schwyz-agenda
+
       # Organizer JSON-LD (owner decision D3, 2026-10-05): classicAscona
       # concerts, facts only — no organizer text, no images. Same isolation
       # contract as the agendas above, surfaced by its own "Surface …" step.
@@ -483,6 +501,9 @@ jobs:
           CRAWL_NW_OUTCOME: ${{ steps.crawl-nw.outcome }}
           CRAWL_OW_OUTCOME: ${{ steps.crawl-ow.outcome }}
           CRAWL_LU_OUTCOME: ${{ steps.crawl-lu.outcome }}
+          CRAWL_CHUR_OUTCOME: ${{ steps.crawl-chur.outcome }}
+          CRAWL_HERISAU_OUTCOME: ${{ steps.crawl-herisau.outcome }}
+          CRAWL_SCHWYZ_OUTCOME: ${{ steps.crawl-schwyz.outcome }}
           CRAWL_CLASSICASCONA_OUTCOME: ${{ steps.crawl-classicascona.outcome }}
         run: |
           set -euo pipefail
@@ -493,6 +514,7 @@ jobs:
           args+=(--expected-source tio-agenda --expected-source guidle --expected-source myswitzerland)
           args+=(--expected-source ge-agenda --expected-source openagenda --expected-source fr-agenda)
           args+=(--expected-source nw-agenda --expected-source ow-agenda --expected-source lu-stadt-agenda)
+          args+=(--expected-source chur-agenda --expected-source herisau-agenda --expected-source schwyz-agenda)
           args+=(--expected-source classicascona)
           [ "${CRAWL_TIO_OUTCOME:-}" = success ] && args+=(--completed-source tio-agenda)
           [ "${CRAWL_GUIDLE_OUTCOME:-}" = success ] && args+=(--completed-source guidle)
@@ -503,6 +525,9 @@ jobs:
           [ "${CRAWL_NW_OUTCOME:-}" = success ] && args+=(--completed-source nw-agenda)
           [ "${CRAWL_OW_OUTCOME:-}" = success ] && args+=(--completed-source ow-agenda)
           [ "${CRAWL_LU_OUTCOME:-}" = success ] && args+=(--completed-source lu-stadt-agenda)
+          [ "${CRAWL_CHUR_OUTCOME:-}" = success ] && args+=(--completed-source chur-agenda)
+          [ "${CRAWL_HERISAU_OUTCOME:-}" = success ] && args+=(--completed-source herisau-agenda)
+          [ "${CRAWL_SCHWYZ_OUTCOME:-}" = success ] && args+=(--completed-source schwyz-agenda)
           [ "${CRAWL_CLASSICASCONA_OUTCOME:-}" = success ] && args+=(--completed-source classicascona)
           node scripts/merge-private-event-description-backlog.mjs "${args[@]}"
 
@@ -712,7 +737,7 @@ jobs:
             --path data/events-image-manifest.json
             --path data/events/checkpoints/
           )
-          for source in ge-agenda openagenda fr-agenda nw-agenda ow-agenda lu-stadt-agenda classicascona; do
+          for source in ge-agenda openagenda fr-agenda nw-agenda ow-agenda lu-stadt-agenda chur-agenda herisau-agenda schwyz-agenda classicascona; do
             if [ -f "data/events/by-source/${source}.json" ]; then
               paths+=(--path "data/events/by-source/${source}.json")
             fi
@@ -790,6 +815,9 @@ jobs:
           [ "${{ steps.crawl-nw.outcome }}" = "failure" ] && failed="$failed nw.ch"
           [ "${{ steps.crawl-ow.outcome }}" = "failure" ] && failed="$failed ow.ch"
           [ "${{ steps.crawl-lu.outcome }}" = "failure" ] && failed="$failed stadtluzern.ch"
+          [ "${{ steps.crawl-chur.outcome }}" = "failure" ] && failed="$failed chur.ch"
+          [ "${{ steps.crawl-herisau.outcome }}" = "failure" ] && failed="$failed herisau.ch"
+          [ "${{ steps.crawl-schwyz.outcome }}" = "failure" ] && failed="$failed gemeindeschwyz.ch"
           if [ -n "$failed" ]; then
             echo "::error::Cantonal agenda crawl failed this run:${failed} — previous slices kept, the other sources were published via continue-on-error; this needs investigation."
             exit 1
@@ -840,6 +868,9 @@ jobs:
           - Crawl nw.ch agenda (NW): ${{ steps.crawl-nw.outcome }}
           - Crawl ow.ch agenda (OW): ${{ steps.crawl-ow.outcome }}
           - Crawl stadtluzern.ch agenda (LU): ${{ steps.crawl-lu.outcome }}
+          - Crawl chur.ch agenda (GR): ${{ steps.crawl-chur.outcome }}
+          - Crawl herisau.ch agenda (AR): ${{ steps.crawl-herisau.outcome }}
+          - Crawl gemeindeschwyz.ch agenda (SZ): ${{ steps.crawl-schwyz.outcome }}
           - Crawl classicAscona concerts (TI): ${{ steps.crawl-classicascona.outcome }}
           - Assemble events dataset: ${{ steps.assemble.outcome }}
           - Refresh weekend-digest article: ${{ steps.digest.outcome }}

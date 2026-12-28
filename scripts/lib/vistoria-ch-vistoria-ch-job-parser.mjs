@@ -13,6 +13,7 @@
 import { createHash } from 'node:crypto';
 import { canonicalizeJobUrl, detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
+import { isVistoriaCrawlerJobForKey } from './vistoria-crawler-identity.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import {
@@ -50,20 +51,7 @@ function normalizeSpace(s = '') {
  * Used by the template to filter this company's jobs from the global dataset.
  */
 export function isVistoriaChVistoriaChJob(job) {
-  const key = normalize(job?.companyKey || job?.company || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  const company = normalize(job?.company || '');
-  const url = normalize(job?.url || '');
-
-  return (
-    key === VISTORIA_CH_VISTORIA_CH_KEY ||
-    key.startsWith('vistoria-ch-vistoria-ch-') ||
-    company.includes('vistoria group') ||
-    url.includes('vistoria.ch')
-  );
+  return isVistoriaCrawlerJobForKey(job, VISTORIA_CH_VISTORIA_CH_KEY);
 }
 
 /**

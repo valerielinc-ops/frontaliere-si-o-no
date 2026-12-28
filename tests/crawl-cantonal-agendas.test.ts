@@ -15,6 +15,10 @@ import {
   parseRssEventDate,
   isValidClockTime,
   failIfSourceUnreachable,
+  isPublicMunicipalEvent,
+  keepNextOfSeries,
+  parseIcmsEventDetail,
+  addIcmsEventDetails,
 } from '../scripts/lib/icms-agenda.mjs';
 import { ICMS_AGENDAS, parserFor } from '../scripts/crawl-icms-agenda.mjs';
 import { EVENT_SOURCES } from '../scripts/lib/events-utils.mjs';
@@ -27,6 +31,9 @@ describe('EVENT_SOURCES entries for the cantonal agendas', () => {
     ['nw-agenda', 'NW'],
     ['ow-agenda', 'OW'],
     ['lu-stadt-agenda', 'LU'],
+    ['chur-agenda', 'GR'],
+    ['herisau-agenda', 'AR'],
+    ['schwyz-agenda', 'SZ'],
   ])('%s is a canton-scoped source (%s)', (key, canton) => {
     expect(EVENT_SOURCES[key]).toMatchObject({ key, canton });
     expect(EVENT_SOURCES[key].homepage).toMatch(/^https:\/\//);
@@ -111,6 +118,126 @@ describe('fr.ch events feed', () => {
     expect(parseFeedGps('46.80,7.15')).toEqual({ lat: 46.8, lng: 7.15 });
     expect(parseFeedGps('46.80')).toBeUndefined();
     expect(parseFeedGps('146.80,7.15')).toBeUndefined();
+  });
+});
+
+describe('iCMS municipal agendas (chur.ch, herisau.ch, gemeindeschwyz.ch)', () => {
+  const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+  const today = day(0);
+  const parse = (sourceKey: string, canton: string, rows: Record<string, unknown>[]) => {
+    const data = rows.map((row, index) => ({ id: String(index + 1), _datumVon: day(5), ...row }));
+    const html = `<div data-entities="${JSON.stringify({ data }).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"></div>`;
+    return parseIcmsAnlaesseHtml(html, { sourceKey, canton, origin: 'https://www.example.ch', today });
+  };
+
+  it.each([
+    ['Rickenbach b. Schwyz', 'Schwyz'],
+    ['Seewen SZ', 'Schwyz'],
+    ['Seewen', 'Schwyz'],
+    ['Brunnen', undefined],
+  ])('never attributes %s to a namesake in another canton', (locality, comune) => {
+    const [event] = parse('schwyz-agenda', 'SZ', [{ name: 'Konzert', _ort: locality }]);
+    expect(event.canton).toBe('SZ');
+    expect(event.comune).toBe(comune);
+  });
+
+  it('files the former municipalities of Chur under Chur', () => {
+    const events = parse('chur-agenda', 'GR', ['Chur', 'Haldenstein', 'Maladers', 'Praden', 'Tschiertschen']
+      .map((locality) => ({ name: `Fest ${locality}`, _ort: locality })));
+    expect(events.map((event) => event.comune)).toEqual(Array(5).fill('Chur'));
+    expect(events[0].url).toBe('https://www.example.ch/anlaesseaktuelles/1');
+  });
+
+  it('drops the rows that invite nobody and keeps the events that share a word with them', () => {
+    for (const title of [
+      'Abstimmungen', 'Abstimmung vom 06.06.2027', 'Wahlen (1. Wahlgang) vom 4. April 2027', 'Weihnachtsferien',
+      'Gemeindeversammlung vom 7. April 2027', 'Einwohnerratssitzung - Ausfall', 'Altpapier', 'Grüngutsammlung',
+      'Die Papier-/Kartonsammlung fällt aus', 'Die Kehrichtabfuhr fällt aus', 'Ersatzabfuhr', 'Christbäume',
+      'Recycling Chammerholz geschlossen',
+    ]) expect(isPublicMunicipalEvent(title), title).toBe(false);
+    for (const title of [
+      'Öffentliche Führung "Die Sammlung Ulmberg. Meisterwerke der Moderne"', 'Sportferienkurs Theater in Chur (9-15 Jahre)',
+      'Gemeinsam Ferien entdecken am Grosselterntag', 'Ferienabenteuer damals und heute', 'Wahlfeier Regierungsrat',
+      'Wochenmarkt', 'Kronen-Pass: Sammeln und Gratis-Eintritt holen',
+    ]) expect(isPublicMunicipalEvent(title), title).toBe(true);
+  });
+
+  it('drops past rows and keeps an event that is still running', () => {
+    const events = parse('schwyz-agenda', 'SZ', [
+      { name: 'Vergangen', _datumVon: day(-400) },
+      { name: 'Ausstellung', _datumVon: day(-30), _datumBis: day(3) },
+    ]);
+    expect(events.map((event) => event.title)).toEqual(['Ausstellung']);
+  });
+
+  it('publishes only the next date of a series, as a single day, and every date of a short run', () => {
+    const row = (title: string, venue: string, offset: number) => ({ title, venue, startDate: day(offset) });
+    const weekly = [21, 7, 14, 28].map((offset) => row('SprachTreff', 'Bibliothek', offset));
+    const elsewhere = row('SprachTreff', 'Kulturhaus', 9);
+    const play = [3, 4, 5].map((offset) => row('Rotkäppchen', 'Theater', offset));
+    const kept = keepNextOfSeries([...weekly, elsewhere, ...play]);
+    expect(kept.filter((event) => event.title === 'Rotkäppchen')).toHaveLength(3);
+    expect(kept.filter((event) => event.title === 'SprachTreff')).toEqual([weekly[1], elsewhere]);
+    expect(kept.some((event) => 'endDate' in event || 'recurring' in event)).toBe(false);
+  });
+});
+
+describe('iCMS event pages', () => {
+  const page = (lines: string[], body = '') => `<main><div class="icms-lead-container">${lines.join('<br>')}</div>
+    <div class="icms-text-container"><div class="icms-wysiwyg">${body}</div></div>
+    <address>Erika Muster, <a href="mailto:erika@example.ch">erika@example.ch</a>, 041 000 00 00</address></main>`;
+  const schwyz = page(
+    ['Schulhaus Mythen', 'Bergstrasse 7', '6432 Rickenbach b. Schwyz', '14. Jan. 2027, 19.00 Uhr - 21.00 Uhr'],
+    'Kurs f&uuml;r alle. Anmeldung: kurs@example.ch oder 041 000 00 00',
+  );
+
+  it('reads time, street and postal code, and never the contact', () => {
+    expect(parseIcmsEventDetail(schwyz)).toEqual({
+      startTime: '19:00', street: 'Bergstrasse 7', postalCode: '6432', locality: 'Rickenbach b. Schwyz',
+    });
+    const withText = parseIcmsEventDetail(schwyz, { text: true });
+    expect(withText?.description).toBe('Kurs für alle. Anmeldung: oder');
+    expect(JSON.stringify(withText)).not.toMatch(/Muster|@|041/);
+  });
+
+  it('does not take the venue for a street, nor midnight for a time', () => {
+    expect(parseIcmsEventDetail(page(['Dorfplatz', '6383 Dallenwil', '3. Apr. 2027, 0.00 Uhr'])))
+      .toEqual({ postalCode: '6383', locality: 'Dallenwil' });
+    expect(parseIcmsEventDetail('<main>Seite nicht gefunden</main>')).toBeNull();
+  });
+
+  const event = (id: string, startDate: string, extra = {}) => ({
+    id, title: id, startDate, url: `https://www.example.ch/${id}`, address: { locality: 'Schwyz' }, ...extra,
+  });
+  const options = { sourceKey: 'schwyz-agenda', delayMs: 0, today: '2027-01-01' };
+
+  it('reads the nearest unread pages within the limit and carries known facts over', async () => {
+    const fetchHtml = vi.fn(async () => schwyz);
+    const events = [event('late', '2027-03-01'), event('known', '2027-01-02'), event('near', '2027-01-05', { startTime: '18:00' })];
+    const known = {
+      ...events[1], startTime: '10:00', address: { street: 'Hauptplatz 1', locality: 'Schwyz' }, sourceDescriptionHash: 'a'.repeat(64),
+    };
+    const { events: out, readIds } = await addIcmsEventDetails(events, {
+      ...options, previousEvents: [known], readIds: ['known', 'gone'], fetchHtml, limit: 1,
+    });
+    expect(fetchHtml.mock.calls).toEqual([['https://www.example.ch/near']]);
+    expect(readIds).toEqual(['known', 'near']);
+    expect(out[0]).toEqual(events[0]);
+    expect(out[1]).toEqual(known);
+    expect(out[2]).toMatchObject({ startTime: '18:00', address: { street: 'Bergstrasse 7', postalCode: '6432', locality: 'Schwyz' } });
+  });
+
+  it('stops after three unreadable pages in a row and keeps every listing row', async () => {
+    const fetchHtml = vi.fn(async () => null);
+    const events = [1, 2, 3, 4, 5].map((n) => event(`e${n}`, `2027-01-0${n}`));
+    expect(await addIcmsEventDetails(events, { ...options, fetchHtml })).toEqual({ events, readIds: [] });
+    expect(fetchHtml).toHaveBeenCalledTimes(3);
+  });
+
+  it('reads a page again when the slice that held its facts is gone', async () => {
+    const fetchHtml = vi.fn(async () => schwyz);
+    const { events: out } = await addIcmsEventDetails([event('a', '2027-01-02')], { ...options, readIds: ['a'], fetchHtml });
+    expect(out[0].address?.postalCode).toBe('6432');
   });
 });
 

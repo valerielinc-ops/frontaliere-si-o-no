@@ -143,6 +143,24 @@ export const EVENT_SOURCES = {
     homepage: 'https://www.stadtluzern.ch/aktuelles',
     canton: 'LU',
   },
+  'chur-agenda': {
+    key: 'chur-agenda',
+    label: 'Stadt Chur — Veranstaltungen',
+    homepage: 'https://www.chur.ch/anlaesseaktuelles',
+    canton: 'GR',
+  },
+  'herisau-agenda': {
+    key: 'herisau-agenda',
+    label: 'Gemeinde Herisau — Anlässe',
+    homepage: 'https://www.herisau.ch/anlaesseaktuelles',
+    canton: 'AR',
+  },
+  'schwyz-agenda': {
+    key: 'schwyz-agenda',
+    label: 'Gemeinde Schwyz — Anlässe',
+    homepage: 'https://www.gemeindeschwyz.ch/anlaesseaktuelles',
+    canton: 'SZ',
+  },
   // Organizer JSON-LD (owner decision D3, 2026-10-05): the Settimane Musicali
   // di Ascona publish a schema.org MusicEvent per concert. No licence and no
   // prohibition, so only facts are kept (title, date, venue, price, link):
