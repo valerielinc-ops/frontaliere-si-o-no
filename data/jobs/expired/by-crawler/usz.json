@@ -1040,19 +1040,26 @@
     "slugByLocale": {
       "it": "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-72579e0ce3",
       "en": "bma-for-clinical-chemistry-80-100-universitatsspital-zurich-usz-zurich",
-      "de": "bma-fur-die-klinische-chemie-80-100-usz-ch",
+      "de": "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59",
       "fr": "bma-pour-la-chimie-clinique-80-100-universitatsspital-zurich-usz-zurich"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-23T09:33:32.362Z",
     "previousSlugs": [
-      "bma-fur-die-klinische-chemie-80-100-usz-ch",
-      "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich"
+      "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich",
+      "bma-fur-die-klinische-chemie-80-100-usz-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "bma-fur-die-klinische-chemie-80-100-usz-ch",
-        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich"
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59",
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich",
+        "bma-fur-die-klinische-chemie-80-100-usz-ch"
+      ],
+      "en": [
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59"
+      ],
+      "fr": [
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59"
       ]
     },
     "postalCode": "8001",
@@ -1088,7 +1095,21 @@
         "path": "/fr/trouver-emploi-zurich/bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-72579e0ce3",
         "canton": "ZH"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH"
+      },
+      "de": {
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH"
+      },
+      "en": {
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH"
+      },
+      "fr": {
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-6246aa59": "ZH"
+      }
+    }
   },
   {
     "id": "usz-ae29d699e953",
@@ -1193,22 +1214,22 @@
     "slugByLocale": {
       "it": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
       "en": "radiology-specialist-nuclear-medicine-80-100-universitatsspital-zurich-usz-zurich",
-      "de": "radiologiefachperson-nuklearmedizin-80-100-usz-ch",
+      "de": "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f",
       "fr": "specialiste-en-radiologie-medecine-nucleaire-80-100-universitatsspital-zurich-usz-zurich"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-22T21:35:14.707Z",
-    "previousSlugs": [
-      "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f",
         "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
       ],
       "en": [
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f",
         "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
       ],
       "fr": [
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f",
         "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
       ]
     },
@@ -1245,6 +1266,23 @@
         "path": "/fr/trouver-emploi-zurich/specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
         "canton": "ZH"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH"
+      },
+      "en": {
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH"
+      },
+      "de": {
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH"
+      },
+      "fr": {
+        "radiologiefachperson-nuklearmedizin-80-100-usz-ch-dca4620f": "ZH"
+      }
+    },
+    "previousSlugs": [
+      "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
     ]
   },
   {
@@ -1271,22 +1309,22 @@
     "slugByLocale": {
       "it": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
       "en": "senior-system-engineer-architect-focus-on-oneidentity-and-iam-enterprise-architecture-80-100-universitatsspital-zurich",
-      "de": "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch",
+      "de": "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046",
       "fr": "ingenieur-systeme-senior-architecte-specialisation-oneidentity-et-architecture-iam-globale-80-100-universitatsspital"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-22T21:35:14.704Z",
-    "previousSlugs": [
-      "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046",
         "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
       ],
       "en": [
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046",
         "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
       ],
       "fr": [
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046",
         "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
       ]
     },
@@ -1323,6 +1361,23 @@
         "path": "/fr/trouver-emploi-zurich/senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
         "canton": "ZH"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046": "ZH"
+      },
+      "en": {
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046": "ZH"
+      },
+      "de": {
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046": "ZH"
+      },
+      "fr": {
+        "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch-cdcba046": "ZH"
+      }
+    },
+    "previousSlugs": [
+      "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
     ]
   },
   {
@@ -7220,24 +7275,27 @@
     "slugByLocale": {
       "it": "cure-specialistiche-infermiere-a-per-l-imc-cardiologica-cardiochirurgica-80-100-universitatsspital-zurich-usz-zurich",
       "en": "special-care-nurse-for-cardiology-heart-surgery-imc-80-100-universitatsspital-zurich-usz-zurich",
-      "de": "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch",
+      "de": "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5",
       "fr": "soins-speciaux-infirmiere-en-cardiologie-chirurgie-cardiaque-imc-80-100-universitatsspital-zurich-usz-zurich"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-24T21:29:03.235Z",
     "previousSlugs": [
-      "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch",
-      "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich"
+      "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
+      "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch",
-        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich"
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5",
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
       ],
       "en": [
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5",
         "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
       ],
       "fr": [
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5",
         "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
       ]
     },
@@ -7252,14 +7310,17 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch": "ZH",
-        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich": "ZH"
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich": "ZH",
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH"
       },
       "en": {
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch": "ZH"
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH"
       },
       "fr": {
-        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch": "ZH"
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH"
+      },
+      "de": {
+        "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch-b9efeae5": "ZH"
       }
     }
   },
@@ -15591,9 +15652,9 @@
         "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich",
         "assistant-physician-m-f-d-clinic-for-immunology-80-100-universitatsspital-zurich-usz-zurich-3fed3105",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-278b79ea",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-73c3eb78",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-56de6c55"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-56de6c55",
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch"
       ],
       "de": [
         "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich",
@@ -15656,9 +15717,9 @@
         "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich",
         "medecin-adjoint-h-f-d-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich-b56e56b4",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-278b79ea",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-73c3eb78",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-56de6c55"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-56de6c55",
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch"
       ]
     },
     "postalCode": "8001",
@@ -15710,12 +15771,12 @@
       "en": {
         "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich": "ZH",
         "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-37ef59374f": "ZH",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch": "ZH"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH"
       },
       "fr": {
         "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich": "ZH",
         "medico-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich-37ef59374f": "ZH",
-        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch": "ZH"
+        "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch-06ea3852": "ZH"
       }
     },
     "canton": "ZH"
@@ -18751,7 +18812,6 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-03T09:36:42.442Z",
     "previousSlugs": [
-      "bma-fur-die-klinische-chemie-80-100-usz-ch",
       "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-d2983999a2",
       "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-6f3cba28",
       "bma-fur-die-klinische-chemie-80-100-usz-ch-81f2536f",
@@ -18760,18 +18820,15 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "bma-fur-die-klinische-chemie-80-100-usz-ch",
         "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-d2983999a2",
         "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-6f3cba28",
         "bma-fur-die-klinische-chemie-80-100-usz-ch-81f2536f"
       ],
       "en": [
-        "bma-fur-die-klinische-chemie-80-100-usz-ch",
         "bma-for-clinical-chemistry-80-100-universitatsspital-zurich-usz-zurich-f1b0c382",
         "bma-fur-die-klinische-chemie-80-100-usz-ch-81f2536f"
       ],
       "fr": [
-        "bma-fur-die-klinische-chemie-80-100-usz-ch",
         "bma-pour-la-chimie-clinique-80-100-universitatsspital-zurich-usz-zurich-7144154f",
         "bma-fur-die-klinische-chemie-80-100-usz-ch-81f2536f"
       ],
@@ -18801,14 +18858,14 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "bma-fur-die-klinische-chemie-80-100-usz-ch": "ZH",
-        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-d2983999a2": "ZH"
+        "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich-d2983999a2": "ZH",
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-81f2536f": "ZH"
       },
       "en": {
-        "bma-fur-die-klinische-chemie-80-100-usz-ch": "ZH"
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-81f2536f": "ZH"
       },
       "fr": {
-        "bma-fur-die-klinische-chemie-80-100-usz-ch": "ZH"
+        "bma-fur-die-klinische-chemie-80-100-usz-ch-81f2536f": "ZH"
       }
     }
   },
