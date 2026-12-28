@@ -592,6 +592,21 @@ describe('Swiss national fuel carry-over', () => {
     expect(expired.records).toHaveLength(0);
   });
 
+  it('ages the Swiss carry-over from the end of the observation month', async () => {
+    const previousDataset = await prior();
+    // November's observation is dated November 1. On January 30 it is
+    // older than 62 days by that date, but still fresh from November 30.
+    const dataset = await buildFromInput({}, {
+      now: new Date('2027-01-30T12:00:00.000Z'),
+      fetchers: offline,
+      previousDataset,
+    });
+
+    expect(dataset.sources.CH).toMatchObject({ status: 'carry-over', observedMonth: '2026-11' });
+    expect(dataset.records).toEqual(previousDataset.records);
+    expect(validateFuelCantonsDataset(dataset).ok).toBe(true);
+  });
+
   it('rejects an inconsistent, incomplete, or misattributed snapshot', async () => {
     const previousDataset = await prior();
     for (const invalid of [
