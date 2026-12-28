@@ -257,10 +257,10 @@ export async function orderWithSalaryEstimate({ order, write, fetchImpl = fetch,
 
 const SITE_ORIGIN = 'https://frontaliereticino.ch';
 const JOB_BOARD_ROOT_BY_LOCALE = {
-  it: '/cerca-lavoro-ticino/',
-  en: '/en/find-jobs-ticino/',
-  de: '/de/jobs-tessin/',
-  fr: '/fr/trouver-emploi-tessin/',
+  it: '/cerca-lavoro-ticino/', // cathedral-allow: fallback site job-board root for published detail URL
+  en: '/en/find-jobs-ticino/', // cathedral-allow: fallback site job-board root for published detail URL
+  de: '/de/jobs-tessin/', // cathedral-allow: fallback site job-board root for published detail URL
+  fr: '/fr/trouver-emploi-tessin/', // cathedral-allow: fallback site job-board root for published detail URL
 };
 const siteJobUrlCache = new Map();
 

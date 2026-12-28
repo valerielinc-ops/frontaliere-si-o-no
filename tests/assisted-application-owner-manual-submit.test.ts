@@ -188,9 +188,9 @@ describe('queue submit and closed-order guards across candidate_review and posti
     await store.db.collection('assisted_applications').doc(ORDER).set({ submissionStatus: 'submitted', automationDueAt: flow.deadlineAt }, { merge: true });
     effects = [];
 
-    expect(await applyAutomationEvent({ db: store.db, orderId: ORDER, event: { type: 'tick' }, actor: 'clock', runEffect, nowMs: flow.deadlineAt })).toMatchObject({ ok: false, ignored: 'order_closed' });
     expect(await runAutomationSweep({ db: store.db, runEffect, nowMs: flow.deadlineAt })).toMatchObject({ ticks: 0, ignored: 1 });
     expect(store.read(PATH)?.automationDueAt).toBeNull();
+    expect(await applyAutomationEvent({ db: store.db, orderId: ORDER, event: { type: 'tick' }, actor: 'clock', runEffect, nowMs: flow.deadlineAt + 1 })).toMatchObject({ ok: false, ignored: 'order_closed' });
     expect(effects).toEqual([]);
   });
 

@@ -593,9 +593,12 @@ export async function applyAutomationEvent({ db, orderId, event, actor = 'system
     const order = orderSnapshot.data() || {};
     const storedFlow = flowSnapshot.data() || {};
     // The queue (or the owner's extension) closed the order while a run was out, or a retry came due after:
-    // the outcome is recorded as ignored, never applied.
-    if (CLOSED_ORDER_IGNORED_EVENTS.has(event.type) && CLOSED_ORDER_STATUSES.has(order.submissionStatus)) {
+    // the outcome is recorded as ignored, never applied. Keep fact-repair recovery falling through to its
+    // dedicated eligibility guard so `automationDueAt` is cleared with the expected reason (`not_paid`, etc.).
+    if (CLOSED_ORDER_IGNORED_EVENTS.has(event.type) && CLOSED_ORDER_STATUSES.has(order.submissionStatus)
+      && !((event.type === 'repair_facts' || event.type === 'tick') && needsFactRepair(storedFlow))) {
       claim('ignored:order_closed');
+      if (order.automationDueAt != null) transaction.set(orderRef, { automationDueAt: null }, { merge: true });
       outcome = { ok: false, ignored: 'order_closed', state: storedFlow.state };
       return;
     }
