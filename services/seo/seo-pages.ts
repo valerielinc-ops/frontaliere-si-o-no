@@ -15,6 +15,7 @@ import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
 import { BORDER_MUNICIPALITY_COUNT, NASPI_MAX_MONTHLY_IT, NASPI_REFERENCE_WAGE_IT } from './seoTextConstants';
 import { withCurrentCopyrightNotice } from './copyright';
+import { MOBILE_OPERATORS } from '../../data/mobileOperators';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -1241,11 +1242,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  mobile: {
- title: 'Operatori Mobili Svizzera e Italia | Frontaliere Ticino',
- description: 'Confronta 17 operatori mobili IT+CH per frontalieri: Vodafone, Fastweb, ho. Mobile con Roam-Like-Home CH, Spusu, Wingo, Sunrise, Yallo. Costi reali maggio 2026.',
+ title: `${MOBILE_OPERATORS.length} piani mobili Svizzera e Italia | Frontaliere Ticino`,
+ description: `Confronta ${MOBILE_OPERATORS.length} piani mobili italiani e svizzeri: giga nazionali e utilizzabili oltreconfine, data del controllo e fonte ufficiale.`,
  keywords: 'operatori mobili svizzera italia frontalieri, roaming svizzera, vodafone roam like home svizzera, fastweb mobile svizzera, spusu oltreconfine, ho mobile svizzera, swisscom salt sunrise yallo wingo, m-budget digitec connect, opzione svizzera tim windtre',
  ogTitle: 'Operatori Mobili IT+CH per Frontalieri | Confronto 2026',
- ogDescription: '📱 Confronta 17 operatori mobili IT+CH con roaming Italia↔Svizzera. Vodafone e Fastweb includono 32 GB CH, Spusu 10 GB CH a 9.98€/mese. Trova il piano migliore per frontalieri.',
+ ogDescription: `📱 Confronta ${MOBILE_OPERATORS.length} piani mobili italiani e svizzeri, con giga in Italia e in Svizzera, data del controllo e fonte ufficiale.`,
  canonicalPath: '/compara-servizi/confronta-operatori-mobili/',
  structuredData: [
  {
@@ -1253,7 +1254,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Confronto Operatori Mobili per Frontalieri",
  "url": `${BASE_URL}/compara-servizi/confronta-operatori-mobili/`,
- "description": "Confronto costi mensili di 17 operatori mobili italiani e svizzeri (8 IT + 9 CH) con roaming Italia↔Svizzera per frontalieri",
+ "description": `Confronto costi mensili di ${MOBILE_OPERATORS.length} piani mobili italiani e svizzeri con giga in Italia e Svizzera per frontalieri`,
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -1264,10 +1265,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quale operatore italiano include il roaming in Svizzera per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Dal settembre 2025 Vodafone Italia (32 GB CH inclusi nel piano Start a 9.95€), Fastweb Mobile (32 GB CH a 9.95€) e ho. Mobile (Roam-Like-Home CH dall'8 settembre 2025) applicano le condizioni nazionali anche in Svizzera. Spusu Oltreconfine include 10 GB CH dedicati + 2000 min verso numeri CH a 9.98€/mese." } },
- { "@type": "Question", "name": "Quanto costa un abbonamento mobile in Svizzera per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "I piani CH per frontalieri partono da CHF 25/mese (Digitec Connect, 1 GB UE) e CHF 27.95/mese (Wingo Europe Go, 8 GB UE) fino a CHF 81.80/mese (Swisscom blue M, 40 GB UE). Un buon compromesso si trova attorno a CHF 29.90/mese con Yallo Europe o Sunrise Swiss Travel+ (illim 8 paesi UE inclusa IT)." } },
- { "@type": "Question", "name": "Posso usare una SIM italiana in Svizzera come frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, e dal settembre 2025 Vodafone, Fastweb e ho. Mobile non applicano più costi extra in Svizzera. Resta valido il limite di uso prevalente all'estero (oltre 4 mesi) oltre il quale l'operatore può applicare sovrapprezzi. Per uso prevalente in CH conviene un operatore svizzero." } },
- { "@type": "Question", "name": "Qual è il piano mobile più economico con roaming per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Lato Italia il più economico è Spusu Oltreconfine a 9.98€/mese con 10 GB CH dedicati + 2000 min verso CH, seguito da Vodafone Start e Fastweb Mobile Start a 9.95€ con 32 GB CH inclusi. Lato Svizzera il più economico con roaming UE è Digitec Connect a CHF 25/mese (1 GB UE) o Wingo Europe Go a CHF 27.95/mese (8 GB UE)." } }
+ { "@type": "Question", "name": "Quale operatore italiano include dati utilizzabili in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "La Svizzera non fa parte dell'UE. Il roaming UE incluso in un piano non dimostra che i dati siano utilizzabili in Svizzera: consulta nella tabella i giga CH, le condizioni, la data del controllo e la fonte ufficiale di ogni piano." } },
+ { "@type": "Question", "name": "Quanto costa un piano mobile svizzero per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il prezzo dipende dal piano e dalle eventuali promozioni. La tabella riporta il prezzo mensile, i dati utilizzabili in Italia, la data del controllo e la fonte ufficiale." } },
+ { "@type": "Question", "name": "Posso usare una SIM italiana in Svizzera come frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Dipende dal piano e dalle condizioni dell'operatore. Verifica quanti giga sono utilizzabili in Svizzera e se l'opzione è inclusa o a pagamento; il roaming UE non basta a stabilirlo. Vicino al confine, il telefono può agganciare la rete dell'altro Paese." } },
+ { "@type": "Question", "name": "Qual è il piano mobile più economico con dati oltreconfine?", "acceptedAnswer": { "@type": "Answer", "text": "Prezzi, promozioni e quantità di dati possono cambiare. Confronta il prezzo e i giga utilizzabili nell'altro Paese nella tabella e verifica la fonte ufficiale e la data riportata per ciascun piano." } }
  ]
  }
  ]

@@ -20,6 +20,7 @@ import type { Plugin } from 'vite';
 import { withPhaseInstrument } from './shared/phaseInstrument';
 import { localeHomeUrl } from './shared/breadcrumbHome';
 import { renderAuthorEditorial, renderAuthorRosterItems, resolveAuthorStaticSeo } from './shared/authorEditorial';
+import { MOBILE_OPERATORS } from '../data/mobileOperators';
 import { renderSiteOwnerHtml } from '../services/siteOwner';
 import { renderRevenueModelHtml, renderRevenueNoteHtml } from '../services/revenueDisclosure';
 import { localizeStaticPageStructuredData } from './shared/localeStaticStructuredData';
@@ -2269,7 +2270,8 @@ export function renderStaticSeoStructuredData(
  buildDateIso: string,
  derivedItemCount?: number,
 ): string {
- let parsed = JSON.parse(sharedJsToJson(source, { baseUrl: BASE_URL, buildDateIso }));
+ const resolvedSource = source.replace(/\$\{MOBILE_OPERATORS\.length\}/g, String(MOBILE_OPERATORS.length));
+ let parsed = JSON.parse(sharedJsToJson(resolvedSource, { baseUrl: BASE_URL, buildDateIso }));
  // Filter out redundant WebPage schemas when more specific types exist
  // in the same array. Bing flags "conflicting markups" when WebPage
  // coexists with FAQPage, WebApplication, Dataset, etc. on the same page.
@@ -3467,8 +3469,11 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
     // → tollera virgolette interne dell'altro tipo ed escape.
     const rxSingle = new RegExp(`${key}:\\s*'((?:[^'\\\\]|\\\\.)*)'`);
     const rxDouble = new RegExp(`${key}:\\s*"((?:[^"\\\\]|\\\\.)*)"`);
-    const m = block.match(rxSingle) || block.match(rxDouble);
-    return m?.[1]?.replace(/\\(.)/g, (_: string, c: string) => c === 'n' ? ' ' : c === 'r' ? '' : c === 't' ? ' ' : c) ?? '';
+    const rxTemplate = new RegExp(key + ':\\s*`((?:[^`\\\\]|\\\\.)*)`');
+    const m = block.match(rxSingle) || block.match(rxDouble) || block.match(rxTemplate);
+    return (m?.[1] ?? '')
+      .replace(/\\(.)/g, (_: string, c: string) => c === 'n' ? ' ' : c === 'r' ? '' : c === 't' ? ' ' : c)
+      .replace(/\$\{MOBILE_OPERATORS\.length\}/g, String(MOBILE_OPERATORS.length));
  };
 
  const exchangeMeta = cp === EXCHANGE_COMPARATOR_PATH ? EXCHANGE_METADATA.it : null;
@@ -4567,11 +4572,17 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-operatori-mobili')) {
  editorialBlocks.push(
- `<h2 class="s-o3IET6">Migliori operatori mobili per frontalieri</h2>`,
- `Il comparatore di operatori mobili valuta i piani tariffari degli operatori svizzeri (Swisscom, Salt, Sunrise, Yallo) e italiani (TIM, Vodafone, WindTre, Iliad) specificamente per chi attraversa quotidianamente il confine Svizzera-Italia e ha bisogno di copertura affidabile in entrambi i paesi senza costi di roaming eccessivi.`,
- `<h2 class="s-o3IET6">Roaming Svizzera-Italia: costi e copertura</h2>`,
- `I criteri chiave per i frontalieri: il roaming UE è incluso nella maggior parte delle offerte italiane per obbligo di legge, mentre gli operatori svizzeri non sono vincolati dalla normativa UE e possono addebitare costi di roaming in Italia. Per chi trascorre 8+ ore al giorno in Svizzera, un piano svizzero può essere più economico nonostante le tariffe apparentemente più alte.`,
- `Il confronto è strutturato su tre profili d'uso tipici del frontaliere: pendolare classico (alti dati, attraversamento giornaliero), smart worker (attraversamento occasionale, priorità videochiamate) e famiglia (SIM multiple). Seleziona il tuo profilo per vedere la classifica più rilevante per la tua situazione.`,
+ `<h2 class="s-o3IET6">Operatori mobili per frontalieri</h2>`,
+ `Il confronto comprende ${MOBILE_OPERATORS.length} piani: i dati nazionali e quelli utilizzabili oltreconfine sono distinti nella tabella. La Svizzera non fa parte dell'UE: il roaming UE non prova che i giga siano utilizzabili in Svizzera.`,
+ `<h2 class="s-o3IET6">Operatori italiani in Svizzera</h2>`,
+ ...['Iliad', 'ho. Mobile', 'Fastweb Mobile', 'Vodafone', 'TIM Mobile Digital', 'WindTre'].map((name) => {
+   const operator = MOBILE_OPERATORS.find((item) => item.name === name);
+   const roaming = operator?.roamingInSwitzerland;
+   const amount = roaming?.dataLimit === undefined ? 'non indicato' : `${roaming.dataLimit} GB`;
+   const state = roaming?.included ? 'inclusi' : roaming ? 'a pagamento o con opzione' : 'non indicato';
+   return `${name}: ${amount} utilizzabili in Svizzera, ${state}; piano e condizioni nella fonte ufficiale. Controllo: ${operator?.checkedOn ?? 'non indicato'}.`;
+ }),
+ `Vicino al confine, il telefono può agganciare la rete dell'altro Paese. Verifica la rete selezionata e le condizioni del tuo piano prima di usare i dati.`,
  );
  } else if (canonicalPath.startsWith('/compara-servizi/calcola-bonus-ristrutturazione')) {
  editorialBlocks.push(
@@ -6004,7 +6015,38 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  } else if (isHealthComparison) {
  comparisonTableHtml = renderItalianComparisonTable(healthComparisonSummary, locale, healthComparisonYear);
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-operatori-mobili')) {
- comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Operatore</th><th class="s-bgy2Ol">Piano</th><th class="s-bgy2Ol">Prezzo/mese</th><th class="s-bgy2Ol">Dati</th><th class="s-bgy2Ol">Roaming CH-IT</th></tr></thead><tbody><tr><td class="s-aVO1nD">Swisscom</td><td class="s-bgy2Ol">blue Mobile M</td><td class="s-bgy2Ol">CHF 55</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">2 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Salt</td><td class="s-bgy2Ol">Swiss</td><td class="s-bgy2Ol">CHF 30</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">1 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Sunrise</td><td class="s-bgy2Ol">smart</td><td class="s-bgy2Ol">CHF 45</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">2 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Iliad Italia</td><td class="s-bgy2Ol">Giga 180</td><td class="s-bgy2Ol">&euro; 10</td><td class="s-bgy2Ol">180 GB IT</td><td class="s-bgy2Ol">Roaming UE incluso</td></tr><tr><td class="s-aVO1nD">ho. Mobile</td><td class="s-bgy2Ol">200 GB</td><td class="s-bgy2Ol">&euro; 10</td><td class="s-bgy2Ol">200 GB IT</td><td class="s-bgy2Ol">Roaming UE incluso</td></tr></tbody></table>';
+ const labels = locale === 'en'
+   ? ['Operator', 'Plan', 'Monthly price', 'GB in Italy', 'GB in Switzerland', 'Checked', 'Official source']
+   : locale === 'de'
+     ? ['Anbieter', 'Tarif', 'Monatspreis', 'GB in Italien', 'GB in der Schweiz', 'Geprüft', 'Offizielle Quelle']
+     : locale === 'fr'
+       ? ['Opérateur', 'Forfait', 'Prix mensuel', 'Go en Italie', 'Go en Suisse', 'Vérifié', 'Source officielle']
+       : ['Operatore', 'Piano', 'Prezzo mensile', 'GB in Italia', 'GB in Svizzera', 'Controllato', 'Fonte ufficiale'];
+ const dataValue = (value: number | string | undefined) => value === undefined ? (locale === 'en' ? 'not stated' : locale === 'de' ? 'nicht angegeben' : locale === 'fr' ? 'non indiqué' : 'non indicato') : `${value}${typeof value === 'number' ? ' GB' : ''}`;
+ comparisonTableHtml = `<table class="s-VhqZBv"><thead><tr class="s-3WzZY3">${labels.map((label, index) => `<th class="${index === 0 ? 's-NTotfT' : 's-bgy2Ol'}">${label}</th>`).join('')}</tr></thead><tbody>${MOBILE_OPERATORS.map((operator) => {
+   const roamingValue = (included: boolean, dataLimit: number | string | undefined, monthlyFee?: number) => {
+     const value = dataValue(dataLimit);
+     if (dataLimit === undefined) return value;
+     const status = included ? (locale === 'en' ? 'included' : locale === 'de' ? 'inklusive' : locale === 'fr' ? 'inclus' : 'inclusi') : (locale === 'en' ? 'separate option/charge' : locale === 'de' ? 'separate Option/Kosten' : locale === 'fr' ? 'option/frais séparés' : 'opzione/costo a parte');
+     const fee = monthlyFee === undefined ? '' : ` (${monthlyFee} ${operator.country === 'IT' ? '€' : 'CHF'}/mo)`;
+     return `${value} · ${status}${fee}`;
+   };
+   const italy = operator.country === 'IT'
+     ? dataValue(operator.dataGB)
+     : roamingValue(operator.roamingInItaly?.included ?? false, operator.roamingInItaly?.dataLimit, operator.roamingInItaly?.monthlyFee);
+   const switzerland = operator.country === 'CH'
+     ? dataValue(operator.dataGB)
+     : roamingValue(operator.roamingInSwitzerland?.included ?? false, operator.roamingInSwitzerland?.dataLimit, operator.roamingInSwitzerland?.monthlyFee);
+   const currency = operator.country === 'IT' ? '€' : 'CHF';
+   const offerNote = operator.priceNote
+     ? locale === 'en' ? `Offer through ${operator.priceNote}`
+       : locale === 'de' ? `Angebot bis ${operator.priceNote}`
+         : locale === 'fr' ? `Offre jusqu’au ${operator.priceNote}`
+           : `Offerta fino al ${operator.priceNote}`
+     : '';
+   const regularPrice = operator.regularMonthlyCost === undefined ? '' : ` (${locale === 'en' ? 'regular price' : locale === 'de' ? 'Normalpreis' : locale === 'fr' ? 'prix normal' : 'prezzo ordinario'} ${currency} ${operator.regularMonthlyCost})`;
+   return `<tr><td class="s-aVO1nD">${esc(operator.name)}</td><td class="s-bgy2Ol">${esc(operator.name)}</td><td class="s-bgy2Ol">${currency} ${operator.monthlyCost}${offerNote ? ` (${offerNote}${regularPrice})` : ''}</td><td class="s-bgy2Ol">${esc(dataValue(italy))}</td><td class="s-bgy2Ol">${esc(dataValue(switzerland))}</td><td class="s-bgy2Ol">${esc(operator.checkedOn)}</td><td class="s-bgy2Ol"><a class="s-U9K6Vf" href="${esc(operator.sourceUrl)}" rel="noopener">${labels[6]}</a></td></tr>`;
+ }).join('')}</tbody></table>`;
  } else if (canonicalPath.startsWith('/vivere-in-ticino/costo-della-vita') || canonicalPath.startsWith('/compara-servizi/costo-della-vita') || canonicalPath.startsWith('/compara-servizi/confronta-costo-vita')) {
  comparisonTableHtml = '<table class="s-VhqZBv"><caption>Indice Eurostat dei livelli dei prezzi per i consumi delle famiglie, 2025 (media UE=100)</caption><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Indicatore</th><th class="s-bgy2Ol">Svizzera</th><th class="s-bgy2Ol">Italia</th></tr></thead><tbody><tr><td class="s-aVO1nD">Livello nazionale dei prezzi</td><td class="s-bgy2Ol">circa 171</td><td class="s-bgy2Ol">circa 100</td></tr></tbody></table><p class="s-tTvoK-">L’indice usa le parità di potere d’acquisto e confronta i livelli nazionali rispetto alla media UE. Non misura il costo di un singolo appartamento, comune o nucleo familiare e non implica che ogni categoria abbia lo stesso scarto. <a class="s-OsohZU" href="https://ec.europa.eu/eurostat/databrowser/view/tec00120/default/table?lang=en" rel="noopener">Fonte: Eurostat, dataset prc_ppp_ind_1</a>.</p>';
  }
