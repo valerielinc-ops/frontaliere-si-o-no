@@ -1472,13 +1472,16 @@ async function recoverOrphanQueryAlias(url, origin, originIsLive = false) {
 // Declared employer display-name migrations, not a generic legal-suffix or
 // brand matcher: Denner profile history, the KSSG → HOCH brand map, and soH's
 // official organization name, and the entity-scoped Migros HQ crawler attest
-// these exact same-entity replacements.
+// these exact same-entity replacements. EOC and Cornèr were read a second time
+// on Job-Room under the legal name, with the employer's own vacancy links.
 const EMPLOYER_PROFILE_ALIAS_SLUGS = {
   'denner-sa': 'denner',
   'denner-ag': 'denner',
   'kantonsspital-st-gallen-kssg-hoch': 'hoch-health-ostschweiz',
   'solothurner-spitaler-soh': 'solothurner-spitaler-ag-soh',
   'migros-genossenschafts-bund': 'migros-hq-zurich',
+  'ente-ospedaliero-cantonale-eoc': 'eoc-ente-ospedaliero-cantonale',
+  'corner-banca-sa': 'corner-banca',
 };
 
 async function recoverEmployerProfileAlias(url, origin) {

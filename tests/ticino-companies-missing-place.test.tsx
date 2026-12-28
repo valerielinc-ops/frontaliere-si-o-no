@@ -99,6 +99,7 @@ describe('TicinoCompanies con una voce senza sede', () => {
 
   it('conta gli annunci di ogni azienda, anche se cambiano nome scritto e indirizzo', async () => {
     const job = (company: string, url: string) => ({ company, companyKey: '', companyDomain: '', url });
+    const eoc = 'Ente Ospedaliero Cantonale (EOC)';
     // The board's loader: the CDN copy every visitor shares, no cache-buster.
     const fetchMock = vi.fn(async (url: unknown) => (String(url).endsWith('/data/jobs-it-index.json')
       ? new Response(JSON.stringify([
@@ -106,6 +107,7 @@ describe('TicinoCompanies con una voce senza sede', () => {
         job('Prova Bernese', 'https://lavoro.example.ch/2'),
         job('PROVA  BERNESE', 'https://altro.example.ch/3'),
         job('Prova Estera', 'https://lavoro.example.ch/4'),
+        job(eoc, 'https://lavoro.example.ch/6'),
         job('Azienda mai censita', 'https://sconosciuta.example.ch/5'),
       ]))
       : new Response('', { status: 404 })));
@@ -116,6 +118,10 @@ describe('TicinoCompanies con una voce senza sede', () => {
     expect(link.getAttribute('href')).toMatch(/azienda-prova-bernese$/);
     search('Prova Estera');
     expect(screen.getAllByRole('link', { name: 'companies.jobsPublishedSingle 1' }).length).toBeGreaterThan(0);
+    // A declared alias opens the hub that holds its jobs.
+    search(eoc);
+    expect(screen.getAllByRole('link', { name: 'companies.jobsPublishedSingle 1' })[0].getAttribute('href'))
+      .toMatch(/azienda-eoc-ente-ospedaliero-cantonale$/);
     expect(fetchMock.mock.calls.map(([url]) => String(url)))
       .toEqual(['/data/jobs-it-board.json', '/data/jobs-it-index.json']);
   });

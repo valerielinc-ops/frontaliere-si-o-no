@@ -11,6 +11,8 @@ const aliases = {
   'kantonsspital-st-gallen-kssg-hoch': 'hoch-health-ostschweiz',
   'solothurner-spitaler-soh': 'solothurner-spitaler-ag-soh',
   'migros-genossenschafts-bund': 'migros-hq-zurich',
+  'ente-ospedaliero-cantonale-eoc': 'eoc-ente-ospedaliero-cantonale',
+  'corner-banca-sa': 'corner-banca',
 };
 const paths = Object.entries(aliases).flatMap(([from, to]) => ['', '/en', '/de', '/fr'].map(prefix => ({
   from: `${prefix}/aziende/${from}/`, to: `${prefix}/aziende/${to}/`,

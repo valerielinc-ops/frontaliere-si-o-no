@@ -16,6 +16,7 @@ import crawlerCompaniesData from '@/data/crawler-companies-auto.json';
 import ProviderLogo from '@/components/shared/ProviderLogo';
 import { WhenNear } from '@/components/shared/WhenNear';
 import { useGrowingList } from '@/hooks/useGrowingList';
+import { resolveBrandCanonical } from '@/build-plugins/shared/brandCanonicalMap.mjs';
 import { baseCompanySlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
@@ -281,11 +282,13 @@ const slugify = (value: string) => rawCompanySlug(value).slice(0, 200);
 // NOT a plain call to baseCompanySlug: this variant has its own contract, and collapsing it
 // would change behaviour. It PREFERS an explicit `votedSlug` when one is supplied (the
 // curated slug wins over the derived one), and its Lidl check also fires on the voted slug
-// itself. Only the normalisation is shared; the preference order stays here.
+// itself. Only the normalisation is shared; the preference order stays here. A declared
+// alias opens the hub that holds its jobs, not the bridge page.
 const canonicalCompanyRouteSlug = (companyName: string, votedSlug = '') => {
  const candidate = String(votedSlug || '').trim();
  if (baseCompanySlug(companyName) === 'lidl' || candidate === 'lidl' || candidate.startsWith('lidl-')) return 'lidl';
- return candidate || slugify(companyName);
+ const slug = candidate || slugify(companyName);
+ return resolveBrandCanonical(slug) ?? slug;
 };
 
 const inferSector = (name: string, website = ''): string => {

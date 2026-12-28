@@ -617,6 +617,42 @@ describe('employerProfilePagesPlugin', () => {
     }
   });
 
+  it('lists the EOC vacancies read again on Job-Room once, on the EOC page only', async () => {
+    const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'emp-eoc-copy-'));
+    const vacancy = (id: number) => `https://recruitingapp-2761.umantis.com/Vacancies/${id}/Description/4`;
+    const own = [1, 2, 3].map((i) => ({ ...eocJob(i), applyUrl: vacancy(i) }));
+    const copy = (i: number, applyUrl: string) => ({
+      ...eocJob(i),
+      id: `jobroom-${i}`,
+      slug: `annuncio-job-room-${i}-lugano`,
+      company: 'Ente Ospedaliero Cantonale (EOC)',
+      companyKey: 'seco-jobroom',
+      companyDomain: undefined,
+      title: `Annuncio Job-Room ${i}`,
+      applyUrl,
+    });
+    // The first repeats vacancy 1; the second exists only on Job-Room.
+    const jobs = [...own, copy(10, `${vacancy(1)}?utm_source=job-room`), copy(11, vacancy(11))];
+
+    try {
+      fs.mkdirSync(path.join(fixtureRoot, 'data'), { recursive: true });
+      fs.mkdirSync(path.join(fixtureRoot, 'dist'), { recursive: true });
+      fs.writeFileSync(path.join(fixtureRoot, 'data', 'jobs.json'), JSON.stringify(jobs));
+      const plugin = employerProfilePagesPlugin(fixtureRoot) as unknown as { closeBundle: () => Promise<void> };
+      await plugin.closeBundle();
+      const html = fs.readFileSync(path.join(fixtureRoot, 'dist/aziende/eoc-ente-ospedaliero-cantonale/index.html'), 'utf8');
+      const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+      expect(jsonLd.find((node) => node['@type'] === 'ItemList')).toMatchObject({ numberOfItems: 4 });
+      expect(html).toContain('Annuncio Job-Room 11');
+      expect(html).not.toContain('Annuncio Job-Room 10');
+      // The board key does not cost the page its EOC identity.
+      expect(html.match(/<title>(.*?)<\/title>/)?.[1]).toContain('rete e carriere');
+      expect(fs.existsSync(path.join(fixtureRoot, 'dist/aziende/ente-ospedaliero-cantonale-eoc/index.html'))).toBe(false);
+    } finally {
+      fs.rmSync(fixtureRoot, { recursive: true, force: true });
+    }
+  });
+
   it('keeps BreadcrumbList + ItemList naming in step with the visible H1', () => {
     // Structured data must not advertise a heading the page does not show.
     const html = read('aziende/acme-corp/index.html');

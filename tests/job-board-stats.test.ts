@@ -693,6 +693,19 @@ describe('job-board-stats', () => {
       'https://frontaliereticino.ch/cerca-lavoro-ticino/azienda-swisscom-sede-ticino',
     );
   });
+
+  it('keeps the key of a declared alias and links the hub that holds its jobs', () => {
+    const { summary } = buildJobsStatsArtifacts({
+      previousJobs: [],
+      currentJobs: [job({ id: 'jobroom', slug: 'jobroom', company: 'Cornèr Banca SA', companyKey: 'seco-jobroom' })],
+      existingHistory: {},
+      now: '2026-06-09T10:00:00.000+02:00',
+    });
+    expect(summary.leaders.topCompaniesActive[0]).toMatchObject({
+      key: 'corner-banca-sa',
+      url: 'https://frontaliereticino.ch/cerca-lavoro-ticino/azienda-corner-banca',
+    });
+  });
 });
 
 it('publishes Ticino active leaders and separates explicit salary sources', () => {

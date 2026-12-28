@@ -372,7 +372,7 @@ import {
   renderImageCreditHtml,
   type ImageCreditRecord,
 } from '../packages/articles/engine/shared/imageCredits.mjs';
-import { baseCompanySlug } from './shared/companyProfileSlug.mjs';
+import { canonicalCompanyProfileSlug } from './shared/companyProfileSlug.mjs';
 import {
   parseAnnotatedSitemapUrls,
   collectLocaleVariantEntries,
@@ -2831,10 +2831,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
          );
        }
        // ── company hubs: mirror MIN_JOBS_PER_CANTON_COMPANY=3 + top 6 (line 8156-8175).
-       //    Slug match MUST mirror the emitter's `canonicalCompanySlugBuild`
-       //    (jobsSeoPagesPlugin.ts:1893) and the runtime `canonicalCompanyRouteSlug`
-       //    (components/community/JobBoard.tsx:2147), both of which slugify the
-       //    DISPLAY NAME and ignore companyKey. Using companyKey here caused
+       //    Slug match MUST mirror the per-canton emitter's `companyHubSlugBuild`
+       //    (jobsSeoPagesPlugin.ts), which slugifies the DISPLAY NAME, folds declared
+       //    aliases and ignores companyKey. Using companyKey here caused
        //    the nav to roll up subsidiaries under a group key (e.g. all
        //    Burkhalter Group subsidiaries → "burkhalter-group") that the
        //    emitter never produced because it splits per display name. The
@@ -2848,7 +2847,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
          // slug MUST mirror the emitter's and the router's — and it now literally does,
          // instead of being a third hand-written copy kept in step by hand. That is what the
          // "burkhalter-group" 404 above cost when the mirror was only a promise.
-         const slug = baseCompanySlug(co, coKey);
+         const slug = canonicalCompanyProfileSlug(co, coKey);
          if (!slug || slug.length < 2) continue;
          const cur = companyCounts.get(slug);
          if (cur) cur.count++;
