@@ -8,6 +8,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { buildFuelIndexPaginationPath, generateFuelIndexPages } from '../build-plugins/fuelStationIndexPages';
 import { generateFuelStationPages } from '../build-plugins/fuelDailyPagesPlugin';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 import { buildStationSlug as _buildStationSlugJsRaw } from '../scripts/lib/fuel-station-slug.mjs';
@@ -373,5 +374,48 @@ describe('Per-station slug parity — TS plugin vs JS snapshot writer', () => {
     const ts = buildStationSlugTs(fx);
     const js = buildStationSlugJs(fx);
     expect(js).toBe(ts);
+  });
+});
+
+describe('National Swiss fuel index', () => {
+  it('puts TI and its municipality groups first without dropping stations', () => {
+    const station = (canton: string | null, name: string, address: string) => ({
+      canton, name, address, brand: '',
+    });
+    const stations = [
+      station('ZH', 'Zurich row', '8000 Zürich'),
+      station('AG', 'Aargau row', '5000 Aarau'),
+      station('TI', 'Chiasso row', '6830 Chiasso'),
+      station('TI', 'Mendrisio row', '6850 Mendrisio'),
+      station('TI', 'Lugano row', '6900 Lugano'),
+      station('TI', 'Locarno row', '6600 Locarno'),
+      station('TI', 'Bellinzona row', '6500 Bellinzona'),
+      station('TI', 'Unknown Ticino row', ''),
+      station('GR', 'Moesano row', '6535 Roveredo'),
+      station(null, 'Unresolved canton row', ''),
+    ];
+    const pages = generateFuelIndexPages({
+      today: TODAY,
+      swissStations: [],
+      italianStations: [],
+      swissNationalSnapshot: {
+        scope: 'national',
+        provider: 'Fixture',
+        coverageType: 'provider-snapshot',
+        inventoryCompleteness: 'not-verified',
+        stations,
+      },
+    });
+    for (const fuel of ['benzina', 'diesel'] as const) {
+      const html = pages[buildFuelIndexPaginationPath('it', fuel, 'swissStations', 1)];
+      const headings = [...html.matchAll(/<h3[^>]*id=(?:"|')?zone-(canton-[a-z-]+)/g)].map((match) => match[1]);
+      expect(headings).toEqual([
+        'canton-ti-mendrisiotto', 'canton-ti-luganese', 'canton-ti-locarnese',
+        'canton-ti-bellinzonese', 'canton-ti-other', 'canton-ag', 'canton-gr',
+        'canton-zh', 'canton-unresolved',
+      ]);
+      for (const { name } of stations) expect(html.split(`>${name}</strong>`)).toHaveLength(2);
+      expect(html).toContain('Altre stazioni ticinesi');
+    }
   });
 });
