@@ -36,7 +36,7 @@ import { translateSchema } from './seo/schema-translators';
 import { buildJobPostingFacts, buildJobPostingSchema, type JobInput } from '../build-plugins/shared/jobPostingSchema';
 import { isFullyRemoteListing } from '../scripts/lib/jobposting-field-provenance.mjs';
 import { buildJobPostingFaqPairs, type BuildJobPostingFaqOptions } from '../build-plugins/shared/jobPostingFaq';
-import { resolveJobApplicationUrl } from './jobApplicationDestination';
+import { resolveJobActionDestination } from './jobApplicationDestination';
 import { getCantonDisplayName } from '../build-plugins/shared/cantonDisplay';
 import { resolveJobCanton } from '../build-plugins/shared/cantonSection';
 import { articleDescriptionBudget, hasStaticNoDescFiller } from '../packages/articles/engine/shared/descriptionFiller';
@@ -559,9 +559,11 @@ async function resolveJobSeoBySlug(
  const faqCanton = resolveJobCanton(job);
  const isTicino = faqCanton === 'TI';
  const cantonDisplay = getCantonDisplayName(faqCanton, locale);
+ const jobAction = resolveJobActionDestination(job, canonicalUrl);
  const faqOpts: BuildJobPostingFaqOptions = {
  locale,
- jobUrl: resolveJobApplicationUrl(job, canonicalUrl),
+ jobUrl: jobAction.href,
+ actionKind: jobAction.kind,
  cantonDisplay,
  isTicino,
  isRemote,

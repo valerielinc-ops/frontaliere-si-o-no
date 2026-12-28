@@ -980,6 +980,7 @@ export function assemble({
   if (existsSync(postalPath)) attachPlaceNames(deduped, JSON.parse(readFileSync(postalPath, 'utf-8')).postalCodes);
   const frontierAttached = attachItalianFrontierComuni(deduped);
   const withLibraryImages = assignGeneratedEventImages(deduped);
+  const currentRoutes = publishedEventRoutes(withLibraryImages, todayIso);
   const withHistory = withLibraryImages.map((event) => {
     const prior = priorById.get(event.id);
     const priorRoute = priorRoutes.get(event.id);
@@ -989,7 +990,7 @@ export function assemble({
       __historySlug: priorRoute.slug,
       __historyCanton: priorRoute.canton,
       __historyComune: priorRoute.comune,
-    }]);
+    }], currentRoutes.get(event.id));
   });
 
   // Apply once more after the rewrite cache: a reviewed artist correction is

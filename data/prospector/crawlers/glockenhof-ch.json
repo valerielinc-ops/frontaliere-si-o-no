@@ -1,0 +1,27 @@
+{
+  "companyKey": "glockenhof-ch",
+  "companyName": "Stiftung zum Glockenhaus Hotel Glockenhof",
+  "companyHost": "yousty.ch",
+  "verifiedEmployerDomain": "glockenhof.ch",
+  "platform": "yousty.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.yousty.ch/de-CH/lehrstellen/berufe/gastgewerbe-hotellerie"
+  ],
+  "detailTemplate": "/de-CH/lehrstellen/berufe/gastgewerbe-hotellerie/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "<img alt=\"Fachmann/-frau Hotellerie-Hauswirtschaft EFZ\" title=\"Ausbildung zum Fachmann/-frau Hotellerie-Hauswirtschaft EFZ - Arbeitssituation, Lohn und Weiterbi",
+    "<img alt=\"Koch/Köchin EFZ\" title=\"Ausbildung zum Koch/Köchin EFZ - Arbeitssituation, Lohn und Weiterbildungen, Schnupperlehren und freie Lehrstelle für 2026 fin",
+    "<img alt=\"Küchenangestellte/r EBA\" title=\"Ausbildung zum Küchenangestellte/r EBA - Arbeitssituation, Lohn und Weiterbildungen, Schnupperlehren und freie Lehrste",
+    "<img alt=\"Praktiker/in Hotellerie-Hauswirtschaft EBA\" title=\"Ausbildung zum Praktiker/in Hotellerie-Hauswirtschaft EBA - Arbeitssituation, Lohn und Weiterbildun",
+    "<img alt=\"Restaurantangestellte/r EBA\" title=\"Ausbildung zum Restaurantangestellte/r EBA - Arbeitssituation, Lohn und Weiterbildungen, Schnupperlehren und freie"
+  ],
+  "canton": "ZH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-28T14:33:55.697Z",
+  "candidateKey": "stiftung-zum-glockenhaus-hotel-glockenhof@zurich"
+}

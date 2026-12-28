@@ -18,6 +18,66 @@ import {
   UNRESOLVED_CANTON_KEY,
 } from './events-utils.mjs';
 
+const ISO_DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/u;
+const ISO_TIME_PATTERN = /^(?:[0-9]|[01]\d|2[0-3]):[0-5]\d$/u;
+const DAY_MS = 86400000;
+
+function isValidIsoDay(value) {
+  if (typeof value !== 'string' || !ISO_DAY_PATTERN.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function isMultiDayOrRecurring(event) {
+  if (event?.recurring === true) return true;
+  return isValidIsoDay(event?.startDate)
+    && isValidIsoDay(event?.endDate)
+    && event.endDate > event.startDate;
+}
+
+function isTioScheduleEvent(event) {
+  return event?.sourceKey === 'tio-agenda'
+    || (typeof event?.id === 'string' && event.id.startsWith('tio-agenda:'));
+}
+
+/**
+ * Keep an event's earlier start only when both rows describe the same
+ * continuous multi-day or recurring event. Tio's schedule rows already carry
+ * the authoritative day from the calendar box, so their date resolution stays
+ * with the Tio crawler.
+ */
+export function keepStableStart(previous, incoming) {
+  if (!previous || !incoming || typeof previous !== 'object' || typeof incoming !== 'object') {
+    return incoming;
+  }
+  if (
+    typeof previous.id !== 'string'
+    || !previous.id.trim()
+    || previous.id !== incoming.id
+    || isTioScheduleEvent(incoming)
+  ) return incoming;
+
+  const oldStart = previous.startDate;
+  const newStart = incoming.startDate;
+  if (!isValidIsoDay(oldStart) || !isValidIsoDay(newStart) || oldStart >= newStart) return incoming;
+
+  const oldEnd = previous.endDate || oldStart;
+  if (!isValidIsoDay(oldEnd) || oldEnd < oldStart) return incoming;
+  if (incoming.endDate && (!isValidIsoDay(incoming.endDate) || incoming.endDate < newStart)) return incoming;
+  if (!isMultiDayOrRecurring(previous) && !isMultiDayOrRecurring(incoming)) return incoming;
+
+  const newStartMs = Date.parse(`${newStart}T00:00:00.000Z`);
+  const oldEndMs = Date.parse(`${oldEnd}T00:00:00.000Z`);
+  if (newStartMs > oldEndMs + DAY_MS) return incoming;
+
+  const stable = { ...incoming, startDate: oldStart };
+  delete stable.startTime;
+  if (typeof previous.startTime === 'string' && ISO_TIME_PATTERN.test(previous.startTime)) {
+    stable.startTime = previous.startTime;
+  }
+  return stable;
+}
+
 function routeBucketForEvent(event) {
   const rawCanton = typeof event?.canton === 'string' ? event.canton.trim() : '';
   const rawComune = typeof event?.comune === 'string' ? event.comune.trim() : '';
@@ -61,9 +121,14 @@ function eventHistoryRouteKey(route) {
   return `${route?.canton || ''}|${route?.comune || ''}|${route?.slug || ''}`;
 }
 
+function sameEventHistoryRoute(first, second) {
+  return Boolean(first?.slug && second?.slug)
+    && eventHistoryRouteKey(first) === eventHistoryRouteKey(second);
+}
+
 /** Carry route history from older records into a newer event record. */
-export function preserveEventHistory(event, priorEvents = []) {
-  const current = eventRouteForHistory(event);
+export function preserveEventHistory(event, priorEvents = [], currentRouteOverride = null) {
+  const current = eventRouteForHistory(event, currentRouteOverride || {});
   const candidates = [];
   const priorFallbacks = priorEvents.map((record) => eventRouteForHistory(record));
   for (let index = 0; index < priorEvents.length; index += 1) {
@@ -103,7 +168,7 @@ export function preserveEventHistory(event, priorEvents = []) {
  * `publishedRoute` is the slug actually assigned by the previous build when
  * the record was one of several same-title/date siblings.
  */
-export function mergeEventHistory(existing, incoming, publishedRoute = null) {
+export function mergeEventHistory(existing, incoming, publishedRoute = null, currentPublishedRoute = null) {
   const prior = existing && publishedRoute
     ? {
         ...existing,
@@ -112,7 +177,13 @@ export function mergeEventHistory(existing, incoming, publishedRoute = null) {
         __historyComune: publishedRoute.comune,
       }
     : existing;
-  return preserveEventHistory(incoming, prior ? [prior] : []);
+  const sameLogicalRoute = existing
+    && sameEventHistoryRoute(eventRouteForHistory(existing), eventRouteForHistory(incoming));
+  return preserveEventHistory(
+    incoming,
+    prior ? [prior] : [],
+    currentPublishedRoute || (sameLogicalRoute ? publishedRoute : null),
+  );
 }
 
 /**

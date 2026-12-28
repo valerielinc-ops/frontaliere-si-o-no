@@ -14,7 +14,10 @@ import { formatJobEmploymentTypes, resolveJobEmploymentTypes } from '../../../sc
  *   test in tests/seo/job-detail-html-snapshot.test.ts.
  */
 import type { JobDetailLocale, JobDetailRenderContext } from './context';
-import { resolveJobApplicationUrl } from '../../../services/jobApplicationDestination';
+import {
+  jobActionLabel,
+  resolveJobActionDestination,
+} from '../../../services/jobApplicationDestination';
 import { renderPostedDateTime } from '../jobPostedDate';
 
 const PUBLISHED_LABEL: Record<JobDetailLocale, string> = {
@@ -84,8 +87,13 @@ export function renderMobileActionBlock(ctx: MobileActionBlockRenderContext): st
         SALARY_LABEL[locale],
       )}</span><span class="mab-salary-value">${esc(salaryText)}</span></div>`
     : '';
+  const action = resolveJobActionDestination(job, canonicalUrl);
+  const actionHref = action.kind === 'official-notice'
+    ? action.href
+    : referralUrl(action.href, job);
+  const actionLabel = jobActionLabel(action.kind, locale, localeLabels.applyNow);
   return `<section class="mobile-action-block" aria-label="${esc(localeLabels.quickDetails)}">
- <a href="${referralUrl(resolveJobApplicationUrl(job, canonicalUrl), job)}" rel="noopener noreferrer" class="mab-cta">${esc(localeLabels.applyNow)}</a>
+ <a href="${actionHref}" rel="noopener noreferrer" class="mab-cta" data-job-action="${action.kind}">${esc(actionLabel)}</a>
  <dl class="mab-grid">
  <div class="mab-tile"><dt>${esc(localeLabels.location)}</dt><dd>${esc(addressLocality)}</dd></div>
  <div class="mab-tile"><dt>${esc(localeLabels.contract)}</dt><dd>${esc(contractText)}</dd></div>

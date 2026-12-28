@@ -1,0 +1,27 @@
+{
+  "companyKey": "team-partners-suisse-sa",
+  "companyName": "TEAM PARTNERS Suisse SA",
+  "companyHost": "recrutement.bluesoft-group.com",
+  "verifiedEmployerDomain": "team-partners.ch",
+  "platform": "bluesoft-group.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.recrutement.bluesoft-group.com/offres-d-emploi-blue-soft/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Consultant User Experience – Adoption IA Microsoft",
+    "Consultant·e IA Microsoft Copilot&zwj;-&zwj;Power Plateform",
+    "Expert en Virtualisation (F/H)",
+    "Incident & Problem Manager Infrastructure (F/H)",
+    "Business Analyste – Analyste métier sénior – Protection de l’adulte et de l’enfant (F/H)"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-28T14:26:05.418Z",
+  "candidateKey": "team-partners@sion"
+}

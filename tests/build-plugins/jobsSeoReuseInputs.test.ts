@@ -417,9 +417,19 @@ describe('alias pages copied from the canonical page on disk', () => {
 describe('data tables printed through imported code', () => {
   const rootDir = path.resolve(__dirname, '../..');
 
-  it('reaches both page inputs, together with the logos the page prints', () => {
+  it('keeps the plain-page digest raw and keys active JobPosting reuse on its effective description output', () => {
     const plugin = fs.readFileSync(path.join(rootDir, 'build-plugins/jobsSeoPagesPlugin.ts'), 'utf8');
-    expect(plugin.match(/renderDataDigest: jobsSeoRenderDataDigest,/g)).toHaveLength(2);
+    // The expired soft-landing input near the end of the plugin keeps the
+    // global jobs SEO digest; it is not an active per-job JobPosting cohort.
+    // Active JobPosting pages include the description's effective output in
+    // the reuse key: plain/control output returns the exact original digest,
+    // while only jobs receiving HTML get the V16 marker.
+    expect(plugin.match(/renderDataDigest:\s*jobsSeoRenderDataDigest,/g)).toHaveLength(1);
+    expect(plugin.match(/renderDataDigest:\s*jobPostingDescriptionRenderDataDigest\(/g)).toHaveLength(1);
+    expect(plugin).toMatch(
+      /const activeJobManifestInput[\s\S]*?renderDataDigest:\s*jobPostingDescriptionRenderDataDigest\(\s*jobsSeoRenderDataDigest,\s*stableJobId\(job\),\s*jobPostingDescriptionHtmlPercentForBuild,\s*\),[\s\S]*?const activeJobReuseInput/,
+    );
+    expect(plugin).toMatch(/const softLandingManifestInput[\s\S]*?renderDataDigest:\s*jobsSeoRenderDataDigest,/);
     expect(plugin).toContain('logoUrls: [perJob_logoUrl, ...activeRelatedJobs.map((relatedJob: any) => companyLogo(relatedJob))]');
     // Same clock for the published key, the refreshed fragment and the fresh page.
     expect(plugin).toContain('validThrough: resolveJobPostingValidThrough(job as JobInput, perJob_emissionClock)');

@@ -55,6 +55,7 @@ import {
   PILLAR_GUIDE_LOCALES,
   PILLAR_LOCALE_PREFIX,
   TAXATION_HUB_HREF,
+  WITHHOLDING_RATES_2027_HREF,
   WITHHOLDING_RATES_HREF,
 } from '../../build-plugins/shared/pillarGuideHrefs';
 import { SLUG_TABLES } from '../../services/routeSlugs.data';
@@ -171,6 +172,13 @@ describe('pillar rail hrefs — every pill resolves to a page the build emits (#
       }
     },
   );
+
+  it.each([...PILLAR_GUIDE_LOCALES])('puts the %s 2027 tables after the 2026 archive', locale => {
+    const hrefs = ORPHAN_PILLAR_LINKS[locale].map(link => link.href);
+    const archive = hrefs.indexOf(WITHHOLDING_RATES_HREF[locale]);
+    expect(archive).toBeGreaterThanOrEqual(0);
+    expect(hrefs[archive + 1]).toBe(WITHHOLDING_RATES_2027_HREF[locale]);
+  });
 
   it('carries no duplicate pill inside a locale', () => {
     for (const locale of PILLAR_GUIDE_LOCALES) {

@@ -3001,6 +3001,8 @@ export function isNearDuplicateLocalizedTitle(candidate, source) {
  *   removals remain blocked by the byte guard.
  * @param {boolean} [options.forbidRetirement] - Partial detail runs may upsert
  *   only while every prior posting keeps its exact identity.
+ * @param {(jobs: object[]) => void} [options.validateFinalJobs] - Synchronous,
+ *   read-only assertion before writing the prepared active slice or archive.
  * @param {boolean} [options.divertSpontaneous] - Default true: titles of a
  *   spontaneous application leave the vacancies for the channel data. Pass
  *   `false` only for a source that is not a crawl (the paid publisher ads).
@@ -3820,6 +3822,8 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
       throw new Error(`[partial-detail] ${crawlerKey}: refusing a slice that would remove or rekey an existing posting`);
     }
   }
+
+  options.validateFinalJobs?.(finalJobs);
 
   // Every ordinary removal crosses this write boundary, including the many
   // bespoke runners that do not use crawler-template's diff/archive step.

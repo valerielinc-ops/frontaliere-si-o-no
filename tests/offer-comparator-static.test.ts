@@ -14,12 +14,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-it.each([
-  ['2026-12-31T22:59:59.000Z', 2026],
-  ['2026-12-31T23:00:00.000Z', 2027],
-] as const)('renders the offer comparator at %s with tariff %i', async (instant, tariffYear) => {
-  vi.useFakeTimers();
-  vi.setSystemTime(new Date(instant));
+async function expectOfferComparator(instant: string, tariffYear: 2026 | 2027) {
+  vi.useFakeTimers({ now: new Date(instant), toFake: ['Date'] });
   vi.resetModules();
   const { BUILD_TARIFF_YEAR } = await import('../build-plugins/shared/buildTariffYear');
   const { staticPagesPlugin } = await import('../build-plugins/staticPagesPlugin');
@@ -62,4 +58,11 @@ it.each([
   } finally {
     rmSync(destination, { recursive: true, force: true });
   }
-});
+}
+
+// The first case, which loads the real plugin cold, exceeded 30 s in
+// CI run 52333049165. The second case reuses Vite's transforms.
+it('renders the offer comparator at 2026-12-31T22:59:59.000Z with tariff 2026',
+  () => expectOfferComparator('2026-12-31T22:59:59.000Z', 2026), 60_000);
+it('renders the offer comparator at 2026-12-31T23:00:00.000Z with tariff 2027',
+  () => expectOfferComparator('2026-12-31T23:00:00.000Z', 2027), 30_000);

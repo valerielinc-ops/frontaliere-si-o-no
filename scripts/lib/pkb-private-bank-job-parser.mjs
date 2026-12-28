@@ -99,6 +99,18 @@ export function extractPkbJobId(rawUrl = '') {
   }
 }
 
+export function extractExactPkbSourceId(rawUrl = '') {
+  try {
+    const url = new URL(rawUrl);
+    const ids = url.searchParams.getAll('id');
+    if (url.origin !== PKB_BASE || url.username || url.password
+        || url.pathname !== '/job/view-job.php' || ids.length !== 1) return '';
+    return /^(\d+)(?:-[^\s]+)?$/u.exec(ids[0])?.[1] ?? '';
+  } catch {
+    return '';
+  }
+}
+
 function extractArca24DeclaredTotal(html = '') {
   if (typeof html !== 'string' || !html) return null;
   const matches = [...html.matchAll(/<div\b(?=[^>]*\bid\s*=\s*(["'])totalResultsCount\1)[^>]*>([\s\S]*?)<\/div\s*>/gi)];

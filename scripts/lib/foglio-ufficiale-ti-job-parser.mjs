@@ -36,6 +36,7 @@ const REQUEST_TIMEOUT_MS = 20_000;
 const DAY_MS = 86_400_000;
 const COMPLETE_SNAPSHOTS = new WeakSet();
 const SUPPORTED_LANGUAGES = new Set(['it', 'de', 'fr', 'en']);
+const APPLICATION_DELIVERY_TYPES = new Set(['writing', 'electronically', 'electronicallyAndWriting']);
 const ENTITY_WORD_RE = /\b(?:amministraz|cantone|repubblica|dipartiment|municip|comun[ei]|consiglio|servizio|ufficio|istituto|organizzaz|direzion|divisione|ente|ospedal|azienda|fondaz|associaz|consorz|segreteria|universit|scuol|polizia|tribunal|kanton|gemeinde|schule|universität|verwaltung|dienst|amt|commune|service|office|département|ecole|école|autorité|fondation|établissement)\b/iu;
 const PERSON_PREFIX_RE = /^(?:sig(?:\.|nora?\b|n\.?ra\b)|signor[ae]?\b|herr\b|frau\b|mme\b|madame\b|monsieur\b|mr\.?\b|mrs\.?\b|dr\.?\b)\s+/iu;
 const SOURCE_LOCATION_RE = /^(?:luogo(?:\s+di\s+lavoro)?|sede(?:\s+(?:di\s+lavoro|di\s+servizio))?|posto\s+di\s+lavoro|arbeitsort|einsatzort|dienstort|lieu\s+de\s+travail|lieu\s+d['’]affectation)\s*[:\-–]\s*(.+)$/iu;
@@ -296,6 +297,7 @@ export function parseFoglioUfficialeTiPublication(record, { now = new Date() } =
     ? (percentValue < PART_TIME_MAX_WORKLOAD ? 'part-time' : 'full-time')
     : undefined;
   const applyUrl = safeHttpUrl(content.url);
+  const deliveryType = content.deliveryOfApplication?.selectType;
   return {
     job: {
       id: `${FOGLIO_UFFICIALE_TI_KEY}-${id}`,
@@ -319,6 +321,7 @@ export function parseFoglioUfficialeTiPublication(record, { now = new Date() } =
       ...(deadline ? { deadline, validThrough: deadline, validThroughSource: 'source' } : {}),
       url: pdfUrl,
       ...(applyUrl ? { applyUrl } : {}),
+      ...(APPLICATION_DELIVERY_TYPES.has(deliveryType) ? { officialNoticeApplicationDelivery: deliveryType } : {}),
       source: `${FOGLIO_UFFICIALE_TI_NAME}; avviso ${normalizeSpace(meta.publicationNumber || id)}; PDF firmato, fa fede`,
       sourceLang,
       ...(posted.postingDateSource === 'reported' ? {

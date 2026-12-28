@@ -116,6 +116,23 @@ describe('buildJobPostingFaqPairs', () => {
     expect(pairs[3].a).toContain('acme.example.com');
   });
 
+  it.each([
+    ['it', 'avviso ufficiale firmato'],
+    ['en', 'signed official notice'],
+    ['de', 'unterzeichnete amtliche Bekanntmachung'],
+    ['fr', 'avis officiel signé'],
+  ] as const)('%s describes an official notice without claiming an application handoff', (locale, noticeText) => {
+    const schema = buildJobPostingFacts(TICINO_JOB, BASE_OPTS.locale);
+    const pairs = buildJobPostingFaqPairs(schema, {
+      ...faqOptsFor(TICINO_JOB, true, 'Ticino'),
+      locale,
+      actionKind: 'official-notice',
+    });
+    expect(pairs[3].a).toContain(noticeText);
+    expect(pairs[3].a).not.toContain('applicant-tracking system');
+    expect(pairs[3].a).not.toContain('sistema di gestione candidature');
+  });
+
   // Regression guard: validate-dist run 29794187475 found 119 job pages
   // where a third-party ATS URL (Rheinmetall) encoded spaces/parens as
   // literal "_", producing a 3+-underscore run once interpolated verbatim

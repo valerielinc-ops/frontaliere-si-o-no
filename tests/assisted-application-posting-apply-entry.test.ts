@@ -199,4 +199,54 @@ describe('a fieldless, bound posting page: its sole application link is the entr
       expect(applicationEntryControls({ url: acmeBaselUrl, fields: searchFields, buttons: [zurichCard], links: [], dialogs: [] } as any, acmeContext as any)).toEqual([]);
     });
   });
+
+  describe('Recruitee single-offer detail route with repeated script Apply CTAs', () => {
+    const offerUrl = 'https://jobs.example-bank.test/o/customer-advisor-100-team-lugano-ref-1159';
+    const baseContext = {
+      applyUrl: offerUrl,
+      postingUrl: offerUrl,
+      sourceProtocol: null,
+      postingRouteProof: null,
+      job: { company: 'Example Bank AG', title: 'Customer Advisor' },
+      allowSingleExternalApplicationEntry: true,
+      selectedPostingIsApplicationUrl: true,
+      postingMatch: 'match',
+    };
+    const triggerApply = {
+      id: 'b3',
+      domId: 'radix-trigger-offer-application-form',
+      text: 'Apply',
+      label: '',
+      href: '',
+      formId: '',
+      frame: 0,
+      section: '',
+      context: 'Apply · Tab · My information · Full name * · Email address *',
+    };
+    const requirementsApply = {
+      id: 'b4',
+      domId: '',
+      text: 'Apply',
+      label: '',
+      href: '',
+      formId: '',
+      frame: 0,
+      section: 'Job requirements',
+      context: 'Job details · Job requirements',
+    };
+
+    it('resolves repeated script-only Apply triggers when neither repeats the role in tab chrome', () => {
+      const snap = { url: offerUrl, fields: [], buttons: [triggerApply, requirementsApply], links: [], dialogs: [] };
+      const entries = applicationEntryControls(snap as any, baseContext as any);
+      expect(entries).toEqual([triggerApply]);
+      expect(applicationEntryControlMatchesSelectedPosting({ name: 'Apply', href: '' } as any, entries, snap as any, baseContext as any)).toBe(true);
+    });
+
+    it('still rejects a conflicting card or another employer on an /o/<slug> route', () => {
+      const otherJob = { ...requirementsApply, vacancyContext: 'Payroll Specialist · Apply' };
+      const otherEmployer = { ...requirementsApply, section: 'Other Bank AG' };
+      expect(applicationEntryControls({ url: offerUrl, fields: [], buttons: [otherJob], links: [], dialogs: [] } as any, baseContext as any)).toEqual([]);
+      expect(applicationEntryControls({ url: offerUrl, fields: [], buttons: [otherEmployer], links: [], dialogs: [] } as any, baseContext as any)).toEqual([]);
+    });
+  });
 });

@@ -363,17 +363,20 @@ describe('archivio mensile dei valichi (borderWaitPagesPlugin → borderWaitArch
 
 // ── 4. Hub cantonale dei premi cassa malati ───────────────────────────────
 
-const HEALTH_DATA = (() => {
+const loadHealthData = (year: number) => {
   try {
     const load = (y: number) => JSON.parse(readFileSync(`data/health-premiums/${y}.json`, 'utf-8')) as HealthPremiumsDataset;
-    const current = load(2026);
-    return Object.keys(current.premiums ?? {}).length > 0 ? { current, prior: load(2025), oldest: load(2024) } : null;
+    const current = load(year);
+    return Object.keys(current.premiums ?? {}).length > 0 ? { current, prior: load(year - 1), oldest: load(year - 2) } : null;
   } catch {
     return null;
   }
-})();
+};
 
-describe('hub cantonale premi cassa malati (healthPremiumsLandingPlugin)', () => {
+// Each edition is rendered on a date of its own year: last year's premiums with
+// today's clock is a page the site never publishes.
+describe.each([2026, 2027])('hub cantonale premi cassa malati %i (healthPremiumsLandingPlugin)', (year) => {
+  const HEALTH_DATA = loadHealthData(year);
   const run = HEALTH_DATA ? it : it.skip;
   // Misurato il 2026-10-02 su `data/health-premiums/` reale: 12,2-13,1 % sulle
   // coorti gatate delle quattro lingue (era 2,3-2,6 %). Soglia = misurato - 1.
@@ -384,7 +387,7 @@ describe('hub cantonale premi cassa malati (healthPremiumsLandingPlugin)', () =>
       dataset: HEALTH_DATA!.current,
       priorDataset: withPrior ? HEALTH_DATA!.prior : null,
       oldestDataset: withPrior ? HEALTH_DATA!.oldest : null,
-      today: new Date(),
+      today: new Date(Date.UTC(year, 0, 15)),
     });
     return (locale: Locale): Rendered[] =>
       HEALTH_PREMIUM_CANTONS.map((c) => buildHealthPremiumsCantonPath(locale, c))
@@ -406,7 +409,7 @@ describe('hub cantonale premi cassa malati (healthPremiumsLandingPlugin)', () =>
     const de = render(true)('de').find((p) => p.urlPath.endsWith('/bern/'))!;
     expect(de.html).toContain('im Kantonsvergleich: Medianprämie Erwachsene');
     expect(de.html).toMatch(/sind die günstigsten Kassen im Kanton [^<]+ und [^<]+\./);
-    expect(de.html).toContain('Veränderung seit 2025');
+    expect(de.html).toContain(`Veränderung seit ${year - 1}`);
   });
 });
 

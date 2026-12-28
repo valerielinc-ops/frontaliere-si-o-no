@@ -41,6 +41,7 @@ import {
   asksHeldStatus,
   isNationalityField,
   isPermitField,
+  isSecondaryNationalityField,
   nationalityCodes,
   nationalityOf,
   permitOptionCode,
@@ -869,7 +870,12 @@ export function addressQuestionTopic(text, context = '', metadata = {}) {
     && hasAddressContextOwnership(metadata);
   const autocompleteToken = String(metadata?.autocomplete || '').trim().split(/\s+/).at(-1);
   const compoundPostalCityLabel = /^\W*(?:(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa)\s*\/\s*(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)|(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)\s*\/\s*(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa))\W*$/i.test(value);
-  const role = residenceFieldRole(value)
+  const compositeFullAddressLabel = /\b(?:street(?:\s+address)?|residential\s+address|residence\s+address|indirizzo|adresse|anschrift|road|strasse|via|rue)\b/i.test(value)
+    && (POSTAL_CODE_RE.test(value) || /\b(?:city|town|citt[àa]|comune|ville|stadt|ort)\b/i.test(value))
+    && (COUNTRY_RE.test(value) || /\b(?:province|state|canton|kanton|provincia|regione)\b/i.test(value)
+      || (POSTAL_CODE_RE.test(value) && /\b(?:city|town|citt[àa]|comune|ville|stadt|ort)\b/i.test(value)));
+  const role = (compositeFullAddressLabel ? 'addressFull' : '')
+    || residenceFieldRole(value)
     // A bare «Nr.» / «N°» beside a street field of its own (the snapshot's `addressPair`, address-pair.mjs) is the house number.
     || (metadata?.addressPair === 'houseNumber' ? 'houseNumber' : '')
     || (STREET_NUMBER_PAIR_RE.test(value) ? 'address' : '')
@@ -927,6 +933,7 @@ export function addressQuestionTopic(text, context = '', metadata = {}) {
   if (role === 'city') return residenceContext ? 'residence_city' : '';
   // Native street/house captions identify a type, not whose address it is.
   if (hasOwnership && !residenceContext) return '';
+  if (role === 'addressFull') return residenceContext ? 'address_full' : '';
   if (role === 'address') return 'address';
   return role === 'houseNumber' ? 'address_house_number' : role === 'street' ? 'address_street' : '';
 }
@@ -1583,7 +1590,7 @@ const isFirstNameLabel = (label) => FIRST_NAME_FIELD_RE.test(label) && !isSecond
 const LAST_NAME_FIELD_RE = /\b(?:last[\s_-]*name|surname|family[\s_-]*name|nachname|nom[\s_-]*de[\s_-]*famille|cognome|apellido)\b/i;
 const BARE_FIRST_NAME_FIELD_RE = /^first$/i;
 const BARE_LAST_NAME_FIELD_RE = /^last$/i;
-const FULL_NAME_FIELD_RE = /^\s*(?:full name|complete name|vollst[äa]ndiger name|nome completo|nom complet)\s*$/i;
+const FULL_NAME_FIELD_RE = /^\s*(?:full name|complete name|vollst[äa]ndiger name|nome completo|nom complet)\s*(?:[*＊?:;.]|\((?:required|mandatory|optional|obbligatorio|facoltativo|erforderlich|obligatoire)\))*\s*$/i;
 const isPairedLastNameField = (field = {}) => {
   const bare = questionFromLabel(field?.label);
   const auto = String(field?.autocomplete || '').trim().split(/\s+/).at(-1)?.toLowerCase() || '';
@@ -1606,8 +1613,8 @@ function citesOtherPerson(field) {
   if (NON_CANDIDATE_NAME_RE.test(`${label} ${[field?.context, field?.section, field?.autocomplete].filter(Boolean).join(' ')}`)) return true;
   return [label, field?.section, field?.ariaLabel, ...(Array.isArray(field?.labels) ? field.labels : [])].some((caption) => isOtherPartyCaption(caption));
 }
-const AVAILABILITY_FIELD_RE = /availability|available for work|available to start|when can you start|earliest (?:possible )?start|possible start date|date you can start|starting date|data di inizio|data di assunzione|eintrittsdatum|notice period|k(?:ü|ue)ndigungsfrist|pr[ée]avis|preavviso|d[ée]lai de pr[ée]avis|disponibilit[àa]|verf(?:ü|ue)gbarkeit|disponibilit[ée]/i;
-const SALARY_FIELD_RE = /salary expectation|expected salary|desired salary|salary desired|salary requirement|expected annual compensation|wage expectation|aspettativ\w+ salarial\w+|retribuzione desiderat\w+|salario desiderat\w+|pretese salarial|pr[ée]tentions salariales|salaire souhait[ée]|lohnvorstellung|gehaltsvorstellung|r[eé]mun[ée]ration souhait[ée]e|salario esperado|expectativa salarial/i;
+const AVAILABILITY_FIELD_RE = /availabil(?:it|ti)y|available for work|available to start|when can you start|earliest (?:possible )?start|(?:first|earliest) available date|possible start date|date you can start|starting date|data di inizio|data di assunzione|eintrittsdatum|notice period|k(?:ü|ue)ndigungsfrist|pr[ée]avis|preavviso|d[ée]lai de pr[ée]avis|disponibilit[àa]|verf(?:ü|ue)gbarkeit|disponibilit[ée]/i;
+const SALARY_FIELD_RE = /^(?!.*\b(?:remarks?|comment(?:s|i)?|note[sd]?|anmerkung\w*|bemerkung\w*|remarque\w*|additional info(?:rmation)?)\b).*(?:salary expectation|expected salary|desired salary|salary desired|salary requirement|expected annual compensation|wage expectation|aspettativ\w+ salarial\w+|retribuzione desiderat\w+|salario desiderat\w+|pretese salarial|pr[ée]tentions salariales|salaire souhait[ée]|lohnvorstellung|gehaltsvorstellung|r[eé]mun[ée]ration souhait[ée]e|salario esperado|expectativa salarial)/i;
 const YES_NO_LANGUAGE_QUESTION_RE = /\b(?:do you|does the candidate|are you|can you|speak|spoken|parl\w*|sprech\w*|parlez|parli|connaiss\w*|kenntnis\w*|communicat\w*)\b/i;
 const LANGUAGE_PROFICIENCY_QUESTION_RE = /\b(?:level|niveau|livello|proficien(?:cy|t)|fluen(?:t|cy)|how well|wie gut|quel niveau|quel point|native|mother tongue|langue maternelle|madrelingua|muttersprache|written|oral|mündlich|schriftlich|écrit)\b/i;
 const LANGUAGE_KNOWLEDGE_FIELD_RE = /\b(?:knowledge|kenntnis\w*|conoscenz\w*|connaiss\w*|language skills?)\b/i;
@@ -2090,9 +2097,10 @@ function phoneCountryOption(candidate, field) {
 export function expectedValueShape(field) {
   if (!field || isChoiceField(field) || isCheckboxField(field)) return '';
   const kind = String(field.kind || '').trim().toLowerCase();
-  if (kind && !['text', 'textarea', 'email', 'tel', 'date'].includes(kind)) return '';
+  if (kind && !['text', 'textarea', 'email', 'tel', 'date', 'number'].includes(kind)) return '';
   const inputType = String(field.inputType || '').trim().toLowerCase();
-  if (['password', 'file', 'search', 'url', 'number', 'hidden'].includes(inputType)) return '';
+  if (['password', 'file', 'search', 'url', 'hidden'].includes(inputType)) return '';
+  if (inputType === 'number' || kind === 'number') return 'number';
   const label = String(field.label || '');
   const bare = questionFromLabel(label);
   if (FIRST_NAME_FIELD_RE.test(label) || isSecondNameLabel(label) || BARE_FIRST_NAME_FIELD_RE.test(bare)
@@ -2224,7 +2232,7 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
   if (salutation) return salutation;
   const referralSource = referralSourceAnswer(field);
   if (referralSource) return referralSource;
-  if (['address', 'address_street', 'address_house_number', 'residence_postal_code', 'residence_city', 'residence_country'].includes(topic)) {
+  if (['address_full', 'address', 'address_street', 'address_house_number', 'residence_postal_code', 'residence_city', 'residence_country'].includes(topic)) {
     const canonical = addressQuestionAnswer(candidate, topic);
     const current = recordedAnswerForQuestion(candidate, field?.label, field?.context, field, true);
     const stated = validatedAddressAnswer(candidate, topic, current || canonical || previous, { explicit: Boolean(current) });
@@ -2290,20 +2298,24 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
       : normalizeDateAnswer(field, candidate.profile.dateOfBirth);
     if (value) return { value, source: 'profile' };
   }
-  if (topic === 'nationality' && candidate?.profile?.nationality) {
+  if (topic === 'nationality' && candidate?.profile?.nationality && !isSecondaryNationalityField(field?.label)) {
     const value = field?.options?.length ? optionForAnswer(field, candidate.profile.nationality) : candidate.profile.nationality;
     if (value) return { value, source: 'profile' };
   }
   if (!['start_date_contextual', 'notice_period'].includes(topic) && (AVAILABILITY_FIELD_RE.test(label) || isExactAvailableFromLabel(label))) {
     const availability = String(candidate?.answers?.availability || candidate?.profile?.availability || '').trim();
-    const value = availability && (field?.options?.length ? optionForAnswer(field, availability) : availability);
+    const value = availability && (field?.options?.length ? optionForAnswer(field, availability)
+      : isDateField(field) ? normalizeDateAnswer(field, availability) : availability);
     if (value) return { value, source: candidate?.answers?.availability ? 'answers' : 'profile' };
   }
   // `salary_expectation` is stored as annual gross CHF. Do not reuse it in a
   // question with a different or unspecified unit/currency.
   if (topic === 'salary_expectation:annual:CHF') {
     const salary = String(candidate?.answers?.salary_expectation || '').trim();
-    const value = salary && (field?.options?.length ? optionForAnswer(field, salary) : salary);
+    const numericSalary = (field?.inputType === 'number' || field?.kind === 'number')
+      ? (salary.replace(/['’ ](?=\d{3})/g, '').match(/^\s*(?:CHF|Fr\.?)?\s*(\d+)(?:\s*(?:lordi|brutto|brut|gross|annui|per\s+year|pro\s+jahr|par\s+an))*\s*$/i)?.[1] || '')
+      : salary;
+    const value = numericSalary && (field?.options?.length ? optionForAnswer(field, numericSalary) : numericSalary);
     if (value) return { value, source: 'answers' };
   }
   if (isLanguageAbilityQuestion(label)
@@ -2958,7 +2970,35 @@ export function guardPlan(plan, fields, candidate = null, { errors = [] } = {}) 
     if (!effectiveRequired(field) || answered.has(field.id) || holdsAfterActions) continue;
     ask(field);
   }
-  const asked = new Set(missing.filter((item) => byId.has(item.fieldId) && !answered.has(item.fieldId)).map((item) => item.fieldId));
+  // A required checkbox group sharing one HTML name (for example «Country of residence»:
+  // Switzerland / Abroad, every option flagged `required`) is satisfied once at least one
+  // option in the group is already ticked or planned to be checked.
+  const checkboxGroupKey = (field) => (isCheckboxField(field) && String(field?.name || '').trim()
+    ? `${field.frame || 0}::${field.formId || ''}::${String(field.name).trim()}`
+    : '');
+  const checkboxGroupCounts = new Map();
+  for (const field of fields) {
+    const groupKey = checkboxGroupKey(field);
+    if (groupKey) checkboxGroupCounts.set(groupKey, (checkboxGroupCounts.get(groupKey) || 0) + 1);
+  }
+  const plannedCheckIds = new Set(actions.filter((action) => action.action === 'check').map((action) => action.fieldId));
+  const satisfiedCheckboxGroups = new Set(
+    fields
+      .filter((field) => {
+        const groupKey = checkboxGroupKey(field);
+        return groupKey && (checkboxGroupCounts.get(groupKey) || 0) > 1
+          && ((holdsValue(field) && !pendingUnchecks.has(field.id)) || plannedCheckIds.has(field.id));
+      })
+      .map(checkboxGroupKey),
+  );
+  const asked = new Set(missing
+    .filter((item) => {
+      const targetField = byId.get(item.fieldId);
+      if (!targetField || answered.has(item.fieldId)) return false;
+      const groupKey = checkboxGroupKey(targetField);
+      return !(groupKey && satisfiedCheckboxGroups.has(groupKey));
+    })
+    .map((item) => item.fieldId));
   return {
     // Keep an explicit privacy refusal visible to the native filler even when
     // the required box still holds the candidate; the missing hold remains the
@@ -2999,6 +3039,7 @@ export function holdsValue(field) {
   if (field.kind === 'file') return false;
   const value = String(field.value || '').trim();
   if (!value) return false;
+  if ((field.inputType === 'tel' || isPhoneNumberCaption(field.label)) && /^\s*(?:\+|00)\d{1,3}\s*$/.test(value)) return false;
   // A date shown in the portal's own format counts as held when it reads as a date in either order: «01/13/1968» (MM/DD)
   // is no DD/MM date, and was counted empty for ever (Damiani «Date of Birth», 2026-11-28).
   if (isDateField(field)) return Boolean(normalizeDateAnswer(field, value)) || isShownDate(value);

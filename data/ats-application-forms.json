@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T12:11:31.857Z",
+  "updatedAt": "2026-12-28T14:55:42.698Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -4560,249 +4560,6 @@
         ]
       }
     },
-    "lever:engel-voelkers-5229fd478d86:801eb65192ac": {
-      "provider": "lever",
-      "jobId": "engel-voelkers-5229fd478d86",
-      "jobSlug": "agente-immobiliare-junior-100-buutiq-immobilien-ag-schaffhausen",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/d73b3b54-fa87-47ce-b04b-ed260187c751/apply",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.eu.lever.co/engelvoelkers/d73b3b54-fa87-47ce-b04b-ed260187c751/apply",
-        "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/d73b3b54-fa87-47ce-b04b-ed260187c751/apply",
-        "checkedAt": "2026-12-17T18:21:14.889Z",
-        "stage": "Junior Immobilienmakler/in 100%",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 1",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 2",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 3",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 4",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 5",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
-    "lever:engel-voelkers-68b69f5429f7:b6441677cfbe": {
-      "provider": "lever",
-      "jobId": "engel-voelkers-68b69f5429f7",
-      "jobSlug": "agente-immobiliare-senior-in-50-100-buutiq-immobilien-ag-schaffhausen",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/3a5547d3-87bc-4ff8-92a2-6637e2b635c7/apply",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.eu.lever.co/engelvoelkers/3a5547d3-87bc-4ff8-92a2-6637e2b635c7/apply",
-        "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/3a5547d3-87bc-4ff8-92a2-6637e2b635c7/apply",
-        "checkedAt": "2026-12-17T18:21:16.962Z",
-        "stage": "Senior Immobilienmakler/in 100%",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 1",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 2",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 3",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 4",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 5",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
-    "lever:engel-voelkers-6bae9762160e:ae049d0e8c4d": {
-      "provider": "lever",
-      "jobId": "engel-voelkers-6bae9762160e",
-      "jobSlug": "agente-immobiliare-senior-in-100-buutiq-immobilien-ag-frauenfeld",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/6ba042d5-48e7-4b1e-8ffb-8f8af89a0981/apply",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.eu.lever.co/engelvoelkers/6ba042d5-48e7-4b1e-8ffb-8f8af89a0981/apply",
-        "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/6ba042d5-48e7-4b1e-8ffb-8f8af89a0981/apply",
-        "checkedAt": "2026-12-17T18:21:18.985Z",
-        "stage": "Senior Immobilienmakler/in 100%",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 1",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 2",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 3",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 4",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 5",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
     "lever:engel-voelkers-69d281786dc4:462beb34e3e1": {
       "provider": "lever",
       "jobId": "engel-voelkers-69d281786dc4",
@@ -4848,87 +4605,6 @@
           {
             "label": "Current company",
             "type": "text",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
-    "lever:engel-voelkers-d232f9faf3b7:5b13c7cf2a8b": {
-      "provider": "lever",
-      "jobId": "engel-voelkers-d232f9faf3b7",
-      "jobSlug": "agente-immobiliare-senior-in-100-buutiq-immobilien-ag-st-gallen",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/6ae5d8cf-36be-489f-b24a-0f6bbec962d3/apply",
-      "snapshot": {
-        "provider": "lever",
-        "sourceUrl": "https://jobs.eu.lever.co/engelvoelkers/6ae5d8cf-36be-489f-b24a-0f6bbec962d3/apply",
-        "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/6ae5d8cf-36be-489f-b24a-0f6bbec962d3/apply",
-        "checkedAt": "2026-12-17T18:21:22.805Z",
-        "stage": "Senior Immobilienmakler/in 100%",
-        "fields": [
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current location",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Current company",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 1",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 2",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 3",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 4",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "file 5",
-            "type": "file",
             "required": false,
             "kind": "question"
           }
@@ -24893,77 +24569,6 @@
         ]
       }
     },
-    "workable:guess-europe-4ed8af668e0a:77c8abbe872d": {
-      "provider": "workable",
-      "jobId": "guess-europe-4ed8af668e0a",
-      "jobSlug": "store-manager-area-di-ginevra-guess-europe-sagl-geneva",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/2C7D6BF760/apply",
-      "snapshot": {
-        "provider": "workable",
-        "sourceUrl": "https://apply.workable.com/guess-europe-sagl/j/2C7D6BF760/apply/",
-        "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/2C7D6BF760/apply/",
-        "checkedAt": "2026-12-26T12:00:27.878Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Address",
-            "type": "text",
-            "required": false,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Photo",
-            "type": "file",
-            "required": false,
-            "kind": "question",
-            "section": "Personal information"
-          },
-          {
-            "label": "Resume",
-            "type": "file",
-            "required": true,
-            "kind": "question",
-            "section": "Profile"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question",
-            "section": "Details"
-          },
-          {
-            "label": "Do you have at least 3 years of experience in a similar position?",
-            "type": "checkbox",
-            "required": true,
-            "kind": "question",
-            "section": "Details"
-          }
-        ]
-      }
-    },
     "greenhouse:proton-895906bfa11f:097ecb861312": {
       "provider": "greenhouse",
       "jobId": "proton-895906bfa11f",
@@ -25871,7 +25476,7 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049659101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049659101",
-        "checkedAt": "2026-11-27T15:40:07.588Z",
+        "checkedAt": "2026-12-28T14:55:39.750Z",
         "stage": "Senior Mobile Product Engineer",
         "fields": [
           {
@@ -26013,7 +25618,7 @@
         "provider": "greenhouse",
         "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049654101",
         "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049654101",
-        "checkedAt": "2026-11-27T15:40:07.590Z",
+        "checkedAt": "2026-12-28T14:55:41.975Z",
         "stage": "Senior Product Engineer (Full-Stack)",
         "fields": [
           {
@@ -26124,7 +25729,7 @@
         "provider": "teamtailor",
         "sourceUrl": "https://ckw.teamtailor.com/jobs/8800543-sales-manager-in-flex-solar-w-m-d/applications/new",
         "jobUrl": "https://ckw.teamtailor.com/jobs/8800543-sales-manager-in-flex-solar-w-m-d",
-        "checkedAt": "2026-11-27T15:40:07.570Z",
+        "checkedAt": "2026-12-28T14:55:39.751Z",
         "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
         "fields": [
           {
@@ -37943,103 +37548,6 @@
         ]
       }
     },
-    "teamtailor:mks-pamp-26d9f814ea7c:0f7f1957fb7e": {
-      "provider": "teamtailor",
-      "jobId": "mks-pamp-26d9f814ea7c",
-      "jobSlug": "category-manager-mks-pamp-castel-san-pietro",
-      "jobUrl": "https://careers.mkspamp.com/jobs/8932875-category-manager",
-      "snapshot": {
-        "provider": "teamtailor",
-        "sourceUrl": "https://careers.mkspamp.com/jobs/8932875-category-manager/applications/new",
-        "jobUrl": "https://careers.mkspamp.com/jobs/8932875-category-manager",
-        "checkedAt": "2026-12-22T13:03:30.603Z",
-        "stage": "This website uses cookies to ensure you get the best experience.",
-        "fields": [
-          {
-            "label": "Descriviti in un minuto",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Sei svizzero/a o dell'UE o titolare di un permesso di lavoro svizzero valido?",
-            "type": "radio",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "First name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Address",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Work history",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Education history",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "By submitting this application, I agree that I have read the Privacy Policy and confirm that MKS PAMP store my personal details to be able to process my job application.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          },
-          {
-            "label": "Yes, MKS PAMP can contact me directly about specific future job opportunities.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          },
-          {
-            "label": "MKS PAMP can use my phone number for recruiting-related communication via SMS.",
-            "type": "checkbox",
-            "required": false,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "workable:guess-europe-55e103f10872:f9bd32db05e8": {
       "provider": "workable",
       "jobId": "guess-europe-55e103f10872",
@@ -39619,6 +39127,154 @@
           }
         ]
       }
+    },
+    "lever:engel-voelkers-6ed1a535bb31:1604f049715f": {
+      "provider": "lever",
+      "jobId": "engel-voelkers-6ed1a535bb31",
+      "jobSlug": "immobilienberater-m-w-d-per-la-region-winterthur-100-immobilien-zurich-nord-ag-winterthur",
+      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/e7eba55c-d9ae-4f4c-8526-7ba7ea9c8dc5/apply",
+      "snapshot": {
+        "provider": "lever",
+        "sourceUrl": "https://jobs.eu.lever.co/engelvoelkers/e7eba55c-d9ae-4f4c-8526-7ba7ea9c8dc5/apply",
+        "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/e7eba55c-d9ae-4f4c-8526-7ba7ea9c8dc5/apply",
+        "checkedAt": "2026-12-28T14:55:39.749Z",
+        "stage": "Immobilienberater (m/w/d) für die Region Winterthur 100%",
+        "fields": [
+          {
+            "label": "Resume/CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current location",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Current company",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "teamtailor:mks-pamp-26d9f814ea7c:047c81ba4e83": {
+      "provider": "teamtailor",
+      "jobId": "mks-pamp-26d9f814ea7c",
+      "jobSlug": "responsabile-della-categoria-mks-pamp-castel-san-pietro",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8932875-procurement-category-manager",
+      "snapshot": {
+        "provider": "teamtailor",
+        "sourceUrl": "https://careers.mkspamp.com/jobs/8932875-procurement-category-manager/applications/new",
+        "jobUrl": "https://careers.mkspamp.com/jobs/8932875-procurement-category-manager",
+        "checkedAt": "2026-12-28T14:55:39.733Z",
+        "stage": "This website uses cookies to ensure you get the best experience.",
+        "fields": [
+          {
+            "label": "Descriviti in un minuto",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Sei svizzero/a o dell'UE o titolare di un permesso di lavoro svizzero valido?",
+            "type": "radio",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Work history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Education history",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "By submitting this application, I agree that I have read the Privacy Policy and confirm that MKS PAMP store my personal details to be able to process my job application.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "consent"
+          },
+          {
+            "label": "Yes, MKS PAMP can contact me directly about specific future job opportunities.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          },
+          {
+            "label": "MKS PAMP can use my phone number for recruiting-related communication via SMS.",
+            "type": "checkbox",
+            "required": false,
+            "kind": "consent"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -39997,43 +39653,11 @@
       "attemptCount": 2,
       "outcome": "captured"
     },
-    "lever:engel-voelkers-5229fd478d86:801eb65192ac": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/d73b3b54-fa87-47ce-b04b-ed260187c751/apply",
-      "attemptedAt": "2026-12-17T18:21:14.889Z",
-      "nextAttemptAt": "2027-01-16T18:21:18.979Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "lever:engel-voelkers-68b69f5429f7:b6441677cfbe": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/3a5547d3-87bc-4ff8-92a2-6637e2b635c7/apply",
-      "attemptedAt": "2026-12-17T18:21:16.962Z",
-      "nextAttemptAt": "2027-01-16T18:21:22.799Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "lever:engel-voelkers-6bae9762160e:ae049d0e8c4d": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/6ba042d5-48e7-4b1e-8ffb-8f8af89a0981/apply",
-      "attemptedAt": "2026-12-17T18:21:18.985Z",
-      "nextAttemptAt": "2027-01-16T18:21:24.744Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
     "lever:engel-voelkers-69d281786dc4:462beb34e3e1": {
       "provider": "lever",
       "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/b1ac8508-d47b-44ac-b991-008c45b6d244/apply",
       "attemptedAt": "2026-12-17T18:21:17.073Z",
       "nextAttemptAt": "2027-01-16T18:21:20.895Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
-    "lever:engel-voelkers-d232f9faf3b7:5b13c7cf2a8b": {
-      "provider": "lever",
-      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/6ae5d8cf-36be-489f-b24a-0f6bbec962d3/apply",
-      "attemptedAt": "2026-12-17T18:21:22.805Z",
-      "nextAttemptAt": "2027-01-16T18:21:28.531Z",
       "attemptCount": 2,
       "outcome": "captured"
     },
@@ -41381,14 +41005,6 @@
       "attemptCount": 2,
       "outcome": "captured"
     },
-    "workable:guess-europe-4ed8af668e0a:77c8abbe872d": {
-      "provider": "workable",
-      "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/2C7D6BF760/apply",
-      "attemptedAt": "2026-12-26T12:00:27.878Z",
-      "nextAttemptAt": "2027-01-25T12:00:28.042Z",
-      "attemptCount": 2,
-      "outcome": "captured"
-    },
     "greenhouse:proton-895906bfa11f:097ecb861312": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/4823205101",
@@ -41456,25 +41072,25 @@
     "greenhouse:proton-9e830e6cdea2:77f15ee95424": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049659101",
-      "attemptedAt": "2026-11-27T15:40:07.588Z",
-      "nextAttemptAt": "2026-12-27T15:40:07.803Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-28T14:55:39.750Z",
+      "nextAttemptAt": "2027-01-27T14:55:41.985Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "greenhouse:proton-fb30c4a701f5:f61a84bf2106": {
       "provider": "greenhouse",
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049654101",
-      "attemptedAt": "2026-11-27T15:40:07.590Z",
-      "nextAttemptAt": "2026-12-27T15:40:07.891Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-28T14:55:41.975Z",
+      "nextAttemptAt": "2027-01-27T14:55:42.207Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "teamtailor:axpo-group-2478557aad4a:c2e28355d63b": {
       "provider": "teamtailor",
       "jobUrl": "https://ckw.teamtailor.com/jobs/8800543-sales-manager-in-flex-solar-w-m-d",
-      "attemptedAt": "2026-11-27T15:40:07.570Z",
-      "nextAttemptAt": "2026-12-27T15:40:08.782Z",
-      "attemptCount": 1,
+      "attemptedAt": "2026-12-28T14:55:39.751Z",
+      "nextAttemptAt": "2027-01-27T14:55:42.694Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "workable:seco-jobroom-c921d91c-642d-4c95-8843-4ae4a8dace37:1eb297dd2197": {
@@ -42301,14 +41917,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "teamtailor:mks-pamp-26d9f814ea7c:0f7f1957fb7e": {
-      "provider": "teamtailor",
-      "jobUrl": "https://careers.mkspamp.com/jobs/8932875-category-manager",
-      "attemptedAt": "2026-12-22T13:03:30.603Z",
-      "nextAttemptAt": "2027-01-21T13:03:35.819Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "workable:guess-europe-55e103f10872:f9bd32db05e8": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/guess-europe-sagl/j/5AA576D535/apply",
@@ -42410,6 +42018,22 @@
       "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5073594101",
       "attemptedAt": "2026-12-26T12:00:27.906Z",
       "nextAttemptAt": "2027-01-25T12:00:28.046Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "lever:engel-voelkers-6ed1a535bb31:1604f049715f": {
+      "provider": "lever",
+      "jobUrl": "https://jobs.eu.lever.co/engelvoelkers/e7eba55c-d9ae-4f4c-8526-7ba7ea9c8dc5/apply",
+      "attemptedAt": "2026-12-28T14:55:39.749Z",
+      "nextAttemptAt": "2027-01-27T14:55:41.975Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "teamtailor:mks-pamp-26d9f814ea7c:047c81ba4e83": {
+      "provider": "teamtailor",
+      "jobUrl": "https://careers.mkspamp.com/jobs/8932875-procurement-category-manager",
+      "attemptedAt": "2026-12-28T14:55:39.733Z",
+      "nextAttemptAt": "2027-01-27T14:55:42.113Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

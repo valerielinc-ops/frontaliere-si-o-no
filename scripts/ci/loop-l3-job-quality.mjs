@@ -178,18 +178,39 @@ function validateActivePartition(summary, prefix, issues) {
   }
 }
 
-function jobIssues(job, prefix, now, requireSwissCountry = false) {
+function isExactFoglioNotice(job, summaryKey, file) {
+  return summaryKey === 'foglio-ufficiale-ti'
+    && path.basename(file) === `${summaryKey}.json`
+    && job.companyKey === summaryKey
+    && typeof job.externalId === 'string'
+    && /^[a-z0-9-]+$/iu.test(job.externalId)
+    && job.id === `${summaryKey}-${job.externalId}`
+    && job.url === `https://www.amtsblattportal.ch/api/v1/publications/${job.externalId}/pdf`;
+}
+
+function isFoglioNoticePdfUrl(rawUrl) {
+  if (!httpsUrl(rawUrl)) return false;
+  const url = new URL(rawUrl);
+  return url.origin === 'https://www.amtsblattportal.ch'
+    && /^\/api\/v1\/publications\/[a-z0-9-]+\/pdf\/?$/iu.test(url.pathname);
+}
+
+function jobIssues(job, prefix, now, summaryKey, file) {
   const issues = [];
   if (!job || typeof job !== 'object' || Array.isArray(job)) {
     return ['job is not an object'];
   }
   if (!text(job.id) && !text(job.slug)) issues.push('id or slug is missing');
   if (!httpsUrl(job.url)) issues.push('url is missing or is not an HTTPS URL');
-  if (!httpsUrl(job.applyUrl)) issues.push('applyUrl is missing or is not an HTTPS URL');
+  const officialNotice = isExactFoglioNotice(job, summaryKey, file);
+  const writtenNotice = officialNotice && job.officialNoticeApplicationDelivery === 'writing'
+    && (job.applyUrl == null || job.applyUrl === '');
+  if (officialNotice && isFoglioNoticePdfUrl(job.applyUrl)) issues.push('applyUrl points to an official notice PDF');
+  else if (!writtenNotice && !httpsUrl(job.applyUrl)) issues.push('applyUrl is missing or is not an HTTPS URL');
   if (!text(job.title)) issues.push('title is missing');
   if (!text(job.company) && !text(job.companyKey)) issues.push('company identity is missing');
   if (!text(job.source)) issues.push('source is missing');
-  if (requireSwissCountry) {
+  if (SWISS_COUNTRY_REQUIRED_SUMMARY_KEYS.has(summaryKey)) {
     if (job.country !== 'CH') issues.push('country is missing or not CH');
   } else if (job.country !== undefined && job.country !== 'CH') {
     issues.push('country is not CH');
@@ -437,7 +458,8 @@ export function validateJobSummaries(summaries, {
           job,
           jobPrefix,
           now,
-          SWISS_COUNTRY_REQUIRED_SUMMARY_KEYS.has(summaryKey),
+          summaryKey,
+          file,
         );
         const identity = identityFor(job);
         if (identity) {

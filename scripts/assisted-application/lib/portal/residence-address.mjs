@@ -314,6 +314,11 @@ export function addressQuestionAnswer(candidate, topic, streetOverride = null) {
   }
   if (streetOverride !== null && ['address', 'address_street', 'address_house_number'].includes(topic)) rawAddress.street = streetOverride;
   const address = resolveResidenceAddress(rawAddress, identity.location || profile.location);
+  if (topic === 'address_full') {
+    if (!/\p{L}/u.test(address.street) || !(address.postalCode || address.city)) return '';
+    return [address.street, [address.postalCode, address.city].filter(Boolean).join(' '), address.country]
+      .filter(Boolean).join(', ');
+  }
   if (topic === 'address_street') return /\p{L}/u.test(address.street) ? address.street : '';
   if (topic === 'address') {
     return /\p{L}/u.test(address.street) && houseNumberFromAddress(address.street, address.postalCode)
