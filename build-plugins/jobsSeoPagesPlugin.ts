@@ -576,7 +576,7 @@ import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { EOC_COMPANY_KEY, hasConflictingEocJobIdentity, isAttestedEocJob } from './employerProfilePagesPlugin';
-import { dominant, hasMixedEmployerKeys } from './shared/employerProfileRecords.mjs';
+import { dominant, foldDeclaredAliases, hasMixedEmployerKeys } from './shared/employerProfileRecords.mjs';
 import { forceGc } from './shared/forceGc';
 import {
   resolveCantonSection as sharedResolveCantonSection,
@@ -6330,6 +6330,10 @@ ${staticAnalyticsHtml}
    companyMap.set(u.slug, { name: u.name, jobs: aggregatedJobs, rawSlugs: aggregatedRaw });
   }
  }
+
+ // The loop below skips declared aliases: their jobs move to the canonical hub
+ // first, or they would be listed on neither page.
+ foldDeclaredAliases(companyMap, new Set(BRAND_UMBRELLAS.map((umbrella) => umbrella.slug)));
 
  let companyPagesCount = 0;
  for (const [cSlug, { name: companyName, jobs: companyJobs, rawSlugs }] of companyMap) {

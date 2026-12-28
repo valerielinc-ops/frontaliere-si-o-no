@@ -17644,12 +17644,12 @@
     },
     {
       "id": "senevita-c47ee6cd0f5f",
-      "slug": "reinigungskraft-buroraumlichkeiten-im-stundenlohn-20-senevita-zug",
+      "slug": "spazio-ufficio-piu-pulito-nel-salario-orario-20-senevita-zug",
       "slugByLocale": {
         "de": "reinigungskraft-buroraumlichkeiten-im-stundenlohn-20-senevita-zug",
-        "it": "reinigungskraft-buroraumlichkeiten-im-stundenlohn-20-senevita-zug",
-        "en": "reinigungskraft-buroraumlichkeiten-im-stundenlohn-20-senevita-zug",
-        "fr": "reinigungskraft-buroraumlichkeiten-im-stundenlohn-20-senevita-zug"
+        "it": "spazio-ufficio-piu-pulito-nel-salario-orario-20-senevita-zug",
+        "en": "cleaner-office-space-in-the-hourly-wage-20-senevita-zug",
+        "fr": "espace-de-bureau-plus-propre-dans-le-salaire-horaire-20-senevita-zug"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -17711,7 +17711,18 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T10:38:35.040Z"
+      "firstSeenAt": "2026-12-28T10:38:35.040Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungskraft-buroraumlichkeiten-im-stundenlohn-20-senevita-zug"
+        ],
+        "en": [
+          "reinigungskraft-buroraumlichkeiten-im-stundenlohn-20-senevita-zug"
+        ],
+        "fr": [
+          "reinigungskraft-buroraumlichkeiten-im-stundenlohn-20-senevita-zug"
+        ]
+      }
     }
   ]
 }

@@ -81,6 +81,7 @@ import {
   compareEmployerRecords,
   deriveEmployerProfileFacts,
   groupJobsByEmployerSlug,
+  MULTI_EMPLOYER_SOURCE_KEYS,
 } from './shared/employerProfileRecords.mjs';
 import { loadEmployerDemandSlugs } from './shared/employerDemandSignal.mjs';
 import { buildCompanyOrganization } from './shared/jobPostingSchema';
@@ -302,7 +303,9 @@ export function isAttestedEocJob(job: EocJobIdentity): boolean {
 export function hasConflictingEocJobIdentity(job: EocJobIdentity): boolean {
   const key = job.companyKey?.trim();
   const domain = job.companyDomain?.trim();
-  return Boolean((key && key !== EOC_COMPANY_KEY) || (domain && !isEocDomain(domain)));
+  // A board key says where the ad was read, not who is hiring.
+  const otherEmployer = key && key !== EOC_COMPANY_KEY && !MULTI_EMPLOYER_SOURCE_KEYS.has(key);
+  return Boolean(otherEmployer || (domain && !isEocDomain(domain)));
 }
 const EOC_NETWORK_URL = 'https://www.eoc.ch/ospedali-e-istituti.html';
 const EOC_CAREERS_URL = 'https://www.eoc.ch/lavorare-in-eoc/offerte-lavoro.html';

@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "505f8118e4b046633f96403411c2051a3a71f388",
-  "sourceCommitVerified": true,
+  "sourceCommit": "92444dc62f2102c0bf6da19b2a7463d78c2c6408",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "505f8118e4b046633f96403411c2051a3a71f388"
+    "sourceCommit": "92444dc62f2102c0bf6da19b2a7463d78c2c6408"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 803,
+  "crawlerCount": 806,
   "crawlerRosterCardinality": {
-    "sourceCommit": "505f8118e4b046633f96403411c2051a3a71f388",
+    "sourceCommit": "92444dc62f2102c0bf6da19b2a7463d78c2c6408",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 803
+    "crawlerCount": 806
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:2cf387d07db3164c2a6e66fa4f44ce731b5658d472bd030dbb3c452b83f9f607",
+    "rosterDigest": "sha256:651040361c9cf7cb82b25fce9ee48459899aed9e9b029643213020409e278c58",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -118,6 +118,7 @@
     "scripts/update-4-b-ch-jobs.mjs",
     "scripts/update-a2nails-ch-jobs.mjs",
     "scripts/update-aarreha-schinznach-jobs.mjs",
+    "scripts/update-abad-jobs.mjs",
     "scripts/update-abbott-jobs.mjs",
     "scripts/update-abraxas-jobs.mjs",
     "scripts/update-absolut-liv-ch-jobs.mjs",
@@ -327,6 +328,7 @@
     "scripts/update-foglio-ufficiale-ti-jobs.mjs",
     "scripts/update-fondation-domus-jobs.mjs",
     "scripts/update-fondation-soins-lausanne-jobs.mjs",
+    "scripts/update-fondazione-diamante-jobs.mjs",
     "scripts/update-fondazione-otaf-jobs.mjs",
     "scripts/update-fondazione-san-gottardo-jobs.mjs",
     "scripts/update-forel-klinik-jobs.mjs",
@@ -647,6 +649,7 @@
     "scripts/update-siegfried-jobs.mjs",
     "scripts/update-siemens-healthineers-jobs.mjs",
     "scripts/update-siemens-jobs.mjs",
+    "scripts/update-sig-geneve-jobs.mjs",
     "scripts/update-sigma-tech-jobs.mjs",
     "scripts/update-sika-jobs.mjs",
     "scripts/update-sintio-ch-jobs.mjs",
@@ -1228,8 +1231,8 @@
     {
       "file": "crawler-group-10.yml",
       "sourceLogic": "crawler-group-10-logic.yml",
-      "sourceSha256": "5743ba5be2a55eda33338377895a2150c0a1683d392b6a1ecf4c8e07253748fe",
-      "artifactSha256": "32b24d104b5e9c8d75e6d275b28b21e838e7ff160f0aa5377b16dce856c5d237",
+      "sourceSha256": "62d0e32dc0f0e69efd1f57154415766a9b100e3e9ef5f6b2828b7a7d6da84228",
+      "artifactSha256": "784a313d5b22bf393967e95ca649053c140a43cc2191e691c22e99a3755981ac",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "jumbo",
@@ -1266,14 +1269,15 @@
         "lifejob-ch",
         "fornoni",
         "kanton-bern",
-        "gasthofschuetzen-ch"
+        "gasthofschuetzen-ch",
+        "fondazione-diamante"
       ]
     },
     {
       "file": "crawler-group-11.yml",
       "sourceLogic": "crawler-group-11-logic.yml",
-      "sourceSha256": "9c048f67660ed9e78d28804f661eb25e692e754cbe94fceea74f1df3c7c8f32d",
-      "artifactSha256": "52be2c30a65690b4c3dfbdd7dc78d5c5e4203f5c9891d201ac8de9eb8ca1ce00",
+      "sourceSha256": "f980c29056cd0ea4c06f5d464ce293b759335c651ad748c844b30f6aad910d9a",
+      "artifactSha256": "9f885a7c6e3b4ed870e283a7b563d29885a0bed8cc29c6692832aa8aac01c393",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "rehab-basel",
@@ -1310,14 +1314,15 @@
         "heitzmann-ch",
         "ferrari-industria",
         "kanton-appenzell-ausserrhoden",
-        "work4youag-ch-work4youag-ch"
+        "work4youag-ch-work4youag-ch",
+        "abad"
       ]
     },
     {
       "file": "crawler-group-12.yml",
       "sourceLogic": "crawler-group-12-logic.yml",
-      "sourceSha256": "4524fb8ee756e51b94b5e6f35f3aa09ca0fa1256d3eebc1f62e69f14a891721e",
-      "artifactSha256": "c986f00b8028cee0d8952812abef234ccabd8b4069d3c2e389e72a3d40d1b32a",
+      "sourceSha256": "42e45bd197596c923944a7c22a7265b30ee500d5b4f0f8db1e03ab307a74a94a",
+      "artifactSha256": "a82467d2e0baea8c10e9e24d1c345612d946224ebe7e81d0001377a46672bd1c",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "klinik-sgm",
@@ -1354,7 +1359,8 @@
         "hausmanager-ch",
         "dionea",
         "p4b-ch",
-        "shieldtec"
+        "shieldtec",
+        "sig-geneve"
       ]
     },
     {

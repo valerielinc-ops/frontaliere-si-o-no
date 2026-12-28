@@ -932,6 +932,14 @@ function jobs2WebPageOffset(value) {
   return null;
 }
 
+/** The number after "Results 1 – 10 of", or null when the page has no counter. */
+function readJobs2WebCounter(html) {
+  const flat = String(html || '').replace(/<\/?(?:b|strong|span)[^>]*>/gi, '');
+  const m = flat.match(/(?:Results|Ergebnisse|Résultats|Risultati)\s+\d+\s*[–-]\s*\d+\s+(?:of|von|sur|de|di)\s+([\d'’.,]+)/i);
+  const digits = m ? m[1].replace(/[^\d]/g, '') : '';
+  return digits ? Number(digits) : null;
+}
+
 /**
  * Total result count a jobs2web search page declares
  * ("Results <b>1 – 10</b> of <b>110</b>", "Ergebnisse 1 – 25 von 93", …).
@@ -941,11 +949,23 @@ function jobs2WebPageOffset(value) {
  * @returns {number|null}
  */
 export function extractJobs2WebDeclaredTotal(html = '') {
-  const flat = String(html || '').replace(/<\/?(?:b|strong|span)[^>]*>/gi, '');
-  const m = flat.match(/(?:Results|Ergebnisse|Résultats|Risultati)\s+\d+\s*[–-]\s*\d+\s+(?:of|von|sur|de|di)\s+([\d'’.,]+)/i);
-  if (!m) return null;
-  const total = Number(m[1].replace(/[^\d]/g, ''));
-  return Number.isFinite(total) && total > 0 ? total : null;
+  const total = readJobs2WebCounter(html);
+  return total !== null && total > 0 ? total : null;
+}
+
+/**
+ * True when a jobs2web page states that it has no vacancy: a counter of zero,
+ * or the `#noresults` alert the platform renders in place of the counter and
+ * of the table (jobs.sig-ge.ch, read on 2026-12-28; a page with vacancies does
+ * not carry that block). A page that shows neither proves nothing.
+ *
+ * @param {string} html
+ * @returns {boolean}
+ */
+export function jobs2WebDeclaresNoResults(html = '') {
+  const total = readJobs2WebCounter(html);
+  if (total !== null) return total === 0;
+  return /<div\b[^>]*\bid="noresults"[^>]*\brole="alert"/i.test(String(html || ''));
 }
 
 /**

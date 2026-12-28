@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveBrandCanonical } from '../../build-plugins/shared/brandCanonicalMap.mjs';
 import { baseCompanySlug } from '../../build-plugins/shared/companyProfileSlug.mjs';
 import {
   buildStableJobIdentity,
@@ -102,7 +103,8 @@ function getCompanySummary(job = {}) {
   return {
     key: key || slugifyTerm(name) || 'azienda',
     name,
-    url: `${jobBoardUrl(job)}/azienda-${key || 'azienda'}`,
+    // The history keeps the employer's own key; the link opens the hub that exists.
+    url: `${jobBoardUrl(job)}/azienda-${resolveBrandCanonical(key) || key || 'azienda'}`,
   };
 }
 

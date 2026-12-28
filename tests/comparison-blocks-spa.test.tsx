@@ -158,5 +158,5 @@ describe('i testi accanto alla tabella non la contraddicono', () => {
 });
 
 function served13(locale: Locale): string {
-  return renderUnemploymentComparison(UNEMPLOYMENT_COMPARISON_PATH, locale)![2].replace(/[‑ ]/g, ' ');
+  return renderUnemploymentComparison(UNEMPLOYMENT_COMPARISON_PATH, locale)![3].replace(/[‑ ]/g, ' ');
 }

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "pflegeleben-ch-db773fa90aae",
-      "slug": "senior-klienten-e-beschwerdemanager-in-pflegeleben-ag-zurich",
+      "slug": "responsabile-senior-della-gestione-dei-clienti-e-dei-reclami-pflegeleben-ag-zurich",
       "slugByLocale": {
         "de": "senior-klienten-und-beschwerdemanager-in-zurich-pflegeleben-ch-ch",
-        "it": "senior-klienten-e-beschwerdemanager-in-pflegeleben-ag-zurich",
-        "en": "senior-klienten-und-beschwerdemanager-in-zurich-pflegeleben-ch-ch",
-        "fr": "senior-klienten-und-beschwerdemanager-in-zurich-pflegeleben-ch-ch"
+        "it": "responsabile-senior-della-gestione-dei-clienti-e-dei-reclami-pflegeleben-ag-zurich",
+        "en": "senior-client-and-complaints-manager-pflegeleben-ag-zurich",
+        "fr": "gestionnaire-senior-des-clients-et-des-reclamations-pflegeleben-ag-zurich"
       },
       "company": "PflegeLeben AG",
       "companyKey": "pflegeleben-ch",
@@ -56,13 +56,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "senior-klienten-und-beschwerdemanager-in-zurich-pflegeleben-ch-ch",
+          "senior-klienten-e-beschwerdemanager-in-pflegeleben-ag-zurich"
+        ],
+        "en": [
+          "senior-klienten-e-beschwerdemanager-in-pflegeleben-ag-zurich",
           "senior-klienten-und-beschwerdemanager-in-zurich-pflegeleben-ch-ch"
+        ],
+        "fr": [
+          "senior-klienten-e-beschwerdemanager-in-pflegeleben-ag-zurich",
+          "senior-klienten-und-beschwerdemanager-in-zurich-pflegeleben-ch-ch"
+        ],
+        "de": [
+          "senior-klienten-e-beschwerdemanager-in-pflegeleben-ag-zurich"
         ]
       },
       "previousSlugs": [
+        "senior-klienten-e-beschwerdemanager-in-pflegeleben-ag-zurich",
         "senior-klienten-und-beschwerdemanager-in-zurich-pflegeleben-ch-ch"
       ],
       "salaryMin": 122500,
@@ -85,12 +97,12 @@
     },
     {
       "id": "pflegeleben-ch-54b3b068ce3d",
-      "slug": "pflegedienstleitung-pdl-zurich-pflegeleben-ch-ch",
+      "slug": "servizi-di-assistenza-pdl-pflegeleben-ag-zurich",
       "slugByLocale": {
         "de": "pflegedienstleitung-pdl-zurich-pflegeleben-ch-ch",
-        "it": "pflegedienstleitung-pdl-zurich-pflegeleben-ch-ch",
-        "en": "pflegedienstleitung-pdl-zurich-pflegeleben-ch-ch",
-        "fr": "pflegedienstleitung-pdl-zurich-pflegeleben-ch-ch"
+        "it": "servizi-di-assistenza-pdl-pflegeleben-ag-zurich",
+        "en": "care-services-pdl-pflegeleben-ag-zurich",
+        "fr": "services-de-soins-pdl-pflegeleben-ag-zurich"
       },
       "company": "PflegeLeben AG",
       "companyKey": "pflegeleben-ch",
@@ -152,16 +164,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:20:10.976Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:20:10.976Z"
+      "firstSeenAt": "2026-12-28T10:20:10.976Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegedienstleitung-pdl-zurich-pflegeleben-ch-ch"
+        ],
+        "en": [
+          "pflegedienstleitung-pdl-zurich-pflegeleben-ch-ch"
+        ],
+        "fr": [
+          "pflegedienstleitung-pdl-zurich-pflegeleben-ch-ch"
+        ]
+      }
     },
     {
       "id": "pflegeleben-ch-a683b6aaac44",
-      "slug": "dipl-pflegefachperson-hf-fh-per-la-fallfuhrung-e-koordination-ohne-klassische-direkte-pflegetatigkeit-pflegeleben-ag-bern",
+      "slug": "infermiere-a-diplomato-a-hf-fh-per-la-gestione-dei-casi-e-il-coordinamento-senza-attivita-infermieristica-diretta",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-und-koordination-ohne-klassische-direkte",
-        "it": "dipl-pflegefachperson-hf-fh-per-la-fallfuhrung-e-koordination-ohne-klassische-direkte-pflegetatigkeit-pflegeleben-ag-bern",
-        "en": "dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-und-koordination-ohne-klassische-direkte",
-        "fr": "dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-und-koordination-ohne-klassische-direkte"
+        "it": "infermiere-a-diplomato-a-hf-fh-per-la-gestione-dei-casi-e-il-coordinamento-senza-attivita-infermieristica-diretta",
+        "en": "dipl-nursing-professional-hf-fh-for-case-management-and-coordination-without-classic-direct-nursing-activity-pflegeleben",
+        "fr": "dipl-soins-infirmiers-professionnels-hf-fh-pour-la-gestion-de-cas-et-la-coordination-sans-activite-infirmiere-directe"
       },
       "company": "PflegeLeben AG",
       "companyKey": "pflegeleben-ch",
@@ -207,13 +230,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-und-koordination-ohne-klassische-direkte",
+          "dipl-pflegefachperson-hf-fh-per-la-fallfuhrung-e-koordination-ohne-klassische-direkte-pflegetatigkeit-pflegeleben-ag-bern"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-per-la-fallfuhrung-e-koordination-ohne-klassische-direkte-pflegetatigkeit-pflegeleben-ag-bern",
           "dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-und-koordination-ohne-klassische-direkte"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-per-la-fallfuhrung-e-koordination-ohne-klassische-direkte-pflegetatigkeit-pflegeleben-ag-bern",
+          "dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-und-koordination-ohne-klassische-direkte"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-per-la-fallfuhrung-e-koordination-ohne-klassische-direkte-pflegetatigkeit-pflegeleben-ag-bern"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-per-la-fallfuhrung-e-koordination-ohne-klassische-direkte-pflegetatigkeit-pflegeleben-ag-bern",
         "dipl-pflegefachperson-hf-fh-fur-die-fallfuhrung-und-koordination-ohne-klassische-direkte"
       ],
       "salaryMin": 70500,
@@ -236,12 +271,12 @@
     },
     {
       "id": "pflegeleben-ch-c38cb823e29d",
-      "slug": "senior-pflegeexpert-in-fachentwicklung-schulungen-amp-qualitatsmanagement-zurich",
+      "slug": "esperto-a-senior-in-assistenza-infermieristica-sviluppo-professionale-formazione-e-gestione-della-qualita-pflegeleben-ag",
       "slugByLocale": {
         "de": "senior-pflegeexpert-in-fachentwicklung-schulungen-amp-qualitatsmanagement-zurich",
-        "it": "senior-pflegeexpert-in-fachentwicklung-schulungen-amp-qualitatsmanagement-zurich",
-        "en": "senior-pflegeexpert-in-fachentwicklung-schulungen-amp-qualitatsmanagement-zurich",
-        "fr": "senior-pflegeexpert-in-fachentwicklung-schulungen-amp-qualitatsmanagement-zurich"
+        "it": "esperto-a-senior-in-assistenza-infermieristica-sviluppo-professionale-formazione-e-gestione-della-qualita-pflegeleben-ag",
+        "en": "senior-nursing-expert-professional-development-training-quality-management-pflegeleben-ag-zurich",
+        "fr": "expert-e-senior-en-soins-developpement-professionnel-formations-gestion-de-la-qualite-pflegeleben-ag-zurich"
       },
       "company": "PflegeLeben AG",
       "companyKey": "pflegeleben-ch",
@@ -287,7 +322,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 110500,
       "salaryMax": 178000,
       "salarySource": "estimated",
@@ -304,16 +338,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:20:10.975Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:20:10.975Z"
+      "firstSeenAt": "2026-12-28T10:20:10.975Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-pflegeexpert-in-fachentwicklung-schulungen-amp-qualitatsmanagement-zurich"
+        ],
+        "en": [
+          "senior-pflegeexpert-in-fachentwicklung-schulungen-amp-qualitatsmanagement-zurich"
+        ],
+        "fr": [
+          "senior-pflegeexpert-in-fachentwicklung-schulungen-amp-qualitatsmanagement-zurich"
+        ]
+      }
     },
     {
       "id": "pflegeleben-ch-45f45b2b47fa",
-      "slug": "fachspezialist-in-wiedererwagungen-e-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich",
+      "slug": "specialista-in-riesami-e-recupero-crediti-lamal-assicurazioni-malattia-e-spitex-pflegeleben-ag-zurich",
       "slugByLocale": {
-        "de": "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-amp-spitex",
-        "it": "fachspezialist-in-wiedererwagungen-e-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich",
-        "en": "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich",
-        "fr": "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich"
+        "de": "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich",
+        "it": "specialista-in-riesami-e-recupero-crediti-lamal-assicurazioni-malattia-e-spitex-pflegeleben-ag-zurich",
+        "en": "specialist-in-reconsiderations-and-claims-kvg-health-insurance-spitex-pflegeleben-ag-zurich",
+        "fr": "specialiste-des-reexamens-et-du-recouvrement-lamal-assurances-maladie-soins-a-domicile-pflegeleben-ag-zurich"
       },
       "company": "PflegeLeben AG",
       "companyKey": "pflegeleben-ch",
@@ -359,19 +404,28 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-amp-spitex"
+          "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-amp-spitex",
+          "fachspezialist-in-wiedererwagungen-e-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich"
         ],
         "en": [
-          "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-amp-spitex"
+          "fachspezialist-in-wiedererwagungen-e-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich",
+          "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-amp-spitex",
+          "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich"
         ],
         "fr": [
+          "fachspezialist-in-wiedererwagungen-e-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich",
+          "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-amp-spitex",
+          "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich"
+        ],
+        "de": [
+          "fachspezialist-in-wiedererwagungen-e-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich",
           "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-amp-spitex"
         ]
       },
       "previousSlugs": [
+        "fachspezialist-in-wiedererwagungen-e-einforderungen-kvg-krankenversicherungen-spitex-pflegeleben-ag-zurich",
         "fachspezialist-in-wiedererwagungen-und-einforderungen-kvg-krankenversicherungen-amp-spitex"
       ],
       "salaryMin": 106000,

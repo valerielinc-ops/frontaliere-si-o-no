@@ -1695,9 +1695,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "needsRetranslation": true,
-      "retranslationAttempts": 2
+      "validThroughSource": "source"
     },
     {
       "id": "bls-920e975be184",

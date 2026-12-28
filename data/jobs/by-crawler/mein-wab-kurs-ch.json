@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "mein-wab-kurs-ch-67d48351cd2c",
-      "slug": "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch",
+      "slug": "animatore-di-corsi-l2-pataki-gmbh-bellinzona",
       "slugByLocale": {
-        "it": "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch",
-        "en": "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch",
-        "de": "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch",
-        "fr": "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch"
+        "it": "animatore-di-corsi-l2-pataki-gmbh-bellinzona",
+        "en": "l2-course-instructor-pataki-gmbh-bellinzona-ti",
+        "de": "l2-lehrlehrer-pataki-gmbh-bellinzona-ti",
+        "fr": "l2-instructeur-de-cours-pataki-gmbh-bellinzona-ti"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -72,16 +72,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.366Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.366Z"
+      "firstSeenAt": "2026-12-28T10:01:28.366Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch"
+        ],
+        "en": [
+          "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "animatore-di-corsi-l2-bellinzona-ti-mein-wab-kurs-ch-ch"
+      ]
     },
     {
       "id": "mein-wab-kurs-ch-fa63e35b5c6e",
-      "slug": "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch",
+      "slug": "animatore-di-corsi-l2-pataki-gmbh-lugano",
       "slugByLocale": {
-        "it": "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch",
-        "en": "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch",
-        "de": "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch",
-        "fr": "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch"
+        "it": "animatore-di-corsi-l2-pataki-gmbh-lugano",
+        "en": "l2-course-instructor-pataki-gmbh-lugano-ti",
+        "de": "l2-lehrlehrer-pataki-gmbh-lugano-ti",
+        "fr": "l2-instructeur-de-cours-pataki-gmbh-lugano-ti"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -143,16 +160,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.366Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.366Z"
+      "firstSeenAt": "2026-12-28T10:01:28.366Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch"
+        ],
+        "en": [
+          "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "animatore-di-corsi-l2-lugano-ti-mein-wab-kurs-ch-ch"
+      ]
     },
     {
       "id": "mein-wab-kurs-ch-3ce890dbfda5",
-      "slug": "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-del-corso-l2-pataki-gmbh-lausanne-vd",
       "slugByLocale": {
-        "fr": "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch",
-        "it": "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch",
-        "en": "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch",
-        "de": "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch"
+        "fr": "animateur-de-cours-l2-pataki-gmbh-lausanne",
+        "it": "moderatore-del-corso-l2-pataki-gmbh-lausanne-vd",
+        "en": "course-moderator-l2-pataki-gmbh-lausanne-vd",
+        "de": "kursmoderator-l2-pataki-gmbh-lausanne-vd"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -214,16 +248,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.365Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.365Z"
+      "firstSeenAt": "2026-12-28T10:01:28.365Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch"
+        ],
+        "en": [
+          "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "animateur-de-cours-l2-lausanne-vd-mein-wab-kurs-ch-ch"
+      ]
     },
     {
       "id": "mein-wab-kurs-ch-5f7cfea56699",
-      "slug": "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-del-corso-l2-pataki-gmbh-vevey-vd",
       "slugByLocale": {
-        "fr": "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch",
-        "it": "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch",
-        "en": "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch",
-        "de": "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch"
+        "fr": "animateur-de-cours-l2-pataki-gmbh-vevey",
+        "it": "moderatore-del-corso-l2-pataki-gmbh-vevey-vd",
+        "en": "course-moderator-l2-pataki-gmbh-vevey-vd",
+        "de": "kursmoderator-l2-pataki-gmbh-vevey-vd"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -285,16 +336,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.365Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.365Z"
+      "firstSeenAt": "2026-12-28T10:01:28.365Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch"
+        ],
+        "en": [
+          "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "animateur-de-cours-l2-vevey-vd-mein-wab-kurs-ch-ch"
+      ]
     },
     {
       "id": "mein-wab-kurs-ch-6ca7eb205fc4",
-      "slug": "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-del-corso-l2-pataki-gmbh-fribourg-fr",
       "slugByLocale": {
-        "fr": "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch",
-        "it": "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch",
-        "en": "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch",
-        "de": "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch"
+        "fr": "animateur-de-cours-l2-pataki-gmbh-fribourg",
+        "it": "moderatore-del-corso-l2-pataki-gmbh-fribourg-fr",
+        "en": "course-moderator-l2-pataki-gmbh-fribourg-fr",
+        "de": "kursmoderator-l2-pataki-gmbh-fribourg-fr"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -356,16 +424,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.364Z"
+      "firstSeenAt": "2026-12-28T10:01:28.364Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch"
+        ],
+        "en": [
+          "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "animateur-de-cours-l2-fribourg-fr-mein-wab-kurs-ch-ch"
+      ]
     },
     {
       "id": "mein-wab-kurs-ch-cc80345f3154",
-      "slug": "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-del-corso-l2-pataki-gmbh-geneve-ge",
       "slugByLocale": {
-        "fr": "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch",
-        "it": "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch",
-        "en": "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch",
-        "de": "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch"
+        "fr": "animateur-de-cours-l2-pataki-gmbh-geneve",
+        "it": "moderatore-del-corso-l2-pataki-gmbh-geneve-ge",
+        "en": "course-moderator-l2-pataki-gmbh-geneve-ge",
+        "de": "kursmoderator-l2-pataki-gmbh-geneve-ge"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -427,16 +512,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.364Z"
+      "firstSeenAt": "2026-12-28T10:01:28.364Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch"
+        ],
+        "en": [
+          "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "animateur-de-cours-l2-geneve-ge-mein-wab-kurs-ch-ch"
+      ]
     },
     {
       "id": "mein-wab-kurs-ch-256b2563828a",
-      "slug": "wab-moderator-bruttisellen-zh-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-wab-pataki-gmbh-bruttisellen-zh",
       "slugByLocale": {
-        "de": "wab-moderator-bruttisellen-zh-mein-wab-kurs-ch-ch",
-        "it": "wab-moderator-bruttisellen-zh-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-pataki-gmbh-bruttisellen",
+        "it": "moderatore-wab-pataki-gmbh-bruttisellen-zh",
         "en": "wab-moderator-bruttisellen-zh-mein-wab-kurs-ch-ch",
-        "fr": "wab-moderator-bruttisellen-zh-mein-wab-kurs-ch-ch"
+        "fr": "moderateur-wab-pataki-gmbh-bruttisellen-zh"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -499,16 +601,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-27T10:01:28.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.363Z"
+      "firstSeenAt": "2026-12-28T10:01:28.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wab-moderator-bruttisellen-zh-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "wab-moderator-bruttisellen-zh-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "wab-moderator-bruttisellen-zh-mein-wab-kurs-ch-ch"
+        ]
+      }
     },
     {
       "id": "mein-wab-kurs-ch-711aeb917b4f",
-      "slug": "wab-moderator-zug-zg-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-wab-pataki-gmbh-zug-zg",
       "slugByLocale": {
-        "de": "wab-moderator-zug-zg-mein-wab-kurs-ch-ch",
-        "it": "wab-moderator-zug-zg-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-pataki-gmbh-zug",
+        "it": "moderatore-wab-pataki-gmbh-zug-zg",
         "en": "wab-moderator-zug-zg-mein-wab-kurs-ch-ch",
-        "fr": "wab-moderator-zug-zg-mein-wab-kurs-ch-ch"
+        "fr": "moderateur-wab-pataki-gmbh-zug-zg"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -571,16 +684,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.362Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.362Z"
+      "firstSeenAt": "2026-12-28T10:01:28.362Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wab-moderator-zug-zg-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "wab-moderator-zug-zg-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "wab-moderator-zug-zg-mein-wab-kurs-ch-ch"
+        ]
+      }
     },
     {
       "id": "mein-wab-kurs-ch-7dcd10adf8cb",
-      "slug": "wab-moderator-winterthur-zh-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-wab-pataki-gmbh-winterthur-zh",
       "slugByLocale": {
-        "de": "wab-moderator-winterthur-zh-mein-wab-kurs-ch-ch",
-        "it": "wab-moderator-winterthur-zh-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-pataki-gmbh-winterthur",
+        "it": "moderatore-wab-pataki-gmbh-winterthur-zh",
         "en": "wab-moderator-winterthur-zh-mein-wab-kurs-ch-ch",
-        "fr": "wab-moderator-winterthur-zh-mein-wab-kurs-ch-ch"
+        "fr": "moderateur-wab-pataki-gmbh-winterthur-zh"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -643,16 +767,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-27T10:01:28.362Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.362Z"
+      "firstSeenAt": "2026-12-28T10:01:28.362Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wab-moderator-winterthur-zh-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "wab-moderator-winterthur-zh-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "wab-moderator-winterthur-zh-mein-wab-kurs-ch-ch"
+        ]
+      }
     },
     {
       "id": "mein-wab-kurs-ch-63697d140061",
-      "slug": "wab-moderator-luzern-lu-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-wab-pataki-gmbh-luzern-lu",
       "slugByLocale": {
-        "de": "wab-moderator-luzern-lu-mein-wab-kurs-ch-ch",
-        "it": "wab-moderator-luzern-lu-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-pataki-gmbh-luzern",
+        "it": "moderatore-wab-pataki-gmbh-luzern-lu",
         "en": "wab-moderator-luzern-lu-mein-wab-kurs-ch-ch",
-        "fr": "wab-moderator-luzern-lu-mein-wab-kurs-ch-ch"
+        "fr": "moderateur-wab-pataki-gmbh-luzern-lu"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -715,16 +850,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.361Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.361Z"
+      "firstSeenAt": "2026-12-28T10:01:28.361Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wab-moderator-luzern-lu-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "wab-moderator-luzern-lu-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "wab-moderator-luzern-lu-mein-wab-kurs-ch-ch"
+        ]
+      }
     },
     {
       "id": "mein-wab-kurs-ch-d955e38f4581",
-      "slug": "wab-moderator-st-gallen-sg-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-wab-pataki-gmbh-st-gallen-sg",
       "slugByLocale": {
-        "de": "wab-moderator-st-gallen-sg-mein-wab-kurs-ch-ch",
-        "it": "wab-moderator-st-gallen-sg-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-pataki-gmbh-st-gallen",
+        "it": "moderatore-wab-pataki-gmbh-st-gallen-sg",
         "en": "wab-moderator-st-gallen-sg-mein-wab-kurs-ch-ch",
-        "fr": "wab-moderator-st-gallen-sg-mein-wab-kurs-ch-ch"
+        "fr": "moderateur-wab-pataki-gmbh-st-gallen-sg"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -787,13 +933,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.361Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.361Z"
+      "firstSeenAt": "2026-12-28T10:01:28.361Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wab-moderator-st-gallen-sg-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "wab-moderator-st-gallen-sg-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "wab-moderator-st-gallen-sg-mein-wab-kurs-ch-ch"
+        ]
+      }
     },
     {
       "id": "mein-wab-kurs-ch-661596bced4a",
       "slug": "wab-moderator-animateur-de-cours-l2-biel-bienne-be-mein-wab-kurs-ch-ch",
       "slugByLocale": {
-        "de": "wab-moderator-animateur-de-cours-l2-biel-bienne-be-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-animateur-de-cours-l2-pataki-gmbh-biel-bienne",
         "it": "wab-moderator-animateur-de-cours-l2-biel-bienne-be-mein-wab-kurs-ch-ch",
         "en": "wab-moderator-animateur-de-cours-l2-biel-bienne-be-mein-wab-kurs-ch-ch",
         "fr": "wab-moderator-animateur-de-cours-l2-biel-bienne-be-mein-wab-kurs-ch-ch"
@@ -858,16 +1015,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.360Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.360Z"
+      "firstSeenAt": "2026-12-28T10:01:28.360Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "wab-moderator-animateur-de-cours-l2-biel-bienne-be-mein-wab-kurs-ch-ch"
+        ]
+      }
     },
     {
       "id": "mein-wab-kurs-ch-e3d15375c7cb",
-      "slug": "wab-moderator-bern-be-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-wab-pataki-gmbh-bern-be",
       "slugByLocale": {
-        "de": "wab-moderator-bern-be-mein-wab-kurs-ch-ch",
-        "it": "wab-moderator-bern-be-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-pataki-gmbh-bern",
+        "it": "moderatore-wab-pataki-gmbh-bern-be",
         "en": "wab-moderator-bern-be-mein-wab-kurs-ch-ch",
-        "fr": "wab-moderator-bern-be-mein-wab-kurs-ch-ch"
+        "fr": "moderateur-wab-pataki-gmbh-bern-be"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -930,16 +1092,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.359Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.359Z"
+      "firstSeenAt": "2026-12-28T10:01:28.359Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wab-moderator-bern-be-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "wab-moderator-bern-be-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "wab-moderator-bern-be-mein-wab-kurs-ch-ch"
+        ]
+      }
     },
     {
       "id": "mein-wab-kurs-ch-20bacf4b9ec0",
-      "slug": "wab-moderator-basel-bs-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-wab-pataki-gmbh-basel-bs",
       "slugByLocale": {
-        "de": "wab-moderator-basel-bs-mein-wab-kurs-ch-ch",
-        "it": "wab-moderator-basel-bs-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-pataki-gmbh-basel",
+        "it": "moderatore-wab-pataki-gmbh-basel-bs",
         "en": "wab-moderator-basel-bs-mein-wab-kurs-ch-ch",
-        "fr": "wab-moderator-basel-bs-mein-wab-kurs-ch-ch"
+        "fr": "moderateur-wab-pataki-gmbh-basel-bs"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -1002,16 +1175,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:01:28.358Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.358Z"
+      "firstSeenAt": "2026-12-28T10:01:28.358Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wab-moderator-basel-bs-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "wab-moderator-basel-bs-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "wab-moderator-basel-bs-mein-wab-kurs-ch-ch"
+        ]
+      }
     },
     {
       "id": "mein-wab-kurs-ch-43681a37dcfc",
-      "slug": "wab-moderator-baden-ag-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-wab-pataki-gmbh-baden-ag",
       "slugByLocale": {
-        "de": "wab-moderator-baden-ag-mein-wab-kurs-ch-ch",
-        "it": "wab-moderator-baden-ag-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-pataki-gmbh-baden",
+        "it": "moderatore-wab-pataki-gmbh-baden-ag",
         "en": "wab-moderator-baden-ag-mein-wab-kurs-ch-ch",
-        "fr": "wab-moderator-baden-ag-mein-wab-kurs-ch-ch"
+        "fr": "moderateur-wab-pataki-gmbh-baden-ag"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -1074,16 +1258,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.353Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.353Z"
+      "firstSeenAt": "2026-12-28T10:01:28.353Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wab-moderator-baden-ag-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "wab-moderator-baden-ag-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "wab-moderator-baden-ag-mein-wab-kurs-ch-ch"
+        ]
+      }
     },
     {
       "id": "mein-wab-kurs-ch-bc63e45b0c77",
-      "slug": "wab-moderator-aarau-ag-mein-wab-kurs-ch-ch",
+      "slug": "moderatore-wab-pataki-gmbh-aarau-ag",
       "slugByLocale": {
-        "de": "wab-moderator-aarau-ag-mein-wab-kurs-ch-ch",
-        "it": "wab-moderator-aarau-ag-mein-wab-kurs-ch-ch",
+        "de": "wab-moderator-pataki-gmbh-aarau",
+        "it": "moderatore-wab-pataki-gmbh-aarau-ag",
         "en": "wab-moderator-aarau-ag-mein-wab-kurs-ch-ch",
-        "fr": "wab-moderator-aarau-ag-mein-wab-kurs-ch-ch"
+        "fr": "moderateur-wab-pataki-gmbh-aarau-ag"
       },
       "company": "Pataki GmbH",
       "companyKey": "mein-wab-kurs-ch",
@@ -1146,7 +1341,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:01:28.351Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:01:28.351Z"
+      "firstSeenAt": "2026-12-28T10:01:28.351Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "wab-moderator-aarau-ag-mein-wab-kurs-ch-ch"
+        ],
+        "de": [
+          "wab-moderator-aarau-ag-mein-wab-kurs-ch-ch"
+        ],
+        "fr": [
+          "wab-moderator-aarau-ag-mein-wab-kurs-ch-ch"
+        ]
+      }
     }
   ]
 }

@@ -1241,11 +1241,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  mobile: {
- title: 'Operatori Mobili Svizzera e Italia | Frontaliere Ticino',
- description: 'Confronta 17 operatori mobili IT+CH per frontalieri: Vodafone, Fastweb, ho. Mobile con Roam-Like-Home CH, Spusu, Wingo, Sunrise, Yallo. Costi reali maggio 2026.',
+ title: '17 piani mobili Svizzera e Italia | Frontaliere Ticino',
+ description: 'Confronta 17 piani mobili italiani e svizzeri: giga nazionali e utilizzabili oltreconfine, data del controllo e fonte ufficiale.',
  keywords: 'operatori mobili svizzera italia frontalieri, roaming svizzera, vodafone roam like home svizzera, fastweb mobile svizzera, spusu oltreconfine, ho mobile svizzera, swisscom salt sunrise yallo wingo, m-budget digitec connect, opzione svizzera tim windtre',
  ogTitle: 'Operatori Mobili IT+CH per Frontalieri | Confronto 2026',
- ogDescription: '📱 Confronta 17 operatori mobili IT+CH con roaming Italia↔Svizzera. Vodafone e Fastweb includono 32 GB CH, Spusu 10 GB CH a 9.98€/mese. Trova il piano migliore per frontalieri.',
+ ogDescription: '📱 Confronta 17 piani mobili italiani e svizzeri, con giga in Italia e in Svizzera, data del controllo e fonte ufficiale.',
  canonicalPath: '/compara-servizi/confronta-operatori-mobili/',
  structuredData: [
  {
@@ -1253,7 +1253,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "WebPage",
  "name": "Confronto Operatori Mobili per Frontalieri",
  "url": `${BASE_URL}/compara-servizi/confronta-operatori-mobili/`,
- "description": "Confronto costi mensili di 17 operatori mobili italiani e svizzeri (8 IT + 9 CH) con roaming Italia↔Svizzera per frontalieri",
+ "description": "Confronto costi mensili di 17 piani mobili italiani e svizzeri con giga in Italia e Svizzera per frontalieri",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "Web Browser",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -1264,10 +1264,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quale operatore italiano include il roaming in Svizzera per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Dal settembre 2025 Vodafone Italia (32 GB CH inclusi nel piano Start a 9.95€), Fastweb Mobile (32 GB CH a 9.95€) e ho. Mobile (Roam-Like-Home CH dall'8 settembre 2025) applicano le condizioni nazionali anche in Svizzera. Spusu Oltreconfine include 10 GB CH dedicati + 2000 min verso numeri CH a 9.98€/mese." } },
- { "@type": "Question", "name": "Quanto costa un abbonamento mobile in Svizzera per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "I piani CH per frontalieri partono da CHF 25/mese (Digitec Connect, 1 GB UE) e CHF 27.95/mese (Wingo Europe Go, 8 GB UE) fino a CHF 81.80/mese (Swisscom blue M, 40 GB UE). Un buon compromesso si trova attorno a CHF 29.90/mese con Yallo Europe o Sunrise Swiss Travel+ (illim 8 paesi UE inclusa IT)." } },
- { "@type": "Question", "name": "Posso usare una SIM italiana in Svizzera come frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, e dal settembre 2025 Vodafone, Fastweb e ho. Mobile non applicano più costi extra in Svizzera. Resta valido il limite di uso prevalente all'estero (oltre 4 mesi) oltre il quale l'operatore può applicare sovrapprezzi. Per uso prevalente in CH conviene un operatore svizzero." } },
- { "@type": "Question", "name": "Qual è il piano mobile più economico con roaming per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Lato Italia il più economico è Spusu Oltreconfine a 9.98€/mese con 10 GB CH dedicati + 2000 min verso CH, seguito da Vodafone Start e Fastweb Mobile Start a 9.95€ con 32 GB CH inclusi. Lato Svizzera il più economico con roaming UE è Digitec Connect a CHF 25/mese (1 GB UE) o Wingo Europe Go a CHF 27.95/mese (8 GB UE)." } }
+ { "@type": "Question", "name": "Quale operatore italiano include dati utilizzabili in Svizzera?", "acceptedAnswer": { "@type": "Answer", "text": "Al controllo del 28 dicembre 2026 Fastweb Mobile Start include 32 GB utilizzabili in Svizzera a 9,95 € al mese e spusu Oltreconfine 10 GB a 9,98 € al mese. A maggio 2026 li includevano anche Vodafone (32 GB) e ho. Mobile (11,4 GB). Con Iliad serve un'opzione a pagamento: 5 GB in Svizzera a 4,99 € al mese." } },
+ { "@type": "Question", "name": "Quanto costa un piano mobile svizzero per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Al controllo del 28 dicembre 2026: Wingo Europe Go CHF 27.95 al mese con 8 GB nell'UE (per chi ordina entro il 19 gennaio 2027), Migros Mobile Swiss Travel CHF 29.95 con 10 GB, Swisscom blue Mobile M CHF 81.80 con 40 GB. In Svizzera i dati di questi tre piani sono illimitati." } },
+ { "@type": "Question", "name": "Posso usare una SIM italiana in Svizzera come frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, ma conta quanti giga il piano concede in Svizzera, che non è nell'Unione Europea: il roaming UE da solo non basta. Fastweb Mobile Start ne include 32 GB, spusu Oltreconfine 10 GB; con altri operatori serve un'opzione a pagamento. Vicino al confine il telefono può agganciare la rete svizzera anche se sei in Italia." } },
+ { "@type": "Question", "name": "Qual è il piano mobile più economico con dati oltreconfine?", "acceptedAnswer": { "@type": "Answer", "text": "Fra i piani controllati il 28 dicembre 2026, in Italia Fastweb Mobile Start: 9,95 € al mese con 32 GB in Svizzera. In Svizzera Wingo Europe Go: CHF 27.95 al mese con 8 GB nell'UE, per chi ordina entro il 19 gennaio 2027." } }
  ]
  }
  ]
@@ -2179,7 +2179,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
- "dateModified": "2026-12-23T00:00:00+01:00"
+ "dateModified": "2026-12-28T00:00:00+01:00"
  },
  {
  "@context": "https://schema.org",
@@ -6838,11 +6838,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  // ───────────────────────────────────────────────────────────────
 
  'tassa-salute-frontalieri': {
- title: 'Tassa salute frontalieri: contributo SSN e proposta 2027',
+ title: 'Tassa salute frontalieri 2027: chi paga, quanto e da quando',
  h1: 'Tassa salute frontalieri: decreto, regioni e proposta 2027',
- description: 'Tassa salute frontalieri: contributo SSN sul salario netto, attuazione regionale e proposta di bilancio 2027.',
+ description: 'Tassa salute frontalieri: chi la paga, quanto è (3–6% del salario netto; con la manovra 2027 da 30 a 150 euro al mese) e da quando si versa.',
  keywords: 'tassa salute frontalieri, contributo sanitario SSN, vecchi frontalieri, salario netto, quota regionale',
- ogTitle: 'Tassa salute frontalieri: contributo SSN e proposta 2027',
+ ogTitle: 'Tassa salute frontalieri 2027: chi paga, quanto e da quando',
  ogDescription: 'Il decreto sul contributo SSN, l’attuazione regionale e le modifiche proposte nel bilancio 2027.',
  canonicalPath: '/guida-frontaliere/tassa-salute-frontalieri/',
  structuredData: [
@@ -6854,7 +6854,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "datePublished": "2026-04-22",
- "dateModified": "2026-12-24",
+ "dateModified": "2026-12-28",
  "inLanguage": "it",
  "mainEntityOfPage": `${BASE_URL}/guida-frontaliere/tassa-salute-frontalieri/`,
  "speakable": SPEAKABLE_SECTION

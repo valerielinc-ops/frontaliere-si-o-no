@@ -72,6 +72,8 @@ import {
   ORPHAN_LANDING_LOCALE_PREFIX,
   ORPHAN_LANDING_OG_LOCALE,
   buildOrphanLandingPath,
+  isCompetitionQuery,
+  isTicinoCompetitionsQuery,
   selectOrphanLandingJobs,
   topCounts,
   type OrphanLandingLocale,
@@ -112,6 +114,9 @@ import {
   resolveNursingOrphanQueryTarget,
   type NursingOrphanQueryTarget,
 } from './nursingLandingsData';
+import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
+import { countEmployers } from './shared/employerCounts';
+import { selectPublicSectorListings } from './shared/publicSectorListings';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 
 const RETIRED_ORPHAN_COPY = {
@@ -627,6 +632,17 @@ export function resolveLandingBoard(
   };
 }
 
+/** Every open competition behind a landing that lists them all. */
+interface OpenCompetitions {
+  readonly total: number;
+  readonly employers: number;
+}
+
+/** «122 annunci aperti di 38 enti pubblici in Ticino»: the figures of the competitions guide. */
+function openCompetitionsText({ total, employers }: OpenCompetitions): string {
+  return `${total} annunci aperti di ${employers} enti pubblici in Ticino`;
+}
+
 /** Build an editorialized meta description per locale. */
 function buildEditorialDescription(query: string, locale: OrphanLandingLocale, editorial: string): string {
   const q = cap(query);
@@ -724,6 +740,8 @@ function renderPage(opts: {
   /** Active 90-day GSC impression on this canonical page; defaults to false. */
   demandProtected?: boolean;
   regionCoverage?: OrphanLandingRegionCoverage;
+  /** Set when the landing lists all the open competitions of Ticino. */
+  competitions?: OpenCompetitions;
   strings: Record<string, string>;
   knownSlugsByLocale: Map<OrphanLandingLocale, Set<string>>;
   /** dist directory for entry-asset resolution. Omit in tests. */
@@ -735,6 +753,7 @@ function renderPage(opts: {
     regionRelevant = true,
     demandProtected = false,
     regionCoverage,
+    competitions,
     strings,
     knownSlugsByLocale,
     distDir,
@@ -780,7 +799,8 @@ function renderPage(opts: {
   // the similar searches follow the place of the search (`landingBoard`).
   const jobBoardRootPath = `${ORPHAN_LANDING_LOCALE_PREFIX[locale]}/${resolveCantonSection(locale, AGGREGATE_KEY)}/`.replace(/\/+/g, '/');
 
-  const landingBoard = resolveLandingBoard(cluster);
+  // A search for competitions goes on to the one page that lists them all.
+  const landingBoard = isCompetitionQuery(cluster) ? publicCompetitionsLink(locale) : resolveLandingBoard(cluster);
 
   const editorialFam = pickEditorialFamily(cluster);
   const editorialBody = t(editorialKey(editorialFam),
@@ -879,7 +899,10 @@ function renderPage(opts: {
     <header class="s-YcUNX5">
       ${renderLatestPostingKicker(matchingJobs, locale, `style="${HERO_EYEBROW_STYLE}"`)}
       <h1 style="${H1_STYLE}">${esc(buildEditorialH1(cluster.canonicalQuery, locale))}</h1>
-      <p style="${LEDE_STYLE}">${esc(matchingJobs.length > 0 ? landingLede(cluster.canonicalQuery, locale, matchingJobs.length, medianSalary) : t('orphanLanding.noResults', 'No openings.'))}</p>
+      <p style="${LEDE_STYLE}">${esc(competitions
+        ? `${openCompetitionsText(competitions)}, in ordine di scadenza.`
+        : matchingJobs.length > 0 ? landingLede(cluster.canonicalQuery, locale, matchingJobs.length, medianSalary) : t('orphanLanding.noResults', 'No openings.'))}</p>
+      ${isCompetitionQuery(cluster) ? `<p class="s-WzYXnb"><a href="${esc(landingBoard.href)}" style="${LINK_ACCENT_STYLE}">${esc(landingBoard.label)}</a>: la tabella con ente, scadenza e bando ufficiale.</p>` : ''}
     </header>
     ${regionCoverageHtml}
     <section class="s-IdxvJZ">
@@ -992,7 +1015,11 @@ function renderPage(opts: {
 
   const editorialH1 = buildEditorialH1(cluster.canonicalQuery, locale);
   const editorialPageTitle = buildEditorialTitle(cluster.canonicalQuery, locale);
-  const description = buildEditorialDescription(cluster.canonicalQuery, locale, editorialBody);
+  const description = buildEditorialDescription(
+    cluster.canonicalQuery,
+    locale,
+    competitions ? `${openCompetitionsText(competitions)}, con ente, sede e bando ufficiale.` : editorialBody,
+  );
 
   const jsonLdScripts = [breadcrumbLd, webPageLd];
   if (itemListLd) jsonLdScripts.push(itemListLd);
@@ -1135,7 +1162,15 @@ export function orphanQueryLandingPlugin(rootDir: string): Plugin {
       // helper makes that drift impossible by construction.
       const renderClusterPage = (cluster: OrphanQueryCluster): RenderedPageResult => {
         const localeJobs = jobsByLocale.get(cluster.locale) ?? [];
-        const selected = selectOrphanLandingJobs(localeJobs, cluster, MAX_LISTED_JOBS, MIN_MATCHING_JOBS);
+        const open = isTicinoCompetitionsQuery(cluster)
+          ? selectPublicSectorListings(localeJobs, { canton: 'TI', now: Date.now() }).current.map((listing) => listing.job)
+          : [];
+        const competitions = open.length >= MIN_MATCHING_JOBS
+          ? { total: open.length, employers: countEmployers(open) }
+          : undefined;
+        const selected = competitions
+          ? { jobs: open.slice(0, MAX_LISTED_JOBS), regionRelevant: true }
+          : selectOrphanLandingJobs(localeJobs, cluster, MAX_LISTED_JOBS, MIN_MATCHING_JOBS);
         const demandProtected = demand.active && demand.hasImpressions([
           buildOrphanLandingPath(cluster.locale, cluster.canonicalSlug),
         ]);
@@ -1145,6 +1180,7 @@ export function orphanQueryLandingPlugin(rootDir: string): Plugin {
           regionRelevant: selected.regionRelevant,
           demandProtected,
           regionCoverage: selected.regionCoverage,
+          competitions,
           strings: localeStrings[cluster.locale] || {},
           knownSlugsByLocale,
           distDir,

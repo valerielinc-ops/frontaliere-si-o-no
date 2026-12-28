@@ -96,12 +96,12 @@
     },
     {
       "id": "clinique-generale-beaulieu-00d48a67197c",
-      "slug": "infirmiere-responsable-d-unite-de-soins-pole-de-nuit-clinique-generale-beaulieu",
+      "slug": "infermiera-capo-unita-di-cura-palo-notturno-clinique-generale-beaulieu-geneve",
       "slugByLocale": {
         "fr": "infirmiere-responsable-d-unite-de-soins-pole-de-nuit-clinique-generale-beaulieu",
-        "it": "infirmiere-responsable-d-unite-de-soins-pole-de-nuit-clinique-generale-beaulieu",
-        "en": "infirmiere-responsable-d-unite-de-soins-pole-de-nuit-clinique-generale-beaulieu",
-        "de": "infirmiere-responsable-d-unite-de-soins-pole-de-nuit-clinique-generale-beaulieu"
+        "it": "infermiera-capo-unita-di-cura-palo-notturno-clinique-generale-beaulieu-geneve",
+        "en": "nurse-head-of-care-unit-night-pole-clinique-generale-beaulieu-geneve",
+        "de": "nurse-head-of-care-unit-nachtmast-clinique-generale-beaulieu-geneve"
       },
       "company": "Clinique Générale-Beaulieu",
       "companyKey": "clinique-generale-beaulieu",
@@ -163,7 +163,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-28T11:06:00.543Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T11:06:00.543Z"
+      "firstSeenAt": "2026-12-28T11:06:00.543Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmiere-responsable-d-unite-de-soins-pole-de-nuit-clinique-generale-beaulieu"
+        ],
+        "en": [
+          "infirmiere-responsable-d-unite-de-soins-pole-de-nuit-clinique-generale-beaulieu"
+        ],
+        "de": [
+          "infirmiere-responsable-d-unite-de-soins-pole-de-nuit-clinique-generale-beaulieu"
+        ]
+      }
     },
     {
       "id": "clinique-generale-beaulieu-3e05652c5398",

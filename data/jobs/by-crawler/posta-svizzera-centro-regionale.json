@@ -14924,7 +14924,6 @@
       "previousSlugs": [
         "kundenberater-in-post"
       ],
-      "needsRetranslation": true,
       "id": "posta-svizzera-centro-regionale-a3a3ccd10c96",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -15064,7 +15063,6 @@
         "canton": "TI",
         "location": "Bellinzona"
       },
-      "needsRetranslation": true,
       "id": "posta-svizzera-centro-regionale-028e4a5ffaa7",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -15110,12 +15108,12 @@
         "en": "Logistics Generalist",
         "fr": "Polyvalent·e en logistique"
       },
-      "slug": "allrounder-in-logistik-post",
+      "slug": "addetto-a-polivalente-alla-logistica-die-schweizerische-post-zurich-mulligen",
       "slugByLocale": {
         "de": "allrounder-in-logistik-post",
-        "it": "allrounder-in-logistik-post",
-        "en": "allrounder-in-logistik-post",
-        "fr": "allrounder-in-logistik-post"
+        "it": "addetto-a-polivalente-alla-logistica-die-schweizerische-post-zurich-mulligen",
+        "en": "logistics-generalist-die-schweizerische-post-zurich-mulligen",
+        "fr": "polyvalent-e-en-logistique-die-schweizerische-post-zurich-mulligen"
       },
       "sourceLang": "de",
       "department": "",
@@ -15134,7 +15132,6 @@
         "canton": "ZH",
         "location": "Zürich-Mülligen"
       },
-      "needsRetranslation": true,
       "id": "posta-svizzera-centro-regionale-11a13fac8ff0",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -15154,7 +15151,18 @@
       "streetAddress": "Zürich-Mülligen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-28T10:12:28.400Z"
+      "firstSeenAt": "2026-12-28T10:12:28.400Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "allrounder-in-logistik-post"
+        ],
+        "en": [
+          "allrounder-in-logistik-post"
+        ],
+        "fr": [
+          "allrounder-in-logistik-post"
+        ]
+      }
     },
     {
       "url": "https://job.post.ch/default/job/Zustellerin-Briefe-und-Pakete/75637-de_DE",
@@ -15184,8 +15192,8 @@
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
         "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-chur",
-        "en": "zusteller-in-briefe-und-pakete-post",
-        "fr": "zusteller-in-briefe-und-pakete-post"
+        "en": "mail-and-parcel-delivery-worker-die-schweizerische-post-chur",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-chur"
       },
       "sourceLang": "de",
       "department": "",
@@ -15204,10 +15212,15 @@
         "canton": "GR",
         "location": "Chur"
       },
-      "needsRetranslation": true,
       "id": "posta-svizzera-centro-regionale-1bbd597279dd",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-post"
+        ],
+        "en": [
+          "zusteller-in-briefe-und-pakete-post"
+        ],
+        "fr": [
           "zusteller-in-briefe-und-pakete-post"
         ]
       },
@@ -15258,12 +15271,12 @@
         "en": "Mail and Parcel Delivery Worker",
         "fr": "Agent·e de distribution de lettres et de colis"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-zell-lu",
+      "slug": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-zell-lu",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-post",
-        "it": "zusteller-in-lettere-e-pacchi-die-schweizerische-post-zell-lu",
-        "en": "zusteller-in-briefe-und-pakete-post-2",
-        "fr": "zusteller-in-briefe-und-pakete-post-2"
+        "it": "addetto-a-alla-consegna-di-lettere-e-pacchi-die-schweizerische-post-zell-lu",
+        "en": "mail-and-parcel-delivery-worker-die-schweizerische-post-zell-lu",
+        "fr": "agent-e-de-distribution-de-lettres-et-de-colis-die-schweizerische-post-zell-lu"
       },
       "sourceLang": "de",
       "department": "",
@@ -15282,17 +15295,27 @@
         "canton": "LU",
         "location": "Zell LU"
       },
-      "needsRetranslation": true,
       "id": "posta-svizzera-centro-regionale-3696cab416ad",
       "previousSlugsByLocale": {
         "it": [
-          "zusteller-in-briefe-und-pakete-post-2"
+          "zusteller-in-briefe-und-pakete-post-2",
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-zell-lu"
         ],
         "de": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-zell-lu",
+          "zusteller-in-briefe-und-pakete-post-2"
+        ],
+        "en": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-zell-lu",
+          "zusteller-in-briefe-und-pakete-post-2"
+        ],
+        "fr": [
+          "zusteller-in-lettere-e-pacchi-die-schweizerische-post-zell-lu",
           "zusteller-in-briefe-und-pakete-post-2"
         ]
       },
       "previousSlugs": [
+        "zusteller-in-lettere-e-pacchi-die-schweizerische-post-zell-lu",
         "zusteller-in-briefe-und-pakete-post-2"
       ],
       "salaryMin": 72000,

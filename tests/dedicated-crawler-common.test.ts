@@ -810,6 +810,40 @@ describe('mergePreserveLocaleData URL matching', () => {
     expect(retainedB.crawlerMissStreak).toBe(1);
   });
 
+  it('preserves Sigma job history through renames without mixing distinct requisitions', () => {
+    const ids = ['1010222-433-35', '1010222-345-58', '1010222-346-58'];
+    const roles = ['Comptable', 'Architecte', 'Electricien'];
+    const existing = ids.map((id, i) => ({
+      id: `stored-${id}`,
+      url: `https://sigma.tech/offres-d-emploi/ancien-${roles[i]}/${id}/`,
+      slug: `ancien-${id}`,
+      title: roles[i],
+      sourceLang: 'fr',
+      titleByLocale: { fr: roles[i], en: `Translated ${roles[i]}` },
+      previousSlugs: [`archive-${id}`],
+    }));
+    const fresh = ids.map((id, i) => ({
+      id: `fresh-${id}`,
+      url: `https://sigma.tech/offres-d-emploi/nouveau-${roles[i]}/${id}/`,
+      slug: `nouveau-${id}`,
+      title: roles[i],
+      sourceLang: 'fr',
+      titleByLocale: { fr: roles[i] },
+    })).reverse();
+
+    const merged = mergePreserveLocaleData(existing, fresh, { retainMissingJobs: false });
+    expect(merged).toHaveLength(ids.length);
+    expect(merged.map((job) => ({
+      id: job.id,
+      title: job.titleByLocale.en,
+      history: job.previousSlugs.filter((slug) => slug.startsWith('archive-')),
+    }))).toEqual(ids.map((id, i) => ({
+      id: `stored-${id}`,
+      title: `Translated ${roles[i]}`,
+      history: [`archive-${id}`],
+    })).reverse());
+  });
+
   it('keeps ETA requisition continuity for a wording rewrite with meaningful title overlap', () => {
     const url = 'https://www.eta.ch/en/jobs-careers/vacancies/detail/3770';
     const existing = [{

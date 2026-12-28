@@ -27,6 +27,7 @@ import {
   buildPdfBackedDescription,
   extractPdfJobContentFromUrl,
 } from './lib/pdf-job-content.mjs';
+import { removeItalianContactNames } from './lib/public-employer-source.mjs';
 import { SOURCE_BODY_FAILURE_REASON } from './lib/source-body-failure.mjs';
 import {
   buildSourceBodyFailureHousekeepingProof,
@@ -142,7 +143,7 @@ async function main() {
     // Only the text of the bando, in its own language: no lines of the crawler
     // (CITTA_DI_BELLINZONA_FABRICATED_DESCRIPTION_RE). A bando without readable text
     // is a PDF extraction failure, not a thin source.
-    const desc = buildPdfBackedDescription({ pdfText });
+    const desc = removeItalianContactNames(buildPdfBackedDescription({ pdfText }));
     const sourceLang = detectLang(desc || raw.title, 'it');
 
     parsedJobs.push({

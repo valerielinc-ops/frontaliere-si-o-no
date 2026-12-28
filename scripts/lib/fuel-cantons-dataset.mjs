@@ -113,6 +113,7 @@ export function isPlausiblePrice(value) {
 export function sourceHealth(result) {
   if (result?.status === 'ok') return 'ok';
   if (result?.status === 'skipped') return 'skipped';
+  if (result?.status === 'carry-over') return 'carry-over';
   const reason = String(result?.reason || 'unknown').replace(/\s+/g, ' ').trim().slice(0, 240);
   return `failed:${reason || 'unknown'}`;
 }

@@ -17494,12 +17494,12 @@
     },
     {
       "id": "usz-b2ff16d51871",
-      "slug": "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "medica-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch",
-        "it": "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch",
-        "fr": "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch"
+        "it": "medica-assistente-medico-assistente-m-f-d-clinica-di-immunologia-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "assistant-physician-m-f-d-clinic-for-immunology-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "medecin-adjoint-h-f-d-clinique-d-immunologie-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17544,13 +17544,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch",
+          "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich",
           "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich",
+          "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch"
+        ],
+        "de": [
+          "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich"
         ]
       },
       "previousSlugs": [
+        "assistenzarztin-assistenzarzt-m-w-d-klinik-per-immunologie-80-100-universitatsspital-zurich-usz-zurich",
         "assistenzarztin-assistenzarzt-w-m-d-klinik-fur-immunologie-80-100-usz-ch"
       ],
       "salaryMin": 90500,
@@ -17657,12 +17669,12 @@
     },
     {
       "id": "usz-780cecf89d06",
-      "slug": "responsabile-it-projektmanagement-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "responsabile-del-project-management-it-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "leiter-in-it-projektmanagement-80-100-usz-ch",
-        "it": "responsabile-it-projektmanagement-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "leiter-in-it-projektmanagement-80-100-usz-ch",
-        "fr": "leiter-in-it-projektmanagement-80-100-usz-ch"
+        "it": "responsabile-del-project-management-it-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "head-of-it-project-management-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "responsable-de-la-gestion-de-projets-it-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17707,13 +17719,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-it-projektmanagement-80-100-usz-ch",
+          "responsabile-it-projektmanagement-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "responsabile-it-projektmanagement-80-100-universitatsspital-zurich-usz-zurich",
           "leiter-in-it-projektmanagement-80-100-usz-ch"
+        ],
+        "fr": [
+          "responsabile-it-projektmanagement-80-100-universitatsspital-zurich-usz-zurich",
+          "leiter-in-it-projektmanagement-80-100-usz-ch"
+        ],
+        "de": [
+          "responsabile-it-projektmanagement-80-100-universitatsspital-zurich-usz-zurich"
         ]
       },
       "previousSlugs": [
+        "responsabile-it-projektmanagement-80-100-universitatsspital-zurich-usz-zurich",
         "leiter-in-it-projektmanagement-80-100-usz-ch"
       ],
       "salaryMin": 121500,
@@ -17742,7 +17766,7 @@
         "de": "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch",
         "it": "senior-system-ingegnere-architetto-fokus-oneidentity-e-iam-gesamtarchitektur-80-100-universitatsspital-zurich-usz-zurich",
         "en": "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch",
-        "fr": "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
+        "fr": "ingenieur-systeme-senior-architecte-accent-sur-oneidentity-et-l-architecture-iam-globale-80-100-universitatsspital"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17787,9 +17811,11 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
+        ],
+        "fr": [
           "senior-system-engineer-architect-fokus-oneidentity-und-iam-gesamtarchitektur-80-100-usz-ch"
         ]
       },
@@ -17817,12 +17843,12 @@
     },
     {
       "id": "usz-a86a706b5116",
-      "slug": "radiologiefachperson-nuklearmedizin-80-100-usz-ch",
+      "slug": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
       "slugByLocale": {
         "de": "radiologiefachperson-nuklearmedizin-80-100-usz-ch",
-        "it": "radiologiefachperson-nuklearmedizin-80-100-usz-ch",
-        "en": "radiologiefachperson-nuklearmedizin-80-100-usz-ch",
-        "fr": "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        "it": "specialista-di-radiologia-medicina-nucleare-80-100-universitatsspital-zurich-usz-zurich",
+        "en": "radiology-specialist-nuclear-medicine-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "specialiste-en-radiologie-medecine-nucleaire-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17884,7 +17910,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T09:02:25.012Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T09:02:25.012Z"
+      "firstSeenAt": "2026-12-28T09:02:25.012Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        ],
+        "en": [
+          "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        ],
+        "fr": [
+          "radiologiefachperson-nuklearmedizin-80-100-usz-ch"
+        ]
+      }
     },
     {
       "id": "usz-28baa786ad21",
@@ -17892,8 +17929,8 @@
       "slugByLocale": {
         "de": "bma-fur-die-klinische-chemie-80-100-usz-ch",
         "it": "bma-per-la-klinische-chemie-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "bma-fur-die-klinische-chemie-80-100-usz-ch",
-        "fr": "bma-fur-die-klinische-chemie-80-100-usz-ch"
+        "en": "bma-for-clinical-chemistry-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "bma-pour-la-chimie-clinique-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -17941,6 +17978,12 @@
       "previousSlugsByLocale": {
         "it": [
           "bma-fur-die-klinische-chemie-80-100-usz-ch"
+        ],
+        "en": [
+          "bma-fur-die-klinische-chemie-80-100-usz-ch"
+        ],
+        "fr": [
+          "bma-fur-die-klinische-chemie-80-100-usz-ch"
         ]
       },
       "previousSlugs": [
@@ -17967,12 +18010,12 @@
     },
     {
       "id": "usz-4d863cfa2e54",
-      "slug": "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
+      "slug": "assistenza-specialistica-infermiere-a-per-l-imc-cardiologico-cardiochirurgica-80-100-universitatsspital-zurich-usz",
       "slugByLocale": {
         "de": "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch",
-        "it": "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
-        "en": "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch",
-        "fr": "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
+        "it": "assistenza-specialistica-infermiere-a-per-l-imc-cardiologico-cardiochirurgica-80-100-universitatsspital-zurich-usz",
+        "en": "special-care-nurse-for-cardiology-heart-surgery-imc-80-100-universitatsspital-zurich-usz-zurich",
+        "fr": "soins-speciaux-infirmiere-en-cardiologie-chirurgie-cardiaque-imc-80-100-universitatsspital-zurich-usz-zurich"
       },
       "company": "Universitätsspital Zürich (USZ)",
       "companyKey": "usz",
@@ -18017,13 +18060,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch",
+          "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich"
+        ],
+        "en": [
+          "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
           "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
+        ],
+        "fr": [
+          "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
+          "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
+        ],
+        "de": [
+          "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich"
         ]
       },
       "previousSlugs": [
+        "spezialpflege-pflegefachperson-per-la-kardiologische-herzchirurgische-imc-80-100-universitatsspital-zurich-usz-zurich",
         "spezialpflege-pflegefachperson-fur-die-kardiologische-herzchirurgische-imc-80-100-usz-ch"
       ],
       "salaryMin": 90500,

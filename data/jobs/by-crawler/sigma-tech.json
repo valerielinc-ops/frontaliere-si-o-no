@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "sigma-tech-8eb4003075a8",
-      "slug": "chef-d-atelier-menuisier-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "workshop-manager-carpenter-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "chef-d-atelier-menuisier-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "chef-d-atelier-menuisier-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+        "it": "workshop-manager-carpenter-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
         "en": "chef-d-atelier-menuisier-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "de": "chef-d-atelier-menuisier-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        "de": "workshop-manager-carpenter-m-w-sigma-suisse-sa-grand-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -72,16 +72,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.695Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.695Z"
+      "firstSeenAt": "2026-12-28T10:48:40.695Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-d-atelier-menuisier-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "chef-d-atelier-menuisier-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-a3fd3c23e5da",
-      "slug": "chef-de-projet-electricite-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "electricity-project-manager-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "chef-de-projet-electricite-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "chef-de-projet-electricite-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+        "it": "electricity-project-manager-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "en": "chef-de-projet-electricite-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "chef-de-projet-electricite-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "de": "stromprojektmanager-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -143,7 +151,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.695Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.695Z"
+      "firstSeenAt": "2026-12-28T10:48:40.695Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projet-electricite-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "chef-de-projet-electricite-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-8bfda835a75c",
@@ -218,12 +234,12 @@
     },
     {
       "id": "sigma-tech-98a12d95582c",
-      "slug": "electricien-de-reseau-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "m-f-rete-elettrica-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "electricien-de-reseau-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "electricien-de-reseau-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "en": "electricien-de-reseau-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "de": "electricien-de-reseau-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        "it": "m-f-rete-elettrica-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "en": "m-f-network-electrician-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "de": "m-w-netzwerk-elektriker-sigma-suisse-sa-grand-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -285,16 +301,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.694Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.694Z"
+      "firstSeenAt": "2026-12-28T10:48:40.694Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electricien-de-reseau-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "electricien-de-reseau-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "electricien-de-reseau-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-adb94cbb1745",
-      "slug": "depanneur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "cfc-m-f-depanner-elettrico-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "depanneur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "depanneur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "en": "depanneur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "de": "depanneur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        "it": "cfc-m-f-depanner-elettrico-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "en": "cfc-m-f-electrical-depanner-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "de": "cfc-m-w-elektrischer-depanner-sigma-suisse-sa-grand-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -356,16 +383,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.694Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.694Z"
+      "firstSeenAt": "2026-12-28T10:48:40.694Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "depanneur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "depanneur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "depanneur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-726345f56d3d",
-      "slug": "installateur-electricien-cfc-specialiste-mcr-h-f-grand-lancy-canton-de-geneve-sigma-tech",
+      "slug": "cfc-power-plant-specialist-mcr-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "installateur-electricien-cfc-specialiste-mcr-h-f-grand-lancy-canton-de-geneve-sigma-tech",
-        "it": "installateur-electricien-cfc-specialiste-mcr-h-f-grand-lancy-canton-de-geneve-sigma-tech",
+        "it": "cfc-power-plant-specialist-mcr-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
         "en": "installateur-electricien-cfc-specialiste-mcr-h-f-grand-lancy-canton-de-geneve-sigma-tech",
-        "de": "installateur-electricien-cfc-specialiste-mcr-h-f-grand-lancy-canton-de-geneve-sigma-tech"
+        "de": "cfc-kraftwerksspezialist-mcr-m-w-sigma-suisse-sa-grand-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -427,16 +465,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.694Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.694Z"
+      "firstSeenAt": "2026-12-28T10:48:40.694Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-electricien-cfc-specialiste-mcr-h-f-grand-lancy-canton-de-geneve-sigma-tech"
+        ],
+        "de": [
+          "installateur-electricien-cfc-specialiste-mcr-h-f-grand-lancy-canton-de-geneve-sigma-tech"
+        ]
+      }
     },
     {
       "id": "sigma-tech-b8afaac5ef41",
-      "slug": "chef-de-projet-electricite-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "electricity-project-manager-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "chef-de-projet-electricite-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "chef-de-projet-electricite-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+        "it": "electricity-project-manager-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
         "en": "chef-de-projet-electricite-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "de": "chef-de-projet-electricite-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        "de": "stromprojektmanager-m-w-sigma-suisse-sa-grand-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -498,16 +544,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.694Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.694Z"
+      "firstSeenAt": "2026-12-28T10:48:40.694Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projet-electricite-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "chef-de-projet-electricite-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-fc20036f07a0",
-      "slug": "couvreur-h-f-les-acacias-canton-de-geneve-sigma-tech-ch",
+      "slug": "copertura-m-f-sigma-suisse-sa-les-acacias-canton-de-geneve",
       "slugByLocale": {
         "fr": "couvreur-h-f-les-acacias-canton-de-geneve-sigma-tech-ch",
-        "it": "couvreur-h-f-les-acacias-canton-de-geneve-sigma-tech-ch",
-        "en": "couvreur-h-f-les-acacias-canton-de-geneve-sigma-tech-ch",
-        "de": "couvreur-h-f-les-acacias-canton-de-geneve-sigma-tech-ch"
+        "it": "copertura-m-f-sigma-suisse-sa-les-acacias-canton-de-geneve",
+        "en": "coverer-m-f-sigma-suisse-sa-les-acacias-canton-de-geneve",
+        "de": "abdeckung-m-w-sigma-suisse-sa-les-acacias-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -569,16 +623,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.693Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.693Z"
+      "firstSeenAt": "2026-12-28T10:48:40.693Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "couvreur-h-f-les-acacias-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "couvreur-h-f-les-acacias-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "couvreur-h-f-les-acacias-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-11a8220dcca6",
-      "slug": "monteur-telecom-fibre-optique-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "montaggio-in-fibra-ottica-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "monteur-telecom-fibre-optique-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "monteur-telecom-fibre-optique-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "en": "monteur-telecom-fibre-optique-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "de": "monteur-telecom-fibre-optique-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        "it": "montaggio-in-fibra-ottica-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "en": "telecom-optical-fibre-mount-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "de": "telekommunikation-optische-faserhalterung-m-w-sigma-suisse-sa-grand-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -640,16 +705,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.693Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.693Z"
+      "firstSeenAt": "2026-12-28T10:48:40.693Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-telecom-fibre-optique-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "monteur-telecom-fibre-optique-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "monteur-telecom-fibre-optique-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-b2f38dc3aa09",
-      "slug": "planificateur-en-electricite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "pianificatore-elettrico-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "planificateur-en-electricite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "planificateur-en-electricite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "planificateur-en-electricite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "planificateur-en-electricite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "pianificatore-elettrico-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "electricity-planner-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "stromplaner-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -711,16 +787,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.693Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.693Z"
+      "firstSeenAt": "2026-12-28T10:48:40.693Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "planificateur-en-electricite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "planificateur-en-electricite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "planificateur-en-electricite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-e360fca73fb3",
-      "slug": "chef-de-chantier-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch",
+      "slug": "responsabile-del-sito-m-f-sigma-suisse-sa-perly-canton-de-geneve",
       "slugByLocale": {
         "fr": "chef-de-chantier-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch",
-        "it": "chef-de-chantier-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch",
-        "en": "chef-de-chantier-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch",
-        "de": "chef-de-chantier-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch"
+        "it": "responsabile-del-sito-m-f-sigma-suisse-sa-perly-canton-de-geneve",
+        "en": "site-manager-m-f-sigma-suisse-sa-perly-canton-de-geneve",
+        "de": "site-manager-m-w-sigma-suisse-sa-perly-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -782,16 +869,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.692Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.692Z"
+      "firstSeenAt": "2026-12-28T10:48:40.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-chantier-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "chef-de-chantier-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "chef-de-chantier-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-54907f0db6d2",
-      "slug": "contremaitre-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch",
+      "slug": "paesaggio-countermaster-m-f-sigma-suisse-sa-perly-canton-de-geneve",
       "slugByLocale": {
         "fr": "contremaitre-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch",
-        "it": "contremaitre-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch",
-        "en": "contremaitre-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch",
-        "de": "contremaitre-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch"
+        "it": "paesaggio-countermaster-m-f-sigma-suisse-sa-perly-canton-de-geneve",
+        "en": "landscape-countermaster-m-f-sigma-suisse-sa-perly-canton-de-geneve",
+        "de": "landscape-countermaster-m-w-sigma-suisse-sa-perly-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -853,15 +951,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.692Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.692Z"
+      "firstSeenAt": "2026-12-28T10:48:40.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "contremaitre-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "contremaitre-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "contremaitre-paysagiste-h-f-perly-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-8548b0f35dc8",
-      "slug": "installateur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "installatore-cfc-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "installateur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "installateur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "en": "installateur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+        "it": "installatore-cfc-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "en": "cfc-installer-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
         "de": "installateur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
       },
       "company": "Sigma Suisse SA",
@@ -924,16 +1033,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.692Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.692Z"
+      "firstSeenAt": "2026-12-28T10:48:40.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "installateur-electricien-cfc-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-9f840ba9c2ee",
-      "slug": "monteur-electricien-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "elettricita-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "monteur-electricien-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "monteur-electricien-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "en": "monteur-electricien-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "de": "monteur-electricien-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        "it": "elettricita-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "en": "electrician-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "de": "elektriker-m-w-sigma-suisse-sa-grand-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -995,16 +1112,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.692Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.692Z"
+      "firstSeenAt": "2026-12-28T10:48:40.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-electricien-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "monteur-electricien-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "monteur-electricien-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-244a1f7fd673",
-      "slug": "monteur-en-hydraulique-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "montaggio-idraulico-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "monteur-en-hydraulique-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "monteur-en-hydraulique-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "monteur-en-hydraulique-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "monteur-en-hydraulique-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "montaggio-idraulico-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "hydraulic-mounting-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "hydraulische-montage-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1066,16 +1194,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.691Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.691Z"
+      "firstSeenAt": "2026-12-28T10:48:40.691Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-en-hydraulique-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "monteur-en-hydraulique-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "monteur-en-hydraulique-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-fdf3a64bed11",
-      "slug": "storiste-h-f-petit-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "storist-m-f-sigma-suisse-sa-petit-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "storiste-h-f-petit-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "storiste-h-f-petit-lancy-canton-de-geneve-sigma-tech-ch",
+        "it": "storist-m-f-sigma-suisse-sa-petit-lancy-canton-de-geneve",
         "en": "storiste-h-f-petit-lancy-canton-de-geneve-sigma-tech-ch",
-        "de": "storiste-h-f-petit-lancy-canton-de-geneve-sigma-tech-ch"
+        "de": "storist-m-w-sigma-suisse-sa-petit-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1137,16 +1276,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.691Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.691Z"
+      "firstSeenAt": "2026-12-28T10:48:40.691Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "storiste-h-f-petit-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "storiste-h-f-petit-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-039cea0853fd",
-      "slug": "etancheur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "resistenza-all-acqua-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "etancheur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "etancheur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "etancheur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "etancheur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "resistenza-all-acqua-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "m-f-water-resistance-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "m-w-wasserbestandigkeit-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1208,16 +1355,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.691Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.691Z"
+      "firstSeenAt": "2026-12-28T10:48:40.691Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "etancheur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "etancheur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "etancheur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c945bf642ee7",
-      "slug": "chapiste-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "capitolo-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "chapiste-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "chapiste-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "en": "chapiste-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "de": "chapiste-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        "it": "capitolo-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "en": "chapter-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "de": "kapitel-m-w-sigma-suisse-sa-grand-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1279,16 +1437,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.691Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.691Z"
+      "firstSeenAt": "2026-12-28T10:48:40.691Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chapiste-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "chapiste-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "chapiste-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-7be78510cd72",
-      "slug": "aide-macon-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "aiuto-mason-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "aide-macon-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "aide-macon-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "aide-macon-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "aide-macon-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "aiuto-mason-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "aid-mason-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "hilfe-mason-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1350,16 +1519,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.690Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.690Z"
+      "firstSeenAt": "2026-12-28T10:48:40.690Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-macon-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "aide-macon-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "aide-macon-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-404e736687d6",
-      "slug": "manoeuvre-services-d-amenagement-paysager-h-f-genthod-canton-de-geneve-sigma-tech-ch",
+      "slug": "manoeuvre-servizi-di-abbattimento-m-f-sigma-suisse-sa-genthod-canton-de-geneve",
       "slugByLocale": {
         "fr": "manoeuvre-services-d-amenagement-paysager-h-f-genthod-canton-de-geneve-sigma-tech-ch",
-        "it": "manoeuvre-services-d-amenagement-paysager-h-f-genthod-canton-de-geneve-sigma-tech-ch",
-        "en": "manoeuvre-services-d-amenagement-paysager-h-f-genthod-canton-de-geneve-sigma-tech-ch",
-        "de": "manoeuvre-services-d-amenagement-paysager-h-f-genthod-canton-de-geneve-sigma-tech-ch"
+        "it": "manoeuvre-servizi-di-abbattimento-m-f-sigma-suisse-sa-genthod-canton-de-geneve",
+        "en": "manoeuvre-landscaping-services-m-f-sigma-suisse-sa-genthod-canton-de-geneve",
+        "de": "manover-landschaftsgestaltung-m-w-sigma-suisse-sa-genthod-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1421,16 +1601,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.690Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.690Z"
+      "firstSeenAt": "2026-12-28T10:48:40.690Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manoeuvre-services-d-amenagement-paysager-h-f-genthod-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "manoeuvre-services-d-amenagement-paysager-h-f-genthod-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "manoeuvre-services-d-amenagement-paysager-h-f-genthod-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c4463da966f8",
-      "slug": "project-controls-cost-manager-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "controlli-di-progetto-cost-manager-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "project-controls-cost-manager-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "project-controls-cost-manager-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+        "it": "controlli-di-progetto-cost-manager-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "en": "project-controls-cost-manager-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "project-controls-cost-manager-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "de": "projektsteuerung-kostenmanager-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1493,16 +1684,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.690Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.690Z"
+      "firstSeenAt": "2026-12-28T10:48:40.690Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-controls-cost-manager-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "project-controls-cost-manager-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-b1cada60a30c",
-      "slug": "isoleur-de-facades-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "isolamento-frontale-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "isoleur-de-facades-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "isoleur-de-facades-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "isoleur-de-facades-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "isoleur-de-facades-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "isolamento-frontale-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "front-insulation-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "vordere-isolierung-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1564,16 +1763,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.689Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.689Z"
+      "firstSeenAt": "2026-12-28T10:48:40.689Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "isoleur-de-facades-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "isoleur-de-facades-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "isoleur-de-facades-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-b11131102c56",
-      "slug": "manoeuvre-en-enrobe-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
+      "slug": "maniglia-rivestita-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
       "slugByLocale": {
         "fr": "manoeuvre-en-enrobe-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "it": "manoeuvre-en-enrobe-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "en": "manoeuvre-en-enrobe-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch",
-        "de": "manoeuvre-en-enrobe-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        "it": "maniglia-rivestita-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "en": "coated-handle-m-f-sigma-suisse-sa-grand-lancy-canton-de-geneve",
+        "de": "beschichteter-griff-m-w-sigma-suisse-sa-grand-lancy-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1635,7 +1845,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.689Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.689Z"
+      "firstSeenAt": "2026-12-28T10:48:40.689Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manoeuvre-en-enrobe-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "manoeuvre-en-enrobe-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "manoeuvre-en-enrobe-h-f-grand-lancy-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-7e0a1f66e19f",
@@ -1710,12 +1931,12 @@
     },
     {
       "id": "sigma-tech-f74fe919bfe9",
-      "slug": "contremaitre-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "gc-contromaster-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "contremaitre-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "contremaitre-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "contremaitre-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "contremaitre-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "gc-contromaster-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "gc-counter-master-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "gc-countermaster-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1777,16 +1998,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.688Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.688Z"
+      "firstSeenAt": "2026-12-28T10:48:40.688Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "contremaitre-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "contremaitre-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "contremaitre-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-e0348028491c",
-      "slug": "centraliste-a-injection-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "iniezione-centralista-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "centraliste-a-injection-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "centraliste-a-injection-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "centraliste-a-injection-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "centraliste-a-injection-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "iniezione-centralista-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "injection-centralist-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "einspritzzentrale-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1848,16 +2080,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.688Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.688Z"
+      "firstSeenAt": "2026-12-28T10:48:40.688Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "centraliste-a-injection-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "centraliste-a-injection-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "centraliste-a-injection-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-a48e10f6a156",
-      "slug": "machiniste-m7-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "macchinista-m7-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "machiniste-m7-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "machiniste-m7-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "machiniste-m7-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "machiniste-m7-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "macchinista-m7-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "machinist-m7-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "maschinist-m7-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1919,16 +2162,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.688Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.688Z"
+      "firstSeenAt": "2026-12-28T10:48:40.688Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machiniste-m7-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "machiniste-m7-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "machiniste-m7-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-658b873c6a11",
-      "slug": "macon-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "mason-gc-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "macon-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "macon-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "macon-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "macon-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "mason-gc-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "gc-mason-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "gc-maurer-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -1990,16 +2244,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.687Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.687Z"
+      "firstSeenAt": "2026-12-28T10:48:40.687Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "macon-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "macon-gc-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-123c85219289",
-      "slug": "macon-transfo-reno-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "mason-transfo-reno-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "macon-transfo-reno-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "macon-transfo-reno-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "macon-transfo-reno-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "macon-transfo-reno-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "mason-transfo-reno-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "transfo-reno-m-f-mason-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "freimaurer-von-transfo-reno-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2062,16 +2327,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.687Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.687Z"
+      "firstSeenAt": "2026-12-28T10:48:40.687Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-transfo-reno-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "macon-transfo-reno-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "macon-transfo-reno-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-487a899dfed1",
-      "slug": "machiniste-pelle-a-cables-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "sgabello-per-cavi-machinist-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "machiniste-pelle-a-cables-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "machiniste-pelle-a-cables-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "machiniste-pelle-a-cables-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "machiniste-pelle-a-cables-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "sgabello-per-cavi-machinist-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "machinist-cable-stool-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "maschinist-kabel-hocker-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2133,16 +2409,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.687Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.687Z"
+      "firstSeenAt": "2026-12-28T10:48:40.687Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machiniste-pelle-a-cables-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "machiniste-pelle-a-cables-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "machiniste-pelle-a-cables-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-917f0bcec305",
-      "slug": "machiniste-2-h-f-versoix-canton-de-geneve-sigma-tech-ch",
+      "slug": "macchinista-2-m-f-sigma-suisse-sa-versoix-canton-de-geneve",
       "slugByLocale": {
         "fr": "machiniste-2-h-f-versoix-canton-de-geneve-sigma-tech-ch",
-        "it": "machiniste-2-h-f-versoix-canton-de-geneve-sigma-tech-ch",
-        "en": "machiniste-2-h-f-versoix-canton-de-geneve-sigma-tech-ch",
-        "de": "machiniste-2-h-f-versoix-canton-de-geneve-sigma-tech-ch"
+        "it": "macchinista-2-m-f-sigma-suisse-sa-versoix-canton-de-geneve",
+        "en": "machinist-2-m-f-sigma-suisse-sa-versoix-canton-de-geneve",
+        "de": "maschinist-2-m-w-sigma-suisse-sa-versoix-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2204,16 +2491,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.687Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.687Z"
+      "firstSeenAt": "2026-12-28T10:48:40.687Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machiniste-2-h-f-versoix-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "machiniste-2-h-f-versoix-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "machiniste-2-h-f-versoix-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-25483c857285",
-      "slug": "chef-d-equipe-entretien-paysagiste-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "team-leader-manutenzione-del-paesaggio-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "chef-d-equipe-entretien-paysagiste-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "chef-d-equipe-entretien-paysagiste-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "chef-d-equipe-entretien-paysagiste-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "chef-d-equipe-entretien-paysagiste-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "team-leader-manutenzione-del-paesaggio-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "team-leader-landscape-maintenance-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "teamleiter-landschaftspflege-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2275,16 +2573,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.686Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.686Z"
+      "firstSeenAt": "2026-12-28T10:48:40.686Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-d-equipe-entretien-paysagiste-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "chef-d-equipe-entretien-paysagiste-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "chef-d-equipe-entretien-paysagiste-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-e4902ab1d638",
-      "slug": "second-chef-d-equipe-creation-espaces-exterieurs-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "seconda-squadra-creativa-spazi-esterni-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "second-chef-d-equipe-creation-espaces-exterieurs-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "second-chef-d-equipe-creation-espaces-exterieurs-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "second-chef-d-equipe-creation-espaces-exterieurs-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "second-chef-d-equipe-creation-espaces-exterieurs-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "seconda-squadra-creativa-spazi-esterni-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "second-creative-team-leader-outdoor-spaces-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "zweiter-kreativer-teamleiter-au-enbereiche-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2346,16 +2655,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.686Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.686Z"
+      "firstSeenAt": "2026-12-28T10:48:40.686Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "second-chef-d-equipe-creation-espaces-exterieurs-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "second-chef-d-equipe-creation-espaces-exterieurs-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "second-chef-d-equipe-creation-espaces-exterieurs-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-f0cd39b4d633",
-      "slug": "machiniste-m2-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
+      "slug": "macchinista-m2-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
       "slugByLocale": {
         "fr": "machiniste-m2-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "it": "machiniste-m2-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "en": "machiniste-m2-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "de": "machiniste-m2-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        "it": "macchinista-m2-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
+        "en": "machinist-m2-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
+        "de": "maschinist-m2-m-w-sigma-suisse-sa-carouge-ge-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2417,16 +2737,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.686Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.686Z"
+      "firstSeenAt": "2026-12-28T10:48:40.686Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machiniste-m2-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "machiniste-m2-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "machiniste-m2-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-5dfeed3a9079",
-      "slug": "conducteur-de-manitou-h-f-le-grand-saconnex-canton-de-geneve-sigma-tech-ch",
+      "slug": "driver-per-il-dispositivo-m-f-manitou-sigma-suisse-sa-le-grand-saconnex-canton-de-geneve",
       "slugByLocale": {
         "fr": "conducteur-de-manitou-h-f-le-grand-saconnex-canton-de-geneve-sigma-tech-ch",
-        "it": "conducteur-de-manitou-h-f-le-grand-saconnex-canton-de-geneve-sigma-tech-ch",
-        "en": "conducteur-de-manitou-h-f-le-grand-saconnex-canton-de-geneve-sigma-tech-ch",
-        "de": "conducteur-de-manitou-h-f-le-grand-saconnex-canton-de-geneve-sigma-tech-ch"
+        "it": "driver-per-il-dispositivo-m-f-manitou-sigma-suisse-sa-le-grand-saconnex-canton-de-geneve",
+        "en": "m-f-manitou-driver-sigma-suisse-sa-le-grand-saconnex-canton-de-geneve",
+        "de": "m-w-manitou-fahrer-sigma-suisse-sa-le-grand-saconnex-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2488,16 +2819,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.685Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.685Z"
+      "firstSeenAt": "2026-12-28T10:48:40.685Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conducteur-de-manitou-h-f-le-grand-saconnex-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "conducteur-de-manitou-h-f-le-grand-saconnex-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "conducteur-de-manitou-h-f-le-grand-saconnex-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-5ba166d30e03",
-      "slug": "chef-d-equipe-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "team-leader-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "chef-d-equipe-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "chef-d-equipe-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+        "it": "team-leader-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "en": "chef-d-equipe-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "chef-d-equipe-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "de": "teamleiter-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2559,16 +2901,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.685Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.685Z"
+      "firstSeenAt": "2026-12-28T10:48:40.685Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-d-equipe-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "chef-d-equipe-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-aec025c3a398",
-      "slug": "machiniste-de-chantier-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
+      "slug": "ingegnere-di-costruzione-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
       "slugByLocale": {
         "fr": "machiniste-de-chantier-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "it": "machiniste-de-chantier-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "en": "machiniste-de-chantier-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "de": "machiniste-de-chantier-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        "it": "ingegnere-di-costruzione-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
+        "en": "construction-engineer-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
+        "de": "bauingenieur-m-w-sigma-suisse-sa-carouge-ge-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2630,16 +2980,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.685Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.685Z"
+      "firstSeenAt": "2026-12-28T10:48:40.685Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "machiniste-de-chantier-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "machiniste-de-chantier-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "machiniste-de-chantier-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-443c48b982e6",
-      "slug": "back-end-developer-h-f-geneva-3-canton-de-geneve-sigma-tech-ch",
+      "slug": "back-end-sviluppatore-h-f-sigma-suisse-sa-geneva-3-canton-de-geneve",
       "slugByLocale": {
         "fr": "back-end-developer-h-f-geneva-3-canton-de-geneve-sigma-tech-ch",
-        "it": "back-end-developer-h-f-geneva-3-canton-de-geneve-sigma-tech-ch",
+        "it": "back-end-sviluppatore-h-f-sigma-suisse-sa-geneva-3-canton-de-geneve",
         "en": "back-end-developer-h-f-geneva-3-canton-de-geneve-sigma-tech-ch",
-        "de": "back-end-developer-h-f-geneva-3-canton-de-geneve-sigma-tech-ch"
+        "de": "back-end-entwickler-h-f-sigma-suisse-sa-geneva-3-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2701,15 +3062,23 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.684Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.684Z"
+      "firstSeenAt": "2026-12-28T10:48:40.684Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "back-end-developer-h-f-geneva-3-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "back-end-developer-h-f-geneva-3-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-9d91357cbca0",
-      "slug": "artificial-intelligence-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+      "slug": "artificial-intelligence-ingegnere-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
       "slugByLocale": {
         "en": "artificial-intelligence-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "it": "artificial-intelligence-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "de": "artificial-intelligence-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+        "it": "artificial-intelligence-ingegnere-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
+        "de": "artificial-intelligence-ingenieur-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
         "fr": "artificial-intelligence-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch"
       },
       "company": "Sigma Suisse SA",
@@ -2772,7 +3141,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.684Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.684Z"
+      "firstSeenAt": "2026-12-28T10:48:40.684Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "artificial-intelligence-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "artificial-intelligence-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-e5aa4472adf1",
@@ -2847,12 +3224,12 @@
     },
     {
       "id": "sigma-tech-3fa374e4cd40",
-      "slug": "developer-oracle-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+      "slug": "sviluppatore-oracle-pl-sql-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
       "slugByLocale": {
         "fr": "developer-oracle-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "it": "developer-oracle-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+        "it": "sviluppatore-oracle-pl-sql-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
         "en": "developer-oracle-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "de": "developer-oracle-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        "de": "entwickler-oracle-pl-sql-h-f-sigma-suisse-sa-geneva-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2914,16 +3291,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.683Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.683Z"
+      "firstSeenAt": "2026-12-28T10:48:40.683Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "developer-oracle-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "developer-oracle-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-8569aa6c5096",
-      "slug": "ingenieur-methodes-industrialisation-h-f-sigma-suisse-sa-plan-les-ouates",
+      "slug": "metodi-di-ingegnere-industrializzazione-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "ingenieur-methodes-industrialisation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "ingenieur-methodes-industrialisation-h-f-sigma-suisse-sa-plan-les-ouates",
-        "en": "ingenieur-methodes-industrialisation-h-f-sigma-suisse-sa-plan-les-ouates",
-        "de": "ingenieur-methodes-industrialisation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "metodi-di-ingegnere-industrializzazione-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "engineer-methods-industrialization-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "ingenieur-methoden-industrie-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -2971,13 +3356,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "ingenieur-methodes-industrialisation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+          "ingenieur-methodes-industrialisation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+          "ingenieur-methodes-industrialisation-h-f-sigma-suisse-sa-plan-les-ouates"
         ],
         "en": [
+          "ingenieur-methodes-industrialisation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+          "ingenieur-methodes-industrialisation-h-f-sigma-suisse-sa-plan-les-ouates"
+        ],
+        "de": [
+          "ingenieur-methodes-industrialisation-h-f-sigma-suisse-sa-plan-les-ouates",
           "ingenieur-methodes-industrialisation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "fr": [
+          "ingenieur-methodes-industrialisation-h-f-sigma-suisse-sa-plan-les-ouates"
         ]
       },
       "previousSlugs": [
+        "ingenieur-methodes-industrialisation-h-f-sigma-suisse-sa-plan-les-ouates",
         "ingenieur-methodes-industrialisation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
       ],
       "salaryMin": 69000,
@@ -3000,12 +3395,12 @@
     },
     {
       "id": "sigma-tech-e2a294171c1f",
-      "slug": "developer-c-net-and-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+      "slug": "sviluppatore-c-net-and-pl-sql-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
       "slugByLocale": {
         "en": "developer-c-net-and-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "it": "developer-c-net-and-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "de": "developer-c-net-and-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "fr": "developer-c-net-and-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        "it": "sviluppatore-c-net-and-pl-sql-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
+        "de": "entwickler-c-net-and-pl-sql-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
+        "fr": "developpeur-c-net-and-pl-sql-h-f-sigma-suisse-sa-geneva-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -3067,16 +3462,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.683Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.683Z"
+      "firstSeenAt": "2026-12-28T10:48:40.683Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "developer-c-net-and-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "developer-c-net-and-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ],
+        "fr": [
+          "developer-c-net-and-pl-sql-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-02d585a1e40f",
-      "slug": "senior-it-engineer-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "senior-it-ingegnere-h-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "senior-it-engineer-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "senior-it-engineer-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+        "it": "senior-it-ingegnere-h-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "en": "senior-it-engineer-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "senior-it-engineer-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "de": "senior-it-ingenieur-h-f-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -3138,7 +3544,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T10:48:40.682Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.682Z"
+      "firstSeenAt": "2026-12-28T10:48:40.682Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-it-engineer-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "senior-it-engineer-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-ecc26c0bacd5",
@@ -3284,12 +3698,12 @@
     },
     {
       "id": "sigma-tech-3c3092bb14d7",
-      "slug": "business-analyst-data-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "business-analista-data-h-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "business-analyst-data-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "business-analyst-data-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+        "it": "business-analista-data-h-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "en": "business-analyst-data-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "business-analyst-data-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "de": "business-analyst-daten-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -3351,16 +3765,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:48:40.682Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.682Z"
+      "firstSeenAt": "2026-12-28T10:48:40.682Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-analyst-data-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "business-analyst-data-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-5298b92892a8",
-      "slug": "coordinateur-rice-export-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "coordinatore-export-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "coordinateur-rice-export-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "coordinateur-rice-export-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "coordinateur-rice-export-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "coordinateur-rice-export-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "coordinatore-export-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "coordinator-export-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "coordinator-export-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -3422,16 +3844,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T10:48:40.681Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.681Z"
+      "firstSeenAt": "2026-12-28T10:48:40.681Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "coordinateur-rice-export-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "coordinateur-rice-export-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "coordinateur-rice-export-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-ab644d6907ea",
-      "slug": "comptable-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "contabile-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "comptable-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "comptable-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "comptable-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "comptable-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "contabile-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "accountant-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "buchhalter-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -3493,15 +3926,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T10:48:40.681Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.681Z"
+      "firstSeenAt": "2026-12-28T10:48:40.681Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "comptable-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "comptable-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "comptable-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-eb11a55afe4d",
-      "slug": "workplace-security-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+      "slug": "workplace-security-ingegnere-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
       "slugByLocale": {
         "en": "workplace-security-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "it": "workplace-security-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "de": "workplace-security-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+        "it": "workplace-security-ingegnere-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
+        "de": "workplace-security-ingenieur-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
         "fr": "workplace-security-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch"
       },
       "company": "Sigma Suisse SA",
@@ -3564,16 +4008,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T10:48:40.681Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.681Z"
+      "firstSeenAt": "2026-12-28T10:48:40.681Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "workplace-security-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "workplace-security-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-1c7f7731279d",
-      "slug": "consultant-en-recrutement-360-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+      "slug": "consulente-en-recrutement-360-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
       "slugByLocale": {
         "fr": "consultant-en-recrutement-360-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "it": "consultant-en-recrutement-360-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "en": "consultant-en-recrutement-360-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "de": "consultant-en-recrutement-360-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        "it": "consulente-en-recrutement-360-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
+        "en": "recruitment-consultant-360-m-f-sigma-suisse-sa-geneva-canton-de-geneve",
+        "de": "berater-en-recrutement-360-h-f-sigma-suisse-sa-geneva-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -3635,16 +4087,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T10:48:40.680Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.680Z"
+      "firstSeenAt": "2026-12-28T10:48:40.680Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-en-recrutement-360-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "consultant-en-recrutement-360-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "consultant-en-recrutement-360-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-3c48355252b3",
-      "slug": "chef-de-projets-electriques-h-f-carouge-canton-de-geneve-sigma-tech-ch",
+      "slug": "capo-dei-progetti-elettrici-m-f-sigma-suisse-sa-carouge-canton-de-geneve",
       "slugByLocale": {
         "fr": "chef-de-projets-electriques-h-f-carouge-canton-de-geneve-sigma-tech-ch",
-        "it": "chef-de-projets-electriques-h-f-carouge-canton-de-geneve-sigma-tech-ch",
-        "en": "chef-de-projets-electriques-h-f-carouge-canton-de-geneve-sigma-tech-ch",
-        "de": "chef-de-projets-electriques-h-f-carouge-canton-de-geneve-sigma-tech-ch"
+        "it": "capo-dei-progetti-elettrici-m-f-sigma-suisse-sa-carouge-canton-de-geneve",
+        "en": "head-of-electrical-projects-m-f-sigma-suisse-sa-carouge-canton-de-geneve",
+        "de": "leiter-elektroprojekte-m-w-sigma-suisse-sa-carouge-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -3706,7 +4169,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T10:48:40.680Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.680Z"
+      "firstSeenAt": "2026-12-28T10:48:40.680Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projets-electriques-h-f-carouge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "chef-de-projets-electriques-h-f-carouge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "chef-de-projets-electriques-h-f-carouge-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-a5285437aeea",
@@ -3714,7 +4188,7 @@
       "slugByLocale": {
         "fr": "consultant-en-recrutement-immobilier-construction-h-f-h-f-geneve-canton-de-geneve-sigma",
         "it": "consultant-en-recrutement-immobilier-construction-h-f-h-f-geneve-canton-de-geneve-sigma",
-        "en": "consultant-en-recrutement-immobilier-construction-h-f-h-f-geneve-canton-de-geneve-sigma",
+        "en": "recruitment-consultant-real-estate-construction-m-f-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "de": "consultant-en-recrutement-immobilier-construction-h-f-h-f-geneve-canton-de-geneve-sigma"
       },
       "company": "Sigma Suisse SA",
@@ -3777,16 +4251,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T10:48:40.679Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.679Z"
+      "firstSeenAt": "2026-12-28T10:48:40.679Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "consultant-en-recrutement-immobilier-construction-h-f-h-f-geneve-canton-de-geneve-sigma"
+        ]
+      }
     },
     {
       "id": "sigma-tech-f0341c34b486",
-      "slug": "consultant-e-en-recrutement-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "consulente-e-en-recrutement-h-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "consultant-e-en-recrutement-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "consultant-e-en-recrutement-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "consultant-e-en-recrutement-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "consultant-e-en-recrutement-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "consulente-e-en-recrutement-h-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "recruitment-consultant-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "berater-e-en-recrutement-h-f-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -3848,16 +4327,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T10:48:40.679Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.679Z"
+      "firstSeenAt": "2026-12-28T10:48:40.679Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "consultant-e-en-recrutement-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "consultant-e-en-recrutement-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "consultant-e-en-recrutement-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-8b6e819b7da8",
-      "slug": "electromecanicien-de-maintenance-h-f-sigma-suisse-sa-plan-les-ouates",
+      "slug": "manutenzione-elettromeccanica-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "electromecanicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "electromecanicien-de-maintenance-h-f-sigma-suisse-sa-plan-les-ouates",
-        "en": "electromecanicien-de-maintenance-h-f-sigma-suisse-sa-plan-les-ouates",
-        "de": "electromecanicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "manutenzione-elettromeccanica-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "maintenance-electromechanic-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "elektromechanische-wartung-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -3905,13 +4395,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "electromecanicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+          "electromecanicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+          "electromecanicien-de-maintenance-h-f-sigma-suisse-sa-plan-les-ouates"
         ],
         "en": [
+          "electromecanicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+          "electromecanicien-de-maintenance-h-f-sigma-suisse-sa-plan-les-ouates"
+        ],
+        "de": [
+          "electromecanicien-de-maintenance-h-f-sigma-suisse-sa-plan-les-ouates",
           "electromecanicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "fr": [
+          "electromecanicien-de-maintenance-h-f-sigma-suisse-sa-plan-les-ouates"
         ]
       },
       "previousSlugs": [
+        "electromecanicien-de-maintenance-h-f-sigma-suisse-sa-plan-les-ouates",
         "electromecanicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
       ],
       "salaryMin": 69000,
@@ -3934,12 +4434,12 @@
     },
     {
       "id": "sigma-tech-5b1ad2aab7dd",
-      "slug": "technicien-laser-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "tecnologia-laser-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-laser-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-laser-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "technicien-laser-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "technicien-laser-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "tecnologia-laser-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "laser-technician-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "lasertechniker-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4001,16 +4501,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.678Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.678Z"
+      "firstSeenAt": "2026-12-28T10:48:40.678Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-laser-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "technicien-laser-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "technicien-laser-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-8045ce2c4e2a",
-      "slug": "automaticien-h-f-satigny-canton-de-geneve-sigma-tech-ch",
+      "slug": "automatico-m-f-sigma-suisse-sa-satigny-canton-de-geneve",
       "slugByLocale": {
         "fr": "automaticien-h-f-satigny-canton-de-geneve-sigma-tech-ch",
-        "it": "automaticien-h-f-satigny-canton-de-geneve-sigma-tech-ch",
-        "en": "automaticien-h-f-satigny-canton-de-geneve-sigma-tech-ch",
-        "de": "automaticien-h-f-satigny-canton-de-geneve-sigma-tech-ch"
+        "it": "automatico-m-f-sigma-suisse-sa-satigny-canton-de-geneve",
+        "en": "automatician-m-f-sigma-suisse-sa-satigny-canton-de-geneve",
+        "de": "automatiker-m-w-sigma-suisse-sa-satigny-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4072,16 +4583,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.678Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.678Z"
+      "firstSeenAt": "2026-12-28T10:48:40.678Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automaticien-h-f-satigny-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "automaticien-h-f-satigny-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "automaticien-h-f-satigny-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-287b5d5170ed",
-      "slug": "decolleteur-cnc-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
+      "slug": "deflatore-cnc-m-f-sigma-suisse-sa-meyrin-canton-de-geneve",
       "slugByLocale": {
         "fr": "decolleteur-cnc-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "it": "decolleteur-cnc-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "en": "decolleteur-cnc-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "de": "decolleteur-cnc-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        "it": "deflatore-cnc-m-f-sigma-suisse-sa-meyrin-canton-de-geneve",
+        "en": "cnc-deflator-m-f-sigma-suisse-sa-meyrin-canton-de-geneve",
+        "de": "cnc-deflator-m-w-sigma-suisse-sa-meyrin-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4143,16 +4665,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.678Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.678Z"
+      "firstSeenAt": "2026-12-28T10:48:40.678Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "decolleteur-cnc-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "decolleteur-cnc-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "decolleteur-cnc-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c0e226852f42",
-      "slug": "charge-de-projets-industrialisation-traitement-de-surface-h-f-sigma-suisse-sa-plan-les-ouates",
+      "slug": "project-manager-industrializzazione-trattamento-superficie-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "charge-de-projets-industrialisation-traitement-de-surface-h-f-plan-les-ouates-canton-de",
-        "it": "charge-de-projets-industrialisation-traitement-de-surface-h-f-sigma-suisse-sa-plan-les-ouates",
-        "en": "charge-de-projets-industrialisation-traitement-de-surface-h-f-sigma-suisse-sa-plan-les-ouates",
-        "de": "charge-de-projets-industrialisation-traitement-de-surface-h-f-plan-les-ouates-canton-de"
+        "it": "project-manager-industrializzazione-trattamento-superficie-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "project-manager-industrialization-surface-treatment-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "projektmanager-industrialisierung-oberflachenbehandlung-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4200,13 +4733,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "charge-de-projets-industrialisation-traitement-de-surface-h-f-plan-les-ouates-canton-de"
+          "charge-de-projets-industrialisation-traitement-de-surface-h-f-plan-les-ouates-canton-de",
+          "charge-de-projets-industrialisation-traitement-de-surface-h-f-sigma-suisse-sa-plan-les-ouates"
         ],
         "en": [
+          "charge-de-projets-industrialisation-traitement-de-surface-h-f-plan-les-ouates-canton-de",
+          "charge-de-projets-industrialisation-traitement-de-surface-h-f-sigma-suisse-sa-plan-les-ouates"
+        ],
+        "de": [
+          "charge-de-projets-industrialisation-traitement-de-surface-h-f-sigma-suisse-sa-plan-les-ouates",
           "charge-de-projets-industrialisation-traitement-de-surface-h-f-plan-les-ouates-canton-de"
+        ],
+        "fr": [
+          "charge-de-projets-industrialisation-traitement-de-surface-h-f-sigma-suisse-sa-plan-les-ouates"
         ]
       },
       "previousSlugs": [
+        "charge-de-projets-industrialisation-traitement-de-surface-h-f-sigma-suisse-sa-plan-les-ouates",
         "charge-de-projets-industrialisation-traitement-de-surface-h-f-plan-les-ouates-canton-de"
       ],
       "salaryMin": 69000,
@@ -4229,12 +4772,12 @@
     },
     {
       "id": "sigma-tech-2eb6a5d085da",
-      "slug": "constructeur-outillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "costruttore-utensili-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "constructeur-outillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "constructeur-outillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "constructeur-outillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "constructeur-outillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "costruttore-utensili-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "tool-builder-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "werkzeugbauer-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4296,16 +4839,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.677Z"
+      "firstSeenAt": "2026-12-28T10:48:40.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "constructeur-outillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "constructeur-outillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "constructeur-outillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-38a09ddccb9b",
-      "slug": "programmeur-regleur-cnc-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "programmatore-cnc-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "programmeur-regleur-cnc-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "programmeur-regleur-cnc-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "programmeur-regleur-cnc-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "programmeur-regleur-cnc-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "programmatore-cnc-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "cnc-programmer-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "cnc-programmierer-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4367,16 +4921,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.677Z"
+      "firstSeenAt": "2026-12-28T10:48:40.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "programmeur-regleur-cnc-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "programmeur-regleur-cnc-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "programmeur-regleur-cnc-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-f82c6327988a",
-      "slug": "constructeur-habillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "produttore-abiti-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "constructeur-habillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "constructeur-habillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "constructeur-habillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "constructeur-habillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "produttore-abiti-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "manufacturer-dressing-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "hersteller-dressing-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4438,16 +5003,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.677Z"
+      "firstSeenAt": "2026-12-28T10:48:40.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "constructeur-habillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "constructeur-habillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "constructeur-habillage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-897dddff63dd",
-      "slug": "etampeur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "timbro-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "etampeur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "etampeur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "etampeur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "etampeur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "timbro-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "m-f-stamp-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4509,16 +5085,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.677Z"
+      "firstSeenAt": "2026-12-28T10:48:40.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "etampeur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "etampeur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "etampeur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-1b796248d071",
-      "slug": "programmeur-decolleteur-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
+      "slug": "m-f-programmatore-decoller-sigma-suisse-sa-meyrin-canton-de-geneve",
       "slugByLocale": {
         "fr": "programmeur-decolleteur-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "it": "programmeur-decolleteur-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "en": "programmeur-decolleteur-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "de": "programmeur-decolleteur-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        "it": "m-f-programmatore-decoller-sigma-suisse-sa-meyrin-canton-de-geneve",
+        "en": "m-f-decoller-programmer-sigma-suisse-sa-meyrin-canton-de-geneve",
+        "de": "m-w-decollerprogrammierer-sigma-suisse-sa-meyrin-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4580,16 +5167,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.677Z"
+      "firstSeenAt": "2026-12-28T10:48:40.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "programmeur-decolleteur-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "programmeur-decolleteur-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "programmeur-decolleteur-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-24b5ec6317a8",
-      "slug": "constructeur-mouvements-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "movimenti-del-produttore-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "constructeur-mouvements-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "constructeur-mouvements-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "constructeur-mouvements-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "constructeur-mouvements-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "movimenti-del-produttore-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "manufacturer-movements-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "hersteller-uhrwerke-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4651,16 +5249,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.676Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.676Z"
+      "firstSeenAt": "2026-12-28T10:48:40.676Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "constructeur-mouvements-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "constructeur-mouvements-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "constructeur-mouvements-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-684ba002c45a",
-      "slug": "dessinateur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "cassetto-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "dessinateur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "dessinateur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "dessinateur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "dessinateur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "cassetto-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "m-f-drawer-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "m-w-schublade-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4722,16 +5331,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.676Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.676Z"
+      "firstSeenAt": "2026-12-28T10:48:40.676Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dessinateur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "dessinateur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "dessinateur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c24687225775",
-      "slug": "analyste-horloger-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "analista-orologiera-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "analyste-horloger-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "analyste-horloger-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "analyste-horloger-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "analyste-horloger-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "analista-orologiera-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "analyst-watchmaker-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "analyst-watchmaker-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4793,16 +5413,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.676Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.676Z"
+      "firstSeenAt": "2026-12-28T10:48:40.676Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "analyste-horloger-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "analyste-horloger-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "analyste-horloger-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-7a667166f236",
-      "slug": "technicien-fao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "fao-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-fao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-fao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+        "it": "fao-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
         "en": "technicien-fao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "technicien-fao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "de": "fao-techniker-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4864,16 +5495,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.676Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.676Z"
+      "firstSeenAt": "2026-12-28T10:48:40.676Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-fao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "technicien-fao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-3422f9642231",
-      "slug": "electroplaste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "electroplast-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "electroplaste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "electroplaste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+        "it": "electroplast-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
         "en": "electroplaste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "electroplaste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "de": "elektroplastik-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -4935,16 +5574,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.675Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.675Z"
+      "firstSeenAt": "2026-12-28T10:48:40.675Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electroplaste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "electroplaste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-e710ab135030",
-      "slug": "prototypiste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "prototipist-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "prototypiste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "prototypiste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "prototypiste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "prototypiste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "prototipist-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "prototypist-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "prototyp-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5006,16 +5653,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.675Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.675Z"
+      "firstSeenAt": "2026-12-28T10:48:40.675Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "prototypiste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "prototypiste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "prototypiste-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-af403fbefde7",
-      "slug": "techncien-r-d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "r-d-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "techncien-r-d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "techncien-r-d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+        "it": "r-d-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
         "en": "techncien-r-d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "techncien-r-d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "de": "f-e-techniker-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5077,16 +5735,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.675Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.675Z"
+      "firstSeenAt": "2026-12-28T10:48:40.675Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "techncien-r-d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "techncien-r-d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-3b49bbd0876e",
-      "slug": "plieur-cn-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "cn-plier-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "plieur-cn-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "plieur-cn-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+        "it": "cn-plier-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
         "en": "plieur-cn-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "plieur-cn-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "de": "cn-plier-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5148,16 +5814,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.675Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.675Z"
+      "firstSeenAt": "2026-12-28T10:48:40.675Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "plieur-cn-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "plieur-cn-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-068de1d4990e",
-      "slug": "charge-de-projets-process-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "gestione-del-progetto-di-processo-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "charge-de-projets-process-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "charge-de-projets-process-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "charge-de-projets-process-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "charge-de-projets-process-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "gestione-del-progetto-di-processo-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "process-project-manager-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "prozessprojektmanager-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5219,16 +5893,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.674Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.674Z"
+      "firstSeenAt": "2026-12-28T10:48:40.674Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-de-projets-process-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "charge-de-projets-process-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "charge-de-projets-process-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-1d990f3a190e",
-      "slug": "lapidaire-de-pierres-precieuses-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "lapidario-di-pietre-preziose-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "lapidaire-de-pierres-precieuses-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "lapidaire-de-pierres-precieuses-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "lapidaire-de-pierres-precieuses-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "lapidaire-de-pierres-precieuses-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "lapidario-di-pietre-preziose-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "lapidary-of-precious-stones-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "lapidar-von-edelsteinen-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5290,16 +5975,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.674Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.674Z"
+      "firstSeenAt": "2026-12-28T10:48:40.674Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lapidaire-de-pierres-precieuses-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "lapidaire-de-pierres-precieuses-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "lapidaire-de-pierres-precieuses-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-ce247e04ae71",
-      "slug": "animateur-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "qualita-del-moderatore-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "animateur-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "animateur-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "animateur-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "animateur-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "qualita-del-moderatore-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "moderator-quality-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "moderatorqualitat-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5361,16 +6057,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.674Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.674Z"
+      "firstSeenAt": "2026-12-28T10:48:40.674Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "animateur-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "animateur-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "animateur-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-0386ee11b867",
-      "slug": "soudeur-metallique-produits-finis-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "rifinitura-dei-prodotti-metallici-saldati-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "soudeur-metallique-produits-finis-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "soudeur-metallique-produits-finis-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "soudeur-metallique-produits-finis-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "soudeur-metallique-produits-finis-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "rifinitura-dei-prodotti-metallici-saldati-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "welder-metallic-products-finish-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "schwei-er-metallic-produkte-finish-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5432,16 +6139,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.673Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.673Z"
+      "firstSeenAt": "2026-12-28T10:48:40.673Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "soudeur-metallique-produits-finis-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "soudeur-metallique-produits-finis-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "soudeur-metallique-produits-finis-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-5475e3f86dfd",
-      "slug": "charge-de-projets-construction-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "responsabile-del-progetto-di-costruzione-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "charge-de-projets-construction-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "charge-de-projets-construction-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "charge-de-projets-construction-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "charge-de-projets-construction-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "responsabile-del-progetto-di-costruzione-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "construction-project-manager-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "bauprojektmanager-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5503,16 +6221,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.673Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.673Z"
+      "firstSeenAt": "2026-12-28T10:48:40.673Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-de-projets-construction-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "charge-de-projets-construction-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "charge-de-projets-construction-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-1621626af733",
-      "slug": "manager-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "responsabile-produzione-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "manager-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "manager-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+        "it": "responsabile-produzione-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "en": "manager-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "manager-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "de": "produktionsleiter-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5574,16 +6303,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.673Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.673Z"
+      "firstSeenAt": "2026-12-28T10:48:40.673Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "manager-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "manager-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-3dbeafb06e59",
-      "slug": "ingenieur-metier-fabrication-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "ingegnere-produzione-commerciale-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "ingenieur-metier-fabrication-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "ingenieur-metier-fabrication-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "ingenieur-metier-fabrication-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "ingenieur-metier-fabrication-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "ingegnere-produzione-commerciale-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "engineer-manufacturing-trade-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "ingenieur-herstellung-handel-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5645,16 +6382,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.673Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.673Z"
+      "firstSeenAt": "2026-12-28T10:48:40.673Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-metier-fabrication-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "ingenieur-metier-fabrication-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "ingenieur-metier-fabrication-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-b9cccf7e741e",
-      "slug": "charge-de-projets-qualite-h-f-chene-bourg-canton-de-geneve-sigma-tech-ch",
+      "slug": "responsabile-del-progetto-di-qualita-m-f-sigma-suisse-sa-chene-bourg-canton-de-geneve",
       "slugByLocale": {
         "fr": "charge-de-projets-qualite-h-f-chene-bourg-canton-de-geneve-sigma-tech-ch",
-        "it": "charge-de-projets-qualite-h-f-chene-bourg-canton-de-geneve-sigma-tech-ch",
-        "en": "charge-de-projets-qualite-h-f-chene-bourg-canton-de-geneve-sigma-tech-ch",
-        "de": "charge-de-projets-qualite-h-f-chene-bourg-canton-de-geneve-sigma-tech-ch"
+        "it": "responsabile-del-progetto-di-qualita-m-f-sigma-suisse-sa-chene-bourg-canton-de-geneve",
+        "en": "quality-project-manager-m-f-sigma-suisse-sa-chene-bourg-canton-de-geneve",
+        "de": "qualitatsprojektmanager-m-w-sigma-suisse-sa-chene-bourg-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5716,16 +6464,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.672Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.672Z"
+      "firstSeenAt": "2026-12-28T10:48:40.672Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-de-projets-qualite-h-f-chene-bourg-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "charge-de-projets-qualite-h-f-chene-bourg-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "charge-de-projets-qualite-h-f-chene-bourg-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-751dc563f588",
-      "slug": "metrologue-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
+      "slug": "metrologo-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
       "slugByLocale": {
         "fr": "metrologue-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "it": "metrologue-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "en": "metrologue-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "de": "metrologue-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        "it": "metrologo-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
+        "en": "metrologist-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
+        "de": "metrologen-m-w-sigma-suisse-sa-carouge-ge-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5787,16 +6546,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.672Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.672Z"
+      "firstSeenAt": "2026-12-28T10:48:40.672Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "metrologue-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "metrologue-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "metrologue-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c35a06c45210",
-      "slug": "mecanicien-regleur-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
+      "slug": "regolatore-meccanico-m-f-sigma-suisse-sa-meyrin-canton-de-geneve",
       "slugByLocale": {
         "fr": "mecanicien-regleur-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "it": "mecanicien-regleur-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "en": "mecanicien-regleur-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "de": "mecanicien-regleur-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        "it": "regolatore-meccanico-m-f-sigma-suisse-sa-meyrin-canton-de-geneve",
+        "en": "mechanic-adjuster-m-f-sigma-suisse-sa-meyrin-canton-de-geneve",
+        "de": "mechanischer-versteller-m-w-sigma-suisse-sa-meyrin-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5858,16 +6628,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.672Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.672Z"
+      "firstSeenAt": "2026-12-28T10:48:40.672Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-regleur-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "mecanicien-regleur-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "mecanicien-regleur-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-e4aafa773165",
-      "slug": "micromecanicien-h-f-sigma-suisse-sa-plan-les-ouates",
+      "slug": "micromeccanica-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "micromecanicien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "micromecanicien-h-f-sigma-suisse-sa-plan-les-ouates",
-        "en": "micromecanicien-h-f-sigma-suisse-sa-plan-les-ouates",
-        "de": "micromecanicien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "micromeccanica-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "micromechanic-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "mikromechanische-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -5915,13 +6696,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "micromecanicien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+          "micromecanicien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+          "micromecanicien-h-f-sigma-suisse-sa-plan-les-ouates"
         ],
         "en": [
+          "micromecanicien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+          "micromecanicien-h-f-sigma-suisse-sa-plan-les-ouates"
+        ],
+        "de": [
+          "micromecanicien-h-f-sigma-suisse-sa-plan-les-ouates",
           "micromecanicien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "fr": [
+          "micromecanicien-h-f-sigma-suisse-sa-plan-les-ouates"
         ]
       },
       "previousSlugs": [
+        "micromecanicien-h-f-sigma-suisse-sa-plan-les-ouates",
         "micromecanicien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
       ],
       "salaryMin": 69000,
@@ -5944,12 +6735,12 @@
     },
     {
       "id": "sigma-tech-b577e5aeebda",
-      "slug": "technicien-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "qualita-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "technicien-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "technicien-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "qualita-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "quality-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "qualitatstechniker-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6011,16 +6802,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.671Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.671Z"
+      "firstSeenAt": "2026-12-28T10:48:40.671Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "technicien-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "technicien-qualite-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-6bec03029e5f",
-      "slug": "technicien-methodes-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "metodi-tecnici-manutenzione-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-methodes-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-methodes-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "technicien-methodes-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "technicien-methodes-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "metodi-tecnici-manutenzione-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "technician-methods-maintenance-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "techniker-methoden-wartung-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6082,16 +6884,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.671Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.671Z"
+      "firstSeenAt": "2026-12-28T10:48:40.671Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-methodes-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "technicien-methodes-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "technicien-methodes-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c413bab6151a",
-      "slug": "technicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "manutenzione-tecnica-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "technicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "technicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "manutenzione-tecnica-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "maintenance-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "wartungstechniker-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6153,16 +6966,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.671Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.671Z"
+      "firstSeenAt": "2026-12-28T10:48:40.671Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "technicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "technicien-de-maintenance-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-4964a674356b",
-      "slug": "technicien-methodes-en-terminaisons-automatisees-h-f-plan-les-ouates-canton-de-geneve",
+      "slug": "metodi-terminali-automatici-tecnici-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-methodes-en-terminaisons-automatisees-h-f-plan-les-ouates-canton-de-geneve",
-        "it": "technicien-methodes-en-terminaisons-automatisees-h-f-plan-les-ouates-canton-de-geneve",
-        "en": "technicien-methodes-en-terminaisons-automatisees-h-f-plan-les-ouates-canton-de-geneve",
-        "de": "technicien-methodes-en-terminaisons-automatisees-h-f-plan-les-ouates-canton-de-geneve"
+        "it": "metodi-terminali-automatici-tecnici-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "technician-automatic-terminal-methods-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "techniker-automatische-terminal-methoden-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6224,16 +7048,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.670Z"
+      "firstSeenAt": "2026-12-28T10:48:40.670Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-methodes-en-terminaisons-automatisees-h-f-plan-les-ouates-canton-de-geneve"
+        ],
+        "en": [
+          "technicien-methodes-en-terminaisons-automatisees-h-f-plan-les-ouates-canton-de-geneve"
+        ],
+        "de": [
+          "technicien-methodes-en-terminaisons-automatisees-h-f-plan-les-ouates-canton-de-geneve"
+        ]
+      }
     },
     {
       "id": "sigma-tech-5a75733b1936",
-      "slug": "technicien-d-exploitation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "operazioni-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-d-exploitation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-d-exploitation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "technicien-d-exploitation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "technicien-d-exploitation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "operazioni-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "operations-technician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "betriebstechniker-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6295,16 +7130,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.670Z"
+      "firstSeenAt": "2026-12-28T10:48:40.670Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-d-exploitation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "technicien-d-exploitation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "technicien-d-exploitation-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-ec467bddacfa",
-      "slug": "charge-de-projets-industriels-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "responsabile-del-progetto-industriale-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "charge-de-projets-industriels-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "charge-de-projets-industriels-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "charge-de-projets-industriels-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "charge-de-projets-industriels-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "responsabile-del-progetto-industriale-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "industrial-project-manager-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "industrial-project-manager-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6366,16 +7212,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.670Z"
+      "firstSeenAt": "2026-12-28T10:48:40.670Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-de-projets-industriels-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "charge-de-projets-industriels-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "charge-de-projets-industriels-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-8c0a5899c00c",
-      "slug": "polymecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "polymechanic-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "polymecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "polymecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+        "it": "polymechanic-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "en": "polymecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "polymecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "de": "polymechanische-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6437,16 +7294,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.670Z"
+      "firstSeenAt": "2026-12-28T10:48:40.670Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "polymecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-2d7449f9f353",
-      "slug": "rectifieur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "rettificatrice-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "rectifieur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "rectifieur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "rectifieur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "rectifieur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "rettificatrice-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "m-f-grinding-machine-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "m-w-schleifmaschine-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6508,16 +7373,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.669Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.669Z"
+      "firstSeenAt": "2026-12-28T10:48:40.669Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "rectifieur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "rectifieur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "rectifieur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-703ec8622752",
-      "slug": "regleur-cn-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "regolatore-cn-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "regleur-cn-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "regleur-cn-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "regleur-cn-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "regleur-cn-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "regolatore-cn-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "cn-regulator-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "cn-regulator-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6579,16 +7455,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.669Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.669Z"
+      "firstSeenAt": "2026-12-28T10:48:40.669Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "regleur-cn-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "regleur-cn-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "regleur-cn-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-af58a3ad97fc",
-      "slug": "technicien-methodes-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "metodo-tecnico-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-methodes-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-methodes-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "technicien-methodes-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "technicien-methodes-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "metodo-tecnico-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "method-technician-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "methodentechniker-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6650,16 +7537,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.669Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.669Z"
+      "firstSeenAt": "2026-12-28T10:48:40.669Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-methodes-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "technicien-methodes-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "technicien-methodes-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-a161e16f8669",
-      "slug": "data-analyst-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "data-analista-h-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "data-analyst-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "data-analyst-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "data-analyst-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "data-analyst-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "data-analista-h-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "data-analytics-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "datenanalyse-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6721,16 +7619,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.668Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.668Z"
+      "firstSeenAt": "2026-12-28T10:48:40.668Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "data-analyst-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "data-analyst-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "data-analyst-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-884f331d65a4",
-      "slug": "responsable-d-atelier-h-f-satigny-canton-de-geneve-sigma-tech-ch",
+      "slug": "officina-manager-m-f-sigma-suisse-sa-satigny-canton-de-geneve",
       "slugByLocale": {
         "fr": "responsable-d-atelier-h-f-satigny-canton-de-geneve-sigma-tech-ch",
-        "it": "responsable-d-atelier-h-f-satigny-canton-de-geneve-sigma-tech-ch",
-        "en": "responsable-d-atelier-h-f-satigny-canton-de-geneve-sigma-tech-ch",
-        "de": "responsable-d-atelier-h-f-satigny-canton-de-geneve-sigma-tech-ch"
+        "it": "officina-manager-m-f-sigma-suisse-sa-satigny-canton-de-geneve",
+        "en": "workshop-manager-m-f-sigma-suisse-sa-satigny-canton-de-geneve",
+        "de": "workshop-manager-m-w-sigma-suisse-sa-satigny-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6792,16 +7701,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.668Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.668Z"
+      "firstSeenAt": "2026-12-28T10:48:40.668Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-atelier-h-f-satigny-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "responsable-d-atelier-h-f-satigny-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "responsable-d-atelier-h-f-satigny-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-cd428c0747c5",
-      "slug": "expert-e-cao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "esperto-cad-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "expert-e-cao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "expert-e-cao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "expert-e-cao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "expert-e-cao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "esperto-cad-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "cad-expert-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "cad-experte-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6863,16 +7783,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.668Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.668Z"
+      "firstSeenAt": "2026-12-28T10:48:40.668Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "expert-e-cao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "expert-e-cao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "expert-e-cao-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-a6c9526caf39",
-      "slug": "programmeur-regleur-cnc-h-f-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "programmatore-cnc-m-f-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "programmeur-regleur-cnc-h-f-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "programmeur-regleur-cnc-h-f-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "programmeur-regleur-cnc-h-f-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "programmeur-regleur-cnc-h-f-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "programmatore-cnc-m-f-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "cnc-programmer-m-f-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "cnc-programmierer-m-w-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -6934,16 +7865,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.667Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.667Z"
+      "firstSeenAt": "2026-12-28T10:48:40.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "programmeur-regleur-cnc-h-f-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "programmeur-regleur-cnc-h-f-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "programmeur-regleur-cnc-h-f-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-6f299e6142ea",
-      "slug": "concepteur-3d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "costruttore-3d-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "concepteur-3d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "concepteur-3d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "concepteur-3d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "concepteur-3d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "costruttore-3d-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "manufacturer-3d-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "hersteller-3d-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7005,16 +7947,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.667Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.667Z"
+      "firstSeenAt": "2026-12-28T10:48:40.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "concepteur-3d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "concepteur-3d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "concepteur-3d-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-073775407ebf",
-      "slug": "gestionnaire-base-de-donnees-m-w-d-sigma-suisse-sa-plan-les-ouates",
+      "slug": "gestione-database-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "gestionnaire-base-de-donnees-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "gestionnaire-base-de-donnees-m-w-d-sigma-suisse-sa-plan-les-ouates",
-        "en": "gestionnaire-base-de-donnees-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "gestionnaire-base-de-donnees-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "gestione-database-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "database-manager-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "datenbankmanager-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7062,10 +8015,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-base-de-donnees-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+          "gestionnaire-base-de-donnees-m-w-d-sigma-suisse-sa-plan-les-ouates"
+        ],
+        "en": [
+          "gestionnaire-base-de-donnees-m-w-d-sigma-suisse-sa-plan-les-ouates",
           "gestionnaire-base-de-donnees-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "gestionnaire-base-de-donnees-m-w-d-sigma-suisse-sa-plan-les-ouates",
+          "gestionnaire-base-de-donnees-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "fr": [
+          "gestionnaire-base-de-donnees-m-w-d-sigma-suisse-sa-plan-les-ouates"
         ]
       },
       "previousSlugs": [
+        "gestionnaire-base-de-donnees-m-w-d-sigma-suisse-sa-plan-les-ouates",
         "gestionnaire-base-de-donnees-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
       ],
       "salaryMin": 75500,
@@ -7088,12 +8054,12 @@
     },
     {
       "id": "sigma-tech-1f55a05a16ed",
-      "slug": "automaticien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "automatico-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "automaticien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "automaticien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "automaticien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "automaticien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "automatico-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "automatician-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "automatiker-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7155,16 +8121,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.666Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.666Z"
+      "firstSeenAt": "2026-12-28T10:48:40.666Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automaticien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "automaticien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "automaticien-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-9586068aa6e7",
-      "slug": "operateur-montage-electromecanique-h-f-sigma-suisse-sa-geneve",
+      "slug": "gruppo-elettromeccanico-operatore-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-montage-electromecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-montage-electromecanique-h-f-sigma-suisse-sa-geneve",
-        "en": "operateur-montage-electromecanique-h-f-sigma-suisse-sa-geneve",
-        "de": "operateur-montage-electromecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "gruppo-elettromeccanico-operatore-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "operator-electromechanical-assembly-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "bediener-elektromechanische-baugruppe-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7212,13 +8189,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "operateur-montage-electromecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+          "operateur-montage-electromecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+          "operateur-montage-electromecanique-h-f-sigma-suisse-sa-geneve"
         ],
         "en": [
+          "operateur-montage-electromecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+          "operateur-montage-electromecanique-h-f-sigma-suisse-sa-geneve"
+        ],
+        "de": [
+          "operateur-montage-electromecanique-h-f-sigma-suisse-sa-geneve",
           "operateur-montage-electromecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "fr": [
+          "operateur-montage-electromecanique-h-f-sigma-suisse-sa-geneve"
         ]
       },
       "previousSlugs": [
+        "operateur-montage-electromecanique-h-f-sigma-suisse-sa-geneve",
         "operateur-montage-electromecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
       ],
       "salaryMin": 69000,
@@ -7241,12 +8228,12 @@
     },
     {
       "id": "sigma-tech-a86ad149a740",
-      "slug": "technicien-de-maintenance-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
+      "slug": "manutenzione-tecnica-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-de-maintenance-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-de-maintenance-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "en": "technicien-de-maintenance-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch",
-        "de": "technicien-de-maintenance-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        "it": "manutenzione-tecnica-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
+        "en": "maintenance-technician-m-f-sigma-suisse-sa-carouge-ge-canton-de-geneve",
+        "de": "wartungstechniker-m-w-sigma-suisse-sa-carouge-ge-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7308,16 +8295,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.666Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.666Z"
+      "firstSeenAt": "2026-12-28T10:48:40.666Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-de-maintenance-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "technicien-de-maintenance-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "technicien-de-maintenance-h-f-carouge-ge-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c9bb34969bbb",
-      "slug": "dessinateur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "cassetto-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "dessinateur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "dessinateur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "dessinateur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "dessinateur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "cassetto-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "m-f-drawer-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "m-w-schublade-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7379,16 +8377,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.665Z"
+      "firstSeenAt": "2026-12-28T10:48:40.665Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dessinateur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "dessinateur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "dessinateur-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-3f3a12156beb",
-      "slug": "mecanicien-regleur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "regolatore-meccanico-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "mecanicien-regleur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "mecanicien-regleur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "mecanicien-regleur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "mecanicien-regleur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "regolatore-meccanico-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "mechanic-adjuster-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "mechanischer-versteller-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7450,16 +8459,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.665Z"
+      "firstSeenAt": "2026-12-28T10:48:40.665Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-regleur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "mecanicien-regleur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "mecanicien-regleur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-594c5b411da7",
-      "slug": "charge-de-projets-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "responsabile-del-progetto-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "charge-de-projets-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "charge-de-projets-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "charge-de-projets-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "charge-de-projets-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "responsabile-del-progetto-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "project-manager-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "projektmanager-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7521,16 +8541,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.665Z"
+      "firstSeenAt": "2026-12-28T10:48:40.665Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "charge-de-projets-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "charge-de-projets-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "charge-de-projets-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-5549a01edbde",
-      "slug": "technicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "tecnica-aeronautica-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "technicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "technicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "tecnica-aeronautica-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "aviation-technician-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "luftfahrttechniker-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7592,16 +8623,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.664Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.664Z"
+      "firstSeenAt": "2026-12-28T10:48:40.664Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "technicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "technicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-02e60866d294",
-      "slug": "technicien-qualification-et-validation-equipements-h-f-plan-les-ouates-canton-de-geneve",
+      "slug": "attrezzatura-tecnica-di-qualificazione-e-validazione-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-qualification-et-validation-equipements-h-f-plan-les-ouates-canton-de-geneve",
-        "it": "technicien-qualification-et-validation-equipements-h-f-plan-les-ouates-canton-de-geneve",
-        "en": "technicien-qualification-et-validation-equipements-h-f-plan-les-ouates-canton-de-geneve",
-        "de": "technicien-qualification-et-validation-equipements-h-f-plan-les-ouates-canton-de-geneve"
+        "it": "attrezzatura-tecnica-di-qualificazione-e-validazione-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "technician-qualification-and-validation-equipment-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "qualifizierungs-und-validierungsausrustung-fur-techniker-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7663,16 +8705,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.664Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.664Z"
+      "firstSeenAt": "2026-12-28T10:48:40.664Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-qualification-et-validation-equipements-h-f-plan-les-ouates-canton-de-geneve"
+        ],
+        "en": [
+          "technicien-qualification-et-validation-equipements-h-f-plan-les-ouates-canton-de-geneve"
+        ],
+        "de": [
+          "technicien-qualification-et-validation-equipements-h-f-plan-les-ouates-canton-de-geneve"
+        ]
+      }
     },
     {
       "id": "sigma-tech-5b803f90eaf9",
-      "slug": "metrologue-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "metrologo-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "metrologue-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "metrologue-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "metrologue-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "metrologue-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "metrologo-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "metrologist-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "metrologen-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7734,16 +8787,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.663Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.663Z"
+      "firstSeenAt": "2026-12-28T10:48:40.663Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "metrologue-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "metrologue-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "metrologue-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-f87c5eae2db2",
-      "slug": "chaudronnier-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "caldaia-aeronautica-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "chaudronnier-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "chaudronnier-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "chaudronnier-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "chaudronnier-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "caldaia-aeronautica-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "aeronautical-boilermaker-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "luftkesselhersteller-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7805,16 +8869,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.663Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.663Z"
+      "firstSeenAt": "2026-12-28T10:48:40.663Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chaudronnier-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "chaudronnier-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "chaudronnier-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-6cb2f7a2d53e",
-      "slug": "mecanicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "ingegnere-dell-aviazione-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "mecanicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "mecanicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "mecanicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "mecanicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "ingegnere-dell-aviazione-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "aviation-engineer-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "luftfahrtingenieur-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7876,16 +8951,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.663Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.663Z"
+      "firstSeenAt": "2026-12-28T10:48:40.663Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "mecanicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "mecanicien-aeronautique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-da27234a4faf",
-      "slug": "operateur-en-terminaison-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "operatore-terminale-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-en-terminaison-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-en-terminaison-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "operateur-en-terminaison-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "operateur-en-terminaison-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "operatore-terminale-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "terminal-operator-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "terminalbetreiber-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -7947,16 +9033,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:48:40.662Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.662Z"
+      "firstSeenAt": "2026-12-28T10:48:40.662Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-en-terminaison-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "operateur-en-terminaison-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "operateur-en-terminaison-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-e3ae74059475",
-      "slug": "operateur-premontage-horloger-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "operatore-orologiera-pre-montaggio-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-premontage-horloger-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-premontage-horloger-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "operateur-premontage-horloger-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "operateur-premontage-horloger-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "operatore-orologiera-pre-montaggio-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "operator-pre-mounting-watchmaker-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "betreiber-vormontage-uhrmacher-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8018,16 +9115,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T10:48:40.662Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.662Z"
+      "firstSeenAt": "2026-12-28T10:48:40.662Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-premontage-horloger-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "operateur-premontage-horloger-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "operateur-premontage-horloger-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c4c25ad5ec65",
-      "slug": "workday-solution-architect-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "workday-solution-architetto-h-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "en": "workday-solution-architect-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "workday-solution-architect-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "workday-solution-architect-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "fr": "workday-solution-architect-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "workday-solution-architetto-h-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "workday-solution-architekt-m-w-sigma-suisse-sa-geneve-canton-de-geneve",
+        "fr": "workday-solution-architecte-h-f-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8089,16 +9197,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T10:48:40.662Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.662Z"
+      "firstSeenAt": "2026-12-28T10:48:40.662Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "workday-solution-architect-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "workday-solution-architect-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "fr": [
+          "workday-solution-architect-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-7a651f34c62f",
-      "slug": "angleur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "angler-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "angleur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "angleur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+        "it": "angler-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "en": "angleur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "angleur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "de": "angler-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8160,16 +9279,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:48:40.661Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.661Z"
+      "firstSeenAt": "2026-12-28T10:48:40.661Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "angleur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "angleur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c8de2d5ced59",
-      "slug": "polisseur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "poliseur-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "polisseur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "polisseur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+        "it": "poliseur-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
         "en": "polisseur-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "polisseur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "de": "poliseur-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8231,16 +9358,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:48:40.661Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.661Z"
+      "firstSeenAt": "2026-12-28T10:48:40.661Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polisseur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "polisseur-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-8385820ee579",
-      "slug": "operateur-en-bijouterie-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "operatore-di-gioielli-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-en-bijouterie-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-en-bijouterie-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "operateur-en-bijouterie-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "operateur-en-bijouterie-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "operatore-di-gioielli-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "jewellery-operator-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "schmuckbetreiber-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8302,16 +9437,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:48:40.660Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.660Z"
+      "firstSeenAt": "2026-12-28T10:48:40.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-en-bijouterie-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "operateur-en-bijouterie-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "operateur-en-bijouterie-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-1c6cbab4997e",
-      "slug": "operateur-polyvalent-en-assemblage-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "operatore-di-assemblaggio-multiuso-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-polyvalent-en-assemblage-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-polyvalent-en-assemblage-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "operateur-polyvalent-en-assemblage-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "operateur-polyvalent-en-assemblage-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "operatore-di-assemblaggio-multiuso-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "multipurpose-m-f-assembly-operator-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "mehrzweck-baugruppenbetreiber-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8373,16 +9519,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:48:40.660Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.660Z"
+      "firstSeenAt": "2026-12-28T10:48:40.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-polyvalent-en-assemblage-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "operateur-polyvalent-en-assemblage-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "operateur-polyvalent-en-assemblage-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-e6f605689d25",
-      "slug": "operateur-en-decoration-horlogere-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "orologio-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-en-decoration-horlogere-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-en-decoration-horlogere-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "operateur-en-decoration-horlogere-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "operateur-en-decoration-horlogere-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "orologio-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "watchmaker-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "uhrmacher-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8444,16 +9601,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:48:40.660Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.660Z"
+      "firstSeenAt": "2026-12-28T10:48:40.660Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-en-decoration-horlogere-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "operateur-en-decoration-horlogere-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "operateur-en-decoration-horlogere-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-bd02a168850c",
-      "slug": "operateur-afp-praticien-en-mecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "operatore-afp-practitioner-meccanico-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-afp-praticien-en-mecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-afp-praticien-en-mecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "operateur-afp-praticien-en-mecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "operateur-afp-praticien-en-mecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "operatore-afp-practitioner-meccanico-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "operator-afp-mechanical-practitioner-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "bediener-afp-mechanischer-praktizierender-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8515,16 +9683,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:48:40.659Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.659Z"
+      "firstSeenAt": "2026-12-28T10:48:40.659Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-afp-praticien-en-mecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "operateur-afp-praticien-en-mecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "operateur-afp-praticien-en-mecanique-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-25ce3c337b84",
-      "slug": "operateur-electromecanicien-h-f-sigma-suisse-sa-geneve",
+      "slug": "operatore-elettrico-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-electromecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-electromecanicien-h-f-sigma-suisse-sa-geneve",
-        "en": "operateur-electromecanicien-h-f-sigma-suisse-sa-geneve",
-        "de": "operateur-electromecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "operatore-elettrico-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "electrician-operator-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "elektrischer-betreiber-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8572,13 +9751,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "operateur-electromecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+          "operateur-electromecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+          "operateur-electromecanicien-h-f-sigma-suisse-sa-geneve"
         ],
         "en": [
+          "operateur-electromecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+          "operateur-electromecanicien-h-f-sigma-suisse-sa-geneve"
+        ],
+        "de": [
+          "operateur-electromecanicien-h-f-sigma-suisse-sa-geneve",
           "operateur-electromecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "fr": [
+          "operateur-electromecanicien-h-f-sigma-suisse-sa-geneve"
         ]
       },
       "previousSlugs": [
+        "operateur-electromecanicien-h-f-sigma-suisse-sa-geneve",
         "operateur-electromecanicien-h-f-geneve-canton-de-geneve-sigma-tech-ch"
       ],
       "salaryMin": 69000,
@@ -8601,12 +9790,12 @@
     },
     {
       "id": "sigma-tech-a53ac8363b6b",
-      "slug": "technicien-radioprotection-h-f-sigma-suisse-sa-geneve",
+      "slug": "radiazione-tecnica-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "technicien-radioprotection-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "technicien-radioprotection-h-f-sigma-suisse-sa-geneve",
-        "en": "technicien-radioprotection-h-f-sigma-suisse-sa-geneve",
-        "de": "technicien-radioprotection-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "radiazione-tecnica-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "radiation-technician-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "strahlentechniker-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8654,13 +9843,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "technicien-radioprotection-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+          "technicien-radioprotection-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+          "technicien-radioprotection-h-f-sigma-suisse-sa-geneve"
         ],
         "en": [
+          "technicien-radioprotection-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+          "technicien-radioprotection-h-f-sigma-suisse-sa-geneve"
+        ],
+        "de": [
+          "technicien-radioprotection-h-f-sigma-suisse-sa-geneve",
           "technicien-radioprotection-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "fr": [
+          "technicien-radioprotection-h-f-sigma-suisse-sa-geneve"
         ]
       },
       "previousSlugs": [
+        "technicien-radioprotection-h-f-sigma-suisse-sa-geneve",
         "technicien-radioprotection-h-f-geneve-canton-de-geneve-sigma-tech-ch"
       ],
       "salaryMin": 69000,
@@ -8754,12 +9953,12 @@
     },
     {
       "id": "sigma-tech-db271709a297",
-      "slug": "operateur-trice-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch",
+      "slug": "operatore-di-produzione-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-trice-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-trice-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "en": "operateur-trice-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch",
-        "de": "operateur-trice-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        "it": "operatore-di-produzione-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "en": "production-operator-m-f-sigma-suisse-sa-geneve-canton-de-geneve",
+        "de": "produktionsbetreiber-m-w-sigma-suisse-sa-geneve-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8821,16 +10020,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:48:40.657Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.657Z"
+      "firstSeenAt": "2026-12-28T10:48:40.657Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-trice-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "operateur-trice-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "operateur-trice-de-production-h-f-geneve-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-f19412b21a6b",
-      "slug": "operateur-lavage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
+      "slug": "lavaggio-dell-operatore-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
       "slugByLocale": {
         "fr": "operateur-lavage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "it": "operateur-lavage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "en": "operateur-lavage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch",
-        "de": "operateur-lavage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        "it": "lavaggio-dell-operatore-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "en": "operator-washing-m-f-sigma-suisse-sa-plan-les-ouates-canton-de-geneve",
+        "de": "bedienerwasche-m-w-sigma-suisse-sa-plan-les-ouates-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -8892,15 +10102,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T10:48:40.656Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.656Z"
+      "firstSeenAt": "2026-12-28T10:48:40.656Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operateur-lavage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "operateur-lavage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "operateur-lavage-h-f-plan-les-ouates-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-c6b7fb3ddcd5",
-      "slug": "cybersecurity-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+      "slug": "cybersecurity-ingegnere-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
       "slugByLocale": {
         "en": "cybersecurity-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "it": "cybersecurity-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
-        "de": "cybersecurity-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch",
+        "it": "cybersecurity-ingegnere-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
+        "de": "cybersecurity-ingenieur-h-f-sigma-suisse-sa-geneva-canton-de-geneve",
         "fr": "cybersecurity-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch"
       },
       "company": "Sigma Suisse SA",
@@ -8963,16 +10184,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-14T10:48:40.654Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.654Z"
+      "firstSeenAt": "2026-12-28T10:48:40.654Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cybersecurity-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "cybersecurity-engineer-h-f-geneva-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     },
     {
       "id": "sigma-tech-8d233ef29672",
-      "slug": "operatrice-mise-en-bouclard-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
+      "slug": "operatore-impostato-m-f-sigma-suisse-sa-meyrin-canton-de-geneve",
       "slugByLocale": {
         "fr": "operatrice-mise-en-bouclard-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "it": "operatrice-mise-en-bouclard-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "en": "operatrice-mise-en-bouclard-h-f-meyrin-canton-de-geneve-sigma-tech-ch",
-        "de": "operatrice-mise-en-bouclard-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        "it": "operatore-impostato-m-f-sigma-suisse-sa-meyrin-canton-de-geneve",
+        "en": "operator-set-up-m-f-sigma-suisse-sa-meyrin-canton-de-geneve",
+        "de": "betreiber-hat-m-w-eingerichtet-sigma-suisse-sa-meyrin-canton-de-geneve"
       },
       "company": "Sigma Suisse SA",
       "companyKey": "sigma-tech",
@@ -9034,7 +10263,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T10:48:40.652Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:48:40.652Z"
+      "firstSeenAt": "2026-12-28T10:48:40.652Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operatrice-mise-en-bouclard-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ],
+        "en": [
+          "operatrice-mise-en-bouclard-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ],
+        "de": [
+          "operatrice-mise-en-bouclard-h-f-meyrin-canton-de-geneve-sigma-tech-ch"
+        ]
+      }
     }
   ]
 }

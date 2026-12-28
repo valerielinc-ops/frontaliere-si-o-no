@@ -1511,12 +1511,12 @@
     },
     {
       "id": "nestle-1467204833",
-      "slug": "area-trade-manager-nestle-ch",
+      "slug": "responsabile-commerciale-di-area-nestle-la-tour-de-peilz",
       "slugByLocale": {
         "de": "area-trade-manager-nestle-ch",
-        "it": "area-trade-manager-nestle-ch",
+        "it": "responsabile-commerciale-di-area-nestle-la-tour-de-peilz",
         "en": "area-trade-manager-nestle-ch",
-        "fr": "area-trade-manager-nestle-ch"
+        "fr": "directeur-du-commerce-regional-nestle-la-tour-de-peilz"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -1579,7 +1579,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-17T10:13:12.278Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:13:12.278Z"
+      "firstSeenAt": "2026-12-28T10:13:12.278Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "area-trade-manager-nestle-ch"
+        ],
+        "fr": [
+          "area-trade-manager-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1461807233",

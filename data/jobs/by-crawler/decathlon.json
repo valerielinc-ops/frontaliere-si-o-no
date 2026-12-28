@@ -1705,7 +1705,7 @@
       "companyDomain": "decathlon.ch",
       "title": "Sport Leader / Verkaufsberater Bike (m/w/d) - 50% -Decathlon Basel am Dreispitz",
       "titleByLocale": {
-        "it": "Sport Leader / Consulente di vendita Bike (m/f/d) - 50% - Decathlon Basilea al Dreispitz",
+        "it": "Sport Leader / Consulente di vendita Bici (m/f/d) - 50% - Decathlon Basel am Dreispitz",
         "en": "Sports Team Leader / Bicycle Sales Consultant (all genders) – 50% part-time – Decathlon Basel at Dreispitz",
         "de": "Sport Leader / Verkaufsberater Bike (m/w/d) - 50% -Decathlon Basel am Dreispitz",
         "fr": "Responsable du rayon sport / Conseiller·ère de vente en vélos (H/F/X) – 50 % – Decathlon Bâle à Dreispitz"
@@ -1772,7 +1772,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T10:41:02.004Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 5,
+      "retranslationAttempts": 6,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 4935,
       "needsRetranslation": true
@@ -3521,12 +3521,12 @@
     },
     {
       "id": "decathlon-4585d14e3944",
-      "slug": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch",
+      "slug": "ciclo-meccanico-tecnico-e-sportivo-m-f-cdd-60-neuchatel-marin-decathlon-marin-epagnier",
       "slugByLocale": {
         "fr": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch",
-        "it": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch",
+        "it": "ciclo-meccanico-tecnico-e-sportivo-m-f-cdd-60-neuchatel-marin-decathlon-marin-epagnier",
         "en": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch",
-        "de": "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch"
+        "de": "mechaniker-techniker-rad-und-sport-m-w-cdd-60-neuchatel-marin-decathlon-marin-epagnier"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3587,7 +3587,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:40:48.416Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:40:48.416Z"
+      "firstSeenAt": "2026-12-28T10:40:48.416Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch"
+        ],
+        "de": [
+          "mecanicien-ne-technicien-ne-cycle-et-sports-h-f-cdd-60-neuchatel-marin-decathlon-ch"
+        ]
+      }
     }
   ]
 }

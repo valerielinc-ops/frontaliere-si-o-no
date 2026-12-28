@@ -13,6 +13,7 @@ import {
   stripHtml,
 } from './crawler-template.mjs';
 import { isSliceFile } from './crawler-source-hosts.mjs';
+import { removeItalianContactNames } from './public-employer-source.mjs';
 import { comparableTitle } from './seco-jobroom-corpus-index.mjs';
 import { scrubContactData } from './seco-jobroom-job-parser.mjs';
 import { extractDeadline } from './ticino-comuni-notice.mjs';
@@ -288,7 +289,7 @@ export function parseFoglioUfficialeTiPublication(record, { now = new Date() } =
     if (age < 0 || age >= 30) return { job: null, reason: 'no-deadline-over-30-days' };
   }
 
-  const finalDescription = publicationText(record, sourceLang, location, deadline, pdfUrl);
+  const finalDescription = removeItalianContactNames(publicationText(record, sourceLang, location, deadline, pdfUrl));
   if (!meetsSourceBodyFloor(noticeBody(content, location, deadline))) return { job: null, reason: 'thin-source-body' };
   const posted = sourcePostingDateCandidatesFields([String(meta.publicationDate || '')], now);
   const slug = slugify(`${title} ${company} ${location.location}`);

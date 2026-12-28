@@ -2628,12 +2628,12 @@
     },
     {
       "id": "spital-muri-2250c7a9b63e",
-      "slug": "praktikantin-praktikant-pflege-spital-muri-muri-ag",
+      "slug": "infermiere-di-tirocinio-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "praktikantin-praktikant-pflege-spital-muri-muri-ag",
-        "it": "praktikantin-praktikant-pflege-spital-muri-muri-ag",
-        "en": "praktikantin-praktikant-pflege-spital-muri-muri-ag",
-        "fr": "praktikantin-praktikant-pflege-spital-muri-muri-ag"
+        "it": "infermiere-di-tirocinio-spital-muri-muri-ag",
+        "en": "intern-internship-nurse-spital-muri-muri-ag",
+        "fr": "infirmiere-stagiaire-spital-muri-muri-ag"
       },
       "company": "Spital Muri",
       "companyKey": "spital-muri",
@@ -2699,7 +2699,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T10:21:24.830Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-29T21:16:42.685Z"
+      "firstSeenAt": "2026-09-29T21:16:42.685Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikantin-praktikant-pflege-spital-muri-muri-ag"
+        ],
+        "en": [
+          "praktikantin-praktikant-pflege-spital-muri-muri-ag"
+        ],
+        "fr": [
+          "praktikantin-praktikant-pflege-spital-muri-muri-ag"
+        ]
+      }
     },
     {
       "id": "spital-muri-4655ec4215db",

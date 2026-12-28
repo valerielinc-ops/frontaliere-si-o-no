@@ -20,6 +20,8 @@ import type { Plugin } from 'vite';
 import { withPhaseInstrument } from './shared/phaseInstrument';
 import { localeHomeUrl } from './shared/breadcrumbHome';
 import { renderAuthorEditorial, renderAuthorRosterItems, resolveAuthorStaticSeo } from './shared/authorEditorial';
+import { MOBILE_OPERATORS } from '../data/mobileOperators';
+import { italianOperatorsInSwitzerland, mobilePlanTableHtml } from './shared/mobilePlanTable';
 import { renderSiteOwnerHtml } from '../services/siteOwner';
 import { renderRevenueModelHtml, renderRevenueNoteHtml } from '../services/revenueDisclosure';
 import { localizeStaticPageStructuredData } from './shared/localeStaticStructuredData';
@@ -123,6 +125,7 @@ import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBan
 import { renderPermitComparison } from './comparisons/permitComparison';
 import { renderTransportComparison } from './comparisons/transportCarFuel';
 import { renderUnemploymentComparison } from './comparisons/unemploymentComparison';
+import { permitGAnswerHtml } from './shared/permitGGuideLink';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
@@ -371,7 +374,7 @@ import {
   renderImageCreditHtml,
   type ImageCreditRecord,
 } from '../packages/articles/engine/shared/imageCredits.mjs';
-import { baseCompanySlug } from './shared/companyProfileSlug.mjs';
+import { canonicalCompanyProfileSlug } from './shared/companyProfileSlug.mjs';
 import {
   parseAnnotatedSitemapUrls,
   collectLocaleVariantEntries,
@@ -2830,10 +2833,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
          );
        }
        // ── company hubs: mirror MIN_JOBS_PER_CANTON_COMPANY=3 + top 6 (line 8156-8175).
-       //    Slug match MUST mirror the emitter's `canonicalCompanySlugBuild`
-       //    (jobsSeoPagesPlugin.ts:1893) and the runtime `canonicalCompanyRouteSlug`
-       //    (components/community/JobBoard.tsx:2147), both of which slugify the
-       //    DISPLAY NAME and ignore companyKey. Using companyKey here caused
+       //    Slug match MUST mirror the per-canton emitter's `companyHubSlugBuild`
+       //    (jobsSeoPagesPlugin.ts), which slugifies the DISPLAY NAME, folds declared
+       //    aliases and ignores companyKey. Using companyKey here caused
        //    the nav to roll up subsidiaries under a group key (e.g. all
        //    Burkhalter Group subsidiaries → "burkhalter-group") that the
        //    emitter never produced because it splits per display name. The
@@ -2847,7 +2849,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
          // slug MUST mirror the emitter's and the router's — and it now literally does,
          // instead of being a third hand-written copy kept in step by hand. That is what the
          // "burkhalter-group" 404 above cost when the mirror was only a promise.
-         const slug = baseCompanySlug(co, coKey);
+         const slug = canonicalCompanyProfileSlug(co, coKey);
          if (!slug || slug.length < 2) continue;
          const cur = companyCounts.get(slug);
          if (cur) cur.count++;
@@ -4567,11 +4569,11 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-operatori-mobili')) {
  editorialBlocks.push(
- `<h2 class="s-o3IET6">Migliori operatori mobili per frontalieri</h2>`,
- `Il comparatore di operatori mobili valuta i piani tariffari degli operatori svizzeri (Swisscom, Salt, Sunrise, Yallo) e italiani (TIM, Vodafone, WindTre, Iliad) specificamente per chi attraversa quotidianamente il confine Svizzera-Italia e ha bisogno di copertura affidabile in entrambi i paesi senza costi di roaming eccessivi.`,
- `<h2 class="s-o3IET6">Roaming Svizzera-Italia: costi e copertura</h2>`,
- `I criteri chiave per i frontalieri: il roaming UE è incluso nella maggior parte delle offerte italiane per obbligo di legge, mentre gli operatori svizzeri non sono vincolati dalla normativa UE e possono addebitare costi di roaming in Italia. Per chi trascorre 8+ ore al giorno in Svizzera, un piano svizzero può essere più economico nonostante le tariffe apparentemente più alte.`,
- `Il confronto è strutturato su tre profili d'uso tipici del frontaliere: pendolare classico (alti dati, attraversamento giornaliero), smart worker (attraversamento occasionale, priorità videochiamate) e famiglia (SIM multiple). Seleziona il tuo profilo per vedere la classifica più rilevante per la tua situazione.`,
+ `<h2 class="s-o3IET6">Operatori mobili per frontalieri</h2>`,
+ `Il confronto comprende ${MOBILE_OPERATORS.length} piani e tiene separati i giga in Italia e quelli in Svizzera. La Svizzera non è nell'Unione Europea: i giga «in roaming UE» di un piano italiano valgono in Svizzera solo se l'operatore lo scrive.`,
+ `<h2 class="s-o3IET6">Operatori italiani in Svizzera</h2>`,
+ ...italianOperatorsInSwitzerland(),
+ `Vicino al confine il telefono può agganciare la rete dell'altro Paese senza che tu lo abbia attraversato: scegli la rete a mano nelle impostazioni, o spegni il roaming dati, se il tuo piano non lo comprende.`,
  );
  } else if (canonicalPath.startsWith('/compara-servizi/calcola-bonus-ristrutturazione')) {
  editorialBlocks.push(
@@ -4806,6 +4808,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/guida-frontaliere/permessi-di-lavoro')) {
  editorialBlocks.push(
+ permitGAnswerHtml('it'),
  `Il confronto permessi analizza le differenze operative tra permesso G (frontaliere, 5 anni con contratto superiore a un anno) e permesso B (dimora, 5 anni): tassazione, accesso ai servizi, diritto di soggiorno e implicazioni per la famiglia.`,
  `La scelta tra permesso G e B dipende dalla distanza dal confine, dalla situazione familiare e fiscale, e dalla durata prevista dell'impiego in Svizzera. Lo strumento aiuta a valutare i pro e i contro di ogni scenario.`,
  `Il confronto include anche le implicazioni previdenziali (AVS, LPP, disoccupazione), la differenza nei diritti di soggiorno per familiari e l'impatto sulla tassazione italiana e svizzera.`,
@@ -6003,7 +6006,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  } else if (isHealthComparison) {
  comparisonTableHtml = renderItalianComparisonTable(healthComparisonSummary, locale, healthComparisonYear);
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-operatori-mobili')) {
- comparisonTableHtml = '<table class="s-VhqZBv"><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Operatore</th><th class="s-bgy2Ol">Piano</th><th class="s-bgy2Ol">Prezzo/mese</th><th class="s-bgy2Ol">Dati</th><th class="s-bgy2Ol">Roaming CH-IT</th></tr></thead><tbody><tr><td class="s-aVO1nD">Swisscom</td><td class="s-bgy2Ol">blue Mobile M</td><td class="s-bgy2Ol">CHF 55</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">2 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Salt</td><td class="s-bgy2Ol">Swiss</td><td class="s-bgy2Ol">CHF 30</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">1 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Sunrise</td><td class="s-bgy2Ol">smart</td><td class="s-bgy2Ol">CHF 45</td><td class="s-bgy2Ol">Illimitati CH</td><td class="s-bgy2Ol">2 GB/mese UE incl.</td></tr><tr><td class="s-aVO1nD">Iliad Italia</td><td class="s-bgy2Ol">Giga 180</td><td class="s-bgy2Ol">&euro; 10</td><td class="s-bgy2Ol">180 GB IT</td><td class="s-bgy2Ol">Roaming UE incluso</td></tr><tr><td class="s-aVO1nD">ho. Mobile</td><td class="s-bgy2Ol">200 GB</td><td class="s-bgy2Ol">&euro; 10</td><td class="s-bgy2Ol">200 GB IT</td><td class="s-bgy2Ol">Roaming UE incluso</td></tr></tbody></table>';
+ comparisonTableHtml = mobilePlanTableHtml(locale as HpSeoLocale, new Date().toISOString().slice(0, 10));
  } else if (canonicalPath.startsWith('/vivere-in-ticino/costo-della-vita') || canonicalPath.startsWith('/compara-servizi/costo-della-vita') || canonicalPath.startsWith('/compara-servizi/confronta-costo-vita')) {
  comparisonTableHtml = '<table class="s-VhqZBv"><caption>Indice Eurostat dei livelli dei prezzi per i consumi delle famiglie, 2025 (media UE=100)</caption><thead><tr class="s-3WzZY3"><th class="s-NTotfT">Indicatore</th><th class="s-bgy2Ol">Svizzera</th><th class="s-bgy2Ol">Italia</th></tr></thead><tbody><tr><td class="s-aVO1nD">Livello nazionale dei prezzi</td><td class="s-bgy2Ol">circa 171</td><td class="s-bgy2Ol">circa 100</td></tr></tbody></table><p class="s-tTvoK-">L’indice usa le parità di potere d’acquisto e confronta i livelli nazionali rispetto alla media UE. Non misura il costo di un singolo appartamento, comune o nucleo familiare e non implica che ogni categoria abbia lo stesso scarto. <a class="s-OsohZU" href="https://ec.europa.eu/eurostat/databrowser/view/tec00120/default/table?lang=en" rel="noopener">Fonte: Eurostat, dataset prc_ppp_ind_1</a>.</p>';
  }

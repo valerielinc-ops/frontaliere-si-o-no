@@ -31,6 +31,9 @@ interface Amounts {
 interface Copy {
   readonly heading: string;
   readonly verdict: (a: Amounts) => string;
+  /** What someone living in Italy does after losing the Swiss job, in order. */
+  readonly stepsIntro: string;
+  readonly steps: readonly string[];
   readonly caption: string;
   readonly columns: readonly [string, string, string];
   readonly rows: (a: Amounts) => readonly (readonly [string, string, string])[];
@@ -50,6 +53,13 @@ const COPY: Record<ComparisonLocale, Copy> = {
     heading: 'NASpI o cassa di disoccupazione svizzera: chi paga e quanto',
     verdict: ({ max, capWage }) =>
       `<strong>Se il contratto svizzero è finito paga l’Italia: NASpI, al massimo ${max} € lordi al mese nel ${YEAR}.</strong> Il tetto si raggiunge già con una retribuzione media di circa ${capWage} € al mese. <strong>Se il contratto continua a orario ridotto paga la cassa svizzera: l’80% del guadagno perso.</strong>`,
+    stepsIntro: 'Se hai perso il lavoro in Svizzera e abiti in Italia, i passi sono quattro:',
+    steps: [
+      '<strong>Chiedi il PD U1</strong> per iscritto a una cassa di disoccupazione svizzera appena sai quando finisce il contratto.',
+      '<strong>Presenta la domanda di NASpI</strong> online all’INPS entro 68 giorni dalla cessazione. Se la presenti entro l’ottavo giorno, l’indennità parte dall’ottavo giorno.',
+      '<strong>Allega i documenti</strong>: PD U1, contratto e buste paga svizzere. Se il PD U1 non è ancora arrivato presenta comunque la domanda: l’INPS chiede i dati all’istituzione svizzera.',
+      '<strong>Vai al centro per l’impiego</strong> entro 15 giorni dalla domanda per firmare il patto di servizio.',
+    ],
     caption: `NASpI e indennità svizzera per lavoro ridotto a confronto, regole e importi ${YEAR}`,
     columns: ['Voce', 'Disoccupazione totale: NASpI', 'Lavoro ridotto: cassa svizzera'],
     rows: ({ max, reference }) => [
@@ -79,6 +89,13 @@ const COPY: Record<ComparisonLocale, Copy> = {
     heading: 'NASpI or Swiss unemployment fund: who pays and how much',
     verdict: ({ max, capWage }) =>
       `<strong>If your Swiss contract has ended, Italy pays: NASpI, up to €${max} gross per month in ${YEAR}.</strong> An average wage of about €${capWage} per month is enough to reach the cap. <strong>If the contract continues on reduced hours, the Swiss fund pays 80% of the earnings you lose.</strong>`,
+    stepsIntro: 'If you have lost your job in Switzerland and live in Italy, there are four steps:',
+    steps: [
+      '<strong>Request the PD U1</strong> in writing from a Swiss unemployment fund as soon as you know when the contract ends.',
+      '<strong>Apply for NASpI</strong> online to INPS within 68 days of the end of the job. If you apply by the eighth day, the benefit starts on the eighth day.',
+      '<strong>Attach the documents</strong>: PD U1, contract and Swiss payslips. If the PD U1 has not arrived yet, apply anyway: INPS asks the Swiss institution for the data.',
+      '<strong>Go to the Italian job centre</strong> (centro per l’impiego) within 15 days of the application to sign the service agreement.',
+    ],
     caption: `NASpI and Swiss short-time work compensation compared, ${YEAR} rules and amounts`,
     columns: ['Item', 'Full unemployment: NASpI', 'Short-time work: Swiss fund'],
     rows: ({ max, reference }) => [
@@ -108,6 +125,13 @@ const COPY: Record<ComparisonLocale, Copy> = {
     heading: 'NASpI oder Schweizer Arbeitslosenkasse: wer zahlt und wie viel',
     verdict: ({ max, capWage }) =>
       `<strong>Ist der Schweizer Arbeitsvertrag beendet, zahlt Italien: NASpI, ${YEAR} höchstens ${max} € brutto im Monat.</strong> Der Höchstbetrag ist schon bei einem Durchschnittslohn von rund ${capWage} € im Monat erreicht. <strong>Läuft der Vertrag mit Kurzarbeit weiter, zahlt die Schweizer Kasse 80 % des Verdienstausfalls.</strong>`,
+    stepsIntro: 'Haben Sie Ihre Stelle in der Schweiz verloren und wohnen in Italien, sind es vier Schritte:',
+    steps: [
+      '<strong>Verlangen Sie das PD U1</strong> schriftlich bei einer Schweizer Arbeitslosenkasse, sobald Sie wissen, wann der Vertrag endet.',
+      '<strong>Stellen Sie den NASpI-Antrag</strong> online bei der INPS innert 68 Tagen nach Ende der Stelle. Stellen Sie ihn bis zum achten Tag, beginnt die Leistung am achten Tag.',
+      '<strong>Legen Sie die Unterlagen bei</strong>: PD U1, Vertrag und Schweizer Lohnabrechnungen. Ist das PD U1 noch nicht da, stellen Sie den Antrag trotzdem: Die INPS holt die Angaben beim Schweizer Träger ein.',
+      '<strong>Gehen Sie zum italienischen Arbeitsamt</strong> (centro per l’impiego), innert 15 Tagen nach dem Antrag, um die Eingliederungsvereinbarung zu unterschreiben.',
+    ],
     caption: `NASpI und Schweizer Kurzarbeitsentschädigung im Vergleich, Regeln und Beträge ${YEAR}`,
     columns: ['Punkt', 'Vollarbeitslosigkeit: NASpI', 'Kurzarbeit: Schweizer Kasse'],
     rows: ({ max, reference }) => [
@@ -137,6 +161,13 @@ const COPY: Record<ComparisonLocale, Copy> = {
     heading: 'NASpI ou caisse de chômage suisse : qui paie et combien',
     verdict: ({ max, capWage }) =>
       `<strong>Si le contrat suisse a pris fin, c’est l’Italie qui paie : la NASpI, au maximum ${max} € bruts par mois en ${YEAR}.</strong> Un salaire moyen d’environ ${capWage} € par mois suffit pour atteindre ce plafond. <strong>Si le contrat continue avec un horaire réduit, la caisse suisse paie 80 % du gain perdu.</strong>`,
+    stepsIntro: 'Si vous avez perdu votre emploi en Suisse et habitez en Italie, il y a quatre étapes :',
+    steps: [
+      '<strong>Demandez le PD U1</strong> par écrit à une caisse de chômage suisse dès que vous savez quand le contrat prend fin.',
+      '<strong>Déposez la demande de NASpI</strong> en ligne auprès de l’INPS dans les 68 jours suivant la fin de l’emploi. Si vous la déposez au plus tard le huitième jour, l’indemnité commence le huitième jour.',
+      '<strong>Joignez les documents</strong> : PD U1, contrat et fiches de paie suisses. Si le PD U1 n’est pas encore arrivé, déposez quand même la demande : l’INPS demande les données à l’institution suisse.',
+      '<strong>Allez au centre pour l’emploi italien</strong> (centro per l’impiego) dans les 15 jours suivant la demande pour signer le pacte de service.',
+    ],
     caption: `NASpI et indemnité suisse en cas de réduction de l’horaire de travail, règles et montants ${YEAR}`,
     columns: ['Élément', 'Chômage complet : NASpI', 'Horaire réduit : caisse suisse'],
     rows: ({ max, reference }) => [
@@ -173,6 +204,7 @@ export function renderUnemploymentComparison(italianPath: string, locale: Compar
   return [
     comparisonHeading(copy.heading),
     comparisonParagraph(copy.verdict(amounts)),
+    `${comparisonParagraph(copy.stepsIntro)}<ol class="list-decimal space-y-2 pl-6">${copy.steps.map((step) => `<li>${step}</li>`).join('')}</ol>`,
     renderComparisonTable({ id: 'unemployment-comparison', caption: copy.caption, columns: copy.columns, rows: copy.rows(amounts) }),
     comparisonHeading(copy.residentHeading),
     comparisonParagraph(copy.resident),

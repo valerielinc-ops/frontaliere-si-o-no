@@ -582,10 +582,10 @@
     },
     {
       "id": "psgn-7e70ab94b968",
-      "slug": "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers",
+      "slug": "specialista-psicologo-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "fachpsychologin-fachpsychologe-psgn-pfafers",
-        "it": "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers",
+        "it": "specialista-psicologo-psychiatrie-st-gallen-pfafers",
         "en": "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers",
         "fr": "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers"
       },
@@ -634,16 +634,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "fachpsychologin-fachpsychologe-psgn-pfafers"
+          "fachpsychologin-fachpsychologe-psgn-pfafers",
+          "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers"
         ],
         "en": [
           "fachpsychologin-fachpsychologe-psgn-pfafers"
         ],
         "fr": [
           "fachpsychologin-fachpsychologe-psgn-pfafers"
+        ],
+        "de": [
+          "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
+        "fachpsychologin-fachpsychologe-psychiatrie-st-gallen-pfafers",
         "fachpsychologin-fachpsychologe-psgn-pfafers"
       ],
       "salaryMin": 81000,
@@ -667,10 +672,10 @@
     },
     {
       "id": "psgn-010e92cc18cc",
-      "slug": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+      "slug": "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
         "de": "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
-        "it": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+        "it": "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers",
         "en": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
         "fr": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
       },
@@ -719,16 +724,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "assistenzpsychologin-assistenzpsychologe-psgn-pfafers"
+          "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
+          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
         ],
         "en": [
           "assistenzpsychologin-assistenzpsychologe-psgn-pfafers"
         ],
         "fr": [
           "assistenzpsychologin-assistenzpsychologe-psgn-pfafers"
+        ],
+        "de": [
+          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
         ]
       },
       "previousSlugs": [
+        "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
         "assistenzpsychologin-assistenzpsychologe-psgn-pfafers"
       ],
       "salaryMin": 81000,
@@ -752,12 +762,12 @@
     },
     {
       "id": "psgn-19a4da18b322",
-      "slug": "fachperson-gesundheit-nachtdienst-psgn-pfafers",
+      "slug": "salute-notturna-professionale-psychiatrie-st-gallen-pfafers",
       "slugByLocale": {
-        "de": "fachperson-gesundheit-nachtdienst-psgn-pfafers",
-        "it": "fachperson-gesundheit-nachtdienst-psgn-pfafers",
-        "en": "fachperson-gesundheit-nachtdienst-psgn-pfafers",
-        "fr": "fachperson-gesundheit-nachtdienst-psgn-pfafers"
+        "de": "fachperson-gesundheit-nachtdienst-psychiatrie-st-gallen-pfafers",
+        "it": "salute-notturna-professionale-psychiatrie-st-gallen-pfafers",
+        "en": "night-health-professional-psychiatrie-st-gallen-pfafers",
+        "fr": "professionnels-de-la-sante-de-nuit-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
       "companyKey": "psgn",
@@ -819,14 +829,31 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:41:52.690Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:41:52.690Z"
+      "firstSeenAt": "2026-12-28T10:41:52.690Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-nachtdienst-psgn-pfafers"
+        ],
+        "en": [
+          "fachperson-gesundheit-nachtdienst-psgn-pfafers"
+        ],
+        "de": [
+          "fachperson-gesundheit-nachtdienst-psgn-pfafers"
+        ],
+        "fr": [
+          "fachperson-gesundheit-nachtdienst-psgn-pfafers"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-gesundheit-nachtdienst-psgn-pfafers"
+      ]
     },
     {
       "id": "psgn-05c13e24a1e7",
-      "slug": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
+      "slug": "terapeuta-dello-sport-terapeuta-dello-sport-psychiatrie-st-gallen-wil",
       "slugByLocale": {
         "de": "sporttherapeutin-sporttherapeut-psgn-wil",
-        "it": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
+        "it": "terapeuta-dello-sport-terapeuta-dello-sport-psychiatrie-st-gallen-wil",
         "en": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
         "fr": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
       },
@@ -875,16 +902,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "sporttherapeutin-sporttherapeut-psgn-wil"
+          "sporttherapeutin-sporttherapeut-psgn-wil",
+          "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
         ],
         "en": [
           "sporttherapeutin-sporttherapeut-psgn-wil"
         ],
         "fr": [
           "sporttherapeutin-sporttherapeut-psgn-wil"
+        ],
+        "de": [
+          "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
         ]
       },
       "previousSlugs": [
+        "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
         "sporttherapeutin-sporttherapeut-psgn-wil"
       ],
       "salaryMin": 81000,
