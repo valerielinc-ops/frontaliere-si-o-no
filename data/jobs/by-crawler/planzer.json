@@ -1,7 +1,7 @@
 {
   "crawlerKey": "planzer",
-  "assembledAt": "2026-12-27T11:53:45.644Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-27T21:42:41.315Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "planzer-877be905dbd1",
@@ -35,7 +35,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4118469",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:31.772Z",
+      "crawledAt": "2026-12-27T21:42:29.954Z",
       "addressLocality": "Kallnach",
       "addressRegion": "BE",
       "streetAddress": "Brühlgasse 9",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T09:49:31.772Z",
+      "validThrough": "2027-03-22T21:42:29.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4119011",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:31.345Z",
+      "crawledAt": "2026-12-27T21:42:29.524Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Hermetschloostrasse 12",
@@ -174,7 +174,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:49:31.345Z",
+      "validThrough": "2027-01-26T21:42:29.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4121825",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:30.863Z",
+      "crawledAt": "2026-12-27T21:42:29.065Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "streetAddress": "Allmendstrasse 14",
@@ -268,7 +268,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:49:30.863Z",
+      "validThrough": "2027-01-26T21:42:29.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -302,7 +302,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4121561",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:30.388Z",
+      "crawledAt": "2026-12-27T21:42:28.628Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "streetAddress": "Allmendstrasse 14",
@@ -352,9 +352,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T09:49:30.388Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-23T21:42:28.628Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "planzer-28e8caea40eb",
@@ -388,7 +387,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4120052",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:29.903Z",
+      "crawledAt": "2026-12-27T21:42:28.193Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "streetAddress": "Allmendstrasse 14",
@@ -452,7 +451,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:49:29.903Z",
+      "validThrough": "2027-01-26T21:42:28.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -486,7 +485,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4120055",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:29.388Z",
+      "crawledAt": "2026-12-27T21:42:27.694Z",
       "addressLocality": "Seewen",
       "addressRegion": "SO",
       "streetAddress": "Seewernstrasse 203",
@@ -538,9 +537,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T09:49:29.388Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T21:42:27.694Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "planzer-0534f9e49132",
@@ -574,7 +572,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4120078",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:28.896Z",
+      "crawledAt": "2026-12-27T21:42:27.220Z",
       "addressLocality": "Seewen",
       "addressRegion": "SO",
       "streetAddress": "Seewernstrasse 203",
@@ -618,7 +616,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T09:49:28.896Z",
+      "validThrough": "2027-02-25T21:42:27.220Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -653,7 +651,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4120049",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:28.463Z",
+      "crawledAt": "2026-12-27T21:42:26.768Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Hermetschloostrasse 12",
@@ -705,7 +703,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-27T09:49:28.463Z",
+      "validThrough": "2027-03-26T21:42:26.768Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -740,7 +738,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4120046",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:28.030Z",
+      "crawledAt": "2026-12-27T21:42:26.337Z",
       "addressLocality": "Kallnach",
       "addressRegion": "BE",
       "streetAddress": "Brühlgasse 9",
@@ -795,16 +793,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T09:49:28.030Z",
+      "validThrough": "2027-02-24T21:42:26.337Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "planzer-6d09c8171ed7",
-      "slug": "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen",
+      "slug": "vice-responsabile-del-turno-di-movimentazione-serale-m-f-d-planzer-seewen",
       "slugByLocale": {
-        "de": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
-        "it": "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen",
+        "it": "vice-responsabile-del-turno-di-movimentazione-serale-m-f-d-planzer-seewen",
         "en": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
+        "de": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
         "fr": "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
       },
       "company": "Planzer",
@@ -812,25 +810,25 @@
       "companyDomain": "planzer.ch",
       "title": "Stv. Schichtleiter Umschlag Spät (m/w/d)",
       "titleByLocale": {
+        "it": "Vice responsabile del turno di movimentazione serale (m/f/d)",
+        "en": "Deputy Shift Supervisor, Transshipment, Late Shift (m/f/d)",
         "de": "Stv. Schichtleiter Umschlag Spät (m/w/d)",
-        "it": "Stv. Capo turno Umschlag Spät (m/w/d)",
-        "en": "Stv. Shift Leader Umschlag Spät (m/w/d)",
-        "fr": "Stv. Chef d'équipe Umschlag Spät (m/w/d)"
+        "fr": "Responsable adjoint·e d’équipe, transbordement, équipe du soir (h/f/d)"
       },
       "description": "Seit mittlerweile 100 Jahren verankert im Schwyzer Talkessel bringen wir Waren in Bewegung und sorgen dafür, dass diese pünktlich geliefert werden. Mit direktem Bahnanschluss und im starken Verbund mit dem Planzer-Netzwerk gestalten wir die Logistik effizient und ökologisch. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Du führst stellvertretend ein Team von bis zu 8 Mitarbeiter in der Spätschicht von ca. 12.00 Uhr bis 21.00 Uhr\n• Du sorgst gemeinsam mit deinem Team und deinem Vorgesetzten für einen reibungslosen und effizienten Schichtbetrieb\n• Du verplanst die Lager- und Umschlagsfläche, welche dir zur Verfügung steht\n• Mithilfe beim Be- und Entladen ist für dich selbstverständlich, denn du packst gerne mit an und kontrollierst ob alles korrekt ist\n• Arbeitssicherheit hat für dich höchste Priorität- du lebst sie aktiv vor und setzt diese in deinem Verantwortungsbereich konsequent um\n• Schadenfälle und Vorbehalte bei nicht konformen Warenlieferungen meldest du weiter\n\nWeshalb es dir gelingt\n• Du verfügst über fundierte Berufs- und Führungserfahrung in der Logistik oder Produktion\n• Du bist bereits stolzer Besitzer eines Staplerausweises\n• Deine effiziente, selbständige und zuverlässige Arbeitsweise zeichnen dich aus und du übernimmst gerne Verantwortung\n• Du kennst dich gut aus am PC und bist routiniert im Umgang mit der gängigen Hard- und Software\n• Mündlich und schriftlich kannst du dich sehr gut und stilsicher in der deutschen Sprache ausdrücken\n• Du verfügst über Flexibilität, Qualitätsbewusstsein und Teamfähigkeit, dazu bist du ein wahres Organisationstalent\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Moderne Arbeitsgeräte: Wir gehen mit der Zeit - dir stehen moderne und sichere Arbeitsgeräte zur Verfügung\n• Tierpark Goldau Tickets: Mit unserer Jahreskarte kannst du gratis in den Tierpark Goldau!\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
       "descriptionByLocale": {
+        "it": "Ancorato nella caldaia del talco di Schwyz per 100 anni, muoviamo le merci e assicuriamo che vengano consegnati in tempo. Con collegamenti ferroviari diretti e una forte connessione con la rete Planzer, facciamo logistica efficiente ed ecologica. Diventa parte del nostro team e modella il futuro della logistica!\n\nChe cosa si muove\n• Si guida un team di fino a 8 dipendenti nel tardo turno di ca. 12.00 alle 21.00\n• Insieme al vostro team e al vostro manager, assicurate un funzionamento a turni fluido ed efficiente\n• Pianifichi l'area di stoccaggio e gestione che è a tua disposizione\n• L'aiuto con il carico e lo scarico è una questione naturalmente per voi, perché vi piace prendere parte e verificare se tutto è corretto\n• La sicurezza sul lavoro ha la massima priorità per voi - si vive attivamente e implementare costantemente nella vostra area di responsabilità\n• Casi di danni e prenotazioni in caso di consegne non conformi di merci che continui a segnalare\n\nPerché hai successo?\n• Hai un'esperienza professionale e di leadership approfondita nella logistica o nella produzione\n• Sei già un orgoglioso proprietario di una carta per carrelli elevatori\n• Il tuo modo di lavorare efficiente, indipendente e affidabile ti distingue e sei felice di assumerti la responsabilità\n• Hai familiarità con il PC e sono di routine nel trattare con l'hardware comune e il software\n• Orale e scritto si può esprimere molto bene ed elegantemente nella lingua tedesca\n• Hai flessibilità, consapevolezza della qualità e lavoro di squadra, sei un vero talento organizzativo\n\nI vantaggi\n• Attraente regolamento vacanza: Con noi si inizia con 5 settimane vacanze e anche beneficiare di 6 settimane dal 5 ° anno di servizio!\n• Cultura familiare: Tu diventi parte della nostra cultura familiare - rispetto, fiducia e decenza sono importanti per noi\n• Attrezzature di lavoro moderne: Continuiamo con i tempi - avete attrezzature di lavoro moderne e sicure a vostra disposizione\n• Biglietti Tierpark Goldau: Con il nostro biglietto annuale si può andare a Tierpark Goldau gratuitamente!\n\nChi siamo\nPer noi come azienda, l'attenzione è su una cooperazione di supporto e un'atmosfera di lavoro positiva. Ecco perché apprezziamo particolarmente qualità come lo spirito di squadra, la disponibilità e la motivazione. Accogliamo anche grande importanza per la puntualità, la lealtà e l'accuratezza, in quanto questi valori costituiscono la base per un modo di lavoro affidabile e orientato al cliente.",
+        "en": "Anchored in the Schwyz talc boiler for 100 years now, we move goods and ensure that they are delivered on time. With direct rail connections and a strong connection with the Planzer network, we make logistics efficient and ecological. Become part of our team and shape the future of logistics!\n\nWhat you move\n• You lead a team of up to 8 employees in the late shift of approx. 12.00 to 21.00\n• Together with your team and your manager, you ensure smooth and efficient shift operation\n• You plan the storage and handling area that is available to you\n• Help with loading and unloading is a matter of course for you, because you like to take part and check whether everything is correct\n• Occupational safety has the highest priority for you - you actively live it and consistently implement it in your area of responsibility\n• Cases of damage and reservations in the case of non-compliant deliveries of goods you continue to report\n\nWhy do you succeed?\n• You have in-depth professional and leadership experience in logistics or production\n• You are already a proud owner of a forklift card\n• Your efficient, independent and reliable way of working distinguishes you and you are happy to take on responsibility\n• You are familiar with the PC and are routine in dealing with the common hardware and software\n• Oral and written you can express yourself very well and stylishly in the German language\n• You have flexibility, quality awareness and teamwork, you are a true organizational talent\n\nYour benefits\n• Attractive holiday regulations: With us you start with 5 weeks holidays and even benefit from 6 weeks from the 5th year of service!\n• Family culture: You become part of our family culture - respect, trust and decency are important to us\n• Modern work equipment: We keep up with the times - you have modern and safe work equipment at your disposal\n• Tierpark Goldau Tickets: With our annual ticket you can go to Tierpark Goldau for free!\n\nWho we are\nFor us as a company, the focus is on a supportive cooperation and a positive working atmosphere. That is why we particularly appreciate qualities such as team spirit, helpfulness and motivation. We also attach great importance to punctuality, loyalty and accuracy, as these values form the basis for a reliable and customer-oriented way of working.",
         "de": "Seit mittlerweile 100 Jahren verankert im Schwyzer Talkessel bringen wir Waren in Bewegung und sorgen dafür, dass diese pünktlich geliefert werden. Mit direktem Bahnanschluss und im starken Verbund mit dem Planzer-Netzwerk gestalten wir die Logistik effizient und ökologisch. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Du führst stellvertretend ein Team von bis zu 8 Mitarbeiter in der Spätschicht von ca. 12.00 Uhr bis 21.00 Uhr\n• Du sorgst gemeinsam mit deinem Team und deinem Vorgesetzten für einen reibungslosen und effizienten Schichtbetrieb\n• Du verplanst die Lager- und Umschlagsfläche, welche dir zur Verfügung steht\n• Mithilfe beim Be- und Entladen ist für dich selbstverständlich, denn du packst gerne mit an und kontrollierst ob alles korrekt ist\n• Arbeitssicherheit hat für dich höchste Priorität- du lebst sie aktiv vor und setzt diese in deinem Verantwortungsbereich konsequent um\n• Schadenfälle und Vorbehalte bei nicht konformen Warenlieferungen meldest du weiter\n\nWeshalb es dir gelingt\n• Du verfügst über fundierte Berufs- und Führungserfahrung in der Logistik oder Produktion\n• Du bist bereits stolzer Besitzer eines Staplerausweises\n• Deine effiziente, selbständige und zuverlässige Arbeitsweise zeichnen dich aus und du übernimmst gerne Verantwortung\n• Du kennst dich gut aus am PC und bist routiniert im Umgang mit der gängigen Hard- und Software\n• Mündlich und schriftlich kannst du dich sehr gut und stilsicher in der deutschen Sprache ausdrücken\n• Du verfügst über Flexibilität, Qualitätsbewusstsein und Teamfähigkeit, dazu bist du ein wahres Organisationstalent\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Moderne Arbeitsgeräte: Wir gehen mit der Zeit - dir stehen moderne und sichere Arbeitsgeräte zur Verfügung\n• Tierpark Goldau Tickets: Mit unserer Jahreskarte kannst du gratis in den Tierpark Goldau!\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-        "it": "Seit mittlerweile 100 Jahren verankert im Schwyzer Talkessel bringen wir Waren in Bewegung und sorgen dafür, dass diese pünktlich geliefert werden. Mit direktem Bahnanschluss und im starken Verbund mit dem Planzer-Netzwerk gestalten wir die Logistik effizient und ökologisch. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Du führst stellvertretend ein Team von bis zu 8 Mitarbeiter in der Spätschicht von ca. 12.00 Uhr bis 21.00 Uhr\n• Du sorgst gemeinsam mit deinem Team und deinem Vorgesetzten für einen reibungslosen und effizienten Schichtbetrieb\n• Du verplanst die Lager- und Umschlagsfläche, welche dir zur Verfügung steht\n• Mithilfe beim Be- und Entladen ist für dich selbstverständlich, denn du packst gerne mit an und kontrollierst ob alles korrekt ist\n• Arbeitssicherheit hat für dich höchste Priorität- du lebst sie aktiv vor und setzt diese in deinem Verantwortungsbereich konsequent um\n• Schadenfälle und Vorbehalte bei nicht konformen Warenlieferungen meldest du weiter\n\nWeshalb es dir gelingt\n• Du verfügst über fundierte Berufs- und Führungserfahrung in der Logistik oder Produktion\n• Du bist bereits stolzer Besitzer eines Staplerausweises\n• Deine effiziente, selbständige und zuverlässige Arbeitsweise zeichnen dich aus und du übernimmst gerne Verantwortung\n• Du kennst dich gut aus am PC und bist routiniert im Umgang mit der gängigen Hard- und Software\n• Mündlich und schriftlich kannst du dich sehr gut und stilsicher in der deutschen Sprache ausdrücken\n• Du verfügst über Flexibilität, Qualitätsbewusstsein und Teamfähigkeit, dazu bist du ein wahres Organisationstalent\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Moderne Arbeitsgeräte: Wir gehen mit der Zeit - dir stehen moderne und sichere Arbeitsgeräte zur Verfügung\n• Tierpark Goldau Tickets: Mit unserer Jahreskarte kannst du gratis in den Tierpark Goldau!\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-        "en": "Seit mittlerweile 100 Jahren verankert im Schwyzer Talkessel bringen wir Waren in Bewegung und sorgen dafür, dass diese pünktlich geliefert werden. Mit direktem Bahnanschluss und im starken Verbund mit dem Planzer-Netzwerk gestalten wir die Logistik effizient und ökologisch. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Du führst stellvertretend ein Team von bis zu 8 Mitarbeiter in der Spätschicht von ca. 12.00 Uhr bis 21.00 Uhr\n• Du sorgst gemeinsam mit deinem Team und deinem Vorgesetzten für einen reibungslosen und effizienten Schichtbetrieb\n• Du verplanst die Lager- und Umschlagsfläche, welche dir zur Verfügung steht\n• Mithilfe beim Be- und Entladen ist für dich selbstverständlich, denn du packst gerne mit an und kontrollierst ob alles korrekt ist\n• Arbeitssicherheit hat für dich höchste Priorität- du lebst sie aktiv vor und setzt diese in deinem Verantwortungsbereich konsequent um\n• Schadenfälle und Vorbehalte bei nicht konformen Warenlieferungen meldest du weiter\n\nWeshalb es dir gelingt\n• Du verfügst über fundierte Berufs- und Führungserfahrung in der Logistik oder Produktion\n• Du bist bereits stolzer Besitzer eines Staplerausweises\n• Deine effiziente, selbständige und zuverlässige Arbeitsweise zeichnen dich aus und du übernimmst gerne Verantwortung\n• Du kennst dich gut aus am PC und bist routiniert im Umgang mit der gängigen Hard- und Software\n• Mündlich und schriftlich kannst du dich sehr gut und stilsicher in der deutschen Sprache ausdrücken\n• Du verfügst über Flexibilität, Qualitätsbewusstsein und Teamfähigkeit, dazu bist du ein wahres Organisationstalent\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Moderne Arbeitsgeräte: Wir gehen mit der Zeit - dir stehen moderne und sichere Arbeitsgeräte zur Verfügung\n• Tierpark Goldau Tickets: Mit unserer Jahreskarte kannst du gratis in den Tierpark Goldau!\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden.",
-        "fr": "Seit mittlerweile 100 Jahren verankert im Schwyzer Talkessel bringen wir Waren in Bewegung und sorgen dafür, dass diese pünktlich geliefert werden. Mit direktem Bahnanschluss und im starken Verbund mit dem Planzer-Netzwerk gestalten wir die Logistik effizient und ökologisch. Werde Teil unseres Teams und gestalte die Zukunft der Logistik mit!\n\nWas du bewegst\n• Du führst stellvertretend ein Team von bis zu 8 Mitarbeiter in der Spätschicht von ca. 12.00 Uhr bis 21.00 Uhr\n• Du sorgst gemeinsam mit deinem Team und deinem Vorgesetzten für einen reibungslosen und effizienten Schichtbetrieb\n• Du verplanst die Lager- und Umschlagsfläche, welche dir zur Verfügung steht\n• Mithilfe beim Be- und Entladen ist für dich selbstverständlich, denn du packst gerne mit an und kontrollierst ob alles korrekt ist\n• Arbeitssicherheit hat für dich höchste Priorität- du lebst sie aktiv vor und setzt diese in deinem Verantwortungsbereich konsequent um\n• Schadenfälle und Vorbehalte bei nicht konformen Warenlieferungen meldest du weiter\n\nWeshalb es dir gelingt\n• Du verfügst über fundierte Berufs- und Führungserfahrung in der Logistik oder Produktion\n• Du bist bereits stolzer Besitzer eines Staplerausweises\n• Deine effiziente, selbständige und zuverlässige Arbeitsweise zeichnen dich aus und du übernimmst gerne Verantwortung\n• Du kennst dich gut aus am PC und bist routiniert im Umgang mit der gängigen Hard- und Software\n• Mündlich und schriftlich kannst du dich sehr gut und stilsicher in der deutschen Sprache ausdrücken\n• Du verfügst über Flexibilität, Qualitätsbewusstsein und Teamfähigkeit, dazu bist du ein wahres Organisationstalent\n\nDeine Benefits\n• Attraktives Ferienreglement: Bei uns startest du mit 5 Wochen Ferien und profitierst ab dem 5. Dienstjahr sogar von 6 Wochen!\n• Familiäre Unternehmenskultur: Du wirst Teil unserer familiären Unternehmenskultur - Respekt, Vertrauen und Anstand sind uns wichtig\n• Moderne Arbeitsgeräte: Wir gehen mit der Zeit - dir stehen moderne und sichere Arbeitsgeräte zur Verfügung\n• Tierpark Goldau Tickets: Mit unserer Jahreskarte kannst du gratis in den Tierpark Goldau!\n\nWer wir sind\nFür uns als Unternehmen stehen ein unterstützendes Miteinander und eine positive Arbeitsatmosphäre im Mittelpunkt. Deshalb schätzen wir Eigenschaften wie Teamgeist, Hilfsbereitschaft und Motivation besonders. Zudem legen wir grossen Wert auf Pünktlichkeit, Loyalität und Genauigkeit, da diese Werte die Grundlage für eine zuverlässige und kundenorientierte Arbeitsweise bilden."
+        "fr": "Ancrés dans la chaudière Schwyz Talc depuis 100 ans, nous déplaçons les marchandises et nous veillons à ce qu'elles soient livrées à temps. Avec des connexions ferroviaires directes et une connexion forte avec le réseau Planzer, nous rendons la logistique efficace et écologique. Faites partie de notre équipe et façonnez l'avenir de la logistique!\n\nCe que tu bouges\n• Vous dirigez une équipe d'environ 8 employés en fin de quart. 12 heures à 21 heures\n• En collaboration avec votre équipe et votre gestionnaire, vous vous assurez d'un fonctionnement de poste fluide et efficace\n• Vous planifiez la zone de stockage et de manutention qui est à votre disposition\n• Aide pour le chargement et le déchargement est une question bien sûr pour vous, parce que vous aimez prendre part et vérifier si tout est correct\n• La sécurité au travail a la plus haute priorité pour vous - vous la vivez activement et la mettez systématiquement en œuvre dans votre domaine de responsabilité\n• Cas de dommages et réservations en cas de livraison non conforme de marchandises que vous continuez à déclarer\n\nPourquoi tu réussis ?\n• Vous avez une expérience professionnelle et de leadership approfondie dans la logistique ou la production\n• Vous êtes déjà un fier propriétaire d'une carte élévateur\n• Votre façon de travailler efficace, indépendante et fiable vous distingue et vous êtes heureux d'assumer vos responsabilités\n• Vous êtes familier avec le PC et sont de routine dans le traitement du matériel et des logiciels communs\n• Oral et écrit vous pouvez vous exprimer très bien et élégamment en langue allemande\n• Vous avez la flexibilité, la sensibilisation à la qualité et le travail d'équipe, vous êtes un véritable talent organisationnel\n\nVos avantages\n• Des règles de vacances attrayantes: Avec nous vous commencez par 5 semaines de vacances et même bénéficier de 6 semaines à partir de la 5ème année de service!\n• Culture familiale : Vous faites partie de notre culture familiale - le respect, la confiance et la décence sont importants pour nous\n• Équipement de travail moderne: Nous suivons les temps - vous avez des équipements de travail modernes et sûrs à votre disposition\n• Billets Tierpark Goldau : Avec notre billet annuel, vous pouvez aller à Tierpark Goldau gratuitement!\n\nQui nous sommes\nPour nous en tant qu'entreprise, l'accent est mis sur une coopération solidaire et une atmosphère de travail positive. C'est pourquoi nous apprécions particulièrement les qualités telles que l'esprit d'équipe, la serviabilité et la motivation. Nous attachons également une grande importance à la ponctualité, à la fidélité et à la précision, car ces valeurs constituent la base d'un mode de travail fiable et axé sur le client."
       },
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Seewen",
       "canton": "SO",
       "url": "https://live.solique.ch/planzer/job/details/4121627",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:49:27.578Z",
+      "crawledAt": "2026-12-27T21:42:25.881Z",
       "addressLocality": "Seewen",
       "addressRegion": "SO",
       "streetAddress": "Seewernstrasse 203",
@@ -850,9 +848,27 @@
       "applyUrl": "https://live.solique.ch/planzer/job/details/4121627",
       "externalId": "4121627",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen",
+        "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen",
+          "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen"
+        ],
+        "en": [
+          "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen"
+        ],
+        "de": [
+          "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen"
+        ],
+        "fr": [
+          "stv-capo-turno-umschlag-spat-m-w-d-planzer-seewen"
+        ]
       },
+      "firstSeenAt": "2026-12-27T09:49:27.578Z",
       "salaryMin": 70500,
       "salaryMax": 105500,
       "salarySource": "estimated",
@@ -867,17 +883,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-27T09:49:27.578Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-27T09:49:27.578Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
-        ]
-      },
-      "previousSlugs": [
-        "stv-schichtleiter-umschlag-spat-m-w-d-planzer-seewen"
-      ]
+      "validThrough": "2027-03-27T21:42:25.881Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "planzer-6608bc4ed1c0",

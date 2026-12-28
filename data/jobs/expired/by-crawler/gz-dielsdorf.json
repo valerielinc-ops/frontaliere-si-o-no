@@ -436,7 +436,9 @@
     "expiredAt": "2026-12-25T09:45:52.722Z",
     "previousSlugs": [
       "dipl-pflegefachperson-hf-spitex-fallfuhrung-gz-dielsdorf-regensdorf-427af82f",
-      "dipl-specialista-di-cura-hf-spitex-gestione-case-gesundheitszentrum-dielsdorf-regensdorf-27814304"
+      "dipl-specialista-di-cura-hf-spitex-gestione-case-gesundheitszentrum-dielsdorf-regensdorf-27814304",
+      "dipl-care-specialist-hf-spitex-case-management-gesundheitszentrum-dielsdorf-regensdorf",
+      "dipl-specialiste-de-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -448,14 +450,12 @@
       "en": [
         "dipl-pflegefachperson-hf-spitex-fallfuhrung-gz-dielsdorf-regensdorf-427af82f",
         "dipl-specialista-di-cura-hf-spitex-gestione-case-gesundheitszentrum-dielsdorf-regensdorf-27814304",
-        "dipl-specialiste-de-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf",
-        "dipl-care-specialist-hf-spitex-case-management-gesundheitszentrum-dielsdorf-regensdorf-ecaf909e"
+        "dipl-specialiste-de-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf"
       ],
       "fr": [
         "dipl-pflegefachperson-hf-spitex-fallfuhrung-gz-dielsdorf-regensdorf-427af82f",
         "dipl-specialista-di-cura-hf-spitex-gestione-case-gesundheitszentrum-dielsdorf-regensdorf-27814304",
-        "dipl-care-specialist-hf-spitex-case-management-gesundheitszentrum-dielsdorf-regensdorf",
-        "dipl-specialiste-de-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf-552b5331"
+        "dipl-care-specialist-hf-spitex-case-management-gesundheitszentrum-dielsdorf-regensdorf"
       ],
       "de": [
         "dipl-specialista-di-cura-hf-spitex-gestione-case-gesundheitszentrum-dielsdorf-regensdorf-27814304",
@@ -1246,8 +1246,7 @@
         "dipl-specialiste-des-soins-hf-spitex-departement-de-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf",
         "dipl-pflegefachperson-hf-spitex-specializzazione-psychiatrie-gesundheitszentrum-die-t3ukz4",
         "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-15082a44",
-        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-8132627d"
+        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-15082a44"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -1960,7 +1959,9 @@
       "formazione-come-infermiera-infermiere-diplomata-o-sss-spitex-gesundheitszentrum-dielsdorf-regensdorf-01fcf5d31d",
       "formazione-come-infermiera-infermiere-diplomata-o-sss-spitex-gesundheitszentrum-dielsdorf-regensdorf-e475c123",
       "study-nurse-man-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-9b1455e0",
-      "infirmiere-homme-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-e697fb12"
+      "infirmiere-homme-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-e697fb12",
+      "study-nurse-man-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
+      "infirmiere-homme-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
     ],
     "previousSlugsByLocale": {
       "it": [

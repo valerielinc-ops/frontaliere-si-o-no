@@ -1,7 +1,7 @@
 {
   "key": "clinique-generale-beaulieu",
   "label": "Clinique Générale-Beaulieu",
-  "generatedAt": "2026-12-27T10:57:10.399Z",
+  "generatedAt": "2026-12-27T22:47:32.136Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 83956,
-  "avgDurationMs": 83956,
+  "durationMs": 86191,
+  "avgDurationMs": 86191,
   "durationHistory": [
-    83956
+    86191
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -41,7 +41,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000166387589-secretaire-medical-e-en-oncologie-ambulatoire",
       "source": "Clinique Générale-Beaulieu Dedicated Parser (SMN public board CGB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:56:58.744Z",
+      "crawledAt": "2026-12-27T22:47:19.275Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:56:58.744Z",
+      "validThrough": "2027-03-10T22:47:19.275Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -87,7 +87,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168743329-cuisinier-ere-",
       "source": "Clinique Générale-Beaulieu Dedicated Parser (SMN public board CGB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:56:58.742Z",
+      "crawledAt": "2026-12-27T22:47:19.274Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T10:56:58.742Z",
+      "validThrough": "2027-03-23T22:47:19.274Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -119,5 +119,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
 }

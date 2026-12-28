@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "guidle",
   "sourceName": "Guidle",
-  "assembledAt": "2026-12-26T12:02:50.812Z",
+  "assembledAt": "2026-12-27T12:09:08.372Z",
   "events": [
     {
       "id": "guidle:AJdd68h",
@@ -287069,6 +287069,4112 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "aa80ceb1b7d4b0ee4a4702244dbf9c2f5c6b99e81e852c596c53d13152f03da9"
+    },
+    {
+      "id": "guidle:AHxkj3v",
+      "title": "Prüfungspaket ICDL Upgrade",
+      "titleByLocale": {
+        "it": "Prüfungspaket ICDL Upgrade",
+        "en": "ICDL Upgrade Exam Package",
+        "de": "Prüfungspaket ICDL-Upgrade",
+        "fr": "Forfait d’examen ICDL Upgrade"
+      },
+      "startDate": "2027-12-31",
+      "endDate": "2027-12-31",
+      "startTime": "23:50",
+      "category": "Informatica per i amatori",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/pruefungspaket-icdl-upgrade_AHxkj3v",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 255,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.4230367,
+        "lng": 9.3695057
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2493744c7d93669e465c1043ee7ea52f051ad52e2ec2b69f1452614017d2db96"
+    },
+    {
+      "id": "guidle:AqnG64T",
+      "title": "Video-Produktion mit dem Handy",
+      "titleByLocale": {
+        "it": "Video-Produktion mit dem Handy",
+        "en": "Video production using a mobile phone",
+        "de": "Videoproduktion mit dem Handy",
+        "fr": "Production vidéo avec un téléphone portable"
+      },
+      "startDate": "2027-12-01",
+      "endDate": "2027-12-01",
+      "category": "Tecnica di video",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/basel/video-produktion-mit-dem-handy_AqnG64T",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 850,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.5485337,
+        "lng": 7.5894073
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8d5ab489fffca68cd62b1d648e1e040315df202cdeff028b952a52133a985cea"
+    },
+    {
+      "id": "guidle:ArPcDAd",
+      "title": "ICDL Upgrade - Standard (Windows 11 / Office 365)",
+      "titleByLocale": {
+        "it": "ICDL Upgrade - Standard (Windows 11 / Office 365)",
+        "en": "ICDL Upgrade – Standard (Windows 11/Office 365)",
+        "de": "ICDL Upgrade – Standard (Windows 11 / Office 365)",
+        "fr": "Mise à niveau ICDL – Standard (Windows 11/Office 365)"
+      },
+      "startDate": "2027-09-23",
+      "endDate": "2027-09-23",
+      "startTime": "13:30",
+      "category": "Informatica per i amatori",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/icdl-upgrade-standard-windows-11-office-365_ArPcDAd",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 1200,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.4230367,
+        "lng": 9.3695057
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4f340db66c57d0b479e650ce28451bc45d7da5f2f15e276aba06cd82b0a64562"
+    },
+    {
+      "id": "guidle:AN7Zun7",
+      "title": "Kritische Stimmen im Kopf",
+      "titleByLocale": {
+        "it": "Kritische Stimmen im Kopf",
+        "en": "Critical voices in the head",
+        "de": "Kritische Stimmen im Kopf",
+        "fr": "Des voix critiques dans la tête"
+      },
+      "startDate": "2027-10-12",
+      "endDate": "2027-10-12",
+      "startTime": "14:00",
+      "category": "Altra vita sociale",
+      "canton": "",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schweiz-ohne-ortsangabe/kritische-stimmen-im-kopf_AN7Zun7",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 95,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "31c6910aa1a4cba3665f8ac90849822050c87c87d7042db39641df8a09d0863e"
+    },
+    {
+      "id": "guidle:AYrgM8M",
+      "title": "Nähatelier",
+      "titleByLocale": {
+        "it": "Nähatelier",
+        "en": "Nat",
+        "de": "N ⑤hatelier",
+        "fr": "Nat"
+      },
+      "startDate": "2027-11-12",
+      "endDate": "2027-11-12",
+      "category": "Cucire",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/naehatelier_AYrgM8M",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.3706798,
+        "lng": 8.5545236
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "02dfd22d2a38b28f4f91155a0a26cad6e463315a303c5789434822f8f726787e"
+    },
+    {
+      "id": "guidle:AMJwCPD",
+      "title": "Web-Entwicklung / Programmierung - Infoveranstaltung - Online",
+      "titleByLocale": {
+        "it": "Web-Entwicklung / Programmierung - Infoveranstaltung - Online",
+        "en": "Web Development/Programming – Information Event – Online",
+        "de": "Webentwicklung / Programmierung – Infoveranstaltung – Online",
+        "fr": "Développement Web/Programmation - Réunion d’information - En ligne"
+      },
+      "startDate": "2027-10-14",
+      "endDate": "2027-10-14",
+      "startTime": "18:00",
+      "category": "Riunione d'informazione",
+      "venue": "Klubschule Migros Winterthur",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/winterthur/web-entwicklung-programmierung-infoveranstaltung-online_AMJwCPD",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Rudolfstrasse 11",
+        "postalCode": "8400"
+      },
+      "geo": {
+        "lat": 47.5000253,
+        "lng": 8.7220787
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "63f3dc18caf51337491d54300aa20d4ff6e4566a25228a23bc3da8024b205ddd"
+    },
+    {
+      "id": "guidle:AQ5uxHH",
+      "title": "ICDL Base Prüfungspaket (4 Module)",
+      "titleByLocale": {
+        "it": "ICDL Base Prüfungspaket (4 Module)",
+        "en": "ICDL Base Examination Package (4 Modules)",
+        "de": "ICDL Basisprüfungspaket (4 Module)",
+        "fr": "Pack d’examens ICDL Base (4 modules)"
+      },
+      "startDate": "2027-11-01",
+      "endDate": "2027-11-01",
+      "startTime": "00:01",
+      "category": "Informatica per i amatori",
+      "comune": "Luzern",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/luzern/icdl-base-pruefungspaket-4-module_AQ5uxHH",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 346,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.0540567,
+        "lng": 8.3086017
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e9583b45b643145a003d2857f3151459001f670bbd019c453167b4583f96be5a"
+    },
+    {
+      "id": "guidle:AyJQu1F",
+      "title": "Prüfungspaket ICDL Standard",
+      "titleByLocale": {
+        "it": "Prüfungspaket ICDL Standard",
+        "en": "ICDL Standard Test Package",
+        "de": "Prüfungspaket ICDL-Standard",
+        "fr": "Forfait d’examen PCIE Standard"
+      },
+      "startDate": "2027-12-31",
+      "endDate": "2027-12-31",
+      "startTime": "17:00",
+      "category": "Informatica per i amatori",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/chur/pruefungspaket-icdl-standard_AyJQu1F",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 695,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.8525968,
+        "lng": 9.525837
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2493744c7d93669e465c1043ee7ea52f051ad52e2ec2b69f1452614017d2db96"
+    },
+    {
+      "id": "guidle:APctSS6",
+      "title": "Examen ICDL",
+      "titleByLocale": {
+        "it": "Examen ICDL",
+        "en": "ICDL Exam",
+        "de": "ICDL-Prüfung",
+        "fr": "E CI"
+      },
+      "startDate": "2028-01-29",
+      "endDate": "2028-01-29",
+      "startTime": "09:00",
+      "category": "Informatica per i amatori",
+      "comune": "Martigny",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/martigny/examen-icdl_APctSS6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 120,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.1060773,
+        "lng": 7.0861824
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd"
+    },
+    {
+      "id": "guidle:AuJrdGx",
+      "title": "Examen ICDL",
+      "titleByLocale": {
+        "it": "Examen ICDL",
+        "en": "ICDL Exam",
+        "de": "ICDL-Prüfung",
+        "fr": "E CI"
+      },
+      "startDate": "2027-10-09",
+      "endDate": "2027-10-09",
+      "startTime": "09:00",
+      "category": "Informatica per i amatori",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/neuchatel/examen-icdl_AuJrdGx",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 120,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.9894037,
+        "lng": 6.9305936
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd"
+    },
+    {
+      "id": "guidle:Ap1CAmc",
+      "title": "Examen ICDL",
+      "titleByLocale": {
+        "it": "Examen ICDL",
+        "en": "ICDL Exam",
+        "de": "ICDL-Prüfung",
+        "fr": "E CI"
+      },
+      "startDate": "2028-01-29",
+      "endDate": "2028-01-29",
+      "startTime": "09:00",
+      "category": "Informatica per i amatori",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/lausanne/examen-icdl_Ap1CAmc",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 120,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.5221456,
+        "lng": 6.6262435
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd"
+    },
+    {
+      "id": "guidle:APU6Xib",
+      "title": "ICDL Typing Skills: Diagnosetest",
+      "titleByLocale": {
+        "it": "ICDL Typing Skills: Diagnosetest",
+        "en": "ICDL Typing Skills: Diagnostic Test",
+        "de": "ICDL-Typing-Fähigkeiten: Diagnostischtest",
+        "fr": "ICDL Typing Skills : Test de diagnostic"
+      },
+      "startDate": "2027-12-31",
+      "endDate": "2027-12-31",
+      "startTime": "23:50",
+      "category": "Informatica per i amatori",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/icdl-typing-skills-diagnosetest_APU6Xib",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.4230367,
+        "lng": 9.3695057
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2493744c7d93669e465c1043ee7ea52f051ad52e2ec2b69f1452614017d2db96"
+    },
+    {
+      "id": "guidle:AVpxctG",
+      "title": "Examen ICDL",
+      "titleByLocale": {
+        "it": "Examen ICDL",
+        "en": "ICDL Exam",
+        "de": "ICDL-Prüfung",
+        "fr": "E CI"
+      },
+      "startDate": "2027-10-09",
+      "endDate": "2027-10-09",
+      "startTime": "09:00",
+      "category": "Informatica per i amatori",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/lausanne/examen-icdl_AVpxctG",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 120,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.5221456,
+        "lng": 6.6262435
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "cb2f2621669dd5272566683df8a2262a85712bdf29da6d69553dd87d9b9a17cd"
+    },
+    {
+      "id": "guidle:AQmgQTJ",
+      "title": "Video-Produktion mit dem Handy",
+      "titleByLocale": {
+        "it": "Video-Produktion mit dem Handy",
+        "en": "Video production using a mobile phone",
+        "de": "Videoproduktion mit dem Handy",
+        "fr": "Production vidéo avec un téléphone portable"
+      },
+      "startDate": "2027-09-10",
+      "endDate": "2027-09-10",
+      "category": "Tecnica di video",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/basel/video-produktion-mit-dem-handy_AQmgQTJ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 850,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.5485337,
+        "lng": 7.5894073
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8d5ab489fffca68cd62b1d648e1e040315df202cdeff028b952a52133a985cea"
+    },
+    {
+      "id": "guidle:ALgjPjZ",
+      "title": "ICDL Typing Zertifikatstest: Typing Test",
+      "titleByLocale": {
+        "it": "ICDL Typing Zertifikatstest: Typing Test",
+        "en": "ICDL Typing Certificate Test: Typing Test",
+        "de": "ICDL-Tippzertifikatstest: Tipptest",
+        "fr": "ICDL Typing Zertifikatstest : Typing Test"
+      },
+      "startDate": "2027-12-31",
+      "endDate": "2027-12-31",
+      "startTime": "23:50",
+      "category": "Informatica per i amatori",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/icdl-typing-zertifikatstest-typing-test_ALgjPjZ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 65,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.4230367,
+        "lng": 9.3695057
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3f0486656f9dc1112620e82633f9ac435586e219f93dc66a0bdc2b7b895bdb21"
+    },
+    {
+      "id": "guidle:ADDbN3K",
+      "title": "Positive Psychologie",
+      "titleByLocale": {
+        "it": "Positive Psychologie",
+        "en": "Positive Psychology",
+        "de": "Positive Psychologien",
+        "fr": "Psychologie positive"
+      },
+      "startDate": "2027-12-09",
+      "endDate": "2027-12-09",
+      "startTime": "14:00",
+      "category": "Altra vita sociale",
+      "canton": "",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schweiz-ohne-ortsangabe/positive-psychologie_ADDbN3K",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 95,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e40568859736fd5190ce73037fb66a31cd792cd47ef74d7c786f9cf4f3a35a96"
+    },
+    {
+      "id": "guidle:AkcdESt",
+      "title": "Informationsabend",
+      "titleByLocale": {
+        "it": "Informationsabend",
+        "en": "Information evening",
+        "de": "Informationsabend",
+        "fr": "Soirée d’information"
+      },
+      "startDate": "2027-11-18",
+      "endDate": "2027-11-18",
+      "startTime": "17:30",
+      "category": "Riunione d'informazione",
+      "venue": "w1nner - Räume und Coworking-Spaces",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/informationsabend_AkcdESt",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Albisriederstrasse 226",
+        "postalCode": "8047"
+      },
+      "geo": {
+        "lat": 47.3794173,
+        "lng": 8.4947306
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8e664d9f275fe4531ef15d50d001c4214bb93b070e2425e493630bf0c11432fc"
+    },
+    {
+      "id": "guidle:AYEYxkg",
+      "title": "Tageskurs Handy einfach nutzen - sicher im Alltag",
+      "titleByLocale": {
+        "it": "Tageskurs Handy einfach nutzen - sicher im Alltag",
+        "en": "How to Easily Use Your Cell Phone - Stay Safe in Everyday Life",
+        "de": "Tageskurs „Handy einfach nutzen“ – sicher im Alltag",
+        "fr": "Utiliser facilement son téléphone portable au quotidien – en toute sécurité"
+      },
+      "startDate": "2027-12-15",
+      "endDate": "2027-12-15",
+      "startTime": "13:30",
+      "category": "Usaggio abile del cellulare",
+      "comune": "Zug",
+      "canton": "ZG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zug/tageskurs-handy-einfach-nutzen-sicher-im-alltag_AYEYxkg",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 250,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.1774169,
+        "lng": 8.5172581
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "33a13b8f4fb9ac58868ffff47c588d2b1b24bd1793babdf7e8eb7b97f337328e"
+    },
+    {
+      "id": "guidle:AqUmpmy",
+      "title": "Der eigenen Biografie auf der Spur",
+      "titleByLocale": {
+        "it": "Der eigenen Biografie auf der Spur",
+        "en": "Tracing your own life story",
+        "de": "Auf der Spur der eigenen Biografie",
+        "fr": "Sur les traces de votre propre biographie"
+      },
+      "startDate": "2027-11-04",
+      "endDate": "2027-11-04",
+      "category": "Altra vita sociale",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/der-eigenen-biografie-auf-der-spur_AqUmpmy",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.3706798,
+        "lng": 8.5545236
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Lebensübergängen"
+      },
+      "sourceDescriptionHash": "1ff65ac98f440d0618ef01f48530562405e8798f0011320c031fffedf90431de"
+    },
+    {
+      "id": "guidle:AQujPxd",
+      "title": "Tageskurs Handy einfach nutzen - sicher im Alltag",
+      "titleByLocale": {
+        "it": "Tageskurs Handy einfach nutzen - sicher im Alltag",
+        "en": "How to Easily Use Your Cell Phone - Stay Safe in Everyday Life",
+        "de": "Tageskurs „Handy einfach nutzen“ – sicher im Alltag",
+        "fr": "Utiliser facilement son téléphone portable au quotidien – en toute sécurité"
+      },
+      "startDate": "2027-11-23",
+      "endDate": "2027-11-23",
+      "startTime": "09:00",
+      "category": "Usaggio abile del cellulare",
+      "comune": "Pfäffikon",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/pfaeffikon-sz/tageskurs-handy-einfach-nutzen-sicher-im-alltag_AQujPxd",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 250,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.2001491,
+        "lng": 8.7869978
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "33a13b8f4fb9ac58868ffff47c588d2b1b24bd1793babdf7e8eb7b97f337328e"
+    },
+    {
+      "id": "guidle:AwvkP98",
+      "title": "Video-Produktion mit dem Handy",
+      "titleByLocale": {
+        "it": "Video-Produktion mit dem Handy",
+        "en": "Video production using a mobile phone",
+        "de": "Videoproduktion mit dem Handy",
+        "fr": "Production vidéo avec un téléphone portable"
+      },
+      "startDate": "2027-12-01",
+      "endDate": "2027-12-01",
+      "category": "Tecnica di video",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/video-produktion-mit-dem-handy_AwvkP98",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 850,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.3819549,
+        "lng": 8.5354724
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8d5ab489fffca68cd62b1d648e1e040315df202cdeff028b952a52133a985cea"
+    },
+    {
+      "id": "guidle:Ajisat5",
+      "title": "Meine Hoffnung lass‘ ich mir nicht nehmen",
+      "titleByLocale": {
+        "it": "Meine Hoffnung lass‘ ich mir nicht nehmen",
+        "en": "I won’t let anyone take away my hope",
+        "de": "Meine Hoffnung ist es, nicht genommen zu werden",
+        "fr": "Je ne laisserai personne m’enlever mon espoir"
+      },
+      "startDate": "2027-11-18",
+      "endDate": "2027-11-18",
+      "category": "Altra vita sociale",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/wislikofen/meine-hoffnung-lass-ich-mir-nicht-nehmen_Ajisat5",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.5571851,
+        "lng": 8.3605721
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5efc1c214248bb9eb531307cf826be14fc9949bb8e1a875379fb3094b00dfc5a"
+    },
+    {
+      "id": "guidle:AfPUwRu",
+      "title": "Eröffnungsfeier Madrisa Solar",
+      "titleByLocale": {
+        "it": "Cerimonia di inaugurazione di Madrisa Solar",
+        "en": "Madrisa Solar Opening Ceremony",
+        "de": "Eröffnungsfeier von Madrisa Solar",
+        "fr": "Cérémonie d’inauguration de Madrisa Solar"
+      },
+      "startDate": "2027-10-02",
+      "endDate": "2027-10-02",
+      "startTime": "10:00",
+      "category": "Altri eventi",
+      "venue": "Madrisa",
+      "comune": "Klosters",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/events/this-that/klosters-dorf/madrisa-solar-opening-ceremony_AfPUwRu",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "7252"
+      },
+      "geo": {
+        "lat": 46.9075406,
+        "lng": 9.9028379
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c36cf00eb640a49430e9d12ac6233a44e5b477ab9d84514118f19e002923cf6a"
+    },
+    {
+      "id": "guidle:ACCJYNs",
+      "title": "Concert du Jour de Noël",
+      "titleByLocale": {
+        "it": "Concert du Jour de Noël",
+        "en": "Christmas Day Concert",
+        "de": "Konzert am Weihnachtstag",
+        "fr": "Concert du soir"
+      },
+      "startDate": "2027-12-25",
+      "endDate": "2027-12-25",
+      "startTime": "17:00",
+      "category": "Altri eventi",
+      "venue": "Cathédrale de Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/lausanne/concert-du-jour-de-noel_ACCJYNs",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Place de la Cathédrale",
+        "postalCode": "1005"
+      },
+      "geo": {
+        "lat": 46.5226166,
+        "lng": 6.6348851
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1f531b3582b676130e8b5ffadec3013fb5c11ede14b9c02d948b4bc2cee1948b"
+    },
+    {
+      "id": "guidle:AE6eay3",
+      "title": "Impuls Lounge",
+      "titleByLocale": {
+        "it": "Impuls Lounge",
+        "en": "Impuls Lounge",
+        "de": "Impuls Lounge",
+        "fr": "Salon Impulsion"
+      },
+      "startDate": "2027-08-25",
+      "endDate": "2027-08-25",
+      "startTime": "16:30",
+      "category": "Fede evangelica riformata",
+      "venue": "Haus zum Kreuz",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/impuls-lounge_AE6eay3",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 2",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5681275,
+        "lng": 9.1112297
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "905c55641e5c868d3151e3fa26d7c1a4c6fd0630388613911054cb33a0a19994"
+    },
+    {
+      "id": "guidle:Arqy5jA",
+      "title": "Impuls Lounge",
+      "titleByLocale": {
+        "it": "Impuls Lounge",
+        "en": "Impuls Lounge",
+        "de": "Impuls Lounge",
+        "fr": "Salon Impulsion"
+      },
+      "startDate": "2028-01-19",
+      "endDate": "2028-01-19",
+      "startTime": "16:30",
+      "category": "Fede evangelica riformata",
+      "venue": "Haus zum Kreuz",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/impuls-lounge_Arqy5jA",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 2",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5681275,
+        "lng": 9.1112297
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "905c55641e5c868d3151e3fa26d7c1a4c6fd0630388613911054cb33a0a19994"
+    },
+    {
+      "id": "guidle:ArQ8rbF",
+      "title": "Impuls Lounge",
+      "titleByLocale": {
+        "it": "Impuls Lounge",
+        "en": "Impuls Lounge",
+        "de": "Impuls Lounge",
+        "fr": "Salon Impulsion"
+      },
+      "startDate": "2027-09-29",
+      "endDate": "2027-09-29",
+      "startTime": "16:30",
+      "category": "Fede evangelica riformata",
+      "venue": "Haus zum Kreuz",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/impuls-lounge_ArQ8rbF",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 2",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5681275,
+        "lng": 9.1112297
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "905c55641e5c868d3151e3fa26d7c1a4c6fd0630388613911054cb33a0a19994"
+    },
+    {
+      "id": "guidle:ANmNsJA",
+      "title": "Impuls Lounge",
+      "titleByLocale": {
+        "it": "Impuls Lounge",
+        "en": "Impuls Lounge",
+        "de": "Impuls Lounge",
+        "fr": "Impuls Lounge"
+      },
+      "startDate": "2027-11-03",
+      "endDate": "2027-11-03",
+      "startTime": "16:30",
+      "category": "Fede evangelica riformata",
+      "venue": "Haus zum Kreuz",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/impuls-lounge_ANmNsJA",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 2",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5681275,
+        "lng": 9.1112297
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6e7088092bf0aa55386d59adc00088a109116385a6788eb18ac0c491963688b8"
+    },
+    {
+      "id": "guidle:AciaCqb",
+      "title": "Impuls Lounge",
+      "titleByLocale": {
+        "it": "Impuls Lounge",
+        "en": "Impuls Lounge",
+        "de": "Impuls Lounge",
+        "fr": "Impuls Lounge"
+      },
+      "startDate": "2027-12-08",
+      "endDate": "2027-12-08",
+      "startTime": "16:30",
+      "category": "Fede evangelica riformata",
+      "venue": "Haus zum Kreuz",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/impuls-lounge_AciaCqb",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 2",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5681275,
+        "lng": 9.1112297
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6e7088092bf0aa55386d59adc00088a109116385a6788eb18ac0c491963688b8"
+    },
+    {
+      "id": "guidle:AqFuLuP",
+      "title": "Impuls Project - Cocktailmixkurs",
+      "titleByLocale": {
+        "it": "Impuls Project - Cocktailmixkurs",
+        "en": "Impuls Project - Cocktailmixkurs",
+        "de": "Impuls Project - Cocktailmixkurs",
+        "fr": "Impuls Project - Cocktailmixkurs"
+      },
+      "startDate": "2027-09-01",
+      "endDate": "2027-09-01",
+      "startTime": "14:00",
+      "category": "Fede evangelica riformata",
+      "venue": "Haus zum Kreuz",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/weinfelden/impuls-project-cocktailmixkurs_AqFuLuP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 2",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5681275,
+        "lng": 9.1112297
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "07b5b9370775b819e8782d01d1d0a34c9128338672ed7f910b0fdcd98292ead4"
+    },
+    {
+      "id": "guidle:ACU3yrE",
+      "title": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung",
+      "titleByLocale": {
+        "it": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung",
+        "en": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung",
+        "de": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung",
+        "fr": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung"
+      },
+      "startDate": "2027-12-26",
+      "endDate": "2028-01-02",
+      "startTime": "10:00",
+      "category": "Altri eventi",
+      "venue": "Kunstmuseum Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/schaufenster-einblicke-in-die-sammlung-der-loeb-stiftung_ACU3yrE",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hodlerstrasse 8-12",
+        "postalCode": "3011"
+      },
+      "geo": {
+        "lat": 46.9509867,
+        "lng": 7.4435834
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Jean Tinguely"
+      },
+      "sourceDescriptionHash": "498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49"
+    },
+    {
+      "id": "guidle:A1nTLCK",
+      "title": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung",
+      "titleByLocale": {
+        "it": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung",
+        "en": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung",
+        "de": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung",
+        "fr": "Schaufenster. Einblicke in die Sammlung der Loeb-Stiftung"
+      },
+      "startDate": "2028-01-05",
+      "endDate": "2028-02-06",
+      "startTime": "10:00",
+      "category": "Altri eventi",
+      "venue": "Kunstmuseum Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/schaufenster-einblicke-in-die-sammlung-der-loeb-stiftung_A1nTLCK",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hodlerstrasse 8-12",
+        "postalCode": "3011"
+      },
+      "geo": {
+        "lat": 46.9509867,
+        "lng": 7.4435834
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Jean Tinguely"
+      },
+      "sourceDescriptionHash": "498e7c27bb871fea707424c61c87f78f7b6578d3778672b0655b7d387a335c49"
+    },
+    {
+      "id": "guidle:AmPbTwL",
+      "title": "Ausstellung von Sylvie Moser Schori",
+      "titleByLocale": {
+        "it": "Ausstellung von Sylvie Moser Schori",
+        "en": "Sylvie Moser Schori Exhibition",
+        "de": "Ausstellung von Sylvie Moser Schori",
+        "fr": "Exposition Sylvie Moser Schori"
+      },
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "category": "Altra esposizione (importata)",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/les-avants/sylvie-moser-schori-exhibition_AmPbTwL",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "geo": {
+        "lat": 46.4538234,
+        "lng": 6.9439297
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4e37d88f58de3f0dcd553dbd05b8cec89389094d9c1ca72a0b2ef81f5777c220"
+    },
+    {
+      "id": "guidle:AwEbtBJ",
+      "title": "Walnussfest in der Mühle von Sévery",
+      "titleByLocale": {
+        "it": "Walnussfest in der Mühle von Sévery",
+        "en": "Walnut festival at Moulin de Sévery",
+        "de": "Walnussfest in der Mühle von Sévery",
+        "fr": "Fête à la noix au Moulin de Sévery"
+      },
+      "startDate": "2027-09-18",
+      "endDate": "2027-09-18",
+      "startTime": "10:00",
+      "category": "Altri eventi",
+      "venue": "Sévery",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/severy/walnut-festival-at-moulin-de-severy_AwEbtBJ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Le Moulin 10",
+        "postalCode": "1141"
+      },
+      "geo": {
+        "lat": 46.5682262,
+        "lng": 6.4497465
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d9d4cdf2eae3e1c38b997e7da07030599509fb176bf3a19794ac56362ba785d3"
+    },
+    {
+      "id": "guidle:AWe2JNW",
+      "title": "FEEL GOOD EXPO 2027",
+      "titleByLocale": {
+        "it": "FEEL GOOD EXPO 2027",
+        "en": "FEEL GOOD EXPO 2027",
+        "de": "FEEL GOOD EXPO 2027",
+        "fr": "FEEL GOOD EXPO 2027"
+      },
+      "startDate": "2027-10-02",
+      "endDate": "2027-10-03",
+      "startTime": "10:00",
+      "category": "Fiera commerciale",
+      "venue": "Tüchelsaal",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/rueti-zh/feel-good-expo-2027_AWe2JNW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Amthofstrasse 14",
+        "postalCode": "8630"
+      },
+      "geo": {
+        "lat": 47.26003,
+        "lng": 8.849211
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "8d1aa2ff16bd1d45c850884a3063be558b6134a450544011eb34180dfef7ae89"
+    },
+    {
+      "id": "guidle:AgBmxQk",
+      "title": "Intimités floues",
+      "titleByLocale": {
+        "it": "Intimités floues",
+        "en": "Intimités floues",
+        "de": "Intimités floues",
+        "fr": "Intimités floues"
+      },
+      "startDate": "2027-06-18",
+      "endDate": "2027-06-18",
+      "category": "Altra esposizione (importata)",
+      "comune": "La Chaux-de-Fonds",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/la-chaux-de-fonds/intimites-floues_AgBmxQk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.0919011,
+        "lng": 6.8143698
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "033f2faa0596813d31471a7a837463f2584e07b1dcb667d5bb34e9afb0be077a"
+    },
+    {
+      "id": "guidle:AHTP13d",
+      "title": "On croyait que tout était perdu, Et soudain un rougegorge s’est mis à chanter",
+      "titleByLocale": {
+        "it": "On croyait que tout était perdu, Et soudain un rougegorge s’est mis à chanter",
+        "en": "On croyait que tout était perdu, Et soudain un rougegorge s’est mis à chanter",
+        "de": "On croyait que tout était perdu, Et soudain un rougegorge s’est mis à chanter",
+        "fr": "On croyait que tout était perdu, Et soudain un rougegorge s’est mis à chanter"
+      },
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-20",
+      "category": "Altra esposizione (importata)",
+      "comune": "La Chaux-de-Fonds",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/la-chaux-de-fonds/on-croyait-que-tout-etait-perdu-et-soudain-un-rougegorge-sest-mis-a-chanter_AHTP13d",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.0920442,
+        "lng": 6.8147741
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "512ec1dadefc0b30beb812584d7db1436f01d881f395e70f08f7eb8ef1a3b3ab"
+    },
+    {
+      "id": "guidle:ALtc1Zu",
+      "title": "Sève",
+      "titleByLocale": {
+        "it": "Sève",
+        "en": "Sève",
+        "de": "Sève",
+        "fr": "Sève"
+      },
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-02",
+      "category": "Altra esposizione (importata)",
+      "comune": "La Chaux-de-Fonds",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/la-chaux-de-fonds/seve_ALtc1Zu",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.0986803,
+        "lng": 6.823153
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0535ccf1f715c163ee6b04eca888b5b45fecc02c8408435d945fd4d56c2fb1c8"
+    },
+    {
+      "id": "guidle:AMQimTT",
+      "title": "Carl Böckli: Opporvisi!",
+      "titleByLocale": {
+        "it": "Carl Böckli: Opporvisi!",
+        "en": "Carl Böckli: Fight Back!",
+        "de": "Carl Böckli: Dagegenhalten!",
+        "fr": "Carl Böckli : « Résistons ! »"
+      },
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-27",
+      "startTime": "13:00",
+      "category": "Uomo / Società",
+      "comune": "Heiden",
+      "canton": "AR",
+      "url": "https://www.guidle.com/it/akce/ruzne/heiden/carl-boeckli-postavme-se-tomu_AMQimTT",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.4445344,
+        "lng": 9.534784
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3ec58fc84080c274d5a3a1109627cc73ddb495d89d879faa60d3fd148eb3e8a0"
+    },
+    {
+      "id": "guidle:AiUStqQ",
+      "title": "Frutigmärit",
+      "titleByLocale": {
+        "it": "Frutigmärit",
+        "en": "Market Frutigen",
+        "de": "Frutigmärit",
+        "fr": "Marché Frutigen"
+      },
+      "startDate": "2027-10-29",
+      "endDate": "2027-10-29",
+      "startTime": "07:00",
+      "category": "Mercato",
+      "comune": "Frutigen",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/evenements/tourisme/frutigen/marche-frutigen_AiUStqQ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.5874903,
+        "lng": 7.643808
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d3f54b9915b51c3955e08dc9d6ce2a95f29fe9c2a7579c0d3edc7fd21107fe8e"
+    },
+    {
+      "id": "guidle:A3cQmYb",
+      "title": "Barbara Bye Bye – Das Abschiedsmusical",
+      "titleByLocale": {
+        "it": "Barbara Bye Bye – Das Abschiedsmusical",
+        "en": "Barbara Bye Bye – Das Abschiedsmusical",
+        "de": "Barbara Bye Bye – Das Abschiedsmusical",
+        "fr": "Barbara Bye Bye – Das Abschiedsmusical"
+      },
+      "startDate": "2027-11-05",
+      "endDate": "2027-11-05",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Theater Duo Fischbach",
+      "comune": "Fischbach",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/kuessnacht-am-rigi/barbara-bey-bey-das-abschiedsmusical_A3cQmYb",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 2,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Kelmattstrasse 22",
+        "postalCode": "6403"
+      },
+      "geo": {
+        "lat": 47.083306,
+        "lng": 8.4378849
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Bye Bye Barbara"
+      },
+      "sourceDescriptionHash": "8dbbe4035d66db8b74952ceeb1c7de461f427f231c5d45b962817d7db4922827"
+    },
+    {
+      "id": "guidle:AvZyHXp",
+      "title": "PARKING - Route 66",
+      "titleByLocale": {
+        "it": "PARKING - Route 66",
+        "en": "PARKING - Route 66",
+        "de": "PARKING - Route 66",
+        "fr": "PARKING - Route 66"
+      },
+      "startDate": "2027-08-27",
+      "endDate": "2027-08-27",
+      "startTime": "14:00",
+      "category": "Altri eventi",
+      "comune": "Aarburg",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/aarburg/parking-route-66_AvZyHXp",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 11.4,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.3219178,
+        "lng": 7.8984294
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1f84030e6a19050d240f3e1312ef18644df7eca1fbac0e98be0ed7f52837e669"
+    },
+    {
+      "id": "guidle:ApepqVN",
+      "title": "Albiner \"Hännumärt\"",
+      "titleByLocale": {
+        "it": "Albiner \"Hännumärt\"",
+        "en": "Albiner \"Hännumärt",
+        "de": "Albiner \"Hännumärt\"",
+        "fr": "marché \"Hännumärt\" d'Albinen"
+      },
+      "startDate": "2027-10-16",
+      "endDate": "2027-10-16",
+      "startTime": "10:00",
+      "category": "Mercato",
+      "comune": "Albinen",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/evenements/tourisme/albinen/marche-haennumaert-dalbinen_ApepqVN",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.3400511,
+        "lng": 7.6335038
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "50f00035f36c338e5b73125d6481df0d54c45e161e125a78a5709f66d8787013"
+    },
+    {
+      "id": "guidle:AyDNJnk",
+      "title": "Lo Pan Ner - Brot verbindet die Alpen",
+      "titleByLocale": {
+        "it": "Lo Pan Ner - Brot verbindet die Alpen",
+        "en": "Lo Pan Ner - Brot verbindet die Alpen",
+        "de": "Lo Pan Ner - Brot verbindet die Alpen",
+        "fr": "Lo Pan Ner - Brot verbindet die Alpen"
+      },
+      "startDate": "2027-11-06",
+      "endDate": "2027-11-06",
+      "startTime": "09:00",
+      "category": "Altri eventi",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/events/this-that/erschmatt/lo-pan-ner-brot-verbindet-die-alpen_AyDNJnk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.321539,
+        "lng": 7.69198
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ff1deb248d665740044b545f127c2c5b67ff66ec34f014327742b7aba806ddd6"
+    },
+    {
+      "id": "guidle:ARbu2x3",
+      "title": "Camminata musicale di Arcegno",
+      "titleByLocale": {
+        "it": "Camminata musicale di Arcegno",
+        "en": "Arcegno Music Walk",
+        "de": "Musikalischer Spaziergang von Arcegno",
+        "fr": "Promenade musicale d'Arcegno"
+      },
+      "startDate": "2027-09-11",
+      "endDate": "2027-09-11",
+      "startTime": "13:30",
+      "category": "Altri eventi",
+      "canton": "TI",
+      "url": "https://www.guidle.com/it/musei/bambini/eventi/arcegno/camminata-musicale-di-arcegno_ARbu2x3",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.162314,
+        "lng": 8.742674
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ae361a3f922b2115ac094703b064a37ac5110fd376389a03f751edaefa66d6d2"
+    },
+    {
+      "id": "guidle:Au47jsX",
+      "title": "Herbstmesse Laufenburg 2027",
+      "titleByLocale": {
+        "it": "Herbstmesse Laufenburg 2027",
+        "en": "Herbstmesse Laufenburg 2027",
+        "de": "Herbstmesse Laufenburg 2027",
+        "fr": "Herbstmesse Laufenburg 2027"
+      },
+      "startDate": "2027-10-08",
+      "endDate": "2027-10-08",
+      "startTime": "17:00",
+      "category": "Fiera / Fiera d'autunno / Fiera di primavera",
+      "comune": "Laufenburg",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/laufenburg/herbstmesse-laufenburg-2027_Au47jsX",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.562959,
+        "lng": 8.0599813
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "af91e46e1d5093f59191411496e868ac00cae887f7ad16711c87a20d79dd659d"
+    },
+    {
+      "id": "guidle:AY8GZsM",
+      "title": "Verenafest",
+      "titleByLocale": {
+        "it": "Verenafest",
+        "en": "Verenafest",
+        "de": "Verenafest",
+        "fr": "Verenafest"
+      },
+      "startDate": "2027-08-29",
+      "endDate": "2027-08-29",
+      "startTime": "11:00",
+      "category": "Altri eventi",
+      "venue": "Kirche St. Verena, Rickenbach",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/rickenbach-b-wil/verenafest_AY8GZsM",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 7",
+        "postalCode": "9532"
+      },
+      "geo": {
+        "lat": 47.4485657,
+        "lng": 9.0504025
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "84e9681e601f7e4758037ba4aca1a8c1bbc69dc8d12e15ecbfd2edaab50592fd"
+    },
+    {
+      "id": "guidle:AFGecki",
+      "title": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit",
+      "titleByLocale": {
+        "it": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit",
+        "en": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit",
+        "de": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit",
+        "fr": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit"
+      },
+      "startDate": "2027-12-03",
+      "endDate": "2027-12-03",
+      "startTime": "17:00",
+      "category": "Altri eventi",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/affenstarker-feierabend-exklusives-erlebnis-zu-zweit_AFGecki",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 360,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6b9aba25b5a6fb812aead72bd872c26ad9839c86fbb9752769e57fe0158d8c5f"
+    },
+    {
+      "id": "guidle:AkW1tqY",
+      "title": "Abends im Vivarium • Führung",
+      "titleByLocale": {
+        "it": "Abends im Vivarium • Führung",
+        "en": "Abends im Vivarium • Führung",
+        "de": "Abends im Vivarium • Führung",
+        "fr": "Abends im Vivarium • Führung"
+      },
+      "startDate": "2027-11-26",
+      "endDate": "2027-11-26",
+      "startTime": "18:30",
+      "category": "Visita guidata ulteriore museo",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/abends-im-vivarium-fuehrung_AkW1tqY",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 22,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8b5c074df4627f3b9adc9174d7b76997ba67543023a05fba83d5f6bb4ba2b001"
+    },
+    {
+      "id": "guidle:AuVPF1x",
+      "title": "EINTAUCHEN in den Feierabend • Exklusives Erlebnis zu zweit",
+      "titleByLocale": {
+        "it": "EINTAUCHEN in den Feierabend • Exklusives Erlebnis zu zweit",
+        "en": "EINTAUCHEN in den Feierabend • Exklusives Erlebnis zu zweit",
+        "de": "EINTAUCHEN in den Feierabend • Exklusives Erlebnis zu zweit",
+        "fr": "EINTAUCHEN in den Feierabend • Exklusives Erlebnis zu zweit"
+      },
+      "startDate": "2027-10-13",
+      "endDate": "2027-10-13",
+      "startTime": "17:30",
+      "category": "Altri eventi",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/eintauchen-in-den-feierabend-exklusives-erlebnis-zu-zweit_AuVPF1x",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 360,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "91d832b334ab70f03fe350a570c4d11c47653920550b220ee51cdd804f0105b4"
+    },
+    {
+      "id": "guidle:A91aWUR",
+      "title": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit",
+      "titleByLocale": {
+        "it": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit",
+        "en": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit",
+        "de": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit",
+        "fr": "AFFENstarker Feierabend • Exklusives Erlebnis zu zweit"
+      },
+      "startDate": "2027-11-18",
+      "endDate": "2027-11-18",
+      "startTime": "17:00",
+      "category": "Altri eventi",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/affenstarker-feierabend-exklusives-erlebnis-zu-zweit_A91aWUR",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 360,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6b9aba25b5a6fb812aead72bd872c26ad9839c86fbb9752769e57fe0158d8c5f"
+    },
+    {
+      "id": "guidle:AnttKFB",
+      "title": "Abends im Vivarium • Führung",
+      "titleByLocale": {
+        "it": "Abends im Vivarium • Führung",
+        "en": "Abends im Vivarium • Führung",
+        "de": "Abends im Vivarium • Führung",
+        "fr": "Abends im Vivarium • Führung"
+      },
+      "startDate": "2027-12-17",
+      "endDate": "2027-12-17",
+      "startTime": "18:30",
+      "category": "Visita guidata ulteriore museo",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/abends-im-vivarium-fuehrung_AnttKFB",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 22,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8b5c074df4627f3b9adc9174d7b76997ba67543023a05fba83d5f6bb4ba2b001"
+    },
+    {
+      "id": "guidle:ApueZqm",
+      "title": "Der Tierpark Bern für Seniorinnen und Senioren • Führung",
+      "titleByLocale": {
+        "it": "Der Tierpark Bern für Seniorinnen und Senioren • Führung",
+        "en": "Der Tierpark Bern für Seniorinnen und Senioren • Führung",
+        "de": "Der Tierpark Bern für Seniorinnen und Senioren • Führung",
+        "fr": "Der Tierpark Bern für Seniorinnen und Senioren • Führung"
+      },
+      "startDate": "2027-09-07",
+      "endDate": "2027-09-07",
+      "startTime": "14:30",
+      "category": "Altra animale",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/der-tierpark-bern-fuer-seniorinnen-und-senioren-fuehrung_ApueZqm",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 28,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6ff9273763f26c936db8f7f931d10df739bac98f5bb247729c11ac6974e35d2e"
+    },
+    {
+      "id": "guidle:A81RfMt",
+      "title": "Vernissage - The Dissolution Of The Superego",
+      "titleByLocale": {
+        "it": "Vernissage - The Dissolution Of The Superego",
+        "en": "Vernissage - The Dissolution Of The Superego",
+        "de": "Vernissage - The Dissolution Of The Superego",
+        "fr": "Vernissage - The Dissolution Of The Superego"
+      },
+      "startDate": "2027-10-16",
+      "endDate": "2027-10-16",
+      "startTime": "16:00",
+      "category": "Altri eventi",
+      "venue": "Kunsthalle Wil",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/wil-sg/vernissage-the-dissolution-of-the-superego_A81RfMt",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Grabenstrasse 33",
+        "postalCode": "9500"
+      },
+      "geo": {
+        "lat": 47.4673683,
+        "lng": 9.0508529
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Schaffens"
+        },
+        {
+          "name": "Positionen"
+        }
+      ],
+      "sourceDescriptionHash": "f31052f6086f80ef41ff91e1de939d6e76256508a0afcee0cb56b1eda8a0d439"
+    },
+    {
+      "id": "guidle:AHhsjEU",
+      "title": "Zu Tisch! - Vom Festen und Fasten",
+      "titleByLocale": {
+        "it": "Zu Tisch! - Vom Festen und Fasten",
+        "en": "Zu Tisch! - Vom Festen und Fasten",
+        "de": "Zu Tisch! - Vom Festen und Fasten",
+        "fr": "Zu Tisch! - Vom Festen und Fasten"
+      },
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-27",
+      "startTime": "11:00",
+      "category": "Nutrizione / Godimento",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/muri-ag/zu-tisch-vom-festen-und-fasten_AHhsjEU",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.275146,
+        "lng": 8.3375717
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Kochen"
+        },
+        {
+          "name": "Backen"
+        },
+        {
+          "name": "Weihnachtszeit"
+        }
+      ],
+      "sourceDescriptionHash": "569bd181e2c95f95ed55642d07fc1e9d71a414592a1679281277545303ff1e82"
+    },
+    {
+      "id": "guidle:AwxhjBg",
+      "title": "„OBSERVE – Gedankenlesen oder Glück?“",
+      "titleByLocale": {
+        "it": "„OBSERVE – Gedankenlesen oder Glück?“",
+        "en": "„OBSERVE – Gedankenlesen oder Glück?“",
+        "de": "„OBSERVE – Gedankenlesen oder Glück?“",
+        "fr": "„OBSERVE – Gedankenlesen oder Glück?“"
+      },
+      "startDate": "2027-10-01",
+      "endDate": "2027-10-01",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Theater Duo Fischbach",
+      "comune": "Fischbach",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/kuessnacht-am-rigi/observe-gedankenlesen-oder-glueck_AwxhjBg",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 2,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Kelmattstrasse 22",
+        "postalCode": "6403"
+      },
+      "geo": {
+        "lat": 47.083306,
+        "lng": 8.4378849
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b0bf203e3f80c3581a6ea179244b56bd52aea72f24bc84fc60bab02e46ccfcde"
+    },
+    {
+      "id": "guidle:AF1q2nL",
+      "title": "Städtli mit Herz SHOWTIME",
+      "titleByLocale": {
+        "it": "Städtli mit Herz SHOWTIME",
+        "en": "Städtli mit Herz SHOWTIME",
+        "de": "Städtli mit Herz SHOWTIME",
+        "fr": "Städtli mit Herz SHOWTIME"
+      },
+      "startDate": "2027-09-10",
+      "endDate": "2027-09-11",
+      "startTime": "00:00",
+      "category": "Show",
+      "venue": "Obere Altstadt",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bremgarten-ag/staedtli-mit-herz-showtime_AF1q2nL",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "5620"
+      },
+      "geo": {
+        "lat": 47.3513186,
+        "lng": 8.3416122
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Herz SHOWTIME"
+      },
+      "sourceDescriptionHash": "903066e85c01327697eea7aa570243df46ce5b275f068d7cfdfc4425ab45f97d"
+    },
+    {
+      "id": "guidle:AejjZUW",
+      "title": "Feuerwehr Schlussprobe",
+      "titleByLocale": {
+        "it": "Feuerwehr Schlussprobe",
+        "en": "Feuerwehr Schlussprobe",
+        "de": "Feuerwehr Schlussprobe",
+        "fr": "Feuerwehr Schlussprobe"
+      },
+      "startDate": "2027-10-24",
+      "endDate": "2027-10-24",
+      "startTime": "16:00",
+      "category": "Pompieri",
+      "venue": "Übungsobjekt Feuerwehr",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/sulz-ag/feuerwehr-schlussprobe_AejjZUW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hauptstrasse 107",
+        "postalCode": "5085"
+      },
+      "geo": {
+        "lat": 47.530122,
+        "lng": 8.096073
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ea8accf0c47693236070ce44ddd114721d0448601ad219440e4b1c1c05c22042"
+    },
+    {
+      "id": "guidle:ALfsZfU",
+      "title": "Kurs Fermentieren | 2027",
+      "titleByLocale": {
+        "it": "Kurs Fermentieren | 2027",
+        "en": "Kurs Fermentieren | 2027",
+        "de": "Kurs Fermentieren | 2027",
+        "fr": "Kurs Fermentieren | 2027"
+      },
+      "startDate": "2027-11-05",
+      "endDate": "2027-11-06",
+      "startTime": "10:00",
+      "category": "Altri eventi",
+      "venue": "UNESCO Biosphäre Entlebuch - Biosphärenzentrum",
+      "comune": "Schüpfheim",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schuepfheim/kurs-fermentieren-2027_ALfsZfU",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 220,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Chlosterbüel 28",
+        "postalCode": "6170"
+      },
+      "geo": {
+        "lat": 46.9589423,
+        "lng": 8.0248178
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "597d287901b11f988208c9459d3ebdb25977b1b3f5dfb32b30565c5857b439db"
+    },
+    {
+      "id": "guidle:A2BZhdm",
+      "title": "Kurs Holzkohle herstellen | 25. - 28.08.2027",
+      "titleByLocale": {
+        "it": "Kurs Holzkohle herstellen | 25. - 28.08.2027",
+        "en": "Kurs Holzkohle herstellen | 25. - 28.08.2027",
+        "de": "Kurs Holzkohle herstellen | 25. - 28.08.2027",
+        "fr": "Kurs Holzkohle herstellen | 25. - 28.08.2027"
+      },
+      "startDate": "2027-08-25",
+      "endDate": "2027-08-25",
+      "startTime": "10:00",
+      "category": "Altri eventi",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bramboden/kurs-holzkohle-herstellen-25-28082027_A2BZhdm",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 740,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.97927,
+        "lng": 7.984373
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "29b8eae23477d85bafc23ccae0b782023432d07aa66776f60f53b432fb8e4d7e"
+    },
+    {
+      "id": "guidle:Ae4bu5a",
+      "title": "Kurs Salben herstellen | 03.09.2027",
+      "titleByLocale": {
+        "it": "Kurs Salben herstellen | 03.09.2027",
+        "en": "Kurs Salben herstellen | 03.09.2027",
+        "de": "Kurs Salben herstellen | 03.09.2027",
+        "fr": "Kurs Salben herstellen | 03.09.2027"
+      },
+      "startDate": "2027-09-03",
+      "endDate": "2027-09-03",
+      "startTime": "09:30",
+      "category": "Altri eventi",
+      "venue": "Pflanzechreis",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/escholzmatt/kurs-salben-herstellen-03092027_Ae4bu5a",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 220,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Lochweidli",
+        "postalCode": "6182"
+      },
+      "geo": {
+        "lat": 46.9198876,
+        "lng": 7.9301724
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "6254ef235c7af0b104e0dba02d22ea65920f7fbe64e7d4e9d8eca4222d84b054"
+    },
+    {
+      "id": "guidle:A4jvn4G",
+      "title": "Kurs Jodeln EinsteigerInnen I 27. - 29.08.2027",
+      "titleByLocale": {
+        "it": "Kurs Jodeln EinsteigerInnen I 27. - 29.08.2027",
+        "en": "Kurs Jodeln EinsteigerInnen I 27. - 29.08.2027",
+        "de": "Kurs Jodeln EinsteigerInnen I 27. - 29.08.2027",
+        "fr": "Kurs Jodeln EinsteigerInnen I 27. - 29.08.2027"
+      },
+      "startDate": "2027-08-27",
+      "endDate": "2027-08-29",
+      "startTime": "10:00",
+      "category": "Altri eventi",
+      "venue": "Refugio Heiligkreuz",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/hasle-lu/kurs-jodeln-einsteigerinnen-i-27-29082027_A4jvn4G",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 430,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Heiligkreuz 1",
+        "postalCode": "6166"
+      },
+      "geo": {
+        "lat": 46.94943,
+        "lng": 8.0480307
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "04b52932e81688885b2147d04606fbebb593c2bf452b93808df5fa21817c1345"
+    },
+    {
+      "id": "guidle:ANKn4q2",
+      "title": "Kurs warme und kalte Wickel | 29.10.2027",
+      "titleByLocale": {
+        "it": "Kurs warme und kalte Wickel | 29.10.2027",
+        "en": "Kurs warme und kalte Wickel | 29.10.2027",
+        "de": "Kurs warme und kalte Wickel | 29.10.2027",
+        "fr": "Kurs warme und kalte Wickel | 29.10.2027"
+      },
+      "startDate": "2027-10-29",
+      "endDate": "2027-10-29",
+      "startTime": "09:30",
+      "category": "Altri eventi",
+      "venue": "Pflanzechreis",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/escholzmatt/kurs-warme-und-kalte-wickel-29102027_ANKn4q2",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 220,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Lochweidli",
+        "postalCode": "6182"
+      },
+      "geo": {
+        "lat": 46.9198876,
+        "lng": 7.9301724
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "8351689bf61809882e556b6143efd74dc1bbe246a9c7865881d7805221e6de1a"
+    },
+    {
+      "id": "guidle:Aa62YVv",
+      "title": "Naturfloristik-Workshops - Herbstzauber",
+      "titleByLocale": {
+        "it": "Naturfloristik-Workshops - Herbstzauber",
+        "en": "Naturfloristik-Workshops - Herbstzauber",
+        "de": "Naturfloristik-Workshops - Herbstzauber",
+        "fr": "Naturfloristik-Workshops - Herbstzauber"
+      },
+      "startDate": "2027-09-16",
+      "endDate": "2027-09-16",
+      "startTime": "17:00",
+      "category": "Altri corsi",
+      "canton": "BS",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/weil-am-rhein/naturfloristik-workshop-herbstzauber_Aa62YVv",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 95,
+        "currency": "EUR",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.6027524,
+        "lng": 7.6177255
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "2fa8f84bb9c0331c014afc76cf78f4c0b5aa161786a4ee1f7371d9decf399b88"
+    },
+    {
+      "id": "guidle:AaG7ZQh",
+      "title": "Amadeus",
+      "titleByLocale": {
+        "it": "Amadeus",
+        "en": "Amadeus",
+        "de": "Amadeus",
+        "fr": "Amadeus"
+      },
+      "startDate": "2027-10-15",
+      "endDate": "2027-10-20",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Salle Métropole",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/lausanne/amadeus_AaG7ZQh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 77.8,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rue de Genève 12",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5220711,
+        "lng": 6.6281543
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "97d59c03c36db8e130144bea12b91bd717dd7506b754f2f617f449f08f60e9ff"
+    },
+    {
+      "id": "guidle:AwaG6py",
+      "title": "George im Quartett",
+      "titleByLocale": {
+        "it": "George im Quartett",
+        "en": "George im Quartett",
+        "de": "George im Quartett",
+        "fr": "George im Quartett"
+      },
+      "startDate": "2027-11-21",
+      "endDate": "2027-11-21",
+      "startTime": "15:45",
+      "category": "Altri eventi",
+      "venue": "Eventlokal Hirsern",
+      "comune": "Ursenbach",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/ursenbach/george-im-quartett_AwaG6py",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 93,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Hirsern 102b",
+        "postalCode": "4937"
+      },
+      "geo": {
+        "lat": 47.1312709,
+        "lng": 7.7612455
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "168b662289c3458940335a89fcaef3a621a8740ef5ede0a87be761e95c52f2a7"
+    },
+    {
+      "id": "guidle:Aj5NMA1",
+      "title": "makko",
+      "titleByLocale": {
+        "it": "makko",
+        "en": "makko",
+        "de": "makko",
+        "fr": "makko"
+      },
+      "startDate": "2027-11-30",
+      "endDate": "2027-11-30",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "THE HALL",
+      "comune": "Dübendorf",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/duebendorf/makko_Aj5NMA1",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Hoffnigstrasse 1",
+        "postalCode": "8600"
+      },
+      "geo": {
+        "lat": 47.3957944,
+        "lng": 8.5979351
+      },
+      "recurring": false,
+      "organizer": {
+        "@type": "Organization",
+        "name": "Live NationmakkoLIEBE > HASS TOUR 2027Türöffnung: 18:30 UhrBeginn: 20:00 UhrEnde: ca"
+      },
+      "sourceDescriptionHash": "90cadfc3a59454fd182b0388f60a4125fd2a4108b9d79b201820202e51880922"
+    },
+    {
+      "id": "guidle:AgHvafE",
+      "title": "Thurgauer Impulstage 65plus",
+      "titleByLocale": {
+        "it": "Thurgauer Impulstage 65plus",
+        "en": "Thurgauer Impulstage 65plus",
+        "de": "Thurgauer Impulstage 65plus",
+        "fr": "Thurgauer Impulstage 65plus"
+      },
+      "startDate": "2027-11-10",
+      "endDate": "2027-11-11",
+      "startTime": "00:00",
+      "category": "Comunione",
+      "venue": "Kongresszentrum Thurgauerhof",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/weinfelden/thurgauer-impulstage-65plus_AgHvafE",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Felsenstrasse 6",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5670476,
+        "lng": 9.1102983
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "c9b5191c0179fabae382c10cf2188b7ebdb86d5995aead807bea1acf73f97637"
+    },
+    {
+      "id": "guidle:AfhtddD",
+      "title": "Europäische Tage des Denkmals im Anna Göldi Museum",
+      "titleByLocale": {
+        "it": "Europäische Tage des Denkmals im Anna Göldi Museum",
+        "en": "Europäische Tage des Denkmals im Anna Göldi Museum",
+        "de": "Europäische Tage des Denkmals im Anna Göldi Museum",
+        "fr": "Europäische Tage des Denkmals im Anna Göldi Museum"
+      },
+      "startDate": "2027-09-11",
+      "endDate": "2027-09-12",
+      "startTime": "13:30",
+      "category": "Bricolage",
+      "venue": "Anna Göldi Museum",
+      "canton": "GL",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/ennenda/europaeische-tage-des-denkmals-im-anna-goeldi-museum_AfhtddD",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Fabrikstrasse 9",
+        "postalCode": "8755"
+      },
+      "geo": {
+        "lat": 47.0373014,
+        "lng": 9.0751717
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "24ef65493ba53a88dded3ab8f4bc8baf2090a01bf73f06625cd15f9a4fe0edc1"
+    },
+    {
+      "id": "guidle:AvEk3fJ",
+      "title": "Taubenzählung 2027 in der Stadt Bern",
+      "titleByLocale": {
+        "it": "Taubenzählung 2027 in der Stadt Bern",
+        "en": "Taubenzählung 2027 in der Stadt Bern",
+        "de": "Taubenzählung 2027 in der Stadt Bern",
+        "fr": "Taubenzählung 2027 in der Stadt Bern"
+      },
+      "startDate": "2027-09-09",
+      "endDate": "2027-09-09",
+      "startTime": "13:00",
+      "category": "Altri eventi",
+      "venue": "BärenPark",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/taubenzaehlung-2027-in-der-stadt-bern_AvEk3fJ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Grosser Muristalden 6",
+        "postalCode": "3006"
+      },
+      "geo": {
+        "lat": 46.9475009,
+        "lng": 7.459662
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1f4c04ee07826c206f90333e85b2248981b2dd0e41983ed5851faf34d255b6b9"
+    },
+    {
+      "id": "guidle:A5UYL47",
+      "title": "«Gefährliche» Tiere • Führung",
+      "titleByLocale": {
+        "it": "«Gefährliche» Tiere • Führung",
+        "en": "«Gefährliche» Tiere • Führung",
+        "de": "«Gefährliche» Tiere • Führung",
+        "fr": "«Gefährliche» Tiere • Führung"
+      },
+      "startDate": "2027-09-28",
+      "endDate": "2027-09-28",
+      "startTime": "17:00",
+      "category": "Visita guidata ulteriore museo",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/gefaehrliche-tiere-fuehrung_A5UYL47",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 22,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e056445c3076403b8f0dcb92d2064ebe09ed7529ae68e36dadd50d6c008e929d"
+    },
+    {
+      "id": "guidle:AgG1P54",
+      "title": "Halloween im Tierpark Bern • Führung und Apéro",
+      "titleByLocale": {
+        "it": "Halloween im Tierpark Bern • Führung und Apéro",
+        "en": "Halloween im Tierpark Bern • Führung und Apéro",
+        "de": "Halloween im Tierpark Bern • Führung und Apéro",
+        "fr": "Halloween im Tierpark Bern • Führung und Apéro"
+      },
+      "startDate": "2027-10-30",
+      "endDate": "2027-10-30",
+      "startTime": "18:30",
+      "category": "Motto party",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/halloween-im-tierpark-bern-fuehrung-und-apero_AgG1P54",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 60,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "16c26ba7f5e604720248bd42eb1c795a9e7db8766ab3bba156d5003169a492af"
+    },
+    {
+      "id": "guidle:Aj21wK2",
+      "title": "Moschusochsen – die Rückkehr eines Relikts • Führung",
+      "titleByLocale": {
+        "it": "Moschusochsen – die Rückkehr eines Relikts • Führung",
+        "en": "Moschusochsen – die Rückkehr eines Relikts • Führung",
+        "de": "Moschusochsen – die Rückkehr eines Relikts • Führung",
+        "fr": "Moschusochsen – die Rückkehr eines Relikts • Führung"
+      },
+      "startDate": "2027-10-07",
+      "endDate": "2027-10-07",
+      "startTime": "17:00",
+      "category": "Visita guidata ulteriore museo",
+      "venue": "Tierpark Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/moschusochsen-die-rueckkehr-eines-relikts-fuehrung_Aj21wK2",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 27,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Tierparkweg 1",
+        "postalCode": "3005"
+      },
+      "geo": {
+        "lat": 46.9341308,
+        "lng": 7.4480788
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9333012c74a250e4a59d8b996040ce3aa66f2722409327505bd8536e4877c3a6"
+    },
+    {
+      "id": "guidle:AWvuwTd",
+      "title": "Baumwoll-Express",
+      "titleByLocale": {
+        "it": "Baumwoll-Express",
+        "en": "Baumwoll-Express",
+        "de": "Baumwoll-Express",
+        "fr": "Baumwoll-Express"
+      },
+      "startDate": "2027-08-22",
+      "endDate": "2027-08-22",
+      "startTime": "09:55",
+      "category": "Oltre museo / monumento",
+      "venue": "Bahnhof SBB Bauma",
+      "comune": "Bauma",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bauma/baumwoll-express_AWvuwTd",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Bahnhofstrasse 13",
+        "postalCode": "8494"
+      },
+      "geo": {
+        "lat": 47.368791,
+        "lng": 8.8782357
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fedcbfded57398abd489616cf15b476b51587fcfcdc1bf3f67d25f07c4c5b6f2"
+    },
+    {
+      "id": "guidle:AnRvfeJ",
+      "title": "Baumwoll-Express",
+      "titleByLocale": {
+        "it": "Baumwoll-Express",
+        "en": "Baumwoll-Express",
+        "de": "Baumwoll-Express",
+        "fr": "Baumwoll-Express"
+      },
+      "startDate": "2027-08-29",
+      "endDate": "2027-08-29",
+      "startTime": "09:55",
+      "category": "Oltre museo / monumento",
+      "venue": "Bahnhof SBB Bauma",
+      "comune": "Bauma",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bauma/baumwoll-express_AnRvfeJ",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Bahnhofstrasse 13",
+        "postalCode": "8494"
+      },
+      "geo": {
+        "lat": 47.368791,
+        "lng": 8.8782357
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fedcbfded57398abd489616cf15b476b51587fcfcdc1bf3f67d25f07c4c5b6f2"
+    },
+    {
+      "id": "guidle:AHu3jHS",
+      "title": "Polysportcamp Glarus Süd 2027",
+      "titleByLocale": {
+        "it": "Polysportcamp Glarus Süd 2027",
+        "en": "Polysportcamp Glarus Süd 2027",
+        "de": "Polysportcamp Glarus Süd 2027",
+        "fr": "Polysportcamp Glarus Süd 2027"
+      },
+      "startDate": "2027-10-18",
+      "endDate": "2027-10-22",
+      "startTime": "09:30",
+      "category": "Basket",
+      "venue": "Sporthalle Schwanden",
+      "comune": "Glarus Süd",
+      "canton": "GL",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schwanden-gl/polysportcamp-glarus-sued-2027_AHu3jHS",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 315,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Schulhausstrasse 22",
+        "postalCode": "8762"
+      },
+      "geo": {
+        "lat": 46.994278,
+        "lng": 9.074858
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "4e9f9dc65c7764d5907a69b47dc15b14cfeadb8df639d6825ee3a74e5f1b9f72"
+    },
+    {
+      "id": "guidle:ArYYhSk",
+      "title": "Lotto der Schützengesellschaft Lanzenhäusern",
+      "titleByLocale": {
+        "it": "Lotto der Schützengesellschaft Lanzenhäusern",
+        "en": "Lotto der Schützengesellschaft Lanzenhäusern",
+        "de": "Lotto der Schützengesellschaft Lanzenhäusern",
+        "fr": "Lotto der Schützengesellschaft Lanzenhäusern"
+      },
+      "startDate": "2027-10-23",
+      "endDate": "2027-10-24",
+      "startTime": "20:00",
+      "category": "Lotto",
+      "venue": "Gasthof Bühl",
+      "comune": "Schwarzenburg",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schwarzenburg/lotto-der-schuetzengesellschaft-lanzenhaeusern_ArYYhSk",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Thunstrasse 1",
+        "postalCode": "3150"
+      },
+      "geo": {
+        "lat": 46.8183896,
+        "lng": 7.3440258
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "7107e1b0d3f6a19fb1cdb276568a9399b3f114089bbdc5c2e8d773526b31c0d2"
+    },
+    {
+      "id": "guidle:A1eeVWP",
+      "title": "Marine",
+      "titleByLocale": {
+        "it": "Marine",
+        "en": "Marine",
+        "de": "Marine",
+        "fr": "Marine"
+      },
+      "startDate": "2027-11-05",
+      "endDate": "2027-11-05",
+      "startTime": "00:00",
+      "category": "Altri eventi",
+      "venue": "Salle Métropole",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/lausanne/marine_A1eeVWP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 100,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rue des Terreaux 4",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5226985,
+        "lng": 6.6284196
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Songwriterin"
+        },
+        {
+          "name": "NRJ Music Awards"
+        }
+      ],
+      "sourceDescriptionHash": "05c46a1b2373b999b744b00f261a892f637020b7031cdecba6bcdf2a0f44afe7"
+    },
+    {
+      "id": "guidle:A5uX4ng",
+      "title": "Exposition - Charles Vaudroz - Rolle Tourisme",
+      "titleByLocale": {
+        "it": "Exposition - Charles Vaudroz - Rolle Tourisme",
+        "en": "Exposition - Charles Vaudroz - Rolle Tourisme",
+        "de": "Exposition - Charles Vaudroz - Rolle Tourisme",
+        "fr": "Exposition - Charles Vaudroz - Rolle Tourisme"
+      },
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-04",
+      "category": "Altra esposizione (importata)",
+      "comune": "Rolle",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/rolle/exposition-charles-vaudroz-rolle-tourisme_A5uX4ng",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 46.4585794,
+        "lng": 6.3413783
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Ausdrucksformen"
+      },
+      "sourceDescriptionHash": "4f2c6497d05d06e986a750d17a3e2dde9814ad58c03b3e42023dd27d977711db"
+    },
+    {
+      "id": "guidle:A2tTsKS",
+      "title": "Kurs Alphorn (Wochenende) | 24. - 26.09.2027",
+      "titleByLocale": {
+        "it": "Kurs Alphorn (Wochenende) | 24. - 26.09.2027",
+        "en": "Kurs Alphorn (Wochenende) | 24. - 26.09.2027",
+        "de": "Kurs Alphorn (Wochenende) | 24. - 26.09.2027",
+        "fr": "Kurs Alphorn (Wochenende) | 24. - 26.09.2027"
+      },
+      "startDate": "2027-09-24",
+      "endDate": "2027-09-26",
+      "startTime": "10:00",
+      "category": "Altri eventi",
+      "venue": "Hotel Restaurant Rischli",
+      "canton": "LU",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/soerenberg/kurs-alphorn-wochenende-24-26092027_A2tTsKS",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 40,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rischlistrasse 88",
+        "postalCode": "6174"
+      },
+      "geo": {
+        "lat": 46.8292774,
+        "lng": 8.0166838
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "56d26806e7a5fb468e253e4694fe19288e3f8f90202527b0f640aa70e92699f3"
+    },
+    {
+      "id": "guidle:AAdsKL4",
+      "title": "Führung in der Festung Ebersberg",
+      "titleByLocale": {
+        "it": "Führung in der Festung Ebersberg",
+        "en": "Führung in der Festung Ebersberg",
+        "de": "Führung in der Festung Ebersberg",
+        "fr": "Führung in der Festung Ebersberg"
+      },
+      "startDate": "2027-11-06",
+      "endDate": "2027-11-06",
+      "startTime": "14:00",
+      "category": "Storia",
+      "venue": "Festung Ebersberg",
+      "comune": "Berg am Irchel",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/berg-am-irchel/fuehrung-in-der-festung-ebersberg_AAdsKL4",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "8415"
+      },
+      "geo": {
+        "lat": 47.570957,
+        "lng": 8.579817
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3a0c8b566dbd0798b4212dfa62e39b015d6075a5cc0f013b2f72a7c0a8ea3fe9"
+    },
+    {
+      "id": "guidle:A83xQRP",
+      "title": "Sonderabfallmobil",
+      "titleByLocale": {
+        "it": "Sonderabfallmobil",
+        "en": "Sonderabfallmobil",
+        "de": "Sonderabfallmobil",
+        "fr": "Sonderabfallmobil"
+      },
+      "startDate": "2027-12-08",
+      "endDate": "2027-12-08",
+      "startTime": "00:00",
+      "category": "Altri eventi",
+      "venue": "Parkplatz Schulhaus Embri",
+      "comune": "Urdorf",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/urdorf/sonderabfallmobil_A83xQRP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "postalCode": "8902"
+      },
+      "geo": {
+        "lat": 47.3872285,
+        "lng": 8.4246589
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "cabc0a97e0dc1eb425b2cc2cdd39fefc9aa940b016d7cb7e57daf315ff4e3cf4"
+    },
+    {
+      "id": "guidle:Aa72iNL",
+      "title": "Beziehungskosmos - Zwischenzeiten",
+      "titleByLocale": {
+        "it": "Beziehungskosmos - Zwischenzeiten",
+        "en": "Beziehungskosmos - Zwischenzeiten",
+        "de": "Beziehungskosmos - Zwischenzeiten",
+        "fr": "Beziehungskosmos - Zwischenzeiten"
+      },
+      "startDate": "2027-09-23",
+      "endDate": "2027-09-23",
+      "startTime": "20:00",
+      "category": "Podcast",
+      "venue": "Bierhübeli",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/beziehungskosmos-zwischenzeiten_Aa72iNL",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 2,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Neubrückstrasse 43",
+        "postalCode": "3012"
+      },
+      "geo": {
+        "lat": 46.9562568,
+        "lng": 7.4378171
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Beziehungskosmos"
+      },
+      "sourceDescriptionHash": "289c8446dc9722ded74ca63d26f7e999ba394ff7b07b9d8339d0973b0cc044f9"
+    },
+    {
+      "id": "guidle:AVBHUtm",
+      "title": "Harry Potter: La mostra",
+      "titleByLocale": {
+        "it": "Harry Potter: La mostra",
+        "en": "Harry Potter: The Exhibition",
+        "de": "Harry Potter: The Exhibition",
+        "fr": "Harry Potter : L'exposition"
+      },
+      "startDate": "2027-05-10",
+      "endDate": "2027-05-10",
+      "startTime": "13:00",
+      "category": "Altra esposizione",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/akce/ruzne/curych/harry-potter-the-exhibition_AVBHUtm",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 34.6,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.4115042,
+        "lng": 8.5533713
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "19a7d50852c6810c533afb371c2af30a57daac2fbd85d11b407174fe1b4b363f"
+    },
+    {
+      "id": "guidle:A8Dc1Ln",
+      "title": "Ist das Kunst oder kann das weg? Objekte in Liestals öffentlichen Raum",
+      "titleByLocale": {
+        "it": "Ist das Kunst oder kann das weg? Objekte in Liestals öffentlichen Raum",
+        "en": "Ist das Kunst oder kann das weg? Objekte in Liestals öffentlichen Raum",
+        "de": "Ist das Kunst oder kann das weg? Objekte in Liestals öffentlichen Raum",
+        "fr": "Ist das Kunst oder kann das weg? Objekte in Liestals öffentlichen Raum"
+      },
+      "startDate": "2027-10-20",
+      "endDate": "2027-10-20",
+      "startTime": "18:00",
+      "category": "Visita guidata ulteriore museo",
+      "venue": "Liestal Tourismus",
+      "comune": "Liestal",
+      "canton": "BL",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/liestal/ist-das-kunst-oder-kann-das-weg-objekte-in-liestals-oeffentlichen-raum_A8Dc1Ln",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rathausstrasse 30",
+        "postalCode": "4410"
+      },
+      "geo": {
+        "lat": 47.4841967,
+        "lng": 7.7346239
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Franz Kaufmann Schöpfer"
+        },
+        {
+          "name": "Entstehungsgeschichten"
+        }
+      ],
+      "sourceDescriptionHash": "a4f025d04184361d91a579492fdd2edca6b8bcd5cc7a3937cf64162f09565c9a"
+    },
+    {
+      "id": "guidle:Af2xBZw",
+      "title": "6. Thurgauer Bier-Zugfahrt",
+      "titleByLocale": {
+        "it": "6. Thurgauer Bier-Zugfahrt",
+        "en": "6. Thurgauer Bier-Zugfahrt",
+        "de": "6. Thurgauer Bier-Zugfahrt",
+        "fr": "6. Thurgauer Bier-Zugfahrt"
+      },
+      "startDate": "2027-09-04",
+      "endDate": "2027-09-04",
+      "startTime": "10:30",
+      "category": "Degustazione",
+      "venue": "Barfuss Brauerei",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/buerglen-tg/6-thurgauer-bier-zugfahrt_Af2xBZw",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 96,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Industriestrasse 13",
+        "postalCode": "8575"
+      },
+      "geo": {
+        "lat": 47.5496132,
+        "lng": 9.1480242
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c4121b5562b7feb35ea0d5db01e79e1eba0f95a818beae823a03650c3faabc54"
+    },
+    {
+      "id": "guidle:A3sfdAp",
+      "title": "Giornate europee del patrimonio",
+      "titleByLocale": {
+        "it": "Giornate europee del patrimonio",
+        "en": "European Heritage Days",
+        "de": "Europäische Tage des Denkmals",
+        "fr": "Journées européennes du patrimoine"
+      },
+      "startDate": "2027-09-12",
+      "endDate": "2027-09-12",
+      "startTime": "10:00",
+      "category": "Architettura / Design",
+      "venue": "Ballenberg, Freilichtmuseum der Schweiz",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/events/this-that/hofstetten-b-brienz/european-heritage-days_A3sfdAp",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "address": {
+        "street": "Museumsstrasse 100",
+        "postalCode": "3858"
+      },
+      "geo": {
+        "lat": 46.7509031,
+        "lng": 8.077796
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f3121c3294cb0934190d0f1146ede3460afd92370d52b1620fb00ba544b24761"
+    },
+    {
+      "id": "guidle:AhyArB6",
+      "title": "Course: Laser Micromachining",
+      "titleByLocale": {
+        "it": "Course: Laser Micromachining",
+        "en": "Course: Laser Micromachining",
+        "de": "Course: Laser Micromachining",
+        "fr": "Course: Laser Micromachining"
+      },
+      "startDate": "2027-10-25",
+      "endDate": "2027-10-25",
+      "startTime": "09:00",
+      "category": "Altri eventi",
+      "venue": "EMPA Dübendorf",
+      "comune": "Dübendorf",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/duebendorf/course-laser-micromachining_AhyArB6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 483,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Ueberlandstrasse 129",
+        "postalCode": "8600"
+      },
+      "geo": {
+        "lat": 47.4022425,
+        "lng": 8.6120343
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "648d282c02131c71a2483c0dc8b61a78b0e20ed9d393e4a5757227bf8c4a7ccf"
+    },
+    {
+      "id": "guidle:A7GdQLT",
+      "title": "20th Anniversary Tour 2027",
+      "titleByLocale": {
+        "it": "20th Anniversary Tour 2027",
+        "en": "20th Anniversary Tour 2027",
+        "de": "20th Anniversary Tour 2027",
+        "fr": "20th Anniversary Tour 2027"
+      },
+      "startDate": "2027-09-26",
+      "endDate": "2027-09-26",
+      "startTime": "19:00",
+      "category": "Altri eventi",
+      "venue": "Plaza Klub",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/20th-anniversary-tour-2027_A7GdQLT",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 48,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Badenerstrasse 109",
+        "postalCode": "8004"
+      },
+      "geo": {
+        "lat": 47.3740855,
+        "lng": 8.5246346
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5dc9ce5c6900421c39296bbfcf74b70bc0eeb0669a0f51c309438b0981296614"
+    },
+    {
+      "id": "guidle:AQ2XTAi",
+      "title": "Jurapark Gravel Vibes",
+      "titleByLocale": {
+        "it": "Jurapark Gravel Vibes",
+        "en": "Jurapark Gravel Vibes",
+        "de": "Jurapark Gravel Vibes",
+        "fr": "Jurapark Gravel Vibes"
+      },
+      "startDate": "2027-08-28",
+      "endDate": "2027-08-28",
+      "startTime": "00:00",
+      "category": "Bicicletta",
+      "venue": "Oberstufenschulhaus Blauen",
+      "comune": "Laufenburg",
+      "canton": "AG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/laufenburg/jurapark-gravel-vibes_AQ2XTAi",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Bannweg 2",
+        "postalCode": "5080"
+      },
+      "geo": {
+        "lat": 47.5524,
+        "lng": 8.057158
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9a156a40af9ef177bb745d70ebb16a9fcc920a08527489cfc9e190174e471703"
+    },
+    {
+      "id": "guidle:ANPjpPx",
+      "title": "Tagesworkshop: Sensorik, Nervensystem und Selbstregulation bei ADHS und Autismus",
+      "titleByLocale": {
+        "it": "Tagesworkshop: Sensorik, Nervensystem und Selbstregulation bei ADHS und Autismus",
+        "en": "Tagesworkshop: Sensorik, Nervensystem und Selbstregulation bei ADHS und Autismus",
+        "de": "Tagesworkshop: Sensorik, Nervensystem und Selbstregulation bei ADHS und Autismus",
+        "fr": "Tagesworkshop: Sensorik, Nervensystem und Selbstregulation bei ADHS und Autismus"
+      },
+      "startDate": "2027-11-13",
+      "endDate": "2027-11-13",
+      "startTime": "09:00",
+      "category": "Sostegno per le donne",
+      "venue": "Zentrum Karl der Grosse",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/tagesworkshop-sensorik-nervensystem-und-selbstregulation-bei-adhs-und-autismus_ANPjpPx",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 210,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Kirchgasse 14",
+        "postalCode": "8001"
+      },
+      "geo": {
+        "lat": 47.369758,
+        "lng": 8.5446454
+      },
+      "recurring": false,
+      "performer": {
+        "name": "ADHS"
+      },
+      "sourceDescriptionHash": "a2962d5ee6bb09002b8b5073cbb16a32011ad9b6b8ed9917428cc8dcac8371d5"
+    },
+    {
+      "id": "guidle:Awp8qhc",
+      "title": "Wickel & Co.",
+      "titleByLocale": {
+        "it": "Wickel & Co.",
+        "en": "Wickel & Co.",
+        "de": "Wickel & Co.",
+        "fr": "Wickel & Co."
+      },
+      "startDate": "2027-11-04",
+      "endDate": "2027-11-04",
+      "startTime": "18:00",
+      "category": "Altri eventi",
+      "venue": "Petra Klenner",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/oey/wickel-und-co_Awp8qhc",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 45,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Haltenfure 6",
+        "postalCode": "3753"
+      },
+      "geo": {
+        "lat": 46.65701833372264,
+        "lng": 7.578582926319899
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "99906e2abcde916d2c7d1d0687f765b0c2de360cc8d660d42feede5c27e7c101"
+    },
+    {
+      "id": "guidle:AvNNh4K",
+      "title": "Kräuterkurs \"Destillieren mit Kräutern\" im Blockhaus",
+      "titleByLocale": {
+        "it": "Kräuterkurs \"Destillieren mit Kräutern\" im Blockhaus",
+        "en": "Kräuterkurs \"Destillieren mit Kräutern\" im Blockhaus",
+        "de": "Kräuterkurs \"Destillieren mit Kräutern\" im Blockhaus",
+        "fr": "Kräuterkurs \"Destillieren mit Kräutern\" im Blockhaus"
+      },
+      "startDate": "2027-09-02",
+      "endDate": "2027-09-02",
+      "startTime": "13:00",
+      "category": "Altri eventi",
+      "venue": "Petra Klenner",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/oey/kraeuterkurs-destillieren-mit-kraeutern-im-blockhaus_AvNNh4K",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 120,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Haltenfure 6",
+        "postalCode": "3753"
+      },
+      "geo": {
+        "lat": 46.65701833372264,
+        "lng": 7.578582926319899
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d840f8298852e92833fb1889f623d3ea1dc343dd1687d432029153ea2011f42e"
+    },
+    {
+      "id": "guidle:A2CK9gu",
+      "title": "Kräuterkurs \"Kraft der Wurzeln im Herbst richtig nutzen\" im Blockhaus",
+      "titleByLocale": {
+        "it": "Kräuterkurs \"Kraft der Wurzeln im Herbst richtig nutzen\" im Blockhaus",
+        "en": "Kräuterkurs \"Kraft der Wurzeln im Herbst richtig nutzen\" im Blockhaus",
+        "de": "Kräuterkurs \"Kraft der Wurzeln im Herbst richtig nutzen\" im Blockhaus",
+        "fr": "Kräuterkurs \"Kraft der Wurzeln im Herbst richtig nutzen\" im Blockhaus"
+      },
+      "startDate": "2027-10-07",
+      "endDate": "2027-10-07",
+      "startTime": "16:00",
+      "category": "Altri eventi",
+      "venue": "Petra Klenner",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/oey/kraeuterkurs-kraft-der-wurzeln-im-herbst-richtig-nutzen-im-blockhaus_A2CK9gu",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 90,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Haltenfure 6",
+        "postalCode": "3753"
+      },
+      "geo": {
+        "lat": 46.65701833372264,
+        "lng": 7.578582926319899
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d840f8298852e92833fb1889f623d3ea1dc343dd1687d432029153ea2011f42e"
+    },
+    {
+      "id": "guidle:A5tcn5i",
+      "title": "Garou",
+      "titleByLocale": {
+        "it": "Garou",
+        "en": "Garou",
+        "de": "Garou",
+        "fr": "Garou"
+      },
+      "startDate": "2027-11-18",
+      "endDate": "2027-11-18",
+      "startTime": "20:30",
+      "category": "Altri eventi",
+      "venue": "Théâtre du Martolet",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/st-maurice/garou_A5tcn5i",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "availability": "https://schema.org/OutOfStock",
+        "validFrom": "2026-09-28T07:07:29+02:00",
+        "url": "https://infomaniak.events/fr-ch/concerts/garou/2ed9d621-a869-46f2-8273-9c96265eb90a/events/400346",
+        "amount": 69,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "booking-page"
+      },
+      "address": {
+        "street": "Rue Charles-Emmanuel de Rivaz",
+        "postalCode": "1890"
+      },
+      "geo": {
+        "lat": 46.2177797,
+        "lng": 7.0030302
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "56098318921a2cc960c4ad9f15f297b6d5aad415a362e9b3d6a875e7f316c1a9"
+    },
+    {
+      "id": "guidle:AL7qhJE",
+      "title": "Leistungsträgersitzung und Round-Table",
+      "titleByLocale": {
+        "it": "Leistungsträgersitzung und Round-Table",
+        "en": "Round-Table",
+        "de": "Leistungsträgersitzung und Round-Table",
+        "fr": "Round-Table"
+      },
+      "startDate": "2027-10-14",
+      "endDate": "2027-10-14",
+      "startTime": "19:00",
+      "category": "Altri eventi",
+      "venue": "Burgerstube Unterbäch",
+      "comune": "Unterbäch",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/unterbaech-vs/round-table_AL7qhJE",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Dorfstrasse 35",
+        "postalCode": "3944"
+      },
+      "geo": {
+        "lat": 46.2839363,
+        "lng": 7.8012962
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "bd9dc3b85b0c346bee94d430afddd09ff8790772c7f5308f7ce51024d3ca205c"
+    },
+    {
+      "id": "guidle:A34vJAF",
+      "title": "Kulinarischer Streifzug ins Herz des Weinlands",
+      "titleByLocale": {
+        "it": "Kulinarischer Streifzug ins Herz des Weinlands",
+        "en": "Kulinarischer Streifzug ins Herz des Weinlands",
+        "de": "Kulinarischer Streifzug ins Herz des Weinlands",
+        "fr": "Kulinarischer Streifzug ins Herz des Weinlands"
+      },
+      "startDate": "2027-09-05",
+      "endDate": "2027-09-05",
+      "startTime": "11:00",
+      "category": "Altri eventi",
+      "venue": "Bushaltestelle Hettlingen, Dorf",
+      "comune": "Hettlingen",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/hettlingen/kulinarischer-streifzug-ins-herz-des-weinlands_A34vJAF",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 40,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "8442"
+      },
+      "geo": {
+        "lat": 47.5464124,
+        "lng": 8.7112097
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5545f860840907916078f3014f3a83fde57ba0a440e34d366741a50e104ab82e"
+    },
+    {
+      "id": "guidle:ArPDB85",
+      "title": "WHAT CHAMPIONS DO DIFFERENTLY 2027",
+      "titleByLocale": {
+        "it": "WHAT CHAMPIONS DO DIFFERENTLY 2027",
+        "en": "WHAT CHAMPIONS DO DIFFERENTLY 2027",
+        "de": "WHAT CHAMPIONS DO DIFFERENTLY 2027",
+        "fr": "WHAT CHAMPIONS DO DIFFERENTLY 2027"
+      },
+      "startDate": "2027-09-29",
+      "endDate": "2027-09-29",
+      "startTime": "09:00",
+      "category": "Altri eventi",
+      "venue": "THE HALL",
+      "comune": "Dübendorf",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/duebendorf/what-champions-do-differently-2027_ArPDB85",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 852.9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Hoffnigstrasse 1",
+        "postalCode": "8600"
+      },
+      "geo": {
+        "lat": 47.3957944,
+        "lng": 8.5979351
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "What Champions Do Differently"
+        },
+        {
+          "name": "Olympiasiegern"
+        },
+        {
+          "name": "Weltmeisterinnen"
+        },
+        {
+          "name": "Spitzencoaches"
+        }
+      ],
+      "sourceDescriptionHash": "f32b5c28d6ffdfbfb5a120bbdaee32f5a27b2a9d73dd657216f481db58bfe350"
+    },
+    {
+      "id": "guidle:AiMBqci",
+      "title": "Biodiversitätsmuster der Moose in der Schweiz",
+      "titleByLocale": {
+        "it": "Biodiversitätsmuster der Moose in der Schweiz",
+        "en": "Biodiversitätsmuster der Moose in der Schweiz",
+        "de": "Biodiversitätsmuster der Moose in der Schweiz",
+        "fr": "Biodiversitätsmuster der Moose in der Schweiz"
+      },
+      "startDate": "2027-11-11",
+      "endDate": "2027-11-11",
+      "startTime": "18:00",
+      "category": "Visita guidata ulteriore museo",
+      "venue": "Botanischer Garten der Universität",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/biodiversitaetsmuster-der-moose-in-der-schweiz_AiMBqci",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Zollikerstrasse 107",
+        "postalCode": "8008"
+      },
+      "geo": {
+        "lat": 47.3589251,
+        "lng": 8.5600613
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "a52107c046a259098382a739632e3a9abff2bb0648e71f0cf0a63a4aecdec018"
+    },
+    {
+      "id": "guidle:AQPkcqV",
+      "title": "What the Heck: Einheimische Sträucher und ihre Früchte",
+      "titleByLocale": {
+        "it": "What the Heck: Einheimische Sträucher und ihre Früchte",
+        "en": "What the Heck: Einheimische Sträucher und ihre Früchte",
+        "de": "What the Heck: Einheimische Sträucher und ihre Früchte",
+        "fr": "What the Heck: Einheimische Sträucher und ihre Früchte"
+      },
+      "startDate": "2027-08-26",
+      "endDate": "2027-08-26",
+      "startTime": "18:00",
+      "category": "Visita guidata ulteriore museo",
+      "venue": "Botanischer Garten der Universität",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/what-the-heck-einheimische-straeucher-und-ihre-fruechte_AQPkcqV",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Zollikerstrasse 107",
+        "postalCode": "8008"
+      },
+      "geo": {
+        "lat": 47.3589251,
+        "lng": 8.5600613
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fd1f8e7a56c51b98d7b6126223cc063291743fc85621ea55080e409e47ef0891"
+    },
+    {
+      "id": "guidle:AkrufLv",
+      "title": "Ausrichtung: Bergseite",
+      "titleByLocale": {
+        "it": "Ausrichtung: Bergseite",
+        "en": "\"Face Montagne\" Exhibition",
+        "de": "Ausrichtung: Bergseite",
+        "fr": "Exposition Face Montagne"
+      },
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "category": "Altra esposizione (importata)",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/les-avants/exposition-face-montagne_AkrufLv",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "geo": {
+        "lat": 46.4538234,
+        "lng": 6.9439297
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3e69312f2837ccfe2e1773ff817ca411218d9330fc1aecd5d2c50b643e32be05"
+    },
+    {
+      "id": "guidle:AtjG4v6",
+      "title": "SPUREN",
+      "titleByLocale": {
+        "it": "SPUREN",
+        "en": "SPUREN",
+        "de": "SPUREN",
+        "fr": "SPUREN"
+      },
+      "startDate": "2027-03-22",
+      "endDate": "2027-03-22",
+      "startTime": "09:00",
+      "category": "Altra esposizione (importata)",
+      "comune": "Zernez",
+      "canton": "GR",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zernez/spuren_AtjG4v6",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.6639362,
+        "lng": 10.2120915
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3566eda7a03782e9eb86a622701e4161f1bd34b862e136b5138ff20ee924171f"
+    },
+    {
+      "id": "guidle:AcNdUG1",
+      "title": "Paysannes, on vous aime ! Ausstellung im Musée Eugène Burnand",
+      "titleByLocale": {
+        "it": "Paysannes, on vous aime ! Ausstellung im Musée Eugène Burnand",
+        "en": "Paysannes, on vous aime ! Exhibition at the Musée Eugène Burnand",
+        "de": "Paysannes, on vous aime ! Ausstellung im Musée Eugène Burnand",
+        "fr": "Paysannes, on vous aime ! Exposition au Musée Eugène Burnand"
+      },
+      "startDate": "2027-01-06",
+      "endDate": "2027-01-06",
+      "startTime": "14:00",
+      "category": "Etnologia",
+      "comune": "Moudon",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/moudon/paysannes-on-vous-aime-exhibition-at-the-musee-eugene-burnand_AcNdUG1",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 4,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 46.6696081,
+        "lng": 6.792881
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Quiz"
+        },
+        {
+          "name": "Spielen"
+        }
+      ],
+      "sourceDescriptionHash": "7e526ff8a9881819113eaba19688c95ea66f178af96a1baeea4d6bc3e62a0d65"
+    },
+    {
+      "id": "guidle:AiJjnqP",
+      "title": "Fundstätte Pop-Up Store, Vintage & Design",
+      "titleByLocale": {
+        "it": "Fundstätte Pop-Up Store, Vintage & Design",
+        "en": "Fundstätte Pop-Up Store, Vintage & Design",
+        "de": "Fundstätte Pop-Up Store, Vintage & Design",
+        "fr": "Fundstätte Pop-Up Store, Vintage & Design"
+      },
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "startTime": "11:00",
+      "category": "Architettura / Design",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/st-gallen/fundstaette-pop-up-store-vintage-und-design_AiJjnqP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.4251079,
+        "lng": 9.3748362
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4c6b5036e24da280cb8b7cfbfdd017f770757618b5dd1ef68a94a0b0deb1ea54"
+    },
+    {
+      "id": "guidle:ANu4XF9",
+      "title": "Handwerk mit Zukunft. Bauen mit Geschichte.",
+      "titleByLocale": {
+        "it": "Handwerk mit Zukunft. Bauen mit Geschichte.",
+        "en": "Handwerk mit Zukunft. Bauen mit Geschichte.",
+        "de": "Handwerk mit Zukunft. Bauen mit Geschichte.",
+        "fr": "Handwerk mit Zukunft. Bauen mit Geschichte."
+      },
+      "startDate": "2027-09-09",
+      "endDate": "2027-09-09",
+      "startTime": "20:00",
+      "category": "Architettura / Design",
+      "venue": "Kulturraum Ermitage",
+      "comune": "Beckenried",
+      "canton": "NW",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/beckenried/handwerk-mit-zukunft-bauen-mit-geschichte_ANu4XF9",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Dorfstrasse 30",
+        "postalCode": "6375"
+      },
+      "geo": {
+        "lat": 46.9702947,
+        "lng": 8.4683737
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4c46d63dcb6e11a10dadfef53413806c2c6f8105bb48c5991f712160216beb5b"
+    },
+    {
+      "id": "guidle:A7YSk43",
+      "title": "«Versorgt. Verdingt. Vergessen?»",
+      "titleByLocale": {
+        "it": "«Versorgt. Verdingt. Vergessen?»",
+        "en": "«Versorgt. Verdingt. Vergessen?»",
+        "de": "«Versorgt. Verdingt. Vergessen?»",
+        "fr": "«Versorgt. Verdingt. Vergessen?»"
+      },
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-27",
+      "startTime": "11:00",
+      "category": "Uomo / Società",
+      "canton": "SH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/schaffhausen/versorgt-verdingt-vergessen_A7YSk43",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.6948899,
+        "lng": 8.6354817
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0ee31e6f9722fef58daf9ca839abeb959562cdf1042d8f2eb29ac1ac7426069a"
+    },
+    {
+      "id": "guidle:AFvALqA",
+      "title": "Generationenkurs Klangspiel",
+      "titleByLocale": {
+        "it": "Generationenkurs Klangspiel",
+        "en": "Generationenkurs Klangspiel",
+        "de": "Generationenkurs Klangspiel",
+        "fr": "Generationenkurs Klangspiel"
+      },
+      "startDate": "2027-10-14",
+      "endDate": "2027-10-14",
+      "startTime": "09:00",
+      "category": "Arte di forgiatura",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/museen/museumskalender/mensch-gesellschaft/alt-st-johann/generationenkurs-klangspiel-i-271004_AFvALqA",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 245,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.1934509,
+        "lng": 9.2790134
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "1af1c51454d3680039ecdbe2f13a5db3b6e98b04f955848343ac831bf3a63833"
+    },
+    {
+      "id": "guidle:AcqVkcU",
+      "title": "Feuervermessingen",
+      "titleByLocale": {
+        "it": "Feuervermessingen",
+        "en": "Feuervermessingen",
+        "de": "Feuervermessingen",
+        "fr": "Feuervermessingen"
+      },
+      "startDate": "2027-11-05",
+      "endDate": "2027-11-05",
+      "startTime": "09:00",
+      "category": "Arte di forgiatura",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/museen/museumskalender/mensch-gesellschaft/alt-st-johann/feuervermessingen-i-271104_AcqVkcU",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 330,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.1934509,
+        "lng": 9.2790134
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "7c5cbde7738dcd7b4d49411c7059a90a634e2723502207e4ff3be3304c0468a2"
+    },
+    {
+      "id": "guidle:AMsbV37",
+      "title": "Chüeligurt ziselieren",
+      "titleByLocale": {
+        "it": "Chüeligurt ziselieren",
+        "en": "Chüeligurt ziselieren",
+        "de": "Chüeligurt ziselieren",
+        "fr": "Chüeligurt ziselieren"
+      },
+      "startDate": "2027-11-13",
+      "endDate": "2027-11-13",
+      "startTime": "10:00",
+      "category": "Artigianato",
+      "canton": "SG",
+      "url": "https://www.guidle.com/it/museen/museumskalender/mensch-gesellschaft/alt-st-johann/chueeligurt-ziselieren-i-271106_AMsbV37",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 210,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "geo": {
+        "lat": 47.1934509,
+        "lng": 9.2790134
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "dcfda4567cd35cc71cfdd900262c51396f65c3b18c19e8e5a03f3f0f242e02ff"
+    },
+    {
+      "id": "guidle:AFWiLnD",
+      "title": "Einwohnergemeindeversammlung 13. Dezember 2027",
+      "titleByLocale": {
+        "it": "Einwohnergemeindeversammlung 13. Dezember 2027",
+        "en": "Einwohnergemeindeversammlung 13. Dezember 2027",
+        "de": "Einwohnergemeindeversammlung 13. Dezember 2027",
+        "fr": "Einwohnergemeindeversammlung 13. Dezember 2027"
+      },
+      "startDate": "2027-12-13",
+      "endDate": "2027-12-13",
+      "startTime": "19:00",
+      "category": "Altre comunità civile",
+      "venue": "Lorzensaal Cham",
+      "comune": "Cham",
+      "canton": "ZG",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/cham/einwohnergemeindeversammlung-13-dezember-2027_AFWiLnD",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": null,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "address": {
+        "street": "Dorfplatz 3",
+        "postalCode": "6330"
+      },
+      "geo": {
+        "lat": 47.1807417,
+        "lng": 8.4594419
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "629c4c0bb8034ccd50d87c4e60525d54c8f6058b9c0252fcc89b2c52da7f7663"
+    },
+    {
+      "id": "guidle:ALbCih2",
+      "title": "Jahresschlussessen Wandergruppe",
+      "titleByLocale": {
+        "it": "Jahresschlussessen Wandergruppe",
+        "en": "Jahresschlussessen Wandergruppe",
+        "de": "Jahresschlussessen Wandergruppe",
+        "fr": "Jahresschlussessen Wandergruppe"
+      },
+      "startDate": "2027-12-08",
+      "endDate": "2027-12-08",
+      "startTime": "18:00",
+      "category": "Comunione",
+      "comune": "Uitikon",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/suche/uitikon-waldegg/jahresschlussessen-wandergruppe_ALbCih2",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "geo": {
+        "lat": 47.3704125,
+        "lng": 8.4541104
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f2abff192390551b8ada44066448d254b4b2c7f414992ee1c4e0c9f6055b29bd"
+    },
+    {
+      "id": "guidle:ADjLUjr",
+      "title": "MONKEY TOWN",
+      "titleByLocale": {
+        "it": "MONKEY TOWN",
+        "en": "MONKEY TOWN",
+        "de": "MONKEY TOWN",
+        "fr": "MONKEY TOWN"
+      },
+      "startDate": "2027-12-12",
+      "endDate": "2027-12-12",
+      "startTime": "20:30",
+      "category": "Altri eventi",
+      "venue": "Queen Kong Club",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/neuchatel/monkey-town_ADjLUjr",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Quai Philippe-Godet 20",
+        "postalCode": "2000"
+      },
+      "geo": {
+        "lat": 46.9892306,
+        "lng": 6.9218011
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "47b544cfc4a818d92cb9a09ee432d3a7f12c4e72c985762c20595fce419a0934"
+    },
+    {
+      "id": "guidle:AuHT5Lq",
+      "title": "ENGEL - Schwarzenberger Figuren",
+      "titleByLocale": {
+        "it": "ENGEL - Schwarzenberger Figuren",
+        "en": "ENGEL - Schwarzenberger Figuren",
+        "de": "ENGEL - Schwarzenberger Figuren",
+        "fr": "ENGEL - Figurines de Schwarzenberg"
+      },
+      "startDate": "2027-11-20",
+      "endDate": "2027-11-21",
+      "startTime": "09:00",
+      "category": "Altri eventi",
+      "venue": "Textilverein Rosengang",
+      "canton": "VS",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/muenster-vs/engel-schwarzenberger-figuren_AuHT5Lq",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 40,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "postalCode": "3985"
+      },
+      "geo": {
+        "lat": 46.3178596,
+        "lng": 7.9874389
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "dd116f3366198a152f79a850be313402395f8f6897c807aa76e1b47e9e3087a3"
+    },
+    {
+      "id": "guidle:AaDjA6s",
+      "title": "Amadeus - 4",
+      "titleByLocale": {
+        "it": "Amadeus - 4",
+        "en": "Amadeus - 4",
+        "de": "Amadeus - 4",
+        "fr": "Amadeus - 4"
+      },
+      "startDate": "2027-10-19",
+      "endDate": "2027-10-19",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Salle Métropole",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/lausanne/amadeus-4_AaDjA6s",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 100,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rue des Terreaux 4",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5226985,
+        "lng": 6.6284196
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Fresko"
+        },
+        {
+          "name": "Schauspielern"
+        },
+        {
+          "name": "Opernsängern"
+        }
+      ],
+      "sourceDescriptionHash": "60730ff250bcecc4e20f2d123fdcfe0e1b5f3acad778309118eb5f773c1fe8f7"
+    },
+    {
+      "id": "guidle:ApNBSVT",
+      "title": "Amadeus - 1",
+      "titleByLocale": {
+        "it": "Amadeus - 1",
+        "en": "Amadeus - 1",
+        "de": "Amadeus - 1",
+        "fr": "Amadeus - 1"
+      },
+      "startDate": "2027-10-15",
+      "endDate": "2027-10-15",
+      "startTime": "00:00",
+      "category": "Altri eventi",
+      "venue": "Salle Métropole",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/lausanne/amadeus-1_ApNBSVT",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 100,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rue des Terreaux 4",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5226985,
+        "lng": 6.6284196
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Schauspielern"
+        },
+        {
+          "name": "Opernsängern"
+        },
+        {
+          "name": "Musikern"
+        }
+      ],
+      "sourceDescriptionHash": "2ba950231f618393d4aa1f0e08527eddfbdb9714696a6499b0941fbe47d2218a"
+    },
+    {
+      "id": "guidle:A6wmsbh",
+      "title": "Amadeus - 5",
+      "titleByLocale": {
+        "it": "Amadeus - 5",
+        "en": "Amadeus - 5",
+        "de": "Amadeus - 5",
+        "fr": "Amadeus - 5"
+      },
+      "startDate": "2027-10-20",
+      "endDate": "2027-10-20",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Salle Métropole",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/lausanne/amadeus-5_A6wmsbh",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 100,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rue des Terreaux 4",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5226985,
+        "lng": 6.6284196
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "f3ee285fb8f2618190483f857d354504d1100ca1523c437c0935328a4c19e5e3"
+    },
+    {
+      "id": "guidle:A2MYayW",
+      "title": "Amadeus - 2",
+      "titleByLocale": {
+        "it": "Amadeus - 2",
+        "en": "Amadeus - 2",
+        "de": "Amadeus - 2",
+        "fr": "Amadeus - 2"
+      },
+      "startDate": "2027-10-16",
+      "endDate": "2027-10-16",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Salle Métropole",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/events/this-that/lausanne/amadeus-2_A2MYayW",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 100,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rue des Terreaux 4",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5226985,
+        "lng": 6.6284196
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Produktion"
+        },
+        {
+          "name": "Schauspielern"
+        },
+        {
+          "name": "Opernsängern"
+        }
+      ],
+      "sourceDescriptionHash": "c90d601993373d84b1836050a76cc5cbb1e50875e388696df782a901e1907e1b"
+    },
+    {
+      "id": "guidle:A6wK1KK",
+      "title": "Amadeus - 3",
+      "titleByLocale": {
+        "it": "Amadeus - 3",
+        "en": "Amadeus - 3",
+        "de": "Amadeus - 3",
+        "fr": "Amadeus - 3"
+      },
+      "startDate": "2027-10-17",
+      "endDate": "2027-10-17",
+      "startTime": "20:00",
+      "category": "Altri eventi",
+      "venue": "Salle Métropole",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/evenements/ceci-cela/lausanne/amadeus-3_A6wK1KK",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 100,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Rue des Terreaux 4",
+        "postalCode": "1003"
+      },
+      "geo": {
+        "lat": 46.5226985,
+        "lng": 6.6284196
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Fresko"
+        },
+        {
+          "name": "Schauspielern"
+        },
+        {
+          "name": "Opernsängern"
+        },
+        {
+          "name": "Live-Musikern"
+        }
+      ],
+      "sourceDescriptionHash": "69595e3eef968b957b12a5b393cbf331003fae2b4a85938d22adfbcf037434ac"
+    },
+    {
+      "id": "guidle:Aqw8Y49",
+      "title": "Mercato dei tartufi di Bonvillars",
+      "titleByLocale": {
+        "it": "Mercato dei tartufi di Bonvillars",
+        "en": "Bonvillars Truffle Market",
+        "de": "Trüffelmarkt in Bonvillars",
+        "fr": "Marché aux Truffes de Bonvillars"
+      },
+      "startDate": "2027-10-30",
+      "endDate": "2027-10-30",
+      "startTime": "09:00",
+      "category": "Mercato",
+      "venue": "La Sauvageraie",
+      "comune": "Bonvillars",
+      "canton": "VD",
+      "url": "https://www.guidle.com/it/eventos/isso-e-aquilo/bonvillars/mercado-de-trufas-de-bonvillars_Aqw8Y49",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "La Cour de Bonvillars",
+        "postalCode": "1427"
+      },
+      "geo": {
+        "lat": 46.8373108,
+        "lng": 6.6671083
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ab2e3e6738e6de56690fdbfd8b9bb1a9bc764a39bc49ff4de45154292ad8647f"
+    },
+    {
+      "id": "guidle:As67bEw",
+      "title": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings",
+      "titleByLocale": {
+        "it": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings",
+        "en": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings",
+        "de": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings",
+        "fr": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings"
+      },
+      "startDate": "2027-10-22",
+      "endDate": "2027-10-22",
+      "startTime": "19:30",
+      "category": "Altri eventi",
+      "venue": "Hotel Spirgarten",
+      "canton": "ZH",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/zuerich/voice-passion-more-songs-from-outlander-got-und-the-lord-of-the-rings_As67bEw",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 45.9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Lindenplatz 5",
+        "postalCode": "8048"
+      },
+      "geo": {
+        "lat": 47.3873936,
+        "lng": 8.4854155
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Videoprojektionen"
+      },
+      "sourceDescriptionHash": "02a656f4127a5f7cc564f2c84fbcf0a0385dbd8196cc7144df8530bdc5e8350e"
+    },
+    {
+      "id": "guidle:ACRbf5A",
+      "title": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings",
+      "titleByLocale": {
+        "it": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings",
+        "en": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings",
+        "de": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings",
+        "fr": "Voice Passion - More Songs from Outlander, GoT & The Lord of the Rings"
+      },
+      "startDate": "2027-10-29",
+      "endDate": "2027-10-29",
+      "startTime": "19:30",
+      "category": "Altri eventi",
+      "venue": "Casino Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.guidle.com/it/veranstaltungen/dies-das/bern/voice-passion-more-songs-from-outlander-got-und-the-lord-of-the-rings_ACRbf5A",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "price": {
+        "amount": 45.9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "guidle",
+        "priceField": "price-accordion"
+      },
+      "address": {
+        "street": "Casinoplatz 1",
+        "postalCode": "3011"
+      },
+      "geo": {
+        "lat": 46.9469477,
+        "lng": 7.4482397
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Videoprojektionen"
+      },
+      "sourceDescriptionHash": "02a656f4127a5f7cc564f2c84fbcf0a0385dbd8196cc7144df8530bdc5e8350e"
+    },
+    {
+      "id": "guidle:Aum1dtV",
+      "title": "Kafi Sch(w)atz",
+      "titleByLocale": {
+        "it": "Kafi Sch(w)atz",
+        "en": "Kafi Sch(w)atz",
+        "de": "Kafi Sch(w)atz",
+        "fr": "Kafi Sch(w)atz"
+      },
+      "startDate": "2027-12-14",
+      "endDate": "2027-12-14",
+      "startTime": "14:00",
+      "category": "Cristianesimo in generale",
+      "venue": "Evang.-ref. Kirchgemeindehaus",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/weinfelden/kafi-schwatz_Aum1dtV",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 8",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5683557,
+        "lng": 9.11188
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e"
+    },
+    {
+      "id": "guidle:A8HydKP",
+      "title": "Kafi Sch(w)atz",
+      "titleByLocale": {
+        "it": "Kafi Sch(w)atz",
+        "en": "Kafi Sch(w)atz",
+        "de": "Kafi Sch(w)atz",
+        "fr": "Kafi Sch(w)atz"
+      },
+      "startDate": "2027-09-21",
+      "endDate": "2027-09-21",
+      "startTime": "14:00",
+      "category": "Cristianesimo in generale",
+      "venue": "Evang.-ref. Kirchgemeindehaus",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/weinfelden/kafi-schwatz_A8HydKP",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 8",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5683557,
+        "lng": 9.11188
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e"
+    },
+    {
+      "id": "guidle:AcNH4M1",
+      "title": "Kafi Sch(w)atz",
+      "titleByLocale": {
+        "it": "Kafi Sch(w)atz",
+        "en": "Kafi Sch(w)atz",
+        "de": "Kafi Sch(w)atz",
+        "fr": "Kafi Sch(w)atz"
+      },
+      "startDate": "2027-11-16",
+      "endDate": "2027-11-16",
+      "startTime": "14:00",
+      "category": "Cristianesimo in generale",
+      "venue": "Evang.-ref. Kirchgemeindehaus",
+      "comune": "Weinfelden",
+      "canton": "TG",
+      "url": "https://www.guidle.com/it/veranstaltungen/koerper-geist/weinfelden/kafi-schwatz_AcNH4M1",
+      "sourceKey": "guidle",
+      "sourceName": "Guidle",
+      "address": {
+        "street": "Kirchgasse 8",
+        "postalCode": "8570"
+      },
+      "geo": {
+        "lat": 47.5683557,
+        "lng": 9.11188
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "16cf879cd187d580eb44e121a62cc71f74d74fa8f2eb4fd097fc55adc0c6526e"
     }
   ]
 }

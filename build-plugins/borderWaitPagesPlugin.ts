@@ -193,7 +193,18 @@ function compactBorderTitlePart(value: string, maxChars: number): string {
 export function buildBorderWaitLeafTitle(
   locale: BorderWaitLocale,
   crossingDisplay: string,
+  hasWebcam = false,
 ): string {
+  if (hasWebcam && crossingDisplay === BORDER_CROSSING_DISPLAY['chiasso-brogeda']) {
+    const chiassoWebcamTitles: Record<BorderWaitLocale, string> = {
+      it: 'Traffico dogana Chiasso Brogeda: webcam e attesa',
+      en: 'Chiasso border traffic: webcam and wait time',
+      de: 'Stau Chiasso Grenze: Webcam und Wartezeit',
+      fr: 'Trafic douane Chiasso : webcam et attente',
+    };
+    return chiassoWebcamTitles[locale];
+  }
+
   const { corridor, route } = crossingTitleParts(crossingDisplay);
   const place = route ? `${route} — ${corridor}` : corridor;
   const candidatesByLocale: Record<BorderWaitLocale, string[]> = {
@@ -2339,7 +2350,7 @@ function renderLeafPage(inp: LeafInputs): string {
   // represented by the /oggi/ (or localized equivalent) route, while a
   // corridor can contain several distinct crossings whose labels share the
   // same prefix (for example the three Basel–Weil am Rhein roads).
-  const titleH1 = buildBorderWaitLeafTitle(locale, crossingDisplay);
+  const titleH1 = buildBorderWaitLeafTitle(locale, crossingDisplay, Boolean(reg?.webcams?.length));
   // The route-aware headline can use the full 66-character cap; route it
   // through buildTitleWithBrand so the brand drops rather than overflowing.
   const title = buildTitleWithBrand(titleH1);

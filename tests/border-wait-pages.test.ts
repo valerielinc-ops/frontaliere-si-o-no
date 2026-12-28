@@ -357,6 +357,31 @@ describe('borderWaitPagesPlugin — page generation', () => {
     expect(alphaCorridorTitle).not.toBe(betaCorridorTitle);
   });
 
+  it('uses the Chiasso webcam title only for a leaf that has a webcam', () => {
+    const expected: Record<(typeof BORDER_WAIT_LOCALES)[number], string> = {
+      it: 'Traffico dogana Chiasso Brogeda: webcam e attesa',
+      en: 'Chiasso border traffic: webcam and wait time',
+      de: 'Stau Chiasso Grenze: Webcam und Wartezeit',
+      fr: 'Trafic douane Chiasso : webcam et attente',
+    };
+    const crossingDisplay = BORDER_CROSSING_DISPLAY['chiasso-brogeda'];
+
+    for (const locale of BORDER_WAIT_LOCALES) {
+      const title = buildBorderWaitLeafTitle(locale, crossingDisplay, true);
+      expect(title).toBe(expected[locale]);
+      expect([...title].length).toBeLessThanOrEqual(66);
+      expect(buildBorderWaitLeafTitle(locale, crossingDisplay)).not.toBe(expected[locale]);
+
+      const renderedChiassoTitle = pages[buildOggiPath(locale, 'chiasso-brogeda')]
+        .match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '';
+      expect(renderedChiassoTitle).toContain(expected[locale]);
+
+      const renderedNoWebcamTitle = pages[buildOggiPath(locale, 'crociale-dei-mulini')]
+        .match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '';
+      expect(renderedNoWebcamTitle.toLowerCase()).not.toContain('webcam');
+    }
+  });
+
   it('emits one final title per localized crossing leaf', () => {
     for (const locale of BORDER_WAIT_LOCALES) {
       const titles = BORDER_WAIT_CROSSINGS.map((crossing) => {

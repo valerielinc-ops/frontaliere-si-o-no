@@ -12,7 +12,7 @@
  * fails loudly on a present but unreadable file (readEventDemandRetained).
  *
  *   node scripts/accumulate-event-demand-retained.mjs [--evidence data/evidence-index.json]
- *     [--file data/event-demand-retained.json] [--sitemap-url https://frontaliereticino.ch/sitemap-eventi.xml]
+ *     [--file data/event-demand-retained.json] [--sitemap-url URL] # optional override with a single URL set
  *     [--sitemap-file <path>] [--today YYYY-MM-DD] [--no-live]
  */
 import fs from 'node:fs';
@@ -24,9 +24,13 @@ import {
   sitemapLocs,
   writeEventDemandRetained,
 } from './lib/event-demand-retained.mjs';
+import { parseSitemapIndex } from './lib/gsc-sitemap-sync.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
-const DEFAULT_SITEMAP_URL = 'https://frontaliereticino.ch/sitemap-eventi.xml';
+const SITE_ORIGIN = 'https://frontaliereticino.ch';
+const SITEMAP_INDEX_URL = `${SITE_ORIGIN}/sitemap.xml`;
+const MAIN_EVENT_SITEMAP = `${SITE_ORIGIN}/sitemap-eventi.xml`;
+const UPCOMING_EVENT_SITEMAP_PATH = /^\/sitemap-eventi(?:-(?!storici(?:-|\.))[a-z0-9-]+)?\.xml$/u;
 const USER_AGENT = 'frontaliere-evidence-refresh/1.0 (+https://frontaliereticino.ch)';
 
 function parseArgs(argv) {
@@ -41,16 +45,41 @@ function parseArgs(argv) {
   return args;
 }
 
-async function readLiveSitemap(args) {
+async function fetchSitemap(url) {
+  const response = await fetch(url, {
+    headers: { 'user-agent': USER_AGENT },
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+  return response.text();
+}
+
+function readUrlsetLocs(xml) {
+  if (!/^\s*(?:<\?xml[^>]*\?>\s*)?<urlset[\s>]/u.test(xml) || !/<\/urlset>\s*$/u.test(xml)) {
+    throw new Error('incomplete or invalid event sitemap URL set');
+  }
+  const locs = sitemapLocs(xml);
+  if (locs.length === 0) throw new Error('empty event sitemap URL set');
+  return locs;
+}
+
+export async function readLiveSitemap(args = {}) {
   if (args['no-live']) return null;
   try {
-    if (args['sitemap-file']) return sitemapLocs(fs.readFileSync(args['sitemap-file'], 'utf8'));
-    const response = await fetch(args['sitemap-url'] ?? DEFAULT_SITEMAP_URL, {
-      headers: { 'user-agent': USER_AGENT },
-      signal: AbortSignal.timeout(60_000),
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return sitemapLocs(await response.text());
+    if (args['sitemap-file']) return readUrlsetLocs(fs.readFileSync(args['sitemap-file'], 'utf8'));
+    if (args['sitemap-url']) return readUrlsetLocs(await fetchSitemap(args['sitemap-url']));
+
+    const index = parseSitemapIndex(await fetchSitemap(SITEMAP_INDEX_URL));
+    const shards = new Set(index?.map(({ loc }) => loc).filter((loc) =>
+      UPCOMING_EVENT_SITEMAP_PATH.test(loc.slice(SITE_ORIGIN.length)),
+    ));
+    if (!shards.has(MAIN_EVENT_SITEMAP)) throw new Error('main event sitemap absent from sitemap index');
+
+    const locs = new Set();
+    for (const shard of shards) {
+      for (const loc of readUrlsetLocs(await fetchSitemap(shard))) locs.add(loc);
+    }
+    return [...locs];
   } catch (error) {
     console.warn(`[event-demand-retained] live sitemap unavailable (${error.message}); adding only, no pruning`);
     return null;

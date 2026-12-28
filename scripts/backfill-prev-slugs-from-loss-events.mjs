@@ -21,7 +21,7 @@
  * is reported but never written.
  *
  * Usage:
- *   node scripts/backfill-prev-slugs-from-loss-events.mjs [--input /tmp/recoverable-slugs.json] [--report /tmp/recovery-plan.json] [--dry-run]
+ *   node scripts/backfill-prev-slugs-from-loss-events.mjs [--input /tmp/recoverable-slugs.json] [--report /tmp/recovery-plan.json] [--events /tmp/prev-slug-loss-events.jsonl] [--dry-run]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,6 +33,11 @@ import { LOCALES, stableSlugHash } from './lib/dedicated-crawler-common.mjs';
 import { resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { createCatFileBatch } from './lib/git-cat-file-batch.mjs';
 import { sourcePostingUrlHref } from './lib/job-identity.mjs';
+import { activeJobPersistedSlugForLocale } from './lib/active-job-route-slug.mjs';
+import {
+  jobDetailOwnershipPathsFor,
+  jobDetailOwnershipRouteClaimsFor,
+} from './lib/published-slug-stability.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -358,7 +363,7 @@ function buildCurrentSourceIdentityOwners(jobs) {
   return owners;
 }
 
-function localeAlreadyServesRoute(job, locale, slug) {
+function localeRecordContainsSlug(job, locale, slug) {
   if (job?.slugByLocale?.[locale] === slug) return true;
   return Array.isArray(job?.previousSlugsByLocale?.[locale])
     && job.previousSlugsByLocale[locale].includes(slug);
@@ -493,12 +498,13 @@ export function planSliceSlugRecovery({
       targetJobId: resolveJobDiffKey(targetJob),
       locale,
       evidenceKind: activeEvidence.length > 0 ? 'active' : 'previous',
+      completeActiveEvidence: activeEvidence.length > 0 && evidenceWithIdentity.length === activeEvidence.length,
       sourceIdentities: [...matchedIdentities].sort(),
       revisions: [...new Set(evidenceWithIdentity.map((item) => item.commit))].sort(),
       targetJob,
     };
-    if (localeAlreadyServesRoute(targetJob, locale, slug)) {
-      planned.push({ ...common, decision: 'noop', reason: 'already_present' });
+    if (localeRecordContainsSlug(targetJob, locale, slug)) {
+      planned.push({ ...common, decision: 'noop', reason: 'already_present_in_record' });
       continue;
     }
     const localeBucket = Array.isArray(targetJob?.previousSlugsByLocale?.[locale])
@@ -513,9 +519,138 @@ export function planSliceSlugRecovery({
   return planned;
 }
 
+function recoveryRoutePath(value) {
+  return `${value.replace(/\/+$/, '')}/`;
+}
+
+function expectedPublishedRoutes(item, historicalRoutes, currentClaims) {
+  const targetsByLocale = new Map();
+  const routes = [];
+  for (const [source, locale] of [...historicalRoutes].sort(([left], [right]) => left.localeCompare(right))) {
+    if (!targetsByLocale.has(locale)) {
+      const sameSlug = currentClaims.filter((claim) => (
+        claim.slug === item.slug && claim.locale === locale && claim.resolved && claim.path
+      )).map((claim) => recoveryRoutePath(claim.path));
+      const canonicalSlug = activeJobPersistedSlugForLocale(item.targetJob, locale);
+      const canonicalPath = jobDetailOwnershipPathsFor(locale, canonicalSlug, item.targetJob)?.paths[0];
+      const targets = new Set(sameSlug);
+      if (canonicalPath) targets.add(recoveryRoutePath(canonicalPath));
+      if (targets.size === 0) return null;
+      targetsByLocale.set(locale, [...targets].sort());
+    }
+    routes.push({ source, targets: targetsByLocale.get(locale) });
+  }
+  return routes;
+}
+
+/**
+ * Compare record-derived paths at the actual loss boundary. A match describes
+ * the records only. A complete proof input records exact paths and expected
+ * destinations for a later check against the current publication.
+ */
+export async function describeRecoveryNoopRoutes(items, lossEvents, loadParentJobs) {
+  const eventsByRequest = new Map();
+  const requestKey = (jobId, slug) => JSON.stringify([jobId, slug]);
+  for (const event of lossEvents) {
+    for (const slug of event.lost) {
+      const key = requestKey(event.jobId, slug);
+      if (!eventsByRequest.has(key)) eventsByRequest.set(key, new Map());
+      eventsByRequest.get(key).set(JSON.stringify([event.file, event.commit]), event);
+    }
+  }
+
+  const noopJobIds = new Set(items.filter((item) => item.decision === 'noop').map((item) => item.inputJobId));
+  const parents = new Map();
+  const described = [];
+  for (const item of items) {
+    if (item.decision !== 'noop') {
+      described.push(item);
+      continue;
+    }
+    const events = eventsByRequest.get(requestKey(item.inputJobId, item.slug)) || new Map();
+    const historicalPaths = new Set();
+    const historicalLocales = new Set();
+    const historicalRoutes = new Map();
+    let incomplete = false;
+    let exactRoutesComplete = events.size > 0;
+    for (const [parentKey, { file, commit }] of events) {
+      if (!file || !commit) exactRoutesComplete = false;
+      if (!parents.has(parentKey)) {
+        parents.set(parentKey, (await loadParentJobs(commit, file)).filter((job) => noopJobIds.has(resolveJobDiffKey(job))));
+      }
+      const claimants = parents.get(parentKey).filter((job) => resolveJobDiffKey(job) === item.inputJobId);
+      if (claimants.length !== 1) {
+        incomplete = true;
+        exactRoutesComplete = false;
+        continue;
+      }
+      const claims = jobDetailOwnershipRouteClaimsFor(claimants[0], { expired: false })
+        .filter((claim) => claim.slug === item.slug);
+      if (claims.length === 0) exactRoutesComplete = false;
+      for (const claim of claims) {
+        historicalLocales.add(claim.locale);
+        if (claim.resolved && claim.path) {
+          historicalRoutes.set(recoveryRoutePath(claim.path), claim.locale);
+        } else {
+          exactRoutesComplete = false;
+        }
+      }
+      const selected = claims.filter((claim) => claim.locale === item.locale);
+      if (!selected.length || selected.some((claim) => !claim.resolved || !claim.path)) incomplete = true;
+      for (const claim of selected) {
+        if (claim.resolved && claim.path) historicalPaths.add(claim.path);
+      }
+    }
+    const currentClaims = jobDetailOwnershipRouteClaimsFor(item.targetJob, { expired: false });
+    const currentPaths = new Set(currentClaims
+      .filter((claim) => claim.slug === item.slug && claim.locale === item.locale && claim.resolved && claim.path)
+      .map((claim) => claim.path));
+    const unmatchedPaths = [...historicalPaths].filter((routePath) => !currentPaths.has(routePath)).sort();
+    let status = 'missing_historical_path';
+    if (historicalPaths.size > 0) {
+      if (incomplete) status = 'incomplete_historical_paths';
+      else if (historicalLocales.size > 1 || historicalPaths.size > 1) status = 'multiple_historical_routes';
+      else if (currentPaths.size === 0) status = 'missing_current_path';
+      else if (unmatchedPaths.length) status = 'different_record_path';
+      else status = 'matching_record_path';
+    }
+    // The active renderer uses this identifier in JobPosting JSON-LD.
+    const rawOwner = item.targetJob?.id || item.targetJob?.slug;
+    const ownerId = typeof rawOwner === 'string' || typeof rawOwner === 'number'
+      ? String(rawOwner)
+      : '';
+    // The selected locale governs record recovery. Public route proof must
+    // cover the original event's exact claims, including other locales.
+    const routes = item.completeActiveEvidence && exactRoutesComplete && historicalRoutes.size > 0
+      && /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(ownerId)
+      ? expectedPublishedRoutes(item, historicalRoutes, currentClaims)
+      : null;
+    const publishedRouteProof = routes?.length ? {
+      ownerId,
+      events: [...events.values()]
+        .map(({ file, commit }) => ({ file, commit }))
+        .sort((left, right) => left.file.localeCompare(right.file) || left.commit.localeCompare(right.commit)),
+      routes,
+    } : null;
+    described.push({
+      ...item,
+      ...(publishedRouteProof ? { publishedRouteProof } : {}),
+      localeRouteEvidence: {
+        status,
+        historicalPaths: [...historicalPaths].sort(),
+        historicalLocales: [...historicalLocales].sort(),
+        currentPaths: [...currentPaths].sort(),
+        unmatchedPaths,
+      },
+    });
+  }
+  return described;
+}
+
 /** Deterministic, mutation-free JSON payload for artifacts and review. */
 export function createRecoveryPlanReport(items) {
-  const serializable = (Array.isArray(items) ? items : []).map(({ targetJob: _targetJob, ...item }) => item);
+  const serializable = (Array.isArray(items) ? items : [])
+    .map(({ targetJob: _targetJob, completeActiveEvidence: _completeActiveEvidence, ...item }) => item);
   serializable.sort((left, right) => (
     left.file.localeCompare(right.file)
       || left.inputJobId.localeCompare(right.inputJobId)
@@ -704,13 +839,15 @@ async function main() {
   const inputIdx = args.indexOf('--input');
   const INPUT = inputIdx !== -1 ? args[inputIdx + 1] : '/tmp/recoverable-slugs.json';
   const reportIdx = args.indexOf('--report');
+  const eventsIdx = args.indexOf('--events');
+  const EVENTS = eventsIdx >= 0 ? args[eventsIdx + 1] : null;
   const inputParts = path.parse(INPUT);
   const REPORT = reportIdx !== -1
     ? args[reportIdx + 1]
     : path.join(inputParts.dir, `${inputParts.name}.recovery-plan.json`);
 
-  if (!INPUT || !REPORT) {
-    console.error('❌ --input and --report require a path value');
+  if (!INPUT || !REPORT || (eventsIdx >= 0 && !EVENTS)) {
+    console.error('❌ --input, --report and --events require path values');
     process.exit(2);
   }
 
@@ -739,6 +876,22 @@ async function main() {
   for (const entry of rawRecoverList) {
     if (!filesByName.has(entry.file)) filesByName.set(entry.file, []);
     filesByName.get(entry.file).push(entry);
+  }
+
+  const requestedJobIds = new Set(rawRecoverList.map((entry) => entry.jobId));
+  const lossEventsByJob = new Map();
+  if (EVENTS) {
+    for (const line of fs.readFileSync(EVENTS, 'utf8').split('\n').filter((line) => line.trim())) {
+      const event = JSON.parse(line);
+      if (!requestedJobIds.has(event.jobId)) continue;
+      if (typeof event.file !== 'string' || path.basename(event.file) !== event.file
+        || !event.file.endsWith('.json') || /[\r\n]/.test(event.file)
+        || !/^[0-9a-f]{10,40}$/.test(event.commit) || !Array.isArray(event.lost)) {
+        throw new Error(`Invalid loss event for ${event.file}`);
+      }
+      if (!lossEventsByJob.has(event.jobId)) lossEventsByJob.set(event.jobId, []);
+      lossEventsByJob.get(event.jobId).push(event);
+    }
   }
 
   // Recovery events are grouped by their historical claimant file, but a
@@ -791,7 +944,18 @@ async function main() {
         denylist,
         uniqueOwnerFiles,
       });
-      planItems.push(...filePlan);
+      const reportedPlan = await describeRecoveryNoopRoutes(
+        filePlan,
+        [...new Set(entries.map((entry) => entry.jobId))].flatMap((jobId) => lossEventsByJob.get(jobId) || []),
+        async (commit, eventFile) => {
+          const historicalFile = path.join(BY_CRAWLER_DIR, eventFile);
+          const content = await catFile.get(`${commit}^:${path.relative(ROOT, historicalFile)}`);
+          if (content == null) return [];
+          const parent = JSON.parse(content);
+          return Array.isArray(parent?.jobs) ? parent.jobs : [];
+        },
+      );
+      planItems.push(...reportedPlan);
 
       const changedJobIds = new Set();
       for (const item of filePlan) {
@@ -821,7 +985,17 @@ async function main() {
   console.log(`  files updated:               ${stats.filesUpdated}${DRY_RUN ? ' (dry-run, no writes)' : ''}`);
   console.log(`  jobs updated:                ${stats.jobsUpdated}`);
   console.log(`  slugs restored (proven):     ${stats.slugsRestored}`);
-  console.log(`  slugs already present:       ${report.summary.noop}`);
+  console.log(`  slugs already in records:    ${report.summary.noop}`);
+  const routeCounts = new Map();
+  for (const { localeRouteEvidence } of report.items) {
+    if (!localeRouteEvidence) continue;
+    const { status } = localeRouteEvidence;
+    routeCounts.set(status, (routeCounts.get(status) || 0) + 1);
+  }
+  if (routeCounts.size) {
+    const breakdown = [...routeCounts].sort().map(([status, count]) => `${status}=${count}`).join(', ');
+    console.log(`  record path comparison:      ${breakdown}`);
+  }
   console.log(`  slugs rejected (no proof):   ${report.summary.rejected}`);
   console.log(`  slugs skipped (denylisted):  ${denylistSkipped}`);
   console.log(`  recovery plan:               ${REPORT}`);

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hugo-boss",
-  "assembledAt": "2026-12-27T09:50:22.489Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-27T21:03:40.544Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "url": "https://careers.hugoboss.com/global/en/job/HUBOGLOBAL145631EXTERNALENGLOBAL/sales-supervisor-floor-manager-boss-shop-w-m-d",
@@ -51,22 +51,22 @@
         "supervisore-di-vendita-responsabile-del-pavimento-boss-shop-m-f-d-hugo-boss-wallisellen"
       ],
       "previousSlugsByLocale": {
-        "fr": [
-          "supervisore-di-vendita-responsabile-del-pavimento-boss-shop-m-f-d-hugo-boss-wallisellen",
-          "sales-supervisor-floor-manager-boss-shop-w-m-d-hugo-boss-wallisellen"
-        ],
         "en": [
           "supervisore-di-vendita-responsabile-del-pavimento-boss-shop-m-f-d-hugo-boss-wallisellen"
         ],
         "de": [
           "supervisore-di-vendita-responsabile-del-pavimento-boss-shop-m-f-d-hugo-boss-wallisellen"
+        ],
+        "fr": [
+          "supervisore-di-vendita-responsabile-del-pavimento-boss-shop-m-f-d-hugo-boss-wallisellen",
+          "sales-supervisor-floor-manager-boss-shop-w-m-d-hugo-boss-wallisellen"
         ]
       },
       "firstSeenAt": "2026-12-15T19:02:05.689Z",
-      "crawledAt": "2026-12-27T09:50:21.924Z",
+      "crawledAt": "2026-12-27T21:03:39.952Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:50:21.924Z",
+      "validThrough": "2027-03-15T21:03:39.952Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 74500,
       "salaryMax": 116000,
@@ -135,10 +135,10 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:01:58.113Z",
-      "crawledAt": "2026-12-27T09:50:21.924Z",
+      "crawledAt": "2026-12-27T21:03:39.952Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T09:50:21.924Z",
+      "validThrough": "2027-03-19T21:03:39.952Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 69000,
       "salaryMax": 107500,
@@ -210,10 +210,10 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:01:58.113Z",
-      "crawledAt": "2026-12-27T09:50:21.924Z",
+      "crawledAt": "2026-12-27T21:03:39.952Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:50:21.924Z",
+      "validThrough": "2027-03-19T21:03:39.952Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 74500,
       "salaryMax": 116000,

@@ -84,8 +84,7 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:30:08.358Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "heitzmann-ch-933c9de2c87c",
@@ -142,29 +141,41 @@
         "servicetechniker-m-w-d-heitzmann-ag-schachen",
         "servicetechniker-m-w-heitzmann-ag-schachen",
         "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
-        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
+        "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-09c0c688",
+        "servicetechniker-m-w-d-heitzmann-ag-schachen-c9d34b2a",
+        "servicetechniker-m-w-heitzmann-ag-schachen-a4629d3d",
+        "service-technician-m-f-heitzmann-ag-6105-schachen-luzern-642366c7",
+        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch-4f93202e",
+        "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern-8598af76"
       ],
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
-          "servicetechniker-m-w-d-heitzmann-ag-schachen"
+          "servicetechniker-m-w-d-heitzmann-ag-schachen",
+          "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-09c0c688",
+          "servicetechniker-m-w-d-heitzmann-ag-schachen-c9d34b2a",
+          "servicetechniker-m-w-heitzmann-ag-schachen-a4629d3d"
         ],
         "en": [
           "servicetechniker-m-w-d-heitzmann-ag-schachen",
           "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
           "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
-          "servicetechniker-m-w-heitzmann-ag-schachen"
+          "servicetechniker-m-w-heitzmann-ag-schachen",
+          "service-technician-m-f-heitzmann-ag-6105-schachen-luzern-642366c7"
         ],
         "de": [
           "servicetechniker-m-w-d-heitzmann-ag-schachen",
           "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
-          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch"
+          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
+          "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch-4f93202e"
         ],
         "fr": [
           "servicetechniker-m-w-d-heitzmann-ag-schachen",
           "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
           "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch",
-          "servicetechniker-m-w-heitzmann-ag-schachen"
+          "servicetechniker-m-w-heitzmann-ag-schachen",
+          "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern-8598af76"
         ]
       },
       "firstSeenAt": "2026-12-16T23:41:33.879Z",

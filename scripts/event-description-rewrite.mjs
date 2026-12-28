@@ -11,7 +11,6 @@ import {
   EVENT_DESCRIPTION_PROMPT_VERSION,
   EVENT_DESCRIPTION_REWRITE_MODEL,
   factsForPrompt,
-  isValidRewriteCacheEntry,
   loadEventDescriptionRewriteCache,
   rewriteCacheKey,
   sourceDescriptionHash,
@@ -29,6 +28,7 @@ import {
   emptyRewriteStats,
   exponentialBackoffMs,
   isCircuitBreakerFailure,
+  isParkedUnchangedRejection,
   normalizeShardCount,
   recordRejectionMemory,
   queueStateForEvent,
@@ -383,7 +383,7 @@ function makeCacheEntry(record, descriptions) {
 
 function selectQueue(records, dataset, cache, options) {
   const currentById = new Map((dataset.events || []).map((event) => [event.id, event]));
-  const queueState = summarizeRewriteQueue(dataset, cache);
+  const queueState = summarizeRewriteQueue(dataset, cache, { sourceRecords: records });
   const seen = new Set();
   const queue = [];
   const parkedQueue = [];
@@ -397,7 +397,7 @@ function selectQueue(records, dataset, cache, options) {
     seen.add(recordKey);
     const currentHash = current.sourceDescriptionHash || sourceDescriptionHash(current);
     if (currentHash !== hash) continue;
-    const state = queueStateForEvent({ ...current, sourceDescriptionHash: hash }, cache);
+    const state = queueStateForEvent({ ...current, sourceDescriptionHash: hash }, cache, { sourceRecord: record });
     const candidate = {
       ...record,
       sourceDescriptionHash: hash,
@@ -406,10 +406,13 @@ function selectQueue(records, dataset, cache, options) {
       sourceQuality: isPoorSource(sourceTexts(record)) ? 'poor' : 'normal',
       currentEvent: current,
     };
-    const cached = cache.entries?.[rewriteCacheKey(candidate.id, hash)];
-    if (isValidRewriteCacheEntry(cached, { id: candidate.id, sourceHash: hash })) continue;
+    if (state === 'accepted') continue;
     if (!withinDays(current.startDate, options.days)) continue;
     if (state === 'parked') {
+      if (isParkedUnchangedRejection(cache.rejections?.[recordKey], {
+        id: record.id,
+        sourceHash: hash,
+      })) continue;
       candidate.selectionClass = 'parked';
       parkedQueue.push(candidate);
     } else if (state === 'new' || state === 'retryable') {
@@ -643,6 +646,8 @@ function finishStats(stats, queue, options, queueState) {
     retryable: queueState.retryable,
     waitingRetry: queueState.waitingRetry,
     parked: queueState.parked,
+    pendingWithoutInputText: queueState.pendingWithoutInputText,
+    pendingWithMismatchedSourceFingerprint: queueState.pendingWithMismatchedSourceFingerprint,
     model: EVENT_DESCRIPTION_REWRITE_MODEL,
     promptVersion: EVENT_DESCRIPTION_PROMPT_VERSION,
     policyVersion: EVENT_DESCRIPTION_POLICY_VERSION,
@@ -770,6 +775,11 @@ async function main() {
         acceptRecord(record, descriptions, cache, acceptedEntries, stats, { fallback: true });
       } else {
         stats.parkedUnchanged += 1;
+        rejectRecords(stats, [record], 'parked-unchanged', {
+          rejectionMemory: cache.rejections,
+          rejectionEntries,
+          definitive: true,
+        });
       }
     }
     for (const record of selectedQueue) {
@@ -788,7 +798,7 @@ async function main() {
   } else {
     modelQueue.push(...selectedQueue);
   }
-  if (!options.dryRun && stats.acceptedByFallback > 0) writeCache(options.cache, cache);
+  if (!options.dryRun && (stats.acceptedByFallback > 0 || stats.parkedUnchanged > 0)) writeCache(options.cache, cache);
   const { batches, inputBudgetSkipped } = buildBatches(modelQueue, options);
   stats.inputBudgetSkipped += inputBudgetSkipped.length;
   if (inputBudgetSkipped.length) rejectRecords(stats, inputBudgetSkipped, 'input-budget', {
@@ -809,7 +819,7 @@ async function main() {
     }
   }
   if (options.outputCache) writeCache(path.resolve(options.outputCache), { ...cache, entries: acceptedEntries, rejections: rejectionEntries });
-  const finalQueueState = summarizeRewriteQueue(dataset, cache);
+  const finalQueueState = summarizeRewriteQueue(dataset, cache, { sourceRecords: records });
   const finalStats = finishStats({
     ...stats,
     completedAt: new Date().toISOString(),

@@ -62,9 +62,9 @@ function fakePage({ multiStep = false, conditional = true, registration = false,
         ${uploadRevealsUnknown ? '<label for="resume">Upload your CV *</label><input id="resume" type="file" name="resume" required>' : ''}
         <label for="country">Country of residence *</label>
         <select id="country" name="country" required><option value="">Choose one</option><option value="IT">Italy</option><option value="CH">Switzerland</option></select>
-        ${successFactorsPicklist ? `<label for="referral">How did you hear about this position? *</label>
-        <input id="referral" name="referral" type="text" role="combobox" aria-owns="referral-list" aria-required="true" placeholder="Please select">
-        <div id="referral-list" role="listbox"><div role="option">Company website</div><div role="option">Recruiter</div></div>` : ''}
+        ${successFactorsPicklist ? `<label for="onboarding-session">What onboarding session would you choose? *</label>
+        <input id="onboarding-session" name="onboarding-session" type="text" role="combobox" aria-owns="onboarding-session-list" aria-required="true" placeholder="Please select">
+        <div id="onboarding-session-list" role="listbox"><div role="option">Morning session</div><div role="option">Afternoon session</div></div>` : ''}
         <label for="motivation">Why are you interested in this role? *</label><textarea id="motivation" name="motivation" required></textarea>
         ${privacyReveals ? '<a id="privacy" href="#">Read and accept the privacy policy</a>' : ''}
         ${registration ? `<button id="create" type="button">Create account</button>${privacyReveals ? '<button id="submit" type="button">Submit application</button>' : ''}` : '<button id="next" type="button">Next</button>'}
@@ -1151,8 +1151,20 @@ describe('assisted portal question batching', () => {
   });
 
   it('matches lazy options to the same field and frame after navigation-only polling', async () => {
+    const applyUrl = 'https://career5.successfactors.eu/career?company=examplep1&career_ns=job_application&career_job_req_id=4723';
+    const portalCareerUrl = 'https://career5.successfactors.eu/portalcareer';
+    const postingUrl = 'https://jobs.example.test/job/synthetic-role/4723/';
+    const postingRouteProof = { via: 'successfactors', applyUrl, postingUrl };
+    // Use a choice the planner cannot infer from candidate facts or referral rules.
     const fixture = fakePage({ conditional: false, successFactorsPicklist: true });
     const { page, window, extractionTrace } = fixture;
+    // The verified posting navigates to the mounted SuccessFactors form.
+    const goto = page.goto.bind(page);
+    page.goto = async (target: string) => {
+      const response = await goto(target);
+      if (target === postingUrl) page.setUrl(portalCareerUrl);
+      return response;
+    };
     const context: any = {
       on: () => {}, off: () => {}, pages: () => [page], newPage: async () => page,
       close: async () => {}, waitForEvent: async () => null,
@@ -1160,26 +1172,30 @@ describe('assisted portal question batching', () => {
     page.context = () => context;
     const browser = { newContext: async () => context, close: async () => {}, version: () => '130.0.0.0' };
     const fieldId = (id: string) => window.document.getElementById(id)?.getAttribute('data-aa-id') || '';
-    const candidate = { identity: { email: 'candidate@example.test', address: { country: 'Italia' } }, profile: {} };
+    const candidate = {
+      identity: { email: 'candidate@example.test', address: { country: 'Italia' } },
+      profile: {},
+    };
     const codex = async ({ prompt }: any) => {
       const text = String(prompt);
       if (text.includes('You localize questions from an online job application')) return sameLanguageLocalization(prompt);
       if (text.includes('Some required fields have no readable label')) {
         return {
           status: 'needs_candidate', actions: [], questions: [{
-            question: 'How did you hear about this position?', applicationQuestion: 'How did you hear about this position? *',
+            question: 'What onboarding session would you choose?', applicationQuestion: 'What onboarding session would you choose? *',
             why: '', type: 'choice', options: [], applicationOptions: [], optionMap: [], validation: {},
           }],
         };
       }
       return {
         actions: [],
-        missingRequired: [{ fieldId: fieldId('referral'), question: 'How did you hear about this position?', why: '', type: 'choice', options: [] }],
+        missingRequired: [{ fieldId: fieldId('onboarding-session'), question: 'What onboarding session would you choose?', why: '', type: 'choice', options: [] }],
       };
     };
 
     const result = await submitViaPortal({
-      applyUrl: page.url(), job: { title: 'Synthetic role', company: 'Example AG' },
+      applyUrl, postingUrl, postingRouteProof,
+      job: { title: 'Synthetic role', company: 'Example AG', url: postingUrl },
       channelType: 'successfactors', language: 'en', candidateLocale: 'en', candidate,
       files: {}, skipPostingCheck: true, maxSteps: 3, codex, launch: async () => browser,
       accounts: { load: async () => null, save: async () => {}, mark: async () => {}, discard: async () => {} },
@@ -1188,15 +1204,16 @@ describe('assisted portal question batching', () => {
     expect(result.event.type, portalRunSummary(result, [], extractionTrace)).toBe('submit_needs_candidate');
     expect(result.event.questions).toEqual(expect.arrayContaining([
       expect.objectContaining({
-        applicationQuestion: 'How did you hear about this position? *',
-        applicationOptions: ['Company website', 'Recruiter'],
-        options: ['Company website', 'Recruiter'],
+        applicationQuestion: 'What onboarding session would you choose? *',
+        applicationOptions: ['Morning session', 'Afternoon session'],
+        options: ['Morning session', 'Afternoon session'],
       }),
     ]));
     expect(result.event.questions).not.toEqual(expect.arrayContaining([
       expect.objectContaining({ applicationQuestion: 'Country of residence *' }),
     ]));
     expect(result.event.reason).not.toBe('question_label_unreadable');
+    expect(window.document.getElementById('next')?.getAttribute('data-clicked')).not.toBe('true');
   });
 
   it('resets the bounded redraw budget after a new SPA step that reuses the same URL', async () => {
@@ -1306,7 +1323,7 @@ describe('assisted portal question batching', () => {
     expect(result.event.type).not.toBe('submit_needs_candidate');
   });
 
-  it('hands off retryably when direct portal submission cannot localize the complete question batch', async () => {
+  it('keeps the native question for candidate review when localization is unavailable', async () => {
     const fixture = fakePage();
     const { page, window } = fixture;
     const context: any = {
@@ -1331,7 +1348,10 @@ describe('assisted portal question batching', () => {
       accounts: { load: async () => null, save: async () => {}, mark: async () => {}, discard: async () => {} },
     });
 
-    expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'question_localization_unavailable' });
+    expect(result.event.type).toBe('submit_needs_candidate');
+    const fallbackQuestion = result.event.questions.find((question: any) => question.localizationStatus === 'fallback');
+    expect(fallbackQuestion).toBeDefined();
+    expect(fallbackQuestion.applicationQuestion).toBeTruthy();
     expect(window.document.querySelector('#next')?.getAttribute('data-clicked')).not.toBe('true');
   });
 

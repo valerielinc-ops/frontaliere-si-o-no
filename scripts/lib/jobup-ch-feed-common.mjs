@@ -490,7 +490,7 @@ function isOfficialJobupDetailNotFound(status, html = '') {
  * `JobPosting` schema with `description` (HTML) — far richer than the feed's
  * `ref` category text.
  */
-export async function fetchJobupDetailDescription(detailUrl, { includePostingDate = false } = {}) {
+export async function fetchJobupDetailDescription(detailUrl, { includePostingDate = false, includeTitle = false } = {}) {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -541,7 +541,11 @@ export async function fetchJobupDetailDescription(detailUrl, { includePostingDat
             .replace(/<[^>]+>/g, ' ');
           const description = decodeEntities(text).replace(/\n{3,}/g, '\n\n').replace(/ {2,}/g, ' ').trim();
           return includePostingDate
-            ? { description, rawPostedDate: typeof item.datePosted === 'string' ? item.datePosted : '' }
+            ? {
+                description,
+                rawPostedDate: typeof item.datePosted === 'string' ? item.datePosted : '',
+                ...(includeTitle ? { title: typeof item.title === 'string' ? decodeEntities(item.title).replace(/\s+/g, ' ').trim() : '' } : {}),
+              }
             : description;
         }
       } catch {

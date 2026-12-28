@@ -60,6 +60,8 @@ export interface AssistedApplicationOfferProps {
   onClose: () => void;
   paidLoading?: boolean;
   error?: string | null;
+  /** Hide the surface while retaining its parent payment order for recovery. */
+  dismissed?: boolean;
   /**
    * Shown by a host overlay (RewardedApplicationOffer's paid choice) that
    * already locks the body scroll and handles Escape: two locks would
@@ -96,6 +98,7 @@ export default function AssistedApplicationOffer({
   onClose,
   paidLoading = false,
   error = null,
+  dismissed = false,
   embedded = false,
   trigger,
   externalLabel,
@@ -645,5 +648,6 @@ export default function AssistedApplicationOffer({
     </div>
   );
 
+  if (dismissed) return null;
   return typeof document === 'undefined' ? modal : createPortal(modal, document.body);
 }

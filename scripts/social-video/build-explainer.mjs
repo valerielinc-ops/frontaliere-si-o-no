@@ -61,13 +61,13 @@ export function defaultWorkers(env = process.env) {
 
 /**
  * @param {object} script  copione JSON (contratto «explainer-v1»)
- * @param {{ outDir: string, synthesize?: Function, log?: Function, music?: string|null, voiceId?: string, workers?: number, format?: "portrait"|"landscape", keepWork?: boolean, env?: object }} opts
+ * @param {{ outDir: string, synthesize?: Function, log?: Function, music?: string|null, voiceId?: string, workers?: number, format?: "portrait"|"landscape", keepWork?: boolean, env?: object, longWordRange?: {min: number, max: number} }} opts
  */
 export async function buildExplainer(script, opts = {}) {
-  const { outDir, synthesize = synthesizeExplainerVoice, log = noop, music = null, voiceId = CONFIG.voice.voiceId, keepWork = true, format = 'portrait', env = process.env } = opts;
+  const { outDir, synthesize = synthesizeExplainerVoice, log = noop, music = null, voiceId = CONFIG.voice.voiceId, keepWork = true, format = 'portrait', env = process.env, longWordRange } = opts;
   const layout = explainerLayout(format);
   if (!outDir) throw new Error('buildExplainer: outDir obbligatorio');
-  const v = validateExplainerScript(script);
+  const v = validateExplainerScript(script, { longWordRange });
   if (!v.ok) throw new Error(`copione non valido:\n- ${v.errors.join('\n- ')}`);
   const s = normalizeScript(script);
   const out = path.resolve(outDir);
@@ -104,7 +104,12 @@ export async function buildExplainer(script, opts = {}) {
   log(`allineamento: ${aligned.stats.matched}/${aligned.stats.script} parole (${timingSource}), durata ${r2(duration)} s`);
   if (cedarLong) {
     const durationCheck = checkLongDeliveryDuration(duration);
-    if (!durationCheck.ok) throw new Error(`voce Cedar long dopo allineamento: ${durationCheck.detail}`);
+    if (!durationCheck.ok) {
+      throw Object.assign(new Error(`voce Cedar long dopo allineamento: ${durationCheck.detail}`), {
+        code: 'CEDAR_LONG_DURATION',
+        durationSec: duration,
+      });
+    }
   }
   lap('allineamento', t);
 

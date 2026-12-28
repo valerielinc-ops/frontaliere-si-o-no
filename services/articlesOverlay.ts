@@ -110,6 +110,31 @@ interface OverlayIndex {
   oldest: string | null;
 }
 
+/** Merge publisher cache identities, keeping the bare identity's row on overlap. */
+function mergeIndexes(variants: readonly OverlayIndex[]): OverlayIndex | null {
+  if (variants.length === 0) return null;
+
+  const articles: OverlayArticle[] = [];
+  const seen = new Set<string>();
+  for (const index of variants) {
+    for (const article of index.articles) {
+      if (seen.has(article.id)) continue;
+      seen.add(article.id);
+      articles.push(article);
+    }
+  }
+
+  const oldest = variants
+    .map((index) => index.oldest)
+    .filter((value): value is string => value !== null)
+    .sort()[0] ?? null;
+  return {
+    articles,
+    total: Math.max(...variants.map((index) => index.total)),
+    oldest,
+  };
+}
+
 /** One fetch of a published index URL. `null` on any problem. */
 async function fetchIndexUrl(url: string): Promise<OverlayIndex | null> {
   const controller = new AbortController();
@@ -146,27 +171,7 @@ async function fetchIndex(path: string): Promise<OverlayIndex | null> {
     fetchIndexUrl(bareUrl),
     fetchIndexUrl(cdnFreshUrl(bareUrl)),
   ])).filter((index): index is OverlayIndex => index !== null);
-  if (variants.length === 0) return null;
-
-  const articles: OverlayArticle[] = [];
-  const seen = new Set<string>();
-  for (const index of variants) {
-    for (const article of index.articles) {
-      if (seen.has(article.id)) continue;
-      seen.add(article.id);
-      articles.push(article);
-    }
-  }
-
-  const oldest = variants
-    .map((index) => index.oldest)
-    .filter((value): value is string => value !== null)
-    .sort()[0] ?? null;
-  return {
-    articles,
-    total: Math.max(...variants.map((index) => index.total)),
-    oldest,
-  };
+  return mergeIndexes(variants);
 }
 
 /**
@@ -177,7 +182,15 @@ async function fetchIndex(path: string): Promise<OverlayIndex | null> {
  * can reveal that silent handoff. A failed read remains fail-open: the index's
  * existing count/date guards still decide whether to escalate.
  */
-async function fetchPublishedArticleCount(section: OverlaySection): Promise<number | null> {
+interface PublishedOverlayCoverage {
+  count: number | null;
+  membership: { count: number; sha256: string } | null;
+}
+
+async function fetchPublishedOverlayCoverage(
+  section: OverlaySection,
+  path: string,
+): Promise<PublishedOverlayCoverage | null> {
   const countKey = section === 'svizzera'
     ? 'swissArticles'
     : section === 'frontaliere'
@@ -191,14 +204,54 @@ async function fetchPublishedArticleCount(section: OverlaySection): Promise<numb
     const url = cdnFreshUrl(`${articlesApiBase()}/manifest.json`);
     const res = await fetch(url, { signal: controller.signal });
     if (!res.ok) return null;
-    const body = await res.json() as { counts?: Record<string, unknown> };
+    const body = await res.json() as {
+      counts?: Record<string, unknown>;
+      blogIndexMembership?: Record<string, { count?: unknown; sha256?: unknown }>;
+    };
     const count = body?.counts?.[countKey];
-    return typeof count === 'number' && Number.isSafeInteger(count) && count >= 0 ? count : null;
+    const { count: memberCount, sha256 } = body?.blogIndexMembership?.[path.slice(1)] ?? {};
+    const membership = typeof memberCount === 'number' && Number.isSafeInteger(memberCount)
+      && memberCount >= 0 && typeof sha256 === 'string' && /^[a-f0-9]{64}$/.test(sha256)
+      ? { count: memberCount, sha256 } : null;
+    return {
+      count: typeof count === 'number' && Number.isSafeInteger(count) && count >= 0 ? count : null,
+      membership,
+    };
   } catch {
     return null;
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** Counts alone cannot prove that a deleted row did not mask a missing one. */
+async function coversPublishedMembership(
+  membership: PublishedOverlayCoverage['membership'],
+  bundledIds: ReadonlySet<string> | undefined,
+  recent: OverlayIndex,
+): Promise<boolean> {
+  if (!membership || !bundledIds || !globalThis.crypto?.subtle) return false;
+  const covered = new Set(bundledIds);
+  for (const article of recent.articles) covered.add(article.id);
+  if (covered.size !== membership.count) return false;
+  try {
+    const payload = new TextEncoder().encode(JSON.stringify([...covered].sort()));
+    const bytes = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', payload));
+    const digest = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+    return digest === membership.sha256;
+  } catch {
+    return false;
+  }
+}
+
+/** Read both cache identities of the complete index and merge their rows by id. */
+async function fetchFullIndex(path: string): Promise<OverlayIndex | null> {
+  const bareUrl = cdnDataUrl(path);
+  const variants = (await Promise.all([
+    fetchIndexUrl(bareUrl),
+    fetchIndexUrl(cdnFreshUrl(bareUrl)),
+  ])).filter((index): index is OverlayIndex => index !== null);
+  return mergeIndexes(variants);
 }
 
 /**
@@ -218,18 +271,24 @@ async function fetchPublishedArticleCount(section: OverlaySection): Promise<numb
  * bundle, even if the recent index has already published that newer total but
  * is still missing one of its rows. Omit `bundledCount` to keep the old
  * behaviour.
+ *
+ * `bundledIds` lets the count gap account only for rows in the window that are
+ * new to this bundle.
  */
 export async function fetchArticleOverlay(
   section: OverlaySection,
   locale: Locale,
   bundledCount?: number,
   bundledNewest?: string,
+  bundledIds?: ReadonlySet<string>,
 ): Promise<OverlayArticle[]> {
-  const [recent, publishedCount] = await Promise.all([
-    fetchIndex(`/data/blog-index-${section}-${locale}.json`),
-    typeof bundledCount === 'number' ? fetchPublishedArticleCount(section) : Promise.resolve(null),
+  const path = `/data/blog-index-${section}-${locale}.json`;
+  const [recent, coverage] = await Promise.all([
+    fetchIndex(path),
+    typeof bundledCount === 'number' ? fetchPublishedOverlayCoverage(section, path) : Promise.resolve(null),
   ]);
   if (!recent) return [];
+  const publishedCount = coverage?.count ?? null;
 
   // Two independent triggers, because the count on its own has a blind spot.
   //
@@ -240,22 +299,37 @@ export async function fetchArticleOverlay(
   // window's oldest entry, the window starts after the bundle ends and there
   // is provably something in between, whatever the counts say. `oldest` is
   // published for exactly this.
-  const countSaysGap =
-    typeof bundledCount === 'number' && bundledCount + recent.articles.length < recent.total;
+  const freshInWindow = bundledIds
+    ? recent.articles.filter((article) => !bundledIds.has(article.id)).length
+    : null;
+  const countSaysGap = typeof bundledCount === 'number'
+    && bundledCount + (freshInWindow ?? recent.articles.length) < recent.total;
   const dateSaysGap =
     typeof bundledNewest === 'string' && recent.oldest !== null && bundledNewest < recent.oldest;
   // The recent index can report the publisher's current total while still
-  // missing a row during a cross-surface handoff. Compare the manifest with
-  // the client bundle before accepting that result; `recent.total` alone
-  // cannot prove that every published row is present in the recent index.
-  const manifestSaysGap =
-    typeof bundledCount === 'number' && publishedCount !== null && publishedCount > bundledCount;
+  // missing a row during a cross-surface handoff. Preserve the manifest's
+  // escalation whenever the corpus has advanced beyond this bundle;
+  // `recent.total` alone cannot prove that every published row is present.
+  const manifestSaysGap = typeof bundledCount === 'number' && publishedCount !== null
+    && publishedCount > bundledCount;
+  // A new row in the recent window can replace a bundled row the corpus has
+  // removed. If the manifest total has not moved past this bundle, the scalar
+  // count cannot rule out that replacement hiding another row outside the
+  // window, so verify against the complete index.
+  const replacementMayHideGap = typeof bundledCount === 'number'
+    && freshInWindow !== null && freshInWindow > 0
+    && (publishedCount === null || publishedCount <= bundledCount);
 
-  if (countSaysGap || dateSaysGap || manifestSaysGap) {
-    const full = await fetchIndex(`/data/blog-index-${section}-${locale}-full.json`);
+  const membership = coverage?.membership ?? null;
+  if (await coversPublishedMembership(membership, bundledIds, recent)) return recent.articles;
+  if ((membership && bundledIds) || countSaysGap || dateSaysGap || manifestSaysGap || replacementMayHideGap) {
+    const full = await fetchFullIndex(`/data/blog-index-${section}-${locale}-full.json`);
     // Still fail-open: a missing or malformed full index leaves the window's
     // entries in place rather than dropping the overlay altogether.
-    if (full && full.articles.length > recent.articles.length) return full.articles;
+    if (full) {
+      const merged = mergeIndexes([recent, full]);
+      if (merged && merged.articles.length > recent.articles.length) return merged.articles;
+    }
   }
   return recent.articles;
 }

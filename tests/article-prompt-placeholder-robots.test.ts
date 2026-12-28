@@ -160,8 +160,13 @@ describe('article prompt-placeholder robots protection', () => {
     const frenchHtml = fs.readFileSync(path.join(distDir, entry.paths.fr), 'utf8');
     expect(frenchHtml).toContain('content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"');
     expect(frenchHtml).not.toContain('content="noindex,follow"');
-    expect(frenchHtml).toContain('Pour comparer un salaire et un logement');
-    expect(frenchHtml).toContain('Un budget de résidence ne se résume pas');
+    // The companion source-sync test pins the fixture to the published body.
+    // Here both sections must render from that fixture after editorial revisions.
+    for (const section of ['body2', 'body3'] as const) {
+      const body = miazzinaFrenchBody[`blog.article.miazzina-pendolare-fisco-ticino.${section}`];
+      const openingWords = body.trim().split(/\s+/).slice(0, 5).join(' ');
+      expect(frenchHtml).toContain(openingWords);
+    }
     expect(frenchHtml).toContain(`<link rel="canonical" href="${entry.urls.fr}">`);
 
     const sitemap = fs.readFileSync(path.join(rootDir, 'public/sitemap-blog.xml'), 'utf8');

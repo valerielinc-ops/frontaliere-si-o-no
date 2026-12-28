@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   ARTICLE_HUB_CARD_LIMIT,
@@ -24,7 +26,7 @@ import {
 const LIVE_CARD =
   '<a href="/articoli-frontaliere/fondo-liberta-svizzera-multe/" class="ssg-art-card">'
   + '<img src="https://cdn.frontaliereticino.ch/images/blog/fondo-liberta-svizzera-multe.webp" alt="Multe sui mezzi pubblici: il fondo che paga per gli indigenti" width="400" height="200" class="ssg-art-img"'
-  + ' srcset="https://cdn.frontaliereticino.ch/images/blog/thumbnails/fondo-liberta-svizzera-multe-480w.webp 480w, https://cdn.frontaliereticino.ch/images/blog/fondo-liberta-svizzera-multe.webp 1200w"'
+  + ' srcset="https://cdn.frontaliereticino.ch/images/blog/thumbnails/fondo-liberta-svizzera-multe-480w.webp 480w"'
   + ' sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"'
   + ' onerror="this.onerror=null;this.removeAttribute(\'srcset\')" fetchpriority="high">'
   + '<div class="ssg-art-body"><span class="ssg-art-cat" style="background:#ecfdf5;color:#047857">Pratico</span>'
@@ -87,7 +89,7 @@ describe('renderArticleHubCards', () => {
 
     // Site build: the path is still relative here, the CDN rewrite runs later.
     expect(render('/images/blog/a.jpg')).toContain(
-      'srcset="https://cdn.frontaliereticino.ch/images/blog/thumbnails/a-480w.webp 480w, /images/blog/a.jpg 1200w"',
+      'srcset="https://cdn.frontaliereticino.ch/images/blog/thumbnails/a-480w.webp 480w"',
     );
     for (const image of ['/images/places/a.webp', '/images/blog/sub/a.webp', 'https://example.org/images/blog/a.webp']) {
       expect(render(image), image).not.toContain('srcset');
@@ -348,5 +350,57 @@ describe('ensureArticleHubCards (create-or-refresh)', () => {
   it('exports the marker and anchor the corpus-side writer scans for', () => {
     expect(ARTICLE_HUB_GRID_OPEN).toBe('<div class="ssg-article-grid">');
     expect(ARTICLE_HUB_SHELL_NAV_OPEN).toBe('<nav class="s-eazYqN">');
+  });
+});
+
+describe('ensureArticleHubCards: image preloads left in the live head', () => {
+  const CDN = 'https://cdn.frontaliereticino.ch/images/blog';
+  const preload = (file: string) => `<link rel="preload" as="image" fetchpriority="high" href="${CDN}/${file}">`;
+  const FONT = '<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>';
+  const CSS = '<link rel="preload" href="/assets/index.css" as="style">';
+  const hero = `<img class="s-zYpvpO" src="${CDN}/testata.webp" alt="t" width="1200" height="675" fetchpriority="high">`;
+  const page = (head: string, body: string) =>
+    `<head>${head}</head><body><div class="s-wWmcGm">${body}<nav class="s-eazYqN">n</nav></div></body>`;
+  const head = `${FONT}\n  ${preload('testata.webp')}\n  ${preload('scheda-sparita.webp')}\n  ${CSS}`;
+
+  it.each([
+    ['refresh', `${hero}<div class="ssg-article-grid">old</div>`],
+    ['insert', hero],
+  ])('keeps the hero, font and stylesheet preloads on the %s path', (_label, body) => {
+    const out = ensureArticleHubCards(page(head, body), '<a>new</a>', 'it')!;
+    expect(out).not.toContain('scheda-sparita');
+    expect(out).toContain(`<head>${FONT}\n  ${preload('testata.webp')}\n  ${CSS}</head>`);
+    expect(out).toContain('<a>new</a>');
+  });
+
+  it('leaves a page without image preloads as it is', () => {
+    const clean = page(`${FONT}${CSS}`, `${hero}<div class="ssg-article-grid"><a>x</a></div>`);
+    expect(ensureArticleHubCards(clean, '<a>x</a>', 'it')).toBe(clean);
+  });
+
+  it('touches nothing when it cannot tell which image is the hero', () => {
+    const noHero = page(head, '<div class="ssg-article-grid"><a>x</a></div>');
+    expect(ensureArticleHubCards(noHero, '<a>x</a>', 'it')).toBe(noHero);
+  });
+});
+
+describe('article hub images: static and hydrated page', () => {
+  const read = (file: string) => readFileSync(resolve(import.meta.dirname, '..', file), 'utf8');
+  const app = read('components/community/BlogArticles.tsx');
+  const plugin = read('build-plugins/staticPagesPlugin.ts');
+
+  it('offers the hydrated grid card the same single thumbnail as the static card', () => {
+    const grid = app.slice(app.indexOf('pageArticles.slice(1).map('));
+    expect(grid).toContain('srcSet={responsive ? `${responsive.thumbWebp} 480w` : undefined}');
+  });
+
+  it('preloads no card image, from the build or from a script', () => {
+    expect(app).not.toMatch(/link\.rel = 'preload'/);
+    expect(plugin).not.toContain('addHubCardPreloads');
+  });
+
+  it('keeps the hero markup the preload cleanup looks for', () => {
+    expect(plugin).toContain('<img class="s-zYpvpO" src="${swissHeroImageStatic}"');
+    expect(plugin).toContain('<img class="s-zYpvpO" src="${heroSrc}"');
   });
 });

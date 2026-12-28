@@ -55,6 +55,7 @@
  * `../build-plugins/*`.
  */
 
+import { articleBreadcrumbHomePath } from './shared/articleBreadcrumbs';
 import type fsT from 'node:fs';
 import type npT from 'node:path';
 import { getSiteShell, type ArticleLocale } from './siteShell';
@@ -224,21 +225,6 @@ function esc(s: unknown): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-// Escape a crawler-/AI-sourced hub-item label (job title, company, location)
-// for safe emission into `<main class="seo-static-content">`. Scrubs literal
-// markdown FIRST — HTML-escaping does NOT touch `**bold**` or `_`/`=`/`~`
-// separator runs, so a crawled job title like `Onkologie___Ärzte` leaks the
-// `___` straight into the hub listing and trips the 0-tolerance
-// `audit:no-literal-markdown` gate (CLAUDE.md rule #1). Mirrors
-// renderJobCardHtml, which already strips the card title via
-// stripLiteralMarkdown; the compact hub lists (`.thi` / `.s-7DS5hj`) bypassed
-// the card renderer and re-introduced the leak. Idempotent and byte-identical
-// on already-clean company/sector labels.
-function escLabel(s: unknown): string {
-  const { stripLiteralMarkdown } = getSiteShell();
-  return esc(stripLiteralMarkdown(String(s ?? '')));
 }
 
 /** Convert a job slug like "infermiera-bellinzona-eoc" → "Infermiera Bellinzona Eoc" */
@@ -778,6 +764,7 @@ interface BuildHtmlArgs {
    * svizzera section.
    */
   sectionOverride?: ArticleSectionOverride;
+  archiveProseHtml?: string;
   /**
    * Pre-rendered "Argomenti" nav + sibling-section cross-link
    * ({@link buildArchiveTopicsNavHtml}), computed once per section+locale by
@@ -827,11 +814,10 @@ function buildHtml(args: BuildHtmlArgs): string {
     asyncCssHeadBlock,
     rootShell,
     railGutters,
-    stripLiteralMarkdown,
     hubLocales: HUB_LOCALES,
     articlesAllPaths,
   } = getSiteShell();
-  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, topicsNavHtml = '' } = args;
+  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, archiveProseHtml, topicsNavHtml = '' } = args;
   // Global total (`totalItems`) only on page 1; on page ≥2 use this page's own
   // slice size (`pageItems.length` = JOBS_PAGE_SIZE for full pages, stable; the
   // last partial page still tracks its remainder, bounded to 1 page). The
@@ -901,7 +887,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${articleBreadcrumbHomePath(locale)}` },
       { '@type': 'ListItem', position: 2, name: sectionLabel, item: `${BASE_URL}${basePath}` },
       ...(page > 1
         ? [{ '@type': 'ListItem', position: 3, name: pageLabel(locale, page), item: canonicalUrl }]
@@ -922,7 +908,7 @@ function buildHtml(args: BuildHtmlArgs): string {
       itemListElement: pageItems.slice(0, 25).map((it, idx) => ({
         '@type': 'ListItem',
         position: (page - 1) * 100 + idx + 1,
-        name: stripLiteralMarkdown(String(it.label ?? '')),
+        name: it.label,
         // Normalise to absolute: pageItems[].href is usually root-relative but
         // may be already-absolute (per-locale job URLs from all-known-job-slugs)
         // — bare `${BASE_URL}${href}` would double-prefix those (issue #2235).
@@ -950,13 +936,13 @@ function buildHtml(args: BuildHtmlArgs): string {
       ? `<ul class="s-0c2lhY">${pageItems
           .map((it) => {
             if (it.excerpt !== undefined) {
-              return `<li><a class="s-6gbS_B" href="${esc(it.href)}"><span class="s-lkdl0F">${escLabel(it.label)}</span><span class="s-hNvHD_">${escLabel(it.excerpt)}</span></a></li>`;
+              return `<li><a class="s-6gbS_B" href="${esc(it.href)}"><span class="s-lkdl0F">${esc(it.label)}</span><span class="s-hNvHD_">${esc(it.excerpt)}</span></a></li>`;
             }
-            return `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escLabel(it.label)}</a></li>`;
+            return `<li><a class="s-7DS5hj" href="${esc(it.href)}">${esc(it.label)}</a></li>`;
           })
           .join('')}</ul>`
       : `<ul class="s-N93mPe">${pageItems
-          .map((it) => `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escLabel(it.label)}</a></li>`)
+          .map((it) => `<li><a class="s-7DS5hj" href="${esc(it.href)}">${esc(it.label)}</a></li>`)
           .join('')}</ul>`;
 
   // Stat tiles + primary CTA — universal across hub kinds. Tiles surface the
@@ -994,6 +980,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     fr: 'En savoir plus · méthodologie, contexte frontalier et FAQ',
   }[locale];
   const proseAccordionHtml = sectionOverride?.proseAccordionHtml
+    ?? archiveProseHtml
     ?? `<details class="s-HieO_5"><summary class="s--3WWBp">${esc(proseSummaryLabel)} <span class="s-FxywTT" aria-hidden="true"> ▾</span></summary><div class="s-2Hpb5V">${buildHubMethodologyHtml(locale, hubKey)}${buildHubFooterHtml(locale, hubKey)}${buildHubFaqHtml(locale, hubKey)}${buildHubClosingHtml(locale)}</div></details>`;
 
   return `<!doctype html>
@@ -1020,8 +1007,8 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
     <script type="application/ld+json">${breadcrumbLd}</script>
     <script type="application/ld+json">${collectionLd}</script>
     ${asyncCssHeadBlock(hasSpaBundle ? entryCss : undefined)}
-    ${ADSENSE_SNIPPET}
     ${META_PIXEL_SNIPPET}
+    ${ADSENSE_SNIPPET}
     ${PARTNERIZE_TAG_SNIPPET}
   </head>
   <body class="bg-surface-alt text-heading overflow-x-hidden">
@@ -1195,6 +1182,8 @@ interface RenderArticleHubCoreArgs {
    * never drops it from another locale's alternate group.
    */
   readonly locales?: readonly HubLocale[];
+  /** Editorial accordion supplied by a publishing site. */
+  readonly renderArchiveProse?: (locale: HubLocale) => string;
   /**
    * Override the eligible-topic set the "Argomenti" nav links (#5414).
    * Default: computed from the corpus via {@link computeEligibleTopicKeys} —
@@ -1333,13 +1322,51 @@ function buildCantonArchiveNavHtml(locale: HubLocale, section: ArticleSection, t
   return `<nav class="s-4nYHgH" aria-label="${label}">${topicsBlock}${twinLink}</nav>`;
 }
 
+/** Resolve archive items against the same site and corpus route inputs. */
+export function createArticleArchiveRouteResolver(
+  fs: Pick<typeof fsT, 'readFileSync'>,
+  np: Pick<typeof npT, 'resolve'>,
+  rootDir: string,
+  section: ArticleSection,
+): (href: string) => string {
+  const canonicalOverrideFiles = section === 'frontaliere' || section === 'svizzera'
+    ? CANONICAL_OVERRIDE_FILES[section]
+    : [];
+  const maps = {
+    redirects: loadArticleRouteRedirects(
+      fs,
+      np.resolve(rootDir, 'data/article-redirects.json'),
+      np.resolve(rootDir, 'build-plugins/legacyRedirectsPlugin.ts'),
+    ),
+    canonicalOverrides: loadSwissArticleCanonicalOverrides(
+      fs,
+      canonicalOverrideFiles.map((candidate) => np.resolve(rootDir, candidate)),
+    ),
+  };
+  return (href) => resolveArticleRoutePath(href, maps);
+}
+
+/** Prepare editorial text once, before either archive renderer escapes it. */
+export function articleArchiveItemText(label: string, rawExcerpt: string | undefined) {
+  const { stripLiteralMarkdown } = getSiteShell();
+  // A preview with an unresolved field can misstate the facts in the article.
+  // Keep the link and title when the excerpt cannot be shown in full.
+  const excerpt = rawExcerpt && !/<<[^<>\r\n]+>>/.test(rawExcerpt)
+    ? stripLiteralMarkdown(rawExcerpt)
+    : undefined;
+  return {
+    label: stripLiteralMarkdown(label),
+    excerpt: excerpt && excerpt.length > 140 ? excerpt.slice(0, 137).trimEnd() + '…' : excerpt,
+  };
+}
+
 function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   const {
     baseUrl: BASE_URL,
     hubLocales: HUB_LOCALES,
     articlesPageSize: ARTICLES_PAGE_SIZE,
   } = getSiteShell();
-  const { fs, np, rootDir, distDir, section, qw, sitemapEntries, dateStamp, entryJs, entryCss, hasSpaBundle, onPageEmitted, locales } = args;
+  const { fs, np, rootDir, distDir, section, qw, sitemapEntries, dateStamp, entryJs, entryCss, hasSpaBundle, onPageEmitted, locales, renderArchiveProse } = args;
   const cfg = ARTICLE_SECTIONS[section];
   const kind = articleSectionKind(section);
   const archiveBases: Record<HubLocale, string> = articlesArchiveBasePaths(section);
@@ -1366,22 +1393,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   // Which locales own a body file: a page exists only with its slug AND its
   // body, the same availability the page count and every other surface judge by.
   const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, section);
-  const canonicalOverrideCandidates = kind === 'frontaliere'
-    ? CANONICAL_OVERRIDE_FILES.frontaliere
-    : kind === 'national'
-      ? CANONICAL_OVERRIDE_FILES.svizzera
-      : [];
-  const articleRouteMaps = {
-    redirects: loadArticleRouteRedirects(
-      fs,
-      np.resolve(rootDir, 'data/article-redirects.json'),
-      np.resolve(rootDir, 'build-plugins/legacyRedirectsPlugin.ts'),
-    ),
-    canonicalOverrides: loadSwissArticleCanonicalOverrides(
-      fs,
-      canonicalOverrideCandidates.map((candidate) => np.resolve(rootDir, candidate)),
-    ),
-  };
+  const resolveArchiveRoute = createArticleArchiveRouteResolver(fs, np, rootDir, section);
 
   for (const locale of locales ?? HUB_LOCALES) {
     const basePath = archiveBases[locale];
@@ -1421,14 +1433,9 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
       if (!isArticleLocaleEmitted(blogUrlSlugs[slug], locale, slug, bodyIds)) continue;
       const label = localeBySlug.get(slug) ?? itBySlug.get(slug) ?? humanizeSlug(slug);
       const urlSlug = blogUrlSlugs[slug]?.[locale] ?? slug;
-      const rawExcerpt = localeExcerpts.get(slug) ?? itExcerpts.get(slug);
-      const excerpt = rawExcerpt && rawExcerpt.length > 140
-        ? rawExcerpt.slice(0, 137).trimEnd() + '…'
-        : rawExcerpt;
       items.push({
-        href: resolveArticleRoutePath(`${prefix}/${blogSection}/${urlSlug}/`, articleRouteMaps),
-        label,
-        excerpt,
+        href: resolveArchiveRoute(`${prefix}/${blogSection}/${urlSlug}/`),
+        ...articleArchiveItemText(label, localeExcerpts.get(slug) ?? itExcerpts.get(slug)),
         id: slug,
       });
     }
@@ -1481,6 +1488,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
     // site wants anyway: more indexable pages, every article statically
     // linked. Cost is build output — 30 extra pages per non-IT locale per
     // section.
+    const archiveProseHtml = sectionOverride?.proseAccordionHtml ? undefined : renderArchiveProse?.(locale);
     const emitNonItPageN = true;
     for (let page = 1; page <= totalPages; page++) {
       if (page > 1 && locale !== 'it' && !emitNonItPageN) continue;
@@ -1488,7 +1496,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
       const html = buildHtml({
         locale, hubKey: 'articles', basePath, page, totalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
-        sectionOverride, topicsNavHtml,
+        sectionOverride, archiveProseHtml, topicsNavHtml,
       });
       const canonicalPath = paginatedPath(basePath, page);
       const relPath = np.join(canonicalPath.slice(1), 'index.html');
@@ -1523,6 +1531,8 @@ export interface RenderArticleHubPagesOptions {
   readonly section: ArticleSection;
   /** Narrow which locales render (default: all 4 shell `hubLocales`). */
   readonly locales?: readonly HubLocale[];
+  /** Editorial accordion supplied by a publishing site. */
+  readonly renderArchiveProse?: (locale: HubLocale) => string;
 }
 
 export interface RenderArticleHubPagesResult {
@@ -1552,7 +1562,7 @@ export interface RenderArticleHubPagesResult {
 export async function renderArticleHubPages(
   opts: RenderArticleHubPagesOptions,
 ): Promise<RenderArticleHubPagesResult> {
-  const { rootDir, distDir, section, locales } = opts;
+  const { rootDir, distDir, section, locales, renderArchiveProse } = opts;
   const fs = await import('node:fs');
   const np = await import('node:path');
   const { WriteCollector, resolveSpaBundle, hubLocales } = getSiteShell();
@@ -1580,6 +1590,7 @@ export async function renderArticleHubPages(
     hasSpaBundle,
     onPageEmitted: (locale, relPath) => { pathsByLocale[locale].push(relPath); },
     locales,
+    renderArchiveProse,
   });
 
   const written = await collector.flush();

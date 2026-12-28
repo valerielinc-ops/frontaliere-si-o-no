@@ -11,13 +11,14 @@ on:
       - '.github/workflows/crawler-group-*.yml'
       - '.github/workflows/**'
       - '.github/workflows/publication-safety-vitest.yml'
+      - 'scripts/lib/publication-safety-evidence.mjs'
+      - 'tests/publication-safety-evidence.test.ts'
       - 'build-plugins/**'
       - 'data/**'
       - 'packages/articles/**'
       - 'data/jobs/**'
       - 'infra/cloudflare-worker/section-tree-layout*.js'
       - 'build-plugins/jobsSeoPagesPlugin.ts'
-      - 'build-plugins/shared/expiredArchiveReuse.ts'
       - 'build-plugins/sitemapAliasPlugin.ts'
       - 'scripts/backfill-expired-from-history.mjs'
       - 'scripts/assemble-jobs-dataset.mjs'
@@ -29,7 +30,6 @@ on:
       - 'functions/src/assistedApplicationTransportRetryPolicy.js'
       - 'functions/src/lib/identityEmail.js'
       - 'functions/src/lib/permitStatus.js'
-      - 'scripts/ci/expired-archive-*.mjs'
       - 'scripts/ci/host-heartbeat.sh'
       - 'scripts/ci/prepare-fleet-ledger-migration.mjs'
       - 'scripts/ci/crawler-group-launcher.mjs'
@@ -45,7 +45,6 @@ on:
       - 'scripts/ci/section-tree-layout-preflight.mjs'
       - 'scripts/ci/shard-*.mjs'
       - 'scripts/ci/verify-checkout-profiles.mjs'
-      - 'scripts/lib/expired-archive-lane.mjs'
       - 'scripts/lib/expired-jobs-archive.mjs'
       - 'scripts/lib/crawler-generation-*.mjs'
       - 'scripts/crawler-generation-barrier-shadow.mjs'
@@ -128,9 +127,6 @@ on:
       - 'tests/deploy-host-heartbeat.test.ts'
       - 'tests/events-derived-dataset-reconcile.test.ts'
       - 'tests/evergreen-pool-consumption.test.ts'
-      - 'tests/expired-archive-ledger.test.ts'
-      - 'tests/expired-archive-lane.test.ts'
-      - 'tests/expired-archive-revision.test.ts'
       - 'tests/expired-sweep-parse-once.test.ts'
       - 'tests/expired-sweep-route-claims-cost.test.ts'
       - 'tests/fleet-ledger-maintenance.test.ts'
@@ -164,7 +160,7 @@ on:
       - 'tests/seo-completeness.test.ts'
       - 'tests/shard-delta-push.test.ts'
       - 'tests/shard-git-helpers.test.ts'
-      - 'tests/shard-retained-pages.test.ts'
+      - 'tests/shard-push-gate.test.ts'
       - 'tests/sitemap-jobs-dist-truth.test.ts'
       - 'tests/tests-push-main-data-filter.test.ts'
       - 'tests/translation-schedule-run-v2.test.ts'
@@ -256,6 +252,9 @@ jobs:
           VITEST_PUBLICATION_SAFETY_MODE: '1'
         run: |
           set -euo pipefail
+          evidence="$RUNNER_TEMP/publication-safety-vitest"
+          suite_status=0
+          drainer_status=0
           npx vitest run \
             tests/article-breadcrumbs.test.tsx \
             tests/assisted-application-portal-posting-closed.test.ts \
@@ -303,9 +302,6 @@ jobs:
             tests/deploy-host-heartbeat.test.ts \
             tests/events-derived-dataset-reconcile.test.ts \
             tests/evergreen-pool-consumption.test.ts \
-            tests/expired-archive-ledger.test.ts \
-            tests/expired-archive-lane.test.ts \
-            tests/expired-archive-revision.test.ts \
             tests/expired-sweep-parse-once.test.ts \
             tests/expired-sweep-route-claims-cost.test.ts \
             tests/fleet-ledger-maintenance.test.ts \
@@ -339,13 +335,12 @@ jobs:
             tests/seo-completeness.test.ts \
             tests/shard-delta-push.test.ts \
             tests/shard-git-helpers.test.ts \
-            tests/shard-retained-pages.test.ts \
+            tests/shard-push-gate.test.ts \
             tests/sitemap-jobs-dist-truth.test.ts \
             tests/tests-push-main-data-filter.test.ts \
             tests/technical-operations-audit.test.ts \
             tests/ti-sector-hub-canton-scope.test.ts \
             tests/translation-schedule-run-v2.test.ts \
-            tests/translation-state-drainer-v2.test.ts \
             tests/translation-state-store-v2.test.ts \
             tests/volg-crawler.test.ts \
             tests/weisse-arena-crawler.test.ts \
@@ -355,7 +350,18 @@ jobs:
             tests/prune-merged-worktrees-expiry-e2e.test.ts \
             tests/prune-merged-worktrees-proofs-e2e.test.ts \
             tests/worktree-prune-proofs.test.ts \
-            --reporter=dot --testTimeout=60000 --hookTimeout=60000 2>&1 | tee "$RUNNER_TEMP/publication-safety-vitest.log"
+            --reporter=dot --reporter=json --outputFile.json="$evidence-suite.json" \
+            --testTimeout=60000 --hookTimeout=60000 2>&1 | tee "$evidence-suite.log" || suite_status=$?
+          printf 'suite_status=%s\n' "$suite_status" >> "$GITHUB_OUTPUT"
+
+          # The drainer benchmarks a real local Git remote. Run it after the
+          # other files so concurrent Git fixtures do not skew its timings.
+          npx vitest run tests/translation-state-drainer-v2.test.ts \
+            --maxWorkers=1 --reporter=dot --reporter=json --outputFile.json="$evidence-drainer.json" \
+            --testTimeout=60000 --hookTimeout=60000 2>&1 | tee "$evidence-drainer.log" || drainer_status=$?
+          printf 'drainer_status=%s\n' "$drainer_status" >> "$GITHUB_OUTPUT"
+          printf 'Publication safety exits: suite=%s drainer=%s\n' "$suite_status" "$drainer_status"
+          test "$suite_status" -eq 0 && test "$drainer_status" -eq 0
 
       - name: Open or update an issue when safety tests fail
         if: github.ref == 'refs/heads/main' && always() && (steps.main-ref.outcome == 'failure' || steps.install.outcome == 'failure' || steps.dataset.outcome == 'failure' || steps.publication-tests.outcome == 'failure')
@@ -365,6 +371,8 @@ jobs:
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
           DATASET_OUTCOME: ${{ steps.dataset.outcome }}
           TEST_OUTCOME: ${{ steps.publication-tests.outcome }}
+          SUITE_STATUS: ${{ steps.publication-tests.outputs.suite_status }}
+          DRAINER_STATUS: ${{ steps.publication-tests.outputs.drainer_status }}
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
@@ -378,6 +386,14 @@ jobs:
           **Run:** ${RUN_URL}
 
           The daily or source-triggered non-blocking safety suite failed. The run covers archive and shard retention, public page generation, route compatibility, data history, translation state, CDN ordering, sitemap checks, conservative worktree cleanup with snapshots, scheduled-workflow integrity, related-test selection, article prompt placeholders, and assisted-application privacy consent."
+          if [ "$TEST_OUTCOME" = failure ]; then
+            evidence=$(node scripts/lib/publication-safety-evidence.mjs \
+              "$RUNNER_TEMP/publication-safety-vitest" "$SUITE_STATUS" "$DRAINER_STATUS") ||
+              evidence='Publication safety diagnostics unavailable.'
+            description="$description
+
+          $evidence"
+          fi
           args=(
             --title 'Publication and data safety Vitest: retention or privacy regression'
             --exact-title
@@ -387,9 +403,6 @@ jobs:
             --workflow "$GITHUB_WORKFLOW"
             --require-persisted
           )
-          if [ -f "$RUNNER_TEMP/publication-safety-vitest.log" ]; then
-            args+=(--log-excerpt-file "$RUNNER_TEMP/publication-safety-vitest.log")
-          fi
           node scripts/lib/github-issue-creator.mjs "${args[@]}"
 
       - name: Resolve the safety issue after a green run

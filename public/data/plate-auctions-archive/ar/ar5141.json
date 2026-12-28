@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ar-1817",
+      "sourceKey": "AR",
+      "sourceRecordId": "1817",
+      "canton": "Appenzello Esterno",
+      "platePrefix": "AR",
+      "plateNumber": "5141",
+      "normalizedPlate": "AR5141",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 750,
+      "startingPriceChf": 750,
+      "bidCount": 1,
+      "minimumIncrementChf": 50,
+      "endsAt": "2026-12-27T17:00:00.000Z",
+      "closedAt": "2026-12-27T17:00:00.000Z",
+      "officialAuctionUrl": "https://eauktion.ar.ch/ecari-auction/ui/app/init",
+      "officialDetailUrl": "https://eauktion.ar.ch/ecari-auction/ui/app/details/app?id=1817",
+      "sourceFetchedAt": "2026-12-27T13:12:30.574Z",
+      "lastVerifiedAt": "2026-12-27T13:12:30.574Z",
+      "firstSeenAt": "2026-12-14T07:52:51.680Z",
+      "lastSeenAt": "2026-12-27T13:12:30.574Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "4525c3a3a260"
+    }
+  ]
+}

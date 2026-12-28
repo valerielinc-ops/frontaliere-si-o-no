@@ -9,7 +9,8 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { parsePath, buildPath } from '@/services/router';
-import { getCantonCities, normalizeCitySlug } from '../build-plugins/shared/cantonCities';
+import { getCantonCities, normalizeCitySlug, resolveCantonCityHub } from '../build-plugins/shared/cantonCities';
+import { CITY_EXONYMS } from '../build-plugins/shared/cityExonyms';
 import { getCantonDisplayName } from '../build-plugins/shared/cantonDisplay';
 import {
   CITY_HUB_KEYS,
@@ -61,6 +62,17 @@ describe('cityJobsHub — paths', () => {
     expect(parseCityHubPath('/cerca-lavoro-ticino/')).toBeNull();
     expect(parseCityHubPath('/cerca-lavoro-ticino/software-engineer-eoc/')).toBeNull();
     expect(parseCityHubPath('/')).toBeNull();
+  });
+});
+
+describe('Brig-Glis canton city aliases', () => {
+  it('localises the visible city name without changing its URL slug or losing Brig-Glis matches', () => {
+    expect(CITY_EXONYMS['brig-glis']).toEqual({ it: 'Briga-Glis', fr: 'Brigue-Glis' });
+    expect(normalizeCitySlug('Brig-Glis')).toBe('brig-glis');
+    expect(resolveCantonCityHub('VS', 'Brig-Glis')).toEqual({ slug: 'brig-glis', display: 'Brig-Glis' });
+    expect(resolveCantonCityHub('VS', 'Brig')).toEqual({ slug: 'brig-glis', display: 'Brig-Glis' });
+    expect(resolveCantonCityHub('VS', 'Briga-Glis')).toEqual({ slug: 'brig-glis', display: 'Brig-Glis' });
+    expect(resolveCantonCityHub('VS', 'Brigue-Glis')).toEqual({ slug: 'brig-glis', display: 'Brig-Glis' });
   });
 });
 

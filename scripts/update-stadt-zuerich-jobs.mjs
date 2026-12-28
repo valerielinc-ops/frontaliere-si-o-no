@@ -9,10 +9,11 @@
  * a completely different, unrelated company).
  */
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { runStandardCrawlerPipeline } from './lib/crawler-template.mjs';
 import {
-  fetchAllStadtZuerichJobs,
+  fetchStadtZuerichJobsForRun,
   isStadtZuerichJob,
   isTrustedDomain,
   STADT_ZUERICH_KEY,
@@ -22,11 +23,25 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
+function readPreviousReceipt() {
+  const file = path.join(ROOT, 'data/jobs-crawler-summaries/by-crawler', `${STADT_ZUERICH_KEY}.json`);
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')).fetchReceipt;
+  } catch (error) {
+    if (error?.code === 'ENOENT') return undefined;
+    throw error;
+  }
+}
+
 runStandardCrawlerPipeline({
   companyKey: STADT_ZUERICH_KEY,
   companyLabel: STADT_ZUERICH_COMPANY_NAME,
   root: ROOT,
-  fetchJobs: fetchAllStadtZuerichJobs,
+  fetchJobs: ({ existingJobs }) => fetchStadtZuerichJobsForRun({
+    previousReceipt: readPreviousReceipt(),
+    existingJobs,
+  }),
+  preserveExistingOnIncompleteDetail: true,
   isCompanyJob: isStadtZuerichJob,
   isTrustedDomain,
   defaultSourceLang: 'de',

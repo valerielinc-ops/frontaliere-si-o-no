@@ -25,7 +25,7 @@ import { extractJobPostingLd } from './jsonld-jobposting.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify } from './crawler-template.mjs';
-import { stripPersonEmails } from './strip-contact-pii.mjs';
+import { stripPersonalJobContacts } from './strip-contact-pii.mjs';
 import {
   fetchHtml,
   detectHealthcareCategory,
@@ -125,7 +125,7 @@ export async function fetchAllSpitexZuerichJobs() {
     // SPITEX_ZUERICH_FABRICATED_DESCRIPTION_RE); a vacancy without text now gets no
     // description and takes the pipeline's thin-source path.
     const description = detailContent
-      ? stripPersonEmails([
+      ? stripPersonalJobContacts([
         detailContent,
         it.employmentTypeStr ? `• Arbeitszeit: ${it.employmentTypeStr}` : '',
       ].filter(Boolean).join('\n\n'), detectLang(detailContent, 'de'))

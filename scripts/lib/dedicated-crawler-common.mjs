@@ -73,7 +73,7 @@ import {
   trailingDigitRunFromLeaf,
 } from './job-url-key.mjs';
 import { recordSlugMutation, capSlugArray } from './slug-history-journal.mjs';
-import { SLUG_REGISTRY_CORRECTIONS } from './slug-registry-corrections.mjs';
+import { SLUG_REGISTRY_CORRECTIONS, repairSourcePostingSlugOwnership } from './slug-registry-corrections.mjs';
 import {
   isAcceptableTranslation,
   hasConcatenatedWords,
@@ -1198,7 +1198,7 @@ function toNormalizedSet(values) {
  * Temporarily injects the env vars that the old subprocess would receive,
  * then restores the original values after the pipeline completes.
  */
-async function runSharedCrawlerInProcess({ root, env, detailPageCache }) {
+async function runSharedCrawlerInProcess({ root, env, detailPageCache, verifiedDetailSnapshot }) {
   // Save original env values we're about to override
   const overrides = {};
   const originals = {};
@@ -1215,7 +1215,7 @@ async function runSharedCrawlerInProcess({ root, env, detailPageCache }) {
   try {
     // Dynamic import to avoid loading 7k-line module at parse time
     const { runSharedCrawlerPipeline } = await import('./shared-jobs-crawler.mjs');
-    return await runSharedCrawlerPipeline({ detailPageCache });
+    return await runSharedCrawlerPipeline({ detailPageCache, verifiedDetailSnapshot });
   } finally {
     // Restore original env values
     for (const [key, value] of Object.entries(originals)) {
@@ -1553,8 +1553,8 @@ export function hardenJobLocaleFields({ dataJobsPath, fillEmptyWithSourceCopy = 
   const offensiveRepairClaims = buildLocaleSlugClaims(raw);
 
   for (const job of raw) {
-    let jobChanged = false;
-    const registeredSlug = getRegisteredSlug(job, slugRegistry);
+    let jobChanged = repairSourcePostingSlugOwnership(job);
+    const registeredSlug = getRegisteredSlugForWrite(job, slugRegistry);
 
     // Auto-generate id if missing — use url or slug as seed
     if (!job.id) {
@@ -3807,7 +3807,7 @@ function repairItalianSlugAfterTranslation(job, getRegistry) {
   if (!itTitle) return false;
   const titleSourceLang = jobTitleSourceLang(job, job.sourceLang || 'it');
   const pinned = registryPinnedLocaleSlug(
-    getRegisteredSlug(job, getRegistry()), 'it', titleSourceLang, sourceSlugPinContext(job, titleSourceLang),
+    getRegisteredSlugForWrite(job, getRegistry()), 'it', titleSourceLang, sourceSlugPinContext(job, titleSourceLang),
   );
   const slugTitle = titleSourceLang === 'it'
     ? itTitle
@@ -4890,6 +4890,7 @@ export async function runDedicatedBaseCrawler({
   localizeExistingOnly = false,
   dataJobsPath,
   detailPageCache,
+  verifiedDetailSnapshot,
 }) {
   const scopedCompanyKeys = toNormalizedSet(companyKeys);
   if (scopedCompanyKeys.length === 0) {
@@ -4968,7 +4969,7 @@ export async function runDedicatedBaseCrawler({
     console.log('⏭️ Slice seed skipped: localize-only run already has an explicit working-set file.');
   }
 
-  return runSharedCrawlerInProcess({ root, env, detailPageCache });
+  return runSharedCrawlerInProcess({ root, env, detailPageCache, verifiedDetailSnapshot });
 }
 
 /**
@@ -6616,7 +6617,7 @@ export function fingerprintJob(job, { wholeOpaqueIds = true } = {}) {
 /**
  * The fingerprint as it was while opaque ids were cut at their first letter.
  *
- * Two readers need it: the registry fallback in `getRegisteredSlug`, and
+ * Two readers need it: the ambiguity guard in `registerJobSlug`, and
  * `stableSlugHash`, a suffix of published URLs, which must not move. Not an
  * identity: do not merge or deduplicate on it.
  */
@@ -6684,6 +6685,13 @@ function arca24PostingKey(rawUrl) {
 }
 
 export function dedupHeuristicKey(job) {
+  // The publisher lists separate vacancy numbers for openings that can share
+  // a title, place and date. Key only this dedup pass on the source number:
+  // the existing URL fingerprints still own their registered slugs.
+  const chrampfcheibePosting = /^https?:\/\/(?:www\.)?chrampfcheibe\.ch\/stellenbeschreibung\/(\d+)\/?(?:[?#].*)?$/i
+    .exec(String(job?.url || '').trim());
+  if (chrampfcheibePosting) return 'id|chrampfcheibe.ch|posting:' + chrampfcheibePosting[1];
+
   const identity = extractJobIdentityFromUrl(job?.url || '');
   if (identity) {
     // Keep same-requisition roles distinct in the heuristic pass. The stable
@@ -6852,7 +6860,7 @@ function legacySozjobsRegistryKeys(job = {}) {
  * current or historical slug must witness the mapping. Once that witness is
  * unique, remove the old alias so the next sibling cannot inherit it.
  */
-function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
+function findLegacySozjobsRegistryEntry(job, registry) {
   const legacyKeys = legacySozjobsRegistryKeys(job);
   if (legacyKeys.length === 0) return null;
 
@@ -6878,7 +6886,13 @@ function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
   // onto another posting.
   if (matches.length !== 1) return null;
 
-  const { entry } = matches[0];
+  return { entry: matches[0].entry, legacyKeys };
+}
+
+function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
+  const match = findLegacySozjobsRegistryEntry(job, registry);
+  if (!match) return null;
+  const { entry, legacyKeys } = match;
   const legacyPrevious = Array.isArray(entry.previousSlugs) ? entry.previousSlugs : [];
   if (legacyPrevious.length > 0) {
     job.previousSlugs = [...new Set([
@@ -6907,36 +6921,43 @@ function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
 }
 
 /**
- * Copy to `fp` the entry filed under the truncated id, if it is this job's.
- *
- * The truncated key was shared by unrelated ads, so the entry is taken only
- * when it carries a slug the job serves NOW (`previousSlugs` do not count: a
- * cross-pinned sibling has the other ad's slug there). Otherwise the job is
- * registered afresh with its own current slugs. The old entry stays, for the
- * sibling that owns it and for its old routes.
+ * An older writer could already have copied a sibling's pin into the stored
+ * job. A matching current slug therefore cannot prove posting identity.
  */
-function migrateTruncatedIdRegistryEntry(job, fp, registry) {
+function overlapsTruncatedRegistryEntry(job, fp, registry) {
   const legacy = legacyFingerprintJob(job);
-  if (legacy === fp) return null;
-  const entry = registry[legacy];
-  if (!entry || typeof entry !== 'object') return null;
-  const served = new Set();
-  addSlugEvidence(served, job.slug);
-  for (const value of Object.values(job.slugByLocale || {})) addSlugEvidence(served, value);
-  const owned = new Set();
-  addSlugEvidence(owned, entry.canonicalSlug);
-  for (const value of Object.values(entry.slugByLocale || {})) addSlugEvidence(owned, value);
-  if (![...served].some((slug) => owned.has(slug))) return null;
-  registry[fp] = structuredClone(entry);
-  return registry[fp];
+  const entry = legacy !== fp ? registry[legacy] : null;
+  if (!entry || typeof entry !== 'object') return false;
+  const legacySlugs = registrySlugEvidence(entry);
+  const currentSlugs = new Set();
+  addSlugEvidence(currentSlugs, job.slug);
+  for (const value of Object.values(job.slugByLocale || {})) addSlugEvidence(currentSlugs, value);
+  // The merge can append a numbered collision suffix before the next crawl.
+  // Treat that spelling as the same ambiguous claim, even without locale slugs.
+  return [...currentSlugs].some((slug) => {
+    let candidate = slug;
+    while (candidate) {
+      if (legacySlugs.has(candidate)) return true;
+      const suffix = /-([2-9]|[1-9][0-9]+)$/.exec(candidate);
+      if (!suffix) return false;
+      candidate = candidate.slice(0, suffix.index);
+    }
+    return false;
+  });
 }
 
 export function getRegisteredSlug(job, registry) {
   const fp = fingerprintJob(job);
   if (!fp) return null;
-  if (registry[fp]) return registry[fp];
-  return migrateTruncatedIdRegistryEntry(job, fp, registry)
-    || migrateLegacySozjobsRegistryEntry(job, fp, registry);
+  // A truncated key has no independent evidence linking it to a full posting.
+  return registry[fp] || findLegacySozjobsRegistryEntry(job, registry)?.entry || null;
+}
+
+/** Writer boundary for the existing Sozjobs widget migration. */
+export function getRegisteredSlugForWrite(job, registry) {
+  const fp = fingerprintJob(job);
+  if (!fp) return null;
+  return registry[fp] || migrateLegacySozjobsRegistryEntry(job, fp, registry);
 }
 
 /**
@@ -7417,9 +7438,11 @@ export function pruneSourceCopySlots(entryLike, canonicalValue, sourceLang) {
 export function registerJobSlug(job, registry) {
   const fp = fingerprintJob(job);
   if (!fp || fp.startsWith('tl|')) return;
+  repairSourcePostingSlugOwnership(job);
   const slug = String(job.slug || '').trim();
   if (!slug || slugHasPlaceholderArtifact(slug, job)) return;
   if (registry[fp]) return; // Never overwrite — immutable
+  if (overlapsTruncatedRegistryEntry(job, fp, registry)) return;
   // Persist canton at registration time so downstream consumers (and the
   // cathedral-slug-registry-canton-backfill test gate) don't see new
   // entries without canton. Falls back to TI when neither job.canton nor
@@ -9092,6 +9115,10 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
   const retainedJobs = [];
   for (const [key, old] of existingByKey) {
     if (matchedExistingKeys.has(key)) continue;
+    if (opts.preserveUnobservedOnIncompleteDetail === true) {
+      retainedJobs.push(old);
+      continue;
+    }
     if (isActiveJobPastRetirement(old, nowMs)) continue;
     if (!missesCountable) {
       retainedJobs.push({ ...old, ...mergeSourcePostingDates({}, old) });
@@ -10884,7 +10911,8 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
   let registryBackfills = 0;
   const usedSlugs = new Set();
   for (const job of deduped) {
-    const registered = getRegisteredSlug(job, slugRegistry);
+    repairSourcePostingSlugOwnership(job);
+    const registered = getRegisteredSlugForWrite(job, slugRegistry);
     if (registered && registered.canonicalSlug) {
       // Registry is the immutable canonical slug. When the current job carries
       // a diverging slug (typically because AI re-translated the source title
@@ -10942,6 +10970,7 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
       registryHits += 1;
       continue;
     }
+    const ambiguousBeforeSuffix = overlapsTruncatedRegistryEntry(job, fingerprintJob(job), slugRegistry);
     let slug = normalizeSpace(job.slug || ensureJobSlug(job));
     if (!slug) slug = `job-${job.id}`;
     let candidate = slug;
@@ -10958,7 +10987,7 @@ export function mergeAndDeduplicate(existingJobs, incomingJobs, qualityCfg, opti
     // and mine-all-job-slugs would turn the registry entry into an expired
     // soft-landing for a route nobody was ever served — even after the job has
     // left its slice. It is registered on the first pass after release.
-    if (awaitingAdmission(job)) continue;
+    if (ambiguousBeforeSuffix || awaitingAdmission(job)) continue;
     const sizeBefore = Object.keys(slugRegistry).length;
     registerJobSlug(job, slugRegistry);
     if (Object.keys(slugRegistry).length > sizeBefore) registryNewEntries += 1;

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "implenia",
-  "assembledAt": "2026-12-27T11:49:29.822Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-27T22:45:22.056Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "implenia-97bd43b55aa1",
@@ -34,7 +34,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Kalkulation-Zentralschweiz-%28wmd%29%2C-80-100/12911-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:57.447Z",
+      "crawledAt": "2026-12-27T22:45:10.345Z",
       "addressLocality": "Aarau",
       "postalCode": "5000",
       "streetAddress": "Aarau",
@@ -92,7 +92,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:57.447Z",
+      "validThrough": "2027-01-26T22:45:10.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -190,7 +190,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T10:54:55.147Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-3fcc55b440db",
@@ -223,7 +224,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Innenausbau-%C2%ABThe-Alpinist%C2%BB%2C-100%2C-Andermatt/14324-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:57.377Z",
+      "crawledAt": "2026-12-27T22:45:10.219Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -274,7 +275,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:54:57.377Z",
+      "validThrough": "2027-03-18T22:45:10.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -308,7 +309,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Ingenieurbau-Betonbau/14294-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:57.315Z",
+      "crawledAt": "2026-12-27T22:45:09.442Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -359,7 +360,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:54:57.315Z",
+      "validThrough": "2027-03-18T22:45:09.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +394,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Verkehrswegebau-Tiefbau/14295-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:57.234Z",
+      "crawledAt": "2026-12-27T22:45:09.297Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -444,7 +445,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:54:57.234Z",
+      "validThrough": "2027-03-18T22:45:09.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -528,7 +529,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T10:54:54.737Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-1224f84b9f44",
@@ -561,7 +564,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-Modernisierung-%28wmd%29%2C-80-100%2C-Opfikon/14135-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:57.089Z",
+      "crawledAt": "2026-12-27T22:45:08.870Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -617,9 +620,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T10:54:57.089Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-02-17T22:45:08.870Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-94c6b4fb54e4",
@@ -652,7 +654,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-HLKS-f%C3%BCr-Datacenter-%28wmd%29-100%2C-Opfikon/13777-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:56.448Z",
+      "crawledAt": "2026-12-27T22:45:08.718Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -704,7 +706,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:54:56.448Z",
+      "validThrough": "2027-03-18T22:45:08.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -738,7 +740,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumanagement-%28mwd%29%2C-Basel%2C-80-100/14100-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:54.589Z",
+      "crawledAt": "2026-12-27T22:45:06.347Z",
       "addressLocality": "Olten",
       "postalCode": "4600",
       "streetAddress": "Olten",
@@ -787,9 +789,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T10:54:54.589Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-02-18T22:45:06.347Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-36fabaac59f6",
@@ -822,7 +823,7 @@
       "url": "https://jobs.implenia.com/job/Teamleitung-HLKSE-%28mwd%29-80-100%2COpfikon/13574-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:56.156Z",
+      "crawledAt": "2026-12-27T22:45:08.321Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -878,9 +879,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:54:56.156Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-17T22:45:08.321Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-9dff3905c177",
@@ -913,7 +913,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Expert-Logistics-&-Sales-%28mwd%29%2C-Opfikon%2C-80-100/14278-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:46:11.781Z",
+      "crawledAt": "2026-12-27T22:45:07.166Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -963,11 +963,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:46:11.781Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2,
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:54:57.461Z"
+      "validThrough": "2027-03-17T22:45:07.166Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7803783c62eb",
@@ -1000,7 +997,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Technischer-Leiterin-%28mwd%29%2C-Z%C3%BCrich%2C-80/14078-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:55.993Z",
+      "crawledAt": "2026-12-27T22:45:08.104Z",
       "addressLocality": "Zürich (Masch",
       "postalCode": "8005",
       "streetAddress": "Maschinenstrasse 11",
@@ -1049,7 +1046,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T10:54:55.993Z",
+      "validThrough": "2027-02-11T22:45:08.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1083,7 +1080,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-%28mwd%29%2C-Zug%2C-70-100/13437-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:55.783Z",
+      "crawledAt": "2026-12-27T22:45:07.873Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "streetAddress": "Feldpark 3",
@@ -1135,9 +1132,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T10:54:55.783Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-02-15T22:45:07.873Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-d0ca2c2701bf",
@@ -1170,7 +1166,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Contact-Center-Transformation-%28mwd%29%2C-Winterthur%2C-80-100/14165-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:55.555Z",
+      "crawledAt": "2026-12-27T22:45:07.618Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -1232,9 +1228,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T10:54:55.555Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-02-22T22:45:07.618Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-1b9cdac52d2a",
@@ -1267,7 +1262,7 @@
       "url": "https://jobs.implenia.com/job/Customer-Consultant-Bewirtschaftung-%28mwd%29%2C-Winterthur%2C-60-100/12689-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:55.401Z",
+      "crawledAt": "2026-12-27T22:45:07.454Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -1323,9 +1318,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:54:55.401Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T22:45:07.454Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-4d41ff39ddbd",
@@ -1358,7 +1352,7 @@
       "url": "https://jobs.implenia.com/job/Projektleitung-Immobilienbuchhaltung-%28mwd%29%2C-Winterthur-oder-Opfikon%2C-60-100/13858-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:46:10.901Z",
+      "crawledAt": "2026-12-27T22:45:07.273Z",
       "addressLocality": "Technikumstrasse 61 Postfach-8400 Winterthur",
       "postalCode": "8400",
       "streetAddress": "Technikumstrasse 61 Postfach-8400 Winterthur",
@@ -1407,10 +1401,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:46:10.901Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:54:57.461Z"
+      "validThrough": "2027-01-26T22:45:07.273Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-015ff8f9dbbb",
@@ -1443,7 +1435,7 @@
       "url": "https://jobs.implenia.com/job/Maschineningenieur-%28wmd%29/13248-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:56.386Z",
+      "crawledAt": "2026-12-27T22:45:08.649Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1492,7 +1484,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:54:56.386Z",
+      "validThrough": "2027-03-17T22:45:08.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1526,7 +1518,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Fachspezialist-Bauphysik-&-Akustik-%28mwd%29%2C-Opfikon%2C-80-100/12967-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:56.312Z",
+      "crawledAt": "2026-12-27T22:45:08.486Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1575,7 +1567,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:54:56.312Z",
+      "validThrough": "2027-01-26T22:45:08.486Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1609,7 +1601,7 @@
       "url": "https://jobs.implenia.com/job/Global-Strategy-Business-Partner-Buildings-%28mwd%29%2C-Opfikon%2C-100/14277-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:46:10.555Z",
+      "crawledAt": "2026-12-27T22:45:07.019Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1644,6 +1636,9 @@
         ]
       },
       "needsRetranslation": true,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 4800,
+      "retranslationAttempts": 4,
       "firstSeenAt": "2026-12-19T01:37:23.944Z",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -1659,13 +1654,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:46:10.555Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 4,
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 4800,
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:54:57.461Z"
+      "validThrough": "2027-03-19T22:45:07.019Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7de2374bd8e6",
@@ -1749,7 +1739,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T10:54:54.017Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-2f8b3d228c18",
@@ -1782,7 +1773,7 @@
       "url": "https://jobs.implenia.com/job/Head-BIM-Digital-Construction-ICE-%28wmd%29/14126-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:56.927Z",
+      "crawledAt": "2026-12-27T22:45:06.766Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1825,9 +1816,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:54:56.927Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-17T22:45:06.766Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-1c44368039fa",
@@ -1860,7 +1850,7 @@
       "url": "https://jobs.implenia.com/job/Standortleiter-Wohnimmobilien-%28mwd%29%2C-Luzern%2C-80-100/14254-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:46:09.987Z",
+      "crawledAt": "2026-12-27T22:45:06.117Z",
       "addressLocality": "Zihlmattweg 46 Postfach-6002 Luzern",
       "postalCode": "6003",
       "streetAddress": "Zihlmattweg 46 Postfach-6002 Luzern",
@@ -1909,10 +1899,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:46:09.987Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:54:57.461Z"
+      "validThrough": "2027-03-17T22:45:06.117Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-a2ef864469e6",
@@ -1945,7 +1933,7 @@
       "url": "https://jobs.implenia.com/job/Real-Estate-Site-Manager-%28mwd%29%2C-Zentralschweiz%2C-80-100/14038-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:54.431Z",
+      "crawledAt": "2026-12-27T22:45:05.896Z",
       "addressLocality": "Lucerna",
       "postalCode": "6010",
       "streetAddress": "Lucerna",
@@ -1994,7 +1982,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T10:54:54.431Z",
+      "validThrough": "2027-02-16T22:45:05.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2028,7 +2016,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Rohbau%2C-Ausbau-und-Architektur-Data-Center/13774-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:54.081Z",
+      "crawledAt": "2026-12-27T22:45:05.561Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -2084,7 +2072,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:54:54.081Z",
+      "validThrough": "2027-01-26T22:45:05.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2118,7 +2106,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Digitales-Bauen-%28wmd%29%2C-80-100%2C-Gisikon/14271-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:54.323Z",
+      "crawledAt": "2026-12-27T22:45:05.691Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -2169,9 +2157,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:54:54.323Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-17T22:45:05.691Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7c216af37dd1",
@@ -2204,7 +2191,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-mit-Vermietungsaufgaben-%28mwd%29%2C-Baden%2C-50/14060-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:53.667Z",
+      "crawledAt": "2026-12-27T22:45:05.000Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2253,7 +2240,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T10:54:53.667Z",
+      "validThrough": "2027-02-11T22:45:05.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2287,7 +2274,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-CMSM-%28mwd%29%2C-Bern%2C-80-100/14202-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:53.505Z",
+      "crawledAt": "2026-12-27T22:45:04.767Z",
       "addressLocality": "Laupenstrasse 19 Postfach-3001 Bern",
       "postalCode": "3004",
       "streetAddress": "Laupenstrasse 19 Postfach-3001 Bern",
@@ -2336,9 +2323,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:53.505Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-03T22:45:04.767Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-e3b20b9b26dd",
@@ -2371,7 +2357,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Wallisellen%2C-80-100/14169-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:53.292Z",
+      "crawledAt": "2026-12-27T22:45:04.526Z",
       "addressLocality": "Wallisellen",
       "postalCode": "8304",
       "streetAddress": "Industriestrasse 43",
@@ -2420,7 +2406,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T10:54:53.292Z",
+      "validThrough": "2027-02-23T22:45:04.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2454,7 +2440,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Baden%2C-80-100/14066-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:53.147Z",
+      "crawledAt": "2026-12-27T22:45:04.275Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2503,7 +2489,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T10:54:53.147Z",
+      "validThrough": "2027-02-11T22:45:04.275Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2537,7 +2523,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Tunnelbau-%28mwd%29-80-100/9854-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:52.852Z",
+      "crawledAt": "2026-12-27T22:45:03.992Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2604,7 +2590,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:52.852Z",
+      "validThrough": "2027-01-26T22:45:03.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2638,7 +2624,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Tunnelbau-%28mwd%29-80-100/10973-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:52.793Z",
+      "crawledAt": "2026-12-27T22:45:03.843Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2687,7 +2673,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:52.793Z",
+      "validThrough": "2027-01-26T22:45:03.843Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2721,7 +2707,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Projektleiterin-Spezialtiefbau%2C-80-100/11845-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:52.661Z",
+      "crawledAt": "2026-12-27T22:45:03.706Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2785,9 +2771,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:52.661Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T22:45:03.706Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-495ea6ccac78",
@@ -2820,7 +2805,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Umbau%2C-Opfikon/10421-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:52.483Z",
+      "crawledAt": "2026-12-27T22:45:03.559Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2872,9 +2857,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:52.483Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-03T22:45:03.559Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-050f09b29e45",
@@ -2907,7 +2891,7 @@
       "url": "https://jobs.implenia.com/job/Juniorprojektleiter-Elektro-%28mwd%29%2C-Gisikon%2C-80-100/13043-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:52.363Z",
+      "crawledAt": "2026-12-27T22:45:03.498Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -2961,9 +2945,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:54:52.363Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T22:45:03.498Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-e84e021a1a46",
@@ -2996,7 +2979,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Elektroplanung-%28mwd%29%2C-Gisikon-Opfikon-Bern%29/13041-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:52.291Z",
+      "crawledAt": "2026-12-27T22:45:10.477Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3052,9 +3035,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:52.291Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T22:45:10.477Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-39ed5060d7fd",
@@ -3087,7 +3069,7 @@
       "url": "https://jobs.implenia.com/job/Sicherheitsw%C3%A4rter-Sicherheitschef/12496-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:51.935Z",
+      "crawledAt": "2026-12-27T22:45:03.428Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -3140,7 +3122,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:51.935Z",
+      "validThrough": "2027-01-26T22:45:03.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3174,7 +3156,7 @@
       "url": "https://jobs.implenia.com/job/HSE-Specialist-%28wmd%29-100%2C-Opfikon-St_-Gallen/14227-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:51.870Z",
+      "crawledAt": "2026-12-27T22:45:03.006Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3223,7 +3205,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:54:51.870Z",
+      "validThrough": "2027-03-17T22:45:03.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3257,7 +3239,7 @@
       "url": "https://jobs.implenia.com/job/IT-Business-Partner-%28mwd%29%2C-Opfikon%2C-80-100/13797-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:51.745Z",
+      "crawledAt": "2026-12-27T22:45:03.370Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3300,9 +3282,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:54:51.745Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-28T22:45:03.370Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-3191e0ab8a7d",
@@ -3335,7 +3316,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-im-Infrastrukturbereich-%28wmd%29/12818-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:51.606Z",
+      "crawledAt": "2026-12-27T22:45:03.226Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3384,9 +3365,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:54:51.606Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-17T22:45:03.226Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-b95791365411",
@@ -3419,7 +3399,7 @@
       "url": "https://jobs.implenia.com/job/Payroll-Generalist-%28mwd%29-60%2C-Opfikon/14199-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:51.478Z",
+      "crawledAt": "2026-12-27T22:45:02.855Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3462,9 +3442,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:54:51.478Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-17T22:45:02.855Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7229d3395662",
@@ -3497,7 +3476,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Elektrotechnik-%28wmd%29/13245-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:51.412Z",
+      "crawledAt": "2026-12-27T22:45:03.138Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3553,7 +3532,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:54:51.412Z",
+      "validThrough": "2027-01-26T22:45:03.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3587,7 +3566,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-GUTU-%28wmd%29%2C-80-100%2C-Luzern/14191-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:51.285Z",
+      "crawledAt": "2026-12-27T22:45:02.719Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3638,9 +3617,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:54:51.285Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-07T22:45:02.719Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-c3184f4370f7",
@@ -3673,7 +3651,7 @@
       "url": "https://jobs.implenia.com/job/Zimmermann-EFZ%2C-Feinarbeiten-Montage-Service%2C-80-100/12022-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:46:06.537Z",
+      "crawledAt": "2026-12-27T22:45:02.642Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -3725,11 +3703,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T22:46:06.537Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:54:57.461Z",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T22:45:02.642Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-b1477be2b20d",
@@ -3762,7 +3737,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-%28mwd%29%2C-Gisikon%2C-80-100/12487-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:46:06.472Z",
+      "crawledAt": "2026-12-27T22:45:02.576Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3811,10 +3786,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:46:06.472Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:54:57.461Z"
+      "validThrough": "2027-01-26T22:45:02.576Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-f6bd8e90cfec",
@@ -3847,7 +3820,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Neubau-GUTU%2C-Gisikon/12703-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:46:06.391Z",
+      "crawledAt": "2026-12-27T22:45:02.507Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3901,11 +3874,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:46:06.391Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:54:57.461Z",
-      "needsRetranslation": true
+      "validThrough": "2027-03-03T22:45:02.507Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-3a76461e4480",
@@ -3938,7 +3908,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Neubau-GUTU%2C-Gisikon/12695-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:49.548Z",
+      "crawledAt": "2026-12-27T22:45:01.642Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3994,9 +3964,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:49.548Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-03T22:45:01.642Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-a8fc6a9d2289",
@@ -4029,7 +3998,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Holzbau-%28mwd%29%2C-80-100/12920-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:49.486Z",
+      "crawledAt": "2026-12-27T22:45:01.473Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -4095,7 +4064,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:49.486Z",
+      "validThrough": "2027-01-26T22:45:01.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4129,7 +4098,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Holzbau-%28mwd%29%2C-80-100/12918-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:49.409Z",
+      "crawledAt": "2026-12-27T22:45:01.313Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -4190,7 +4159,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:54:49.409Z",
+      "validThrough": "2027-01-26T22:45:01.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4224,7 +4193,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Neubau-Gisikon-%28wmd%29/13684-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:49.351Z",
+      "crawledAt": "2026-12-27T22:45:01.152Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4273,9 +4242,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:49.351Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T22:45:01.152Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-c5de849571f2",
@@ -4308,7 +4276,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Heizung-%28mwd%29%2C-Gisikon%2C-80-100/10333-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:49.201Z",
+      "crawledAt": "2026-12-27T22:45:00.804Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -4359,9 +4327,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:54:49.201Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T22:45:00.804Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-9e6a835a50f7",
@@ -4394,7 +4361,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Holzbau%2C-%28mwd%29%2C-80-100/12872-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:49.067Z",
+      "crawledAt": "2026-12-27T22:45:00.737Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -4450,7 +4417,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:54:49.067Z",
+      "validThrough": "2027-01-26T22:45:00.737Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4484,7 +4451,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Holzbau%2C-%28mwd%29%2C-80-100/10512-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:48.685Z",
+      "crawledAt": "2026-12-27T22:45:00.521Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -4549,9 +4516,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:48.685Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T22:45:00.521Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-c0bbfbc455f7",
@@ -4584,7 +4550,7 @@
       "url": "https://jobs.implenia.com/job/Zimmermann-EFZ-%28mwd%29%2C-80-100/13057-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:48.599Z",
+      "crawledAt": "2026-12-27T22:45:00.323Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -4636,9 +4602,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:48.599Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T22:45:00.323Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-8c30bab3763b",
@@ -4671,7 +4636,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Umbau%2C-Opfikon/13438-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:50.075Z",
+      "crawledAt": "2026-12-27T22:45:02.373Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4717,9 +4682,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:54:50.075Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-03T22:45:02.373Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-d32edd3dd16c",
@@ -4752,7 +4716,7 @@
       "url": "https://jobs.implenia.com/job/Werkstudent-Tax-Compliance-%28mwd%29%2C-Opfikon%2C-60/14013-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:50.002Z",
+      "crawledAt": "2026-12-27T22:45:02.234Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4801,7 +4765,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T10:54:50.002Z",
+      "validThrough": "2027-01-28T22:45:02.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4835,7 +4799,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-GUTU-Spezialprojekte%2C-Opfikon/13876-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:49.932Z",
+      "crawledAt": "2026-12-27T22:45:02.102Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4887,9 +4851,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:54:49.932Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-03T22:45:02.102Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-8e19b606e044",
@@ -4922,7 +4885,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiterin-Lehrger%C3%BCstbau-und-Br%C3%BCckenbau%2C-80-100/12594-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:49.763Z",
+      "crawledAt": "2026-12-27T22:45:01.939Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4971,7 +4934,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:54:49.763Z",
+      "validThrough": "2027-01-26T22:45:01.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5005,7 +4968,7 @@
       "url": "https://jobs.implenia.com/job/Health-and-Safety-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-100/14064-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:54:49.613Z",
+      "crawledAt": "2026-12-27T22:45:01.790Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5057,7 +5020,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:54:49.613Z",
+      "validThrough": "2027-03-03T22:45:01.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5151,7 +5114,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T10:54:51.155Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-6b906ce1c464",
@@ -5249,7 +5213,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T10:54:51.026Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-244cbaab6797",
@@ -5332,7 +5298,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T10:54:50.903Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-6f24131d849a",
@@ -5423,7 +5390,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T10:54:50.691Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-29af41f9fd97",
@@ -5516,7 +5485,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-05T10:54:50.536Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-9c044da1068d",
@@ -5605,7 +5575,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-29T10:54:50.467Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-63806d318f4f",
@@ -5721,7 +5693,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T10:54:50.341Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-51c0319ddba8",
@@ -5905,8 +5879,7 @@
       "validThrough": "2027-03-03T22:46:03.183Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-27T10:54:57.461Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-27T10:54:57.461Z"
     },
     {
       "id": "implenia-ba382bc12add",
@@ -6024,7 +5997,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbuchhalter-%28mwd%29%2C-Olten-und-Bern%2C-80/13663-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:56.709Z",
+      "crawledAt": "2026-12-27T22:45:09.138Z",
       "addressLocality": "Aarauerstrasse 11 Postfach-4601 Olten",
       "postalCode": "4600",
       "streetAddress": "Aarauerstrasse 11 Postfach-4601 Olten",
@@ -6076,7 +6049,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:54:56.709Z",
+      "validThrough": "2027-03-17T22:45:09.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6110,7 +6083,7 @@
       "url": "https://jobs.implenia.com/job/Vertragsmanager-%28wmd%29-80-100/11477-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:21:15.624Z",
+      "crawledAt": "2026-12-27T22:45:10.008Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -6163,10 +6136,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:21:15.624Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T22:46:13.187Z"
+      "validThrough": "2027-03-19T22:45:10.008Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-4f89cdbe6006",
@@ -6199,7 +6170,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Br%C3%BCckenbau-Betonbau-100-%28mwd%29/12524-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:21:14.993Z",
+      "crawledAt": "2026-12-27T22:45:09.793Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
@@ -6264,10 +6235,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T10:21:14.993Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T22:46:13.187Z"
+      "validThrough": "2027-03-27T22:45:09.793Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-364beda0858e",
@@ -6300,7 +6269,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Ausf%C3%BChrung-Instandsetzung-%28wmd%29/13602-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:21:14.824Z",
+      "crawledAt": "2026-12-27T22:45:09.862Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6349,10 +6318,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T10:21:14.824Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T22:46:13.187Z"
+      "validThrough": "2027-01-26T22:45:09.862Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-89adb2a73e69",
@@ -6385,7 +6352,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Schadstoffsanierung-%28wmd%29/14246-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T10:21:14.677Z",
+      "crawledAt": "2026-12-27T22:45:09.507Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6438,10 +6405,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:21:14.677Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T22:46:13.187Z"
+      "validThrough": "2027-03-18T22:45:09.507Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-12b51483c080",
@@ -6474,7 +6439,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Penth%C3%A4user-%28wmd%29%2C-100%2C-Andermatt/14155-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:56.516Z",
+      "crawledAt": "2026-12-27T22:45:09.644Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6525,7 +6490,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:54:56.516Z",
+      "validThrough": "2027-03-18T22:45:09.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6609,7 +6574,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T10:54:54.946Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-48d949c281b3",
@@ -6642,7 +6609,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Project-Manager-Data-Center-%28mfd%29%2C-Opfikon%2C-80-100/14180-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-26T10:21:09.025Z",
+      "crawledAt": "2026-12-27T22:45:03.068Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6691,10 +6658,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:21:09.025Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-26T22:46:13.187Z"
+      "validThrough": "2027-03-03T22:45:03.068Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-760182936d14",
@@ -6778,7 +6743,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T10:54:50.185Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:45:10.493Z"
     },
     {
       "id": "implenia-9cadaec37d47",
@@ -6811,7 +6777,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumeister-Luzern-%28wmd%29/12839-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:48.894Z",
+      "crawledAt": "2026-12-27T22:45:00.659Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6869,7 +6835,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:54:48.894Z",
+      "validThrough": "2027-01-26T22:45:00.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6903,7 +6869,7 @@
       "url": "https://jobs.implenia.com/job/Projektassistenz-GUTU-%28wmd%29%2C-Gisikon%2C-80-100/14101-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:48.748Z",
+      "crawledAt": "2026-12-27T22:45:00.579Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6952,7 +6918,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T10:54:48.748Z",
+      "validThrough": "2027-02-12T22:45:00.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6969,24 +6935,24 @@
       "companyDomain": "implenia.com",
       "title": "Sachbearbeiter Kommerzielle Immobilien (m/w/d), Basel (Stücki Park), 60%",
       "titleByLocale": {
-        "it": "Impiegato/a amministrativo/a nel settore immobiliare commerciale (m/f/d), Basilea (Stücki Park), 60%",
-        "en": "Commercial Real Estate Administrator (m/f/d), Basel (Stücki Park), 60%",
+        "it": "Impiegato/a amministrativo/a – immobili commerciali (m/f/d)",
+        "en": "Commercial Real Estate Administrator (m/f/d)",
         "de": "Sachbearbeiter Kommerzielle Immobilien (m/w/d), Basel (Stücki Park), 60%",
-        "fr": "Gestionnaire en immobilier commercial (H/F/X), Bâle (Stücki Park), 60 %"
+        "fr": "Assistant administratif en immobilier commercial (h/f/d)"
       },
       "description": "Als führender Immobilien-Dienstleister bieten wir unseren Kunden im Bereich Kommerzielle Immobilien ein umfassendes Dienstleistungspaket für Retail-Liegenschaften, Areale und Geschäftshäuser an.\n\nVon der kaufmännischen und technischen Bewirtschaftung, über Marketing und Vermarktung, bis hin zur Zwischennutzung und Community Management.\n\nZur Unterstützung unseres Teams Kommerzielle Immobilien Mitte in Basel suchen wir nach Vereinbarung eine dynamische und fachkompetente Persönlichkeit als\n\nSachbearbeiter Kommerzielle Immobilien (m/w/d)\n\nBasel (Office: Stücki Park), 60%\n\nDas bewegst du:\n\n• Du unterstützt die kaufmännische Leitung sowie den Real Estate Site Manager bei sämtlichen administrativen Belangen innerhalb des zu betreuenden Portefeuilles sowie bei der Vermietung von unterschiedlichen Nutzungsarten\n\n• Telefonische und schriftliche Kontakte mit Mietern, Hauswarten, Handwerkern und Ämtern gehören weiter zu deinem Aufgabengebiet\n\n• Du prüfst Bewerbungen, bist zuständig für das Einholen von Referenzen sowie das Erstellen von Mietverträgen für Nebenobjekte\n\n• Wohnungsbesichtigungen planst du, führst du durch und übernimmst die Nachbearbeitung\n\n• Du kontrollierst, kontierst und verarbeitest diverse Zahlungen, dabei verrechnest du Kreditorenrechnungen weiter und erstellst Debitorenrechnungen\n\n• Reportings, wie Umsatzmeldungen und Parkingeinnahmen werden von dir erstellt und überwacht\n\nDeshalb gelingt es dir:\n\n• Eine kaufmännische Grundausbildung und mind. 3 Jahre kaufmännische Berufserfahrung bringst du mit (Weiterbildung und Erfahrung im Immobilienbereich sind von Vorteil)\n\n• Du verfügst über stilsichere Deutsch- und Englischkenntnisse in Wort und Schrift (französisch mündlich von Vorteil)\n\n• Du besitzt gute MS-Office Anwenderkenntnisse\n\n• Du bist ein Teamplayer und arbeitest selbständig sowie strukturiert\n\n• Deine flexible, belastbare und kundenorientierte Persönlichkeit mit viel Eigeninitiative zeichnet dich aus\n\nHier einige unserer Benefits:\n\n• Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n\n• Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n\n• Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n\n• Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa",
       "descriptionByLocale": {
-        "it": "Descrizione\n\nIn qualità di fornitore leader di servizi immobiliari, offriamo ai nostri clienti nel settore degli immobili commerciali un pacchetto completo di servizi per immobili retail, aree e edifici commerciali.\n\nDalla gestione amministrativa e tecnica al marketing e alla commercializzazione, fino agli usi temporanei e al community management.\n\nPer supportare il nostro team Immobili commerciali Centro a Basilea, cerchiamo una persona dinamica e competente nel settore, disponibile a iniziare previo accordo, nel ruolo di\n\nImpiegato immobili commerciali (m/f/d)\n\nBasilea (ufficio: Stücki Park), 60%\n\nDi cosa ti occuperai:\n\n- Sosterrai la direzione amministrativa e il Site Manager immobiliare in tutte le questioni amministrative relative al portafoglio di cui sarai responsabile e nella locazione di immobili destinati a diversi usi\n- I contatti telefonici e scritti con gli inquilini, i custodi, gli artigiani e gli uffici pubblici rientrano inoltre tra le tue mansioni\n- Esaminerai le candidature, ti occuperai di richiedere referenze e di redigere contratti di locazione per immobili accessori\n- Pianificherai e svolgerai le visite degli appartamenti e ti occuperai delle attività successive\n- Controllerai, contabilizzerai ed elaborerai diversi pagamenti; inoltre riaddebiterai le fatture dei fornitori e redigerai le fatture per i clienti\n- Ti occuperai della redazione e del monitoraggio di report, come le comunicazioni sul fatturato e gli incassi dei parcheggi\n\nPerché sei la persona giusta:\n\n- Hai una formazione commerciale di base e almeno 3 anni di esperienza professionale in ambito commerciale (una formazione continua e un'esperienza nel settore immobiliare costituiscono un vantaggio)\n- Hai un'ottima padronanza del tedesco e dell'inglese, sia orale che scritta (la conoscenza orale del francese costituisce un vantaggio)\n- Hai buone competenze nell'uso di MS Office\n- Sei una persona collaborativa e lavori in autonomia e con metodo\n- Ti contraddistinguono flessibilità, capacità di lavorare sotto pressione, orientamento al cliente e spirito d'iniziativa\n\nEcco alcuni dei nostri vantaggi:\n\n- Orario di lavoro: promuoviamo il lavoro flessibile con orario di lavoro annuale personalizzato e/o part-time. È possibile lavorare da casa fino al 40% del tempo. Per noi l'equilibrio tra vita privata e lavoro è molto importante, perché teniamo al benessere e al giusto equilibrio dei nostri collaboratori. È possibile acquistare giorni di ferie aggiuntivi.\n- Mobilità e pasti: riceverai un contributo per il telefono cellulare. Contribuiremo anche alle spese dei tuoi pasti.\n- Formazione e aggiornamento professionale: promuovere la crescita dei collaboratori è una componente importante della nostra cultura. Potrai beneficiare di un generoso sostegno per la formazione e l'aggiornamento professionale, sia interni che esterni. Offriamo opportunità di carriera in ruoli manageriali, specialistici e di progetto\n- Stipendio: Da noi ti aspetta una retribuzione in linea con il mercato e la parità salariale assoluta per tutti i generi. Le prestazioni della cassa pensioni sono interessanti e puoi scegliere tra diversi modelli quello più adatto a te. L'assicurazione contro gli infortuni copre il reparto privato dell'ospedale.\n\nUlteriori informazioni sui nostri benefit sono disponibili sulla nostra pagina dedicata alle carriere.\n\n#Vincasa",
-        "en": "Description\n\nAs a leading real estate service provider, we offer our clients in the commercial real estate sector a comprehensive range of services for retail properties, sites and commercial buildings.\n\nFrom commercial and technical property management, through marketing and property letting, to interim use and community management.\n\nTo support our Commercial Real Estate Central team in Basel, we are looking for a dynamic and professionally qualified individual to join us by arrangement as\n\nCommercial Real Estate Administrator (m/f/d)\n\nBasel (Office: Stücki Park), 60%\n\nWhat you’ll do:\n\n- You will support the commercial management team and the Real Estate Site Manager with all administrative matters within the portfolio you are responsible for, as well as with the leasing of properties for different uses\n- Your responsibilities will also include telephone and written communication with tenants, caretakers, tradespeople and public authorities\n- You will review applications, be responsible for obtaining references and prepare rental agreements for ancillary properties\n- You will plan and conduct apartment viewings and handle the follow-up\n- You will check, code and process various payments, forward supplier invoices for billing and prepare customer invoices\n- You will prepare and monitor reports, such as sales reports and parking income reports\n\nThis is how you’ll succeed:\n\n- You have completed commercial training and have at least 3 years of commercial work experience (further training and experience in real estate are an advantage)\n- You have excellent written and spoken German and English skills (spoken French is an advantage)\n- You have good user-level skills in MS Office\n- You are a team player and work independently and in a structured manner\n- You stand out for your flexible, resilient and customer-oriented personality and strong initiative\n\nHere are some of our benefits:\n\n- Working hours: We embrace mobile working with individually arranged annual working hours and/or part-time work. Up to 40% work from home is possible. We place great importance on work-life balance, because balanced and well-rested employees matter to us. It is possible to purchase additional vacation days.\n- Mobility and meals: You receive a contribution toward your mobile phone. We also contribute toward your meals.\n- Education and training: Supporting our employees is an important part of our culture. Benefit from generous support for internal and external education and training. We offer career opportunities in leadership, specialist and project roles\n- Salary: We offer market-rate compensation with absolute pay equality across all genders. Our pension fund benefits are attractive, and you can choose the model that suits you from several options. Accident insurance covers private hospital accommodation.\n\nYou can find more information about our benefits on our careers page.\n\n#Wincasa",
+        "it": "Descrizione\n\nIn qualità di fornitore leader di servizi immobiliari, offriamo ai nostri clienti nel settore degli immobili commerciali un pacchetto completo di servizi per immobili commerciali, aree e immobili a uso ufficio.\n\nDalla gestione amministrativa e tecnica al marketing e alla commercializzazione, fino agli usi temporanei e al community management.\n\nPer supportare il nostro team Immobili commerciali Centro a Basilea, cerchiamo, con inizio da concordare, una persona dinamica e competente per la posizione di\n\nImpiegato amministrativo immobili commerciali (m/f/d)\n\nBasilea (ufficio: Stücki Park), 60%\n\nCosa farai\n\n- Supporterai la direzione amministrativa e il Real Estate Site Manager in tutte le questioni amministrative relative al portafoglio di cui saranno responsabili, nonché nella locazione di immobili destinati a diverse tipologie d’uso\n- Ti occuperai inoltre dei contatti telefonici e scritti con gli inquilini, i custodi, gli artigiani e gli uffici pubblici\n- Esaminerai le candidature, ti occuperai di raccogliere le referenze e di redigere i contratti di locazione per gli immobili accessori\n- Pianificherai e svolgerai le visite agli appartamenti, occupandoti anche delle attività successive\n- Controllerai, contabilizzerai e gestirai diversi pagamenti; inoltre riaddebiterai le fatture dei fornitori e preparerai le fatture per i clienti\n- Ti occuperai della preparazione e del monitoraggio di report, come le comunicazioni sul fatturato e gli introiti dei parcheggi\n\nPerché sei la persona giusta\n\n- Hai una formazione commerciale di base e almeno 3 anni di esperienza professionale in ambito commerciale (la formazione continua e l’esperienza nel settore immobiliare costituiscono un vantaggio)\n- Hai un’ottima padronanza scritta e orale del tedesco e dell’inglese (la conoscenza orale del francese costituisce un vantaggio)\n- Hai buone competenze nell’uso di MS Office\n- Sei una persona orientata al lavoro di squadra e lavori in modo autonomo e strutturato\n- Ti contraddistinguono flessibilità, resistenza allo stress, orientamento al cliente e spirito d’iniziativa\n\nEcco alcuni dei nostri benefit\n\n- Orari di lavoro: Promuoviamo il lavoro mobile con orari personalizzati (annuali) e/o a tempo parziale. È possibile lavorare fino al 40% da casa. Per noi l’equilibrio tra vita privata e lavoro è molto importante, perché teniamo al benessere e alla serenità dei nostri collaboratori. È possibile acquistare giorni di ferie aggiuntivi.\n- Mobilità e pasti: Riceverai un contributo per il telefono cellulare. Contribuiremo anche alle tue spese per i pasti.\n- Formazione e aggiornamento: Promuovere la crescita dei collaboratori è una componente importante della nostra cultura. Approfitta di un generoso sostegno per la formazione e l’aggiornamento, interni ed esterni. Offriamo opportunità di carriera in ruoli direttivi, specialistici e di progetto\n- Retribuzione: Ti offriamo una retribuzione adeguata al mercato, con parità salariale assoluta per tutti i generi. Le prestazioni della cassa pensioni sono interessanti e puoi scegliere il modello più adatto a te tra diverse opzioni. L’assicurazione contro gli infortuni copre anche il reparto privato dell’ospedale.\n\nTrovi ulteriori informazioni sui nostri benefit nella pagina dedicata alle carriere.\n\n#Wincasa",
+        "en": "Description\n\nAs a leading real estate service provider, we offer our clients in the Commercial Real Estate sector a comprehensive range of services for retail properties, sites and commercial buildings.\n\nFrom commercial and technical management, through marketing and leasing, to interim use and community management.\n\nTo support our Commercial Real Estate Central team in Basel, we are looking for a dynamic and qualified person to join us by agreement as\n\nCommercial Real Estate Administrator (m/f/d)\n\nBasel (Office: Stücki Park), 60%\n\nYour responsibilities\n\n- You support the commercial management team and the Real Estate Site Manager with all administrative matters relating to the portfolio under their management, as well as with the leasing of different types of properties\n- Telephone and written communication with tenants, caretakers, tradespeople and public authorities is also part of your role\n- You review applications, are responsible for obtaining references and prepare rental agreements for ancillary properties\n- You plan and conduct apartment viewings and handle the follow-up\n- You check, allocate and process various payments, forwarding accounts payable invoices for billing and preparing accounts receivable invoices\n- You prepare and monitor reports, such as sales reports and parking revenue\n\nWhat you bring\n\n- You have completed commercial vocational training and have at least 3 years of commercial work experience (further training and experience in real estate are an advantage)\n- You have excellent written and spoken German and English skills (spoken French is an advantage)\n- You have good working knowledge of MS Office\n- You are a team player and work independently and in a structured manner\n- You stand out for your flexible, resilient and customer-oriented personality and strong initiative\n\nSome of our benefits\n\n- Working hours: We embrace mobile working with individually arranged annual working hours and/or part-time work. Up to 40% home office is possible. We place great importance on work-life balance, because rested and well-balanced employees matter to us. Additional vacation days can be purchased.\n- Mobility and meals: You receive a contribution toward your mobile phone. We also contribute toward your meals.\n- Training and development: Supporting our employees is an important part of our culture. Benefit from generous support for internal and external training and development. We offer career opportunities in management, specialist and project roles\n- Salary: We offer market-competitive compensation with absolute pay equality for all genders. Our pension plan benefits are attractive, and you can choose the model that suits you from several options. Accident insurance covers private hospital accommodation.\n\nYou can find more information about our benefits on our careers page.\n\n#Wincasa",
         "de": "Als führender Immobilien-Dienstleister bieten wir unseren Kunden im Bereich Kommerzielle Immobilien ein umfassendes Dienstleistungspaket für Retail-Liegenschaften, Areale und Geschäftshäuser an.\n\nVon der kaufmännischen und technischen Bewirtschaftung, über Marketing und Vermarktung, bis hin zur Zwischennutzung und Community Management.\n\nZur Unterstützung unseres Teams Kommerzielle Immobilien Mitte in Basel suchen wir nach Vereinbarung eine dynamische und fachkompetente Persönlichkeit als\n\nSachbearbeiter Kommerzielle Immobilien (m/w/d)\n\nBasel (Office: Stücki Park), 60%\n\nDas bewegst du:\n\n• Du unterstützt die kaufmännische Leitung sowie den Real Estate Site Manager bei sämtlichen administrativen Belangen innerhalb des zu betreuenden Portefeuilles sowie bei der Vermietung von unterschiedlichen Nutzungsarten\n\n• Telefonische und schriftliche Kontakte mit Mietern, Hauswarten, Handwerkern und Ämtern gehören weiter zu deinem Aufgabengebiet\n\n• Du prüfst Bewerbungen, bist zuständig für das Einholen von Referenzen sowie das Erstellen von Mietverträgen für Nebenobjekte\n\n• Wohnungsbesichtigungen planst du, führst du durch und übernimmst die Nachbearbeitung\n\n• Du kontrollierst, kontierst und verarbeitest diverse Zahlungen, dabei verrechnest du Kreditorenrechnungen weiter und erstellst Debitorenrechnungen\n\n• Reportings, wie Umsatzmeldungen und Parkingeinnahmen werden von dir erstellt und überwacht\n\nDeshalb gelingt es dir:\n\n• Eine kaufmännische Grundausbildung und mind. 3 Jahre kaufmännische Berufserfahrung bringst du mit (Weiterbildung und Erfahrung im Immobilienbereich sind von Vorteil)\n\n• Du verfügst über stilsichere Deutsch- und Englischkenntnisse in Wort und Schrift (französisch mündlich von Vorteil)\n\n• Du besitzt gute MS-Office Anwenderkenntnisse\n\n• Du bist ein Teamplayer und arbeitest selbständig sowie strukturiert\n\n• Deine flexible, belastbare und kundenorientierte Persönlichkeit mit viel Eigeninitiative zeichnet dich aus\n\nHier einige unserer Benefits:\n\n• Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n\n• Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n\n• Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n\n• Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa",
-        "fr": "Description\n\nEn tant que prestataire de services immobiliers de premier plan, nous proposons à nos clients du secteur de l’immobilier commercial une gamme complète de services pour les biens immobiliers de vente au détail, les sites et les immeubles commerciaux.\n\nDe la gestion commerciale et technique au marketing et à la commercialisation, en passant par l’utilisation temporaire et la gestion de communauté.\n\nPour soutenir notre équipe Immobilier commercial Centre à Bâle, nous recherchons, à convenir, une personne dynamique et dotée d’une solide expertise pour le poste de\n\nGestionnaire administratif en immobilier commercial (h/f/d)\n\nBâle (bureau : Stücki Park), 60%\n\nVoici vos missions :\n\n- Vous assistez la direction administrative ainsi que le gestionnaire du site immobilier pour toutes les questions administratives relatives au portefeuille dont vous avez la charge, ainsi que pour la location de différents types de biens\n- Les contacts téléphoniques et écrits avec les locataires, les concierges, les artisans et les administrations font également partie de vos tâches\n- Vous examinez les dossiers de candidature, êtes chargé de recueillir les références et d’établir les contrats de location pour les biens annexes\n- Vous planifiez et effectuez les visites d’appartements, puis prenez en charge le suivi.\n- Vous contrôlez, imputez et traitez divers paiements ; vous refacturez les factures fournisseurs et établissez les factures clients.\n- Vous établissez et surveillez les reportings, tels que les déclarations de chiffre d’affaires et les recettes du parking.\n\nC’est pourquoi vous parvenez à :\n\n- Vous avez une formation commerciale de base et au moins 3 ans d’expérience professionnelle dans le domaine commercial (une formation complémentaire et une expérience dans le secteur immobilier sont un atout).\n- Vous maîtrisez parfaitement l’allemand et l’anglais, à l’oral comme à l’écrit (le français à l’oral est un atout).\n- Vous maîtrisez bien MS Office.\n- Vous avez l’esprit d’équipe et travaillez de manière autonome et structurée.\n- Votre personnalité flexible, résistante et orientée client, dotée d’un grand esprit d’initiative, vous distingue.\n\nVoici quelques-uns de nos avantages :\n\n- Horaires de travail : Nous favorisons le travail mobile avec un temps de travail annuel individualisé et/ou le travail à temps partiel. Jusqu’à 40% de télétravail sont possibles. Nous accordons une grande importance à l’équilibre entre vie professionnelle et vie privée, car le bien-être et le repos de nos collaborateurs nous tiennent à cœur. Il est possible d’acheter des jours de vacances supplémentaires.\n- Mobilité et repas : Vous recevez une contribution pour votre téléphone portable. Nous contribuons également à vos frais de repas.\n- Formation et perfectionnement : Le développement des collaborateurs est un élément important de notre culture. Bénéficiez d’un soutien généreux pour les formations et perfectionnements internes et externes. Nous proposons des possibilités de carrière dans les fonctions de direction, spécialisées et de projet\n- Rémunération : Chez nous, vous bénéficiez d’une rémunération conforme au marché et d’une égalité salariale absolue entre tous les genres. Les prestations de la caisse de pension sont attractives et vous pouvez choisir parmi différents modèles celui qui vous convient. L’assurance contre les accidents couvre le service privé de l’hôpital.\n\nVous trouverez plus d’informations sur nos avantages sur notre page carrière.\n\nWincasa"
+        "fr": "Description\n\nEn tant que prestataire immobilier de premier plan, nous proposons à nos clients du secteur de l’immobilier commercial une gamme complète de services pour les biens commerciaux, les sites et les immeubles d’affaires.\n\nDe la gestion administrative et technique au marketing et à la commercialisation, en passant par l’utilisation temporaire et la gestion de communauté.\n\nAfin de soutenir notre équipe Immobilier commercial Centre à Bâle, nous recherchons, pour une entrée en fonction à convenir, une personne dynamique et compétente pour le poste de\n\nGestionnaire administratif en immobilier commercial (h/f/d)\n\nBâle (bureau : Stücki Park), 60 %\n\nCe que vous ferez\n\n- Vous soutenez la direction administrative ainsi que le responsable de site immobilier pour toutes les questions administratives liées au portefeuille dont vous avez la charge, ainsi que pour la location de locaux destinés à différents usages.\n- Les contacts téléphoniques et écrits avec les locataires, les concierges, les artisans et les administrations font également partie de vos tâches.\n- Vous examinez les candidatures, recueillez les références et établissez les contrats de location pour des objets annexes\n- Vous planifiez et effectuez les visites d’appartements et vous vous chargez du suivi après celles-ci\n- Vous contrôlez, imputez et traitez divers paiements, refacturez les factures fournisseurs et établissez les factures clients\n- Vous établissez et surveillez les reportings, tels que les déclarations de chiffre d’affaires et les recettes du parking\n\nC’est pourquoi vous réussissez\n\n- Vous avez une formation commerciale de base et au moins 3 ans d’expérience professionnelle dans le domaine commercial (une formation continue et une expérience dans le secteur immobilier constituent un atout)\n- Vous maîtrisez parfaitement l’allemand et l’anglais, à l’oral comme à l’écrit (la maîtrise du français à l’oral est un atout).\n- Vous avez de bonnes connaissances pratiques de MS Office.\n- Vous avez l’esprit d’équipe et travaillez de manière autonome et structurée.\n- Votre personnalité flexible, résistante et orientée client, faisant preuve d’une grande initiative, vous distingue.\n\nVoici quelques-uns de nos avantages\n\n- Horaires de travail : Nous pratiquons le travail mobile avec un temps de travail individuel (annualisé) et/ou à temps partiel. Jusqu’à 40% de télétravail sont possibles. Nous accordons une grande importance à l’équilibre entre vie professionnelle et vie privée, car le bien-être et le repos de nos collaborateurs nous tiennent à cœur. Il est possible d’acheter des jours de congé supplémentaires.\n- Mobilité et restauration : Vous recevez une contribution pour votre téléphone portable. Nous contribuons également à vos frais de repas.\n- Formation et perfectionnement : Le développement des collaborateurs est une composante importante de notre culture. Bénéficiez d’un soutien généreux pour les formations internes et externes. Nous offrons des possibilités d’évolution dans des fonctions de direction, d’expertise et de projet\n- Salaire : Chez nous, vous bénéficiez d’une rémunération conforme au marché et d’une égalité salariale absolue pour tous les genres. Les prestations de la caisse de pension sont attrayantes et vous pouvez choisir parmi différents modèles celui qui vous convient. L’assurance-accidents couvre le service hospitalier privé.\n\nVous trouverez plus d’informations sur nos avantages sur notre page Carrières.\n\n# Wincasa"
       },
       "location": "Basilea Città",
       "canton": "BS",
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Kommerzielle-Immobilien-%28mwd%29%2C-Basel-%28St%C3%BCcki-Park%29%2C-60/14151-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:53.824Z",
+      "crawledAt": "2026-12-27T22:45:05.285Z",
       "addressLocality": "Basilea Città",
       "postalCode": "4057",
       "streetAddress": "Basilea Città",
@@ -7020,10 +6986,9 @@
           "sachbearbeiter-kommerzielle-immobilien-m-w-d-basel-stucki-park-60-implenia-ch"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3084,
-      "retranslationAttempts": 3,
+      "retranslationAttempts": 5,
       "firstSeenAt": "2026-12-03T09:24:03.529Z",
       "salaryMin": 37500,
       "salaryMax": 56100,
@@ -7039,7 +7004,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:53.824Z",
+      "validThrough": "2027-03-03T22:45:05.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7073,7 +7038,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Geologe-%28wmd%29/14257-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:54:54.254Z",
+      "crawledAt": "2026-12-27T22:45:05.160Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -7122,9 +7087,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:54:54.254Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-17T22:45:05.160Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

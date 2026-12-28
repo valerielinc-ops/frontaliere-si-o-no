@@ -1,7 +1,7 @@
 {
   "key": "ingene",
   "label": "IngEne",
-  "generatedAt": "2026-12-27T09:59:49.205Z",
+  "generatedAt": "2026-12-27T21:54:19.455Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 5211,
-  "avgDurationMs": 5211,
+  "durationMs": 5574,
+  "avgDurationMs": 5574,
   "durationHistory": [
-    5211
+    5574
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://ingene.ch/wp/wp-content/uploads/Annuncio_di_lavoro_Capo_Progetto.pdf",
       "source": "ingene-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-27T09:59:46.232Z",
+      "crawledAt": "2026-12-27T21:54:16.158Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T09:59:46.232Z",
+      "validThrough": "2027-03-20T21:54:16.158Z",
       "firstSeenAt": "2026-12-20T09:14:11.813Z",
       "category": "engineering",
       "salaryMin": 97500,
@@ -68,5 +68,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
 }

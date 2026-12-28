@@ -13,6 +13,7 @@ import { lookupStaticOverlayHubChrome } from '@/build-plugins/staticPagesPlugin'
 import { renderPage } from '@/build-plugins/legacyAliasPlugin';
 import { TOPIC_CLUSTERS } from '@/packages/articles/engine/topicTaxonomy';
 import { buildTopicHubPath, buildTopicIndexPath, TOPIC_HUB_LOCALES, TOPIC_HUB_SECTIONS } from '@/build-plugins/topicClusterHubsData';
+import { CAREER_LANDING_ROUTES } from '@/build-plugins/careerLandingsData';
 import { buildPath, parsePath, type AppRoute } from '@/services/router';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -93,6 +94,8 @@ describe('served hub bar = bar of the app', () => {
     ['borderMunicipalityPagesPlugin', '/vivere-in-ticino/comuni-di-frontiera/albavilla/'],
     ['borderWaitMapPlugin', '/guida-frontaliere/mappa-live-valichi/'],
     ['borderWaitPagesPlugin', '/traffico-dogane/'],
+    ['carnivalLandingsPlugin', '/rabadan-2027/'],
+    ['carnivalLandingsPlugin', '/carnevali-ticino-2027/'],
     ['comparisonsHubPlugin', '/confronti-frontalieri/'],
     ['costOfLivingLandingsPlugin', '/costo-vita-lugano-ticino/'],
     ['eventsSeoPagesPlugin', '/eventi/'],
@@ -142,7 +145,6 @@ describe('served hub bar = bar of the app', () => {
   const NO_BAR: Readonly<Record<string, string>> = {
     autoSectorHubPagesPlugin: '/cerca-lavoro-ticino/settore/meccanica/',
     calculatorLegacyAliasPlugin: '/en/calcola-stipendio/', // not an overlay
-    careerLandingsPlugin: '/lavoro-ticino-infermiere/',
     communicationsPagePlugin: '/comunicazioni/', // privacy tab
     companyHubBridgePlugin: '/cerca-lavoro-ticino/azienda-acme/',
     employerProfilePagesPlugin: '/aziende/acme/',
@@ -172,7 +174,7 @@ describe('served hub bar = bar of the app', () => {
   /** Their pages load no app (no `distDir`), so nothing is ever drawn above them. */
   const NO_APP = ['videoPageShell'];
   /** Checked by their own test below. */
-  const OWN_TEST = ['legacyAliasPlugin', 'topicClusterHubsPlugin'];
+  const OWN_TEST = ['careerLandingsPlugin', 'legacyAliasPlugin', 'topicClusterHubsPlugin'];
 
   const withoutComments = (source: string): string => source.replace(/^\s*(\/\/|\/\*|\*).*$/gm, '');
 
@@ -191,6 +193,20 @@ describe('served hub bar = bar of the app', () => {
     const appDrawsBarAboveServedBody = route.staticOverlay === true
       && (route.activeTab === 'blog' || route.activeTab in SUB_TAB_FIELD);
     expect(appDrawsBarAboveServedBody, path).toBe(false);
+  });
+
+  it('careerLandingsPlugin keeps the served jobs bar on every career landing', () => {
+    const source = withoutComments(read('build-plugins/careerLandingsPlugin.ts'));
+    const declarations = [...source.matchAll(/hubChrome:\s*\{\s*hubKey:\s*'([^']+)',\s*activeSubTab:\s*'([^']+)'/g)]
+      .map(([, hub, tab]) => [hub, tab]);
+    expect(declarations).toHaveLength(source.split('buildSeoPageHtml({').length - 1);
+    expect(declarations.length).toBeGreaterThan(0);
+    for (const declaration of declarations) expect(declaration).toEqual(['job-board', 'jobs']);
+    for (const path of CAREER_LANDING_ROUTES) {
+      const { route, notFoundPath } = parsePath(path);
+      expect(notFoundPath, path).toBeUndefined();
+      expect(route, path).toMatchObject({ activeTab: 'job-board', staticOverlay: true });
+    }
   });
 
   it.each(NO_APP)('%s gives the page shell no distDir', (generator) => {

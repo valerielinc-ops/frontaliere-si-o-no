@@ -1,0 +1,24 @@
+{
+  "companyKey": "santherm-ch",
+  "companyName": "SANTHERM GEBÄUDETECHNIK AG",
+  "companyHost": "santherm.ch",
+  "verifiedEmployerDomain": "santherm.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://santherm.ch/offene-stellen/"
+  ],
+  "detailTemplate": "/offene-stellen/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Stellenangebot ansehen →",
+    "Lehrstelle ansehen →"
+  ],
+  "canton": "SO",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-27T14:07:12.326Z",
+  "candidateKey": "santherm-gebaudetechnik@olten"
+}

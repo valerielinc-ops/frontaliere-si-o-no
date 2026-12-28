@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const deWhatsnew: Record<string, string> = {
+  'whatsNew.v31050.title': 'Feste und Traditionen im Tessin',
+  'whatsNew.v31050.festivals.title': 'Fünf Reiseführer im Tessiner Veranstaltungskalender',
+  'whatsNew.v31050.festivals.desc': 'Entdecke den San-Martino-Markt, das Traubenfest, die Kastanienfeste, die Weihnachtsmärkte und das Locarno Film Festival.',
   'whatsNew.v31042.title': "Krankenkassenvergleich",
   'whatsNew.v31042.healthPremiums.title': "KVG-Prämien für Personen mit Wohnsitz in Italien",
   'whatsNew.v31042.healthPremiums.desc': "KVG-Prämien für Italien nach Jahr und Unfalldeckung mit Monats- und Jahresbeträgen.",

@@ -2,18 +2,16 @@
  * newsletterJobAlertCooldown.mjs — when the weekly newsletter defers a
  * subscriber because a job alert reached them in the last 36h.
  *
- * The cooldown is symmetric with send-job-alerts.mjs:NEWSLETTER_COOLDOWN_MS, so
- * nobody gets two automated emails in the same ~1.5-day window. On its own it
- * starves daily job-alert recipients: their `last_sent_at` is always < 36h old
+ * Both senders use a 36h window. The job-alert sender can exempt due daily
+ * alerts via Remote Config. An unbounded newsletter cooldown starves daily
+ * job-alert recipients: their `last_sent_at` is always < 36h old
  * when the newsletter runs, so every run defers them again until the campaign
  * closes. Measured on weekly_2026-09-28: 520 eligible subscribers never reached,
  * 149 of them also missing weekly_2026-09-21.
  *
  * So the deferral is bounded: the cooldown holds for the first
  * JOB_ALERT_COOLDOWN_MAX_DEFER_DAYS of the campaign week (UTC, from its Monday)
- * and is lifted after that, so whoever is still pending gets the issue. The
- * job-alert side keeps its own cooldown, so the alert after the newsletter is
- * the one that moves — one alert a week, instead of the whole newsletter.
+ * and is lifted after that, so whoever is still pending gets the issue.
  */
 
 import { normalizeEmailAddress } from './parseEmailField.mjs';

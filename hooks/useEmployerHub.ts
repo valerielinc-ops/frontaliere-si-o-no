@@ -76,6 +76,8 @@ export interface EmployerHub {
   activeJobs: number;
 }
 
+export type EmployerHubProof = Pick<EmployerHub, 'slug' | 'activeJobs'>;
+
 /**
  * `/aziende/<slug>/` — ONE literal segment in every locale, IT unprefixed.
  *
@@ -181,24 +183,29 @@ export function resolveEmployerHub(
 /**
  * The employer's live hub, or `null` when we cannot PROVE one was emitted.
  *
- * Never throws and never blocks a render: the first pass returns `null` while
- * the map is in flight, and the caller simply has no link for one paint.
+ * The static ad may supply proof for its employer. Other surfaces wait for
+ * the published count map before displaying a link.
  */
 export function useEmployerHub(
   company: string | null | undefined,
   companyKey: string | null | undefined,
   locale: Locale,
+  proof?: EmployerHubProof,
 ): EmployerHub | null {
   const [counts, setCounts] = useState<Record<string, number> | null>(cachedCounts);
+  const seededHub = proof
+    ? resolveEmployerHub({ [proof.slug]: proof.activeJobs }, company, companyKey, locale)
+    : null;
+  const hasSeededHub = seededHub !== null;
 
   useEffect(() => {
-    if (!company || counts) return undefined;
+    if (hasSeededHub || !company || counts) return undefined;
     let cancelled = false;
     fetchEmployerHubCounts().then((c) => {
       if (!cancelled && c) setCounts(c);
     });
     return () => { cancelled = true; };
-  }, [company, counts]);
+  }, [company, counts, hasSeededHub]);
 
-  return resolveEmployerHub(counts, company, companyKey, locale);
+  return seededHub ?? resolveEmployerHub(counts, company, companyKey, locale);
 }

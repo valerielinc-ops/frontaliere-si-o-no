@@ -128,6 +128,11 @@ import {
   isHolidaysLandingPath,
   parseHolidaysLandingPath,
 } from '../build-plugins/holidaysLandingsData';
+import {
+  CARNIVAL_LANDING_ROUTES,
+  isCarnivalLandingPath,
+  parseCarnivalLandingPath,
+} from '../build-plugins/carnivalLandingsData';
 import { parseSchoolCalendarLandingPath } from '../build-plugins/schoolCalendarData';
 import {
   isTopicClusterHubPath,
@@ -3042,6 +3047,18 @@ export function parsePath(pathname: string): ParseResult {
    const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
    if (HOLIDAY_LANDING_ROUTES.includes(normalized) || isHolidaysLandingPath(pathname)) {
      const parsed = parseHolidaysLandingPath(pathname);
+     if (parsed) {
+       return { route: { activeTab: 'guida', staticOverlay: true }, locale: parsed.locale as Locale };
+     }
+   }
+ }
+
+ // T14B-CAR — Rabadan 2027 and the Ticino carnival guide. Both are emitted
+ // as static SEO pages and use the guide shell in all four locales.
+ {
+   const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
+   if (CARNIVAL_LANDING_ROUTES.includes(normalized) || isCarnivalLandingPath(pathname)) {
+     const parsed = parseCarnivalLandingPath(pathname);
      if (parsed) {
        return { route: { activeTab: 'guida', staticOverlay: true }, locale: parsed.locale as Locale };
      }

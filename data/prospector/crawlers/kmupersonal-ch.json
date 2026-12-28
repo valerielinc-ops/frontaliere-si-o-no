@@ -1,0 +1,27 @@
+{
+  "companyKey": "kmupersonal-ch",
+  "companyName": "KMU Personal AG Kreuzlingen",
+  "companyHost": "kmupersonal.ch",
+  "verifiedEmployerDomain": "kmupersonal.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.kmupersonal.ch/job"
+  ],
+  "detailTemplate": "/job-post/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 73,
+  "sampleTitles": [
+    "Mitarbeiter Reinigung (m/w/d) 80?100% Thurgau/ Bodensee Temporär Detail-/Grosshandel",
+    "Produktionsmitarbeiter (w/m/d) 100% Thurgau/ Bodensee Temporär Industrie diverse",
+    "Sicherheitsmitarbeiter (m/w/d) 50-100% Thurgau/ Bodensee Temporär Detail-/Grosshandel",
+    "Betriebselektriker 100% (w/m/d) Region Ostschweiz/ GR/ FL Dauerstelle Maschinen-/Anlagenbau",
+    "Automobilmechatroniker (m/w/d) 100% Thurgau/ Bodensee Dauerstelle Industrie diverse"
+  ],
+  "canton": "TG",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-27T14:02:27.792Z",
+  "candidateKey": "kmu-personal-kreuzlingen@kreuzlingen"
+}

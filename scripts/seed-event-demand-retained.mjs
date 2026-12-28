@@ -5,7 +5,7 @@
  *   (1) every event-detail path with >= 1 impression in ANY committed version of
  *       data/evidence-index.json from --since (default 2026-11-25) onwards, read with
  *       `git log --format=... -- <file>` + `git show <sha>:<file>` (no -p / -S);
- *   (2) every event-detail URL of the live sitemap-eventi.xml, given as one or more
+ *   (2) every event-detail URL of the live upcoming-event sitemap family, given as one or more
  *       `--sitemap-file` documents (the current live file, plus the pre-deploy snapshot
  *       listing when the live file already lost the events this seed exists for).
  * Each path carries the day of the newest input that contained it.
@@ -62,7 +62,7 @@ export function runSeed(argv, { readVersions = gitEvidenceVersions, beforeReplac
   const since = args.since ?? '2026-11-25';
   const out = args.out ?? EVENT_DEMAND_RETAINED_FILE;
   if (args['sitemap-file'].length === 0) {
-    throw new Error('at least one --sitemap-file (the live sitemap-eventi.xml) is required; the output was not touched');
+    throw new Error('at least one --sitemap-file (one per live upcoming-event sitemap) is required; the output was not touched');
   }
   const sitemaps = args['sitemap-file'].map((file) => {
     let xml;

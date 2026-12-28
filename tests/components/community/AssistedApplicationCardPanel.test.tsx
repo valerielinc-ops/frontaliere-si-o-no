@@ -11,6 +11,15 @@ vi.mock('@/services/i18n', () => ({
 
 vi.mock('@/services/assistedApplicationExperiment', () => ({
   ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  getAssistedApplicationSumUpResponseReason: (body: unknown) => {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return 'unknown';
+    const response = body as { error_code?: unknown; message?: unknown };
+    const errorCode = typeof response.error_code === 'string' ? response.error_code.trim().toUpperCase() : '';
+    if (['CANCELLED', 'CANCELED', 'PAYMENT_CANCELLED', 'USER_CANCELLED'].includes(errorCode)) return 'payment_cancelled';
+    const message = typeof response.message === 'string' ? response.message : '';
+    if (/\bno payment method\b|\b(?:choose|select) (?:a )?payment method\b/i.test(message)) return 'no_payment_method';
+    return 'unknown';
+  },
 }));
 
 const firebaseMocks = vi.hoisted(() => ({ getConfigValue: vi.fn() }));
@@ -20,6 +29,7 @@ import AssistedApplicationCardPanel from '@/components/community/AssistedApplica
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
 
 type MountOptions = {
+  id: string;
   checkoutId: string;
   amount: string;
   showFooter: boolean;
@@ -32,7 +42,31 @@ type MountOptions = {
 
 const submit = vi.fn();
 const unmount = vi.fn();
-const mount = vi.fn((_options: MountOptions) => ({ unmount, submit }));
+const FIXED_SUMUP_FIELD_NAMES = ['cardDetails.number', 'cardDetails.expiry', 'cardDetails.cvc'] as const;
+let maxConcurrentCardNumberFields = 0;
+
+function createMockSumUpCard(options: MountOptions, submitAction = submit) {
+  const container = document.getElementById(options.id);
+  const fields = FIXED_SUMUP_FIELD_NAMES.map((name) => {
+    const frame = document.createElement('iframe');
+    frame.name = name;
+    container?.appendChild(frame);
+    return frame;
+  });
+  maxConcurrentCardNumberFields = Math.max(
+    maxConcurrentCardNumberFields,
+    document.querySelectorAll('iframe[name="cardDetails.number"]').length,
+  );
+  return {
+    unmount: () => {
+      fields.forEach((field) => field.remove());
+      unmount();
+    },
+    submit: submitAction,
+  };
+}
+
+const mount = vi.fn((options: MountOptions) => createMockSumUpCard(options));
 
 function renderPanel(overrides: Partial<ComponentProps<typeof AssistedApplicationCardPanel>> = {}) {
   const props: ComponentProps<typeof AssistedApplicationCardPanel> = {
@@ -63,11 +97,13 @@ async function formOnScreen() {
 
 beforeEach(() => {
   firebaseMocks.getConfigValue.mockResolvedValue('merchant-test');
+  maxConcurrentCardNumberFields = 0;
   (window as unknown as { SumUpCard: { mount: typeof mount } }).SumUpCard = { mount };
 });
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.clearAllMocks();
   delete (window as unknown as { SumUpCard?: unknown }).SumUpCard;
 });
@@ -95,7 +131,10 @@ describe('AssistedApplicationCardPanel', () => {
 
     await formOnScreen();
     expect(button).toBeEnabled();
-    fireEvent.click(button);
+    await act(async () => {
+      fireEvent.click(button);
+      await Promise.resolve();
+    });
     fireEvent.click(button);
     fireEvent.click(button);
 
@@ -108,15 +147,108 @@ describe('AssistedApplicationCardPanel', () => {
   it('lets the card be corrected after SumUp reports invalid data, and says what to check', async () => {
     renderPanel();
     await formOnScreen();
-    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      await Promise.resolve();
+    });
 
     act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
 
     expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorInvalidPay');
     expect(screen.getByTestId('assisted-application-card-submit')).toBeEnabled();
-    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      await Promise.resolve();
+    });
     expect(submit).toHaveBeenCalledTimes(2);
     expect(screen.queryByTestId('assisted-application-card-error')).toBeNull();
+  });
+
+  it('reuses one acknowledged marker after a native invalid only in the same mounted panel context', async () => {
+    const onSubmitStart = vi.fn(async () => true);
+    const { props, rerender } = renderPanel({ onSubmitStart });
+    await formOnScreen();
+    const button = screen.getByTestId('assisted-application-card-submit');
+    await act(async () => {
+      fireEvent.click(button);
+      await Promise.resolve();
+    });
+    expect(submit).toHaveBeenCalledTimes(1);
+
+    act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+    expect(props.onResponse).toHaveBeenCalledWith('invalid', {}, expect.objectContaining({
+      option: 'now', checkoutId: 'checkout-now', widgetResetKey: 0, markedAttemptInvalid: true,
+    }));
+
+    // The parent retains its uncertain order lock; this one mounted panel has the sole local retry exception.
+    rerender(<AssistedApplicationCardPanel {...props} paymentCheckStatus="pending" busy />);
+    expect(button).toBeEnabled();
+    await act(async () => {
+      fireEvent.click(button);
+      await Promise.resolve();
+    });
+    expect(submit).toHaveBeenCalledTimes(2);
+    expect(onSubmitStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not carry the invalid retry marker to another panel instance', async () => {
+    const onSubmitStart = vi.fn(async () => true);
+    const first = renderPanel({ onSubmitStart });
+    await formOnScreen();
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      await Promise.resolve();
+    });
+    act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+    first.unmount();
+
+    renderPanel({ onSubmitStart, paymentCheckStatus: 'pending', busy: true });
+    await formOnScreen();
+    const button = screen.getByTestId('assisted-application-card-submit');
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(onSubmitStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps an invalid callback after 3-D Secure locked and unqualified for marker reuse', async () => {
+    const onSubmitStart = vi.fn(async () => true);
+    const { props } = renderPanel({ onSubmitStart });
+    await formOnScreen();
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      await Promise.resolve();
+    });
+    act(() => mount.mock.calls[0][0].onResponse('auth-screen', {}));
+    act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+
+    expect(screen.getByTestId('assisted-application-card-submit')).toBeDisabled();
+    expect(props.onResponse).toHaveBeenCalledWith('invalid', {}, expect.not.objectContaining({ markedAttemptInvalid: true }));
+    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(onSubmitStart).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignores a late invalid event from the previous checkout context', async () => {
+    const onSubmitStart = vi.fn(async () => true);
+    const { props, rerender } = renderPanel({ onSubmitStart });
+    await formOnScreen();
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      await Promise.resolve();
+    });
+    const oldContextResponse = mount.mock.calls[0][0].onResponse;
+    act(() => oldContextResponse('invalid', {}));
+    expect(props.onResponse).toHaveBeenCalledTimes(1);
+
+    rerender(<AssistedApplicationCardPanel {...props} option="on_submission" checkoutId="checkout-setup" paymentCheckStatus="pending" busy />);
+    await settle();
+    const newButton = screen.getByTestId('assisted-application-card-submit');
+    act(() => oldContextResponse('invalid', {}));
+
+    expect(newButton).toBeDisabled();
+    expect(props.onResponse).toHaveBeenCalledTimes(1);
+    expect(submit).toHaveBeenCalledTimes(1);
   });
 
   it('registers a card at 0 €: no Google Pay, no «save for future payments» switch, the authorization text', async () => {
@@ -154,17 +286,20 @@ describe('AssistedApplicationCardPanel', () => {
       .toHaveTextContent('jobBoard.assisted.card.errorInvalidRegister');
   });
 
-  it('passes every SumUp response on, and re-enables the button after a failure', async () => {
-    const { props } = renderPanel();
+  it('passes every SumUp response on, locks after failure, and offers a status check', async () => {
+    const onCheckPayment = vi.fn();
+    const { props } = renderPanel({ onCheckPayment });
     await formOnScreen();
     fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
 
     act(() => mount.mock.calls[0][0].onResponse('sent', {}));
     act(() => mount.mock.calls[0][0].onResponse('fail', {}));
 
-    expect(props.onResponse).toHaveBeenCalledWith('sent', {});
-    expect(props.onResponse).toHaveBeenCalledWith('fail', {});
-    expect(screen.getByTestId('assisted-application-card-submit')).toBeEnabled();
+    expect(props.onResponse).toHaveBeenCalledWith('sent', {}, expect.objectContaining({ checkoutId: 'checkout-now' }));
+    expect(props.onResponse).toHaveBeenCalledWith('fail', {}, expect.objectContaining({ checkoutId: 'checkout-now' }));
+    expect(screen.getByTestId('assisted-application-card-submit')).toBeDisabled();
+    fireEvent.click(screen.getByTestId('assisted-application-card-check-payment'));
+    expect(onCheckPayment).toHaveBeenCalledOnce();
   });
 
   it('shows a skeleton of the form\'s height, never a second form, while the registration is prepared', async () => {
@@ -237,97 +372,208 @@ describe('AssistedApplicationCardPanel', () => {
     delete (Element.prototype as unknown as { scrollIntoView?: unknown }).scrollIntoView;
   });
 
-  describe('both forms ready ahead (the radio only chooses which one shows)', () => {
-    const bothForms = { option: 'now' as const, checkoutId: 'checkout-now', standbyCheckoutId: 'checkout-setup' };
+  describe('one SumUp form at a time', () => {
+    it('T1: never mounts two checkouts together and unmounts the old form when the option changes', async () => {
+      const { rerender, props } = renderPanel({ checkoutId: 'checkout-now' });
+      await formOnScreen();
 
-    it('mounts the other form once the first is on screen, never before', async () => {
-      renderPanel(bothForms);
-      await settle();
       expect(mount).toHaveBeenCalledTimes(1);
-      expect(mount.mock.calls[0][0].checkoutId).toBe('checkout-now');
+      expect(screen.getByTestId('assisted-application-card-form-now')).toHaveAttribute('data-visible', 'true');
+      expect(screen.queryByTestId('assisted-application-card-form-on_submission')).toBeNull();
+      expect(document.querySelectorAll('iframe[name="cardDetails.number"]')).toHaveLength(1);
 
-      act(() => mount.mock.calls[0][0].onLoad?.());
+      rerender(<AssistedApplicationCardPanel {...props} option="on_submission" checkoutId="checkout-setup" />);
       await settle();
+
+      expect(unmount).toHaveBeenCalledTimes(1);
       expect(mount).toHaveBeenCalledTimes(2);
       expect(mount.mock.calls[1][0]).toMatchObject({ checkoutId: 'checkout-setup', amount: '0.00', implicitCardConsent: true });
+      expect(screen.queryByTestId('assisted-application-card-form-now')).toBeNull();
+      expect(screen.getByTestId('assisted-application-card-form-on_submission')).toHaveAttribute('data-visible', 'true');
+      expect(document.querySelectorAll('iframe[name="cardDetails.number"]')).toHaveLength(1);
+      expect(maxConcurrentCardNumberFields).toBe(1);
     });
 
-    it('switching the radio back and forth mounts nothing, unmounts nothing and creates no checkout', async () => {
-      const { rerender, props } = renderPanel(bothForms);
-      await settle();
-      act(() => mount.mock.calls[0][0].onLoad?.());
-      await settle();
-      act(() => mount.mock.calls[1][0].onLoad?.());
-      expect(mount).toHaveBeenCalledTimes(2);
+    it('T2: puts payment errors in the fixed action bar above the button', async () => {
+      const actionSlot = document.createElement('div');
+      document.body.appendChild(actionSlot);
+      const props: ComponentProps<typeof AssistedApplicationCardPanel> = {
+        option: 'now',
+        checkoutId: 'checkout-now',
+        locale: 'it',
+        onResponse: vi.fn(),
+        onError: vi.fn(),
+        onClose: vi.fn(),
+      };
+      render(
+        <AssistedApplicationActionSlotContext.Provider value={actionSlot}>
+          <AssistedApplicationCardPanel {...props} />
+        </AssistedApplicationActionSlotContext.Provider>,
+      );
+      await formOnScreen();
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      act(() => mount.mock.calls[0][0].onResponse('invalid', { message: 'Please select a payment method' }));
 
-      for (let round = 0; round < 3; round += 1) {
-        rerender(<AssistedApplicationCardPanel {...props} option="on_submission" checkoutId="checkout-setup" standbyCheckoutId="checkout-now" />);
-        await settle();
-        expect(screen.getByTestId('assisted-application-card-form-on_submission')).toHaveAttribute('data-visible', 'true');
-        expect(screen.getByTestId('assisted-application-card-form-now')).toHaveAttribute('data-visible', 'false');
-        expect(screen.getByTestId('assisted-application-card-submit')).toHaveTextContent('jobBoard.assisted.card.registerCta');
-        expect(screen.getByTestId('assisted-application-card-submit')).toBeEnabled();
-
-        rerender(<AssistedApplicationCardPanel {...props} option="now" checkoutId="checkout-now" standbyCheckoutId="checkout-setup" />);
-        await settle();
-        expect(screen.getByTestId('assisted-application-card-form-now')).toHaveAttribute('data-visible', 'true');
-        expect(screen.getByTestId('assisted-application-card-submit')).toHaveTextContent('jobBoard.assisted.card.payCta');
-      }
-
-      expect(mount).toHaveBeenCalledTimes(2);
-      expect(unmount).not.toHaveBeenCalled();
+      const alert = actionSlot.querySelector('[data-testid="assisted-application-card-error"]');
+      expect(alert).toHaveAttribute('role', 'alert');
+      expect(alert).toHaveTextContent('jobBoard.assisted.card.errorChooseMethod');
+      expect(alert?.nextElementSibling).toHaveAttribute('data-testid', 'assisted-application-card-note-bar');
+      expect(actionSlot.querySelector('[data-testid="assisted-application-card-submit"]')).not.toBeNull();
+      actionSlot.remove();
     });
 
-    it('keeps the hidden form out of the way (no focus, no screen reader) but with its width', async () => {
-      renderPanel(bothForms);
-      await settle();
-      act(() => mount.mock.calls[0][0].onLoad?.());
-      await settle();
-      const hidden = screen.getByTestId('assisted-application-card-form-on_submission');
-      expect(hidden).toHaveAttribute('aria-hidden', 'true');
-      expect(hidden).toHaveAttribute('inert');
-      expect(hidden.className).toMatch(/invisible/);
-      expect(hidden.className).toMatch(/h-0/);
-      expect(hidden.className.split(/\s+/)).not.toContain('hidden');
-    });
-
-    it('presses the button of the chosen form only, and reports which form is ready', async () => {
+    it('T3: keeps the button disabled until the newly mounted option reports ready', async () => {
       const onReady = vi.fn();
       const submitNow = vi.fn();
       const submitSetup = vi.fn();
-      // Each form has its own submit(): the first mount belongs to «now», the second to the registration.
-      mount.mockImplementationOnce(() => ({ unmount, submit: submitNow }));
-      mount.mockImplementationOnce(() => ({ unmount, submit: submitSetup }));
-      const { rerender, props } = renderPanel({ ...bothForms, onReady });
-      await settle();
-      act(() => mount.mock.calls[0][0].onLoad?.());
-      await settle();
-      act(() => mount.mock.calls[1][0].onLoad?.());
+      mount.mockImplementationOnce((options) => createMockSumUpCard(options, submitNow));
+      mount.mockImplementationOnce((options) => createMockSumUpCard(options, submitSetup));
+      const { rerender, props } = renderPanel({ checkoutId: 'checkout-now', onReady });
+      await formOnScreen();
       expect(onReady).toHaveBeenNthCalledWith(1, 'now');
-      expect(onReady).toHaveBeenNthCalledWith(2, 'on_submission');
 
-      rerender(<AssistedApplicationCardPanel {...props} onReady={onReady} option="on_submission" checkoutId="checkout-setup" standbyCheckoutId="checkout-now" />);
+      rerender(<AssistedApplicationCardPanel {...props} onReady={onReady} option="on_submission" checkoutId="checkout-setup" />);
       await settle();
-      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+      const button = screen.getByTestId('assisted-application-card-submit');
+      expect(button).toBeDisabled();
+      expect(submitNow).not.toHaveBeenCalled();
+      expect(unmount).toHaveBeenCalledTimes(1);
+
+      act(() => mount.mock.calls[1][0].onLoad?.());
+      expect(onReady).toHaveBeenNthCalledWith(2, 'on_submission');
+      expect(button).toBeEnabled();
+      await act(async () => {
+        fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+        await Promise.resolve();
+      });
       expect(submitSetup).toHaveBeenCalledTimes(1);
       expect(submitNow).not.toHaveBeenCalled();
     });
 
-    it('does not let a failure of the form out of sight break the one on screen, and reports it when its option is chosen', async () => {
-      const onError = vi.fn();
-      mount.mockImplementationOnce(() => ({ unmount, submit }));
-      mount.mockImplementationOnce(() => { throw new Error('sumup_mount_failed'); });
-      const { rerender, props } = renderPanel({ ...bothForms, onError });
-      await settle();
-      act(() => mount.mock.calls[0][0].onLoad?.());
-      await settle();
-      expect(mount).toHaveBeenCalledTimes(2);
-      expect(onError).not.toHaveBeenCalled();
-      expect(screen.getByTestId('assisted-application-card-form-now')).toHaveAttribute('data-visible', 'true');
+    it('shows a cancellation message when SumUp returns a cancelled response', async () => {
+      renderPanel({ onCheckPayment: vi.fn() });
+      await formOnScreen();
+      fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
 
-      rerender(<AssistedApplicationCardPanel {...props} onError={onError} option="on_submission" checkoutId="checkout-setup" standbyCheckoutId="checkout-now" />);
+      act(() => mount.mock.calls[0][0].onResponse('fail', { error_code: 'CANCELLED' }));
+
+      expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorCancelled');
+      expect(screen.getByTestId('assisted-application-card-submit')).toBeDisabled();
+      expect(screen.getByTestId('assisted-application-card-check-payment')).toBeInTheDocument();
+    });
+
+    it('pauses the timeout throughout 3-D Secure and exits on a terminal callback', async () => {
+      const onCheckPayment = vi.fn();
+      const { props } = renderPanel({ onCheckPayment });
+      await formOnScreen();
+      vi.useFakeTimers();
+      const button = screen.getByTestId('assisted-application-card-submit');
+      await act(async () => {
+        fireEvent.click(button);
+        await Promise.resolve();
+      });
+      act(() => mount.mock.calls[0][0].onResponse('auth-screen', {}));
+
+
+      act(() => vi.advanceTimersByTime(59_999));
+      expect(button).toBeDisabled();
+      act(() => vi.advanceTimersByTime(1));
+
+      expect(button).toBeDisabled();
+      expect(screen.queryByTestId('assisted-application-card-error')).toBeNull();
+      expect(props.onResponse).not.toHaveBeenCalledWith('timeout', { reason: 'no_response' }, expect.anything());
+      const check = screen.getByTestId('assisted-application-card-check-payment');
+      expect(check).toHaveTextContent('jobBoard.assisted.card.checkPaymentStatus');
+      fireEvent.click(check);
+      expect(onCheckPayment).toHaveBeenCalledOnce();
+
+      act(() => mount.mock.calls[0][0].onResponse('success', {}));
+      expect(props.onResponse).toHaveBeenCalledWith('success', {}, {
+        checkoutId: 'checkout-now', option: 'now', widgetResetKey: 0,
+      });
+      expect(screen.queryByTestId('assisted-application-card-check-payment')).toBeNull();
+    });
+
+    it('keeps a lost callback locked and offers only a read-only status check after the response timeout', async () => {
+      const { props } = renderPanel({ onCheckPayment: vi.fn() });
+      await formOnScreen();
+      vi.useFakeTimers();
+      const button = screen.getByTestId('assisted-application-card-submit');
+      await act(async () => {
+        fireEvent.click(button);
+        await Promise.resolve();
+      });
+      act(() => vi.advanceTimersByTime(60_000));
+
+      expect(button).toBeDisabled();
+      expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorNoResponse');
+      expect(props.onResponse).toHaveBeenCalledWith('timeout', { reason: 'no_response' }, {
+        checkoutId: 'checkout-now', option: 'now', widgetResetKey: 0,
+      });
+      expect(screen.getByTestId('assisted-application-card-check-payment')).toBeInTheDocument();
+      fireEvent.click(button);
+      expect(submit).toHaveBeenCalledTimes(1);
+    });
+
+    it('T5: changing options cannot clear an uncertain submit; only a confirmed reset permits another submit', async () => {
+      const onSubmitStart = vi.fn(async () => true);
+      const { rerender, props } = renderPanel({ onSubmitStart, onCheckPayment: vi.fn() });
+      await formOnScreen();
+      await act(async () => {
+        fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+        await Promise.resolve();
+      });
+      expect(submit).toHaveBeenCalledTimes(1);
+
+      act(() => mount.mock.calls[0][0].onResponse('auth-screen', {}));
+      act(() => mount.mock.calls[0][0].onResponse('fail', {}));
+      rerender(<AssistedApplicationCardPanel {...props} option="on_submission" checkoutId="checkout-setup" paymentCheckStatus="pending" />);
       await settle();
-      expect(onError).toHaveBeenCalledTimes(1);
+      act(() => mount.mock.calls[1][0].onLoad?.());
+      const setupButton = screen.getByTestId('assisted-application-card-submit');
+      expect(setupButton).toBeDisabled();
+      fireEvent.click(setupButton);
+      await settle();
+      expect(submit).toHaveBeenCalledTimes(1);
+      expect(onSubmitStart).toHaveBeenCalledTimes(1);
+
+      rerender(<AssistedApplicationCardPanel {...props} option="now" checkoutId="checkout-now" paymentCheckStatus="idle" widgetResetKey={1} />);
+      await settle();
+      const resetButton = screen.getByTestId('assisted-application-card-submit');
+      expect(resetButton).toBeDisabled();
+      act(() => mount.mock.calls[2][0].onLoad?.());
+      expect(resetButton).toBeEnabled();
+      await act(async () => {
+        fireEvent.click(resetButton);
+        await Promise.resolve();
+      });
+      expect(submit).toHaveBeenCalledTimes(2);
+      expect(onSubmitStart).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps submit locked while the backend reports pending, even for a queued click', async () => {
+      const { props, rerender } = renderPanel({ onCheckPayment: vi.fn() });
+
+      await formOnScreen();
+      vi.useFakeTimers();
+      const button = screen.getByTestId('assisted-application-card-submit');
+      await act(async () => {
+        fireEvent.click(button);
+        await Promise.resolve();
+      });
+      act(() => mount.mock.calls[0][0].onResponse('auth-screen', {}));
+      rerender(<AssistedApplicationCardPanel {...props} paymentCheckStatus="pending" />);
+      const pendingButton = screen.getByTestId('assisted-application-card-submit');
+      act(() => vi.advanceTimersByTime(120_000));
+
+      expect(screen.queryByTestId('assisted-application-card-error')).toBeNull();
+      expect(pendingButton).toBeDisabled();
+      expect(props.onResponse).not.toHaveBeenCalledWith('timeout', { reason: 'no_response' });
+
+      // Exercise the handler guard too, as if a queued click arrived while the challenge is active.
+      (pendingButton as HTMLButtonElement).disabled = false;
+      fireEvent.click(pendingButton);
+      expect(submit).toHaveBeenCalledTimes(1);
     });
   });
 });

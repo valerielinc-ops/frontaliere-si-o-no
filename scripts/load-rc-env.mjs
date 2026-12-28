@@ -52,6 +52,10 @@ export const SITE_ONLY_RC_KEYS = new Set([
   // and start another run while the queue is not empty.
   'JOBS_FAST_ADOPT_LIVE_ENABLED',
   'JOBS_FAST_RELAUNCH_ENABLED',
+  // Fresh cross-language job links; missing or unsupported values stay off.
+  'JOB_FRESH_LINKS_PERCENT',
+  // Canton-hub rotation links; missing or unsupported values stay off.
+  'JOB_ROTATION_LINKS_PERCENT',
   OVERTURE_SERVER_RC_KEY,
   'NEWSLETTER_SECRET',
   'NEWSLETTER_FROM',
@@ -143,6 +147,8 @@ export const RC_TO_ENV = {
   JOBS_FAST_PUBLISH_ENABLED:       ['JOBS_FAST_PUBLISH_ENABLED'],
   JOBS_FAST_ADOPT_LIVE_ENABLED:    ['JOBS_FAST_ADOPT_LIVE_ENABLED'],
   JOBS_FAST_RELAUNCH_ENABLED:      ['JOBS_FAST_RELAUNCH_ENABLED'],
+  JOB_FRESH_LINKS_PERCENT:         ['JOB_FRESH_LINKS_PERCENT'],
+  JOB_ROTATION_LINKS_PERCENT:      ['JOB_ROTATION_LINKS_PERCENT'],
   // Build-time, comma-separated section allowlist for expired-job edge
   // soft-landings. Missing/invalid input means off and keeps pages static.
   EXPIRED_JOB_EDGE_SECTIONS: ['EXPIRED_JOB_EDGE_SECTIONS'],
@@ -597,6 +603,7 @@ export const RC_TO_ENV = {
 
   // Feature flags
   ENABLE_JOB_ALERTS:              ['ENABLE_JOB_ALERTS'],
+  JOB_ALERT_DAILY_SKIPS_NEWSLETTER_COOLDOWN: ['JOB_ALERT_DAILY_SKIPS_NEWSLETTER_COOLDOWN'],
   // Site-owned static employer-profile ad test. Absent/control keeps the
   // extra unit off; the owner opts into the EOC treatment with `eoc_mid`.
   EMPLOYER_PROFILE_MID_AD_TEST_VARIANT: ['EMPLOYER_PROFILE_MID_AD_TEST_VARIANT'],
@@ -840,6 +847,7 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   // Rollout words of the job-alert perf switches (`shadow`, `manifest`): masking
   // them would turn every such word in the run's log into `***`.
   'JOB_ALERT_CANDIDATE_INDEX_MODE',
+  'JOB_ALERT_DAILY_SKIPS_NEWSLETTER_COOLDOWN',
   'JOB_EMAIL_RANKING_IMPRESSIONS_MODE',
 ]);
 

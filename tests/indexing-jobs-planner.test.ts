@@ -16,6 +16,7 @@ import {
   createLedger,
   loadLedger,
   observeSitemap,
+  applyGooglebotReads,
   planSubmissions,
   buildJobGroups,
   urlLocale,
@@ -37,12 +38,14 @@ import {
 import {
   parseArgs,
   runBudgetFor,
+  googlebotReadWindow,
   runLiveChecks,
   formatRunReport,
   LIVE_CHECK_CONCURRENCY,
   DAILY_BUDGET,
 } from '../scripts/submit-google-indexing-jobs.js';
 import { DEFAULT_DAILY_QUOTA } from '../scripts/lib/indexing-api-quota.mjs';
+import { FRESH_LINKS_SALT, NOTIFY_SALT, linkBucket } from '../build-plugins/shared/freshLinksExperiment.mjs';
 
 const S = 'https://frontaliereticino.ch';
 const testDay = '2026-10-24';
@@ -457,7 +460,7 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
     const datasetOnly = new Set([datasetIt, datasetGrIt]);
     observeSitemap(l, entries, today, { datasetOnly });
     const groups = buildJobGroups(entries, datasetOnly);
-    const newValueCounts = [0, 0, 0];
+    const newValueCounts = [0, 0, 0, 0];
     const hasDemand = buildJobDemand({ gsc: { queries: {
       'vacancy dáta analyst': { imp: 5 },
       'jobs zurich ingenieur': { imp: 0 },
@@ -467,7 +470,7 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
     expect(newItems.map(({ url, valueGroup }) => [url, valueGroup])).toEqual([
       [ti, 1], [grIt, 1], [grRest, 1], [demanded, 2], [vd, 2], [zhDe, 3], [rest, 3],
     ]);
-    expect(newValueCounts).toEqual([3, 2, 2]);
+    expect(newValueCounts).toEqual([3, 2, 2, 0]);
     // Without the demand file only the canton counts, then the date.
     expect(planSubmissions(l, { today, max: 10, groups }).filter((item) => item.tier === 'new').map((item) => item.url))
       .toEqual([ti, grIt, grRest, vd, zhDe, demanded, rest]);
@@ -485,6 +488,18 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
       expect(['VS', 'VD', 'GE', 'FR'].map((canton) => groupOf(canton, locale)), locale).toEqual([2, 2, 2, 2]);
       expect(['ZH', 'BE', 'LU'].map((canton) => groupOf(canton, locale)), locale).toEqual([3, 3, 3]);
     }
+  });
+
+  it('puts known staffing agencies outside Ticino in the final new-job value group', () => {
+    const loc = job('/cerca-lavoro-zurigo/agency-job/');
+    const entries = [{ loc, lastmod: today, group: loc, id: 'agency-job-id', company: 'Careerplus AG' }];
+    const ledger = createLedger(day0);
+    observeSitemap(ledger, entries, today);
+    const plan = planSubmissions(ledger, {
+      today, max: 10, groups: buildJobGroups(entries), newValueCounts: [0, 0, 0, 0],
+    });
+    expect(plan[0]).toMatchObject({ url: loc, tier: 'new', valueGroup: 4 });
+    expect(newJobValueGroup([job('/cerca-lavoro-ticino/agency-job/')], () => false, 'Careerplus AG')).toBe(1);
   });
 
   it('a new job costs one request: the Italian URL, never its three alternates', () => {
@@ -617,6 +632,147 @@ describe('planSubmissions — new jobs first, one URL per job', () => {
   });
 });
 
+describe('Indexing notification cohorts and Googlebot observations', () => {
+  const today = '2026-12-04';
+  const day0 = '2026-12-01';
+  const locales = (slug: string) => {
+    const group = job(`/cerca-lavoro-zurigo/${slug}/`);
+    return [
+      { loc: group, lastmod: today, group },
+      { loc: job(`/en/find-jobs-zurich/${slug}-en/`), lastmod: today, group },
+      { loc: job(`/de/jobs-in-zurich/${slug}-de/`), lastmod: today, group },
+      { loc: job(`/fr/trouver-emploi-zurich/${slug}-fr/`), lastmod: today, group, sourceLang: 'fr' },
+    ];
+  };
+  const findId = (predicate: (id: string) => boolean) => {
+    for (let i = 0; i < 100_000; i += 1) {
+      const candidate = `s1-5-id-${i}`;
+      if (predicate(candidate)) return candidate;
+    }
+    throw new Error('No deterministic cohort fixture found.');
+  };
+  const addIdentity = (entries: Array<{ loc: string; lastmod: string; group: string; sourceLang?: string }>, id: string) =>
+    entries.map((entry) => ({ ...entry, id }));
+
+  it('keeps the Italian page eligible when the fresh-links holdout excludes alternate locales', () => {
+    const id = findId((candidate) => {
+      const bucket = linkBucket(candidate, FRESH_LINKS_SALT);
+      return bucket >= 80 && bucket < 90 && linkBucket(candidate, NOTIFY_SALT) < 90;
+    });
+    const entries = addIdentity(locales('fresh-holdout'), id);
+    const ledger = createLedger(day0);
+    observeSitemap(ledger, entries, today);
+    const stats = { outsideGroup: 0, missingId: 0, alreadyRead: 0 };
+
+    const plan = planSubmissions(ledger, {
+      today, max: 1, groups: buildJobGroups(entries), freshPercent: 80, filterStats: stats,
+    });
+
+    expect(plan.map((item) => item.url)).toEqual([entries[0].loc]);
+    expect(stats).toMatchObject({ outsideGroup: 3, missingId: 0 });
+  });
+
+  it('keeps the 80 cohort filter inactive at 0 and 100 and counts missing alternate ids at 80', () => {
+    const eligibleId = findId((candidate) => linkBucket(candidate, NOTIFY_SALT) < 90);
+    const withId = addIdentity(locales('rollout'), eligibleId);
+    for (const freshPercent of [0, 100]) {
+      const ledger = createLedger(day0);
+      observeSitemap(ledger, withId, today);
+      const stats = { outsideGroup: 0, missingId: 0, alreadyRead: 0 };
+      const plan = planSubmissions(ledger, {
+        today, max: 10, groups: buildJobGroups(withId), freshPercent, filterStats: stats,
+      });
+      expect(plan).toHaveLength(4);
+      expect(stats).toMatchObject({ outsideGroup: 0, missingId: 0 });
+    }
+
+    const missing = withId.map((entry, index) => index === 0 ? entry : ({
+      loc: entry.loc, lastmod: entry.lastmod, group: entry.group, sourceLang: entry.sourceLang,
+    }));
+    const ledger = createLedger(day0);
+    observeSitemap(ledger, missing, today);
+    const stats = { outsideGroup: 0, missingId: 0, alreadyRead: 0 };
+    const plan = planSubmissions(ledger, {
+      today, max: 1, groups: buildJobGroups(missing), freshPercent: 80, filterStats: stats,
+    });
+    expect(plan.map((item) => item.url)).toEqual([missing[0].loc]);
+    expect(stats).toMatchObject({ outsideGroup: 0, missingId: 3 });
+  });
+
+  it('never applies the notification cohort to URL_DELETED', () => {
+    const id = findId((candidate) => linkBucket(candidate, NOTIFY_SALT) >= 90);
+    const entries = addIdentity(locales('notify-holdout'), id);
+    const ledger = createLedger(day0);
+    observeSitemap(ledger, entries, today);
+    observeSitemap(ledger, [], today);
+
+    expect(planSubmissions(ledger, {
+      today, max: 10, groups: buildJobGroups(entries), freshPercent: 80,
+    }).map(({ type }) => type)).toEqual(Array(4).fill('URL_DELETED'));
+  });
+
+  it('skips a read selected locale without falling through, but sends when modified after the read', () => {
+    const entries = addIdentity(locales('read-check'), 'read-check-id');
+    const groups = buildJobGroups(entries, new Set());
+    const french = entries[3].loc;
+    const ledger = createLedger(day0);
+    observeSitemap(ledger, entries, today);
+    ledger.urls[french].r = today;
+    const skipped = { outsideGroup: 0, missingId: 0, alreadyRead: 0 };
+
+    expect(planSubmissions(ledger, { today, max: 10, groups, useGooglebotReads: true, filterStats: skipped })).toEqual([]);
+    expect(skipped.alreadyRead).toBe(1);
+
+    ledger.urls[french].r = '2026-12-03';
+    const changed = planSubmissions(ledger, { today, max: 1, groups, useGooglebotReads: true });
+    expect(changed[0]).toMatchObject({ url: french, tier: 'new' });
+  });
+
+  it('keeps a due priority URL that was already notified and skips stale updates already read', () => {
+    const entries = addIdentity(locales('priority-read'), 'priority-read-id');
+    const groups = buildJobGroups(entries, new Set());
+    const french = entries[3].loc;
+    const ledger = createLedger(day0);
+    observeSitemap(ledger, entries, today);
+    ledger.urls[french].s = '2026-12-01';
+    ledger.urls[french].m = '2026-12-02';
+    ledger.urls[french].r = today;
+
+    const priorityPlan = planSubmissions(ledger, {
+      today, max: 10, groups, priority: [french], useGooglebotReads: true,
+    });
+    expect(priorityPlan[0]).toEqual({ url: french, type: 'URL_UPDATED', tier: 'priority' });
+    expect(planSubmissions(ledger, { today, max: 10, groups, useGooglebotReads: true })).toEqual([]);
+    expect(planSubmissions(ledger, { today, max: 10, groups, useGooglebotReads: false })[0]).toEqual({
+      url: french, type: 'URL_UPDATED', tier: 'updated',
+    });
+  });
+
+  it('applies a complete observation atomically to ledger URLs only', () => {
+    const url = job('/cerca-lavoro-zurigo/existing/');
+    const ledger = createLedger(day0);
+    observeSitemap(ledger, [{ loc: url, lastmod: today }], today);
+    const readThrough = '2026-12-04T12:00:00.000Z';
+    const readAt = '2026-12-04T11:59:59.999Z';
+
+    expect(applyGooglebotReads(ledger, [
+      { path: '/cerca-lavoro-zurigo/existing/', readAt },
+      { path: '/not-in-ledger/', readAt },
+    ], readThrough)).toBe(1);
+    expect(ledger.urls[url].r).toBe(today);
+    expect(ledger.readThrough).toBe(readThrough);
+
+    const untouched = createLedger(day0);
+    observeSitemap(untouched, [{ loc: url, lastmod: today }], today);
+    expect(() => applyGooglebotReads(untouched, [
+      { path: '/cerca-lavoro-zurigo/existing/', readAt },
+      { path: 'broken', readAt },
+    ], readThrough)).toThrow(/incomplete Googlebot path row/);
+    expect(untouched.urls[url].r).toBeUndefined();
+    expect(untouched.readThrough).toBeUndefined();
+  });
+});
+
 describe('judgeLive — never notify a non-job page, never delete a live one', () => {
   const jobHtml = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting"}</script>';
 
@@ -666,11 +822,39 @@ describe('submit-google-indexing-jobs CLI', () => {
   it('the first run of the quota day takes the large share, later runs the small one, never past the budget', () => {
     // monitor-gsc-seo.yml: 200 quota - 60 reserved for post-publish top-ups.
     const args = parseArgs(['--max', '15', '--max-first-run', '140']);
-    expect(runBudgetFor(args, 0)).toBe(140);
-    expect(runBudgetFor(args, 140)).toBe(15);
-    expect(runBudgetFor(args, DAILY_BUDGET - 1)).toBe(1);
-    expect(runBudgetFor(args, DAILY_BUDGET)).toBe(0);
+    const afterReserve = new Date('2026-12-28T13:00:00.000Z');
+    expect(runBudgetFor(args, 0, afterReserve)).toBe(140);
+    expect(runBudgetFor(args, 140, afterReserve)).toBe(15);
+    expect(runBudgetFor(args, DAILY_BUDGET - 1, afterReserve)).toBe(1);
+    expect(runBudgetFor(args, DAILY_BUDGET, afterReserve)).toBe(0);
     expect(parseArgs(['--max-first-run', '2000']).maxFirstRun).toBe(DAILY_BUDGET);
+  });
+
+  it('reserves 60 requests before 05:00 in Los Angeles at the 09Z, 13Z and 02Z boundaries', () => {
+    const previous = process.env.INDEXING_API_TOPUP_RESERVE;
+    process.env.INDEXING_API_TOPUP_RESERVE = '60';
+    try {
+      const args = parseArgs(['--max', '200', '--max-first-run', '200']);
+      expect(runBudgetFor(args, 0, new Date('2026-12-28T09:00:00.000Z'))).toBe(140); // 01:00 PT
+      expect(runBudgetFor(args, 130, new Date('2026-12-28T09:00:00.000Z'))).toBe(10);
+      expect(runBudgetFor(args, 0, new Date('2026-12-28T13:00:00.000Z'))).toBe(200); // 05:00 PT
+      expect(runBudgetFor(args, 0, new Date('2026-12-28T02:00:00.000Z'))).toBe(200); // 18:00 PT
+    } finally {
+      if (previous === undefined) delete process.env.INDEXING_API_TOPUP_RESERVE;
+      else process.env.INDEXING_API_TOPUP_RESERVE = previous;
+    }
+  });
+
+  it('reads only the next contiguous UTC hours and caps a stale checkpoint to 72 hours', () => {
+    const now = new Date('2026-12-28T09:34:00.000Z');
+    expect(googlebotReadWindow(null, now)).toEqual({
+      since: '2026-12-25T09:00:00.000Z', until: '2026-12-28T09:00:00.000Z',
+    });
+    expect(googlebotReadWindow('2026-12-28T07:00:00.000Z', now)).toEqual({
+      since: '2026-12-28T07:00:00.000Z', until: '2026-12-28T09:00:00.000Z',
+    });
+    expect(googlebotReadWindow('2026-12-20T09:00:00.000Z', now)?.since).toBe('2026-12-25T09:00:00.000Z');
+    expect(googlebotReadWindow('2026-12-28T09:00:00.000Z', now)).toBeNull();
   });
 
   it('an explicit --max 0 is a hard cap, even on the first run of the quota day', () => {
@@ -678,14 +862,16 @@ describe('submit-google-indexing-jobs CLI', () => {
     expect(runBudgetFor(parseArgs(['--max', '0', '--max-first-run', '140']), 0)).toBe(0);
   });
 
-  it('every run reports sent per class, skipped for dedup and quota left', () => {
+  it('reports sent, read and cohort skips, dedup and quota left', () => {
     const r = formatRunReport({
-      outcome: 'Done', byTier: { new: 12, delete: 3 }, dedupSkipped: 143, liveSkipped: 2, failed: 1, spent: 70, today: '2026-11-10',
+      outcome: 'Done', byTier: { new: 12, delete: 3 }, dedupSkipped: 143, liveSkipped: 2,
+      alreadyReadSkipped: 5, outsideGroupSkipped: 6, missingIdSkipped: 7, failed: 1, spent: 70, today: '2026-11-10',
     });
     expect(r.line).toContain('sent 15 (new=12 delete=3 priority=0 updated=0 backlog=0)');
     expect(r.line).toContain('skipped 143 for dedup');
+    expect(r.line).toContain('5 because Googlebot already read the page; excluded 6 by cohort + 7 alternate-language URL(s) without a job id');
     expect(r.line).toContain(`quota 70/${DAILY_BUDGET} used, ${DAILY_BUDGET - 70} left`);
-    expect(r.table.join('\n')).toContain(`| 12 | 3 | 0 | 0 | 0 | 143 | 2 | 1 | 70/${DAILY_BUDGET} | ${DAILY_BUDGET - 70} |`);
+    expect(r.table.join('\n')).toContain(`| 12 | 3 | 0 | 0 | 0 | 143 | 2 | 5 | 6 | 7 | 1 | 70/${DAILY_BUDGET} | ${DAILY_BUDGET - 70} |`);
   });
 });
 

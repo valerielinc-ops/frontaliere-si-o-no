@@ -137,7 +137,10 @@ describe('JYSK runner: named zero outcomes', () => {
     expect(source).toContain("registerCrawlerSummaryGuard(JYSK_KEY, 'JYSK', summaryCounts);");
     expect(source.match(/summaryCounts\.abortKind = 'no-jobs-parsed';/g) ?? []).toHaveLength(2);
     expect(source).toContain('summaryCounts.discovered = detailUrls.length;');
-    expect(source).toMatch(/summaryCounts\.parsed = Array\.isArray\(crawlResult\?\.observedJobs\)/);
+    expect(source).toContain(
+      'const observedJobs = Array.isArray(crawlResult?.observedJobs) ? crawlResult.observedJobs : null;',
+    );
+    expect(source).toContain('summaryCounts.parsed = observedJobs?.length ?? null;');
 
     const discoveryExit = source.indexOf('if (discovery.sourceZero)');
     const parserExit = source.indexOf('if (stats.total === 0)');

@@ -55,6 +55,8 @@ jobs:
       # stay green so a refresh can never poison main with a dataset that
       # breaks the committed-snapshot tests.
       - name: Validate dataset (compat self-map + plugin emit)
+        env:
+          VITEST_PUBLICATION_SAFETY_MODE: '1'
         run: npx vitest run tests/employer-profile-pages.test.ts tests/search-console-compat.test.ts
 
       # load-rc-env.mjs needs GOOGLE_APPLICATION_CREDENTIALS to authenticate

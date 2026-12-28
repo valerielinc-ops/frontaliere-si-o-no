@@ -27,6 +27,7 @@ import {
   markAuthoritativeEmptySnapshot,
 } from './authoritative-empty-snapshot.mjs';
 import { runStandardCrawlerPipeline } from './crawler-template.mjs';
+import { createCrawlerFetchReceipt, finalizeCrawlerFetchReceipt } from './crawler-fetch-receipt.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { buildPdfBackedDescription, extractPdfJobContentFromUrl } from './pdf-job-content.mjs';
 import { SOURCE_BODY_FAILURE_REASON } from './source-body-failure.mjs';
@@ -62,12 +63,14 @@ import {
   parseCityOsDetail,
   parseCityOsList,
   parseDedicatedPage,
+  parseSquarespaceCategoryPage,
 } from './ticino-comuni-sources.mjs';
 import { inferEmploymentType, isTitleTooGeneric, slugify } from './ticino-comuni-job-parser.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REGISTRY_PATH = path.join(ROOT, 'data', 'ticino-comuni-registry.json');
 const REFUSED_STATUS = new Set([401, 403, 406, 429, 451]);
+const MAX_SQUARESPACE_CATEGORY_PAGES = 5;
 
 export const TICINO_COMUNI_KEY = TICINO_COMUNI_FAMILY_KEY;
 export const TICINO_COMUNI_COMPANY_NAME = 'Comuni ticinesi';
@@ -103,8 +106,8 @@ class ListingRefusedError extends Error {
   }
 }
 
-async function readListingPage(client, url) {
-  const response = await client.fetch(url);
+async function readListingPage(client, url, options) {
+  const response = await client.fetch(url, options);
   if (REFUSED_STATUS.has(response.status)) throw new ListingRefusedError(url, response.status);
   if (!response.ok) throw new Error(`HTTP ${response.status} leggendo ${url}`);
   return response.text();
@@ -163,10 +166,51 @@ async function readRenderedCityOs(listing, client, renderer) {
   }
 }
 
+async function readSquarespaceCategory(listing, client) {
+  const views = [];
+  const itemIds = new Set();
+  let url = listing.url;
+  for (let page = 1; page <= MAX_SQUARESPACE_CATEGORY_PAGES; page += 1) {
+    let json;
+    try {
+      json = await readListingPage(client, url, {
+        redirect: 'error',
+        headers: { Accept: 'application/json' },
+      });
+    } catch (error) {
+      if (views.length === 0) throw error;
+      const refused = error?.listingRefused || error instanceof RobotsDisallowedError;
+      return [...views, incompleteListingView(
+        refused ? 'squarespace-pagination-refused' : 'squarespace-pagination-unavailable',
+        { stopDocuments: Boolean(refused) },
+      )];
+    }
+    const parsed = parseSquarespaceCategoryPage(json, listing, url);
+    if (!parsed.recognized) {
+      return views.length === 0 ? [parsed] : [...views, incompleteListingView('squarespace-pagination-unrecognized')];
+    }
+    const ids = parsed.itemIds || [];
+    if (ids.some((id) => itemIds.has(id))) {
+      return [...views, incompleteListingView('squarespace-pagination-repeated-items')];
+    }
+    for (const id of ids) itemIds.add(id);
+    views.push(parsed);
+    if (!parsed.hasNextPage) break;
+    if (page === MAX_SQUARESPACE_CATEGORY_PAGES) views.push(incompleteListingView('squarespace-pagination-limit'));
+    url = parsed.nextUrl;
+  }
+  return views;
+}
+
+function incompleteListingView(partialReason, { stopDocuments = false } = {}) {
+  return { recognized: true, empty: false, rows: [], hasNextPage: false, truncated: true, partialReason, stopDocuments };
+}
+
 /** Tutte le viste dell'albo o della pagina dedicata di un Comune. */
 async function readComuneListing(entry, client, renderer, now) {
   const { listing } = entry;
   if (listing.type === 'rendered-cityos') return readRenderedCityOs(listing, client, renderer);
+  if (listing.type === 'squarespace-category') return readSquarespaceCategory(listing, client);
   if (listing.type === 'page') {
     const html = await readListingPage(client, listing.url);
     return [parseDedicatedPage(html, { ...listing, baseUrl: listing.url })];
@@ -174,19 +218,35 @@ async function readComuneListing(entry, client, renderer, now) {
   const views = [{ text: ASSOLO_TEXT_QUERY, category: false }];
   if (listing.catParam || listing.catinv) views.unshift({ text: '', category: true });
   const results = [];
+  let categoryComplete = false;
   for (const view of views) {
     for (let page = 1; page <= MAX_ASSOLO_PAGES; page += 1) {
       const url = assoloListingUrl(listing, { ...view, page });
-      const html = await readListingPage(client, url);
+      let html;
+      try {
+        html = await readListingPage(client, url);
+      } catch (error) {
+        const refused = Boolean(error?.listingRefused || error instanceof RobotsDisallowedError);
+        if (!view.category && categoryComplete) {
+          results.push(incompleteListingView('assolo-search-unavailable', { stopDocuments: refused }));
+          break;
+        }
+        if (page === 1) throw error;
+        return [...results, incompleteListingView(
+          refused ? 'assolo-pagination-refused' : 'assolo-pagination-unavailable',
+          { stopDocuments: refused },
+        )];
+      }
       const parsed = parseAssoloListing(html, {
         baseUrl: listing.url,
         fric: listing.fric,
         page,
         ...(view.category ? { catParam: listing.catParam, catId: listing.catId } : {}),
       });
-      // La ricerca e' un complemento: quella di Muralto rende un formato suo, e
-      // non invalida la categoria confermata.
-      if (!parsed.recognized && page === 1 && results.length > 0 && !view.category) break;
+      if (!parsed.recognized && !view.category && categoryComplete) {
+        results.push(incompleteListingView('assolo-search-unrecognized'));
+        break;
+      }
       // Una pagina successiva illeggibile, invece, nasconde documenti: l'esito
       // del Comune non puo' essere pieno.
       if (!parsed.recognized && page > 1) {
@@ -194,11 +254,13 @@ async function readComuneListing(entry, client, renderer, now) {
         break;
       }
       results.push(parsed);
-      if (!parsed.hasNextPage) break;
       // L'albo va dal piu' recente: oltre una pagina tutta vecchia non c'e' niente da aprire.
       const onlyOldDocuments = parsed.rows.length > 0
         && parsed.rows.every((row) => isTooOldToOpen(row.date, now));
-      if (onlyOldDocuments) break;
+      if (!parsed.hasNextPage || onlyOldDocuments) {
+        if (view.category && parsed.recognized) categoryComplete = true;
+        break;
+      }
       if (page === MAX_ASSOLO_PAGES) results.push({ ...parsed, rows: [], truncated: true });
     }
   }
@@ -315,7 +377,9 @@ export async function fetchTicinoComuneJobs(entry, {
   const sourceBodyFailures = [];
   const skipped = { scansionati: 0, robots: 0, altroEnte: 0, chiusi: 0 };
 
+  const stopDocuments = views.some((view) => view.stopDocuments);
   for (const notice of candidates) {
+    if (stopDocuments) break;
     const verdict = await client.canFetch(notice.url);
     if (!verdict.allowed) {
       skipped.robots += 1;
@@ -369,14 +433,16 @@ export async function fetchTicinoComuneJobs(entry, {
 
   console.log(`  📊 ${entry.company}: ${jobs.length} aperti, esclusi ${JSON.stringify(skipped)}`);
   const truncated = views.some((view) => view.truncated);
+  const partialReason = views.find((view) => view.partialReason)?.partialReason;
   if (truncated) console.warn(`  ⚠️ ${entry.company}: albo letto solo in parte.`);
   const unresolved = skipped.scansionati + skipped.robots + sourceBodyFailures.length;
   if (jobs.length === 0 && unresolved === 0 && !truncated) {
     return reportStampedEmpty(entry, `${rows.length} documenti letti, nessun concorso di assunzione aperto`);
   }
   let fetchOutcome = jobs.length > 0 ? 'ok' : 'filtered_empty';
-  if (truncated) fetchOutcome = 'selector_miss';
-  return { jobs, discoveredCount: candidates.length, fetchOutcome, sourceBodyFailures };
+  if (partialReason) fetchOutcome = 'source_extraction_failed';
+  else if (truncated) fetchOutcome = 'selector_miss';
+  return { jobs, discoveredCount: candidates.length, fetchOutcome, sourceBodyFailures, partialReason };
 }
 
 /** Un concorso scaduto non deve sopravvivere nella grazia dei job mancanti. */
@@ -404,6 +470,7 @@ export async function fetchAllTicinoComuniJobs({
   const outcomes = new Map();
   const jobs = [];
   const sourceBodyFailures = [];
+  const partialViews = new Map();
   let discoveredCount = 0;
   let provenEmpty = 0;
 
@@ -420,6 +487,7 @@ export async function fetchAllTicinoComuniJobs({
         sourceBodyFailures.push(...(result.sourceBodyFailures || []));
         discoveredCount += result.discoveredCount || 0;
         outcomes.set(entry.key, result.fetchOutcome);
+        if (result.partialReason) partialViews.set(entry.key, result.partialReason);
       } catch (error) {
         console.warn(`  ⚠️ ${entry.company}: ${error?.message || error}`);
         outcomes.set(entry.key, 'connection_error');
@@ -448,7 +516,14 @@ export async function fetchAllTicinoComuniJobs({
   let fetchOutcome = 'filtered_empty';
   if (failed.length > 0) [[, fetchOutcome]] = failed;
   else if (jobs.length > 0) fetchOutcome = 'ok';
-  return { jobs, discoveredCount: discoveredCount + provenEmpty, fetchOutcome, sourceBodyFailures };
+  const fetchReceipt = partialViews.size > 0 ? finalizeCrawlerFetchReceipt({
+    ...createCrawlerFetchReceipt({ companyKey: TICINO_COMUNI_KEY }),
+    listingCompletion: 'incomplete',
+  }, {
+    fetchOutcome,
+    fetchDetail: [...partialViews].sort().map(([key, reason]) => `${key}: ${reason}`).join(', '),
+  }) : undefined;
+  return { jobs, discoveredCount: discoveredCount + provenEmpty, fetchOutcome, sourceBodyFailures, fetchReceipt };
 }
 
 export function runTicinoComuniCrawler() {

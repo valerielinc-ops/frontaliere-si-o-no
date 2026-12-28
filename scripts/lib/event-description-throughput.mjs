@@ -11,6 +11,7 @@ import {
   EVENT_DESCRIPTION_CACHE_SCHEMA_VERSION,
   EVENT_DESCRIPTION_POLICY_VERSION,
   EVENT_DESCRIPTION_PROMPT_VERSION,
+  applyDescriptionRewrite,
   isValidRewriteCacheEntry,
   isValidSourceDescriptionHash,
   rewriteCacheKey,
@@ -137,6 +138,24 @@ export function rejectionStatus(
   return nowMs >= lastAttemptMs + rejectionWaitMs(entry.rejectedRuns) ? 'retryable' : 'waiting';
 }
 
+/** A parked fallback with no new supported wording stays parked for this policy/prompt. */
+export function isParkedUnchangedRejection(
+  entry,
+  {
+    id,
+    sourceHash,
+    policyVersion = EVENT_DESCRIPTION_POLICY_VERSION,
+    promptVersion = EVENT_DESCRIPTION_PROMPT_VERSION,
+  } = {},
+) {
+  return Boolean(
+    isValidRejectionMemoryEntry(entry, { id, sourceHash })
+      && entry.code === 'parked-unchanged'
+      && entry.policyVersion === policyVersion
+      && entry.promptVersion === promptVersion,
+  );
+}
+
 /** Input-budget skips never reached the provider and must not consume retry memory. */
 export function shouldPersistRejectionMemory({ definitive = false, code = '' } = {}) {
   return Boolean(definitive) && code !== 'input-budget';
@@ -173,11 +192,34 @@ export function recordRejectionMemory(
   return entry;
 }
 
-export function queueStateForEvent(event, cache, { now = new Date() } = {}) {
+function cacheIsDisplayableForEvent(event, cache, sourceRecord, hash) {
+  if (event?.descriptionRewriteValidated === true && typeof event.description === 'string' && event.description.trim()) {
+    return true;
+  }
+  if (!sourceRecord || sourceRecord.id !== event?.id || sourceRecord.sourceDescriptionHash !== hash) return false;
+  const computedHash = sourceDescriptionHash({
+    description: sourceRecord.sourceDescription,
+    descriptionByLocale: sourceRecord.sourceDescriptionByLocale,
+  });
+  if (computedHash !== hash) return false;
+  const candidate = {
+    ...event,
+    sourceDescriptionHash: hash,
+    ...(sourceRecord.sourceDescription ? { sourceDescription: sourceRecord.sourceDescription } : {}),
+    ...(sourceRecord.sourceDescriptionByLocale ? { sourceDescriptionByLocale: sourceRecord.sourceDescriptionByLocale } : {}),
+  };
+  return Boolean(applyDescriptionRewrite(candidate, cache)?.description);
+}
+
+export function queueStateForEvent(event, cache, { now = new Date(), sourceRecord } = {}) {
   const hash = event?.sourceDescriptionHash || sourceDescriptionHash(event);
   if (!event?.id || !isValidSourceDescriptionHash(hash)) return 'not-candidate';
   const entries = cache?.entries && typeof cache.entries === 'object' ? cache.entries : {};
-  if (isValidRewriteCacheEntry(entries[rewriteCacheKey(event.id, hash)], { id: event.id, sourceHash: hash })) return 'accepted';
+  const cacheEntry = entries[rewriteCacheKey(event.id, hash)];
+  if (
+    isValidRewriteCacheEntry(cacheEntry, { id: event.id, sourceHash: hash })
+    && cacheIsDisplayableForEvent(event, cache, sourceRecord, hash)
+  ) return 'accepted';
   const rejections = cache?.rejections && typeof cache.rejections === 'object' ? cache.rejections : {};
   return rejectionStatus(rejections[rejectionMemoryKey(event.id, hash)], {
     id: event.id,
@@ -186,7 +228,23 @@ export function queueStateForEvent(event, cache, { now = new Date() } = {}) {
   });
 }
 
-export function summarizeRewriteQueue(dataset, cache, { now = new Date() } = {}) {
+export function summarizeRewriteQueue(dataset, cache, { now = new Date(), sourceRecords = [] } = {}) {
+  const inputHashesById = new Map();
+  const sourceRecordsByKey = new Map();
+  for (const record of sourceRecords || []) {
+    if (!record?.id) continue;
+    const hash = typeof record.sourceDescriptionHash === 'string' && record.sourceDescriptionHash
+      ? record.sourceDescriptionHash
+      : sourceDescriptionHash({
+        description: record.sourceDescription,
+        descriptionByLocale: record.sourceDescriptionByLocale,
+      });
+    if (!hash) continue;
+    sourceRecordsByKey.set(rewriteCacheKey(record.id, hash), record);
+    const hashes = inputHashesById.get(record.id) || new Set();
+    hashes.add(hash);
+    inputHashesById.set(record.id, hashes);
+  }
   const counts = {
     pending: 0,
     toAttempt: 0,
@@ -195,9 +253,13 @@ export function summarizeRewriteQueue(dataset, cache, { now = new Date() } = {})
     waitingRetry: 0,
     parked: 0,
     accepted: 0,
+    pendingWithoutInputText: 0,
+    pendingWithMismatchedSourceFingerprint: 0,
   };
   for (const event of dataset?.events || []) {
-    const state = queueStateForEvent(event, cache, { now });
+    const currentHash = event.sourceDescriptionHash || sourceDescriptionHash(event);
+    const sourceRecord = sourceRecordsByKey.get(rewriteCacheKey(event.id, currentHash));
+    const state = queueStateForEvent(event, cache, { now, sourceRecord });
     if (state === 'accepted') {
       counts.accepted += 1;
     } else if (state === 'new') {
@@ -211,6 +273,11 @@ export function summarizeRewriteQueue(dataset, cache, { now = new Date() } = {})
     } else if (state === 'waiting' || state === 'parked') {
       counts.pending += 1;
       counts[state === 'waiting' ? 'waitingRetry' : 'parked'] += 1;
+    }
+    if (state !== 'not-candidate' && state !== 'accepted') {
+      const inputHashes = inputHashesById.get(event.id);
+      if (!inputHashes?.size) counts.pendingWithoutInputText += 1;
+      else if (!inputHashes.has(currentHash)) counts.pendingWithMismatchedSourceFingerprint += 1;
     }
   }
   return { ...counts, workable: counts.toAttempt + counts.waitingRetry };

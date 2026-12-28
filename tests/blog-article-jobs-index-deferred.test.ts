@@ -27,7 +27,7 @@ const SRC = fs.readFileSync(
 
 describe('jobs index fetch on article view', () => {
   it('is deferred behind requestIdleCallback, not fired on mount', () => {
-    const fetchAt = SRC.indexOf('/data/jobs-${locale}-index.json');
+    const fetchAt = SRC.indexOf('fetchAllJobs(locale)');
     expect(fetchAt, 'jobs index fetch call site not found').toBeGreaterThan(-1);
 
     // Walk back to the enclosing effect and require the idle shim between the

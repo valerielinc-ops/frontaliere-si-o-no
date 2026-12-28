@@ -11,6 +11,7 @@ import { attestedWaitMinutes } from '../functions/src/borderWaitQuality.js';
  * tax-return surfaces.
  */
 
+import { localeHomeUrl } from './shared/breadcrumbHome';
 import fs from 'node:fs';
 import { irpefDisplayText, irpefDisplayTitle, leviesIrpefAddizionale } from '../services/irpefAddizionaleRegime';
 import { rentCaptionSuffix } from '../services/avgRentEstimate';
@@ -1315,7 +1316,7 @@ export function renderPage(params: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: HUB_LABEL[locale], item: `${BASE_URL}${MUNICIPALITY_BASE_PATH[locale]}/` },
       { '@type': 'ListItem', position: 3, name: municipality.name, item: canonicalUrl },
     ],

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bachem",
-  "assembledAt": "2026-12-27T11:44:49.918Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-27T21:39:54.831Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "bachem-3d459e59a118",
@@ -35,7 +35,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Senior-Process-Specialist-Manufacturing-&-Process-Technology-Sisslerfeld-Site-Development-%28a%29-100-AG-4332/1447517733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:45.683Z",
+      "crawledAt": "2026-12-27T21:39:41.706Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:07:45.683Z",
+      "validThrough": "2027-02-10T21:39:41.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-PI-Server-Data-Historian-Engineer-Sisslerfeld-Site-Development-%28a%29-100-AG-4332/1402184733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:45.290Z",
+      "crawledAt": "2026-12-27T21:39:41.346Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -176,7 +176,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:07:45.290Z",
+      "validThrough": "2027-01-26T21:39:41.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +210,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Head-Facility-Management-and-Site-Services-Sisslerfeld-Site-Development-%28a%29-100-AG-4332/1399950233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:44.929Z",
+      "crawledAt": "2026-12-27T21:39:41.002Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -264,7 +264,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:07:44.929Z",
+      "validThrough": "2027-01-26T21:39:41.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Schichtmeister-Sisslerfeld-Site-Development-%28a%29-100-AG-4332/1468305933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:44.580Z",
+      "crawledAt": "2026-12-27T21:39:40.646Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -348,7 +348,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T09:07:44.580Z",
+      "validThrough": "2027-03-21T21:39:40.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -383,7 +383,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-L%C3%BCftungs-%2C-Klima-und-Entfeuchtungssyste-%28a%29-%2880-100%29-BL-4416/1462857733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:44.246Z",
+      "crawledAt": "2026-12-27T21:39:40.286Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -449,7 +449,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T09:07:44.246Z",
+      "validThrough": "2027-03-03T21:39:40.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -483,7 +483,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Construction-Management-Lead-%28a%29%2C-100-BL-4416/1398896633/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:43.907Z",
+      "crawledAt": "2026-12-27T21:39:39.884Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -546,9 +546,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:43.907Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T21:39:39.884Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-2d3ac9c69003",
@@ -582,7 +581,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-BL-4416/1461403033/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:43.555Z",
+      "crawledAt": "2026-12-27T21:39:39.534Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -639,7 +638,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T09:07:43.555Z",
+      "validThrough": "2027-02-25T21:39:39.534Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -674,7 +673,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Head-Nutzervertreter-Manufacturing-%28CAPEX-Oligonucleotides%29-%28a%29-80-100-BL-4416/1451786933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:43.220Z",
+      "crawledAt": "2026-12-27T21:39:39.187Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -743,7 +742,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:43.220Z",
+      "validThrough": "2027-01-26T21:39:39.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -777,7 +776,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Category-Manager-Capex-%28a%29-100%2C-f%C3%BCr-den-Bereich-Bauleistungen-BL-4416/1287275401/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:42.863Z",
+      "crawledAt": "2026-12-27T21:39:38.816Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -849,9 +848,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:42.863Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T21:39:38.816Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-5992f4522712",
@@ -885,7 +883,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-W%C3%A4rmeversorgungs-und-Energiesysteme-%28a%29-%2880-100%29-BL-4416/1462862833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:42.500Z",
+      "crawledAt": "2026-12-27T21:39:38.441Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -973,7 +971,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T09:07:42.500Z",
+      "validThrough": "2027-03-03T21:39:38.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1008,7 +1006,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lehrstelle-als-Chemie-und-Pharmatechnologe-in-mit-dem-Schwerpunkt-Chemietechnologie-%28a%29-BL-4416/1419045933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:42.136Z",
+      "crawledAt": "2026-12-27T21:39:38.051Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1068,7 +1066,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:42.136Z",
+      "validThrough": "2027-01-26T21:39:38.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1103,7 +1101,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Associate-Scientist-%28QC-Sample-Management%29-100-%28a%29-BL-4416/1411677133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:41.806Z",
+      "crawledAt": "2026-12-27T21:39:37.726Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1163,7 +1161,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:41.806Z",
+      "validThrough": "2027-01-26T21:39:37.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1197,7 +1195,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-HR-Assistant-%28a%29%2C-100-befristet-12-Monate-ab-sofort-BL-4416/1467460533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:41.452Z",
+      "crawledAt": "2026-12-27T21:39:37.361Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1259,9 +1257,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T09:07:41.452Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-17T21:39:37.361Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-912f6f43ba4e",
@@ -1295,7 +1292,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Scientific-Writer-QC-%28a%29-100-BL-4416/1449439533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:41.070Z",
+      "crawledAt": "2026-12-27T21:39:37.019Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1352,7 +1349,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:41.070Z",
+      "validThrough": "2027-01-26T21:39:37.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1387,7 +1384,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lehrstelle-als-KauffrauKaufmann-%28Branche-Dienstleistung-&-Administration%29%2C-%28a%29-BL-4416/1419046733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:40.740Z",
+      "crawledAt": "2026-12-27T21:39:36.679Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1447,7 +1444,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:40.740Z",
+      "validThrough": "2027-01-26T21:39:36.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1481,7 +1478,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Documentation-Manager-und-eDMS-Key-User-%28a%29%2C-%2880-100%29-BL-4416/1440824133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:40.387Z",
+      "crawledAt": "2026-12-27T21:39:36.263Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1547,9 +1544,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:40.387Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T21:39:36.263Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-248c0b10a219",
@@ -1583,7 +1579,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Process-Specialist-MPT-%28a%29-100-BL-4416/1465821533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:40.021Z",
+      "crawledAt": "2026-12-27T21:39:35.893Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1629,7 +1625,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-14T09:07:40.021Z",
+      "validThrough": "2027-03-14T21:39:35.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1664,7 +1660,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineer-%28a%29%2C-%2880-100%29-BL-4416/1461035833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:39.677Z",
+      "crawledAt": "2026-12-27T21:39:35.535Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1710,7 +1706,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-24T09:07:39.677Z",
+      "validThrough": "2027-02-24T21:39:35.535Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1745,7 +1741,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Bereich-Reinr%C3%A4ume-und-Lyophilisatoren-%28a%29%2C-100-BL-4416/1464327433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:39.343Z",
+      "crawledAt": "2026-12-27T21:39:35.155Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1807,7 +1803,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T09:07:39.343Z",
+      "validThrough": "2027-03-08T21:39:35.155Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1841,7 +1837,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lehrstelle-als-Laborantin-Laborant-EFZ-Fachrichtung-Chemie-mit-Schwerpunkt-Synthese-oder-Analytik-BL-4416/1419038933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:38.994Z",
+      "crawledAt": "2026-12-27T21:39:34.791Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1901,9 +1897,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:38.994Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T21:39:34.791Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-728872cfcd20",
@@ -1937,7 +1932,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Technician-QC-Early-Phase-100-%28a%29-BL-4416/1434837833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:38.639Z",
+      "crawledAt": "2026-12-27T21:39:34.404Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1997,7 +1992,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T09:07:38.639Z",
+      "validThrough": "2027-02-03T21:39:34.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2032,7 +2027,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Automation-Engineer-MSRE-%28a%29%2C-%28100%29-BL-4416/1459311333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:38.303Z",
+      "crawledAt": "2026-12-27T21:39:34.050Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2078,7 +2073,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-18T09:07:38.303Z",
+      "validThrough": "2027-02-18T21:39:34.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2113,7 +2108,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Production-Support-%28a%29-BL-4416/1447234533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:37.970Z",
+      "crawledAt": "2026-12-27T21:39:33.685Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2170,7 +2165,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:37.970Z",
+      "validThrough": "2027-01-26T21:39:33.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2205,7 +2200,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Cluster-Specialist-%28a%29%2C-100-BL-4416/1440644233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:37.615Z",
+      "crawledAt": "2026-12-27T21:39:33.335Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2262,7 +2257,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:37.615Z",
+      "validThrough": "2027-01-26T21:39:33.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2296,7 +2291,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-Reinwassersysteme-%28a%29-%2880-100%29-BL-4416/1462973433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:37.275Z",
+      "crawledAt": "2026-12-27T21:39:33.003Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2354,7 +2349,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T09:07:37.275Z",
+      "validThrough": "2027-03-03T21:39:33.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2389,7 +2384,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-%28a%29%2C-%28100%29-BL-4416/1461393833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:36.898Z",
+      "crawledAt": "2026-12-27T21:39:32.622Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2451,7 +2446,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T09:07:36.898Z",
+      "validThrough": "2027-02-25T21:39:32.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2485,7 +2480,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Process-Engineer-Lyophilization-%28Freeze-Drying%29-%28a%29%2C-%28100%29-BL-4416/1461683833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:36.513Z",
+      "crawledAt": "2026-12-27T21:39:32.271Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2548,7 +2543,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-28T09:07:36.513Z",
+      "validThrough": "2027-02-28T21:39:32.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2583,7 +2578,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Support-QC-Sampling-&-Environmental-Monitoring-%28GMP%29-%28a%29-100-BL-4416/1414785333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:36.175Z",
+      "crawledAt": "2026-12-27T21:39:31.903Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2643,7 +2638,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:36.175Z",
+      "validThrough": "2027-01-26T21:39:31.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2678,7 +2673,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Nutzervertretung-User-Support-Neubauprojekt-Lyophilisation-%28a%29%2C-100-BL-4416/1468190533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:35.833Z",
+      "crawledAt": "2026-12-27T21:39:31.558Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2738,7 +2733,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T09:07:35.833Z",
+      "validThrough": "2027-03-21T21:39:31.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2773,7 +2768,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Dispensing-&-Sampling-Expert-%28a%29-80-100-BL-4416/1466355133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:35.494Z",
+      "crawledAt": "2026-12-27T21:39:31.212Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2830,7 +2825,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T09:07:35.494Z",
+      "validThrough": "2027-03-15T21:39:31.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2865,7 +2860,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Schnuppertag-Laborantin-Fachrichtung-Chemie-%28a%29-BL-4416/1419532933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:35.119Z",
+      "crawledAt": "2026-12-27T21:39:30.842Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2925,7 +2920,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:35.119Z",
+      "validThrough": "2027-01-26T21:39:30.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2959,7 +2954,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-CMT-Leader-%28a%29%2C-100-BL-4416/1462861333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:34.724Z",
+      "crawledAt": "2026-12-27T21:39:30.475Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3016,9 +3011,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T09:07:34.724Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-03T21:39:30.475Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-b3f271ebcb87",
@@ -3052,7 +3046,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-Prozessgas-und-Druckluftsysteme-%28a%29-%2880-100%29-BL-4416/1462977933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:34.349Z",
+      "crawledAt": "2026-12-27T21:39:30.125Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3116,7 +3110,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T09:07:34.349Z",
+      "validThrough": "2027-03-03T21:39:30.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3151,7 +3145,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-%28Senior%29-Project-Manager-Engineering-%28a%29%2C-%28100%29-BL-4416/1455094033/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:34.013Z",
+      "crawledAt": "2026-12-27T21:39:29.769Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3197,7 +3191,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T09:07:34.013Z",
+      "validThrough": "2027-02-04T21:39:29.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3232,7 +3226,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Storage-Technician-Technical-%28a%29-100-BL-4416/1467640533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:33.650Z",
+      "crawledAt": "2026-12-27T21:39:29.414Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3286,7 +3280,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T09:07:33.650Z",
+      "validThrough": "2027-03-18T21:39:29.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3321,7 +3315,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Scientist-QC-%28a%29%2C-100-BL-4416/1464494133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:33.235Z",
+      "crawledAt": "2026-12-27T21:39:29.045Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3378,7 +3372,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T09:07:33.235Z",
+      "validThrough": "2027-03-09T21:39:29.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3413,7 +3407,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Supply-Chain-Application-Manager-SAP-Ariba-%28a%29%2C-80-100-BL-4416/1456829033/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:32.894Z",
+      "crawledAt": "2026-12-27T21:39:28.706Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3470,7 +3464,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T09:07:32.894Z",
+      "validThrough": "2027-02-10T21:39:28.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3505,7 +3499,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Schnuppertag-Chemie-und-Pharmatechnologe-login-%28a%29-BL-4416/1419530733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:32.528Z",
+      "crawledAt": "2026-12-27T21:39:28.348Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3565,7 +3559,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:32.528Z",
+      "validThrough": "2027-01-26T21:39:28.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3599,7 +3593,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Chemie-&-Pharmatechnologe-im-Schichtbetrieb-Chromatographie-%28a%29-100-%28PMC-III%29-BL-4416/1462034633/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:32.164Z",
+      "crawledAt": "2026-12-27T21:39:27.995Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3653,9 +3647,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-01T09:07:32.164Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-01T21:39:27.995Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-959c0ea829d8",
@@ -3688,7 +3681,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Technician-QC-IPC-%28a%29%2C-100-247-Schichtbetrieb-BL-4416/1466016933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:31.806Z",
+      "crawledAt": "2026-12-27T21:39:27.645Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3748,9 +3741,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-14T09:07:31.806Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-14T21:39:27.645Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-0c4f4de5b73c",
@@ -3783,7 +3775,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Director-Project-Large-CAPEX-%28a%29-100-BL-4416/1388636633/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:31.448Z",
+      "crawledAt": "2026-12-27T21:39:27.277Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3850,9 +3842,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:31.448Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T21:39:27.277Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-0b613db3bbe0",
@@ -3886,7 +3877,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-MES-System-Engineer-%28a%29%2C-%2880-100%29-AG-4332/1402497333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:31.116Z",
+      "crawledAt": "2026-12-27T21:39:26.884Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3921,7 +3912,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:07:31.116Z",
+      "validThrough": "2027-01-26T21:39:26.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3956,7 +3947,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Data-Engineer-%28a%29%2C-%2880-100%29-AG-4332/1437412233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:30.763Z",
+      "crawledAt": "2026-12-27T21:39:26.508Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4006,7 +3997,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:07:30.763Z",
+      "validThrough": "2027-01-26T21:39:26.508Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4041,7 +4032,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Senior-Commissioning-&-Qualification-%28C&Q%29-Lead-Sisslerfeld-CAPEX-%28a%29%2C-100-AG-4332/1378356333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:30.394Z",
+      "crawledAt": "2026-12-27T21:39:26.162Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4095,7 +4086,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:07:30.394Z",
+      "validThrough": "2027-01-26T21:39:26.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4129,7 +4120,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-HSE-Specialist-with-a-focus-on-Process-Safety-%28a%29%2C-%2880-100%29-AG-4332/1466656433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:30.039Z",
+      "crawledAt": "2026-12-27T21:39:25.799Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4164,9 +4155,8 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:07:30.039Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-16T21:39:25.799Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-04c2341b19f3",
@@ -4200,7 +4190,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-ITOT-Network-Engineer-%28a%29%2C-%2880-100%29-AG-4332/1404097333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:29.695Z",
+      "crawledAt": "2026-12-27T21:39:25.444Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4235,7 +4225,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:07:29.695Z",
+      "validThrough": "2027-01-26T21:39:25.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4270,7 +4260,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Quality-Engineering-%28QE%29-Manager-Facility-&-Utility-Systems-Sisslerfeld-%28a%29-100-AG-4332/1446144533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:29.339Z",
+      "crawledAt": "2026-12-27T21:39:25.063Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4319,7 +4309,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:07:29.339Z",
+      "validThrough": "2027-01-26T21:39:25.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4354,7 +4344,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-SAP-Solution-&-Implementation-Lead-%28a%29%2C-%2880-100%29-AG-4332/1404096933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:28.976Z",
+      "crawledAt": "2026-12-27T21:39:24.725Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4403,7 +4393,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:07:28.976Z",
+      "validThrough": "2027-01-26T21:39:24.725Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4438,7 +4428,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Quality-Engineering-%28QE%29-Manager-Downstream-Sisslerfeld-%28a%29-100-AG-4332/1446143833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:28.640Z",
+      "crawledAt": "2026-12-27T21:39:24.379Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4481,7 +4471,7 @@
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:07:28.640Z",
+      "validThrough": "2027-01-26T21:39:24.379Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4516,7 +4506,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-QE-Shopfloor-Manager-%28a%29%2C-100-BL-4416/1464690933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:28.316Z",
+      "crawledAt": "2026-12-27T21:39:23.991Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4573,7 +4563,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T09:07:28.316Z",
+      "validThrough": "2027-03-09T21:39:23.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4608,7 +4598,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-ITOT-Network-Engineer-%28a%29%2C-%28100%29-BL-4416/1466279933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:27.973Z",
+      "crawledAt": "2026-12-27T21:39:23.628Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4668,7 +4658,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T09:07:27.973Z",
+      "validThrough": "2027-03-15T21:39:23.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4703,7 +4693,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Data-Platform-Owner-Databricks-%28a%29%2C-%2880-100%29-BL-4416/1442345233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:27.632Z",
+      "crawledAt": "2026-12-27T21:39:23.272Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4763,7 +4753,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:27.632Z",
+      "validThrough": "2027-01-26T21:39:23.272Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4797,7 +4787,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Technician-R&D-%28a%29%2C-100-BL-4416/1463273933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:27.279Z",
+      "crawledAt": "2026-12-27T21:39:22.899Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4873,7 +4863,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T09:07:27.279Z",
+      "validThrough": "2027-03-04T21:39:22.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4907,7 +4897,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Manager-QA-Projects-%28a%29%2C-100-BL-4416/1443374433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:26.931Z",
+      "crawledAt": "2026-12-27T21:39:22.487Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4973,9 +4963,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-12T09:07:26.931Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-02-12T21:39:22.487Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-e21c7801d623",
@@ -5009,7 +4998,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Head-of-MES-&-PI-Competence-Center-%28a%29%2C-80-100-BL-4416/1441371333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:26.529Z",
+      "crawledAt": "2026-12-27T21:39:22.139Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5055,7 +5044,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:26.529Z",
+      "validThrough": "2027-01-26T21:39:22.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5090,7 +5079,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Commissioning-&-Qualification-%28C&Q%29-Lead-%28a%29%2C-100-BL-4416/1398900433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:26.169Z",
+      "crawledAt": "2026-12-27T21:39:21.772Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5136,7 +5125,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:26.169Z",
+      "validThrough": "2027-01-26T21:39:21.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5170,7 +5159,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Manager-Global-QMS-Transformation-%28a%29-100-BL-4416/1410380233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:25.820Z",
+      "crawledAt": "2026-12-27T21:39:21.420Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5230,9 +5219,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:25.820Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-01-26T21:39:21.420Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-c3f9cba44cd6",
@@ -5266,7 +5254,7 @@
       "url": "https://careers.bachem.com/job/Vionnaz-Head-of-Quality-Assurance-Site-Vionnaz-&-Responsible-Person-%28a%29%2C-100-Vala-1895/1460747933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:25.479Z",
+      "crawledAt": "2026-12-27T21:39:21.048Z",
       "addressLocality": "Vionnaz",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -5323,7 +5311,7 @@
       },
       "streetAddress": "Vionnaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:07:25.479Z",
+      "validThrough": "2027-02-23T21:39:21.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5357,7 +5345,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lead-of-CoE-HSE-Digital-Systems-%28a%29%2C-100-BL-4416/1456936233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:25.130Z",
+      "crawledAt": "2026-12-27T21:39:20.689Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5414,9 +5402,8 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T09:07:25.130Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-02-10T21:39:20.689Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "bachem-5216ec758cfd",
@@ -5449,7 +5436,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Technician-R&D-%28a%29%2C-100-BL-4416/1463048233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:24.741Z",
+      "crawledAt": "2026-12-27T21:39:20.349Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5516,7 +5503,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T09:07:24.741Z",
+      "validThrough": "2027-03-03T21:39:20.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5550,7 +5537,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Site-Management-Specialist-%28a%29%2C-80-100-BL-4416/1468321133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:24.378Z",
+      "crawledAt": "2026-12-27T21:39:19.951Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5596,7 +5583,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T09:07:24.378Z",
+      "validThrough": "2027-03-21T21:39:19.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5631,7 +5618,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Manager%2C-Global-Quality-%28a%29%2C-100-BL-4416/1458332533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:24.027Z",
+      "crawledAt": "2026-12-27T21:39:19.610Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5685,7 +5672,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T09:07:24.027Z",
+      "validThrough": "2027-02-16T21:39:19.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5720,7 +5707,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lead-of-CoE-Industrial-Hygiene-&-Occupational-Health-%28a%29%2C-100-BL-4416/1456934333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:23.632Z",
+      "crawledAt": "2026-12-27T21:39:19.269Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5780,7 +5767,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T09:07:23.632Z",
+      "validThrough": "2027-02-10T21:39:19.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5815,7 +5802,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-SAP-Solution-Architect-%28a%29-80-100-BL-4416/1388672433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:23.246Z",
+      "crawledAt": "2026-12-27T21:39:18.911Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5878,7 +5865,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:23.246Z",
+      "validThrough": "2027-01-26T21:39:18.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5912,7 +5899,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-CAPEX-Controller-%28a%29%2C-100-BL-4416/1441606833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:07:22.855Z",
+      "crawledAt": "2026-12-27T21:39:18.562Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5972,7 +5959,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T09:07:22.855Z",
+      "validThrough": "2027-01-26T21:39:18.562Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6007,7 +5994,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lead-of-CoE-Process-Safety-%28a%29%2C-100-BL-4416/1456938133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:22.511Z",
+      "crawledAt": "2026-12-27T21:39:18.221Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6067,7 +6054,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T09:07:22.511Z",
+      "validThrough": "2027-02-10T21:39:18.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6102,7 +6089,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Global-Head-of-Product-Portfolio-%2880-100%29-BL-4416/1468350333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T09:07:22.135Z",
+      "crawledAt": "2026-12-27T21:39:17.838Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6148,7 +6135,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T09:07:22.135Z",
+      "validThrough": "2027-03-21T21:39:17.838Z",
       "validThroughSource": "last-observed-window"
     }
   ]

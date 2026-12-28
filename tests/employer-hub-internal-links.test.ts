@@ -34,6 +34,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 import {
   __resetEmployerHubCounts,
@@ -43,6 +45,7 @@ import {
   employerOpenRolesLabel,
   fetchEmployerHubCounts,
   resolveEmployerHub,
+  useEmployerHub,
 } from '@/hooks/useEmployerHub';
 import { companyHubUrl } from '@/services/companyAlertEmail.mjs';
 import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProfileSlug.mjs';
@@ -53,6 +56,21 @@ import {
   nonEmptyEmployerLabel,
 } from '../build-plugins/employerProfilePagesLinksPlugin';
 import { BRIDGE_FLOOR, MIN_ACTIVE_JOBS } from '../build-plugins/shared/employerProfileConfig.mjs';
+
+it('resolves the emitted employer hub on the first render with an empty counts cache', () => {
+  __resetEmployerHubCounts();
+  const slug = canonicalCompanyProfileSlug('Acme SA');
+  const Sample = ({ proofSlug, activeJobs }: { proofSlug: string; activeJobs: number }) => {
+    const hub = useEmployerHub('Acme SA', null, 'fr', { slug: proofSlug, activeJobs });
+    return hub ? createElement('a', { href: hub.href }, hub.activeJobs) : null;
+  };
+  expect(renderToStaticMarkup(createElement(Sample, { proofSlug: slug, activeJobs: MIN_ACTIVE_JOBS })))
+    .toContain(`href="/fr/aziende/${slug}/"`);
+  expect(renderToStaticMarkup(createElement(Sample, { proofSlug: 'another-employer', activeJobs: MIN_ACTIVE_JOBS })))
+    .toBe('');
+  expect(renderToStaticMarkup(createElement(Sample, { proofSlug: slug, activeJobs: MIN_ACTIVE_JOBS - 1 })))
+    .toBe('');
+});
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const readRepoFile = (rel: string) => readFileSync(resolve(__dirname, '..', rel), 'utf8');

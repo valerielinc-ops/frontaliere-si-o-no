@@ -667,8 +667,10 @@ describe('eventLd — schema.org/Event completeness gate', () => {
     sourceName: 'Tio.ch Agenda',
   };
 
-  it('omits Google Event markup when no source-backed performer is available', () => {
-    expect(eventLd({ ...baseEvent, performer: undefined }, 'it')).toBeNull();
+  it('keeps Google Event markup when no source-backed performer is available', () => {
+    const schema = eventLd({ ...baseEvent, performer: undefined }, 'it') as Record<string, any>;
+    expect(schema['@type']).toBe('Event');
+    expect(schema.performer).toBeUndefined();
   });
 
   // A tio-agenda winner publishes a price only when the assembler gave it a

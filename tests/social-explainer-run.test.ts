@@ -4,10 +4,12 @@ import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 
 import { normalizeInsightRows } from '../scripts/lib/instagram-insights-report.mjs';
+import { scriptWordCount } from '../scripts/lib/social-explainer-script.mjs';
 import { loadArticlePrompt } from '../scripts/lib/social-explainer-script-article.mjs';
 import {
   ALARM_TITLE,
   addDays,
+  cedarLongRewriteRange,
   isoWeekday,
   plannedKinds,
   runExplainer,
@@ -258,7 +260,7 @@ describe('taglio lungo domenicale', () => {
     Object.assign(world.deps, { storyMode });
     world.deps.env.SOCIAL_LONG_CUT_WEEKDAY = 'sun';
     world.buildExplainer.mockImplementation(async (_script, { outDir }) => kitResult(outDir, { durationMs }));
-    return { ...world, generate };
+    return { ...world, generate, draft: script };
   }
 
   it.each([2, 3])('accetta le scene long aggiunte (%i) e conserva profilo e hash nel recupero', async (extraScenes) => {
@@ -283,6 +285,68 @@ describe('taglio lungo domenicale', () => {
     expect(entry).toMatchObject({ profile: 'long', video: { sha256: manifest.video.sha256 } });
     expect(entry.story).toBeUndefined();
     expect(world.buildExplainer).toHaveBeenCalledTimes(1);
+  });
+
+  it('estimates a condensed rewrite from the measured Cedar pace', () => {
+    expect(cedarLongRewriteRange(205, 98.77)).toEqual({ min: 169, max: 180, target: 174 });
+    expect(cedarLongRewriteRange(205, 88)).toBeNull();
+    expect(cedarLongRewriteRange(205, 300)).toBeNull();
+  });
+
+  it.each([true, false])('rewrites and verifies the same source once (second take fits: %s)', async (fits) => {
+    const world = articleWorld();
+    const verify = vi.spyOn(world.deps.article, 'verify');
+    const source = vi.spyOn(world.deps.article, 'fetchSource');
+    const condensed = structuredClone(world.draft);
+    condensed.scenes.splice(-2, 1);
+    world.generate.mockResolvedValueOnce(JSON.stringify(world.draft)).mockResolvedValueOnce(JSON.stringify(condensed));
+    const tooLong = Object.assign(new Error('outside delivery window'), {
+      code: 'CEDAR_LONG_DURATION', durationSec: 98.77,
+    });
+    world.buildExplainer.mockRejectedValueOnce(tooLong);
+    if (!fits) world.buildExplainer.mockRejectedValueOnce(tooLong);
+
+    const result = await run(world, { ...sunday, mode: fits ? 'live' : 'dry' });
+    expect(result.results[0]).toMatchObject({ status: fits ? 'queued' : 'failed' });
+    expect(world.generate).toHaveBeenCalledTimes(2);
+    expect(verify).toHaveBeenCalledTimes(2);
+    expect(source).toHaveBeenCalledTimes(1);
+    expect(world.buildExplainer).toHaveBeenCalledTimes(2);
+    const [original] = world.buildExplainer.mock.calls[0];
+    const [rewritten, options] = world.buildExplainer.mock.calls[1];
+    const range = cedarLongRewriteRange(scriptWordCount(original), 98.77)!;
+    expect(rewritten).toMatchObject({ profile: 'long', sourceUrl: original.sourceUrl });
+    expect(options).toMatchObject({ longWordRange: range });
+    expect(scriptWordCount(rewritten)).toBeLessThan(scriptWordCount(original));
+    if (fits) {
+      expect(world.manifests.get('article-2026-12-16')).toMatchObject({
+        meaning: { modelCalls: 4 }, profile: 'long', script: rewritten,
+      });
+    } else {
+      expect(world.uploads).toEqual([]);
+      expect(world.manifests.size).toBe(0);
+    }
+  });
+
+  it('falls back to standard in live after a second Cedar duration failure', async () => {
+    const world = articleWorld();
+    const condensed = structuredClone(world.draft);
+    condensed.scenes.splice(-2, 1);
+    const standard = /COPIONE DELL'ESEMPIO:\n([\s\S]*)$/.exec(loadArticlePrompt())![1];
+    world.generate
+      .mockResolvedValueOnce(JSON.stringify(world.draft))
+      .mockResolvedValueOnce(JSON.stringify(condensed))
+      .mockResolvedValueOnce(standard);
+    const tooLong = Object.assign(new Error('outside delivery window'), {
+      code: 'CEDAR_LONG_DURATION', durationSec: 98.77,
+    });
+    world.buildExplainer.mockRejectedValueOnce(tooLong).mockRejectedValueOnce(tooLong)
+      .mockImplementationOnce(async (_script, { outDir }) => kitResult(outDir));
+    const result = await run(world, sunday);
+    expect(result.results[0]).toMatchObject({ status: 'queued' });
+    expect(world.buildExplainer).toHaveBeenCalledTimes(3);
+    expect(world.buildExplainer.mock.calls.map(([script]) => script.profile)).toEqual(['long', 'long', undefined]);
+    expect(world.manifests.get('article-2026-12-16').script.profile).toBeUndefined();
   });
 
   it('con alternate prende il lungo un giorno sì e uno no', async () => {

@@ -20,6 +20,7 @@
 // Must run before the package module below is evaluated — it wires the real
 // site values into configureSiteShell() that the package's render functions
 // read via getSiteShell(). Same contract as build-plugins/ogPagesPlugin.ts.
+import { localeHomeUrl } from './shared/breadcrumbHome';
 import './articlesSiteShellBootstrap';
 import { ticinoSectorMedian } from './shared/lseSentences';
 import { getCantonDisplayName } from './shared/cantonDisplay';
@@ -64,6 +65,7 @@ import { finalizeMeta } from '../services/seo/meta-descriptions';
 // must be byte-identical on both sides for
 // tests/render-article-hub-pages-narrow-vs-full.test.ts, has one producer.
 import {
+  articleArchiveItemText,
   buildArchiveTopicsNavHtml,
   computeEligibleTopicKeys,
 } from '../packages/articles/engine/articleHubPagesPlugin';
@@ -72,7 +74,6 @@ import { isArticleLocaleEmitted } from '../packages/articles/engine/shared/artic
 import { readArticleExcerpts, readArticleSlugs, readBlogUrlSlugs } from './shared/articleReaders';
 import { parseArticleRegistryEntries } from './shared/articleRegistryEntries';
 import { WriteCollector } from './batchWrite';
-import { isArchivedPageOutput } from './sharedWriteRegistry';
 import { SECTOR_HUB_KEYS, SECTOR_HUB_SLUG, buildSectorHubPath, type SectorHubKey } from './jobSectorLanding';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { LOGO_IMG_ONERROR } from './shared/companyLogoResolver';
@@ -962,11 +963,6 @@ function plainJobPageFile(np: typeof npT, distRoot: string, plain: string): stri
   return `${distRoot}${np.sep}${plain.split('/').join(np.sep)}${np.sep}index.html`;
 }
 
-/** On disk, or an archive page this build leaves to its published copy. */
-function isJobPageOnline(fs: typeof fsT, pageFile: string): boolean {
-  return isArchivedPageOutput(pageFile) || fs.existsSync(pageFile);
-}
-
 export function hasEmittedJobDetailPage(
   fs: typeof fsT,
   np: typeof npT,
@@ -984,11 +980,11 @@ export function hasEmittedJobDetailPage(
       if (memo) {
         const known = memo.get(pageFile);
         if (known !== undefined) return known;
-        const exists = isJobPageOnline(fs, pageFile);
+        const exists = fs.existsSync(pageFile);
         memo.set(pageFile, exists);
         return exists;
       }
-      return isJobPageOnline(fs, pageFile);
+      return fs.existsSync(pageFile);
     }
   }
   try {
@@ -1002,7 +998,7 @@ export function hasEmittedJobDetailPage(
     if (!pageFile.startsWith(`${distRoot}${np.sep}`)) return false;
     // The output for a sibling locale is produced by its own matrix build.
     if (!inspectForeignLocales && !shouldEmitLocale(localeOfDistPath(pageFile, distRoot))) return true;
-    return isJobPageOnline(fs, pageFile);
+    return fs.existsSync(pageFile);
   } catch {
     return false;
   }
@@ -1054,9 +1050,7 @@ async function primeJobDetailExistenceMemo(
       if (plain === null) continue;
       const pageFile = plainJobPageFile(np, distRoot, plain);
       if (!INSPECT_FOREIGN_JOB_LOCALES && !shouldEmitLocale(localeOfDistPath(pageFile, distRoot))) continue;
-      if (memo.has(pageFile)) continue;
-      if (isArchivedPageOutput(pageFile)) memo.set(pageFile, true);
-      else pending.add(pageFile);
+      if (!memo.has(pageFile)) pending.add(pageFile);
     }
   }
   const files = pending.values();
@@ -1254,8 +1248,23 @@ interface ArticleSectionOverride {
   readonly hreflangBases: Record<HubLocale, string>;
 }
 
+function renderHubProseAccordion(locale: HubLocale, hubKey: HubKeyName): string {
+  // Long prose (methodology + footer + FAQ + closing) collapsed under a
+  // single details accordion: preserves text-to-HTML ratio + crawler depth
+  // (BFS reads inside <details>) while keeping the data above the mobile
+  // fold (rule #15/#16/#17).
+  const proseSummaryLabel = {
+    it: 'Approfondisci · metodologia, contesto frontaliere e FAQ',
+    en: 'Read more · methodology, cross-border context and FAQ',
+    de: 'Mehr erfahren · Methodik, Grenzgänger-Kontext und FAQ',
+    fr: 'En savoir plus · méthodologie, contexte frontalier et FAQ',
+  }[locale];
+  return `<details class="s-HieO_5"><summary class="s--3WWBp">${esc(proseSummaryLabel)} <span class="s-FxywTT" aria-hidden="true"> ▾</span></summary><div class="s-2Hpb5V">${buildHubMethodologyHtml(locale, hubKey)}${buildHubFooterHtml(locale, hubKey)}${buildHubFaqHtml(locale, hubKey)}${buildHubClosingHtml(locale)}</div></details>`;
+}
+
 function buildHtml(args: BuildHtmlArgs): string {
   const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, topicsNavHtml = '' } = args;
+  const escapeItemLabel = hubKey === 'articles' ? esc : escLabel;
   // Global total (`totalItems`) only on page 1; on page ≥2 use this page's own
   // slice size (`pageItems.length` = JOBS_PAGE_SIZE for full pages, stable; the
   // last partial page still tracks its remainder, bounded to 1 page). The
@@ -1335,7 +1344,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: sectionLabel, item: `${BASE_URL}${basePath}` },
       ...(page > 1
         ? [{ '@type': 'ListItem', position: 3, name: pageLabel(locale, page), item: canonicalUrl }]
@@ -1356,7 +1365,7 @@ function buildHtml(args: BuildHtmlArgs): string {
       itemListElement: pageItems.slice(0, 25).map((it, idx) => ({
         '@type': 'ListItem',
         position: (page - 1) * 100 + idx + 1,
-        name: sanitizeJobTitleForDisplay(String(it.label ?? '')),
+        name: hubKey === 'articles' ? it.label : sanitizeJobTitleForDisplay(String(it.label ?? '')),
         // Normalise to absolute: pageItems[].href is usually root-relative but
         // may be already-absolute (per-locale job URLs from all-known-job-slugs)
         // — bare `${BASE_URL}${href}` would double-prefix those (issue #2235).
@@ -1397,16 +1406,16 @@ function buildHtml(args: BuildHtmlArgs): string {
             }
             if (it.emoji !== undefined) {
               const subLabel = { it: 'Esplora →', en: 'Explore →', de: 'Erkunden →', fr: 'Explorer →' }[locale];
-              return `<li><a class="s-pJU7QH" href="${esc(it.href)}"><span class="s-PocAr6" aria-hidden="true">${it.emoji}</span><span class="s-KGNylX"><span class="s-wLg1zr">${escLabel(it.label)}</span><span class="s-Q0Kk4P">${subLabel}</span></span></a></li>`;
+              return `<li><a class="s-pJU7QH" href="${esc(it.href)}"><span class="s-PocAr6" aria-hidden="true">${it.emoji}</span><span class="s-KGNylX"><span class="s-wLg1zr">${escapeItemLabel(it.label)}</span><span class="s-Q0Kk4P">${subLabel}</span></span></a></li>`;
             }
             if (it.excerpt !== undefined) {
-              return `<li><a class="s-6gbS_B" href="${esc(it.href)}"><span class="s-lkdl0F">${escLabel(it.label)}</span><span class="s-hNvHD_">${escLabel(it.excerpt)}</span></a></li>`;
+              return `<li><a class="s-6gbS_B" href="${esc(it.href)}"><span class="s-lkdl0F">${escapeItemLabel(it.label)}</span><span class="s-hNvHD_">${escapeItemLabel(it.excerpt)}</span></a></li>`;
             }
-            return `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escLabel(it.label)}</a></li>`;
+            return `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escapeItemLabel(it.label)}</a></li>`;
           })
           .join('')}</ul>`
       : `<ul class="s-N93mPe">${pageItems
-          .map((it) => `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escLabel(it.label)}</a></li>`)
+          .map((it) => `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escapeItemLabel(it.label)}</a></li>`)
           .join('')}</ul>`;
 
   // Stat tiles + primary CTA — universal across hub kinds. Tiles surface the
@@ -1435,17 +1444,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     ? `<nav class="s-MNH72W" aria-label="Offerte recenti"><span class="s-acyUiE">Offerte recenti:</span><a class="s-vGhlzt" href="/cerca-lavoro-ticino/offerte-da-ieri/">Ultime 24h</a><a class="s-vGhlzt" href="/cerca-lavoro-ticino/offerte-ultimi-3-giorni/">Ultimi 3 giorni</a><a class="s-vGhlzt" href="/cerca-lavoro-ticino/offerte-ultima-settimana/">Ultima settimana</a></nav>`
     : '';
 
-  // Long prose (methodology + footer + FAQ + closing) collapsed under a
-  // single details accordion: preserves text-to-HTML ratio + crawler depth
-  // (BFS reads inside <details>) while keeping the data above the mobile
-  // fold (rule #15/#16/#17).
-  const proseSummaryLabel = {
-    it: 'Approfondisci · metodologia, contesto frontaliere e FAQ',
-    en: 'Read more · methodology, cross-border context and FAQ',
-    de: 'Mehr erfahren · Methodik, Grenzgänger-Kontext und FAQ',
-    fr: 'En savoir plus · méthodologie, contexte frontalier et FAQ',
-  }[locale];
-  const proseAccordionHtml = `<details class="s-HieO_5"><summary class="s--3WWBp">${esc(proseSummaryLabel)} <span class="s-FxywTT" aria-hidden="true"> ▾</span></summary><div class="s-2Hpb5V">${buildHubMethodologyHtml(locale, hubKey)}${buildHubFooterHtml(locale, hubKey)}${buildHubFaqHtml(locale, hubKey)}${buildHubClosingHtml(locale)}</div></details>`;
+  const proseAccordionHtml = renderHubProseAccordion(locale, hubKey);
 
   return `<!doctype html>
 <html lang="${locale}">
@@ -1800,7 +1799,7 @@ export function buildPaginationIndexHtml(args: PaginationIndexPageArgs): string 
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: parentLabel, item: `${BASE_URL}${parentPath}` },
       { '@type': 'ListItem', position: 3, name: archiveTitle, item: `${BASE_URL}${basePath}` },
       { '@type': 'ListItem', position: 4, name: rangeLabel, item: canonicalUrl },
@@ -2340,7 +2339,7 @@ export function buildThinCantonHubHtml(args: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: homeLabel, item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: homeLabel, item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: hubCrumbName, item: `${BASE_URL}${basePath}` },
       ...(page > 1
         ? [{
@@ -2890,6 +2889,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   const unionSlugs = readArticleArchiveUnionSlugs(fs, np, rootDir, section);
   // A page exists only with its slug AND its body (`isArticleLocaleEmitted`).
   const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, section);
+  const resolveArchiveRoute = createArticleArchiveRouteResolver(fs, np, rootDir, section);
 
   for (const locale of locales ?? HUB_LOCALES) {
     const basePath = archiveBases[locale];
@@ -2923,11 +2923,11 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
       if (!isArticleLocaleEmitted(blogUrlSlugs[slug], locale, slug, bodyIds)) continue;
       const label = localeBySlug.get(slug) ?? itBySlug.get(slug) ?? humanizeSlug(slug);
       const urlSlug = blogUrlSlugs[slug]?.[locale] ?? slug;
-      const rawExcerpt = localeExcerpts.get(slug) ?? itExcerpts.get(slug);
-      const excerpt = rawExcerpt && rawExcerpt.length > 140
-        ? rawExcerpt.slice(0, 137).trimEnd() + '…'
-        : rawExcerpt;
-      items.push({ href: `${prefix}/${blogSection}/${urlSlug}/`, label, excerpt, id: slug });
+      items.push({
+        href: resolveArchiveRoute(`${prefix}/${blogSection}/${urlSlug}/`),
+        ...articleArchiveItemText(label, localeExcerpts.get(slug) ?? itExcerpts.get(slug)),
+        id: slug,
+      });
     }
 
     // Newest first. `masterSlugs` is a Set filled from the meta chunk and the
@@ -3038,11 +3038,21 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
 // compares the package's narrowed renderer against this repo's full-build
 // emitter, and would become a vacuous self-comparison if both sides ran the
 // same code. The test IS the guard on the narrowing.
-export {
-  renderArticleHubPages,
+import {
+  createArticleArchiveRouteResolver,
+  renderArticleHubPages as renderPackageArticleHubPages,
   type RenderArticleHubPagesOptions,
   type RenderArticleHubPagesResult,
 } from '../packages/articles/engine/articleHubPagesPlugin';
+
+export type { RenderArticleHubPagesOptions, RenderArticleHubPagesResult };
+
+export function renderArticleHubPages(opts: RenderArticleHubPagesOptions): Promise<RenderArticleHubPagesResult> {
+  return renderPackageArticleHubPages({
+    ...opts,
+    renderArchiveProse: (locale) => renderHubProseAccordion(locale, 'articles'),
+  });
+}
 
 /**
  * Emits all 4 hub families × 4 locales × all paginated pages to dist/.

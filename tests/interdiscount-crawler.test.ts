@@ -176,6 +176,30 @@ describe('Interdiscount source coverage and location contract', () => {
     };
   }
 
+  it('reads all 243 listings in a single validated response', async () => {
+    const rows = Array.from({ length: 243 }, (_, index) => makeListing(index));
+    const requests: Array<[number, number]> = [];
+    const jobs = await fetchAllInterdiscountJobs({
+      fetchPage: async (url: string) => {
+        const params = new URL(url).searchParams;
+        const offset = Number(params.get('offset'));
+        const limit = Number(params.get('limit'));
+        requests.push([offset, limit]);
+        return { total: rows.length, jobs: rows.slice(offset, offset + limit) };
+      },
+    });
+
+    expect(requests).toEqual([[0, 250]]);
+    expect(jobs).toHaveLength(243);
+  });
+
+  it('rejects duplicate identities even when the response has the declared row count', async () => {
+    const duplicate = makeListing(1);
+    await expect(fetchAllInterdiscountJobs({
+      fetchPage: async () => ({ total: 2, jobs: [duplicate, duplicate] }),
+    })).rejects.toThrow(/repeated source identity/);
+  });
+
   it('reads until the declared total of unique source records, not until a short raw page', async () => {
     const rows = Array.from({ length: 201 }, (_, index) => makeListing(index));
     const requestedOffsets: number[] = [];
@@ -187,7 +211,7 @@ describe('Interdiscount source coverage and location contract', () => {
       },
     });
 
-    expect(requestedOffsets).toEqual([0, 100, 200]);
+    expect(requestedOffsets).toEqual([0, 0, 100, 200]);
     expect(jobs).toHaveLength(rows.length);
   });
 
@@ -198,12 +222,12 @@ describe('Interdiscount source coverage and location contract', () => {
       fetchPage: async (url: string) => {
         const offset = Number(new URL(url).searchParams.get('offset'));
         requestedOffsets.push(offset);
-        const page = requestedOffsets.length === 2 ? rows.slice(99, 199) : rows.slice(offset, offset + 100);
+        const page = requestedOffsets.length === 3 ? rows.slice(99, 199) : rows.slice(offset, offset + 100);
         return { total: rows.length, jobs: page };
       },
     });
 
-    expect(requestedOffsets).toEqual([0, 100, 0, 100, 200]);
+    expect(requestedOffsets).toEqual([0, 0, 100, 0, 100, 200]);
     expect(jobs).toHaveLength(rows.length);
   });
 
@@ -220,7 +244,7 @@ describe('Interdiscount source coverage and location contract', () => {
       },
     })).rejects.toThrow(/repeated source identity/);
 
-    expect(requestedOffsets).toEqual([0, 100, 0, 100]);
+    expect(requestedOffsets).toEqual([0, 0, 100, 0, 100]);
   });
 
   it('fails when a short page arrives before the declared total', async () => {
@@ -238,7 +262,7 @@ describe('Interdiscount source coverage and location contract', () => {
       },
     })).rejects.toThrow(/short page/);
 
-    expect(requestedOffsets).toEqual([0, 100]);
+    expect(requestedOffsets).toEqual([0, 0, 100]);
   });
 
   it('rejects a foreign source location without matching against the description', async () => {

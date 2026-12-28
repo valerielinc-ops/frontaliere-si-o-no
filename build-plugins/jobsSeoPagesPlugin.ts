@@ -15,6 +15,8 @@ import { renderExpiredRelatedJobsHtml, type ExpiredRelatedJobsHtml } from './sha
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
+import { planJobCantonRelocations } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, createNewJobsCoverage, formatNewJobsCoverageLog, newJobFirstSeenIso, renderNewJobsSitemap } from '../scripts/lib/new-jobs-sitemap.mjs';
 import { inferOrphanSlugAliases } from '../scripts/lib/orphan-slug-fuzzy-match.mjs';
 import { resolveRolloutPostingDate, resolveRolloutSchemaPostingDate } from '../scripts/lib/job-posting-date-rollout.mjs';
@@ -157,14 +159,12 @@ import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, saf
 import { hasRecordedJobIdentity } from './shared/jobArchiveEvidence';
 import { assertNoRetiredJobTitle } from './shared/retiredJobTitleGate';
 import { landingRoute, UnresolvedJobLandings, type UnresolvedJobLanding } from './shared/unresolvedJobLanding';
-import { withInferredCanton } from './shared/archivedRecordCanton';
+import { archivedPostalLocationCorrection, withInferredCanton } from './shared/archivedRecordCanton';
 import { CanonicalFallbackPool, type CanonicalFallbackEntry, type CanonicalFallbackTuple } from './shared/canonicalFallbackPool';
 import { SlugPartIndex } from './shared/slugPartIndex';
 import { ExpiredRecordMemo } from './shared/expiredRecordMemo';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
-import { EXPIRED_LEDGER_LOCALES, EXPIRED_LEDGER_STATUS, ExpiredArchiveLedger, expiredLedgerDigest, expiredLedgerIndex, type ExpiredLedgerInput } from './shared/expiredArchiveLedger';
-import { ExpiredArchiveReuse, matchedOrphanTargets, previousManifestFile, reopenedArchivePages, type ExpiredArchiveCandidate } from './shared/expiredArchiveReuse';
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
 import {
  archiveOwnedRoutePath,
@@ -202,6 +202,8 @@ import { truncateCodeUnits } from './shared/safeTruncate';
 import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
 import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
 import { buildGscKeywordThinBody, GSC_KEYWORD_THIN_HEAD_SCRIPT } from './shared/gscKeywordThinShell';
+import { splitTicinoFirstJobs, ticinoFirstCountLabel, ticinoFirstEmptyDescription, ticinoFirstSectionCopy } from './shared/ticinoFirstJobs';
+import { buildProfessionLandingPath, type ProfessionId } from './professionLandingsData';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { composeExpiredJobCoreParts } from './shared/expiredJobCoreHtml';
 import { hreflangForRobots } from './shared/hreflangForRobots';
@@ -554,6 +556,8 @@ import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRow
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
 import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
+import { freshLinksPercent, rotationLinksPercent } from './shared/freshLinksExperiment.mjs';
+import { renderFreshJobsBlock, selectFreshJobLinks, selectRotationJobLinks } from './shared/freshJobsBlock';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
@@ -591,8 +595,6 @@ import {
  getPathHistory,
  hasClaimedPath,
  hasClaimedOrReservedPath,
- isArchivedPageOutput,
- reserveArchivedPageOutput,
  reserveJobAliasRedirectDir,
  reserveRetainedJobBridgeDir,
  isJobAliasRedirectPath,
@@ -600,7 +602,6 @@ import {
 } from './sharedWriteRegistry';
 import { canonicalCleanedKey } from './shared/canonicalCleanedKey';
 import { buildJobMetaDescription, jobMetaIntro } from './shared/jobMetaDescription';
-import { RenderedArchive } from './shared/renderedArchive';
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
 import { AGGREGATE_KEY as CANTON_AGGREGATE_KEY, SECTION_LEGACY_TI, resolveCantonFromSection, resolveKnownJobCanton } from './shared/cantonSection';
@@ -2483,8 +2484,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const __SKIP_MINIFY = process.env.JOBS_SEO_SKIP_MINIFY === '1';
  const pathWasClaimed = (filePath: string): boolean => hasClaimedPath(filePath);
  const pathIsClaimedOrReserved = (filePath: string): boolean => hasClaimedOrReservedPath(filePath);
- // An archive page left to its published copy holds its address like one in dist.
- const pathIsHeld = (filePath: string): boolean => pathWasClaimed(filePath) || isArchivedPageOutput(filePath);
  const pathWasEmitted = (filePath: string): boolean => pathWasClaimed(filePath) || fs.existsSync(filePath);
  function _qw(filePath: string, content: string) {
  if (filePath.endsWith('.html')) assertNoRetiredJobTitle(content, filePath);
@@ -3271,6 +3270,17 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  }
  if (activeJobIds && jobsSeoSample !== null) {
   throw new Error('[jobs-seo-pages] activeJobIds cannot be combined with JOBS_SEO_SAMPLE');
+ }
+ type CantonRelocationRoute = { ownerId: string; locale: JobSeoLocale; source: string; target: string };
+ const cantonRelocationFile = np.resolve(rootDir, 'data/job-canton-relocations.json');
+ const cantonMoves = !options.fastLane && fs.existsSync(cantonRelocationFile) ? readJsonFile(cantonRelocationFile) : [];
+ if (!Array.isArray(cantonMoves)) throw new Error('[jobs-seo-pages] Expected an array of canton relocations');
+ const cantonRelocationPlan = cantonMoves.length
+  ? planJobCantonRelocations({ moves: cantonMoves, activeJobs: validJobs })
+  : { active: [], rejected: [] };
+ const cantonRoutes: CantonRelocationRoute[] = cantonRelocationPlan.active;
+ if (cantonRelocationPlan.rejected.length) {
+  throw new Error(`[jobs-seo-pages] Canton relocation rejected: ${JSON.stringify(cantonRelocationPlan.rejected)}`);
  }
  const activeJobsToRender = activeJobIds === null
   ? validJobs
@@ -4227,6 +4237,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    ? href
    : null;
  };
+ const hubLinksNowMs = Date.now();
+ const hubFreshLinksPercent = freshLinksPercent();
+ const hubRotationLinksPercent = rotationLinksPercent();
  // Ticino hub data area. /cerca-lavoro-ticino/ (+ locale twins) is emitted by
  // staticPagesPlugin, which has no view of the active-detail registry above,
  // so its HTML linked zero job details. Render the stat tiles + 12 latest
@@ -4250,12 +4263,45 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
     const href = activeCanonicalJobHref(job, locale);
     if (href) linkable.push({ job, href });
    }
+   const freshCandidatePool = visibleIds
+    ? filterFastLaneHubInventory(tiPool, visibleIds)
+    : tiPool;
+   const featuredLinks = linkable.map(({ job, href }) => ({ job, href, id: stableJobId(job) }));
+   const freshLinks = selectFreshJobLinks({
+    jobs: freshCandidatePool,
+    locale,
+    canton: 'TI',
+    percent: hubFreshLinksPercent,
+    nowMs: hubLinksNowMs,
+    excludeIds: new Set(featuredLinks.map(({ id }) => id)),
+    excludeHrefs: new Set(featuredLinks.map(({ href }) => href)),
+    hrefFor: (job) => activeCanonicalJobHref(job, locale),
+   });
+   const openLinks = selectRotationJobLinks({
+    jobs: freshCandidatePool,
+    locale,
+    canton: 'TI',
+    percent: hubRotationLinksPercent,
+    nowMs: hubLinksNowMs,
+    excludeIds: new Set([...featuredLinks, ...freshLinks].map(({ id }) => id)),
+    excludeHrefs: new Set([...featuredLinks, ...freshLinks].map(({ href }) => href)),
+    hrefFor: (job) => activeCanonicalJobHref(job, locale),
+   });
+   const freshHtml = renderFreshJobsBlock({
+    locale,
+    baseUrl: BASE_URL,
+    freshJobs: freshLinks,
+    openJobs: openLinks,
+    featuredJobs: featuredLinks,
+    includeItemList: locale === 'it',
+   });
    const tiSectionPath = withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, 'TI')}`.replace(/\/+/g, '/'));
    const tiFacts = hubJobFacts(tiPool, locale);
    tiBlocks[locale] = renderTiHubLatestJobsBlock({
     locale,
     jobs: linkable,
     cardsHtml: renderJobCardsWithInfeedAds({ locale, canton: 'TI', jobs: linkable }),
+    freshHtml,
     // The tile names the same employer, with the same count, as the answer above it.
     stats: { ...tiStats, topEmployer: tiFacts.employers[0] ?? tiStats.topEmployer },
     todayHref: `${tiSectionPath}${getJobTodayLandingSlug(locale, 'TI')}/`,
@@ -4705,6 +4751,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const buildActiveJobSeed = () => {
   const __jobSeed = buildSlimSeed(job, locale);
   __jobSeed.slug = perLocaleSlug[locale];
+  if (employerHub?.activeJobs !== undefined) {
+   __jobSeed.employerHub = { slug: employerHubSlug, activeJobs: employerHub.activeJobs };
+  }
   return __jobSeed;
  };
  const activeRelatedJobs = perJob_related.filter((relatedJob: any) => activeCanonicalJobHref(relatedJob, locale) !== null);
@@ -4731,7 +4780,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    renderDateBucket: jobsSeoReuseBuildDay,
    }),
    // The profile can gain or lose reported pay without this job changing.
-   ...(employerHub ? { employerHubAnchor } : {}),
+   ...(employerHub ? { employerHubAnchor, employerHubActiveJobs: employerHub.activeJobs } : {}),
    socialImage,
   }
  : null;
@@ -5239,8 +5288,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // it then fetches only /data/job-detail/<id>.json (~2-4 KB gzip) for the body.
  // `slug` is forced to the canonical per-locale slug: on a bridge page the SPA
  // looks the job up by __BRIDGE_TARGET_SLUG__ (= perLocaleSlug[locale]), so the
- // seed must match that, not the legacy URL slug. Shape is identical to a
- // jobs-<locale>-index.json entry (shared buildSlimSeed). `<` is escaped so a
+ // seed must match that, not the legacy URL slug. It extends the slim index
+ // record with proof of an emitted employer hub when available. `<` is escaped so a
  // title/company containing it cannot break out of the inline <script>.
  const seedScript = `<script>window.__JOB_SEED__=${inlineScriptJson(buildActiveJobSeed())};</script>`;
  const contentRobotsTag = localizedDescription
@@ -7021,11 +7070,13 @@ ${companyFollowHtml}
      addressLocality?: string;
      companyDomain?: string;
      url?: string;
+     applicationDeadline?: string;
      id?: string;
      slug?: string;
      category?: string;
    }>,
    locale: JobCardLocale = 'it',
+   withDeadline = false,
  ) => {
    if (items.length === 0) {
      return '<p class="s-heE-6f">—</p>';
@@ -7053,7 +7104,11 @@ ${companyFollowHtml}
          companyDomain: item.companyDomain,
          url: item.url,
        };
-       return { job, href: item.href };
+       return {
+         job,
+         href: item.href,
+         ...(withDeadline ? { applicationDeadline: item.applicationDeadline } : {}),
+       };
      }),
      { locale },
    );
@@ -7675,11 +7730,11 @@ ${staticAnalyticsHtml}
  <h2 class="s-CqexyJ">${esc(model.feed.label)}</h2>
  <a class="s-YszcPD" href="${sectionRootUrl}">${esc(model.openAllLabel)}</a>
  </div>
- ${renderJobList(model.feed.jobs)}
+ ${renderJobList(model.feed.jobs, locale, true)}
  </section>
  ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
- ${renderJobList(model.latestJobs)}
+ ${renderJobList(model.latestJobs, locale, true)}
  </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
@@ -11128,16 +11183,29 @@ ${staticAnalyticsHtml}
  // alternates on a shard because a sibling locale living on another
  // shard is absent by design. That blind spot is why the post-walk
  // repair never caught these.
- const kwJobsByLocale = new Map<string, any[]>();
+ const isTicinoKeyword = kwSlug.split('-').includes('ticino');
+ const kwJobsByLocale = new Map<string, { jobs: any[]; ticino: any[]; elsewhere: any[]; summaryJobs: any[]; matchingCount: number }>();
  const kwEligibleLocales = new Set<string>();
  for (const l of localeList) {
  if (shouldEmitLocale(l)) {
- // This shard renders `l`: keep the full (capped) list, it is the
- // page's job payload. Cost-neutral vs the previous code, which ran
- // exactly this filter per locale in the default all-locale build.
- const arr = sortedForPagination.filter((j: any) => kwMatchesLocale(j, l)).slice(0, 30);
- kwJobsByLocale.set(l, arr);
- if (arr.length >= GSC_SEARCH_LANDING_MIN_JOBS) kwEligibleLocales.add(l);
+ // Eligibility uses the complete locale-matched population. Ticino config
+ // pages display up to 20 Ticino jobs first, then fill the 30-row cap with
+ // other known or unknown Swiss jobs.
+ const allMatches = sortedForPagination.filter((j: any) => kwMatchesLocale(j, l));
+ if (isTicinoKeyword) {
+ const groups = splitTicinoFirstJobs(allMatches, 30, 20);
+ kwJobsByLocale.set(l, {
+ jobs: [...groups.visibleTicino, ...groups.visibleElsewhere],
+ ticino: groups.ticino,
+ elsewhere: groups.elsewhere,
+ summaryJobs: groups.ticino,
+ matchingCount: allMatches.length,
+ });
+ } else {
+ const jobs = allMatches.slice(0, 30);
+ kwJobsByLocale.set(l, { jobs, ticino: [], elsewhere: [], summaryJobs: jobs, matchingCount: allMatches.length });
+ }
+ if (allMatches.length >= GSC_SEARCH_LANDING_MIN_JOBS) kwEligibleLocales.add(l);
  } else {
  // Another shard renders `l`: we only need the floor verdict, so stop
  // counting at the floor instead of materialising up to 30 matches.
@@ -11198,10 +11266,13 @@ ${staticAnalyticsHtml}
  };
  for (const locale of localeList) {
  if (!shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
- const kwJobs = kwJobsByLocale.get(locale) ?? [];
+ const kwData = kwJobsByLocale.get(locale) ?? { jobs: [], ticino: [], elsewhere: [], summaryJobs: [], matchingCount: 0 };
+ const kwJobs = kwData.jobs;
  if (!kwEligibleLocales.has(locale)) continue;
- const kwUniqueCompanies = [...new Set(kwJobs.map((j: any) => String(j.company || '')).filter(Boolean))];
- const kwUniqueLocations = [...new Set(kwJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
+ const kwReportCount = isTicinoKeyword ? kwData.ticino.length : kwJobs.length;
+ const kwSummaryJobs = kwData.summaryJobs;
+ const kwUniqueCompanies = [...new Set(kwSummaryJobs.map((j: any) => String(j.company || '')).filter(Boolean))];
+ const kwUniqueLocations = [...new Set(kwSummaryJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
  const __tGsc = startTimer();
  const kwFullSlug = `${searchRoutePrefix[locale]}-${kwSlug}`;
  if (editorialSearchSlugsByLocale.get(locale)?.has(kwFullSlug)) continue;
@@ -11230,20 +11301,20 @@ ${staticAnalyticsHtml}
  return buildRoleHubTitle({
  locale,
  roleDisplay: kwQueryDisplay || 'Jobs',
- count: kwJobs.length,
+ count: kwReportCount,
  year: new Date().getFullYear(),
  });
  })()
  : buildRoleHubTitle({
  locale,
  roleDisplay: kwQueryDisplay || 'Jobs',
- count: kwJobs.length,
+ count: kwReportCount,
  year: new Date().getFullYear(),
  });
- const kwDesc = buildRoleHubMeta({
+ const kwDesc = isTicinoKeyword && kwReportCount === 0 ? ticinoFirstEmptyDescription(locale) : buildRoleHubMeta({
  locale,
  roleDisplay: kwQueryDisplay || (locale === 'it' ? 'lavoro' : locale === 'en' ? 'jobs' : locale === 'de' ? 'Stellen' : 'emploi'),
- count: kwJobs.length,
+ count: kwReportCount,
  });
  // Alternates come from the SAME set that gates emission above, so this
  // page can only advertise locales this build actually writes. Returns ''
@@ -11253,9 +11324,23 @@ ${staticAnalyticsHtml}
  eligibleLocales: kwEligibleLocales,
  hrefFor: kwHrefFor,
  });
- const kwListHtml = jobCardListBody(kwJobs, locale);
+ const kwListHtml = isTicinoKeyword
+ ? (() => {
+ const shownTicino = Math.min(kwData.ticino.length, 20);
+ const shownElsewhere = Math.min(kwData.elsewhere.length, Math.max(0, 30 - shownTicino));
+ const labels = ticinoFirstSectionCopy(locale);
+ const ticinoCards = jobCardListBody(kwData.ticino.slice(0, 20), locale);
+ const elsewhereCards = jobCardListBody(kwData.elsewhere.slice(0, Math.max(0, 30 - shownTicino)), locale);
+ return `<section class="s-7uP4UM"><h2>${esc(labels.ticino)} (${ticinoFirstCountLabel(locale, shownTicino, kwData.ticino.length)})</h2>${kwData.ticino.length === 0 ? `<p>${esc(labels.noTicino)}</p>` : `<ul class="s-0WjlyL">${ticinoCards}</ul>`}</section><section class="s-7uP4UM"><h2>${esc(labels.elsewhere)} (${ticinoFirstCountLabel(locale, shownElsewhere, kwData.elsewhere.length)})</h2>${kwData.elsewhere.length === 0 ? `<p>${esc(labels.noElsewhere)}</p>` : `<ul class="s-0WjlyL">${elsewhereCards}</ul>`}</section>`;
+ })()
+ : `<ul class="s-0WjlyL">${jobCardListBody(kwJobs, locale)}</ul>`;
  const kwCollLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: kwTitle, url: kwCanonicalUrl, description: kwDesc, inLanguage: locale, isPartOf: { '@type': 'WebSite', name: 'Frontaliere Ticino', url: `${BASE_URL}/` } });
- const kwCtaCopy: Record<string, string> = {
+ const kwCtaCopy: Record<string, string> = isTicinoKeyword ? {
+ it: kwReportCount > 0 ? `Consulta le ${kwReportCount} posizioni in Ticino qui sotto. Altre offerte svizzere compatibili sono indicate nella sezione successiva.` : 'Al momento non risultano posizioni corrispondenti in Ticino; consulta la sezione successiva per le altre offerte svizzere.',
+ en: kwReportCount > 0 ? `Browse the ${kwReportCount} Ticino openings below. Other matching Swiss positions appear in the next section.` : 'There are currently no matching openings in Ticino; see the next section for other Swiss listings.',
+ de: kwReportCount > 0 ? `Entdecken Sie die ${kwReportCount} Stellen im Tessin. Weitere passende Schweizer Stellen stehen im nächsten Abschnitt.` : 'Derzeit gibt es keine passenden Stellen im Tessin; weitere Schweizer Stellen finden Sie im nächsten Abschnitt.',
+ fr: kwReportCount > 0 ? `Consultez les ${kwReportCount} offres au Tessin ci-dessous. Les autres offres suisses correspondantes figurent dans la section suivante.` : 'Aucune offre correspondante au Tessin pour le moment ; consultez la section suivante pour les autres annonces suisses.',
+ } : {
  it: `Consulta le ${kwJobs.length} posizioni aperte qui sotto. Le offerte vengono aggiornate quotidianamente da aziende con sede in Ticino e Grigioni. Utilizza il nostro calcolatore per confrontare stipendio netto, tasse e costo della vita tra Svizzera e Italia.`,
  en: `Browse the ${kwJobs.length} open positions listed below. Listings are updated daily from employers based in Ticino and Graubünden. Use our calculator to compare net salary, taxes, and cost of living between Switzerland and Italy.`,
  de: `Entdecken Sie die ${kwJobs.length} offenen Stellen unten. Die Angebote werden täglich von Arbeitgebern im Tessin und Graubünden aktualisiert. Nutzen Sie unseren Rechner, um Nettolohn, Steuern und Lebenshaltungskosten zwischen der Schweiz und Italien zu vergleichen.`,
@@ -11265,10 +11350,17 @@ ${staticAnalyticsHtml}
  const kwSectionUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionByLocale[locale]}`.replace(/\/+/g, '/'))}`;
  const kwTopCompanies = kwUniqueCompanies.slice(0, 5).map((c) => esc(c)).join(', ');
  const kwIntro = (() => {
- if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${kwJobs.length} offerte di lavoro</strong> per "${esc(kwQueryDisplay)}" in Ticino, pubblicate da ${kwUniqueCompanies.length} aziende${kwUniqueLocations.length > 1 ? ` in ${kwUniqueLocations.length} localit\u00e0` : ''}. Tra le aziende che assumono: ${kwTopCompanies}. Gli annunci vengono aggiornati quotidianamente.</p>`;
- if (locale === 'en') return `<p>There are currently <strong>${kwJobs.length} job openings</strong> for "${esc(kwQueryDisplay)}" in Ticino, published by ${kwUniqueCompanies.length} companies${kwUniqueLocations.length > 1 ? ` across ${kwUniqueLocations.length} locations` : ''}. Hiring companies include: ${kwTopCompanies}. Listings are refreshed daily.</p>`;
- if (locale === 'de') return `<p>Derzeit sind <strong>${kwJobs.length} Stellenangebote</strong> f\u00fcr "${esc(kwQueryDisplay)}" im Tessin verf\u00fcgbar, ver\u00f6ffentlicht von ${kwUniqueCompanies.length} Unternehmen${kwUniqueLocations.length > 1 ? ` an ${kwUniqueLocations.length} Standorten` : ''}. Einstellende Unternehmen: ${kwTopCompanies}.</p>`;
- return `<p>${kwJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles pour "${esc(kwQueryDisplay)}" au Tessin, publi\u00e9es par ${kwUniqueCompanies.length} entreprises${kwUniqueLocations.length > 1 ? ` dans ${kwUniqueLocations.length} localit\u00e9s` : ''}. Entreprises qui recrutent : ${kwTopCompanies}.</p>`;
+ if (isTicinoKeyword && kwReportCount === 0) {
+ if (locale === 'it') return `<p>Non abbiamo trovato offerte corrispondenti in Ticino per "${esc(kwQueryDisplay)}". Le offerte compatibili negli altri cantoni svizzeri sono elencate nella sezione successiva.</p>`;
+ if (locale === 'en') return `<p>We found no matching Ticino openings for "${esc(kwQueryDisplay)}". Matching jobs in other Swiss cantons are listed in the next section.</p>`;
+ if (locale === 'de') return `<p>Für "${esc(kwQueryDisplay)}" wurden keine passenden Stellen im Tessin gefunden. Passende Angebote aus anderen Schweizer Kantonen stehen im nächsten Abschnitt.</p>`;
+ return `<p>Aucune offre correspondante au Tessin pour "${esc(kwQueryDisplay)}". Les postes compatibles dans les autres cantons suisses figurent dans la section suivante.</p>`;
+ }
+ const count = isTicinoKeyword ? kwReportCount : kwJobs.length;
+ if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${count} offerte di lavoro</strong> per "${esc(kwQueryDisplay)}" in Ticino, pubblicate da ${kwUniqueCompanies.length} aziende${kwUniqueLocations.length > 1 ? ` in ${kwUniqueLocations.length} localit\u00e0` : ''}. Tra le aziende che assumono: ${kwTopCompanies}. Gli annunci vengono aggiornati quotidianamente.</p>`;
+ if (locale === 'en') return `<p>There are currently <strong>${count} job openings</strong> for "${esc(kwQueryDisplay)}" in Ticino, published by ${kwUniqueCompanies.length} companies${kwUniqueLocations.length > 1 ? ` across ${kwUniqueLocations.length} locations` : ''}. Hiring companies include: ${kwTopCompanies}. Listings are refreshed daily.</p>`;
+ if (locale === 'de') return `<p>Derzeit sind <strong>${count} Stellenangebote</strong> f\u00fcr "${esc(kwQueryDisplay)}" im Tessin verf\u00fcgbar, ver\u00f6ffentlicht von ${kwUniqueCompanies.length} Unternehmen${kwUniqueLocations.length > 1 ? ` an ${kwUniqueLocations.length} Standorten` : ''}. Einstellende Unternehmen: ${kwTopCompanies}.</p>`;
+ return `<p>${count} <strong>offres d'emploi</strong> sont actuellement disponibles pour "${esc(kwQueryDisplay)}" au Tessin, publi\u00e9es par ${kwUniqueCompanies.length} entreprises${kwUniqueLocations.length > 1 ? ` dans ${kwUniqueLocations.length} localit\u00e9s` : ''}. Entreprises qui recrutent : ${kwTopCompanies}.</p>`;
  })();
  const kwMarketSection = (() => {
  if (locale === 'it') return `<section class="s-7uP4UM"><h2>Il mercato del lavoro in Ticino</h2><p>Il Canton Ticino \u00e8 il principale polo economico della Svizzera italiana con oltre 180.000 posti di lavoro. Per i lavoratori frontalieri con Permesso G, il Ticino applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere.</p></section>`;
@@ -11286,7 +11378,7 @@ ${staticAnalyticsHtml}
  for (const s of segs) if (isKnownTicinoCommuterCity(s)) return s;
  return null;
  })();
- const kwQueryIntro = renderSearchQueryIntro(locale, _kwQuery, kwJobs.length, kwUniqueCompanies, kwUniqueLocations);
+ const kwQueryIntro = renderSearchQueryIntro(locale, _kwQuery, kwReportCount, kwUniqueCompanies, kwUniqueLocations);
  const kwCommuterBlock = wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({
  locale,
  location: _kwCity ? _kwCity.charAt(0).toUpperCase() + _kwCity.slice(1) : getCantonDisplayLabel(DEFAULT_CANTON, locale),
@@ -11339,9 +11431,9 @@ ${staticAnalyticsHtml}
         // only after measuring THIS surface on its own.
         const __kwDecision = trafficFilter.decideMulti(__kwCandidatePaths, 'gsc-keyword-landing');
  const __kwAction: 'full' | 'thin' = __kwDecision.action === 'thin' ? 'thin' : 'full';
- const __kwFullBody = `<h1>${esc(itCopy.heading)}</h1>\n <p>${esc(kwDesc)}</p>\n ${kwQueryIntro}\n ${kwIntro}\n <p>${esc(kwCta)}</p>\n <ul class="s-0WjlyL">${kwListHtml}</ul>\n <p><a href="${kwSectionUrl}">${esc(kwOpenAllLabel)}</a></p>\n ${kwMarketSection}\n ${renderJobBoardListingDensityProse(locale, { subject: _kwQuery || kwQueryDisplay || itCopy.heading, location: _kwCity ? _kwCity.charAt(0).toUpperCase() + _kwCity.slice(1) : getCantonDisplayLabel(DEFAULT_CANTON, locale), resultCount: kwJobs.length, companyCount: kwUniqueCompanies.length, locationCount: kwUniqueLocations.length })}\n ${kwCommuterBlock}`;
+ const __kwFullBody = `<h1>${esc(itCopy.heading)}</h1>\n <p>${esc(kwDesc)}</p>\n ${kwQueryIntro}\n ${kwIntro}\n <p>${esc(kwCta)}</p>\n ${kwListHtml}\n <p><a href="${kwSectionUrl}">${esc(kwOpenAllLabel)}</a></p>\n ${kwMarketSection}\n ${renderJobBoardListingDensityProse(locale, { subject: _kwQuery || kwQueryDisplay || itCopy.heading, location: _kwCity ? _kwCity.charAt(0).toUpperCase() + _kwCity.slice(1) : getCantonDisplayLabel(DEFAULT_CANTON, locale), resultCount: kwReportCount, companyCount: kwUniqueCompanies.length, locationCount: kwUniqueLocations.length })}\n ${kwCommuterBlock}`;
  const __kwBody = __kwAction === 'thin'
- ? buildGscKeywordThinBody({ locale, query: String(kwQueryDisplay || _kwQuery || itCopy.heading || ''), listingUrl: kwSectionUrl, h1Title: esc(itCopy.heading), jobCount: kwJobs.length, companies: kwUniqueCompanies.slice(0, 3).map((c: string) => esc(c)) })
+ ? `${buildGscKeywordThinBody({ locale, query: String(kwQueryDisplay || _kwQuery || itCopy.heading || ''), listingUrl: kwSectionUrl, h1Title: esc(itCopy.heading), jobCount: kwReportCount, companies: kwUniqueCompanies.slice(0, 3).map((c: string) => esc(c)), scope: isTicinoKeyword ? 'ticino' : 'switzerland' })}${isTicinoKeyword ? (() => { const shownTicino = Math.min(kwData.ticino.length, 20); const shownElsewhere = Math.min(kwData.elsewhere.length, Math.max(0, 30 - shownTicino)); const labels = ticinoFirstSectionCopy(locale); return `<section><h2>${esc(labels.ticino)} (${ticinoFirstCountLabel(locale, shownTicino, kwData.ticino.length)})</h2></section><section><h2>${esc(labels.elsewhere)} (${ticinoFirstCountLabel(locale, shownElsewhere, kwData.elsewhere.length)})</h2></section>`; })() : ''}`
  : __kwFullBody;
  if (__kwAction === 'thin') {
  gscKeywordThinCount++;
@@ -11574,7 +11666,7 @@ ${staticAnalyticsHtml}
  // For Ticino cities we use the city-aware commuter row; for non-Ticino
  // queries (Chur, Zurich, etc.) we fall back to general-Ticino prose.
  const _isTicino = isKnownTicinoCommuterCity(name);
- searchBodyParts.unshift(renderSearchQueryIntro(locale, name, matchingJobs.length, uniqueCompanies, uniqueLocations));
+ searchBodyParts.unshift(renderSearchQueryIntro(locale, name, matchingJobs.length, uniqueCompanies, uniqueLocations, _isTicino ? 'ticino' : 'svizzera'));
  searchBodyParts.push(renderJobBoardListingDensityProse(locale, {
  subject: name,
  location: _isTicino ? name : getCantonDisplayLabel(DEFAULT_CANTON, locale),
@@ -11740,15 +11832,23 @@ ${staticAnalyticsHtml}
  comboKey: string,
  copyByLocale: Record<'it' | 'en' | 'de' | 'fr', { title: string; description: (count: number) => string; heading: string }>,
  filterFn: (job: any) => boolean,
+ ticinoFirst = false,
+ professionId?: ProfessionId,
  ): void => {
- const matchingJobs = validJobs.filter(filterFn).slice(0, 20);
- if (matchingJobs.length < GSC_SEARCH_LANDING_MIN_JOBS) return;
+ const allMatchingJobs = validJobs.filter(filterFn);
+ if (allMatchingJobs.length < GSC_SEARCH_LANDING_MIN_JOBS) return;
+ const comboGroups = ticinoFirst ? splitTicinoFirstJobs(allMatchingJobs, 20, 20) : null;
+ const matchingJobs = comboGroups
+ ? [...comboGroups.visibleTicino, ...comboGroups.visibleElsewhere]
+ : allMatchingJobs.slice(0, 20);
+ const summaryJobs = comboGroups ? comboGroups.ticino : matchingJobs;
+ const comboReportCount = summaryJobs.length;
 
  // `filterFn` is locale-agnostic and `matchingJobs` is non-empty here, so
  // every locale gets a page and the set is all four. Derived, not
  // hardcoded — see the search-stats site above for why (#5114).
  const _comboEligibleLocales = new Set<string>(
- localeList.filter(() => matchingJobs.length > 0),
+ localeList.filter(() => allMatchingJobs.length > 0),
  );
  // P1: `matchingJobs` is locale-agnostic, so one verdict covers the group.
  const cmDemandIndexable = isSearchLandingDemandIndexable(comboKey, searchLandingGroupPaths(comboKey));
@@ -11777,7 +11877,9 @@ ${staticAnalyticsHtml}
  const canonicalUrl = `${BASE_URL}${canonicalPath}`;
  const copy = copyByLocale[locale];
  const comboTitle = buildTitleWithBrand(String(copy.title || '').replace(/\s*\|\s*Frontaliere Ticino\s*$/i, ''));
- const description = copy.description(matchingJobs.length);
+ const description = ticinoFirst && comboReportCount === 0
+ ? ticinoFirstEmptyDescription(locale)
+ : copy.description(ticinoFirst ? comboReportCount : matchingJobs.length);
  const alternates = buildLocaleAlternateBlock({
  eligibleLocales: _comboEligibleLocales,
  hrefFor: (altLocale) =>
@@ -11789,8 +11891,9 @@ ${staticAnalyticsHtml}
  const comboBodyParts: string[] = [];
  {
  const cListingUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionByLocale[locale]}`.replace(/\/+/g, '/'))}`;
- const cUniqueCompanies = [...new Set(matchingJobs.map((j: any) => String(j.company || '')).filter(Boolean))];
- const cUniqueLocations = [...new Set(matchingJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
+ const cUniqueCompanies = [...new Set(summaryJobs.map((j: any) => String(j.company || '')).filter(Boolean))];
+ const cUniqueLocations = [...new Set(summaryJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
+ if (!ticinoFirst) {
  if (locale === 'it') {
  comboBodyParts.push(`<p>Abbiamo trovato <strong>${matchingJobs.length} offerte di lavoro</strong> corrispondenti a questa ricerca, pubblicate da ${cUniqueCompanies.length} aziende${cUniqueLocations.length > 1 ? ` in ${cUniqueLocations.length} localit\u00e0 del Ticino` : cUniqueLocations.length === 1 ? ` a ${esc(cUniqueLocations[0])}` : ' in Ticino'}. Ogni annuncio rimanda direttamente alla pagina di candidatura ufficiale dell'azienda.</p>`);
  } else if (locale === 'en') {
@@ -11800,7 +11903,35 @@ ${staticAnalyticsHtml}
  } else {
  comboBodyParts.push(`<p>Nous avons trouv\u00e9 <strong>${matchingJobs.length} offres d'emploi</strong> correspondant \u00e0 cette recherche, publi\u00e9es par ${cUniqueCompanies.length} entreprises${cUniqueLocations.length > 1 ? ` dans ${cUniqueLocations.length} localit\u00e9s au Tessin` : cUniqueLocations.length === 1 ? ` \u00e0 ${esc(cUniqueLocations[0])}` : ' au Tessin'}. Chaque annonce renvoie directement \u00e0 la page de candidature officielle de l'entreprise.</p>`);
  }
+ } else if (comboReportCount === 0) {
+ comboBodyParts.push(locale === 'it'
+ ? '<p>Non abbiamo trovato offerte corrispondenti in Ticino. Le posizioni compatibili negli altri cantoni svizzeri sono elencate sotto.</p>'
+ : locale === 'en'
+ ? '<p>We found no matching openings in Ticino. Matching positions in other Swiss cantons are listed below.</p>'
+ : locale === 'de'
+ ? '<p>Im Tessin wurden keine passenden Stellen gefunden. Passende Positionen aus anderen Schweizer Kantonen stehen unten.</p>'
+ : '<p>Aucune offre correspondante au Tessin. Les postes compatibles dans les autres cantons suisses figurent ci-dessous.</p>');
+ } else if (locale === 'it') {
+ comboBodyParts.push(`<p>Abbiamo trovato <strong>${ticinoFirst ? comboReportCount : matchingJobs.length} offerte di lavoro</strong> corrispondenti a questa ricerca${cUniqueLocations.length > 1 ? ` in ${cUniqueLocations.length} localit\u00e0 del Ticino` : cUniqueLocations.length === 1 ? ` a ${esc(cUniqueLocations[0])}` : ' in Ticino'}, pubblicate da ${cUniqueCompanies.length} aziende. Ogni annuncio rimanda direttamente alla pagina di candidatura ufficiale dell'azienda.</p>`);
+ } else if (locale === 'en') {
+ comboBodyParts.push(`<p>We found <strong>${ticinoFirst ? comboReportCount : matchingJobs.length} job openings</strong> matching this search${cUniqueLocations.length > 1 ? ` across ${cUniqueLocations.length} locations in Ticino` : cUniqueLocations.length === 1 ? ` in ${esc(cUniqueLocations[0])}` : ' in Ticino'}, published by ${cUniqueCompanies.length} companies. Each listing links directly to the official company application page.</p>`);
+ } else if (locale === 'de') {
+ comboBodyParts.push(`<p>Wir haben <strong>${ticinoFirst ? comboReportCount : matchingJobs.length} Stellenangebote</strong> f\u00fcr diese Suche gefunden${cUniqueLocations.length > 1 ? ` an ${cUniqueLocations.length} Standorten im Tessin` : cUniqueLocations.length === 1 ? ` in ${esc(cUniqueLocations[0])}` : ' im Tessin'}, ver\u00f6ffentlicht von ${cUniqueCompanies.length} Unternehmen. Jedes Inserat verlinkt direkt zur offiziellen Bewerbungsseite des Unternehmens.</p>`);
+ } else {
+ comboBodyParts.push(`<p>Nous avons trouv\u00e9 <strong>${ticinoFirst ? comboReportCount : matchingJobs.length} offres d'emploi</strong> correspondant \u00e0 cette recherche${cUniqueLocations.length > 1 ? ` dans ${cUniqueLocations.length} localit\u00e9s au Tessin` : cUniqueLocations.length === 1 ? ` \u00e0 ${esc(cUniqueLocations[0])}` : ' au Tessin'}, publi\u00e9es par ${cUniqueCompanies.length} entreprises. Chaque annonce renvoie directement \u00e0 la page de candidature officielle de l'entreprise.</p>`);
+ }
+ if (professionId) {
+ const professionLabel = locale === 'it' ? 'Apri la guida professionale' : locale === 'en' ? 'Open the profession guide' : locale === 'de' ? 'Zum Berufsratgeber' : 'Voir le guide métier';
+ comboBodyParts.push(`<p><a href="${buildProfessionLandingPath(locale, professionId)}">${esc(professionLabel)}: ${esc(copy.heading)}</a></p>`);
+ }
+ if (comboGroups) {
+ const shownTicino = comboGroups.visibleTicino.length;
+ const shownElsewhere = comboGroups.visibleElsewhere.length;
+ const labels = ticinoFirstSectionCopy(locale);
+ comboBodyParts.push(`<section class="s-7uP4UM"><h2>${esc(labels.ticino)} (${ticinoFirstCountLabel(locale, shownTicino, comboGroups.ticino.length)})</h2>${shownTicino ? `<ul class="s-0WjlyL">${jobCardListBody(comboGroups.visibleTicino, locale)}</ul>` : `<p>${esc(labels.noTicino)}</p>`}</section><section class="s-7uP4UM"><h2>${esc(labels.elsewhere)} (${ticinoFirstCountLabel(locale, shownElsewhere, comboGroups.elsewhere.length)})</h2>${shownElsewhere ? `<ul class="s-0WjlyL">${jobCardListBody(comboGroups.visibleElsewhere, locale)}</ul>` : `<p>${esc(labels.noElsewhere)}</p>`}</section>`);
+ } else {
  comboBodyParts.push(`<ul class="s-0WjlyL">${listHtml}</ul>`);
+ }
  comboBodyParts.push(`<p><a href="${cListingUrl}">${esc(searchPageCopy[locale].openListing)}</a></p>`);
  if (locale === 'it') {
  comboBodyParts.push(`<section class="s-7uP4UM"><h2>Lavorare in Ticino come frontaliere</h2><p>Il Canton Ticino \u00e8 la principale area economica della Svizzera italiana. Per i lavoratori frontalieri con Permesso G, il Ticino applica l'imposta alla fonte con aliquote variabili sul reddito lordo. I principali centri economici sono Lugano, Bellinzona, Mendrisio, Locarno e Chiasso. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere e confrontare vantaggi e svantaggi tra residenza in Svizzera e pendolarismo dall'Italia.</p></section>`);
@@ -11823,11 +11954,11 @@ ${staticAnalyticsHtml}
  return null;
  })();
  const _comboQuery = String(copy.heading || '').trim();
- comboBodyParts.unshift(renderSearchQueryIntro(locale, _comboQuery, matchingJobs.length, cUniqueCompanies, cUniqueLocations));
+ comboBodyParts.unshift(renderSearchQueryIntro(locale, _comboQuery, ticinoFirst ? comboReportCount : matchingJobs.length, cUniqueCompanies, cUniqueLocations));
  comboBodyParts.push(renderJobBoardListingDensityProse(locale, {
  subject: _comboQuery || copy.heading,
  location: _comboCity ? _comboCity.charAt(0).toUpperCase() + _comboCity.slice(1) : getCantonDisplayLabel(DEFAULT_CANTON, locale),
- resultCount: matchingJobs.length,
+ resultCount: ticinoFirst ? comboReportCount : matchingJobs.length,
  companyCount: cUniqueCompanies.length,
  locationCount: cUniqueLocations.length,
  }));
@@ -11879,7 +12010,7 @@ ${staticAnalyticsHtml}
         const __cmDecision = trafficFilter.decideMulti(__cmCandidatePaths, 'gsc-keyword-landing');
  const __cmAction: 'full' | 'thin' = __cmDecision.action === 'thin' ? 'thin' : 'full';
  const __cmBody = __cmAction === 'thin'
- ? buildGscKeywordThinBody({ locale, query: String(copy.heading || comboTitle || ''), listingUrl: _cListUrl, h1Title: esc(copy.heading), jobCount: matchingJobs.length, companies: [...new Set(matchingJobs.map((j: any) => String(j.company || '')).filter(Boolean))].slice(0, 3).map((c: string) => esc(c)) })
+ ? buildGscKeywordThinBody({ locale, query: String(copy.heading || comboTitle || ''), listingUrl: _cListUrl, h1Title: esc(copy.heading), jobCount: ticinoFirst ? comboReportCount : matchingJobs.length, companies: [...new Set(summaryJobs.map((j: any) => String(j.company || '')).filter(Boolean))].slice(0, 3).map((c: string) => esc(c)), scope: ticinoFirst ? 'ticino' : 'switzerland' })
  : __cmFullBody;
  if (__cmAction === 'thin') {
  gscKeywordThinCount++;
@@ -12106,16 +12237,18 @@ ${staticAnalyticsHtml}
  description: (c) => `${c} offres d'emploi ${sector.labels.fr.toLowerCase()} au Tessin. Consultez les postes ouverts et postulez.`,
  heading: `Emploi ${sector.labels.fr} au Tessin`,
  },
- }, (job) => catSet.has(String(job?.category || '').toLowerCase()));
+ }, (job) => catSet.has(String(job?.category || '').toLowerCase()), true);
  comboCount++;
  }
 
  // 4) ruolo + Ticino combinations — from internal search demand
  // Users search for specific roles: Medico, Infermiere, Autista, Cuoco, Piastrellista, etc.
  const roleTypes = ROLE_COMBO_MATCHERS;
+ const professionRoleIds = new Set<ProfessionId>(['contabile', 'autista', 'elettricista', 'educatore', 'infermiere', 'cuoco']);
  for (const role of roleTypes) {
  const comboKey = `${role.key}-ticino`;
  if (searchLeaderMap.has(comboKey)) { comboCount++; continue; }
+ const professionId = professionRoleIds.has(role.key as ProfessionId) ? role.key as ProfessionId : undefined;
  generateComboPage(comboKey, {
  it: {
  title: `Lavoro ${role.labels.it} in Ticino | Frontaliere Ticino`,
@@ -12140,7 +12273,7 @@ ${staticAnalyticsHtml}
  }, (job) => {
  const title = normalizeSearchTerm([job?.title, job?.titleByLocale?.it].filter(Boolean).join(' '));
  return role.match.test(title);
- });
+ }, true, professionId);
  comboCount++;
  }
 
@@ -12946,6 +13079,38 @@ ${staticAnalyticsHtml}
        jobs: linkableCantonJobs as Array<{ job: JobCardJob; href: string }>,
        adExperimentActive: STATIC_INFEED_AD_EXPERIMENT_ACTIVE,
      });
+     const featuredLinks = linkableCantonJobs.map(({ job, href }) => ({ job, href, id: stableJobId(job) }));
+     const freshLinks = entry.key === AGGREGATE_KEY
+      ? []
+      : selectFreshJobLinks({
+        jobs: cantonJobsAll,
+        locale: entry.locale,
+        canton: entry.key,
+        percent: hubFreshLinksPercent,
+        nowMs: hubLinksNowMs,
+        excludeIds: new Set(featuredLinks.map(({ id }) => id)),
+        excludeHrefs: new Set(featuredLinks.map(({ href }) => href)),
+        hrefFor: (job) => activeCanonicalJobHref(job, entry.locale),
+       });
+     const openLinks = entry.key === AGGREGATE_KEY
+      ? []
+      : selectRotationJobLinks({
+        jobs: cantonJobsAll,
+        locale: entry.locale,
+        canton: entry.key,
+        percent: hubRotationLinksPercent,
+        nowMs: hubLinksNowMs,
+        excludeIds: new Set([...featuredLinks, ...freshLinks].map(({ id }) => id)),
+        excludeHrefs: new Set([...featuredLinks, ...freshLinks].map(({ href }) => href)),
+        hrefFor: (job) => activeCanonicalJobHref(job, entry.locale),
+       });
+     const freshJobsHtml = renderFreshJobsBlock({
+      locale: entry.locale,
+      baseUrl: BASE_URL,
+      freshJobs: freshLinks,
+      openJobs: openLinks,
+      featuredJobs: featuredLinks,
+     });
 
      // buildSeoPageHtml already emits the crawler-facing outer
      // `<main class="seo-static-content">` sibling of `<div id="root">`.
@@ -13436,6 +13601,7 @@ ${staticAnalyticsHtml}
        subPageNav,
        cantonListSection,
        listingGrid,
+       freshJobsHtml,
        // The hub's pages people search for, filled by hubDemandLinksPlugin.
        HUB_DEMAND_LINKS_SLOT,
        // BFS-depth closure — link Phase 8a sub-pages from the canton hub
@@ -14086,16 +14252,17 @@ ${staticAnalyticsHtml}
 
  // 2. Load expired job data for rich content (previousSlugs, title, company, etc.)
  const expiredJobsPath = np.resolve(rootDir, 'data/expired-jobs.json');
+ const watchedCantonRoutes = new Set(cantonRoutes.flatMap(({ source, target }) => [source, target]));
+ const archiveCantonCollisions = new Set<string>();
  let expiredJobsData: any[] = [];
- // Parts of the archive this build does not have: unreadable, or missing from
- // the checkout. It must not pass for one that rendered the whole archive.
+ // Archive files that are there and could not be read.
  const skippedExpiredFiles: string[] = [];
  try {
  expiredJobsData = readJsonFile(expiredJobsPath);
  if (!Array.isArray(expiredJobsData)) expiredJobsData = [];
  expiredJobsData = filterRetiredJobPostings(expiredJobsData);
  } catch {
-  skippedExpiredFiles.push('expired-jobs.json');
+  if (fs.existsSync(expiredJobsPath)) skippedExpiredFiles.push('expired-jobs.json');
  }
  // Recency breaks ties between versions of the same assembled identity.
  // Exact current routes and conflicting identities are resolved across both tiers.
@@ -14109,11 +14276,7 @@ ${staticAnalyticsHtml}
  jobsSeoMemContext.expiredBySlug = expiredBySlug;
  const isTrackedSlug = (slug: string): boolean => Object.prototype.hasOwnProperty.call(tracking, slug);
  const expiredSlicesDir = np.resolve(rootDir, 'data/jobs/expired/by-crawler');
- const expiredLedgerEnabled = process.env.EXPIRED_ARCHIVE_LEDGER === '1' && !options.fastLane && !options.fastLaneSitemapOnly;
- // A build that writes the ledger says which run it is: later ones may use it.
- const expiredArchiveOwnRun = expiredLedgerEnabled ? process.env.EXPIRED_ARCHIVE_RUN ?? '' : '';
- const expiredArchivePlanFile = options.fastLane || options.fastLaneSitemapOnly ? '' : process.env.EXPIRED_ARCHIVE_PLAN ?? '';
- const archiveOverflow = new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>(undefined, expiredLedgerEnabled || expiredArchivePlanFile ? expiredLedgerDigest : undefined);
+ const archiveOverflow = new ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity>();
  expiredSliceOverflow = archiveOverflow;
  const registryRoute = (locale: JobSeoLocale, slug: string): string | undefined => {
   const path = tracking[slug]?.[locale];
@@ -14200,6 +14363,13 @@ ${staticAnalyticsHtml}
   for (const job of jobs) {
    const claimsStartedAt = performance.now();
    previousAliasOwnership.observeMasterClaims(job);
+   if (watchedCantonRoutes.size) {
+    for (const claim of jobDetailOwnershipRouteClaimsFor(job, { expired: true })) {
+     if (claim.resolved && claim.path && watchedCantonRoutes.has(withSlash(claim.path))) {
+      archiveCantonCollisions.add(withSlash(claim.path));
+     }
+    }
+   }
    masterSlugClaimsMs += performance.now() - claimsStartedAt;
    for (const oldSlugs of Object.values(job.previousSlugsByLocale ?? {})) {
     if (!Array.isArray(oldSlugs)) continue;
@@ -14226,14 +14396,12 @@ ${staticAnalyticsHtml}
  );
  // Bound in-memory aliases, while streaming the complete per-crawler archive.
  const SLICE_AUGMENT_CAP = intFromEnv('EXPIRED_SLICE_AUGMENT_CAP', 60000);
- const expiredSliceFiles = fs.existsSync(expiredSlicesDir) ? listJobsSeoExpiredSliceFiles(expiredSlicesDir) : [];
- if (expiredSliceFiles.length === 0) skippedExpiredFiles.push('jobs/expired/by-crawler');
- else {
+ if (fs.existsSync(expiredSlicesDir)) {
  // Predicato condiviso (scripts/lib/crawler-slice-files.mjs): e' lo stesso che
  // assemble-jobs-dataset.mjs applica gia' a EXPIRED_SLICES_DIR. `.json` da solo
  // raccoglieva anche i companion `-locale-cache` e gli orfani `.cleanup-tmp`.
  function* expiredSliceJobs(): Generator<any> {
- for (const sliceFile of expiredSliceFiles) {
+ for (const sliceFile of listJobsSeoExpiredSliceFiles(expiredSlicesDir)) {
  try {
  for (const row of iterateJsonArrayFile(np.resolve(expiredSlicesDir, sliceFile))) {
   if (!isRetiredJobPosting(row)) yield row;
@@ -15152,7 +15320,7 @@ ${staticAnalyticsHtml}
  const canonicalPath = `/${normPath}/`;
  const intentionallyEdgeSkipped = skipForExpiredJobEdge || expiredJobEdgeStaticSkipPaths.has(canonicalPath);
  const flatTargetFile = safeTargets.flatPath;
- const existingOutput = pathWasEmitted(targetFile) || isArchivedPageOutput(targetFile)
+ const existingOutput = pathWasEmitted(targetFile)
   || Boolean(flatTargetFile && pathWasEmitted(flatTargetFile));
  const pageAlreadyClaimed = (locale && pagePathClaims.has(locale, canonicalPath))
   || activeJobDirs.has(normPath);
@@ -15836,11 +16004,10 @@ ${staticAnalyticsHtml}
   }
  }
  const selfHealLocales = localeList.filter(shouldEmitLocale);
- const selfHealIndexFile = (relativePath: string): string => np.join(distDir, relativePath.replace(/^\//, ''), 'index.html');
- const isSelfHealTrackingPathClaimed = (relativePath: string): boolean => pathWasClaimed(selfHealIndexFile(relativePath))
-  || isArchivedPageOutput(selfHealIndexFile(relativePath));
+ const isSelfHealTrackingPathClaimed = (relativePath: string): boolean => pathWasClaimed(
+  np.join(distDir, relativePath.replace(/^\//, ''), 'index.html'),
+ );
  const expiredCacheKeys = new Set<string>();
- const crossLocaleBaseKeys = expiredArchivePlanFile ? new Set<string>() : null;
  for (const ej of expiredJobsData) {
  const sbl = (ej && ej.slugByLocale) as Record<string, string> | undefined;
  if (!sbl || typeof sbl !== 'object') continue;
@@ -15852,12 +16019,6 @@ ${staticAnalyticsHtml}
  if (s) progressiveExpiredCrossLocaleSlugs?.add(s);
  const relPath = s ? tracking[s]?.[loc] : undefined;
  if (relPath) expiredCacheKeys.add(jobsSeoHtmlCacheKey(loc, relPath));
- // The cross-locale pass looks for the page where the record says it is,
- // which may be another section than the registry's.
- if (s && crossLocaleBaseKeys) {
-  const claim = resolveExpiredCanonicalRouteForEmission(ej, loc, s);
-  if (claim.kind === 'resolved') crossLocaleBaseKeys.add(jobsSeoHtmlCacheKey(loc, claim.path));
- }
  }
  }
 
@@ -16178,144 +16339,15 @@ ${staticAnalyticsHtml}
  expiredSweepTiming = newExpiredSweepTiming();
  expiredSweepClock = new ExpiredSweepClock();
  const sweepStartCounters = expiredSweepTiming;
- // Shadow ledger: records what the sweep decides and, with the file of an
- // earlier build, checks what could have been read from it. Changes no output.
- const expiredLedger = expiredLedgerEnabled
-  ? ExpiredArchiveLedger.open({
-   file: np.join(rootDir, '.cache', 'expired-ledger', `${process.env.BUILD_LOCALE || 'all'}.jsonl`),
-   previousFile: process.env.EXPIRED_ARCHIVE_LEDGER_PREVIOUS || undefined,
-   minMatch: process.env.EXPIRED_ARCHIVE_LEDGER_MIN_MATCH ? Number(process.env.EXPIRED_ARCHIVE_LEDGER_MIN_MATCH) : undefined,
-   ownedLocales: EXPIRED_LEDGER_LOCALES.filter((locale) => shouldEmitLocale(locale)),
-   builtAt: Date.now(),
-  })
-  : null;
- // Archive lane: with the ledger of the last complete build, leave the pages
- // whose result cannot have changed to their published copy.
- let expiredReuse: ExpiredArchiveReuse | null = null;
- if (expiredArchivePlanFile && !expiredLedger && incrementalManifests && jobsSeoSample === null) {
-  if (expiredJobEdgeRequestedSections.length > 0) {
-   console.warn('::warning::[expired-archive] every page is rendered: the edge dataset needs their records');
-  } else if (process.env.POST_WALK_INCREMENTAL === '1') {
-   // Read here: its module would bring the reuse storage into the fingerprint of the renderer.
-   // It rebuilds its inventory from the manifest of the build before, which has
-   // no entry for a page left to its published copy.
-   console.warn('::warning::[expired-archive] every page is rendered: POST_WALK_INCREMENTAL=1 needs them in dist');
-  } else if (skippedExpiredFiles.length > 0) {
-   console.warn('::warning::[expired-archive] every page is rendered: part of the archive could not be read');
-  } else {
-   const orphanTargets = matchedOrphanTargets(rootDir);
-   expiredReuse = await ExpiredArchiveReuse.open({
-    planFile: expiredArchivePlanFile,
-    ledgerFile: process.env.EXPIRED_ARCHIVE_LEDGER_PREVIOUS || '',
-    previousManifest: (locale) => previousManifestFile(rootDir, locale),
-    ownedLocales: EXPIRED_LEDGER_LOCALES.filter((locale) => shouldEmitLocale(locale)),
-    builtAt: Date.now(),
-    mustRender: (pagePath, locale) => isRetiredJobRoutePath(pagePath)
-     || offensiveAliasesAwaitingTarget.has(withSlash(pagePath))
-     // The page is copied into another one later in this build.
-     || crossLocaleBaseKeys?.has(jobsSeoHtmlCacheKey(locale, pagePath)) === true
-     || orphanTargets.get(locale)?.has(demandRouteSlug(pagePath)) === true
-     // Two files, one of them listed nowhere.
-     || shouldEmitFlat(pagePath.replace(/^\/+|\/+$/g, '')),
-    // The evidence of isExpiredJobDemandIndexable, without asking who else has
-    // the address: too many pages rendered, never one left with the old robots.
-    hasDemand: (slug, paths) => !gscDemand.active || !gscDemand.impressedRoutePaths
-     || gscDemand.hasImpressions(paths.map(([, pagePath]) => pagePath))
-     || gscDemand.hasImpressions(localeList.map((locale) => `/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/')))
-     || paths.some(([locale, pagePath]) => gscDemand.impressedRoutePaths!(locale, demandRouteSlug(pagePath)).length > 0),
-   });
-  }
- }
- // Every address an open job has or had: its archive page may go.
- const expiredArchiveOpenSlugs = new Set<string>();
- if (expiredReuse) {
-  for (const job of activeBridgeJobs) {
-   const former = Object.values((job as { previousSlugsByLocale?: Record<string, string[]> }).previousSlugsByLocale ?? {}).flat();
-   for (const slug of [job.slug, ...Object.values(job.slugByLocale ?? {}), ...(job.previousSlugs ?? []), ...former]) {
-    if (slug) expiredArchiveOpenSlugs.add(slug);
-   }
-  }
- }
- let expiredReuseCandidates = new Map<number, ExpiredArchiveCandidate>();
- const expiredLedgerRowDigests = new WeakMap<object, string>();
- const expiredLedgerRecordDigest = (slug: string, row: object | undefined, onDisk: boolean): string => {
-  const stored = onDisk ? archiveOverflow.recordDigest(slug) : undefined;
-  if (stored !== undefined || !row) return stored ?? '';
-  let digest = expiredLedgerRowDigests.get(row);
-  if (digest === undefined) {
-   digest = expiredLedgerDigest(JSON.stringify(row));
-   expiredLedgerRowDigests.set(row, digest);
-  }
-  return digest;
- };
- const isExpiredLedgerPathTaken = (candidatePath: string, locale: JobSeoLocale): boolean => {
-  const canonicalPath = withSlash(candidatePath);
-  const key = localePathClaimKey(canonicalPath);
-  const targets = getSafeDistPageTargets(distDir, canonicalPath, { includeFlat: false });
-  return claimedJobPaths.has(key)
-   || pagePathClaims.has(locale, canonicalPath)
-   || bridgeClaimedPaths.has(canonicalPath)
-   || activeJobDirs.has(key)
-   || !targets
-   || pathIsClaimedOrReserved(targets.indexPath);
- };
- const expiredLedgerInputOf = (task: ExpiredSweepTask, row: ExpiredArchiveRecordWithIdentity | undefined, onDisk: boolean): ExpiredLedgerInput => {
- const named = (task.pathScoped ? task.routePaths : tracking[task.slug]) ?? {};
- return {
-  slug: task.slug,
-  pathScoped: task.pathScoped,
-  named,
-  // A named address is refused when another posting owns it.
-  owners: restoredArchiveSlugs.has(task.slug) ? null : EXPIRED_LEDGER_LOCALES.map((locale) => (
-   named[locale] ? expiredArchiveOwners.addressOwner(named[locale]!, task.slug) : '')).join('\n'),
-  record: expiredLedgerRecordDigest(task.slug, row, onDisk),
-  orphan: expiredArchiveOwners.hasClaim(task.slug) ? undefined : orphanGscData.get(task.slug),
-  isActiveSlug: (locale) => isCurrentSlugForLocale(task.slug, locale),
-  isTaken: isExpiredLedgerPathTaken,
- };
- };
- // What rendering a page leaves for the rest of the build, without the page.
- const keepExpiredSweepTask = (candidate: ExpiredArchiveCandidate, task: ExpiredSweepTask, claimKey: object | undefined, index: number): boolean => {
-  const pages = expiredReuse!.keep(candidate);
-  if (!pages) return false;
-  for (const { locale, path: pagePath, redirects } of pages) {
-   claimedJobPaths.claim(localePathClaimKey(pagePath));
-   if (redirects) expiredRouteLedger.set(expiredRouteLedgerKey(locale, task.slug), expiredRoutePrefix(pagePath));
-   if (shouldEmitLocale(locale)) reserveArchivedPageOutput(getSafeDistPageTargets(distDir, withSlash(pagePath), { includeFlat: false })!.indexPath);
-  }
-  // An address of the slug that no page holds is left to a later pass, which
-  // needs the record: only then is it read.
-  const named = task.pathScoped ? task.routePaths : tracking[task.slug];
-  const owner = task.owner ?? (task.pathScoped || !selfHealLocales.some((locale) => {
-   const pagePath = named?.[locale];
-   return pagePath && !isSelfHealTrackingPathClaimed(pagePath);
-  }) ? undefined : archiveOverflow.get(task.slug));
-  if (owner && claimKey) expiredSweepClaimKeyByRow.set(owner, claimKey);
-  releaseExpiredSweepSlug(task.slug, index, owner, task);
-  if (!owner && claimKey) expiredSweepRouteClaims.finish(claimKey);
-  task.owner = undefined;
-  expiredDemandNoindexCount++;
-  return true;
- };
  // Records read together, before the sweep needs them: one at a time, each of
  // the 241,000 reads of a leg blocked the only render thread for 1.3 ms.
  const EXPIRED_SWEEP_READ_AHEAD = 64;
- const renderedArchive = new RenderedArchive();
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
  if (expiredSlugIndex % EXPIRED_SWEEP_READ_AHEAD === 0) {
-  const ahead = expiredSweepTasks.slice(expiredSlugIndex, expiredSlugIndex + EXPIRED_SWEEP_READ_AHEAD);
-  if (expiredReuse) {
-   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
-   expiredReuseCandidates = new Map();
-   for (const [offset, task] of ahead.entries()) {
-    if (!task.slug || task.blocked) continue;
-    const candidate = expiredReuse.prepare(expiredLedgerInputOf(task, task.owner, task.owner == null && !task.pathScoped));
-    if (candidate) expiredReuseCandidates.set(expiredSlugIndex + offset, candidate);
-   }
-  }
   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
-  await archiveOverflow.readAhead(ahead
-   .filter((task, offset) => task.slug && !task.blocked && task.owner == null && !task.pathScoped && !expiredReuseCandidates.has(expiredSlugIndex + offset))
+  await archiveOverflow.readAhead(expiredSweepTasks
+   .slice(expiredSlugIndex, expiredSlugIndex + EXPIRED_SWEEP_READ_AHEAD)
+   .filter((task) => task.slug && !task.blocked && task.owner == null && !task.pathScoped)
    .map((task) => task.slug));
  }
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.rest);
@@ -16331,14 +16363,6 @@ ${staticAnalyticsHtml}
   continue;
  }
  const expiredRouteClaimKey = expiredSweepClaimKeyOf(sweepTask);
- const expiredReuseCandidate = expiredReuseCandidates.get(expiredSlugIndex);
- if (expiredReuseCandidate) {
-  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
-  if (keepExpiredSweepTask(expiredReuseCandidate, sweepTask, expiredRouteClaimKey, expiredSlugIndex)) {
-   await drainExpiredSweepSlot(expiredSlugIndex);
-   continue;
-  }
- }
  const looksUpOverflow = sweepTask.owner == null && !sweepTask.pathScoped;
  if (looksUpOverflow) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
  const overflowStartedAt = looksUpOverflow ? performance.now() : 0;
@@ -16347,8 +16371,6 @@ ${staticAnalyticsHtml}
   expiredSweepTiming.overflowMs += performance.now() - overflowStartedAt;
   expiredSweepTiming.overflowCount++;
  }
- if (expiredLedger) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
- const expiredLedgerTask = expiredLedger?.attempt(() => expiredLedger.begin(expiredLedgerInputOf(sweepTask, expiredRouteOwner, looksUpOverflow)));
  // Resolve the task's candidate routes, even if every locale is rejected.
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.routes);
  const claimsStartedAt = performance.now();
@@ -16403,7 +16425,6 @@ ${staticAnalyticsHtml}
   const pathResolution = resolveExpiredPathForEmission(locale, trackedPath, slug);
   if (pathResolution.kind === 'skip') {
    if (pathResolution.reason === 'active-slug') expiredSkippedActiveSlug++;
-   if (expiredLedgerTask) expiredLedgerTask.status[expiredLedgerIndex(locale)] = EXPIRED_LEDGER_STATUS.active;
    if (!resolvedPaths) resolvedPaths = { ...routeAwarePaths };
    delete resolvedPaths[locale];
    continue;
@@ -16431,10 +16452,6 @@ ${staticAnalyticsHtml}
  expiredSweepTiming.claimsMs += performance.now() - claimsStartedAt;
  expiredSweepTiming.claimsCount++;
  if (!hasCandidateRoute) {
-  if (expiredLedgerTask) {
-   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
-   expiredLedger!.finish(expiredLedgerTask, { paths: {}, noindex: false, hreflang: false, titled: false, expiredAt: String(expiredRouteOwner?.expiredAt ?? '') });
-  }
   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
   releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
   await drainExpiredSweepSlot(expiredSlugIndex);
@@ -16586,7 +16603,12 @@ ${staticAnalyticsHtml}
  });
  const jobLocation = String(hasRealTitle ? ejData?.location || ejData?.addressLocality || gscInfo?.location || slugInfo?.location || '' : '');
  // A partial record (or URL-derived place) cannot establish a job's canton.
- const jobCanton = hasRealTitle ? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation }) : AGGREGATE_KEY;
+ const correctedAddress = hasRealTitle && ejData ? archivedPostalLocationCorrection(ejData) : null;
+ const jobCanton = hasRealTitle
+  ? correctedAddress?.canton ?? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation })
+  : AGGREGATE_KEY;
+ const archivedPostalCode = correctedAddress?.postalCode || ejData?.postalCode;
+ const archivedAddressLocality = correctedAddress?.locality || ejData?.addressLocality;
  const jobSector = String(ejData?.sector || '');
  const jobContract = String(ejData?.contract || '');
  const jobDatePosted = expiredRecordMemo.get(memoRecord, 'datePosted',
@@ -16657,27 +16679,22 @@ ${staticAnalyticsHtml}
     p1TodayMs,
    ).has(archiveLocale));
  const expiredCurrentLocales = expiredJobCurrentLocales(ejData, paths);
- let expiredTermKept = false;
 
  for (const locale of localeList) {
  const relPath = paths[locale];
  if (!relPath) continue;
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.localeGate);
- const ledgerLocale = expiredLedgerIndex(locale);
  const leaf = demandRouteSlug(relPath);
- if (expiredLedgerTask) expiredLedgerTask.status[ledgerLocale] = EXPIRED_LEDGER_STATUS.offensive;
  if (hasOffensiveTerm(leaf, locale)) {
   const sourceTitle = jobOffensiveSourceTitle(ejData);
   if (!sourceTitle || introducesOffensiveTerm(leaf, locale, sourceTitle)) continue;
   verifiedExpiredTermPaths.add(withSlash(relPath));
-  expiredTermKept = true;
  }
  // A native non-Ticino detail page owns this locale+slug and the locale-router
  // Worker 301s the legacy-TI URL there. Do not materialize a 200 archive at
  // the old path: it would shadow the Worker redirect and create a duplicate
  // canonical surface. The same guard is applied in the self-healing pass
  // below, which otherwise could recreate this page after the expired phase.
- if (expiredLedgerTask) expiredLedgerTask.status[ledgerLocale] = EXPIRED_LEDGER_STATUS.redirected;
  if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale, relPath))) continue;
  // Hoisted dedup pre-check: when a previous (most-recent) slug already
  // claimed this exact locale-prefixed path, skip BEFORE assembling
@@ -16688,13 +16705,11 @@ ${staticAnalyticsHtml}
  // that does not write this locale must still reserve the same path winner
  // as every other shard.
  const __slPathKey = localePathClaimKey(relPath);
- if (expiredLedgerTask) expiredLedgerTask.status[ledgerLocale] = EXPIRED_LEDGER_STATUS.taken;
  if (claimedJobPaths.has(__slPathKey)) continue;
  // Claim before the shard-ownership filter: every BUILD_LOCALE shard must
  // reserve the same winner for a colliding tracking path, even though only
  // one shard writes that locale's HTML.
  claimedJobPaths.claim(__slPathKey);
- if (expiredLedgerTask) expiredLedgerTask.status[ledgerLocale] = EXPIRED_LEDGER_STATUS.won;
  // The page is emitted at the archive's section while the registry still names
  // another one: hand the section to the job-canon map (`expired-route`), so the
  // registry path (404 at the origin, no stub) is 301ed here by the Worker.
@@ -16703,7 +16718,6 @@ ${staticAnalyticsHtml}
      && expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale, relPath))
      && expiredRouteWritable(relPath)) {
   expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(relPath));
-  if (expiredLedgerTask) expiredLedgerTask.redirects[ledgerLocale] = expiredRoutePrefix(relPath);
  }
  // Per-locale shard build (BUILD_LOCALE): sibling pages are not written here.
  // The IT sitemap still needs each sibling's exact content-floor/noindex
@@ -16900,8 +16914,8 @@ ${staticAnalyticsHtml}
  if (hasRealTitle && jobSalaryMax !== undefined) expiredDataObj.salaryMax = jobSalaryMax;
  if (hasRealTitle && jobSalaryMin !== undefined) expiredDataObj.currency = jobSalaryCurrency;
  if (hasRealTitle && jobSalaryMin !== undefined && jobSalarySource) expiredDataObj.salarySource = jobSalarySource;
- if (hasRealTitle && ejData?.postalCode) expiredDataObj.postalCode = ejData.postalCode;
- if (hasRealTitle && ejData?.addressLocality) expiredDataObj.addressLocality = ejData.addressLocality;
+ if (hasRealTitle && archivedPostalCode) expiredDataObj.postalCode = archivedPostalCode;
+ if (hasRealTitle && archivedAddressLocality) expiredDataObj.addressLocality = archivedAddressLocality;
  if (gscInfo?.queries) {
    expiredDataObj.gscQueries = gscInfo.queries;
    expiredDataObj.gscImpressions = gscInfo.totalImpressions;
@@ -17136,7 +17150,7 @@ ${staticAnalyticsHtml}
    action: __slAction,
    demandIndexable: expiredDemandIndexable,
    expiredPayloadJson: expiredWindowData,
-   postalCode: ejData?.postalCode || slugInfo?.postalCode || '',
+   postalCode: archivedPostalCode || slugInfo?.postalCode || '',
    hreflangHtml: hreflangLinks,
    derivedFromUnhashedSource: Boolean(gscInfo) || Boolean(slugInfo),
    // Rendered outside the payload: the H1/breadcrumb title of a route without a
@@ -17188,9 +17202,9 @@ ${staticAnalyticsHtml}
    companyWebsite: hasRealTitle ? ejData?.companyWebsite : undefined,
    companyDomain: hasRealTitle ? ejData?.companyDomain : undefined,
    companyLogoUrl: hasRealTitle ? ejData?.companyLogoUrl : undefined,
-   addressLocality: hasRealTitle ? jobLocation || undefined : undefined,
+   addressLocality: hasRealTitle ? correctedAddress?.locality || jobLocation || undefined : undefined,
    addressRegion: hasRealTitle ? jobCanton || undefined : undefined,
-   postalCode: hasRealTitle ? ejData?.postalCode || slugInfo?.postalCode : undefined,
+   postalCode: hasRealTitle ? archivedPostalCode || slugInfo?.postalCode : undefined,
    streetAddress: hasRealTitle ? ejData?.streetAddress : undefined,
    postingDateSource: hasRealTitle ? ejData?.postingDateSource : 'unknown',
    datePosted: hasRealTitle ? ejData?.datePosted : undefined,
@@ -17504,7 +17518,6 @@ ${staticAnalyticsHtml}
  const wroteSoftLanding = writeSoftLandingPage(relPath.slice(1), softLandingHtml, skipForExpiredJobEdge, locale);
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.pageRecords);
  if (wroteSoftLanding) {
-  if (expiredLedgerTask) expiredLedgerTask.written |= 1 << ledgerLocale;
   if (canRecordOffensiveAliasTarget) recordOffensiveAliasTarget(relPath, slug, ejData);
   if (!expiredRobotsTag.includes('noindex')) expiredIndexableLocales.add(locale);
   if (expiredArchiveOverflowOwned) {
@@ -17527,7 +17540,6 @@ ${staticAnalyticsHtml}
   }
   if (incrementalManifests) {
    registerIncrementalPage(locale, relPath, 'expired-soft-landing', softLandingManifestInput);
-   renderedArchive.add(locale, relPath);
   }
  }
  const cacheKey = jobsSeoHtmlCacheKey(locale, relPath);
@@ -17609,7 +17621,6 @@ ${staticAnalyticsHtml}
  for (const archiveLocale of expiredSitemapClusterLocales(paths, expiredClusterClaim, expiredSitemapLocales)) {
   if (archiveLocale === 'it' || (!shouldEmitLocale(archiveLocale) && !shouldEmitLocale('it'))) continue;
   const archiveRowPath = withSlash(paths[archiveLocale] ?? '');
-  if (expiredLedgerTask) expiredLedgerTask.archive |= 1 << expiredLedgerIndex(archiveLocale);
   expiredArchiveRowsByLocale[archiveLocale].push({
    path: archiveRowPath,
    title: stripLiteralMarkdownFromTitle(safeJobDisplayTitle(recordedTitleForLocale(archiveLocale), archiveLocale, ejData, recordedJobTitle || slug)),
@@ -17637,11 +17648,6 @@ ${staticAnalyticsHtml}
    }
   }
   const lastmod = renderSitemapLastmod(ejData?.expiredAt);
-  if (expiredLedgerTask) {
-   for (const locale of expiredAddressLocales) {
-    if (paths[locale] && expiredClusterClaim.unclaimedLocales.has(locale)) expiredLedgerTask.sitemap |= 1 << expiredLedgerIndex(locale);
-   }
-  }
   appendExpiredSitemapEntries(
    buildExpiredSitemapClusterEntries(paths, expiredClusterClaim, {
     eligibleLocales: expiredAddressLocales,
@@ -17652,17 +17658,6 @@ ${staticAnalyticsHtml}
    }),
   );
  }
- }
- if (expiredLedgerTask) {
-  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
-  expiredLedger!.finish(expiredLedgerTask, {
-   paths,
-   noindex: !expiredDemandIndexable,
-   hreflang: expiredClusterHasHreflang,
-   titled: hasRealTitle,
-   term: expiredTermKept,
-   expiredAt: String(__slExpiredAt ?? ''),
-  });
  }
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
  releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
@@ -17679,24 +17674,7 @@ ${staticAnalyticsHtml}
  // tarati sulle fasi iniziali a heap basso.
  await drainExpiredSweepSlot(expiredSlugIndex);
  }
- // The fast lane has no archive, a build on a sample or stopped early is not
- // published, the pages the edge renders are missing from dist, and so are those
- // of an archive file that could not be read: none of them may tell the
- // publisher that a page it kept so far was dropped on purpose.
- const archiveIsWhole = !options.fastLane && !options.fastLaneSitemapOnly
-  && jobsSeoSample === null && !process.env.BUILD_STOP_AFTER && expiredJobEdgeRequestedSections.length === 0
-  && skippedExpiredFiles.length === 0;
- if (incrementalManifests && !expiredReuse && archiveIsWhole) {
-  for (const manifest of incrementalManifests.values()) {
-   const note = renderedArchive.note(manifest.locale);
-   manifest.setPublicationNotes({ archive: { ...note, ...(expiredArchiveOwnRun ? { run: expiredArchiveOwnRun } : {}) } });
-   console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m archive rendered in full for ${manifest.locale}: ${Object.values(note.pages).reduce((sum, pages) => sum + pages, 0)} pages in ${Object.keys(note.pages).length} sections, ${manifest.counts().byKind['expired-soft-landing']} in the manifest`);
-  }
- }
 
- if (expiredLedger) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.ledger);
- expiredLedger?.close();
- expiredReuse?.report();
  const expiredSweepClaimStats = {
   ...expiredSweepRouteClaims.stats,
   claimBudget: expiredSweepRouteClaims.budget,
@@ -17732,7 +17710,6 @@ ${staticAnalyticsHtml}
   indexedOverflowAliases: expiredArchiveOverflowPopulation,
   sourceRunId: process.env.GITHUB_RUN_ID || '',
   sourceSha: process.env.GITHUB_SHA || '',
-  partial: expiredReuse !== null,
  });
  // Entries add up to `total`; the `archiveRead:` figures are a detail of that phase.
  console.log(`[profile] expired-sweep ${expiredSweepClock.summary()}`
@@ -17819,7 +17796,6 @@ ${staticAnalyticsHtml}
  bridgeClaimedPaths.clear();
  claimedJobPaths.clear();
  expiredCacheKeys.clear();
- crossLocaleBaseKeys?.clear();
  expiredSlugs.length = 0;
  progressiveExpiredCrossLocaleSlugs?.clear();
  progressiveExpiredArchiveIndexByRow?.clear();
@@ -18641,7 +18617,7 @@ ${staticAnalyticsHtml}
  const indexFile = safeTargets.indexPath;
  // Skip if a previousSlugs bridge already covered this path for
  // this job (same content would be written again).
- if (pathIsHeld(indexFile) || isJobAliasRedirectPath(indexFile)) continue;
+ if (pathWasClaimed(indexFile) || isJobAliasRedirectPath(indexFile)) continue;
  const crossLocaleBridge: JobCanonBridgePath = {
   path: withSlash(crossLocaleBridgePath),
   locale: baseLocale,
@@ -18746,6 +18722,11 @@ ${staticAnalyticsHtml}
    console.warn(`[jobsSeoPages] job-pages manifest not written: ${(error as Error)?.message || error}`);
   }
  }
+ const renderedCantonTargets = new Set(cantonRoutes.filter(({ locale, target }) => (
+  shouldEmitLocale(locale)
+  && (activeJobPagePathsForManifest.has(target) || activeJobPagePathsForManifest.has(target.slice(0, -1)))
+  && pathWasEmitted(np.join(distDir, target.slice(1), 'index.html'))
+ )).map(({ target }) => target));
  activeJobPagePathsForManifest.clear();
  emittedActiveJobPaths.clear();
  activeJobSitemapLocOwnerIds.clear();
@@ -19023,6 +19004,24 @@ ${staticAnalyticsHtml}
    '',
   );
  };
+ const blockedCantonOwners = new Set(cantonRoutes.filter(({ source, target }) => (
+  archiveCantonCollisions.has(source) || archiveCantonCollisions.has(target)
+ )).map(({ ownerId }) => ownerId));
+ let exactCantonRelocations = 0;
+ for (const { ownerId, locale, source, target } of cantonRoutes) {
+  if (!shouldEmitLocale(locale)) continue;
+  if (blockedCantonOwners.has(ownerId) || skippedExpiredFiles.length || !renderedCantonTargets.has(target)) {
+   throw new Error(`[jobs-seo-pages] Cannot prove canton relocation: ${source} → ${target}`);
+  }
+  const html = buildFlatBridgeFromSibling('', `${BASE_URL}${target}`);
+  if (!writeSoftLandingPage(source.slice(1), html, false, locale)) {
+   throw new Error(`[jobs-seo-pages] Cannot emit canton relocation: ${source}`);
+  }
+  exactCantonRelocations++;
+ }
+ if (exactCantonRelocations) {
+  console.log(`[jobs-seo-pages] canton relocations: emitted=${exactCantonRelocations}`);
+ }
  // Iterate the large registry directly instead of materializing one tuple
  // array per slug. The registry is close to 900k entries on production builds;
  // for-in preserves Object.entries' own-key enumeration order here, while the
@@ -19290,7 +19289,7 @@ if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPat
   }
   retainedNotEmittedByLocale[bridge.locale] = (retainedNotEmittedByLocale[bridge.locale] ?? 0) + 1;
   const notEmitted = classifyRetainedNotEmitted({
-   claimed: pathIsHeld(targets.indexPath),
+   claimed: pathWasClaimed(targets.indexPath),
    ownedBeforePlan: activeBridgePathsOwnedBeforePlan.has(bridgePathKey(bridge.locale, bridge.path)),
    exists: fs.existsSync(targets.indexPath),
   });
@@ -19428,20 +19427,8 @@ if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPat
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m ${trafficFilter.summary()}`);
  try {
  if (incrementalManifests) {
-   // What the publisher may believe about the archive pages missing from dist.
-   const isInDist = (file: string): boolean => pathWasClaimed(np.join(distDir, file)) || fs.existsSync(np.join(distDir, file));
-   const expiredArchiveLists = expiredReuse && expiredReuse.writeLists(np.join(rootDir, '.cache', 'expired-archive-lists'), {
-    isInDist,
-    isOpenJob: (slug) => currentSlugs.has(slug) || expiredArchiveOpenSlugs.has(slug),
-    replaced: await reopenedArchivePages(rootDir, [...incrementalManifests.keys()], (file, slug) => (
-     !isInDist(file) && !isArchivedPageOutput(np.join(distDir, file)) && (currentSlugs.has(slug) || expiredArchiveOpenSlugs.has(slug)))),
-   });
    for (const manifest of incrementalManifests.values()) {
     const locale = manifest.locale;
-    if (expiredReuse) {
-     const sections = archiveIsWhole ? expiredReuse.renderedSections(locale, renderedArchive.note(locale).pages) : {};
-     manifest.setPublicationNotes({ retained: expiredArchiveLists!.get(locale), archive: { rendered: false, run: expiredReuse.run, sections } });
-    }
     jobsSeoReuse?.prune(locale, manifest);
     const manifestPath = manifest.write(rootDir);
     const manifestData = manifest.toJSON();

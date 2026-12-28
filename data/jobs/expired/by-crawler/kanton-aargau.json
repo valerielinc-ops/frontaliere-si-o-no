@@ -22,30 +22,35 @@
     },
     "slugByLocale": {
       "it": "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-234fd3549e",
-      "en": "head-of-department-head-of-department-organization-businesses-80-100-kanton-aargau-aarau",
-      "de": "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch",
-      "fr": "chef-de-departement-chef-de-departement-organisation-entreprises-80-100-kanton-aargau-aarau"
+      "en": "head-of-department-head-of-department-organization-businesses-80-100-kanton-aargau-aarau-a799087c",
+      "de": "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch-cb7e0f58",
+      "fr": "chef-de-departement-chef-de-departement-organisation-entreprises-80-100-kanton-aargau-aarau-c4087d8b"
     },
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2026-12-27T12:13:03.250Z",
-    "previousSlugs": [
-      "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch",
-      "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch-cb7e0f58",
+        "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3",
         "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch",
         "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau"
       ],
       "en": [
+        "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3",
+        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch-cb7e0f58",
         "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau",
-        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch"
+        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch",
+        "head-of-department-head-of-department-organization-businesses-80-100-kanton-aargau-aarau"
       ],
       "fr": [
+        "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3",
+        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch-cb7e0f58",
         "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau",
-        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch"
+        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch",
+        "chef-de-departement-chef-de-departement-organisation-entreprises-80-100-kanton-aargau-aarau"
       ],
       "de": [
+        "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3",
         "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau"
       ]
     },
@@ -82,6 +87,33 @@
         "path": "/fr/trouver-emploi-argovie/capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-234fd3549e",
         "canton": "AG"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch-cb7e0f58": "AG",
+        "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3": "AG"
+      },
+      "en": {
+        "head-of-department-head-of-department-organization-businesses-80-100-kanton-aargau-aarau-a799087c": "AG",
+        "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3": "AG",
+        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch-cb7e0f58": "AG"
+      },
+      "de": {
+        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch-cb7e0f58": "AG",
+        "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3": "AG"
+      },
+      "fr": {
+        "chef-de-departement-chef-de-departement-organisation-entreprises-80-100-kanton-aargau-aarau-c4087d8b": "AG",
+        "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3": "AG",
+        "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch-cb7e0f58": "AG"
+      }
+    },
+    "previousSlugs": [
+      "fachbereichsleiterin-fachbereichsleiter-organisation-geschafte-80-100-kanton-aargau-ch",
+      "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau",
+      "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3",
+      "head-of-department-head-of-department-organization-businesses-80-100-kanton-aargau-aarau",
+      "chef-de-departement-chef-de-departement-organisation-entreprises-80-100-kanton-aargau-aarau"
     ]
   },
   {
@@ -11224,6 +11256,7 @@
       "it": [
         "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch-aa1ef45e",
         "mitarbeiterin-collaboratore-trice-reparaturdienst-logistik-60-kanton-aargau-staufen-e650959b",
+        "employee-repair-service-logistics-60-kanton-aargau-staufen",
         "mitarbeiterin-collaboratore-trice-reparaturdienst-logistik-60-kanton-aargau-staufen",
         "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch"
       ],
@@ -11236,10 +11269,12 @@
       "fr": [
         "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch-aa1ef45e",
         "mitarbeiterin-collaboratore-trice-reparaturdienst-logistik-60-kanton-aargau-staufen-e650959b",
+        "employee-repair-service-logistics-60-kanton-aargau-staufen",
         "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch"
       ],
       "de": [
-        "mitarbeiterin-collaboratore-trice-reparaturdienst-logistik-60-kanton-aargau-staufen-e650959b"
+        "mitarbeiterin-collaboratore-trice-reparaturdienst-logistik-60-kanton-aargau-staufen-e650959b",
+        "employee-repair-service-logistics-60-kanton-aargau-staufen"
       ]
     },
     "postalCode": "5603",
@@ -11271,9 +11306,9 @@
       }
     },
     "previousSlugs": [
+      "mitarbeiterin-collaboratore-trice-reparaturdienst-logistik-60-kanton-aargau-staufen-e650959b",
       "mitarbeiterin-collaboratore-trice-reparaturdienst-logistik-60-kanton-aargau-staufen",
       "mitarbeiterin-mitarbeiter-reparaturdienst-logistik-60-kanton-aargau-ch",
-      "mitarbeiterin-collaboratore-trice-reparaturdienst-logistik-60-kanton-aargau-staufen-e650959b",
       "employee-repair-service-logistics-60-kanton-aargau-staufen"
     ]
   },
@@ -11593,10 +11628,10 @@
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-d629057e",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-19dd8fbe",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-0afb9ddb",
+      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3-b9d7f21a",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2",
-      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3-b9d7f21a"
+      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -12393,9 +12428,9 @@
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-5e795960",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-1d6642c5",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-7ba2fed7",
+      "interno-legale-interno-legale-100-kanton-aargau-baden-5f1689bb",
       "interno-legale-interno-legale-100-kanton-aargau-baden",
-      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-      "interno-legale-interno-legale-100-kanton-aargau-baden-5f1689bb"
+      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -19928,14 +19963,14 @@
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2f80532c",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-97c1fda9",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-95661592",
-      "interno-legale-interno-legale-100-kanton-aargau-aarau",
-      "legal-intern-legal-intern-100-kanton-aargau-aarau",
-      "stage-juridique-stage-juridique-100-kanton-aargau-aarau",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-168c7dea",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-cbca5958",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-b7cf6dce",
       "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-e3aae562",
-      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead"
+      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead",
+      "interno-legale-interno-legale-100-kanton-aargau-aarau",
+      "legal-intern-legal-intern-100-kanton-aargau-aarau",
+      "stage-juridique-stage-juridique-100-kanton-aargau-aarau"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -20288,12 +20323,12 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2f80532c",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-97c1fda9",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-95661592",
-        "interno-legale-interno-legale-100-kanton-aargau-aarau",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-168c7dea",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-cbca5958",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-vh0yih",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-b7cf6dce",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-e3aae562"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-e3aae562",
+        "interno-legale-interno-legale-100-kanton-aargau-aarau"
       ],
       "en": [
         "legal-intern-legal-intern-100-kanton-aargau-aarau-66fcd044",
@@ -20418,7 +20453,6 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-16f74381",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-404bb575",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-8965ce41",
-        "interno-legale-interno-legale-100-kanton-aargau-aarau",
         "stage-juridique-stage-juridique-100-kanton-aargau-aarau",
         "legal-intern-legal-intern-100-kanton-aargau-aarau-b475dcf6",
         "interno-legale-interno-legale-100-kanton-aargau-aarau-3cb17285",
@@ -20449,9 +20483,10 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-5496ecaf",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-6545a0fa",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-qsbtky",
-        "legal-intern-legal-intern-100-kanton-aargau-aarau",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-168c7dea",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead",
+        "interno-legale-interno-legale-100-kanton-aargau-aarau",
+        "legal-intern-legal-intern-100-kanton-aargau-aarau"
       ],
       "de": [
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-3eaaed6b",
@@ -20604,8 +20639,8 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-5496ecaf",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-6545a0fa",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-qsbtky-77ef5633",
-        "interno-legale-interno-legale-100-kanton-aargau-aarau",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-cbca5958"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-cbca5958",
+        "interno-legale-interno-legale-100-kanton-aargau-aarau"
       ],
       "fr": [
         "stage-juridique-stage-juridique-100-kanton-aargau-aarau-010a54f3",
@@ -20730,7 +20765,6 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-16f74381",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-404bb575",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-8965ce41",
-        "interno-legale-interno-legale-100-kanton-aargau-aarau",
         "legal-intern-legal-intern-100-kanton-aargau-aarau",
         "stage-juridique-stage-juridique-100-kanton-aargau-aarau-624e2a2d",
         "interno-legale-interno-legale-100-kanton-aargau-aarau-3cb17285",
@@ -20761,9 +20795,10 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-5496ecaf",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-6545a0fa",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-qsbtky",
-        "stage-juridique-stage-juridique-100-kanton-aargau-aarau",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-6-168c7dea",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead",
+        "interno-legale-interno-legale-100-kanton-aargau-aarau",
+        "stage-juridique-stage-juridique-100-kanton-aargau-aarau"
       ]
     },
     "postalCode": "5600",
@@ -20812,16 +20847,22 @@
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-vh0yih": "AG",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-cbca5958": "AG",
         "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-b7cf6dce": "AG",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-e3aae562": "AG"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-2-e3aae562": "AG",
+        "interno-legale-interno-legale-100-kanton-aargau-aarau-fdc84639": "AG"
       },
       "en": {
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead": "AG"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead": "AG",
+        "interno-legale-interno-legale-100-kanton-aargau-aarau-3cb17285": "AG",
+        "legal-intern-legal-intern-100-kanton-aargau-aarau-b475dcf6": "AG"
       },
       "de": {
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-cbca5958": "AG"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-cbca5958": "AG",
+        "interno-legale-interno-legale-100-kanton-aargau-aarau-3cb17285": "AG"
       },
       "fr": {
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead": "AG"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-4-108eaead": "AG",
+        "interno-legale-interno-legale-100-kanton-aargau-aarau-3cb17285": "AG",
+        "stage-juridique-stage-juridique-100-kanton-aargau-aarau-624e2a2d": "AG"
       }
     }
   },

@@ -39,7 +39,7 @@ import { fileURLToPath } from 'node:url';
 import { buildSlug, shortJobHash, appendDisambiguatorTail } from './lib/regenerate-slugs-helpers.mjs';
 import {
   fingerprintJob,
-  getRegisteredSlug,
+  getRegisteredSlugForWrite,
   loadSlugRegistry,
   saveSlugRegistry,
   addPreviousSlugForLocale,
@@ -146,7 +146,7 @@ function main() {
       const company = job.company || '';
       const location = job.location || job.addressLocality || '';
       const disambiguator = String(job.slugDisambiguator || '').trim();
-      const registered = getRegisteredSlug(job, registry);
+      const registered = getRegisteredSlugForWrite(job, registry);
 
       for (const locale of corruptLocales) {
         const title = decodeEscapes((job.titleByLocale?.[locale] || '').trim());

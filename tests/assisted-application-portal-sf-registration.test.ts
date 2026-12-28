@@ -243,6 +243,12 @@ const plannerProposing = async ({ prompt }: any) => {
   };
 };
 const plannerSilent = async () => ({ actions: [], missingRequired: [] });
+const plannerWithUnavailableQuestionLocalization = async ({ prompt }: any) => {
+  if (String(prompt || '').includes('You localize questions from an online job application')) {
+    throw new Error('provider unavailable');
+  }
+  return { actions: [], missingRequired: [] };
+};
 const plannerLocalizing = async ({ prompt }: any) => {
   const text = String(prompt || '');
   if (text.includes('You localize questions from an online job application')) {
@@ -450,7 +456,7 @@ describe('SuccessFactors registration: country, retyped e-mail, then the privacy
     expect(accounts).toEqual([]);
   });
 
-  it('turns registration question localization failure into a typed handoff instead of throwing', async () => {
+  it('keeps the native registration question for candidate review when localization is unavailable', async () => {
     const profile = { address: { city: 'zzzzzzzzzzzzzz', country: '' }, location: 'zzzzzzzzzzzzzz' };
     const facts = platformCandidateFacts({
       order: { candidateFacts: { workPermit: 'none', passport: 'other', nationality: 'spagnola' } },
@@ -466,15 +472,22 @@ describe('SuccessFactors registration: country, retyped e-mail, then the privacy
       platformFacts: facts,
       language: 'en',
     });
-    const { auth, reason, seen, accounts } = await register(
-      plannerSilent,
+    const { auth, reason, questions, seen, accounts } = await register(
+      plannerWithUnavailableQuestionLocalization,
       SF_REGISTRATION,
       'https://career2.successfactors.eu/career',
       candidate,
       { candidateLocale: 'it' },
     );
-    expect(reason).toBe('question_localization_unavailable');
-    expect(auth).toMatchObject({ outcome: 'question_localization_unavailable', privacy: 'unavailable' });
+    expect(reason).not.toBe('question_localization_unavailable');
+    expect(auth).toMatchObject({ outcome: 'questions', privacy: 'unavailable' });
+    expect(questions).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        applicationQuestion: 'Country/Region of Residence:*',
+        question: 'In quale Paese risiedi?',
+        localizationStatus: 'fallback',
+      }),
+    ]));
     expect(seen).toMatchObject({ opened: 0, ctaClicks: 0, created: 0 });
     expect(accounts).toEqual([]);
   });

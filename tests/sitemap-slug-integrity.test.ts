@@ -18,12 +18,42 @@ import { ARTICLE_SECTION_DESCRIPTORS } from '@/build-plugins/shared/articleSecti
 import { fullyRetiredArticleIds } from '@/scripts/lib/sitemap-retired-urls.mjs';
 import { indexExcludedArticleIds } from '../scripts/lib/article-canonical-overrides.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
+import {
+  PUBLISHED_ARTICLE_SITEMAP_ARTIFACTS,
+  validatePublishedArticleSitemapRelease,
+} from '../scripts/lib/published-article-sitemap-release.mjs';
 
 const root = resolve(__dirname, '..');
 
 function readProjectFile(p: string): string {
   return readFileSync(resolve(root, p), 'utf-8');
 }
+
+function readPublishedArticleSitemapRelease() {
+  const directory = process.env.PUBLISHED_ARTICLE_SITEMAP_RELEASE_DIR;
+  const required = process.env.PUBLISHED_ARTICLE_SITEMAP_RELEASE_REQUIRED === 'true';
+  if (!directory) {
+    if (required) throw new Error('live-data gate requires a published article sitemap release fixture');
+    return null;
+  }
+  const expectedCommit = process.env.PUBLISHED_ARTICLE_SITEMAP_RELEASE_COMMIT;
+  if (required && !expectedCommit) {
+    throw new Error('live-data gate requires the prepared published article sitemap commit pin');
+  }
+  const manifestRaw = readFileSync(resolve(directory, 'manifest.json'));
+  const artifactBytes = Object.fromEntries(
+    PUBLISHED_ARTICLE_SITEMAP_ARTIFACTS.map((name) => [name, readFileSync(resolve(directory, name))]),
+  );
+  const release = validatePublishedArticleSitemapRelease({ manifestRaw, artifactBytes });
+  if (expectedCommit && release.manifest.commit !== expectedCommit) {
+    throw new Error(
+      `published article sitemap fixture commit ${release.manifest.commit} does not match prepared commit ${expectedCommit}`,
+    );
+  }
+  return release;
+}
+
+const publishedArticleSitemapRelease = readPublishedArticleSitemapRelease();
 
 // ── Hreflang alternate integrity helpers ─────────────────────────────────────
 //
@@ -37,7 +67,32 @@ function readProjectFile(p: string): string {
 const ALT_LOCALES = ['en', 'de', 'fr'] as const;
 type AltLocale = typeof ALT_LOCALES[number];
 type SitemapLocale = 'it' | AltLocale;
+type ArticleSlugRegistry = {
+  articleIds: readonly string[];
+  slugs: Record<string, Record<string, string>>;
+};
 const SITE_ORIGIN = 'https://frontaliereticino.ch';
+
+function reverseSlugOwners(locale: SitemapLocale, registries: readonly ArticleSlugRegistry[]) {
+  const owners = new Map<string, Set<string>>();
+  for (const registry of registries) {
+    for (const id of registry.articleIds) {
+      const slug = registry.slugs[id]?.[locale];
+      if (!slug) continue;
+      const ids = owners.get(slug) ?? new Set<string>();
+      ids.add(id);
+      owners.set(slug, ids);
+    }
+  }
+  const articleIdBySlug = new Map<string, string>();
+  const conflicts: Array<{ slug: string; articleIds: string[] }> = [];
+  for (const [slug, ids] of owners) {
+    const articleIds = [...ids];
+    articleIdBySlug.set(slug, articleIds.at(-1)!);
+    if (articleIds.length > 1) conflicts.push({ slug, articleIds });
+  }
+  return { articleIdBySlug, conflicts };
+}
 
 function articleUrlBase(section: ArticleSection, locale: SitemapLocale): string {
   const prefix = locale === 'it' ? '' : `${locale}/`;
@@ -72,6 +127,7 @@ function registerHreflangIntegrityChecks(opts: {
   sitemapXml: string;
   articleIds: readonly string[];
   slugs: Record<string, Record<string, string>>;
+  reverseRegistries?: ArticleSlugRegistry[];
   // Article IDs intentionally absent from this sitemap (canonical-override
   // shadowed variants, fully edge-retired rows, or index-excluded rows) —
   // excluded from the "every article has a hreflang alternate" forward check
@@ -79,15 +135,26 @@ function registerHreflangIntegrityChecks(opts: {
   // gates cover the intentional drops.
   skipForwardCheckIds?: ReadonlySet<string>;
 }): void {
-  const { section, sitemapLabel, sitemapXml, articleIds, slugs, skipForwardCheckIds } = opts;
+  const {
+    section,
+    sitemapLabel,
+    sitemapXml,
+    articleIds,
+    slugs,
+    reverseRegistries = [],
+    skipForwardCheckIds,
+  } = opts;
 
   for (const locale of ALT_LOCALES) {
     const hreflangSlugs = extractHreflangSlugs(sitemapXml, section, locale);
-    const localeSlugToArticleId = new Map<string, string>();
-    for (const id of articleIds) {
-      const slug = slugs[id]?.[locale];
-      if (slug) localeSlugToArticleId.set(slug, id);
-    }
+    const { articleIdBySlug: localeSlugToArticleId, conflicts } = reverseSlugOwners(
+      locale,
+      [{ articleIds, slugs }, ...reverseRegistries],
+    );
+
+    it(`${sitemapLabel} ${locale} slug ownership is unambiguous across local and published registries`, () => {
+      expect(conflicts, JSON.stringify(conflicts)).toEqual([]);
+    });
 
     describe(`every ${sitemapLabel} ${locale} hreflang alternate maps to a real article`, () => {
       for (const slug of hreflangSlugs) {
@@ -114,6 +181,50 @@ function registerHreflangIntegrityChecks(opts: {
       }
     });
   }
+}
+
+function registerPublishedSitemapRouteChecks(opts: {
+  section: ArticleSection;
+  sitemapLabel: string;
+  sitemapXml: string;
+  registry: ArticleSlugRegistry;
+}): void {
+  const { section, sitemapLabel, sitemapXml, registry } = opts;
+  const blocks = sitemapXml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
+  const itBase = articleUrlBase(section, 'it');
+  const { articleIdBySlug, conflicts } = reverseSlugOwners('it', [registry]);
+
+  describe(`${sitemapLabel} from the published release maps to its published slug registry`, () => {
+    it('has an unambiguous published IT slug registry', () => {
+      expect(conflicts, JSON.stringify(conflicts)).toEqual([]);
+    });
+
+    it('contains article URL blocks', () => {
+      expect(blocks.length).toBeGreaterThan(0);
+    });
+
+    for (const block of blocks) {
+      const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim() ?? '';
+      const slug = loc.startsWith(itBase) && loc.endsWith('/')
+        ? loc.slice(itBase.length, -1)
+        : '';
+      const articleId = articleIdBySlug.get(slug);
+      it(`published IT URL "${loc}" maps to an article`, () => {
+        expect(articleId, `${loc} is absent from the published slug registry`).toBeTruthy();
+      });
+      if (!articleId) continue;
+
+      for (const match of block.matchAll(/hreflang="(it|en|de|fr)"\s+href="([^"]+)"/g)) {
+        const locale = match[1] as SitemapLocale;
+        const href = match[2];
+        const expectedSlug = registry.slugs[articleId]?.[locale];
+        it(`published article "${articleId}" ${locale} alternate agrees with its registry slug`, () => {
+          expect(expectedSlug, `${articleId} has no published ${locale} slug`).toBeTruthy();
+          expect(href).toBe(`${articleUrlBase(section, locale)}${expectedSlug}/`);
+        });
+      }
+    }
+  });
 }
 
 function registerRetiredSitemapAbsenceChecks(opts: {
@@ -162,6 +273,21 @@ function registerRetiredSitemapAbsenceChecks(opts: {
 
 // Blog sitemap (static, checked into repo)
 const blogSitemap = readProjectFile('public/sitemap-blog.xml');
+const publishedBlogSlugs = publishedArticleSitemapRelease?.slugDocument.blog as
+  Record<string, Record<string, string>> | undefined;
+const publishedBlogArticleIds = publishedBlogSlugs ? Object.keys(publishedBlogSlugs) : [];
+const publishedBlogReverseRegistries: ArticleSlugRegistry[] = publishedBlogSlugs
+  ? [{ articleIds: publishedBlogArticleIds, slugs: publishedBlogSlugs }]
+  : [];
+const allBlogSitemapArticleIds = [...new Set([...ALL_BLOG_ARTICLE_IDS, ...publishedBlogArticleIds])];
+if (publishedBlogSlugs && publishedArticleSitemapRelease) {
+  registerPublishedSitemapRouteChecks({
+    section: 'frontaliere',
+    sitemapLabel: 'published sitemap-blog.xml',
+    sitemapXml: publishedArticleSitemapRelease.bytesByName.get('sitemap-blog.xml')!.toString('utf8'),
+    registry: { articleIds: publishedBlogArticleIds, slugs: publishedBlogSlugs },
+  });
+}
 
 type JobSlugCandidate = {
   id: string;
@@ -225,11 +351,13 @@ const blogSitemapSlugs = [...blogSitemap.matchAll(/<loc>[^<]*\/articoli-frontali
   .map(m => m[1]);
 
 // Build reverse lookup: IT slug → article ID
-const itSlugToArticleId = new Map<string, string>();
-for (const id of ALL_BLOG_ARTICLE_IDS) {
-  const slugMap = BLOG_SLUGS[id];
-  if (slugMap?.it) itSlugToArticleId.set(slugMap.it, id);
-}
+const { articleIdBySlug: itSlugToArticleId, conflicts: blogItSlugConflicts } = reverseSlugOwners(
+  'it',
+  [
+    { articleIds: ALL_BLOG_ARTICLE_IDS, slugs: BLOG_SLUGS },
+    ...publishedBlogReverseRegistries,
+  ],
+);
 
 // Build set of all valid IT slugs from BLOG_SLUGS
 const validItSlugs = new Set(ALL_BLOG_ARTICLE_IDS.map(id => BLOG_SLUGS[id]?.it).filter(Boolean));
@@ -281,9 +409,13 @@ describe('Blog sitemap slug integrity', () => {
     expect(blogSitemapSlugs.length).toBeGreaterThan(0);
   });
 
-  describe('every sitemap-blog.xml slug maps to a real article in BLOG_SLUGS', () => {
+  it('published and local blog registries agree on route ownership', () => {
+    expect(blogItSlugConflicts, JSON.stringify(blogItSlugConflicts)).toEqual([]);
+  });
+
+  describe('every sitemap-blog.xml slug maps to a real article in the local or published registry', () => {
     for (const slug of blogSitemapSlugs) {
-      it(`slug "${slug}" → has article ID in BLOG_SLUGS`, () => {
+        it(`slug "${slug}" → has article ID`, () => {
         expect(
           itSlugToArticleId.has(slug),
           `Sitemap references /articoli-frontaliere/${slug}/ but no article ID maps to this IT slug in BLOG_SLUGS`
@@ -292,14 +424,14 @@ describe('Blog sitemap slug integrity', () => {
     }
   });
 
-  describe('every sitemap-blog.xml slug article exists in ALL_BLOG_ARTICLE_IDS', () => {
+  describe('every sitemap-blog.xml slug article exists in a local or published blog registry', () => {
     for (const slug of blogSitemapSlugs) {
       const articleId = itSlugToArticleId.get(slug);
       if (!articleId) continue; // covered by test above
-      it(`article "${articleId}" → is in ALL_BLOG_ARTICLE_IDS`, () => {
+      it(`article "${articleId}" → exists in a local or published registry`, () => {
         expect(
-          ALL_BLOG_ARTICLE_IDS.includes(articleId as any),
-          `BLOG_SLUGS maps slug "${slug}" to "${articleId}" but that ID is not in ALL_BLOG_ARTICLE_IDS`
+          allBlogSitemapArticleIds.includes(articleId),
+          `A blog slug registry maps "${slug}" to "${articleId}" but that ID is not in a local or published registry`
         ).toBe(true);
       });
     }
@@ -368,6 +500,7 @@ describe('Blog sitemap hreflang alternate integrity (EN/DE/FR)', () => {
     sitemapXml: blogSitemap,
     articleIds: ALL_BLOG_ARTICLE_IDS,
     slugs: BLOG_SLUGS,
+    reverseRegistries: publishedBlogReverseRegistries,
     skipForwardCheckIds: blogSitemapExcludedArticleIds,
   });
 });
@@ -408,6 +541,21 @@ describe('BlogArticles ARTICLES array ↔ ALL_BLOG_ARTICLE_IDS consistency', () 
 
 // Swiss article sitemap (static, checked into repo)
 const swissSitemap = readProjectFile('public/sitemap-blog-ch.xml');
+const publishedSwissSlugs = publishedArticleSitemapRelease?.slugDocument.swiss as
+  Record<string, Record<string, string>> | undefined;
+const publishedSwissArticleIds = publishedSwissSlugs ? Object.keys(publishedSwissSlugs) : [];
+const publishedSwissReverseRegistries: ArticleSlugRegistry[] = publishedSwissSlugs
+  ? [{ articleIds: publishedSwissArticleIds, slugs: publishedSwissSlugs }]
+  : [];
+const allSwissSitemapArticleIds = [...new Set([...ALL_SWISS_ARTICLE_IDS, ...publishedSwissArticleIds])];
+if (publishedSwissSlugs && publishedArticleSitemapRelease) {
+  registerPublishedSitemapRouteChecks({
+    section: 'svizzera',
+    sitemapLabel: 'published sitemap-blog-ch.xml',
+    sitemapXml: publishedArticleSitemapRelease.bytesByName.get('sitemap-blog-ch.xml')!.toString('utf8'),
+    registry: { articleIds: publishedSwissArticleIds, slugs: publishedSwissSlugs },
+  });
+}
 
 // Extract all Italian <loc> slugs from the swiss article sitemap
 // Pattern: /articoli-svizzera/{slug}/
@@ -415,11 +563,13 @@ const swissSitemapSlugs = [...swissSitemap.matchAll(/<loc>[^<]*\/articoli-svizze
   .map(m => m[1]);
 
 // Build reverse lookup: IT slug → article ID
-const itSlugToSwissArticleId = new Map<string, string>();
-for (const id of ALL_SWISS_ARTICLE_IDS) {
-  const slugMap = SWISS_SLUGS[id];
-  if (slugMap?.it) itSlugToSwissArticleId.set(slugMap.it, id);
-}
+const { articleIdBySlug: itSlugToSwissArticleId, conflicts: swissItSlugConflicts } = reverseSlugOwners(
+  'it',
+  [
+    { articleIds: ALL_SWISS_ARTICLE_IDS, slugs: SWISS_SLUGS },
+    ...publishedSwissReverseRegistries,
+  ],
+);
 
 // Build set of article IDs from swiss-articles-data.ts SWISS_ARTICLES array
 const swissArticlesComponentIds = new Set(SWISS_ARTICLES.map(a => a.id));
@@ -464,9 +614,13 @@ describe('Swiss article sitemap slug integrity', () => {
     expect(swissSitemapSlugs.length).toBeGreaterThan(0);
   });
 
-  describe('every sitemap-blog-ch.xml slug maps to a real article in SWISS_SLUGS', () => {
+  it('published and local Swiss registries agree on route ownership', () => {
+    expect(swissItSlugConflicts, JSON.stringify(swissItSlugConflicts)).toEqual([]);
+  });
+
+  describe('every sitemap-blog-ch.xml slug maps to a real article in the local or published registry', () => {
     for (const slug of swissSitemapSlugs) {
-      it(`slug "${slug}" → has article ID in SWISS_SLUGS`, () => {
+        it(`slug "${slug}" → has article ID`, () => {
         expect(
           itSlugToSwissArticleId.has(slug),
           `Sitemap references /articoli-svizzera/${slug}/ but no article ID maps to this IT slug in SWISS_SLUGS`
@@ -475,14 +629,14 @@ describe('Swiss article sitemap slug integrity', () => {
     }
   });
 
-  describe('every sitemap-blog-ch.xml slug article exists in ALL_SWISS_ARTICLE_IDS', () => {
+  describe('every sitemap-blog-ch.xml slug article exists in a local or published Swiss registry', () => {
     for (const slug of swissSitemapSlugs) {
       const articleId = itSlugToSwissArticleId.get(slug);
       if (!articleId) continue; // covered by test above
-      it(`article "${articleId}" → is in ALL_SWISS_ARTICLE_IDS`, () => {
+      it(`article "${articleId}" → exists in a local or published registry`, () => {
         expect(
-          ALL_SWISS_ARTICLE_IDS.includes(articleId as any),
-          `SWISS_SLUGS maps slug "${slug}" to "${articleId}" but that ID is not in ALL_SWISS_ARTICLE_IDS`
+          allSwissSitemapArticleIds.includes(articleId),
+          `A Swiss slug registry maps "${slug}" to "${articleId}" but that ID is not in a local or published registry`
         ).toBe(true);
       });
     }
@@ -558,6 +712,7 @@ describe('Swiss article sitemap hreflang alternate integrity (EN/DE/FR)', () => 
     sitemapXml: swissSitemap,
     articleIds: ALL_SWISS_ARTICLE_IDS,
     slugs: SWISS_SLUGS,
+    reverseRegistries: publishedSwissReverseRegistries,
     skipForwardCheckIds: swissSitemapExcludedArticleIds,
   });
 });

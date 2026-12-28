@@ -1,7 +1,7 @@
 {
   "key": "alvad",
   "label": "ALVAD",
-  "generatedAt": "2026-12-27T10:57:01.683Z",
+  "generatedAt": "2026-12-27T22:47:42.811Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 4432,
-  "avgDurationMs": 4432,
+  "durationMs": 3487,
+  "avgDurationMs": 3487,
   "durationHistory": [
-    4432
+    3487
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.alvad.ch/Kontakt/Arbeiten-Sie-mit-uns/PXG7q/?jobid=0017e83564455cec#:~:text=Impiegata%2Fo%20amministrativa%2Fo%20(grado%20d%E2%80%99impiego%3A%2080%20%E2%80%93%20100%25)",
       "source": "alvad-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-27T10:56:58.258Z",
+      "crawledAt": "2026-12-27T22:47:40.439Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:56:58.258Z",
+      "validThrough": "2027-03-20T22:47:40.439Z",
       "firstSeenAt": "2026-12-20T09:36:43.117Z",
       "experienceLevel": "junior",
       "salaryMin": 49500,
@@ -83,11 +83,11 @@
       "applyUrl": "https://www.alvad.ch/Kontakt/Arbeiten-Sie-mit-uns/PXG7q/?jobid=ff82d1085629098f#:~:text=Stage%2052%20settimane",
       "source": "alvad-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-27T10:56:58.258Z",
+      "crawledAt": "2026-12-27T22:47:40.439Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:56:58.258Z",
+      "validThrough": "2027-03-20T22:47:40.439Z",
       "firstSeenAt": "2026-12-20T09:36:43.118Z",
       "experienceLevel": "intern",
       "classifierHints": {
@@ -112,5 +112,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
 }

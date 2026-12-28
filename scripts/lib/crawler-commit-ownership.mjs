@@ -16,6 +16,7 @@ import { realpathSync } from 'node:fs';
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { repairSourcePostingSlugOwnership } from './slug-registry-corrections.mjs';
 import { removePreviousSlugRoutes } from './slug-history-journal.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 import { isUnknownEmployer } from './unknown-employer.mjs';
@@ -348,6 +349,18 @@ export function releaseSiblingOwnedRoutes(mergedPayload, { base, remote, local }
  * @returns {{ payload: unknown, dropped: {url: string, owner: string}[], droppedHistorical: {slug: string, owner: string}[] }}
  */
 /**
+ * Remove reintroduced wrong route claims from attested postings after the merge.
+ * @param {unknown} payload
+ */
+export function repairAttestedPostingSlugs(payload) {
+  let changed = false;
+  for (const job of jobsFromPayload(payload, 'merged slice')) {
+    if (repairSourcePostingSlugOwnership(job)) changed = true;
+  }
+  return changed;
+}
+
+/**
  * Jobs of `payload` that the writer's base snapshot did not already publish.
  * A base URL is already published by this crawler from the writer's point of
  * view. Keep it even if the remote tree also contains another claimant: the
@@ -394,6 +407,12 @@ function main() {
   }
 
   const localPayload = readJson(localPath);
+  const repaired = repairAttestedPostingSlugs(localPayload);
+  const writeOutput = (payload, changed) => {
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    if (repaired || changed) fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+    else fs.copyFileSync(localPath, outputPath);
+  };
   const basePayload = readJson(basePath, { missing: true });
   const remotePayload = readJson(remotePath, { missing: true });
   const hasNewClaims = newClaims(localPayload, basePayload).length > 0;
@@ -406,8 +425,7 @@ function main() {
   // The optional verdict file tells the caller whether the result depended on
   // the ownership view (`consulted`) or only on base+local (`skipped`).
   if (!hasNewClaims && !hasHistoricalCandidates) {
-    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-    fs.copyFileSync(localPath, outputPath);
+    writeOutput(localPayload, false);
     if (verdictPath) fs.writeFileSync(verdictPath, 'skipped\n', 'utf8');
     process.stdout.write(JSON.stringify({ dropped: [] }));
     return;
@@ -422,14 +440,7 @@ function main() {
     remotePayload,
   );
 
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  if (dropped.length === 0 && droppedHistorical.length === 0) {
-    // Preserve the exact blob when the guard is a no-op. This avoids turning a
-    // formatting-only difference into a synthetic data change.
-    fs.copyFileSync(localPath, outputPath);
-  } else {
-    fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  }
+  writeOutput(payload, dropped.length > 0 || droppedHistorical.length > 0);
   process.stdout.write(JSON.stringify({
     dropped,
     ...(droppedHistorical.length > 0 ? { droppedHistorical } : {}),

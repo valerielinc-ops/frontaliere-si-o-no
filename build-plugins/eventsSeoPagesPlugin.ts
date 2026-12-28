@@ -25,7 +25,7 @@
  *     Aggregate pages expose an ItemList of event URLs,
  *     not partial nested Event objects.
  *   - BreadcrumbList + FAQPage JSON-LD, full hreflang (it/en/de/fr + x-default)
- *   - own future sitemap-eventi.xml and separate sitemap-eventi-storici.xml
+ *   - upcoming sitemap-eventi*.xml and separate sitemap-eventi-storici.xml
  *     (picked up automatically by sitemapAliasPlugin) — single un-sharded
  *     files; see the size-evaluation comment on buildSitemap
  *   - BFS reachability: inbound links injected into the /vivere-in-ticino/ and
@@ -43,6 +43,7 @@
  * Default-on. Escape hatch: SKIP_EVENTS_PAGES=1.
  */
 
+import { localeHomeUrl } from './shared/breadcrumbHome';
 import fs from 'node:fs';
 import { SLUG_TABLES } from '../services/routeSlugs.data';
 import { eventArchivePath } from '../services/eventsArchivePaths';
@@ -52,6 +53,8 @@ import type { Plugin } from 'vite';
 import { WriteCollector } from './batchWrite';
 import { shouldEmitLocale, EMIT_ALL_LOCALES } from './shared/localeEmitFilter';
 import { BASE_URL, BUILD_DATE_STAMP, buildCanonicalBridgePage, countHtmlBodyWords, MIN_INDEXABLE_WORDS } from './constants';
+import { TICINO_FESTIVAL_LANDINGS, type TicinoFestivalLanding } from './ticinoFestivalLandingsData';
+import { buildLocaleAlternateBlock } from './shared/localeAlternateBlock';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { CDN_ASSET_ORIGIN } from './shared/cdnAssetOffloadRx.mjs';
 import { adSlotHtml, endOfContentMultiplexHtml, eventsInfeedAdGridBlockHtml } from './lib/adSlotHtml';
@@ -65,6 +68,7 @@ import {
 } from './shared/titleSuffix';
 import { staticPagesFlushed } from './shared/buildSignals';
 import { inlineScriptJson } from './shared/inlineJsonScript';
+import { SITEMAP_SHARD_CAP } from '../scripts/lib/sitemap-limits.mjs';
 import { dedupeUrlsetXmlByLoc } from './shared/sitemapUrlsetDedupe';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
@@ -129,16 +133,20 @@ import { allEndedEvents, assignEventSlugsForHistory } from '../scripts/lib/event
 import { PRIVATE_EVENT_SOURCES, withoutPrivateEvents } from '../scripts/lib/private-event-sources.mjs';
 import { loadEphemeralEvents } from '../scripts/lib/private-event-snapshots.mjs';
 export { cleanEventText } from '../scripts/lib/events-utils.mjs';
-import { getCantonLabel, type CantonLocale } from '../services/cantonList';
+import { cityAtPhrase } from './shared/cityPhrases';
+import { CANTON_CODES, cantonPlacePhrase, getCantonLabel, type CantonLocale } from '../services/cantonList';
 import { imageObjectLd, type ImageObjectLd } from '../services/seo/imageObjectLd';
 import { differentiateH1FromTitle, osmEmbedSrc, CTA_PRIMARY_CLASS } from './shared/seoContentTokens';
-import { normalizeEventPeople, withoutAddressPeople } from '../scripts/lib/event-metadata.mjs';
+import { normalizeEventPeople, withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';
+import { isMinimalRewriteDescription } from '../scripts/lib/event-description-fallback.mjs';
 import { isDescriptionSupportedByEventFacts } from '../scripts/lib/event-description-policy.mjs';
+import { validateEventStructuredData } from '../scripts/lib/event-structured-data-validation.mjs';
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from '../scripts/lib/schema-org-values.mjs';
 import { assignEventImageAsset, prepareEventImageLibrary } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
 import { facebookEventOgJpegKey } from '../scripts/lib/facebook-event-og-image.mjs';
 import { hasCompleteGoogleEventData } from '../packages/articles/engine/shared/googleEventDataQuality.mjs';
 import { generatedImageAssetIdFromPath, LICENSED_PHOTO_PROVIDERS } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
+import { LIECHTENSTEIN_ABOVE_FLOOR, LIECHTENSTEIN_BELOW_FLOOR } from './liechtensteinBorderMunicipalityData';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from './shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from './shared/eventDetailNoindexTargetMarker.mjs';
 import { EVENT_SLUG_MIGRATION_BRIDGE_MARKER } from './shared/eventSlugMigrationMarker.mjs';
@@ -175,6 +183,7 @@ interface SiteEvent {
   region?: string;
   venue?: string;
   comune?: string;
+  placeName?: string;
   comuneMatch?: string;
   canton: string;
   url: string;
@@ -218,6 +227,8 @@ interface SiteEvent {
   sourceDescriptionHash?: string;
   /** True only when the assembler applied an exact, structurally valid rewrite-cache entry. */
   descriptionRewriteValidated?: boolean;
+  /** True only when a current-prompt rewrite verified its names against the matching source description. */
+  descriptionNamesVerified?: boolean;
   /** Routes emitted by an earlier crawl/build for this stable event id. */
   previousRoutes?: Array<{ canton?: string; comune?: string; slug: string }>;
   // OpenAgenda (Licence Ouverte 2.0): the agenda the record was read from and
@@ -572,7 +583,12 @@ function eventVenue(event: SiteEvent): string {
 }
 
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'] as const;
-const SITEMAP_NAME = 'sitemap-eventi.xml';
+const SWISS_CANTON_CODES: ReadonlySet<string> = new Set(CANTON_CODES);
+const LIECHTENSTEIN_LOCALITIES: ReadonlySet<string> = new Set(
+  [...LIECHTENSTEIN_ABOVE_FLOOR, ...LIECHTENSTEIN_BELOW_FLOOR].map(({ name }) => normalizeText(name)),
+);
+const EVENT_SITEMAP_STEM = 'sitemap-eventi';
+const BORDER_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'VS']);
 const HISTORICAL_SITEMAP_NAME = 'sitemap-eventi-storici.xml';
 const SOURCE = EVENT_SOURCES['tio-agenda'];
 
@@ -1455,6 +1471,46 @@ export function categoryLabel(category: string | undefined, locale: Locale): str
   return category.charAt(0).toUpperCase() + category.slice(1);
 }
 
+// Exact labels from the source feeds, resolved only on detail pages so the
+// agenda and municipality cards retain their existing taxonomy.
+const DETAIL_CATEGORY_GROUPS: Record<string, string[]> = {
+  musica: [
+    'Altri musica', 'Concert', 'Musica chorale', 'Canzone', 'Banda di ottoni', 'Soul', 'A cappella',
+    'Gospel', 'Rap', 'Canzonetta', 'Chanson / Musette', "Rock’n’Roll", 'Hardrock', 'Country', 'Funk',
+    'Arte vocale', "Musica per piano / organo", 'Musica da Camera', 'Brass Band', 'Big Band', "R’n’B",
+    'Punk', 'Opera', 'African Music', 'Electro',
+  ],
+  musei: ['Visita guidata ulteriore museo', 'Oltre museo / monumento'],
+  arte: [
+    'Exposition', 'Altra esposizione (importata)', 'Pittura / Disegno', 'Architettura / Design',
+    'Altra arte', 'Artigianato', 'Artigianato / Cucito', 'Foto', 'Creatività',
+  ],
+  teatro: ['Spectacle - Théâtre', 'Cabaret', 'Show', 'Genere drammativo', 'Commedia', 'Altro teatro'],
+  cinema: ['Projection', 'Proiezione cinematografica'],
+  conferenze: [
+    'Conférence - Rencontre', 'Informatica per i amatori', 'Lezione', 'Altri corsi', 'Informatica / Internet',
+    'Lettura', 'Lezione / Workshop', 'Favola / Storie', 'Storia', "Riunione d’informazione", 'Astronomia',
+    'Domande di società', 'Salute / Medicina', 'Natura / Ambiente', 'Altre parola / letteratura',
+    'Altra conoscenza / ambiente', 'Libro / Letterature',
+  ],
+  feste: ['Animation', 'Divertimento popolare', 'Altri party', 'Après-Ski', 'Open Air', 'Cibo con divertimento'],
+  sport: ['Escursione', 'Basket'],
+  appuntamenti: [
+    'Atelier', 'Visite commentée', 'Danse', 'Giochi da tavolo', 'Danza te stesso', 'Bricolage',
+    "Altre offerte di Giochi / sport d’immaginazione", 'Avvento / Natale', 'Visita guidata della città',
+    'Fiera commerciale', 'Avvento / Babbo Natale / Natale', 'Stili di danza di più', 'Lotto', 'Mercato',
+    'Oltre tour / visite turistiche',
+  ],
+  sociale: [
+    'Comunione', 'Servizio evangelico riformato', 'Altre società', 'Sostegno per i genitori',
+    'Incontro dei giovani', 'Servizio catolica romana', 'Aiuto volontari',
+    'Assistanza nella vita quotidiana', 'Meeting / Assemblea', 'Altra vita sociale',
+  ],
+};
+const detailCategoryKey = (category: string) => normalizeText(category).replace(/’/g, "'");
+const DETAIL_CATEGORY_KEYS = new Map(Object.entries(DETAIL_CATEGORY_GROUPS).flatMap(([key, labels]) =>
+  labels.map((label) => [detailCategoryKey(label), key] as const)));
+
 type CategoryTone = 'accent' | 'info' | 'success' | 'warning' | 'neutral';
 
 /** Emoji + color tone per category — decorative only, drives the card media
@@ -1681,8 +1737,21 @@ function localizedEventDateRange(
   }).formatRange(start, end);
 }
 
-function humanDateRange(startIso: string, endIso: string | undefined, locale: Locale): string {
-  if (!endIso || endIso.trim() === startIso.trim()) return humanDate(startIso, locale);
+const detailDateFormats = new Map<Locale, Intl.DateTimeFormat>();
+
+function humanDateRange(startIso: string, endIso: string | undefined, locale: Locale, includeYear = false): string {
+  if (!endIso || endIso.trim() === startIso.trim()) {
+    const date = includeYear ? dateAtUtcNoon(startIso) : null;
+    if (!date) return humanDate(startIso, locale);
+    let formatter = detailDateFormats.get(locale);
+    if (!formatter) {
+      formatter = new Intl.DateTimeFormat(INTL_LANG[locale], {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+      });
+      detailDateFormats.set(locale, formatter);
+    }
+    return formatter.format(date);
+  }
   return localizedEventDateRange(startIso, endIso, locale, {
     weekday: 'short',
     day: 'numeric',
@@ -1783,38 +1852,51 @@ export function zurichOffset(isoDate: string): string {
  *
  * A validated rewrite is used only while its facts still agree with the
  * structured event record. Unknown location, price and organizer facts stay
- * absent. Google Event markup requires a source-backed performer so pages
- * without one do not create Search Console's missing-performer issue. Markup
- * is also reserved for one specific occurrence; recurring listings do not
- * describe a single event page.
+ * absent. Markup is reserved for one specific occurrence; recurring listings
+ * do not describe a single event page.
  */
-export function eventLd(event: SiteEvent, locale: Locale, canonicalUrl?: string): Record<string, unknown> | null {
+export function eventLd(
+  event: SiteEvent,
+  locale: Locale,
+  canonicalUrl?: string,
+  options: { e7Future?: boolean } = {},
+): Record<string, unknown> | null {
+  const e7Future = options.e7Future === true;
   if (event.recurring === true) return null;
 
   // Real location only (#3508): nationwide sources (guidle, myswitzerland)
   // can ship events with an unresolved canton (''). Never stamp Ticino/TI
   // on those — addressLocality falls back to the crawled venue (a town
   // name for those sources) and addressRegion is omitted when unknown.
-  const cantonName = event.canton ? getCantonLabel(event.canton, locale as CantonLocale) : '';
+  const rawCantonCode = cleanRenderableEventText(event.canton).toUpperCase();
+  const cantonCode = SWISS_CANTON_CODES.has(rawCantonCode) ? rawCantonCode : '';
+  const cantonName = e7Future
+    ? cantonCode ? getCantonLabel(cantonCode, locale as CantonLocale) : ''
+    : event.canton ? getCantonLabel(event.canton, locale as CantonLocale) : '';
   const addressLocality = cleanRenderableEventText(event.address?.locality);
   const addressStreet = cleanRenderableEventText(event.address?.street);
   const addressPostalCode = cleanRenderableEventText(event.address?.postalCode);
   const addressRegion = cleanRenderableEventText(event.address?.region);
   const comune = cleanRenderableEventText(event.comune);
+  const placeName = cleanRenderableEventText(event.placeName);
   // A municipality is a valid representative location when the event has no
   // more specific venue. A canton or country is not a venue/locality.
-  const locality = addressLocality || comune;
+  const locality = addressLocality || comune || (e7Future ? placeName : '');
   const venueName = cleanRenderableEventText(event.venue) || locality;
   const title = localizedTitle(event, locale);
   const startDate = cleanRenderableEventText(event.startDate);
   const hasLocationAddress = Boolean(locality || addressStreet || addressPostalCode);
-  if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !venueName || !hasLocationAddress) return null;
+  if (!title || (e7Future && (isNonPublicEventTitle(event.title) || isNonPublicEventTitle(title)))
+    || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !venueName || !hasLocationAddress) return null;
 
   const offset = zurichOffset(event.startDate);
   const startIso = event.startTime ? `${event.startDate}T${event.startTime}:00${offset}` : event.startDate;
-  // The source model has no endTime. Keep the end date-only rather than
-  // inventing an end instant from startTime, including for same-day events.
-  const endIso = event.endDate;
+  // The source model has no endTime. A date-only same-day end would compare
+  // as midnight before a known start time, so omit that optional end date
+  // rather than inventing an end instant. Archived markup keeps its old form.
+  const endIso = !e7Future || !event.startTime || event.endDate !== event.startDate
+    ? event.endDate
+    : undefined;
   const cat = categoryLabel(event.category, locale);
   const when = humanDateRange(event.startDate, event.endDate, locale);
   const factualDescription = `${title} — ${cat} ${COPY[locale].at} ${venueName}${locality && venueName !== locality ? ` (${locality}${cantonName ? `, ${cantonName}` : ''})` : ''}, ${when}`
@@ -1823,14 +1905,19 @@ export function eventLd(event: SiteEvent, locale: Locale, canonicalUrl?: string)
     ? localizedDescription(event, locale)?.trim()
     : undefined;
   const description = rewriteDescription && rewriteDescription.length >= 30
+    && (!e7Future || !isMinimalRewriteDescription(rewriteDescription))
     ? rewriteDescription
     : factualDescription;
+  const addressCountry = e7Future
+    ? cantonCode ? 'CH' : LIECHTENSTEIN_LOCALITIES.has(normalizeText(locality)) ? 'LI' : undefined
+    : 'CH';
   const sourceUrl = eventSourceUrl(event.url, event);
   const eventSource = eventSourceRecord(event.sourceKey);
-  const eventWithPeople = withoutAddressPeople({ ...event, title, venue: venueName }, eventSource) as SiteEvent;
+  const peopleCanton = (event.canton || UNRESOLVED_CANTON_KEY).toUpperCase();
+  const eventWithPeople = withoutPlaceholderEventPeople({ ...event, title, venue: venueName }, eventSource,
+    LOCALES.map((language) => cantonDisplayLabel(peopleCanton, language))) as SiteEvent;
   const organizer = normalizeEventPeople(eventWithPeople.organizer, sourceUrl, event.url);
   const performer = normalizeEventPeople(eventWithPeople.performer, sourceUrl, event.url);
-  if (!performer) return null;
   const eventImage = mirroredEventImageObject(event) ?? catalogImageObjectLd(event.category, locale);
   const confidentPrice = hasConfidentPrice(event.price);
   const confidentlyFree = confidentPrice && (
@@ -1884,8 +1971,10 @@ export function eventLd(event: SiteEvent, locale: Locale, canonicalUrl?: string)
         ...(addressStreet ? { streetAddress: addressStreet } : {}),
         ...(addressPostalCode ? { postalCode: addressPostalCode } : {}),
         ...(locality ? { addressLocality: locality } : {}),
-        ...(addressRegion || event.canton ? { addressRegion: addressRegion || event.canton } : {}),
-        addressCountry: 'CH',
+        ...(addressRegion || (e7Future ? cantonCode : event.canton)
+          ? { addressRegion: addressRegion || (e7Future ? cantonCode : event.canton) }
+          : {}),
+        ...(addressCountry ? { addressCountry } : {}),
       },
       ...(event.geo
         ? { geo: { '@type': 'GeoCoordinates', latitude: event.geo.lat, longitude: event.geo.lng } }
@@ -2659,6 +2748,88 @@ function renderHubLadderIndex(locale: Locale, canton: string, ladders: LadderBuc
     </section>`;
 }
 
+const FESTIVAL_COPY = {
+  it: {
+    heading: 'Feste e tradizioni del Ticino',
+    datePending: 'Le date per il 2027 non sono ancora note.',
+    officialSource: 'Informazioni ufficiali',
+    breadcrumb: 'Percorso di navigazione',
+  },
+  de: {
+    heading: 'Feste und Traditionen im Tessin',
+    datePending: 'Die Termine für 2027 stehen noch aus.',
+    officialSource: 'Offizielle Informationen',
+    breadcrumb: 'Brotkrümelnavigation',
+  },
+  fr: {
+    heading: 'Fêtes et traditions du Tessin',
+    datePending: 'Les dates de 2027 restent à annoncer.',
+    officialSource: 'Informations officielles',
+    breadcrumb: 'Fil d’Ariane',
+  },
+  en: {
+    heading: 'Festivals and traditions in Ticino',
+    datePending: 'The 2027 dates are still to be announced.',
+    officialSource: 'Official information',
+    breadcrumb: 'Breadcrumb',
+  },
+} satisfies Record<Locale, { heading: string; datePending: string; officialSource: string; breadcrumb: string }>;
+
+export function ticinoFestivalPath(locale: Locale, festival: TicinoFestivalLanding): string {
+  return `${pathFor(locale, 'TI')}${festival.copy[locale].slug}/`;
+}
+
+function renderTicinoFestivalLinks(locale: Locale): string {
+  const items = TICINO_FESTIVAL_LANDINGS.map((festival) =>
+    `<li><a class="block rounded-md border border-edge bg-surface px-4 py-3 text-link hover:text-link-hover" href="${ticinoFestivalPath(locale, festival)}">${esc(festival.copy[locale].title)}</a></li>`,
+  );
+  return `<section class="mt-8">
+    <h2 class="font-display text-2xl font-bold text-heading">${FESTIVAL_COPY[locale].heading}</h2>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">${items.join('')}</ul>
+  </section>`;
+}
+
+export function renderTicinoFestivalPage(locale: Locale, festival: TicinoFestivalLanding, distDir: string) {
+  const { title, description, paragraphs } = festival.copy[locale];
+  const { datePending, officialSource, breadcrumb } = FESTIVAL_COPY[locale];
+  const urlPath = ticinoFestivalPath(locale, festival);
+  const canonicalUrl = BASE_URL + urlPath;
+  const cantonPath = pathFor(locale, 'TI');
+  const cantonLabel = copyFor('TI', locale).hubLabel;
+  const date = festival.confirmedDates?.[locale] ?? datePending;
+  const editorialHtml = paragraphs.map((paragraph) => `<p class="mt-4">${esc(paragraph)}</p>`).join('');
+  const wordCount = countHtmlBodyWords(editorialHtml);
+  if (wordCount < MIN_INDEXABLE_WORDS) throw new Error(`Festival landing lacks editorial content: ${urlPath}`);
+
+  const bodyHtml = `<div class="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
+    <nav class="mb-4 text-sm text-muted" aria-label="${breadcrumb}">
+      <a class="text-link hover:text-link-hover" href="${cantonPath}">${esc(cantonLabel)}</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span aria-current="page">${esc(title)}</span>
+    </nav>
+    <header class="rounded-lg border border-edge bg-surface p-5 sm:p-8">
+      <h1 class="font-display text-3xl font-bold text-heading sm:text-4xl">${esc(title)}</h1>
+      <p class="mt-3 text-body">${esc(description)}</p>
+      <p class="mt-4 font-semibold text-heading">${esc(date)}</p>
+      <a class="mt-2 inline-flex items-center py-2 text-link underline hover:text-link-hover" href="${esc(festival.source)}">${officialSource}</a>
+    </header>
+    <div class="mt-6 max-w-3xl leading-7 text-body">${editorialHtml}</div>
+  </div>`;
+
+  const html = buildSeoPageHtml({
+    locale, title, description, canonicalUrl, bodyHtml, distDir,
+    robots: 'index,follow',
+    ogLocale: LOCALE_OG[locale],
+    includeTwitterCard: true,
+    hreflangHtml: buildLocaleAlternateBlock({
+      eligibleLocales: LOCALES,
+      hrefFor: (alternate) => BASE_URL + ticinoFestivalPath(alternate, festival),
+    }),
+    hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
+  });
+  return { urlPath, html, wordCount };
+}
+
 export function renderHubPage(params: {
   locale: Locale;
   canton: string;
@@ -2765,6 +2936,8 @@ export function renderHubPage(params: {
 
     ${renderDigestNav(locale, canton)}
 
+    ${canton === 'TI' ? renderTicinoFestivalLinks(locale) : ''}
+
     <section class="mt-8 ev-featured">
       <h2 class="font-display text-2xl font-bold text-heading">${esc(copy.upcoming)}</h2>
       <div class="mt-4">${renderEventList(upcoming, locale, detailHref, { infeedAd: true })}</div>
@@ -2806,7 +2979,7 @@ export function renderHubPage(params: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: NATIONAL_COPY[locale].breadcrumbLabel, item: `${BASE_URL}${nationalIndexPath(locale)}` },
       { '@type': 'ListItem', position: 3, name: copy.hubLabel, item: canonicalUrl },
     ],
@@ -2946,7 +3119,7 @@ export function renderEventsIndexPage(params: {
   const breadcrumbLd = inlineScriptJson({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` }, { '@type': 'ListItem', position: 2, name: copy.breadcrumbLabel, item: canonicalUrl }],
+    itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) }, { '@type': 'ListItem', position: 2, name: copy.breadcrumbLabel, item: canonicalUrl }],
   });
   const faqLd = inlineScriptJson({
     '@context': 'https://schema.org',
@@ -3065,7 +3238,7 @@ export function renderHistoricalEventsArchivePage(params: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: HOME_LABEL[locale], item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: HOME_LABEL[locale], item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: parentLabel, item: `${BASE_URL}${parentPath}` },
       { '@type': 'ListItem', position: 3, name: scopedTitle, item: canonicalUrl },
     ],
@@ -3187,7 +3360,7 @@ export function renderComunePage(params: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: NATIONAL_COPY[locale].breadcrumbLabel, item: `${BASE_URL}${nationalIndexPath(locale)}` },
       { '@type': 'ListItem', position: 3, name: copy.hubLabel, item: `${BASE_URL}${pathFor(locale, canton)}` },
       { '@type': 'ListItem', position: 4, name: comune, item: canonicalUrl },
@@ -3452,7 +3625,7 @@ export function renderOtherEventsPage(params: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: NATIONAL_COPY[locale].breadcrumbLabel, item: `${BASE_URL}${nationalIndexPath(locale)}` },
       { '@type': 'ListItem', position: 3, name: copy.hubLabel, item: `${BASE_URL}${pathFor(locale, canton)}` },
       { '@type': 'ListItem', position: 4, name: oeCopy.breadcrumbLabel, item: canonicalUrl },
@@ -3583,7 +3756,7 @@ export function renderOverflowLadderPage(params: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: NATIONAL_COPY[locale].breadcrumbLabel, item: `${BASE_URL}${nationalIndexPath(locale)}` },
       { '@type': 'ListItem', position: 3, name: copy.hubLabel, item: `${BASE_URL}${pathFor(locale, canton)}` },
       { '@type': 'ListItem', position: 4, name: label, item: `${BASE_URL}${basePath}` },
@@ -3974,7 +4147,7 @@ const DETAIL_COPY: Record<Locale, DetailCopy> = {
     officialSite: 'Sito ufficiale dell’evento',
     aboutTitle: 'Informazioni sull’evento',
     about: (t, c, w, cat, venue) =>
-      `${t} è un evento di tipo ${cat} in programma ${w} a ${c}${venue ? ` – ${venue}` : ''}, in Ticino. In questa pagina trovi le informazioni essenziali — data, orario e luogo — raccolte dall’agenda del territorio. Per i dettagli completi, l’eventuale biglietteria e gli aggiornamenti dell’ultimo minuto, fai riferimento al sito ufficiale dell’evento.`,
+      `${t}${cat ? ` è un evento di tipo ${cat}` : ' è'} in programma ${w} a ${c}${venue ? ` – ${venue}` : ''}, in Ticino. In questa pagina trovi le informazioni essenziali — data, orario e luogo — raccolte dall’agenda del territorio. Per i dettagli completi, l’eventuale biglietteria e gli aggiornamenti dell’ultimo minuto, fai riferimento al sito ufficiale dell’evento.`,
     practicalTitle: 'Informazioni pratiche',
     practical: (c) =>
       `${c} è raggiungibile in auto e con i trasporti pubblici ticinesi. Pianifica l’arrivo con un po’ di anticipo, soprattutto per gli eventi serali e di fine settimana. Verifica sempre eventuali variazioni sul sito ufficiale prima di metterti in viaggio.`,
@@ -4004,7 +4177,7 @@ const DETAIL_COPY: Record<Locale, DetailCopy> = {
     officialSite: 'Event’s official website',
     aboutTitle: 'About this event',
     about: (t, c, w, cat, venue) =>
-      `${t} is a ${cat} event taking place ${w} in ${c}${venue ? ` – ${venue}` : ''}, Ticino. This page gathers the essentials — date, time and venue — collected from the local agenda. For full details, ticketing and last-minute updates, refer to the event’s official website.`,
+      `${t}${cat ? ` is a ${cat} event taking place` : ' takes place'} ${w} in ${c}${venue ? ` – ${venue}` : ''}, Ticino. This page gathers the essentials — date, time and venue — collected from the local agenda. For full details, ticketing and last-minute updates, refer to the event’s official website.`,
     practicalTitle: 'Practical information',
     practical: (c) =>
       `${c} is reachable by car and by Ticino public transport. Plan to arrive a little early, especially for evening and weekend events, and always check for changes on the official site before setting off.`,
@@ -4034,7 +4207,7 @@ const DETAIL_COPY: Record<Locale, DetailCopy> = {
     officialSite: 'Offizielle Website der Veranstaltung',
     aboutTitle: 'Über diese Veranstaltung',
     about: (t, c, w, cat, venue) =>
-      `${t} ist eine ${cat}-Veranstaltung am ${w} in ${c}${venue ? ` – ${venue}` : ''}, Tessin. Diese Seite fasst das Wesentliche zusammen — Datum, Uhrzeit und Ort — aus der regionalen Agenda. Für vollständige Details, Tickets und kurzfristige Änderungen konsultieren Sie die offizielle Website der Veranstaltung.`,
+      `${t}${cat ? ` ist eine ${cat}-Veranstaltung am ` : ' findet statt am '}${w} in ${c}${venue ? ` – ${venue}` : ''}, Tessin. Diese Seite fasst das Wesentliche zusammen — Datum, Uhrzeit und Ort — aus der regionalen Agenda. Für vollständige Details, Tickets und kurzfristige Änderungen konsultieren Sie die offizielle Website der Veranstaltung.`,
     practicalTitle: 'Praktische Informationen',
     practical: (c) =>
       `${c} ist mit dem Auto und mit dem Tessiner öffentlichen Verkehr erreichbar. Planen Sie etwas Vorlauf ein, besonders bei Abend- und Wochenendveranstaltungen, und prüfen Sie vor der Abreise mögliche Änderungen auf der offiziellen Website.`,
@@ -4064,7 +4237,7 @@ const DETAIL_COPY: Record<Locale, DetailCopy> = {
     officialSite: 'Site officiel de l’événement',
     aboutTitle: 'À propos de cet événement',
     about: (t, c, w, cat, venue) =>
-      `${t} est un événement de type ${cat} prévu ${w} à ${c}${venue ? ` – ${venue}` : ''}, au Tessin. Cette page rassemble l’essentiel — date, heure et lieu — à partir de l’agenda régional. Pour tous les détails, la billetterie et les mises à jour de dernière minute, référez-vous au site officiel de l’événement.`,
+      `${t}${cat ? ` est un événement de type ${cat} prévu` : ' est prévu'} ${w} à ${c}${venue ? ` – ${venue}` : ''}, au Tessin. Cette page rassemble l’essentiel — date, heure et lieu — à partir de l’agenda régional. Pour tous les détails, la billetterie et les mises à jour de dernière minute, référez-vous au site officiel de l’événement.`,
     practicalTitle: 'Informations pratiques',
     practical: (c) =>
       `${c} est accessible en voiture et par les transports publics tessinois. Prévoyez d’arriver un peu en avance, surtout pour les événements en soirée et le week-end, et vérifiez toujours les changements sur le site officiel avant de partir.`,
@@ -4113,11 +4286,7 @@ function detailCopyFor(canton: string, locale: Locale): DetailCopy {
       locale === 'de',
       disambiguator,
     ),
-    metaDesc: (t: string, c: string, w: string) => sub(base.metaDesc(t, c, w)),
-    lede: (w: string, ti: string, v: string, c: string) => sub(base.lede(w, ti, v, c)),
-    about: (t: string, c: string, w: string, cat: string, venue?: string) => sub(base.about(t, c, w, cat, venue)),
-    practical: (c: string) => sub(base.practical(c)),
-    faqA1: (c: string, w: string) => sub(base.faqA1(c, w)),
+
   };
   detailCopyCache.set(cacheKey, out);
   return out;
@@ -4378,11 +4547,11 @@ function addressLine(event: SiteEvent, dc: DetailCopy): string {
  * OpenStreetMap iframe only when the event has real coordinates — never a
  * fabricated pin from a text search. Google Maps is never embedded (same
  * outbound-link policy as `osmLink`). */
-function renderLocationCard(event: SiteEvent, comune: string, dc: DetailCopy, map: { href: string; place: string }): string {
+function renderLocationCard(event: SiteEvent, comune: string, dc: DetailCopy, map: { href: string; place: string }, displayPlace?: string): string {
   const street = cleanRenderableEventText(event.address?.street);
   const postalCode = cleanRenderableEventText(event.address?.postalCode);
   const addressText = street || postalCode ? [street, postalCode].filter(Boolean).join(', ') : '';
-  const venueOrComune = eventVenue(event) || cleanRenderableEventText(comune);
+  const venueOrComune = displayPlace || eventVenue(event) || cleanRenderableEventText(comune);
   const embed = event.geo
     ? `<div class="ev-locmap"><iframe src="${esc(osmEmbedSrc(event.geo.lat, event.geo.lng))}" width="100%" height="100%" style="border:0;display:block;width:100%;height:100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${esc(dc.mapLinkLabel(map.place))}" aria-label="${esc(dc.mapLinkLabel(map.place))}"></iframe></div>`
     : '';
@@ -4400,7 +4569,7 @@ function renderEventHero(event: SiteEvent, locale: Locale, title: string, catego
   const hasEventImage = hasPublishedEventImage(event);
   const generated = isGeneratedEventImage(event);
   const imageSrc = hasEventImage ? event.imageUrl! : catalogImagePath(event.category);
-  const imageAlt = generated ? `${title} — ${generatedImageLabel}` : hasEventImage ? title : category;
+  const imageAlt = generated ? `${title} — ${generatedImageLabel}` : hasEventImage ? title : category || title;
   const venueOrPlace = eventVenue(event) || place;
   const eventMeta = `${when}${event.startTime ? ` · ${event.startTime}` : ''} · ${venueOrPlace}`;
   const foreground = `<img class="ev-heroimg" src="${esc(imageSrc)}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" alt="${esc(imageAlt)}">`;
@@ -4411,7 +4580,7 @@ function renderEventHero(event: SiteEvent, locale: Locale, title: string, catego
         ${foreground}
       </div>
       <figcaption class="ev-hero-caption">
-        <span class="ev-hero-caption-kicker">${esc(category)}</span>
+        ${category ? `<span class="ev-hero-caption-kicker">${esc(category)}</span>` : ''}
         <span>${esc(eventMeta)}</span>
         ${generated ? `<span class="ev-hero-image-note">${esc(generatedImageLabel)}</span>` : ''}
         ${renderLicensedEventImageCredit(event, locale)}
@@ -4430,12 +4599,72 @@ function renderEventProgramme(event: SiteEvent, locale: Locale): string {
   return `<p class="ev-p" data-event-programme><strong>${esc(PROGRAMME_LABEL[locale])}:</strong> ${esc(text)} <a class="ev-lnk" href="${esc(event.programmeSourceUrl)}" rel="noopener" target="_blank">${esc(source)}</a></p>`;
 }
 
+function nonTicinoDetailText(locale: Locale, title: string, when: string, time: string, place: string, location: string, category: string) {
+  const at = location ? ` ${location}` : '';
+  const lede = place ? `${when}${time} — ${place}.` : `${when}${time}.`;
+  const kind = category ? {
+    it: ` è un evento di tipo ${category} in programma`,
+    en: ` is a ${category} event scheduled for`,
+    de: ` – Kategorie ${category} – findet statt am`,
+    fr: ` est un événement de type ${category} prévu`,
+  }[locale] : { it: ' è in programma', en: ' is scheduled for', de: ' findet statt am', fr: ' est prévu le' }[locale];
+  return {
+    lede,
+    ...({
+      it: {
+        metaDesc: `${title}: ${when}${at}. Consulta il sito ufficiale per date e dettagli aggiornati.`,
+        about: `${title}${kind} ${when}${at}. Qui trovi le informazioni sull’appuntamento raccolte dall’agenda del territorio, con la data, il luogo e l’orario quando pubblicato. Per i dettagli completi, l’eventuale biglietteria e gli aggiornamenti dell’ultimo minuto, fai riferimento al sito ufficiale dell’evento.`,
+        practical: `Prima di partire${at ? ` per l’appuntamento${at}` : ''}, controlla l’indirizzo della sede e l’orario indicato dall’organizzatore. Per gli eventi serali o nel fine settimana, verifica anche gli orari del viaggio di ritorno. Il sito ufficiale segnala eventuali variazioni.`,
+        faq: `L’evento è in programma ${when}${at}. Controlla data e orario aggiornati sul sito ufficiale.`,
+      },
+      en: {
+        metaDesc: `${title}: ${when}${at}. Check the official event website for current dates and details.`,
+        about: `${title}${kind} ${when}${at}. This page brings together the date, venue and start time when published by the local agenda. For full details, any ticketing arrangements and last-minute updates, visit the event’s official website before you set off.`,
+        practical: `Check the venue address and the organiser’s schedule before travelling${at}. If you are attending an evening or weekend event, check your return journey as well. The official website has information about any changes to the programme.`,
+        faq: `The event takes place ${when}${at}. Check the current date and time on the official website.`,
+      },
+      de: {
+        metaDesc: `${title}: ${when}${at}. Aktuelle Termine und Details stehen auf der offiziellen Veranstaltungsseite.`,
+        about: `${title}${kind} ${when}${at}. Diese Seite bündelt die Angaben aus dem regionalen Veranstaltungskalender, darunter Datum, Veranstaltungsort und die veröffentlichte Uhrzeit. Ausführliche Informationen, Hinweise zu Tickets und kurzfristige Änderungen finden Sie auf der offiziellen Seite der Veranstaltung.`,
+        practical: `Prüfen Sie vor der Anreise${at} die Adresse und die Angaben zur Uhrzeit. Bei Veranstaltungen am Abend oder am Wochenende lohnt es sich auch, den Rückweg zu planen. Kurzfristige Programmänderungen finden Sie auf der offiziellen Veranstaltungsseite.`,
+        faq: `Die Veranstaltung findet am ${when}${at} statt. Prüfen Sie Datum und Uhrzeit auf der offiziellen Website.`,
+      },
+      fr: {
+        metaDesc: `${title} : ${when}${at}. Consultez le site officiel pour les dates et les détails à jour.`,
+        about: `${title}${kind} ${when}${at}. Cette page réunit les informations de l’agenda local, dont la date, le lieu et l’heure de début lorsqu’elle est publiée. Pour les détails, la billetterie éventuelle et les changements de dernière minute, consultez le site officiel de l’événement.`,
+        practical: `Avant votre déplacement${at}, vérifiez l’adresse du lieu et l’horaire indiqué. Pour une sortie en soirée ou le week-end, pensez aussi à vérifier les horaires du retour. Le site officiel de l’événement indique les éventuels changements de programme.`,
+        faq: `L’événement a lieu ${when}${at}. Vérifiez la date et l’heure sur le site officiel.`,
+      },
+    })[locale],
+  };
+}
+
+function detailPlace(...parts: string[]): string {
+  const normalized = (part: string) => ` ${normalizeText(part).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+  const result: string[] = [];
+  for (const part of parts) {
+    if (part && !result.some((previous) => normalized(previous).includes(normalized(part)))) result.push(part);
+  }
+  return result.join(', ');
+}
+
+function sortRelatedEvents(events: SiteEvent[]): SiteEvent[] {
+  return [...events].sort((a, b) => a.startDate.localeCompare(b.startDate) || a.id.localeCompare(b.id));
+}
+
+export function relatedEvents(events: SiteEvent[], position: number): SiteEvent[] {
+  if (position < 0) return events.slice(0, 10);
+  const following = events.slice(position + 1, position + 11);
+  return following.concat(events.slice(0, Math.min(position, 10 - following.length)));
+}
+
 export function renderEventDetailPage(params: {
   locale: Locale;
   event: SiteEvent;
   comune: string;
   eventSlug: string;
   sameComuneEvents: SiteEvent[];
+  relatedPosition?: number;
   dateStamp: string;
   distDir: string;
   detailHref: DetailHref;
@@ -4457,6 +4686,7 @@ export function renderEventDetailPage(params: {
     comune,
     eventSlug,
     sameComuneEvents,
+    relatedPosition,
     dateStamp,
     distDir,
     detailHref,
@@ -4473,31 +4703,57 @@ export function renderEventDetailPage(params: {
   const canonicalPath = pathForEventDetail(locale, comune, eventSlug, canton);
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
   const comunePath = pathFor(locale, canton, comune);
-  // Comune-less events (`comune === OTHER_EVENTS_COMUNE_KEY`, see
-  // scripts/lib/events-utils.mjs) still ROUTE through the sentinel
-  // (OTHER_EVENTS_SEGMENT, via pathFor/pathForEventDetail above), but every
-  // user-visible string below must show an honest label — the canton's
-  // display name — never the raw internal sentinel string.
-  const displayComune = comune === OTHER_EVENTS_COMUNE_KEY
-    ? cantonDisplayLabel(canton, locale)
-    : cleanRenderableEventText(comune) || cantonDisplayLabel(canton, locale);
+  const routeLabel = eventDetailDisplayComune(event, comune, locale);
+  const cantonLabel = cantonDisplayLabel(canton, locale);
+  const locality = (comune === OTHER_EVENTS_COMUNE_KEY ? '' : cleanRenderableEventText(comune))
+    || cleanRenderableEventText(event.placeName) || cleanRenderableEventText(event.address?.locality);
+  const displayComune = locality || cantonLabel;
   const venue = eventVenue(event);
-  const when = humanDateRange(event.startDate, event.endDate, locale);
+  const sameLocalityAsCanton = !!locality && LOCALES.some((language) =>
+    normalizeText(locality) === normalizeText(cantonDisplayLabel(canton, language)));
+  const distinctCanton = canton !== UNRESOLVED_CANTON_KEY && !sameLocalityAsCanton ? cantonLabel : '';
+  const place = detailPlace(venue, locality, distinctCanton);
+  const localityPhrase = locality ? cityAtPhrase(locality, locale) : '';
+  const cantonPhrase = distinctCanton ? cantonPlacePhrase(distinctCanton, locale) : '';
+  const locationPhrase = [localityPhrase, cantonPhrase].filter(Boolean).join(', ');
+  const navigationPlace = comune === OTHER_EVENTS_COMUNE_KEY ? cantonLabel : displayComune;
+  const navigationPhrase = comune === OTHER_EVENTS_COMUNE_KEY
+    ? canton === UNRESOLVED_CANTON_KEY ? '' : cantonPlacePhrase(cantonLabel, locale)
+    : cityAtPhrase(navigationPlace, locale);
+  const navigationSuffix = navigationPhrase ? ` ${navigationPhrase}` : '';
+  const navigationCopy = {
+    it: ['Tutti gli eventi', 'Altri eventi', 'Dove trovo gli altri eventi?', 'Il calendario a cui rimanda questa pagina raccoglie gli altri appuntamenti della zona.'],
+    en: ['All events', 'More events', 'Where can I find other events?', 'Follow the link to the calendar for other events in the area.'],
+    de: ['Alle Veranstaltungen', 'Weitere Veranstaltungen', 'Wo finde ich weitere Veranstaltungen?', 'Im verlinkten Kalender finden Sie weitere Veranstaltungen aus der Umgebung.'],
+    fr: ['Tous les événements', 'Autres événements', 'Où trouver d’autres événements ?', 'Le lien vers l’agenda permet de consulter les autres événements dans la région.'],
+  }[locale];
+  const allEventsLabel = canton === 'TI' ? dc.allInComune(navigationPlace) : navigationCopy[0] + navigationSuffix;
+  const moreEventsLabel = canton === 'TI' ? dc.moreTitle(displayComune) : navigationCopy[1] + navigationSuffix;
+  const faqQ2 = canton === 'TI' ? dc.faqQ2(navigationPlace) : navigationCopy[2];
+  const faqA2 = canton === 'TI' ? dc.faqA2(navigationPlace) : navigationCopy[3];
+  const when = humanDateRange(event.startDate, event.endDate, locale, true);
   const dateToken = eventDateToken(event.startDate, event.endDate, locale);
   const heading = eventDetailHeading(title, dateToken, displayComune);
   const time = event.startTime ? ` · ${esc(event.startTime)}` : '';
-  const cat = categoryLabel(event.category, locale);
-  // Was 6 — raised alongside the hub/digest list caps above (same
-  // audit:max-bfs-depth orphan-tail fix): more sibling cross-links per
-  // detail page means more paths into the date-sorted tail.
-  const others = sameComuneEvents.filter((e) => e.id !== event.id).slice(0, 10);
-  const map = osmLink(event, displayComune);
+  const normalizedCategory = normalizeCategoryKey(event.category)
+    ?? DETAIL_CATEGORY_KEYS.get(detailCategoryKey(event.category ?? ''));
+  const generic = !event.category?.trim() || normalizedCategory === 'altro'
+    || ['altri eventi', 'eventi', 'events'].includes(normalizeText(event.category));
+  const meaningfulCategory = generic ? '' : normalizedCategory ? CATEGORY_LABEL[normalizedCategory][locale]
+    : locale === 'it' ? event.category!.trim() : '';
+  const visibleCategory = meaningfulCategory || (generic ? CATEGORY_LABEL.altro[locale] : '');
+  const detailText = canton === 'TI' ? undefined
+    : nonTicinoDetailText(locale, title, when, event.startTime ? ` · ${event.startTime}` : '', place, locationPhrase, meaningfulCategory);
+  const faqA1 = detailText?.faq ?? dc.faqA1(displayComune, when);
+  const related = relatedPosition === undefined ? sortRelatedEvents(sameComuneEvents) : sameComuneEvents;
+  const others = relatedEvents(related, isPast ? -1 : relatedPosition ?? related.findIndex((candidate) => candidate.id === event.id));
+  const map = osmLink(event, routeLabel);
   const description = localizedDescription(event, locale);
   const visual = categoryVisual(event.category);
   // `imageUrl` only ever holds a mirrored site-relative path from the image
   // allowlist — see the same guard in `renderEventCard`/`mirroredEventImageObject`.
   // Non-allowlisted sources use the existing site-owned category placeholder.
-  const heroImage = renderEventHero(event, locale, title, cat, when, displayComune, copy.generatedImageLabel);
+  const heroImage = renderEventHero(event, locale, title, visibleCategory, when, displayComune, copy.generatedImageLabel);
   const inlineAdMarker = '<!-- EVENT_INLINE_AD -->';
 
   const body = `${EVENTS_STYLE_BLOCK}<div class="ev-wrap3" data-events-page="event_detail" data-events-path="${esc(canonicalPath)}" data-events-lifecycle="${isPast ? 'past' : 'active'}">
@@ -4517,12 +4773,12 @@ export function renderEventDetailPage(params: {
 
     <header class="ev-in ev-head" data-speakable>
       <div class="ev-head-top">
-        <span class="ev-tag ${TONE_CHIP_ATOM[visual.tone]}">${visual.emoji} ${esc(cat)}</span>
+        ${visibleCategory ? `<span class="ev-tag ${TONE_CHIP_ATOM[visual.tone]}">${visual.emoji} ${esc(visibleCategory)}</span>` : ''}
         ${event.recurring ? `<span class="ev-tag2">${esc(dc.recurringLabel)}</span>` : ''}
         ${event.eventStatus ? `<span class="ev-tag2">${esc(EVENT_STATUS_LABEL[event.eventStatus][locale])}</span>` : ''}
       </div>
       <h1 class="ev-h1">${esc(heading)}</h1>
-      <p class="ev-lede">${esc(dc.lede(when, time, venue, displayComune))}</p>
+      <p class="ev-lede">${esc(detailText?.lede ?? dc.lede(when, time, venue, displayComune))}</p>
       ${renderEventProgramme(event, locale)}
       ${description ? `<p class="ev-p-sm3">${esc(description)}</p>` : ''}
     </header>
@@ -4533,25 +4789,25 @@ export function renderEventDetailPage(params: {
 
     <dl class="ev-dl">
       ${renderMetric(dc.whenLabel, `${esc(when)}${time}`)}
-      ${renderMetric(dc.whereLabel, esc(venue || displayComune))}
-      ${renderMetric(dc.catLabel, esc(cat))}
+      ${renderMetric(dc.whereLabel, esc(canton === 'TI' ? venue || displayComune : place || displayComune))}
+      ${visibleCategory ? renderMetric(dc.catLabel, esc(visibleCategory)) : ''}
       ${renderMetric(dc.comuneLabel, esc(displayComune))}
       ${priceLine(event, dc)}
       ${addressLine(event, dc)}
     </dl>
 
-    ${renderLocationCard(event, displayComune, dc, map)}
+    ${renderLocationCard(event, displayComune, dc, map, canton === 'TI' ? undefined : place)}
 
     <section class="ev-cta">
       <a class="${CTA_PRIMARY_CLASS}" href="${esc(eventReferralUrl(event.url, event))}" rel="noopener" target="_blank">${esc(dc.officialSite)} →</a>
-      <a class="ev-btn2" href="${comunePath}">${esc(dc.allInComune(displayComune))} →</a>
+      <a class="ev-btn2" href="${comunePath}">${esc(allEventsLabel)} →</a>
     </section>
     ${renderOpenAgendaAttribution(event, locale)}
     ${isEphemeralEvent(event) ? `<p class="ev-p-sm">${esc(copy.source)}: <a class="ev-lnk" href="${esc(eventReferralUrl(event.url, event))}" rel="noopener" target="_blank">${esc(eventSourceRecord(event.sourceKey).label)}</a></p>` : ''}
 
     <section class="ev-copy">
       <h2 class="ev-h2b">${esc(dc.aboutTitle)}</h2>
-      <p class="ev-lede">${esc(dc.about(title, displayComune, `${when}${event.startTime ? ` (${event.startTime})` : ''}`, cat, venue))}</p>
+      <p class="ev-lede">${esc(detailText?.about ?? dc.about(title, displayComune, `${when}${event.startTime ? ` (${event.startTime})` : ''}`, meaningfulCategory, venue))}</p>
       ${description ? `<h3 class="ev-h3">${esc(dc.descriptionTitle)}</h3><p class="ev-p">${esc(description)}</p>` : ''}
     </section>
 
@@ -4559,36 +4815,35 @@ export function renderEventDetailPage(params: {
 
     <section class="ev-panel">
       <h2 class="ev-h2">${esc(dc.practicalTitle)}</h2>
-      <p class="ev-p-sm3">${esc(dc.practical(displayComune))}</p>
+      <p class="ev-p-sm3">${esc(detailText?.practical ?? dc.practical(displayComune))}</p>
     </section>
-
-    ${
-      others.length > 0
-        ? `<section class="mt-8">
-      <h2 class="ev-h2b">${esc(dc.moreTitle(displayComune))}</h2>
-      <div class="mt-4">${renderEventList(others, locale, detailHref)}</div>
-    </section>`
-        : ''
-    }
 
     ${renderCrosslinks(locale)}
 
     ${renderFaq(
       [
-        { q: dc.faqQ1(title), a: dc.faqA1(displayComune, when) },
-        { q: dc.faqQ2(displayComune), a: dc.faqA2(displayComune) },
+        { q: dc.faqQ1(title), a: faqA1 },
+        { q: faqQ2, a: faqA2 },
       ],
       copy.faqTitle,
     )}
+    ${
+      others.length > 0
+        ? `<section class="mt-8">
+      <h2 class="ev-h2b">${esc(moreEventsLabel)}</h2>
+      <div class="mt-4">${renderEventList(others, locale, detailHref)}</div>
+    </section>`
+        : ''
+    }
+
   </div>`;
 
-  // The archived lifecycle is explicit in the HTML and notice. Event JSON-LD
-  // keeps the source's actual past dates and status; EventScheduled covers an
-  // event that took place as planned, while known cancelled/postponed states
-  // remain distinct. Search Console's reported recommended facts are also a
-  // publication gate: incomplete source records do not emit partial Event markup.
-  const eventSchema = eventLd(event, locale, canonicalUrl);
-  const hasCompleteEventSchema = eventSchema && hasCompleteGoogleEventData(eventSchema);
+  // Archives keep their existing complete-data gate. Upcoming details use
+  // Google's required-property validator; an unknown country stays absent.
+  const eventSchema = eventLd(event, locale, canonicalUrl, { e7Future: isPast !== true });
+  const hasCompleteEventSchema = eventSchema && (isPast
+    ? hasCompleteGoogleEventData(eventSchema)
+    : validateEventStructuredData(eventSchema, canonicalPath, { allowUnknownAddressCountry: true }).length === 0);
   const eventLdScript = hasCompleteEventSchema
     ? inlineScriptJson(eventSchema)
     : '';
@@ -4607,7 +4862,7 @@ export function renderEventDetailPage(params: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: NATIONAL_COPY[locale].breadcrumbLabel, item: `${BASE_URL}${nationalIndexPath(locale)}` },
       { '@type': 'ListItem', position: 3, name: copy.hubLabel, item: `${BASE_URL}${pathFor(locale, canton)}` },
       { '@type': 'ListItem', position: 4, name: displayComune, item: `${BASE_URL}${comunePath}` },
@@ -4618,8 +4873,8 @@ export function renderEventDetailPage(params: {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: dc.faqQ1(title), acceptedAnswer: { '@type': 'Answer', text: dc.faqA1(displayComune, when) } },
-      { '@type': 'Question', name: dc.faqQ2(displayComune), acceptedAnswer: { '@type': 'Answer', text: dc.faqA2(displayComune) } },
+      { '@type': 'Question', name: dc.faqQ1(title), acceptedAnswer: { '@type': 'Answer', text: faqA1 } },
+      { '@type': 'Question', name: faqQ2, acceptedAnswer: { '@type': 'Answer', text: faqA2 } },
     ],
   });
 
@@ -4641,8 +4896,8 @@ export function renderEventDetailPage(params: {
   const html = buildSeoPageHtml({
     includeTwitterCard: true,
     locale,
-    title: dc.metaTitle(title, displayComune, dateToken, metaTitleDisambiguator),
-    description: dc.metaDesc(title, displayComune, when),
+    title: dc.metaTitle(title, routeLabel, dateToken, metaTitleDisambiguator),
+    description: detailText?.metaDesc ?? dc.metaDesc(title, displayComune, when),
     canonicalUrl,
     hreflangHtml: buildEventAlternates(canton, comune, eventSlug),
     robots: indexable && demandIndexable ? 'index,follow' : 'noindex,follow',
@@ -4875,7 +5130,7 @@ export function renderDigestPage(params: {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: localeHomeUrl(locale, BASE_URL) },
       { '@type': 'ListItem', position: 2, name: NATIONAL_COPY[locale].breadcrumbLabel, item: `${BASE_URL}${nationalIndexPath(locale)}` },
       { '@type': 'ListItem', position: 3, name: copy.hubLabel, item: `${BASE_URL}${pathFor(locale, canton)}` },
       { '@type': 'ListItem', position: 4, name: dc.h1, item: canonicalUrl },
@@ -4913,43 +5168,28 @@ export function renderDigestPage(params: {
   return { urlPath: canonicalPath, html, wordCount };
 }
 
-// Issue #3645 (F3) sitemap-sharding evaluation: a single `sitemap-eventi.xml`
-// (this function's return value) holds every hub/comune/digest/detail URL
-// for every hubbed canton, across all 4 locales' hreflang alternates — but
-// alternates are child <xhtml:link> nodes, not separate <url> entries, so
-// the relevant cap is the sitemap protocol's 50,000 <url> ELEMENTS per file
-// (50MB uncompressed), not a locale multiple.
-//
-// Measured against the live `data/events.json` (2026-07-06, all 26 canton
-// groups already crawled post-F1/F2): 1 national index + ~24 distinct hub
-// URLs (AI/AR and BL/BS collapse to one URL each, deduped by
-// `dedupeUrlsetXmlByLoc`) + up to 48 digest entries (2 digests × 24 groups)
-// + ~239 comune entries + ~6 comune-less "other events" bucket pages + 1084
-// event-detail entries ≈ 1,400 <url> elements total — under 3% of the 50k
-// cap. Even a 10x growth in crawled events (same canton count) lands
-// ~14,000; a 30x growth (~42,000) is the point this stops being
-// comfortable. Conclusion: per-canton sharding is NOT needed yet. Revisit
-// once this file's own <url> count approaches ~40,000 (buffer before the
-// hard cap) — at that point shard by canton (one
-// `sitemap-eventi-<canton>.xml` per group, indexed from a sitemap index),
-// mirroring the existing `data/seo-404-compat/part-*.json` sharding pattern
-// used elsewhere in this codebase for the same class of problem.
-export function buildSitemap(
-  perCanton: Array<{
-    canton: string;
-    comuni: string[];
-    digests: DigestDef[];
-    hasOtherEvents?: boolean;
-    ladders?: Array<{ comune: string | undefined; pages: number[] }>;
-  }>,
-  detailEntries: Array<{ canton: string; comune: string; slug: string; imageUrl?: string; contentChangedAt?: string }> = [],
-): string {
+type EventSitemapCanton = {
+  canton: string;
+  comuni: string[];
+  digests: DigestDef[];
+  hasOtherEvents?: boolean;
+  ladders?: Array<{ comune: string | undefined; pages: number[] }>;
+};
+
+type EventSitemapDetail = EventDetailKey & { imageUrl?: string; contentChangedAt?: string };
+
+function eventSitemapHubGroups(perCanton: readonly EventSitemapCanton[]): string[] {
   // National index hub (issue #3645, F3) — always included: this function
   // only runs when the plugin's own `all.length === 0` early-return in
   // `closeBundle()` already let execution through, at which point the
   // Swiss-wide index page is always emitted too (see the `renderEventsIndexPage`
   // loop there), so it always belongs in the sitemap.
   const entries: string[] = [nationalIndexSitemapUrl()];
+  if (perCanton.some(({ canton }) => canton === 'TI')) {
+    for (const festival of TICINO_FESTIVAL_LANDINGS) {
+      entries.push(localeUrlBlocks((locale) => ticinoFestivalPath(locale, festival), '    <changefreq>monthly</changefreq>'));
+    }
+  }
   for (const { canton, comuni, digests, hasOtherEvents, ladders } of perCanton) {
     // Hub
     entries.push(sitemapUrl(canton, undefined, '0.7'));
@@ -4964,11 +5204,80 @@ export function buildSitemap(
       for (const page of pages) entries.push(ladderSitemapUrl(canton, comune, page));
     }
   }
-  // Per-event detail pages: upcoming and ongoing only, see closeBundle().
-  for (const e of detailEntries) entries.push(eventDetailSitemapUrl(e.canton, e.comune, e.slug, e.imageUrl, undefined, e.contentChangedAt));
-  // #3516: half-canton merges (BS/BL → /eventi/basilea/) can push the same
-  // hub <loc> twice within this one file — dedupe keep-first at assembly.
-  return dedupeUrlsetXmlByLoc(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
+  return entries;
+}
+
+function eventSitemapDetailGroup(entry: EventSitemapDetail): string {
+  return eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl, undefined, entry.contentChangedAt);
+}
+
+function eventUrlset(entries: readonly string[]): string {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`;
+}
+
+/** Unsharded reference for the event sitemap's URL and metadata coverage. */
+export function buildSitemap(
+  perCanton: readonly EventSitemapCanton[],
+  detailEntries: readonly EventSitemapDetail[] = [],
+): string {
+  return dedupeUrlsetXmlByLoc(eventUrlset([...eventSitemapHubGroups(perCanton), ...detailEntries.map(eventSitemapDetailGroup)]));
+}
+
+/**
+ * The December 2026 live sitemap already listed more than 33,000 URLs. Each
+ * locale has its own <url> entry. Reserve the main cohort for hubs, ladders
+ * and border-canton details, and cap each continuation at 39,000 URLs.
+ */
+export function buildEventSitemaps(
+  perCanton: readonly EventSitemapCanton[],
+  detailEntries: readonly EventSitemapDetail[] = [],
+): Map<string, string> {
+  const cohorts = new Map([[EVENT_SITEMAP_STEM, eventSitemapHubGroups(perCanton)]]);
+  for (const detail of detailEntries) {
+    // URL aliases (e.g. BS and BL) share the same cohort by construction.
+    const cantonSlug = basePathFor(detail.canton).it.split('/').at(-1);
+    const stem = BORDER_EVENT_CANTONS.has(detail.canton.toUpperCase()) || !cantonSlug
+      ? EVENT_SITEMAP_STEM
+      : `${EVENT_SITEMAP_STEM}-${cantonSlug}`;
+    let groups = cohorts.get(stem);
+    if (!groups) {
+      groups = [];
+      cohorts.set(stem, groups);
+    }
+    groups.push(eventSitemapDetailGroup(detail));
+  }
+
+  const files = new Map<string, string>();
+  const seenLocs = new Set<string>();
+  const envelopeBytes = Buffer.byteLength(eventUrlset([]));
+  const maxXmlBytes = 50 * 1024 * 1024;
+  for (const [stem, groups] of cohorts) {
+    let part = 1;
+    let shard: string[] = [];
+    let count = 0;
+    let bytes = envelopeBytes;
+    const flush = () => {
+      files.set(`${stem}${part === 1 ? '' : `-${part}`}.xml`, eventUrlset(shard));
+      part += 1;
+      shard = [];
+      count = 0;
+      bytes = envelopeBytes;
+    };
+
+    for (const group of groups) {
+      const before = seenLocs.size;
+      const uniqueGroup = dedupeUrlsetXmlByLoc(group, seenLocs).trimEnd();
+      const groupCount = seenLocs.size - before;
+      if (groupCount === 0) continue;
+      const groupBytes = Buffer.byteLength(uniqueGroup) + 1;
+      if (count + groupCount > SITEMAP_SHARD_CAP || bytes + groupBytes > maxXmlBytes) flush();
+      shard.push(uniqueGroup);
+      count += groupCount;
+      bytes += groupBytes;
+    }
+    if (shard.length > 0) flush();
+  }
+  return files;
 }
 
 /**
@@ -5399,12 +5708,6 @@ export function reserveLiveSiblingSlugs(
   return new Set(liveSameComune.map((ev) => detailSlugs.get(ev.id)!.slug));
 }
 
-/**
- * Border cantons exempt from the legacy demand gate and the upcoming
- * source test record exclusion.
- */
-const DEMAND_EXEMPT_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'VS']);
-
 // The owner decision of 2026-12-27 supersedes the demand plan of 2026-10-24.
 const UPCOMING_EVENTS_NEED_DEMAND = false;
 
@@ -5416,6 +5719,11 @@ function eventDetailKey({ canton, comune, slug }: EventDetailKey): string {
 
 function isSourceTestRecord(title: string): boolean {
   return /^TEST\s*-/.test(title) || title === 'Test Event' || title === 'Test Veranstaltung';
+}
+
+function isNonPublicEventTitle(title: string): boolean {
+  // Recognize mixed-case test markers for Event schema without expanding the source indexing gate.
+  return isSourceTestRecord(title) || /^test\s*-|\(intern\)/iu.test(title);
 }
 
 /**
@@ -5448,7 +5756,7 @@ export function eventDetailDemandGate(
   return makeEventDemandGate({
     demand,
     retained,
-    exemptCantons: DEMAND_EXEMPT_EVENT_CANTONS,
+    exemptCantons: BORDER_EVENT_CANTONS,
     pathsFor: ({ canton, comune, slug }: { canton: string; comune: string; slug: string }) =>
       LOCALES.map((locale) => pathForEventDetail(locale, comune, slug, canton)),
   });
@@ -5507,6 +5815,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
     // LATE) without fixing anything. Verified via an isolated reproduction against
     // the installed rollup package. Left as a plain closeBundle.
     async closeBundle() {
+      const pluginStartedAt = performance.now();
       replaceEmittedEventArchivePaths([]);
       if (process.env.SKIP_EVENTS_PAGES === '1') {
         console.log('\x1b[36m[events-pages]\x1b[0m skipped (SKIP_EVENTS_PAGES=1)');
@@ -5600,7 +5909,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const recordDetailSlug = (event: SiteEvent, canton: string, comune: string, slug: string) => {
         const entry = { canton, comune, slug, imageUrl: event.imageUrl, contentChangedAt: event.contentChangedAt };
         detailSlugs.set(event.id, entry);
-        if (!DEMAND_EXEMPT_EVENT_CANTONS.has(canton) && isSourceTestRecord(event.title)) {
+        if (!BORDER_EVENT_CANTONS.has(canton) && isSourceTestRecord(event.title)) {
           testKeys.add(eventDetailKey(entry));
         }
       };
@@ -5735,6 +6044,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       // that could drift.
       const cantonStats: Array<{ canton: string; eventCount: number; comuneCount: number }> = [];
 
+      const relatedByCanton = new Map<string, Map<string, SiteEvent[]>>();
       for (const canton of cantons) {
         const events = byCanton.get(canton)!;
         const byComune = byCantonComune.get(canton)!;
@@ -5742,6 +6052,12 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
         totalComuni += comuni.length;
         const otherCantons = cantons.filter((c) => c !== canton);
         const otherEvents = otherEventsByCanton.get(canton) ?? [];
+        const relatedByComune = new Map([...byComune].map(([comune, list]) => [comune, sortRelatedEvents(list)]));
+        relatedByComune.set(OTHER_EVENTS_COMUNE_KEY, sortRelatedEvents(otherEvents));
+        const relatedPositions = new Map([...relatedByComune.values()].flatMap((list) =>
+          list.map((event, index) => [event.id, index] as const)));
+        relatedByCanton.set(canton, relatedByComune);
+
 
         // The digest filter is locale-independent (it only reads the date), so
         // compute each window's events ONCE per canton. A digest is indexed +
@@ -5821,6 +6137,11 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
           const ladders = laddersByLocale.get(locale)!;
           const ladderPages = new Map(ladders.map((l) => [l.comune, l.pageCount]));
           await emit(() => renderHubPage({ locale, canton, events, byComune, dateStamp, weekendDays, distDir, detailHref, otherCantons, otherEvents, ladders }));
+          if (canton === 'TI') {
+            for (const festival of TICINO_FESTIVAL_LANDINGS) {
+              await emit(() => renderTicinoFestivalPage(locale, festival, distDir));
+            }
+          }
           for (const comune of comuni) {
             const list = byComune.get(comune)!;
             const archivePath = pastComuniByCanton.get(canton)?.has(comune)
@@ -5841,7 +6162,8 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
                 event: ev,
                 comune,
                 eventSlug,
-                sameComuneEvents: list,
+                sameComuneEvents: relatedByComune.get(comune)!,
+                relatedPosition: relatedPositions.get(ev.id),
                 dateStamp,
                 distDir,
                 detailHref,
@@ -5877,7 +6199,8 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
                 event: ev,
                 comune: OTHER_EVENTS_COMUNE_KEY,
                 eventSlug,
-                sameComuneEvents: otherEvents,
+                sameComuneEvents: relatedByComune.get(OTHER_EVENTS_COMUNE_KEY)!,
+                relatedPosition: relatedPositions.get(ev.id),
                 dateStamp,
                 distDir,
                 detailHref,
@@ -5990,7 +6313,8 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
                 event: ev,
                 comune,
                 eventSlug,
-                sameComuneEvents: liveSameComune,
+                sameComuneEvents: relatedByCanton.get(canton)?.get(comune) ?? [],
+                relatedPosition: -1,
                 dateStamp,
                 distDir,
                 detailHref,
@@ -6047,7 +6371,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const detailEntries = [...detailSlugs.values()].filter((entry) => demandIndexable(entry, false) && detailContentIndexable(entry));
       const historicalSitemapEntries = historicalDetailEntries.filter((entry) => demandIndexable(entry, true) && detailContentIndexable(entry));
       console.log(`[events-seo] upcoming detail pages in sitemap: ${detailEntries.length}/${detailSlugs.size}; historical detail pages in archive sitemap: ${historicalSitemapEntries.length}/${historicalDetailEntries.length}`);
-      const sitemapXml = buildSitemap(perCantonSitemap, detailEntries);
+      const eventSitemaps = buildEventSitemaps(perCantonSitemap, detailEntries);
       // Low-yield family (9.8 % of its URLs ever get an impression, F8b).
       // SITEMAP MEMBERSHIP ONLY: every archived detail above is rendered,
       // linked from the archive pages and published as before.
@@ -6065,7 +6389,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       writeLowYieldLeftOutReceipts({ distDir, family: SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES.events, leftOutPaths: [...noindexHubPaths] });
       // Upcoming details the demand gate set noindex,follow in this build.
       writeDemandNoindexReceipts(distDir, detailSlugs.values(), demandIndexable);
-      fs.writeFileSync(path.join(distDir, SITEMAP_NAME), sitemapXml, 'utf-8');
+      for (const [file, xml] of eventSitemaps) fs.writeFileSync(path.join(distDir, file), xml, 'utf-8');
       if (historicalArchivePageCount > 0) {
         fs.writeFileSync(path.join(distDir, HISTORICAL_SITEMAP_NAME), historicalSitemapXml, 'utf-8');
       } else {
@@ -6107,7 +6431,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       }
 
       console.log(
-        `\x1b[36m[events-pages]\x1b[0m Generated ${pagesWritten} pages (${totalComuni} comuni × ${cantons.length} canton(s) × ${LOCALES.length} locales + hubs, ${historicalArchivePageCount} historical archive page(s)) from ${all.length} events — flushed ${flushed} files in ${((Date.now() - t0) / 1000).toFixed(1)}s${thinPages ? ` (${thinPages} thin → noindex)` : ''} — inbound link locales: ${reached.join(',') || 'none'}${historicalArchivePageCount ? `, historical archive link locales: ${archiveReached.join(',') || 'none'}` : ''}${EMIT_ALL_LOCALES ? '' : `, ${skippedLocaleRenders} non-owned-locale renders skipped`}`,
+        `\x1b[36m[events-pages]\x1b[0m Generated ${pagesWritten} pages (${totalComuni} comuni × ${cantons.length} canton(s) × ${LOCALES.length} locales + hubs, ${historicalArchivePageCount} historical archive page(s)) from ${all.length} events — flushed ${flushed} files in ${((Date.now() - t0) / 1000).toFixed(1)}s${thinPages ? ` (${thinPages} thin → noindex)` : ''} — inbound link locales: ${reached.join(',') || 'none'}${historicalArchivePageCount ? `, historical archive link locales: ${archiveReached.join(',') || 'none'}` : ''}${EMIT_ALL_LOCALES ? '' : `, ${skippedLocaleRenders} non-owned-locale renders skipped`} — closeBundle ${((performance.now() - pluginStartedAt) / 1000).toFixed(1)}s`,
       );
     },
   };

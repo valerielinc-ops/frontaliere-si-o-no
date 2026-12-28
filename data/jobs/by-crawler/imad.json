@@ -1,7 +1,7 @@
 {
   "crawlerKey": "imad",
-  "assembledAt": "2026-12-27T09:04:04.550Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-27T21:31:47.662Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "imad-e6fc63396c9c",
@@ -35,7 +35,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000161238992-assc-a-domicile-pool-centralise-longue-duree-pcld-a-80-ou-100-en-cdi",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.797Z",
+      "crawledAt": "2026-12-27T21:31:38.138Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:03:53.797Z",
+      "validThrough": "2027-02-10T21:31:38.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000161240759-infirmier-ere-referent-e-a-domicile-a-80-ou-100-en-cdi-au-sein-de-l-equipe-centralisee-pour-des-missions-de-remplacement-de-longue-duree-de-6-a-15-mois-avec-la-responsabilite-d-un-portefeuille-de-dossiers-patients",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.795Z",
+      "crawledAt": "2026-12-27T21:31:38.137Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -172,92 +172,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:03:53.795Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "imad-7f9756b34cc7",
-      "slug": "apprentice-cfc-conto-imad-geneva",
-      "slugByLocale": {
-        "it": "apprentice-cfc-conto-imad-geneva",
-        "en": "apprentice-cfc-accounting-imad-geneva",
-        "de": "lehrling-cfc-buchhaltung-imad-geneva",
-        "fr": "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
-      },
-      "company": "imad",
-      "companyKey": "imad",
-      "companyDomain": "imad-ge.ch",
-      "title": "Apprenti employé de commerce - CFC (au service comptabilité)",
-      "titleByLocale": {
-        "it": "Apprentice - CFC (conto)",
-        "en": "Apprentice - CFC (accounting)",
-        "de": "Lehrling - CFC (Buchhaltung)",
-        "fr": "Apprenti employé de commerce - CFC (au service comptabilité)"
-      },
-      "description": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\n Le service comptabilité de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\n Vos missions et responsabilités\n En tant qu’ apprenti.e au sein du service comptabilité vous allez apprendre à :\n\n• Traiter la correspondance (distribution, rédaction de courriers et d'e-mails, classement et archivage) ;\n\n• Participer à la gestion de la comptabilité fournisseurs (traitement et suivi des factures)\n\n• Effectuer la saisie et le contrôle de pièces comptables ;\n\n• Contribuer à la facturation et au suivi administratif de certains dossiers ;\n\n• Vérifier et réconcilier des comptes comptables ;\n\n• Mettre à jour et maintenir différentes bases de données ;\n\n• Participer à l'organisation de séances, réunions et événements internes ;\n\n• Rédiger des procès-verbaux et divers documents administratifs ;\n\n• Collaborer avec différents services de l'institution dans le cadre de votre formation.\n Nous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un accompagnement favorisant votre réussite\n\n• Une immersion dans un environnement de travail dynamique et bienveillant ;\n\n• Une opportunité de découvrir plusieurs activités et processus au sein de l'institution ;\n\n• Une participation à l’abonnement Unireso.\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.1.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction: Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier  (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse)\n Nous vous prions de noter qu’aucun dossier papier ne sera accepté\n Nous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.",
-      "descriptionByLocale": {
-        "it": "Come società di formazione, IMAD è coinvolto nella formazione dei professionisti di domani.\nIl reparto contabile della gestione amministrativa e finanziaria è alla ricerca di un apprendista dinamico, che ha un senso di contatto ed è confortevole con strumenti informatici.\nLe vostre missioni e responsabilità\nCome apprendista nel reparto contabilità imparerai a:\n\n• Corrispondenza di processo (distribuzione, scrittura e-mail, archiviazione e archiviazione);\n\n• Partecipazione alla gestione della contabilità del fornitore (elaborazione e monitoraggio delle fatture)\n\n• Entrare e controllare i registri contabili;\n\n• Contribuire alla fatturazione e al monitoraggio amministrativo di alcuni file;\n\n• Verificare e conciliare i conti contabili;\n\n• Aggiornare e mantenere diversi database;\n\n• Partecipare all'organizzazione di incontri, incontri ed eventi interni;\n\n• Scrivere minuti e vari documenti amministrativi;\n\n• Collabora con diversi dipartimenti dell'istituto come parte della tua formazione.\nVi offriamo\n\n• Formazione di qualità durante i 3 anni di apprendimento\n\n• Supporto per il tuo successo\n\n• immersione in un ambiente di lavoro dinamico e curato;\n\n• Un'opportunità per scoprire diverse attività e processi all'interno dell'istituzione;\n\n• Partecipazione all'abbonamento Unireso.\n\n• Istruzione obbligatoria completata\n\n• Buon comando del francese (spoken)\n\n• Facile da contattare con gli altri\n\n• Accesso con software di ufficio (Alloggio ed Excel)\n\n• Senso organizzativo\n\n• Interessi nel lavoro di squadra\n\n• Buona adattabilità\n\n• Termine ultimo per l'applicazione: 17.1.2027 (ma non ritardare di raccogliere i documenti necessari e applicare!)\n\n• Entrata in ufficio: Ritorno a scuola 2027\n\n• Si prega di allegare al file (in formato PDF o WORD):\n\n• Una lettera di copertura\n\n• Un CV\n\n• I tuoi ultimi tre proiettili scolastici\n\n• Qualsiasi valutazione degli stage e/o dei certificati di lavoro\n\n• I risultati dei test attitudinali (se hai superato)\n\n• Una copia del documento di identità (e il permesso di soggiorno valido se non hai la nazionalità svizzera)\nSi prega di notare che non saranno accettati file di carta\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.",
-        "en": "As a training company, IMAD is involved in the training of tomorrow's professionals.\nThe accounting department of the administrative and financial management is looking for a dynamic apprentice, who has a sense of contact and is comfortable with computer tools.\nYour missions and responsibilities\nAs an apprentice in the accounting department you will learn to:\n\n• Process correspondence (distribution, writing mail and e-mail, filing and archiving);\n\n• Participate in the management of vendor accounting (processing and tracking of invoices)\n\n• Entering and checking accounting records;\n\n• Contribute to the invoicing and administrative monitoring of certain files;\n\n• Verify and reconcile accounting accounts;\n\n• Update and maintain different databases;\n\n• Participate in the organization of internal meetings, meetings and events;\n\n• Write minutes and various administrative documents;\n\n• Collaborate with different departments of the institution as part of your training.\nWe offer you\n\n• Quality coaching during the 3 years of learning\n\n• Support for your success\n\n• Immersion in a dynamic and caring work environment;\n\n• An opportunity to discover several activities and processes within the institution;\n\n• Participation in the Unireso subscription.\n\n• Compulsory education completed\n\n• Good command of French (spoken)\n\n• Easy to get in touch with others\n\n• Access with office software (Word and Excel)\n\n• Organizational sense\n\n• Interest in teamwork\n\n• Good adaptability\n\n• Deadline for application: 17.1.2027 (but don't delay to gather the necessary documents and apply!)\n\n• Entry into office: Return to school 2027\n\n• Please attach to your file (in PDF or WORD format):\n\n• A cover letter\n\n• A CV\n\n• Your last three school bulletins\n\n• Any evaluation of internships and/or work certificates\n\n• The results of aptitude tests (if you have passed)\n\n• A copy of your identity document (and your valid residence permit if you do not have the Swiss Nationality)\nPlease note that no paper files will be accepted\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.",
-        "de": "Als Ausbildungsbetrieb ist IMAD in die Ausbildung der Fachkräfte von morgen eingebunden.\nDie Buchhaltungsabteilung des Verwaltungs- und Finanzmanagements sucht einen dynamischen Lehrling, der ein Gefühl des Kontakts hat und sich mit Computertools wohlfühlt.\nIhre Missionen und Verantwortlichkeiten\nAls Auszubildender in der Buchhaltung lernen Sie:\n\n• Prozesskorrespondenz (Verteilung, Verfassen von Post und E-Mail, Ablegen und Archivieren);\n\n• Beteiligen Sie sich an der Verwaltung der Lieferantenbuchhaltung (Verarbeitung und Nachverfolgung von Rechnungen)\n\n• Eingabe und Überprüfung von Buchführungsunterlagen;\n\n• Beitrag zur Rechnungsstellung und administrativen Überwachung bestimmter Dateien;\n\n• Überprüfung und Abgleich der Buchführungskonten;\n\n• Aktualisierung und Pflege verschiedener Datenbanken;\n\n• an der Organisation von internen Meetings, Meetings und Veranstaltungen teilnehmen;\n\n• Schreiben Sie Protokolle und verschiedene Verwaltungsdokumente;\n\n• Arbeiten Sie mit verschiedenen Abteilungen der Institution als Teil Ihrer Ausbildung zusammen.\nWir bieten Ihnen\n\n• Qualitätscoaching während der 3 Jahre des Lernens\n\n• Unterstützung für Ihren Erfolg\n\n• Eintauchen in eine dynamische und fürsorgliche Arbeitsumgebung;\n\n• Eine Gelegenheit, mehrere Aktivitäten und Prozesse innerhalb der Institution zu entdecken;\n\n• Teilnahme am Unireso Abonnement.\n\n• Schulpflicht abgeschlossen\n\n• Gutes Französisch (gesprochen)\n\n• Einfach mit anderen in Kontakt zu treten\n\n• Zugriff mit Office-Software (Word und Excel)\n\n• Organisatorischer Sinn\n\n• Interesse an Teamwork\n\n• Gute Anpassungsfähigkeit\n\n• Bewerbungsfrist: 17.1.2027 (aber zögern Sie nicht, die erforderlichen Dokumente zu sammeln und sich zu bewerben!)\n\n• Amtsantritt: Rückkehr in die Schule 2027\n\n• Bitte fügen Sie Ihrer Datei bei (im PDF- oder WORD-Format):\n\n• Ein Anschreiben\n\n• A CV\n\n• Deine letzten drei Schulbulletins\n\n• Bewertung von Praktika und/oder Arbeitszertifikaten\n\n• Die Ergebnisse der Eignungstests (wenn Sie bestanden haben)\n\n• Eine Kopie Ihres Ausweises (und Ihres gültigen Aufenthaltstitels, wenn Sie nicht die Schweizer Staatsangehörigkeit besitzen)\nBitte beachten Sie, dass keine Papierakten akzeptiert werden\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.",
-        "fr": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\nLe service comptabilité de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\nVos missions et responsabilités\nEn tant qu’ apprenti.e au sein du service comptabilité vous allez apprendre à :\n\n• Traiter la correspondance (distribution, rédaction de courriers et d'e-mails, classement et archivage) ;\n\n• Participer à la gestion de la comptabilité fournisseurs (traitement et suivi des factures)\n\n• Effectuer la saisie et le contrôle de pièces comptables ;\n\n• Contribuer à la facturation et au suivi administratif de certains dossiers ;\n\n• Vérifier et réconcilier des comptes comptables ;\n\n• Mettre à jour et maintenir différentes bases de données ;\n\n• Participer à l'organisation de séances, réunions et événements internes ;\n\n• Rédiger des procès-verbaux et divers documents administratifs ;\n\n• Collaborer avec différents services de l'institution dans le cadre de votre formation.\nNous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un accompagnement favorisant votre réussite\n\n• Une immersion dans un environnement de travail dynamique et bienveillant ;\n\n• Une opportunité de découvrir plusieurs activités et processus au sein de l'institution ;\n\n• Une participation à l’abonnement Unireso.\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.1.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction: Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse)\nNous vous prions de noter qu’aucun dossier papier ne sera accepté\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/imad/744000164487584-apprenti-employe-de-commerce-cfc-au-service-comptabilite-",
-      "source": "imad Dedicated Parser (SmartRecruiters API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.794Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "INTERN",
-      "experienceLevel": "intern",
-      "sector": "Sanità / Cure a domicilio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-01T07:19:58.000Z",
-      "postedDate": "2026-12-01T07:19:58.000Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000164487584-apprenti-employe-de-commerce-cfc-au-service-comptabilite-?oga=true",
-      "jobReqId": "744000164487584",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
-        ],
-        "en": [
-          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
-        ],
-        "de": [
-          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T14:55:11.858Z",
-      "salaryMin": 10000,
-      "salaryMax": 18200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 10000,
-          "maxValue": 18200,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1204",
-      "streetAddress": "Geneva",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:03:53.794Z",
+      "validThrough": "2027-02-10T21:31:38.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +206,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000162697294-apprenties-et-apprentis-assistante-et-assistant-en-soins-et-sante-communautaire-assc-cfc",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.793Z",
+      "crawledAt": "2026-12-27T21:31:38.136Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -343,7 +258,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:03:53.793Z",
+      "validThrough": "2027-01-26T21:31:38.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -377,7 +292,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000161239599-assc-en-soins-a-domicile-a-80-ou-100-en-cdi",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.793Z",
+      "crawledAt": "2026-12-27T21:31:38.136Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -427,7 +342,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:03:53.793Z",
+      "validThrough": "2027-02-10T21:31:38.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -462,7 +377,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000164486345-apprenti-employe-de-commerce-cfc-au-service-facturation-",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.792Z",
+      "crawledAt": "2026-12-27T21:31:38.135Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -512,7 +427,92 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:03:53.792Z",
+      "validThrough": "2027-01-26T21:31:38.135Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "imad-7f9756b34cc7",
+      "slug": "apprentice-cfc-conto-imad-geneva",
+      "slugByLocale": {
+        "it": "apprentice-cfc-conto-imad-geneva",
+        "en": "apprentice-cfc-accounting-imad-geneva",
+        "de": "lehrling-cfc-buchhaltung-imad-geneva",
+        "fr": "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+      },
+      "company": "imad",
+      "companyKey": "imad",
+      "companyDomain": "imad-ge.ch",
+      "title": "Apprenti employé de commerce - CFC (au service comptabilité)",
+      "titleByLocale": {
+        "it": "Apprentice - CFC (conto)",
+        "en": "Apprentice - CFC (accounting)",
+        "de": "Lehrling - CFC (Buchhaltung)",
+        "fr": "Apprenti employé de commerce - CFC (au service comptabilité)"
+      },
+      "description": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\n Le service comptabilité de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\n Vos missions et responsabilités\n En tant qu’ apprenti.e au sein du service comptabilité vous allez apprendre à :\n\n• Traiter la correspondance (distribution, rédaction de courriers et d'e-mails, classement et archivage) ;\n\n• Participer à la gestion de la comptabilité fournisseurs (traitement et suivi des factures)\n\n• Effectuer la saisie et le contrôle de pièces comptables ;\n\n• Contribuer à la facturation et au suivi administratif de certains dossiers ;\n\n• Vérifier et réconcilier des comptes comptables ;\n\n• Mettre à jour et maintenir différentes bases de données ;\n\n• Participer à l'organisation de séances, réunions et événements internes ;\n\n• Rédiger des procès-verbaux et divers documents administratifs ;\n\n• Collaborer avec différents services de l'institution dans le cadre de votre formation.\n Nous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un accompagnement favorisant votre réussite\n\n• Une immersion dans un environnement de travail dynamique et bienveillant ;\n\n• Une opportunité de découvrir plusieurs activités et processus au sein de l'institution ;\n\n• Une participation à l’abonnement Unireso.\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.1.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction: Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier  (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse)\n Nous vous prions de noter qu’aucun dossier papier ne sera accepté\n Nous considérons uniquement les dossiers de candidature complets\n Nous vous garantissons une confidentialité totale dans le traitement de votre dossier.",
+      "descriptionByLocale": {
+        "it": "Come società di formazione, IMAD è coinvolto nella formazione dei professionisti di domani.\nIl reparto contabile della gestione amministrativa e finanziaria è alla ricerca di un apprendista dinamico, che ha un senso di contatto ed è confortevole con strumenti informatici.\nLe vostre missioni e responsabilità\nCome apprendista nel reparto contabilità imparerai a:\n\n• Corrispondenza di processo (distribuzione, scrittura e-mail, archiviazione e archiviazione);\n\n• Partecipazione alla gestione della contabilità del fornitore (elaborazione e monitoraggio delle fatture)\n\n• Entrare e controllare i registri contabili;\n\n• Contribuire alla fatturazione e al monitoraggio amministrativo di alcuni file;\n\n• Verificare e conciliare i conti contabili;\n\n• Aggiornare e mantenere diversi database;\n\n• Partecipare all'organizzazione di incontri, incontri ed eventi interni;\n\n• Scrivere minuti e vari documenti amministrativi;\n\n• Collabora con diversi dipartimenti dell'istituto come parte della tua formazione.\nVi offriamo\n\n• Formazione di qualità durante i 3 anni di apprendimento\n\n• Supporto per il tuo successo\n\n• immersione in un ambiente di lavoro dinamico e curato;\n\n• Un'opportunità per scoprire diverse attività e processi all'interno dell'istituzione;\n\n• Partecipazione all'abbonamento Unireso.\n\n• Istruzione obbligatoria completata\n\n• Buon comando del francese (spoken)\n\n• Facile da contattare con gli altri\n\n• Accesso con software di ufficio (Alloggio ed Excel)\n\n• Senso organizzativo\n\n• Interessi nel lavoro di squadra\n\n• Buona adattabilità\n\n• Termine ultimo per l'applicazione: 17.1.2027 (ma non ritardare di raccogliere i documenti necessari e applicare!)\n\n• Entrata in ufficio: Ritorno a scuola 2027\n\n• Si prega di allegare al file (in formato PDF o WORD):\n\n• Una lettera di copertura\n\n• Un CV\n\n• I tuoi ultimi tre proiettili scolastici\n\n• Qualsiasi valutazione degli stage e/o dei certificati di lavoro\n\n• I risultati dei test attitudinali (se hai superato)\n\n• Una copia del documento di identità (e il permesso di soggiorno valido se non hai la nazionalità svizzera)\nSi prega di notare che non saranno accettati file di carta\nConsideriamo solo applicazioni complete\nGarantiamo la completa riservatezza nel trattamento del tuo file.",
+        "en": "As a training company, IMAD is involved in the training of tomorrow's professionals.\nThe accounting department of the administrative and financial management is looking for a dynamic apprentice, who has a sense of contact and is comfortable with computer tools.\nYour missions and responsibilities\nAs an apprentice in the accounting department you will learn to:\n\n• Process correspondence (distribution, writing mail and e-mail, filing and archiving);\n\n• Participate in the management of vendor accounting (processing and tracking of invoices)\n\n• Entering and checking accounting records;\n\n• Contribute to the invoicing and administrative monitoring of certain files;\n\n• Verify and reconcile accounting accounts;\n\n• Update and maintain different databases;\n\n• Participate in the organization of internal meetings, meetings and events;\n\n• Write minutes and various administrative documents;\n\n• Collaborate with different departments of the institution as part of your training.\nWe offer you\n\n• Quality coaching during the 3 years of learning\n\n• Support for your success\n\n• Immersion in a dynamic and caring work environment;\n\n• An opportunity to discover several activities and processes within the institution;\n\n• Participation in the Unireso subscription.\n\n• Compulsory education completed\n\n• Good command of French (spoken)\n\n• Easy to get in touch with others\n\n• Access with office software (Word and Excel)\n\n• Organizational sense\n\n• Interest in teamwork\n\n• Good adaptability\n\n• Deadline for application: 17.1.2027 (but don't delay to gather the necessary documents and apply!)\n\n• Entry into office: Return to school 2027\n\n• Please attach to your file (in PDF or WORD format):\n\n• A cover letter\n\n• A CV\n\n• Your last three school bulletins\n\n• Any evaluation of internships and/or work certificates\n\n• The results of aptitude tests (if you have passed)\n\n• A copy of your identity document (and your valid residence permit if you do not have the Swiss Nationality)\nPlease note that no paper files will be accepted\nWe only consider full applications\nWe guarantee complete confidentiality in the processing of your file.",
+        "de": "Als Ausbildungsbetrieb ist IMAD in die Ausbildung der Fachkräfte von morgen eingebunden.\nDie Buchhaltungsabteilung des Verwaltungs- und Finanzmanagements sucht einen dynamischen Lehrling, der ein Gefühl des Kontakts hat und sich mit Computertools wohlfühlt.\nIhre Missionen und Verantwortlichkeiten\nAls Auszubildender in der Buchhaltung lernen Sie:\n\n• Prozesskorrespondenz (Verteilung, Verfassen von Post und E-Mail, Ablegen und Archivieren);\n\n• Beteiligen Sie sich an der Verwaltung der Lieferantenbuchhaltung (Verarbeitung und Nachverfolgung von Rechnungen)\n\n• Eingabe und Überprüfung von Buchführungsunterlagen;\n\n• Beitrag zur Rechnungsstellung und administrativen Überwachung bestimmter Dateien;\n\n• Überprüfung und Abgleich der Buchführungskonten;\n\n• Aktualisierung und Pflege verschiedener Datenbanken;\n\n• an der Organisation von internen Meetings, Meetings und Veranstaltungen teilnehmen;\n\n• Schreiben Sie Protokolle und verschiedene Verwaltungsdokumente;\n\n• Arbeiten Sie mit verschiedenen Abteilungen der Institution als Teil Ihrer Ausbildung zusammen.\nWir bieten Ihnen\n\n• Qualitätscoaching während der 3 Jahre des Lernens\n\n• Unterstützung für Ihren Erfolg\n\n• Eintauchen in eine dynamische und fürsorgliche Arbeitsumgebung;\n\n• Eine Gelegenheit, mehrere Aktivitäten und Prozesse innerhalb der Institution zu entdecken;\n\n• Teilnahme am Unireso Abonnement.\n\n• Schulpflicht abgeschlossen\n\n• Gutes Französisch (gesprochen)\n\n• Einfach mit anderen in Kontakt zu treten\n\n• Zugriff mit Office-Software (Word und Excel)\n\n• Organisatorischer Sinn\n\n• Interesse an Teamwork\n\n• Gute Anpassungsfähigkeit\n\n• Bewerbungsfrist: 17.1.2027 (aber zögern Sie nicht, die erforderlichen Dokumente zu sammeln und sich zu bewerben!)\n\n• Amtsantritt: Rückkehr in die Schule 2027\n\n• Bitte fügen Sie Ihrer Datei bei (im PDF- oder WORD-Format):\n\n• Ein Anschreiben\n\n• A CV\n\n• Deine letzten drei Schulbulletins\n\n• Bewertung von Praktika und/oder Arbeitszertifikaten\n\n• Die Ergebnisse der Eignungstests (wenn Sie bestanden haben)\n\n• Eine Kopie Ihres Ausweises (und Ihres gültigen Aufenthaltstitels, wenn Sie nicht die Schweizer Staatsangehörigkeit besitzen)\nBitte beachten Sie, dass keine Papierakten akzeptiert werden\nWir berücksichtigen nur vollständige Anwendungen\nWir garantieren absolute Vertraulichkeit bei der Verarbeitung Ihrer Datei.",
+        "fr": "En tant qu'entreprise formatrice, IMAD s'investit dans la formation des professionnels de demain.\nLe service comptabilité de la direction administrative et financière recherche un.e apprenti.e dynamique, qui a le sens du contact et qui est à l’aise avec les outils informatiques.\nVos missions et responsabilités\nEn tant qu’ apprenti.e au sein du service comptabilité vous allez apprendre à :\n\n• Traiter la correspondance (distribution, rédaction de courriers et d'e-mails, classement et archivage) ;\n\n• Participer à la gestion de la comptabilité fournisseurs (traitement et suivi des factures)\n\n• Effectuer la saisie et le contrôle de pièces comptables ;\n\n• Contribuer à la facturation et au suivi administratif de certains dossiers ;\n\n• Vérifier et réconcilier des comptes comptables ;\n\n• Mettre à jour et maintenir différentes bases de données ;\n\n• Participer à l'organisation de séances, réunions et événements internes ;\n\n• Rédiger des procès-verbaux et divers documents administratifs ;\n\n• Collaborer avec différents services de l'institution dans le cadre de votre formation.\nNous vous offrons\n\n• Un encadrement de qualité durant les 3 ans d'apprentissage\n\n• Un accompagnement favorisant votre réussite\n\n• Une immersion dans un environnement de travail dynamique et bienveillant ;\n\n• Une opportunité de découvrir plusieurs activités et processus au sein de l'institution ;\n\n• Une participation à l’abonnement Unireso.\n\n• Scolarité obligatoire achevée\n\n• Bonne maîtrise du français (parlé-écrit)\n\n• Facilité à entrer en contact avec les autres\n\n• Aisance avec les logiciels de bureautique (Word et Excel)\n\n• Sens de l’organisation\n\n• Intérêt pour le travail d’équipe\n\n• Bonne capacité d’adaptation\n\n• Délai de postulation: 17.1.2027 (mais ne tardez pas pour réunir les documents nécessaires et pour postuler!)\n\n• Entrée en fonction: Rentrée scolaire 2027\n\n• Veuillez svp joindre à votre dossier (au format PDF ou WORD) :\n\n• Une lettre de motivation\n\n• Un CV\n\n• Vos trois derniers bulletins scolaires\n\n• Vos éventuelles évaluations de stages et/ou certificats de travail\n\n• Les résultats de tests d’aptitudes (si vous en avez passé)\n\n• Une copie de votre pièce d'identité (et votre titre de séjour valable si vous ne possédez pas la Nationalité Suisse)\nNous vous prions de noter qu’aucun dossier papier ne sera accepté\nNous considérons uniquement les dossiers de candidature complets\nNous vous garantissons une confidentialité totale dans le traitement de votre dossier."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/imad/744000164487584-apprenti-employe-de-commerce-cfc-au-service-comptabilite-",
+      "source": "imad Dedicated Parser (SmartRecruiters API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T21:31:38.135Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "INTERN",
+      "experienceLevel": "intern",
+      "sector": "Sanità / Cure a domicilio",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01T07:19:58.000Z",
+      "postedDate": "2026-12-01T07:19:58.000Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/imad/744000164487584-apprenti-employe-de-commerce-cfc-au-service-comptabilite-?oga=true",
+      "jobReqId": "744000164487584",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        ],
+        "en": [
+          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        ],
+        "de": [
+          "apprenti-employe-de-commerce-cfc-au-service-comptabilite-imad-geneva"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:55:11.858Z",
+      "salaryMin": 10000,
+      "salaryMax": 18200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 10000,
+          "maxValue": 18200,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1204",
+      "streetAddress": "Geneva",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-26T21:31:38.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -547,7 +547,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000167899008-responsable-d-equipe-pluridisciplinaire-du-pool-et-de-l-emd-de-nuit-chad-a-100-en-cdi",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.791Z",
+      "crawledAt": "2026-12-27T21:31:38.134Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -597,7 +597,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:03:53.791Z",
+      "validThrough": "2027-03-18T21:31:38.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -632,7 +632,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000167604744-responsable-d-equipe-pluridisciplinaire-de-maintien-a-domicile-a-100-en-cdi",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.785Z",
+      "crawledAt": "2026-12-27T21:31:38.131Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -681,7 +681,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:03:53.785Z",
+      "validThrough": "2027-03-17T21:31:38.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -716,7 +716,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000167099578-auxiliaire-de-sante-a-domicile-de-60-a-100-en-cdi",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.784Z",
+      "crawledAt": "2026-12-27T21:31:38.130Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -788,7 +788,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:03:53.784Z",
+      "validThrough": "2027-03-15T21:31:38.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -823,7 +823,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000166237788-coordinateur-trice-sociale-e-en-iepa-immeuble-rive-droite-a-100-en-cdi-parcours-social-souhaite-",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.782Z",
+      "crawledAt": "2026-12-27T21:31:38.129Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -877,7 +877,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:03:53.782Z",
+      "validThrough": "2027-03-09T21:31:38.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -912,7 +912,7 @@
       "url": "https://jobs.smartrecruiters.com/imad/744000166967899-infirmier-ere-referent-e-en-soins-a-domicile-a-80-ou-100-en-cdi",
       "source": "imad Dedicated Parser (SmartRecruiters API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:03:53.778Z",
+      "crawledAt": "2026-12-27T21:31:38.126Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -971,7 +971,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:03:53.778Z",
+      "validThrough": "2027-03-14T21:31:38.126Z",
       "validThroughSource": "last-observed-window"
     }
   ]

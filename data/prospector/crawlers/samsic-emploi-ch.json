@@ -1,0 +1,31 @@
+{
+  "companyKey": "samsic-emploi-ch",
+  "companyName": "SAMSIC EMPLOI SA",
+  "companyHost": "samsic-emploi.ch",
+  "verifiedEmployerDomain": "samsic-emploi.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://www.samsic-emploi.ch/nos-offres"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Chef de Cuisine (H/F/D)"
+  ],
+  "canton": "VD",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Grandson",
+    "addressLocality": "Grandson",
+    "addressRegion": "VD",
+    "addressCountry": "CH",
+    "postalCode": "1422"
+  },
+  "permanentApplications": [],
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-27T13:56:43.293Z",
+  "candidateKey": "samsic-emploi@grandson"
+}

@@ -98,7 +98,7 @@ describe('locale-router — query sent to the static origin', () => {
     expect(pageRequests()).toEqual([`https://${host}${path}`]);
   });
 
-  it('asks for the recommended service of a job alert without its placement fields', async () => {
+  it('keeps an older job alert without a trailing slash working', async () => {
     const campaign = 'jobalert';
     const rec = pickNewsletterRecommendation({ locale: 'it', interest: 'jobs', campaign });
     const link = makeAuthenticatedUrl(
@@ -107,7 +107,8 @@ describe('locale-router — query sent to the static origin', () => {
       { autologinCode: 'abc123' },
     );
     expect([...new URL(link).searchParams.keys()]).toEqual(expect.arrayContaining(['pos', 'as']));
-    // The sender writes the path without its slash: GitHub Pages adds it, query included.
+    const legacyLink = new URL(link);
+    legacyLink.pathname = legacyLink.pathname.replace(/\/$/, '');
     const page = origin;
     origin = (url) => {
       if (url.pathname.endsWith('/')) return page(url);
@@ -116,12 +117,33 @@ describe('locale-router — query sent to the static origin', () => {
       return new Response(null, { status: 301, headers: { Location: target.toString() } });
     };
 
-    const redirect = await get(link);
+    const redirect = await get(legacyLink.toString());
     fetched = [];
     const response = await get(redirect.headers.get('Location')!);
 
     expect(response.status).toBe(200);
-    expect(pageRequests()).toEqual([`${APEX}${new URL(link).pathname}/`]);
+    expect(pageRequests()).toEqual([`${APEX}${new URL(link).pathname}`]);
+  });
+
+  it.each([
+    ['it', 'frontaliereticino.ch'],
+    ['en', 'origin-en.frontaliereticino.ch'],
+    ['de', 'origin-de.frontaliereticino.ch'],
+    ['fr', 'origin-fr.frontaliereticino.ch'],
+  ])('asks the %s recommended service origin once, without email query fields', async (locale, host) => {
+    const campaign = 'jobalert';
+    const rec = pickNewsletterRecommendation({ locale, interest: 'jobs', campaign });
+    const link = makeAuthenticatedUrl(
+      buildRecommendedHref(rec!, { acquisitionSource: 'job-board', campaign }),
+      RECIPIENT,
+      { autologinCode: 'abc123' },
+    );
+    const { pathname, searchParams } = new URL(link);
+    expect(pathname.endsWith('/')).toBe(true);
+    expect([...searchParams.keys()]).toEqual(expect.arrayContaining(['pos', 'as']));
+    const response = await get(link);
+    expect(response.status).toBe(200);
+    expect(pageRequests()).toEqual([`https://${host}${pathname}`]);
   });
 
   it('asks the apex passthrough without them too, with no request more than the clean URL', async () => {
