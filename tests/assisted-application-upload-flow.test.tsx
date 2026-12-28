@@ -516,7 +516,7 @@ describe('assisted application consent and CV upload flow', () => {
     render(<AssistedApplicationUpload orderId={ORDER_ID} />);
 
     await screen.findByText(itCore['jobBoard.assisted.pending']);
-    await waitFor(() => expect(mocks.getDoc).toHaveBeenCalled());
+    await waitFor(() => expect(mocks.getDocFromServer).toHaveBeenCalled());
     expect(mocks.fetch).not.toHaveBeenCalled();
     expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull();
     window.history.replaceState({}, '', '/');
@@ -590,7 +590,7 @@ describe('assisted application consent and CV upload flow', () => {
     expect(mocks.fetch).toHaveBeenCalledOnce();
     await user.click(screen.getByRole('button', { name: 'Chiudi SumUp' }));
     expect(screen.queryByRole('dialog')).toBeNull();
-    await waitFor(() => expect(mocks.getDoc.mock.calls.length).toBeGreaterThan(1), { timeout: 4000 });
+    await waitFor(() => expect(mocks.getDocFromServer.mock.calls.length).toBeGreaterThan(1), { timeout: 4000 });
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(mocks.fetch).toHaveBeenCalledOnce();
     expect(mocks.trackEvent.mock.calls.filter(([event]) => event === 'checkout_resumed')).toHaveLength(1);

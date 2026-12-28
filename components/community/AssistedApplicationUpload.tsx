@@ -795,7 +795,8 @@ export default function AssistedApplicationUpload({
     setConsentSaving(true);
     setError(null);
     try {
-      const current = await readOrder();
+      const currentRead = await readOrder();
+      const current = currentRead?.data;
       if (!current || !isAssistedApplicationOrderActive(current) || !canCompleteIntake(current)) {
         await refreshOrder();
         return;
@@ -954,7 +955,8 @@ export default function AssistedApplicationUpload({
     setSubmitBusy(true);
     setError(null);
     try {
-      const current = await readOrder();
+      const currentRead = await readOrder();
+      const current = currentRead?.data;
       if (!current || !isAssistedApplicationOrderActive(current) || !canCompleteIntake(current)) {
         await refreshOrder();
         return;
@@ -974,7 +976,8 @@ export default function AssistedApplicationUpload({
     } catch {
       // A server transition can win after our read. The rules reject the stale
       // write; show the current state without retrying or queueing another send.
-      const current = await readOrder().catch(() => null);
+      const currentRead = await readOrder().catch(() => null);
+      const current = currentRead?.data;
       if (current && !canCompleteIntake(current)) {
         await refreshOrder();
         return;
