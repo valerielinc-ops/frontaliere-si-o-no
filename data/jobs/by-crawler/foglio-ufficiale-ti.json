@@ -1,7 +1,7 @@
 {
   "crawlerKey": "foglio-ufficiale-ti",
-  "assembledAt": "2026-12-28T10:03:23.076Z",
-  "runId": "179844847029974141",
+  "assembledAt": "2026-12-28T22:07:18.889Z",
+  "runId": "179849166829974861",
   "jobs": [
     {
       "id": "foglio-ufficiale-ti-b5d59f85-77ed-4487-92b0-190383768d75",
@@ -42,13 +42,29 @@
       "validThrough": "2027-01-22T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/b5d59f85-77ed-4487-92b0-190383768d75/pdf",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004805; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-24T00:00:00.000Z",
       "postedDate": "2026-12-24T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
+      ],
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "hospitality",
       "experienceLevel": "junior",
       "salaryMin": 55000,
@@ -67,19 +83,7 @@
       },
       "postalCode": "6780",
       "streetAddress": "Airolo",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-digital-marketing-100-airolo"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-af9e82ee-f30d-4553-a4ff-fbfa7ca66c04",
@@ -119,12 +123,28 @@
       "validThrough": "2027-01-17T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/af9e82ee-f30d-4553-a4ff-fbfa7ca66c04/pdf",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004798; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "hospitality",
       "experienceLevel": "junior",
       "salaryMin": 55000,
@@ -144,19 +164,7 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-collaboratore-collaboratrice-infopoint-leventina-airolo-e"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-cd869626-50c1-4616-966b-1d413e610371",
@@ -194,12 +202,28 @@
       "validThrough": "2027-03-31T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/cd869626-50c1-4616-966b-1d413e610371/pdf",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004801; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -219,19 +243,7 @@
       },
       "employmentType": "FULL_TIME",
       "streetAddress": "Lugano",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-concorso-15-26-elezione-dei-due-supplenti-del-presidente-del"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-f7425e3d-9249-48a9-b8e5-f7c2216ac9eb",
@@ -269,12 +281,28 @@
       "validThrough": "2027-01-22T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/f7425e3d-9249-48a9-b8e5-f7c2216ac9eb/pdf",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004802; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -294,19 +322,7 @@
       },
       "employmentType": "FULL_TIME",
       "streetAddress": "Lugano",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-concorso-16-26-elezione-di-un-giudice-supplente-del-tribunale-di"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-b21eed3a-ec02-4d5f-a3f7-04869fd1a5c0",
@@ -344,12 +360,28 @@
       "validThrough": "2027-01-22T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/b21eed3a-ec02-4d5f-a3f7-04869fd1a5c0/pdf",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004803; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-23T00:00:00.000Z",
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -369,19 +401,7 @@
       },
       "employmentType": "FULL_TIME",
       "streetAddress": "Lugano",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-concorso-17-26-elezione-di-un-giudice-dei-provvedimenti-coercitivi"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-972876aa-cb70-4ed2-8b69-eff978c951c5",
@@ -406,7 +426,7 @@
       "descriptionByLocale": {
         "it": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/972876aa-cb70-4ed2-8b69-eff978c951c5/pdf\n\nConcorso per la nomina o l'incarico di funzionari/e presso l'Amministrazione cantonale Compiti, requisiti e condizioni di partecipazione sono consultabili sul sito www.ti.ch/concorsi . Le candidature vanno inoltrate unicamente on-line, altre forme di candidature non saranno ritenute valide.\n\n100%\n\nAmministrazione cantonale\n\nCancelliere/a I oppure Cancelliere/a II, presso il Tribunale cantonale amministrativo (concorso n. 186/26)",
         "en": "Official signed PDF: https://www.amtsblattportal.ch/api/v1/publications/972876a-cb70-4ed2-8b69-eff978c951c5/pdf\n\nCompetition for the appointment or appointment of officials at the cantonal administration Tasks, requirements and conditions of participation can be consulted on www.ti.ch/concourses . Applications should only be submitted online, other forms of application will not be considered valid.\n\n100%\n\nCantonal administration\n\nChancellor I or Chancellor II at the Administrative cantonal court (Address No 186/26)",
-        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/972876a-cb70-4ed2-8b69-eff978c951c5/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n100%\n\nKantonsverwaltung\n\nKanzler I oder Kanzler II beim kantonalen Verwaltungsgericht (Anschrift Nr. 186/26)",
+        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/972876a-cb70-4ed2-8b69-eff978c951c5/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung \n• Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n100%\n\nKantonsverwaltung\n\nKanzler I oder Kanzler II beim kantonalen Verwaltungsgericht (Anschrift Nr. 186/26)",
         "fr": "PDF officiel signé: https://www.amtsblattportal.ch/api/v1/publications/972876a-cb70-4ed2-8b69-eff978c951c5/pdf\n\nConcours de nomination ou de nomination de fonctionnaires à l'administration cantonale Les tâches, exigences et conditions de participation peuvent être consultées sur le site www.ti.ch/courses. Les demandes ne doivent être présentées qu'en ligne, d'autres formes de demande ne seront pas considérées comme valides.\n\n100%\n\nAdministration cantonale\n\nChancelier I ou Chancelier II au tribunal administratif cantonal (Adresse n° 186/26)"
       },
       "location": "Amministrazione cantonale",
@@ -420,12 +440,28 @@
       "employmentType": "FULL_TIME",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/972876aa-cb70-4ed2-8b69-eff978c951c5/pdf",
       "applyUrl": "https://www.ti.ch/concorsi",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004796; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-22T00:00:00.000Z",
       "postedDate": "2026-12-22T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-cancelliere-a-i-oppure-cancelliere-a-ii-presso-il-tribunale"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-cancelliere-a-i-oppure-cancelliere-a-ii-presso-il-tribunale"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-cancelliere-a-i-oppure-cancelliere-a-ii-presso-il-tribunale"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-cancelliere-a-i-oppure-cancelliere-a-ii-presso-il-tribunale"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "admin",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -444,20 +480,8 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:03:16.044Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-cancelliere-a-i-oppure-cancelliere-a-ii-presso-il-tribunale"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-cancelliere-a-i-oppure-cancelliere-a-ii-presso-il-tribunale"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-cancelliere-a-i-oppure-cancelliere-a-ii-presso-il-tribunale"
-        ]
-      }
+      "validThrough": "2027-03-22T22:07:06.403Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "foglio-ufficiale-ti-4e7f2462-4ed4-47d1-8e2f-70c76a27aea0",
@@ -496,12 +520,14 @@
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/4e7f2462-4ed4-47d1-8e2f-70c76a27aea0/pdf",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004794; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-21T00:00:00.000Z",
       "postedDate": "2026-12-21T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "health",
       "experienceLevel": "mid",
       "salaryMin": 34800,
@@ -520,9 +546,8 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:03:16.044Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z"
+      "validThrough": "2027-03-21T22:07:06.403Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "foglio-ufficiale-ti-a79965aa-d316-40f9-8e72-d7d4f634c483",
@@ -564,12 +589,14 @@
       "validThrough": "2027-01-22T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/a79965aa-d316-40f9-8e72-d7d4f634c483/pdf",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004791; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-18T00:00:00.000Z",
       "postedDate": "2026-12-18T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "engineering",
       "salaryMin": 56000,
       "salaryMax": 82000,
@@ -586,8 +613,7 @@
         }
       },
       "streetAddress": "Minusio",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-f81d5bb7-1916-40d6-b48e-1433fe471ce2",
@@ -612,7 +638,7 @@
       "descriptionByLocale": {
         "it": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/f81d5bb7-1916-40d6-b48e-1433fe471ce2/pdf\n\nConcorso per la nomina o l'incarico di funzionari/e presso l'Amministrazione cantonale Compiti, requisiti e condizioni di partecipazione sono consultabili sul sito www.ti.ch/concorsi . Le candidature vanno inoltrate unicamente on-line, altre forme di candidature non saranno ritenute valide.\n\n100%\n\nAmministrazione cantonale\n\nVice-Cancelliere/a I oppure Vice-Cancelliere II presso il Tribunale di espropriazione (concorso n. 185/26)",
         "en": "Official signed PDF: https://www.amtsblattportal.ch/api/v1/publications/f81d5bb7-1916-40d6-b48e-1433fe471ce2/pdf\n\nCompetition for the appointment or appointment of officials at the cantonal administration Tasks, requirements and conditions of participation can be consulted on www.ti.ch/concourses . Applications should only be submitted online, other forms of application will not be considered valid.\n\n100%\n\nCantonal administration\n\nVice-Chancellor I or Vice-Chancellor II at the Expropriation Tribunal (Address No 185/26)",
-        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/f81d5bb7-1916-40d6-b48e-1433fe471ce2/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n100%\n\nKantonsverwaltung\n\nVizekanzler I oder Vizekanzler II beim Enteignungsgericht (Anschrift 185/26)",
+        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/f81d5bb7-1916-40d6-b48e-1433fe471ce2/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung \n• Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n100%\n\nKantonsverwaltung\n\nVizekanzler I oder Vizekanzler II beim Enteignungsgericht (Anschrift 185/26)",
         "fr": "PDF officiel signé: https://www.amtsblattportal.ch/api/v1/publications/f81d5bb7-1916-40d6-b48f-1433fe471ce2/pdf\n\nConcours de nomination ou de nomination de fonctionnaires à l'administration cantonale Les tâches, exigences et conditions de participation peuvent être consultées sur le site www.ti.ch/courses. Les demandes ne doivent être présentées qu'en ligne, d'autres formes de demande ne seront pas considérées comme valides.\n\n100%\n\nAdministration cantonale\n\nVice-chancelier I ou Vice-chancelier II au Tribunal d'expropriation (Adresse no 185/26)"
       },
       "location": "Amministrazione cantonale",
@@ -626,12 +652,28 @@
       "employmentType": "FULL_TIME",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/f81d5bb7-1916-40d6-b48e-1433fe471ce2/pdf",
       "applyUrl": "https://www.ti.ch/concorsi",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004793; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-18T00:00:00.000Z",
       "postedDate": "2026-12-18T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-vice-cancelliere-a-i-oppure-vice-cancelliere-ii-presso-il-tribunale"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-vice-cancelliere-a-i-oppure-vice-cancelliere-ii-presso-il-tribunale"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-vice-cancelliere-a-i-oppure-vice-cancelliere-ii-presso-il-tribunale"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-vice-cancelliere-a-i-oppure-vice-cancelliere-ii-presso-il-tribunale"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "admin",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -650,20 +692,8 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:03:16.044Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-vice-cancelliere-a-i-oppure-vice-cancelliere-ii-presso-il-tribunale"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-vice-cancelliere-a-i-oppure-vice-cancelliere-ii-presso-il-tribunale"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-vice-cancelliere-a-i-oppure-vice-cancelliere-ii-presso-il-tribunale"
-        ]
-      }
+      "validThrough": "2027-03-18T22:07:06.403Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "foglio-ufficiale-ti-125efe20-f0c4-4d5e-9aa9-136bee1b6f34",
@@ -700,12 +730,28 @@
       "validThrough": "2026-12-29T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/125efe20-f0c4-4d5e-9aa9-136bee1b6f34/pdf",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004788; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-15T00:00:00.000Z",
       "postedDate": "2026-12-15T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-l-assunzione-di-un-educatrice-educatore-a-tempo-pieno-chiasso"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-l-assunzione-di-un-educatrice-educatore-a-tempo-pieno-chiasso"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-l-assunzione-di-un-educatrice-educatore-a-tempo-pieno-chiasso"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-l-assunzione-di-un-educatrice-educatore-a-tempo-pieno-chiasso"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "experienceLevel": "junior",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -724,19 +770,7 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6830",
       "streetAddress": "Chiasso",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-l-assunzione-di-un-educatrice-educatore-a-tempo-pieno-chiasso"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-l-assunzione-di-un-educatrice-educatore-a-tempo-pieno-chiasso"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-l-assunzione-di-un-educatrice-educatore-a-tempo-pieno-chiasso"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-93eec102-7dc7-4423-a5c9-fc400555be66",
@@ -774,12 +808,14 @@
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/93eec102-7dc7-4423-a5c9-fc400555be66/pdf",
       "applyUrl": "https://www.locarno.ch/it/albo-comunale/assunzioni-personale",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004781; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-11T00:00:00.000Z",
       "postedDate": "2026-12-11T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "experienceLevel": "junior",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -798,8 +834,7 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6600",
       "streetAddress": "Locarno",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-62c70723-4780-4a22-b949-a178c7e714b9",
@@ -837,12 +872,28 @@
       "validThrough": "2027-01-04T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/62c70723-4780-4a22-b949-a178c7e714b9/pdf",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004779; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-10T00:00:00.000Z",
       "postedDate": "2026-12-10T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "admin",
       "experienceLevel": "senior",
       "salaryMin": 49500,
@@ -861,19 +912,7 @@
       },
       "employmentType": "FULL_TIME",
       "streetAddress": "Lugano",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-6dc045d1-a2df-44e8-b31a-feb987f9199c",
@@ -915,12 +954,14 @@
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/6dc045d1-a2df-44e8-b31a-feb987f9199c/pdf",
       "applyUrl": "https://www.cugnasco-gerra.ch/concorsi",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004772; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-09T00:00:00.000Z",
       "postedDate": "2026-12-09T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "engineering",
       "experienceLevel": "mid",
       "salaryMin": 56000,
@@ -939,8 +980,7 @@
       },
       "postalCode": "6516",
       "streetAddress": "Cugnasco-Gerra",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-0e7ade94-8d72-4391-87c4-d3a43163f46e",
@@ -965,7 +1005,7 @@
       "descriptionByLocale": {
         "it": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/0e7ade94-8d72-4391-87c4-d3a43163f46e/pdf\n\nConcorso per la nomina o l'incarico di funzionari/e presso l'Amministrazione cantonale Compiti, requisiti e condizioni di partecipazione sono consultabili sul sito www.ti.ch/concorsi . Le candidature vanno inoltrate unicamente on-line, altre forme di candidature non saranno ritenute valide.\n\n50% - 100%\n\nAmministrazione cantonale\n\nConsulenti del personale presso il Dipartimento delle finanze e dell'economia, Sezione del lavoro, Uffici regionali di collocamento (URC) (concorso n. 179/26)",
         "en": "Official signed PDF: https://www.amtsblattportal.ch/api/v1/publications/0e7ade94-8d72-4391-87c4-d3a43163f46e/pdf\n\nCompetition for the appointment or appointment of officials at the cantonal administration Tasks, requirements and conditions of participation can be consulted on www.ti.ch/concourses . Applications should only be submitted online, other forms of application will not be considered valid.\n\n50% - 100%\n\nCantonal administration\n\nConsultants of staff at the Department of Finance and Economics, Labour Section, Regional Employment Offices (URC) (Address No 179/26)",
-        "de": "Offiziell unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/0e7ade94-8d72-4391-87c4-d3a43163f46e/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n50% - 100%\n\nKantonsverwaltung\n\nBerater des Personals des Department of Finance and Economics, Labour Section, Regional Employment Offices (URC) (Adresse 179/26)",
+        "de": "Offiziell unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/0e7ade94-8d72-4391-87c4-d3a43163f46e/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung \n• Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n50% - 100%\n\nKantonsverwaltung\n\nBerater des Personals des Department of Finance and Economics, Labour Section, Regional Employment Offices (URC) (Adresse 179/26)",
         "fr": "Document officiel signé en format PDF: https://www.amtsblattportal.ch/api/v1/publications/0e7ade94-8d72-4391-87c4-d3a43163f46f/pdf\n\nConcours de nomination ou de nomination de fonctionnaires à l'administration cantonale Les tâches, exigences et conditions de participation peuvent être consultées sur le site www.ti.ch/courses. Les demandes ne doivent être présentées qu'en ligne, d'autres formes de demande ne seront pas considérées comme valides.\n\n50% - 100%\n\nAdministration cantonale\n\nConsultants au Département des finances et de l'économie, Section du travail, Bureaux régionaux de l'emploi (URC) (Adresse n° 179/26)"
       },
       "location": "Amministrazione cantonale",
@@ -979,12 +1019,28 @@
       "employmentType": "FULL_TIME",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/0e7ade94-8d72-4391-87c4-d3a43163f46e/pdf",
       "applyUrl": "https://www.ti.ch/concorsi",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004776; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-07T00:00:00.000Z",
       "postedDate": "2026-12-07T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-consulenti-del-personale-presso-il-dipartimento-delle-finanze-e"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-consulenti-del-personale-presso-il-dipartimento-delle-finanze-e"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-consulenti-del-personale-presso-il-dipartimento-delle-finanze-e"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-consulenti-del-personale-presso-il-dipartimento-delle-finanze-e"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "admin",
       "experienceLevel": "junior",
       "salaryMin": 49500,
@@ -1004,20 +1060,8 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:03:16.044Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-consulenti-del-personale-presso-il-dipartimento-delle-finanze-e"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-consulenti-del-personale-presso-il-dipartimento-delle-finanze-e"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-consulenti-del-personale-presso-il-dipartimento-delle-finanze-e"
-        ]
-      }
+      "validThrough": "2027-03-07T22:07:06.403Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "foglio-ufficiale-ti-9279996b-5649-437b-9766-98288b96e39d",
@@ -1052,12 +1096,28 @@
       "addressLocality": "Bellinzona",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/9279996b-5649-437b-9766-98288b96e39d/pdf",
       "applyUrl": "https://www.bellinzona.ch/assunzioni",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004778; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-07T00:00:00.000Z",
       "postedDate": "2026-12-07T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "experienceLevel": "junior",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -1077,20 +1137,8 @@
       "postalCode": "6500",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:03:16.044Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-la-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona"
-        ]
-      }
+      "validThrough": "2027-03-07T22:07:06.403Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "foglio-ufficiale-ti-5fec2a10-8793-450e-8a98-3a93ca528899",
@@ -1131,32 +1179,13 @@
       "validThrough": "2026-12-28T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/5fec2a10-8793-450e-8a98-3a93ca528899/pdf",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004770; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-04T00:00:00.000Z",
       "postedDate": "2026-12-04T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
-      "category": "engineering",
-      "experienceLevel": "mid",
-      "salaryMin": 56000,
-      "salaryMax": 82000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 56000,
-          "maxValue": 82000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "6760",
-      "streetAddress": "Faido",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-bando-di-concorso-per-l-assunzione-a-tempo-indeterminato-di-un-una"
@@ -1167,7 +1196,30 @@
         "fr": [
           "annuncio-di-lavoro-per-bando-di-concorso-per-l-assunzione-a-tempo-indeterminato-di-un-una"
         ]
-      }
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-bando-di-concorso-per-l-assunzione-a-tempo-indeterminato-di-un-una"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
+      "category": "engineering",
+      "experienceLevel": "mid",
+      "salaryMin": 97500,
+      "salaryMax": 143000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 143000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "6760",
+      "streetAddress": "Faido",
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-d2157ea8-c4ed-4af3-b76d-b84e549f73e6",
@@ -1208,12 +1260,14 @@
       "validThrough": "2027-01-04T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/d2157ea8-c4ed-4af3-b76d-b84e549f73e6/pdf",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004759; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-04T00:00:00.000Z",
       "postedDate": "2026-12-04T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -1231,8 +1285,7 @@
       },
       "postalCode": "6500",
       "streetAddress": "Bellinzona",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-63b37a3e-002e-4601-8417-a64e83ad482b",
@@ -1257,7 +1310,7 @@
       "descriptionByLocale": {
         "it": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/63b37a3e-002e-4601-8417-a64e83ad482b/pdf\n\nConcorso per la nomina o l'incarico di funzionari/e presso l'Amministrazione cantonale Compiti, requisiti e condizioni di partecipazione sono consultabili sul sito www.ti.ch/concorsi . Le candidature vanno inoltrate unicamente on-line, altre forme di candidature non saranno ritenute valide.\n\nAmministrazione cantonale\n\nCapo servizio I a tempo pieno (100%), presso l’Ufficio per la sorveglianza del mercato del lavoro (concorso n. 166/26)",
         "en": "Official signed PDF: https://www.amtsblattportal.ch/api/v1/publications/63b37a3e-002e-4601-8417-a64e83ad482b/pdf\n\nCompetition for the appointment or appointment of officials at the cantonal administration Tasks, requirements and conditions of participation can be consulted on www.ti.ch/concourses . Applications should only be submitted online, other forms of application will not be considered valid.\n\nCantonal administration\n\nHead of Service I at full time (100%), at the Office for the Supervision of the Labour Market (Address No 166/26)",
-        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/63b37a3e-002e-4601-8417-a64e83ad482b/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\nKantonsverwaltung\n\nLeiter des Dienstes I in Vollzeit (100%), beim Amt für die Überwachung des Arbeitsmarktes (Adresse Nr. 166/26)",
+        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/63b37a3e-002e-4601-8417-a64e83ad482b/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung \n• Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\nKantonsverwaltung\n\nLeiter des Dienstes I in Vollzeit (100%), beim Amt für die Überwachung des Arbeitsmarktes (Adresse Nr. 166/26)",
         "fr": "Document officiel signé en format PDF: https://www.amtsblattportal.ch/api/v1/publications/63b37a3e-002e-4601-8417-a64e83ad482b/pdf\n\nConcours de nomination ou de nomination de fonctionnaires à l'administration cantonale Les tâches, exigences et conditions de participation peuvent être consultées sur le site www.ti.ch/courses. Les demandes ne doivent être présentées qu'en ligne, d'autres formes de demande ne seront pas considérées comme valides.\n\nAdministration cantonale\n\nChef de service I à temps plein (100%), à l'Office de surveillance du marché du travail (Adresse n° 166/26)"
       },
       "location": "Amministrazione cantonale",
@@ -1271,34 +1324,13 @@
       "employmentType": "FULL_TIME",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/63b37a3e-002e-4601-8417-a64e83ad482b/pdf",
       "applyUrl": "https://www.ti.ch/concorsi",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004750; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-01T00:00:00.000Z",
       "postedDate": "2026-12-01T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
-      "category": "admin",
-      "experienceLevel": "senior",
-      "salaryMin": 49500,
-      "salaryMax": 74500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 74500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "6500",
-      "streetAddress": "Amministrazione cantonale",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T10:03:16.044Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
       "previousSlugsByLocale": {
         "en": [
           "annuncio-di-lavoro-per-capo-servizio-i-a-tempo-pieno-100-presso-l-ufficio-per-la"
@@ -1309,7 +1341,32 @@
         "fr": [
           "annuncio-di-lavoro-per-capo-servizio-i-a-tempo-pieno-100-presso-l-ufficio-per-la"
         ]
-      }
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-capo-servizio-i-a-tempo-pieno-100-presso-l-ufficio-per-la"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
+      "category": "admin",
+      "experienceLevel": "senior",
+      "salaryMin": 66500,
+      "salaryMax": 99500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 66500,
+          "maxValue": 99500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "6500",
+      "streetAddress": "Amministrazione cantonale",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-01T22:07:06.403Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "foglio-ufficiale-ti-63a557fe-573e-4056-a965-46d59932e8a2",
@@ -1345,12 +1402,28 @@
       "postalCode": "6500",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/63a557fe-573e-4056-a965-46d59932e8a2/pdf",
       "applyUrl": "https://www.ti.ch/concorsiscolastici",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004734; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-01T00:00:00.000Z",
       "postedDate": "2026-12-01T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
       "currency": "CHF",
@@ -1368,20 +1441,8 @@
       "employmentType": "FULL_TIME",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T10:03:16.044Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-la-nomina-e-l-incarico-di-docenti-e-operatori-trici-scolastici-che"
-        ]
-      }
+      "validThrough": "2027-03-01T22:07:06.403Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "foglio-ufficiale-ti-99bd3db5-9a52-484c-8127-9a9ccab9aa08",
@@ -1406,7 +1467,7 @@
       "descriptionByLocale": {
         "it": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/99bd3db5-9a52-484c-8127-9a9ccab9aa08/pdf\n\nConcorso per la nomina o l'incarico di funzionari/e presso l'Amministrazione cantonale Compiti, requisiti e condizioni di partecipazione sono consultabili sul sito www.ti.ch/concorsi . Le candidature vanno inoltrate unicamente on-line, altre forme di candidature non saranno ritenute valide.\n\n100%\n\nAmministrazione cantonale\n\nOperatore/trice sociale II presso il Dipartimento della sanità e della socialità, Ufficio degli invalidi, Centro professionale e sociale (concorso n. 167/26)",
         "en": "Official signed PDF: https://www.amtsblattportal.ch/api/v1/publications/99bd3db5-9a52-484c-8127-9a9ccab9a08/pdf\n\nCompetition for the appointment or appointment of officials at the cantonal administration Tasks, requirements and conditions of participation can be consulted on www.ti.ch/concourses . Applications should only be submitted online, other forms of application will not be considered valid.\n\n100%\n\nCantonal administration\n\nSocial worker/vocational worker II at the Department of Health and Sociality, Office for Disabled, Vocational and Social Centre (Address No 167/26)",
-        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/99bd3db5-9a52-484c-8127-9a9ccab9a08/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n100%\n\nKantonsverwaltung\n\nSozialarbeiter/Berufstätiger II bei der Abteilung Gesundheit und Soziales, Amt für Behinderte, Berufs- und Sozialzentrum (Anschrift Nr. 167/26)",
+        "de": "Offizielle unterzeichnete PDF: https://www.amtsblattportal.ch/api/v1/publications/99bd3db5-9a52-484c-8127-9a9ccab9a08/pdf\n\nWettbewerb um die Ernennung oder Ernennung von Beamten bei der kantonalen Verwaltung \n• Aufgaben, Voraussetzungen und Teilnahmebedingungen können unter www.ti.ch/concourses eingesehen werden. Bewerbungen sollten nur online eingereicht werden, andere Bewerbungsformen gelten nicht als gültig.\n\n100%\n\nKantonsverwaltung\n\nSozialarbeiter/Berufstätiger II bei der Abteilung Gesundheit und Soziales, Amt für Behinderte, Berufs- und Sozialzentrum (Anschrift Nr. 167/26)",
         "fr": "PDF officiel signé: https://www.amtsblattportal.ch/api/v1/publications/99bd3db5-9a52-484c-8127-9a9ccab9a08/pdf\n\nConcours de nomination ou de nomination de fonctionnaires à l'administration cantonale Les tâches, exigences et conditions de participation peuvent être consultées sur le site www.ti.ch/courses. Les demandes ne doivent être présentées qu'en ligne, d'autres formes de demande ne seront pas considérées comme valides.\n\n100%\n\nAdministration cantonale\n\nTravailleurs sociaux/professionnels II au Département de la santé et de la socialité, Bureau du Centre pour handicapés, professionnels et sociaux (Adresse n° 167/26)"
       },
       "location": "Amministrazione cantonale",
@@ -1420,12 +1481,28 @@
       "employmentType": "FULL_TIME",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/99bd3db5-9a52-484c-8127-9a9ccab9aa08/pdf",
       "applyUrl": "https://www.ti.ch/concorsi",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004755; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-12-01T00:00:00.000Z",
       "postedDate": "2026-12-01T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-operatore-trice-sociale-ii-presso-il-dipartimento-della-sanita-e"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-operatore-trice-sociale-ii-presso-il-dipartimento-della-sanita-e"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-operatore-trice-sociale-ii-presso-il-dipartimento-della-sanita-e"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-operatore-trice-sociale-ii-presso-il-dipartimento-della-sanita-e"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
       "currency": "CHF",
@@ -1443,20 +1520,8 @@
       "postalCode": "6500",
       "streetAddress": "Amministrazione cantonale",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T10:03:16.044Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-operatore-trice-sociale-ii-presso-il-dipartimento-della-sanita-e"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-operatore-trice-sociale-ii-presso-il-dipartimento-della-sanita-e"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-operatore-trice-sociale-ii-presso-il-dipartimento-della-sanita-e"
-        ]
-      }
+      "validThrough": "2027-03-01T22:07:06.403Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "foglio-ufficiale-ti-ee162ee0-d50b-4188-95e6-a6c79e1e5256",
@@ -1497,12 +1562,28 @@
       "validThrough": "2027-07-01T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/ee162ee0-d50b-4188-95e6-a6c79e1e5256/pdf",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004748; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-11-30T00:00:00.000Z",
       "postedDate": "2026-11-30T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-assunzione-di-un-a-direttore-rice-dei-servizi-finanziari-80-100"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-assunzione-di-un-a-direttore-rice-dei-servizi-finanziari-80-100"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-assunzione-di-un-a-direttore-rice-dei-servizi-finanziari-80-100"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-assunzione-di-un-a-direttore-rice-dei-servizi-finanziari-80-100"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "finance",
       "experienceLevel": "senior",
       "salaryMin": 115500,
@@ -1521,19 +1602,7 @@
       },
       "postalCode": "6574",
       "streetAddress": "Gambarogno",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-assunzione-di-un-a-direttore-rice-dei-servizi-finanziari-80-100"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-assunzione-di-un-a-direttore-rice-dei-servizi-finanziari-80-100"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-assunzione-di-un-a-direttore-rice-dei-servizi-finanziari-80-100"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-cb50cce5-4a5c-4a9f-90f3-f29272dea933",
@@ -1541,9 +1610,9 @@
       "slug": "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto",
       "slugByLocale": {
         "it": "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto",
-        "en": "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto",
-        "de": "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto",
-        "fr": "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto"
+        "en": "annuncio-di-lavoro-per-apprentice-employee-di-commercio-afc-muralto-comune-di-muralto-muralto",
+        "de": "annuncio-di-lavoro-per-lernende-r-angestellter-di-commercio-afc-muralto-comune-di-muralto-muralto",
+        "fr": "annuncio-di-lavoro-per-apprenti-e-employe-di-commercio-afc-muralto-comune-di-muralto-muralto"
       },
       "company": "Comune di Muralto",
       "companyKey": "foglio-ufficiale-ti",
@@ -1570,14 +1639,30 @@
       "validThrough": "2027-02-26T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/cb50cce5-4a5c-4a9f-90f3-f29272dea933/pdf",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004741; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-11-26T00:00:00.000Z",
       "postedDate": "2026-11-26T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "admin",
       "experienceLevel": "intern",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-apprendista-impiegato-di-commercio-afc-muralto-comune-di-muralto"
+      ],
       "salaryMin": 8500,
       "salaryMax": 14300,
       "currency": "CHF",
@@ -1595,8 +1680,7 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6600",
       "streetAddress": "Muralto",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-899d46f5-1156-43d0-b3aa-7df4f2f72be0",
@@ -1635,12 +1719,28 @@
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/899d46f5-1156-43d0-b3aa-7df4f2f72be0/pdf",
       "applyUrl": "https://www.cdaled.ch/downdoc.php?id_doc=7184&lng=1&rif=8c64c720be",
+      "officialNoticeApplicationDelivery": "writing",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004672; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-10-23T00:00:00.000Z",
       "postedDate": "2026-10-23T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-l-assunzione-di-un-a-apprendista-operatore-trice-in-automazione"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-l-assunzione-di-un-a-apprendista-operatore-trice-in-automazione"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-l-assunzione-di-un-a-apprendista-operatore-trice-in-automazione"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-l-assunzione-di-un-a-apprendista-operatore-trice-in-automazione"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "engineering",
       "experienceLevel": "intern",
       "salaryMin": 8500,
@@ -1659,19 +1759,7 @@
       },
       "employmentType": "FULL_TIME",
       "streetAddress": "Bioggio",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-l-assunzione-di-un-a-apprendista-operatore-trice-in-automazione"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-l-assunzione-di-un-a-apprendista-operatore-trice-in-automazione"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-l-assunzione-di-un-a-apprendista-operatore-trice-in-automazione"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-a176039f-afb2-412c-aa1d-b0c2fd100a4e",
@@ -1706,15 +1794,31 @@
       "addressLocality": "Locarno",
       "postalCode": "6600",
       "deadline": "2027-12-31",
-      "validThrough": "2027-01-27T10:03:16.044Z",
+      "validThrough": "2027-01-27T22:07:06.403Z",
       "validThroughSource": "last-observed-window",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/a176039f-afb2-412c-aa1d-b0c2fd100a4e/pdf",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004668; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-10-19T00:00:00.000Z",
       "postedDate": "2026-10-19T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-assunzione-personale-presso-l-istituto-per-anziani-san-carlo"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-assunzione-personale-presso-l-istituto-per-anziani-san-carlo"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-assunzione-personale-presso-l-istituto-per-anziani-san-carlo"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-assunzione-personale-presso-l-istituto-per-anziani-san-carlo"
+      ],
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "health",
       "experienceLevel": "junior",
       "salaryMin": 69500,
@@ -1733,19 +1837,7 @@
       },
       "employmentType": "FULL_TIME",
       "streetAddress": "Locarno",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-assunzione-personale-presso-l-istituto-per-anziani-san-carlo"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-assunzione-personale-presso-l-istituto-per-anziani-san-carlo"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-assunzione-personale-presso-l-istituto-per-anziani-san-carlo"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-aeb225b2-2ff3-461d-b953-e2d4ea3c1bd7",
@@ -1781,12 +1873,14 @@
       "validThrough": "2026-12-31T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/aeb225b2-2ff3-461d-b953-e2d4ea3c1bd7/pdf",
+      "officialNoticeApplicationDelivery": "electronically",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004532; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-08-11T00:00:00.000Z",
       "postedDate": "2026-08-11T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "health",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -1809,8 +1903,7 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z"
+      "streetAddressSource": "to-enrich"
     },
     {
       "id": "foglio-ufficiale-ti-b9e1819c-d35a-4804-97d3-767571d3c082",
@@ -1834,9 +1927,9 @@
       "description": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari \n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso",
       "descriptionByLocale": {
         "it": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari \n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso",
-        "en": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari \n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso",
-        "de": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari \n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso",
-        "fr": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari \n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso"
+        "en": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari\n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso",
+        "de": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari\n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso",
+        "fr": "PDF ufficiale firmato, che fa fede: https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf\n\nIL MUNICIPIO DI CHIASSO apre il concorso permanente per l'assunzione del seguente personale presso gli Istituti sociali del Comune (Case anziani “Giardino” e “Soave”): Infermieri/e Operatori/trici sociosanitari Addetti/e alle cure sociosanitarie Assistenti di cura Ausiliari/e di cura Ausiliari/e servizi generali Apprendisti operatori/trici sociosanitari\n• Requisiti: - per infermieri/e : diploma di infermiere/a in cure generali SSSCI o SUP o titolo equivalente in possesso del riconoscimento della Croce Rossa Svizzera; - per operatori/trici sociosanitari : attestato federale di capacità; - per addetti/e alle cure sociosanitarie : certificato federale di formazione pratica; - per assistenti di cura : certificato quale assistente di cura cantonale o attestato federale di formazione pratica; - per ausiliari/e di cura : attestato CRS 120 ore; - per ausiliari/e servizi generali : niente di particolare; - per apprendisti operatori/trici sociosanitari : aver svolto uno stage di almeno 3 mesi c/o gli Istituti sociali di Chiasso - età minima 18 anni. Documenti da produrre : - lettera di motivazione al concorso con l’indicazione per quale posto si concorre; - curriculum vitae; - certificati di studio e di lavoro; - autocertificazione sul questionario relativo al casellario giudiziale (v. formulario cantonale per i dipendenti dello Stato); * - autocertificazione sullo stato di salute (v. formulario cantonale per i dipendenti dello Stato); * - per cittadini stranieri residenti o lavoranti in Svizzera : fotocopia permesso stranieri. Scadenza del concorso : indeterminata, ritenuto che la pubblicazione del concorso scade mercoledì, 30 dicembre 2026 . Informazioni : Direzione Istituti Sociali Chiasso, tel. (058) 122 44 00. Obbligo di ritirare il capitolato d'oneri presso la Segreteria comunale o la Direzione degli Istituti sociali. Le candidature pervenute negli anni 2024 e 2025 sono ritenute ancora valide. Considerato l’elevato numero di candidature a questo concorso, si comunica che verrà data comunicazione unicamente a coloro che verranno assunti: le altre candidature rimangono a nostra disposizione per eventuali ulteriori necessità. * è possibile scaricare questi documenti da www.chiasso.ch (Amministrazione → Concorsi e assunzioni) .\n\n6830 Chiasso\n\n2026-12-30\n\nl'assunzione di personale presso gli Istituti sociali del Comune di Chiasso"
       },
       "location": "6830 Chiasso",
       "canton": "TI",
@@ -1848,13 +1941,29 @@
       "validThrough": "2026-12-30T23:59:59.999Z",
       "validThroughSource": "source",
       "url": "https://www.amtsblattportal.ch/api/v1/publications/b9e1819c-d35a-4804-97d3-767571d3c082/pdf",
+      "officialNoticeApplicationDelivery": "electronicallyAndWriting",
       "source": "Foglio ufficiale del Cantone Ticino; avviso AI-TI20-0000004112; PDF firmato, fa fede",
       "sourceLang": "it",
       "datePosted": "2026-01-09T00:00:00.000Z",
       "postedDate": "2026-01-09T00:00:00.000Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-28T10:03:16.044Z",
+      "crawledAt": "2026-12-28T22:07:06.403Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di"
+        ],
+        "de": [
+          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di"
+        ],
+        "fr": [
+          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di"
+        ]
+      },
+      "previousSlugs": [
+        "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di"
+      ],
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-28T10:03:16.044Z",
       "category": "health",
       "experienceLevel": "intern",
       "salaryMin": 69500,
@@ -1873,19 +1982,7 @@
       },
       "employmentType": "FULL_TIME",
       "streetAddress": "Chiasso",
-      "streetAddressSource": "to-enrich",
-      "firstSeenAt": "2026-12-28T10:03:16.044Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di"
-        ],
-        "de": [
-          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di"
-        ],
-        "fr": [
-          "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-gli-istituti-sociali-del-comune-di"
-        ]
-      }
+      "streetAddressSource": "to-enrich"
     }
   ]
 }
