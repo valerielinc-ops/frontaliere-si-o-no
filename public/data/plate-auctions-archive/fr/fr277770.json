@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "fr-7487",
+      "sourceKey": "FR",
+      "sourceRecordId": "7487",
+      "canton": "Friburgo",
+      "platePrefix": "FR",
+      "plateNumber": "277770",
+      "normalizedPlate": "FR277770",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 350,
+      "startingPriceChf": 200,
+      "bidCount": 3,
+      "minimumIncrementChf": 50,
+      "endsAt": "2026-12-28T11:00:00.000Z",
+      "closedAt": "2026-12-28T11:00:00.000Z",
+      "officialAuctionUrl": "https://appls.ocn.ch/ecari-auction?locale=fr_ch",
+      "officialDetailUrl": "https://appls.ocn.ch/ecari-auction/ui/app/details/app?id=7487&locale=fr_ch",
+      "sourceFetchedAt": "2026-12-28T05:47:05.960Z",
+      "lastVerifiedAt": "2026-12-28T05:47:05.960Z",
+      "firstSeenAt": "2026-12-21T11:47:06.306Z",
+      "lastSeenAt": "2026-12-28T05:47:05.960Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "9c928a7b09bf"
+    }
+  ]
+}
