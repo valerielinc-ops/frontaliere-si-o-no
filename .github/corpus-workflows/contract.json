@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "4e2e0b91bfdc6398f4688fda2f8aec613a9838f3",
+  "sourceCommit": "c9407f8004e375367bd56c311c200f61f2f2df03",
   "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "4e2e0b91bfdc6398f4688fda2f8aec613a9838f3"
+    "sourceCommit": "c9407f8004e375367bd56c311c200f61f2f2df03"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 798,
+  "crawlerCount": 799,
   "crawlerRosterCardinality": {
-    "sourceCommit": "4e2e0b91bfdc6398f4688fda2f8aec613a9838f3",
+    "sourceCommit": "c9407f8004e375367bd56c311c200f61f2f2df03",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 798
+    "crawlerCount": 799
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:fd34375049b7fce1e493277f2eba95be4c68d45a8b432cd0cfb140b580d2e1aa",
+    "rosterDigest": "sha256:b81a2cb7b18ce7b8e779f967c75288314577d248dc62259ef40c5f0b6b980afb",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -323,6 +323,7 @@
     "scripts/update-flexsis-ch-jobs.mjs",
     "scripts/update-flury-stiftung-jobs.mjs",
     "scripts/update-fmi-jobs.mjs",
+    "scripts/update-foglio-ufficiale-ti-jobs.mjs",
     "scripts/update-fondation-domus-jobs.mjs",
     "scripts/update-fondation-soins-lausanne-jobs.mjs",
     "scripts/update-fondazione-otaf-jobs.mjs",
@@ -1609,8 +1610,8 @@
     {
       "file": "crawler-group-19.yml",
       "sourceLogic": "crawler-group-19-logic.yml",
-      "sourceSha256": "20514dece0fbbd6091181d86711597f8f0dc3265301af04047fa135a54fec9b6",
-      "artifactSha256": "3ac632108cdf12c7798627892ddf7b33473d577d47deb557a1b7cdb99a909289",
+      "sourceSha256": "3b812a54a4c6f7ed70cc5a6f90021a818a2f60568444669587f47d1ccd6968c6",
+      "artifactSha256": "c8581455117501a23dfb625e6c0d7cd88417926157989ddf2d9128e108e29aae",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "migros",
@@ -1647,7 +1648,8 @@
         "corealis-consulting-ag",
         "lifetech",
         "prospective-kanton-zug",
-        "averecura"
+        "averecura",
+        "foglio-ufficiale-ti"
       ]
     },
     {

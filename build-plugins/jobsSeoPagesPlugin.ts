@@ -7032,11 +7032,13 @@ ${companyFollowHtml}
      addressLocality?: string;
      companyDomain?: string;
      url?: string;
+     applicationDeadline?: string;
      id?: string;
      slug?: string;
      category?: string;
    }>,
    locale: JobCardLocale = 'it',
+   withDeadline = false,
  ) => {
    if (items.length === 0) {
      return '<p class="s-heE-6f">—</p>';
@@ -7064,7 +7066,11 @@ ${companyFollowHtml}
          companyDomain: item.companyDomain,
          url: item.url,
        };
-       return { job, href: item.href };
+       return {
+         job,
+         href: item.href,
+         ...(withDeadline ? { applicationDeadline: item.applicationDeadline } : {}),
+       };
      }),
      { locale },
    );
@@ -7686,11 +7692,11 @@ ${staticAnalyticsHtml}
  <h2 class="s-CqexyJ">${esc(model.feed.label)}</h2>
  <a class="s-YszcPD" href="${sectionRootUrl}">${esc(model.openAllLabel)}</a>
  </div>
- ${renderJobList(model.feed.jobs)}
+ ${renderJobList(model.feed.jobs, locale, true)}
  </section>
  ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
- ${renderJobList(model.latestJobs)}
+ ${renderJobList(model.latestJobs, locale, true)}
  </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
