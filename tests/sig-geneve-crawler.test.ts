@@ -3,6 +3,7 @@
  * Fixtures are intentionally reduced and invented; no tracked job slice is read or written.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   fetchAllSigGeneveJobs,
   isSigGeneveJob,
@@ -142,6 +143,28 @@ describe('SIG Genève jobs2web parser', () => {
     await expect(fetchAllSigGeneveJobs({ fetchImpl: source.fetchImpl, delayMs: 0, pageSize: 2 }))
       .rejects.toThrow(/1 of 3 declared vacancies read/);
     expect(source.calls).toHaveLength(2);
+  });
+
+  // The board replaces counter and table with this alert when nothing is open.
+  const NO_VACANCY_PAGE = '<html lang="fr-FR"><body><div id="noresults" xml:lang="fr-FR" lang="fr-FR" class="alert alert-block alert-warning" role="alert"><div id="attention">Il n’y a actuellement aucun poste vacant correspondant à cette catégorie ou ce lieu.</div></div></body></html>';
+
+  it.each([
+    ['a counter of zero', listingPage(0, 0, 0, '')],
+    ['the no-vacancy alert', NO_VACANCY_PAGE],
+  ])('accepts an empty board stated by %s and retires the stored vacancies', async (_label, page) => {
+    expect(parseSigGeneveListing(page)).toEqual({ entries: [], declaredTotal: 0 });
+
+    const source = fakeSource({ firstPage: page });
+    const jobs = await fetchAllSigGeneveJobs({ fetchImpl: source.fetchImpl, delayMs: 0 });
+    expect(jobs).toHaveLength(0);
+    expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
+    expect(source.calls).toHaveLength(1);
+  });
+
+  it('does not take a page without counter or alert, or rows under a zero, for an empty board', () => {
+    expect(() => parseSigGeneveListing('<html><body><p>Maintenance</p></body></html>')).toThrow(/total is missing/);
+    expect(() => parseSigGeneveListing(listingPage(0, 0, 0, listingRow(12345, 'Technicien-ne de réseau'))))
+      .toThrow(/parsed 1 rows but the source declares 0/);
   });
 
   it.each([403, 429])('stops immediately on HTTP %s', async (status) => {

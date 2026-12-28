@@ -16,7 +16,8 @@ import {
   parseCsbDetailPage,
   parseCsbSearchResults,
 } from './successfactors-shared-job-parser-common.mjs';
-import { extractJobs2WebDeclaredTotal } from './ats-clients/successfactors-client.mjs';
+import { extractJobs2WebDeclaredTotal, jobs2WebDeclaresNoResults } from './ats-clients/successfactors-client.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import {
   isSuccessFactorsWidgetText,
   sanitizeSuccessFactorsField,
@@ -153,7 +154,7 @@ export function parseSigGeneveListing(html = '', pageUrl = SIG_GENEVE_LISTING_UR
     throw stoppedError('SIG Genève: listing contains an access or anti-robot challenge', 'SIG_GENEVE_ACCESS_BLOCKED');
   }
 
-  const declaredTotal = extractJobs2WebDeclaredTotal(source);
+  const declaredTotal = extractJobs2WebDeclaredTotal(source) ?? (jobs2WebDeclaresNoResults(source) ? 0 : null);
   if (!Number.isInteger(declaredTotal) || declaredTotal < 0) {
     throw stoppedError('SIG Genève: listing total is missing or unreadable');
   }
@@ -292,6 +293,11 @@ export async function fetchAllSigGeneveJobs({
   assertListingComplete(SIG_GENEVE_EMPLOYER, entries, declaredTotal);
   if (entries.length !== declaredTotal) {
     throw stoppedError(`SIG Genève: read ${entries.length} of ${declaredTotal} declared listings`);
+  }
+
+  if (declaredTotal === 0) {
+    // The board itself says so: the stored vacancies are closed, not unread.
+    return markAuthoritativeEmptySnapshot([], 'SIG Genève listing states that it has no open vacancy');
   }
 
   const jobs = [];

@@ -3,6 +3,7 @@ import {
   admitJobs2WebRow,
   detectSuccessFactorsKind,
   extractJobs2WebDeclaredTotal,
+  jobs2WebDeclaresNoResults,
   fetchSuccessFactorsJobs,
 } from '../scripts/lib/ats-clients/successfactors-client.mjs';
 
@@ -301,6 +302,12 @@ describe('SuccessFactors client', () => {
     expect(extractJobs2WebDeclaredTotal('Results <b>1 – 10</b> of <b>110</b>')).toBe(110);
     expect(extractJobs2WebDeclaredTotal('Ergebnisse <b>1 – 25</b> von <b>1,093</b>')).toBe(1093);
     expect(extractJobs2WebDeclaredTotal('<p>no counter</p>')).toBeNull();
+    expect(extractJobs2WebDeclaredTotal('Résultats <b>0 – 0</b> sur <b>0</b>')).toBeNull();
+
+    expect(jobs2WebDeclaresNoResults('Résultats <b>0 – 0</b> sur <b>0</b>')).toBe(true);
+    expect(jobs2WebDeclaresNoResults('<div id="noresults" class="alert" role="alert">Aucun poste</div>')).toBe(true);
+    expect(jobs2WebDeclaresNoResults('Results <b>1 – 10</b> of <b>110</b>')).toBe(false);
+    expect(jobs2WebDeclaresNoResults('<p>no counter</p>')).toBe(false);
   });
 
   it('classifies the Swiss Re CSB "JobTeaserList" career page as html-jobreq (#3797)', () => {
