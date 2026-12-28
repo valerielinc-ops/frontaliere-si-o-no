@@ -122,6 +122,19 @@ function safeHttpsUrl(value) {
   }
 }
 
+/** Public listing fields used to find related jobs; never expose them before submission. */
+function relatedJobMatchSourceOf(order) {
+  const listingId = clean(order?.jobId, 200);
+  const location = clean(order?.location, 200);
+  const canton = clean(order?.canton, 80);
+  if (!listingId && !location && !canton) return null;
+  return {
+    ...(listingId ? { listingId } : {}),
+    ...(location ? { location } : {}),
+    ...(canton ? { canton } : {}),
+  };
+}
+
 class ReviewError extends Error {
   constructor(code, status = 400, details = null) {
     super(code);
@@ -514,6 +527,7 @@ export function buildReviewPayload({ order, orderId = '', flow, draft, round, co
       applyUrl: channel.applyUrl || draft?.job?.applyUrl || '',
       channel: channel.type || null,
       channelLabel: channel.label || null,
+      ...(state === 'submitted' ? { relatedMatch: relatedJobMatchSourceOf(order) } : {}),
     },
     postalSubmission: flow?.postalSubmission?.enabled === true ? {
       recipient: clean(flow.postalSubmission.recipient, 200),

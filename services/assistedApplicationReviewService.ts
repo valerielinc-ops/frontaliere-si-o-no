@@ -214,6 +214,12 @@ export interface ReviewPayload {
     applyUrl: string;
     channel: string | null;
     channelLabel: string | null;
+    /** Minimal public listing keys for related-job matching; present only after submission. */
+    relatedMatch?: {
+      listingId?: string;
+      location?: string;
+      canton?: string;
+    } | null;
   };
   /** Postal submission details, visible only on this signed candidate page. */
   postalSubmission?: {
