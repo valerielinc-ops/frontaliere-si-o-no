@@ -1,0 +1,119 @@
+name: Validate historical shard pack input
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/shard-pack-input-proof.yml
+      - scripts/ci/shard-pack-proof.mjs
+      - scripts/ci/validate-zurich-shard-proof.mjs
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  zurich-input:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check free space before downloading the single historical batch
+        shell: bash
+        run: |
+          set -euo pipefail
+          available=$(df --output=avail -B1 "$RUNNER_TEMP" | tail -1)
+          if (( available < 28 * 1024 * 1024 * 1024 )); then
+            echo "::error::Zurich proof needs 28 GiB of runner scratch before download"
+            exit 1
+          fi
+          mkdir "$RUNNER_TEMP/zurich-shard-proof"
+      - name: Bind the archive and extract only the Zurich member
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/zurich-shard-proof"
+          artifact="repos/$GITHUB_REPOSITORY/actions/artifacts/17809822811"
+          gh api "$artifact" | jq -e '
+            .id == 17809822811 and .expired == false
+            and .name == "shard-batch-6-dist-en-51678917565"
+            and .size_in_bytes == 1086467617
+            and .workflow_run.id == 51678917565
+            and .workflow_run.head_sha == "f9eb1148d49dc65d3ee311f171bbdcb8e19cd50c"
+          ' >/dev/null
+          curl --fail --silent --show-error --location --connect-timeout 15 --max-time 540 \
+            --max-filesize 1086467617 --header "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/$artifact/zip" --output "$proof/batch.zip"
+          test "$(stat -c '%s' "$proof/batch.zip")" = 1086467617
+          python3 - "$proof" <<'PY'
+          import pathlib
+          import shutil
+          import sys
+          import tarfile
+          import zipfile
+
+          proof = pathlib.Path(sys.argv[1])
+          destination = proof / "payload"
+          prefix = ("en", "find-jobs-zurich")
+          maximum = 8 * 1024 ** 3
+          count = 0
+          total = 0
+          destination.mkdir()
+          with zipfile.ZipFile(proof / "batch.zip") as batch:
+              members = [entry for entry in batch.infolist() if entry.filename == "zurigo-dist-en.tar"]
+              if len(members) != 1 or members[0].file_size > maximum:
+                  raise SystemExit("Unexpected Zurich tar member")
+              with batch.open(members[0]) as stream, tarfile.open(fileobj=stream, mode="r|") as archive:
+                  for entry in archive:
+                      archive.members.clear()
+                      parts = pathlib.PurePosixPath(entry.name).parts
+                      if parts[:2] != prefix or ".." in parts or any(p.lower() == ".git" for p in parts):
+                          raise SystemExit("Unexpected tar path outside Zurich scope")
+                      target = destination.joinpath(*parts[2:])
+                      if entry.isdir():
+                          target.mkdir(parents=True, exist_ok=True)
+                          continue
+                      if not entry.isfile() or len(parts) < 3:
+                          raise SystemExit("Unexpected Zurich tar entry type")
+                      count += 1
+                      total += entry.size
+                      if count > 406469 or total > maximum:
+                          raise SystemExit("Zurich payload exceeds its historical limits")
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with archive.extractfile(entry) as source, target.open("xb") as output:
+                          shutil.copyfileobj(source, output, length=1024 * 1024)
+              if count != 406469:
+                  raise SystemExit(f"Unexpected Zurich payload file count: {count}")
+          (proof / "batch.zip").unlink()
+          PY
+      - name: Fetch exactly the previous and published Git trees into separate stores
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/zurich-shard-proof"
+          fetch_tree() {
+            local repo="$1" commit="$2"
+            git init --bare -q "$repo"
+            git -C "$repo" remote add origin https://github.com/valerielinc-ops/frontaliere-zurigo-en.git
+            git -C "$repo" config remote.origin.promisor true
+            git -C "$repo" config remote.origin.partialclonefilter blob:none
+            timeout 180 git -C "$repo" fetch --no-tags --depth=1 --filter=blob:none origin "$commit"
+            test "$(git -C "$repo" rev-parse FETCH_HEAD)" = "$commit"
+          }
+          fetch_tree "$proof/base.git" 9ec202c2eefbe1b172c1b3c7e4958cc464f0410e
+          fetch_tree "$proof/oracle.git" 90935329e7be1ae9eb8dc6bfaae67463c8dfb5f2
+      - name: Prove the historical bytes, order, tombstones and full tree
+        run: node scripts/ci/validate-zurich-shard-proof.mjs "$RUNNER_TEMP/zurich-shard-proof"
+      - name: Upload the input proof
+        uses: actions/upload-artifact@v7
+        with:
+          name: zurich-shard-pack-input-proof
+          path: ${{ runner.temp }}/zurich-shard-proof/input-proof.json
+          if-no-files-found: error
