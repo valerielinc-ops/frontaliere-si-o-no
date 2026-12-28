@@ -471,6 +471,11 @@ describe('no two definitions of #organization disagree', () => {
       return out;
     };
 
+    // The canonical notice follows the clock, the inlined literal does not:
+    // compare everything but the end year, so 1 January does not break main.
+    const withoutCopyrightEndYear = (value: unknown): unknown =>
+      JSON.parse(JSON.stringify(value).replace(/© 2024–\d{4}/g, '© 2024–'));
+
     const found: Record<string, unknown>[] = [];
     for (const m of entries) {
       const start = m.index! + m[0].length - 1;
@@ -496,7 +501,7 @@ describe('no two definitions of #organization disagree', () => {
       // every identity and transparency field must not.
       const { description: _d, knowsAbout: _k, ...rest } = node;
       const { description: _cd, knowsAbout: _ck, ...canonicalRest } = canonical;
-      expect(rest).toEqual(canonicalRest);
+      expect(withoutCopyrightEndYear(rest)).toEqual(withoutCopyrightEndYear(canonicalRest));
     }
   });
 
