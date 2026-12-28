@@ -3361,6 +3361,20 @@ export function parsePath(pathname: string): ParseResult {
      // `/cerca-lavoro-zurigo/zurich/` and similar resolve consistently.
      // Sector hub matches are also honoured for parity with TI.
      if (rawSecond) {
+       if (locale === 'it' && rawSecond === 'ricerca-part-time') {
+         return {
+           route: { activeTab: 'job-board', jobBoardCanton: 'TI', staticOverlay: true },
+           locale,
+           redirectTo: `/cerca-lavoro-ticino/${getJobPartTimeLandingSlug('it', 'TI')}/`,
+         };
+       }
+       if (locale === 'it' && rawSecond === 'ricerca-commessa') {
+         return {
+           route: { activeTab: 'job-board', jobBoardCanton: 'TI', staticOverlay: true },
+           locale,
+           redirectTo: '/ricerca/offerte-lavoro-ticino-commessa/',
+         };
+       }
        // Expired soft-landings ship a rich static fallback for no-JS/crawlers,
        // but the matching build seed is also the authority for the hydrated
        // JobExpiredView. Keep the document guard here so a stale global cannot
@@ -3674,6 +3688,20 @@ export function parsePath(pathname: string): ParseResult {
  // the already-built location landing UI, while preserving the city
  // identifier for canonical URL generation in buildPath().
  if (rawSecond) {
+ if (locale === 'it' && rawSecond === 'ricerca-part-time') {
+   return {
+     route: { activeTab: 'job-board', jobBoardCanton: 'TI', staticOverlay: true },
+     locale,
+     redirectTo: `/cerca-lavoro-ticino/${getJobPartTimeLandingSlug('it', 'TI')}/`,
+   };
+ }
+ if (locale === 'it' && rawSecond === 'ricerca-commessa') {
+   return {
+     route: { activeTab: 'job-board', jobBoardCanton: 'TI', staticOverlay: true },
+     locale,
+     redirectTo: '/ricerca/offerte-lavoro-ticino-commessa/',
+   };
+ }
  // Expired soft-landings have a static no-JS fallback but must hydrate the
  // matching JobExpiredView. Match the build seed before the sector/city/
  // editorial disambiguators so an archived slug cannot be misclassified as a

@@ -21,8 +21,14 @@ import { describe, expect, it } from 'vitest';
 import {
   TokenIndex,
   buildClusterContext,
+  buildClusterContextFromSummary,
+  buildRelatedSearchClusterFloorFillSection,
   isClusterBelowFloor,
 } from '../build-plugins/relatedSearchClustersPlugin';
+import {
+  getRelatedSearchClusterFloorFillEntries,
+  RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS,
+} from '../build-plugins/relatedSearchClusterFloorFill';
 import type {
   CandidateEntry,
   RawJob,
@@ -110,6 +116,75 @@ describe('OR-fill relevance floor — buildClusterContext derivation', () => {
     const ctx = buildClusterContext(makeCandidate('infermiere Lugano'), index, JOBS);
     expect(ctx).not.toBeNull();
     expect(ids(ctx!.matchingJobs)).toEqual(['infOnly']);
+  });
+});
+
+describe('related-search same-sector floor fill', () => {
+  const candidate: CandidateEntry = {
+    slug: 'ricerca-biblioteche-lugano',
+    locale: 'it',
+    jobCount: 1,
+    sampleTerms: ['biblioteche Lugano'],
+    editorialCollision: null,
+  };
+
+  it('covers the complete selected landing set and maps each route to a sector', () => {
+    const entries = getRelatedSearchClusterFloorFillEntries();
+    expect(entries).toHaveLength(35);
+    expect(entries.map(([key]) => key)).toContain('it::ricerca-biblioteche-lugano');
+    expect(RELATED_SEARCH_CLUSTER_FLOOR_FILL_MIN_JOBS).toBe(5);
+  });
+
+  it('adds deduplicated jobs from the selected sector and uses the five-job floor', () => {
+    const jobs: RawJob[] = [
+      { id: 'library', title: 'Biblioteche Lugano', canton: 'TI', slug: 'library' },
+      { id: 'teacher-1', title: 'Docente di scuola secondaria', titleByLocale: { it: 'Docente di scuola secondaria' }, canton: 'TI', slug: 'teacher-1' },
+      { id: 'teacher-2', title: 'Docente di scuola primaria', titleByLocale: { it: 'Docente di scuola primaria' }, canton: 'ZH', slug: 'teacher-2' },
+      { id: 'teacher-3', title: 'Primary school teacher', titleByLocale: { it: 'Primary school teacher' }, canton: 'BE', slug: 'teacher-3' },
+      { id: 'teacher-4', title: 'Secondary school teacher', titleByLocale: { it: 'Secondary school teacher' }, canton: 'VD', slug: 'teacher-4' },
+    ];
+    const ctx = buildClusterContext(candidate, new TokenIndex(jobs), jobs)!;
+
+    expect(ctx.matchingJobCount).toBe(1);
+    expect(ctx.floorFillJobs.map((job) => job.id)).toEqual([
+      'teacher-1', 'teacher-2', 'teacher-3', 'teacher-4',
+    ]);
+    expect(ctx.floorFillJobCount + ctx.matchingJobCount).toBe(5);
+    expect(isClusterBelowFloor(ctx, undefined)).toBe(false);
+
+    const below = buildClusterContext(candidate, new TokenIndex(jobs.slice(0, 3)), jobs.slice(0, 3))!;
+    expect(below.floorFillJobCount + below.matchingJobCount).toBe(3);
+    expect(isClusterBelowFloor(below, undefined)).toBe(true);
+  });
+
+  it('carries the fill count into foreign-locale summary decisions', () => {
+    const jobs: RawJob[] = [
+      { id: 'library', title: 'Biblioteche Lugano', canton: 'TI', slug: 'library' },
+      { id: 'teacher-1', title: 'Docente di scuola secondaria', titleByLocale: { it: 'Docente di scuola secondaria' }, canton: 'TI', slug: 'teacher-1' },
+      { id: 'teacher-2', title: 'Docente di scuola primaria', titleByLocale: { it: 'Docente di scuola primaria' }, canton: 'ZH', slug: 'teacher-2' },
+      { id: 'teacher-3', title: 'Primary school teacher', titleByLocale: { it: 'Primary school teacher' }, canton: 'BE', slug: 'teacher-3' },
+      { id: 'teacher-4', title: 'Secondary school teacher', titleByLocale: { it: 'Secondary school teacher' }, canton: 'VD', slug: 'teacher-4' },
+    ];
+    const context = buildClusterContext(candidate, new TokenIndex(jobs), jobs)!;
+    const summarized = buildClusterContextFromSummary(candidate, {
+      key: `it::${candidate.slug}`,
+      keyword: context.keyword,
+      city: context.city,
+      matchingJobCount: context.matchingJobCount,
+      floorFillJobCount: context.floorFillJobCount,
+      legacyCantonGroup: context.legacyCantonGroup,
+    })!;
+
+    expect(isClusterBelowFloor(summarized, undefined)).toBe(false);
+  });
+
+  it('renders localized same-sector links with the expected heading', () => {
+    const section = buildRelatedSearchClusterFloorFillSection('it', [
+      { id: 'teacher', title: 'Docente', canton: 'TI', slug: 'teacher', company: 'Scuola', location: 'Lugano' },
+    ]);
+    expect(section).toContain('Altre offerte nello stesso settore');
+    expect(section).toContain('/cerca-lavoro-ticino/teacher/');
+    expect(section).toContain('Docente — Scuola · Lugano');
   });
 });
 

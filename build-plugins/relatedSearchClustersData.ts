@@ -60,6 +60,7 @@ export interface RelatedSearchClusterSummaryEntry {
   keyword: string;
   city: string | null;
   matchingJobCount: number;
+  floorFillJobCount: number;
   legacyCantonGroup: string;
 }
 

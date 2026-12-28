@@ -222,6 +222,7 @@ describe('locale-shard shared matching summary', () => {
       keyword: context.keyword,
       city: context.city,
       matchingJobCount: context.matchingJobCount,
+      floorFillJobCount: context.floorFillJobCount,
       legacyCantonGroup: context.legacyCantonGroup,
     };
   }

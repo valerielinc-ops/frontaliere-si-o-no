@@ -52,4 +52,14 @@ describe('job intent landing routing', () => {
     expect(parsePath('/cerca-lavoro-san-gallo/lavoro-weekend-ticino/').redirectTo)
       .toBe('/cerca-lavoro-ticino/lavoro-weekend-ticino/');
   });
+
+  it('redirects the part-time search alias to the existing editorial landing', () => {
+    expect(parsePath('/cerca-lavoro-ticino/ricerca-part-time/').redirectTo)
+      .toBe('/cerca-lavoro-ticino/lavoro-part-time-ticino/');
+  });
+
+  it('redirects the commessa search alias to the existing editorial page', () => {
+    expect(parsePath('/cerca-lavoro-ticino/ricerca-commessa/').redirectTo)
+      .toBe('/ricerca/offerte-lavoro-ticino-commessa/');
+  });
 });

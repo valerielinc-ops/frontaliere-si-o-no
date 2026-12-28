@@ -29,6 +29,7 @@ function clusterInput(
   matchingJobs = jobsFor(RELATED_CLUSTER_FIXTURE.clusters[clusterIndex].matchingJobIds),
   title: string = RELATED_CLUSTER_FIXTURE.clusters[clusterIndex].title,
   inputCache?: unknown,
+  floorFillJobs: RawJob[] = [],
 ) {
   const cluster = RELATED_CLUSTER_FIXTURE.clusters[clusterIndex];
   return buildRelatedClusterManifestInput({
@@ -37,6 +38,7 @@ function clusterInput(
     locale: cluster.locale,
     canton: cluster.canton,
     matchingJobs,
+    floorFillJobs,
     emission: {
       action: 'full',
       belowFloor: false,
@@ -69,11 +71,13 @@ describe('related-search cluster shadow manifest', () => {
       { ...RELATED_CLUSTER_FIXTURE.jobs[0], title: 'Titolo del job aggiornato' },
       ...jobsFor(['fixture-job-2', 'fixture-job-3']),
     ]);
+    const floorFillChanged = clusterInput(0, undefined, undefined, undefined, jobsFor(['fixture-job-4']));
 
     const hash = (input: unknown, templateVersion = 'related-search-cluster@1') =>
       computeInputHash(input, 'related-search-cluster', templateVersion);
     expect(hash(membershipChanged)).not.toBe(hash(base));
     expect(hash(jobChanged)).not.toBe(hash(base));
+    expect(hash(floorFillChanged)).not.toBe(hash(base));
     expect(hash(titleChanged)).not.toBe(hash(base));
     expect(hash(base, 'related-search-cluster@2')).not.toBe(hash(base));
   });

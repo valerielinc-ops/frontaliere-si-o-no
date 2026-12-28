@@ -38,6 +38,7 @@ export function createJobPartTimeLandingMatcher(cantonSlugFile, municipalitiesFi
   const locales = ['it', 'en', 'de', 'fr'];
   const partTimeLandingSlugs = new Set([
     ...Object.values(LEGACY_JOB_PART_TIME_LANDING_SLUGS),
+    'ricerca-part-time',
     ...Object.keys(cantons).flatMap((canton) =>
       locales.map((locale) => getJobPartTimeLandingSlug(locale, canton))),
   ]);
