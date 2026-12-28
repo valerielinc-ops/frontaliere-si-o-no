@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 804,
+  "crawlerCount": 806,
   "groups": {
     "10": [
       "atec-personal",
@@ -14,6 +14,7 @@
       "ems-chemie",
       "endress-hauser",
       "fondation-domus",
+      "fondazione-diamante",
       "fornoni",
       "gasthofschuetzen-ch",
       "hamilton-bonaduz-ag",
@@ -42,6 +43,7 @@
     ],
     "11": [
       "a-group",
+      "abad",
       "amag-group",
       "apply",
       "ardentis",
@@ -864,6 +866,7 @@
     "a-group": "data/jobs/by-crawler/a-group.json",
     "a2nails-ch": "data/jobs/by-crawler/a2nails-ch.json",
     "aarreha-schinznach": "data/jobs/by-crawler/aarreha-schinznach.json",
+    "abad": "data/jobs/by-crawler/abad.json",
     "abb-svizzera-sede-ticino": "data/jobs/by-crawler/abb-svizzera-sede-ticino.json",
     "abbott": "data/jobs/by-crawler/abbott.json",
     "abraxas": "data/jobs/by-crawler/abraxas.json",
@@ -1126,6 +1129,7 @@
     "foglio-ufficiale-ti": "data/jobs/by-crawler/foglio-ufficiale-ti.json",
     "fondation-domus": "data/jobs/by-crawler/fondation-domus.json",
     "fondation-soins-lausanne": "data/jobs/by-crawler/fondation-soins-lausanne.json",
+    "fondazione-diamante": "data/jobs/by-crawler/fondazione-diamante.json",
     "fondazione-otaf": "data/jobs/by-crawler/fondazione-otaf.json",
     "fondazione-san-gottardo": "data/jobs/by-crawler/fondazione-san-gottardo.json",
     "forel-klinik": "data/jobs/by-crawler/forel-klinik.json",
@@ -1664,5 +1668,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:23761e3b25123c7f42a17f52860271366f0c517206bb4a124544e94de190c086"
+  "digest": "sha256:651040361c9cf7cb82b25fce9ee48459899aed9e9b029643213020409e278c58"
 }

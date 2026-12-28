@@ -64,6 +64,7 @@ import {
   buildPdfBackedDescription,
   extractPdfJobContentFromUrl,
 } from './lib/pdf-job-content.mjs';
+import { removeItalianContactNames } from './lib/public-employer-source.mjs';
 import { fetchHtml as fetchHtmlShared, exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { CRAWLER_ABORT_KINDS, CRAWLER_FETCH_OUTCOMES } from './lib/crawler-fetch-outcome.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
@@ -164,7 +165,7 @@ async function fetchJobs() {
         // (CITTA_DI_LUGANO_FABRICATED_DESCRIPTION_RE). The builder writes the
         // locale maps for that language; the slug fields are never rewritten
         // here (slug-write ratchet, tests/slug-write-encapsulation.test.ts).
-        const description = buildPdfBackedDescription({ pdfText: pdfContent.text });
+        const description = removeItalianContactNames(buildPdfBackedDescription({ pdfText: pdfContent.text }));
         job = buildJob(listing, { description, sourceLang: detectLang(description, 'it') });
       }
     }
