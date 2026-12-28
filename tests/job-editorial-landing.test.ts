@@ -1,4 +1,5 @@
 import { buildCityHubSeo } from '@/build-plugins/cityJobsHub';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -566,6 +567,17 @@ describe('jobEditorialLanding', () => {
     expect(model.slug).toBe(JOB_NURSES_HUB_SLUGS.it);
     expect(model.title).toContain('Infermieri in Ticino');
     expect(model.totalJobs).toBe(4);
+    expect(model.feed.jobs.map((item) => item.title).sort()).toEqual([
+      'Infermiere di clinica',
+      'Infermiere casa anziani',
+    ].sort());
+    expect(model.nearbyRoles).toMatchObject({
+      label: 'Ruoli vicini',
+      jobs: [
+        expect.objectContaining({ title: 'Operatore sociosanitario OSS' }),
+        expect.objectContaining({ title: 'Educatore sociale' }),
+      ],
+    });
     expect(model.variants).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ label: 'Cliniche in Ticino' }),
@@ -576,6 +588,105 @@ describe('jobEditorialLanding', () => {
     );
     expect(model.explainerCards).toHaveLength(3);
     expect(model.faq).toHaveLength(3);
+  });
+
+  it('separates nurse titles from nearby care roles in all four locales without losing links', () => {
+    const jobs = [
+      job({ slug: 'nurse-it', title: 'Infermiere di reparto', category: 'health' }),
+      job({ slug: 'nurse-en', title: 'Registered Nurse', category: 'health' }),
+      job({ slug: 'nurse-de', title: 'Pflegefachfrau EFZ', category: 'health' }),
+      job({ slug: 'nurse-fr', title: 'Infirmière diplômée', category: 'health' }),
+      job({ slug: 'nearby-oss-it', title: 'Operatore sociosanitario OSS', category: 'health' }),
+      job({ slug: 'nearby-assistant-en', title: 'Nursing assistant', category: 'health' }),
+      job({ slug: 'nearby-fage-de', title: 'Fachfrau Gesundheit EFZ', category: 'health' }),
+      job({ slug: 'nearby-aide-fr', title: 'Aide-soignante', category: 'health' }),
+      job({
+        slug: 'unrelated-health-description',
+        title: 'Payroll administrator',
+        category: 'health',
+        description: 'Supports hospital staff and nurses with payroll reports.',
+      }),
+    ];
+    const partition = partitionCareClusters(jobs);
+    const nurseSlugs = ['nurse-it', 'nurse-en', 'nurse-de', 'nurse-fr'];
+    const nearbySlugs = ['nearby-oss-it', 'nearby-assistant-en', 'nearby-fage-de', 'nearby-aide-fr'];
+    const nearbyLabels = {
+      it: 'Ruoli vicini',
+      en: 'Nearby roles',
+      de: 'Weitere passende Berufe',
+      fr: 'Métiers proches',
+    } as const;
+
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const options: Parameters<typeof buildJobNursesHubLandingModel>[0] = {
+        jobs,
+        locale,
+        now: '2026-03-09T10:00:00.000+01:00',
+        localizedSlug: (item) => String(item.slug),
+        baseUrl: 'https://frontaliereticino.ch',
+        sectionSlug: 'cerca-lavoro-ticino',
+        localePrefix: locale === 'it' ? '' : `/${locale}`,
+      };
+      const model = buildJobNursesHubLandingModel({ ...options, partition });
+      const withoutPartition = buildJobNursesHubLandingModel(options);
+
+      expect(model).toEqual(withoutPartition);
+      expect(model.totalJobs).toBe(8);
+      expect(model.feed.jobs).toHaveLength(4);
+      expect(model.feed.jobs.every((item) => nurseSlugs.includes(String(item.slug)))).toBe(true);
+      expect(model.nearbyRoles?.label).toBe(nearbyLabels[locale]);
+      expect(model.nearbyRoles?.jobs.map((item) => item.slug).sort()).toEqual(nearbySlugs.slice().sort());
+      expect(model.feed.jobs.some((item) => item.slug === 'unrelated-health-description')).toBe(false);
+
+      const visibleSlugs = [
+        ...model.feed.jobs,
+        ...(model.nearbyRoles?.jobs ?? []),
+        ...model.latestJobs,
+      ].map((item) => item.slug);
+      expect(new Set(visibleSlugs)).toEqual(new Set([...nurseSlugs, ...nearbySlugs]));
+      expect(visibleSlugs).toHaveLength(new Set(visibleSlugs).size);
+    }
+  });
+
+  it('shows nearby roles separately only below five nurse links', () => {
+    const nurses = Array.from({ length: 5 }, (_, index) => job({
+      slug: `threshold-nurse-${index + 1}`,
+      title: `Registered Nurse ${index + 1}`,
+      category: 'health',
+    }));
+    const nearby = job({ slug: 'threshold-nearby-oss', title: 'Operatore sociosanitario OSS', category: 'health' });
+    const options: Omit<Parameters<typeof buildJobNursesHubLandingModel>[0], 'jobs'> = {
+      locale: 'it' as const,
+      now: '2026-03-09T10:00:00.000+01:00',
+      localizedSlug: (item) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    };
+    const belowThreshold = buildJobNursesHubLandingModel({ ...options, jobs: [...nurses.slice(0, 4), nearby] });
+    const atThreshold = buildJobNursesHubLandingModel({ ...options, jobs: [...nurses, nearby] });
+    const noNearby = buildJobNursesHubLandingModel({ ...options, jobs: nurses.slice(0, 4) });
+
+    expect(belowThreshold.feed.jobs).toHaveLength(4);
+    expect(belowThreshold.nearbyRoles?.jobs.map((item) => item.slug)).toEqual(['threshold-nearby-oss']);
+    expect(atThreshold.nearbyRoles).toBeUndefined();
+    expect(atThreshold.feed.jobs.slice(0, 5).every((item) => String(item.slug).startsWith('threshold-nurse-'))).toBe(true);
+    expect(atThreshold.feed.jobs.map((item) => item.slug)).toContain('threshold-nearby-oss');
+    expect(noNearby.nearbyRoles).toBeUndefined();
+  });
+
+  it('renders nearby jobs in the nurses page, latest kicker and ItemList', () => {
+    const source = readFileSync(new URL('../build-plugins/jobsSeoPagesPlugin.ts', import.meta.url), 'utf8');
+    const start = source.indexOf('const model = buildJobNursesHubLandingModel');
+    const end = source.indexOf("recordEmit('editorial-nurses'", start);
+    const nursesRenderer = source.slice(start, end);
+
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    expect(nursesRenderer).toContain('...(model.nearbyRoles?.jobs ?? [])');
+    expect(nursesRenderer).toContain('${model.nearbyRoles ? `<section class="s-KZc0LQ">');
+    expect(nursesRenderer).toContain('${esc(model.nearbyRoles.label)}');
+    expect(nursesRenderer).toContain('${renderJobList(model.nearbyRoles.jobs)}');
   });
 
   it('builds care variant pages with parent hub and sibling links', () => {

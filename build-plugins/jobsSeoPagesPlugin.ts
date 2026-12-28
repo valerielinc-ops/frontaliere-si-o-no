@@ -7078,6 +7078,7 @@ ${companyFollowHtml}
  // emptied, never the source job fields used by later phases.
  const releaseCareClusterPartition = (): void => {
  (careClusterPartition.nursing as unknown as unknown[]).length = 0;
+ (careClusterPartition.nurseTitleJobs as unknown as unknown[]).length = 0;
  for (const jobs of Object.values(careClusterPartition.byCluster)) {
  (jobs as unknown as unknown[]).length = 0;
  }
@@ -7864,7 +7865,7 @@ ${staticAnalyticsHtml}
  { name: cantonSectionName(locale, getCantonDisplayLabel(editorialCanton, locale)), item: sectionRootUrl },
  { name: model.heading, item: canonicalUrl },
  ],
- items: [...model.feed.jobs, ...model.latestJobs],
+ items: [...model.feed.jobs, ...(model.nearbyRoles?.jobs ?? []), ...model.latestJobs],
  });
  const faqLd = inlineScriptJson({
  '@context': 'https://schema.org',
@@ -7919,7 +7920,7 @@ ${staticAnalyticsHtml}
  ${railGutters(true).open}
  <main class="seo-static-content s-it71Rt">
  <header class="s-S_0cal sx-hero">
- ${renderLatestPostingKicker([...model.feed.jobs, ...model.latestJobs], locale, 'class="s-zNiFzy sx-kick"')}
+ ${renderLatestPostingKicker([...model.feed.jobs, ...(model.nearbyRoles?.jobs ?? []), ...model.latestJobs], locale, 'class="s-zNiFzy sx-kick"')}
  <h1 class="s-P0Hs0W">${esc(model.heading)}</h1>
  <p class="s-wU5Nrr">${esc(model.description)}</p>
  <p class="s-rDKEKn">${esc(model.intro)}</p>
@@ -7943,6 +7944,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
+ ${model.nearbyRoles ? `<section class="s-KZc0LQ">
+ <h2 class="s-iEVPhz">${esc(model.nearbyRoles.label)}</h2>
+ ${renderJobList(model.nearbyRoles.jobs)}
+ </section>` : ''}
  ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}

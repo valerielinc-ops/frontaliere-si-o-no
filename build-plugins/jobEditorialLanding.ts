@@ -18,6 +18,7 @@ import { schoolCompetitionsLink } from './careerLandingsData';
 import { publicCompetitionsLink } from './shared/publicCompetitionsLink';
 import { PUBLIC_LISTING_MAX_AGE_DAYS, publicListingDeadline, swissDay } from './shared/publicSectorListings';
 import { resolveJobIntentKeyBySlug, type JobIntentKey } from './jobIntentLanding';
+import { SECTOR_MATCHERS } from './jobSectorLanding';
 import {
  getJobPartTimeLandingSlug,
  isJobPartTimeLandingSlug,
@@ -458,6 +459,7 @@ export type JobNursesHubLandingModel = {
  countsLabel: string;
  totalJobs: number;
  feed: LandingSection;
+ nearbyRoles?: LandingSection;
  latestLabel: string;
  /** Jobs of the last 3 days, before the ones already in the first list are left out of `latestJobs`. */
  latestCount: number;
@@ -799,6 +801,7 @@ function makeNursesHubCopy(cantonCode: string): Record<JobLandingLocale, {
  updatedLabel: string;
  countsLabel: string;
  feedLabel: string;
+ nearbyRolesLabel: string;
  latestLabel: string;
  variantTitle: string;
  explainerCards: Array<{ title: string; body: string }>;
@@ -815,6 +818,7 @@ function makeNursesHubCopy(cantonCode: string): Record<JobLandingLocale, {
  updatedLabel: 'Aggiornamento',
  countsLabel: 'offerte sanità e care',
  feedLabel: `Offerte per infermieri e sanità ${italianCantonPrep(cd.it)}`,
+ nearbyRolesLabel: 'Ruoli vicini',
  latestLabel: 'Nuove offerte sanità negli ultimi 3 giorni',
  variantTitle: 'Percorsi più cercati nel cluster sanità',
  explainerCards: [
@@ -837,6 +841,7 @@ function makeNursesHubCopy(cantonCode: string): Record<JobLandingLocale, {
  updatedLabel: 'Updated',
  countsLabel: 'healthcare and care jobs',
  feedLabel: `Nursing and healthcare jobs in ${cd.en}`,
+ nearbyRolesLabel: 'Nearby roles',
  latestLabel: 'Newest healthcare jobs in the last 3 days',
  variantTitle: 'Most searched healthcare paths',
  explainerCards: [
@@ -859,6 +864,7 @@ function makeNursesHubCopy(cantonCode: string): Record<JobLandingLocale, {
  updatedLabel: 'Aktualisiert',
  countsLabel: 'Pflege- und Care-Jobs',
  feedLabel: `Pflege- und Gesundheitsjobs ${germanCantonPrep(cd.de)}`,
+ nearbyRolesLabel: 'Weitere passende Berufe',
  latestLabel: 'Neue Gesundheitsjobs der letzten 3 Tage',
  variantTitle: 'Meistgesuchte Wege im Gesundheitsbereich',
  explainerCards: [
@@ -881,6 +887,7 @@ function makeNursesHubCopy(cantonCode: string): Record<JobLandingLocale, {
  updatedLabel: 'Mis a jour',
  countsLabel: 'offres sante et care',
  feedLabel: `Offres infirmiers et sante ${frenchCantonPrep(cd.fr)}`,
+ nearbyRolesLabel: 'Métiers proches',
  latestLabel: 'Nouvelles offres sante des 3 derniers jours',
  variantTitle: 'Parcours les plus recherches en sante',
  explainerCards: [
@@ -963,20 +970,18 @@ const CARE_CLUSTER_DEFS: Record<JobCareClusterKey, {
  label: { it: careClusterLabel('oss', 'TI', 'it'), en: careClusterLabel('oss', 'TI', 'en'), de: careClusterLabel('oss', 'TI', 'de'), fr: careClusterLabel('oss', 'TI', 'fr') },
  matcher: (job) => {
  const titleText = normalizeSpace(`${job.title || ''}`);
- const contextText = normalizeSpace(`${job.title || ''} ${job.description || ''}`);
- // Bare "oss" is a 3-letter token that collides with unrelated jargon
- // when scanned across free-text descriptions (e.g. SAP's "OSS notes"
- // support system on admin/BI job postings) — only trust it in the
- // curated title, same guard jobSectorLanding.ts already applies via
- // SECTOR_DESCRIPTION_SCOPE. The longer, unambiguous synonyms stay
- // scoped to the full title+description context.
- return /\boss\b/i.test(titleText) || /\b(operatore socio|operatrice socio|socioassist|socioassistenziale|healthcare assistant|pflegeassist|assistente di cura|addetto alle cure)\b/i.test(contextText);
+ // Role evidence belongs in the title. Keep the short "OSS" token out of
+ // free-text descriptions (for example, SAP support notes) and include the
+ // established German/French healthcare-assistant titles in the same role
+ // pool so they can appear below the nurse results.
+ return SECTOR_MATCHERS.oss.test(titleText)
+  || /\b(fachfrau[\s-]+gesundheit|fachmann[\s-]+gesundheit|fachperson(?:en)?[\s-]+gesundheit)\b/i.test(titleText);
  },
  },
  educators: {
  slug: { it: careClusterSlug('educators', 'TI', 'it'), en: careClusterSlug('educators', 'TI', 'en'), de: careClusterSlug('educators', 'TI', 'de'), fr: careClusterSlug('educators', 'TI', 'fr') },
  label: { it: careClusterLabel('educators', 'TI', 'it'), en: careClusterLabel('educators', 'TI', 'en'), de: careClusterLabel('educators', 'TI', 'de'), fr: careClusterLabel('educators', 'TI', 'fr') },
- matcher: (job) => /\b(educator|educatrice|educatore|educatori|pedagog|socioeduc|social care worker|leisure management)\b/i.test(normalizeSpace(`${job.title || ''} ${job.description || ''}`)),
+ matcher: (job) => /\b(educator|educatrice|educatore|educatori|pedagog|socioeduc|social care worker|leisure management)\b/i.test(normalizeSpace(`${job.title || ''}`)),
  },
 };
 
@@ -1900,6 +1905,13 @@ function isNursingHubJob(job: JobLike): boolean {
  return (Object.values(CARE_CLUSTER_DEFS) as Array<{ matcher: (job: JobLike) => boolean }>).some((cluster) => cluster.matcher(job));
 }
 
+const NURSE_ASSISTANT_TITLE_REGEX = /\b(nursing assistant|nurse assistant|nurse aide|healthcare assistant)\b/i;
+
+function isNursesHubNurseTitle(job: JobLike): boolean {
+ const title = normalizeSpace(`${job.title || ''}`);
+ return !NURSE_ASSISTANT_TITLE_REGEX.test(title) && SECTOR_MATCHERS.infermieri.test(title);
+}
+
 /**
  * Pre-computed care-cluster job sets, shared across all
  * `buildJob{Nurses,CareVariant}LandingModel` calls in a single build to
@@ -1914,6 +1926,8 @@ function isNursingHubJob(job: JobLike): boolean {
 export interface CareClusterPartition {
  /** Every job whose title/description matches at least one care cluster. */
  readonly nursing: readonly JobLike[];
+ /** Jobs with an explicit nursing profession in the title, regardless of setting. */
+ readonly nurseTitleJobs: readonly JobLike[];
  /** Per-cluster narrowed subsets of `nursing`. */
  readonly byCluster: Readonly<Record<JobCareClusterKey, readonly JobLike[]>>;
 }
@@ -1926,6 +1940,7 @@ export interface CareClusterPartition {
  */
 export function partitionCareClusters(jobs: readonly JobLike[]): CareClusterPartition {
  const nursing = jobs.filter((job) => isNursingHubJob(job));
+ const nurseTitleJobs = jobs.filter(isNursesHubNurseTitle);
  const clusterKeys = Object.keys(CARE_CLUSTER_DEFS) as JobCareClusterKey[];
  const byCluster = clusterKeys.reduce(
  (acc, key) => {
@@ -1935,7 +1950,7 @@ export function partitionCareClusters(jobs: readonly JobLike[]): CareClusterPart
  },
  {} as Record<JobCareClusterKey, JobLike[]>,
  );
- return { nursing, byCluster };
+ return { nursing, nurseTitleJobs, byCluster };
 }
 
 function buildCareVariantLinks(options: {
@@ -2006,10 +2021,35 @@ export function buildJobNursesHubLandingModel(options: {
  const nursingPool: JobLike[] = options.partition
  ? [...options.partition.nursing]
  : options.jobs.filter((job) => isNursingHubJob(job));
- const matches: JobLike[] = nursingPool.filter((job) => isCantonScoped(job, cantonCode));
+ // A nurse title is enough to identify the role even when the source omits a
+ // clinic/care-home phrase. Nearby support and educator roles still come
+ // from the care-cluster title matchers above.
+ const nurseTitleJobs: readonly JobLike[] = options.partition
+ ? options.partition.nurseTitleJobs
+ : options.jobs.filter(isNursesHubNurseTitle);
+ const matches: JobLike[] = [...new Set([...nursingPool, ...nurseTitleJobs])]
+  .filter((job) => isCantonScoped(job, cantonCode));
  const latestJobs = matches.filter((job) => isInLast3Days(getJobFreshnessDate(job, now), now));
- const feedJobs = toLinkedJobs(matches, now, locale, { ...options, baseUrl }, 18);
- const latestJobsLinked = dedupeAgainst(toLinkedJobs(latestJobs, now, locale, { ...options, baseUrl }, 12), feedJobs);
+ const nurseJobs = matches.filter(isNursesHubNurseTitle);
+ const nearbyJobPool = matches.filter((job) => !isNursesHubNurseTitle(job));
+ const nurseFeedJobs = toLinkedJobs(nurseJobs, now, locale, { ...options, baseUrl }, 18);
+ let feedJobs: LandingJobLink[];
+ let nearbyRoles: LandingSection | undefined;
+ if (nurseFeedJobs.length < 5 && nearbyJobPool.length > 0) {
+  feedJobs = nurseFeedJobs;
+  const nearbyJobs = toLinkedJobs(nearbyJobPool, now, locale, { ...options, baseUrl }, Math.max(0, 18 - feedJobs.length));
+  if (nearbyJobs.length > 0) nearbyRoles = { label: copy.nearbyRolesLabel, jobs: nearbyJobs };
+ } else {
+  const remainingSlots = Math.max(0, 18 - nurseFeedJobs.length);
+  feedJobs = [
+   ...nurseFeedJobs,
+   ...toLinkedJobs(nearbyJobPool, now, locale, { ...options, baseUrl }, remainingSlots),
+  ];
+ }
+ const latestJobsLinked = dedupeAgainst(
+  toLinkedJobs(latestJobs, now, locale, { ...options, baseUrl }, 12),
+  [...feedJobs, ...(nearbyRoles?.jobs ?? [])],
+ );
  return {
  kind: 'nurses-hub',
  slug: (JOB_NURSES_HUB_SLUGS_BY_CANTON[cantonCode] || JOB_NURSES_HUB_SLUGS)[locale],
@@ -2021,6 +2061,7 @@ export function buildJobNursesHubLandingModel(options: {
  countsLabel: copy.countsLabel,
  totalJobs: matches.length,
  feed: { label: copy.feedLabel, jobs: feedJobs },
+ nearbyRoles,
  latestLabel: copy.latestLabel,
  latestCount: latestJobs.length,
  latestJobs: latestJobsLinked,
