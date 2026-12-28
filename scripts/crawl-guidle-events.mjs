@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { realpathSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 /**
  * Crawler — Guidle (nationwide Switzerland events aggregator, issue #3125).
  *
@@ -53,13 +53,9 @@ import { realpathSync } from 'node:fs';
  *     for every locale of the SAME event — e.g. both
  *     `/de/eventi/party/ascona/…_AS26x6V` and `/it/eventi/party/ascona/…_AS26x6V`
  *     are valid (the middle path segment is NOT re-translated by the
- *     selector). So for every event found in the sitemap we derive its
- *     it/en/de/fr URLs ourselves (swap the locale prefix, keep the rest) and
- *     fetch all 4, instead of only knowing whichever single locale the
- *     sitemap happened to list. This is what gives `titleByLocale`/
- *     `descriptionByLocale` real per-locale text (when an organizer actually
- *     filled in a translation — many haven't, and the untranslated locale
- *     just repeats the source-language text, which is honest, not a bug).
+ *     selector). Routine refreshes read one sitemap-listed locale; a changed
+ *     known date/place or a 404/410 triggers all four main locales. Existing
+ *     titles, municipality and canonical link are kept.
  *   - A large fraction of sitemap entries are stale (event already happened)
  *     and 404/410 on fetch — skipped per-locale (and the whole event is
  *     skipped if EVERY locale 404s/410s).
@@ -79,20 +75,12 @@ import { realpathSync } from 'node:fs';
  * HTML that did not parse (`drift`) and a detail that never answered
  * (`unreachable`: network error, WAF, 5xx, rate limit) stay failures.
  *
- * No artificial cap: the full sitemap (119k+ events × up to 4 locale fetches
- * each) is walked across MANY scheduled runs, not one. A single run is
- * bounded by GUIDLE_CRAWL_BUDGET_MS (default 8 minutes, well inside
- * crawl-events.yml's shared 35-minute job timeout) — it re-derives the full
- * ordered event list from the sitemap every run (cheap: 6 shard fetches),
- * then walks a slice of it starting at a persisted cursor
- * (data/events/checkpoints/guidle.json, see scripts/lib/crawl-checkpoint.mjs)
- * and wraps back to the start once the whole catalog has been visited.
- * Each run MERGES what it found into the existing on-disk slice instead of
- * overwriting it wholesale, so a run that stops at its time budget never
- * loses prior runs' progress — coverage of the full catalog accrues over
- * many scheduled runs (issue #3125: "no pilot batch, must be complete" — no
- * permanent cap on total events ever crawled). Same design used for
- * crawl-myswitzerland-events.mjs.
+ * Automated refreshes revisit only known future events that lack a usable
+ * published description or whose sitemap `lastmod` changed. Their per-code
+ * map lives at data/events/checkpoints/guidle-visti.json; the source slice
+ * remains available for explicit `--ids` refreshes. A run is bounded by
+ * GUIDLE_CRAWL_BUDGET_MS and writes only after sitemap and detail-failure
+ * checks pass.
  *
  * Respectful, non-evasive crawling: plain `fetch`, no headless browser, no
  * bot-identity spoofing, a clearly identifying User-Agent (matches the
@@ -103,15 +91,13 @@ import { realpathSync } from 'node:fs';
  * a guidle.com/imagekit.io image URL directly.
  *
  * Usage:
- *   node scripts/crawl-guidle-events.mjs                # one time-budgeted, checkpointed slice of the catalog
- *   node scripts/crawl-guidle-events.mjs --limit=5      # fast local test (bypasses the checkpoint)
+ *   node scripts/crawl-guidle-events.mjs                # refresh known future events needing work
+ *   node scripts/crawl-guidle-events.mjs --limit=5      # cap a local refresh selection
  *   node scripts/crawl-guidle-events.mjs --dry-run      # parse + report, no write
  *
- * Exit code is always 0 unless an unexpected crash occurs, EXCEPT when this
- * run's detail-page fetches succeeded (real HTML came back) but yielded zero
- * mapped events (structural drift) — that exits 1 so crawl-events.yml can
- * open a failure issue instead of the dataset going silently stale (same
- * soft/hard-fail distinction as the other two crawlers).
+ * A missing/partial sitemap or detail failure above the reuse threshold exits
+ * 1 without writing; HTTP 403/429 stops the run immediately. Lower failure
+ * rates leave failed events queued while successful known events can persist.
  */
 
 import path from 'node:path';
@@ -127,24 +113,18 @@ import {
   mirrorEventImage,
   isEventImageSourceAllowed,
   cleanEventText,
-  loadEventTitleTranslationCache,
-  saveEventTitleTranslationCache,
-  enrichEventsWithLocaleFallbackTranslations,
-  loadGeocodeCache,
-  saveGeocodeCache,
-  enrichEventsWithGeoComune,
   hasConfidentPrice,
   hasParsedPrice,
   withEventPriceSource,
 } from './lib/events-utils.mjs';
-import { loadCursor, saveCursor, loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
+import { loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
 import {
   loadEventDescriptionRewriteCache,
-  sanitizeEventForPublication,
-  stripDescriptionTranslationCache,
 } from './lib/event-description-policy.mjs';
 import { pickSourceText } from './lib/event-source-text.mjs';
-import { fetchEventBookingPrice, supportedEventBookingUrl } from './lib/event-booking-price.mjs';
+import { isMinimalRewriteDescription } from './lib/event-description-fallback.mjs';
+import { supportedEventBookingUrl } from './lib/event-booking-price.mjs';
+import { DETAIL_FAILURE_RATIO_THRESHOLD, isDetailFailureWithinGrace } from './lib/detail-failure-reuse-policy.mjs';
 import {
   extractEventOfferMetadata,
   extractStructuredEventPrice,
@@ -206,29 +186,34 @@ const FETCH_TIMEOUT_MS = 20000;
 const SITEMAP_DELAY_MS = 300; // between sitemap shard fetches
 const DETAIL_DELAY_MS = 400; // between guidle.com origin detail-page fetches
 const RUN_BUDGET_MS = Number(process.env.GUIDLE_CRAWL_BUDGET_MS) || 8 * 60_000; // per-run wall-clock cap
-// Same unbounded post-loop translation pass as crawl-myswitzerland-events.mjs
-// (shared helper, shared flaw): guidle's step measured 19min against an 8min
-// budget. It survived only because myswitzerland, running after it, absorbed
-// the timeout instead. Capped here too, or fixing one just moves the overrun.
-const TRANSLATE_BUDGET_MS = Number(process.env.GUIDLE_TRANSLATE_BUDGET_MS) || 4 * 60_000;
-// Same shape again for the geo → comune/canton fallback pass (issue #7328):
-// 30 of the 1235 unattributed events are guidle's, so its share of the backlog
-// drains in a single paced run — the cap is there so a future guidle growth
-// spurt can't quietly eat the workflow's wall clock either.
-const GEO_COMUNE_BUDGET_MS = Number(process.env.GUIDLE_GEO_COMUNE_BUDGET_MS) || 2 * 60_000;
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-let detailFetchesOk = 0;
+export function isGuidleStopStatus(status) {
+  return status === 403 || status === 429;
+}
+
+function throwIfGuidleBlocked(status) {
+  if (!isGuidleStopStatus(status)) return;
+  const error = new Error(`Guidle refused the crawl (HTTP ${status})`);
+  error.name = 'GuidleBlockedResponseError';
+  error.status = status;
+  throw error;
+}
+
+function isGuidleBlockedError(error) {
+  return error?.name === 'GuidleBlockedResponseError';
+}
 
 async function fetchText(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
     const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: controller.signal });
+    throwIfGuidleBlocked(res.status);
     if (!res.ok) return null;
     return await res.text();
-  } catch {
+  } catch (error) {
+    if (isGuidleBlockedError(error)) throw error;
     return null;
   } finally {
     clearTimeout(timer);
@@ -241,9 +226,11 @@ async function fetchTextWithStatus(url) {
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
     const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: controller.signal });
+    throwIfGuidleBlocked(res.status);
     if (!res.ok) return { status: res.status, text: null };
     return { status: res.status, text: await res.text() };
-  } catch {
+  } catch (error) {
+    if (isGuidleBlockedError(error)) throw error;
     return { status: 0, text: null };
   } finally {
     clearTimeout(timer);
@@ -255,10 +242,12 @@ async function fetchGzipText(url) {
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
     const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: controller.signal });
+    throwIfGuidleBlocked(res.status);
     if (!res.ok) return null;
     const buf = Buffer.from(await res.arrayBuffer());
     return gunzipSync(buf).toString('utf-8');
-  } catch {
+  } catch (error) {
+    if (isGuidleBlockedError(error)) throw error;
     return null;
   } finally {
     clearTimeout(timer);
@@ -279,8 +268,32 @@ export function parseSitemapIndexXml(xml) {
   return out;
 }
 
-const EVENT_LOC_RE = /<loc>(https:\/\/www\.guidle\.com\/([a-z]{2})(\/[^<]*))<\/loc>/g;
+const SITEMAP_URL_BLOCK_RE = /<url\b[^>]*>([\s\S]*?)<\/url>/giu;
+const SITEMAP_BLOCK_LOC_RE = /<loc>\s*([^<]+?)\s*<\/loc>/iu;
+const SITEMAP_BLOCK_LASTMOD_RE = /<lastmod>\s*([^<]+?)\s*<\/lastmod>/iu;
+const EVENT_LOC_RE = /^https:\/\/www\.guidle\.com\/([a-z]{2})(\/[^<]*)$/iu;
 const EVENT_CODE_RE = /_([A-Za-z0-9]{5,10})$/;
+
+function normalizedLastmod(value) {
+  return typeof value === 'string' && value.trim() ? value.trim() : null;
+}
+
+function sitemapEntryTimestamp(entry) {
+  const value = normalizedLastmod(entry?.lastmod);
+  const time = value ? Date.parse(value) : Number.NaN;
+  return Number.isFinite(time) ? time : -1;
+}
+
+function preferSitemapEntry(candidate, current) {
+  const candidateSupported = LOCALES.includes(candidate.locale);
+  const currentSupported = LOCALES.includes(current.locale);
+  if (candidateSupported !== currentSupported) return candidateSupported;
+  const candidateTime = sitemapEntryTimestamp(candidate);
+  const currentTime = sitemapEntryTimestamp(current);
+  if (candidateTime !== currentTime) return candidateTime > currentTime;
+  if (candidate.lastmod && !current.lastmod) return true;
+  return false;
+}
 
 /**
  * Extract individual event detail URLs from one sitemap shard, deduped by
@@ -294,21 +307,29 @@ const EVENT_CODE_RE = /_([A-Za-z0-9]{5,10})$/;
  */
 export function extractEventUrlsFromSitemapXml(xml) {
   if (typeof xml !== 'string' || !xml) return [];
-  const out = [];
-  const seen = new Set();
-  EVENT_LOC_RE.lastIndex = 0;
+  const byCode = new Map();
+  SITEMAP_URL_BLOCK_RE.lastIndex = 0;
   let m;
-  while ((m = EVENT_LOC_RE.exec(xml))) {
-    const pathSuffix = m[3];
+  while ((m = SITEMAP_URL_BLOCK_RE.exec(xml))) {
+    const loc = SITEMAP_BLOCK_LOC_RE.exec(m[1])?.[1]?.trim();
+    const urlMatch = loc ? EVENT_LOC_RE.exec(loc) : null;
+    if (!urlMatch) continue;
+    const locale = urlMatch[1].toLowerCase();
+    const pathSuffix = urlMatch[2];
     if (!pathSuffix || pathSuffix.includes('/print')) continue;
     const codeMatch = EVENT_CODE_RE.exec(pathSuffix);
     if (!codeMatch) continue;
     const code = codeMatch[1];
-    if (seen.has(code)) continue;
-    seen.add(code);
-    out.push({ code, pathSuffix });
+    const entry = {
+      code,
+      pathSuffix,
+      locale,
+      lastmod: normalizedLastmod(SITEMAP_BLOCK_LASTMOD_RE.exec(m[1])?.[1]),
+    };
+    const existing = byCode.get(code);
+    if (!existing || preferSitemapEntry(entry, existing)) byCode.set(code, entry);
   }
-  return out;
+  return [...byCode.values()];
 }
 
 // ── Detail-page parsing (pure — no network) ──────────────────────────────
@@ -699,15 +720,14 @@ export function mapGuidleEvent(code, localeResults) {
 // ── Network orchestration ────────────────────────────────────────────────
 
 /**
- * Walk the sitemap index + shards, collecting `{code -> pathSuffix}` for
- * every individual event, stopping early once `limit` distinct events are
- * found (fast path for `--limit` local iteration — a full run has no limit
- * and always walks every shard).
+ * Walk the sitemap index + shards, keeping one locale and lastmod for each
+ * event code. A partial or missing sitemap is never a publishable snapshot.
  */
 async function collectEventUrls(limit) {
   const indexXml = await fetchText(SITEMAP_INDEX_URL);
-  if (!indexXml) return { entries: [], shardsOk: 0, shardsFailed: 0 };
+  if (!indexXml) return { entries: [], shardsOk: 0, shardsFailed: 0, sitemapComplete: false };
   const shardUrls = parseSitemapIndexXml(indexXml);
+  if (shardUrls.length === 0) return { entries: [], shardsOk: 0, shardsFailed: 0, sitemapComplete: false };
 
   const byCode = new Map();
   let shardsOk = 0;
@@ -720,14 +740,20 @@ async function collectEventUrls(limit) {
       continue;
     }
     shardsOk += 1;
-    for (const { code, pathSuffix } of extractEventUrlsFromSitemapXml(xml)) {
-      if (!byCode.has(code)) byCode.set(code, pathSuffix);
+    for (const entry of extractEventUrlsFromSitemapXml(xml)) {
+      const existing = byCode.get(entry.code);
+      if (!existing || preferSitemapEntry(entry, existing)) byCode.set(entry.code, entry);
     }
     if (limit && byCode.size >= limit) break;
   }
 
-  const entries = [...byCode.entries()];
-  return { entries: limit ? entries.slice(0, limit) : entries, shardsOk, shardsFailed };
+  const entries = [...byCode.values()];
+  return {
+    entries: limit ? entries.slice(0, limit) : entries,
+    shardsOk,
+    shardsFailed,
+    sitemapComplete: !limit && shardsFailed === 0,
+  };
 }
 
 /**
@@ -742,12 +768,6 @@ async function fetchLocaleData(pathSuffix, locale) {
   const url = `${SITE_ORIGIN}/${locale}${pathSuffix}`;
   const { status, text: html } = await fetchTextWithStatus(url);
   await sleep(DETAIL_DELAY_MS);
-  if (status >= 200 && status < 300) {
-    // HTTP success is the positive run signal even when the source returns an
-    // empty body: an empty 2xx response is a loaded page with parser drift,
-    // not a transient network failure.
-    detailFetchesOk += 1;
-  }
   if (!html) return { htmlOk: false, data: null, status, undated: false };
   const mapped = mapDetailPageToLocaleData(html, locale, url);
   if (mapped) return { htmlOk: true, data: { ...mapped, url }, status, undated: false };
@@ -836,9 +856,330 @@ export function parseGuidleArgs(argv) {
 export function selectGuidleEntries(entries, ids) {
   if (!ids) return { entries, selectionKey: null };
   const requested = new Set(ids);
-  const selected = entries.filter(([code]) => requested.has(code)).sort(([left], [right]) => left.localeCompare(right));
-  const selectionKey = createHash('sha256').update(JSON.stringify([ids, selected.map(([code]) => code)])).digest('hex');
+  const selected = entries
+    .filter((entry) => requested.has(guidleCatalogCode(entry)))
+    .sort((left, right) => guidleCatalogCode(left).localeCompare(guidleCatalogCode(right)));
+  const selectionKey = createHash('sha256').update(JSON.stringify([ids, selected.map(guidleCatalogCode)])).digest('hex');
   return { entries: selected, selectionKey };
+}
+
+function guidleCatalogCode(entry) {
+  return Array.isArray(entry) ? entry[0] : entry?.code;
+}
+
+function normalizeGuidleCatalogEntry(entry) {
+  if (Array.isArray(entry)) {
+    return { code: entry[0], pathSuffix: entry[1], locale: entry[2], lastmod: normalizedLastmod(entry[3]) };
+  }
+  return entry && typeof entry === 'object'
+    ? { ...entry, lastmod: normalizedLastmod(entry.lastmod) }
+    : null;
+}
+
+function eventList(value) {
+  if (Array.isArray(value)) return value;
+  return Array.isArray(value?.events) ? value.events : [];
+}
+
+function sourceCodeFromEventId(id) {
+  const prefix = `${SOURCE.key}:`;
+  return typeof id === 'string' && id.startsWith(prefix) ? id.slice(prefix.length) : null;
+}
+
+function hasTruePublishedDescription(event) {
+  if (event?.descriptionRewriteValidated !== true) return false;
+  const descriptions = [event.description, ...Object.values(event.descriptionByLocale || {})];
+  return descriptions.some((value) => typeof value === 'string'
+    && value.trim()
+    && !isMinimalRewriteDescription(value));
+}
+
+function eventSortDate(event) {
+  const startDate = typeof event?.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(event.startDate)
+    ? event.startDate : null;
+  const endDate = typeof event?.endDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(event.endDate)
+    ? event.endDate : null;
+  return startDate || endDate;
+}
+
+function localeFromKnownEventUrl(event) {
+  const match = /^https:\/\/www\.guidle\.com\/([a-z]{2})\//iu.exec(String(event?.url || ''));
+  const locale = match?.[1]?.toLowerCase();
+  return LOCALES.includes(locale) ? locale : null;
+}
+
+/**
+ * Plan a deterministic, known-event-only refresh. The full archive envelope
+ * supplies `generatedAt`, so the future-event test does not read the clock.
+ */
+export function planGuidleVisits(catalogo, nostri, archivio, visti) {
+  const archiveDate = typeof archivio?.generatedAt === 'string'
+    ? archivio.generatedAt.slice(0, 10)
+    : '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(archiveDate)) return [];
+
+  const currentByCode = new Map();
+  for (const event of eventList(nostri)) {
+    const code = sourceCodeFromEventId(event?.id);
+    if (code && !currentByCode.has(code)) currentByCode.set(code, event);
+  }
+  const archiveById = new Map(eventList(archivio).map((event) => [event?.id, event]));
+  const seen = visti && typeof visti === 'object' && !Array.isArray(visti) ? visti : {};
+  const noDescription = [];
+  const changed = [];
+  const uniqueCatalog = new Map();
+
+  for (const rawEntry of Array.isArray(catalogo) ? catalogo : []) {
+    const entry = normalizeGuidleCatalogEntry(rawEntry);
+    if (!entry?.code || !entry.pathSuffix) continue;
+    const existing = uniqueCatalog.get(entry.code);
+    if (!existing || preferSitemapEntry(entry, existing)) uniqueCatalog.set(entry.code, entry);
+  }
+
+  for (const entry of uniqueCatalog.values()) {
+    const existing = currentByCode.get(entry.code);
+    if (!existing) continue;
+    const eventDates = [existing.startDate, existing.endDate]
+      .filter((value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value))
+      .sort();
+    const lastRelevantDate = eventDates.at(-1);
+    if (!lastRelevantDate || lastRelevantDate < archiveDate) continue;
+    const locale = LOCALES.includes(entry.locale) ? entry.locale : localeFromKnownEventUrl(existing);
+    if (!locale) continue;
+    const lastmod = normalizedLastmod(entry.lastmod);
+    if (lastmod && Object.prototype.hasOwnProperty.call(seen, entry.code) && seen[entry.code] === lastmod) continue;
+
+    const visit = { ...entry, locale, existing };
+    const archived = archiveById.get(existing.id);
+    (hasTruePublishedDescription(archived) ? changed : noDescription).push(visit);
+  }
+
+  const bySoonestDate = (left, right) => eventSortDate(left.existing).localeCompare(eventSortDate(right.existing))
+    || left.code.localeCompare(right.code);
+  noDescription.sort(bySoonestDate);
+  changed.sort(bySoonestDate);
+  return [...noDescription, ...changed];
+}
+
+function normalizedComparisonValue(value) {
+  if (value == null || value === '') return '';
+  if (typeof value === 'string') return value.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLocaleLowerCase('und');
+  if (Array.isArray(value)) return JSON.stringify(value.map(normalizedComparisonValue));
+  if (typeof value === 'object') {
+    return JSON.stringify(Object.keys(value).sort().map((key) => [key, normalizedComparisonValue(value[key])]));
+  }
+  return String(value);
+}
+
+function differsWhenPreviouslyKnown(previous, current) {
+  const before = normalizedComparisonValue(previous);
+  const after = normalizedComparisonValue(current);
+  return Boolean(before) && before !== after;
+}
+
+/** A changed date or place needs a four-locale refresh for consistent facts. */
+export function guidleNeedsFullLocaleRead(previous, mapped) {
+  const event = mapped?.event || {};
+  return [
+    [previous?.startDate, event.startDate],
+    [previous?.endDate, event.endDate],
+    [previous?.startTime, event.startTime],
+    [previous?.venue, event.venue],
+    [previous?.address, event.address],
+    [previous?.comune, mapped?.addressLocality],
+    [previous?.canton, mapped?.cantonHint],
+  ].some(([before, after]) => differsWhenPreviouslyKnown(before, after));
+}
+
+/** Fetch one sitemap locale, escalating to all four only for a changed event. */
+export async function readGuidleKnownEvent(entry, existing, fetchLocale, { deadline = Number.POSITIVE_INFINITY } = {}) {
+  const localeResults = {};
+  const pageResults = [];
+  const first = await fetchLocale(entry.pathSuffix, entry.locale);
+  localeResults[entry.locale] = first.data;
+  pageResults.push(first);
+  let mapped = mapGuidleEvent(entry.code, localeResults);
+  let fullLocaleRead = false;
+
+  const needsFactConfirmation = mapped && guidleNeedsFullLocaleRead(existing, mapped);
+  const needsGoneConfirmation = !mapped && GONE_STATUSES.has(first.status);
+  if (needsFactConfirmation || needsGoneConfirmation) {
+    fullLocaleRead = true;
+    for (const locale of LOCALES) {
+      if (locale === entry.locale) continue;
+      if (Date.now() >= deadline) {
+        return {
+          mapped: null,
+          fullLocaleRead,
+          budgetInterrupted: true,
+          localeFetches: pageResults.length,
+          successfulDetailFetches: 0,
+          detailAttempts: 0,
+          detailFailures: 0,
+          pageResults,
+        };
+      }
+      const result = await fetchLocale(entry.pathSuffix, locale);
+      localeResults[locale] = result.data;
+      pageResults.push(result);
+    }
+    mapped = mapGuidleEvent(entry.code, localeResults);
+  }
+
+  const outcome = mapped
+    ? 'mapped'
+    : classifyUnmappedGuidleDetail(
+      pageResults.map((result) => result?.status),
+      pageResults.map((result) => result?.undated === true),
+    );
+  const accounting = guidleDetailFailureAccounting([{ id: eventStableId(SOURCE.key, entry.code), kind: outcome }]);
+
+  return {
+    mapped,
+    fullLocaleRead,
+    outcome,
+    localeFetches: pageResults.length,
+    successfulDetailFetches: pageResults.filter((result) => result?.status >= 200 && result.status < 300).length,
+    detailAttempts: accounting.detailAttemptCount,
+    detailFailures: accounting.detailFailureIds.length,
+    pageResults,
+  };
+}
+
+/** Preserve stable editorial fields while refreshing source facts and prose. */
+export function mergeKnownGuidleEvent(existing, mapped, crawledAt) {
+  const fresh = mapped.event;
+  const resolved = resolveComuneNationwide(
+    { venue: [fresh.venue, mapped.addressLocality].filter(Boolean).join(' '), title: existing.title || fresh.title, region: undefined },
+    mapped.cantonHint,
+  );
+  const merged = {
+    ...fresh,
+    ...existing,
+    id: existing.id || fresh.id,
+    title: existing.title || fresh.title,
+    titleByLocale: existing.titleByLocale,
+    comune: existing.comune || resolved.comune || fresh.comune,
+    url: existing.url || fresh.url,
+    startDate: fresh.startDate || existing.startDate,
+    endDate: fresh.endDate || existing.endDate,
+    startTime: fresh.startTime || existing.startTime,
+    category: existing.category || fresh.category,
+    venue: fresh.venue || existing.venue,
+    canton: resolved.canton || existing.canton || '',
+    price: fresh.price || existing.price,
+    address: fresh.address || existing.address,
+    geo: fresh.geo || existing.geo,
+    recurring: typeof fresh.recurring === 'boolean' ? fresh.recurring : existing.recurring,
+    organizer: fresh.organizer || existing.organizer,
+    performer: fresh.performer || existing.performer,
+    description: fresh.description,
+    descriptionByLocale: fresh.descriptionByLocale,
+    crawledAt,
+  };
+  const hasFreshText = Boolean(merged.description)
+    || Object.values(merged.descriptionByLocale || {}).some((value) => typeof value === 'string' && value.trim());
+  if (hasFreshText) delete merged.sourceDescriptionHash;
+  return merged;
+}
+
+/** Whether the complete batch passed every pre-write gate. */
+export function guidleRefreshCanPersist(batch) {
+  if (!batch?.sitemapComplete || !Array.isArray(batch.updatedEvents)
+    || !Number.isFinite(batch.detailAttempts) || batch.detailAttempts < 0
+    || !Number.isFinite(batch.detailFailures) || batch.detailFailures < 0) return false;
+  if (batch.detailFailures > 0 && !isDetailFailureWithinGrace(batch.detailFailures, batch.detailAttempts)) return false;
+  return batch.updatedEvents.length > 0 || batch.visitedChanged;
+}
+
+/** Avoid every disk/private-cache write until sitemap and failure checks pass. */
+export function persistGuidleRefreshBatch(batch, persist) {
+  if (!guidleRefreshCanPersist(batch) || typeof persist !== 'function') return false;
+  persist(batch);
+  return true;
+}
+
+export async function collectGuidleRefreshBatch({
+  sitemapComplete,
+  catalogo,
+  nostri,
+  archivio,
+  visti = {},
+  fetchLocale,
+  descriptionRewriteCache = {},
+  crawledAt,
+  maxVisits,
+  deadline = Number.POSITIVE_INFINITY,
+}) {
+  const initialSeen = visti && typeof visti === 'object' && !Array.isArray(visti) ? visti : {};
+  const nextSeen = { ...initialSeen };
+  const batch = {
+    sitemapComplete: sitemapComplete === true,
+    updatedEvents: [],
+    visited: nextSeen,
+    visitedChanged: false,
+    plannedCount: 0,
+    visitedCount: 0,
+    detailAttempts: 0,
+    detailFailures: 0,
+    detailFailureIds: [],
+    goneCount: 0,
+    undatedCount: 0,
+    successfulDetailFetches: 0,
+    imageJobs: [],
+    timeBudgetReached: false,
+  };
+  if (!batch.sitemapComplete) return batch;
+
+  const plan = planGuidleVisits(catalogo, nostri, archivio, initialSeen);
+  const boundedPlan = Number.isFinite(maxVisits) && maxVisits > 0 ? plan.slice(0, maxVisits) : plan;
+  batch.plannedCount = boundedPlan.length;
+  for (const visit of boundedPlan) {
+    if (Date.now() >= deadline) {
+      batch.timeBudgetReached = true;
+      break;
+    }
+    const result = await readGuidleKnownEvent(visit, visit.existing, fetchLocale, { deadline });
+    if (result.budgetInterrupted) {
+      batch.timeBudgetReached = true;
+      break;
+    }
+    batch.detailAttempts += result.detailAttempts;
+    batch.detailFailures += result.detailFailures;
+    if (result.detailFailures > 0) batch.detailFailureIds.push(eventStableId(SOURCE.key, visit.code));
+    batch.successfulDetailFetches += result.successfulDetailFetches;
+    if (result.outcome === 'gone') batch.goneCount += 1;
+    if (result.outcome === 'undated') batch.undatedCount += 1;
+    batch.visitedCount += 1;
+
+    if (result.mapped && result.detailFailures === 0) {
+      const selectedSourceText = pickSourceText({
+        id: result.mapped.event.id,
+        short: {
+          description: result.mapped.event.description,
+          descriptionByLocale: result.mapped.event.descriptionByLocale,
+        },
+        long: result.mapped.longDescription,
+        cache: descriptionRewriteCache,
+        event: result.mapped.event,
+      });
+      const updated = mergeKnownGuidleEvent(visit.existing, result.mapped, crawledAt);
+      updated.description = selectedSourceText.description;
+      updated.descriptionByLocale = selectedSourceText.descriptionByLocale;
+      batch.updatedEvents.push(updated);
+      if (result.mapped.imageSourceUrl) {
+        batch.imageJobs.push({ eventIndex: batch.updatedEvents.length - 1, sourceUrl: result.mapped.imageSourceUrl });
+      }
+      nextSeen[visit.code] = normalizedLastmod(visit.lastmod);
+    } else if (!result.mapped && result.detailFailures === 0) {
+      // A clean 404/410 or a verified no-schedule page is an observation, not
+      // a parser failure; keep the historic event and avoid rereading it until
+      // its sitemap lastmod changes.
+      nextSeen[visit.code] = normalizedLastmod(visit.lastmod);
+    }
+  }
+  batch.visitedChanged = JSON.stringify(nextSeen) !== JSON.stringify(initialSeen);
+  return batch;
 }
 
 export function targetedGuidleResumeIndex(checkpoint, selectionKey) {
@@ -846,205 +1187,132 @@ export function targetedGuidleResumeIndex(checkpoint, selectionKey) {
     ? checkpoint.nextIndex : 0;
 }
 
+function readGuidleEventDocument(filePath, label) {
+  const parsed = JSON.parse(readFileSync(filePath, 'utf-8'));
+  if (!parsed || !Array.isArray(parsed.events)) {
+    throw new Error(`[guidle] invalid ${label} event document`);
+  }
+  return parsed;
+}
+
 async function main() {
   const { dryRun, limit, ids } = parseGuidleArgs(process.argv.slice(2));
-  const descriptionRewriteCache = loadEventDescriptionRewriteCache(
-    path.join(EVENTS_SLICE_DIR, '..', 'events-description-rewrites.json'),
-  );
   const crawledAt = new Date().toISOString();
   const deadline = Date.now() + RUN_BUDGET_MS;
+  const { entries: catalog, shardsOk, shardsFailed, sitemapComplete } = await collectEventUrls(ids ? undefined : limit);
+  console.log(`[guidle] sitemap: ${shardsOk} shard(s) ok, ${shardsFailed} failed, ${catalog.length} unique event(s) in catalog`);
 
-  const { entries: catalog, shardsOk, shardsFailed } = await collectEventUrls(ids ? undefined : limit);
-  const { entries, selectionKey } = selectGuidleEntries(catalog, ids);
-  if (ids && !entries.length) throw new Error('No requested Guidle IDs are available in the sitemap catalog');
-  if (ids) console.log(`[guidle] targeted selection: ${entries.length}/${ids.length} requested ID(s) available; other source events retained`);
-  console.log(`[guidle] sitemap: ${shardsOk} shard(s) ok, ${shardsFailed} failed, ${entries.length} unique event(s) in catalog`);
-
-  const targetedCheckpoint = path.join(EVENTS_SLICE_DIR, '..', 'checkpoints', 'guidle-targeted.json');
-  const resumeIndex = ids ? targetedGuidleResumeIndex(loadGenericCursor(targetedCheckpoint, null), selectionKey) : loadCursor(SOURCE.key);
-  const startIndex = limit ? 0 : resumeIndex % Math.max(entries.length, 1);
-  if (!limit && startIndex > 0) {
-    console.log(`[guidle] resuming from checkpoint index ${startIndex}/${entries.length}`);
-  }
-
-  const events = [];
-  const detailOutcomes = [];
-  let resolvedComune = 0;
-  let visited = 0;
-  let cursor = startIndex;
-
-  while (visited < entries.length) {
-    if (limit && visited >= limit) break;
-    if (!limit && Date.now() >= deadline) {
-      console.log(
-        `[guidle] time budget (${RUN_BUDGET_MS}ms) reached after ${visited}/${entries.length} event(s) — stopping, will resume next run`,
-      );
-      break;
-    }
-
-    const [code, pathSuffix] = entries[cursor];
-    const localeResults = {};
-    const localeStatuses = [];
-    const localeUndated = [];
-    for (const locale of LOCALES) {
-      const { data, status, undated } = await fetchLocaleData(pathSuffix, locale);
-      localeStatuses.push(status);
-      localeUndated.push(undated);
-      localeResults[locale] = data;
-    }
-
-    const mapped = mapGuidleEvent(code, localeResults);
-    if (!mapped) {
-      // Real HTML that did not parse is drift (left untouched in the slice,
-      // never evidence the event is gone) unless the page declared no
-      // schedule; a definitive 404/410 everywhere is a disappearance;
-      // anything else never answered. See the file header.
-      detailOutcomes.push({
-        id: eventStableId(SOURCE.key, code),
-        kind: classifyUnmappedGuidleDetail(localeStatuses, localeUndated),
-      });
-    } else {
-      detailOutcomes.push({ id: eventStableId(SOURCE.key, code), kind: 'mapped' });
-      const { event, imageSourceUrl, addressLocality, cantonHint, longDescription } = mapped;
-      const selectedSourceText = pickSourceText({
-        id: event.id,
-        short: { description: event.description, descriptionByLocale: event.descriptionByLocale },
-        long: longDescription,
-        cache: descriptionRewriteCache,
-        event,
-      });
-      event.description = selectedSourceText.description;
-      event.descriptionByLocale = selectedSourceText.descriptionByLocale;
-      if (!Number.isFinite(event.price?.amount) && mapped.bookingUrl) {
-        const bookingPrice = await fetchEventBookingPrice(event, mapped.bookingUrl);
-        // A third-party ticketing page is not a Guidle field: recorded, not reliable.
-        if (bookingPrice) event.price = { ...event.price, ...withEventPriceSource(bookingPrice, SOURCE.key, 'booking-page') };
-      }
-      const { comune, canton } = resolveComuneNationwide(
-        { venue: [event.venue, addressLocality].filter(Boolean).join(' '), title: event.title, region: undefined },
-        cantonHint,
-      );
-      event.comune = comune || undefined;
-      // Do NOT fall back to the raw `cantonHint` here: `resolveComuneNationwide`
-      // already retains it when valid (method 'canton-hint', issue #3739) and
-      // returns `canton: null` precisely when the hint failed its own
-      // `isValidCantonCode` registry check — falling back to the raw hint here
-      // would re-introduce an unvalidated 2-letter code as the final canton.
-      // Matches the sibling `crawl-myswitzerland-events.mjs` crawler.
-      event.canton = canton || '';
-      if (event.comune) resolvedComune += 1;
-      if (isEventImageSourceAllowed(SOURCE.key)) {
-        event.imageUrl = (await mirrorEventImage(imageSourceUrl, event.id, SOURCE.key)) || undefined;
-      }
-      events.push(event);
-    }
-
-    visited += 1;
-    cursor = (cursor + 1) % entries.length;
-  }
-
-  const { goneIds, undatedIds, detailFailureIds, detailAttemptCount, driftIds, unreachableIds } =
-    guidleDetailFailureAccounting(detailOutcomes);
-  console.log(
-    `[guidle] visited ${visited}/${entries.length} event(s) this run — ${events.length} mapped (${goneIds.length} expired/gone, ` +
-      `${undatedIds.length} undated listing(s), ${driftIds.length} suspected drift, ${unreachableIds.length} unreachable) — ` +
-      `detail failures ${detailFailureIds.length}/${detailAttemptCount} — comune resolved ${resolvedComune}/${events.length}`,
-  );
-  if (undatedIds.length > 0) {
-    console.log(`[guidle] ${undatedIds.length} catalog entr(y/ies) publish no schedule (empty startDate, no Event JSON-LD) — not events, outside the detail-failure ratio: ${undatedIds.join(', ')}`);
-  }
-  if (driftIds.length > 0) {
-    console.warn(
-      `[guidle] ${driftIds.length} event(s) returned real HTML but failed to parse — left untouched in the slice this run, check JSON-LD/DOM selectors for partial drift: ${driftIds.join(', ')}`,
-    );
-  }
-  if (unreachableIds.length > 0) {
-    console.warn(`[guidle] ${unreachableIds.length} event(s) never answered on any locale (network/WAF/5xx): ${unreachableIds.join(', ')}`);
-  }
-  if (goneIds.length > 0) {
-    console.log(`[guidle] ${goneIds.length} event(s) answered 404/410 on every locale — source disappearance, outside the detail-failure ratio: ${goneIds.join(', ')}`);
-  }
-
-  // #7328: guidle's `CH-XX` canton hint plus venue/title text-matching still
-  // leaves events with no comune AND no canton, most of them carrying usable
-  // coordinates — resolve those from `geo` instead of dropping them into the
-  // unresolved-canton bucket page (same helper as crawl-myswitzerland-events.mjs).
-  const geocodeCache = loadGeocodeCache();
-  const geoStats = await enrichEventsWithGeoComune(events, geocodeCache, {
-    deadline: Date.now() + GEO_COMUNE_BUDGET_MS,
-  });
-  console.log(
-    `[guidle] geo fallback: ${geoStats.cantonFilled} canton / ${geoStats.comuneFilled} comune attributed ` +
-      `from coordinates (${geoStats.lookups} reverse-geocode lookup(s) this run)`,
-  );
-
-  // #3741: guidle's it→en→de→fr locale-page merge very often carries the SAME
-  // title/description text across locales (organizer never translated it)
-  // instead of a missing locale — fill those gaps via the free-translate.mjs
-  // cascade, same disk cache as crawl-tio-agenda.mjs.
-  const translationCache = loadEventTitleTranslationCache();
-  const translatedEvents = await enrichEventsWithLocaleFallbackTranslations(events, translationCache, {
-    deadline: Date.now() + TRANSLATE_BUDGET_MS,
-  });
-  const titleFilled = translatedEvents.filter((e) => e.titleByLocale && LOCALES.every((l) => e.titleByLocale[l])).length;
-  console.log(`[guidle] locale-fallback translation: ${titleFilled}/${translatedEvents.length} event(s) now have title in all ${LOCALES.length} locales`);
-
-  if (dryRun) {
-    console.log('🏃 dry-run — slice/checkpoint not written');
-    console.log(JSON.stringify(translatedEvents.slice(0, 3).map(sanitizeEventForPublication), null, 2));
+  if (!sitemapComplete) {
+    console.error('[guidle] sitemap missing or incomplete — leaving slice, private export and checkpoints untouched');
+    process.exitCode = 1;
     return;
   }
 
-  stripDescriptionTranslationCache(translationCache);
-  saveEventTitleTranslationCache(translationCache);
-  saveGeocodeCache(geocodeCache);
-
-  const emptyRunOutcome = guidleEmptyRunOutcome({
-    mappedCount: events.length,
-    goneCount: goneIds.length,
-    undatedCount: undatedIds.length,
-    successfulDetailFetches: detailFetchesOk,
-  });
-  if (emptyRunOutcome !== 'publish') {
-    // Never overwrite a good slice with an empty run. Distinguish two causes:
-    //  - no detail page returned real HTML this run (network/WAF) → transient, soft-exit 0.
-    //  - detail pages loaded fine but nothing mapped to a valid event → likely
-    //    structural drift (JSON-LD/DOM markup changed); exit non-zero so
-    //    crawl-events.yml opens a failure issue instead of the dataset going
-    //    silently stale. Mirrors crawl-tio-agenda.mjs's pagesOk>0 pattern —
-    //    a positive success signal, not a cumulative failure counter (a
-    //    cumulative counter is almost always >0 at guidle's real scale even
-    //    when everything works, since some per-locale fetches always miss).
-    console.log('[guidle] 0 events mapped this run — leaving existing slice untouched');
-    if (emptyRunOutcome === 'transient') {
-      console.log('[guidle] no detail pages loaded successfully this run — transient, soft-exit 0');
-    } else {
-      console.error(`[guidle] ${detailFetchesOk} detail page(s) returned HTML but yielded 0 events — check JSON-LD/DOM selectors for drift`);
-      process.exitCode = 1;
-    }
-    return;
+  const selected = selectGuidleEntries(catalog, ids);
+  if (ids && selected.entries.length === 0) {
+    throw new Error('No requested Guidle IDs are available in the sitemap catalog');
+  }
+  if (ids) {
+    console.log(`[guidle] targeted selection: ${selected.entries.length}/${ids.length} requested ID(s) available; only known future events can be refreshed`);
   }
 
   const slicePath = path.join(EVENTS_SLICE_DIR, `${SOURCE.key}.json`);
-  const total = mergeEventsIntoSlice({
-    slicePath,
-    sourceKey: SOURCE.key,
-    sourceName: SOURCE.label,
-    freshEvents: translatedEvents,
-    goneIds,
-    crawledAt,
-    detailFailureIds,
-    detailAttemptCount,
-  });
-  // Advance the catalog only after the detail-failure policy accepts and
-  // writes this slice. A rejected batch must be retried from the same cursor.
-  if (!limit && entries.length > 0) {
-    if (ids) saveGenericCursor(targetedCheckpoint, { selectionKey, nextIndex: cursor, updatedAt: crawledAt });
-    else saveCursor(SOURCE.key, cursor, crawledAt);
+  const archivePath = path.resolve(EVENTS_SLICE_DIR, '..', '..', 'events.json');
+  const checkpointPath = path.join(EVENTS_SLICE_DIR, '..', 'checkpoints', 'guidle-visti.json');
+  const currentSlice = readGuidleEventDocument(slicePath, 'source slice');
+  const archive = readGuidleEventDocument(archivePath, 'published archive');
+  const visited = loadGenericCursor(checkpointPath, {});
+  const initialVisited = visited && typeof visited === 'object' && !Array.isArray(visited) ? { ...visited } : {};
+  if (ids) {
+    for (const code of ids) delete initialVisited[code];
   }
-  console.log(
-    `[guidle] merged ${events.length} event(s) (${goneIds.length} source disappearance(s) retained) → ${total} total in ${path.relative(process.cwd(), slicePath)}`,
+  const descriptionRewriteCache = loadEventDescriptionRewriteCache(
+    path.join(EVENTS_SLICE_DIR, '..', 'events-description-rewrites.json'),
   );
+
+  const batch = await collectGuidleRefreshBatch({
+    sitemapComplete,
+    catalogo: ids ? selected.entries : catalog,
+    nostri: currentSlice,
+    archivio: { ...archive, generatedAt: crawledAt },
+    visti: initialVisited,
+    fetchLocale: fetchLocaleData,
+    descriptionRewriteCache,
+    crawledAt,
+    maxVisits: limit,
+    deadline,
+  });
+  console.log(
+    `[guidle] planned ${batch.plannedCount} known future event(s), visited ${batch.visitedCount}, ` +
+      `updated ${batch.updatedEvents.length}; event-detail failures ${batch.detailFailures}/${batch.detailAttempts}`,
+  );
+  if (batch.timeBudgetReached) {
+    console.log(`[guidle] time budget (${RUN_BUDGET_MS}ms) reached; unvisited codes remain queued`);
+  }
+
+  if (dryRun) {
+    console.log('🏃 dry-run — slice/private export/checkpoint not written');
+    return;
+  }
+
+  if (batch.updatedEvents.length === 0 && batch.visitedCount > 0) {
+    const emptyRunOutcome = guidleEmptyRunOutcome({
+      mappedCount: batch.updatedEvents.length,
+      goneCount: batch.goneCount,
+      undatedCount: batch.undatedCount,
+      successfulDetailFetches: batch.successfulDetailFetches,
+    });
+    if (emptyRunOutcome !== 'publish') {
+      if (emptyRunOutcome === 'transient') {
+        console.log('[guidle] no detail pages loaded successfully — transient, no source/checkpoint changes written');
+      } else {
+        console.error(`[guidle] ${batch.successfulDetailFetches} detail page(s) returned HTML but no event mapped — possible parser drift; no writes`);
+        process.exitCode = 1;
+      }
+      return;
+    }
+  }
+
+  if (!guidleRefreshCanPersist(batch)) {
+    if (batch.detailFailures > 0 && !isDetailFailureWithinGrace(batch.detailFailures, batch.detailAttempts)) {
+      const threshold = Math.round(DETAIL_FAILURE_RATIO_THRESHOLD * 100);
+      console.error(`[guidle] more than ${threshold}% of event details failed — no slice, private export or checkpoint changes written`);
+      process.exitCode = 1;
+      return;
+    }
+    if (batch.timeBudgetReached && batch.visitedCount === 0) {
+      console.log('[guidle] budget reached before an event completed; codes remain queued and no writes were needed');
+      return;
+    }
+    console.log('[guidle] no known future event needs a refresh');
+    return;
+  }
+
+  if (isEventImageSourceAllowed(SOURCE.key)) {
+    for (const job of batch.imageJobs) {
+      const event = batch.updatedEvents[job.eventIndex];
+      const imageUrl = await mirrorEventImage(job.sourceUrl, event.id, SOURCE.key);
+      if (imageUrl) event.imageUrl = imageUrl;
+    }
+  }
+
+  const persisted = persistGuidleRefreshBatch(batch, (accepted) => {
+    if (accepted.updatedEvents.length > 0) {
+      const total = mergeEventsIntoSlice({
+        slicePath,
+        sourceKey: SOURCE.key,
+        sourceName: SOURCE.label,
+        freshEvents: accepted.updatedEvents,
+        goneIds: [],
+        crawledAt,
+        detailFailureIds: accepted.detailFailureIds,
+        detailAttemptCount: accepted.detailAttempts,
+      });
+      console.log(`[guidle] merged ${accepted.updatedEvents.length} known event(s) → ${total} total in ${path.relative(process.cwd(), slicePath)}`);
+    }
+    if (accepted.visitedChanged) saveGenericCursor(checkpointPath, accepted.visited);
+  });
+  if (!persisted) console.error('[guidle] accepted batch changed before persistence; no writes performed');
 }
 
 // Only crawl when invoked directly (`node scripts/crawl-guidle-events.mjs`),

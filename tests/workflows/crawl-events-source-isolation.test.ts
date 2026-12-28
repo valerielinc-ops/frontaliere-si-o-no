@@ -42,6 +42,30 @@ const surfacingStepsFor = (id: string) => steps
     && !/failure\(\)/.test(String(step.if ?? '')));
 
 describe('crawl-events.yml isolates failing sources without hiding them', () => {
+  it('budgets the Guidle refresh and carries its lastmod checkpoint through the data-refresh archive', () => {
+    const guidleIndex = indexOfId('crawl-guidle');
+    expect(guidleIndex).toBeGreaterThanOrEqual(0);
+    expect(steps[guidleIndex].env?.GUIDLE_CRAWL_BUDGET_MS).toBe(3000000);
+    expect(workflow.jobs['crawl-events']['timeout-minutes']).toBe(180);
+
+    const workflowSource = fs.readFileSync(workflowPath, 'utf8');
+    const reconcileSource = fs.readFileSync(
+      path.resolve(__dirname, '../../scripts/ci/reconcile-data-refresh-main.mjs'),
+      'utf8',
+    );
+    const crawlerSource = fs.readFileSync(
+      path.resolve(__dirname, '../../scripts/crawl-guidle-events.mjs'),
+      'utf8',
+    );
+    expect(workflowSource).toContain("default: '180'");
+    expect(workflowSource).toContain('data/events/checkpoints/');
+    expect(reconcileSource).toContain("const EVENT_SOURCE_CHECKPOINT_ROOT = 'data/events/checkpoints'");
+    expect(reconcileSource).toContain('path.posix.dirname(file)');
+    expect(crawlerSource).toContain("'guidle-visti.json'");
+    expect(crawlerSource).toContain('isEventImageSourceAllowed(SOURCE.key)');
+    expect(crawlerSource).toContain("{ includePerformer: 'explicit' }");
+  });
+
   // Each isolated crawl step must be surfaced after publication.
   for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona']) {
     describe(id, () => {

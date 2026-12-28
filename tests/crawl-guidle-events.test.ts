@@ -3,7 +3,7 @@
  * no live network calls here (see scripts/crawl-guidle-events.mjs header for
  * the live sitemap + JSON-LD + accordion research this is built from).
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { JSDOM } from 'jsdom';
 import {
   parseSitemapIndexXml,
@@ -24,6 +24,13 @@ import {
   guidleDetailFailureAccounting,
   guidleEmptyRunOutcome,
   isUndatedGuidleListing,
+  isGuidleStopStatus,
+  planGuidleVisits,
+  readGuidleKnownEvent,
+  mergeKnownGuidleEvent,
+  guidleRefreshCanPersist,
+  persistGuidleRefreshBatch,
+  collectGuidleRefreshBatch,
 } from '../scripts/crawl-guidle-events.mjs';
 import { applyDetailFailureReuse } from '../scripts/lib/detail-failure-reuse-policy.mjs';
 
@@ -81,24 +88,256 @@ describe('parseSitemapIndexXml', () => {
 });
 
 describe('extractEventUrlsFromSitemapXml', () => {
-  it('extracts {code, pathSuffix} for event detail URLs, dedupes by code, skips /print and listing pages', () => {
+  it('extracts code, path, locale and lastmod, preferring the newest supported locale', () => {
     const xml = `<?xml version="1.0"?><urlset>
-      <url><loc>https://www.guidle.com/de/veranstaltungen/zug/stadtfuehrung_AZ3RYEB</loc></url>
-      <url><loc>https://www.guidle.com/it/eventi/zugo/visita-guidata_AZ3RYEB</loc></url>
+      <url><loc>https://www.guidle.com/de/veranstaltungen/zug/stadtfuehrung_AZ3RYEB</loc><lastmod>2026-12-20T10:00:00Z</lastmod></url>
+      <url><loc>https://www.guidle.com/it/eventi/zugo/visita-guidata_AZ3RYEB</loc><lastmod>2026-12-21T10:00:00Z</lastmod></url>
       <url><loc>https://www.guidle.com/de/veranstaltungen/zug/stadtfuehrung_AZ3RYEB/print</loc></url>
       <url><loc>https://www.guidle.com/de/veranstaltungen/alle</loc></url>
-      <url><loc>https://www.guidle.com/de/veranstaltungen/luzern/konzert_BX9KLMN</loc></url>
+      <url><loc>https://www.guidle.com/fr/evenements/lucerne/concert_BX9KLMN</loc><lastmod>2026-12-19</lastmod></url>
     </urlset>`;
     const out = extractEventUrlsFromSitemapXml(xml);
     expect(out).toEqual([
-      { code: 'AZ3RYEB', pathSuffix: '/veranstaltungen/zug/stadtfuehrung_AZ3RYEB' },
-      { code: 'BX9KLMN', pathSuffix: '/veranstaltungen/luzern/konzert_BX9KLMN' },
+      { code: 'AZ3RYEB', pathSuffix: '/eventi/zugo/visita-guidata_AZ3RYEB', locale: 'it', lastmod: '2026-12-21T10:00:00Z' },
+      { code: 'BX9KLMN', pathSuffix: '/evenements/lucerne/concert_BX9KLMN', locale: 'fr', lastmod: '2026-12-19' },
     ]);
   });
 
   it('returns [] for missing/empty input', () => {
     expect(extractEventUrlsFromSitemapXml('')).toEqual([]);
     expect(extractEventUrlsFromSitemapXml(undefined as unknown as string)).toEqual([]);
+  });
+});
+
+describe('Guidle known-event refresh', () => {
+  const dayOffset = (offset: number) => {
+    const value = new Date();
+    value.setUTCHours(12, 0, 0, 0);
+    value.setUTCDate(value.getUTCDate() + offset);
+    return value.toISOString().slice(0, 10);
+  };
+
+  const makeCurrentEvent = (code: string, startDate: string) => ({
+    id: `guidle:${code}`,
+    title: `Titolo precedente ${code}`,
+    titleByLocale: { it: `Titolo italiano ${code}`, de: `Alter Titel ${code}` },
+    startDate,
+    endDate: startDate,
+    startTime: '18:00',
+    venue: 'Sala inventata',
+    address: { street: 'Via di prova', postalCode: '6900' },
+    comune: 'Lugano',
+    canton: 'TI',
+    url: `https://www.guidle.com/it/eventi/prova/luogo_${code}`,
+    sourceKey: 'guidle',
+    sourceName: 'Guidle',
+  });
+
+  const makeLocaleData = (locale: string, startDate: string) => ({
+    title: `Nuovo titolo della fonte ${locale}`,
+    description: `Descrizione breve inventata ${locale}.`,
+    longDescription: `Descrizione lunga inventata ${locale} con dettagli sufficienti per la prova.`,
+    startDate,
+    endDate: startDate,
+    startTime: '18:00',
+    recurring: false,
+    venue: 'Sala inventata',
+    address: { street: 'Via di prova', postalCode: '6900' },
+    addressLocality: 'Lugano',
+    imageSourceUrl: undefined,
+    category: 'Event',
+    price: { amount: 20, currency: 'CHF' },
+    geo: undefined,
+    canton: 'TI',
+    url: `https://www.guidle.com/${locale}/eventi/prova/luogo`,
+  });
+
+  it('orders no-description future events first, skips unchanged lastmod and ignores unknown or past events', () => {
+    const today = new Date().toISOString();
+    const near = makeCurrentEvent('NEAR001', dayOffset(2));
+    const far = makeCurrentEvent('FAR0001', dayOffset(12));
+    const changed = makeCurrentEvent('CHANGED', dayOffset(6));
+    const unchanged = makeCurrentEvent('SAME001', dayOffset(8));
+    const past = makeCurrentEvent('PAST001', dayOffset(-3));
+    const catalog = [
+      { code: 'CHANGED', pathSuffix: '/events/changed_CHAN001', locale: 'en', lastmod: '2026-12-20' },
+      { code: 'SAME001', pathSuffix: '/events/same_SAME001', locale: 'de', lastmod: '2026-12-19' },
+      { code: 'FAR0001', pathSuffix: '/events/far_FAR0001', locale: 'fr', lastmod: '2026-12-18' },
+      { code: 'NEAR001', pathSuffix: '/events/near_NEAR001', locale: 'it', lastmod: '2026-12-18' },
+      { code: 'PAST001', pathSuffix: '/events/past_PAST001', locale: 'it', lastmod: '2026-12-17' },
+      { code: 'NEW0001', pathSuffix: '/events/new_NEW0001', locale: 'de', lastmod: '2026-12-21' },
+    ];
+    const archive = {
+      generatedAt: today,
+      events: [
+        { id: changed.id, descriptionRewriteValidated: true, description: 'Testo riscritto inventato e completo.' },
+        { id: unchanged.id, descriptionRewriteValidated: true, description: 'Altro testo riscritto inventato.' },
+      ],
+    };
+    const seen = { SAME001: '2026-12-19' };
+
+    const plan = planGuidleVisits(catalog, [far, near, changed, unchanged, past], archive, seen);
+    expect(plan.map((visit) => visit.code)).toEqual(['NEAR001', 'FAR0001', 'CHANGED']);
+    expect(plan[2].locale).toBe('en');
+  });
+
+  it('reads one catalog-language page when known date and place match, preserving editorial fields', async () => {
+    const code = 'KNOWN01';
+    const date = dayOffset(5);
+    const existing = makeCurrentEvent(code, date);
+    const calls: string[] = [];
+    const read = await readGuidleKnownEvent(
+      { code, pathSuffix: '/events/known_KNOWN01', locale: 'de', lastmod: '2026-12-21' },
+      existing,
+      async (_pathSuffix, locale) => {
+        calls.push(locale);
+        return { status: 200, undated: false, data: makeLocaleData(locale, date) };
+      },
+    );
+
+    expect(calls).toEqual(['de']);
+    expect(read.fullLocaleRead).toBe(false);
+    expect(read.localeFetches).toBe(1);
+    const merged = mergeKnownGuidleEvent(existing, read.mapped!, '2026-12-28T12:00:00.000Z');
+    expect(merged.title).toBe(existing.title);
+    expect(merged.titleByLocale).toEqual(existing.titleByLocale);
+    expect(merged.comune).toBe(existing.comune);
+    expect(merged.url).toBe(existing.url);
+    expect(merged.startTime).toBe('18:00');
+    expect(merged.price).toEqual({ amount: 20, currency: 'CHF' });
+  });
+
+  it('reads all four main locales when the known date changed', async () => {
+    const code = 'DATE001';
+    const existing = makeCurrentEvent(code, dayOffset(5));
+    const updatedDate = dayOffset(9);
+    const calls: string[] = [];
+    const read = await readGuidleKnownEvent(
+      { code, pathSuffix: '/events/date_DATE001', locale: 'de', lastmod: '2026-12-22' },
+      existing,
+      async (_pathSuffix, locale) => {
+        calls.push(locale);
+        return { status: 200, undated: false, data: makeLocaleData(locale, updatedDate) };
+      },
+    );
+
+    expect(read.fullLocaleRead).toBe(true);
+    expect(calls).toHaveLength(4);
+    expect(new Set(calls)).toEqual(new Set(['it', 'en', 'de', 'fr']));
+    expect(read.mapped?.event.startDate).toBe(updatedDate);
+  });
+
+  it('does not persist a partial four-locale confirmation after the run budget expires', async () => {
+    const existing = makeCurrentEvent('BUDGET1', dayOffset(5));
+    const calls: string[] = [];
+    const read = await readGuidleKnownEvent(
+      { code: 'BUDGET1', pathSuffix: '/events/budget_BUDGET1', locale: 'de', lastmod: '2026-12-22' },
+      existing,
+      async (_pathSuffix, locale) => {
+        calls.push(locale);
+        return { status: 200, undated: false, data: makeLocaleData(locale, dayOffset(10)) };
+      },
+      { deadline: 0 },
+    );
+    expect(calls).toEqual(['de']);
+    expect(read.budgetInterrupted).toBe(true);
+    expect(read.detailAttempts).toBe(0);
+  });
+
+  it('does not call a writer for a missing sitemap or an event-detail failure rate above 15%', async () => {
+    const fetchLocale = vi.fn();
+    const missing = await collectGuidleRefreshBatch({
+      sitemapComplete: false,
+      catalogo: [],
+      nostri: [],
+      archivio: { generatedAt: new Date().toISOString(), events: [] },
+      fetchLocale,
+      crawledAt: new Date().toISOString(),
+    });
+    const writes: unknown[] = [];
+    expect(fetchLocale).not.toHaveBeenCalled();
+    expect(persistGuidleRefreshBatch(missing, (batch) => writes.push(batch))).toBe(false);
+    expect(writes).toEqual([]);
+
+    const tooManyFailures = {
+      sitemapComplete: true,
+      detailAttempts: 20,
+      detailFailures: 4,
+      updatedEvents: [{}],
+      visitedChanged: true,
+    };
+    expect(persistGuidleRefreshBatch(tooManyFailures, (batch) => writes.push(batch))).toBe(false);
+    expect(writes).toEqual([]);
+  });
+
+  it('allows exactly 15% failed event details and stops on 403 or 429', () => {
+    const accepted = {
+      sitemapComplete: true,
+      detailAttempts: 20,
+      detailFailures: 3,
+      updatedEvents: [{}],
+      visitedChanged: true,
+    };
+    const writes: unknown[] = [];
+    expect(persistGuidleRefreshBatch(accepted, (batch) => writes.push(batch))).toBe(true);
+    expect(writes).toHaveLength(1);
+    expect(guidleRefreshCanPersist(accepted)).toBe(true);
+    expect(isGuidleStopStatus(403)).toBe(true);
+    expect(isGuidleStopStatus(429)).toBe(true);
+    expect(isGuidleStopStatus(503)).toBe(false);
+  });
+
+  it.each([403, 429])('propagates HTTP %s so no refresh writer can run', async (status) => {
+    const archive = { generatedAt: new Date().toISOString(), events: [] };
+    const existing = makeCurrentEvent('BLOCK01', dayOffset(3));
+    const writes: unknown[] = [];
+    const fetchLocale = vi.fn(async () => {
+      const error = new Error(`Guidle refused the crawl (HTTP ${status})`);
+      error.name = 'GuidleBlockedResponseError';
+      throw error;
+    });
+    await expect(collectGuidleRefreshBatch({
+      sitemapComplete: true,
+      catalogo: [{ code: 'BLOCK01', pathSuffix: '/events/block_BLOCK01', locale: 'it', lastmod: '2026-12-22' }],
+      nostri: [existing],
+      archivio: archive,
+      fetchLocale,
+      crawledAt: new Date().toISOString(),
+    })).rejects.toThrow(`HTTP ${status}`);
+    expect(fetchLocale).toHaveBeenCalledTimes(1);
+    expect(writes).toEqual([]);
+  });
+
+  it('confirms a disappearance only after all four locales return 404 or 410', async () => {
+    const existing = makeCurrentEvent('GONE001', dayOffset(3));
+    const calls: string[] = [];
+    const read = await readGuidleKnownEvent(
+      { code: 'GONE001', pathSuffix: '/events/gone_GONE001', locale: 'it', lastmod: '2026-12-22' },
+      existing,
+      async (_pathSuffix, locale) => {
+        calls.push(locale);
+        return { status: locale === 'fr' ? 410 : 404, htmlOk: false, undated: false, data: null };
+      },
+    );
+    expect(calls).toHaveLength(4);
+    expect(read.detailFailures).toBe(0);
+    expect(read.localeFetches).toBe(4);
+  });
+
+  it('keeps an incomplete disappearance confirmation as a detail failure', async () => {
+    const existing = makeCurrentEvent('GONE002', dayOffset(3));
+    const read = await readGuidleKnownEvent(
+      { code: 'GONE002', pathSuffix: '/events/gone_GONE002', locale: 'it', lastmod: '2026-12-22' },
+      existing,
+      async (_pathSuffix, locale) => ({
+        status: locale === 'it' ? 404 : 503,
+        htmlOk: false,
+        undated: false,
+        data: null,
+      }),
+    );
+    expect(read.detailFailures).toBe(1);
+    expect(read.localeFetches).toBe(4);
   });
 });
 

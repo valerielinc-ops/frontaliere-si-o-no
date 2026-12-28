@@ -77,14 +77,10 @@ jobs:
     # and got the whole job cancelled before guidle/myswitzerland/assemble/
     # commit ever ran. Once the geo/translation caches
     # (data/events-geocode-cache.json, data/events-translation-cache.json —
-    # see the "Persist geo/translation caches" step below) are populated,
-    # only that day's genuinely new events need enrichment and tio-agenda
-    # should return close to its 12min baseline. Run 36029589003 consumed
-    # ~56min before the GE pilot started, so 60min cancelled before
-    # assemble/commit. Run 36707880973 then reached the 90min cap while the
-    # final dataset push was retrying (#10544); keep headroom for the full
-    # crawl, publication gate, and the main-writer convoy.
-    timeout-minutes: 120
+    # Guidle's known-event refresh has a 50-minute fetch budget; leave time
+    # for the other crawlers, private-description backlog, validation and
+    # refresh-PR push. Tio's independent `days` horizon remains 180 days.
+    timeout-minutes: 180
 
     steps:
       - name: Checkout
@@ -368,6 +364,7 @@ jobs:
         if: ${{ !inputs.myswitzerland_ids && !inputs.tio_ids }}
         env:
           INPUT_GUIDLE_IDS: ${{ inputs.guidle_ids || '' }}
+          GUIDLE_CRAWL_BUDGET_MS: 3000000
         run: |
           args=()
           if [ -n "$INPUT_GUIDLE_IDS" ]; then
