@@ -987,6 +987,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.card.registerTitle': 'Save your card',
  'jobBoard.assisted.card.payCta': 'Pay {amount}',
  'jobBoard.assisted.card.registerCta': 'Order, with the duty to pay',
+ 'jobBoard.assisted.card.checkPaymentStatus': 'Check payment status',
  'jobBoard.assisted.card.processing': 'Waiting for confirmation…',
  'jobBoard.assisted.card.preparing': 'Getting the form ready…',
  'jobBoard.assisted.card.payNote': 'After payment, we’ll ask for your CV and the required details.',
