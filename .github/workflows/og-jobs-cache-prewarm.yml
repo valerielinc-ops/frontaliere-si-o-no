@@ -13,12 +13,6 @@ on:
       - Deploy to GitHub Pages
     types: [completed]
   workflow_dispatch:
-    inputs:
-      format:
-        description: Image format to prewarm
-        type: choice
-        default: portrait
-        options: [portrait, landscape]
 
 permissions:
   contents: read
@@ -112,7 +106,7 @@ jobs:
       - name: Plan missing OG cards across four shards
         id: plan
         env:
-          JOB_OG_PREWARM_FORMAT: ${{ inputs.format || 'portrait' }}
+          JOB_OG_PREWARM_FORMAT: portrait
         run: ./node_modules/.bin/tsx scripts/ci/prepare-job-og-cache-prewarm.ts "$RUNNER_TEMP/og-job-prewarm-inputs" "$JOB_OG_PREWARM_FORMAT"
 
       - name: Upload shard render plans

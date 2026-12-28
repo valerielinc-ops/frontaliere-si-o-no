@@ -16,10 +16,6 @@ export function versionedJobOgImageUrl(baseUrl, slug, selectedPhotoKey, logoFing
   return buildJobOgImageUrl(baseUrl, slug, selectedPhotoKey, logoFingerprint, '/og/jobs', JOB_OG_IMAGE_VERSION);
 }
 
-export function versionedJobOgLandscapeImageUrl(baseUrl, slug, selectedPhotoKey, logoFingerprint) {
-  return buildJobOgImageUrl(baseUrl, slug, selectedPhotoKey, logoFingerprint, JOB_OG_LANDSCAPE_PATH, JOB_OG_LANDSCAPE_IMAGE_VERSION);
-}
-
 function buildJobOgImageUrl(baseUrl, slug, selectedPhotoKey, logoFingerprint, familyPath, version) {
   if (!slug) return null;
   // The selected photo key changes the CDN URL when role classification changes,

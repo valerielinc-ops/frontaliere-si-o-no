@@ -1044,16 +1044,6 @@ jobs:
           restore-keys: |
             r2-og-published-
 
-      - name: Restore prewarmed landscape OG cards from R2
-        if: matrix.locale == 'it' && vars.CDN_TARGET == 'r2'
-        timeout-minutes: 10
-        continue-on-error: true
-        run: |
-          if [ ! -d .cache/og-jobs/landscape ] && [ -f .cache/r2-og-published-manifest.json ] &&
-             grep -q '"path":"jobs-landscape/' .cache/r2-og-published-manifest.json; then
-            node scripts/ci/job-og-cache-r2.mjs restore landscape
-          fi
-
       - name: Fingerprint jobs SEO renderer for HTML cache
         if: env.JOBS_SEO_REUSE == '1'
         id: jobs-seo-html-fingerprint
@@ -1660,11 +1650,7 @@ jobs:
         if: ${{ always() && matrix.locale == 'it' && steps.job_og_images_cache.outcome == 'success' && hashFiles('.cache/og-jobs/.complete') != '' && (steps.build_step.outcome == 'success' || steps.build_step.outcome == 'failure') }}
         timeout-minutes: 10
         continue-on-error: true
-        run: |
-          node scripts/ci/job-og-cache-r2.mjs save
-          if [ -f .cache/og-jobs/landscape/.complete ]; then
-            node scripts/ci/job-og-cache-r2.mjs save landscape
-          fi
+        run: node scripts/ci/job-og-cache-r2.mjs save
 
       # Non-IT publisher tails and section-shard staging run in separate
       # directories/runners. Hand off the exact list the IT renderer deferred

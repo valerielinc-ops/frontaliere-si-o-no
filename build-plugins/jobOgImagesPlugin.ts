@@ -32,6 +32,7 @@ import {
   writeFileSync,
 } from 'fs';
 import { cpus } from 'os';
+import { createHash } from 'node:crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
@@ -73,6 +74,8 @@ import {
   JOB_OG_LANDSCAPE_HEIGHT,
   JOB_OG_LANDSCAPE_WIDTH,
 } from './shared/jobOgLandscapeCard';
+
+import { inspectLandscapeCoverage, type LandscapeInventory } from './shared/jobOgLandscapeProof';
 
 const OUT_SUBDIR = 'og/jobs';
 // Persistent cache dir survives `dist/` cleanup. Cache step in deploy.yml
@@ -123,6 +126,10 @@ const TEXT_MUTED = 'rgba(255,255,255,0.78)';
 
 export interface JobMinimal {
   id: string;
+  source?: string;
+  sourceLang?: string;
+  sourceLangOriginal?: string;
+  url?: string;
   title?: string;
   titleByLocale?: Record<string, string>;
   company?: string;
@@ -703,6 +710,8 @@ interface RenderContext {
   companyLogoCache: Map<string, CompanyLogoAsset>;
   cacheRoot: string;
   format: JobOgFormat;
+  landscapeFontHash: string;
+  landscapePhotoHashes: Map<string, string>;
 }
 
 interface JobRenderDescriptor {
@@ -750,7 +759,26 @@ function createRenderContext(
     companyLogoCache: new Map<string, CompanyLogoAsset>(),
     cacheRoot,
     format,
+    landscapeFontHash: format === 'landscape'
+      ? createHash('sha256').update(fontPair.regular).update(fontPair.bold).digest('hex') : '',
+    landscapePhotoHashes: new Map(),
   };
+}
+
+function landscapeDescriptorKey(context: RenderContext, model: CardModel, logoKey: string): string {
+  const photoKey = model.photoKey;
+  let photoHash = context.landscapePhotoHashes.get(photoKey);
+  if (!photoHash) {
+    const specific = context.photoSources.specificPhotoPaths[photoKey];
+    const photo = specific ? readFileSync(specific)
+      : context.photoSources.fallbackDataUrls[photoKey as JobFallbackPhotoKey];
+    photoHash = createHash('sha256').update(photo).digest('hex');
+    context.landscapePhotoHashes.set(photoKey, photoHash);
+  }
+  const { companyLogoDataUrl, ...textModel } = model;
+  return createHash('sha256')
+    .update(JSON.stringify([textModel, logoKey, context.landscapeFontHash, photoHash]))
+    .digest('hex');
 }
 
 function describeJobForRender(
@@ -762,34 +790,36 @@ function describeJobForRender(
   const slug = deriveSlug(job);
   const italianTitle = getItalianJobTitle(job);
   if (!slug || !italianTitle) return null;
+  const landscape = context.format === 'landscape';
+  if (landscape && !/^[A-Za-z0-9][A-Za-z0-9._-]*$/u.test(slug)) {
+    throw new Error('Landscape OG inventory contains a noncanonical job slug');
+  }
 
   const { photoKey } = selectJobOgPhoto(job, slug);
   const logoPath = job.companyKey
     ? context.companyLogosManifest[job.companyKey]
     : undefined;
   const companyLogo = companyLogoAsset(rootDir, logoPath, context.companyLogoCache);
-  const landscape = context.format === 'landscape';
   const version = landscape ? JOB_OG_LANDSCAPE_IMAGE_VERSION : OG_RENDER_VERSION;
-  const cachePath = path.join(context.cacheRoot, `${slug}.${photoKey}.${companyLogo.cacheKey}.${version}.webp`);
-  const outPath = outDir ? path.join(outDir, jobOgOutputPath(slug, context.format)) : null;
-
+  const model: CardModel = {
+    kicker: 'STIAMO ASSUMENDO',
+    title: truncateText(italianTitle, 82),
+    company: deriveCompany(job),
+    companyLogoDataUrl: companyLogo.dataUrl,
+    city: deriveCity(job),
+    salary: deriveSalary(job),
+    employmentLabel: job.employmentType
+      ? EMPLOYMENT_LABEL_IT[job.employmentType] ?? null
+      : null,
+    photoKey,
+  };
+  const renderKey = landscape ? `.${landscapeDescriptorKey(context, model, companyLogo.cacheKey)}` : '';
   return {
     jobId: slug,
     slug,
-    cachePath,
-    outPath,
-    model: {
-      kicker: 'STIAMO ASSUMENDO',
-      title: truncateText(italianTitle, 82),
-      company: deriveCompany(job),
-      companyLogoDataUrl: companyLogo.dataUrl,
-      city: deriveCity(job),
-      salary: deriveSalary(job),
-      employmentLabel: job.employmentType
-        ? EMPLOYMENT_LABEL_IT[job.employmentType] ?? null
-        : null,
-      photoKey,
-    },
+    cachePath: path.join(context.cacheRoot, `${slug}.${photoKey}.${companyLogo.cacheKey}${renderKey}.${version}.webp`),
+    outPath: outDir ? path.join(outDir, jobOgOutputPath(slug, context.format)) : null,
+    model,
   };
 }
 
@@ -797,26 +827,26 @@ function describeArchiveCard(
   context: RenderContext,
   outDir: string | null,
 ): JobRenderDescriptor {
-  const version = context.format === 'landscape' ? JOB_OG_LANDSCAPE_IMAGE_VERSION : ARCHIVED_JOB_OG_IMAGE_VERSION;
+  const landscape = context.format === 'landscape';
+  const version = landscape ? JOB_OG_LANDSCAPE_IMAGE_VERSION : ARCHIVED_JOB_OG_IMAGE_VERSION;
+  const model: CardModel = {
+    title: 'ANNUNCIO ARCHIVIATO',
+    subtitle: 'Questa posizione non è più disponibile.',
+    company: null,
+    companyLogoDataUrl: null,
+    city: null,
+    salary: null,
+    employmentLabel: null,
+    photoKey: 'archive-neutral',
+    ctaLabel: 'CERCA OFFERTE ATTIVE',
+  };
+  const renderKey = landscape ? `.${landscapeDescriptorKey(context, model, 'no-logo')}` : '';
   return {
     jobId: 'archive-landing-card',
     slug: 'archive-landing-card',
-    cachePath: path.join(
-      context.cacheRoot,
-      `archive-landing-card.archive-neutral.${version}.webp`,
-    ),
+    cachePath: path.join(context.cacheRoot, `archive-landing-card.archive-neutral${renderKey}.${version}.webp`),
     outPath: outDir ? path.join(outDir, jobOgOutputPath('archive-landing-card', context.format)) : null,
-    model: {
-      title: 'ANNUNCIO ARCHIVIATO',
-      subtitle: 'Questa posizione non è più disponibile.',
-      company: null,
-      companyLogoDataUrl: null,
-      city: null,
-      salary: null,
-      employmentLabel: null,
-      photoKey: 'archive-neutral',
-      ctaLabel: 'CERCA OFFERTE ATTIVE',
-    },
+    model,
   };
 }
 
@@ -1073,6 +1103,68 @@ export async function measureJobOgRendering(
     preparationMs: Math.round(start - prepareStarted),
     elapsedMs: Math.round(performance.now() - start),
   };
+}
+
+function landscapePrewarmFields(job: JobMinimal): JobMinimal {
+  const {
+    id, title, titleByLocale, source, sourceLang, sourceLangOriginal, url,
+    company, companyKey, hiringOrganization, jobLocation, location, baseSalary,
+    salaryMin, salaryMax, slug, slugByLocale, category, sector, employmentType,
+  } = job;
+  return {
+    id, title, titleByLocale, source, sourceLang, sourceLangOriginal, url,
+    company, companyKey, hiringOrganization, jobLocation, location, baseSalary,
+    salaryMin, salaryMax, slug, slugByLocale, category, sector, employmentType,
+  };
+}
+
+export function prepareLandscapeOgInventory(rootDir: string, jobs: Iterable<JobMinimal>, cacheRoot = CACHE_SUBDIR) {
+  const directory = resolveFormatCacheRoot(rootDir, cacheRoot, 'landscape');
+  const context = createRenderContext(rootDir, directory, 'landscape');
+  if (!context) throw new Error('Landscape OG render inputs are incomplete.');
+  const jobsByName = new Map<string, JobMinimal>();
+  const files = new Map<string, string>();
+  for (const job of jobs) {
+    const descriptor = describeJobForRender(rootDir, job, context, null);
+    if (!descriptor) continue;
+    const name = path.basename(descriptor.cachePath);
+    const prior = files.get(descriptor.slug);
+    if (prior && prior !== name) throw new Error(`Ambiguous landscape OG output slug: ${descriptor.slug}`);
+    if (descriptor.slug === 'archive-landing-card') throw new Error('Job conflicts with landscape archive card');
+    files.set(descriptor.slug, name);
+    if (prior) continue;
+    const recipe = landscapePrewarmFields(job);
+    const planned = describeJobForRender(rootDir, recipe, context, null);
+    if (planned?.cachePath !== descriptor.cachePath) throw new Error(`Incomplete landscape render recipe: ${descriptor.slug}`);
+    jobsByName.set(name, recipe);
+  }
+  if (!jobsByName.size) throw new Error('Landscape OG inventory has no jobs.');
+  const archive = path.basename(describeArchiveCard(context, null).cachePath);
+  const inventory: LandscapeInventory = { jobs: [...jobsByName.keys()].sort(), archive };
+  return { directory, inventory, jobsByName, files };
+}
+
+function copyProvenLandscapeOg(rootDir: string, jobs: JobMinimal[], outDir: string): void {
+  let plan: ReturnType<typeof prepareLandscapeOgInventory>;
+  let coverage: ReturnType<typeof inspectLandscapeCoverage>;
+  try {
+    plan = prepareLandscapeOgInventory(rootDir, jobs);
+    coverage = inspectLandscapeCoverage(plan.directory, plan.inventory);
+  } catch (error) {
+    console.warn(`[job-og-images] landscape proof unavailable; portrait retained: ${error instanceof Error ? error.message : String(error)}`);
+    return;
+  }
+  const total = plan.inventory.jobs.length + 1;
+  console.log(`[job-og-images] landscape coverage=${total - coverage.missing.length}/${total} bytes_checked=${coverage.bytesRead} verification_ms=${coverage.elapsedMs}`);
+  if (coverage.missing.length) return;
+  const absoluteOutDir = resolveRootPath(rootDir, outDir);
+  const copy = (slug: string, name: string) => {
+    const target = path.join(absoluteOutDir, jobOgOutputPath(slug, 'landscape'));
+    mkdirSync(path.dirname(target), { recursive: true });
+    copyFileSync(path.join(plan.directory, name), target);
+  };
+  for (const [slug, name] of plan.files) copy(slug, name);
+  copy('archive-landing-card', plan.inventory.archive);
 }
 
 export function findMissingJobOgImageJobs(
@@ -1342,23 +1434,14 @@ export default function jobOgImagesPlugin(): Plugin {
           console.warn('[job-og-images] invalid JOB_OG_RENDER_BUDGET_S; using a zero-second render budget.');
         }
       }
-      const startedAt = performance.now();
       const publishTarget = process.env.JOB_OG_PUBLISH_TARGET || 'pages';
       await renderJobOgImages(rootDir, jobs, {
         outDir,
         budgetMs,
         publishTarget,
       });
-      const landscapeCache = resolveFormatCacheRoot(rootDir, CACHE_SUBDIR, 'landscape');
-      const hasPublishedLandscape = [...readPublishedR2OgPaths(rootDir, publishTarget)]
-        .some((file) => file.startsWith('jobs-landscape/'));
-      if (publishTarget === 'r2' && (existsSync(landscapeCache) || hasPublishedLandscape)) {
-        await renderJobOgImages(rootDir, jobs, {
-          outDir,
-          format: 'landscape',
-          budgetMs: budgetMs === null ? null : Math.max(0, budgetMs - (performance.now() - startedAt)),
-          publishTarget,
-        });
+      if (publishTarget === 'r2' && process.env.JOB_OG_LANDSCAPE_ENABLED === '1') {
+        copyProvenLandscapeOg(rootDir, jobs, outDir);
       }
     },
   };
