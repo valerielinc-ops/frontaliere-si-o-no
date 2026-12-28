@@ -31,7 +31,7 @@ import {
 } from '../scripts/lib/revenue-signals.mjs';
 import { buildTargetMarketCountryFilter } from '../scripts/lib/ga4-target-market.mjs';
 import { runGa4Report } from '../scripts/lib/ga4-service-account.mjs';
-import { earliestHourNeeded, fetchHourlyCounts, runMonitor } from '../scripts/monitor-revenue-signals.mjs';
+import { earliestHourNeeded, fetchCheckoutFailureReasonCounts, fetchHourlyCounts, runMonitor } from '../scripts/monitor-revenue-signals.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const workflow = readFileSync(resolve(REPO_ROOT, '.github/workflows/revenue-signal-monitor.yml'), 'utf8');
@@ -344,9 +344,65 @@ describe('fetchHourlyCounts', () => {
   });
 });
 
+describe('fetchCheckoutFailureReasonCounts', () => {
+  const report = (rows: unknown[], rowCount = rows.length, metadata = {}) => ({
+    ok: true,
+    json: async () => ({ rows, rowCount, metadata }),
+  });
+
+  it('uses only checkout_failed with the registered reason dimension and redacts labels', async () => {
+    let body: Record<string, unknown> | undefined;
+    const fetchImpl = async (_url: string, init: { body: string }) => {
+      body = JSON.parse(init.body);
+      return report([
+        { dimensionValues: [{ value: 'checkout_failed' }, { value: 'SYNTHETIC_REASON_A' }], metricValues: [{ value: '2' }] },
+        { dimensionValues: [{ value: 'checkout_failed' }, { value: 'SYNTHETIC_REASON_B' }], metricValues: [{ value: '1' }] },
+        { dimensionValues: [{ value: 'checkout_failed' }, { value: '(not set)' }], metricValues: [{ value: '7' }] },
+        { dimensionValues: [{ value: 'checkout_failed' }, { value: '(other)' }], metricValues: [{ value: '8' }] },
+      ]);
+    };
+
+    const counts = await fetchCheckoutFailureReasonCounts({
+      token: 't',
+      currentHour: '2026092816',
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+
+    expect(counts).toEqual([2, 1]);
+    expect(JSON.stringify(counts)).not.toContain('SYNTHETIC_REASON');
+    expect(body?.dateRanges).toEqual([{ startDate: '2026-09-27', endDate: '2026-09-27' }]);
+    expect(body?.dimensions).toEqual([{ name: 'eventName' }, { name: 'customEvent:reason' }]);
+    expect(body?.metrics).toEqual([{ name: 'eventCount' }]);
+    expect(body?.dimensionFilter).toEqual({
+      andGroup: {
+        expressions: [
+          buildTargetMarketCountryFilter(),
+          { filter: { fieldName: 'eventName', stringFilter: { value: 'checkout_failed', matchType: 'EXACT' } } },
+        ],
+      },
+    });
+  });
+
+  it('accepts an empty day and rejects partial, thresholded, or mislabeled reports', async () => {
+    const empty = async () => report([]);
+    await expect(fetchCheckoutFailureReasonCounts({ token: 't', currentHour: '2026092816', fetchImpl: empty as unknown as typeof fetch })).resolves.toEqual([]);
+
+    const truncated = async () => report([], 10_001);
+    await expect(fetchCheckoutFailureReasonCounts({ token: 't', currentHour: '2026092816', fetchImpl: truncated as unknown as typeof fetch })).rejects.toThrow(/truncated/);
+
+    const thresholded = async () => report([], 0, { subjectToThresholding: true });
+    await expect(fetchCheckoutFailureReasonCounts({ token: 't', currentHour: '2026092816', fetchImpl: thresholded as unknown as typeof fetch })).rejects.toThrow(/incomplete/);
+
+    const wrongEvent = async () => report([
+      { dimensionValues: [{ value: 'checkout_invalid' }, { value: 'SYNTHETIC_REASON' }], metricValues: [{ value: '1' }] },
+    ]);
+    await expect(fetchCheckoutFailureReasonCounts({ token: 't', currentHour: '2026092816', fetchImpl: wrongEvent as unknown as typeof fetch })).rejects.toThrow(/unexpected event/);
+  });
+});
+
 describe('runMonitor (CLI contract)', () => {
   // Serve hourly counts the way the GA4 Data API returns them.
-  function ga4From(hours: Record<string, Counts>) {
+  function ga4From(hours: Record<string, Counts>, requests: Record<string, unknown>[] = []) {
     const metricRows = Object.entries(hours).map(([k, c]) => ({
       dimensionValues: [{ value: k }],
       metricValues: [c.sessions, c.pageViews, c.impressions, c.revenue].map((v) => ({ value: String(v) })),
@@ -355,22 +411,31 @@ describe('runMonitor (CLI contract)', () => {
       ['ad_filled', 'ad_consent_granted', 'ad_consent_denied'].map((e) => ({ dimensionValues: [{ value: k }, { value: e }], metricValues: [{ value: String(c[e]) }] })),
     );
     return (async (_url: string, init: { body: string }) => {
-      const rows = JSON.parse(init.body).dimensions.length === 1 ? metricRows : eventRows;
+      const body = JSON.parse(init.body);
+      requests.push(body);
+      const dimensions = body.dimensions.map((dimension: { name: string }) => dimension.name);
+      const rows = dimensions[0] === 'dateHour'
+        ? dimensions.length === 1 ? metricRows : eventRows
+        : [{ dimensionValues: [{ value: 'checkout_failed' }, { value: 'SYNTHETIC_REASON' }], metricValues: [{ value: '3' }] }];
       return { ok: true, json: async () => ({ rows, rowCount: rows.length }) };
     }) as unknown as typeof fetch;
   }
   const quietLog = () => {
     const errors: string[] = [];
-    return { errors, log: { log: () => {}, error: (m: string) => errors.push(m) } };
+    const logs: string[] = [];
+    return { errors, logs, log: { log: (m: string) => logs.push(m), error: (m: string) => errors.push(m) } };
   };
   const tmpOutput = () => resolve(mkdtempSync(resolve(tmpdir(), 'revenue-signals-')), 'github-output');
 
   it('writes status to GITHUB_OUTPUT and exits 0 after a real measurement', async () => {
     const out = tmpOutput();
-    const { log } = quietLog();
-    const code = await runMonitor({ argv: ['--current-hour=2026092816'], env: { GITHUB_OUTPUT: out }, fetchImpl: ga4From(syntheticWeeks()), getToken: async () => 't', log });
+    const { logs, log } = quietLog();
+    const requests: Record<string, unknown>[] = [];
+    const code = await runMonitor({ argv: ['--current-hour=2026092816'], env: { GITHUB_OUTPUT: out }, fetchImpl: ga4From(syntheticWeeks(), requests), getToken: async () => 't', log });
     expect(code).toBe(0);
     expect(readFileSync(out, 'utf8')).toContain('status=recovered');
+    expect(requests.some((body) => JSON.stringify(body.dimensions).includes('customEvent:reason'))).toBe(true);
+    expect(logs.join('\n')).not.toContain('SYNTHETIC_REASON');
   });
 
   it('writes pending for missing recent metric rows and does not emit an alarm', async () => {
