@@ -154,6 +154,17 @@ describe('membri con le slice di piu\' chiavi', () => {
   });
 });
 
+it('carries the JYSK relocation manifest in the VM checkout for group 11', () => {
+  const tracked = trackedFiles();
+  const manifest = 'data/job-canton-relocations.json';
+  const result = groupClosure({ group: '11', treeList: tracked, root: REPO });
+  expect(result.paths).toContain('scripts/update-jysk-jobs.mjs');
+  expect(result.paths).toContain(manifest);
+  expect(result.sparse).toContain('/' + manifest);
+  const unrelated = groupClosure({ group: '24', treeList: tracked, root: REPO });
+  expect(unrelated.paths).not.toContain(manifest);
+});
+
 describe('letture nascoste dei parser (brand relabel)', () => {
   it('ricava i parser dalla lista chiusa del modulo, ignora commenti e file inesistenti', () => {
     const source = `export const BRAND_RELABELLED_CRAWLER_KEYS = Object.freeze([
