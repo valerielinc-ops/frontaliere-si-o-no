@@ -58,7 +58,7 @@ import { discoverFastPublishJobs } from "../scripts/lib/jobs-fast-publish-state.
 import { createOfferDefects } from "../scripts/lib/jobs-fast-offer-defects.mjs";
 import { stripEdgeAdditions } from "../scripts/lib/strip-edge-additions.mjs";
 import { dedupeListingInventoryById } from "../scripts/lib/listing-inventory-identity.mjs";
-import { compareActiveJobsByStableOrder } from "../build-plugins/shared/activeJobOrder.mjs";
+import { selectNormalizedActiveJobDetailRows } from "../build-plugins/shared/activeJobDetailInventory.mjs";
 import { filterFastLaneHubInventory } from "../build-plugins/shared/fastLaneHubInventory";
 import {
   ACTIVE_JOB_PAGE_LOCALES,
@@ -839,9 +839,7 @@ describe("jobs fast-publish HTML asset contract", () => {
       title: "Current role",
       datePosted: daysAgo(1),
     };
-    const selected = dedupeListingInventoryById(
-      [older, newer].sort(compareActiveJobsByStableOrder),
-    );
+    const selected = selectNormalizedActiveJobDetailRows([older, newer]).jobs;
 
     expect(selected).toEqual([newer]);
     const owners = buildActiveJobPathOwners(
@@ -867,7 +865,7 @@ describe("jobs fast-publish HTML asset contract", () => {
       new URL("../scripts/publish-jobs-fast.mjs", import.meta.url),
       "utf8",
     );
-    expect(fullRenderer).toMatch(/dedupeListingInventoryById\(\s*activeCandidates\.sort\(compareActiveJobsByStableOrder\)/);
+    expect(fullRenderer).toMatch(/selectNormalizedActiveJobDetailRows\(iterateJsonArrayFile\(jobsPath\)\)/);
     expect(fastPublisher).toMatch(/dedupeListingInventoryById\(\s*eligibleJobs\.sort\(compareActiveJobsByStableOrder\)/);
   });
 
