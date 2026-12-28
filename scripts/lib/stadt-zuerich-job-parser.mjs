@@ -63,6 +63,7 @@ import { dropIdenticalPostings } from './identical-posting-dedupe.mjs';
 import { MIN_SOURCE_BODY_WORDS, meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { createCrawlerFetchReceipt, finalizeCrawlerFetchReceipt } from './crawler-fetch-receipt.mjs';
 import { withResidentialStore } from './residential-store-gate.mjs';
+import { NETWORK_REFUSAL_RE } from './crawler-egress-suspects.mjs';
 import { parseCsbDetailPage } from './successfactors-shared-job-parser-common.mjs';
 import { fetchSuccessFactorsJobs } from './ats-clients/successfactors-client.mjs';
 import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
@@ -160,10 +161,63 @@ function rotateDetailWindow(entries, slot) {
   return [...entries.slice(offset), ...entries.slice(0, offset)];
 }
 
-function logDetailCoverage(stage, wanted, matched, attempts, failureClass) {
+function logDetailCoverage(stage, wanted, matched, attempts, failureClass, diagnostics = {}) {
   console.log(JSON.stringify({
-    event: 'zurich-detail-coverage', stage, wanted, matched, attempts, failureClass,
+    event: 'zurich-detail-coverage', stage, wanted, matched, attempts, failureClass, ...diagnostics,
   }));
+}
+
+function requestFailure(error) {
+  const status = Number(error?.status || error?.statusCode || /^HTTP (\d{3})\b/u.exec(String(error?.message ?? ''))?.[1]);
+  if (Number.isInteger(status) && status >= 100 && status <= 599) return { kind: 'http-status', status };
+  const code = error?.cause?.code ?? error?.code;
+  const message = String(error?.cause?.message ?? error?.message ?? '');
+  if (error instanceof SyntaxError) return { kind: 'invalid-json' };
+  if (error?.name === 'AbortError' || error?.name === 'TimeoutError' || code === 'ETIMEDOUT'
+    || code === 'UND_ERR_CONNECT_TIMEOUT' || /\bERR_(?:CONNECTION_)?TIMED_OUT\b/u.test(message)) return { kind: 'timeout' };
+  if (code === 'ENOTFOUND' || code === 'EAI_AGAIN' || /\bERR_NAME_NOT_RESOLVED\b/u.test(message)) return { kind: 'dns' };
+  if (code === 'ECONNREFUSED' || code === 'ECONNRESET' || /\bERR_CONNECTION_(?:REFUSED|RESET)\b/u.test(message)) return { kind: 'connection' };
+  return { kind: 'request-failed' };
+}
+
+// The launcher still reads these bounded signals from the member's log.
+function transportSignals(error, failure) {
+  const refusal = NETWORK_REFUSAL_RE.exec(String(error?.message ?? ''))?.[0];
+  return [
+    ...(refusal && refusal.length <= 40 ? [refusal] : []),
+    ...(failure.status ? [`HTTP ${failure.status}`] : []),
+  ];
+}
+
+function detailDiagnostics() {
+  const rejections = {};
+  const signals = new Set();
+  let failureClass = 'none';
+  return {
+    stopReason: 'candidates-exhausted',
+    reject(reason) {
+      failureClass = reason;
+      rejections[reason] = (rejections[reason] ?? 0) + 1;
+    },
+    requestFailed(error) {
+      const failure = requestFailure(error);
+      this.reject(failure.status === 404 ? 'not-found' : failure.kind);
+      for (const signal of transportSignals(error, failure)) signals.add(signal);
+    },
+    report(stage, wanted, matched, attempts, extra = {}) {
+      logDetailCoverage(stage, wanted, matched, attempts, failureClass, {
+        stopReason: this.stopReason, rejections, transportSignals: [...signals], ...extra,
+      });
+    },
+  };
+}
+
+function logIndexUnavailable(stage, wanted, error) {
+  const indexFailure = requestFailure(error);
+  logDetailCoverage(stage, wanted, 0, 0, 'index-unavailable', {
+    indexAttempts: 1, indexFailure, transportSignals: transportSignals(error, indexFailure),
+  });
+  return indexFailure.kind;
 }
 const SUCCESSFACTORS_CAREER_ORIGIN = 'https://career2.successfactors.eu';
 const SUCCESSFACTORS_COMPANY = 'STZH';
@@ -282,7 +336,7 @@ async function fetchPage(url) {
         'Accept-Language': 'de-CH,de;q=0.9',
       },
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} from ${url}`), { status: res.status });
     return await res.text();
   } finally {
     clearTimeout(timer);
@@ -744,7 +798,7 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
 
   const byRef = new Map();
   let attempts = 0;
-  let failureClass = 'none';
+  const diagnostics = detailDiagnostics();
   let browser;
   let context;
   try {
@@ -757,7 +811,7 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
     const breaker = silentSourceBreaker('Current portal detail pages');
     for (const [ref, { row, url }] of rotateDetailWindow([...rowsByRef], detailWindowSlot)) {
       if (attempts >= CURRENT_DETAIL_ATTEMPT_LIMIT) {
-        failureClass = 'attempt-budget';
+        diagnostics.stopReason = 'attempt-budget';
         if (allowPartial) break;
         throw Object.assign(new Error('Stadt Zürich rendered detail attempt budget exhausted'), {
           code: 'ZURICH_DETAIL_BUDGET',
@@ -772,25 +826,23 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
         breaker.answered();
         const description = parseCurrentPortalDetail(payload);
         if (!description) {
-          failureClass = 'below-floor';
+          diagnostics.reject('below-floor');
           continue;
         }
         if (!currentPortalDetailMatches(row, payload, url)) {
-          failureClass = 'identity-mismatch';
-          console.warn(`  ⚠️ Current portal detail identity mismatch: expected ref ${ref} / ${url}`);
+          diagnostics.reject('identity-mismatch');
           continue;
         }
         byRef.set(ref, description);
         publicationByRef?.set(ref, officialAdPublication(payload.html || '', url));
       } catch (err) {
-        failureClass = 'request-failed';
-        console.warn(`  ⚠️ Current portal detail failed: ${url} — ${err?.message || err}`);
-        // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
-        if (breaker.failed(err)) break;
+        diagnostics.requestFailed(err);
+        // fetch-failure-status: a silent source is recorded separately from request failures
+        if (breaker.failed(err)) { diagnostics.stopReason = 'silent-source'; break; }
       }
     }
   } finally {
-    logDetailCoverage('rendered-ats', wantedRefs.size, byRef.size, attempts, failureClass);
+    diagnostics.report('rendered-ats', wantedRefs.size, byRef.size, attempts);
     await closeAll(browser);
   }
 
@@ -822,11 +874,11 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
   const refs = [...wantedRefs].filter((ref) => /^\d+$/.test(String(ref)));
 
   let attempts = 0;
-  let failureClass = 'none';
+  const diagnostics = detailDiagnostics();
   const breaker = silentSourceBreaker('SuccessFactors career detail');
   for (const ref of refs) {
     if (attempts >= CURRENT_DETAIL_ATTEMPT_LIMIT) {
-      failureClass = 'attempt-budget';
+      diagnostics.stopReason = 'attempt-budget';
       break;
     }
     attempts += 1;
@@ -843,8 +895,7 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
         yielded = true;
         const actualRef = String(posting?.jobReqId || '');
         if (actualRef !== String(ref)) {
-          failureClass = 'identity-mismatch';
-          console.warn(`  ⚠️ SuccessFactors reference mismatch: expected ${ref}, got ${actualRef || 'none'} — ${pageUrl}`);
+          diagnostics.reject('identity-mismatch');
           break;
         }
         const description = normalizeDescriptionBullets(stripHtml(posting?.descriptionHtml || ''));
@@ -853,27 +904,22 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
           const publication = sourcePostingDateFields(posting?.datePosted || posting?.postedDate || '');
           if (publication.postedDate) publicationByRef?.set(String(ref), publication);
         } else {
-          failureClass = 'below-floor';
-          console.warn(`  ⚠️ SuccessFactors detail below source floor: ${pageUrl}`);
+          diagnostics.reject('below-floor');
         }
         break;
       }
-      if (!yielded) {
-        failureClass = 'no-posting';
-        console.warn(`  ⚠️ SuccessFactors detail yielded no posting: ${pageUrl}`);
-      }
+      if (!yielded) diagnostics.reject('no-posting');
       breaker.answered();
     } catch (err) {
-      failureClass = 'request-failed';
-      console.warn(`  ⚠️ SuccessFactors detail failed: ${pageUrl} — ${err?.message || err}`);
-      // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
-      if (breaker.failed(err)) break;
+      diagnostics.requestFailed(err);
+      // fetch-failure-status: a silent source is recorded separately from request failures
+      if (breaker.failed(err)) { diagnostics.stopReason = 'silent-source'; break; }
     }
     await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
 
-  logDetailCoverage('successfactors-direct', wantedRefs.size, byRef.size, attempts, failureClass);
-  return { texts: byRef, budgetExhausted: failureClass === 'attempt-budget' };
+  diagnostics.report('successfactors-direct', wantedRefs.size, byRef.size, attempts);
+  return { texts: byRef, budgetExhausted: diagnostics.stopReason === 'attempt-budget' };
 }
 
 async function readCurrentOfficialIndexHtml(wantedRefs, delayMs, fetchCurrentOfficialIndexPage) {
@@ -955,12 +1001,15 @@ async function fetchCurrentOfficialAdTexts(wantedRefs, delayMs, publicationByRef
       fetchCurrentOfficialIndexPage,
     );
   } catch (err) {
-    console.warn(`  ⚠️ Current official ad index unavailable — ${err?.message || err}`);
+    logIndexUnavailable('rendered-official-index', wantedRefs.size, err);
     return new Map();
   }
 
   const links = parseCurrentOfficialJobLinks(indexHtml, wantedRefs);
-  if (links.size === 0) return new Map();
+  if (links.size === 0) {
+    logDetailCoverage('rendered-official-index', wantedRefs.size, 0, 0, 'no-matching-refs', { indexAttempts: 1 });
+    return new Map();
+  }
   for (const ref of links.keys()) listedOfficialRefs.add(ref);
   return readCurrentOfficialAdPages(links, delayMs, publicationByRef, attemptedOfficialDetails, 'rendered-official-index', wantedRefs.size);
 }
@@ -970,7 +1019,7 @@ async function readCurrentOfficialAdPages(links, delayMs, publicationByRef, atte
 
   const byRef = new Map();
   let attempts = 0;
-  let failureClass = 'none';
+  const diagnostics = detailDiagnostics();
   const breaker = silentSourceBreaker('Current official ad pages');
   for (const [ref, pageUrl] of links) {
     const attemptKey = JSON.stringify([ref, pageUrl]);
@@ -982,21 +1031,19 @@ async function readCurrentOfficialAdPages(links, delayMs, publicationByRef, atte
       breaker.answered();
       const parsed = parseCurrentOfficialAdPage(html) || parseOfficialAdPage(html);
       if (!parsed || parsed.ref !== ref) {
-        failureClass = parsed ? 'identity-mismatch' : 'missing-valid-body';
-        console.warn(`  ⚠️ Current official ad reference mismatch: expected ${ref}, got ${parsed?.ref || 'none'} — ${pageUrl}`);
+        diagnostics.reject(parsed ? 'identity-mismatch' : 'missing-valid-body');
       } else {
         byRef.set(ref, parsed.description);
         publicationByRef?.set(ref, officialAdPublication(html, pageUrl));
       }
     } catch (err) {
-      failureClass = 'request-failed';
-      console.warn(`  ⚠️ Current official ad page failed: ${pageUrl} — ${err?.message || err}`);
-      // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
-      if (breaker.failed(err)) break;
+      diagnostics.requestFailed(err);
+      // fetch-failure-status: a silent source is recorded separately from request failures
+      if (breaker.failed(err)) { diagnostics.stopReason = 'silent-source'; break; }
     }
     await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
-  logDetailCoverage(stage, wanted, byRef.size, attempts, failureClass);
+  diagnostics.report(stage, wanted, byRef.size, attempts, { indexAttempts: 1 });
   return byRef;
 }
 
@@ -1025,13 +1072,12 @@ export async function fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicatio
     });
     results = JSON.parse(await fetchPage(`${CURRENT_OFFICIAL_SEARCH_URL}?${params}`))?.results;
   } catch (err) {
-    logDetailCoverage('current-json-index', wantedRefs.size, 0, 0, 'index-unavailable');
-    console.warn(`  ⚠️ Current official search index unavailable — ${err?.message || err}`);
+    logIndexUnavailable('current-json-index', wantedRefs.size, err);
     return null;
   }
   const links = currentOfficialJobLinks((Array.isArray(results) ? results : []).map((row) => String(row?.href || '')), wantedRefs);
   if (links.size === 0) {
-    logDetailCoverage('current-json-index', wantedRefs.size, 0, 0, Array.isArray(results) ? 'no-matching-refs' : 'invalid-index');
+    logDetailCoverage('current-json-index', wantedRefs.size, 0, 0, Array.isArray(results) ? 'no-matching-refs' : 'invalid-index', { indexAttempts: 1 });
     console.warn('  ⚠️ Current official search index lists none of the wanted references.');
     return null;
   }
@@ -1163,40 +1209,46 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
     });
     index = JSON.parse(await fetchPage(`${OFFICIAL_JOBSEARCH_URL}?${params}`));
   } catch (err) {
-    console.warn(`  ⚠️ Official ad index unavailable; probing current detail URLs by reference — ${err?.message || err}`);
+    const failure = logIndexUnavailable('legacy-json-index', wantedRefs.size, err);
     const recovered = await recoverReferenceBoundFallbacks();
     if (recovered) return recovered;
-    throw new Error(`Stadt Zürich official ad index unavailable (${err?.message || err}): no posting has its vacancy text`);
+    throw new Error(`Stadt Zürich official ad index unavailable (${failure}): no posting has its vacancy text`);
   }
   const hrefs = [...new Set((Array.isArray(index?.results) ? index.results : [])
     .filter((r) => !unit || unit.test(String(Array.isArray(r?.meta) ? r.meta[0] || '' : '')))
     .map((r) => String(r?.href || ''))
     .filter((href) => /\/job-detailseite\.\d+\.html$/.test(href)))];
   if (hrefs.length === 0 && Array.isArray(detailRows) && detailRows.length > 0) {
-    console.warn('  ⚠️ Official ad index returned no usable pages; probing current detail URLs by reference.');
+    logDetailCoverage('legacy-json-index', wantedRefs.size, 0, 0, Array.isArray(index?.results) ? 'no-matching-refs' : 'invalid-index', { indexAttempts: 1 });
     const recovered = await recoverReferenceBoundFallbacks();
     if (recovered) return recovered;
     throw new Error('Stadt Zürich official ad index returned no usable pages: no posting has its vacancy text');
   }
   console.log(`  📰 Official ad pages listed: ${hrefs.length}`);
+  let attempts = 0;
+  const diagnostics = detailDiagnostics();
   const breaker = silentSourceBreaker('Official ad pages');
   for (const href of hrefs) {
     if (wantedRefs.size && [...wantedRefs].every((ref) => byRef.has(ref))) break;
+    attempts += 1;
     try {
       const html = await fetchPage(`${OFFICIAL_HOST}${href}`);
       breaker.answered();
       const parsed = parseOfficialAdPage(html);
-      if (parsed && !byRef.has(parsed.ref)) {
+      if (!parsed) diagnostics.reject('missing-valid-body');
+      else if (!byRef.has(parsed.ref)) {
         byRef.set(parsed.ref, parsed.description);
         publicationByRef?.set(parsed.ref, officialAdPublication(html, `${OFFICIAL_HOST}${href}`));
       }
     } catch (err) {
-      console.warn(`  ⚠️ Official ad page failed: ${href} — ${err?.message || err}`);
-      // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
-      if (breaker.failed(err)) break;
+      diagnostics.requestFailed(err);
+      // fetch-failure-status: a silent source is recorded separately from request failures
+      if (breaker.failed(err)) { diagnostics.stopReason = 'silent-source'; break; }
     }
     await new Promise((r) => setTimeout(r, delayMs));
   }
+
+  diagnostics.report('legacy-json-index', wantedRefs.size, byRef.size, attempts, { indexAttempts: 1 });
 
   // A partial legacy index can remain usable during a portal migration. Keep
   // explicit legacy matches and continue the reference-bound fallback chain
@@ -1218,27 +1270,32 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
 async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationByRef, attemptLimit = Infinity) {
   const byRef = new Map();
   const refs = [...wantedRefs].filter((ref) => /^\d+$/.test(String(ref)));
+  let attempts = 0;
+  const diagnostics = detailDiagnostics();
   const breaker = silentSourceBreaker('Official ad pages by reference');
-  for (const ref of refs.slice(0, attemptLimit)) {
+  for (const ref of refs) {
     if (wantedRefs.size && [...wantedRefs].every((wantedRef) => byRef.has(String(wantedRef)))) break;
+    if (attempts >= attemptLimit) { diagnostics.stopReason = 'attempt-budget'; break; }
+    attempts += 1;
     const pageUrl = `${OFFICIAL_HOST}${OFFICIAL_JOB_DETAIL_PATH}${encodeURIComponent(ref)}.html`;
     try {
       const html = await fetchPage(pageUrl);
       breaker.answered();
       const parsed = parseOfficialAdPage(html);
       if (!parsed || parsed.ref !== String(ref)) {
-        console.warn(`  ⚠️ Official ad reference mismatch: expected ${ref}, got ${parsed?.ref || 'none'} — ${pageUrl}`);
+        diagnostics.reject(parsed ? 'identity-mismatch' : 'missing-valid-body');
       } else {
         byRef.set(parsed.ref, parsed.description);
         publicationByRef?.set(parsed.ref, officialAdPublication(html, pageUrl));
       }
     } catch (err) {
-      console.warn(`  ⚠️ Official ad page failed: ${pageUrl} — ${err?.message || err}`);
-      // fetch-failure-status: the break fires only if this source never answered; warned here, and a run with no text throws
-      if (breaker.failed(err)) break;
+      diagnostics.requestFailed(err);
+      // fetch-failure-status: a silent source is recorded separately from request failures
+      if (breaker.failed(err)) { diagnostics.stopReason = 'silent-source'; break; }
     }
     await new Promise((r) => setTimeout(r, delayMs));
   }
+  diagnostics.report('legacy-detail-by-reference', wantedRefs.size, byRef.size, attempts);
   return byRef;
 }
 
