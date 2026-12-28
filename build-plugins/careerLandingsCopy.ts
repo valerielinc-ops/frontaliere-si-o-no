@@ -359,7 +359,7 @@ const IT_STAGE: CareerLandingCopy = {
     {
       title: 'Dove trovare stage aperti a Lugano',
       paragraphs: [
-        'Oltre al bando cantonale 04/26 (candidature spontanee, scadenza 31.12.2026), le fonti principali sono i portali aziendali delle banche attive in Ticino (UBS, Julius Baer, BSI), delle società fiduciarie (Deloitte, PwC, EY, KPMG), delle aziende tech (Centro Svizzero di Calcolo Scientifico, Dadi & Associates, software house della Regione Insubria). Anche SUPSI e USI pubblicano regolarmente offerte di stage integrate nei loro corsi.',
+        'Oltre al bando cantonale per candidature spontanee (per il 2026 il n. 04/26, con scadenza 31 dicembre 2026), le fonti principali sono i portali aziendali delle banche attive in Ticino (UBS, Julius Baer, BSI), delle società fiduciarie (Deloitte, PwC, EY, KPMG), delle aziende tech (Centro Svizzero di Calcolo Scientifico, Dadi & Associates, software house della Regione Insubria). Anche SUPSI e USI pubblicano regolarmente offerte di stage integrate nei loro corsi.',
         'Per i frontalieri italiani con esperienza industriale, il network locale conta: molte PMI manifatturiere ticinesi (componentistica, meccanica di precisione, orologeria) offrono stage semi-strutturati non sempre pubblicati online. Candidature spontanee + partecipazione a career day universitari (USI, SUPSI, Università dell\'Insubria) sono strade complementari.',
       ],
     },
@@ -749,7 +749,7 @@ const CONDENSED_SECTIONS: Record<
         title: 'How much you earn on a Lugano internship',
         paragraphs: [
           'Internship pay in Lugano differs widely from one employer to another and there is no public statistic by sector: the amount written in the notice or contract applies and, in branches with a collective agreement, it is worth checking it. Law firms and notaries offer a structured path towards qualification.',
-          'The cantonal administration runs a spontaneous-internship programme (bid 04/26, deadline 31.12.2026) with remuneration set by the cantonal grid. Unpaid internships are legal in Switzerland only inside a mandatory curriculum — otherwise they must be paid as regular employment.',
+          'The cantonal administration runs a spontaneous-internship programme (for 2026: notice 04/26, deadline 31 December 2026) with remuneration set by the cantonal grid. Unpaid internships are legal in Switzerland only inside a mandatory curriculum — otherwise they must be paid as regular employment.',
         ],
       },
       {
@@ -874,7 +874,7 @@ const CONDENSED_SECTIONS: Record<
         title: 'Wie viel man in einem Lugano-Praktikum verdient',
         paragraphs: [
           'Die Praktikumsentschädigung in Lugano unterscheidet sich von Arbeitgeber zu Arbeitgeber stark, und eine öffentliche Statistik nach Branchen gibt es nicht: massgebend ist der Betrag in der Ausschreibung oder im Vertrag, und in Branchen mit Gesamtarbeitsvertrag lohnt sich ein Blick hinein. Anwaltskanzleien und Notariate bieten einen strukturierten Weg zur Zulassung.',
-          'Die Kantonsverwaltung führt ein Programm für Spontanbewerbungen (Ref 04/26, Frist 31.12.2026) mit Vergütung nach Kantonsraster. Unbezahlte Praktika sind in der Schweiz nur innerhalb eines obligatorischen Curriculums zulässig — ausserhalb müssen sie als reguläre Anstellung entlöhnt werden.',
+          'Die Kantonsverwaltung führt ein Programm für Spontanbewerbungen (für 2026: Ref. 04/26, Frist 31. Dezember 2026) mit Vergütung nach Kantonsraster. Unbezahlte Praktika sind in der Schweiz nur innerhalb eines obligatorischen Curriculums zulässig — ausserhalb müssen sie als reguläre Anstellung entlöhnt werden.',
         ],
       },
       {
@@ -996,7 +996,7 @@ const CONDENSED_SECTIONS: Record<
         title: 'Combien on gagne en stage à Lugano',
         paragraphs: [
           "L'indemnité de stage à Lugano varie beaucoup d'un employeur à l'autre et il n'existe pas de statistique publique par branche : le montant inscrit dans l'annonce ou le contrat fait foi et, dans les branches couvertes par une convention collective, mieux vaut la consulter. Les études d'avocats et de notaires offrent un parcours structuré vers le brevet.",
-          "L'administration cantonale gère un programme de candidatures spontanées (réf 04/26, délai 31.12.2026) avec rémunération selon la grille cantonale. Les stages non rémunérés ne sont légaux en Suisse que dans un cursus obligatoire — sinon ils doivent être rémunérés comme un emploi.",
+          "L'administration cantonale gère un programme de candidatures spontanées (pour 2026 : réf. 04/26, délai 31 décembre 2026) avec rémunération selon la grille cantonale. Les stages non rémunérés ne sont légaux en Suisse que dans un cursus obligatoire — sinon ils doivent être rémunérés comme un emploi.",
         ],
       },
       {

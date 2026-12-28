@@ -145,7 +145,7 @@ const COPY: Record<Locale, CohortCopy> = {
       title: 'Pagina non disponibile — esplora alternative',
       description: 'Questa pagina non è più disponibile. Esplora le sezioni principali del sito per trovare informazioni aggiornate sui frontalieri italo-svizzeri.',
       h1: 'Pagina non disponibile',
-      lede: 'La pagina che cercavi non è più disponibile in questo indirizzo. Sul nostro sito trovi guide aggiornate sul accordo bilaterale, calcolatore stipendio netto Permit G/B, comparatori cassa malati e cambio valuta, oltre a oltre 2000 annunci di lavoro frontalieri attivi nel Ticino. Usa il link qui sotto per esplorare i contenuti più recenti.',
+      lede: 'La pagina che cercavi non è più disponibile in questo indirizzo. Sul nostro sito trovi guide aggiornate sull’accordo bilaterale, calcolatore stipendio netto Permit G/B, comparatori cassa malati e cambio valuta, oltre a oltre 2000 annunci di lavoro frontalieri attivi nel Ticino. Usa il link qui sotto per esplorare i contenuti più recenti.',
     },
     browseAllLabel: 'Esplora il menù principale',
   },
