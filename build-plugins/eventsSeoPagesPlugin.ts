@@ -132,16 +132,19 @@ import { PRIVATE_EVENT_SOURCES, withoutPrivateEvents } from '../scripts/lib/priv
 import { loadEphemeralEvents } from '../scripts/lib/private-event-snapshots.mjs';
 export { cleanEventText } from '../scripts/lib/events-utils.mjs';
 import { cityAtPhrase } from './shared/cityPhrases';
-import { cantonPlacePhrase, getCantonLabel, type CantonLocale } from '../services/cantonList';
+import { CANTON_CODES, cantonPlacePhrase, getCantonLabel, type CantonLocale } from '../services/cantonList';
 import { imageObjectLd, type ImageObjectLd } from '../services/seo/imageObjectLd';
 import { differentiateH1FromTitle, osmEmbedSrc, CTA_PRIMARY_CLASS } from './shared/seoContentTokens';
 import { normalizeEventPeople, withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';
+import { isMinimalRewriteDescription } from '../scripts/lib/event-description-fallback.mjs';
 import { isDescriptionSupportedByEventFacts } from '../scripts/lib/event-description-policy.mjs';
+import { validateEventStructuredData } from '../scripts/lib/event-structured-data-validation.mjs';
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from '../scripts/lib/schema-org-values.mjs';
 import { assignEventImageAsset, prepareEventImageLibrary } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
 import { facebookEventOgJpegKey } from '../scripts/lib/facebook-event-og-image.mjs';
 import { hasCompleteGoogleEventData } from '../packages/articles/engine/shared/googleEventDataQuality.mjs';
 import { generatedImageAssetIdFromPath, LICENSED_PHOTO_PROVIDERS } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
+import { LIECHTENSTEIN_ABOVE_FLOOR, LIECHTENSTEIN_BELOW_FLOOR } from './liechtensteinBorderMunicipalityData';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from './shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from './shared/eventDetailNoindexTargetMarker.mjs';
 import { EVENT_SLUG_MIGRATION_BRIDGE_MARKER } from './shared/eventSlugMigrationMarker.mjs';
@@ -578,6 +581,10 @@ function eventVenue(event: SiteEvent): string {
 }
 
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'] as const;
+const SWISS_CANTON_CODES: ReadonlySet<string> = new Set(CANTON_CODES);
+const LIECHTENSTEIN_LOCALITIES: ReadonlySet<string> = new Set(
+  [...LIECHTENSTEIN_ABOVE_FLOOR, ...LIECHTENSTEIN_BELOW_FLOOR].map(({ name }) => normalizeText(name)),
+);
 const EVENT_SITEMAP_STEM = 'sitemap-eventi';
 const BORDER_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'VS']);
 const HISTORICAL_SITEMAP_NAME = 'sitemap-eventi-storici.xml';
@@ -1843,38 +1850,51 @@ export function zurichOffset(isoDate: string): string {
  *
  * A validated rewrite is used only while its facts still agree with the
  * structured event record. Unknown location, price and organizer facts stay
- * absent. Google Event markup requires a source-backed performer so pages
- * without one do not create Search Console's missing-performer issue. Markup
- * is also reserved for one specific occurrence; recurring listings do not
- * describe a single event page.
+ * absent. Markup is reserved for one specific occurrence; recurring listings
+ * do not describe a single event page.
  */
-export function eventLd(event: SiteEvent, locale: Locale, canonicalUrl?: string): Record<string, unknown> | null {
+export function eventLd(
+  event: SiteEvent,
+  locale: Locale,
+  canonicalUrl?: string,
+  options: { e7Future?: boolean } = {},
+): Record<string, unknown> | null {
+  const e7Future = options.e7Future === true;
   if (event.recurring === true) return null;
 
   // Real location only (#3508): nationwide sources (guidle, myswitzerland)
   // can ship events with an unresolved canton (''). Never stamp Ticino/TI
   // on those — addressLocality falls back to the crawled venue (a town
   // name for those sources) and addressRegion is omitted when unknown.
-  const cantonName = event.canton ? getCantonLabel(event.canton, locale as CantonLocale) : '';
+  const rawCantonCode = cleanRenderableEventText(event.canton).toUpperCase();
+  const cantonCode = SWISS_CANTON_CODES.has(rawCantonCode) ? rawCantonCode : '';
+  const cantonName = e7Future
+    ? cantonCode ? getCantonLabel(cantonCode, locale as CantonLocale) : ''
+    : event.canton ? getCantonLabel(event.canton, locale as CantonLocale) : '';
   const addressLocality = cleanRenderableEventText(event.address?.locality);
   const addressStreet = cleanRenderableEventText(event.address?.street);
   const addressPostalCode = cleanRenderableEventText(event.address?.postalCode);
   const addressRegion = cleanRenderableEventText(event.address?.region);
   const comune = cleanRenderableEventText(event.comune);
+  const placeName = cleanRenderableEventText(event.placeName);
   // A municipality is a valid representative location when the event has no
   // more specific venue. A canton or country is not a venue/locality.
-  const locality = addressLocality || comune;
+  const locality = addressLocality || comune || (e7Future ? placeName : '');
   const venueName = cleanRenderableEventText(event.venue) || locality;
   const title = localizedTitle(event, locale);
   const startDate = cleanRenderableEventText(event.startDate);
   const hasLocationAddress = Boolean(locality || addressStreet || addressPostalCode);
-  if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !venueName || !hasLocationAddress) return null;
+  if (!title || (e7Future && (isNonPublicEventTitle(event.title) || isNonPublicEventTitle(title)))
+    || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !venueName || !hasLocationAddress) return null;
 
   const offset = zurichOffset(event.startDate);
   const startIso = event.startTime ? `${event.startDate}T${event.startTime}:00${offset}` : event.startDate;
-  // The source model has no endTime. Keep the end date-only rather than
-  // inventing an end instant from startTime, including for same-day events.
-  const endIso = event.endDate;
+  // The source model has no endTime. A date-only same-day end would compare
+  // as midnight before a known start time, so omit that optional end date
+  // rather than inventing an end instant. Archived markup keeps its old form.
+  const endIso = !e7Future || !event.startTime || event.endDate !== event.startDate
+    ? event.endDate
+    : undefined;
   const cat = categoryLabel(event.category, locale);
   const when = humanDateRange(event.startDate, event.endDate, locale);
   const factualDescription = `${title} — ${cat} ${COPY[locale].at} ${venueName}${locality && venueName !== locality ? ` (${locality}${cantonName ? `, ${cantonName}` : ''})` : ''}, ${when}`
@@ -1883,8 +1903,12 @@ export function eventLd(event: SiteEvent, locale: Locale, canonicalUrl?: string)
     ? localizedDescription(event, locale)?.trim()
     : undefined;
   const description = rewriteDescription && rewriteDescription.length >= 30
+    && (!e7Future || !isMinimalRewriteDescription(rewriteDescription))
     ? rewriteDescription
     : factualDescription;
+  const addressCountry = e7Future
+    ? cantonCode ? 'CH' : LIECHTENSTEIN_LOCALITIES.has(normalizeText(locality)) ? 'LI' : undefined
+    : 'CH';
   const sourceUrl = eventSourceUrl(event.url, event);
   const eventSource = eventSourceRecord(event.sourceKey);
   const peopleCanton = (event.canton || UNRESOLVED_CANTON_KEY).toUpperCase();
@@ -1892,7 +1916,6 @@ export function eventLd(event: SiteEvent, locale: Locale, canonicalUrl?: string)
     LOCALES.map((language) => cantonDisplayLabel(peopleCanton, language))) as SiteEvent;
   const organizer = normalizeEventPeople(eventWithPeople.organizer, sourceUrl, event.url);
   const performer = normalizeEventPeople(eventWithPeople.performer, sourceUrl, event.url);
-  if (!performer) return null;
   const eventImage = mirroredEventImageObject(event) ?? catalogImageObjectLd(event.category, locale);
   const confidentPrice = hasConfidentPrice(event.price);
   const confidentlyFree = confidentPrice && (
@@ -1946,8 +1969,10 @@ export function eventLd(event: SiteEvent, locale: Locale, canonicalUrl?: string)
         ...(addressStreet ? { streetAddress: addressStreet } : {}),
         ...(addressPostalCode ? { postalCode: addressPostalCode } : {}),
         ...(locality ? { addressLocality: locality } : {}),
-        ...(addressRegion || event.canton ? { addressRegion: addressRegion || event.canton } : {}),
-        addressCountry: 'CH',
+        ...(addressRegion || (e7Future ? cantonCode : event.canton)
+          ? { addressRegion: addressRegion || (e7Future ? cantonCode : event.canton) }
+          : {}),
+        ...(addressCountry ? { addressCountry } : {}),
       },
       ...(event.geo
         ? { geo: { '@type': 'GeoCoordinates', latitude: event.geo.lat, longitude: event.geo.lng } }
@@ -4727,13 +4752,12 @@ export function renderEventDetailPage(params: {
 
   </div>`;
 
-  // The archived lifecycle is explicit in the HTML and notice. Event JSON-LD
-  // keeps the source's actual past dates and status; EventScheduled covers an
-  // event that took place as planned, while known cancelled/postponed states
-  // remain distinct. Search Console's reported recommended facts are also a
-  // publication gate: incomplete source records do not emit partial Event markup.
-  const eventSchema = eventLd(event, locale, canonicalUrl);
-  const hasCompleteEventSchema = eventSchema && hasCompleteGoogleEventData(eventSchema);
+  // Archives keep their existing complete-data gate. Upcoming details use
+  // Google's required-property validator; an unknown country stays absent.
+  const eventSchema = eventLd(event, locale, canonicalUrl, { e7Future: isPast !== true });
+  const hasCompleteEventSchema = eventSchema && (isPast
+    ? hasCompleteGoogleEventData(eventSchema)
+    : validateEventStructuredData(eventSchema, canonicalPath, { allowUnknownAddressCountry: true }).length === 0);
   const eventLdScript = hasCompleteEventSchema
     ? inlineScriptJson(eventSchema)
     : '';
@@ -5604,6 +5628,10 @@ function eventDetailKey({ canton, comune, slug }: EventDetailKey): string {
 
 function isSourceTestRecord(title: string): boolean {
   return /^TEST\s*-/.test(title) || title === 'Test Event' || title === 'Test Veranstaltung';
+}
+
+function isNonPublicEventTitle(title: string): boolean {
+  return isSourceTestRecord(title) || /\(intern\)/iu.test(title);
 }
 
 /**
