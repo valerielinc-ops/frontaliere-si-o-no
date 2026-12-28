@@ -179,6 +179,27 @@ describe('Guidle known-event refresh', () => {
     const plan = planGuidleVisits(catalog, [far, near, changed, unchanged, past], archive, seen);
     expect(plan.map((visit) => visit.code)).toEqual(['NEAR001', 'FAR0001', 'CHANGED']);
     expect(plan[2].locale).toBe('en');
+    expect(plan.map((visit) => visit.needsDescription)).toEqual([true, true, false]);
+  });
+
+  it('reports an aggregate residual no-description queue after the candidate checkpoint advances', async () => {
+    const code = 'NODESC1';
+    const date = dayOffset(4);
+    const batch = await collectGuidleRefreshBatch({
+      sitemapComplete: true,
+      catalogo: [{ code, pathSuffix: '/events/no-description_NODESC1', locale: 'it', lastmod: '2026-12-22' }],
+      nostri: [makeCurrentEvent(code, date)],
+      archivio: { generatedAt: new Date().toISOString(), events: [] },
+      fetchLocale: async (_pathSuffix, locale) => ({
+        status: 200,
+        undated: false,
+        data: makeLocaleData(locale, date),
+      }),
+      crawledAt: new Date().toISOString(),
+    });
+    expect(batch.noDescriptionPlanned).toBe(1);
+    expect(batch.noDescriptionVisited).toBe(1);
+    expect(batch.noDescriptionRemaining).toBe(0);
   });
 
   it('reads one catalog-language page when known date and place match, preserving editorial fields', async () => {

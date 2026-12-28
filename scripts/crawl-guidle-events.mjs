@@ -949,9 +949,10 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
     const lastmod = normalizedLastmod(entry.lastmod);
     if (lastmod && Object.prototype.hasOwnProperty.call(seen, entry.code) && seen[entry.code] === lastmod) continue;
 
-    const visit = { ...entry, locale, existing };
     const archived = archiveById.get(existing.id);
-    (hasTruePublishedDescription(archived) ? changed : noDescription).push(visit);
+    const needsDescription = !hasTruePublishedDescription(archived);
+    const visit = { ...entry, locale, existing, needsDescription };
+    (needsDescription ? noDescription : changed).push(visit);
   }
 
   const bySoonestDate = (left, right) => eventSortDate(left.existing).localeCompare(eventSortDate(right.existing))
@@ -1119,6 +1120,9 @@ export async function collectGuidleRefreshBatch({
     visited: nextSeen,
     visitedChanged: false,
     plannedCount: 0,
+    noDescriptionPlanned: 0,
+    noDescriptionVisited: 0,
+    noDescriptionRemaining: null,
     visitedCount: 0,
     detailAttempts: 0,
     detailFailures: 0,
@@ -1134,6 +1138,7 @@ export async function collectGuidleRefreshBatch({
   const plan = planGuidleVisits(catalogo, nostri, archivio, initialSeen);
   const boundedPlan = Number.isFinite(maxVisits) && maxVisits > 0 ? plan.slice(0, maxVisits) : plan;
   batch.plannedCount = boundedPlan.length;
+  batch.noDescriptionPlanned = boundedPlan.filter((visit) => visit.needsDescription).length;
   for (const visit of boundedPlan) {
     if (Date.now() >= deadline) {
       batch.timeBudgetReached = true;
@@ -1148,6 +1153,7 @@ export async function collectGuidleRefreshBatch({
     batch.detailFailures += result.detailFailures;
     if (result.detailFailures > 0) batch.detailFailureIds.push(eventStableId(SOURCE.key, visit.code));
     batch.successfulDetailFetches += result.successfulDetailFetches;
+    if (visit.needsDescription) batch.noDescriptionVisited += 1;
     if (result.outcome === 'gone') batch.goneCount += 1;
     if (result.outcome === 'undated') batch.undatedCount += 1;
     batch.visitedCount += 1;
@@ -1179,6 +1185,8 @@ export async function collectGuidleRefreshBatch({
     }
   }
   batch.visitedChanged = JSON.stringify(nextSeen) !== JSON.stringify(initialSeen);
+  batch.noDescriptionRemaining = planGuidleVisits(catalogo, nostri, archivio, nextSeen)
+    .filter((visit) => visit.needsDescription).length;
   return batch;
 }
 
@@ -1244,7 +1252,9 @@ async function main() {
   });
   console.log(
     `[guidle] planned ${batch.plannedCount} known future event(s), visited ${batch.visitedCount}, ` +
-      `updated ${batch.updatedEvents.length}; event-detail failures ${batch.detailFailures}/${batch.detailAttempts}`,
+      `updated ${batch.updatedEvents.length}; event-detail failures ${batch.detailFailures}/${batch.detailAttempts}; ` +
+      `no-description queue: before ${batch.noDescriptionPlanned}, visited ${batch.noDescriptionVisited}, ` +
+      `projected residual ${batch.noDescriptionRemaining}`,
   );
   if (batch.timeBudgetReached) {
     console.log(`[guidle] time budget (${RUN_BUDGET_MS}ms) reached; unvisited codes remain queued`);
@@ -1285,6 +1295,7 @@ async function main() {
       return;
     }
     console.log('[guidle] no known future event needs a refresh');
+    console.log(`[guidle] nostri senza testo: ${batch.noDescriptionRemaining} in coda (checkpoint corrente)`);
     return;
   }
 
@@ -1313,6 +1324,7 @@ async function main() {
     if (accepted.visitedChanged) saveGenericCursor(checkpointPath, accepted.visited);
   });
   if (!persisted) console.error('[guidle] accepted batch changed before persistence; no writes performed');
+  else console.log(`[guidle] nostri senza testo: ${batch.noDescriptionRemaining} in coda dopo il checkpoint`);
 }
 
 // Only crawl when invoked directly (`node scripts/crawl-guidle-events.mjs`),
