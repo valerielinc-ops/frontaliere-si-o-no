@@ -38,19 +38,25 @@ const correction = {
 
 it('keeps clinic routes out of Michel cook history without modifying the prior clinic claimant', () => {
   const michel = SLUG_REGISTRY_CORRECTIONS.find(({ key }) => key === 'id|jobalino.ch|1af8bea8f78facaf3dc9f46b4b3caf47')!;
-  const claims = Object.fromEntries(Object.entries(michel.locales).map(([locale, slot]) => [locale, slot.from as string]));
+  const claims = Object.fromEntries(Object.entries(michel.locales).map(([locale, slot]) => [locale, [slot.from].flat()[0]]));
   const targets = Object.fromEntries(Object.entries(michel.locales).map(([locale, slot]) => [locale, slot.to]));
-  const oldSlugs = Object.values(claims);
+  const clinicCurrentSlug = 'estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b';
+  const oldSlugs = [...Object.values(claims), clinicCurrentSlug];
   const cook = {
     id: 'michel-gruppe-ag-e67bba77f50e', url: michel.sourcePosting!.url, canton: 'BE',
     slug: targets.it, slugByLocale: targets,
     previousSlugs: [...oldSlugs, 'legitimate-cook-history'],
-    previousSlugsByLocale: { it: [...oldSlugs, 'legitimate-cook-history'], en: [claims.en] },
+    previousSlugsByLocale: {
+      it: [...oldSlugs, 'legitimate-cook-history'],
+      en: [claims.en, clinicCurrentSlug],
+      de: [clinicCurrentSlug],
+      fr: [clinicCurrentSlug],
+    },
   };
   const clinic = {
     ...structuredClone(cook), id: 'privatklinik-meiringen-7ae63225eb4d',
     url: 'https://my.jobalino.ch/job/1d991810344cccb46bd66587de7fb38a/sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich-psychiatrie',
-    slug: claims.it, slugByLocale: claims,
+    slug: clinicCurrentSlug, slugByLocale: { ...claims, it: clinicCurrentSlug },
   };
   const untouched = structuredClone(clinic);
   expect(repairSourcePostingSlugOwnership(clinic)).toBe(false);
@@ -58,7 +64,7 @@ it('keeps clinic routes out of Michel cook history without modifying the prior c
   expect(repairSourcePostingSlugOwnership(cook)).toBe(true);
   expect(cook.slugByLocale).toEqual(targets);
   expect(cook.previousSlugs).toEqual(['legitimate-cook-history']);
-  expect(cook.previousSlugsByLocale).toEqual({ it: ['legitimate-cook-history'], en: [] });
+  expect(cook.previousSlugsByLocale).toEqual({ it: ['legitimate-cook-history'], en: [], de: [], fr: [] });
   expect(repairSourcePostingSlugOwnership(cook)).toBe(false);
   const denylist = loadRestoreDenylist();
   for (const slug of oldSlugs) {
