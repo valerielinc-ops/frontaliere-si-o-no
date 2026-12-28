@@ -22,6 +22,20 @@ describe('mergeUrlKey (crawl-time merge key — was extractStableJobId)', () => 
     expect(mergeUrlKey(a)).toBe('uuid:0441e237-ebd9-4263-9fe5-e21facbd03ba');
     expect(mergeUrlKey(a)).toBe(mergeUrlKey(b));
   });
+  it.each(['1010222-433-35', '1010222-345-58', '1010222-346-58', '1101459-745', '2345'])(
+    'preserves the full Sigma requisition %s across a title rename',
+    (id) => {
+      const original = `https://sigma.tech/offres-d-emploi/original/${id}/`;
+      const renamed = `https://www.sigma.tech/offres-d-emploi/renamed/${id}/?source=site`;
+      expect(mergeUrlKey(original)).toBe(`req:sigma.tech:${id}`);
+      expect(extractStableJobId(renamed)).toBe(mergeUrlKey(original));
+    },
+  );
+
+  it('keeps numeric leaves on other hosts under the existing rules', () => {
+    expect(mergeUrlKey('https://sigma.tech.example/jobs/1010222-433-35')).toBe('num:1010222');
+  });
+
   it('falls back to long numeric id', () => {
     expect(mergeUrlKey('https://example.com/jobs/123456/old')).toBe('num:123456');
   });
