@@ -51,6 +51,7 @@ import {
  PENSION_PARAMETERS_YEAR,
 } from '../services/pensionParameters';
 import { FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
+import { withCurrentCopyrightNotice } from '../services/seo/copyright';
 import { asyncCssLink, rootShell, ASYNC_CSS_FALLBACK_SCRIPT, HEAD_PREFIX, asyncCssHeadBlock } from './htmlTemplate';
 import { WriteCollector } from './batchWrite';
 import { resolveSpaBundle } from './spaBundleResolver';
@@ -2277,7 +2278,9 @@ export function renderStaticSeoStructuredData(
  parsed = parsed.filter((item: Record<string, unknown>) => String(item['@type'] || '') !== 'WebPage');
  }
  }
- parsed = normalizeArticleStructuredData(normalizeStructuredData(parsed));
+ // `seo-pages.ts` stays literal for the source parser; refresh only parsed
+ // copyrightNotice fields here so emitted JSON-LD follows the UTC build year.
+ parsed = withCurrentCopyrightNotice(normalizeArticleStructuredData(normalizeStructuredData(parsed)));
  // Cap oversized ItemLists. The auto-generated blog ItemList
  // (services/seo/seo-pages.ts:blog) grows by ~1 entry per published
  // article and now exceeds 900 items. Google only needs the first

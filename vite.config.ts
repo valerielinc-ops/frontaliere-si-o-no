@@ -2,7 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { currentPensionCopy } from './services/pensionParameters';
-import { COPYRIGHT_YEAR } from './services/seo/copyright';
+import { renderCurrentCopyrightHtml } from './services/seo/copyright';
 import react from '@vitejs/plugin-react';
 
 /* ── Build-time constants ────────────────────────────────────────── */
@@ -197,7 +197,7 @@ export default defineConfig(({ mode, command }) => {
  {
   name: 'frontaliere-copyright-year',
   transformIndexHtml(html) {
-   return html.replace('__FT_COPYRIGHT_YEAR__', String(COPYRIGHT_YEAR));
+   return renderCurrentCopyrightHtml(html);
   },
  },
  minifyCriticalIndexCssPlugin(),
