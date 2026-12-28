@@ -2,6 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { currentPensionCopy } from './services/pensionParameters';
+import { renderCurrentCopyrightHtml } from './services/seo/copyright';
 import react from '@vitejs/plugin-react';
 
 /* ── Build-time constants ────────────────────────────────────────── */
@@ -193,6 +194,12 @@ export default defineConfig(({ mode, command }) => {
  // individually by withProfile() — most lack a closeBundle hook so the
  // wrapper just returns them unchanged.
  ...react(),
+ {
+  name: 'frontaliere-copyright-year',
+  transformIndexHtml(html) {
+   return renderCurrentCopyrightHtml(html);
+  },
+ },
  minifyCriticalIndexCssPlugin(),
  prepareOutDirPlugin(__dirname),
  // Emits `virtual:seo-blog-shard-index` (blog-<id> → seo-blog shard ordinal).

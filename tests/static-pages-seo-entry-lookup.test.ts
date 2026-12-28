@@ -8,6 +8,7 @@ import { renderStaticSeoStructuredData } from '../build-plugins/staticPagesPlugi
 import { editorialModifiedDate } from '../build-plugins/shared/editorialDates';
 import { jsToJson } from '../build-plugins/shared/jsToJson';
 import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
+import { COPYRIGHT_NOTICE } from '../services/seo/copyright';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 
 /**
@@ -329,7 +330,7 @@ describe('seo source files parse contract (real files)', () => {
     return null;
   };
 
-  it('EVERY structuredData literal survives the real jsToJson → JSON.parse path', () => {
+  it('EVERY structuredData literal parses and emitted copyright follows the UTC year', () => {
     const src = readFileSync(path.resolve(ROOT, 'services', 'seo', 'seo-pages.ts'), 'utf-8');
     const entries = parseEntries(src);
 
@@ -355,16 +356,24 @@ describe('seo source files parse contract (real files)', () => {
     };
 
     const offenders: string[] = [];
+    const copyrightSources: string[] = [];
+    const staleCopyrightOutputs: string[] = [];
     for (const [cp, { sd }] of entries) {
       if (!sd) continue;
       try {
-        JSON.parse(
-          jsToJson(resolveConsts(sd), { baseUrl: BASE_URL, buildDateIso: '2026-01-01T00:00:00.000Z' }),
-        );
+        const resolvedSd = resolveConsts(sd);
+        JSON.parse(jsToJson(resolvedSd, { baseUrl: BASE_URL, buildDateIso: '2026-01-01T00:00:00.000Z' }));
+        if (sd.includes('copyrightNotice')) {
+          copyrightSources.push(cp);
+          const emitted = renderStaticSeoStructuredData(resolvedSd, '2026-01-01T00:00:00.000Z');
+          if (!emitted.includes(COPYRIGHT_NOTICE)) staleCopyrightOutputs.push(cp);
+        }
       } catch (err) {
         offenders.push(`${cp}: ${(err as Error).message}`);
       }
     }
+    expect(copyrightSources).toHaveLength(13);
+    expect(staleCopyrightOutputs, `copyright JSON-LD uses a stale year: ${staleCopyrightOutputs.join(', ')}`).toEqual([]);
     expect(
       offenders,
       `structuredData that staticPagesPlugin would SILENTLY DROP (whole array, no build error):\n${offenders.join('\n')}`,
