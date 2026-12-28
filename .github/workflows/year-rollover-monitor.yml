@@ -1,0 +1,88 @@
+name: Year rollover monitor
+
+on:
+  schedule:
+    - cron: '40 7 * 1 *'
+  workflow_dispatch:
+
+concurrency:
+  group: year-rollover-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Monitor the January rollover
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          # checkout sparse: generato da scripts/ci/apply-checkout-profiles.mjs
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/data/jobs/
+            !/data/url-first-seen/
+            !/data/seo-404-compat/
+            !/data/translation-cache/
+            !/packages/articles/content/
+            !/data/all-known-job-slugs/
+            !/data/orphan-enriched-data/
+            !/public/data/
+            !/data/related-search-candidates.json
+            !/data/cf-hot-404s.json
+            !/data/jobs-ai-cache.json
+            !/data/dist-size-history.jsonl
+            !/data/jobs-stats-history.json
+            !/data/url-first-seen.json
+            !/data/jobs-snapshots-history/
+            !/data/slug-registry.json
+            !/data/evidence-index.json
+            !/data/health-premiums/
+            !/data/jobs-crawler-summaries/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Check published pages and datasets
+        id: check
+        run: node scripts/check-year-rollover.mjs --body-out="$RUNNER_TEMP/year-rollover.md"
+
+      - name: Open or comment the rollover issue
+        id: alarm
+        if: ${{ !cancelled() && steps.check.outputs.status == 'alarm' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Pagine ferme all'anno scorso" \
+            --description "$(cat "$RUNNER_TEMP/year-rollover.md")" \
+            --priority 2 \
+            --label Bug \
+            --label year-rollover-monitor \
+            --workflow "${{ github.workflow }}"
+
+      - name: Report failure to GitHub Issues
+        if: failure() && steps.alarm.outcome != 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Workflow Failure: ${{ github.workflow }}" \
+            --description "## Workflow fallito
+          Il monitor non ha completato la verifica (o non ha potuto scrivere l'issue).
+          **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          **Riproduci:** \`node scripts/check-year-rollover.mjs\`." \
+            --priority 2 \
+            --label Bug \
+            --workflow "${{ github.workflow }}"

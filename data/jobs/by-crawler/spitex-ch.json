@@ -2118,7 +2118,7 @@
     },
     {
       "id": "spitex-ch-307d23bdc50f",
-      "slug": "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
+      "slug": "studi-specialista-infermieristico-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-a3d64e301a",
       "slugByLocale": {
         "it": "studi-specialista-infermieristico-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-a3d64e301a",
         "en": "nursing-studies-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
@@ -2169,17 +2169,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
         "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
+          "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf",
+          "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
         ],
         "en": [
+          "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
           "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
         ],
         "fr": [
+          "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
           "studium-pflegefachfrau-mann-hf-spitex-spitex-ch-regensdorf"
+        ],
+        "de": [
+          "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:26.212Z",
@@ -13454,7 +13461,7 @@
     },
     {
       "id": "spitex-ch-d2e06271234d",
-      "slug": "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
+      "slug": "responsabile-del-team-assistenza-e-cura-gesundheitszentrum-dielsdorf-regensdorf-84a85a51da",
       "slugByLocale": {
         "it": "responsabile-del-team-assistenza-e-cura-gesundheitszentrum-dielsdorf-regensdorf-84a85a51da",
         "en": "team-management-care-and-care-gesundheitszentrum-dielsdorf-regensdorf-e3bf93",
@@ -13505,19 +13512,26 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
         "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf",
         "team-management-care-and-care-gesundheitszentrum-dielsdorf-regensdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf"
+          "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf",
+          "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf"
         ],
         "en": [
+          "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
           "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf",
           "team-management-care-and-care-gesundheitszentrum-dielsdorf-regensdorf"
         ],
         "fr": [
+          "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf",
           "teamleitung-pflege-und-betreuung-spitex-ch-regensdorf"
+        ],
+        "de": [
+          "teamleitung-pflege-e-betreuung-gesundheitszentrum-dielsdorf-regensdorf"
         ]
       },
       "firstSeenAt": "2026-12-23T14:01:34.479Z",
@@ -15109,12 +15123,12 @@
     },
     {
       "id": "spitex-ch-7be649bd5220",
-      "slug": "mitarbeiterin-hauswirtschaft-bis-50-spitex-ch-einsiedeln",
+      "slug": "dipendente-di-pulizia-fino-al-50-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
       "slugByLocale": {
         "de": "mitarbeiterin-hauswirtschaft-bis-50-spitex-ch-einsiedeln",
-        "it": "mitarbeiterin-hauswirtschaft-bis-50-spitex-ch-einsiedeln",
-        "en": "mitarbeiterin-hauswirtschaft-bis-50-spitex-ch-einsiedeln",
-        "fr": "mitarbeiterin-hauswirtschaft-bis-50-spitex-ch-einsiedeln"
+        "it": "dipendente-di-pulizia-fino-al-50-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
+        "en": "housekeeping-employee-up-to-50-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln",
+        "fr": "employe-de-menage-jusqu-a-50-spitex-region-einsiedeln-ybrig-alpthal-einsiedeln"
       },
       "company": "Spitex Region Einsiedeln Ybrig Alpthal",
       "companyKey": "spitex-ch",
@@ -15176,7 +15190,18 @@
       "streetAddress": "Einsiedeln",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-27T22:09:02.496Z"
+      "firstSeenAt": "2026-12-27T22:09:02.496Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-hauswirtschaft-bis-50-spitex-ch-einsiedeln"
+        ],
+        "en": [
+          "mitarbeiterin-hauswirtschaft-bis-50-spitex-ch-einsiedeln"
+        ],
+        "fr": [
+          "mitarbeiterin-hauswirtschaft-bis-50-spitex-ch-einsiedeln"
+        ]
+      }
     }
   ]
 }
