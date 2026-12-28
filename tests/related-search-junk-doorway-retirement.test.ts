@@ -802,7 +802,7 @@ describe('loadPreviouslyEmittedClusterKeys — the manifests are the emit record
     fs.writeFileSync(
       path.join(collisionDir, 'manifest.json'),
       JSON.stringify({
-        version: 'v14',
+        version: 'v15',
         files: [
           'cerca-lavoro-svizzera/ricerca-infermiere-lugano/index.html',
           retired,
@@ -835,7 +835,7 @@ describe('loadPreviouslyEmittedClusterKeys — the manifests are the emit record
         'manifest.json',
       );
       const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-      expect(manifest.version).toBe('v14');
+      expect(manifest.version).toBe('v15');
       manifest.files.push(retired);
       fs.writeFileSync(manifestPath, JSON.stringify(manifest));
 
