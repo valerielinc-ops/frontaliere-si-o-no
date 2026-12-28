@@ -86,6 +86,24 @@ describe('titoli 2027 e anno della tariffa', () => {
     }
   });
 
+  it('il comparatore segue title, ogTitle, H1 e copy all’anno della tariffa effettiva', () => {
+    const page = Object.values(SEO_PAGES).find(
+      (meta) => meta.canonicalPath === '/compara-servizi/confronta-offerte-lavoro/',
+    );
+    expect(page).toBeDefined();
+    expect(usesHeadlineYear(page!.canonicalPath)).toBe(false);
+    expect(headlineFollowsTariffYear(page!.canonicalPath)).toBe(true);
+
+    for (const year of [2026, 2027]) {
+      const dated = seoEntryForTariffYear(page!, year, today);
+      expect(dated.title).toBe(withYear(page!.title, year));
+      expect(dated.ogTitle).toBe(withYear(page!.ogTitle!, year));
+      expect(dated.h1).toBe(withYear(page!.h1!, year));
+      expect(dated.description).toBe(page!.description);
+      expect(dated.canonicalPath).toBe(page!.canonicalPath);
+    }
+  });
+
   it('emette /vivere-in-ticino/ con title e H1 2027 senza datarvi la descrizione', async () => {
     const route = '/vivere-in-ticino/';
     const outputPath = route.slice(1, -1);
@@ -96,6 +114,19 @@ describe('titoli 2027 e anno della tariffa', () => {
     expect(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]).toContain('2027');
     expect(html).toContain('<link rel="canonical" href="https://frontaliereticino.ch/vivere-in-ticino/">');
     expect(html).not.toMatch(/<meta name="description" content="[^"]*2027[^"]*">/);
+  });
+
+  it('emette la guida EN con headline 2027, descrizione 2026 e canonical invariato', async () => {
+    const outputPath = 'en/cross-border-guide/unemployment-benefits';
+    const html = (await emitStaticPages('/guida-frontaliere/disoccupazione-transfrontaliera/', [outputPath]))[outputPath];
+
+    expect(html).toMatch(/<title>[^<]*Unemployment: Switzerland and Italy 2027[^<]*<\/title>/);
+    expect(html).toMatch(/<meta property="og:title" content="[^"]*Unemployment: Switzerland and Italy 2027[^"]*">/);
+    expect(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]).toContain('2027');
+    expect(html).toContain('<link rel="canonical" href="https://frontaliereticino.ch/en/cross-border-guide/unemployment-benefits/">');
+    const description = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '';
+    expect(description).toContain('2026 amounts');
+    expect(description).not.toContain('2027');
   });
 
   it('le pagine con importi calcolati seguono la tariffa disponibile e non aggiornano le descrizioni', () => {

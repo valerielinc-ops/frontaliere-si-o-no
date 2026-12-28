@@ -1,4 +1,3 @@
-import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { headlineYear } from '@/services/seo/tariffYearTitle';
@@ -6,11 +5,20 @@ import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { tables2027Notice } from '@/services/fisco/tables2027Notice';
 import CalculatorAboveFold from '@/components/tabs/CalculatorAboveFold';
 import VitaTabContent from '@/components/tabs/VitaTabContent';
+import JobComparator from '@/components/comparators/JobComparator';
 
 const state = vi.hoisted(() => ({ vitaSubTab: 'living-ch', calcolatoreSubTab: 'calculator' }));
 
 vi.mock('@/services/i18n', () => ({
-  useTranslation: () => ({ locale: 'it', t: () => 'Vita Quotidiana del Frontaliere' }),
+  useTranslation: () => ({
+    locale: 'it',
+    t: (key: string) => ({
+      'seoContent.vita.title': 'Vita Quotidiana del Frontaliere',
+      'seoContent.calculator.title': 'Calcolatore Stipendio Frontaliere Svizzera 2026',
+      'seoContent.calculatorIndex.title': 'Simulatore stipendio netto per frontalieri 2026',
+      'jobs.v2.title': 'Mi conviene questa offerta?',
+    }[key] ?? key),
+  }),
   useLocale: () => ['it'],
 }));
 vi.mock('@/services/NavigationContext', () => ({
@@ -24,11 +32,8 @@ vi.mock('@/components/shared/SeoContentBlock', () => ({ default: () => null }));
 vi.mock('@/components/guide/FrontierGuide', () => ({ default: () => null }));
 vi.mock('@/components/shared/AdSenseBanner', () => ({ default: () => null }));
 vi.mock('@/components/shared/DesktopTopBanner', () => ({ default: () => null }));
-vi.mock('@/components/shared/StaticPageFrame', () => ({
-  TitledSection: ({ title, children }: { title: React.ReactNode; children: React.ReactNode }) => <section>{title}{children}</section>,
-  ToolSuspense: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-}));
-
+vi.mock('@/services/exchangeRateService', () => ({ useExchangeRate: () => ({ rate: 1 }) }));
+vi.mock('@/components/shared/RelatedTools', () => ({ default: () => null }));
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
@@ -73,5 +78,19 @@ describe('CalculatorAboveFold tariff period', () => {
       expect(notice.transition).toBeUndefined();
       expect(container.querySelector('[data-tables-2027-notice]')?.textContent).not.toContain('fino al 31 dicembre 2026');
     }
+  });
+});
+
+describe('JobComparator headline year', () => {
+  it.each([
+    ['2026-12-31T22:59:59.000Z', 2026],
+    ['2026-12-31T23:00:00.000Z', 2027],
+  ] as const)('uses the calculator tariff year at %s', (instant, tariffYear) => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(instant));
+    const { container } = render(<JobComparator />);
+
+    expect(defaultTicinoCalculatorTaxYear()).toBe(tariffYear);
+    expect(container.querySelector('h1')?.textContent).toBe('Mi conviene questa offerta? ' + tariffYear);
   });
 });

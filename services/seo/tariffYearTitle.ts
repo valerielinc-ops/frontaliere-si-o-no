@@ -18,7 +18,6 @@ export const EVERGREEN_FULL = [
   '/calcola-stipendio/simula-cambio-residenza/',
   '/calcola-stipendio/quanto-guadagneresti-in-svizzera/',
   '/calcola-stipendio/simula-busta-paga/',
-  '/compara-servizi/confronta-offerte-lavoro/',
   '/guida-frontaliere/costo-auto-pendolare/',
   '/guida-frontaliere/trasferire-auto-svizzera/',
   '/guida-frontaliere/primo-giorno-lavoro/',
@@ -78,10 +77,15 @@ export function usesFullHeadlineMetadata(path: string | undefined): boolean {
 }
 
 /**
- * Titoli che dichiarano l'anno della simulazione: nel sorgente resta scritto «2026» (due
- * script leggono i file SEO come testo), l'anno vero è quello della tariffa usata.
+ * Titoli che dichiarano l'anno della simulazione o dell'esempio calcolato: nel sorgente
+ * resta scritto «2026» (due script leggono i file SEO come testo), l'anno vero è quello
+ * della tariffa usata.
  */
-const PATHS_FOLLOWING_THE_TARIFF_YEAR = new Set(['/', '/calcola-stipendio/']);
+const PATHS_FOLLOWING_THE_TARIFF_YEAR = new Set([
+  '/',
+  '/calcola-stipendio/',
+  '/compara-servizi/confronta-offerte-lavoro/',
+]);
 
 /**
  * Pagine di stipendio i cui numeri escono dal simulatore con la tariffa in vigore:
