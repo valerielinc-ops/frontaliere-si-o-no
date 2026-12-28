@@ -97,9 +97,14 @@ export const GARDENER_TITLE = anyOf(
 );
 const NOT_GARDENER = /archite|ingenieur|ingénieur|ingegner|zivildienst|verkauf|verkäuf|vendit|vendeu|sales/iu;
 
-/** A «commessa» is also an order: «tecnico di commessa» manages one. */
+/**
+ * A «commessa» is also a client's order. Before the word, a role that runs
+ * orders tells them apart («responsabile commesse», «tecnico di commessa»);
+ * after it, the kind of work («commesse di progetto»). «Commesso» is a person.
+ */
 export const SHOP_STAFF_TITLE = anyOf(
-  /(?<!(?:di|su|per|della|delle|gestione|controllo)\s)(?<!\p{L})commess[oaei](?!\p{L})/u,
+  /(?<!(?:di|su|per|della|delle|gestione|controllo)\s)(?<!\p{L})commess[oi](?!\p{L})/u,
+  /(?<!(?:(?:di|su|per|della|delle|gestione|controllo|ufficio|capo)|(?:responsabil|gestor|coordinat|tecnic|pianificat|specialist|ingegner|manager)\S*)\s+)(?<!\p{L})commess[ae](?!\p{L})(?!\s+(?:di\s+|d['’])?(?:progett|lavor|cantier|impiant|edil|industrial|produzion|ingegner|elettric|meccanic))/u,
   /(?<!\p{L})venditric[ei]|(?<!\p{L})venditor[ei](?!\p{L})(?!\s*\/?\s*consulente\s+commerciale)|addett[oaei]\S*\s+(?:alla\s+|alle\s+)?vendit[ae](?!\s+intern)/u,
   /(?<!\p{L})cassier|(?<!\p{L})kassier|(?<!\p{L})caissi(?:er|ère)|(?<!\p{L})cashier/u,
   /detailhandel|verkaufs(?:mitarbeit|personal|aushilfe|assisten)(?!.*aussendienst)|mitarbeit\S*\s+(?:im\s+)?verkauf(?!\p{L}|[-\s]*innendienst)/u,

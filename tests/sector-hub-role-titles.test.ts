@@ -242,6 +242,9 @@ describe('shop staff', () => {
   it('lists shop assistants, sales staff and cashiers in four languages', () => {
     check('commercio', [
       'Commessa part-time',
+      'Commessa/o di vendita al dettaglio',
+      'Commessa:o dettaglio',
+      'Commessa/Commesso con responsabilità di turno',
       'Venditrice abbigliamento',
       'Cassiera 60%',
       'Impiegata del commercio al dettaglio AFC',
@@ -258,6 +261,12 @@ describe('shop staff', () => {
   it('leaves out orders, head offices and field sales', () => {
     check('commercio', [
       'Tecnico di commessa',
+      'Responsabile commesse di progetto',
+      'Responsabile di commesse, direttore dei lavori di manutenzione',
+      'Capo commessa edilizia',
+      'Project manager commesse',
+      'Commesse di progetto, assistente tecnico',
+      'Elettroinstallatore per commesse di assistenza e industriali',
       'Key Account Manager Retail',
       'Retail Banking Advisor',
       'Verkaufsmitarbeiter im Aussendienst',

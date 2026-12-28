@@ -26,6 +26,7 @@ import { ROLLOVER_PATHS } from '../scripts/check-year-rollover.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const WITH_COPY = ['apprendistato', 'commercio', 'impiegati', 'stage', 'operai', 'giardinieri'] as const;
+const NO_ADS = { it: 'nessuna offerta oggi', en: 'no openings today', de: 'heute keine Stellen', fr: 'aucune offre ouverte' };
 const YEAR = new Date().getFullYear();
 const NEXT = YEAR + 1;
 const SNAPSHOT = { liveCount: 0, fresh30Count: 0, medianSalaryChf: null, medianSalary: null, featured: [], jobs: [], topEmployers: [] };
@@ -57,7 +58,10 @@ describe('copy of the reworked hubs', () => {
       expect(seo.h1).not.toBe(seo.title);
       expect(`${seo.title} ${seo.desc} ${seo.h1} ${seo.intro}`).not.toMatch(/undefined|NaN|ß/);
       if (count > 0) for (const text of [seo.title, seo.desc, seo.h1]) expect(text, where).toContain(`${count} `);
-      else expect(`${seo.title}${seo.desc}${seo.h1}`, where).not.toMatch(/(?<!\d)0 /);
+      else {
+        expect(`${seo.title}${seo.desc}${seo.h1}`, where).not.toMatch(/(?<!\d)0 /);
+        for (const text of [seo.desc, seo.h1]) expect(text, where).toContain(NO_ADS[locale]);
+      }
     }
   });
 

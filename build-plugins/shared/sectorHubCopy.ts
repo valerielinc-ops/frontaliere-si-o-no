@@ -49,7 +49,9 @@ interface CopyEntry {
 const LOCATION: Record<JobBoardLocale, string> = { it: 'Ticino', en: 'Ticino', de: 'Tessin', fr: 'Tessin' };
 
 /** Used in place of «26 offerte» while a hub has no ads. */
-const NO_COUNT: Record<JobBoardLocale, string> = { it: 'offerte', en: 'openings', de: 'Stellen', fr: 'offres' };
+const NO_COUNT: Record<JobBoardLocale, string> = {
+  it: 'nessuna offerta oggi', en: 'no openings today', de: 'heute keine Stellen', fr: 'aucune offre ouverte',
+};
 
 const FOR_YEAR: Record<JobBoardLocale, (year: number) => string> = {
   it: (year) => ` per il ${year}`,
