@@ -178,6 +178,7 @@ function buildSnapshotForId(
   jobs: readonly JobRecord[],
   matcher: NursingMatcher,
   now: number,
+  includeAllJobs: boolean,
 ): NursingJobsSnapshot {
   const matches: JobRecord[] = [];
   for (const job of jobs) {
@@ -216,17 +217,18 @@ function buildSnapshotForId(
   });
   const featured: NursingFeaturedJob[] = [];
   for (const job of sortedMatches) {
-    if (featured.length >= 3) break;
+    if (!includeAllJobs && featured.length >= 3) break;
     const f = toFeatured(job, now);
     if (f) featured.push(f);
   }
 
   return {
-    liveCount: matches.length,
+    liveCount: includeAllJobs ? featured.length : matches.length,
     fresh30Count: fresh30,
     medianSalaryChf: medianSalary,
     reportedSalary: reportedSalarySummary(matches),
-    featured,
+    featured: featured.slice(0, 3),
+    ...(includeAllJobs ? { jobs: featured } : {}),
     topEmployers,
   };
 }
@@ -252,7 +254,7 @@ export function aggregateNursingJobs(
   const jobs = liveInventory.filter((job) => resolveJobCanton(job as { canton?: string; location?: string }) === 'TI');
   const out = {} as Record<NursingLandingId, NursingJobsSnapshot>;
   for (const id of NURSING_LANDING_IDS) {
-    out[id] = buildSnapshotForId(jobs, NURSING_MATCHERS[id], now);
+    out[id] = buildSnapshotForId(jobs, NURSING_MATCHERS[id], now, id === 'healthcare-ticino');
   }
   _snapshotCache = out;
   _cacheRootDir = rootDir;
