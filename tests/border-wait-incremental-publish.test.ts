@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { BORDER_WAIT_LOCALES, BORDER_WAIT_ROUTES, buildArchivePath, buildOggiPath } from '../build-plugins/borderWaitData';
 import { generateBorderWaitPages, type BorderWaitCurrent } from '../build-plugins/borderWaitPagesPlugin';
+import { BORDER_READING_MAX_AGE_MS } from '../functions/src/borderWaitQuality.js';
 import { planTrafficPublication, renderTrafficPages } from '../scripts/publish-border-wait-html';
 import {
   BORDER_WAIT_EDGE_MANIFEST, borderWaitEdgeObjectPath, serveBorderWaitEdge,
@@ -93,9 +95,17 @@ describe('incremental border-wait HTML', () => {
     expect(await route(buildArchivePath('it', crossing, '2026-11'))).toBeNull();
     expect(await route('/traffico-gottardo/')).toBeNull();
     expect(fetchImpl).not.toHaveBeenCalled();
-    expect(await route(todayPaths[0], now.getTime() + 3 * 60 * 60_000)).toBeNull();
+    const expiresAt = Date.parse(snapshotAt) + BORDER_READING_MAX_AGE_MS;
+    expect(await route(todayPaths[0], expiresAt - 1)).not.toBeNull();
+    fetchImpl.mockClear();
+    expect(await route(todayPaths[0], expiresAt)).toBeNull();
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     fetchImpl.mockRejectedValueOnce(new Error('R2 timeout'));
     expect(await route(todayPaths[0])).toBeNull();
+  });
+
+  it('keeps the Worker loadable from the partial checkouts, which leave functions/ out', () => {
+    const source = readFileSync(new URL('../infra/cloudflare-worker/locale-router.js', import.meta.url), 'utf8');
+    expect(source).not.toMatch(/^\s*(?:import|export)\b[^;]*['"][^'"]*\/functions\//m);
   });
 });
