@@ -58,6 +58,10 @@ describe('classifica dei datori ticinesi', () => {
     expect(ad('Officina Prova')).not.toHaveProperty('description');
   });
 
+  it('ricava il nome dalla chiave quando l’annuncio non lo scrive', () => {
+    expect(rankTicinoEmployers([ad('', { companyKey: 'officina-prova' })])).toMatchObject([{ name: 'Officina Prova', ads: 1 }]);
+  });
+
   it('si ferma a trenta datori', () => {
     const many = Array.from({ length: 34 }, (_, index) => ad(`Ditta Prova ${String.fromCharCode(65 + index % 26)}${index}`));
     expect(rankTicinoEmployers(many)).toHaveLength(30);

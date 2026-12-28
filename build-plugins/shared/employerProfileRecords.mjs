@@ -153,7 +153,7 @@ export function cityLabel(job) {
   return raw || null;
 }
 
-function fallbackEmployerName(slug) {
+export function fallbackEmployerName(slug) {
   const words = String(slug || '').split(/[-_]+/u).filter(Boolean);
   if (words.length === 0) return String(slug || '');
   return words

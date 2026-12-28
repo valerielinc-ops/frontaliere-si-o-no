@@ -6,7 +6,7 @@ import { activeJobLivenessExclusionReason, selectLiveListingInventory } from '..
 import { isKnownSwissMunicipalityInCanton, swissCityFromLocationField } from '../../scripts/lib/target-swiss-locations.mjs';
 import { SECTION_LEGACY_TI_PATH } from './cantonSection';
 import { buildEmployerProfilePath } from './companyProfileSlug.mjs';
-import { cityLabel, groupJobsByEmployerSlug, topBy } from './employerProfileRecords.mjs';
+import { cityLabel, fallbackEmployerName, groupJobsByEmployerSlug, topBy } from './employerProfileRecords.mjs';
 import { escHtml } from './htmlEscape';
 import { DIVISION_LABELS, LSE_WAGES, lseSourceUrl, sectorMedians, type LseLocale } from './lseWages';
 
@@ -40,7 +40,7 @@ export function rankTicinoEmployers(ads: readonly TicinoEmployerAd[], limit = MA
   return [...groupJobsByEmployerSlug(selectLiveListingInventory(ads))]
     .map(([slug, group]) => ({
       slug,
-      name: topBy(group, (ad: TicinoEmployerAd) => ad.company, 1)[0].name,
+      name: topBy(group, (ad: TicinoEmployerAd) => ad.company, 1)[0]?.name ?? fallbackEmployerName(slug),
       ads: group.length,
       cities: topBy(group, ticinoPlace, 2).map((city: { name: string }) => city.name),
     }))
