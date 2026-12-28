@@ -1,7 +1,7 @@
 {
   "key": "privatklinik-wyss",
   "label": "Privatklinik Wyss",
-  "generatedAt": "2026-12-28T10:44:10.949Z",
+  "generatedAt": "2026-12-28T22:28:02.911Z",
   "total": 13,
   "discovered": null,
   "parsed": 14,
@@ -17,10 +17,10 @@
   "updatedCount": 11,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 19325,
-  "avgDurationMs": 19325,
+  "durationMs": 20908,
+  "avgDurationMs": 20908,
   "durationHistory": [
-    19325
+    20908
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -37,7 +37,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-psychologie/leitende-psychologin-leitender-psychologe-ambulatorium-w-m-d",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:59.619Z",
+      "crawledAt": "2026-12-28T22:27:50.036Z",
       "addressLocality": "Ambulante Dienste Biel",
       "postalCode": "2502",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "addressRegion": "BE",
       "streetAddress": "Ambulante Dienste Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:43:59.619Z",
+      "validThrough": "2027-01-27T22:27:50.036Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-medizin/oberaerztin-oberarzt-w-m-d-2",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:58.741Z",
+      "crawledAt": "2026-12-28T22:27:49.163Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -126,7 +126,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:43:58.741Z",
+      "validThrough": "2027-01-27T22:27:49.163Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -149,7 +149,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-medizin/oberaerztin-oberarzt-ambulante-dienste-bern-m-w-d",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:58.296Z",
+      "crawledAt": "2026-12-28T22:27:48.724Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -189,7 +189,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:43:58.296Z",
+      "validThrough": "2027-01-27T22:27:48.724Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -212,7 +212,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-medizin/leitende-aerztin-leitender-arzt-psychiatrie-und-psychotherapie-w-m-d-1",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:57.855Z",
+      "crawledAt": "2026-12-28T22:27:48.285Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -252,7 +252,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:43:57.855Z",
+      "validThrough": "2027-01-27T22:27:48.285Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -275,7 +275,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-pflege-1/zusatz-modul-b-zmb-in-der-psychiatrischen-pflege",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:57.421Z",
+      "crawledAt": "2026-12-28T22:27:47.842Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -315,7 +315,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:43:57.421Z",
+      "validThrough": "2027-01-27T22:27:47.842Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -338,7 +338,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-pflege-1/try-and-hire-deine-flexible-anstellungsloesung",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:56.519Z",
+      "crawledAt": "2026-12-28T22:27:46.939Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -378,7 +378,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:43:56.519Z",
+      "validThrough": "2027-01-27T22:27:46.939Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -401,7 +401,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-pflege-1/fachfrau-fachmann-gesundheit-efz-w-m-d",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:56.083Z",
+      "crawledAt": "2026-12-28T22:27:46.500Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -441,7 +441,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T10:43:56.083Z",
+      "validThrough": "2027-03-07T22:27:46.500Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -464,7 +464,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-pflege-1/dipl-pflegefachperson-hf-fh-fuer-die-privatabteilung-w-m-d-1-1",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:55.635Z",
+      "crawledAt": "2026-12-28T22:27:46.061Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -504,7 +504,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:43:55.635Z",
+      "validThrough": "2027-01-27T22:27:46.061Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -527,7 +527,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-pflege-1/abteilungsleiter-in-pflege-w-m-d-fuer-die-privatabteilung",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:55.189Z",
+      "crawledAt": "2026-12-28T22:27:45.603Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -567,7 +567,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:43:55.189Z",
+      "validThrough": "2027-01-27T22:27:45.603Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -590,7 +590,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-pflege-1/abteilungsleiter-in-pflege-w-m-d-fuer-unsere-akutabteilung",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:54.742Z",
+      "crawledAt": "2026-12-28T22:27:45.160Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -630,7 +630,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T10:43:54.742Z",
+      "validThrough": "2027-03-02T22:27:45.160Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -653,7 +653,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-pflege-1/stellvertretende-r-abteilungsleiter-in-pflege-w-m-d-fuer-unsere-akutabteilung",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:54.302Z",
+      "crawledAt": "2026-12-28T22:27:44.715Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -693,7 +693,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T10:43:54.302Z",
+      "validThrough": "2027-03-07T22:27:44.715Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -719,7 +719,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/ausbildung-praktika/praktikant-in-psychologie-m-w-d-1",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:44:00.059Z",
+      "crawledAt": "2026-12-28T22:27:50.473Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -759,13 +759,13 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T10:44:00.059Z",
+      "validThrough": "2027-02-15T22:27:50.473Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 87,
+      "_qualityScore": 89,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 23,
         "completeness": 23
       }
     },
@@ -782,7 +782,7 @@
       "url": "https://www.privatklinik-wyss.ch/jobs-und-karriere/stellen/fachbereich-pflege-1/dipl-pflegefachperson-hf-fh-w-m-d-auf-der-akutabteilung-1",
       "source": "Privatklinik Wyss Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:43:56.965Z",
+      "crawledAt": "2026-12-28T22:27:47.396Z",
       "addressLocality": "Münchenbuchsee",
       "postalCode": "3053",
       "addressCountry": "CH",
@@ -822,7 +822,7 @@
       },
       "streetAddress": "Fellenbergstrasse 34",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:43:56.965Z",
+      "validThrough": "2027-01-27T22:27:47.396Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -833,5 +833,5 @@
       }
     }
   ],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }

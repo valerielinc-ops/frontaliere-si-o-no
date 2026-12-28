@@ -41,6 +41,8 @@ const FIXTURE = [
 ];
 
 async function emit(root: string, events = FIXTURE) {
+  fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'data', 'swiss-stops.json'), '{"stops":[]}');
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
   fixtures.events = events.map((ev) => ({ ...ev }));
   reset();

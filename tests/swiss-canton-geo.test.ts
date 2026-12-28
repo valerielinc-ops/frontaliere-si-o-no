@@ -99,9 +99,12 @@ describe('attachCantonFromGeo (assembler stage)', () => {
       { id: 'c', canton: 'ZH', geo: { lat: 47.201496, lng: 8.780915 } },
       { id: 'd', canton: '' },
       { id: 'e', canton: '', geo: { lat: 47.1382, lng: 9.5227 } },
+      // No field at all, with and without a point outside Switzerland: still ''.
+      { id: 'f' },
+      { id: 'g', geo: { lat: 46.2558, lng: 6.1081 } },
     ];
     expect(attachCantonFromGeo(events)).toBe(2);
-    expect(events.map((e) => e.canton)).toEqual(['UR', 'GL', 'ZH', '', '']);
+    expect(events.map((e) => e.canton)).toEqual(['UR', 'GL', 'ZH', '', '', '', '']);
     expect(events.every((e) => !('comune' in e))).toBe(true);
   });
 

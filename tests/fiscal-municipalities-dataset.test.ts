@@ -28,6 +28,8 @@ import {
   RENT_MAX_VALUE_COHORT,
   RENT_MIN_DISTINCT_VALUES,
 } from '../scripts/build-fiscal-municipalities.mjs';
+import { buildMunicipality } from '../scripts/geocode-municipalities.mjs';
+import { distanceToSwissBorderKm } from '../scripts/lib/swiss-canton-geo.mjs';
 import {
   assertPlausibleDistribution,
   assertDistinctValueFloor,
@@ -45,6 +47,48 @@ const all = parseMunicipalities(tsSource);
 const dataset = buildDataset(all);
 const corridorRecords = [...dataset.aboveFloor, ...dataset.belowFloor];
 const PLACEHOLDER_POPULATION = 2000;
+
+describe('municipality border distances (#23915)', () => {
+  it('recomputes a stored distance while retaining curated data', () => {
+    const coords = { lat: 45.9257, lng: 8.5528 };
+    const existing = {
+      ...coords, distanceKm: 999, irpefAddizionale: 0.7,
+      avgRentMonthly: 500, population: 30000, fascia: '1A',
+    };
+    const entry = { name: 'Verbania', province: 'VB', hasFascia1: true, hasFascia1A: true };
+    expect(buildMunicipality(entry, coords, existing)).toMatchObject({
+      ...existing, distanceKm: 19,
+    });
+  });
+
+  it('matches the swisstopo geometry for every published municipality', () => {
+    expect(all).toHaveLength(518);
+    for (const m of all) {
+      const distance = distanceToSwissBorderKm(m);
+      expect(distance).not.toBeNull();
+      expect(m.distanceKm, m.name).toBe(Math.round(distance as number));
+    }
+  });
+
+  it('keeps Stresa at its original slug in the below-floor dataset', () => {
+    expect(dataset.aboveFloor.some((m) => m.slug === 'stresa')).toBe(false);
+    expect(dataset.belowFloor.find((m) => m.slug === 'stresa')).toMatchObject({
+      name: 'Stresa', population: 5000, distanceKm: 23,
+    });
+  });
+
+  it('does not admit a comune over 20 km when rounded display distance is 20', () => {
+    const meda = all.find((m) => m.name === 'Meda');
+    expect(meda).toBeDefined();
+    if (!meda) return;
+
+    const unroundedDistance = distanceToSwissBorderKm(meda);
+    expect(unroundedDistance).not.toBeNull();
+    expect(unroundedDistance as number).toBeGreaterThan(MAX_DISTANCE_KM);
+    expect(meda.distanceKm).toBe(MAX_DISTANCE_KM);
+    expect(dataset.belowFloor.some((m) => m.slug === 'meda')).toBe(true);
+  });
+});
 
 describe('data/municipalities.ts — no unreplaced population placeholder (issue #4922)', () => {
   it('parses the full 518-comune dataset (no silent drop)', () => {
@@ -126,14 +170,22 @@ describe('fiscal-municipalities floor classification stays correct after the pop
     expect(MAX_DISTANCE_KM).toBe(20);
     for (const m of dataset.aboveFloor) {
       expect(m.population, `above-floor population for "${m.name}"`).toBeGreaterThanOrEqual(MIN_POPULATION);
-      expect(m.distanceKm, `above-floor distanceKm for "${m.name}"`).toBeLessThanOrEqual(MAX_DISTANCE_KM);
+      const unroundedDistance = distanceToSwissBorderKm(m);
+      expect(unroundedDistance, `above-floor border distance for "${m.name}"`).not.toBeNull();
+      expect(
+        unroundedDistance as number,
+        `above-floor border distance for "${m.name}"`,
+      ).toBeLessThanOrEqual(MAX_DISTANCE_KM);
       expect(CORRIDOR_PROVINCES).toContain(m.province);
     }
   });
 
   it('every below-floor record actually fails at least one leg of the floor', () => {
     for (const m of dataset.belowFloor) {
-      const passesFloor = m.population >= MIN_POPULATION && m.distanceKm <= MAX_DISTANCE_KM;
+      const unroundedDistance = distanceToSwissBorderKm(m);
+      expect(unroundedDistance, `below-floor border distance for "${m.name}"`).not.toBeNull();
+      const passesFloor =
+        m.population >= MIN_POPULATION && (unroundedDistance as number) <= MAX_DISTANCE_KM;
       expect(passesFloor, `below-floor "${m.name}" unexpectedly satisfies the floor`).toBe(false);
     }
   });

@@ -43,7 +43,7 @@ const CHECKLIST_STEPS: ChecklistStep[] = [
  estimatedDays: '2-4 settimane',
  substeps: ['permit_g_sub1', 'permit_g_sub2', 'permit_g_sub3', 'permit_g_sub4'],
  links: [
- { label: 'SEM - Permessi', url: 'https://www.sem.admin.ch/sem/it/home/themen/arbeit.html' },
+ { label: 'SEM - Permessi', url: 'https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri' },
  ],
  },
  {

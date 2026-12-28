@@ -115,6 +115,7 @@ describe('weekly-employers BFS reachability — top hub + city + leaves + cross-
     const minimalStats = {
       city: 'lugano' as const,
       activeJobsCount: 10,
+      employersCount: 0,
       topCompanies: [],
       newcomers: [],
       topRoles: [],

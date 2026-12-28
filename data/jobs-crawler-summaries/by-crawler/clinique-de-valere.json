@@ -1,7 +1,7 @@
 {
   "key": "clinique-de-valere",
   "label": "Clinique de Valère",
-  "generatedAt": "2026-12-28T10:45:04.096Z",
+  "generatedAt": "2026-12-28T22:57:29.150Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 95746,
-  "avgDurationMs": 95746,
+  "durationMs": 85658,
+  "avgDurationMs": 85658,
   "durationHistory": [
-    95746
+    85658
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,7 +40,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165081403-infirmier-ere-en-chirurgie-80-100-",
       "source": "Clinique de Valère Dedicated Parser (SMN public board CDV)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T10:44:51.685Z",
+      "crawledAt": "2026-12-28T22:57:16.543Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T10:44:51.685Z",
+      "validThrough": "2027-03-03T22:57:16.543Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000166417679-technicien-ne-en-radiologie-medicale-80-100-",
       "source": "Clinique de Valère Dedicated Parser (SMN public board CDV)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T10:44:51.683Z",
+      "crawledAt": "2026-12-28T22:57:16.542Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -107,7 +107,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:44:51.683Z",
+      "validThrough": "2027-03-10T22:57:16.542Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -118,5 +118,5 @@
       }
     }
   ],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }

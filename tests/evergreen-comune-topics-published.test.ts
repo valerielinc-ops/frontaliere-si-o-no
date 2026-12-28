@@ -33,7 +33,7 @@ describe('published evergreen comune topics', () => {
     // Keep in step with readPublishedComuneTopics() in
     // scripts/lib/evergreen-topic-generator.mjs and with the writer's refusal
     // in scripts/build-evergreen-comune-topics.mjs. The shared floor rejects
-    // the old 437-topic asset while allowing small drift below the current 466.
+    // the old 437-topic asset while allowing modest drift above the shared floor.
     expect(published.topics.length).toBeGreaterThanOrEqual(MIN_PUBLISHED_COMUNE_TOPICS);
     for (const t of published.topics) {
       expect(typeof t.keyword).toBe('string');

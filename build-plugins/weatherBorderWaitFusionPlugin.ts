@@ -44,7 +44,7 @@ export function weatherBorderWaitFusionPlugin(rootDir: string): Plugin {
         console.warn('[weather-border-wait-fusion] dist/ missing, skipping');
         return;
       }
-      const snapshot = loadSnapshot(rootDir);
+      const snapshot = loadBorderWaitWeatherSnapshot(rootDir);
       let updated = 0;
       let skipped = 0;
       for (const locale of LOCALES) {
@@ -57,8 +57,7 @@ export function weatherBorderWaitFusionPlugin(rootDir: string): Plugin {
           }
           try {
             const original = readFileSync(fileFull, 'utf-8');
-            const sectionHtml = renderWeatherSection(locale, valico, snapshot);
-            const injected = injectBeforeMainClose(original, sectionHtml);
+            const injected = fuseBorderWaitWeather(path, original, snapshot);
             if (injected !== original) {
               writeFileSync(fileFull, injected, 'utf-8');
               updated += 1;
@@ -74,7 +73,7 @@ export function weatherBorderWaitFusionPlugin(rootDir: string): Plugin {
   };
 }
 
-function loadSnapshot(rootDir: string): WeatherSnapshot | null {
+export function loadBorderWaitWeatherSnapshot(rootDir: string): WeatherSnapshot | null {
   const path = resolve(rootDir, 'data/weather-snapshot.json');
   if (!existsSync(path)) return null;
   try {
@@ -90,6 +89,20 @@ function loadSnapshot(rootDir: string): WeatherSnapshot | null {
     console.warn(`[weather-border-wait-fusion] snapshot read failed: ${(e as Error).message}`);
     return null;
   }
+}
+
+const WEATHER_BY_PATH = new Map(
+  LOCALES.flatMap((locale) => WEATHER_VALICHI.map((valico) => [
+    buildOggiPath(locale as BorderWaitLocale, valico.slug as BorderCrossingSlug),
+    { locale, valico },
+  ] as const)),
+);
+
+/** Apply the same weather section to full-build and incrementally rendered HTML. */
+export function fuseBorderWaitWeather(pathname: string, html: string, snapshot: WeatherSnapshot | null): string {
+  const target = WEATHER_BY_PATH.get(pathname);
+  if (!target || process.env.SKIP_WEATHER === '1') return html;
+  return injectBeforeMainClose(html, renderWeatherSection(target.locale, target.valico, snapshot));
 }
 
 function renderWeatherSection(locale: Locale, valico: WeatherValico, snapshot: WeatherSnapshot | null): string {

@@ -1,7 +1,7 @@
 {
   "key": "moncucco",
   "label": "Gruppo Ospedaliero Moncucco",
-  "generatedAt": "2026-12-28T10:43:04.028Z",
+  "generatedAt": "2026-12-28T22:55:32.124Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -13,16 +13,19 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3553,
-  "avgDurationMs": 3553,
+  "unchangedCount": 2,
+  "durationMs": 3275,
+  "avgDurationMs": 3275,
   "durationHistory": [
-    3553
+    3275
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "moncucco-def4c5041a59",
       "slug": "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco",
@@ -50,8 +53,8 @@
       "applyUrl": "https://www.moncucco.ch/specialista_diagnostica_neurofisiologica_tecnico_neurofisiopatologia2.php5",
       "source": "Gruppo Ospedaliero Moncucco Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T10:43:00.761Z",
-      "needsRetranslation": true,
+      "crawledAt": "2026-12-28T22:55:29.079Z",
+      "firstSeenAt": "2026-12-28T10:43:00.761Z",
       "salaryMin": 69500,
       "salaryMax": 99000,
       "currency": "CHF",
@@ -69,21 +72,16 @@
       },
       "streetAddress": "Via Soldino 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-28T10:43:00.761Z",
+      "validThrough": "2027-03-28T22:55:29.079Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:43:00.761Z",
-      "_qualityScore": 91,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "moncucco-854bd9676f35",
       "slug": "medici-di-pronto-soccorso-interessati-a-completare-la-formazione-in-medicina-d-emergenza-e",
@@ -111,7 +109,7 @@
       "applyUrl": "https://www.moncucco.ch/medici_pronto_soccorso_interessati_completare_formazione_medicina_demergenza_urgenza_intraospedaliera.php5",
       "source": "Gruppo Ospedaliero Moncucco Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-28T10:43:00.618Z",
+      "crawledAt": "2026-12-28T22:55:28.941Z",
       "firstSeenAt": "2026-10-19T21:14:20.071Z",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -130,7 +128,7 @@
       },
       "streetAddress": "Via Soldino 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:43:00.618Z",
+      "validThrough": "2027-01-27T22:55:28.941Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -141,5 +139,5 @@
       }
     }
   ],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }

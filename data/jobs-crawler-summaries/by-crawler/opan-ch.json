@@ -1,7 +1,7 @@
 {
   "key": "opan-ch",
   "label": "OPAN concept SA",
-  "generatedAt": "2026-12-28T11:05:06.691Z",
+  "generatedAt": "2026-12-28T23:02:36.230Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -58,10 +58,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 16668,
-  "avgDurationMs": 16668,
+  "durationMs": 18273,
+  "avgDurationMs": 18273,
   "durationHistory": [
-    16668
+    18273
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -79,7 +79,7 @@
       "url": "https://opan.ch/job/ingenieure-seniore-pour-mission-de-bamo-pour-les-projets-dinfrastructures-6",
       "source": "OPAN concept SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T11:04:57.644Z",
+      "crawledAt": "2026-12-28T23:02:25.421Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -102,7 +102,7 @@
       "salaryMax": 174500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T11:04:57.644Z",
+      "validThrough": "2027-01-27T23:02:25.421Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -124,7 +124,7 @@
       "url": "https://opan.ch/job/dessinateur%c2%b7trice-en-genie-civil",
       "source": "OPAN concept SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-28T11:04:57.642Z",
+      "crawledAt": "2026-12-28T23:02:25.419Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -147,7 +147,7 @@
       "salaryMax": 100000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:04:57.642Z",
+      "validThrough": "2027-03-03T23:02:25.419Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -158,5 +158,5 @@
       }
     }
   ],
-  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+  "codeCommit": "26a94b1e02636ab271278af90ea05b8e07342a59"
 }

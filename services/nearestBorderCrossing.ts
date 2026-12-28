@@ -1,4 +1,4 @@
-import { borderCrossings, type BorderCrossing } from '@/data/borderCrossings';
+import { borderCrossings, isAcrossLakeMaggiore, type BorderCrossing } from '../data/borderCrossings';
 import { haversineKm } from '../scripts/lib/haversine.mjs';
 
 export interface NearestOpenCrossing {
@@ -19,8 +19,9 @@ export const OPEN_BORDER_CROSSINGS: readonly BorderCrossing[] = borderCrossings.
  * distance. A strict `<` preserves the first crossing on an exact tie, which
  * matches the previous stable-sort implementation while avoiding its full sort.
  */
-export function nearestOpenCrossing(lat: number, lng: number): NearestOpenCrossing {
+export function nearestOpenCrossing(lat: number, lng: number, province: string): NearestOpenCrossing {
   const nearest = OPEN_BORDER_CROSSINGS.reduce<NearestOpenCrossing | null>((best, crossing) => {
+    if (isAcrossLakeMaggiore(province, crossing.province)) return best;
     const distanceKm = haversineKm(lat, lng, crossing.lat, crossing.lng);
     return !best || distanceKm < best.distanceKm ? { crossing, distanceKm } : best;
   }, null);

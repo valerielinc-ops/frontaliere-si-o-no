@@ -150,6 +150,16 @@ import { LIECHTENSTEIN_ABOVE_FLOOR, LIECHTENSTEIN_BELOW_FLOOR } from './liechten
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from './shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from './shared/eventDetailNoindexTargetMarker.mjs';
 import { EVENT_SLUG_MIGRATION_BRIDGE_MARKER } from './shared/eventSlugMigrationMarker.mjs';
+import {
+  buildEventFactIndex,
+  buildEventFactMetaDescription,
+  countEventFacts,
+  eventFacts,
+  renderEventFacts,
+  type EventFactEvent,
+  type EventFactIndex,
+} from './shared/eventFacts';
+import { buildSwissStopIndex, eventArrival, renderEventArrival, type SwissStopIndex } from './shared/eventArrival';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 type EventEntity = { '@type'?: string; name: string; url?: string };
@@ -562,9 +572,26 @@ function localizedDescription(event: SiteEvent, locale: Locale): string | undefi
   if (event.descriptionRewriteValidated !== true) return undefined;
   for (const candidate of [event.descriptionByLocale?.[locale], event.description]) {
     const description = cleanRenderableEventText(candidate);
-    if (description && isDescriptionSupportedByEventFacts(description, event)) return description;
+    if (description && !isMinimalRewriteDescription(description) && isDescriptionSupportedByEventFacts(description, event)) return description;
   }
   return undefined;
+}
+
+function publicEventPeople(event: SiteEvent, title: string, venue: string): {
+  sourceUrl: string;
+  organizer: unknown;
+  performer: unknown;
+} {
+  const sourceUrl = eventSourceUrl(event.url, event);
+  const eventSource = eventSourceRecord(event.sourceKey);
+  const peopleCanton = (event.canton || UNRESOLVED_CANTON_KEY).toUpperCase();
+  const eventWithPeople = withoutPlaceholderEventPeople({ ...event, title, venue }, eventSource,
+    LOCALES.map((language) => cantonDisplayLabel(peopleCanton, language))) as SiteEvent;
+  return {
+    sourceUrl,
+    organizer: normalizeEventPeople(eventWithPeople.organizer, sourceUrl, event.url),
+    performer: normalizeEventPeople(eventWithPeople.performer, sourceUrl, event.url),
+  };
 }
 
 const REPLACEMENT_CHARACTER = '\uFFFD';
@@ -582,11 +609,22 @@ function eventVenue(event: SiteEvent): string {
     || cleanRenderableEventText(event.address?.locality);
 }
 
+function eventPracticalAddress(event: SiteEvent): string {
+  const venue = cleanRenderableEventText(event.venue);
+  const street = cleanRenderableEventText(event.address?.street);
+  const postalCode = cleanRenderableEventText(event.address?.postalCode);
+  const locality = cleanRenderableEventText(event.address?.locality) || cleanRenderableEventText(event.comune) || cleanRenderableEventText(event.placeName);
+  const distinctVenue = venue && normalizeText(venue) !== normalizeText(locality) ? venue : '';
+  const postalLocality = [postalCode, locality].filter(Boolean).join(' ');
+  return [distinctVenue, street, postalLocality].filter(Boolean).join(', ');
+}
+
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'] as const;
 const SWISS_CANTON_CODES: ReadonlySet<string> = new Set(CANTON_CODES);
 const LIECHTENSTEIN_LOCALITIES: ReadonlySet<string> = new Set(
   [...LIECHTENSTEIN_ABOVE_FLOOR, ...LIECHTENSTEIN_BELOW_FLOOR].map(({ name }) => normalizeText(name)),
 );
+const EVENT_DETAIL_TEXT_CHANGED_AT = '2026-12-28';
 const EVENT_SITEMAP_STEM = 'sitemap-eventi';
 const BORDER_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'VS']);
 const HISTORICAL_SITEMAP_NAME = 'sitemap-eventi-storici.xml';
@@ -1511,6 +1549,25 @@ const detailCategoryKey = (category: string) => normalizeText(category).replace(
 const DETAIL_CATEGORY_KEYS = new Map(Object.entries(DETAIL_CATEGORY_GROUPS).flatMap(([key, labels]) =>
   labels.map((label) => [detailCategoryKey(label), key] as const)));
 
+function isGenericDetailCategory(category: string | undefined): boolean {
+  const normalizedCategory = normalizeCategoryKey(category)
+    ?? DETAIL_CATEGORY_KEYS.get(detailCategoryKey(category ?? ''));
+  return !category?.trim() || normalizedCategory === 'altro'
+    || ['altri eventi', 'eventi', 'events'].includes(normalizeText(category));
+}
+
+function meaningfulDetailCategory(category: string | undefined, locale: Locale): string {
+  if (!category?.trim() || isGenericDetailCategory(category)) return '';
+  const normalizedCategory = normalizeCategoryKey(category)
+    ?? DETAIL_CATEGORY_KEYS.get(detailCategoryKey(category));
+  return normalizedCategory ? CATEGORY_LABEL[normalizedCategory][locale]
+    : locale === 'it' ? category.trim() : '';
+}
+
+export function hasMeaningfulDetailCategoryInEveryLocale(category: string | undefined): boolean {
+  return LOCALES.every((locale) => !!meaningfulDetailCategory(category, locale));
+}
+
 type CategoryTone = 'accent' | 'info' | 'success' | 'warning' | 'neutral';
 
 /** Emoji + color tone per category — decorative only, drives the card media
@@ -1911,13 +1968,7 @@ export function eventLd(
   const addressCountry = e7Future
     ? cantonCode ? 'CH' : LIECHTENSTEIN_LOCALITIES.has(normalizeText(locality)) ? 'LI' : undefined
     : 'CH';
-  const sourceUrl = eventSourceUrl(event.url, event);
-  const eventSource = eventSourceRecord(event.sourceKey);
-  const peopleCanton = (event.canton || UNRESOLVED_CANTON_KEY).toUpperCase();
-  const eventWithPeople = withoutPlaceholderEventPeople({ ...event, title, venue: venueName }, eventSource,
-    LOCALES.map((language) => cantonDisplayLabel(peopleCanton, language))) as SiteEvent;
-  const organizer = normalizeEventPeople(eventWithPeople.organizer, sourceUrl, event.url);
-  const performer = normalizeEventPeople(eventWithPeople.performer, sourceUrl, event.url);
+  const { sourceUrl, organizer, performer } = publicEventPeople(event, title, venueName);
   const eventImage = mirroredEventImageObject(event) ?? catalogImageObjectLd(event.category, locale);
   const confidentPrice = hasConfidentPrice(event.price);
   const confidentlyFree = confidentPrice && (
@@ -4661,6 +4712,9 @@ export function relatedEvents(events: SiteEvent[], position: number): SiteEvent[
 export function renderEventDetailPage(params: {
   locale: Locale;
   event: SiteEvent;
+  eventFactIndex?: EventFactIndex;
+  /** Only for events still to come: nobody travels to a past one. */
+  swissStops?: SwissStopIndex;
   comune: string;
   eventSlug: string;
   sameComuneEvents: SiteEvent[];
@@ -4683,6 +4737,8 @@ export function renderEventDetailPage(params: {
   const {
     locale,
     event,
+    eventFactIndex,
+    swissStops,
     comune,
     eventSlug,
     sameComuneEvents,
@@ -4735,13 +4791,9 @@ export function renderEventDetailPage(params: {
   const dateToken = eventDateToken(event.startDate, event.endDate, locale);
   const heading = eventDetailHeading(title, dateToken, displayComune);
   const time = event.startTime ? ` · ${esc(event.startTime)}` : '';
-  const normalizedCategory = normalizeCategoryKey(event.category)
-    ?? DETAIL_CATEGORY_KEYS.get(detailCategoryKey(event.category ?? ''));
-  const generic = !event.category?.trim() || normalizedCategory === 'altro'
-    || ['altri eventi', 'eventi', 'events'].includes(normalizeText(event.category));
-  const meaningfulCategory = generic ? '' : normalizedCategory ? CATEGORY_LABEL[normalizedCategory][locale]
-    : locale === 'it' ? event.category!.trim() : '';
-  const visibleCategory = meaningfulCategory || (generic ? CATEGORY_LABEL.altro[locale] : '');
+  const meaningfulCategory = meaningfulDetailCategory(event.category, locale);
+  const visibleCategory = meaningfulCategory
+    || (isGenericDetailCategory(event.category) ? CATEGORY_LABEL.altro[locale] : '');
   const detailText = canton === 'TI' ? undefined
     : nonTicinoDetailText(locale, title, when, event.startTime ? ` · ${event.startTime}` : '', place, locationPhrase, meaningfulCategory);
   const faqA1 = detailText?.faq ?? dc.faqA1(displayComune, when);
@@ -4749,6 +4801,11 @@ export function renderEventDetailPage(params: {
   const others = relatedEvents(related, isPast ? -1 : relatedPosition ?? related.findIndex((candidate) => candidate.id === event.id));
   const map = osmLink(event, routeLabel);
   const description = localizedDescription(event, locale);
+  const facts = eventFactIndex
+    ? eventFacts(event, eventFactIndex, { locale, detailHref: (candidate) => detailHref({ id: candidate.id } as SiteEvent) })
+    : [];
+  const factsHtml = renderEventFacts(facts, locale, displayComune);
+  const practicalAddress = eventPracticalAddress(event);
   const visual = categoryVisual(event.category);
   // `imageUrl` only ever holds a mirrored site-relative path from the image
   // allowlist — see the same guard in `renderEventCard`/`mirroredEventImageObject`.
@@ -4808,13 +4865,15 @@ export function renderEventDetailPage(params: {
     <section class="ev-copy">
       <h2 class="ev-h2b">${esc(dc.aboutTitle)}</h2>
       <p class="ev-lede">${esc(detailText?.about ?? dc.about(title, displayComune, `${when}${event.startTime ? ` (${event.startTime})` : ''}`, meaningfulCategory, venue))}</p>
-      ${description ? `<h3 class="ev-h3">${esc(dc.descriptionTitle)}</h3><p class="ev-p">${esc(description)}</p>` : ''}
+    ${factsHtml}
     </section>
 
     ${inlineAdMarker}
 
     <section class="ev-panel">
       <h2 class="ev-h2">${esc(dc.practicalTitle)}</h2>
+      ${practicalAddress ? `<p class="ev-p-sm3">${esc(practicalAddress)}</p>` : ''}
+      ${swissStops ? renderEventArrival(eventArrival(event, swissStops), locale) : ''}
       <p class="ev-p-sm3">${esc(detailText?.practical ?? dc.practical(displayComune))}</p>
     </section>
 
@@ -4897,7 +4956,18 @@ export function renderEventDetailPage(params: {
     includeTwitterCard: true,
     locale,
     title: dc.metaTitle(title, routeLabel, dateToken, metaTitleDisambiguator),
-    description: detailText?.metaDesc ?? dc.metaDesc(title, displayComune, when),
+    description: eventFactIndex
+      ? buildEventFactMetaDescription({
+        locale,
+        title,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        comune: displayComune,
+        place: [place, displayComune].filter(Boolean).join(', '),
+        description,
+        fallback: detailText?.metaDesc ?? dc.metaDesc(title, displayComune, when),
+      }, facts)
+      : detailText?.metaDesc ?? dc.metaDesc(title, displayComune, when),
     canonicalUrl,
     hreflangHtml: buildEventAlternates(canton, comune, eventSlug),
     robots: indexable && demandIndexable ? 'index,follow' : 'noindex,follow',
@@ -5850,6 +5920,52 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
         log: (msg: string) => console.log(`\x1b[36m[events-pages]\x1b[0m ${msg}`),
       }) as SiteEvent[];
       const { all, pastEvents } = partitionEventsForBuild(dataset.events as SiteEvent[], ephemeralEvents, dateStamp);
+      const eventFactIndex = buildEventFactIndex(
+        all,
+        pastEvents,
+        (record) => {
+          const event = record as SiteEvent;
+          return publicEventPeople(event, localizedTitle(event, 'it'), eventVenue(event)).organizer;
+        },
+      );
+      const swissStops = buildSwissStopIndex(
+        JSON.parse(fs.readFileSync(path.join(rootDir, 'data/swiss-stops.json'), 'utf-8')).stops,
+      );
+      const eventFactCounts = new Map<string, number>();
+      const factCountsBySource = new Map<string, { descriptive: number; total: number }>();
+      const factChangedEventIds = new Set<string>();
+      for (const events of [all, pastEvents]) {
+        for (const event of events) {
+          const arrival = events === all ? eventArrival(event, swissStops) : {};
+          const generatedFactCount = eventFacts(event, eventFactIndex).length + Object.keys(arrival).length;
+          const factCount = countEventFacts(event, eventFactIndex, {
+            generatedFactCount,
+            meaningfulCategory: hasMeaningfulDetailCategoryInEveryLocale(event.category),
+          });
+          eventFactCounts.set(event.id, factCount);
+          if (events === all && generatedFactCount > 0) factChangedEventIds.add(event.id);
+          const sourceKey = event.sourceKey || 'unknown';
+          const counts = factCountsBySource.get(sourceKey) ?? { descriptive: 0, total: 0 };
+          counts.total += 1;
+          if (factCount >= 5) counts.descriptive += 1;
+          factCountsBySource.set(sourceKey, counts);
+        }
+      }
+      const localePageCount = LOCALES.filter((locale) => shouldEmitLocale(locale)).length;
+      const factPageTotal = [...factCountsBySource.values()].reduce((sum, counts) => sum + counts.total, 0) * localePageCount;
+      const factPageDescriptive = [...factCountsBySource.values()].reduce((sum, counts) => sum + counts.descriptive, 0) * localePageCount;
+      const factSourceCounts = [...factCountsBySource.entries()]
+        .sort(([left], [right]) => left.localeCompare(right))
+        .map(([source, counts]) => `${source} ${counts.descriptive * localePageCount}/${counts.total * localePageCount}`)
+        .join(', ');
+      console.log(`\x1b[36m[events-seo]\x1b[0m pagine descrittive: ${factPageDescriptive}/${factPageTotal} (>=5 fatti); per fonte: ${factSourceCounts || 'nessuna'}`);
+
+      const factChangedAt = (event: SiteEvent): string | undefined => {
+        if (!factChangedEventIds.has(event.id)) return event.contentChangedAt;
+        return /^\d{4}-\d{2}-\d{2}$/.test(event.contentChangedAt ?? '') && event.contentChangedAt! > EVENT_DETAIL_TEXT_CHANGED_AT
+          ? event.contentChangedAt
+          : EVENT_DETAIL_TEXT_CHANGED_AT;
+      };
       const pastEventsByCanton = new Map<string, SiteEvent[]>();
       const pastComuniByCanton = new Map<string, Set<string>>();
       for (const ev of pastEvents) {
@@ -5907,7 +6023,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const demandIndexable = (entry: EventDetailKey, isPast: boolean) =>
         (isPast || !testKeys.has(eventDetailKey(entry))) && gate(entry, isPast);
       const recordDetailSlug = (event: SiteEvent, canton: string, comune: string, slug: string) => {
-        const entry = { canton, comune, slug, imageUrl: event.imageUrl, contentChangedAt: event.contentChangedAt };
+        const entry = { canton, comune, slug, imageUrl: event.imageUrl, contentChangedAt: factChangedAt(event) };
         detailSlugs.set(event.id, entry);
         if (!BORDER_EVENT_CANTONS.has(canton) && isSourceTestRecord(event.title)) {
           testKeys.add(eventDetailKey(entry));
@@ -6160,6 +6276,8 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
               const rendered = await emit(() => renderEventDetailPage({
                 locale,
                 event: ev,
+                eventFactIndex,
+                swissStops,
                 comune,
                 eventSlug,
                 sameComuneEvents: relatedByComune.get(comune)!,
@@ -6197,6 +6315,8 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
               const rendered = await emit(() => renderEventDetailPage({
                 locale,
                 event: ev,
+                eventFactIndex,
+                swissStops,
                 comune: OTHER_EVENTS_COMUNE_KEY,
                 eventSlug,
                 sameComuneEvents: relatedByComune.get(OTHER_EVENTS_COMUNE_KEY)!,
@@ -6311,6 +6431,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
               const rendered = await emit(() => renderEventDetailPage({
                 locale,
                 event: ev,
+                eventFactIndex,
                 comune,
                 eventSlug,
                 sameComuneEvents: relatedByCanton.get(canton)?.get(comune) ?? [],
