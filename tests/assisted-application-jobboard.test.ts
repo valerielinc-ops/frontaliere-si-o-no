@@ -280,8 +280,8 @@ describe('assisted application JobBoard handoff', () => {
     expect(warm).toContain("preloadSumUpPaymentWidget('sumup')");
     expect(warm).not.toContain('createAssistedApplicationCheckout(');
     expect(warm).toContain('requestIdleCallback');
-    // An official notice has no paid checkout to warm (#23859): the handlers are
-    // the same on every Candidati button, switched off only for that case.
+    // An official notice has no paid checkout to warm (#23859): the main apply
+    // buttons drop the handlers, and isExternalApplicationJob stops the warm-up.
     const unlessNotice = String.raw`\{selectedJobActionIsNotice \? undefined : warmAssistedCheckout\}`;
     expect(jobBoardSource.match(new RegExp(`onPointerDown=${unlessNotice} onFocus=${unlessNotice}`, 'g'))?.length).toBeGreaterThanOrEqual(3);
     expect(jobBoardSource).toMatch(/const selectedJobActionIsNotice = selectedJobAction\?\.kind === 'official-notice';/);
