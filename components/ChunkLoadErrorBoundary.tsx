@@ -59,22 +59,51 @@ export class ChunkLoadErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
   private mounted = false;
   private reloadGuard?: PageReloadGuard;
+  private pendingRestore?: { error: Error; href: string };
 
   componentDidMount() {
     this.mounted = true;
+    window.addEventListener('pageshow', this.onPageShow);
   }
 
   componentWillUnmount() {
     this.mounted = false;
+    window.removeEventListener('pageshow', this.onPageShow);
+    this.pendingRestore = undefined;
     this.reloadGuard?.cancel();
   }
+
+  private onPageShow = (event: PageTransitionEvent) => {
+    if (!event.persisted) return;
+    const pending = this.pendingRestore;
+    this.pendingRestore = undefined;
+    if (pending && this.state.hasError && this.state.reloadHref === pending.href
+      && window.location.href === pending.href) {
+      this.recover(pending.error, pending.href, false);
+    }
+  };
 
   // A real componentDidCatch keeps React 19 development from re-throwing a
   // matched error after getDerivedStateFromError chooses the recovery fallback.
   componentDidCatch(error: Error) {
     if (!this.state.reloadHref) return;
-    const navigation = createPageReloadGuard(this.state.reloadHref, (reason: PageReloadCancelReason) => {
-      if (reason !== 'pagehide' && this.mounted) this.setState({ hasError: false, reloadHref: undefined });
+    this.pendingRestore = undefined;
+    this.recover(error, this.state.reloadHref, true);
+  }
+
+  private recover(error: Error, href: string, canRestore: boolean) {
+    this.reloadGuard?.cancel();
+    const reset = () => {
+      if (this.mounted && this.reloadGuard === navigation) {
+        this.setState({ hasError: false, reloadHref: undefined });
+      }
+    };
+    const navigation = createPageReloadGuard(href, (reason: PageReloadCancelReason) => {
+      if (reason === 'pagehide' && canRestore) {
+        this.pendingRestore = { error, href };
+      } else {
+        reset();
+      }
     });
     this.reloadGuard = navigation;
     void clearAssetCaches(error)
@@ -91,11 +120,11 @@ export class ChunkLoadErrorBoundary extends Component<Props, State> {
         }
       }))
       .then((outcome) => {
-        if (outcome === 'blocked' && this.mounted) this.setState({ hasError: false, reloadHref: undefined });
+        if (outcome === 'blocked') reset();
       })
       .catch(() => {
         navigation.cancel();
-        if (this.mounted) this.setState({ hasError: false, reloadHref: undefined });
+        if (!this.pendingRestore) reset();
       });
   }
 

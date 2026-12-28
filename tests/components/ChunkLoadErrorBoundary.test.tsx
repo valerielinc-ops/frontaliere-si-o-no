@@ -128,6 +128,54 @@ describe('ChunkLoadErrorBoundary', () => {
     expect(sessionStorage.getItem('fr_chunk_reload_attempted_at')).toBeNull();
   });
 
+  it('restarts recovery once when bfcache restores the same URL', async () => {
+    render(
+      <CatchAll>
+        <ChunkLoadErrorBoundary>
+          <ChunkThrower message="Failed to fetch dynamically imported module: /assets/Tab-restore.js" />
+        </ChunkLoadErrorBoundary>
+      </CatchAll>,
+    );
+    await flushReload();
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false }));
+    await finishReload();
+    expect(reloadSpy).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem('fr_chunk_reload_attempted_at')).toBeNull();
+
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    await flushReload();
+    await act(async () => { await vi.advanceTimersByTimeAsync(2_999); });
+    expect(reloadSpy).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem('fr_chunk_reload_attempted_at')).toBeNull();
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    expect(reloadSpy).toHaveBeenCalledTimes(1);
+    expect(sessionStorage.getItem('fr_chunk_reload_attempted_at')).not.toBeNull();
+  });
+
+  it('does not restart recovery after restoring a different URL', async () => {
+    render(
+      <CatchAll>
+        <ChunkLoadErrorBoundary>
+          <ChunkThrower message="Failed to fetch dynamically imported module: /assets/Tab-restore.js" />
+        </ChunkLoadErrorBoundary>
+      </CatchAll>,
+    );
+    await flushReload();
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: { ...window.location, href: 'https://frontaliereticino.ch/annunci/' },
+      writable: true,
+    });
+
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    await finishReload();
+    expect(reloadSpy).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem('fr_chunk_reload_attempted_at')).toBeNull();
+  });
+
   it('renders the Italian "in corso" fallback after triggering a reload', () => {
     // Capture the boundary instance via ref so we can drive its state to the
     // post-reload mode without relying on React 19 dev-mode re-throw behaviour
