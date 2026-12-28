@@ -470,6 +470,73 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     expect(fetchCurrentDetailPage).toHaveBeenCalledTimes(24);
   }, 30_000);
 
+  it('reports index transport failures, detail rejections and budget stops for an empty degraded snapshot', async () => {
+    const refs = Array.from({ length: 25 }, (_, index) => String(61000 + index));
+    const tiles = refs.map((ref, index) => tile(String(2100 + index), 'Test posting', ref));
+    const fetchMock = mockPortal({ indexOk: false, listingHtml: resultCount(1, 25, 25) + tiles.join('') });
+    const fixtureFetch = fetchMock.getMockImplementation()!;
+    const privateInput = 'test-secret-query-value';
+    fetchMock.mockImplementation(async (url) => {
+      if (String(url).includes('/stzh/search?')) {
+        throw new TypeError(`fetch failed: ?private=${privateInput}`, {
+          cause: Object.assign(new Error('connect timeout'), { code: 'UND_ERR_CONNECT_TIMEOUT' }),
+        });
+      }
+      if (String(url).startsWith('https://career2.successfactors.eu/career?')) {
+        const ref = new URL(url).searchParams.get('career_job_req_id');
+        return ref === refs[0]
+          ? new Response('', { status: 404 })
+          : new Response('<html><body>Career portal without a posting</body></html>', { status: 200 });
+      }
+      return fixtureFetch(url);
+    });
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.stubEnv('JOBS_CRAWLER_DELAY_MS', '1');
+    try {
+      const fetchCurrentDetailPage = vi.fn(async (url: string, row: { ref?: string }) => {
+        if (row.ref === refs[0]) return { html: detailIdentity(url, '99999'), descriptionHtml: fixture };
+        return '';
+      });
+      const jobs = await fetchStadtZuerichJobsForRun({
+        fetchCurrentDetailPage,
+        fetchCurrentOfficialIndexPage: async () => { throw new Error(`net::ERR_CONNECTION_TIMED_OUT ?private=${privateInput}`); },
+      });
+      expect(jobs).toHaveLength(0);
+      expect(jobs).toMatchObject({ incompleteDetailSnapshot: true, fetchOutcome: 'source_extraction_failed' });
+      expect(fetchCurrentDetailPage).toHaveBeenCalledTimes(24);
+
+      const messages = [...log.mock.calls, ...warn.mock.calls].flat().map(String);
+      expect(messages.join('\n')).not.toContain(privateInput);
+      const stages = Object.fromEntries(messages
+        .filter(message => message.startsWith('{"event":"zurich-detail-coverage"'))
+        .map(message => { const event = JSON.parse(message); return [event.stage, event]; }));
+      expect(stages['current-json-index']).toMatchObject({
+        attempts: 0, indexAttempts: 1, indexFailure: { kind: 'timeout' }, transportSignals: ['fetch failed'],
+      });
+      expect(stages['legacy-json-index']).toMatchObject({
+        attempts: 0, indexAttempts: 1, indexFailure: { kind: 'http-status', status: 503 },
+      });
+      expect(stages['rendered-official-index']).toMatchObject({
+        attempts: 0, indexAttempts: 1, indexFailure: { kind: 'timeout' },
+      });
+      expect(stages['successfactors-direct']).toMatchObject({
+        attempts: 24, matched: 0, stopReason: 'attempt-budget', rejections: { 'not-found': 1, 'no-posting': 23 },
+      });
+      expect(stages['legacy-detail-by-reference']).toMatchObject({
+        attempts: 24, matched: 0, stopReason: 'attempt-budget', rejections: { 'not-found': 24 },
+      });
+      expect(stages['rendered-ats']).toMatchObject({
+        attempts: 24, matched: 0, stopReason: 'attempt-budget',
+        rejections: { 'identity-mismatch': 1, 'below-floor': 23 },
+      });
+    } finally {
+      vi.unstubAllEnvs();
+      log.mockRestore();
+      warn.mockRestore();
+    }
+  });
+
   it('prioritizes unseen ATS identities under the existing budget and keeps the degraded cohort unobserved', async () => {
     const refs = Array.from({ length: 27 }, (_, index) => String(61000 + index));
     const tiles = refs.map((ref, index) => tile(String(2100 + index), `Stadt Zürich Nummer ${index}`, ref));
