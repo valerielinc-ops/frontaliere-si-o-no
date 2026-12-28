@@ -14,17 +14,17 @@
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 805,
+  "crawlerCount": 806,
   "crawlerRosterCardinality": {
     "sourceCommit": "1de19c24bb7d7cc60f35e3f4bc91aa856aa6ad71",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 805
+    "crawlerCount": 806
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:49238e151ce038dbe856fc70de99eccd03e921768703391c16c8bac23a8cff08",
+    "rosterDigest": "sha256:651040361c9cf7cb82b25fce9ee48459899aed9e9b029643213020409e278c58",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -328,6 +328,7 @@
     "scripts/update-foglio-ufficiale-ti-jobs.mjs",
     "scripts/update-fondation-domus-jobs.mjs",
     "scripts/update-fondation-soins-lausanne-jobs.mjs",
+    "scripts/update-fondazione-diamante-jobs.mjs",
     "scripts/update-fondazione-otaf-jobs.mjs",
     "scripts/update-fondazione-san-gottardo-jobs.mjs",
     "scripts/update-forel-klinik-jobs.mjs",
@@ -1230,8 +1231,8 @@
     {
       "file": "crawler-group-10.yml",
       "sourceLogic": "crawler-group-10-logic.yml",
-      "sourceSha256": "5743ba5be2a55eda33338377895a2150c0a1683d392b6a1ecf4c8e07253748fe",
-      "artifactSha256": "32b24d104b5e9c8d75e6d275b28b21e838e7ff160f0aa5377b16dce856c5d237",
+      "sourceSha256": "62d0e32dc0f0e69efd1f57154415766a9b100e3e9ef5f6b2828b7a7d6da84228",
+      "artifactSha256": "784a313d5b22bf393967e95ca649053c140a43cc2191e691c22e99a3755981ac",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "jumbo",
@@ -1268,7 +1269,8 @@
         "lifejob-ch",
         "fornoni",
         "kanton-bern",
-        "gasthofschuetzen-ch"
+        "gasthofschuetzen-ch",
+        "fondazione-diamante"
       ]
     },
     {
