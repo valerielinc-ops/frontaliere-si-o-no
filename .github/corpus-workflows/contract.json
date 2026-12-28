@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "eaf9f5ec71b30bdc658e18d2984495d42f268556",
-  "sourceCommitVerified": true,
+  "sourceCommit": "114ea031c40c841d14d95e83710c5468afea07af",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "eaf9f5ec71b30bdc658e18d2984495d42f268556"
+    "sourceCommit": "114ea031c40c841d14d95e83710c5468afea07af"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 800,
+  "crawlerCount": 803,
   "crawlerRosterCardinality": {
-    "sourceCommit": "eaf9f5ec71b30bdc658e18d2984495d42f268556",
+    "sourceCommit": "114ea031c40c841d14d95e83710c5468afea07af",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 800
+    "crawlerCount": 803
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:0c1510c3fd1cd49bddb958cf46f0d4699b755bb0c1eeb1e3ec5d5caa95ccc009",
+    "rosterDigest": "sha256:2cf387d07db3164c2a6e66fa4f44ce731b5658d472bd030dbb3c452b83f9f607",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -459,6 +459,7 @@
     "scripts/update-klinik-susenberg-jobs.mjs",
     "scripts/update-klinik-wyssholzli-jobs.mjs",
     "scripts/update-kliniken-valens-jobs.mjs",
+    "scripts/update-kobot-ch-jobs.mjs",
     "scripts/update-komax-group-jobs.mjs",
     "scripts/update-kone-jobs.mjs",
     "scripts/update-ksa-jobs.mjs",
@@ -697,6 +698,7 @@
     "scripts/update-stadt-zug-jobs.mjs",
     "scripts/update-stadtspital-zuerich-jobs.mjs",
     "scripts/update-staubli-jobs.mjs",
+    "scripts/update-stellen-profis-ch-jobs.mjs",
     "scripts/update-stellenpartner-jobs.mjs",
     "scripts/update-stellentreff-jobs.mjs",
     "scripts/update-stiftung-diaconis-jobs.mjs",
@@ -768,6 +770,7 @@
     "scripts/update-visilabgroup-ch-jobs.mjs",
     "scripts/update-visionapartments-jobs.mjs",
     "scripts/update-vista-jobs.mjs",
+    "scripts/update-vistoria-ch-2-jobs.mjs",
     "scripts/update-vistoria-ch-3-jobs.mjs",
     "scripts/update-vistoria-ch-vistoria-ch-jobs.mjs",
     "scripts/update-vitrea-gesundheit-jobs.mjs",
@@ -1357,8 +1360,8 @@
     {
       "file": "crawler-group-13.yml",
       "sourceLogic": "crawler-group-13-logic.yml",
-      "sourceSha256": "21931a04e70b097400e84ba8c69714bfa459efe8ee92701ff11b75cf041b24f1",
-      "artifactSha256": "f1e41dd2b1688ee8fef1133b2e58aae59e8a54e76a659a404c19782d18e573cc",
+      "sourceSha256": "8a4d2e20a05eed72dbb15a81cf50bda7f92390f4c390c4477d176c65418d0632",
+      "artifactSha256": "defa3d96c579af1251286bfb958915ef07ff9e1111e90d958dc347ee868b3dca",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "pwc",
@@ -1395,14 +1398,15 @@
         "bithawk-ch",
         "digitam",
         "zuercherconsulting-ch",
-        "pneuhaus-frank"
+        "pneuhaus-frank",
+        "vistoria-ch-2"
       ]
     },
     {
       "file": "crawler-group-14.yml",
       "sourceLogic": "crawler-group-14-logic.yml",
-      "sourceSha256": "27b15dcdda57399201478b6f55698336f539ac83683b0aa1c290985d90c0e80d",
-      "artifactSha256": "9fe28de9a03d847fe1e22b6af8f1441764763ef553540d3546ea5948d3089298",
+      "sourceSha256": "f80797d28ed3c75e2e5d991847f4e9c2c9263a9848b7a56cc1a4c56577d859db",
+      "artifactSha256": "109204b67b3143c48962533e4a2c3989551e58414bb44f336c03af35af43dc81",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "spruengli",
@@ -1439,7 +1443,8 @@
         "p3b-ch",
         "croce-rossa-sottoceneri",
         "daetwyler",
-        "opan-ch"
+        "opan-ch",
+        "stellen-profis-ch"
       ]
     },
     {
@@ -1523,8 +1528,8 @@
     {
       "file": "crawler-group-17.yml",
       "sourceLogic": "crawler-group-17-logic.yml",
-      "sourceSha256": "da5a50f2de050c0bf58a82212740e11e44b5afb1b1ca922e668f1d6411055f55",
-      "artifactSha256": "d8db3cd961f03983bba5e9b6f6459d2d20d222cfa3b8ea42c5f36a5e95e9d216",
+      "sourceSha256": "0d7211f3f06374d864931bf6ce420aa6cd6f59a71ce46a31a524cdfcfb294686",
+      "artifactSha256": "603a05a020ca7e218a4c819741fb32e3d60551eab7dec551a52d505db9769396",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "siemens-healthineers",
@@ -1561,7 +1566,8 @@
         "kidston-ch",
         "alvad",
         "rero-ag",
-        "omniapeople-ch"
+        "omniapeople-ch",
+        "kobot-ch"
       ]
     },
     {
