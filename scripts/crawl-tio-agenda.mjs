@@ -75,8 +75,6 @@ const FETCH_TIMEOUT_MS = 20000;
 const POLITE_DELAY_MS = 1000;
 const DAY_MS = 86400000;
 const DEFAULT_DAYS = 180;
-const MIN_DAYS_BEFORE_EMPTY_STOP = 60;
-const EMPTY_DAYS_TO_STOP = 30;
 // Politeness delay between per-event flyer-image mirror fetches (a distinct
 // host, biglietteria.ch, from the tio.ch day pages above) — short since
 // mirrorEventImage is idempotent (skips the network call for any id already
@@ -627,25 +625,21 @@ export async function scanTioDays(today, days = DEFAULT_DAYS, fetchFn = fetchHtm
   const byId = new Map();
   let pagesOk = 0;
   let pagesFail = 0;
-  let consecutiveEmptyDays = 0;
-  for (let dayNumber = 1; dayNumber <= days; dayNumber += 1) {
-    if (dayNumber > 1 && fetchFn === fetchHtml) await sleep(POLITE_DELAY_MS);
-    const compact = compactDay(new Date(today.getTime() + (dayNumber - 1) * DAY_MS));
+  for (let i = 0; i < days; i += 1) {
+    if (i > 0 && fetchFn === fetchHtml) await sleep(POLITE_DELAY_MS);
+    const compact = compactDay(new Date(today.getTime() + i * DAY_MS));
     const html = await fetchFn(DAY_URL(compact));
     if (!html) {
       pagesFail += 1;
-      consecutiveEmptyDays = 0;
       continue;
     }
     pagesOk += 1;
     const events = parseDayHtml(html, compact);
-    consecutiveEmptyDays = events.length ? 0 : consecutiveEmptyDays + 1;
     for (const event of events) {
       const existing = byId.get(event.id);
       if (existing) existing.endDate = event.startDate;
       else byId.set(event.id, event);
     }
-    if (dayNumber >= MIN_DAYS_BEFORE_EMPTY_STOP && consecutiveEmptyDays >= EMPTY_DAYS_TO_STOP) break;
   }
   return { events: [...byId.values()], pagesOk, pagesFail };
 }

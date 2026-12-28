@@ -160,25 +160,19 @@ describe('Tio schedule and scan', () => {
       .toEqual({ startDate: '2026-05-30', endDate: '2026-12-30' });
   });
 
-  it('stops at the 60th day when days 31–60 are empty and does not request day 61', async () => {
-    const requestedDays: string[] = [];
+  it('scans all 180 days and finds an event after a 30-day empty stretch', async () => {
+    let calls = 0;
     const result = await scanTioDays(new Date('2026-12-27T00:00:00Z'), undefined, async (url) => {
-      const date = new URL(url).pathname.split('/').at(-1)!;
-      requestedDays.push(date);
-      const eventId = new Map([['20270125', '123'], ['20270225', '456']]).get(date);
-      return eventId
-        ? `<div class="agenda-event"><a href="/agenda/day/${date}/${eventId}"><span class="card-title">Mostra di prova</span></a></div>`
-        : '<main></main>';
+      calls += 1;
+      if (url.endsWith('/20270327')) {
+        return '<div class="agenda-event"><a href="/agenda/day/20270327/123"><span class="card-title">Mostra di prova</span></a></div>';
+      }
+      return '<main></main>';
     });
-    expect(requestedDays).toHaveLength(60);
-    expect(requestedDays.at(-1)).toBe('20270224');
-    expect(requestedDays).not.toContain('20270225');
-    expect(result.events.map(({ id }) => id)).toEqual(['tio-agenda:123']);
-  });
 
-  it('keeps a maximum horizon of 180 days when the empty-day stop never applies', async () => {
-    const result = await scanTioDays(new Date('2026-12-27'), undefined, async () => null);
-    expect(result.pagesFail).toBe(180);
+    expect(calls).toBe(180);
+    expect(result.pagesOk).toBe(180);
+    expect(result.events).toMatchObject([{ id: 'tio-agenda:123', startDate: '2027-03-27' }]);
   });
 
   it('refreshes a detail daily or weekly according to its known start date', () => {
@@ -194,6 +188,7 @@ describe('Tio schedule and scan', () => {
     const skipped = { ...previous, startDate: '2027-02-26' };
     const due = { ...event, id: 'tio-agenda:456' };
     const archive = new Map([[previous.id, previous]]);
+    expect(selectTioDetailUpserts([skipped], archive, crawledAt)).toEqual([]);
     const detailUpserts = selectTioDetailUpserts([due, skipped], archive, crawledAt);
     const requestedUrls: string[] = [];
     const detailRows = await enrichEventsWithPrice(detailUpserts, async (url: string) => {
@@ -203,5 +198,40 @@ describe('Tio schedule and scan', () => {
     expect(requestedUrls).toEqual([due.url]);
     expect(detailRows.map(({ id }) => id)).toEqual([due.id]);
     expect(Reflect.get(detailRows, 'detailAttemptCount')).toBe(1);
+
+    const tempDir = mkdtempSync(path.join(os.tmpdir(), 'tio-skipped-detail-'));
+    const slicePath = path.join(tempDir, 'tio-agenda.json');
+    try {
+      writeFileSync(slicePath, JSON.stringify({
+        schemaVersion: 1,
+        sourceKey: 'tio-agenda',
+        sourceName: 'Tio.ch Agenda',
+        canton: 'TI',
+        assembledAt: previous.crawledAt,
+        events: [previous],
+      }));
+      mergeEventsIntoSlice({
+        slicePath,
+        sourceKey: 'tio-agenda',
+        sourceName: 'Tio.ch Agenda',
+        canton: 'TI',
+        freshEvents: detailRows,
+        goneIds: [],
+        crawledAt,
+        detailFailureIds: Reflect.get(detailRows, 'detailFailureIds') || [],
+        detailAttemptCount: Reflect.get(detailRows, 'detailAttemptCount'),
+      });
+
+      const written = JSON.parse(readFileSync(slicePath, 'utf8'));
+      const skippedRow = written.events.find(({ id }) => id === previous.id);
+      expect(skippedRow).toMatchObject({
+        startDate: previous.startDate,
+        crawledAt: previous.crawledAt,
+      });
+      expect(eventRouteForHistory(skippedRow)).toEqual(eventRouteForHistory(previous));
+      expect(written.events.map(({ id }) => id)).toEqual([previous.id, due.id]);
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
   });
 });
