@@ -364,6 +364,16 @@ export function parseListingTiles(html = '') {
   return rows;
 }
 
+function zuerichListingResultCount(html, offset) {
+  const labels = [...String(html).matchAll(/<span\b[^>]*\sid=["']tile-search-results-label["'][^>]*>([\s\S]*?)<\/span>/gi)];
+  if (labels.length !== 1) return null;
+  const label = normalizeSpace(stripHtml(labels[0][1]));
+  const match = /^Es werden (\d+) bis \d+ von (\d+) Stellen angezeigt$/u.exec(label);
+  if (!match || Number(match[1]) !== offset + 1) return null;
+  const total = Number(match[2]);
+  return Number.isSafeInteger(total) ? total : null;
+}
+
 /* ── Official ad pages ("Arbeiten für Zürich") ─────────────── */
 
 function officialBlockText(blockHtml = '') {
@@ -1229,6 +1239,7 @@ export async function fetchAllStadtZuerichJobs({
   const allRows = [];
   const seenIds = new Set();
   let listingComplete = true;
+  let listingTotal = null;
   const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 400;
 
   for (let page = 0; page < MAX_PAGES; page++) {
@@ -1243,17 +1254,23 @@ export async function fetchAllStadtZuerichJobs({
     }
     const parsedRows = parseListingTiles(html);
     const rows = parsedRows.filter((r) => !seenIds.has(r.jobId));
-    if ((parsedRows.length !== rows.length && rows.length < PAGE_SIZE)
-      || (page === MAX_PAGES - 1 && rows.length >= PAGE_SIZE)) listingComplete = false;
+    if (allowPartialDetails) {
+      const pageTotal = zuerichListingResultCount(html, startrow);
+      if (pageTotal === null || (listingTotal !== null && listingTotal !== pageTotal)
+        || rows.length !== Math.min(PAGE_SIZE, Math.max(0, pageTotal - startrow))) listingComplete = false;
+      listingTotal ??= pageTotal;
+    }
     console.log(`  📄 Page ${page} (startrow=${startrow}): ${rows.length} new job(s)`);
     if (rows.length === 0) break;
     for (const r of rows) {
       seenIds.add(r.jobId);
       allRows.push(r);
     }
+    if (allowPartialDetails && listingComplete && startrow + rows.length === listingTotal) break;
     if (rows.length < PAGE_SIZE) break;
     if (page < MAX_PAGES - 1) await new Promise((r) => setTimeout(r, delayMs));
   }
+  if (allowPartialDetails && allRows.length !== listingTotal) listingComplete = false;
 
   if (allRows.length === 0) {
     console.warn('⚠️ No job listings found.');

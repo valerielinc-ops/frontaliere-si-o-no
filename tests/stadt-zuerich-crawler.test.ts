@@ -247,6 +247,8 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     + `<div id="job-${id}-desktop-section-adcode-value">${ref}</div></li>`;
   const listing = `<ul>${tile('1101', 'Gärtner*in', '51726')}${tile('1102', 'Werkstattleiter*in', '99999')}</ul>`;
   const detailIdentity = (url: string, ref: string) => `<link rel="canonical" href="${url}"><div>Referenz-Nr.: ${ref}</div>`;
+  const resultCount = (first: number, displayedEnd: number, total: number) =>
+    `<span id="tile-search-results-label">Es werden ${first} bis ${displayedEnd} von ${total} Stellen angezeigt</span>`;
   const successFactorsDetail = (ref: string) => `<html lang="de"><head><title>Career Opportunities: Gärtner*in (${ref})</title></head><body><div class="joqReqDescription">${fixture}</div></body></html>`;
 
   function mockPortal({
@@ -257,6 +259,7 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     listingHtml = listing,
     currentOfficialHtml = '',
     currentIndexRefs = [],
+    currentIndexBodies = false,
   }: {
     indexOk: boolean;
     directAdOk?: boolean;
@@ -265,6 +268,7 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     listingHtml?: string | string[];
     currentOfficialHtml?: string;
     currentIndexRefs?: string[];
+    currentIndexBodies?: boolean;
   }) {
     const fetchMock = vi.fn(async (url: string) => {
       const u = String(url);
@@ -293,6 +297,10 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
       const directRef = u.match(/job-detailseite\.(\d+)\.html$/)?.[1];
       if (directRef && directAdRefs.includes(directRef)) {
         return new Response(fixture.replace(/51726/g, directRef), { status: 200 });
+      }
+      const currentRef = u.match(/\/jobs\/de\/gsz-(\d+)\.html/)?.[1];
+      if (currentIndexBodies && currentRef && currentIndexRefs.includes(currentRef)) {
+        return new Response(CURRENT_OFFICIAL_FIXTURE.replace(/51726/g, currentRef), { status: 200 });
       }
       if (u.includes('/jobs/de/gsz-51726.html')) {
         return new Response(currentOfficialHtml, { status: currentOfficialHtml ? 200 : 404 });
@@ -463,7 +471,13 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
   it('prioritizes unseen ATS identities under the existing budget and keeps the degraded cohort unobserved', async () => {
     const refs = Array.from({ length: 27 }, (_, index) => String(61000 + index));
     const tiles = refs.map((ref, index) => tile(String(2100 + index), `Stadt Zürich Nummer ${index}`, ref));
-    mockPortal({ indexOk: false, listingHtml: [tiles.slice(0, 25).join(''), tiles.slice(25).join('')] });
+    mockPortal({
+      indexOk: false,
+      listingHtml: [
+        resultCount(1, 25, 27) + tiles.slice(0, 25).join(''),
+        resultCount(26, 2, 27) + tiles.slice(25).join(''),
+      ],
+    });
     const description = parseOfficialAdPage(fixture)!.description;
     const originalObservation = '2026-01-01T00:00:00.000Z';
     const prior = {
@@ -498,6 +512,25 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     expect(merged.filter((job) => job.crawledAt === originalObservation).map(({ id }) => id).sort())
       .toEqual([prior.id, unlisted.id].sort());
     expect(merged.find((job) => job.id === unlisted.id)?.crawlerMissStreak).toBe(2);
+  }, 30_000);
+
+  it('treats a 200 template on an expected subsequent page as an incomplete listing even when all read details are verified', async () => {
+    const refs = Array.from({ length: 25 }, (_, index) => String(61000 + index));
+    mockPortal({
+      indexOk: true,
+      currentIndexRefs: refs,
+      currentIndexBodies: true,
+      listingHtml: [
+        resultCount(1, 25, 52) + refs.map((ref, index) => tile(String(2100 + index), `Gärtner Stelle ${index}`, ref)).join(''),
+        '<main>Die Stellenübersicht ist vorübergehend nicht verfügbar.</main>',
+      ],
+    });
+    const result = await fetchAllStadtZuerichJobs({ allowPartialDetails: true, requireListedOfficialDetails: true });
+    expect(result).toHaveLength(25);
+    expect(result).toMatchObject({
+      fetchOutcome: 'source_extraction_failed', incompleteDetailSnapshot: true,
+      fetchReceipt: { listingCompletion: 'incomplete', fetchDetail: expect.stringContaining('25/25') },
+    });
   }, 30_000);
 
   it('does not reuse a body for a missing, duplicated or mismatched ATS identity', () => {
