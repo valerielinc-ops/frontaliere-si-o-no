@@ -19,6 +19,12 @@ const CANONICAL_EMPLOYER_MARKERS = [
   /class="ec-logoslot/,
 ];
 
+const PROFESSION_EMPLOYER_EVIDENCE = [
+  { name: 'Migros Ticino', companyKey: 'migros-ticino', city: 'Lugano', count: 5, source: 'active' as const },
+  { name: 'SUPSI', companyKey: 'supsi', city: 'Manno', count: 3, source: 'active' as const },
+  { name: 'Banca Stato', companyKey: 'bancastato', city: null, count: 2, source: 'active' as const },
+];
+
 const FIXTURE_SNAPSHOT = {
   topEmployers: [
     { name: 'Migros Ticino', count: 5 },
@@ -31,12 +37,14 @@ describe('professionLandingsPlugin uses canonical employer cards', () => {
   it('renders ul role=list with canonical employer markup', async () => {
     const mod: any = await import('../../build-plugins/professionLandingsPlugin');
     expect(typeof mod.renderProfessionEmployerGridForTest).toBe('function');
-    const html = mod.renderProfessionEmployerGridForTest('educatore', 'it', FIXTURE_SNAPSHOT);
-    for (const m of CANONICAL_EMPLOYER_MARKERS) {
-      expect(html, `missing canonical marker ${m}`).toMatch(m);
-    }
+    const html = mod.renderProfessionEmployerGridForTest('educatore', 'it', PROFESSION_EMPLOYER_EVIDENCE);
+    expect(html).toMatch(/<ul[^>]+role="list"/);
+    expect(html).toMatch(/class="ec-card"/);
+    expect(html).toMatch(/class="ec-logoslot/);
     expect(html).toContain('Migros Ticino');
     expect(html).toContain('SUPSI');
+    expect(html).toContain('Lugano');
+    expect(html).toContain('località non indicata nell’annuncio');
   });
 });
 
