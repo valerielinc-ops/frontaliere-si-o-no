@@ -144,14 +144,13 @@ const CURRENT_DETAIL_SELECTORS = [
 const CURRENT_DETAIL_WAIT_MS = 10_000;
 const CURRENT_DETAIL_MIN_DELAY_MS = 500;
 const CURRENT_DETAIL_ATTEMPT_LIMIT = 24;
-const DETAIL_WINDOW_INTERVAL_MS = 12 * 60 * 60 * 1000;
 
 function greatestCommonDivisor(first, second) {
   while (second !== 0) [first, second] = [second, first % second];
   return first;
 }
 
-// Change the starting point every scheduled slot. A coprime stride keeps
+// Change the starting point on every recorded attempt. A coprime stride keeps
 // starts diverse even when the transport breaker stops a run before its cap.
 function rotateDetailWindow(entries, slot) {
   if (slot === null || entries.length < 2) return entries;
@@ -1071,11 +1070,9 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
   attemptedOfficialDetails = new Set(),
   listedOfficialRefs = new Set(),
   verifiedPriorRefs = null,
-  detailWindowTime = Date.now(),
+  detailAttemptSequence = 0,
 } = {}) {
-  const detailWindowSlot = verifiedPriorRefs
-    ? Math.floor(detailWindowTime / DETAIL_WINDOW_INTERVAL_MS)
-    : null;
+  const detailWindowSlot = verifiedPriorRefs ? detailAttemptSequence : null;
   const rotateRefs = (refs) => new Set(rotateDetailWindow([...refs], detailWindowSlot));
   const byRef = new Map();
   const mergeByRef = (source) => {
@@ -1253,7 +1250,7 @@ async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationB
  */
 export async function fetchAllStadtZuerichJobs({
   fetchCurrentDetailPage, fetchCurrentOfficialIndexPage, requireListedOfficialDetails = false,
-  allowPartialDetails = false, existingJobs = [], detailWindowTime = Date.now(),
+  allowPartialDetails = false, existingJobs = [], detailAttemptSequence = 0,
 } = {}) {
   console.log('🔍 Fetching Stadt Zürich (municipal administration) jobs');
   console.log(`   Source: ${SEARCH_BASE}\n`);
@@ -1329,7 +1326,7 @@ export async function fetchAllStadtZuerichJobs({
       fetchCurrentDetailPage,
       fetchCurrentOfficialIndexPage,
       verifiedPriorRefs,
-      detailWindowTime,
+      detailAttemptSequence,
     },
   );
   if (requireListedOfficialDetails) {
@@ -1438,6 +1435,26 @@ export async function fetchAllStadtZuerichJobs({
     });
   }
   return unique;
+}
+
+/** Resume the bounded walk using the previous summary from this crawler. */
+export async function fetchStadtZuerichJobsForRun({ previousReceipt, ...options } = {}) {
+  const previous = previousReceipt?.specKey === STADT_ZUERICH_KEY
+    ? previousReceipt.detailAttemptSequence : undefined;
+  const detailAttemptSequence = Number.isSafeInteger(previous) && previous >= 0
+    && previous < Number.MAX_SAFE_INTEGER ? previous + 1 : 0;
+  const recordAttempt = (receipt) => ({
+    ...(receipt ?? createCrawlerFetchReceipt({ companyKey: STADT_ZUERICH_KEY, seedUrls: [SEARCH_BASE] })),
+    detailAttemptSequence,
+  });
+  try {
+    const jobs = await fetchAllStadtZuerichJobs({
+      ...options, requireListedOfficialDetails: true, allowPartialDetails: true, detailAttemptSequence,
+    });
+    return Object.assign(jobs, { fetchReceipt: recordAttempt(jobs.fetchReceipt) });
+  } catch (error) {
+    throw Object.assign(error, { specFetchReceipt: recordAttempt(error.specFetchReceipt) });
+  }
 }
 
 export { slugify, stripHtml };

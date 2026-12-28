@@ -15,9 +15,11 @@ import {
   parseCurrentOfficialJobLinks,
   fetchOfficialAdTexts,
   fetchAllStadtZuerichJobs,
+  fetchStadtZuerichJobsForRun,
   planZuerichDetailRows,
 } from '../scripts/lib/stadt-zuerich-job-parser.mjs';
 import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { normalizeCrawlerFetchReceipt } from '../scripts/lib/crawler-fetch-receipt.mjs';
 import { stampObservedCrawledAt } from '../scripts/assemble-jobs-dataset.mjs';
 
 const CURRENT_OFFICIAL_FIXTURE = `
@@ -494,7 +496,7 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
       row.ref === refs[1] ? { html: detailIdentity(url, row.ref), descriptionHtml: fixture } : ''
     ));
     const result = await fetchAllStadtZuerichJobs({
-      allowPartialDetails: true, requireListedOfficialDetails: true, existingJobs, detailWindowTime: 0,
+      allowPartialDetails: true, requireListedOfficialDetails: true, existingJobs,
       fetchCurrentOfficialIndexPage: async () => '', fetchCurrentDetailPage,
     });
 
@@ -514,7 +516,7 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     expect(merged.find((job) => job.id === unlisted.id)?.crawlerMissStreak).toBe(2);
   }, 30_000);
 
-  it('reaches the 25th reference on the next slot when the first 24 always fail', async () => {
+  it('resumes from the committed receipt when retried within the same 12-hour window', async () => {
     const refs = Array.from({ length: 25 }, (_, index) => String(61000 + index));
     mockPortal({
       indexOk: false,
@@ -523,16 +525,23 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     });
     const fetchCurrentDetailPage = vi.fn(async (url: string, row: { ref?: string }) =>
       row.ref === refs[24] ? { html: detailIdentity(url, row.ref), descriptionHtml: fixture } : '');
-    const run = (detailWindowTime: number) => fetchAllStadtZuerichJobs({
-      allowPartialDetails: true, requireListedOfficialDetails: true, detailWindowTime,
+    const run = (previousReceipt?: ReturnType<typeof normalizeCrawlerFetchReceipt>) => fetchStadtZuerichJobsForRun({
+      previousReceipt,
       fetchCurrentOfficialIndexPage: async () => '', fetchCurrentDetailPage,
     });
 
-    expect(await run(0)).toHaveLength(0);
+    const now = vi.spyOn(Date, 'now').mockReturnValue(Date.UTC(2026, 11, 28, 8));
+    const first = await run();
+    expect(first).toHaveLength(0);
+    const saved = normalizeCrawlerFetchReceipt(first.fetchReceipt);
+    expect(saved?.detailAttemptSequence).toBe(0);
     expect(fetchCurrentDetailPage.mock.calls.map(([, row]) => row.ref)).toEqual(refs.slice(0, 24));
 
     fetchCurrentDetailPage.mockClear();
-    const result = await run(12 * 60 * 60 * 1000);
+    now.mockReturnValue(Date.UTC(2026, 11, 28, 9));
+    const result = await run(JSON.parse(JSON.stringify(saved)));
+    now.mockRestore();
+    expect(normalizeCrawlerFetchReceipt(result.fetchReceipt)?.detailAttemptSequence).toBe(1);
     expect(fetchCurrentDetailPage).toHaveBeenCalledTimes(24);
     expect(fetchCurrentDetailPage.mock.calls[0][1].ref).toBe(refs[24]);
     expect(result.map((job) => job.referenceNumber)).toEqual([refs[24]]);
