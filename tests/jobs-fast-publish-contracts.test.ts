@@ -23,6 +23,7 @@ import {
   hasGoogleAnalyticsRuntime,
   normalizeJobHtmlForParity,
   patchLiveHubPage,
+  prepareFastLaneHubUpdates,
   prepareFastJobAssets,
   prepareOffloadedPages,
   MAX_SITEMAP_REMOVALS_PER_RUN,
@@ -1678,4 +1679,43 @@ describe("shard pushes of one batch", () => {
       log.mockRestore();
     }
   });
+});
+
+
+it("leaves only the hub with an exact held card pending without blocking an unrelated offer", async () => {
+  const protectedPath = "/en/find-jobs-basel/medimeo-held/";
+  const protectedHub = { path: "/en/find-jobs-basel/", kind: "canton-list" };
+  const unrelatedHub = { path: "/en/find-jobs-berne/", kind: "canton-list" };
+  const updates = [protectedHub, unrelatedHub];
+  const fetchLive = vi.fn(async (route: string) => route === protectedHub.path
+    ? `<a class="jc-link" href="${protectedPath}?ref=feed">Held</a>`
+    : `<a class="jc-link" href="https://other.example${protectedPath}">Unrelated URL</a>`);
+  const write = vi.fn();
+  const { written, deferred } = await prepareFastLaneHubUpdates(updates, {
+    workplaceHeldPaths: new Set([protectedPath]),
+    fetchLive,
+    write,
+  });
+  expect(written).toEqual([unrelatedHub]);
+  expect(deferred).toEqual([protectedHub]);
+  expect(write).toHaveBeenCalledOnce();
+  expect(write).toHaveBeenCalledWith(unrelatedHub, expect.any(String));
+
+  const queueHubs = vi.fn();
+  const saveJobs = vi.fn();
+  const acknowledgeHubs = vi.fn();
+  await publishPreparedFastBatch({
+    assertWriterHealthy: vi.fn(),
+    queueHubs: () => queueHubs(updates),
+    writeShards: vi.fn(),
+    purgeShards: vi.fn(),
+    verifyDetails: async () => ({ hubUpdates: written }),
+    writeSitemaps: vi.fn(),
+    saveJobs: () => saveJobs(["unrelated-offer"]),
+    verifyHub: async () => true,
+    acknowledgeHubs,
+  });
+  expect(queueHubs).toHaveBeenCalledWith(updates);
+  expect(saveJobs).toHaveBeenCalledWith(["unrelated-offer"]);
+  expect(acknowledgeHubs).toHaveBeenCalledWith([unrelatedHub.path]);
 });
