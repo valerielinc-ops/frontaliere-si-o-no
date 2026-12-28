@@ -61,6 +61,7 @@ import { slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace, normaliz
 import { isSuccessFactorsWidgetText } from './successfactors-jobs2web-widget-guard.mjs';
 import { dropIdenticalPostings } from './identical-posting-dedupe.mjs';
 import { MIN_SOURCE_BODY_WORDS, meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { createCrawlerFetchReceipt, finalizeCrawlerFetchReceipt } from './crawler-fetch-receipt.mjs';
 import { withResidentialStore } from './residential-store-gate.mjs';
 import { parseCsbDetailPage } from './successfactors-shared-job-parser-common.mjs';
 import { fetchSuccessFactorsJobs } from './ats-clients/successfactors-client.mjs';
@@ -516,6 +517,32 @@ function currentPortalDetailUrl(row) {
   }
 }
 
+/** Only the same exact ATS URL and requisition can reuse an old source body. */
+export function planZuerichDetailRows(rows, existingJobs) {
+  const refOf = (value) => /^\d+$/.test(String(value ?? '')) ? String(value) : '';
+  const active = rows.map((row) => ({ row, ref: refOf(row.ref), url: currentPortalDetailUrl(row) }));
+  const existingByUrl = Map.groupBy(existingJobs, (job) => job.url);
+  const existingByRef = Map.groupBy(existingJobs, (job) => refOf(job.referenceNumber));
+  const listingByUrl = Map.groupBy(active, (entry) => entry.url);
+  const listingByRef = Map.groupBy(active, (entry) => entry.ref);
+  const verifiedPriorRefs = new Set();
+  const safeRows = [];
+  for (const { row, ref, url } of active) {
+    if (!ref || !url || url !== `${CURRENT_PORTAL_ORIGIN}${row.path}`
+      || listingByRef.get(ref).length !== 1 || listingByUrl.get(url).length !== 1) continue;
+    const previousUrl = existingByUrl.get(url) || [];
+    const previousRef = existingByRef.get(ref) || [];
+    const prior = previousUrl.length === 1 && previousRef.length === 1 && previousUrl[0] === previousRef[0]
+      ? previousUrl[0] : null;
+    if (!prior && (previousUrl.length > 0 || previousRef.length > 0)) continue;
+    if (prior?.sourceLang === 'de' && meetsSourceBodyFloor(prior.descriptionByLocale?.de || prior.description)) {
+      verifiedPriorRefs.add(ref);
+    }
+    safeRows.push(row);
+  }
+  return { safeRows, verifiedPriorRefs };
+}
+
 function currentPortalDetailIdentity(rawUrl = '') {
   const markupDecodedUrl = String(rawUrl || '').replace(/&amp;/gi, '&');
   try {
@@ -675,6 +702,7 @@ async function fetchCurrentPortalDetailWithBrowser(context, url, delayMs) {
 async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
   publicationByRef,
   fetchCurrentDetailPage,
+  allowPartial = false,
 } = {}) {
   const rowsByRef = new Map();
   for (const row of Array.isArray(detailRows) ? detailRows : []) {
@@ -704,6 +732,7 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
     for (const [ref, { row, url }] of rowsByRef) {
       if (attempts >= CURRENT_DETAIL_ATTEMPT_LIMIT) {
         failureClass = 'attempt-budget';
+        if (allowPartial) break;
         throw Object.assign(new Error('Stadt Zürich rendered detail attempt budget exhausted'), {
           code: 'ZURICH_DETAIL_BUDGET',
         });
@@ -739,7 +768,7 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
     await closeAll(browser);
   }
 
-  if (byRef.size === 0) {
+  if (byRef.size === 0 && !allowPartial) {
     throw new Error('Stadt Zürich current job portal detail fallback yielded no vacancy text: all requested pages were empty or below the source floor');
   }
   return byRef;
@@ -1014,6 +1043,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
   preferCurrentIndex = false,
   attemptedOfficialDetails = new Set(),
   listedOfficialRefs = new Set(),
+  verifiedPriorRefs = null,
 } = {}) {
   const byRef = new Map();
   const mergeByRef = (source) => {
@@ -1027,14 +1057,18 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
       .map((ref) => String(ref))
       .filter((ref) => !byRef.has(ref)),
   );
+  const missingFallbackRefs = () => new Set(
+    [...missingRefs()].filter((ref) => !verifiedPriorRefs?.has(ref)),
+  );
   const recoverReferenceBoundFallbacks = async ({ includeSuccessFactors = true } = {}) => {
-    let refsToFill = missingRefs();
+    let refsToFill = missingFallbackRefs();
+    if (verifiedPriorRefs && refsToFill.size === 0) return byRef;
     let successFactorsBudgetExhausted = false;
     if (includeSuccessFactors) {
       const successFactors = await fetchSuccessFactorsAdTextsByReference(refsToFill, delayMs, publicationByRef);
       mergeByRef(successFactors.texts);
       successFactorsBudgetExhausted = successFactors.budgetExhausted;
-      refsToFill = missingRefs();
+      refsToFill = missingFallbackRefs();
     }
     if (wantedRefs.size > 0 && refsToFill.size === 0) return byRef;
 
@@ -1045,12 +1079,14 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
       { fetchCurrentOfficialIndexPage, attemptedOfficialDetails, listedOfficialRefs },
     );
     mergeByRef(currentOfficial);
-    refsToFill = missingRefs();
+    refsToFill = missingFallbackRefs();
     if (wantedRefs.size > 0 && refsToFill.size === 0) return byRef;
 
-    const direct = await fetchOfficialAdTextsByReference(refsToFill, delayMs, publicationByRef);
+    const direct = await fetchOfficialAdTextsByReference(
+      refsToFill, delayMs, publicationByRef, verifiedPriorRefs ? CURRENT_DETAIL_ATTEMPT_LIMIT : Infinity,
+    );
     mergeByRef(direct);
-    refsToFill = missingRefs();
+    refsToFill = missingFallbackRefs();
     if (wantedRefs.size > 0 && refsToFill.size === 0) return byRef;
 
     if (Array.isArray(detailRows) && detailRows.length > 0) {
@@ -1060,7 +1096,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
           wantedRefs.size > 0 ? refsToFill : wantedRefs,
           delayMs,
           detailRows,
-          { publicationByRef, fetchCurrentDetailPage },
+          { publicationByRef, fetchCurrentDetailPage, allowPartial: Boolean(verifiedPriorRefs) },
         );
         mergeByRef(current);
       } catch (err) {
@@ -1069,13 +1105,13 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
       }
     }
 
-    if (successFactorsBudgetExhausted && byRef.size > 0 && missingRefs().size > 0) {
+    if (!verifiedPriorRefs && successFactorsBudgetExhausted && byRef.size > 0 && missingRefs().size > 0) {
       throw Object.assign(new Error(
         'Stadt Zürich SuccessFactors attempt budget exhausted with unresolved vacancy text',
       ), { code: 'ZURICH_DETAIL_BUDGET' });
     }
 
-    return byRef.size > 0 ? byRef : null;
+    return byRef.size > 0 || verifiedPriorRefs ? byRef : null;
   };
   if (preferCurrentIndex) {
     const current = await fetchCurrentIndexAdTexts(wantedRefs, delayMs, { publicationByRef, attemptedOfficialDetails, listedOfficialRefs });
@@ -1150,11 +1186,11 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
   return byRef;
 }
 
-async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationByRef) {
+async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationByRef, attemptLimit = Infinity) {
   const byRef = new Map();
   const refs = [...wantedRefs].filter((ref) => /^\d+$/.test(String(ref)));
   const breaker = silentSourceBreaker('Official ad pages by reference');
-  for (const ref of refs) {
+  for (const ref of refs.slice(0, attemptLimit)) {
     if (wantedRefs.size && [...wantedRefs].every((wantedRef) => byRef.has(String(wantedRef)))) break;
     const pageUrl = `${OFFICIAL_HOST}${OFFICIAL_JOB_DETAIL_PATH}${encodeURIComponent(ref)}.html`;
     try {
@@ -1183,12 +1219,16 @@ async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationB
  * Fetch all Stadt Zürich jobs from the public jobs2web listing.
  * Returns an array of ParsedJob objects (source-locale only, German).
  */
-export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCurrentOfficialIndexPage, requireListedOfficialDetails = false } = {}) {
+export async function fetchAllStadtZuerichJobs({
+  fetchCurrentDetailPage, fetchCurrentOfficialIndexPage, requireListedOfficialDetails = false,
+  allowPartialDetails = false, existingJobs = [],
+} = {}) {
   console.log('🔍 Fetching Stadt Zürich (municipal administration) jobs');
   console.log(`   Source: ${SEARCH_BASE}\n`);
 
   const allRows = [];
   const seenIds = new Set();
+  let listingComplete = true;
   const delayMs = Number(process.env.JOBS_CRAWLER_DELAY_MS) || 400;
 
   for (let page = 0; page < MAX_PAGES; page++) {
@@ -1201,7 +1241,10 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
       console.warn(`  ⚠️ Failed to fetch listing page ${page} (startrow=${startrow}): ${err.message}`);
       throw err;
     }
-    const rows = parseListingTiles(html).filter((r) => !seenIds.has(r.jobId));
+    const parsedRows = parseListingTiles(html);
+    const rows = parsedRows.filter((r) => !seenIds.has(r.jobId));
+    if ((parsedRows.length !== rows.length && rows.length < PAGE_SIZE)
+      || (page === MAX_PAGES - 1 && rows.length >= PAGE_SIZE)) listingComplete = false;
     console.log(`  📄 Page ${page} (startrow=${startrow}): ${rows.length} new job(s)`);
     if (rows.length === 0) break;
     for (const r of rows) {
@@ -1223,7 +1266,10 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
   // pulling from a different source site (avoid double-ingesting the
   // same posting under two different `company` values).
   const excluded = allRows.filter((r) => isExcludedUnit(r.department, r.unit));
-  const rows = allRows.filter((r) => !isExcludedUnit(r.department, r.unit));
+  const inScope = allRows.filter((r) => !isExcludedUnit(r.department, r.unit));
+  const { safeRows: rows, verifiedPriorRefs } = allowPartialDetails
+    ? planZuerichDetailRows(inScope, existingJobs)
+    : { safeRows: inScope, verifiedPriorRefs: null };
   if (excluded.length > 0) {
     console.log(`  🧹 Excluded ${excluded.length} job(s) already covered by a sibling dedicated crawler (e.g. Stadtspital Zürich).`);
   }
@@ -1233,7 +1279,7 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
   const publicationByRef = new Map();
   const wantedRefs = new Set(rows.map((row) => String(row.ref || '')).filter(Boolean));
   const listedOfficialRefs = new Set();
-  const officialTexts = await fetchOfficialAdTexts(
+  const officialTexts = allowPartialDetails && rows.length === 0 ? new Map() : await fetchOfficialAdTexts(
     wantedRefs,
     Math.min(delayMs, 300),
     {
@@ -1243,11 +1289,12 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
       listedOfficialRefs,
       fetchCurrentDetailPage,
       fetchCurrentOfficialIndexPage,
+      verifiedPriorRefs,
     },
   );
   if (requireListedOfficialDetails) {
     const unresolved = [...listedOfficialRefs].filter((ref) => !meetsSourceBodyFloor(officialTexts.get(ref)));
-    if (unresolved.length > 0) {
+    if (unresolved.length > 0 && !allowPartialDetails) {
       throw new Error(`Stadt Zürich detail snapshot incomplete: ${unresolved.length}/${listedOfficialRefs.size} listed official references unresolved`);
     }
   }
@@ -1335,6 +1382,21 @@ export async function fetchAllStadtZuerichJobs({ fetchCurrentDetailPage, fetchCu
     console.log(`  🧹 Dropped ${dropped.length} double publication(s) (same title, service and official text under another Referenz-Nr.).`);
   }
   console.log(`\n📋 Total Stadt Zürich jobs discovered: ${unique.length} (all with the official ad text)`);
+  if (allowPartialDetails && (!listingComplete || rows.length !== inScope.length || withoutText > 0)) {
+    const fetchOutcome = 'source_extraction_failed';
+    const receipt = createCrawlerFetchReceipt({ companyKey: STADT_ZUERICH_KEY, seedUrls: [SEARCH_BASE] });
+    receipt.listingCompletion = listingComplete ? 'complete' : 'incomplete';
+    return Object.assign(unique, {
+      fetchOutcome,
+      discoveredCount: allRows.length,
+      incompleteDetailSnapshot: true,
+      listedVacancyUrls: rows.map(currentPortalDetailUrl),
+      fetchReceipt: finalizeCrawlerFetchReceipt(receipt, {
+        fetchOutcome,
+        fetchDetail: `Verified ${jobs.length}/${inScope.length} detail bodies, ${withoutText} without fresh text, ${inScope.length - rows.length} identity conflicts`,
+      }, null, 'detail'),
+    });
+  }
   return unique;
 }
 

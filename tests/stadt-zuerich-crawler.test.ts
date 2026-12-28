@@ -15,7 +15,10 @@ import {
   parseCurrentOfficialJobLinks,
   fetchOfficialAdTexts,
   fetchAllStadtZuerichJobs,
+  planZuerichDetailRows,
 } from '../scripts/lib/stadt-zuerich-job-parser.mjs';
+import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { stampObservedCrawledAt } from '../scripts/assemble-jobs-dataset.mjs';
 
 const CURRENT_OFFICIAL_FIXTURE = `
   <main>
@@ -259,13 +262,17 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     directAdOk?: boolean;
     directAdRefs?: string[];
     successFactorsRefs?: string[];
-    listingHtml?: string;
+    listingHtml?: string | string[];
     currentOfficialHtml?: string;
     currentIndexRefs?: string[];
   }) {
     const fetchMock = vi.fn(async (url: string) => {
       const u = String(url);
-      if (u.startsWith('https://jobs.stadt-zuerich.ch/search/')) return new Response(listingHtml, { status: 200 });
+      if (u.startsWith('https://jobs.stadt-zuerich.ch/search/')) {
+        const startrow = Number(new URL(u).searchParams.get('startrow'));
+        const html = Array.isArray(listingHtml) ? listingHtml[startrow / 25] || '' : listingHtml;
+        return new Response(html, { status: 200 });
+      }
       if (u.includes('/stzh/search?')) {
         return new Response(JSON.stringify({
           results: currentIndexRefs.map((ref) => ({ href: `/jobs/de/gsz-${ref}.html?source=search` })),
@@ -452,6 +459,65 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     })).rejects.toMatchObject({ code: 'ZURICH_DETAIL_BUDGET' });
     expect(fetchCurrentDetailPage).toHaveBeenCalledTimes(24);
   }, 30_000);
+
+  it('prioritizes unseen ATS identities under the existing budget and keeps the degraded cohort unobserved', async () => {
+    const refs = Array.from({ length: 27 }, (_, index) => String(61000 + index));
+    const tiles = refs.map((ref, index) => tile(String(2100 + index), `Stadt Zürich Nummer ${index}`, ref));
+    mockPortal({ indexOk: false, listingHtml: [tiles.slice(0, 25).join(''), tiles.slice(25).join('')] });
+    const description = parseOfficialAdPage(fixture)!.description;
+    const originalObservation = '2026-01-01T00:00:00.000Z';
+    const prior = {
+      id: 'existing-exact-id', companyKey: STADT_ZUERICH_KEY, title: 'Gartenpflege',
+      slug: 'gartenpflege-zh', referenceNumber: refs[0], url: 'https://jobs.stadt-zuerich.ch/job/2100/2100/',
+      description, descriptionByLocale: { de: description }, sourceLang: 'de', crawledAt: originalObservation,
+    };
+    const unlisted = {
+      ...prior, id: 'existing-unlisted-id', url: 'https://jobs.stadt-zuerich.ch/job/9000/9000/',
+      referenceNumber: '90000', slug: 'unlisted-zh', crawlerMissStreak: 2,
+    };
+    const existingJobs = [prior, unlisted];
+    const fetchCurrentDetailPage = vi.fn(async (url: string, row: { ref?: string }) => (
+      row.ref === refs[1] ? { html: detailIdentity(url, row.ref), descriptionHtml: fixture } : ''
+    ));
+    const result = await fetchAllStadtZuerichJobs({
+      allowPartialDetails: true, requireListedOfficialDetails: true, existingJobs,
+      fetchCurrentOfficialIndexPage: async () => '', fetchCurrentDetailPage,
+    });
+
+    expect(fetchCurrentDetailPage.mock.calls.map(([, row]) => row.ref)).toEqual(refs.slice(1, 25));
+    expect(result).toMatchObject({
+      fetchOutcome: 'source_extraction_failed', incompleteDetailSnapshot: true, discoveredCount: 27,
+      fetchReceipt: { phase: 'detail', listingCompletion: 'complete' },
+    });
+    expect(result.map((job) => job.referenceNumber)).toEqual([refs[1]]);
+    expect(Reflect.get(result, 'listedVacancyUrls')).toHaveLength(27);
+    const merged = mergePreserveLocaleData(existingJobs, result, {
+      fetchOutcome: 'source_extraction_failed', preserveUnobservedOnIncompleteDetail: true,
+    });
+    expect(stampObservedCrawledAt(merged, result, new Date('2026-12-28T00:00:00.000Z'))).toBe(1);
+    expect(merged.filter((job) => job.crawledAt === originalObservation).map(({ id }) => id).sort())
+      .toEqual([prior.id, unlisted.id].sort());
+    expect(merged.find((job) => job.id === unlisted.id)?.crawlerMissStreak).toBe(2);
+  }, 30_000);
+
+  it('does not reuse a body for a missing, duplicated or mismatched ATS identity', () => {
+    const row = (id: number, ref: string) => ({ path: `/job/${id}/${id}/`, ref });
+    const prior = (id: number, referenceNumber: string) => ({
+      url: `https://jobs.stadt-zuerich.ch/job/${id}/${id}/`, referenceNumber,
+      sourceLang: 'de',
+      description: parseOfficialAdPage(fixture)!.description,
+    });
+    const same = row(101, '41001');
+    const newRow = row(102, '41002');
+    const result = planZuerichDetailRows([
+      same, newRow, row(103, '41003'), row(104, ''), row(105, '41005'), row(106, '41005'),
+      row(107, '41007'), row(107, '41008'), row(108, '41009'), row(111, '41011'),
+    ], [
+      prior(101, '41001'), prior(103, '99999'), prior(109, '41009'), prior(111, '41011'), prior(112, '41011'),
+    ]);
+    expect(result.safeRows).toEqual([same, newRow]);
+    expect([...result.verifiedPriorRefs]).toEqual(['41001']);
+  });
 
   it('parses only current official detail links bound to requested references', () => {
     const links = parseCurrentOfficialJobLinks(`
