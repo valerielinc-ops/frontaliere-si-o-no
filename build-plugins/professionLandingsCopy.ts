@@ -28,7 +28,9 @@
  */
 
 import type { ProfessionLocale, ProfessionId } from './professionLandingsData';
+import type { ProfessionEmployerEvidence } from './professionJobsAggregate';
 import { PROFESSION_FACTS } from './professionLandingsData';
+import { PROFESSION_FLOOR_GRACE_DAYS } from './shared/professionJobsFloor';
 import { professionSalarySource } from './shared/professionSalarySource';
 
 /**
@@ -53,6 +55,74 @@ export interface ProfessionLandingSection {
 export interface ProfessionLandingFaq {
   question: string;
   answer: string;
+}
+
+const EMPLOYER_EVIDENCE_COPY = {
+  it: {
+    active: 'Annunci attivi',
+    expired: (days: number) => `Annunci scaduti negli ultimi ${days} giorni`,
+    missingCity: 'località non indicata nell’annuncio',
+    empty: 'Non risultano nomi verificabili tra gli annunci attivi e i record di archivio disponibili.',
+    context: 'I datori e le località mostrate qui provengono dalle schede degli annunci ticinesi; le offerte scadute sono indicate a parte.',
+  },
+  en: {
+    active: 'Active listings',
+    expired: (days: number) => `Listings expired in the last ${days} days`,
+    missingCity: 'location not stated in the listing',
+    empty: 'No employer names could be verified in the active listings or available archive records.',
+    context: 'The employers and locations shown here come from Ticino listing records; expired listings are labelled separately.',
+  },
+  de: {
+    active: 'Aktive Anzeigen',
+    expired: (days: number) => `In den letzten ${days} Tagen abgelaufene Anzeigen`,
+    missingCity: 'Ort in der Anzeige nicht angegeben',
+    empty: 'In den aktiven Anzeigen und verfügbaren Archivdaten sind keine Arbeitgebernamen verifizierbar.',
+    context: 'Arbeitgeber und Orte stammen aus Tessiner Stellenanzeigen; abgelaufene Anzeigen sind separat gekennzeichnet.',
+  },
+  fr: {
+    active: 'Annonces actives',
+    expired: (days: number) => `Annonces expirées au cours des ${days} derniers jours`,
+    missingCity: 'lieu non indiqué dans l’annonce',
+    empty: 'Aucun employeur n’a pu être vérifié dans les annonces actives ou les archives disponibles.',
+    context: 'Les employeurs et les lieux indiqués proviennent d’annonces tessinoises ; les annonces expirées sont signalées à part.',
+  },
+} satisfies Record<ProfessionLocale, {
+  active: string;
+  expired: (days: number) => string;
+  missingCity: string;
+  empty: string;
+  context: string;
+}>;
+
+export function formatProfessionEmployerEvidence(
+  locale: ProfessionLocale,
+  evidence: readonly ProfessionEmployerEvidence[],
+): string {
+  const copy = EMPLOYER_EVIDENCE_COPY[locale];
+  if (evidence.length === 0) return copy.empty;
+  const render = (row: ProfessionEmployerEvidence) => `${row.name} (${row.city ?? copy.missingCity})`;
+  const active = evidence.filter((row) => row.source === 'active').map(render);
+  const expired = evidence.filter((row) => row.source === 'recently-expired').map(render);
+  return [
+    active.length ? `${copy.active}: ${active.join(', ')}.` : '',
+    expired.length ? `${copy.expired(PROFESSION_FLOOR_GRACE_DAYS)}: ${expired.join(', ')}.` : '',
+  ].filter(Boolean).join(' ');
+}
+
+export function professionEmployerEvidenceStatus(
+  locale: ProfessionLocale,
+  source: ProfessionEmployerEvidence['source'],
+): string {
+  const copy = EMPLOYER_EVIDENCE_COPY[locale];
+  return source === 'active' ? copy.active : copy.expired(PROFESSION_FLOOR_GRACE_DAYS);
+}
+
+export function professionEmployerMissingCity(locale: ProfessionLocale): string {
+  return EMPLOYER_EVIDENCE_COPY[locale].missingCity;
+}
+
+export function professionEmployerEvidenceContext(locale: ProfessionLocale): string {
+  return EMPLOYER_EVIDENCE_COPY[locale].context;
 }
 
 export interface ProfessionLandingCopy {
@@ -86,6 +156,7 @@ export interface ProfessionLandingCopy {
   tableHeadings: {
     employer: string;
     city: string;
+    status: string;
     typicalRoles: string;
     salaryLabel: string;
   };
@@ -1470,19 +1541,20 @@ const IT_SHELL: LocaleShell = {
     recognition: 'Riconoscimento del titolo italiano',
     ccl: 'CCL e inquadramento contrattuale',
     salary: 'Mediana mensile del settore',
-    employers: 'Principali datori di lavoro in Ticino',
+    employers: 'Datori citati negli annunci del Ticino',
     permits: 'Permesso G vs B: cosa scegliere',
     application: 'Come candidarsi con successo',
   },
   tableHeadings: {
     employer: 'Datore di lavoro',
-    city: 'Sede principale',
+    city: 'Località dell’annuncio',
+    status: 'Annuncio',
     typicalRoles: 'Tipologie di ruolo',
     salaryLabel: 'Mediana del settore (CHF lordi/mese)',
   },
-  employersTableTitle: 'Top 5 datori di lavoro ticinesi',
+  employersTableTitle: 'Datori citati negli annunci del Ticino',
   employersTableNote:
-    'Datori di lavoro storici del settore in Ticino — non tutti hanno posizioni aperte oggi; vedi sopra chi sta assumendo ora.',
+    `Datori e località provengono dallo stesso annuncio. Le offerte scadute negli ultimi ${PROFESSION_FLOOR_GRACE_DAYS} giorni sono indicate separatamente.`,
   sourcesLabel: 'Fonti ufficiali',
   denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
@@ -1498,7 +1570,7 @@ const IT_SHELL: LocaleShell = {
   featuredJobsTitle: 'Offerte di lavoro',
   featuredJobsCtaAll: (n) => (n > 0 ? `Apri la lista completa nel job board →` : 'Vai al job board completo →'),
   featuredJobsEmpty: 'Nessuna offerta indicizzata in questo momento — controlla il job board completo.',
-  employerGridTitle: 'Chi assume in Ticino',
+  employerGridTitle: 'Datori citati negli annunci ticinesi',
   approfondisciHeading: 'La professione in Ticino',
   jobPostedLabel: (d) =>
     d <= 0 ? 'Pubblicata oggi' : d === 1 ? 'Pubblicata ieri' : `Pubblicata ${d} giorni fa`,
@@ -1535,19 +1607,20 @@ const EN_SHELL: LocaleShell = {
     recognition: 'Italian diploma recognition',
     ccl: 'Collective agreement and contract framework',
     salary: 'Sector monthly median',
-    employers: 'Top Ticino employers',
+    employers: 'Employers named in Ticino listings',
     permits: 'G-permit vs B-permit',
     application: 'How to apply',
   },
   tableHeadings: {
     employer: 'Employer',
-    city: 'Main location',
+    city: 'Listing location',
+    status: 'Listing status',
     typicalRoles: 'Typical roles',
     salaryLabel: 'Sector median (gross CHF/month)',
   },
-  employersTableTitle: 'Top 5 Ticino employers',
+  employersTableTitle: 'Employers named in Ticino listings',
   employersTableNote:
-    'Long-standing sector employers in Ticino — not all have openings today; see above for who is hiring right now.',
+    `Each employer and location comes from the same listing. Listings expired in the last ${PROFESSION_FLOOR_GRACE_DAYS} days are labelled separately.`,
   sourcesLabel: 'Official sources',
   denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
@@ -1563,7 +1636,7 @@ const EN_SHELL: LocaleShell = {
   featuredJobsTitle: 'Available openings',
   featuredJobsCtaAll: () => 'Open the full list in the job board →',
   featuredJobsEmpty: 'No indexed openings right now — check the full job board.',
-  employerGridTitle: 'Who is hiring in Ticino',
+  employerGridTitle: 'Employers named in Ticino listings',
   approfondisciHeading: 'The profession in Ticino',
   jobPostedLabel: (d) =>
     d <= 0 ? 'Posted today' : d === 1 ? 'Posted yesterday' : `Posted ${d} days ago`,
@@ -1599,19 +1672,20 @@ const DE_SHELL: LocaleShell = {
     recognition: 'Anerkennung italienischer Diplome',
     ccl: 'Gesamtarbeitsvertrag und Vertragsrahmen',
     salary: 'Monatsmedian des Sektors',
-    employers: 'Wichtigste Arbeitgeber im Tessin',
+    employers: 'Arbeitgeber in Tessiner Stellenanzeigen',
     permits: 'G-Bewilligung vs B-Bewilligung',
     application: 'So bewerben Sie sich erfolgreich',
   },
   tableHeadings: {
     employer: 'Arbeitgeber',
-    city: 'Hauptstandort',
+    city: 'Ort laut Anzeige',
+    status: 'Anzeige',
     typicalRoles: 'Typische Rollen',
     salaryLabel: 'Sektormedian (CHF brutto/Monat)',
   },
-  employersTableTitle: 'Top-5-Arbeitgeber im Tessin',
+  employersTableTitle: 'Arbeitgeber in Tessiner Stellenanzeigen',
   employersTableNote:
-    'Etablierte Arbeitgeber der Branche im Tessin — nicht alle haben aktuell offene Stellen; wer gerade einstellt, steht oben.',
+    `Arbeitgeber und Ort stammen aus derselben Anzeige. Anzeigen, die in den letzten ${PROFESSION_FLOOR_GRACE_DAYS} Tagen abgelaufen sind, sind separat gekennzeichnet.`,
   sourcesLabel: 'Offizielle Quellen',
   denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
@@ -1627,7 +1701,7 @@ const DE_SHELL: LocaleShell = {
   featuredJobsTitle: 'Offene Stellen',
   featuredJobsCtaAll: () => 'Vollständige Liste in der Stellenbörse öffnen →',
   featuredJobsEmpty: 'Derzeit keine indexierten Stellen — siehe vollständige Stellenbörse.',
-  employerGridTitle: 'Wer im Tessin einstellt',
+  employerGridTitle: 'Arbeitgeber in Tessiner Stellenanzeigen',
   approfondisciHeading: 'Der Beruf im Tessin',
   jobPostedLabel: (d) =>
     d <= 0 ? 'Heute veröffentlicht' : d === 1 ? 'Gestern veröffentlicht' : `Vor ${d} Tagen veröffentlicht`,
@@ -1668,19 +1742,20 @@ const FR_SHELL: LocaleShell = {
     recognition: 'Reconnaissance du diplôme italien',
     ccl: 'Convention collective et cadre contractuel',
     salary: 'Médiane mensuelle du secteur',
-    employers: 'Principaux employeurs tessinois',
+    employers: 'Employeurs cités dans les annonces tessinoises',
     permits: 'Permis G vs permis B',
     application: 'Comment postuler avec succès',
   },
   tableHeadings: {
     employer: 'Employeur',
-    city: 'Siège principal',
+    city: 'Lieu indiqué dans l’annonce',
+    status: 'Annonce',
     typicalRoles: 'Rôles typiques',
     salaryLabel: 'Médiane du secteur (CHF brut/mois)',
   },
-  employersTableTitle: 'Top 5 des employeurs tessinois',
+  employersTableTitle: 'Employeurs cités dans les annonces tessinoises',
   employersTableNote:
-    'Employeurs historiques du secteur au Tessin — tous n\'ont pas de postes ouverts aujourd\'hui ; voir plus haut qui recrute actuellement.',
+    `Chaque employeur et son lieu proviennent de la même annonce. Les annonces expirées au cours des ${PROFESSION_FLOOR_GRACE_DAYS} derniers jours sont signalées à part.`,
   sourcesLabel: 'Sources officielles',
   denseLedeTemplate: ({ role, live, fresh30, median, sector, year }) =>
     live > 0
@@ -1696,7 +1771,7 @@ const FR_SHELL: LocaleShell = {
   featuredJobsTitle: 'Offres disponibles',
   featuredJobsCtaAll: () => 'Ouvrir la liste complète dans la bourse →',
   featuredJobsEmpty: 'Aucune offre indexée actuellement — consultez la bourse complète.',
-  employerGridTitle: 'Qui recrute au Tessin',
+  employerGridTitle: 'Employeurs cités dans les annonces tessinoises',
   approfondisciHeading: 'Le métier au Tessin',
   jobPostedLabel: (d) =>
     d <= 0 ? 'Publié aujourd\'hui' : d === 1 ? 'Publié hier' : `Publié il y a ${d} jours`,
@@ -1766,6 +1841,7 @@ function salaryContextParagraphs(locale: ProfessionLocale, strings: ProfessionSt
 function buildSections(
   locale: ProfessionLocale,
   id: ProfessionId,
+  employerEvidence: readonly ProfessionEmployerEvidence[] = [],
 ): ProfessionLandingSection[] {
   const facts = PROFESSION_FACTS[id];
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
@@ -1773,13 +1849,15 @@ function buildSections(
   const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
   const specificRuleCopy = PROFESSION_SPECIFIC_RULE_COPY[id]?.[locale];
   const salaryParagraphs = [salarySourceParagraph(locale, id), ...salaryContextParagraphs(locale, strings)];
+  const employerSummary = formatProfessionEmployerEvidence(locale, employerEvidence);
+  const employerContext = professionEmployerEvidenceContext(locale);
 
   if (locale === 'it') {
     return [
       {
         title: shell.sectionHeadings.context,
         paragraphs: [
-          strings.roleSummary,
+          `${employerContext} ${employerSummary}`,
           `Nel lavoro quotidiano di ${strings.role}, le attività tipiche sono: ${strings.typicalTasks}`,
         ],
       },
@@ -1808,8 +1886,8 @@ function buildSections(
       {
         title: shell.sectionHeadings.employers,
         paragraphs: [
-          `Tra i datori di lavoro ticinesi per ${strings.role} figurano: ${facts.topEmployers.join(', ')}.`,
-          `Le offerte recenti per ${strings.role} si concentrano soprattutto a ${facts.topCities.join(', ')}.`,
+          employerSummary,
+          employerContext,
         ],
       },
       {
@@ -1832,7 +1910,7 @@ function buildSections(
       {
         title: shell.sectionHeadings.context,
         paragraphs: [
-          `${strings.roleSummary} Ticino shows constant demand for Italian ${strings.role}s, supported by the shared language and geographic proximity to Lombardy and Piedmont. The Frontaliere Ticino public dataset lists ${facts.jobsCount} recent openings for this role.`,
+          `${employerContext} ${employerSummary}`,
           `Typical Swiss context: indefinite-term contracts prevail, 1–3-month probation periods (art. 335b CO), minimum 5 weeks of paid leave (6 after age 50 in most CLAs), mandatory social insurance (AVS/AI/IPG, LAINF, LPP) shared between employer and employee.`,
           `Requirements: ${strings.requisiti}. Typical tasks: ${strings.typicalTasks}`,
         ],
@@ -1864,9 +1942,8 @@ function buildSections(
       {
         title: shell.sectionHeadings.employers,
         paragraphs: [
-          `The top Ticino employers for ${strings.role} include: ${facts.topEmployers.join(', ')}. Each publishes openings on their career portals and on Swiss aggregators (jobs.ch, jobup.ch, jobagent.ch).`,
-          `Recent openings concentrate in ${facts.topCities.join(', ')} — areas with easy access from Chiasso-Brogeda, Stabio-Gaggiolo and Ponte Tresa border crossings. Factor the km distance from the border into your net-salary estimate: "new cross-borderers" above 20 km face a slightly different tax regime.`,
-          `Frontaliere Ticino publishes weekly updated listings for this role — subscribe to job alerts to avoid missing tenders.`,
+          employerSummary,
+          employerContext,
         ],
       },
       {
@@ -1893,7 +1970,7 @@ function buildSections(
       {
         title: shell.sectionHeadings.context,
         paragraphs: [
-          `${strings.roleSummary} Das Tessin zeigt konstant hohe Nachfrage nach italienischen ${strings.role}, gestützt auf die gemeinsame Sprache und die geografische Nähe zu Lombardei und Piemont. Der öffentliche Datensatz von Frontaliere Ticino verzeichnet ${facts.jobsCount} kürzlich offene Stellen für diese Rolle.`,
+          `${employerContext} ${employerSummary}`,
           `Typischer Schweizer Kontext: unbefristete Verträge überwiegen, 1–3 Monate Probezeit (Art. 335b OR), mindestens 5 Wochen Ferien (6 ab 50), obligatorische Sozialversicherungen (AHV/IV/EO, UVG, BVG) mit geteilter Finanzierung.`,
           `Anforderungen: ${strings.requisiti}. Typische Aufgaben: ${strings.typicalTasks}`,
         ],
@@ -1925,9 +2002,8 @@ function buildSections(
       {
         title: shell.sectionHeadings.employers,
         paragraphs: [
-          `Wichtigste Tessiner Arbeitgeber für ${strings.role}: ${facts.topEmployers.join(', ')}. Jeder publiziert Stellen auf eigenen Karriereportalen und auf Schweizer Aggregatoren (jobs.ch, jobup.ch, jobagent.ch).`,
-          `Jüngste Öffnungen konzentrieren sich auf ${facts.topCities.join(', ')} — Regionen mit gutem Zugang zu den Grenzübergängen Chiasso-Brogeda, Stabio-Gaggiolo und Ponte Tresa. Die km-Distanz zur Grenze bei der Nettolohn-Schätzung berücksichtigen.`,
-          `Frontaliere Ticino veröffentlicht wöchentlich aktualisierte Ausschreibungen — Job-Alerts abonnieren, um keine Ausschreibung zu verpassen.`,
+          employerSummary,
+          employerContext,
         ],
       },
       {
@@ -1954,7 +2030,7 @@ function buildSections(
     {
       title: shell.sectionHeadings.context,
       paragraphs: [
-        `${strings.roleSummary} Le Tessin affiche une demande constante de ${strings.role} italiens, facilitée par la langue commune et la proximité géographique avec la Lombardie et le Piémont. Le jeu de données public de Frontaliere Ticino recense ${facts.jobsCount} postes récents pour ce rôle.`,
+        `${employerContext} ${employerSummary}`,
         `Contexte suisse typique : contrats à durée indéterminée majoritaires, périodes d'essai de 1 à 3 mois (art. 335b CO), 5 semaines de vacances minimum (6 après 50 ans dans de nombreuses CCT), assurances sociales obligatoires (AVS/AI/APG, LAA, LPP) à charge partagée.`,
         `Exigences : ${strings.requisiti}. Tâches typiques : ${strings.typicalTasks}`,
       ],
@@ -1986,9 +2062,8 @@ function buildSections(
     {
       title: shell.sectionHeadings.employers,
       paragraphs: [
-        `Principaux employeurs tessinois pour ${strings.role} : ${facts.topEmployers.join(', ')}. Chacun publie ses offres sur ses portails carrière et sur les agrégateurs suisses (jobs.ch, jobup.ch, jobagent.ch).`,
-        `Les offres récentes se concentrent à ${facts.topCities.join(', ')} — zones bien desservies depuis les passages Chiasso-Brogeda, Stabio-Gaggiolo et Ponte Tresa. Tenir compte de la distance km du confin dans l'estimation du net.`,
-        `Frontaliere Ticino publie chaque semaine les offres actualisées pour ce rôle — s'abonner aux alertes pour ne rien manquer.`,
+        employerSummary,
+        employerContext,
       ],
     },
     {
@@ -2014,12 +2089,17 @@ function buildSections(
 // Build FAQ — 4 per locale, profession-keyed for uniqueness.
 // ─────────────────────────────────────────────────────────────────
 
-function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandingFaq[] {
+function buildFaqs(
+  locale: ProfessionLocale,
+  id: ProfessionId,
+  employerEvidence: readonly ProfessionEmployerEvidence[] = [],
+): ProfessionLandingFaq[] {
   const facts = PROFESSION_FACTS[id];
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
   const specificRuleCopy = PROFESSION_SPECIFIC_RULE_COPY[id]?.[locale];
   const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
   const salaryAnswer = salarySourceParagraph(locale, id);
+  const employerAnswer = formatProfessionEmployerEvidence(locale, employerEvidence);
 
   if (locale === 'it') {
     return [
@@ -2043,7 +2123,7 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
       },
       {
         question: `Quali sono i principali datori di lavoro in Ticino per ${strings.role}?`,
-        answer: `Tra i principali: ${facts.topEmployers.slice(0, 3).join(', ')}. Le sedi più attive sono ${facts.topCities.join(', ')}.`,
+        answer: employerAnswer,
       },
     ];
   }
@@ -2070,7 +2150,7 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
       },
       {
         question: `Who are the main Ticino employers for ${strings.role}s?`,
-        answer: `Main employers include: ${facts.topEmployers.slice(0, 3).join(', ')}. Most openings concentrate in ${facts.topCities.join(', ')}.`,
+        answer: employerAnswer,
       },
     ];
   }
@@ -2097,7 +2177,7 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
       },
       {
         question: `Wer sind die wichtigsten Tessiner Arbeitgeber für ${strings.role}?`,
-        answer: `Hauptarbeitgeber: ${facts.topEmployers.slice(0, 3).join(', ')}. Häufigste Standorte: ${facts.topCities.join(', ')}.`,
+        answer: employerAnswer,
       },
     ];
   }
@@ -2124,7 +2204,7 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
     },
     {
       question: `Quels sont les principaux employeurs tessinois pour les ${strings.role} ?`,
-      answer: `Principaux employeurs : ${facts.topEmployers.slice(0, 3).join(', ')}. Offres les plus fréquentes à ${facts.topCities.join(', ')}.`,
+      answer: employerAnswer,
     },
   ];
 }
@@ -2174,6 +2254,7 @@ export interface ProfessionLandingCopySnapshot {
   /** New jobs in the last 30 days, from aggregate. */
   readonly fresh30Count: number;
   readonly hasOutsideTicinoJobs?: boolean;
+  readonly employerEvidence?: readonly ProfessionEmployerEvidence[];
 }
 
 export function buildProfessionLandingCopy(
@@ -2182,7 +2263,11 @@ export function buildProfessionLandingCopy(
   snapshot: ProfessionLandingCopySnapshot = { liveCount: 0, fresh30Count: 0 },
 ): ProfessionLandingCopy {
   const shell = LOCALE_SHELLS[locale];
-  const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
+  const employerEvidence = snapshot.employerEvidence ?? [];
+  const strings = {
+    ...PROFESSION_STRINGS_BY_LOCALE[locale][id],
+    roleSummary: `${professionEmployerEvidenceContext(locale)} ${formatProfessionEmployerEvidence(locale, employerEvidence)}`,
+  };
   const salary = professionSalarySource(locale, id);
 
   // Always the live aggregate — NEVER the frozen editorial `facts.jobsCount`.
@@ -2253,13 +2338,15 @@ export function buildProfessionRoleLabel(locale: ProfessionLocale, id: Professio
 export function buildProfessionLandingSections(
   locale: ProfessionLocale,
   id: ProfessionId,
+  employerEvidence: readonly ProfessionEmployerEvidence[] = [],
 ): ProfessionLandingSection[] {
-  return buildSections(locale, id);
+  return buildSections(locale, id, employerEvidence);
 }
 
 export function buildProfessionLandingFaqs(
   locale: ProfessionLocale,
   id: ProfessionId,
+  employerEvidence: readonly ProfessionEmployerEvidence[] = [],
 ): ProfessionLandingFaq[] {
-  return buildFaqs(locale, id);
+  return buildFaqs(locale, id, employerEvidence);
 }

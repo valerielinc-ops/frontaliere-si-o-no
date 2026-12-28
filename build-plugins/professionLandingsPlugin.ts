@@ -83,14 +83,19 @@ import {
   buildProfessionLandingFaqs,
   buildProfessionRoleLabel,
   PROFESSION_SPARSE_COPY,
+  formatProfessionEmployerEvidence,
+  professionEmployerEvidenceStatus,
+  professionEmployerMissingCity,
 } from './professionLandingsCopy';
 import {
   aggregateProfessionJobs,
   aggregateProfessionJobsByCanton,
-  aggregateRecentTicinoProfessionEmployers,
+  aggregateRecentTicinoProfessionEmployerEvidence,
   buildFeaturedJobUrl,
   buildJobBoardUrl,
+  selectProfessionEmployerEvidence,
   type FeaturedJob,
+  type ProfessionEmployerEvidence,
   type ProfessionJobsSnapshot,
 } from './professionJobsAggregate';
 import {
@@ -310,7 +315,6 @@ function renderFeaturedJobs(
 
 interface SparseProfessionEvidence {
   outsideTicino: readonly { canton: string; job: FeaturedJob }[];
-  ticinoEmployers: readonly string[];
 }
 
 function knownFeaturedJobCanton(job: FeaturedJob): string | null {
@@ -339,29 +343,28 @@ function renderOutsideTicinoJobs(locale: ProfessionLocale, evidence: SparseProfe
 }
 
 function renderEmployerGrid(
-  snapshot: ProfessionJobsSnapshot,
+  evidence: readonly ProfessionEmployerEvidence[],
   id: ProfessionId,
   copy: CopyView,
   locale: ProfessionLocale,
   profileSlugs?: ReadonlySet<string>,
 ): string {
-  // Prefer live aggregate employers; fall back to PROFESSION_FACTS curated list
-  // when the aggregate found < 3 (sparse profession in the dataset).
-  const useAggregate = snapshot.topEmployers.length >= 3;
-  const rows: ReadonlyArray<{ name: string; count: number | null }> = useAggregate
-    ? snapshot.topEmployers.map((e) => ({ name: e.name, count: e.count }))
-    : PROFESSION_FACTS[id].topEmployers.slice(0, 6).map((n) => ({ name: n, count: null }));
-
-  const items = rows.map((r) => {
+  const items = evidence.map((row) => {
+    const city = row.city ?? professionEmployerMissingCity(locale);
     return {
-      employer: { name: r.name, openings: r.count ?? undefined } satisfies EmployerCardEmployer,
-      href: employerProfileHref(r.name, locale, profileSlugs) ?? buildProfessionAllJobsUrl(id, locale),
+      employer: {
+        name: row.name,
+        companyKey: row.companyKey ?? undefined,
+        openings: row.source === 'active' ? row.count : undefined,
+        subtitle: `${professionEmployerEvidenceStatus(locale, row.source)} · ${city}`,
+      } satisfies EmployerCardEmployer,
+      href: employerProfileHref(row.name, locale, profileSlugs) ?? buildProfessionAllJobsUrl(id, locale),
     };
   });
 
   const listHtml = renderEmployerCardListHtml(items, {
     locale,
-    variant: 'compact',
+    variant: 'detailed',
     emptyStateHtml: `<p class="s-card">${esc({
       it: 'Non ci sono aziende da mostrare per questo ruolo.',
       en: 'There are no employers to show for this role.',
@@ -380,17 +383,36 @@ function renderEmployerGrid(
 export function renderProfessionEmployerGridForTest(
   id: ProfessionId,
   locale: ProfessionLocale,
-  snapshot: { topEmployers: ReadonlyArray<{ name: string; count: number }> },
+  evidence: readonly ProfessionEmployerEvidence[],
 ): string {
+  const copyText = buildProfessionLandingCopy(locale, id);
   const copy: CopyView = {
     formatJobPosted: () => '',
     formatJobSalary: () => '',
     featuredJobsEmpty: '',
     featuredJobsTitle: '',
     featuredJobsCtaAllLabel: '',
-    employerGridTitle: 'Chi assume in Ticino',
+    employerGridTitle: copyText.employerGridTitle,
   };
-  return renderEmployerGrid(snapshot as ProfessionJobsSnapshot, id, copy, locale);
+  return renderEmployerGrid(evidence, id, copy, locale);
+}
+
+export function renderProfessionEmployerTableForTest(
+  locale: ProfessionLocale,
+  evidence: readonly ProfessionEmployerEvidence[],
+): string {
+  const copy = buildProfessionLandingCopy(locale, 'autista', {
+    liveCount: 0,
+    fresh30Count: 0,
+    employerEvidence: evidence,
+  });
+  return renderEmployersTable(
+    locale,
+    copy.tableHeadings,
+    copy.employersTableTitle,
+    copy.employersTableNote,
+    evidence,
+  );
 }
 
 // ── Long-form (legacy below-the-fold) renderers ──────────────────────────────
@@ -413,21 +435,19 @@ function renderSection(title: string, paragraphs: string[], id?: string): string
 
 function renderEmployersTable(
   locale: ProfessionLocale,
-  id: ProfessionId,
-  headings: { employer: string; city: string; typicalRoles: string; salaryLabel: string },
+  headings: { employer: string; city: string; status: string; typicalRoles: string; salaryLabel: string },
   title: string,
   note: string,
+  evidence: readonly ProfessionEmployerEvidence[],
 ): string {
-  const facts = PROFESSION_FACTS[id];
-  const rows = facts.topEmployers
-    .map(
-      (emp, i) => `
+  const rows = evidence.length > 0
+    ? evidence.map((row) => `
         <tr>
-          <td class="s-tcl">${esc(emp)}</td>
-          <td class="s-tcl">${esc(facts.topCities[i % facts.topCities.length])}</td>
-        </tr>`,
-    )
-    .join('');
+          <td class="s-tcl">${esc(row.name)}</td>
+          <td class="s-tcl">${esc(row.city ?? professionEmployerMissingCity(locale))}</td>
+          <td class="s-tcl">${esc(professionEmployerEvidenceStatus(locale, row.source))}</td>
+        </tr>`).join('')
+    : `<tr><td class="s-tcl" colspan="3">${esc(formatProfessionEmployerEvidence(locale, evidence))}</td></tr>`;
   return `<section class="s-KZc0LQ">
     <h2 class="s-zlWKhs">${esc(title)}</h2>
     <p class="text-sm text-subtle mt-1 mb-3">${esc(note)}</p>
@@ -437,6 +457,7 @@ function renderEmployersTable(
           <tr>
             <th class="s-thd">${esc(headings.employer)}</th>
             <th class="s-thd">${esc(headings.city)}</th>
+            <th class="s-thd">${esc(headings.status)}</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -523,6 +544,7 @@ function renderPage(opts: {
   dateStamp: string;
   distDir?: string;
   snapshot: ProfessionJobsSnapshot;
+  employerEvidence: readonly ProfessionEmployerEvidence[];
   profileSlugs?: ReadonlySet<string>;
   sparseEvidence?: SparseProfessionEvidence;
   /**
@@ -536,14 +558,15 @@ function renderPage(opts: {
    */
   eligibleLocales?: ReadonlySet<string>;
 }): RenderResult {
-  const { locale, id, dateStamp, distDir, snapshot, sparseEvidence, eligibleLocales = new Set<string>() } = opts;
+  const { locale, id, dateStamp, distDir, snapshot, employerEvidence, sparseEvidence, eligibleLocales = new Set<string>() } = opts;
   const copy = buildProfessionLandingCopy(locale, id, {
     liveCount: snapshot.liveCount,
     fresh30Count: snapshot.fresh30Count,
     hasOutsideTicinoJobs: Boolean(sparseEvidence?.outsideTicino.length),
+    employerEvidence,
   });
-  const sections = buildProfessionLandingSections(locale, id);
-  const faqs = buildProfessionLandingFaqs(locale, id);
+  const sections = buildProfessionLandingSections(locale, id, employerEvidence);
+  const faqs = buildProfessionLandingFaqs(locale, id, employerEvidence);
   const urlPath = buildProfessionLandingPath(locale, id);
   const canonicalUrl = `${BASE_URL}${urlPath}`;
 
@@ -650,12 +673,7 @@ function renderPage(opts: {
 
   const featuredHtml = renderFeaturedJobs(id, locale, snapshot, copyView);
   const outsideJobsHtml = sparseEvidence ? renderOutsideTicinoJobs(locale, sparseEvidence) : '';
-  const recentNames = sparseEvidence?.ticinoEmployers ?? [];
-  const recentEmployersHtml = recentNames.length > 0
-    ? `<section class="s-KZc0LQ"><h2 class="s-8dKmAe">${esc(PROFESSION_SPARSE_COPY[locale].employers)}</h2>
-      <ul class="list-disc pl-5">${recentNames.map((name) => `<li>${esc(name)}</li>`).join('')}</ul></section>`
-    : '';
-  const employerGridHtml = renderEmployerGrid(snapshot, id, copyView, locale, opts.profileSlugs);
+  const employerGridHtml = renderEmployerGrid(employerEvidence, id, copyView, locale, opts.profileSlugs);
   const locationSummaryHtml = renderProfessionJobsLocationSummary(
     locale,
     snapshot.jobs ?? snapshot.featured,
@@ -680,10 +698,10 @@ function renderPage(opts: {
   )).join('');
   const employersTable = renderEmployersTable(
     locale,
-    id,
     copy.tableHeadings,
     copy.employersTableTitle,
     copy.employersTableNote,
+    employerEvidence,
   );
   const faqHtml = renderFaqBlock(faqs);
   const relatedHtml = renderRelevantArticles(locale, id) + renderRelatedLinks(locale, copy.relatedLabel);
@@ -724,7 +742,6 @@ function renderPage(opts: {
     ${featuredHtml}
     ${salarySectionHtml}
     ${outsideJobsHtml}
-    ${recentEmployersHtml}
     ${journeyHtml}
     ${employerGridHtml}
     ${locationSummaryHtml}
@@ -846,8 +863,9 @@ export async function emitProfessionLandingPages(opts: {
 
   const sparseIds = PROFESSION_IDS.filter((id) => snapshots[id].liveCount < MIN_JOBS);
   const cantonSnapshots = sparseIds.length ? aggregateProfessionJobsByCanton(rootDir, now) : {};
-  const historicEmployers = sparseIds.length
-    ? aggregateRecentTicinoProfessionEmployers(rootDir, sparseIds, PROFESSION_FLOOR_GRACE_DAYS, now)
+  const employerEvidenceIds = PROFESSION_IDS.filter((id) => (snapshots[id].employerEvidence?.length ?? 0) < 5);
+  const recentEmployerEvidence = employerEvidenceIds.length
+    ? aggregateRecentTicinoProfessionEmployerEvidence(rootDir, employerEvidenceIds, PROFESSION_FLOOR_GRACE_DAYS, now)
     : {};
 
   const profileSlugs = loadKnownEmployerProfileSlugs(rootDir);
@@ -863,6 +881,11 @@ export async function emitProfessionLandingPages(opts: {
 
   for (const id of PROFESSION_IDS) {
     const snapshot = snapshots[id];
+    const employerEvidence = selectProfessionEmployerEvidence(
+      snapshot.employerEvidence ?? [],
+      recentEmployerEvidence[id] ?? [],
+      5,
+    );
     let sparseEvidence: SparseProfessionEvidence | undefined;
     if (snapshot.liveCount < MIN_JOBS) {
       const outsideTicino = Object.entries(cantonSnapshots)
@@ -871,17 +894,7 @@ export async function emitProfessionLandingPages(opts: {
           const canton = knownFeaturedJobCanton(job);
           return canton && canton !== 'TI' ? [{ canton, job }] : [];
         }));
-      const localEmployerNames = (snapshot.jobs ?? snapshot.featured).flatMap((job) => {
-        const name = job.company.trim();
-        return name && knownFeaturedJobCanton(job) === 'TI' ? [name] : [];
-      });
-      sparseEvidence = {
-        outsideTicino,
-        ticinoEmployers: [...new Set([
-          ...localEmployerNames,
-          ...(historicEmployers[id] ?? []),
-        ])].slice(0, 6),
-      };
+      sparseEvidence = { outsideTicino };
     }
 
     // ── Pass 1: which locales clear the indexability floor? ────────────
@@ -894,7 +907,7 @@ export async function emitProfessionLandingPages(opts: {
     const eligibleLocales = new Set<string>(
       PROFESSION_LOCALES.filter(
         (alt) =>
-          renderPage({ locale: alt, id, dateStamp, distDir, profileSlugs, snapshot, sparseEvidence })
+          renderPage({ locale: alt, id, dateStamp, distDir, profileSlugs, snapshot, employerEvidence, sparseEvidence })
             .wordCount >= MIN_INDEXABLE_WORDS,
       ),
     );
@@ -918,6 +931,7 @@ export async function emitProfessionLandingPages(opts: {
         dateStamp,
         distDir,
         snapshot,
+        employerEvidence,
         sparseEvidence,
         profileSlugs,
         eligibleLocales,
