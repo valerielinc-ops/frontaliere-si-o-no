@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { Suspense } from 'react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { headlineYear } from '@/services/seo/tariffYearTitle';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { tables2027Notice } from '@/services/fisco/tables2027Notice';
@@ -44,14 +45,18 @@ afterEach(() => {
 });
 
 describe('VitaTabContent headline year', () => {
-  it('shows the current headline year on /vivere-in-ticino/ and preserves subpage copy', () => {
+  it('shows the current headline year on /vivere-in-ticino/ and preserves subpage copy', async () => {
     history.replaceState(null, '', '/vivere-in-ticino/');
-    const { container, rerender } = render(<VitaTabContent />);
-    expect(container.querySelector('h1')?.textContent).toContain(String(headlineYear()));
+    expect(window.location.pathname).toBe('/vivere-in-ticino/');
+    const { rerender } = render(<Suspense fallback={null}><VitaTabContent /></Suspense>);
+    const landingHeading = await screen.findByRole('heading', { level: 1 });
+    expect(landingHeading.textContent).toBe('Vita Quotidiana del Frontaliere ' + headlineYear());
 
     history.replaceState(null, '', '/vivere-in-ticino/vivere-in-svizzera/');
-    rerender(<VitaTabContent />);
-    expect(container.querySelector('h1')?.textContent).not.toContain(String(headlineYear()));
+    expect(window.location.pathname).toBe('/vivere-in-ticino/vivere-in-svizzera/');
+    rerender(<Suspense fallback={null}><VitaTabContent /></Suspense>);
+    const subpageHeading = await screen.findByRole('heading', { level: 1 });
+    expect(subpageHeading.textContent).toBe('Vita Quotidiana del Frontaliere');
   });
 });
 

@@ -77,9 +77,9 @@ describe('SEO localization', () => {
     window.history.replaceState({}, '', path);
     await updateMetaTags(getSeoSection(route));
 
-    expect(document.title).toContain(`Confronta Offerte Lavoro Svizzera ${tariffYear}`);
-    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content'))
-      .toContain(`Confronto Offerte Lavoro Svizzera ${tariffYear}`);
+    const expectedHeadline = 'Confronta Offerte Lavoro Svizzera ' + tariffYear + ' | Netto Reale';
+    expect(document.title).toBe(expectedHeadline);
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(expectedHeadline);
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href'))
       .toBe(`https://frontaliereticino.ch${path}`);
   });
