@@ -159,6 +159,7 @@ import {
   type EventFactEvent,
   type EventFactIndex,
 } from './shared/eventFacts';
+import { buildSwissStopIndex, eventArrival, renderEventArrival, type SwissStopIndex } from './shared/eventArrival';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 type EventEntity = { '@type'?: string; name: string; url?: string };
@@ -4712,6 +4713,8 @@ export function renderEventDetailPage(params: {
   locale: Locale;
   event: SiteEvent;
   eventFactIndex?: EventFactIndex;
+  /** Only for events still to come: nobody travels to a past one. */
+  swissStops?: SwissStopIndex;
   comune: string;
   eventSlug: string;
   sameComuneEvents: SiteEvent[];
@@ -4735,6 +4738,7 @@ export function renderEventDetailPage(params: {
     locale,
     event,
     eventFactIndex,
+    swissStops,
     comune,
     eventSlug,
     sameComuneEvents,
@@ -4869,6 +4873,7 @@ export function renderEventDetailPage(params: {
     <section class="ev-panel">
       <h2 class="ev-h2">${esc(dc.practicalTitle)}</h2>
       ${practicalAddress ? `<p class="ev-p-sm3">${esc(practicalAddress)}</p>` : ''}
+      ${swissStops ? renderEventArrival(eventArrival(event, swissStops), locale) : ''}
       <p class="ev-p-sm3">${esc(detailText?.practical ?? dc.practical(displayComune))}</p>
     </section>
 
@@ -5923,12 +5928,16 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
           return publicEventPeople(event, localizedTitle(event, 'it'), eventVenue(event)).organizer;
         },
       );
+      const swissStops = buildSwissStopIndex(
+        JSON.parse(fs.readFileSync(path.join(rootDir, 'data/swiss-stops.json'), 'utf-8')).stops,
+      );
       const eventFactCounts = new Map<string, number>();
       const factCountsBySource = new Map<string, { descriptive: number; total: number }>();
       const factChangedEventIds = new Set<string>();
       for (const events of [all, pastEvents]) {
         for (const event of events) {
-          const generatedFactCount = eventFacts(event, eventFactIndex).length;
+          const arrival = events === all ? eventArrival(event, swissStops) : {};
+          const generatedFactCount = eventFacts(event, eventFactIndex).length + Object.keys(arrival).length;
           const factCount = countEventFacts(event, eventFactIndex, {
             generatedFactCount,
             meaningfulCategory: hasMeaningfulDetailCategoryInEveryLocale(event.category),
@@ -6268,6 +6277,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
                 locale,
                 event: ev,
                 eventFactIndex,
+                swissStops,
                 comune,
                 eventSlug,
                 sameComuneEvents: relatedByComune.get(comune)!,
@@ -6306,6 +6316,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
                 locale,
                 event: ev,
                 eventFactIndex,
+                swissStops,
                 comune: OTHER_EVENTS_COMUNE_KEY,
                 eventSlug,
                 sameComuneEvents: relatedByComune.get(OTHER_EVENTS_COMUNE_KEY)!,
