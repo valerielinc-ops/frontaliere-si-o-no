@@ -1,7 +1,7 @@
 {
   "crawlerKey": "apleona-schweiz-ag",
-  "assembledAt": "2026-12-27T11:44:27.963Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-28T10:29:29.748Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "apleona-schweiz-ag-62c7c7d8b59f",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2430/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:11.716Z",
+      "crawledAt": "2026-12-28T10:29:16.296Z",
       "addressLocality": "Bischofszell",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -80,7 +80,7 @@
       "postalCode": "9220",
       "streetAddress": "Bischofszell",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:10:11.716Z",
+      "validThrough": "2027-03-25T10:29:16.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2521/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:11.415Z",
+      "crawledAt": "2026-12-28T10:29:15.995Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -181,7 +181,7 @@
       },
       "streetAddress": "Ebnatstrasse 91a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:10:11.415Z",
+      "validThrough": "2027-03-25T10:29:15.995Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -215,7 +215,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2523/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:11.114Z",
+      "crawledAt": "2026-12-28T10:29:15.694Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -272,7 +272,7 @@
       },
       "streetAddress": "Ebnatstrasse 91a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:10:11.114Z",
+      "validThrough": "2027-03-25T10:29:15.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -306,7 +306,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2489/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:10.813Z",
+      "crawledAt": "2026-12-28T10:29:15.393Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -362,7 +362,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:10:10.813Z",
+      "validThrough": "2027-01-27T10:29:15.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -396,7 +396,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2553/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:10.512Z",
+      "crawledAt": "2026-12-28T10:29:15.092Z",
       "addressLocality": "Bischofszell",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -442,7 +442,7 @@
       "postalCode": "9220",
       "streetAddress": "Bischofszell",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:10:10.512Z",
+      "validThrough": "2027-03-25T10:29:15.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -476,7 +476,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2584/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:10.211Z",
+      "crawledAt": "2026-12-28T10:29:14.791Z",
       "addressLocality": "Basel und Umgebung",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -494,6 +494,11 @@
       "applyUrl": "https://recruitingapp-2765.umantis.com/Vacancies/2584/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
+        "special-cleaners-m-f-d-apleona-schweiz-ag-basel-und-umgebung",
+        "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
@@ -527,13 +532,8 @@
       "postalCode": "4001",
       "streetAddress": "Basel und Umgebung",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:10:10.211Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugs": [
-        "spezialreiniger-m-w-d-apleona-schweiz-ag-basel-und-umgebung",
-        "special-cleaners-m-f-d-apleona-schweiz-ag-basel-und-umgebung",
-        "pulitori-speciali-m-f-d-apleona-schweiz-ag-basel-und-umgebung"
-      ]
+      "validThrough": "2027-01-27T10:29:14.791Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "apleona-schweiz-ag-bed593f7a6cb",
@@ -566,7 +566,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2530/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:09.910Z",
+      "crawledAt": "2026-12-28T10:29:14.490Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -624,7 +624,7 @@
       "postalCode": "8957",
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:10:09.910Z",
+      "validThrough": "2027-01-27T10:29:14.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -658,7 +658,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2595/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:09.609Z",
+      "crawledAt": "2026-12-28T10:29:14.189Z",
       "addressLocality": "Zürich Oerlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -676,6 +676,11 @@
       "applyUrl": "https://recruitingapp-2765.umantis.com/Vacancies/2595/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich",
+        "technical-object-manager-technical-housekeeper-m-f-d-apleona-schweiz-ag-zurich-oerlikon",
+        "technical-object-manager-technical-housekeeper-h-f-d-apleona-schweiz-ag-zurich-oerlikon"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich"
@@ -704,13 +709,8 @@
       "postalCode": "8001",
       "streetAddress": "Zürich Oerlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:10:09.609Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugs": [
-        "technischer-objektverantwortlicher-technischer-hauswart-m-w-d-apleona-schweiz-ag-zurich",
-        "technical-object-manager-technical-housekeeper-m-f-d-apleona-schweiz-ag-zurich-oerlikon",
-        "technical-object-manager-technical-housekeeper-h-f-d-apleona-schweiz-ag-zurich-oerlikon"
-      ]
+      "validThrough": "2027-02-03T10:29:14.189Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "apleona-schweiz-ag-7f30491be288",
@@ -743,7 +743,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2594/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:09.308Z",
+      "crawledAt": "2026-12-28T10:29:13.886Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -761,6 +761,11 @@
       "applyUrl": "https://recruitingapp-2765.umantis.com/Vacancies/2594/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen",
+        "real-estate-manager-m-f-d-apleona-schweiz-ag-wallisellen",
+        "directeur-immobilier-h-f-d-apleona-schweiz-ag-wallisellen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen"
@@ -789,13 +794,8 @@
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:10:09.308Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugs": [
-        "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-wallisellen",
-        "real-estate-manager-m-f-d-apleona-schweiz-ag-wallisellen",
-        "directeur-immobilier-h-f-d-apleona-schweiz-ag-wallisellen"
-      ]
+      "validThrough": "2027-01-27T10:29:13.886Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "apleona-schweiz-ag-c11256aaf7ed",
@@ -828,7 +828,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2596/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:09.007Z",
+      "crawledAt": "2026-12-28T10:29:13.585Z",
       "addressLocality": "Zürich - Wollishofen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -874,7 +874,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich - Wollishofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T22:10:09.007Z",
+      "validThrough": "2027-02-05T10:29:13.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -908,7 +908,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2598/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:08.706Z",
+      "crawledAt": "2026-12-28T10:29:13.282Z",
       "addressLocality": "St. Gallen (Neumarkt 4)",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -954,7 +954,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen (Neumarkt 4)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:10:08.706Z",
+      "validThrough": "2027-02-09T10:29:13.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -988,7 +988,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2599/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:08.404Z",
+      "crawledAt": "2026-12-28T10:29:12.979Z",
       "addressLocality": "Oftringen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1044,7 +1044,7 @@
       "postalCode": "4665",
       "streetAddress": "Oftringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:10:08.404Z",
+      "validThrough": "2027-02-24T10:29:12.979Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1078,7 +1078,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2522/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:08.103Z",
+      "crawledAt": "2026-12-28T10:29:12.678Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1129,7 +1129,7 @@
       },
       "streetAddress": "Ebnatstrasse 91a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T22:10:08.103Z",
+      "validThrough": "2027-02-24T10:29:12.678Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1163,7 +1163,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2606/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:07.802Z",
+      "crawledAt": "2026-12-28T10:29:12.377Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1181,6 +1181,11 @@
       "applyUrl": "https://recruitingapp-2765.umantis.com/Vacancies/2606/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
+        "team-leader-real-estate-accounting-m-f-d-apleona-schweiz-ag-wallisellen",
+        "chef-d-equipe-comptabilite-immobiliere-h-f-d-apleona-schweiz-ag-wallisellen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen"
@@ -1209,103 +1214,7 @@
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:10:07.802Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugs": [
-        "teamleiter-liegenschaftsbuchhaltung-m-w-d-apleona-schweiz-ag-wallisellen",
-        "team-leader-real-estate-accounting-m-f-d-apleona-schweiz-ag-wallisellen",
-        "chef-d-equipe-comptabilite-immobiliere-h-f-d-apleona-schweiz-ag-wallisellen"
-      ]
-    },
-    {
-      "id": "apleona-schweiz-ag-7a5d761597e3",
-      "slug": "elettricista-commerciale-m-f-d-apleona-schweiz-ag-schaffhausen",
-      "slugByLocale": {
-        "de": "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen",
-        "it": "elettricista-commerciale-m-f-d-apleona-schweiz-ag-schaffhausen",
-        "en": "business-electrician-m-f-d-apleona-schweiz-ag-schaffhausen",
-        "fr": "electricien-d-affaires-h-f-d-apleona-schweiz-ag-schaffhausen"
-      },
-      "company": "Apleona Schweiz AG",
-      "companyKey": "apleona-schweiz-ag",
-      "companyDomain": "recruitingapp-2765.umantis.com",
-      "title": "Betriebselektriker (m/w/d)",
-      "titleByLocale": {
-        "it": "Elettricista commerciale (m/f/d)",
-        "en": "Business electrician (m/f/d)",
-        "de": "Betriebselektriker (m/w/d)",
-        "fr": "Électricien d'affaires (h/f/d)"
-      },
-      "description": "Aufgaben\n• Selbstständige Störungsbehebungen an Industrie-Krane, Türen und Tore sowie Förderanlagen und Lagermaschinen\n• Diagnose von mechanischen und elektromechanischen Störungen und Durchführung von deren Reparaturen\n• Wartung und Reparaturen aller Anlagen inklusive Erstellung der notwendigen Dokumentationen\n• Bestellung von Ersatzteilen und Unterhaltsmaterial\n• Begleitung und Unterstützung von externen Firmen\n\nAnforderungen\n• Abgeschlossene Berufslehre als Elektromechaniker, Automatiker, Polymechaniker oder ähnliche Ausbildung\n• Ausgewiesene Berufserfahrung, idealerweise im gewerblichen / industriellen Unterhalt\n• Zuverlässigkeit und selbstständige Arbeitsweise\n• Teamfähigkeit und Bereitschaft zu Pikettdienst\n• Tauglichkeit für Arbeiten in der Höhe\n• Gute Umgangsformen, ein gepflegtes Äusseres und sicheres Auftreten\n• Gute Deutschkenntnisse in Wort und Schrift\n• Sicherer Umgang mit EDV\n• Führerschein Kat. B\n\nWarum Apleona\n• Du erhältst einen fairen und marktgerechten Lohn\n• Du kannst dich persönlich und beruflich weiterentwickeln\n• Du kannst deine Ideen einbringen\n• Wir leben Teamgeist\n• Wir sind offen und ehrlich im Umgang miteinander\n• Wir leben eine Du-Kultur geprägt von Respekt und Wertschätzung\n\nBenefits\n• Wir bieten dir fortschrittliche Anstellungsbedingungen u.a. mindestens 26 Tage Ferien\n• Wo es die Kundenbedürfnisse zulassen, hast du neben Gleitzeit die Möglichkeit, Teilzeit, im Jobsharing oder im Home-Office zu arbeiten\n• Wir unterstützen dich bei deiner Weiterentwicklung, wo nötig auch finanziell\n• Über die Pensionskasse bieten wir dir eine gut ausgebaute Altersvorsorge\n• Du profitierst von Vergünstigungen für diverse Aktivitäten, Produkte oder Dienstleistungen, wie z. B. Freizeitangebote",
-      "descriptionByLocale": {
-        "it": "Compiti\n• Risoluzione dei problemi autocontenuti di gru industriali, porte e cancelli e trasportatori e macchinari di stoccaggio\n• Diagnosi di guasti meccanici ed elettromeccanici ed esecuzione delle riparazioni\n• Manutenzione e riparazione di tutte le strutture, compresa la preparazione della documentazione necessaria\n• Ordine di pezzi di ricambio e forniture\n• Assistenza e supporto alle aziende esterne\n\nRequisiti\n• Apprendistato completo come formazione elettromeccanica, automatica, polimeccanica o simile\n• Provata esperienza professionale, ideale nella manutenzione commerciale / industriale\n• Affidabilità e metodi di lavoro indipendenti\n• Lavoro di squadra e volontà di servire su piketts\n• Abilità per il lavoro in altezza\n• Buone maniere, un aspetto ben curato e un aspetto sicuro\n• Buona conoscenza del tedesco nelle parole e nella scrittura\n• Gestione sicura dei computer\n• Patente di guida Cat. B\n\nPerché Apleona\n• Si riceve un salario di mercato equo ed equo\n• Si può sviluppare personalmente e professionalmente\n• Puoi contribuire alle tue idee\n• Viviamo spirito di squadra\n• Siamo aperti e onesti l'uno con l'altro\n• Viviamo una du-cultura caratterizzata da rispetto e apprezzamento\n\nVantaggi\n• Vi offriamo condizioni di lavoro avanzate tra cui almeno 26 giorni festivi\n• Dove il cliente ha bisogno di consentire, avete l'opportunità di lavorare part-time, nella condivisione di lavoro o nell'ufficio domestico oltre a flextime.\n• Vi sosteniamo nel vostro ulteriore sviluppo, dove necessario anche finanziariamente\n• Attraverso il fondo pensione vi offriamo una pensione ben sviluppata\n• Vantaggi per varie attività, prodotti o servizi, quali attività ricreative",
-        "en": "Tasks\n• Self-contained troubleshooting of industrial cranes, doors and gates and conveyors and storage machinery\n• Diagnosing mechanical and electromechanical faults and carrying out repairs thereof\n• Maintenance and repairs of all facilities including preparation of the necessary documentation\n• Order of spare parts and supplies\n• Assistance and support of external companies\n\nRequirements\n• Completed apprenticeship as electromechanic, automatic, polymechanical or similar training\n• Proven professional experience, ideally in commercial / industrial maintenance\n• Reliability and independent working methods\n• Teamwork and willingness to serve on piketts\n• Suitability for work at height\n• Good manners, a well-groomed appearance and safe appearance\n• Good knowledge of German in words and writing\n• Safe handling of computers\n• Driving licence Cat. B\n\nWhy Apleona\n• You receive a fair and fair market wage\n• You can develop personally and professionally\n• You can contribute your ideas\n• We live team spirit\n• We are open and honest with each other\n• We live a du-culture characterized by respect and appreciation\n\nBenefits\n• We offer you advanced employment conditions including at least 26 days holidays\n• Where customer needs allow, you have the opportunity to work part-time, in job sharing or in the home office in addition to flextime.\n• We support you in your further development, where necessary also financially\n• Through the pension fund we offer you a well-developed pension provision\n• You benefit from benefits for various activities, products or services, such as leisure activities",
-        "de": "Aufgaben\n• Selbstständige Störungsbehebungen an Industrie-Krane, Türen und Tore sowie Förderanlagen und Lagermaschinen\n• Diagnose von mechanischen und elektromechanischen Störungen und Durchführung von deren Reparaturen\n• Wartung und Reparaturen aller Anlagen inklusive Erstellung der notwendigen Dokumentationen\n• Bestellung von Ersatzteilen und Unterhaltsmaterial\n• Begleitung und Unterstützung von externen Firmen\n\nAnforderungen\n• Abgeschlossene Berufslehre als Elektromechaniker, Automatiker, Polymechaniker oder ähnliche Ausbildung\n• Ausgewiesene Berufserfahrung, idealerweise im gewerblichen / industriellen Unterhalt\n• Zuverlässigkeit und selbstständige Arbeitsweise\n• Teamfähigkeit und Bereitschaft zu Pikettdienst\n• Tauglichkeit für Arbeiten in der Höhe\n• Gute Umgangsformen, ein gepflegtes Äusseres und sicheres Auftreten\n• Gute Deutschkenntnisse in Wort und Schrift\n• Sicherer Umgang mit EDV\n• Führerschein Kat. B\n\nWarum Apleona\n• Du erhältst einen fairen und marktgerechten Lohn\n• Du kannst dich persönlich und beruflich weiterentwickeln\n• Du kannst deine Ideen einbringen\n• Wir leben Teamgeist\n• Wir sind offen und ehrlich im Umgang miteinander\n• Wir leben eine Du-Kultur geprägt von Respekt und Wertschätzung\n\nBenefits\n• Wir bieten dir fortschrittliche Anstellungsbedingungen u.a. mindestens 26 Tage Ferien\n• Wo es die Kundenbedürfnisse zulassen, hast du neben Gleitzeit die Möglichkeit, Teilzeit, im Jobsharing oder im Home-Office zu arbeiten\n• Wir unterstützen dich bei deiner Weiterentwicklung, wo nötig auch finanziell\n• Über die Pensionskasse bieten wir dir eine gut ausgebaute Altersvorsorge\n• Du profitierst von Vergünstigungen für diverse Aktivitäten, Produkte oder Dienstleistungen, wie z. B. Freizeitangebote",
-        "fr": "Tâches\n• Dépannage autonome de grues industrielles, portes et portes, convoyeurs et machines de stockage\n• Diagnostic et réparation des défauts mécaniques et électromécaniques\n• Entretien et réparation de toutes les installations, y compris préparation de la documentation nécessaire\n• Ordre des pièces de rechange et des fournitures\n• Assistance et soutien aux entreprises extérieures\n\nExigences\n• Apprentissage complété sous forme de formation électromécanique, automatique, polymécanique ou similaire\n• Expérience professionnelle éprouvée, idéalement dans la maintenance commerciale / industrielle\n• Fiabilité et méthodes de travail indépendantes\n• Travail d'équipe et volonté de servir sur des piquetts\n• Qualité pour le travail en hauteur\n• Bonnes manières, une apparence soignée et une apparence sûre\n• Bonne connaissance de l'allemand en paroles et en écriture\n• Gestion sûre des ordinateurs\n• Permis de conduire Cat. B\n\nPourquoi Apleona\n• Vous recevez un salaire juste et équitable du marché\n• Vous pouvez développer personnellement et professionnellement\n• Vous pouvez apporter vos idées\n• Nous vivons l'esprit d'équipe\n• Nous sommes ouverts et honnêtes les uns avec les autres\n• Nous vivons une duculture caractérisée par le respect et l'appréciation\n\nAvantages\n• Nous vous offrons des conditions d'emploi avancées incluant au moins 26 jours de vacances\n• Lorsque les besoins du client le permettent, vous avez la possibilité de travailler à temps partiel, dans le partage d'emplois ou dans le bureau à domicile en plus du temps flexible.\n• Nous vous soutenons dans votre développement, si nécessaire également financièrement\n• Par le biais de la caisse de retraite, nous vous offrons une pension bien développée\n• Vous bénéficiez d'avantages pour diverses activités, produits ou services, tels que les loisirs"
-      },
-      "location": "Schaffhausen",
-      "canton": "SH",
-      "url": "https://recruitingapp-2765.umantis.com/Vacancies/2608/Description/1",
-      "source": "Apleona Schweiz AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:07.501Z",
-      "addressLocality": "Schaffhausen",
-      "addressRegion": "SH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "engineering",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2765.umantis.com/Vacancies/2608/Description/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
-        ],
-        "en": [
-          "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
-        ],
-        "fr": [
-          "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
-        ]
-      },
-      "firstSeenAt": "2026-12-24T21:44:39.762Z",
-      "salaryMin": 65000,
-      "salaryMax": 95000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 65000,
-          "maxValue": 95000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8200",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Apleona Schweiz AG",
-        "streetAddress": "Ebnatstrasse 91a",
-        "postalCode": "8200",
-        "addressLocality": "Schaffhausen",
-        "addressRegion": "SH",
-        "checkedAt": "2026-10-31T20:47:43.354Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Ebnatstrasse 91a",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T22:10:07.501Z",
+      "validThrough": "2027-02-24T10:29:12.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1339,7 +1248,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2593/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:07.200Z",
+      "crawledAt": "2026-12-28T10:29:12.076Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1388,7 +1297,7 @@
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:10:07.200Z",
+      "validThrough": "2027-01-29T10:29:12.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1422,7 +1331,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2578/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:06.899Z",
+      "crawledAt": "2026-12-28T10:29:11.775Z",
       "addressLocality": "Basel oder Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1471,7 +1380,7 @@
       "postalCode": "3001",
       "streetAddress": "Basel oder Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:10:06.899Z",
+      "validThrough": "2027-01-27T10:29:11.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1505,7 +1414,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2609/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:06.598Z",
+      "crawledAt": "2026-12-28T10:29:11.473Z",
       "addressLocality": "Oerlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1551,7 +1460,7 @@
       "postalCode": "8001",
       "streetAddress": "Oerlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:10:06.598Z",
+      "validThrough": "2027-02-24T10:29:11.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1585,7 +1494,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2610/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:06.297Z",
+      "crawledAt": "2026-12-28T10:29:11.172Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1620,7 +1529,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:10:06.297Z",
+      "validThrough": "2027-02-25T10:29:11.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1654,7 +1563,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2419/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:05.996Z",
+      "crawledAt": "2026-12-28T10:29:10.871Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1703,7 +1612,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:10:05.996Z",
+      "validThrough": "2027-02-25T10:29:10.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1737,7 +1646,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2580/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:05.695Z",
+      "crawledAt": "2026-12-28T10:29:10.570Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1788,7 +1697,7 @@
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:10:05.695Z",
+      "validThrough": "2027-01-27T10:29:10.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1822,7 +1731,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2600/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:05.394Z",
+      "crawledAt": "2026-12-28T10:29:10.268Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1920,7 +1829,7 @@
       },
       "streetAddress": "Ebnatstrasse 91a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T22:10:05.394Z",
+      "validThrough": "2027-02-10T10:29:10.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1954,7 +1863,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2621/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:05.093Z",
+      "crawledAt": "2026-12-28T10:29:09.966Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2002,7 +1911,7 @@
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:10:05.093Z",
+      "validThrough": "2027-03-16T10:29:09.966Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2017,18 +1926,18 @@
       "company": "Apleona Schweiz AG",
       "companyKey": "apleona-schweiz-ag",
       "companyDomain": "recruitingapp-2765.umantis.com",
-      "title": "Leiter Baumanagement (m/w/d)",
+      "title": "Leiter Baumanagement 80 - 100% (m/w/d)",
       "titleByLocale": {
         "it": "Responsabile della direzione lavori (m/f/d)",
         "en": "Head of Construction Management (m/f/d)",
-        "de": "Leiter Baumanagement (m/w/d)",
+        "de": "Leiter Baumanagement 80 - 100% (m/w/d)",
         "fr": "Responsable de la gestion de la construction (h/f/d)"
       },
-      "description": "Deine Aufgaben\nBei Apleona Schweiz führst du den Bereich Baumanagement, vertrittst ihn im direkten Austausch mit unserer Kundschaft und arbeitest eng mit dem Key Account Management zusammen. Du unterstützt dein Team bei anspruchsvollen fachlichen Fragen. Die operative Leitung der Bauprojekte liegt bei den Bau- und Projektleitenden. Die Stelle ist per 01.03.2027 oder nach Vereinbarung zu besetzen.\n• Du führst den Bereich Baumanagement schweizweit fachlich und personell. Du planst den Einsatz der Bau- und Projektleitenden über die laufenden Projekte hinweg, vereinbarst mit den Mitarbeitenden Ziele, überprüfst die Zielerreichung und förderst ihre Weiterentwicklung\n• Du führst regelmässig Gespräche mit der Bauherrschaft, klärst Erwartungen und stimmst die nächsten Schritte mit ihr und dem Key Account Management ab. Du verantwortest das vereinbarte Kundenreporting zu Projektstand, Kosten, Terminen und Risiken. Bei Abweichungen sprichst du frühzeitig an, welche Entscheidungen anstehen, und erläuterst die Handlungsoptionen\n• Du unterstützt die Bau- und Projektleitenden bei komplexen Fragen, etwa zu Ausschreibungen, Vergaben oder Nachträgen. Dazu gehören auch Zustands- und Objektanalysen, Machbarkeitsstudien, rechtskonforme Baueingaben, Ausführungsplanung und -begleitung sowie Kostencontrolling und Verrechnung\n• Du steuerst das Projektportfolio: Du setzt projektübergreifend Prioritäten und stellst die Qualität der Baudienstleistungen sicher. Dabei begleitest du die Entwicklung, Koordination und Überwachung von Umbau- und Sanierungsprojekten, ohne die operative Projektleitung zu übernehmen\n• Du pflegst die Beziehungen zur Bauherrschaft und koordinierst bei Bedarf die Zusammenarbeit mit internen und externen Projektbeteiligten. Du akquirierst neue Aufträge und berätst Kundinnen und Kunden bei Baufragen telefonisch und vor Ort\n\nDeine Anforderungen\n• Erfahrung in der fachlichen und personellen Führung eines Teams\n• Du setzt klare Ziele, gibst regelmässig Feedback und entwickelst Mitarbeitende gezielt weiter\n• Hochschulabschluss in Architektur oder Bauingenieurwesen oder ein Diplom als Techniker:in HF Bauplanung mit Schwerpunkt Hochbau\n• Abgeschlossene Weiterbildung in Bauleitung oder Baumanagement\n• Erfahrung im direkten Austausch mit Bauherrschaft und im Kundenreporting\n• Du erklärst komplexe Bauthemen verständlich, führst auch schwierige Kundengespräche konstruktiv und stimmst Risiken, Handlungsbedarf und nächste Schritte mit dem Key Account Management ab\n• Mehrere Jahre Erfahrung als Bau- oder Projektleiter:in, insbesondere bei Sanierungen und Umbauten\n• Fundierte Kenntnisse des Schweizer Baurechts und der SIA-Normen\n• Du gehst methodisch vor, setzt klare Prioritäten und behältst auch unter hoher Belastung den Überblick über mehrere Projekte\n• Du kennst dich mit Kosten- und Terminsteuerung, Qualitätssicherung und Vergabefragen aus und kannst dein Team dazu fachlich beraten\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Sehr gute Französischkenntnisse\nWir freuen uns darauf, dich kennenzulernen. Teile uns in deiner vollständigen Bewerbung gerne auch deine Gehaltsvorstellungen mit.",
+      "description": "Deine Aufgaben\nBei Apleona Schweiz führst du den Bereich Baumanagement, vertrittst ihn im direkten Austausch mit unserer Kundschaft und arbeitest eng mit dem Key Account Management zusammen. Du unterstützt dein Team bei anspruchsvollen fachlichen Fragen. Die operative Leitung der Bauprojekte liegt bei den Bau- und Projektleitenden. Die Stelle ist per 01.03.2027 oder nach Vereinbarung zu besetzen.\n• Du führst den Bereich Baumanagement schweizweit fachlich und personell. Du planst den Einsatz der Bau- und Projektleitenden über die laufenden Projekte hinweg, vereinbarst mit den Mitarbeitenden Ziele, überprüfst die Zielerreichung und förderst ihre Weiterentwicklung\n• Du führst regelmässig Gespräche mit der Bauherrschaft, klärst Erwartungen und stimmst die nächsten Schritte mit ihr und dem Key Account Management ab. Du verantwortest das vereinbarte Kundenreporting zu Projektstand, Kosten, Terminen und Risiken. Bei Abweichungen sprichst du frühzeitig an, welche Entscheidungen anstehen, und erläuterst die Handlungsoptionen\n• Du unterstützt die Bau- und Projektleitenden bei komplexen Fragen, etwa zu Ausschreibungen, Vergaben oder Nachträgen. Dazu gehören auch Zustands- und Objektanalysen, Machbarkeitsstudien, rechtskonforme Baueingaben, Ausführungsplanung und -begleitung sowie Kostencontrolling und Verrechnung\n• Du steuerst das Projektportfolio: Du setzt projektübergreifend Prioritäten und stellst die Qualität der Baudienstleistungen sicher. Dabei begleitest du die Entwicklung, Koordination und Überwachung von Umbau- und Sanierungsprojekten, ohne die operative Projektleitung zu übernehmen\n• Du pflegst die Beziehungen zur Bauherrschaft und koordinierst bei Bedarf die Zusammenarbeit mit internen und externen Projektbeteiligten. Du akquirierst neue Aufträge und berätst Kundinnen und Kunden bei Baufragen telefonisch und vor Ort\n\nDeine Anforderungen\n• Erfahrung in der fachlichen und personellen Führung eines Teams\n• Du setzt klare Ziele, gibst regelmässig Feedback und entwickelst Mitarbeitende gezielt weiter\n• Hochschulabschluss in Architektur oder Bauingenieurwesen oder ein Diplom als Techniker:in HF Bauplanung mit Schwerpunkt Hochbau\n• Abgeschlossene Weiterbildung in Bauleitung oder Baumanagement\n• Erfahrung im direkten Austausch mit Bauherrschaft und im Kundenreporting\n• Du erklärst komplexe Bauthemen verständlich, führst auch schwierige Kundengespräche konstruktiv und stimmst Risiken, Handlungsbedarf und nächste Schritte mit dem Key Account Management ab\n• Mehrere Jahre Erfahrung als Bau- oder Projektleiter:in, insbesondere bei Sanierungen und Umbauten\n• Fundierte Kenntnisse des Schweizer Baurechts und der SIA-Normen\n• Du gehst methodisch vor, setzt klare Prioritäten und behältst auch unter hoher Belastung den Überblick über mehrere Projekte\n• Du kennst dich mit Kosten- und Terminsteuerung, Qualitätssicherung und Vergabefragen aus und kannst dein Team dazu fachlich beraten\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Sehr gute Französischkenntnisse",
       "descriptionByLocale": {
         "it": "I tuoi compiti\nApleona Svizzera, tu guida il dipartimento di gestione delle costruzioni, lo rappresenta in scambio diretto con i nostri clienti e lavora a stretto contatto con Key Account Management. Supporti il tuo team con domande tecniche impegnative. La gestione operativa dei progetti di costruzione è affidata ai responsabili della costruzione e del progetto. La posizione deve essere riempita entro il 01.03.2027 o d'accordo.\n• Lei guida il dipartimento di gestione delle costruzioni professionalmente e in termini di personale in tutta la Svizzera. Pianifichi l'uso dei responsabili della costruzione e del progetto sui progetti in corso, riconcilia gli obiettivi con i dipendenti, controlla il raggiungimento degli obiettivi e promuove il loro ulteriore sviluppo\n• Si tiene regolarmente discussioni con il cliente, chiarire le aspettative e coordinare i prossimi passi con il cliente e la gestione del conto chiave. L'utente è responsabile della segnalazione del cliente concordata sullo stato del progetto, sui costi, sulle date e sui rischi. In caso di deviazioni, affrontare le decisioni in una fase iniziale e spiegare le opzioni per l'azione.\n• Sostieni i responsabili della costruzione e del progetto in domande complesse, come le offerte, i premi o gli integratori. Questo include anche analisi delle condizioni e degli oggetti, studi di fattibilità, ingressi di costruzione legalmente conformi, pianificazione dell'esecuzione e supporto, nonché controllo dei costi e fatturazione\n• Si controlla il portafoglio progetti: si impostano le priorità tra i progetti e garantire la qualità dei servizi di costruzione. Accompagnate lo sviluppo, il coordinamento e il monitoraggio dei progetti di conversione e di ristrutturazione senza assumere il controllo della gestione dei progetti operativi\n• Si mantiene relazioni con il cliente e, se necessario, coordinare la cooperazione con i partecipanti di progetto interni ed esterni. Acquisire nuovi ordini e consigliare i clienti su problemi di costruzione per telefono e sul sito\n\nLe vostre esigenze\n• Esperienza nella leadership professionale e umana di un team\n• Hai impostato obiettivi chiari, fornire feedback regolari e sviluppare i dipendenti in modo mirato\n• Laurea in architettura o ingegneria civile o un diploma come tecnico: nella pianificazione delle costruzioni HF con un focus sulla costruzione\n• Formazione completa nella gestione delle costruzioni o nella gestione delle costruzioni\n• Esperienza in scambio diretto con il cliente e nella segnalazione del cliente\n• Spieghi argomenti di costruzione complessi in modo comprensibile, conduci anche conversazioni di clienti difficili costruttivamente e coordinare i rischi, la necessità di azione e i prossimi passi con Key Account Management\n• Diversi anni di esperienza come costruttore o project manager: in, soprattutto in ristrutturazioni e conversioni\n• Conoscenza approfondita del diritto degli edifici svizzero e degli standard SIA\n• Si procede metodicamente, impostare priorità chiare e mantenere una panoramica di diversi progetti anche sotto stress elevato\n• Hai familiarità con i costi e la gestione degli appuntamenti, la garanzia di qualità e problemi di approvvigionamento e può consigliare il tuo team su questo argomento.\n• Molto buona conoscenza del tedesco in parola e scrittura\n• Molto buona conoscenza del francese\nNon vediamo l'ora di incontrarti. Nella vostra applicazione completa, fateci sapere anche le vostre aspettative salariali.",
         "en": "Your tasks\nAt Apleona Switzerland, you lead the construction management department, represent it in direct exchange with our customers and work closely with Key Account Management. You support your team with challenging technical questions. The operational management of the construction projects lies with the construction and project managers. The position is to be filled by 01.03.2027 or by agreement.\n• You lead the construction management department professionally and in terms of personnel throughout Switzerland. You plan the use of the construction and project managers over the ongoing projects, reconcile goals with the employees, check the achievement of goals and promote their further development\n• You hold regular discussions with the client, clarify expectations and coordinate the next steps with the client and the key account management. You are responsible for the agreed customer reporting on project status, costs, dates and risks. In the event of deviations, address the decisions at an early stage and explain the options for action.\n• You support the construction and project managers in complex questions, such as tenders, awards or supplements. This also includes condition and object analyses, feasibility studies, legally compliant building inputs, execution planning and support as well as cost controlling and billing\n• You control the project portfolio: You set priorities across projects and ensure the quality of the construction services. You accompany the development, coordination and monitoring of conversion and renovation projects without taking over the operational project management\n• You maintain relationships with the client and, if necessary, coordinate cooperation with internal and external project participants. You acquire new orders and advise customers on construction issues by phone and on site\n\nYour requirements\n• Experience in the professional and human leadership of a team\n• You set clear goals, provide regular feedback and develop employees in a targeted manner\n• University degree in architecture or civil engineering or a diploma as a technician: in HF construction planning with a focus on building construction\n• Completed further training in construction management or construction management\n• Experience in direct exchange with the client and in customer reporting\n• You explain complex construction topics in a comprehensible way, also conduct difficult customer conversations constructively and coordinate risks, need for action and next steps with Key Account Management\n• Several years of experience as a construction or project manager: in, especially in renovations and conversions\n• In-depth knowledge of Swiss building law and SIA standards\n• You proceed methodically, set clear priorities and keep an overview of several projects even under high stress\n• You are familiar with cost and appointment management, quality assurance and procurement issues and can advise your team on this subject.\n• Very good knowledge of German in word and writing\n• Very good knowledge of French\nWe look forward to meeting you. In your complete application, please also let us know your salary expectations.",
-        "de": "Deine Aufgaben\nBei Apleona Schweiz führst du den Bereich Baumanagement, vertrittst ihn im direkten Austausch mit unserer Kundschaft und arbeitest eng mit dem Key Account Management zusammen. Du unterstützt dein Team bei anspruchsvollen fachlichen Fragen. Die operative Leitung der Bauprojekte liegt bei den Bau- und Projektleitenden. Die Stelle ist per 01.03.2027 oder nach Vereinbarung zu besetzen.\n• Du führst den Bereich Baumanagement schweizweit fachlich und personell. Du planst den Einsatz der Bau- und Projektleitenden über die laufenden Projekte hinweg, vereinbarst mit den Mitarbeitenden Ziele, überprüfst die Zielerreichung und förderst ihre Weiterentwicklung\n• Du führst regelmässig Gespräche mit der Bauherrschaft, klärst Erwartungen und stimmst die nächsten Schritte mit ihr und dem Key Account Management ab. Du verantwortest das vereinbarte Kundenreporting zu Projektstand, Kosten, Terminen und Risiken. Bei Abweichungen sprichst du frühzeitig an, welche Entscheidungen anstehen, und erläuterst die Handlungsoptionen\n• Du unterstützt die Bau- und Projektleitenden bei komplexen Fragen, etwa zu Ausschreibungen, Vergaben oder Nachträgen. Dazu gehören auch Zustands- und Objektanalysen, Machbarkeitsstudien, rechtskonforme Baueingaben, Ausführungsplanung und -begleitung sowie Kostencontrolling und Verrechnung\n• Du steuerst das Projektportfolio: Du setzt projektübergreifend Prioritäten und stellst die Qualität der Baudienstleistungen sicher. Dabei begleitest du die Entwicklung, Koordination und Überwachung von Umbau- und Sanierungsprojekten, ohne die operative Projektleitung zu übernehmen\n• Du pflegst die Beziehungen zur Bauherrschaft und koordinierst bei Bedarf die Zusammenarbeit mit internen und externen Projektbeteiligten. Du akquirierst neue Aufträge und berätst Kundinnen und Kunden bei Baufragen telefonisch und vor Ort\n\nDeine Anforderungen\n• Erfahrung in der fachlichen und personellen Führung eines Teams\n• Du setzt klare Ziele, gibst regelmässig Feedback und entwickelst Mitarbeitende gezielt weiter\n• Hochschulabschluss in Architektur oder Bauingenieurwesen oder ein Diplom als Techniker:in HF Bauplanung mit Schwerpunkt Hochbau\n• Abgeschlossene Weiterbildung in Bauleitung oder Baumanagement\n• Erfahrung im direkten Austausch mit Bauherrschaft und im Kundenreporting\n• Du erklärst komplexe Bauthemen verständlich, führst auch schwierige Kundengespräche konstruktiv und stimmst Risiken, Handlungsbedarf und nächste Schritte mit dem Key Account Management ab\n• Mehrere Jahre Erfahrung als Bau- oder Projektleiter:in, insbesondere bei Sanierungen und Umbauten\n• Fundierte Kenntnisse des Schweizer Baurechts und der SIA-Normen\n• Du gehst methodisch vor, setzt klare Prioritäten und behältst auch unter hoher Belastung den Überblick über mehrere Projekte\n• Du kennst dich mit Kosten- und Terminsteuerung, Qualitätssicherung und Vergabefragen aus und kannst dein Team dazu fachlich beraten\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Sehr gute Französischkenntnisse\nWir freuen uns darauf, dich kennenzulernen. Teile uns in deiner vollständigen Bewerbung gerne auch deine Gehaltsvorstellungen mit.",
+        "de": "Deine Aufgaben\nBei Apleona Schweiz führst du den Bereich Baumanagement, vertrittst ihn im direkten Austausch mit unserer Kundschaft und arbeitest eng mit dem Key Account Management zusammen. Du unterstützt dein Team bei anspruchsvollen fachlichen Fragen. Die operative Leitung der Bauprojekte liegt bei den Bau- und Projektleitenden. Die Stelle ist per 01.03.2027 oder nach Vereinbarung zu besetzen.\n• Du führst den Bereich Baumanagement schweizweit fachlich und personell. Du planst den Einsatz der Bau- und Projektleitenden über die laufenden Projekte hinweg, vereinbarst mit den Mitarbeitenden Ziele, überprüfst die Zielerreichung und förderst ihre Weiterentwicklung\n• Du führst regelmässig Gespräche mit der Bauherrschaft, klärst Erwartungen und stimmst die nächsten Schritte mit ihr und dem Key Account Management ab. Du verantwortest das vereinbarte Kundenreporting zu Projektstand, Kosten, Terminen und Risiken. Bei Abweichungen sprichst du frühzeitig an, welche Entscheidungen anstehen, und erläuterst die Handlungsoptionen\n• Du unterstützt die Bau- und Projektleitenden bei komplexen Fragen, etwa zu Ausschreibungen, Vergaben oder Nachträgen. Dazu gehören auch Zustands- und Objektanalysen, Machbarkeitsstudien, rechtskonforme Baueingaben, Ausführungsplanung und -begleitung sowie Kostencontrolling und Verrechnung\n• Du steuerst das Projektportfolio: Du setzt projektübergreifend Prioritäten und stellst die Qualität der Baudienstleistungen sicher. Dabei begleitest du die Entwicklung, Koordination und Überwachung von Umbau- und Sanierungsprojekten, ohne die operative Projektleitung zu übernehmen\n• Du pflegst die Beziehungen zur Bauherrschaft und koordinierst bei Bedarf die Zusammenarbeit mit internen und externen Projektbeteiligten. Du akquirierst neue Aufträge und berätst Kundinnen und Kunden bei Baufragen telefonisch und vor Ort\n\nDeine Anforderungen\n• Erfahrung in der fachlichen und personellen Führung eines Teams\n• Du setzt klare Ziele, gibst regelmässig Feedback und entwickelst Mitarbeitende gezielt weiter\n• Hochschulabschluss in Architektur oder Bauingenieurwesen oder ein Diplom als Techniker:in HF Bauplanung mit Schwerpunkt Hochbau\n• Abgeschlossene Weiterbildung in Bauleitung oder Baumanagement\n• Erfahrung im direkten Austausch mit Bauherrschaft und im Kundenreporting\n• Du erklärst komplexe Bauthemen verständlich, führst auch schwierige Kundengespräche konstruktiv und stimmst Risiken, Handlungsbedarf und nächste Schritte mit dem Key Account Management ab\n• Mehrere Jahre Erfahrung als Bau- oder Projektleiter:in, insbesondere bei Sanierungen und Umbauten\n• Fundierte Kenntnisse des Schweizer Baurechts und der SIA-Normen\n• Du gehst methodisch vor, setzt klare Prioritäten und behältst auch unter hoher Belastung den Überblick über mehrere Projekte\n• Du kennst dich mit Kosten- und Terminsteuerung, Qualitätssicherung und Vergabefragen aus und kannst dein Team dazu fachlich beraten\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Sehr gute Französischkenntnisse",
         "fr": "Vos tâches\nApleona Suisse, vous dirigez le département de gestion de la construction, le représentez en échange direct avec nos clients et travaillez en étroite collaboration avec Key Account Management. Vous soutenez votre équipe avec des questions techniques difficiles. La gestion opérationnelle des projets de construction incombe aux responsables de la construction et des projets. Le poste doit être pourvu au plus tard le 01.03.2027 ou par accord.\n• Vous dirigez le département de gestion de la construction professionnellement et en termes de personnel dans toute la Suisse. Vous planifiez l'utilisation des responsables de la construction et des projets sur les projets en cours, conciliez les objectifs avec les employés, vérifiez l'atteinte des objectifs et favorisez leur développement\n• Vous discutez régulièrement avec le client, clarifiez les attentes et coordonnez les prochaines étapes avec le client et la gestion des comptes clés. Vous êtes responsable de l'état d'avancement du projet, des coûts, des dates et des risques. En cas d'écart, traiter les décisions à un stade précoce et expliquer les options d'action.\n• Vous soutenez les responsables de la construction et de projet dans des questions complexes, telles que les appels d'offres, les prix ou les suppléments. Il s'agit également d'analyses de condition et d'objet, d'études de faisabilité, d'intrants de construction conformes à la loi, de planification et de soutien de l'exécution ainsi que de contrôle des coûts et de facturation\n• Vous contrôlez le portefeuille de projets : Vous définissez les priorités des projets et vous assurez la qualité des services de construction. Vous accompagnez le développement, la coordination et le suivi des projets de conversion et de rénovation sans prendre en charge la gestion opérationnelle du projet\n• Vous entretenez des relations avec le client et, si nécessaire, coordonnez la coopération avec les participants internes et externes au projet. Vous achetez de nouvelles commandes et conseillez les clients sur les questions de construction par téléphone et sur place\n\nVos besoins\n• Expérience dans le leadership professionnel et humain d'une équipe\n• Vous fixez des objectifs clairs, fournissez des commentaires réguliers et développez vos employés de manière ciblée\n• Diplôme universitaire en architecture ou en génie civil ou diplôme de technicien: en planification de construction HF avec un accent sur la construction de bâtiments\n• Formation complémentaire complète en gestion de la construction ou en gestion de la construction\n• Expérience en échange direct avec le client et en rapport avec le client\n• Vous expliquez les sujets complexes de la construction d'une manière compréhensible, aussi mener des conversations difficiles avec les clients de manière constructive et coordonner les risques, besoin d'action et prochaines étapes avec Key Account Management\n• Plusieurs années d'expérience en tant que responsable de construction ou de projet : en, notamment dans les rénovations et les conversions\n• Connaissance approfondie du droit suisse du bâtiment et des normes SIA\n• Vous procédez méthodiquement, fixez des priorités claires et gardez un aperçu de plusieurs projets même sous le stress\n• Vous connaissez la gestion des coûts et des nominations, l'assurance de la qualité et les questions d'approvisionnement et pouvez conseiller votre équipe à ce sujet.\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Très bonne connaissance du français\nNous avons hâte de vous rencontrer. Dans votre demande complète, veuillez également nous informer de vos attentes salariales."
       },
       "location": "Wallisellen",
@@ -2036,7 +1945,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2622/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:04.792Z",
+      "crawledAt": "2026-12-28T10:29:09.665Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2082,7 +1991,7 @@
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:10:04.792Z",
+      "validThrough": "2027-03-19T10:29:09.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2116,7 +2025,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2560/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:04.491Z",
+      "crawledAt": "2026-12-28T10:29:09.364Z",
       "addressLocality": "Root",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2181,7 +2090,7 @@
       "postalCode": "6037",
       "streetAddress": "Root",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:10:04.491Z",
+      "validThrough": "2027-01-27T10:29:09.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2215,7 +2124,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2445/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:04.190Z",
+      "crawledAt": "2026-12-28T10:29:09.062Z",
       "addressLocality": "Root",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2255,7 +2164,7 @@
       "postalCode": "6037",
       "streetAddress": "Root",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:10:04.190Z",
+      "validThrough": "2027-02-09T10:29:09.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2289,7 +2198,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2361/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:03.889Z",
+      "crawledAt": "2026-12-28T10:29:08.761Z",
       "addressLocality": "Bischofszell",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -2335,7 +2244,7 @@
       "postalCode": "9220",
       "streetAddress": "Bischofszell",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:10:03.889Z",
+      "validThrough": "2027-03-19T10:29:08.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2369,7 +2278,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2626/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:03.588Z",
+      "crawledAt": "2026-12-28T10:29:08.459Z",
       "addressLocality": "Raum Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -2412,7 +2321,7 @@
       "postalCode": "4500",
       "streetAddress": "Raum Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:10:03.588Z",
+      "validThrough": "2027-03-19T10:29:08.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2446,7 +2355,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2625/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:03.287Z",
+      "crawledAt": "2026-12-28T10:29:08.157Z",
       "addressLocality": "Altstetten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2492,7 +2401,7 @@
       "postalCode": "8001",
       "streetAddress": "Altstetten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:10:03.287Z",
+      "validThrough": "2027-03-19T10:29:08.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2526,7 +2435,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2624/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:02.986Z",
+      "crawledAt": "2026-12-28T10:29:07.856Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2566,7 +2475,7 @@
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:10:02.986Z",
+      "validThrough": "2027-03-19T10:29:07.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2600,7 +2509,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2627/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:02.685Z",
+      "crawledAt": "2026-12-28T10:29:07.555Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2646,7 +2555,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:10:02.685Z",
+      "validThrough": "2027-03-23T10:29:07.555Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2680,7 +2589,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2616/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:02.383Z",
+      "crawledAt": "2026-12-28T10:29:07.253Z",
       "addressLocality": "Köniz-Liebefeld",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2726,7 +2635,7 @@
       "postalCode": "3098",
       "streetAddress": "Köniz-Liebefeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:10:02.383Z",
+      "validThrough": "2027-03-23T10:29:07.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2760,7 +2669,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2535/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:02.081Z",
+      "crawledAt": "2026-12-28T10:29:06.952Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -2829,7 +2738,7 @@
       },
       "streetAddress": "Ebnatstrasse 91a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T22:10:02.081Z",
+      "validThrough": "2027-01-27T10:29:06.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2863,7 +2772,7 @@
       "url": "https://recruitingapp-2765.umantis.com/Vacancies/2571/Description/1",
       "source": "Apleona Schweiz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:10:01.779Z",
+      "crawledAt": "2026-12-28T10:29:06.650Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2919,7 +2828,98 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:10:01.779Z",
+      "validThrough": "2027-03-25T10:29:06.650Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "apleona-schweiz-ag-7a5d761597e3",
+      "slug": "elettricista-commerciale-m-f-d-apleona-schweiz-ag-schaffhausen",
+      "slugByLocale": {
+        "de": "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen",
+        "it": "elettricista-commerciale-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "en": "business-electrician-m-f-d-apleona-schweiz-ag-schaffhausen",
+        "fr": "electricien-d-affaires-h-f-d-apleona-schweiz-ag-schaffhausen"
+      },
+      "company": "Apleona Schweiz AG",
+      "companyKey": "apleona-schweiz-ag",
+      "companyDomain": "recruitingapp-2765.umantis.com",
+      "title": "Betriebselektriker (m/w/d)",
+      "titleByLocale": {
+        "it": "Elettricista commerciale (m/f/d)",
+        "en": "Business electrician (m/f/d)",
+        "de": "Betriebselektriker (m/w/d)",
+        "fr": "Électricien d'affaires (h/f/d)"
+      },
+      "description": "Aufgaben\n• Selbstständige Störungsbehebungen an Industrie-Krane, Türen und Tore sowie Förderanlagen und Lagermaschinen\n• Diagnose von mechanischen und elektromechanischen Störungen und Durchführung von deren Reparaturen\n• Wartung und Reparaturen aller Anlagen inklusive Erstellung der notwendigen Dokumentationen\n• Bestellung von Ersatzteilen und Unterhaltsmaterial\n• Begleitung und Unterstützung von externen Firmen\n\nAnforderungen\n• Abgeschlossene Berufslehre als Elektromechaniker, Automatiker, Polymechaniker oder ähnliche Ausbildung\n• Ausgewiesene Berufserfahrung, idealerweise im gewerblichen / industriellen Unterhalt\n• Zuverlässigkeit und selbstständige Arbeitsweise\n• Teamfähigkeit und Bereitschaft zu Pikettdienst\n• Tauglichkeit für Arbeiten in der Höhe\n• Gute Umgangsformen, ein gepflegtes Äusseres und sicheres Auftreten\n• Gute Deutschkenntnisse in Wort und Schrift\n• Sicherer Umgang mit EDV\n• Führerschein Kat. B\n\nWarum Apleona\n• Du erhältst einen fairen und marktgerechten Lohn\n• Du kannst dich persönlich und beruflich weiterentwickeln\n• Du kannst deine Ideen einbringen\n• Wir leben Teamgeist\n• Wir sind offen und ehrlich im Umgang miteinander\n• Wir leben eine Du-Kultur geprägt von Respekt und Wertschätzung\n\nBenefits\n• Wir bieten dir fortschrittliche Anstellungsbedingungen u.a. mindestens 26 Tage Ferien\n• Wo es die Kundenbedürfnisse zulassen, hast du neben Gleitzeit die Möglichkeit, Teilzeit, im Jobsharing oder im Home-Office zu arbeiten\n• Wir unterstützen dich bei deiner Weiterentwicklung, wo nötig auch finanziell\n• Über die Pensionskasse bieten wir dir eine gut ausgebaute Altersvorsorge\n• Du profitierst von Vergünstigungen für diverse Aktivitäten, Produkte oder Dienstleistungen, wie z. B. Freizeitangebote",
+      "descriptionByLocale": {
+        "it": "Compiti\n• Risoluzione dei problemi autocontenuti di gru industriali, porte e cancelli e trasportatori e macchinari di stoccaggio\n• Diagnosi di guasti meccanici ed elettromeccanici ed esecuzione delle riparazioni\n• Manutenzione e riparazione di tutte le strutture, compresa la preparazione della documentazione necessaria\n• Ordine di pezzi di ricambio e forniture\n• Assistenza e supporto alle aziende esterne\n\nRequisiti\n• Apprendistato completo come formazione elettromeccanica, automatica, polimeccanica o simile\n• Provata esperienza professionale, ideale nella manutenzione commerciale / industriale\n• Affidabilità e metodi di lavoro indipendenti\n• Lavoro di squadra e volontà di servire su piketts\n• Abilità per il lavoro in altezza\n• Buone maniere, un aspetto ben curato e un aspetto sicuro\n• Buona conoscenza del tedesco nelle parole e nella scrittura\n• Gestione sicura dei computer\n• Patente di guida Cat. B\n\nPerché Apleona\n• Si riceve un salario di mercato equo ed equo\n• Si può sviluppare personalmente e professionalmente\n• Puoi contribuire alle tue idee\n• Viviamo spirito di squadra\n• Siamo aperti e onesti l'uno con l'altro\n• Viviamo una du-cultura caratterizzata da rispetto e apprezzamento\n\nVantaggi\n• Vi offriamo condizioni di lavoro avanzate tra cui almeno 26 giorni festivi\n• Dove il cliente ha bisogno di consentire, avete l'opportunità di lavorare part-time, nella condivisione di lavoro o nell'ufficio domestico oltre a flextime.\n• Vi sosteniamo nel vostro ulteriore sviluppo, dove necessario anche finanziariamente\n• Attraverso il fondo pensione vi offriamo una pensione ben sviluppata\n• Vantaggi per varie attività, prodotti o servizi, quali attività ricreative",
+        "en": "Tasks\n• Self-contained troubleshooting of industrial cranes, doors and gates and conveyors and storage machinery\n• Diagnosing mechanical and electromechanical faults and carrying out repairs thereof\n• Maintenance and repairs of all facilities including preparation of the necessary documentation\n• Order of spare parts and supplies\n• Assistance and support of external companies\n\nRequirements\n• Completed apprenticeship as electromechanic, automatic, polymechanical or similar training\n• Proven professional experience, ideally in commercial / industrial maintenance\n• Reliability and independent working methods\n• Teamwork and willingness to serve on piketts\n• Suitability for work at height\n• Good manners, a well-groomed appearance and safe appearance\n• Good knowledge of German in words and writing\n• Safe handling of computers\n• Driving licence Cat. B\n\nWhy Apleona\n• You receive a fair and fair market wage\n• You can develop personally and professionally\n• You can contribute your ideas\n• We live team spirit\n• We are open and honest with each other\n• We live a du-culture characterized by respect and appreciation\n\nBenefits\n• We offer you advanced employment conditions including at least 26 days holidays\n• Where customer needs allow, you have the opportunity to work part-time, in job sharing or in the home office in addition to flextime.\n• We support you in your further development, where necessary also financially\n• Through the pension fund we offer you a well-developed pension provision\n• You benefit from benefits for various activities, products or services, such as leisure activities",
+        "de": "Aufgaben\n• Selbstständige Störungsbehebungen an Industrie-Krane, Türen und Tore sowie Förderanlagen und Lagermaschinen\n• Diagnose von mechanischen und elektromechanischen Störungen und Durchführung von deren Reparaturen\n• Wartung und Reparaturen aller Anlagen inklusive Erstellung der notwendigen Dokumentationen\n• Bestellung von Ersatzteilen und Unterhaltsmaterial\n• Begleitung und Unterstützung von externen Firmen\n\nAnforderungen\n• Abgeschlossene Berufslehre als Elektromechaniker, Automatiker, Polymechaniker oder ähnliche Ausbildung\n• Ausgewiesene Berufserfahrung, idealerweise im gewerblichen / industriellen Unterhalt\n• Zuverlässigkeit und selbstständige Arbeitsweise\n• Teamfähigkeit und Bereitschaft zu Pikettdienst\n• Tauglichkeit für Arbeiten in der Höhe\n• Gute Umgangsformen, ein gepflegtes Äusseres und sicheres Auftreten\n• Gute Deutschkenntnisse in Wort und Schrift\n• Sicherer Umgang mit EDV\n• Führerschein Kat. B\n\nWarum Apleona\n• Du erhältst einen fairen und marktgerechten Lohn\n• Du kannst dich persönlich und beruflich weiterentwickeln\n• Du kannst deine Ideen einbringen\n• Wir leben Teamgeist\n• Wir sind offen und ehrlich im Umgang miteinander\n• Wir leben eine Du-Kultur geprägt von Respekt und Wertschätzung\n\nBenefits\n• Wir bieten dir fortschrittliche Anstellungsbedingungen u.a. mindestens 26 Tage Ferien\n• Wo es die Kundenbedürfnisse zulassen, hast du neben Gleitzeit die Möglichkeit, Teilzeit, im Jobsharing oder im Home-Office zu arbeiten\n• Wir unterstützen dich bei deiner Weiterentwicklung, wo nötig auch finanziell\n• Über die Pensionskasse bieten wir dir eine gut ausgebaute Altersvorsorge\n• Du profitierst von Vergünstigungen für diverse Aktivitäten, Produkte oder Dienstleistungen, wie z. B. Freizeitangebote",
+        "fr": "Tâches\n• Dépannage autonome de grues industrielles, portes et portes, convoyeurs et machines de stockage\n• Diagnostic et réparation des défauts mécaniques et électromécaniques\n• Entretien et réparation de toutes les installations, y compris préparation de la documentation nécessaire\n• Ordre des pièces de rechange et des fournitures\n• Assistance et soutien aux entreprises extérieures\n\nExigences\n• Apprentissage complété sous forme de formation électromécanique, automatique, polymécanique ou similaire\n• Expérience professionnelle éprouvée, idéalement dans la maintenance commerciale / industrielle\n• Fiabilité et méthodes de travail indépendantes\n• Travail d'équipe et volonté de servir sur des piquetts\n• Qualité pour le travail en hauteur\n• Bonnes manières, une apparence soignée et une apparence sûre\n• Bonne connaissance de l'allemand en paroles et en écriture\n• Gestion sûre des ordinateurs\n• Permis de conduire Cat. B\n\nPourquoi Apleona\n• Vous recevez un salaire juste et équitable du marché\n• Vous pouvez développer personnellement et professionnellement\n• Vous pouvez apporter vos idées\n• Nous vivons l'esprit d'équipe\n• Nous sommes ouverts et honnêtes les uns avec les autres\n• Nous vivons une duculture caractérisée par le respect et l'appréciation\n\nAvantages\n• Nous vous offrons des conditions d'emploi avancées incluant au moins 26 jours de vacances\n• Lorsque les besoins du client le permettent, vous avez la possibilité de travailler à temps partiel, dans le partage d'emplois ou dans le bureau à domicile en plus du temps flexible.\n• Nous vous soutenons dans votre développement, si nécessaire également financièrement\n• Par le biais de la caisse de retraite, nous vous offrons une pension bien développée\n• Vous bénéficiez d'avantages pour diverses activités, produits ou services, tels que les loisirs"
+      },
+      "location": "Schaffhausen",
+      "canton": "SH",
+      "url": "https://recruitingapp-2765.umantis.com/Vacancies/2608/Description/1",
+      "source": "Apleona Schweiz AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T10:29:06.347Z",
+      "addressLocality": "Schaffhausen",
+      "addressRegion": "SH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2765.umantis.com/Vacancies/2608/Description/1",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "en": [
+          "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ],
+        "fr": [
+          "betriebselektriker-m-w-d-apleona-schweiz-ag-schaffhausen"
+        ]
+      },
+      "firstSeenAt": "2026-12-24T21:44:39.762Z",
+      "salaryMin": 65000,
+      "salaryMax": 95000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 65000,
+          "maxValue": 95000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8200",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Apleona Schweiz AG",
+        "streetAddress": "Ebnatstrasse 91a",
+        "postalCode": "8200",
+        "addressLocality": "Schaffhausen",
+        "addressRegion": "SH",
+        "checkedAt": "2026-10-31T20:47:43.354Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Ebnatstrasse 91a",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-25T10:29:06.347Z",
       "validThroughSource": "last-observed-window"
     }
   ]
