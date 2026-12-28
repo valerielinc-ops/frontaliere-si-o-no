@@ -11,7 +11,9 @@ import AffiliateLink from '@/components/shared/AffiliateLink';
 import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 import DataFreshness from '@/components/shared/DataFreshness';
 
-import { MOBILE_OPERATORS as operators, type MobileOperator } from '../../data/mobileOperators';
+import { mobilePlansOn, type MobileOperator } from '../../data/mobileOperators';
+
+const operators = mobilePlansOn(new Date().toISOString().slice(0, 10));
 
 
 const MobileOperators: React.FC = () => {

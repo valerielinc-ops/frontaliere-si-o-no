@@ -32,7 +32,9 @@ export interface MobileOperator {
  website?: string;
  sourceUrl: string;
  checkedOn: string;
- priceNote?: string;
+ /** Last day of the advertised offer (YYYY-MM-DD), as stated by the operator. */
+ offerEndsOn?: string;
+ /** Price without the offer, when the operator states it. */
  regularMonthlyCost?: number;
 }
 
@@ -114,7 +116,7 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  included: false,
  monthlyFee: 5,
  dataLimit: 5,
- notes: 'TIM Opzione Svizzera 5€/mese: 5 GB + 500 min (250 chiamate CH/IT, 250 in ricezione). Attivazione gratis, promo entro 28/06/2026. Solo prepagati TIM.'
+ notes: 'TIM Opzione Svizzera 5€/mese: 5 GB + 500 min (250 chiamate CH/IT, 250 in ricezione). Condizioni lette a maggio 2026, da riverificare con TIM. Solo prepagati TIM.'
  },
  setupCost: 10,
  contractType: 'prepagato',
@@ -223,7 +225,7 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  roamingInItaly: {
  included: true,
  dataLimit: 40,
- notes: '40 GB UE/UK a velocità max, poi throttle a 128 kbit/s. Min/SMS illim. Promo 12 mesi a 59.90 CHF.'
+ notes: '40 GB UE/UK a velocità max, poi throttle a 128 kbit/s. Min/SMS illim. Per i nuovi contratti 49.90 CHF/mese nei primi 12 mesi, poi 81.80.'
  },
  setupCost: 0,
  contractType: 'abbonamento',
@@ -231,7 +233,7 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  features: ['Rete migliore CH', '40 GB UE alta velocità', 'Premium'],
  website: 'https://www.swisscom.ch/en/residential/mobile-subscription/blue-mobile-m.html',
  sourceUrl: 'https://www.swisscom.ch/en/residential/mobile-subscription/blue-mobile-m.html',
- checkedOn: '2026-05',
+ checkedOn: '2026-12-28',
  },
  {
  name: 'Salt Travel',
@@ -253,7 +255,8 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  website: 'https://www.salt.ch/en/mobile/plans/travel',
  sourceUrl: 'https://www.salt.ch/en/mobile/plans/travel',
  checkedOn: '2026-12-28',
- priceNote: '2026-12-28',
+ offerEndsOn: '2026-12-28',
+ regularMonthlyCost: 96.95,
  },
  {
  name: 'Salt Swiss Max',
@@ -275,7 +278,7 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  website: 'https://www.salt.ch/en/mobile/plans/swiss-max',
  sourceUrl: 'https://www.salt.ch/en/mobile/plans/swiss-max',
  checkedOn: '2026-12-28',
- priceNote: '2026-12-28',
+ offerEndsOn: '2026-12-28',
  regularMonthlyCost: 73.95,
  },
  {
@@ -303,7 +306,7 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  name: 'Yallo Europe',
  slug: 'yallo',
  country: 'CH',
- monthlyCost: 29.90,
+ monthlyCost: 86,
  dataGB: 'illimitati',
  minutes: 'illimitati',
  sms: 'illimitati',
@@ -318,7 +321,7 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  features: ['Roaming UE illimitato', 'Rete Sunrise 5G', '60 min chiamate roaming'],
  website: 'https://www.yallo.ch/en/mobile-products/yallo_europe',
  sourceUrl: 'https://www.yallo.ch/en/mobile-products/yallo_europe',
- checkedOn: '2026-05',
+ checkedOn: '2026-12-28',
  },
  {
  name: 'Wingo Europe Go',
@@ -331,7 +334,7 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  roamingInItaly: {
  included: true,
  dataLimit: 8,
- notes: '8 GB UE/UK + 100 min chiamate UE/UK. Dati e chiamate illimitati in CH.'
+ notes: '8 GB UE/UK + 100 min chiamate UE/UK. Dati e chiamate illimitati in CH. Sconto a vita per chi ordina entro il 19 gennaio 2027.'
  },
  setupCost: 59,
  contractType: 'prepagato',
@@ -339,7 +342,9 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  features: ['Rete Swisscom 5G', 'Illim CH + 8 GB UE', '100 min roaming UE'],
  website: 'https://www.wingo.ch/it/mobile/wingo-europe-go',
  sourceUrl: 'https://www.wingo.ch/it/mobile/wingo-europe-go',
- checkedOn: '2026-05',
+ checkedOn: '2026-12-28',
+ offerEndsOn: '2027-01-19',
+ regularMonthlyCost: 75,
  },
  {
  name: 'Aldi Mobile CH Swiss Unlimited Extra',
@@ -361,7 +366,7 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  website: 'https://www.aldi-mobile.ch',
  sourceUrl: 'https://www.aldi-mobile.ch',
  checkedOn: '2026-12-28',
- priceNote: '2026-12-31',
+ offerEndsOn: '2026-12-31',
  },
  {
  name: 'Migros Mobile Swiss Travel',
@@ -407,3 +412,14 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  }
 ];
 
+/**
+ * The list as it stands on a given day: once an offer has ended, a plan with a
+ * stated regular price shows that price instead of the expired one.
+ */
+export function mobilePlansOn(dayIso: string): MobileOperator[] {
+ return MOBILE_OPERATORS.map((operator) => {
+ const { offerEndsOn, regularMonthlyCost, ...plan } = operator;
+ if (offerEndsOn === undefined || offerEndsOn >= dayIso || regularMonthlyCost === undefined) return operator;
+ return { ...plan, monthlyCost: regularMonthlyCost };
+ });
+}
