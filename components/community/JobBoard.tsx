@@ -9373,19 +9373,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  // The payment of the order is under way or done: back to the order page, which waits for the server to
  // record it (the webhook), not for this callback.
- const completeSumUpOrder = useCallback((payment: NonNullable<typeof sumUpPayment>, option: AssistedApplicationPaymentOption, laterAmountCents = ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS) => {
+ const completeSumUpOrder = useCallback((payment: NonNullable<typeof sumUpPayment>) => {
   clearSumUpPaymentResponseTimeout();
   sumUpPaymentRecoveryRequestRef.current += 1;
   sumUpPaymentSubmissionLockRef.current = true;
   updateSumUpPaymentRecoveryStatus('idle');
 
   setSumUpPaymentBusy(true);
-  trackAssistedApplicationEvent('assisted_application_order_confirmed', {
-   ...payment.eventContext,
-   payment_provider: 'sumup',
-   payment_option: option,
-   price_eur_cents: option === 'now' ? payment.amountCents : laterAmountCents,
-  });
   const returnUrl = new URL(payment.successUrl, window.location.origin);
   returnUrl.searchParams.set('assisted_application_order_id', payment.orderId);
   window.location.assign(returnUrl.toString());
@@ -9482,7 +9476,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    // SumUp's callback is the client-side completion signal. The destination
    // page remains locked until the server webhook marks this order as paid
    // (or, for a registered card, as authorized).
-   completeSumUpOrder(activeSumUpPayment, assistedPayOption, openOrderLaterAmountCents);
+   completeSumUpOrder(activeSumUpPayment);
    return;
   }
   if (type === 'fail' || type === 'error') {
@@ -9533,7 +9527,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     if (result.status === 'authorized') {
      clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'on_submission');
      updateSumUpPaymentRecoveryStatus('idle');
-     completeSumUpOrder(payment, assistedPayOption, result.amountCents ?? openOrderLaterAmountCents);
+     completeSumUpOrder(payment);
      return;
     }
     if (result.recoveryState === 'pending') {
@@ -9583,7 +9577,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    if (result.status === 'paid') {
      clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
     updateSumUpPaymentRecoveryStatus('idle');
-    completeSumUpOrder(payment, assistedPayOption, openOrderLaterAmountCents);
+    completeSumUpOrder(payment);
     return;
    }
    if (result.status === 'pending') {
@@ -9653,7 +9647,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
     setSumUpPaymentExpiredCheckoutId(null);
     updateSumUpPaymentRecoveryStatus('idle');
-    completeSumUpOrder(payment, 'now', openOrderLaterAmountCents);
+    completeSumUpOrder(payment);
     return;
    }
    if (result.status === 'open' && result.paymentProvider === 'sumup'
@@ -9759,9 +9753,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
    onStart: () => setCardSetupFailed(false),
    onForm: (orderId, checkoutId, amountCents) => setCardSetup({ orderId, checkoutId, amountCents }),
    // The card of this order is registered already: nothing left to pay here.
-   onRegistered: (_orderId, amountCents) => {
+   onRegistered: (_orderId) => {
     if (!sumUpPaymentSubmissionLockRef.current && sumUpPaymentRecoveryStatusRef.current === 'idle') {
-     completeSumUpOrder(payment, 'on_submission', amountCents);
+     completeSumUpOrder(payment);
     }
    },
    onFailure: (error) => {
@@ -9830,7 +9824,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'on_submission');
      setCardSetupExpiredCheckoutId(null);
      updateSumUpPaymentRecoveryStatus('idle');
-     completeSumUpOrder(payment, 'on_submission', result.amountCents ?? openOrderLaterAmountCents);
+     completeSumUpOrder(payment);
      return;
     }
     if (result.status === 'pending' && result.recoveryState === 'retryable'
