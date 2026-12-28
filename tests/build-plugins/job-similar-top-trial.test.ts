@@ -233,18 +233,21 @@ describe('the served pages', () => {
       const html = on.page(offer, locale);
       const main = new JSDOM(html).window.document.querySelector<HTMLElement>('main.static-job-page')!;
       expect(main.dataset.similarTop, label).toBe(group);
-      expect(withoutTrial(html) === off.page(offer, locale), label).toBe(true);
       const block = main.querySelector('section.similar-top');
       expect(main.querySelectorAll('.similar-top-invite'), label).toHaveLength(group === 'test' ? 1 : 0);
       if (group === 'control') {
+        expect(withoutTrial(html) === off.page(offer, locale), label).toBe(true);
         expect(block, label).toBeNull();
         expect(html, label).not.toContain('.similar-top');
         continue;
       }
+      // The minifier drops the line break the new block took the place of: nothing a reader can see.
+      const joined = (page: string) => page.replace(/>\s+</g, '><');
+      expect(joined(withoutTrial(html)) === joined(off.page(offer, locale)), label).toBe(true);
       const hrefs = (scope: Element) => [...scope.querySelectorAll('a.rja')].map((link) => link.getAttribute('href'));
       expect(hrefs(block!), label).toHaveLength(3);
       expect(hrefs(block!), label).toEqual(hrefs(main.querySelector('section.related:not([data-relevant-articles])')!).slice(0, 3));
-      for (const href of hrefs(block!)) expect(href).toMatch(/^\/.*\/$/);
+      for (const href of hrefs(block!)) expect(href).toMatch(/^https:\/\/frontaliereticino\.ch\/[^?#]+\/$/);
       expect(block!.querySelector('ins, .ft-infeed-ad'), label).toBeNull();
       // Description, its apply link where it was, the offers, the invite, the employer, the list at the bottom.
       const order = ['[data-job-description-full]', 'a.cta', 'section.similar-top', '.similar-top-invite', 'a.cb', 'section.related']
@@ -265,13 +268,21 @@ describe('the served pages', () => {
     }
   });
 
-  it('leaves the closed offer and every other page as they are', () => {
-    const active = new Set(jobs.flatMap((offer) => locales.map((locale) => pagePath(offer, locale).replace(/^\/|\/$/g, ''))));
-    const others = [...on.files.keys()].filter((file) => !active.has(file.replace(/(?:\/index)?\.html$/, '')));
-    expect(others.some((file) => file.includes(closed.slug)), 'the closed offer has a page').toBe(true);
-    for (const file of others) {
-      expect(on.files.get(file) === off.files.get(file), file).toBe(true);
-      expect(on.files.get(file), file).not.toContain('similar-top');
+  it('serves the same half at the other addresses of an offer, and leaves the closed offer and every other page alone', () => {
+    const leaf = (file: string) => file.replace(/(?:\/index)?\.html$/, '').split('/').pop()!;
+    const offerAt = new Map(jobs.flatMap((offer) => locales.map((locale) => [offer.slugByLocale[locale], offer] as const)));
+    const untouched: string[] = [];
+    for (const [file, html] of on.files) {
+      const offer = offerAt.get(leaf(file));
+      if (offer && html.includes('static-job-page')) {
+        expect(html.match(/ data-similar-top=["']?(test|control)/)?.[1], file).toBe(similarTopGroup(offer.id, 50));
+        continue;
+      }
+      untouched.push(file);
+      expect(html === off.files.get(file), file).toBe(true);
+      expect(html, file).not.toContain('similar-top');
     }
+    expect([...on.files.keys()].sort()).toEqual([...off.files.keys()].sort());
+    for (const locale of locales) expect(untouched).toContain(`${pagePath(closed, locale).slice(1)}index.html`);
   });
 });

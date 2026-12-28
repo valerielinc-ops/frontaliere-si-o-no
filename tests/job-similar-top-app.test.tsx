@@ -74,7 +74,7 @@ muteLateActWarnings();
 
 const navigation = new Proxy({}, { get: () => vi.fn() }) as never;
 const path = `/cerca-lavoro-ticino/${job.slug}/`;
-const offers = ['bagnino', 'custode', 'giardiniere'].map((slug) => `/cerca-lavoro-ticino/${slug}/`);
+const offers = ['bagnino', 'custode', 'giardiniere'].map((slug) => `https://frontaliereticino.ch/cerca-lavoro-ticino/${slug}/`);
 const reader = { uid: 'reader-fixture', email: 'reader@example.invalid' };
 
 /** The served page as the emitter writes it, read the way index.tsx does. */
