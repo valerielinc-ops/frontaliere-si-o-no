@@ -131,7 +131,8 @@ import { sameStableIdAndExactOwnPostingUrl } from './lib/single-posting-identity
 import { detailDropSummaryFields } from './lib/crawler-detail-drop.mjs';
 import { stampCodeCommit } from './lib/checkout-code-commit.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
-import { readExpiredSliceRows, rebalanceOversizeExpiredSlices } from './lib/expired-slice-store.mjs';
+import { hasExpiredPersonalJobContactPolicy, repairExpiredPersonalJobContacts } from './lib/strip-contact-pii.mjs';
+import { expiredSliceKeyOf, readExpiredSliceRows, rebalanceOversizeExpiredSlices } from './lib/expired-slice-store.mjs';
 import { createExpiredDescriptionSpill, withoutDescriptions } from './lib/expired-description-spill.mjs';
 import { filterRetiredJobPostings, isRetiredJobPosting } from './lib/retired-job-postings.mjs';
 import { startHeapPhase } from './lib/heap-phase-monitor.mjs';
@@ -934,7 +935,7 @@ const EXPIRED_JOBS_CAP = 5000;
  */
 const CACHE_ROOT = path.join(ROOT, '.cache', 'assemble-jobs');
 const DATA_STATS = path.join(ROOT, 'data', 'jobs-stats.json');
-export const ASSEMBLE_OUTPUT_CACHE_VERSION = '2026-11-13-translation-held-mode-in-manifest-v1';
+export const ASSEMBLE_OUTPUT_CACHE_VERSION = '2026-12-28-spitex-archive-contact-redaction-v1';
 const ASSEMBLE_NODE_MAJOR = process.versions.node.split('.')[0];
 
 /**
@@ -4763,7 +4764,8 @@ export function normalizeAndPersistExpiredSlice(slicePath, entries, options = {}
   const offensive = repairOffensiveJobsInPlace(entries, { preferSourceSlug: true });
   const normalized = normalizeExpiredAtEntries(entries, options)
     + entries.reduce((count, job) => count + repairJobTranslationSemanticsInPlace(job), 0)
-    + offensive.records;
+    + offensive.records
+    + repairExpiredPersonalJobContacts(expiredSliceKeyOf(path.basename(slicePath)), entries);
   const routeResult = collapseDuplicateRouteEntries(entries, {
     source: `${options.source || 'assemble-expired-slice'}/route-repair`,
     // This is the publication boundary: keep an ambiguous record separate,
@@ -4806,7 +4808,8 @@ export function repairOffensiveExpiredSlices({ sliceDir = EXPIRED_SLICES_DIR } =
       throw new Error(`offensive_repair: expired slice ${path.basename(slicePath)} is unreadable or not an array`);
     }
     const repaired = repairOffensiveJobsInPlace(entries, { preferSourceSlug: true });
-    if (repaired.records === 0) continue;
+    const contacts = repairExpiredPersonalJobContacts(expiredSliceKeyOf(path.basename(slicePath)), entries);
+    if (repaired.records === 0 && contacts === 0) continue;
     try {
       writeJson(slicePath, entries);
     } catch (err) {
@@ -4814,6 +4817,7 @@ export function repairOffensiveExpiredSlices({ sliceDir = EXPIRED_SLICES_DIR } =
     }
     total.slices += 1;
     total.records += repaired.records;
+    if (contacts > 0) console.log(`  🛡️  expired personal contacts: ${contacts} records repaired`);
     total.slugs += repaired.slugs;
     total.titles += repaired.titles;
   }
@@ -4972,6 +4976,7 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
   const expiredKey = (entry) => `${entry.companyKey || ''}::${entry.slug}`;
   const bySlug = new Map();
   const projectedArchiveIdentities = new Map();
+  const contactPolicyByArchiveKey = new Map();
   let totalSliceEntries = 0;
   const malformedExpired = [];
 
@@ -5008,9 +5013,12 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
     normalizeAndPersistExpiredSlice(slicePath, entries, {
       source: `assemble/${path.basename(slicePath)}`,
     });
+    const crawlerKey = expiredSliceKeyOf(path.basename(slicePath));
+    const hasContactPolicy = hasExpiredPersonalJobContactPolicy(crawlerKey);
     for (const entry of entries) {
       if (isRetiredJobPosting(entry)) continue;
       if (!entry.slug) continue;
+      if (hasContactPolicy) contactPolicyByArchiveKey.set(expiredKey(entry), crawlerKey);
       if (entry.sourceIdentity && entry.employerAttribution) {
         const owners = projectedArchiveIdentities.get(entry.sourceIdentity) || [];
         owners.push(entry);
@@ -5048,6 +5056,9 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
         continue;
       }
       const key = expiredKey(entry);
+      // The aggregate wins on equal timestamps and can carry an older, raw
+      // copy of a row already repaired in its authoritative slice.
+      repairExpiredPersonalJobContacts(contactPolicyByArchiveKey.get(key), [entry]);
       const existing = bySlug.get(key);
       if (!existing || compareExpiredAt(entry.expiredAt, existing.expiredAt) >= 0) {
         bySlug.set(key, entry);
