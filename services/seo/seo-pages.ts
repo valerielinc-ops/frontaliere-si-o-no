@@ -14,6 +14,7 @@ import { EXCHANGE_METADATA } from './exchangeMetadata.mjs';
 import { EXCHANGE_RATE_DATE, EXCHANGE_RATE_EUR } from './exchangeRateMeta';
 import { authorSeoPageEntries } from './authorProfileMetadata';
 import { BORDER_MUNICIPALITY_COUNT, NASPI_MAX_MONTHLY_IT, NASPI_REFERENCE_WAGE_IT } from './seoTextConstants';
+import { COPYRIGHT_NOTICE } from './copyright';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -185,7 +186,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
    "contentUrl": "https://frontaliereticino.ch/icons/icon-512x512.png",
    "url": "https://frontaliereticino.ch/icons/icon-512x512.png",
    "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
-   "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.",
+   "copyrightNotice": COPYRIGHT_NOTICE,
    "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
    "creator": {
     "@type": "Organization",
@@ -5423,7 +5424,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "headline": "Tassa Salute: Confusione tra Politica e Realtà",
  "description": "Le recenti dichiarazioni politiche sulla tassa salute creano incertezza tra i frontalieri e gli operatori del settore. Analisi delle posizioni e delle normative",
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/cassa-malati-tassa-salute.webp`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/cassa-malati-tassa-salute.webp`,
  "width": 1200,
  "height": 675,
  "caption": "Vista del valico di Brogeda tra Ticino e Italia con traffico e paesaggi naturali"
@@ -5887,7 +5888,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "headline": "Ticino: dal 2026 si pagherà per le cure a domicilio",
  "description": "Dal 1° aprile 2026 in Ticino entra in vigore la partecipazione ai costi per le cure a domicilio, con un contributo massimo di 15 franchi al giorno.",
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/costi-cure-domicilio-ticino-2026.webp`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/costi-cure-domicilio-ticino-2026.webp`,
  "width": 1344,
  "height": 756,
  "caption": "Infermiere che assiste una persona anziana a domicilio a Lugano, Ticino"
@@ -6061,7 +6062,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "headline": "Varese punta a Oriente: l’export verso l’India cresce del 46%",
  "description": "Le esportazioni della provincia varesina verso l’India sono aumentate del 46,2% nel 2025, superando i 129 milioni di euro. Dati aggiornati 2026 per frontalieri",
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/varese-india-export-2026.webp`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/varese-india-export-2026.webp`,
  "width": 1344,
  "height": 756,
  "caption": "Impresa varesina che esporta macchinari e prodotti chimici in India. Vista panoramica dal Lago di Lugano."
@@ -6090,7 +6091,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "headline": "Economia - Carburanti: allarme autotrasportatori, CNA Fita parla di",
  "description": "Aumenti di carburante segnalati a marzo 2026: +0,30 €/l in 3 giorni. CNA Fita parla di speculazione e chiede credito d'imposta. Impatti su Brogeda e Chiasso.",
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/autotrasporto-rincari-confine-2026.webp`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/autotrasporto-rincari-confine-2026.webp`,
  "width": 1344,
  "height": 756,
  "caption": "Camion parcheggiato vicino al valico di Chiasso con vista sul paesaggio del Ticino al tramonto"
@@ -6119,7 +6120,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "headline": "Carburanti, l'ondata di rincari continua: schizzano i prezzi per benzina",
  "description": "Benzina oltre 1,8 €/l in alcune regioni italiane: impatto sui frontalieri Ticino-Lombardia e consigli pratici per risparmiare. Dati aggiornati 2026 per",
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/carburanti-rincari-confine-ticino.webp`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/carburanti-rincari-confine-ticino.webp`,
  "width": 1344,
  "height": 756,
  "caption": "Stazione di servizio al confine Ticino-Lombardia con auto in attesa e cartelloni prezzi al mattino"
@@ -6148,7 +6149,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "headline": "Un chiaro No ai '200 franchi bastano', si profila un Sì per",
  "description": "Primi spogli dell'8 marzo: Ticino orientato verso il No all'iniziativa '200 franchi bastano' e un possibile Sì per l'imposizione individuale; analisi e",
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/votazioni-imposizione-ticino-2026.webp`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/votazioni-imposizione-ticino-2026.webp`,
  "width": 1344,
  "height": 756,
  "caption": "Elettori davanti a un seggio a Bellinzona con bandiere svizzere e scatole per le schede, luce invernale naturale."
@@ -6177,7 +6178,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "headline": "Svizzera: svolta fiscale con l'imposizione individuale, effetti per il",
  "description": "La Svizzera approva la tassazione individuale (08.03.2026). Cosa cambia per frontalieri e Comuni in Ticino: deduzioni figli, dichiarazioni, passi pratici.",
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/imposizione-individuale-ticino-2026.webp`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/imposizione-individuale-ticino-2026.webp`,
  "width": 1344,
  "height": 756,
  "caption": "Veduta fotorealistica di Lugano con pendolare sul lungolago e skyline al mattino"
@@ -6206,7 +6207,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "headline": "Ticino: No all'iniziativa antidumping e al canone a 200",
  "description": "Il Consiglio di Stato del Ticino approva il rifiuto dell'iniziativa antidumping e della riduzione del canone SSR. Dati aggiornati 2026 per frontalieri in",
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/no-iniziativa-antidumping-ticino.webp`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/no-iniziativa-antidumping-ticino.webp`,
  "width": 1344,
  "height": 756,
  "caption": "Vista panoramica di Lugano con lago e montagne."
@@ -6243,7 +6244,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "mainEntityOfPage": `${BASE_URL}/guida-frontaliere/guida-completa-lavoro-frontaliere-svizzera-2026/`,
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/og-guida-frontaliere.png`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/og-guida-frontaliere.png`,
  "width": 1200,
  "height": 630
  },
@@ -6390,7 +6391,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "mainEntityOfPage": `${BASE_URL}/guida-tassazione-frontalieri-2026/`,
  "image": {
- "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/og-guida-frontaliere.png`,
+ "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": COPYRIGHT_NOTICE, "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/og-guida-frontaliere.png`,
  "width": 1200,
  "height": 630
  },
@@ -6594,7 +6595,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
    "contentUrl": "https://frontaliereticino.ch/icons/icon-512x512.png",
    "url": "https://frontaliereticino.ch/icons/icon-512x512.png",
    "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
-   "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.",
+   "copyrightNotice": COPYRIGHT_NOTICE,
    "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
    "creator": {
     "@type": "Organization",
@@ -6752,7 +6753,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
    "contentUrl": "https://frontaliereticino.ch/icons/icon-512x512.png",
    "url": "https://frontaliereticino.ch/icons/icon-512x512.png",
    "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
-   "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.",
+   "copyrightNotice": COPYRIGHT_NOTICE,
    "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
    "creator": {
     "@type": "Organization",
