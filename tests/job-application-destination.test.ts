@@ -2,10 +2,82 @@ import { describe, expect, it } from 'vitest';
 import {
   isKnownDeadJobDestination,
   normalizeExternalJobDetailUrl,
+  resolveJobActionDestination,
   resolveJobApplicationUrl,
 } from '../services/jobApplicationDestination';
 
 describe('job application destination fallback', () => {
+  const foglioPublicationId = 'test-publication-1';
+  const foglioNoticeUrl = `https://www.amtsblattportal.ch/api/v1/publications/${foglioPublicationId}/pdf`;
+  const foglioNoticeJob = {
+    id: `foglio-ufficiale-ti-${foglioPublicationId}`,
+    externalId: foglioPublicationId,
+    companyKey: 'foglio-ufficiale-ti',
+    url: foglioNoticeUrl,
+  };
+
+  it.each([
+    ['missing applyUrl', undefined],
+    ['malformed applyUrl', 'not a url'],
+    ['HTTP applyUrl', 'http://candidature.ti.ch/form'],
+    ['same PDF as applyUrl', foglioNoticeUrl],
+    ['same PDF with tracking params as applyUrl', `${foglioNoticeUrl}?utm_source=frontaliereticino`],
+    ['another official publication PDF as applyUrl', 'https://www.amtsblattportal.ch/api/v1/publications/another-publication/pdf'],
+  ])('classifies %s as an official notice, not an application handoff', (_case, applyUrl) => {
+    expect(resolveJobActionDestination({ ...foglioNoticeJob, applyUrl })).toEqual({
+      kind: 'official-notice',
+      href: foglioNoticeUrl,
+    });
+  });
+
+  it('keeps a distinct HTTPS Foglio application URL as the application action', () => {
+    const applyUrl = 'https://www.ti.ch/concorsi/candidatura';
+    expect(resolveJobActionDestination({ ...foglioNoticeJob, applyUrl })).toEqual({
+      kind: 'application',
+      href: applyUrl,
+    });
+  });
+
+  it('keeps explicit writing delivery on the notice even when a URL is present', () => {
+    expect(resolveJobActionDestination({
+      ...foglioNoticeJob,
+      officialNoticeApplicationDelivery: 'writing',
+      applyUrl: 'https://www.ti.ch/concorsi/candidatura',
+    })).toEqual({ kind: 'official-notice', href: foglioNoticeUrl });
+  });
+
+  it('does not call a dead ATS candidate an application when resolution falls back to the notice', () => {
+    const applyUrl = 'https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6436';
+    expect(resolveJobApplicationUrl({ ...foglioNoticeJob, applyUrl })).toBe(foglioNoticeUrl);
+    expect(resolveJobActionDestination({ ...foglioNoticeJob, applyUrl })).toEqual({
+      kind: 'official-notice',
+      href: foglioNoticeUrl,
+    });
+  });
+
+  it('preserves the existing fallback for non-Foglio jobs', () => {
+    const url = 'https://careers.example.test/job/123';
+    expect(resolveJobActionDestination({ companyKey: 'example', url })).toEqual({
+      kind: 'application',
+      href: url,
+    });
+  });
+
+  it('requires the exact Foglio key and matching ID/PDF identity', () => {
+    expect(resolveJobActionDestination({
+      ...foglioNoticeJob,
+      companyKey: 'other-employer',
+    }).kind).toBe('application');
+    expect(resolveJobActionDestination({
+      ...foglioNoticeJob,
+      externalId: 'other-publication',
+    }).kind).toBe('application');
+    expect(resolveJobActionDestination({
+      ...foglioNoticeJob,
+      id: 'unrelated-record',
+    }).kind).toBe('application');
+  });
+
   it('moves EFG off the retired Oracle tenant', () => {
     const url = 'https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6436';
     expect(isKnownDeadJobDestination(url)).toBe(true);
