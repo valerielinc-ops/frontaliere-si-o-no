@@ -96,14 +96,15 @@ describe('carnival landings — content and metadata', () => {
 
   it('keeps the Nebiopoli event link aligned with the published locale routes', () => {
     const expected = {
-      it: '/eventi/ticino/chiasso/carnevale-nebiopoli-2027-01-20/',
-      en: '/en/events/ticino/chiasso/carnevale-nebiopoli-2027-01-20/',
-      de: '/de/veranstaltungen/tessin/chiasso/carnevale-nebiopoli-2027-01-20/',
-      fr: '/fr/evenements/tessin/chiasso/carnevale-nebiopoli-2027-01-20/',
+      it: { href: '/eventi/ticino/chiasso/carnevale-nebiopoli-2027-01-20/', label: 'Scheda Nebiopoli nel calendario eventi' },
+      en: { href: '/en/events/ticino/chiasso/carnevale-nebiopoli-2027-01-20/', label: 'Nebiopoli event listing' },
+      de: { href: '/de/veranstaltungen/tessin/chiasso/carnevale-nebiopoli-2027-01-20/', label: 'Nebiopoli im Veranstaltungskalender' },
+      fr: { href: '/fr/evenements/tessin/chiasso/carnevale-nebiopoli-2027-01-20/', label: 'Fiche Nebiopoli dans le calendrier des événements' },
     } as const;
     for (const locale of CARNIVAL_LOCALES) {
       const html = __renderCarnivalPageForTest({ locale, page: 'guide', dateStamp: '2026-12-28' }).html;
-      expect(html).toContain(`${expected[locale]}`);
+      expect(html).toContain(expected[locale].href);
+      expect(html).toContain(expected[locale].label);
     }
   });
 });

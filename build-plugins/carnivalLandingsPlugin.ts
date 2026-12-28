@@ -67,9 +67,15 @@ interface CarnivalPageCopy {
   readonly relatedTitle: string;
   readonly relatedRabadanLabel: string;
   readonly relatedGuideLabel: string;
-  readonly relatedNebiopoliEventLabel: string;
   readonly relatedNebiopoliLabel: string;
 }
+
+const NEBIOPOLI_EVENT_LABEL: Record<CarnivalLocale, string> = {
+  it: 'Scheda Nebiopoli nel calendario eventi',
+  en: 'Nebiopoli event listing',
+  de: 'Nebiopoli im Veranstaltungskalender',
+  fr: 'Fiche Nebiopoli dans le calendrier des événements',
+};
 
 const COPY: Record<CarnivalLocale, Record<CarnivalPageId, CarnivalPageCopy>> = {
   it: {
@@ -107,7 +113,6 @@ const COPY: Record<CarnivalLocale, Record<CarnivalPageId, CarnivalPageCopy>> = {
       relatedTitle: 'Approfondisci',
       relatedRabadanLabel: 'Aggiornamenti dell’organizzazione Rabadan',
       relatedGuideLabel: 'Guida ai carnevali ticinesi 2027',
-      relatedNebiopoliEventLabel: 'Scheda Nebiopoli nel calendario eventi',
       relatedNebiopoliLabel: 'Programma Nebiopoli a Chiasso',
     },
     guide: {
@@ -178,7 +183,6 @@ const COPY: Record<CarnivalLocale, Record<CarnivalPageId, CarnivalPageCopy>> = {
       relatedTitle: 'Related pages',
       relatedRabadanLabel: 'Rabadan organiser updates',
       relatedGuideLabel: 'Ticino carnival guide 2027',
-      relatedNebiopoliEventLabel: 'Nebiopoli event listing',
       relatedNebiopoliLabel: 'Nebiopoli programme in Chiasso',
     },
     guide: {
@@ -249,7 +253,6 @@ const COPY: Record<CarnivalLocale, Record<CarnivalPageId, CarnivalPageCopy>> = {
       relatedTitle: 'Weiterführende Seiten',
       relatedRabadanLabel: 'Aktuelle Meldungen des Rabadan',
       relatedGuideLabel: 'Fasnacht im Tessin 2027',
-      relatedNebiopoliEventLabel: 'Nebiopoli im Veranstaltungskalender',
       relatedNebiopoliLabel: 'Programm Nebiopoli in Chiasso',
     },
     guide: {
@@ -320,7 +323,6 @@ const COPY: Record<CarnivalLocale, Record<CarnivalPageId, CarnivalPageCopy>> = {
       relatedTitle: 'Pages liées',
       relatedRabadanLabel: 'Actualités de l’organisation Rabadan',
       relatedGuideLabel: 'Guide des carnavals tessinois 2027',
-      relatedNebiopoliEventLabel: 'Fiche Nebiopoli dans le calendrier des événements',
       relatedNebiopoliLabel: 'Programme de Nebiopoli à Chiasso',
     },
     guide: {
@@ -450,7 +452,7 @@ function renderCarnivalPage(opts: RenderCarnivalOpts): {
       ]
     : [
         { href: rabadanUrl, label: copy.relatedRabadanLabel },
-        { href: `${BASE_URL}${NEBIOPOLI_EVENT_PATH[locale]}`, label: copy.relatedNebiopoliEventLabel },
+        { href: `${BASE_URL}${NEBIOPOLI_EVENT_PATH[locale]}`, label: NEBIOPOLI_EVENT_LABEL[locale] },
         { href: NEBIOPOLI_PROGRAM_URL, label: copy.relatedNebiopoliLabel },
       ];
   const relatedLinks = related
