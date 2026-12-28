@@ -66,6 +66,13 @@ describe('an employer read again on a job board', () => {
     expect(withoutRepeatedBoardAds(shared)).toEqual(shared);
   });
 
+  it('tells two addresses apart by the case of the path, not by the case of the host', () => {
+    const direct = { ...own(''), applyUrl: 'https://jobs.corner.ch/Jobs/ABC' };
+    const other = copy('https://jobs.corner.ch/jobs/abc');
+    expect(withoutRepeatedBoardAds([direct, other])).toEqual([direct, other]);
+    expect(withoutRepeatedBoardAds([direct, copy('https://JOBS.corner.ch/Jobs/ABC?utm_source=x')])).toEqual([direct]);
+  });
+
   it('moves the jobs of a declared alias to the hub that stays, without touching an umbrella', () => {
     const group = (name: string, jobs: ReturnType<typeof own>[], raw: string[] = []) => ({ name, jobs, rawSlugs: new Set(raw) });
     const usi = { company: 'USI', companyKey: 'usi', applyUrl: 'https://jobs.example.ch/usi' };

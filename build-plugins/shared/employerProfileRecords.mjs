@@ -86,7 +86,8 @@ function vacancyAddress(job) {
   }
   for (const name of [...url.searchParams.keys()]) if (name.startsWith('utm_')) url.searchParams.delete(name);
   const path = url.pathname.replace(/^\/l\/[a-z]{2}(?=\/)/, '').replace(/\/+$/, '');
-  return `${url.host}${path}${url.search}`.toLowerCase();
+  // The parser lowercases the host; path and query keep their case, which can tell two vacancies apart.
+  return `${url.host}${path}${url.search}`;
 }
 
 /**
