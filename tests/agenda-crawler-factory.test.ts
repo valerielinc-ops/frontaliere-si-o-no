@@ -291,6 +291,19 @@ describe('createAgendaCrawler — crawl()', () => {
     expect(readFileSync(slicePath, 'utf8')).toBe(savedSlice);
   });
 
+  it('stops on a page the parser itself fetches when access is blocked', async () => {
+    const fetchImpl = vi.fn(async (url: string) => (
+      url.includes('?page=') ? okResponse('<html></html>') : new Response(null, { status: 403 })
+    ));
+    const crawler = createAgendaCrawler(makeConfig({
+      fetchImpl, iterations: 1, stopOnAccessBlocked: true, fetchRetryBaseMs: 0,
+      parseDayHtml: async () => { await crawler.fetchHtml('https://example.test/a'); return []; },
+    }));
+
+    await expect(crawler.crawl()).rejects.toThrow('HTTP 403');
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
   it('retries a transient network failure once and recovers the page', async () => {
     const event = { id: 'src:retry', title: 'Recovered event', startDate: '2026-08-01' };
     let attempts = 0;
