@@ -640,6 +640,7 @@ describe('RewardedApplicationOffer — the paid choice closed with neither path 
       expect.objectContaining({ variant: 'rewarded_ad', jobId: 'job-1', trigger: 'candidate_click', gate_status: 'held' }),
     ]);
     expect(p.onDismiss).toHaveBeenCalledTimes(2);
+    expect(p.onDismiss).toHaveBeenCalledWith(true);
   });
 
   it('is reported once when closed from the backdrop', () => {
@@ -651,7 +652,7 @@ describe('RewardedApplicationOffer — the paid choice closed with neither path 
     fireEvent.click(screen.getByTestId('assisted-application-offer'));
     clock.mockRestore();
 
-    expect(p.onDismiss).toHaveBeenCalledTimes(1);
+    expect(p.onDismiss).toHaveBeenCalledExactlyOnceWith(true);
     expect(dismissed()).toHaveLength(1);
   });
 
@@ -669,7 +670,7 @@ describe('RewardedApplicationOffer — the paid choice closed with neither path 
     fireEvent.click(screen.getByTestId('assisted-application-offer-paid'));
     fireEvent.keyDown(document, { key: 'Escape' });
 
-    expect(p.onDismiss).toHaveBeenCalledTimes(1);
+    expect(p.onDismiss).toHaveBeenCalledExactlyOnceWith(true);
     expect(dismissed()).toEqual([]);
   });
 
@@ -680,6 +681,7 @@ describe('RewardedApplicationOffer — the paid choice closed with neither path 
     fireEvent.keyDown(document, { key: 'Escape' });
 
     expect(dismissed()).toEqual([]);
+    expect(p.onDismiss).not.toHaveBeenCalledWith(true);
   });
 
   it('sends the free click after a timed-out release straight to the employer, with no reload', () => {

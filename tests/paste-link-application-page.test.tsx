@@ -9,7 +9,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 
 const { previewMock, checkoutMock, trackMock } = vi.hoisted(() => ({ previewMock: vi.fn(), checkoutMock: vi.fn(), trackMock: vi.fn() }));
 
-vi.mock('@/services/firebase', () => ({ getPublicConfigValue: vi.fn(async () => 'on') }));
+vi.mock('@/services/firebase', () => ({ fetchAndActivate: async () => false, getPublicConfigValue: vi.fn(async () => 'on') }));
 vi.mock('@/services/i18n', () => ({
   useTranslation: () => ({ t: (key: string, params?: { price?: string }) => (params?.price ? `${key} ${params.price}` : key) }),
   useLocale: () => ['it', () => {}],

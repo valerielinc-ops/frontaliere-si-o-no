@@ -32,6 +32,7 @@ import {
   resolveAssistedApplicationVariant,
   shouldSuppressAssistedApplicationEvent,
   trackAssistedApplicationEvent,
+  trackAssistedApplicationExitQuestion,
   useAssistedApplicationBoardSingleScreen,
   useAssistedApplicationCopyVariant,
   useAssistedApplicationVariant,
@@ -149,6 +150,21 @@ describe('assisted application Remote Config assignment', () => {
 });
 
 describe('assisted application funnel events', () => {
+  it('sends only the exit response and origin to Firebase Analytics', () => {
+    window.history.replaceState({}, '', '/candidati-con-un-link/?assisted_application_order_id=test-order');
+    try {
+      const page = { page_location: window.location.origin + '/', page_referrer: '' };
+      trackAssistedApplicationExitQuestion();
+      trackAssistedApplicationExitQuestion('trust');
+      expect(mocks.trackExperimentEvent.mock.calls).toEqual([
+        ['assisted_application_exit_question_view', page],
+        ['assisted_application_exit_reason', { ...page, reason: 'trust' }],
+      ]);
+    } finally {
+      window.history.replaceState({}, '', '/');
+    }
+  });
+
   it('keeps the post-auth checkout resume as a first-class funnel event', () => {
     expect(ASSISTED_APPLICATION_EVENT_NAMES).toContain('checkout_resumed');
   });
