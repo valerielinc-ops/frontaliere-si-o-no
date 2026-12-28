@@ -1220,7 +1220,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
       // attempts; FR_MAX_TOTAL_RELOADS backstops the total across all of them.
       var FR_MAX_RELOADS = 2;
       var FR_MAX_TOTAL_RELOADS = 6;
-      function frConsumeReloadBudget(sig) {
+      function frReadReloadBudget(sig) {
         var budget = {};
         try {
           var parsed = JSON.parse(sessionStorage.getItem('_swReloadCount') || '{}');
@@ -1230,9 +1230,16 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
         var total = 0;
         for (var k in budget) if (Object.prototype.hasOwnProperty.call(budget, k)) total += budget[k];
         var count = budget[key] || 0;
-        if (count >= FR_MAX_RELOADS || total >= FR_MAX_TOTAL_RELOADS) return false;
-        budget[key] = count + 1;
-        try { sessionStorage.setItem('_swReloadCount', JSON.stringify(budget)); } catch (e) {}
+        return { budget: budget, key: key, count: count, allowed: count < FR_MAX_RELOADS && total < FR_MAX_TOTAL_RELOADS };
+      }
+      function frHasReloadBudget(sig) {
+        return frReadReloadBudget(sig).allowed;
+      }
+      function frConsumeReloadBudget(sig) {
+        var state = frReadReloadBudget(sig);
+        if (!state.allowed) return false;
+        state.budget[state.key] = state.count + 1;
+        try { sessionStorage.setItem('_swReloadCount', JSON.stringify(state.budget)); } catch (e) {}
         return true;
       }
       // Unregister any leftover service workers from previous deploys.
@@ -1254,14 +1261,58 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
       // Time-boxed so a hung refetch never blocks the reload. Mirrors
       // bustAssetHttpCache() in services/resilientImport.ts — kept inline because
       // this bootstrap script runs before any module JS loads.
-      function frBustAssetCacheThenReload() {
-        function reload() { try { location.reload(); } catch (e) {} }
+      function frBustAssetCacheThenReload(signature, onReload, onBlocked) {
+        function notifyBlocked() {
+          if (!onBlocked) return;
+          try { onBlocked(); } catch (e) {}
+        }
+        if (!frHasReloadBudget(signature)) { notifyBlocked(); return; }
+        var expectedHref = window.location.href;
+        var cancelled = false;
+        var finished = false;
+        var cacheReady = false;
+        var cacheTimeout;
+        var navigationTimeout;
+        function cleanup() {
+          window.removeEventListener('pagehide', cancelForNavigation);
+          window.removeEventListener('popstate', cancelForNavigation);
+          window.removeEventListener('hashchange', cancelForNavigation);
+          if (cacheTimeout !== undefined) window.clearTimeout(cacheTimeout);
+          if (navigationTimeout !== undefined) window.clearTimeout(navigationTimeout);
+        }
+        function cancelForNavigation() {
+          if (cancelled || finished) return;
+          cancelled = true;
+          cleanup();
+        }
+        function reloadIfCurrent() {
+          if (cancelled || finished) return;
+          if (window.location.href !== expectedHref) { cancelForNavigation(); return; }
+          finished = true;
+          cleanup();
+          if (!frConsumeReloadBudget(signature)) { notifyBlocked(); return; }
+          try { if (onReload) onReload(); } catch (e) {}
+          try { window.location.reload(); } catch (e) {}
+        }
         function clearCacheStorage() {
           if (!('caches' in window)) return Promise.resolve();
           return caches.keys().then(function(names) {
             return Promise.all(names.map(function(n) { return caches.delete(n); }));
           }).catch(function() {});
         }
+        function finishCacheBust() {
+          if (cancelled || finished || cacheReady) return;
+          if (window.location.href !== expectedHref) { cancelForNavigation(); return; }
+          cacheReady = true;
+          if (cacheTimeout !== undefined) {
+            window.clearTimeout(cacheTimeout);
+            cacheTimeout = undefined;
+          }
+          navigationTimeout = window.setTimeout(reloadIfCurrent, 3000);
+        }
+        window.addEventListener('pagehide', cancelForNavigation);
+        window.addEventListener('popstate', cancelForNavigation);
+        window.addEventListener('hashchange', cancelForNavigation);
         var urls = [];
         try {
           var entries = (window.performance && performance.getEntriesByType)
@@ -1271,11 +1322,6 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
             if (/\/assets\/.+\.(js|css)(\?|$)/.test(n)) urls.push(n);
           }
         } catch (e) {}
-        // Second, INDEPENDENT enumeration path — always unioned (not just when
-        // Resource Timing comes back empty), so a partial buffer eviction still
-        // recovers the entries still present as DOM nodes. Cannot cover chunks
-        // loaded via dynamic import() (never leave a DOM element) — the
-        // setResourceTimingBufferSize raise above is the real mitigation there.
         try {
           var els = document.querySelectorAll('script[src*="/assets/"], link[href*="/assets/"]');
           for (var j = 0; j < els.length; j++) {
@@ -1283,25 +1329,32 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
             if (u) urls.push(u);
           }
         } catch (e) {}
+        // Keep resource timing and DOM enumeration as independent, unioned paths.
         var uniq = [];
         for (var k = 0; k < urls.length; k++) if (uniq.indexOf(urls[k]) === -1) uniq.push(urls[k]);
-        if (!uniq.length || typeof fetch !== 'function') { clearCacheStorage().then(reload, reload); return; }
-        var done = false;
-        function finish() { if (done) return; done = true; reload(); }
-        setTimeout(finish, 4000);
+        if (!uniq.length || typeof fetch !== 'function') {
+          clearCacheStorage().then(finishCacheBust, finishCacheBust);
+          return;
+        }
+        cacheTimeout = window.setTimeout(finishCacheBust, 4000);
         clearCacheStorage().then(function() {
-          // credentials:'same-origin' matches the spec-default credentials mode
-          // of a <script type="module"> with no crossorigin attribute (this
-          // site's entry script) in BOTH deploy shapes: on the CDN
-          // (cdn.frontaliereticino.ch, cross-origin) it omits credentials same
-          // as the old hardcoded 'omit'; when ASSET_CDN is unset (chunks
-          // same-origin) it correctly INCLUDES them, matching what the module
-          // loader actually sent — avoiding a distinct, differently-cached
-          // response for the same URL (issue #3149).
+          // Match the module loader credentials mode for CDN and same-origin assets.
           return Promise.all(uniq.map(function(u) {
             return fetch(u, { cache: 'reload', mode: 'cors', credentials: 'same-origin' }).catch(function() {});
           }));
-        }).then(finish, finish);
+        }).then(finishCacheBust, finishCacheBust);
+      }
+      function frMarkResourceError(timestamp, status) {
+        try {
+          var errors = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
+          for (var i = errors.length - 1; i >= 0; i--) {
+            if (errors[i].ts === timestamp) {
+              errors[i].triggeredReload = status;
+              sessionStorage.setItem('_resourceErrors', JSON.stringify(errors));
+              return;
+            }
+          }
+        } catch (e) {}
       }
       // Suppress Firebase SDK internal IndexedDB DOMExceptions (race condition
       // when IDB connection closes during page suspend/resume on iOS Safari).
@@ -1317,6 +1370,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
       // TRACKING: Every resource error is stored in sessionStorage._resourceErrors
       // (JSON array). Force reloads are stored in _forceReloadInfo. Both are
       // read and reported by Analytics.initGlobalErrorTracking() once React boots.
+      // Resource load errors do not bubble; capture lets this window handler see them.
       window.addEventListener('error', function(e) {
         if (e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK')) {
           var src = e.target.src || e.target.href || '';
@@ -1328,6 +1382,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
           // CHUNK_LOAD_ERROR_SUBSTRINGS comment there for why). issue #4304.
           var isAdBlocked = /analytics|tracking|adsense|adsbygoogle|googletag|firebase|gtag|recaptcha|clarity\.ms|fundingchoices|cloudflareinsights|doubleclick\.net|googlesyndication\.com|[0-9a-f]{32,}\.com\/tag\/|t\.frontaliereticino\.ch/i.test(src);
 
+          var resourceErrorTs = new Date().toISOString();
           // Always store the resource error for analytics (even ad-blocked ones)
           try {
             if (isAdBlocked) sessionStorage.setItem('_adBlockSeen', '1');
@@ -1341,7 +1396,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
               pagePath: location.pathname + location.search,
               adBlocked: isAdBlocked,
               triggeredReload: false,
-              ts: new Date().toISOString()
+              ts: resourceErrorTs
             });
             // Keep max 20 entries to avoid storage overflow
             if (errors.length > 20) errors = errors.slice(-20);
@@ -1351,40 +1406,28 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
           if (!isAsset) return;
           // Skip reload for ad-blocked analytics/tracking chunks
           if (isAdBlocked) return;
-          // Per-signature reload budget: allow at most FR_MAX_RELOADS reloads
-          // for THIS resource, up to FR_MAX_TOTAL_RELOADS overall this session.
-          if (!frConsumeReloadBudget(src)) {
+          // The budget and reload markers are committed only after the route settles.
+          frBustAssetCacheThenReload(src, function() {
+            frMarkResourceError(resourceErrorTs, true);
             try {
-              var blocked = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
-              if (blocked.length > 0) blocked[blocked.length - 1].triggeredReload = 'blocked';
-              sessionStorage.setItem('_resourceErrors', JSON.stringify(blocked));
+              sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
+                source: 'index_html_script',
+                reason: 'stale_chunk_' + tagType,
+                resource: src.slice(0, 300),
+                pagePath: location.pathname + location.search,
+                timestamp: new Date().toISOString()
+              }));
             } catch(ex) {}
-            return;
-          }
-          try {
-            var errs = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
-            if (errs.length > 0) errs[errs.length - 1].triggeredReload = true;
-            sessionStorage.setItem('_resourceErrors', JSON.stringify(errs));
-          } catch(ex) {}
-          try {
-            sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
-              source: 'index_html_script',
-              reason: 'stale_chunk_' + tagType,
-              resource: src.slice(0, 300),
-              pagePath: location.pathname + location.search,
-              timestamp: new Date().toISOString()
-            }));
-          } catch(ex) {}
-          try {
-            sessionStorage.setItem('_swErrorInfo', JSON.stringify({
-              resource: src,
-              pagePath: location.pathname + location.search,
-              timestamp: new Date().toISOString()
-            }));
-          } catch(ex) {}
-          // A purged /assets/ script/link 404'd: bust the HTTP cache (in case a
-          // stale-but-200 sibling lingers) then reload onto a current set.
-          frBustAssetCacheThenReload();
+            try {
+              sessionStorage.setItem('_swErrorInfo', JSON.stringify({
+                resource: src,
+                pagePath: location.pathname + location.search,
+                timestamp: new Date().toISOString()
+              }));
+            } catch(ex) {}
+          }, function() {
+            frMarkResourceError(resourceErrorTs, 'blocked');
+          });
         }
       }, true);
       // Catch CROSS-CHUNK VERSION-SKEW errors thrown OUTSIDE React (event
@@ -1442,18 +1485,17 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
                    /\bundefined is not an object \(evaluating '[^']*\.(?:track|init|set)[A-Za-z]*'\)/i.test(m));
         var skewLink = /does not provide an export named|import not found|indirect export|Importing binding name/.test(m);
         if (!skewCall && !skewLink) return;
-        if (!frConsumeReloadBudget(m)) return;
-        try {
-          sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
-            source: 'index_html_skew',
-            reason: 'version_skew_typeerror',
-            resource: m.slice(0, 300),
-            pagePath: location.pathname + location.search,
-            timestamp: new Date().toISOString()
-          }));
-        } catch(ex) {}
-        // HTTP-cache bust (not just CacheStorage) — see frBustAssetCacheThenReload.
-        frBustAssetCacheThenReload();
+        frBustAssetCacheThenReload(m, function() {
+          try {
+            sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
+              source: 'index_html_skew',
+              reason: 'version_skew_typeerror',
+              resource: m.slice(0, 300),
+              pagePath: location.pathname + location.search,
+              timestamp: new Date().toISOString()
+            }));
+          } catch(ex) {}
+        });
       });
       // Catch dynamic import() rejections (React.lazy chunk 404s from stale SW
       // cache) AND link-time version-skew SyntaxErrors (#3097) from an import()
@@ -1477,6 +1519,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
         // Keep in sync with AD_BLOCKER_TRIGGER_PATTERNS in services/resilientImport.ts
         // (this inline bootstrap script cannot import a module). issue #4304.
         var isAdBlocked = /analytics|tracking|adsense|adsbygoogle|googletag|firebase|gtag|recaptcha|clarity\.ms|fundingchoices|cloudflareinsights|doubleclick\.net|googlesyndication\.com|[0-9a-f]{32,}\.com\/tag\/|t\.frontaliereticino\.ch/i.test(reason);
+        var importErrorTs = new Date().toISOString();
 
         try {
           if (isAdBlocked) sessionStorage.setItem('_adBlockSeen', '1');
@@ -1489,45 +1532,35 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
             pagePath: location.pathname + location.search,
             adBlocked: isAdBlocked,
             triggeredReload: false,
-            ts: new Date().toISOString()
+            ts: importErrorTs
           });
           if (errors.length > 20) errors = errors.slice(-20);
           sessionStorage.setItem('_resourceErrors', JSON.stringify(errors));
         } catch(ex) {}
 
         if (isAdBlocked) return;
-        if (!frConsumeReloadBudget(reason)) {
+        frBustAssetCacheThenReload(reason, function() {
+          frMarkResourceError(importErrorTs, true);
           try {
-            var blocked = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
-            if (blocked.length > 0) blocked[blocked.length - 1].triggeredReload = 'blocked';
-            sessionStorage.setItem('_resourceErrors', JSON.stringify(blocked));
+            sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
+              source: 'index_html_import',
+              reason: 'dynamic_import_failure',
+              resource: reason.slice(0, 300),
+              pagePath: location.pathname + location.search,
+              timestamp: new Date().toISOString()
+            }));
           } catch(ex) {}
-          return;
-        }
-        try {
-          var errs = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
-          if (errs.length > 0) errs[errs.length - 1].triggeredReload = true;
-          sessionStorage.setItem('_resourceErrors', JSON.stringify(errs));
-        } catch(ex) {}
-        try {
-          sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
-            source: 'index_html_import',
-            reason: 'dynamic_import_failure',
-            resource: reason.slice(0, 300),
-            pagePath: location.pathname + location.search,
-            timestamp: new Date().toISOString()
-          }));
-        } catch(ex) {}
-        try {
-          sessionStorage.setItem('_swErrorInfo', JSON.stringify({
-            resource: reason.slice(0, 300),
-            pagePath: location.pathname + location.search,
-            timestamp: new Date().toISOString(),
-            type: 'dynamic_import'
-          }));
-        } catch(ex) {}
-        // HTTP-cache bust (not just CacheStorage) — see frBustAssetCacheThenReload.
-        frBustAssetCacheThenReload();
+          try {
+            sessionStorage.setItem('_swErrorInfo', JSON.stringify({
+              resource: reason.slice(0, 300),
+              pagePath: location.pathname + location.search,
+              timestamp: new Date().toISOString(),
+              type: 'dynamic_import'
+            }));
+          } catch(ex) {}
+        }, function() {
+          frMarkResourceError(importErrorTs, 'blocked');
+        });
       });
     </script>
     <script type="module" src="/index.tsx"></script>
