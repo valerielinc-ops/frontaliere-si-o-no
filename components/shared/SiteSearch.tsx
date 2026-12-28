@@ -646,7 +646,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ onNavigate }) => {
  },
  {
  id: 'fisco-new-frontier-tax-sim',
- title: t('newFrontierTaxSim.title') || 'Simulazione Tasse Nuovi Frontalieri 2026',
+ title: t('newFrontierTaxSim.title') || 'Simulazione Tasse Nuovi Frontalieri',
  description: 'Calcola imposta alla fonte CH + IRPEF Italia con franchigia €10.000 e credito d\'imposta',
  section: t('nav.fisco') || 'Fisco',
  tab: 'fisco',

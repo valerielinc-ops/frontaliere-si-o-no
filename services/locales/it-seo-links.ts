@@ -50,7 +50,7 @@ const translations: Record<string, string> = {
   // Stats subtab banners
   'seoLinks.stats.fuelBanner': 'Vuoi il prezzo del diesel sempre aggiornato con dettaglio per città di confine?',
   'seoLinks.stats.fuelBannerCta': 'Apri la pagina aggiornata oggi',
-  'seoLinks.stats.healthBanner': 'Confronta i premi cassa malati 2026 per cantone e fascia d\'età.',
+  'seoLinks.stats.healthBanner': 'Confronta i premi cassa malati per cantone e fascia d\'età.',
   'seoLinks.stats.healthBannerCta': 'Apri le pagine per cantone',
   'seoLinks.stats.jobsBanner': 'Il punto settimanale sul mercato del lavoro in Ticino — nuove offerte, aziende più attive, ruoli più richiesti.',
   'seoLinks.stats.jobsBannerCta': 'Apri il report settimanale',

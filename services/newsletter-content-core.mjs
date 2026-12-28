@@ -1263,7 +1263,7 @@ function subjectPromptParts(ctx) {
     it: [
       `- Curiosity gap: "⚡ Il tasso CHF scende: quanto perdi?"`,
       `- Number + location: "📊 3 aziende assumono a Lugano"`,
-      `- Direct benefit: "💰 Simula il netto 2026 in 30 sec"`,
+      `- Direct benefit: "💰 Simula il netto in 30 sec"`,
       `- Urgency/FOMO: "🔥 Scadenza fiscale: hai controllato?"`,
       `- Question hook: "🤔 Permesso G o B? Il calcolo che conta"`,
       `- News peg: "📰 ${today}: cosa cambia tra Italia e Svizzera"`,
@@ -1271,7 +1271,7 @@ function subjectPromptParts(ctx) {
     en: [
       `- Curiosity gap: "⚡ CHF rate is dropping: how much are you losing?"`,
       `- Number + location: "📊 3 companies hiring in Lugano"`,
-      `- Direct benefit: "💰 Simulate your 2026 net pay in 30 sec"`,
+      `- Direct benefit: "💰 Simulate your net pay in 30 sec"`,
       `- Urgency/FOMO: "🔥 Tax deadline: have you checked?"`,
       `- Question hook: "🤔 Permit G or B? The calc that matters"`,
       `- News peg: "📰 ${today}: what's changing between Italy and Switzerland"`,
@@ -1279,7 +1279,7 @@ function subjectPromptParts(ctx) {
     de: [
       `- Curiosity gap: "⚡ CHF-Kurs fällt: wie viel verlierst du?"`,
       `- Number + location: "📊 3 Firmen stellen in Lugano ein"`,
-      `- Direct benefit: "💰 Nettolohn 2026 in 30 Sek berechnen"`,
+      `- Direct benefit: "💰 Nettolohn in 30 Sek berechnen"`,
       `- Urgency/FOMO: "🔥 Steuerfrist: schon geprüft?"`,
       `- Question hook: "🤔 Bewilligung G oder B? Die Rechnung zählt"`,
       `- News peg: "📰 ${today}: was sich zwischen Italien und der Schweiz ändert"`,
@@ -1287,7 +1287,7 @@ function subjectPromptParts(ctx) {
     fr: [
       `- Curiosity gap: "⚡ Le taux CHF baisse : combien tu perds ?"`,
       `- Number + location: "📊 3 entreprises recrutent à Lugano"`,
-      `- Direct benefit: "💰 Simule ton net 2026 en 30 sec"`,
+      `- Direct benefit: "💰 Simule ton salaire net en 30 sec"`,
       `- Urgency/FOMO: "🔥 Échéance fiscale : t'as vérifié ?"`,
       `- Question hook: "🤔 Permis G ou B ? Le calcul qui compte"`,
       `- News peg: "📰 ${today} : ce qui change entre l'Italie et la Suisse"`,
