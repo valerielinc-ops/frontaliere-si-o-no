@@ -46,7 +46,7 @@ describe('createAssistedApplicationCardSetup', () => {
       orderId: 'order_TEST01',
       acceptedTextVersion: ASSISTED_APPLICATION_PAY_ON_SUBMISSION_TEXT_VERSION,
       locale: 'it',
-      quotedPriceEurCents: 799,
+      quotedPriceEurCents: 599,
     });
     // The server accepts only this shape of version.
     expect(ASSISTED_APPLICATION_PAY_ON_SUBMISSION_TEXT_VERSION).toMatch(/^[A-Za-z0-9][A-Za-z0-9._-]{1,79}$/);

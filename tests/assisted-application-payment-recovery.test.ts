@@ -864,9 +864,9 @@ describe('assisted-application payment recovery policy', () => {
   });
 
   it.each([
-    ['a 2,99 € order, resumed by the new page', 299, 399, 299],
+    ['a 2,99 € order, resumed by the current page', 299, 299, 299],
     ['a 2,99 € order, resumed by a page that sends no price', 299, undefined, 299],
-    ['a 3,99 € order, resumed by the new page', 399, 399, 399],
+    ['a 3,99 € order, resumed by the page that showed 3,99 €', 399, 399, 399],
   ])('returns the amount of the order: %s', async (_label, expectedAmountCents, quotedPriceEurCents, amountCents) => {
     const order = pendingOrder('order-price', { paymentProvider: 'sumup', sumupCheckoutId: 'open-1', expectedAmountCents });
     const result = await recovery.handleResumeAssistedApplicationPayment({

@@ -22,7 +22,7 @@ vi.mock('@/services/assistedApplicationCheckout', () => ({
   isAssistedPaymentStartedResponse: () => false,
 }));
 vi.mock('@/services/assistedApplicationExperiment', () => ({
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 399,
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
   trackAssistedApplicationEvent: trackMock,
 }));
 vi.mock('@/components/community/preloadSumUpPaymentWidget', () => ({ preloadSumUpPaymentWidget: vi.fn() }));
@@ -99,7 +99,7 @@ describe('PasteLinkApplicationPage: the link form and explainer', () => {
   it('renders a localized video with a poster, native controls and captions', async () => {
     const published = PASTE_LINK_EXPLAINER_VIDEOS.it;
     if (!published) throw new Error('Missing Italian explainer in the published video map');
-    const italianVideo = { ...published, priceEurCents: 399 };
+    const italianVideo = { ...published, priceEurCents: 299 };
     PASTE_LINK_EXPLAINER_VIDEOS.it = italianVideo;
     onTestFinished(() => { PASTE_LINK_EXPLAINER_VIDEOS.it = published; });
     const { container } = render(<PasteLinkApplicationPage />);
@@ -125,17 +125,17 @@ describe('PasteLinkApplicationPage: the price on screen', () => {
 
   it('hides an explainer whose narration says another price', async () => {
     const published = PASTE_LINK_EXPLAINER_VIDEOS.it!;
-    PASTE_LINK_EXPLAINER_VIDEOS.it = { ...published, priceEurCents: 299 };
+    PASTE_LINK_EXPLAINER_VIDEOS.it = { ...published, priceEurCents: 399 };
     onTestFinished(() => { PASTE_LINK_EXPLAINER_VIDEOS.it = published; });
     const { container } = render(<PasteLinkApplicationPage />);
     await screen.findByTestId('paste-link-input');
     expect(container.querySelector('video')).toBeNull();
-    expect(amountOf(container.textContent)).toContain('jobBoard.pasteLink.currentPrice 3,99 €');
+    expect(amountOf(container.textContent)).toContain('jobBoard.pasteLink.currentPrice 2,99 €');
   });
 
   it.each([
     ['the amount the server answered', { amountCents: 299 }, 299, '2,99 €'],
-    ['today’s price when an older server names none', {}, 399, '3,99 €'],
+    ['today’s price when an older server names none', {}, 299, '2,99 €'],
   ])('shows %s on the open order, and measures it', async (_label, answer, cents, shown) => {
     previewMock.mockResolvedValue(accepted);
     checkoutMock.mockResolvedValue({ ok: true, paymentProvider: 'sumup', checkoutId: 'checkout-1', orderId: 'order-1', ...answer });

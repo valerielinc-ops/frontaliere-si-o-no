@@ -56,7 +56,7 @@ export interface AssistedApplicationCardWidgetContext {
 const OPTION_HEIGHT_CLASS = 'min-h-[340px]';
 
 /**
- * One card form at a time, with our own pay button: «Paga 3,99 €» for the immediate payment,
+ * One card form at a time, with our own pay button showing the quoted amount for immediate payment,
  * «Ordina con obbligo di pagare» for the registration of a card charged only after the application is sent.
  * The button is drawn in the offer's fixed bottom bar (always on screen) when there is one, else under the form.
  */

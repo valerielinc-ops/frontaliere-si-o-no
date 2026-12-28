@@ -379,7 +379,7 @@ async function orderAccountEmail(order) {
   }
 }
 
-/** The price is in EUR: format it the euro-area way ("3,99 €"), not the Swiss one. */
+/** The price is in EUR: use the euro-area decimal-comma format, not the Swiss one. */
 const INTL_LOCALE = { it: 'it-IT', fr: 'fr-FR', de: 'de-DE', en: 'en-IE' };
 
 function formatPrice(order, locale) {
