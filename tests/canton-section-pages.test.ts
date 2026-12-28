@@ -66,6 +66,17 @@ const ARTICLES: FixtureArticle[] = [
   { id: 'prezzi-benzina-settimana', slugs: { it: 'prezzi-benzina-settimana', en: 'weekly-petrol-prices', de: 'benzinpreise-woche', fr: 'prix-essence-semaine' }, date: daysAgoIso(5) },
 ];
 
+const FRONTALIERE_FIXTURE = Array.from({ length: 12 }, (_, index) => ({
+  id: `latest-border-${index}`,
+  date: new Date(Date.UTC(2026, 11, 12 - index)).toISOString(),
+  slugs: {
+    it: `ultimo-confine-${index}`,
+    en: `latest-border-${index}`,
+    de: `grenze-aktuell-${index}`,
+    fr: `actualite-frontiere-${index}`,
+  } satisfies Record<Loc, string>,
+}));
+
 const PARA = 'Il servizio cantonale pubblica orari, sedi e contatti aggiornati; la pagina riassume cosa cambia per residenti e lavoratori, con i riferimenti ufficiali da consultare prima di muoversi e le scadenze da tenere a mente.';
 
 /** Corpus files of one canton section, at the paths its core entry and descriptors name (site layout). */
@@ -129,6 +140,37 @@ function writeCantonCorpus(root: string, section: string): void {
   }
 }
 
+function writeFrontaliereCorpus(root: string): void {
+  const registry = FRONTALIERE_FIXTURE.map((article) => ({
+    id: article.id,
+    category: 'pratico',
+    date: article.date,
+    image: `/images/blog/${article.id}.webp`,
+  }));
+  const registryFile = path.join(root, 'data/blog-articles-data.ts');
+  fs.mkdirSync(path.dirname(registryFile), { recursive: true });
+  fs.writeFileSync(registryFile, `export const BLOG_ARTICLES = ${JSON.stringify(registry)};\n`);
+
+  const slugs = Object.fromEntries(FRONTALIERE_FIXTURE.map((article) => [article.id, article.slugs]));
+  fs.writeFileSync(path.join(root, 'services/routerBlogData.ts'), `export const BLOG_SLUGS = ${JSON.stringify(slugs)};\n`);
+
+  for (const locale of LOCALES) {
+    const translations = Object.fromEntries(FRONTALIERE_FIXTURE
+      .filter((article) => !(locale === 'fr' && article.id === 'latest-border-1'))
+      .map((article) => [`blog.article.${article.id}.title`, `Titolo ${locale} ${article.id}`]));
+    const metaFile = path.join(root, 'services/locales', `blog-meta-${locale}.ts`);
+    fs.mkdirSync(path.dirname(metaFile), { recursive: true });
+    fs.writeFileSync(metaFile, `const meta: Record<string, string> = ${JSON.stringify(translations)};\nexport default meta;\n`);
+
+    const bodyDir = path.join(root, 'services/locales/blog-body', locale);
+    fs.mkdirSync(bodyDir, { recursive: true });
+    for (const article of FRONTALIERE_FIXTURE) {
+      if (locale === 'en' && article.id === 'latest-border-0') continue;
+      fs.writeFileSync(path.join(bodyDir, `${article.id}.ts`), 'export default {};\n');
+    }
+  }
+}
+
 let root = '';
 let dist = '';
 
@@ -136,6 +178,7 @@ beforeAll(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'canton-section-'));
   dist = fs.mkdtempSync(path.join(os.tmpdir(), 'canton-section-dist-'));
   for (const section of SECTIONS) writeCantonCorpus(root, section);
+  writeFrontaliereCorpus(root);
 });
 
 afterAll(() => {
@@ -289,6 +332,30 @@ describe.each(SECTIONS)('%s landing', (section) => {
       expect(h1(page.html)).toBe(expected[section][locale]);
       // An empty section still renders a full, indexable landing.
       expect(robots(page.html)).toMatch(/^index, follow/);
+    }
+  });
+
+  it('shows ten localized frontaliere links only on the Ticino landing', async () => {
+    const pages = await renderCantonSectionLandingPages({ rootDir: root, section });
+    for (const page of pages) {
+      const block = page.html.match(/<aside\b[^>]*id="hp-latest-articles"[\s\S]*?<\/aside>/)?.[0];
+      if (section !== 'canton-ti') {
+        expect(block).toBeUndefined();
+        continue;
+      }
+
+      expect(block).toBeDefined();
+      const expected = FRONTALIERE_FIXTURE.filter((article) =>
+        !(page.locale === 'en' && article.id === 'latest-border-0')
+        && !(page.locale === 'fr' && article.id === 'latest-border-1'),
+      ).slice(0, 10);
+      const links = [...block!.matchAll(/<a class="hp-discovery-pill hp-discovery-pill--job" href="([^"]+)"><span class="hp-new-job-title">([^<]+)<\/span><\/a>/g)];
+      expect(links).toHaveLength(10);
+      expect(links.map((match) => match[1])).toEqual(expected.map((article) =>
+        `${page.locale === 'it' ? '' : `/${page.locale}`}/${ARTICLE_SECTION_CORE_ALL.frontaliere.indexSlug[page.locale]}/${article.slugs[page.locale]}/`,
+      ));
+      expect(links.map((match) => match[2])).toEqual(expected.map((article) => `Titolo ${page.locale} ${article.id}`));
+      expect(block).toContain('hp-discovery-block--new-jobs');
     }
   });
 });
