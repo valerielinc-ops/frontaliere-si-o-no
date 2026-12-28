@@ -144,6 +144,22 @@ const CURRENT_DETAIL_SELECTORS = [
 const CURRENT_DETAIL_WAIT_MS = 10_000;
 const CURRENT_DETAIL_MIN_DELAY_MS = 500;
 const CURRENT_DETAIL_ATTEMPT_LIMIT = 24;
+const DETAIL_WINDOW_INTERVAL_MS = 12 * 60 * 60 * 1000;
+
+function greatestCommonDivisor(first, second) {
+  while (second !== 0) [first, second] = [second, first % second];
+  return first;
+}
+
+// Change the starting point every scheduled slot. A coprime stride keeps
+// starts diverse even when the transport breaker stops a run before its cap.
+function rotateDetailWindow(entries, slot) {
+  if (slot === null || entries.length < 2) return entries;
+  let stride = Math.min(CURRENT_DETAIL_ATTEMPT_LIMIT, entries.length - 1);
+  while (greatestCommonDivisor(stride, entries.length) !== 1) stride -= 1;
+  const offset = ((slot % entries.length) * stride) % entries.length;
+  return [...entries.slice(offset), ...entries.slice(0, offset)];
+}
 
 function logDetailCoverage(stage, wanted, matched, attempts, failureClass) {
   console.log(JSON.stringify({
@@ -713,6 +729,7 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
   publicationByRef,
   fetchCurrentDetailPage,
   allowPartial = false,
+  detailWindowSlot = null,
 } = {}) {
   const rowsByRef = new Map();
   for (const row of Array.isArray(detailRows) ? detailRows : []) {
@@ -739,7 +756,7 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
 
     console.log(`  🌐 Current portal detail fallback: ${rowsByRef.size} page(s)`);
     const breaker = silentSourceBreaker('Current portal detail pages');
-    for (const [ref, { row, url }] of rowsByRef) {
+    for (const [ref, { row, url }] of rotateDetailWindow([...rowsByRef], detailWindowSlot)) {
       if (attempts >= CURRENT_DETAIL_ATTEMPT_LIMIT) {
         failureClass = 'attempt-budget';
         if (allowPartial) break;
@@ -1054,7 +1071,12 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
   attemptedOfficialDetails = new Set(),
   listedOfficialRefs = new Set(),
   verifiedPriorRefs = null,
+  detailWindowTime = Date.now(),
 } = {}) {
+  const detailWindowSlot = verifiedPriorRefs
+    ? Math.floor(detailWindowTime / DETAIL_WINDOW_INTERVAL_MS)
+    : null;
+  const rotateRefs = (refs) => new Set(rotateDetailWindow([...refs], detailWindowSlot));
   const byRef = new Map();
   const mergeByRef = (source) => {
     for (const [ref, description] of source) {
@@ -1075,7 +1097,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
     if (verifiedPriorRefs && refsToFill.size === 0) return byRef;
     let successFactorsBudgetExhausted = false;
     if (includeSuccessFactors) {
-      const successFactors = await fetchSuccessFactorsAdTextsByReference(refsToFill, delayMs, publicationByRef);
+      const successFactors = await fetchSuccessFactorsAdTextsByReference(rotateRefs(refsToFill), delayMs, publicationByRef);
       mergeByRef(successFactors.texts);
       successFactorsBudgetExhausted = successFactors.budgetExhausted;
       refsToFill = missingFallbackRefs();
@@ -1093,7 +1115,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
     if (wantedRefs.size > 0 && refsToFill.size === 0) return byRef;
 
     const direct = await fetchOfficialAdTextsByReference(
-      refsToFill, delayMs, publicationByRef, verifiedPriorRefs ? CURRENT_DETAIL_ATTEMPT_LIMIT : Infinity,
+      rotateRefs(refsToFill), delayMs, publicationByRef, verifiedPriorRefs ? CURRENT_DETAIL_ATTEMPT_LIMIT : Infinity,
     );
     mergeByRef(direct);
     refsToFill = missingFallbackRefs();
@@ -1106,7 +1128,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
           wantedRefs.size > 0 ? refsToFill : wantedRefs,
           delayMs,
           detailRows,
-          { publicationByRef, fetchCurrentDetailPage, allowPartial: Boolean(verifiedPriorRefs) },
+          { publicationByRef, fetchCurrentDetailPage, allowPartial: Boolean(verifiedPriorRefs), detailWindowSlot },
         );
         mergeByRef(current);
       } catch (err) {
@@ -1231,7 +1253,7 @@ async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationB
  */
 export async function fetchAllStadtZuerichJobs({
   fetchCurrentDetailPage, fetchCurrentOfficialIndexPage, requireListedOfficialDetails = false,
-  allowPartialDetails = false, existingJobs = [],
+  allowPartialDetails = false, existingJobs = [], detailWindowTime = Date.now(),
 } = {}) {
   console.log('🔍 Fetching Stadt Zürich (municipal administration) jobs');
   console.log(`   Source: ${SEARCH_BASE}\n`);
@@ -1307,6 +1329,7 @@ export async function fetchAllStadtZuerichJobs({
       fetchCurrentDetailPage,
       fetchCurrentOfficialIndexPage,
       verifiedPriorRefs,
+      detailWindowTime,
     },
   );
   if (requireListedOfficialDetails) {

@@ -494,7 +494,7 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
       row.ref === refs[1] ? { html: detailIdentity(url, row.ref), descriptionHtml: fixture } : ''
     ));
     const result = await fetchAllStadtZuerichJobs({
-      allowPartialDetails: true, requireListedOfficialDetails: true, existingJobs,
+      allowPartialDetails: true, requireListedOfficialDetails: true, existingJobs, detailWindowTime: 0,
       fetchCurrentOfficialIndexPage: async () => '', fetchCurrentDetailPage,
     });
 
@@ -512,6 +512,31 @@ describe('fetchAllStadtZuerichJobs — tiles without an official ad', () => {
     expect(merged.filter((job) => job.crawledAt === originalObservation).map(({ id }) => id).sort())
       .toEqual([prior.id, unlisted.id].sort());
     expect(merged.find((job) => job.id === unlisted.id)?.crawlerMissStreak).toBe(2);
+  }, 30_000);
+
+  it('reaches the 25th reference on the next slot when the first 24 always fail', async () => {
+    const refs = Array.from({ length: 25 }, (_, index) => String(61000 + index));
+    mockPortal({
+      indexOk: false,
+      listingHtml: resultCount(1, 25, 25)
+        + refs.map((ref, index) => tile(String(2100 + index), 'Offerta ' + ref, ref)).join(''),
+    });
+    const fetchCurrentDetailPage = vi.fn(async (url: string, row: { ref?: string }) =>
+      row.ref === refs[24] ? { html: detailIdentity(url, row.ref), descriptionHtml: fixture } : '');
+    const run = (detailWindowTime: number) => fetchAllStadtZuerichJobs({
+      allowPartialDetails: true, requireListedOfficialDetails: true, detailWindowTime,
+      fetchCurrentOfficialIndexPage: async () => '', fetchCurrentDetailPage,
+    });
+
+    expect(await run(0)).toHaveLength(0);
+    expect(fetchCurrentDetailPage.mock.calls.map(([, row]) => row.ref)).toEqual(refs.slice(0, 24));
+
+    fetchCurrentDetailPage.mockClear();
+    const result = await run(12 * 60 * 60 * 1000);
+    expect(fetchCurrentDetailPage).toHaveBeenCalledTimes(24);
+    expect(fetchCurrentDetailPage.mock.calls[0][1].ref).toBe(refs[24]);
+    expect(result.map((job) => job.referenceNumber)).toEqual([refs[24]]);
+    expect(result).toMatchObject({ incompleteDetailSnapshot: true, fetchOutcome: 'source_extraction_failed' });
   }, 30_000);
 
   it('treats a 200 template on an expected subsequent page as an incomplete listing even when all read details are verified', async () => {
