@@ -38,6 +38,7 @@ import { buildSeoPageHtml, renderLocaleVariantNavHtml } from './shared/seoPageSh
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../packages/articles/engine/shared/paginationNoindexMarker.mjs';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { jobBoardHeadTags } from './jobBoardGpt';
+import { readActiveJobCountsSnapshotByLocale } from './jobBoardSeo';
 import {
   ARTICLES_PAGE_SIZE,
   COMPANIES_PAGE_SIZE,
@@ -129,25 +130,25 @@ const SECTION_LABEL: Record<HubLocale, { jobBoard: string; companies: string; ar
 
 const HUB_TITLES: Record<HubLocale, { jobs: string; sectors: string; companies: string; articles: string }> = {
   it: {
-    jobs: 'Tutti gli annunci di lavoro',
+    jobs: 'Archivio delle offerte di lavoro',
     sectors: 'Tutti i settori professionali',
     companies: 'Tutte le aziende che assumono',
     articles: 'Tutti gli articoli per frontalieri',
   },
   en: {
-    jobs: 'All cross-border job listings',
+    jobs: 'Cross-border job listings archive',
     sectors: 'All professional sectors',
     companies: 'All hiring companies',
     articles: 'All cross-border worker articles',
   },
   de: {
-    jobs: 'Alle Stellenangebote',
+    jobs: 'Archiv der Stellenangebote',
     sectors: 'Alle Branchen',
     companies: 'Alle einstellenden Firmen',
     articles: 'Alle Grenzgänger-Artikel',
   },
   fr: {
-    jobs: 'Toutes les offres d’emploi',
+    jobs: 'Archives des offres d’emploi',
     sectors: 'Tous les secteurs',
     companies: 'Toutes les entreprises qui recrutent',
     articles: 'Tous les articles pour frontaliers',
@@ -293,6 +294,27 @@ function jobsActiveLabel(locale: HubLocale, n: number): string {
   }[locale];
 }
 
+function jobArchiveSummary(
+  locale: HubLocale,
+  activeJobs: { available: boolean; count: number },
+  archivePages: number,
+): string {
+  const pages = archivePages.toLocaleString(locale);
+  const archiveSize = {
+    it: archivePages === 1 ? '1 pagina in archivio' : `${pages} pagine in archivio`,
+    en: archivePages === 1 ? '1 archive page' : `${pages} archive pages`,
+    de: archivePages === 1 ? '1 Archivseite' : `${pages} Archivseiten`,
+    fr: archivePages === 1 ? '1 page d’archives' : `${pages} pages d’archives`,
+  }[locale];
+  const activeCount = activeJobs.available ? jobsActiveLabel(locale, activeJobs.count) : {
+    it: 'Conteggio delle offerte attive non disponibile',
+    en: 'Active listing count unavailable',
+    de: 'Anzahl aktiver Stellen nicht verfügbar',
+    fr: 'Nombre d’offres actives indisponible',
+  }[locale];
+  return `${activeCount} · ${archiveSize}`;
+}
+
 /**
  * Narrative H1 distinct from <title> (Semrush W3, Issue 105). Keeps the
  * count + section context user-facing, while the title is keyword-first.
@@ -301,25 +323,25 @@ type HubKeyName = 'jobs' | 'sectors' | 'companies' | 'articles';
 function buildHubH1(locale: HubLocale, hubKey: HubKeyName, count: number, page: number): string {
   const TEMPLATES: Record<HubLocale, Record<HubKeyName, (n: number) => string>> = {
     it: {
-      jobs: (n) => `${n.toLocaleString('it-IT')} annunci di lavoro per frontalieri`,
+      jobs: () => 'Archivio degli annunci: attivi e scaduti',
       sectors: () => `Settori professionali con offerte di lavoro attive`,
       companies: (n) => `${n.toLocaleString('it-IT')} datori di lavoro in Ticino e Svizzera`,
       articles: (n) => `${n.toLocaleString('it-IT')} guide e approfondimenti per frontalieri`,
     },
     en: {
-      jobs: (n) => `${n.toLocaleString('en-US')} cross-border job openings`,
+      jobs: () => 'Job listings archive: active and expired',
       sectors: () => `Professional sectors with active openings`,
       companies: (n) => `${n.toLocaleString('en-US')} employers hiring in Ticino and Switzerland`,
       articles: (n) => `${n.toLocaleString('en-US')} guides and insights for cross-border workers`,
     },
     de: {
-      jobs: (n) => `${n.toLocaleString('de-DE')} Stellenangebote für Grenzgänger`,
+      jobs: () => 'Stellenarchiv: aktive und abgelaufene Anzeigen',
       sectors: () => `Branchen mit aktiven Stellenangeboten`,
       companies: (n) => `${n.toLocaleString('de-DE')} Arbeitgeber im Tessin und in der Schweiz`,
       articles: (n) => `${n.toLocaleString('de-DE')} Ratgeber und Hintergründe für Grenzgänger`,
     },
     fr: {
-      jobs: (n) => `${n.toLocaleString('fr-FR')} offres d’emploi pour frontaliers`,
+      jobs: () => 'Archives des offres : actives et expirées',
       sectors: () => `Secteurs professionnels avec offres actives`,
       companies: (n) => `${n.toLocaleString('fr-FR')} employeurs au Tessin et en Suisse`,
       articles: (n) => `${n.toLocaleString('fr-FR')} guides et analyses pour frontaliers`,
@@ -1214,6 +1236,7 @@ interface BuildHtmlArgs {
     excerpt?: string;
   }>;
   totalItems: number;
+  activeJobs?: { available: boolean; count: number };
   hasSpaBundle: boolean;
   entryJs: string;
   entryCss: string;
@@ -1277,6 +1300,9 @@ function buildHtml(args: BuildHtmlArgs): string {
   // the realized reduction is a fraction of 110 MB, measured post-merge via
   // measure-deploy-delta, not pre-merge.
   const displayCount = page === 1 ? totalItems : pageItems.length;
+  const headerCount = args.activeJobs !== undefined && page === 1
+    ? jobArchiveSummary(locale, args.activeJobs, totalPages)
+    : countLabel(locale, displayCount);
   const title = sectionOverride ? sectionOverride.title : HUB_TITLES[locale][hubKey];
   const description = sectionOverride ? sectionOverride.description : HUB_DESCRIPTIONS[locale][hubKey];
   // Title ≤60 char (Semrush W2): drop "| Frontaliere Ticino" suffix when adding it
@@ -1486,7 +1512,7 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
       <header class="s-S1RSUf">
         <h1 class="s-e3gkVi">${esc(sectionOverride ? (page > 1 ? `${sectionOverride.h1} — ${pageLabel(locale, page)}` : sectionOverride.h1) : buildHubH1(locale, hubKey, displayCount, page))}</h1>
         <p class="s-OPPwy-">${esc(description)}</p>
-        <p class="s-Sn0UIv">${esc(countLabel(locale, displayCount))}</p>
+        <p class="s-Sn0UIv">${esc(headerCount)}</p>
       </header>
       ${statTilesHtml}
       ${ctaHtmlGlobal}
@@ -3074,6 +3100,8 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
     cantonEmployerCounts,
   } = readJobsData(fs, np, rootDir);
   const currentJobCantons = buildCurrentJobCantonIndex(cantonJobs);
+  // The archive spans cantons; use the same nationwide active inventory as the job board.
+  const activeJobsByLocale = readActiveJobCountsSnapshotByLocale(rootDir);
   const crawledLogos = readCrawledCompanyLogos(fs, np, rootDir);
   const autoSectorInventory = readAutoSectorHubInventory(rootDir);
 
@@ -3177,6 +3205,9 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
       const html = buildHtml({
         locale, hubKey, basePath, page, totalPages: renderTotalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
+        activeJobs: hubKey === 'jobs'
+          ? { available: activeJobsByLocale.available, count: activeJobsByLocale.counts[locale] }
+          : undefined,
       });
       const canonicalPath = paginatedPath(basePath, page);
       writeFile(canonicalPath, html);
