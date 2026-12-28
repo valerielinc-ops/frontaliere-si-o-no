@@ -85,6 +85,7 @@ const PATHS_FOLLOWING_THE_TARIFF_YEAR = new Set([
   '/',
   '/calcola-stipendio/',
   '/compara-servizi/confronta-offerte-lavoro/',
+  '/guida-frontaliere/confronta-permesso-g-vs-b/',
 ]);
 
 /**

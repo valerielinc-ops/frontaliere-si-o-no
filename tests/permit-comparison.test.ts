@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_INPUTS } from '../constants';
 import { buildPermitNetRows, PERMIT_GROSS_CHF, renderPermitComparison } from '../build-plugins/comparisons/permitComparison';
-import { ITALY_RESIDENT_PREMIUMS_2026, permitBreakEvenCopy, TICINO_PREMIUMS_2026 } from '../build-plugins/shared/permitBreakEven';
+import { permitBreakEvenCopy, PERMIT_PREMIUMS, PERMIT_YEAR, permitYear } from '../build-plugins/shared/permitBreakEven';
 import { calculateSimulation } from '../services/calculationService';
 import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
 import { summarizeItalianAdultPremiums, type EuHealthPremiums } from '../services/healthPremiumResidency';
@@ -28,7 +28,7 @@ const simulate = (grossCHF: number, frontierWorkerType: 'NEW' | 'OLD', distanceZ
     frontierWorkerType,
     distanceZone,
     customExchangeRate: FISCAL_EXAMPLES_FX,
-    ticinoWithholdingTaxYear: 2026,
+    ticinoWithholdingTaxYear: PERMIT_YEAR,
   });
 
 describe('confronto permesso G / permesso B', () => {
@@ -66,12 +66,30 @@ describe('confronto permesso G / permesso B', () => {
     expect(table).toMatch(new RegExp(`<caption[^>]*>[^<]*(?:prima della cassa malati|before health insurance|vor Krankenkasse|avant l’assurance maladie)[^<]*${fx}`));
   });
 
-  it('i premi sono quelli UFSP 2026: Ticino per chi ha il B, Italia per il frontaliere con LAMal', () => {
-    expect(TICINO_PREMIUMS_2026.employee).toEqual({ low: 512.1, high: 768.7 });
-    expect(ITALY_RESIDENT_PREMIUMS_2026).toEqual({ low: 279, high: 487.2 });
-    const eu = JSON.parse(readFileSync('data/health-premiums-eu/2026.json', 'utf8')) as EuHealthPremiums;
+  it.each([2026, 2027] as const)('i premi %i sono quelli UFSP: Ticino per chi ha il B, Italia per il frontaliere con LAMal', (year) => {
+    /** Età, copertura infortuni, franchigia, modello. */
+    type InsurerQuotes = Record<string, Record<string, Record<string, Record<string, number>>>>;
+    const regions = JSON.parse(readFileSync(`data/health-premiums/${year}.json`, 'utf8')).quotes.TI as Record<string, Record<string, InsurerQuotes>>;
+    const insurers = Object.values(regions).flatMap((region) => Object.values(region));
+    const range = (age: 'ERW' | 'KIN', accident: 'withAccident' | 'withoutAccident', deductible: '300' | '0') => {
+      const premiums = insurers.flatMap((quotes) => Object.values(quotes[age]?.[accident]?.[deductible] ?? {}));
+      return { low: Math.min(...premiums), high: Math.max(...premiums) };
+    };
+    expect(PERMIT_PREMIUMS[year].ticino).toEqual({
+      employee: range('ERW', 'withoutAccident', '300'),
+      adultNotEmployed: range('ERW', 'withAccident', '300'),
+      child: range('KIN', 'withAccident', '0'),
+    });
+    const eu = JSON.parse(readFileSync(`data/health-premiums-eu/${year}.json`, 'utf8')) as EuHealthPremiums;
     const withoutAccident = summarizeItalianAdultPremiums(eu).rows.find((row) => !row.withAccident)!;
-    expect({ low: withoutAccident.min, high: withoutAccident.max }).toEqual(ITALY_RESIDENT_PREMIUMS_2026);
+    expect(PERMIT_PREMIUMS[year].italy).toEqual({ low: withoutAccident.min, high: withoutAccident.max });
+  });
+
+  it('il 2027 parte alle 00:00 UTC del 1° gennaio, insieme alla tariffa', () => {
+    const newYear = Date.UTC(2027, 0, 1);
+    expect(permitYear(newYear - 1, 2027)).toBe(2026);
+    expect(permitYear(newYear, 2026)).toBe(2026);
+    expect(permitYear(newYear, 2027)).toBe(2027);
   });
 
   it('non lega il permesso G a una distanza dal confine (S6, D2)', () => {
