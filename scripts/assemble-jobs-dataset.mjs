@@ -71,7 +71,6 @@ import {
 } from './lib/crawler-summary-store.mjs';
 import {
   archiveRecordSourceIdentities,
-  archiveRecordNamesPosting,
   buildAssembledJobIdentity,
   buildStableJobIdentity,
   hasPublishedRouteIdentity,
@@ -85,7 +84,6 @@ import {
   declaredBrandLabels,
   BRAND_RELABELLED_CRAWLER_KEYS,
 } from './lib/crawler-brand-relabel.mjs';
-import { localeMapKey } from './lib/locale-map-diff.mjs';
 import { dedupeByIdentityPreservingMarks, mergeBaselinePublicationEvidence } from './lib/job-mark-persistence.mjs';
 import { supersedeCrawledByPublisher } from './lib/publisher-supersede.mjs';
 import { hardenJobsWithStructuredSalary } from './lib/structured-salary.mjs';
@@ -102,6 +100,9 @@ import { splitSwissLocalitySentences } from './lib/swiss-locality-sentence-split
 import { commitInChunks } from './lib/firestore-batch.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import {
+  ambiguousGhostArchiveEntries,
+  ghostArchiveNamesPosting,
+  ghostReconciliationEntryIdentity,
   isSafeSourceGeographyPruneJobs,
   writeHousekeepingProofFile,
 } from './lib/crawler-slice-integrity.mjs';
@@ -125,6 +126,7 @@ import { loadSourceHostOwnership, dropForeignOwnedVacancies } from './lib/crawle
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
 import { createPostingProof, holdsEveryRoute, mergeGhostRoutes, postingMetadataKey } from './lib/ghost-route-transfer.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from './lib/published-slug-stability.mjs';
+import { sameStableIdAndExactOwnPostingUrl } from './lib/single-posting-identity.mjs';
 import { detailDropSummaryFields } from './lib/crawler-detail-drop.mjs';
 import { stampCodeCommit } from './lib/checkout-code-commit.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
@@ -5236,6 +5238,9 @@ export function trackSlugHistoryDrift(priorJobs, activeJobs) {
  * keeps the intended match (title+company unchanged, slug changed) while
  * rejecting the false-positive collisions across different store locations.
  *
+ * Exact source evidence with a unique stable ID can also supply a candidate
+ * when the metadata changed. Route ownership and full coverage still apply.
+ *
  * Returns { cleanedExpired, ghostCount, mergedSlugs, retainedGhostCount }.
  */
 export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPIRED_SLICES_DIR } = {}) {
@@ -5243,29 +5248,14 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     return { cleanedExpired: expiredJobs || [], ghostCount: 0, mergedSlugs: 0, retainedGhostCount: 0 };
   }
 
-  const expiredGhostIdentity = (job) => {
-    const url = String(job?.url ?? '').trim();
-    if (url) return `url:${url}`;
-    const id = String(job?.id ?? '').trim();
-    if (id) return `id:${id}`;
-    const slug = String(job?.slug ?? '').trim();
-    if (slug) return `slug:${slug}`;
-    const slugByLocale = job?.slugByLocale;
-    if (
-      slugByLocale
-      && typeof slugByLocale === 'object'
-      && !Array.isArray(slugByLocale)
-      && Object.values(slugByLocale).some((value) => typeof value === 'string' && value.trim())
-    ) {
-      return `slug-map:${localeMapKey(slugByLocale)}`;
-    }
-    return null;
-  };
-
   // Keep every active record for a metadata key. Shared title/company/location
   // fields are a candidate set, never identity proof by themselves.
   const activeByTCL = new Map();
+  const activeByStableId = new Map();
+  const stableIdOf = (job) => typeof job.id === 'string' ? job.id.trim() : '';
   for (const j of activeJobs) {
+    const id = stableIdOf(j);
+    if (id) activeByStableId.set(id, activeByStableId.has(id) ? null : j);
     const key = postingMetadataKey(j);
     const candidates = activeByTCL.get(key) || [];
     candidates.push(j);
@@ -5284,18 +5274,37 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     }
   }
 
+  const archiveIdCounts = new Map();
+  for (const record of expiredJobs) {
+    const id = stableIdOf(record);
+    if (id) archiveIdCounts.set(id, (archiveIdCounts.get(id) || 0) + 1);
+  }
+
   const ghostIds = new Set();
   const ghostEvidenceById = new Map();
   let mergedSlugs = 0;
   const postingProof = createPostingProof(activeJobs, expiredJobs);
+  const ambiguous = ambiguousGhostArchiveEntries(expiredJobs);
 
   for (const ej of expiredJobs) {
+    if (ambiguous.has(ej)) continue;
     const key = postingMetadataKey(ej);
-    const candidates = activeByTCL.get(key) || [];
+    const metadataCandidates = activeByTCL.get(key) || [];
+    const id = stableIdOf(ej);
+    const stableIdMatch = activeByStableId.get(id);
+    // Corrected metadata can hide a proven twin from the metadata lookup.
+    // Already-owned routes can leave the archive without transferring aliases.
+    const exactMatch = stableIdMatch && !metadataCandidates.includes(stableIdMatch)
+      && archiveIdCounts.get(id) === 1
+      && sameStableIdAndExactOwnPostingUrl(ej, stableIdMatch)
+      && postingProof.sameDeclaredPosting(ej, stableIdMatch)
+      ? stableIdMatch
+      : null;
+    const candidates = exactMatch ? [...metadataCandidates, exactMatch] : metadataCandidates;
     if (candidates.length === 0) continue;
 
     const expiredIdentities = archiveRecordSourceIdentities(ej);
-    const identityMatches = candidates.filter((candidate) => archiveRecordNamesPosting(ej, candidate));
+    const identityMatches = candidates.filter((candidate) => ghostArchiveNamesPosting(ej, candidate));
     let match = null;
     if (expiredIdentities.size > 0) {
       // Stable archive identity must select exactly one active posting. A
@@ -5328,27 +5337,15 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     if (routeOwners.some(({ owners }) => owners.size !== 1 || !owners.has(match))) continue;
     const overlapRouteKey = routeOwners[0]?.routeKey || null;
     if (!match || !overlapRouteKey) continue;
-    // A ghost is the SAME posting under another slug. An archive record that
-    // names its source posting (url, sourceIdentity, or the history a dedup
-    // merge leaves) and does not name the matched job is a different posting
-    // that happens to share title/company/location — typically a sibling
-    // vacancy housekeeping archived as a duplicate. Merging it would hand the
-    // active job another posting's routes, including its hash-tailed slug,
-    // which becomes cross-job contamination once that posting is re-listed
-    // (#11596). An identity-less archive record is therefore ambiguous when
-    // the active match has a stable URL; the shared helper fails closed there.
-    // The bounded legacy evidence rules remain only when neither side has a
-    // stable identity.
-    if (!archiveRecordNamesPosting(ej, match)) continue;
-
-    // Mark as ghost
-    const ghostId = expiredGhostIdentity(ej);
+    // Only the matched archive identity may inherit this route evidence.
+    const ghostId = ghostReconciliationEntryIdentity(ej);
     if (!ghostId) continue;
     ghostIds.add(ghostId);
     ghostEvidenceById.set(ghostId, {
       match,
       overlapRouteKey,
       overlapJob: match,
+      exactIdentityMatch: match === exactMatch,
     });
 
     // The match above may rest on merge history, a raw id or a URL key that
@@ -5358,7 +5355,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     // token. Otherwise the record keeps its routes. Nothing is evicted.
     const mayMoveRoutes = postingProof.sameDeclaredPosting(ej, match)
       || (stablePostingIdentities(ej).size === 0 && stablePostingIdentities(match).size === 0);
-    if (mayMoveRoutes) {
+    if (mayMoveRoutes && match !== exactMatch) {
       mergedSlugs += mergeGhostRoutes(match, ej, { proven: postingProof.sameSinglePosting(ej, match) });
     }
   }
@@ -5383,15 +5380,17 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
       .map((claim) => claim.path)
   ))));
   for (const ej of expiredJobs) {
-    const id = expiredGhostIdentity(ej);
+    const id = ghostReconciliationEntryIdentity(ej);
     if (!ghostIds.has(id)) continue;
-    if (!holdsEveryRoute(ghostEvidenceById.get(id)?.match, ej, activeRoutes)) retainedIds.add(id);
+    const evidence = ghostEvidenceById.get(id);
+    const routesOutsideMatch = evidence?.exactIdentityMatch ? () => new Set() : activeRoutes;
+    if (!holdsEveryRoute(evidence?.match, ej, routesOutsideMatch)) retainedIds.add(id);
   }
   for (const id of retainedIds) ghostIds.delete(id);
 
   // Filter out ghosts
   const cleanedExpired = expiredJobs.filter(ej => {
-    const id = expiredGhostIdentity(ej);
+    const id = ghostReconciliationEntryIdentity(ej);
     return !ghostIds.has(id);
   });
 
@@ -5413,10 +5412,11 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     for (const fp of sliceFiles) {
       const slice = readJson(fp, null);
       if (!Array.isArray(slice)) continue;
+      const ambiguousSliceEntries = ambiguousGhostArchiveEntries(slice);
       const removed = [];
       const cleaned = slice.filter(ej => {
-        const id = expiredGhostIdentity(ej);
-        if (ghostIds.has(id)) {
+        const id = ghostReconciliationEntryIdentity(ej);
+        if (ghostIds.has(id) && !ambiguousSliceEntries.has(ej)) {
           removed.push(ej);
           return false;
         }
@@ -5426,7 +5426,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
         const previousRaw = fs.readFileSync(fp, 'utf8');
         const candidateRaw = `${JSON.stringify(cleaned, null, 2)}\n`;
         const proofEntries = removed.map((ej) => {
-          const id = expiredGhostIdentity(ej);
+          const id = ghostReconciliationEntryIdentity(ej);
           const evidence = ghostEvidenceById.get(id);
           return {
             expired: ej,

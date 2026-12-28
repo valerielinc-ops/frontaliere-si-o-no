@@ -169,6 +169,16 @@ export function ownPostingIdentities(record = {}) {
   return identities;
 }
 
+/** Pair records by stable id and their own unambiguous, exact posting URL. */
+export function sameStableIdAndExactOwnPostingUrl(left, right) {
+  const leftId = typeof left?.id === 'string' ? left.id.trim() : '';
+  if (!leftId || typeof right?.id !== 'string' || leftId !== right.id.trim()) return false;
+  const urls = (record) => [...ownPostingIdentities(record)].filter((identity) => identity.startsWith('url:'));
+  const leftUrls = urls(left);
+  const rightUrls = urls(right);
+  return leftUrls.length === 1 && rightUrls.length === 1 && leftUrls[0] === rightUrls[0];
+}
+
 /** A trailing slash on the path names the same page; query, hash and case do not change. */
 export function postingIdentityRouteKey(identity) {
   if (!identity.startsWith('url:')) return identity;
