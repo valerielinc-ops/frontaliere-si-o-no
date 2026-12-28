@@ -8,13 +8,13 @@ import { mergeRelatedSearchSummaryPartials, parseSummaryScope } from '../build-p
  * (ordine dei candidati), stesse chiavi.
  */
 describe('mergeRelatedSearchSummaryPartials', () => {
-  const entry = (key: string, n: number) => ({ key, keyword: `kw-${key}`, city: n % 2 ? 'Lugano' : null, matchingJobCount: n, legacyCantonGroup: 'TI' });
+  const entry = (key: string, n: number) => ({ key, keyword: `kw-${key}`, city: n % 2 ? 'Lugano' : null, matchingJobCount: n, floorFillJobCount: n, legacyCantonGroup: 'TI' });
   // candidati nell'ordine globale: it::a, en::a, it::b, de::a, en::b, fr::a, it::c
   const keys = ['it::a', 'en::a', 'it::b', 'de::a', 'en::b', 'fr::a', 'it::c'];
   const skip = new Set(['it::b', 'de::a']);
 
   const sequential = {
-    version: 1 as const,
+    version: 2 as const,
     candidateCount: keys.length,
     jobCount: 99,
     entries: keys.filter((k) => !skip.has(k)).map((k, i) => entry(k, i)),
@@ -22,7 +22,7 @@ describe('mergeRelatedSearchSummaryPartials', () => {
   };
   const index = (k: string) => keys.indexOf(k);
   const partialFor = (locale: string) => ({
-    version: 1 as const,
+    version: 2 as const,
     candidateCount: keys.length,
     jobCount: 99,
     entries: sequential.entries.filter((e) => e.key.startsWith(`${locale}::`)).map((e) => ({ index: index(e.key), entry: e })),
