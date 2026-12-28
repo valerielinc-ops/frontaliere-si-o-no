@@ -14,6 +14,7 @@ import { buildProfessionLandingSections } from '@/build-plugins/professionLandin
 import { scenarioToInputs } from '@/build-plugins/salaryHubScenarios';
 import { calculateSimulation } from '@/services/calculationService';
 import { PROFESSION_FACTS, type ProfessionId } from '@/build-plugins/professionLandingsData';
+import { professionSalarySource } from '@/build-plugins/shared/professionSalarySource';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const IDS = ['nurses', 'oss', 'healthcare-ticino'] as const;
@@ -153,11 +154,14 @@ describe('nurse and OSS profession landings — same facts', () => {
   });
 
   it.each([
-    ['infermiere', 65_115, 93_503],
-    ['oss', 52_963, 80_686],
-  ] as const)('%s salary range follows the published scales', (id, lowestStep, highestStep) => {
-    const [min, max] = PROFESSION_FACTS[id].typicalSalaryRange;
-    expect(Math.abs(min - lowestStep)).toBeLessThan(1_000);
-    expect(Math.abs(max - highestStep)).toBeLessThan(1_000);
+    ['infermiere', '86', 'Sanità'],
+    ['oss', '87', 'Case di cura e per anziani'],
+  ] as const)('%s uses a dated UST sector median, not a profession salary', (id, division, sectorLabel) => {
+    const salary = professionSalarySource('it', id);
+    expect(PROFESSION_FACTS[id].lseDivision).toBe(division);
+    expect(salary.division).toBe(division);
+    expect(salary.sectorLabel).toBe(sectorLabel);
+    expect(salary.year).toBe(2024);
+    expect(salary.sourceUrl).toContain('px-x-0304010000_201');
   });
 });
