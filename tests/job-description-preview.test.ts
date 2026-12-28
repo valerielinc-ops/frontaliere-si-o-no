@@ -1,3 +1,4 @@
+import { renderMobileActionBlock } from '../build-plugins/shared/jobDetailHtml/mobileActionBlock';
 import { buildBridgeThinHtml } from '../build-plugins/shared/bridgeThinShell';
 import { buildSoftLandingThinHtml } from '../build-plugins/shared/softLandingThinShell';
 // @vitest-environment jsdom
@@ -56,6 +57,29 @@ describe('anonymous job description budget', () => {
     expect(source).not.toContain("'#job-auth-gate'");
     expect(source).not.toContain('buildBridgeThinHtml(');
     expect(source).toContain("const __slAction: 'full' = 'full';");
-    expect(source).toContain('href="${referralUrl(job.applyUrl || job.url || canonicalUrl, job)}"');
+    expect(source).toContain('const jobAction = resolveJobActionDestination(job, canonicalUrl);');
+    expect(source).toMatch(/const jobActionHref = jobAction\.kind === 'official-notice'\s*\? jobAction\.href\s*:\s*referralUrl\(jobAction\.href, job\);/);
+    expect(source).toContain('href="${jobActionHref}" rel="noopener noreferrer" class="cta"');
+    expect(source).toMatch(/renderMobileActionBlock\(\{[^\n]*\breferralUrl\b/);
+  });
+
+  it('links the mobile action to the tracked application URL', () => {
+    const job = { url: 'https://example.com/listing/', applyUrl: 'https://example.com/apply/' };
+    const html = renderMobileActionBlock({
+      job,
+      locale: 'it',
+      canonicalUrl: 'https://example.com/canonical/',
+      addressLocality: 'Lugano',
+      salaryMin: NaN,
+      salaryText: '',
+      localeLabels: { applyNow: 'Candidati', quickDetails: 'Dettagli', location: 'Luogo', contract: 'Contratto' },
+      referralUrl: (href, listing) => {
+        expect(listing).toBe(job);
+        return `${href}?utm_medium=referral`;
+      },
+      esc: (value) => String(value),
+    });
+    expect(html).toContain('href="https://example.com/apply/?utm_medium=referral"');
+    expect(html).toContain('data-job-action="application"');
   });
 });
