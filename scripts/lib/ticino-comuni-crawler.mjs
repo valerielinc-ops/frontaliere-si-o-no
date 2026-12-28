@@ -171,15 +171,27 @@ async function readSquarespaceCategory(listing, client) {
   const itemIds = new Set();
   let url = listing.url;
   for (let page = 1; page <= MAX_SQUARESPACE_CATEGORY_PAGES; page += 1) {
-    const json = await readListingPage(client, url, {
-      redirect: 'error',
-      headers: { Accept: 'application/json' },
-    });
+    let json;
+    try {
+      json = await readListingPage(client, url, {
+        redirect: 'error',
+        headers: { Accept: 'application/json' },
+      });
+    } catch (error) {
+      if (views.length === 0) throw error;
+      const refused = error?.listingRefused || error instanceof RobotsDisallowedError;
+      return [...views, incompleteListingView(
+        refused ? 'squarespace-pagination-refused' : 'squarespace-pagination-unavailable',
+        { stopDocuments: Boolean(refused) },
+      )];
+    }
     const parsed = parseSquarespaceCategoryPage(json, listing, url);
-    if (!parsed.recognized) return [parsed];
+    if (!parsed.recognized) {
+      return views.length === 0 ? [parsed] : [...views, incompleteListingView('squarespace-pagination-unrecognized')];
+    }
     const ids = parsed.itemIds || [];
     if (ids.some((id) => itemIds.has(id))) {
-      return [{ recognized: false, rows: [], reason: 'identità Squarespace ripetute tra le pagine' }];
+      return [...views, incompleteListingView('squarespace-pagination-repeated-items')];
     }
     for (const id of ids) itemIds.add(id);
     views.push(parsed);
@@ -190,8 +202,8 @@ async function readSquarespaceCategory(listing, client) {
   return views;
 }
 
-function incompleteListingView(partialReason) {
-  return { recognized: true, empty: false, rows: [], hasNextPage: false, truncated: true, partialReason };
+function incompleteListingView(partialReason, { stopDocuments = false } = {}) {
+  return { recognized: true, empty: false, rows: [], hasNextPage: false, truncated: true, partialReason, stopDocuments };
 }
 
 /** Tutte le viste dell'albo o della pagina dedicata di un Comune. */
@@ -214,9 +226,16 @@ async function readComuneListing(entry, client, renderer, now) {
       try {
         html = await readListingPage(client, url);
       } catch (error) {
-        if (view.category || !categoryComplete) throw error;
-        results.push(incompleteListingView('assolo-search-unavailable'));
-        break;
+        const refused = Boolean(error?.listingRefused || error instanceof RobotsDisallowedError);
+        if (!view.category && categoryComplete) {
+          results.push(incompleteListingView('assolo-search-unavailable', { stopDocuments: refused }));
+          break;
+        }
+        if (page === 1) throw error;
+        return [...results, incompleteListingView(
+          refused ? 'assolo-pagination-refused' : 'assolo-pagination-unavailable',
+          { stopDocuments: refused },
+        )];
       }
       const parsed = parseAssoloListing(html, {
         baseUrl: listing.url,
@@ -358,7 +377,9 @@ export async function fetchTicinoComuneJobs(entry, {
   const sourceBodyFailures = [];
   const skipped = { scansionati: 0, robots: 0, altroEnte: 0, chiusi: 0 };
 
+  const stopDocuments = views.some((view) => view.stopDocuments);
   for (const notice of candidates) {
+    if (stopDocuments) break;
     const verdict = await client.canFetch(notice.url);
     if (!verdict.allowed) {
       skipped.robots += 1;
