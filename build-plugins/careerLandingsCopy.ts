@@ -119,10 +119,10 @@ export interface CareerTemplateBCopy {
 // ─────────────────────────────────────────────────────────────────
 
 const IT_AGENZIE: CareerLandingCopy = {
-  title: 'Agenzie del lavoro a Lugano: guida SECO 2026',
+  title: 'Agenzie del lavoro a Lugano: guida SECO',
   description:
     'Agenzie del lavoro a Lugano: come verificare l\'autorizzazione SECO, cosa controllare nel contratto interinale, diritti del frontaliere con permesso G.',
-  h1: 'Agenzie del lavoro a Lugano: guida 2026 per frontalieri',
+  h1: 'Agenzie del lavoro a Lugano: guida per frontalieri',
   lede: 'A Lugano operano decine di agenzie di collocamento e di prestito di personale, tutte soggette al controllo SECO. Questa guida spiega come riconoscere un\'agenzia autorizzata, cosa deve contenere il contratto che firmi come frontaliere con permesso G, quali sono le principali agenzie attive in città e dove cercare l\'elenco ufficiale aggiornato.',
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
@@ -219,15 +219,15 @@ const IT_CONCORSI: CareerLandingCopy = {
   // the promise, not a narrowing of it.
   // 43 chars, so the " | Frontaliere Ticino" suffix (21) lands at 64 — inside
   // TITLE_MAX_CHARS (66) with headroom rather than exactly on the boundary.
-  title: 'Concorsi pubblici a Lugano e in Ticino 2026',
+  title: 'Concorsi pubblici a Lugano e in Ticino',
   // Front-loaded and kept under 150 so clampMetaDescription never truncates
   // it: the old 243-char string was cut at the prior 160-char cap with an ellipsis, which threw
   // away the source, the frontalieri angle and the application procedure —
   // everything after "stage cantonali." never reached a SERP snippet.
   description:
     'Concorsi pubblici aperti a Lugano e in Ticino: bandi di Città, EOC, OSC e amministrazione cantonale. Requisiti per frontalieri e scadenze.',
-  h1: 'Concorsi pubblici aperti in Ticino: guida 2026',
-  lede: 'L\'Amministrazione cantonale ticinese pubblica ogni anno centinaia di concorsi per profili amministrativi, sanitari, scolastici e tecnici. Questa guida raccoglie i concorsi attualmente aperti al 2026, con scadenze, enti coinvolti e link alla scheda ufficiale. Valida anche per frontalieri italiani — molte posizioni sono aperte a candidati con permesso G.',
+  h1: 'Concorsi pubblici aperti in Ticino: guida',
+  lede: 'L\'Amministrazione cantonale ticinese pubblica ogni anno centinaia di concorsi per profili amministrativi, sanitari, scolastici e tecnici. Questa guida raccoglie i concorsi attualmente aperti, con scadenze, enti coinvolti e link alla scheda ufficiale. Valida anche per frontalieri italiani — molte posizioni sono aperte a candidati con permesso G.',
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
   breadcrumbJobs: 'Lavoro Ticino',
@@ -311,10 +311,10 @@ const IT_CONCORSI: CareerLandingCopy = {
 };
 
 const IT_STAGE: CareerLandingCopy = {
-  title: 'Stage a Lugano 2026: guida per frontalieri',
+  title: 'Stage a Lugano: guida per frontalieri',
   description:
     'Stage a Lugano: aziende svizzere aperte a tirocinanti italiani, indennità tipiche in Ticino, contratto e fisco per frontalieri con permesso G.',
-  h1: 'Stage a Lugano: guida 2026 per frontalieri e studenti italiani',
+  h1: 'Stage a Lugano: guida per frontalieri e studenti italiani',
   lede: 'Uno stage in Svizzera è spesso il primo passo verso un contratto a tempo indeterminato. A Lugano, banche, studi legali, società di revisione, aziende tech e amministrazione cantonale offrono stage strutturati con indennità significative. Questa guida spiega come candidarsi, quanto si guadagna, quali sono gli obblighi fiscali per un frontaliere e dove trovare le offerte aperte.',
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
@@ -399,10 +399,10 @@ const IT_STAGE: CareerLandingCopy = {
 };
 
 const IT_CONTRATTI: CareerLandingCopy = {
-  title: 'Contratti lavoro frontalieri 2026: guida CCL',
+  title: 'Contratti lavoro frontalieri: guida CCL',
   description:
     'Contratti di lavoro per frontalieri in Ticino: CCL per settore, imposta alla fonte, ferie, malattia, tredicesima e LPP, clausole da controllare.',
-  h1: 'Contratti di lavoro per frontalieri: guida 2026 al CCL e all\'accordo fiscale',
+  h1: 'Contratti di lavoro per frontalieri: guida al CCL e all\'accordo fiscale',
   lede: 'Firmare un contratto di lavoro svizzero come frontaliere italiano richiede di conoscere il CCL di riferimento, le regole fiscali (nuovo accordo 2020 in vigore dal 2024), i diritti su ferie, malattia, tredicesima e LPP. Questa guida riepiloga che cosa è obbligatorio per legge, che cosa è CCL e che cosa è negoziabile individualmente.',
   updatedLabel: 'Aggiornato',
   breadcrumbHome: 'Home',
@@ -588,91 +588,91 @@ const META_BY_LOCALE_AND_ID: Record<
 > = {
   en: {
     'agenzie-lavoro-lugano': {
-      title: 'Staffing agencies in Lugano: 2026 SECO guide',
+      title: 'Staffing agencies in Lugano: SECO guide',
       description:
         'Staffing agencies in Lugano: how to verify SECO authorisation, what to check in a temporary contract, and permit G cross-border worker rights.',
-      h1: 'Staffing agencies in Lugano: a 2026 cross-border worker guide',
+      h1: 'Staffing agencies in Lugano: a cross-border worker guide',
       lede: 'Dozens of staffing and placement agencies operate in Lugano, all supervised by SECO. This guide explains how to recognise an authorised agency, what a temporary-work contract must state for an Italian cross-border worker on permit G, which are the main brands with a Lugano branch, and where to find the official, always-up-to-date SECO list.',
     },
     'concorsi-pubblici-lugano': {
-      title: 'Public-sector jobs in Ticino 2026: guide',
+      title: 'Public-sector jobs in Ticino: guide',
       description:
         'Open public-sector jobs in Lugano and Canton Ticino: nurses, administrative staff, assistant doctors, interns. Requirements and deadlines.',
-      h1: 'Open public-sector jobs in Ticino: 2026 guide',
+      h1: 'Open public-sector jobs in Ticino: guide',
       lede: 'The Ticino cantonal administration publishes hundreds of competitions per year for administrative, healthcare, school and technical roles. This guide lists the currently open ones, with deadlines, hiring bodies and application links. Most roles are open to Italian cross-border workers with permit G.',
     },
     'stage-lugano': {
-      title: 'Internships in Lugano: 2026 guide',
+      title: 'Internships in Lugano: guide',
       description:
         'Internships in Lugano: Swiss employers open to Italian trainees, typical stipends in Ticino, contract and tax rules for permit G holders.',
-      h1: 'Internships in Lugano: a 2026 guide for Italian students',
+      h1: 'Internships in Lugano: a guide for Italian students',
       lede: 'A Swiss internship often is the first step to a permanent contract. In Lugano banks, law firms, audit firms, tech companies and the cantonal administration offer structured internships with meaningful stipends. This guide explains how to apply, how much you earn, the tax aspects for cross-border workers and where to find open offers.',
     },
     'contratti-lavoro-frontalieri': {
-      title: 'Cross-border contracts 2026: CCL & tax guide',
+      title: 'Cross-border contracts: CCL & tax guide',
       description:
         'Cross-border employment contracts in Ticino: collective agreements by sector, source tax, vacation, sick leave, 13th salary, LPP and clauses to check.',
-      h1: 'Cross-border employment contracts: 2026 guide to collective agreements and the tax treaty',
+      h1: 'Cross-border employment contracts: guide to collective agreements and the tax treaty',
       lede: 'Signing a Swiss employment contract as an Italian cross-border worker means understanding the relevant collective agreement (CCL), the tax rules under the new 2020 treaty in force since 2024, and your rights on vacation, sick leave, 13th salary and pension. This guide summarises what is mandatory by law, what is set by CCL and what is individually negotiable.',
     },
   },
   de: {
     'agenzie-lavoro-lugano': {
-      title: 'Personalvermittlung Lugano: SECO 2026',
+      title: 'Personalvermittlung Lugano: SECO',
       description:
         'Personalverleih und Stellenvermittlung in Lugano: SECO-Autorisierung prüfen, Temporärvertrag-Checkliste, Rechte für Grenzgänger mit G-Bewilligung.',
-      h1: 'Personalvermittler in Lugano: Grenzgänger-Leitfaden 2026',
+      h1: 'Personalvermittler in Lugano: Grenzgänger-Leitfaden',
       lede: 'Dutzende Personalverleih- und Vermittlungsfirmen sind in Lugano tätig, alle SECO-beaufsichtigt. Dieser Leitfaden erklärt, wie man eine autorisierte Firma erkennt, was ein Temporärvertrag für italienische Grenzgänger enthalten muss, welche grossen Marken eine Lugano-Filiale haben und wo die offizielle, immer aktuelle SECO-Liste zu finden ist.',
     },
     'concorsi-pubblici-lugano': {
-      title: 'Öffentliche Stellen Tessin 2026: Leitfaden',
+      title: 'Öffentliche Stellen Tessin: Leitfaden',
       description:
         'Offene öffentliche Stellen in Lugano und im Kanton Tessin: Pflege, Verwaltung, Assistenzärzte, Praktika. Anforderungen und Bewerbungsfristen.',
-      h1: 'Offene öffentliche Stellen im Tessin: Leitfaden 2026',
+      h1: 'Offene öffentliche Stellen im Tessin: Leitfaden',
       lede: 'Die Tessiner Kantonsverwaltung schreibt jedes Jahr Hunderte von Concorsi aus: Verwaltung, Pflege, Schule, Technik. Dieser Leitfaden listet die aktuell offenen Stellen mit Fristen, Vergabestellen und Bewerbungslinks. Die meisten Rollen sind auch für italienische Grenzgänger mit G-Bewilligung zugänglich.',
     },
     'stage-lugano': {
-      title: 'Praktikum in Lugano 2026: Leitfaden',
+      title: 'Praktikum in Lugano: Leitfaden',
       description:
         'Praktikum in Lugano: Schweizer Unternehmen für italienische Praktikanten, übliche Vergütungen im Tessin, Vertrag und Steuern mit G-Bewilligung.',
-      h1: 'Praktikum in Lugano: Leitfaden 2026 für italienische Studierende',
+      h1: 'Praktikum in Lugano: Leitfaden für italienische Studierende',
       lede: 'Ein Praktikum in der Schweiz ist oft der erste Schritt zu einer Festanstellung. In Lugano bieten Banken, Anwaltskanzleien, Treuhand- und IT-Firmen sowie die Kantonsverwaltung strukturierte Praktika mit spürbarer Vergütung. Dieser Leitfaden zeigt, wie man sich bewirbt, wie viel man verdient, die Steueraspekte für Grenzgänger und wo offene Stellen zu finden sind.',
     },
     'contratti-lavoro-frontalieri': {
-      title: 'Grenzgänger-Verträge 2026: GAV & Steuern',
+      title: 'Grenzgänger-Verträge: GAV & Steuern',
       description:
         'Arbeitsverträge für Grenzgänger im Tessin: GAV pro Sektor, Quellensteuer, Ferien, Krankheit, 13. Monatslohn, BVG und zu prüfende Klauseln.',
-      h1: 'Grenzgänger-Arbeitsverträge: Leitfaden 2026 zu GAV und Steuerabkommen',
+      h1: 'Grenzgänger-Arbeitsverträge: Leitfaden zu GAV und Steuerabkommen',
       lede: 'Einen Schweizer Arbeitsvertrag als italienischer Grenzgänger zu unterzeichnen heisst, den geltenden Gesamtarbeitsvertrag (GAV), die Besteuerung nach dem neuen Abkommen von 2020 und die Rechte auf Ferien, Krankheit, 13. Monatslohn und BVG zu kennen. Dieser Leitfaden fasst zusammen, was gesetzlich zwingend ist, was GAV-geregelt ist und was individuell verhandelbar bleibt.',
     },
   },
   fr: {
     'agenzie-lavoro-lugano': {
-      title: "Agences d'intérim Lugano 2026: liste SECO",
+      title: "Agences d'intérim Lugano: liste SECO",
       description:
         "Agences de placement et d'intérim à Lugano : vérifier l'autorisation SECO, contrôler un contrat temporaire, droits des frontaliers avec permis G.",
-      h1: "Agences d'intérim à Lugano: guide 2026 pour frontaliers",
+      h1: "Agences d'intérim à Lugano: guide pour frontaliers",
       lede: "Des dizaines d'agences de placement et d'intérim opèrent à Lugano, toutes sous supervision SECO. Ce guide explique comment reconnaître une agence autorisée, ce qu'un contrat temporaire doit contenir pour un frontalier italien avec permis G, quelles sont les principales marques présentes à Lugano et où trouver la liste officielle SECO toujours à jour.",
     },
     'concorsi-pubblici-lugano': {
-      title: 'Concours publics Tessin 2026: guide',
+      title: 'Concours publics Tessin: guide',
       description:
         "Postes publics ouverts à Lugano et au Canton Tessin : infirmiers, administratifs, médecins assistants, stages. Conditions et délais.",
-      h1: 'Concours publics ouverts au Tessin: guide 2026',
+      h1: 'Concours publics ouverts au Tessin: guide',
       lede: "L'administration cantonale tessinoise publie chaque année des centaines de concorsi: administratif, soins, école, technique. Ce guide liste les concours actuellement ouverts, avec échéances, autorités recruteuses et liens de candidature. La plupart des postes sont accessibles aux frontaliers italiens avec permis G.",
     },
     'stage-lugano': {
-      title: 'Stages à Lugano 2026: guide frontaliers',
+      title: 'Stages à Lugano: guide frontaliers',
       description:
         "Stage à Lugano : entreprises suisses ouvertes aux stagiaires italiens, indemnités typiques au Tessin, contrat et fiscalité avec permis G.",
-      h1: 'Stages à Lugano: guide 2026 pour étudiants italiens frontaliers',
+      h1: 'Stages à Lugano: guide pour étudiants italiens frontaliers',
       lede: "Un stage en Suisse est souvent le premier pas vers un contrat permanent. À Lugano, banques, études d'avocats, fiduciaires, sociétés tech et administration cantonale proposent des stages structurés avec indemnités significatives. Ce guide explique comment postuler, combien on gagne, les aspects fiscaux pour frontaliers et où trouver les offres ouvertes.",
     },
     'contratti-lavoro-frontalieri': {
-      title: 'Contrats travail frontaliers 2026: guide CCT',
+      title: 'Contrats travail frontaliers: guide CCT',
       description:
         "Contrats de travail pour frontaliers au Tessin : CCT par secteur, impôt à la source, vacances, maladie, 13e salaire, LPP et clauses à vérifier.",
-      h1: 'Contrats de travail frontaliers: guide 2026 aux CCT et à l\'accord fiscal',
+      h1: 'Contrats de travail frontaliers: guide aux CCT et à l\'accord fiscal',
       lede: "Signer un contrat de travail suisse comme frontalier italien implique de connaître la convention collective (CCT) du secteur, les règles fiscales du nouvel accord 2020 entré en vigueur en 2024, et vos droits aux vacances, maladie, 13e et LPP. Ce guide résume ce qui est obligatoire par la loi, ce qui est fixé par la CCT et ce qui reste négociable.",
     },
   },
@@ -1313,7 +1313,7 @@ export const CAREER_LANDING_COPY: Record<
 
 const TEMPLATE_B_SHELL: Record<CareerLocale, CareerTemplateBShell> = {
   it: {
-    eyebrow: 'Lavoro · Lugano · 2026',
+    eyebrow: 'Lavoro · Lugano',
     updatedLabel: 'Aggiornato',
     approfondisciHeading: 'Approfondisci',
     featuredJobsTitle: 'Offerte in evidenza',
@@ -1332,7 +1332,7 @@ const TEMPLATE_B_SHELL: Record<CareerLocale, CareerTemplateBShell> = {
     noSalaryLabel: 'salario non dichiarato',
   },
   en: {
-    eyebrow: 'Jobs · Lugano · 2026',
+    eyebrow: 'Jobs · Lugano',
     updatedLabel: 'Updated',
     approfondisciHeading: 'Read more',
     featuredJobsTitle: 'Featured openings',
@@ -1350,7 +1350,7 @@ const TEMPLATE_B_SHELL: Record<CareerLocale, CareerTemplateBShell> = {
     noSalaryLabel: 'salary not disclosed',
   },
   de: {
-    eyebrow: 'Jobs · Lugano · 2026',
+    eyebrow: 'Jobs · Lugano',
     updatedLabel: 'Aktualisiert',
     approfondisciHeading: 'Mehr erfahren',
     featuredJobsTitle: 'Empfohlene Stellen',
@@ -1368,7 +1368,7 @@ const TEMPLATE_B_SHELL: Record<CareerLocale, CareerTemplateBShell> = {
     noSalaryLabel: 'Lohn nicht angegeben',
   },
   fr: {
-    eyebrow: 'Emploi · Lugano · 2026',
+    eyebrow: 'Emploi · Lugano',
     updatedLabel: 'Mis à jour',
     approfondisciHeading: 'Pour aller plus loin',
     featuredJobsTitle: 'Offres mises en avant',

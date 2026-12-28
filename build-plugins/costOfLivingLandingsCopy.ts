@@ -282,10 +282,10 @@ const LS: Record<ColLocale, LocaleStrings> = {
       frontaliere: 'Quanto conviene davvero al frontaliere',
       sources: 'Fonti e metodologia',
     },
-    h1: (city) => `Costo della vita ${city} 2026: affitti, spesa, trasporti`,
-    title: (city) => buildTitleWithBrand(`Costo della vita ${city} 2026: affitti, spesa, trasporti`),
+    h1: (city) => `Costo della vita ${city}: affitti, spesa, trasporti`,
+    title: (city) => buildTitleWithBrand(`Costo della vita ${city}: affitti, spesa, trasporti`),
     description: (city, prov) =>
-      `Costo della vita ${city} 2026: affitti FSO, spesa ISTAT, confronto con ${prov} per frontalieri. Dati ufficiali aggiornati.`,
+      `Costo della vita ${city}: affitti FSO, spesa ISTAT, confronto con ${prov} per frontalieri. Dati ufficiali aggiornati.`,
     related: [
       { href: '/compara-servizi/costo-della-vita/', label: 'Costo della vita — hub principale' },
       { href: '/compara-servizi/confronta-prezzi-spesa/', label: 'Confronto prezzi spesa CH vs IT' },
@@ -293,7 +293,7 @@ const LS: Record<ColLocale, LocaleStrings> = {
       { href: '/statistiche/confronta-stipendi/', label: 'Confronto stipendi CH vs IT' },
       { href: '/traffico-dogane/', label: 'Tempi di attesa alla dogana' },
     ],
-    eyebrow: (city) => `Costo della vita · ${city} · 2026`,
+    eyebrow: (city) => `Costo della vita · ${city}`,
     denseLedeTemplate: ({ city, rentMedianChf, pairedProvince, pairedDeltaPct, liveJobs }) =>
       liveJobs > 0
         ? `Bilocale a ${city} CHF ${rentMedianChf.toLocaleString('it-CH')}/mese (-${pairedDeltaPct}% vs ${pairedProvince}) · ${liveJobs} offerte aperte.`
@@ -356,11 +356,11 @@ const LS: Record<ColLocale, LocaleStrings> = {
       frontaliere: 'What the cross-border worker actually saves',
       sources: 'Sources and methodology',
     },
-    h1: (city) => `Cost of living in ${city} 2026: rents, groceries, transport`,
+    h1: (city) => `Cost of living in ${city}: rents, groceries, transport`,
     title: (city) =>
-      buildTitleWithBrand(`Cost of living in ${city} 2026: rents, groceries, transport`),
+      buildTitleWithBrand(`Cost of living in ${city}: rents, groceries, transport`),
     description: (city, prov) =>
-      `Cost of living in ${city} 2026: FSO rents, ISTAT basket, comparison with ${prov} for cross-border workers. Official data.`,
+      `Cost of living in ${city}: FSO rents, ISTAT basket, comparison with ${prov} for cross-border workers. Official data.`,
     related: [
       { href: '/en/service-comparison/cost-of-living/', label: 'Cost of living — main hub' },
       {
@@ -371,7 +371,7 @@ const LS: Record<ColLocale, LocaleStrings> = {
       { href: '/en/statistics/compare-salaries/', label: 'CH vs IT salary comparison' },
       { href: '/en/border-wait/', label: 'Border waiting times' },
     ],
-    eyebrow: (city) => `Cost of living · ${city} · 2026`,
+    eyebrow: (city) => `Cost of living · ${city}`,
     denseLedeTemplate: ({ city, rentMedianChf, pairedProvince, pairedDeltaPct, liveJobs }) =>
       liveJobs > 0
         ? `2.5-room flat in ${city} CHF ${rentMedianChf.toLocaleString('en-CH')}/month (-${pairedDeltaPct}% vs ${pairedProvince}) · ${liveJobs} open jobs.`
@@ -434,11 +434,11 @@ const LS: Record<ColLocale, LocaleStrings> = {
       frontaliere: 'Was der Grenzgänger wirklich spart',
       sources: 'Quellen und Methodik',
     },
-    h1: (city) => `Lebenshaltungskosten ${city} 2026: Mieten, Einkäufe, Verkehr`,
+    h1: (city) => `Lebenshaltungskosten ${city}: Mieten, Einkäufe, Verkehr`,
     title: (city) =>
-      buildTitleWithBrand(`Lebenshaltungskosten ${city} 2026: Mieten, Einkauf, Verkehr`),
+      buildTitleWithBrand(`Lebenshaltungskosten ${city}: Mieten, Einkauf, Verkehr`),
     description: (city, prov) =>
-      `Lebenshaltungskosten in ${city} 2026: BFS-Mieten, ISTAT-Warenkorb, Vergleich mit ${prov} für Grenzgänger.`,
+      `Lebenshaltungskosten in ${city}: BFS-Mieten, ISTAT-Warenkorb, Vergleich mit ${prov} für Grenzgänger.`,
     related: [
       { href: '/de/service-vergleich/lebenshaltungskosten/', label: 'Lebenshaltungskosten — Hub' },
       {
@@ -449,7 +449,7 @@ const LS: Record<ColLocale, LocaleStrings> = {
       { href: '/de/statistiken/gehaelter-vergleichen/', label: 'Lohnvergleich CH vs IT' },
       { href: '/de/wartezeit-grenze/', label: 'Grenzwartezeiten' },
     ],
-    eyebrow: (city) => `Lebenshaltungskosten · ${city} · 2026`,
+    eyebrow: (city) => `Lebenshaltungskosten · ${city}`,
     denseLedeTemplate: ({ city, rentMedianChf, pairedProvince, pairedDeltaPct, liveJobs }) =>
       liveJobs > 0
         ? `2,5-Zi-Wohnung in ${city} CHF ${rentMedianChf.toLocaleString('de-CH')}/Monat (-${pairedDeltaPct}% vs ${pairedProvince}) · ${liveJobs} offene Stellen.`
@@ -512,11 +512,11 @@ const LS: Record<ColLocale, LocaleStrings> = {
       frontaliere: "Ce que le frontalier économise vraiment",
       sources: 'Sources et méthodologie',
     },
-    h1: (city) => `Coût de la vie à ${city} 2026 : loyers, courses, transports`,
+    h1: (city) => `Coût de la vie à ${city} : loyers, courses, transports`,
     title: (city) =>
-      buildTitleWithBrand(`Coût de la vie à ${city} 2026 : loyers, courses, transports`),
+      buildTitleWithBrand(`Coût de la vie à ${city} : loyers, courses, transports`),
     description: (city, prov) =>
-      `Coût de la vie à ${city} 2026 : loyers OFS, panier ISTAT, comparaison avec ${prov} pour les frontaliers.`,
+      `Coût de la vie à ${city} : loyers OFS, panier ISTAT, comparaison avec ${prov} pour les frontaliers.`,
     related: [
       { href: '/fr/comparaison-services/cout-de-la-vie/', label: 'Coût de la vie — hub' },
       {
@@ -527,7 +527,7 @@ const LS: Record<ColLocale, LocaleStrings> = {
       { href: '/fr/statistiques/comparer-salaires/', label: 'Comparaison des salaires CH vs IT' },
       { href: '/fr/temps-attente-douane/', label: "Temps d'attente aux douanes" },
     ],
-    eyebrow: (city) => `Coût de la vie · ${city} · 2026`,
+    eyebrow: (city) => `Coût de la vie · ${city}`,
     denseLedeTemplate: ({ city, rentMedianChf, pairedProvince, pairedDeltaPct, liveJobs }) =>
       liveJobs > 0
         ? `2,5 pièces à ${city} CHF ${rentMedianChf.toLocaleString('fr-CH')}/mois (-${pairedDeltaPct}% vs ${pairedProvince}) · ${liveJobs} offres ouvertes.`
@@ -780,7 +780,7 @@ export function buildFaqs(locale: ColLocale, cityId: ColCityId): readonly ColFaq
   const qaByLocale: Record<ColLocale, readonly ColFaq[]> = {
     it: [
       {
-        question: `Quanto costa un bilocale a ${cityName} nel 2026?`,
+        question: `Quanto costa un bilocale a ${cityName}?`,
         answer: `A ${cityName} un 2,5 locali costa in mediana ${rtFmtChf(fso.rooms_2_5.median_chf_month)}/mese (affitto netto, FSO 2023), con un prezzo al m² di ${rtFmtChf(fso.price_per_m2_chf_month)}/m². Aggiungere 150–220 CHF/mese di spese accessorie (riscaldamento, acqua, pulizia scale). Il deposito cauzionale è tipicamente 3 mensilità.`,
       },
       {
@@ -794,7 +794,7 @@ export function buildFaqs(locale: ColLocale, cityId: ColCityId): readonly ColFaq
     ],
     en: [
       {
-        question: `How much does a 2.5-room flat cost in ${cityName} in 2026?`,
+        question: `How much does a 2.5-room flat cost in ${cityName}?`,
         answer: `In ${cityName} a 2.5-room flat rents at a median ${rtFmtChf(fso.rooms_2_5.median_chf_month)}/month (net rent, FSO 2023), at ${rtFmtChf(fso.price_per_m2_chf_month)}/m². Add 150–220 CHF/month utility charges (heating, water, building upkeep). Deposits are typically 3 months.`,
       },
       {
@@ -808,7 +808,7 @@ export function buildFaqs(locale: ColLocale, cityId: ColCityId): readonly ColFaq
     ],
     de: [
       {
-        question: `Wie viel kostet eine 2,5-Zimmer-Wohnung in ${cityName} 2026?`,
+        question: `Wie viel kostet eine 2,5-Zimmer-Wohnung in ${cityName}?`,
         answer: `In ${cityName} kostet eine 2,5-Zi-Wohnung im Median ${rtFmtChf(fso.rooms_2_5.median_chf_month)}/Monat (Nettomiete, BFS 2023), ${rtFmtChf(fso.price_per_m2_chf_month)}/m². Plus 150–220 CHF Nebenkosten. Kaution meist 3 Monatsmieten.`,
       },
       {
@@ -822,7 +822,7 @@ export function buildFaqs(locale: ColLocale, cityId: ColCityId): readonly ColFaq
     ],
     fr: [
       {
-        question: `Combien coûte un 2,5 pièces à ${cityName} en 2026 ?`,
+        question: `Combien coûte un 2,5 pièces à ${cityName} ?`,
         answer: `À ${cityName} un 2,5 pièces coûte en médiane ${rtFmtChf(fso.rooms_2_5.median_chf_month)}/mois (loyer net, OFS 2023), ${rtFmtChf(fso.price_per_m2_chf_month)}/m². Ajouter 150–220 CHF de charges. Caution typique 3 mois.`,
       },
       {

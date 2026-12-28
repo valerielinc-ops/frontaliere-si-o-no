@@ -65,7 +65,7 @@ interface PdfGuide {
 const GUIDES: PdfGuide[] = [
  {
  filename: 'guida-completa-frontaliere-2026',
- title: 'Guida Completa Frontaliere 2026',
+ title: 'Guida Completa Frontaliere',
  subtitle: 'Tutto ciò che devi sapere per lavorare in Svizzera dal confine italiano',
  articleSlug: 'guida-completa-frontaliere',
  articleUrlSlug: 'guida-completa-diventare-frontaliere-svizzera',
@@ -75,7 +75,7 @@ const GUIDES: PdfGuide[] = [
  {
  filename: 'permesso-g-vantaggi-svantaggi',
  title: 'Permesso G: Vantaggi e Svantaggi',
- subtitle: 'Analisi completa del permesso per frontalieri nel 2026',
+ subtitle: 'Analisi completa del permesso per frontalieri nel',
  articleSlug: 'permesso-g-vantaggi-svantaggi',
  articleUrlSlug: 'permesso-g-vantaggi-svantaggi-frontaliere',
  bodyText: 'Il permesso G autorizza i cittadini UE/AELS che abitano fuori dalla Svizzera a lavorarvi. La guida ne analizza vantaggi e svantaggi: imposte di vecchi e nuovi frontalieri secondo l\'Accordo del 2020, contributi svizzeri, disoccupazione, assicurazione sanitaria, pendolarismo e cambio, con il confronto con il permesso B.',
