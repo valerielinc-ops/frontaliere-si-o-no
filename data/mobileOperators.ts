@@ -417,9 +417,12 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  * stated regular price shows that price instead of the expired one.
  */
 export function mobilePlansOn(dayIso: string): MobileOperator[] {
- return MOBILE_OPERATORS.map((operator) => {
+ return MOBILE_OPERATORS.map((operator) => mobilePlanOn(operator, dayIso));
+}
+
+/** One plan as it is sold on that day: past its offer it costs the regular price, when that is known. */
+export function mobilePlanOn(operator: MobileOperator, dayIso: string): MobileOperator {
  const { offerEndsOn, regularMonthlyCost, ...plan } = operator;
  if (offerEndsOn === undefined || offerEndsOn >= dayIso || regularMonthlyCost === undefined) return operator;
  return { ...plan, monthlyCost: regularMonthlyCost };
- });
 }

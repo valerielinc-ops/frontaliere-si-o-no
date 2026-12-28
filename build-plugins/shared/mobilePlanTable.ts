@@ -1,4 +1,4 @@
-import { MOBILE_OPERATORS, mobilePlansOn, type MobileOperator } from '../../data/mobileOperators';
+import { MOBILE_OPERATORS, mobilePlanOn, mobilePlansOn, type MobileOperator } from '../../data/mobileOperators';
 import { escHtml } from './htmlEscape';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
@@ -63,6 +63,21 @@ const data = (value: number | string | undefined, locale: Locale) => {
   return `${locale === 'en' ? value : String(value).replace('.', ',')} ${locale === 'fr' ? 'Go' : 'GB'}`;
 };
 
+const PER_DAY: Record<Locale, string> = { it: 'giorno', en: 'day', de: 'Tag', fr: 'jour' };
+
+/** «4,88 €/MB, 0,49 €/min»: what the use costs when no allowance is included. */
+function usageRates(
+  roaming: { costPerDay?: number; costPerMB?: number; costPerMinute?: number }, country: MobileOperator['country'], locale: Locale,
+): string {
+  return ([[roaming.costPerDay, PER_DAY[locale]], [roaming.costPerMB, 'MB'], [roaming.costPerMinute, 'min']] as const)
+    .filter(([amount]) => amount !== undefined)
+    .map(([amount, unit]) => {
+      const digits = (amount as number).toFixed(2);
+      return country === 'CH' ? `CHF ${digits}/${unit}` : `${locale === 'en' ? digits : digits.replace('.', ',')} €/${unit}`;
+    })
+    .join(', ');
+}
+
 /** Data usable in the other country, saying whether it is part of the plan or a paid extra. */
 export function mobilePlanAbroad(operator: MobileOperator, locale: Locale): string {
   const copy = COPY[locale];
@@ -72,12 +87,15 @@ export function mobilePlanAbroad(operator: MobileOperator, locale: Locale): stri
     return roaming.dataLimit === undefined ? copy.notStated : `${data(roaming.dataLimit, locale)} ${copy.included}`;
   }
   const fee = roaming.monthlyFee === undefined ? '' : ` (${money(roaming.monthlyFee, operator.country, locale)} ${copy.perMonth})`;
-  return roaming.dataLimit === undefined ? copy.extra : `${data(roaming.dataLimit, locale)} ${copy.extra}${fee}`;
+  const rates = usageRates(roaming, operator.country, locale);
+  const extra = `${copy.extra}${fee}${rates ? `: ${rates}` : ''}`;
+  return roaming.dataLimit === undefined ? extra : `${data(roaming.dataLimit, locale)} ${extra}`;
 }
 
 /** Price with the end of its offer; an ended offer without a stated regular price is marked as such. */
-export function mobilePlanPrice(operator: MobileOperator, locale: Locale, todayIso: string): string {
+export function mobilePlanPrice(plan: MobileOperator, locale: Locale, todayIso: string): string {
   const copy = COPY[locale];
+  const operator = mobilePlanOn(plan, todayIso);
   const regular = operator.regularMonthlyCost === undefined ? '' : money(operator.regularMonthlyCost, operator.country, locale);
   const ended = operator.offerEndsOn !== undefined && operator.offerEndsOn < todayIso;
   const notes = [

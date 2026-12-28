@@ -50,7 +50,9 @@ describe('mobile operator comparison data', () => {
   it('says whether data abroad is included or paid, and never turns EU roaming into Swiss data', () => {
     expect(mobilePlanAbroad(plan('Fastweb Mobile'), 'it')).toBe('32 GB inclusi');
     expect(mobilePlanAbroad(plan('Iliad'), 'it')).toBe('5 GB a pagamento a parte (€ 4,99 al mese)');
-    expect(mobilePlanAbroad(plan('Very Mobile'), 'it')).toBe('a pagamento a parte');
+    expect(mobilePlanAbroad(plan('Very Mobile'), 'it')).toBe('a pagamento a parte: 4,88 €/MB, 0,49 €/min');
+    expect(mobilePlanAbroad(plan('Very Mobile'), 'en')).toContain('4.88 €/MB');
+    expect(mobilePlanAbroad({ ...plan('Very Mobile'), country: 'CH', roamingInItaly: { included: false, costPerDay: 2 } }, 'de')).toContain('CHF 2.00/Tag');
     expect(mobilePlanAbroad({ ...plan('Iliad'), roamingInSwitzerland: undefined }, 'it')).toBe('non indicato');
     expect(italianOperatorsInSwitzerland()).toHaveLength(6);
   });
@@ -63,6 +65,12 @@ describe('mobile operator comparison data', () => {
 
     const aldi = plan('Aldi Mobile CH Swiss Unlimited Extra');
     expect(mobilePlanPrice(aldi, 'it', '2027-01-01')).toContain('offerta scaduta il 31 dicembre 2026');
+  });
+
+  it('leads with the regular price of an ended offer, whoever calls it', () => {
+    const ended = { ...plan('Very Mobile'), country: 'CH' as const, monthlyCost: 29.9, regularMonthlyCost: 86, offerEndsOn: '2026-12-27' };
+    expect(mobilePlanPrice(ended, 'it', '2026-12-28')).toBe('CHF 86.00');
+    expect(mobilePlanPrice(ended, 'it', '2026-12-27')).toMatch(/^CHF 29\.90 \(/);
   });
 
   it('answers the questions with the numbers of the list', () => {
