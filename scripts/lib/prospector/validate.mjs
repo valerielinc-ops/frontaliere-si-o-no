@@ -456,7 +456,9 @@ export async function gradeVacancy(vacancy, fetchOptions = {}) {
   if (!res.ok || res.body.length < 200) return out;
   out.reachable = true;
 
-  const rawTitles = rawDetailTitleEvidence(res.body);
+  const rawTitles = rawDetailTitleEvidence(res.body, {
+    detailTitleLeadIn: fetchOptions.spec?.detailTitleLeadIn,
+  });
   const bodyText = textOf(res.body);
   // Stessa catena del runtime: se il validatore grada con un estrattore piu'
   // debole di quello che pubblichera', il gate misura un altro programma.
@@ -479,6 +481,7 @@ export async function gradeVacancy(vacancy, fetchOptions = {}) {
     { title: listingTitle, source: 'listing' },
     { title: rawTitles.rawH1Title, source: 'raw_h1' },
     { title: rawTitles.rawOpenGraphTitle, source: 'raw_open_graph' },
+    { title: rawTitles.rawLeadInTitle, source: 'raw_lead_in' },
     { title: vacancyTitleFromDocumentTitle(rawTitles.rawDocumentTitle), source: 'raw_document_title' },
   ].filter(({ title }) => title && !isGenericVacancyTitle(title, titleOptions));
   const titleProof = independentTitleCandidates
@@ -489,6 +492,7 @@ export async function gradeVacancy(vacancy, fetchOptions = {}) {
   out.detailTitle = titleEvidence.detailTitle || detail.title || '';
   out.rawH1Title = rawTitles.rawH1Title;
   out.rawOpenGraphTitle = rawTitles.rawOpenGraphTitle;
+  out.rawLeadInTitle = rawTitles.rawLeadInTitle;
   out.rawDocumentTitle = rawTitles.rawDocumentTitle;
   out.finalTitle = finalTitle;
   out.recordedFinalTitle = recordedFinalTitle;

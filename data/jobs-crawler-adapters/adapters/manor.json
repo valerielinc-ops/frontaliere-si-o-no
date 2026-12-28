@@ -29,11 +29,9 @@
     "https://positions.manor.ch/job/St_-Gallen-Mitarbeiterin-Supermarkt-50/1367267655/",
     "https://positions.manor.ch/job/Basel-Detailhandelsfachmann-frau-EFZ-100/1365296755/",
     "https://positions.manor.ch/job/St_-Gallen-Detailhandelsfachmannfrau-Herrenkonfektion-100/1369885955/",
-    "https://positions.manor.ch/job/Vevey-Collaborateurtrice-service-%28Manora%29-20/1378665055/",
     "https://positions.manor.ch/job/Vezia-Impiegatoa-del-commercio-dettaglio-AFC-%28Casalinghi%29-100/1365824155/",
     "https://positions.manor.ch/job/Gen%C3%A8ve-1-Cuisinier%C3%A8re-%28Manora%29-20/1365418555/",
     "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Verkauf-40/1367998655/",
-    "https://positions.manor.ch/job/Emmen-Mitarbeiterin-Verkauf-100/1374355055/",
     "https://positions.manor.ch/job/Aarau-Mitarbeiterin-Verkauf-Derma-Center-80%2C/1374354555/",
     "https://positions.manor.ch/job/Vevey-Assistante-Floor-Manager-%28parfumerie%29-100/1367765955/",
     "https://positions.manor.ch/job/Basel-Buyer-%28Women's-Fashion%29-100/1368279755/",
@@ -114,7 +112,6 @@
     "https://positions.manor.ch/job/Spreitenbach-Mitarbeiterin-Verkauf-%28Dior%29-100/1381178055/",
     "https://positions.manor.ch/job/Gen%C3%A8ve-1-Concierge-%C5%93nologue-100/1369516855/",
     "https://positions.manor.ch/job/Hochdorf-Mitarbeiterin-Logistik-Wareneingang-100/1375876255/",
-    "https://positions.manor.ch/job/Zug-Mitarbeiterin-Verkauf-Herrenkonfektion-40/1381794055/",
     "https://positions.manor.ch/job/Nyon-Collaborateurtrice-caisse-%28Parfumerie%29-30/1378097855/",
     "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Kasse-20/1381177955/",
     "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-vente-%28Jouets%29-50/1378024055/",
@@ -150,10 +147,11 @@
     "https://positions.manor.ch/job/Basel-Mitarbeiterin-Verkauf-Parf%C3%BCmerie-90/1375698355/",
     "https://positions.manor.ch/job/Sion-Assistante-Visual-Merchandising-Manager-100/1375535555/",
     "https://positions.manor.ch/job/Chur-Mitarbeiterin-Supermarkt-80/1380853855/",
-    "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-supermarch%C3%A9-%28Food%29-30/1377650155/"
+    "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-supermarch%C3%A9-%28Food%29-30/1377650155/",
+    "https://positions.manor.ch/job/Zug-Mitarbeiterin-Verkauf-Herrenkonfektion-40/1381794055/"
   ],
   "notes": "Sitemap-based crawler — positions.manor.ch (SAP SuccessFactors / jobs2web). Manor AG national department-store chain (HQ Basel) — collects CH-wide across all target cantons.",
-  "updatedAt": "2026-12-28T09:10:14.553Z",
+  "updatedAt": "2026-12-28T21:10:08.497Z",
   "seedMetaByUrl": {
     "https://positions.manor.ch/job/Emmen-Mitarbeiterin-Verkauf-Parf%C3%BCmerie-30/1379038455/": {
       "company": "Manor AG",
@@ -239,10 +237,6 @@
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     },
-    "https://positions.manor.ch/job/Vevey-Collaborateurtrice-service-%28Manora%29-20/1378665055/": {
-      "company": "Manor AG",
-      "companyDomain": "manor.ch"
-    },
     "https://positions.manor.ch/job/Vezia-Impiegatoa-del-commercio-dettaglio-AFC-%28Casalinghi%29-100/1365824155/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
@@ -252,10 +246,6 @@
       "companyDomain": "manor.ch"
     },
     "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Verkauf-40/1367998655/": {
-      "company": "Manor AG",
-      "companyDomain": "manor.ch"
-    },
-    "https://positions.manor.ch/job/Emmen-Mitarbeiterin-Verkauf-100/1374355055/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     },
@@ -579,10 +569,6 @@
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     },
-    "https://positions.manor.ch/job/Zug-Mitarbeiterin-Verkauf-Herrenkonfektion-40/1381794055/": {
-      "company": "Manor AG",
-      "companyDomain": "manor.ch"
-    },
     "https://positions.manor.ch/job/Nyon-Collaborateurtrice-caisse-%28Parfumerie%29-30/1378097855/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
@@ -724,6 +710,10 @@
       "companyDomain": "manor.ch"
     },
     "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-supermarch%C3%A9-%28Food%29-30/1377650155/": {
+      "company": "Manor AG",
+      "companyDomain": "manor.ch"
+    },
+    "https://positions.manor.ch/job/Zug-Mitarbeiterin-Verkauf-Herrenkonfektion-40/1381794055/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     }

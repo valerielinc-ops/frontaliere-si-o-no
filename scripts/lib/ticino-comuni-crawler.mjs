@@ -30,6 +30,7 @@ import { runStandardCrawlerPipeline } from './crawler-template.mjs';
 import { createCrawlerFetchReceipt, finalizeCrawlerFetchReceipt } from './crawler-fetch-receipt.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { buildPdfBackedDescription, extractPdfJobContentFromUrl } from './pdf-job-content.mjs';
+import { removeItalianContactNames } from './public-employer-source.mjs';
 import { SOURCE_BODY_FAILURE_REASON } from './source-body-failure.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
@@ -272,7 +273,7 @@ function storedJobByUrl(existingJobs, url) {
 }
 
 function buildComuneJob(entry, { notice, title, text, deadline, publishedIso, now }) {
-  const description = buildPdfBackedDescription({ pdfText: text });
+  const description = removeItalianContactNames(buildPdfBackedDescription({ pdfText: text }));
   const sourceLang = detectLang(description || title, 'it');
   const urlHash = createHash('sha256').update(notice.url).digest('hex').slice(0, 10);
   const slug = slugify(title, slugify(entry.municipality));

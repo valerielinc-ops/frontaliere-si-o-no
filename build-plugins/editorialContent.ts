@@ -1167,23 +1167,6 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  "Saisissez le salaire, la situation familiale, votre statut de frontalier et la zone de résidence pour obtenir une estimation. L'impôt à la source est lu dans le barème officiel du Tessin en vigueur (codes R, S, T et U pour les nouveaux frontaliers, qui incluent déjà le plafond de 80 % ; A, B, C, H pour les anciens frontaliers à moins de 20 km ; au-delà de 20 km W, X, Y, Z dès 2027) ; les allocations familiales suisses de CHF 2 580 par enfant sont imposées à la source mais ne sont pas un revenu IRPEF italien. Le résultat dépend de la définition de l'accord, des critères transitoires, du barème tessinois applicable et de votre situation fiscale italienne ; vérifiez les cas individuels auprès des autorités compétentes.",
  ],
  },
- '/tasse-e-pensione/calcola-ristorni': {
- en: [
- 'The ristorni tracker monitors the financial compensations that Canton Ticino pays to Italian border municipalities to offset costs incurred for resident cross-border workers: roughly 40% of withholding tax is returned to municipalities within 20 km of the border.',
- 'Under the 2020 Agreement, the 40% compensation applies to old cross-border workers up to tax year 2033 and then ends.',
- 'The tracker shows historical data by municipality and year, letting you compare how ristorni have evolved and forecast the fiscal impact of the transitional phase through 2033.',
- ],
- de: [
- 'Der Ristorni-Tracker überwacht die Finanzkompensationen, die der Kanton Tessin an italienische Grenzgemeinden zahlt, um die Kosten für ansässige Grenzgänger auszugleichen: Etwa 40 % der Quellensteuer wird an Gemeinden innerhalb von 20 km von der Grenze zurückerstattet.',
- 'Nach dem Abkommen von 2020 gilt die Abgeltung von 40 % für alte Grenzgänger bis zum Steuerjahr 2033 und endet dann.',
- 'Der Tracker zeigt historische Daten nach Gemeinde und Jahr, sodass Sie die Entwicklung der Ristorni vergleichen und die steuerlichen Auswirkungen der Übergangsphase bis 2033 einschätzen können.',
- ],
- fr: [
- 'Le tracker des ristorni surveille les compensations financières que le Canton du Tessin verse aux communes frontalières italiennes pour couvrir les coûts liés aux frontaliers résidents : environ 40 % de l\'impôt à la source est restitué aux communes situées dans un rayon de 20 km de la frontière.',
- 'Selon l\'Accord de 2020, la compensation de 40 % concerne les anciens frontaliers jusqu\'à l\'année fiscale 2033, puis elle prend fin.',
- 'Le tracker affiche les données historiques par commune et par année, vous permettant de comparer l\'évolution des ristorni et d\'anticiper l\'impact fiscal de la phase transitoire jusqu\'en 2033.',
- ],
- },
  '/tasse-e-pensione/': {
  en: [
  'This section covers the fiscal and pension aspects of cross-border work: Swiss withholding tax, Italian IRPEF, AVS/LPP contributions, and retirement planning.',
@@ -2548,19 +2531,22 @@ export const SECTION_EDITORIAL: SectionEditorialMap = currentPensionContent({
  // ───── Tax: ristorni tracking ───────────────────────────────
  '/tasse-e-pensione/ristorni-fiscali': {
  en: [
- 'Ristorni are the fiscal compensations that Canton Ticino pays to Italian border municipalities to offset the costs of hosting cross-border worker residents. Under the original 1974 agreement, approximately 40% of withholding tax collected from cross-border workers was returned to Italian municipalities within 20 km of the border.',
- 'Under the 2020 Agreement the 40% rate is fixed through tax year 2033; it applies only to Article 9 workers. Compensation ends after that year.',
- 'This page explains how the compensation works and lets you estimate the share linked to your own withholding tax. It is not paid to individual workers and it does not reduce your tax.',
+ '<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th class="text-left">Tax year</th><th class="text-left">Amount</th><th class="text-left">Source</th></tr></thead><tbody><tr><th class="text-left" scope="row">2025</th><td>CHF 50,221,177</td><td><a href="https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" rel="noopener">Region of Lombardy, 18 December 2026</a>; read on 28 December 2026</td></tr></tbody></table></div>',
+ 'Ticino had withheld the compensation for tax year 2025 as a precaution. On 18 December 2026 the Region of Lombardy and Canton Ticino signed a letter of intent: a technical panel will look for an agreement by April 2027 and the canton pays the withheld amount.',
+ 'The cantons of Ticino, Graubünden and Valais pay 40% of the withholding tax of existing cross-border workers, those under Article 9 of the Agreement of 23 December 2020. The share stays at 40% through tax year 2033, then the compensation ends. The money goes to Italian border municipalities, not to workers, and does not change the tax on a payslip.',
+ 'New cross-border workers, meaning those who first became one after 17 July 2023, generate no compensation. Anyone who already met the conditions between 31 December 2018 and that date remains an old cross-border worker, even after changing jobs. For the new ones Switzerland withholds 80% of the ordinary withholding tax and the rest is paid in Italy. Source of the rules: <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">Swiss Federal Tax Administration, factsheet on the Swiss-Italian agreement</a> (in Italian), read on 28 December 2026.',
  ],
  de: [
- 'Ristorni sind die Finanzkompensationen, die der Kanton Tessin an italienische Grenzgemeinden zahlt, um die Kosten der ansässigen Grenzgänger auszugleichen. Nach dem ursprünglichen Abkommen von 1974 wurden etwa 40 % der von Grenzgängern erhobenen Quellensteuer an italienische Gemeinden innerhalb von 20 km zurückerstattet.',
- 'Nach dem Abkommen 2020 ist der Satz von 40 % bis zum Steuerjahr 2033 fest; er gilt nur für Grenzgänger nach Artikel 9. Nach diesem Jahr endet der Ausgleich.',
- 'Diese Seite erklärt den Ausgleich und schätzt den Anteil, der mit Ihrer eigenen Quellensteuer zusammenhängt. Er wird nicht an einzelne Arbeitnehmende ausbezahlt und senkt Ihre Steuer nicht.',
+ '<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th class="text-left">Steuerjahr</th><th class="text-left">Betrag</th><th class="text-left">Quelle</th></tr></thead><tbody><tr><th class="text-left" scope="row">2025</th><td>50’221’177 Franken</td><td><a href="https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" rel="noopener">Region Lombardei, 18. Dezember 2026</a>; gelesen am 28. Dezember 2026</td></tr></tbody></table></div>',
+ 'Das Tessin hatte die Ausgleichszahlung für das Steuerjahr 2025 vorsorglich zurückbehalten. Am 18. Dezember 2026 unterzeichneten die Region Lombardei und der Kanton Tessin eine Absichtserklärung: Eine technische Arbeitsgruppe sucht bis April 2027 eine Einigung, und der Kanton überweist den zurückbehaltenen Betrag.',
+ 'Die Kantone Tessin, Graubünden und Wallis zahlen 40 % der Quellensteuer der bisherigen Grenzgänger nach Artikel 9 des Abkommens vom 23. Dezember 2020. Der Anteil bleibt bis zum Steuerjahr 2033 bei 40 %, danach endet der Ausgleich. Das Geld geht an italienische Grenzgemeinden, nicht an die Arbeitnehmenden, und ändert die Steuer auf der Lohnabrechnung nicht.',
+ 'Neue Grenzgänger, also Personen, die es erst nach dem 17. Juli 2023 geworden sind, lösen keinen Ausgleich aus. Wer die Voraussetzungen schon zwischen dem 31. Dezember 2018 und diesem Datum erfüllte, bleibt alter Grenzgänger, auch nach einem Stellenwechsel. Bei den neuen behält die Schweiz 80 % der ordentlichen Quellensteuer ein, der Rest wird in Italien bezahlt. Quelle der Regeln: <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">Eidgenössische Steuerverwaltung, Merkblatt zum Abkommen Schweiz-Italien</a> (auf Italienisch), gelesen am 28. Dezember 2026.',
  ],
  fr: [
- 'Les ristorni sont les compensations fiscales que le Canton du Tessin verse aux communes frontalières italiennes pour compenser les coûts liés aux frontaliers résidents. Selon l\'accord original de 1974, environ 40 % de l\'impôt à la source prélevé sur les frontaliers était restitué aux communes italiennes dans un rayon de 20 km.',
- 'Selon l\'Accord de 2020, le taux de 40 % est fixe jusqu\'à l\'année fiscale 2033 ; il ne concerne que les travailleurs de l\'article 9. La compensation prend fin après cette année.',
- 'Cette page explique la compensation et estime la part liée à votre propre impôt à la source. Elle n\'est pas versée aux travailleurs individuels et ne réduit pas votre impôt.',
+ '<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th class="text-left">Année fiscale</th><th class="text-left">Montant</th><th class="text-left">Source</th></tr></thead><tbody><tr><th class="text-left" scope="row">2025</th><td>50’221’177 francs</td><td><a href="https://www.lombardianotizie.online/ristorni-frontalieri-lombardia-ticino/" rel="noopener">Région Lombardie, 18 décembre 2026</a>; lu le 28 décembre 2026</td></tr></tbody></table></div>',
+ 'Le Tessin avait suspendu par précaution la compensation de l’année fiscale 2025. Le 18 décembre 2026, la Région Lombardie et le Canton du Tessin ont signé une lettre d’intention : un groupe technique cherchera un accord d’ici avril 2027 et le canton verse le montant suspendu.',
+ 'Les cantons du Tessin, des Grisons et du Valais versent 40 % de l’impôt à la source des anciens frontaliers, ceux de l’article 9 de l’Accord du 23 décembre 2020. La part reste à 40 % jusqu’à l’année fiscale 2033, puis la compensation prend fin. L’argent va aux communes italiennes frontalières, pas aux travailleurs, et ne change pas l’impôt sur la fiche de salaire.',
+ 'Les nouveaux frontaliers, c’est-à-dire ceux qui le sont devenus seulement après le 17 juillet 2023, ne donnent lieu à aucune compensation. Qui remplissait déjà les conditions entre le 31 décembre 2018 et cette date reste un ancien frontalier, même s’il change d’emploi. Pour les nouveaux, la Suisse retient 80 % de l’impôt à la source ordinaire et le reste se paie en Italie. Source des règles : <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" rel="noopener">Administration fédérale des contributions, fiche sur l’accord Suisse-Italie</a> (en italien), lue le 28 décembre 2026.',
  ],
  },
 

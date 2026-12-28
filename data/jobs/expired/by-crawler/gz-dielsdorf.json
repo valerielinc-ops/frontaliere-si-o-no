@@ -356,18 +356,25 @@
     "expiredAt": "2026-12-27T12:13:02.249Z",
     "previousSlugs": [
       "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf",
-      "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
+      "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
+      "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-fe927739"
     ],
     "previousSlugsByLocale": {
       "it": [
         "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf",
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-fe927739",
         "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
       ],
       "en": [
-        "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf"
+        "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf",
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-fe927739"
       ],
       "fr": [
-        "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf"
+        "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf",
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-fe927739"
+      ],
+      "de": [
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-fe927739"
       ]
     },
     "postalCode": "8105",
@@ -403,7 +410,21 @@
         "path": "/fr/trouver-emploi-zurich/dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-31b2a516c5",
         "canton": "ZH"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-fe927739": "ZH"
+      },
+      "en": {
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-fe927739": "ZH"
+      },
+      "de": {
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-fe927739": "ZH"
+      },
+      "fr": {
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-fe927739": "ZH"
+      }
+    }
   },
   {
     "id": "gz-dielsdorf-f2d5eb263b82",
@@ -810,10 +831,10 @@
       "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-558ce12980",
       "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf",
       "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf-373fd5da",
-      "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
       "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-9977b678",
       "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-488e33f5",
-      "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf"
+      "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf",
+      "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -843,7 +864,8 @@
         "dipl-nurse-hf-spitex-specialty-psychiatry-gesundheitszentrum-dielsdorf-regensdorf",
         "dipl-care-specialist-hf-spitex-department-of-psychiatry-gesundheitszentrum-dielsdorf-regensdorf",
         "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-9977b678",
-        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf"
+        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf",
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
       ],
       "fr": [
         "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf",
@@ -851,13 +873,15 @@
         "dipl-infirmiere-hf-spitex-psychiatrie-specialisee-gesundheitszentrum-dielsdorf-regensdorf",
         "dipl-specialiste-des-soins-hf-spitex-departement-de-psychiatrie-gesundheitszentrum-dielsdorf-regensdorf",
         "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-9977b678",
-        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf"
+        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf",
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
       ],
       "de": [
         "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf",
         "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf-b76p58",
         "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-9977b678",
-        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-488e33f5"
+        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-488e33f5",
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
       ]
     },
     "postalCode": "8105",
@@ -887,7 +911,6 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf": "ZH",
         "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-d2gai4": "ZH",
         "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-b76p58": "ZH",
         "dipl-pflegefachperson-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf": "ZH",
@@ -904,7 +927,8 @@
         "dipl-infirmiere-hf-spitex-psychiatrie-specialisee-gesundheitszentrum-dielsdorf-regensdorf": "ZH",
         "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf": "ZH",
         "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-558ce12980": "ZH",
-        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-488e33f5": "ZH"
+        "dipl-pflegefachperson-hf-spitex-fachrichtung-psychiatrie-gz-dielsdorf-regensdorf-488e33f5": "ZH",
+        "dipl-professionista-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-2f54aae3": "ZH"
       },
       "de": {
         "dipl-pflegefachperson-hf-spitex-gz-dielsdorf-regensdorf": "ZH"
@@ -1961,8 +1985,8 @@
       "infirmiere-homme-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-e697fb12",
       "study-nurse-man-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
       "infirmiere-homme-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-      "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf",
-      "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-d3b6f2a7"
+      "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf-d3b6f2a7",
+      "studium-pflegefachfrau-mann-hf-spitex-gesundheitszentrum-dielsdorf-regensdorf"
     ],
     "previousSlugsByLocale": {
       "it": [

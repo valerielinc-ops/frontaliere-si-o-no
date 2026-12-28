@@ -15,6 +15,7 @@ import { canonicalizeJobUrl, detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
+import { isGenericVacancyTitle } from './prospector/production-title.mjs';
 import {
   copySpecFetchMetadata,
   loadSpec,
@@ -135,17 +136,53 @@ export async function fetchAllImSiboldChJobs() {
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
-    return copySpecFetchMetadata([], listings || []);
+    return mapImSiboldChListingsToJobs(listings || []);
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
+  const jobs = mapImSiboldChListingsToJobs(listings);
+  console.log(`\n📋 Total IM Sibold GmbH jobs discovered: ${jobs.length}`);
+  return jobs;
+}
 
+/**
+ * @typedef {Record<string, unknown> & {
+ *   title?: string,
+ *   url?: string,
+ *   location?: string,
+ *   addressLocality?: string,
+ *   addressRegion?: string,
+ *   addressCountry?: string,
+ *   country?: string,
+ *   postalCode?: string,
+ *   streetAddress?: string,
+ *   description?: string,
+ *   timeType?: string,
+ * }} ImSiboldListingRow
+ *
+ * @typedef {{
+ *   id: string,
+ *   slug: string,
+ *   title: string,
+ *   url: string,
+ *   applyUrl: string,
+ *   companyKey: string,
+ * } & Record<string, unknown>} ImSiboldPublishedJob
+ */
+
+/**
+ * Convert enriched prospector rows into published IM Sibold jobs. The shared
+ * title guard is repeated at this boundary so an upstream CTA can never become
+ * a vacancy title if a different caller bypasses the detail selector.
+ *
+ * @param {ImSiboldListingRow[]} listings
+ * @returns {ImSiboldPublishedJob[]}
+ */
+export function mapImSiboldChListingsToJobs(listings = []) {
   const jobs = [];
   for (const listing of listings) {
-    // TODO: Extract fields from each listing.
-    // Adapt these field names to match the actual API response.
     const title = normalizeSpace(listing.title || '');
-    if (!title || title.length < 3) continue;
+    if (!title || title.length < 3 || isGenericVacancyTitle(title, { company: IM_SIBOLD_CH_COMPANY_NAME })) continue;
 
     const sourceGeographyEvidence = {
       location: listing.location,
@@ -232,6 +269,5 @@ export async function fetchAllImSiboldChJobs() {
     jobs.push(job);
   }
 
-  console.log(`\n📋 Total IM Sibold GmbH jobs discovered: ${jobs.length}`);
-  return copySpecFetchMetadata(jobs, listings || []);
+  return copySpecFetchMetadata(jobs, listings);
 }

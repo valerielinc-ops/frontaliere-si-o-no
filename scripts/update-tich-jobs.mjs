@@ -45,6 +45,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { exitCrawlerOnError } from './lib/crawler-template.mjs';
+import { removeItalianContactNames } from './lib/public-employer-source.mjs';
 import { fileURLToPath } from 'node:url';
 import { printPublishedJobUrls, writeJobsSummary, snapshotJobSlugs, computeCrawlDiff, printCrawlChangeSummary, writeCrawlChangeSummaryToGH, setCrawlerStartTime, getCrawlerElapsedMs } from './jobs-url-helper.mjs';
 import {
@@ -272,7 +273,7 @@ function cleanTichDescription(raw) {
     text = text.slice(firstRealSection.index + 1).trim();
   }
 
-  return text;
+  return removeItalianContactNames(text);
 }
 
 function postProcessTichJobs() {
@@ -1021,7 +1022,8 @@ async function enrichTichJobs({ preferMorss = false } = {}) {
     const html = await fetchTichHtml(detailUrl, { preferMorss });
     if (!html) continue;
 
-    const { title: extractedTitle, body, sourceBodyLength } = parseTichDetailPage(html);
+    const { title: extractedTitle, body: detailBody, sourceBodyLength } = parseTichDetailPage(html);
+    const body = removeItalianContactNames(detailBody || '');
 
     let changed = false;
 

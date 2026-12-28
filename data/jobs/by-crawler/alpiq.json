@@ -1,7 +1,7 @@
 {
   "crawlerKey": "alpiq",
-  "assembledAt": "2026-12-27T21:44:54.655Z",
-  "runId": "179840527129973421",
+  "assembledAt": "2026-12-28T21:50:59.207Z",
+  "runId": "179849166829974861",
   "jobs": [
     {
       "id": "alpiq-722140b8ffd5",
@@ -50,7 +50,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=311&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T21:44:44.745Z",
+      "crawledAt": "2026-12-28T21:50:49.494Z",
       "previousSlugs": [
         "addetto-a-tecnico-a-all-esercizio-della-centrale-idroelettrica-di-gosgen-alpiq-niedergosgen",
         "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen"
@@ -71,12 +71,13 @@
           "technische-r-betriebsmitarbeiter-in-wasserkraftwerk-gosgen-alpiq-niedergosgen"
         ]
       },
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
       "retranslationAttempts": 100,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:44:44.745Z",
+      "validThrough": "2027-01-27T21:50:49.494Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 90500,
       "salaryMax": 138000,
@@ -90,8 +91,7 @@
           "maxValue": 138000,
           "unitText": "YEAR"
         }
-      },
-      "needsRetranslation": true
+      }
     },
     {
       "id": "alpiq-f196c2eca833",
@@ -140,7 +140,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=360&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:44:44.746Z",
+      "crawledAt": "2026-12-28T21:50:49.496Z",
       "previousSlugs": [
         "senior-application-operation-manager-alpiq-switzerland",
         "gestione-delle-applicazioni-senior-alpiq-lausanne"
@@ -163,7 +163,7 @@
       },
       "firstSeenAt": "2026-12-02T15:06:33.616Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:44:44.746Z",
+      "validThrough": "2027-03-02T21:50:49.496Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 131000,
       "salaryMax": 200000,
@@ -226,7 +226,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=379&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:44:44.747Z",
+      "crawledAt": "2026-12-28T21:50:49.497Z",
       "previousSlugs": [
         "senior-option-trader-alpiq-lausanne",
         "commercio-di-opzione-senior-alpiq-lausanne"
@@ -249,7 +249,7 @@
       },
       "firstSeenAt": "2026-11-24T09:38:16.296Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:44:44.747Z",
+      "validThrough": "2027-02-22T21:50:49.497Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 131000,
       "salaryMax": 200000,
@@ -312,10 +312,10 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=399&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:44:44.747Z",
+      "crawledAt": "2026-12-28T21:50:49.498Z",
       "firstSeenAt": "2026-11-23T09:47:46.733Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:44:44.747Z",
+      "validThrough": "2027-02-21T21:50:49.498Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 131000,
       "salaryMax": 200000,
@@ -378,7 +378,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=479&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:44:44.749Z",
+      "crawledAt": "2026-12-28T21:50:49.499Z",
       "previousSlugs": [
         "head-of-trading-southern-europe-alpiq-olten-switzerland",
         "responsabile-del-trading-europa-meridionale-alpiq-olten-switzerland"
@@ -401,7 +401,7 @@
       },
       "firstSeenAt": "2026-12-15T12:12:42.660Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:44:44.749Z",
+      "validThrough": "2027-03-15T21:50:49.499Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 146500,
       "salaryMax": 223000,
@@ -464,7 +464,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=482&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:44:44.749Z",
+      "crawledAt": "2026-12-28T21:50:49.499Z",
       "previousSlugs": [
         "social-media-content-creator-alpiq-switzerland",
         "creatore-di-contenuti-social-media-alpiq-lausanne"
@@ -487,7 +487,7 @@
       },
       "firstSeenAt": "2026-11-23T21:46:17.450Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:44:44.749Z",
+      "validThrough": "2027-02-21T21:50:49.499Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 81000,
       "salaryMax": 123000,
@@ -550,7 +550,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=499&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:44:44.749Z",
+      "crawledAt": "2026-12-28T21:50:49.500Z",
       "previousSlugs": [
         "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
         "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
@@ -585,7 +585,7 @@
       },
       "firstSeenAt": "2026-12-07T21:45:03.230Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:44:44.749Z",
+      "validThrough": "2027-03-07T21:50:49.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 81000,
       "salaryMax": 123000,
@@ -648,7 +648,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=509&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:44:44.750Z",
+      "crawledAt": "2026-12-28T21:50:49.500Z",
       "previousSlugs": [
         "disaster-continuity-advisor-alpiq-prague-olten-or-lausanne",
         "consulente-per-la-continua-di-disastro-alpiq-prague-olten-or-lausanne"
@@ -671,7 +671,7 @@
       },
       "firstSeenAt": "2026-12-22T09:10:41.238Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:44:44.750Z",
+      "validThrough": "2027-03-22T21:50:49.500Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 81000,
       "salaryMax": 123000,
@@ -734,7 +734,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=519&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:44:44.750Z",
+      "crawledAt": "2026-12-28T21:50:49.501Z",
       "previousSlugs": [
         "asset-trader-alpiq-lausanne",
         "commerciante-di-beni-alpiq-lausanne",
@@ -763,7 +763,7 @@
       },
       "firstSeenAt": "2026-11-25T21:49:30.032Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:44:44.750Z",
+      "validThrough": "2027-02-23T21:50:49.501Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 81000,
       "salaryMax": 123000,
@@ -826,7 +826,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=528&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T21:44:44.750Z",
+      "crawledAt": "2026-12-28T21:50:49.502Z",
       "previousSlugs": [
         "ot-network-system-engineer-alpiq-switzerland",
         "ingegnere-di-rete-e-sistemi-ot-alpiq-lausanne"
@@ -849,7 +849,7 @@
       },
       "firstSeenAt": "2026-10-30T21:41:25.278Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:44:44.750Z",
+      "validThrough": "2027-01-28T21:50:49.502Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 81000,
       "salaryMax": 123000,

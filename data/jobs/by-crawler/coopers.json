@@ -1,7 +1,7 @@
 {
   "crawlerKey": "coopers",
-  "assembledAt": "2026-12-28T09:09:16.239Z",
-  "runId": "179844847029974141",
+  "assembledAt": "2026-12-28T21:08:38.754Z",
+  "runId": "179849166829974861",
   "jobs": [
     {
       "id": "coopers-999df646fd91",
@@ -34,7 +34,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=36VY1K",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:09:04.174Z",
+      "crawledAt": "2026-12-28T21:08:26.524Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -98,7 +98,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T09:09:04.174Z",
+      "validThrough": "2027-02-14T21:08:26.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +132,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=R1HY31",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:09:03.347Z",
+      "crawledAt": "2026-12-28T21:08:25.693Z",
       "addressLocality": "Aargau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -194,7 +194,7 @@
       "postalCode": "5000",
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:09:03.347Z",
+      "validThrough": "2027-01-27T21:08:25.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -228,7 +228,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=HWB224",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:09:02.522Z",
+      "crawledAt": "2026-12-28T21:08:24.840Z",
       "addressLocality": "Aargau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -290,7 +290,7 @@
       "postalCode": "5000",
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:09:02.522Z",
+      "validThrough": "2027-01-27T21:08:24.840Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -324,7 +324,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=8A0OK8",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:09:01.699Z",
+      "crawledAt": "2026-12-28T21:08:24.010Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -384,7 +384,7 @@
       "postalCode": "4500",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:09:01.699Z",
+      "validThrough": "2027-01-27T21:08:24.010Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -418,7 +418,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=B3LB50",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:09:00.835Z",
+      "crawledAt": "2026-12-28T21:08:23.107Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -485,7 +485,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:09:00.835Z",
+      "validThrough": "2027-02-15T21:08:23.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -519,7 +519,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=3Z1HK0",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:59.982Z",
+      "crawledAt": "2026-12-28T21:08:22.278Z",
       "addressLocality": "Basel-Stadt",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -588,7 +588,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel-Stadt",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:08:59.982Z",
+      "validThrough": "2027-01-27T21:08:22.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -622,7 +622,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=P4KY41",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:59.140Z",
+      "crawledAt": "2026-12-28T21:08:21.428Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -680,16 +680,16 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:08:59.140Z",
+      "validThrough": "2027-01-27T21:08:21.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "coopers-bcb969470fc2",
       "slug": "addetto-a-al-controllo-qualita-tecnica-aerospaziale-m-f-d-coopers-group-ag-luzern",
       "slugByLocale": {
-        "de": "qualitatsprufer-in-raumfahrttechnik-m-w-d-coopers-luzern",
         "it": "addetto-a-al-controllo-qualita-tecnica-aerospaziale-m-f-d-coopers-group-ag-luzern",
         "en": "space-technology-quality-inspector-m-f-d-coopers-group-ag-luzern",
+        "de": "qualitatsprufer-in-raumfahrttechnik-m-w-d-coopers-luzern",
         "fr": "controleur-controleuse-qualite-technologie-aerospatiale-h-f-d-coopers-group-ag-luzern"
       },
       "company": "Coopers Group AG",
@@ -697,16 +697,16 @@
       "companyDomain": "coopers.ch",
       "title": "Qualitätsprüfer:in Raumfahrttechnik (m/w/d)",
       "titleByLocale": {
-        "de": "Qualitätsprüfer:in Raumfahrttechnik (m/w/d)",
         "it": "Addetto/a al controllo qualità nel settore aerospaziale (m/f/d)",
         "en": "Quality inspector, aerospace technology (m/f/d)",
+        "de": "Qualitätsprüfer:in Raumfahrttechnik (m/w/d)",
         "fr": "Contrôleur/contrôleuse qualité en technologie spatiale (h/f/d)"
       },
       "description": "Für unseren Kunden in Emmen, suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n Qualitätsprüfer:in Raumfahrttechnik .\n\nDeine Aufgaben:\n• Entwickeln und Etablieren der Quality-Control-Anforderungen und -Kultur in enger Zusammenarbeit mit Engineering, Operations und Supply Chain\n• Erstellen und Pflegen von Key Inspection Point (KIP) - und Mandatory Inspection Point (MIP) -Dokumentationen zur Sicherstellung kritischer Produktanforderungen\n• Durchführen von Wareneingangsprüfungen für Produkte aus der Lieferkette\n• Ausführen von Inline-Inspektionen und Verifikationen gemäss Product- und Quality-Assurance-Vorgaben\n• Teilnahme an Fehleranalysen und Untersuchungen von Non-Conformances bei Abweichungen von Produkt- oder Prozessanforderungen\n• Überwachen und Verifizieren von Mess- und Prüfmitteln\n• Sicherstellen der Einhaltung von Kunden-, regulatorischen und internen Qualitätsanforderungen\n• Mitwirkung bei internen Audits, Prozessqualifikationen und Dokumentationen\n• Unterstützung bei der Ursachenanalyse (Root Cause Analysis) sowie Erstellung von Non-Conformance Reports (NCRs)\n• Beitrag zur Weiterentwicklung der Qualitätsorganisation , z. B. durch Schulungen und Coaching\n\nDein Profil:\n• Fundierte Kenntnisse der relevanten Qualitätsnormen (z. B. EN9100, ECSS, NASA, MIL)\n• Fähigkeit, komplexe technische Systeme rasch zu verstehen und zu analysieren\n• Erfahrung in der Anwendung von qualitativen Analysemethoden (z. B. 5 Why, Ishikawa/Fishbone)\n• Sicherer Umgang mit MS Office\n• Erste Berufserfahrung im Bereich Qualitätssicherung oder kontinuierlicher Verbesserung , idealerweise im Raumfahrt- oder Hightech-Umfeld\n• Sehr gute Deutschkenntnisse in Wort und Schrift, weitere Sprachen wie Englisch, Französisch oder Schwedisch sind ein Plus\n\nJob profile\n• Engineering - Quality Management\n• Luzern\n• Contracting\n• Full Time\n• 04.01.2027 - 30.06.2027 mit der Option auf Internalisierung\n• Quality Assurance",
       "descriptionByLocale": {
-        "de": "Für unseren Kunden in Emmen, suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n Qualitätsprüfer:in Raumfahrttechnik .\n\nDeine Aufgaben:\n• Entwickeln und Etablieren der Quality-Control-Anforderungen und -Kultur in enger Zusammenarbeit mit Engineering, Operations und Supply Chain\n• Erstellen und Pflegen von Key Inspection Point (KIP) - und Mandatory Inspection Point (MIP) -Dokumentationen zur Sicherstellung kritischer Produktanforderungen\n• Durchführen von Wareneingangsprüfungen für Produkte aus der Lieferkette\n• Ausführen von Inline-Inspektionen und Verifikationen gemäss Product- und Quality-Assurance-Vorgaben\n• Teilnahme an Fehleranalysen und Untersuchungen von Non-Conformances bei Abweichungen von Produkt- oder Prozessanforderungen\n• Überwachen und Verifizieren von Mess- und Prüfmitteln\n• Sicherstellen der Einhaltung von Kunden-, regulatorischen und internen Qualitätsanforderungen\n• Mitwirkung bei internen Audits, Prozessqualifikationen und Dokumentationen\n• Unterstützung bei der Ursachenanalyse (Root Cause Analysis) sowie Erstellung von Non-Conformance Reports (NCRs)\n• Beitrag zur Weiterentwicklung der Qualitätsorganisation , z. B. durch Schulungen und Coaching\n\nDein Profil:\n• Fundierte Kenntnisse der relevanten Qualitätsnormen (z. B. EN9100, ECSS, NASA, MIL)\n• Fähigkeit, komplexe technische Systeme rasch zu verstehen und zu analysieren\n• Erfahrung in der Anwendung von qualitativen Analysemethoden (z. B. 5 Why, Ishikawa/Fishbone)\n• Sicherer Umgang mit MS Office\n• Erste Berufserfahrung im Bereich Qualitätssicherung oder kontinuierlicher Verbesserung , idealerweise im Raumfahrt- oder Hightech-Umfeld\n• Sehr gute Deutschkenntnisse in Wort und Schrift, weitere Sprachen wie Englisch, Französisch oder Schwedisch sind ein Plus\n\nJob profile\n• Engineering - Quality Management\n• Luzern\n• Contracting\n• Full Time\n• 04.01.2027 - 30.06.2027 mit der Option auf Internalisierung\n• Quality Assurance",
         "it": "Per il nostro cliente a Emmen, stiamo cercando un:n esperto:n, motivato:n e open-minded:n qualità auditor:in tecnologia spaziale.\n\nI vostri compiti:\n• Sviluppare e stabilire requisiti di controllo della qualità e della cultura in stretta collaborazione con ingegneria, operazioni e filiera\n• Creare e mantenere la documentazione Key Inspection Point (KIP) e Mandatory Inspection Point (MIP) per garantire i requisiti critici del prodotto\n• Esecuzione dei controlli delle merci in entrata per i prodotti della supply chain\n• Eseguire ispezioni e verifiche in linea secondo i requisiti di garanzia del prodotto e della qualità\n• Partecipazione all'analisi degli errori e alle indagini non conformi in caso di deviazioni da requisiti di prodotto o di processo\n• Monitoraggio e verifica delle apparecchiature di misura e di prova\n• Garantire la conformità ai requisiti di qualità del cliente, normativo e interno\n• Partecipazione a audit interni, qualifiche di processo e documentazione\n• Supporto per l'analisi delle cause della radice e rapporti di non conformità (NCR)\n• Contribuire all'ulteriore sviluppo dell'organizzazione della qualità, ad esempio attraverso la formazione e l'addestramento\n\nIl tuo profilo:\n• Conoscenza approfondita delle norme di qualità rilevanti (ad esempio EN9100, ECSS, NASA, MIL)\n• Capacità di comprendere e analizzare rapidamente sistemi tecnici complessi\n• Esperienza nell'applicazione di metodi di analisi qualitativi (ad esempio 5 Perché, Ishikawa/Fishbone)\n• Gestione sicura di MS Office\n• Esperienza professionale iniziale in garanzia di qualità o miglioramento continuo, idealmente nello spazio o nell'ambiente ad alta tecnologia\n• Conoscenza molto buona del tedesco nelle parole e nella scrittura, altre lingue come inglese, francese o svedese sono un plus\n\nProfili di lavoro\n• Ingegneria - Gestione della qualità\n• Lucerna\n• Contraente\n• Tempo pieno\n• 04.01.2027 - 30.06.2027 con opzione di internalizzazione\n• Garanzia di qualità",
         "en": "For our customer in Emmen, we are looking for a:n experienced:n, motivated:n and open-minded:n quality auditor:in space technology.\n\nYour tasks:\n• Develop and establish quality control requirements and culture in close cooperation with engineering, operations and supply chain\n• Create and maintain Key Inspection Point (KIP) and Mandatory Inspection Point (MIP) documentation to ensure critical product requirements\n• Performing incoming goods checks for products from the supply chain\n• Perform inline inspections and verifications according to product and quality assurance requirements\n• Participation in error analysis and non-conformance investigations in the event of deviations from product or process requirements\n• Monitoring and verification of measuring and test equipment\n• Ensuring compliance with customer, regulatory and internal quality requirements\n• Participation in internal audits, process qualifications and documentation\n• Support for root cause analysis as well as non-conformance reports (NCRs)\n• Contributing to the further development of quality organisation, e.g. through training and coaching\n\nYour profile:\n• In-depth knowledge of the relevant quality standards (e.g. EN9100, ECSS, NASA, MIL)\n• Ability to quickly understand and analyze complex technical systems\n• Experience in the application of qualitative analysis methods (e.g. 5 Why, Ishikawa/Fishbone)\n• Safe handling of MS Office\n• Initial professional experience in quality assurance or continuous improvement, ideally in space or high-tech environment\n• Very good knowledge of German in words and writing, other languages such as English, French or Swedish are a plus\n\nJob profiles\n• Engineering - Quality Management\n• Lucerne\n• Contracting\n• Full time\n• 04.01.2027 - 30.06.2027 with the option of internalization\n• Quality assurance",
+        "de": "Für unseren Kunden in Emmen, suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n Qualitätsprüfer:in Raumfahrttechnik .\n\nDeine Aufgaben:\n• Entwickeln und Etablieren der Quality-Control-Anforderungen und -Kultur in enger Zusammenarbeit mit Engineering, Operations und Supply Chain\n• Erstellen und Pflegen von Key Inspection Point (KIP) - und Mandatory Inspection Point (MIP) -Dokumentationen zur Sicherstellung kritischer Produktanforderungen\n• Durchführen von Wareneingangsprüfungen für Produkte aus der Lieferkette\n• Ausführen von Inline-Inspektionen und Verifikationen gemäss Product- und Quality-Assurance-Vorgaben\n• Teilnahme an Fehleranalysen und Untersuchungen von Non-Conformances bei Abweichungen von Produkt- oder Prozessanforderungen\n• Überwachen und Verifizieren von Mess- und Prüfmitteln\n• Sicherstellen der Einhaltung von Kunden-, regulatorischen und internen Qualitätsanforderungen\n• Mitwirkung bei internen Audits, Prozessqualifikationen und Dokumentationen\n• Unterstützung bei der Ursachenanalyse (Root Cause Analysis) sowie Erstellung von Non-Conformance Reports (NCRs)\n• Beitrag zur Weiterentwicklung der Qualitätsorganisation , z. B. durch Schulungen und Coaching\n\nDein Profil:\n• Fundierte Kenntnisse der relevanten Qualitätsnormen (z. B. EN9100, ECSS, NASA, MIL)\n• Fähigkeit, komplexe technische Systeme rasch zu verstehen und zu analysieren\n• Erfahrung in der Anwendung von qualitativen Analysemethoden (z. B. 5 Why, Ishikawa/Fishbone)\n• Sicherer Umgang mit MS Office\n• Erste Berufserfahrung im Bereich Qualitätssicherung oder kontinuierlicher Verbesserung , idealerweise im Raumfahrt- oder Hightech-Umfeld\n• Sehr gute Deutschkenntnisse in Wort und Schrift, weitere Sprachen wie Englisch, Französisch oder Schwedisch sind ein Plus\n\nJob profile\n• Engineering - Quality Management\n• Luzern\n• Contracting\n• Full Time\n• 04.01.2027 - 30.06.2027 mit der Option auf Internalisierung\n• Quality Assurance",
         "fr": "Pour notre client à Emmen, nous recherchons un:n expérimenté:n, motivé:n et ouvert d'esprit:n vérificateur de qualité:dans la technologie spatiale.\n\nVos tâches :\n• Élaborer et établir des exigences et une culture de contrôle de la qualité en étroite collaboration avec l'ingénierie, les opérations et la chaîne d'approvisionnement\n• Créer et tenir à jour la documentation relative aux points d'inspection clés (PIC) et aux points d'inspection obligatoires (PIM) afin de s'assurer que les produits sont essentiels\n• Effectuer des contrôles des marchandises entrantes pour les produits de la chaîne d'approvisionnement\n• Effectuer des inspections et des vérifications en ligne conformément aux exigences en matière de produits et d'assurance de la qualité\n• Participation à l'analyse d'erreurs et aux enquêtes sur la non-conformité en cas de dérogation aux exigences du produit ou du procédé\n• Surveillance et vérification des équipements de mesure et d'essai\n• Assurer le respect des exigences de qualité des clients, réglementaires et internes\n• Participation aux audits internes, aux qualifications des processus et à la documentation\n• Soutien à l'analyse des causes profondes ainsi qu'aux rapports de non-conformité (RCN)\n• Contribuer au développement d'une organisation de qualité, par exemple par la formation et le coaching\n\nVotre profil:\n• Connaissance approfondie des normes de qualité pertinentes (par exemple EN9100, ECSS, NASA, MIL)\n• Capacité de comprendre et d'analyser rapidement des systèmes techniques complexes\n• Expérience dans l'application des méthodes d'analyse qualitative (p. ex. 5 Pourquoi, Ishikawa/Fishbone)\n• Gestion sûre du bureau des EM\n• Expérience professionnelle initiale en assurance qualité ou en amélioration continue, idéalement dans l'espace ou l'environnement high-tech\n• Très bonne connaissance de l'allemand en mots et en écriture, d'autres langues comme l'anglais, le français ou le suédois sont un plus\n\nProfils d'emploi\n• Ingénierie - Gestion de la qualité\n• Lucerne\n• Contrats\n• Temps plein\n• 04.01.2027 - 30.06.2027 avec option d'internalisation\n• Assurance qualité"
       },
       "location": "Luzern",
@@ -714,7 +714,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=NEH518",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:58.300Z",
+      "crawledAt": "2026-12-28T21:08:20.571Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -741,13 +741,15 @@
       "requirementsByLocale": {
         "de": [
           "Engineering - Quality Management",
-          "Luzern",
           "Contracting",
           "Full Time",
           "04.01.2027 - 30.06.2027 mit der Option auf Internalisierung",
           "Quality Assurance"
         ]
       },
+      "previousSlugs": [
+        "qualitatsprufer-in-raumfahrttechnik-m-w-d-coopers-luzern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "qualitatsprufer-in-raumfahrttechnik-m-w-d-coopers-luzern"
@@ -759,9 +761,7 @@
           "qualitatsprufer-in-raumfahrttechnik-m-w-d-coopers-luzern"
         ]
       },
-      "previousSlugs": [
-        "qualitatsprufer-in-raumfahrttechnik-m-w-d-coopers-luzern"
-      ],
+      "firstSeenAt": "2026-11-09T09:28:47.629Z",
       "salaryMin": 76000,
       "salaryMax": 122500,
       "salarySource": "estimated",
@@ -778,9 +778,8 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:08:58.300Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-09T09:28:47.629Z"
+      "validThrough": "2027-01-27T21:08:20.571Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "coopers-9fad6dc11706",
@@ -813,7 +812,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=O4UI83",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:57.477Z",
+      "crawledAt": "2026-12-28T21:08:19.730Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -883,7 +882,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:08:57.477Z",
+      "validThrough": "2027-01-27T21:08:19.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -917,7 +916,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=18A5LN",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T09:08:56.661Z",
+      "crawledAt": "2026-12-28T21:08:18.900Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -982,7 +981,7 @@
       "postalCode": "8200",
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:08:56.661Z",
+      "validThrough": "2027-01-27T21:08:18.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1016,7 +1015,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=E4R7W1",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:55.771Z",
+      "crawledAt": "2026-12-28T21:08:18.055Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1079,7 +1078,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:08:55.771Z",
+      "validThrough": "2027-01-27T21:08:18.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1113,7 +1112,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=D527TK",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:54.948Z",
+      "crawledAt": "2026-12-28T21:08:17.212Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1179,7 +1178,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:08:54.948Z",
+      "validThrough": "2027-01-30T21:08:17.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1213,7 +1212,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=M3ZX77",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:54.129Z",
+      "crawledAt": "2026-12-28T21:08:16.376Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1277,7 +1276,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:08:54.129Z",
+      "validThrough": "2027-01-30T21:08:16.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1311,7 +1310,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=IZA552",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:53.272Z",
+      "crawledAt": "2026-12-28T21:08:15.536Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1379,7 +1378,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:08:53.272Z",
+      "validThrough": "2027-01-30T21:08:15.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1413,7 +1412,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=N533FE",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:52.449Z",
+      "crawledAt": "2026-12-28T21:08:14.696Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1477,7 +1476,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:08:52.449Z",
+      "validThrough": "2027-01-30T21:08:14.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1511,7 +1510,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=9C7ZW8",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T09:08:51.630Z",
+      "crawledAt": "2026-12-28T21:08:13.864Z",
       "addressLocality": "Basel-Landschaft",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1575,7 +1574,7 @@
       },
       "streetAddress": "Basel-Landschaft",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:08:51.630Z",
+      "validThrough": "2027-01-31T21:08:13.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1609,7 +1608,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=UW6X76",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:50.807Z",
+      "crawledAt": "2026-12-28T21:08:13.020Z",
       "addressLocality": "Basel-Stadt",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1675,7 +1674,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel-Stadt",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:08:50.807Z",
+      "validThrough": "2027-02-01T21:08:13.020Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1709,7 +1708,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=V0K39K",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:49.963Z",
+      "crawledAt": "2026-12-28T21:08:12.184Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1773,7 +1772,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T09:08:49.963Z",
+      "validThrough": "2027-02-05T21:08:12.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1807,7 +1806,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=0D05OH",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T09:08:48.928Z",
+      "crawledAt": "2026-12-28T21:08:11.336Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1867,7 +1866,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T09:08:48.928Z",
+      "validThrough": "2027-03-07T21:08:11.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1901,7 +1900,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=FW486L",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T09:08:48.074Z",
+      "crawledAt": "2026-12-28T21:08:10.518Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1966,7 +1965,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T09:08:48.074Z",
+      "validThrough": "2027-03-07T21:08:10.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2000,7 +1999,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=983YVR",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:47.234Z",
+      "crawledAt": "2026-12-28T21:08:09.679Z",
       "addressLocality": "Wallis",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -2061,7 +2060,7 @@
       "postalCode": "1950",
       "streetAddress": "Wallis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:08:47.234Z",
+      "validThrough": "2027-02-08T21:08:09.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2095,7 +2094,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=641NII",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:46.415Z",
+      "crawledAt": "2026-12-28T21:08:08.826Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2162,7 +2161,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:08:46.415Z",
+      "validThrough": "2027-02-08T21:08:08.826Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2196,7 +2195,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=GSE113",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:45.575Z",
+      "crawledAt": "2026-12-28T21:08:07.980Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2258,7 +2257,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:08:45.575Z",
+      "validThrough": "2027-02-09T21:08:07.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2292,7 +2291,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=RGN711",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:44.740Z",
+      "crawledAt": "2026-12-28T21:08:07.138Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2356,7 +2355,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:08:44.740Z",
+      "validThrough": "2027-02-12T21:08:07.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2390,7 +2389,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=YC054L",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:43.898Z",
+      "crawledAt": "2026-12-28T21:08:06.293Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2458,7 +2457,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:08:43.898Z",
+      "validThrough": "2027-02-12T21:08:06.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2492,7 +2491,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=229ZKK",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:42.999Z",
+      "crawledAt": "2026-12-28T21:08:05.446Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2556,7 +2555,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:08:42.999Z",
+      "validThrough": "2027-02-12T21:08:05.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2590,7 +2589,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=7IG4U0",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:42.167Z",
+      "crawledAt": "2026-12-28T21:08:04.606Z",
       "addressLocality": "Aargau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2654,7 +2653,7 @@
       "postalCode": "5000",
       "streetAddress": "Aargau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:08:42.167Z",
+      "validThrough": "2027-02-12T21:08:04.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2688,7 +2687,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=P1W58E",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:41.310Z",
+      "crawledAt": "2026-12-28T21:08:03.760Z",
       "addressLocality": "Basel-Stadt",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -2751,7 +2750,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel-Stadt",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:08:41.310Z",
+      "validThrough": "2027-02-12T21:08:03.760Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2766,18 +2765,18 @@
       "company": "Coopers Group AG",
       "companyKey": "coopers",
       "companyDomain": "coopers.ch",
-      "title": "(Junior) IT Supporter - Helpdesk (m/w/d)",
+      "title": "(Junior) IT Supporter:in - Helpdesk (m/w/d)",
       "titleByLocale": {
         "it": "(Junior) Supporto IT - Helpdesk (m/f/d)",
         "en": "(Junior) IT Supporter - Helpdesk (m/f/d)",
-        "de": "(Junior) IT Supporter - Helpdesk (m/w/d)",
+        "de": "(Junior) IT Supporter:in - Helpdesk (m/w/d)",
         "fr": "(Junior) Support informatique - Helpdesk (h/f/d)"
       },
-      "description": "Für unseren Kunden in Zug, suchen wir eine:n motivierte:n und aufgeschlossene:n (Junior) IT Supporter - Helpdesk . Lehrabgänger sind auch willkommen.\n\nDiese Position umfasst die Unterstützung von 11 Geschäftsbereichen, globalen IT-Teams und externen Nutzern bei täglichen IT-Aktivitäten, wie z.B. der Inbetriebnahme und Wartung von Arbeitsplätzen und Peripheriegeräten an verschiedenen Standorten über ein Ticketsystem, telefonisch oder vor Ort.\n\nDeine Aufgaben:\n• Konfigurieren von Arbeitsstationen, Laptops und anderen Computerausrüstungen nach Bedarf\n• Einrichten von neuen Benutzerkonten und Konfigurieren der benötigten Hardware\n• Konfigurieren und Unterstützen von Druckern, Kopierern und anderen Peripheriegeräten\n• Installieren, Konfigurieren und Verwalten von Software gemäss den Vorgaben\n• Fehlersuche zur zeitnahen Problembehebung\n• Führen von Aufzeichnungen/Protokollen über Reparaturen und Fehlerbehebungen\n• Ermitteln von Engpässen bei Computer- oder Netzwerkausrüstungen und Aufgeben von Bestellungen\n• Zusammenarbeit mit dem IT-Team bei Eskalationsanfragen\n• Dokumentieren technischer Verfahren für neue Technologien sowie Aktualisieren und Pflegen bestehender technischer Dokumentationen\n• Einhalten bestehender Standards und Prozesse bei allen Aufgaben und Verantwortlichkeiten\n\nDein Profil:\n• Ausbildung im IT-Bereich, in der Informatik oder ähnliche Berufserfahrung\n• Erste Berufserfahrung in einer ähnlichen technischen Support-Rolle\n• Gute Kenntnisse der ITIL-Prozesse (Incident, Problem, Change Management)\n• Hohe Kundenorientierung\n• Strukturierte und selbständige Arbeitsweise mit ausgeprägten Problemlösungsfähigkeiten\n• Gute Kommunikationsfähigkeiten und Liebe zum Detail\n• Bereitschaft, bei Bedarf abends und/oder am Wochenende für bestimmte Einsätze zu arbeiten\n• Fliessende Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Zug\n• Contracting\n• Full Time\n• Ab sofort - 3 Monate mit Option auf Verlängerung\n• 1st Level Support\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Flat hierarchy\n• Modern workspace",
+      "description": "Für unseren Kunden in Zug, suchen wir eine:n motivierte:n und aufgeschlossene:n (Junior) IT Supporter.in - Helpdesk . Lehrabgänger sind auch willkommen.\n\nDiese Position umfasst die Unterstützung von 11 Geschäftsbereichen, globalen IT-Teams und externen Nutzern bei täglichen IT-Aktivitäten, wie z.B. der Inbetriebnahme und Wartung von Arbeitsplätzen und Peripheriegeräten an verschiedenen Standorten über ein Ticketsystem, telefonisch oder vor Ort.\n\nDeine Aufgaben:\n• Konfigurieren von Arbeitsstationen, Laptops und anderen Computerausrüstungen nach Bedarf\n• Einrichten von neuen Benutzerkonten und Konfigurieren der benötigten Hardware\n• Konfigurieren und Unterstützen von Druckern, Kopierern und anderen Peripheriegeräten\n• Installieren, Konfigurieren und Verwalten von Software gemäss den Vorgaben\n• Fehlersuche zur zeitnahen Problembehebung\n• Führen von Aufzeichnungen/Protokollen über Reparaturen und Fehlerbehebungen\n• Ermitteln von Engpässen bei Computer- oder Netzwerkausrüstungen und Aufgeben von Bestellungen\n• Zusammenarbeit mit dem IT-Team bei Eskalationsanfragen\n• Dokumentieren technischer Verfahren für neue Technologien sowie Aktualisieren und Pflegen bestehender technischer Dokumentationen\n• Einhalten bestehender Standards und Prozesse bei allen Aufgaben und Verantwortlichkeiten\n\nDein Profil:\n• Ausbildung im IT-Bereich, in der Informatik oder ähnliche Berufserfahrung\n• Erste Berufserfahrung in einer ähnlichen technischen Support-Rolle\n• Gute Kenntnisse der ITIL-Prozesse (Incident, Problem, Change Management)\n• Hohe Kundenorientierung\n• Strukturierte und selbständige Arbeitsweise mit ausgeprägten Problemlösungsfähigkeiten\n• Gute Kommunikationsfähigkeiten und Liebe zum Detail\n• Bereitschaft, bei Bedarf abends und/oder am Wochenende für bestimmte Einsätze zu arbeiten\n• Fliessende Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Zug\n• Contracting\n• Full Time\n• Ab sofort - 3 Monate mit Option auf Verlängerung\n• 1st Level Support\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Flat hierarchy\n• Modern workspace",
       "descriptionByLocale": {
         "it": "Per il nostro cliente a Zug, stiamo cercando un:n motivato:n e open-minded:n (Junior) IT Supporter - Helpdesk . Sono anche i benvenuti.\n\nQuesta posizione include il supporto di 11 business unit, team IT globali e utenti esterni nelle attività IT quotidiane, come la messa in servizio e la manutenzione di workstation e periferiche in diverse sedi tramite un sistema di ticket, per telefono o in loco.\n\nI vostri compiti:\n• Configurare stazioni di lavoro, computer portatili e altre attrezzature per computer come necessario\n• Impostare nuovi account utente e configurare l'hardware richiesto\n• Configurazione e supporto di stampanti, fotocopiatrici e altre periferiche\n• Installare, configurare e gestire il software in base alle specifiche\n• Risoluzione dei problemi per la risoluzione dei problemi tempestivi\n• Registrazione/registrazione di riparazioni e risoluzione dei problemi\n• Identificazione della congestione nelle apparecchiature informatiche o di rete e immissione degli ordini\n• Lavorare con il team IT sulle richieste di escalation\n• Documentazione delle procedure tecniche per le nuove tecnologie e aggiornamento e conservazione della documentazione tecnica esistente\n• osservanza delle norme e dei processi esistenti in tutti i compiti e le responsabilità\n\nIl tuo profilo:\n• IT, IT o formazione professionale simile\n• Prima esperienza professionale in un ruolo di supporto tecnico simile\n• Buona conoscenza dei processi ITIL (incidente, problema, gestione dei cambiamenti)\n• Alto orientamento al cliente\n• Metodo di lavoro strutturato e indipendente con spiccate capacità di problem solving\n• Buone capacità di comunicazione e attenzione ai dettagli\n• Volontà di lavorare la sera e/o nei fine settimana per determinati incarichi se necessario\n• Conoscenze di flusso di tedesco e inglese\n\nProfili di lavoro\n• IT - Infrastrutture e Operazioni IT\n• Treno\n• Contratti\n• Tempo pieno\n• D'ora in poi - 3 mesi con opzione di estensione\n• Sostegno al primo livello\n\nPrestazioni di lavoro\n• Azienda portatile\n• Coopers Care\n• Termini di primo nome\n• Gerarchia piatta\n• Spazio di lavoro moderno",
         "en": "For our customer in Zug, we are looking for a:n motivated:n and open-minded:n (Junior) IT Supporter - Helpdesk . Apprentices are also welcome.\n\nThis position includes supporting 11 business units, global IT teams and external users in day-to-day IT activities, such as the commissioning and maintenance of workstations and peripherals at different locations via a ticket system, by phone or on-site.\n\nYour tasks:\n• Configure workstations, laptops and other computer equipment as needed\n• Set up new user accounts and configure the required hardware\n• Configuring and supporting printers, copiers and other peripherals\n• Install, configure and manage software according to specifications\n• Troubleshooting for timely troubleshooting\n• Recording/recording of repairs and troubleshooting\n• Identification of congestion in computer or network equipment and placing orders\n• Working with the IT team on escalation requests\n• Documenting technical procedures for new technologies and updating and maintaining existing technical documentation\n• Adherence to existing standards and processes in all tasks and responsibilities\n\nYour profile:\n• IT, IT or similar professional training\n• First professional experience in a similar technical support role\n• Good knowledge of ITIL processes (incident, problem, change management)\n• High customer orientation\n• Structured and independent working method with pronounced problem-solving skills\n• Good communication skills and attention to detail\n• Willingness to work in the evening and/or on weekends for certain assignments if necessary\n• Flowing knowledge of German and English\n\nJob profiles\n• IT - IT Infrastructure and Operations\n• Train\n• Contracting\n• Full time\n• From now - 3 months with option of extension\n• 1st level support\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Flat hierarchy\n• Modern workspace",
-        "de": "Für unseren Kunden in Zug, suchen wir eine:n motivierte:n und aufgeschlossene:n (Junior) IT Supporter - Helpdesk . Lehrabgänger sind auch willkommen.\n\nDiese Position umfasst die Unterstützung von 11 Geschäftsbereichen, globalen IT-Teams und externen Nutzern bei täglichen IT-Aktivitäten, wie z.B. der Inbetriebnahme und Wartung von Arbeitsplätzen und Peripheriegeräten an verschiedenen Standorten über ein Ticketsystem, telefonisch oder vor Ort.\n\nDeine Aufgaben:\n• Konfigurieren von Arbeitsstationen, Laptops und anderen Computerausrüstungen nach Bedarf\n• Einrichten von neuen Benutzerkonten und Konfigurieren der benötigten Hardware\n• Konfigurieren und Unterstützen von Druckern, Kopierern und anderen Peripheriegeräten\n• Installieren, Konfigurieren und Verwalten von Software gemäss den Vorgaben\n• Fehlersuche zur zeitnahen Problembehebung\n• Führen von Aufzeichnungen/Protokollen über Reparaturen und Fehlerbehebungen\n• Ermitteln von Engpässen bei Computer- oder Netzwerkausrüstungen und Aufgeben von Bestellungen\n• Zusammenarbeit mit dem IT-Team bei Eskalationsanfragen\n• Dokumentieren technischer Verfahren für neue Technologien sowie Aktualisieren und Pflegen bestehender technischer Dokumentationen\n• Einhalten bestehender Standards und Prozesse bei allen Aufgaben und Verantwortlichkeiten\n\nDein Profil:\n• Ausbildung im IT-Bereich, in der Informatik oder ähnliche Berufserfahrung\n• Erste Berufserfahrung in einer ähnlichen technischen Support-Rolle\n• Gute Kenntnisse der ITIL-Prozesse (Incident, Problem, Change Management)\n• Hohe Kundenorientierung\n• Strukturierte und selbständige Arbeitsweise mit ausgeprägten Problemlösungsfähigkeiten\n• Gute Kommunikationsfähigkeiten und Liebe zum Detail\n• Bereitschaft, bei Bedarf abends und/oder am Wochenende für bestimmte Einsätze zu arbeiten\n• Fliessende Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Zug\n• Contracting\n• Full Time\n• Ab sofort - 3 Monate mit Option auf Verlängerung\n• 1st Level Support\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Flat hierarchy\n• Modern workspace",
+        "de": "Für unseren Kunden in Zug, suchen wir eine:n motivierte:n und aufgeschlossene:n (Junior) IT Supporter.in - Helpdesk . Lehrabgänger sind auch willkommen.\n\nDiese Position umfasst die Unterstützung von 11 Geschäftsbereichen, globalen IT-Teams und externen Nutzern bei täglichen IT-Aktivitäten, wie z.B. der Inbetriebnahme und Wartung von Arbeitsplätzen und Peripheriegeräten an verschiedenen Standorten über ein Ticketsystem, telefonisch oder vor Ort.\n\nDeine Aufgaben:\n• Konfigurieren von Arbeitsstationen, Laptops und anderen Computerausrüstungen nach Bedarf\n• Einrichten von neuen Benutzerkonten und Konfigurieren der benötigten Hardware\n• Konfigurieren und Unterstützen von Druckern, Kopierern und anderen Peripheriegeräten\n• Installieren, Konfigurieren und Verwalten von Software gemäss den Vorgaben\n• Fehlersuche zur zeitnahen Problembehebung\n• Führen von Aufzeichnungen/Protokollen über Reparaturen und Fehlerbehebungen\n• Ermitteln von Engpässen bei Computer- oder Netzwerkausrüstungen und Aufgeben von Bestellungen\n• Zusammenarbeit mit dem IT-Team bei Eskalationsanfragen\n• Dokumentieren technischer Verfahren für neue Technologien sowie Aktualisieren und Pflegen bestehender technischer Dokumentationen\n• Einhalten bestehender Standards und Prozesse bei allen Aufgaben und Verantwortlichkeiten\n\nDein Profil:\n• Ausbildung im IT-Bereich, in der Informatik oder ähnliche Berufserfahrung\n• Erste Berufserfahrung in einer ähnlichen technischen Support-Rolle\n• Gute Kenntnisse der ITIL-Prozesse (Incident, Problem, Change Management)\n• Hohe Kundenorientierung\n• Strukturierte und selbständige Arbeitsweise mit ausgeprägten Problemlösungsfähigkeiten\n• Gute Kommunikationsfähigkeiten und Liebe zum Detail\n• Bereitschaft, bei Bedarf abends und/oder am Wochenende für bestimmte Einsätze zu arbeiten\n• Fliessende Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Zug\n• Contracting\n• Full Time\n• Ab sofort - 3 Monate mit Option auf Verlängerung\n• 1st Level Support\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Flat hierarchy\n• Modern workspace",
         "fr": "Pour notre client à Zug, nous recherchons un:n motivé:n et ouvert d'esprit:n (Junior) IT Supporter - Helpdesk . Les apprentis sont également les bienvenus.\n\nCe poste comprend 11 unités d'affaires, des équipes informatiques mondiales et des utilisateurs externes dans des activités informatiques quotidiennes, telles que la mise en service et la maintenance de postes de travail et de périphériques à différents endroits via un système de tickets, par téléphone ou sur place.\n\nVos tâches:\n• Configurer les postes de travail, les ordinateurs portables et autres équipements informatiques au besoin\n• Configurer de nouveaux comptes utilisateurs et configurer le matériel nécessaire\n• Configuration et support des imprimantes, photocopieurs et autres périphériques\n• Installer, configurer et gérer le logiciel selon les spécifications\n• Dépannage pour le dépannage en temps opportun\n• Enregistrement/enregistrement des réparations et du dépannage\n• Identification de la congestion du matériel informatique ou de réseau et passation de commandes\n• Travailler avec l'équipe informatique sur les demandes d'escalade\n• Documenter les procédures techniques applicables aux nouvelles technologies et mettre à jour et tenir à jour la documentation technique existante\n• Respect des normes et processus existants dans toutes les tâches et responsabilités\n\nVotre profil:\n• IT, IT ou formation professionnelle similaire\n• Première expérience professionnelle dans un rôle similaire de soutien technique\n• Bonne connaissance des processus ITIL (incident, problème, gestion du changement)\n• Orientation client élevée\n• Méthode de travail structurée et indépendante avec des compétences de résolution de problèmes prononcées\n• Bonnes compétences en communication et attention aux détails\n• Volonté de travailler le soir et/ou le week-end pour certaines missions si nécessaire\n• Connaissance de l'allemand et de l'anglais\n\nProfils d'emploi\n• TI - Infrastructure et opérations de TI\n• Train\n• Contrats\n• Temps plein\n• A partir de maintenant - 3 mois avec option de prolongation\n• Soutien de premier niveau\n\nPrestations d'emploi\n• Ordinateur portable de la société\n• Soins aux Coopers\n• Termes de prénom\n• Hiérarchie plate\n• Espace de travail moderne"
       },
       "location": "Zug",
@@ -2785,7 +2784,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=H34I6Q",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:40.479Z",
+      "crawledAt": "2026-12-28T21:08:02.911Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -2829,6 +2828,7 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:28:58.651Z",
+      "needsRetranslation": true,
       "salaryMin": 76000,
       "salaryMax": 131500,
       "salarySource": "estimated",
@@ -2845,7 +2845,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:08:40.479Z",
+      "validThrough": "2027-01-27T21:08:02.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2879,7 +2879,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=D7EL20",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:39.655Z",
+      "crawledAt": "2026-12-28T21:08:02.069Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2940,7 +2940,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T09:08:39.655Z",
+      "validThrough": "2027-02-14T21:08:02.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2974,7 +2974,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=X28T8Z",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T09:08:38.823Z",
+      "crawledAt": "2026-12-28T21:08:01.127Z",
       "addressLocality": "Basel-Landschaft",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3037,7 +3037,7 @@
       },
       "streetAddress": "Basel-Landschaft",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:08:38.823Z",
+      "validThrough": "2027-02-15T21:08:01.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3071,7 +3071,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=A405VR",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T09:08:38.000Z",
+      "crawledAt": "2026-12-28T21:08:00.299Z",
       "addressLocality": "Wallis",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -3130,7 +3130,7 @@
       "postalCode": "1950",
       "streetAddress": "Wallis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:08:38.000Z",
+      "validThrough": "2027-02-15T21:08:00.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3164,7 +3164,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=8OY70E",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:37.158Z",
+      "crawledAt": "2026-12-28T21:07:59.433Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3226,7 +3226,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:08:37.158Z",
+      "validThrough": "2027-02-16T21:07:59.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3260,7 +3260,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=95R2LB",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:35.785Z",
+      "crawledAt": "2026-12-28T21:07:58.556Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3322,7 +3322,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:08:35.785Z",
+      "validThrough": "2027-02-16T21:07:58.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3356,7 +3356,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=D0ZT95",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:34.941Z",
+      "crawledAt": "2026-12-28T21:07:57.682Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3418,7 +3418,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:08:34.941Z",
+      "validThrough": "2027-02-16T21:07:57.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3452,7 +3452,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=548EMG",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T09:08:34.057Z",
+      "crawledAt": "2026-12-28T21:07:56.811Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3529,7 +3529,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:08:34.057Z",
+      "validThrough": "2027-02-19T21:07:56.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3563,7 +3563,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=U43K7L",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:33.225Z",
+      "crawledAt": "2026-12-28T21:07:55.952Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3627,7 +3627,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:08:33.225Z",
+      "validThrough": "2027-02-19T21:07:55.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3661,7 +3661,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=RD63O1",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:32.371Z",
+      "crawledAt": "2026-12-28T21:07:54.104Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3730,7 +3730,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:08:32.371Z",
+      "validThrough": "2027-01-27T21:07:54.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3752,11 +3752,11 @@
         "de": "Senior Business Analyst (m/w/d)",
         "fr": "Senior Business Analyste (m/w/d)"
       },
-      "description": "Für unseren Kunden aus dem öffentlichen Sekto r in Bern , suchen wir eine:n Senior Business Analyst.\n\nDu unterstützt ein umfangreiches, langfristig angelegtes Digitalisierungsprojekt, das auf die Weiterentwicklung und Modernisierung bestehender Prozesse und digitaler Lösungen ausgerichtet ist. Dabei leistest du einen wichtigen Beitrag zur fachlichen Ausgestaltung und erfolgreichen Umsetzung des Vorhabens.\n\nDeine Aufgaben:\n• Analyse und Aufnahme komplexer fachlicher Anforderungen an der Schnittstelle zwischen Fachbereichen, externen Stakeholdern (insbesondere Kantonen) und Entwicklung\n• Strukturierung, Bewertung und Dokumentation von Anforderungen sowie Erarbeitung geeigneter Lösungsvorschläge\n• Erstellung und Pflege von Business-Analyse-Lieferobjekten wie Features, User Stories und detaillierten Anforderungsbeschreibungen\n• Analyse unterschiedlicher Interessen und divergierender Anforderungen sowie Erarbeitung abgestimmter Lösungen\n• Enge Zusammenarbeit mit Product Managern, Product Ownern, Entwicklungsteams und weiteren Projektbeteiligten\n• Sicherstellung einer nachvollziehbaren und adressatengerechten Dokumentation der fachlichen Anforderungen\n• Erarbeitung von Konzepten, beispielsweise im Bereich Informationssicherheit (ISDS) und Einführung\n• Unterstützung bei der fachlichen Abstimmung und Umsetzung der erarbeiteten Anforderungen\n• Strukturierte Kommunikation und Koordination mit internen und externen Anspruchsgruppen\n\nDein Profil:\n• Abgeschlossenes Studium an einer Universität, Fachhochschule oder Höheren Fachschule\n• Mindestens 4 Jahre Berufserfahrung in der Business Analyse\n• Gültige Zertifizierung als Certified Professional for Requirements Engineering (CPRE) Foundation oder gleichwertig\n• Fundierte Erfahrung in der Aufnahme, Analyse, Strukturierung und Dokumentation komplexer fachlicher Anforderungen\n• Erfahrung in der Erstellung von Features, User Stories sowie detaillierten Anforderungsbeschreibungen\n• Ausgewiesene Kompetenz in der Zusammenarbeit mit unterschiedlichen Stakeholdern sowie in der Abstimmung divergierender Interessen und Anforderungen\n• Erfahrung an der Schnittstelle zwischen Fachbereichen, externen Anspruchsgruppen und IT-Entwicklungsteams\n• Strukturierte und adressatengerechte Kommunikation sowie eine selbstständige und lösungsorientierte Arbeitsweise\n• Sehr gute Deutschkenntnisse (C1) sowie Französischkenntnisse (B1)\n\nVon Vorteil:\n• CPRE Practitioner (Level 2)\n• HERMES Foundation oder gleichwertige Projektmanagement-Zertifizierung (IPMA, PRINCE2, PMI)\n• SAFe Product Owner / Product Manager Zertifizierung\n• Erfahrung in vergleichbaren Projekten mit externen Stakeholdern, beispielsweise Kantonen\n• Erfahrung in der Erstellung von ISDS- und Einführungskonzepten\n\nJob profile\n• IT - Project Management\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Januar 2027 - Grundauftrag bis Ende 2028, Option bis maximal 19.09.2032\n• Business Analyse\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace",
+      "description": "Für unseren Kunden aus dem öffentlichen Sektor in Bern , suchen wir eine:n Senior Business Analyst.\n\nDu unterstützt ein umfangreiches, langfristig angelegtes Digitalisierungsprojekt, das auf die Weiterentwicklung und Modernisierung bestehender Prozesse und digitaler Lösungen ausgerichtet ist. Dabei leistest du einen wichtigen Beitrag zur fachlichen Ausgestaltung und erfolgreichen Umsetzung des Vorhabens.\n\nDeine Aufgaben:\n• Analyse und Aufnahme komplexer fachlicher Anforderungen an der Schnittstelle zwischen Fachbereichen, externen Stakeholdern (insbesondere Kantonen) und Entwicklung\n• Strukturierung, Bewertung und Dokumentation von Anforderungen sowie Erarbeitung geeigneter Lösungsvorschläge\n• Erstellung und Pflege von Business-Analyse-Lieferobjekten wie Features, User Stories und detaillierten Anforderungsbeschreibungen\n• Analyse unterschiedlicher Interessen und divergierender Anforderungen sowie Erarbeitung abgestimmter Lösungen\n• Enge Zusammenarbeit mit Product Managern, Product Ownern, Entwicklungsteams und weiteren Projektbeteiligten\n• Sicherstellung einer nachvollziehbaren und adressatengerechten Dokumentation der fachlichen Anforderungen\n• Erarbeitung von Konzepten, beispielsweise im Bereich Informationssicherheit (ISDS) und Einführung\n• Unterstützung bei der fachlichen Abstimmung und Umsetzung der erarbeiteten Anforderungen\n• Strukturierte Kommunikation und Koordination mit internen und externen Anspruchsgruppen\n\nDein Profil:\n• Abgeschlossenes Studium an einer Universität, Fachhochschule oder Höheren Fachschule\n• Mindestens 4 Jahre Berufserfahrung in der Business Analyse\n• Gültige Zertifizierung als Certified Professional for Requirements Engineering (CPRE) Foundation oder gleichwertig\n• Fundierte Erfahrung in der Aufnahme, Analyse, Strukturierung und Dokumentation komplexer fachlicher Anforderungen\n• Erfahrung in der Erstellung von Features, User Stories sowie detaillierten Anforderungsbeschreibungen\n• Ausgewiesene Kompetenz in der Zusammenarbeit mit unterschiedlichen Stakeholdern sowie in der Abstimmung divergierender Interessen und Anforderungen\n• Erfahrung an der Schnittstelle zwischen Fachbereichen, externen Anspruchsgruppen und IT-Entwicklungsteams\n• Strukturierte und adressatengerechte Kommunikation sowie eine selbstständige und lösungsorientierte Arbeitsweise\n• Sehr gute Deutschkenntnisse (C1) sowie Französischkenntnisse (B1)\n\nVon Vorteil:\n• CPRE Practitioner (Level 2)\n• HERMES Foundation oder gleichwertige Projektmanagement-Zertifizierung (IPMA, PRINCE2, PMI)\n• SAFe Product Owner / Product Manager Zertifizierung\n• Erfahrung in vergleichbaren Projekten mit externen Stakeholdern, beispielsweise Kantonen\n• Erfahrung in der Erstellung von ISDS- und Einführungskonzepten\n• Gültige PSP\n\nJob profile\n• IT - Project Management\n• Bern\n• Contracting\n• Full Time\n• Januar 2027 - Grundauftrag bis Ende 2028, Option bis maximal 19.09.2032\n• Business Analyse\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace",
       "descriptionByLocale": {
         "it": "Per il nostro cliente dal pubblico Sekto r a Berna, stiamo cercando un:n Senior Business Analyst.\n\nSosteni un progetto di digitalizzazione a lungo termine che mira ad un ulteriore sviluppo e ammodernamento dei processi esistenti e delle soluzioni digitali. È importante dare un contributo alla progettazione professionale e alla realizzazione di successo del progetto.\n\nI vostri compiti:\n• Analisi e registrazione di complessi requisiti tecnici nell'interfaccia tra dipartimenti, stakeholder esterni (in particolare cantoni) e sviluppo\n• Studio, valutazione e documentazione dei requisiti e sviluppo di soluzioni adeguate\n• Creazione e manutenzione di oggetti di consegna di analisi aziendale quali caratteristiche, storie utente e descrizioni dettagliate dei requisiti\n• Analisi di diversi interessi e requisiti divergenti e sviluppo di soluzioni coordinate\n• Una stretta collaborazione con i responsabili dei prodotti, i proprietari di prodotti, i team di sviluppo e altri stakeholder del progetto\n• Garantire la documentazione tracciabile e indirizzabile dei requisiti professionali\n• Sviluppo di concetti, ad esempio nel settore della sicurezza dell'informazione (ISDS) e dell'implementazione\n• Sostegno al coordinamento tecnico e all'attuazione dei requisiti sviluppati\n• Comunicazione strutturata e coordinamento con gli stakeholder interni ed esterni\n\nIl tuo profilo:\n• Studi completi in un'università, università di scienze applicate o liceo\n• Almeno 4 anni di esperienza professionale nell'analisi aziendale\n• Certificazione valida come professionista certificato per requisiti di ingegneria (CPRE) Foundation o equivalente\n• Esperienza sonora nella registrazione, analisi, strutturazione e documentazione di complessi requisiti tecnici\n• Esperienza nella creazione di funzionalità, storie utente e descrizioni dettagliate dei requisiti\n• Competenza comprovata nel lavorare con diversi stakeholder e nel coordinare gli interessi e i requisiti divergenti\n• Esperienza nell'interfaccia tra reparti, stakeholder esterni e team di sviluppo IT\n• Comunicazione strutturata e indirizzabile nonché un metodo di lavoro indipendente e orientato alla soluzione\n• Ottima conoscenza del tedesco (C1) e del francese (B1)\n\nVantaggio:\n• CPRE Practitioner (Livello 2)\n• HERMES Foundation o equivalente certificazione di gestione del progetto (IPMA, PRINCE2, PMI)\n• Certificazione SAFe Product Owner / Product Manager\n• Esperienza in progetti comparabili con parti interessate esterne, ad esempio cantoni\n• Esperienza nella creazione di ISDS e concetti di implementazione\n\nProfili di lavoro\n• IT - Project Management\n• Berna\n• Contraente\n• Tempo parziale, 80-100 %\n• Gennaio 2027 - Ordine di base fino alla fine del 2028, opzione fino a 19.09.2032\n• Analisi delle imprese\n\nPrestazioni di lavoro\n• Azienda portatile\n• Coopers Care\n• Termini di primo nome\n• Spazio di lavoro moderno",
         "en": "For our customer from the public Sekto r in Bern, we are looking for a:n Senior Business Analyst.\n\nYou support a comprehensive, long-term digitization project that is aimed at the further development and modernization of existing processes and digital solutions. You make an important contribution to the professional design and successful implementation of the project.\n\nYour tasks:\n• Analysis and recording of complex technical requirements at the interface between departments, external stakeholders (especially cantons) and development\n• Structuring, evaluating and documenting requirements and developing suitable solutions\n• Creation and maintenance of business analysis delivery objects such as features, user stories and detailed requirements descriptions\n• Analysis of different interests and diverging requirements as well as development of coordinated solutions\n• Close cooperation with product managers, product owners, development teams and other project stakeholders\n• Ensuring traceable and addressable documentation of the professional requirements\n• Development of concepts, for example in the area of information security (ISDS) and implementation\n• Support in the technical coordination and implementation of the developed requirements\n• Structured communication and coordination with internal and external stakeholders\n\nYour profile:\n• Completed studies at a university, university of applied sciences or high school\n• At least 4 years of professional experience in business analysis\n• Valid certification as a Certified Professional for Requirements Engineering (CPRE) Foundation or equivalent\n• Sound experience in recording, analysing, structuring and documenting complex technical requirements\n• Experience in creating features, user stories and detailed requirements descriptions\n• Proven competence in working with different stakeholders as well as in coordinating diverging interests and requirements\n• Experience at the interface between departments, external stakeholders and IT development teams\n• Structured and addressable communication as well as an independent and solution-oriented working method\n• Very good knowledge of German (C1) and French (B1)\n\nAdvantage:\n• CPRE Practitioner (Level 2)\n• HERMES Foundation or equivalent project management certification (IPMA, PRINCE2, PMI)\n• SAFe Product Owner / Product Manager Certification\n• Experience in comparable projects with external stakeholders, for example cantons\n• Experience in creating ISDS and implementation concepts\n\nJob profiles\n• IT - Project Management\n• Bern\n• Contracting\n• Part Time, 80-100 %\n• January 2027 - Basic order until the end of 2028, option up to 19.09.2032\n• Business analysis\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace",
-        "de": "Für unseren Kunden aus dem öffentlichen Sekto r in Bern , suchen wir eine:n Senior Business Analyst.\n\nDu unterstützt ein umfangreiches, langfristig angelegtes Digitalisierungsprojekt, das auf die Weiterentwicklung und Modernisierung bestehender Prozesse und digitaler Lösungen ausgerichtet ist. Dabei leistest du einen wichtigen Beitrag zur fachlichen Ausgestaltung und erfolgreichen Umsetzung des Vorhabens.\n\nDeine Aufgaben:\n• Analyse und Aufnahme komplexer fachlicher Anforderungen an der Schnittstelle zwischen Fachbereichen, externen Stakeholdern (insbesondere Kantonen) und Entwicklung\n• Strukturierung, Bewertung und Dokumentation von Anforderungen sowie Erarbeitung geeigneter Lösungsvorschläge\n• Erstellung und Pflege von Business-Analyse-Lieferobjekten wie Features, User Stories und detaillierten Anforderungsbeschreibungen\n• Analyse unterschiedlicher Interessen und divergierender Anforderungen sowie Erarbeitung abgestimmter Lösungen\n• Enge Zusammenarbeit mit Product Managern, Product Ownern, Entwicklungsteams und weiteren Projektbeteiligten\n• Sicherstellung einer nachvollziehbaren und adressatengerechten Dokumentation der fachlichen Anforderungen\n• Erarbeitung von Konzepten, beispielsweise im Bereich Informationssicherheit (ISDS) und Einführung\n• Unterstützung bei der fachlichen Abstimmung und Umsetzung der erarbeiteten Anforderungen\n• Strukturierte Kommunikation und Koordination mit internen und externen Anspruchsgruppen\n\nDein Profil:\n• Abgeschlossenes Studium an einer Universität, Fachhochschule oder Höheren Fachschule\n• Mindestens 4 Jahre Berufserfahrung in der Business Analyse\n• Gültige Zertifizierung als Certified Professional for Requirements Engineering (CPRE) Foundation oder gleichwertig\n• Fundierte Erfahrung in der Aufnahme, Analyse, Strukturierung und Dokumentation komplexer fachlicher Anforderungen\n• Erfahrung in der Erstellung von Features, User Stories sowie detaillierten Anforderungsbeschreibungen\n• Ausgewiesene Kompetenz in der Zusammenarbeit mit unterschiedlichen Stakeholdern sowie in der Abstimmung divergierender Interessen und Anforderungen\n• Erfahrung an der Schnittstelle zwischen Fachbereichen, externen Anspruchsgruppen und IT-Entwicklungsteams\n• Strukturierte und adressatengerechte Kommunikation sowie eine selbstständige und lösungsorientierte Arbeitsweise\n• Sehr gute Deutschkenntnisse (C1) sowie Französischkenntnisse (B1)\n\nVon Vorteil:\n• CPRE Practitioner (Level 2)\n• HERMES Foundation oder gleichwertige Projektmanagement-Zertifizierung (IPMA, PRINCE2, PMI)\n• SAFe Product Owner / Product Manager Zertifizierung\n• Erfahrung in vergleichbaren Projekten mit externen Stakeholdern, beispielsweise Kantonen\n• Erfahrung in der Erstellung von ISDS- und Einführungskonzepten\n\nJob profile\n• IT - Project Management\n• Bern\n• Contracting\n• Part Time, 80-100%\n• Januar 2027 - Grundauftrag bis Ende 2028, Option bis maximal 19.09.2032\n• Business Analyse\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace",
+        "de": "Für unseren Kunden aus dem öffentlichen Sektor in Bern , suchen wir eine:n Senior Business Analyst.\n\nDu unterstützt ein umfangreiches, langfristig angelegtes Digitalisierungsprojekt, das auf die Weiterentwicklung und Modernisierung bestehender Prozesse und digitaler Lösungen ausgerichtet ist. Dabei leistest du einen wichtigen Beitrag zur fachlichen Ausgestaltung und erfolgreichen Umsetzung des Vorhabens.\n\nDeine Aufgaben:\n• Analyse und Aufnahme komplexer fachlicher Anforderungen an der Schnittstelle zwischen Fachbereichen, externen Stakeholdern (insbesondere Kantonen) und Entwicklung\n• Strukturierung, Bewertung und Dokumentation von Anforderungen sowie Erarbeitung geeigneter Lösungsvorschläge\n• Erstellung und Pflege von Business-Analyse-Lieferobjekten wie Features, User Stories und detaillierten Anforderungsbeschreibungen\n• Analyse unterschiedlicher Interessen und divergierender Anforderungen sowie Erarbeitung abgestimmter Lösungen\n• Enge Zusammenarbeit mit Product Managern, Product Ownern, Entwicklungsteams und weiteren Projektbeteiligten\n• Sicherstellung einer nachvollziehbaren und adressatengerechten Dokumentation der fachlichen Anforderungen\n• Erarbeitung von Konzepten, beispielsweise im Bereich Informationssicherheit (ISDS) und Einführung\n• Unterstützung bei der fachlichen Abstimmung und Umsetzung der erarbeiteten Anforderungen\n• Strukturierte Kommunikation und Koordination mit internen und externen Anspruchsgruppen\n\nDein Profil:\n• Abgeschlossenes Studium an einer Universität, Fachhochschule oder Höheren Fachschule\n• Mindestens 4 Jahre Berufserfahrung in der Business Analyse\n• Gültige Zertifizierung als Certified Professional for Requirements Engineering (CPRE) Foundation oder gleichwertig\n• Fundierte Erfahrung in der Aufnahme, Analyse, Strukturierung und Dokumentation komplexer fachlicher Anforderungen\n• Erfahrung in der Erstellung von Features, User Stories sowie detaillierten Anforderungsbeschreibungen\n• Ausgewiesene Kompetenz in der Zusammenarbeit mit unterschiedlichen Stakeholdern sowie in der Abstimmung divergierender Interessen und Anforderungen\n• Erfahrung an der Schnittstelle zwischen Fachbereichen, externen Anspruchsgruppen und IT-Entwicklungsteams\n• Strukturierte und adressatengerechte Kommunikation sowie eine selbstständige und lösungsorientierte Arbeitsweise\n• Sehr gute Deutschkenntnisse (C1) sowie Französischkenntnisse (B1)\n\nVon Vorteil:\n• CPRE Practitioner (Level 2)\n• HERMES Foundation oder gleichwertige Projektmanagement-Zertifizierung (IPMA, PRINCE2, PMI)\n• SAFe Product Owner / Product Manager Zertifizierung\n• Erfahrung in vergleichbaren Projekten mit externen Stakeholdern, beispielsweise Kantonen\n• Erfahrung in der Erstellung von ISDS- und Einführungskonzepten\n• Gültige PSP\n\nJob profile\n• IT - Project Management\n• Bern\n• Contracting\n• Full Time\n• Januar 2027 - Grundauftrag bis Ende 2028, Option bis maximal 19.09.2032\n• Business Analyse\n\nJob benefits\n• Company laptop\n• Coopers Care\n• First-name terms\n• Modern workspace",
         "fr": "Pour notre client du public Sekto r à Berne, nous recherchons un:n Senior Business Analyst.\n\nVous soutenez un projet complet et à long terme de numérisation visant à développer et moderniser les processus existants et les solutions numériques. Vous apportez une contribution importante à la conception professionnelle et à la mise en œuvre réussie du projet.\n\nVos tâches :\n• Analyse et enregistrement des exigences techniques complexes à l'interface entre les départements, les acteurs externes (en particulier les cantons) et le développement\n• Structurer, évaluer et documenter les besoins et développer des solutions appropriées\n• Création et maintenance d'objets d'analyse commerciale tels que des fonctionnalités, des histoires d'utilisateurs et des descriptions détaillées des exigences\n• Analyse des différents intérêts et exigences divergentes ainsi que développement de solutions coordonnées\n• Coopération étroite avec les gestionnaires de produits, les propriétaires de produits, les équipes de développement et les autres intervenants du projet\n• Assurer une documentation traçable et adressable des exigences professionnelles\n• Élaboration de concepts, par exemple dans le domaine de la sécurité de l ' information et de la mise en œuvre\n• Appui à la coordination technique et à la mise en œuvre des exigences développées\n• Communication et coordination structurées avec les parties prenantes internes et externes\n\nVotre profil:\n• Études terminées dans une université, une université de sciences appliquées ou un lycée\n• Au moins 4 ans d'expérience professionnelle en analyse d'entreprise\n• Certification valide en tant que professionnel certifié pour l'ingénierie des exigences (CPRE) Fondation ou équivalent\n• Expérience sonore dans l'enregistrement, l'analyse, la structuration et la documentation des exigences techniques complexes\n• Expérience dans la création de fonctionnalités, d'histoires d'utilisateurs et de descriptions détaillées des exigences\n• Compétence éprouvée pour travailler avec les différentes parties prenantes ainsi que pour coordonner les intérêts et les exigences divergents\n• Expérience à l'interface entre les ministères, les intervenants externes et les équipes de développement des TI\n• Communication structurée et adressable ainsi qu'une méthode de travail indépendante et orientée vers la solution\n• Très bonne connaissance de l'allemand (C1) et du français (B1)\n\nAvantages:\n• Spécialiste du CRE (niveau 2)\n• Fondation HERMES ou certification équivalente de gestion de projet (IPMA, PRINCE2, PMI)\n• Certification du propriétaire/gestionnaire de produits SAFe\n• Expérience de projets comparables avec des acteurs extérieurs, par exemple les cantons\n• Expérience en matière de création de SIDS et de concepts de mise en œuvre\n\nProfils d'emploi\n• IT - Gestion de projet\n• Berne\n• Contrats\n• Temps partiel, 80-100 %\n• Janvier 2027 - Commande de base jusqu'à la fin de 2028, option jusqu'à 19.09.2032\n• Analyse des activités\n\nPrestations d'emploi\n• Ordinateur portable de la société\n• Soins aux Coopers\n• Termes de prénom\n• Espace de travail moderne"
       },
       "location": "Bern",
@@ -3764,14 +3764,14 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=43WZ1X",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T09:08:31.522Z",
+      "crawledAt": "2026-12-28T21:07:53.263Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "category": "tech",
       "contract": "contracting",
-      "employmentType": "PART_TIME",
+      "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
       "sector": "Farmaceutica / Life Sciences",
       "currency": "CHF",
@@ -3784,7 +3784,7 @@
         "IT - Project Management",
         "Bern",
         "Contracting",
-        "Part Time, 80-100%",
+        "Full Time",
         "Januar 2027 - Grundauftrag bis Ende 2028, Option bis maximal 19.09.2032",
         "Business Analyse"
       ],
@@ -3794,7 +3794,8 @@
           "Contracting",
           "Part Time, 80-100%",
           "Januar 2027 - Grundauftrag bis Ende 2028, Option bis maximal 19.09.2032",
-          "Business Analyse"
+          "Business Analyse",
+          "Full Time"
         ]
       },
       "previousSlugs": [
@@ -3809,6 +3810,7 @@
         ]
       },
       "firstSeenAt": "2026-12-23T22:49:43.718Z",
+      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 195000,
       "salarySource": "estimated",
@@ -3825,7 +3827,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:08:31.522Z",
+      "validThrough": "2027-02-21T21:07:53.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3859,7 +3861,7 @@
       "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=53NE2A",
       "source": "Coopers Group AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-28T09:08:30.561Z",
+      "crawledAt": "2026-12-28T21:07:52.427Z",
       "addressLocality": "Basel-Stadt",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -3922,8 +3924,200 @@
       "postalCode": "4001",
       "streetAddress": "Basel-Stadt",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:08:30.561Z",
+      "validThrough": "2027-02-21T21:07:52.427Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "coopers-033711e6d972",
+      "slug": "senior-produktmanager-berufliche-previdenza-m-w-d-coopers-group-ag-basel-stadt",
+      "slugByLocale": {
+        "de": "senior-produktmanager-berufliche-vorsorge-m-w-d-coopers-basel-stadt",
+        "it": "senior-produktmanager-berufliche-previdenza-m-w-d-coopers-group-ag-basel-stadt",
+        "en": "senior-produktmanager-berufliche-vorsorge-m-w-d-coopers-basel-stadt",
+        "fr": "senior-produktmanager-berufliche-vorsorge-m-w-d-coopers-basel-stadt"
+      },
+      "company": "Coopers Group AG",
+      "companyKey": "coopers",
+      "companyDomain": "coopers.ch",
+      "title": "Senior Produktmanager - Berufliche Vorsorge (m/w/d)",
+      "titleByLocale": {
+        "de": "Senior Produktmanager - Berufliche Vorsorge (m/w/d)",
+        "it": "Senior Produktmanager - Berufliche previdenza (m/w/d)",
+        "en": "Senior Produktmanager - Berufliche Vorsorge (m/w/d)",
+        "fr": "Senior Produktmanager - Berufliche Vorsorge (m/w/d)"
+      },
+      "description": "Für unseren Kunden in Basel , suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n Senior Produktmanager - BVG .\n\nDeine Aufgaben:\n• Verantwortung für die Analyse, Konzeption und Umsetzung von Anpassungen an Reglementen einer Vorsorgeeinrichtung\n• Sicherstellung der fachlichen Überführung von Reglementsänderungen in BVG-Produkte sowie in die dazugehörigen Prozesse und Systeme\n• Bewertung der Auswirkungen von regulatorischen und fachlichen Änderungen entlang der gesamten Wertschöpfungskette unter einem konsequenten End-to-End-Gesichtspunkt\n• Definition von fachlichen Zielbildern sowie Ableitung der daraus notwendigen Anpassungen in Produkten, Prozessen und Systemen\n• Analyse und Vergleich von Produkt- und Systemabbildungen sowie Identifikation von Optimierungs- und Handlungsbedarf\n• Enge Zusammenarbeit mit Fachbereichen, Operations, IT und Projektteams zur erfolgreichen Umsetzung von Änderungen\n• Steuerung und Koordination von Aktivitäten über verschiedene Projektgefässe hinweg\n• Sicherstellung einer zielgerichteten Kommunikation mit allen relevanten Stakeholdern sowie Einhaltung von Einreiche-, Freigabe- und Umsetzungsfristen\n\nDein Profil:\n• Mehrjährige Erfahrung im Produktmanagement einer Vorsorgeeinrichtung, Versicherung oder im BVG-Umfeld\n• Fundierte Kenntnisse der beruflichen Vorsorge (BVG) sowie ein gutes Verständnis von Vorsorgeprodukten und deren Aufbau\n• Ausgeprägte technische Affinität und die Fähigkeit, komplexe systemische Zusammenhänge schnell zu erfassen\n• Erfahrung in der Analyse von Systemabbildungen und fachlichen Anforderungen sowie in der Definition von Zielbildern\n• Hohe Auffassungsgabe, analytisches Denkvermögen und strukturierte Arbeitsweise\n• Erfahrung in der Zusammenarbeit mit interdisziplinären Teams und unterschiedlichen Stakeholdern\n• Ausgeprägte Kommunikationsfähigkeiten sowie ein hohes Verantwortungsbewusstsein\n• Fliessend Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Project Management\n• Basel-Stadt\n• Contracting\n• Full Time\n• Ab sofort - 01.06.2027\n• BVG, Produktmanagement\n\nJob benefits\n• Coopers Care\n• Home Office\n• Modern workspace",
+      "descriptionByLocale": {
+        "de": "Für unseren Kunden in Basel , suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n Senior Produktmanager - BVG .\n\nDeine Aufgaben:\n• Verantwortung für die Analyse, Konzeption und Umsetzung von Anpassungen an Reglementen einer Vorsorgeeinrichtung\n• Sicherstellung der fachlichen Überführung von Reglementsänderungen in BVG-Produkte sowie in die dazugehörigen Prozesse und Systeme\n• Bewertung der Auswirkungen von regulatorischen und fachlichen Änderungen entlang der gesamten Wertschöpfungskette unter einem konsequenten End-to-End-Gesichtspunkt\n• Definition von fachlichen Zielbildern sowie Ableitung der daraus notwendigen Anpassungen in Produkten, Prozessen und Systemen\n• Analyse und Vergleich von Produkt- und Systemabbildungen sowie Identifikation von Optimierungs- und Handlungsbedarf\n• Enge Zusammenarbeit mit Fachbereichen, Operations, IT und Projektteams zur erfolgreichen Umsetzung von Änderungen\n• Steuerung und Koordination von Aktivitäten über verschiedene Projektgefässe hinweg\n• Sicherstellung einer zielgerichteten Kommunikation mit allen relevanten Stakeholdern sowie Einhaltung von Einreiche-, Freigabe- und Umsetzungsfristen\n\nDein Profil:\n• Mehrjährige Erfahrung im Produktmanagement einer Vorsorgeeinrichtung, Versicherung oder im BVG-Umfeld\n• Fundierte Kenntnisse der beruflichen Vorsorge (BVG) sowie ein gutes Verständnis von Vorsorgeprodukten und deren Aufbau\n• Ausgeprägte technische Affinität und die Fähigkeit, komplexe systemische Zusammenhänge schnell zu erfassen\n• Erfahrung in der Analyse von Systemabbildungen und fachlichen Anforderungen sowie in der Definition von Zielbildern\n• Hohe Auffassungsgabe, analytisches Denkvermögen und strukturierte Arbeitsweise\n• Erfahrung in der Zusammenarbeit mit interdisziplinären Teams und unterschiedlichen Stakeholdern\n• Ausgeprägte Kommunikationsfähigkeiten sowie ein hohes Verantwortungsbewusstsein\n• Fliessend Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Project Management\n• Basel-Stadt\n• Contracting\n• Full Time\n• Ab sofort - 01.06.2027\n• BVG, Produktmanagement\n\nJob benefits\n• Coopers Care\n• Home Office\n• Modern workspace",
+        "it": "Für unseren Kunden in Basel , suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n Senior Produktmanager - BVG .\n\nDeine Aufgaben:\n• Verantwortung für die Analyse, Konzeption und Umsetzung von Anpassungen an Reglementen einer Vorsorgeeinrichtung\n• Sicherstellung der fachlichen Überführung von Reglementsänderungen in BVG-Produkte sowie in die dazugehörigen Prozesse und Systeme\n• Bewertung der Auswirkungen von regulatorischen und fachlichen Änderungen entlang der gesamten Wertschöpfungskette unter einem konsequenten End-to-End-Gesichtspunkt\n• Definition von fachlichen Zielbildern sowie Ableitung der daraus notwendigen Anpassungen in Produkten, Prozessen und Systemen\n• Analyse und Vergleich von Produkt- und Systemabbildungen sowie Identifikation von Optimierungs- und Handlungsbedarf\n• Enge Zusammenarbeit mit Fachbereichen, Operations, IT und Projektteams zur erfolgreichen Umsetzung von Änderungen\n• Steuerung und Koordination von Aktivitäten über verschiedene Projektgefässe hinweg\n• Sicherstellung einer zielgerichteten Kommunikation mit allen relevanten Stakeholdern sowie Einhaltung von Einreiche-, Freigabe- und Umsetzungsfristen\n\nDein Profil:\n• Mehrjährige Erfahrung im Produktmanagement einer Vorsorgeeinrichtung, Versicherung oder im BVG-Umfeld\n• Fundierte Kenntnisse der beruflichen Vorsorge (BVG) sowie ein gutes Verständnis von Vorsorgeprodukten und deren Aufbau\n• Ausgeprägte technische Affinität und die Fähigkeit, komplexe systemische Zusammenhänge schnell zu erfassen\n• Erfahrung in der Analyse von Systemabbildungen und fachlichen Anforderungen sowie in der Definition von Zielbildern\n• Hohe Auffassungsgabe, analytisches Denkvermögen und strukturierte Arbeitsweise\n• Erfahrung in der Zusammenarbeit mit interdisziplinären Teams und unterschiedlichen Stakeholdern\n• Ausgeprägte Kommunikationsfähigkeiten sowie ein hohes Verantwortungsbewusstsein\n• Fliessend Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Project Management\n• Basel-Stadt\n• Contracting\n• Full Time\n• Ab sofort - 01.06.2027\n• BVG, Produktmanagement\n\nJob benefits\n• Coopers Care\n• Home Office\n• Modern workspace",
+        "en": "Für unseren Kunden in Basel , suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n Senior Produktmanager - BVG .\n\nDeine Aufgaben:\n• Verantwortung für die Analyse, Konzeption und Umsetzung von Anpassungen an Reglementen einer Vorsorgeeinrichtung\n• Sicherstellung der fachlichen Überführung von Reglementsänderungen in BVG-Produkte sowie in die dazugehörigen Prozesse und Systeme\n• Bewertung der Auswirkungen von regulatorischen und fachlichen Änderungen entlang der gesamten Wertschöpfungskette unter einem konsequenten End-to-End-Gesichtspunkt\n• Definition von fachlichen Zielbildern sowie Ableitung der daraus notwendigen Anpassungen in Produkten, Prozessen und Systemen\n• Analyse und Vergleich von Produkt- und Systemabbildungen sowie Identifikation von Optimierungs- und Handlungsbedarf\n• Enge Zusammenarbeit mit Fachbereichen, Operations, IT und Projektteams zur erfolgreichen Umsetzung von Änderungen\n• Steuerung und Koordination von Aktivitäten über verschiedene Projektgefässe hinweg\n• Sicherstellung einer zielgerichteten Kommunikation mit allen relevanten Stakeholdern sowie Einhaltung von Einreiche-, Freigabe- und Umsetzungsfristen\n\nDein Profil:\n• Mehrjährige Erfahrung im Produktmanagement einer Vorsorgeeinrichtung, Versicherung oder im BVG-Umfeld\n• Fundierte Kenntnisse der beruflichen Vorsorge (BVG) sowie ein gutes Verständnis von Vorsorgeprodukten und deren Aufbau\n• Ausgeprägte technische Affinität und die Fähigkeit, komplexe systemische Zusammenhänge schnell zu erfassen\n• Erfahrung in der Analyse von Systemabbildungen und fachlichen Anforderungen sowie in der Definition von Zielbildern\n• Hohe Auffassungsgabe, analytisches Denkvermögen und strukturierte Arbeitsweise\n• Erfahrung in der Zusammenarbeit mit interdisziplinären Teams und unterschiedlichen Stakeholdern\n• Ausgeprägte Kommunikationsfähigkeiten sowie ein hohes Verantwortungsbewusstsein\n• Fliessend Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Project Management\n• Basel-Stadt\n• Contracting\n• Full Time\n• Ab sofort - 01.06.2027\n• BVG, Produktmanagement\n\nJob benefits\n• Coopers Care\n• Home Office\n• Modern workspace",
+        "fr": "Für unseren Kunden in Basel , suchen wir eine:n erfahrene:n, motivierte:n und aufgeschlossene:n Senior Produktmanager - BVG .\n\nDeine Aufgaben:\n• Verantwortung für die Analyse, Konzeption und Umsetzung von Anpassungen an Reglementen einer Vorsorgeeinrichtung\n• Sicherstellung der fachlichen Überführung von Reglementsänderungen in BVG-Produkte sowie in die dazugehörigen Prozesse und Systeme\n• Bewertung der Auswirkungen von regulatorischen und fachlichen Änderungen entlang der gesamten Wertschöpfungskette unter einem konsequenten End-to-End-Gesichtspunkt\n• Definition von fachlichen Zielbildern sowie Ableitung der daraus notwendigen Anpassungen in Produkten, Prozessen und Systemen\n• Analyse und Vergleich von Produkt- und Systemabbildungen sowie Identifikation von Optimierungs- und Handlungsbedarf\n• Enge Zusammenarbeit mit Fachbereichen, Operations, IT und Projektteams zur erfolgreichen Umsetzung von Änderungen\n• Steuerung und Koordination von Aktivitäten über verschiedene Projektgefässe hinweg\n• Sicherstellung einer zielgerichteten Kommunikation mit allen relevanten Stakeholdern sowie Einhaltung von Einreiche-, Freigabe- und Umsetzungsfristen\n\nDein Profil:\n• Mehrjährige Erfahrung im Produktmanagement einer Vorsorgeeinrichtung, Versicherung oder im BVG-Umfeld\n• Fundierte Kenntnisse der beruflichen Vorsorge (BVG) sowie ein gutes Verständnis von Vorsorgeprodukten und deren Aufbau\n• Ausgeprägte technische Affinität und die Fähigkeit, komplexe systemische Zusammenhänge schnell zu erfassen\n• Erfahrung in der Analyse von Systemabbildungen und fachlichen Anforderungen sowie in der Definition von Zielbildern\n• Hohe Auffassungsgabe, analytisches Denkvermögen und strukturierte Arbeitsweise\n• Erfahrung in der Zusammenarbeit mit interdisziplinären Teams und unterschiedlichen Stakeholdern\n• Ausgeprägte Kommunikationsfähigkeiten sowie ein hohes Verantwortungsbewusstsein\n• Fliessend Deutsch- und Englischkenntnisse\n\nJob profile\n• IT - Project Management\n• Basel-Stadt\n• Contracting\n• Full Time\n• Ab sofort - 01.06.2027\n• BVG, Produktmanagement\n\nJob benefits\n• Coopers Care\n• Home Office\n• Modern workspace"
+      },
+      "location": "Basel-Stadt",
+      "canton": "BS",
+      "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=M95W3M",
+      "source": "Coopers Group AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T21:07:50.332Z",
+      "addressLocality": "Basel-Stadt",
+      "addressRegion": "BS",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "finance",
+      "contract": "contracting",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Farmaceutica / Life Sciences",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-28T00:00:00Z",
+      "postedDate": "2026-12-28T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.coopers.ch/en/jobs/detail.php?refCode=M95W3M",
+      "requirements": [
+        "IT - Project Management",
+        "Basel-Stadt",
+        "Contracting",
+        "Full Time",
+        "Ab sofort - 01.06.2027",
+        "BVG, Produktmanagement"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "IT - Project Management",
+          "Basel-Stadt",
+          "Contracting",
+          "Full Time",
+          "Ab sofort - 01.06.2027",
+          "BVG, Produktmanagement"
+        ]
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-produktmanager-berufliche-vorsorge-m-w-d-coopers-basel-stadt"
+        ]
+      },
+      "previousSlugs": [
+        "senior-produktmanager-berufliche-vorsorge-m-w-d-coopers-basel-stadt"
+      ],
+      "salaryMin": 145000,
+      "salaryMax": 307500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 145000,
+          "maxValue": 307500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "4001",
+      "streetAddress": "Basel-Stadt",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-26T21:07:50.332Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-08-25T10:14:51.808Z"
+    },
+    {
+      "id": "coopers-7247667a8052",
+      "slug": "responsabile-del-team-di-ingegneria-dei-sistemi-m-f-d-coopers-group-ag-thurgau",
+      "slugByLocale": {
+        "de": "teamleitung-system-engineer-m-w-d-coopers-thurgau",
+        "it": "responsabile-del-team-di-ingegneria-dei-sistemi-m-f-d-coopers-group-ag-thurgau",
+        "en": "team-leader-system-engineer-m-f-d-coopers-group-ag-thurgau",
+        "fr": "responsable-d-equipe-ingenieur-e-systeme-h-f-d-coopers-group-ag-thurgau"
+      },
+      "company": "Coopers Group AG",
+      "companyKey": "coopers",
+      "companyDomain": "coopers.ch",
+      "title": "Teamleitung System Engineer (m/w/d)",
+      "titleByLocale": {
+        "de": "Teamleitung System Engineer (m/w/d)",
+        "it": "Teamleitung System Ingegnere (m/w/d)",
+        "en": "Teamleitung System Engineer (m/w/d)",
+        "fr": "Teamleitung System Ingénieur (m/w/d)"
+      },
+      "description": "Dein nächster Karriereschritt zwischen Technologie und Leadership\n\nDu begeisterst dich für moderne IT-Infrastrukturen, übernimmst gerne Verantwortung und möchtest deine technische Expertise mit fachlicher Führung verbinden?\n\nFür ein etabliertes und innovatives Unternehmen im Schweizer Gesundheitswesen suchen wir eine erfahrene und engagierte Persönlichkeit, die Freude daran hat, Menschen und Technologien weiterzuentwickeln.\n\nIn dieser vielseitigen Position übernimmst du die fachliche Führung des System Engineering Teams, bleibst selbst aktiv in der Technik und gestaltest die Weiterentwicklung der ICT-Infrastruktur mit. Dich erwartet ein kollegiales Arbeitsumfeld, in dem deine Ideen, dein Fachwissen und deine Eigeninitiative gefragt sind.\n\nDeine Aufgaben\n• Du übernimmst die fachliche Führung und Koordination des System Engineering Teams und förderst die Zusammenarbeit sowie den gemeinsamen Wissensaustausch.\n• Du arbeitest mit einem operativen Anteil von rund 80 % aktiv im System Engineering mit und entwickelst die bestehende ICT-Infrastruktur kontinuierlich weiter.\n• Du betreust moderne IT-Umgebungen mit Schwerpunkt Microsoft, VMware und Microsoft 365.\n• Du entwickelst technische Konzepte, bringst eigene Ideen ein und setzt IT-Projekte um.\n• Du installierst, konfigurierst und betreust Server, Clients und Applikationen.\n• Du analysierst und behebst komplexe technische Störungen und stellst einen stabilen und sicheren IT-Betrieb sicher.\n• Du unterstützt interne Fachbereiche bei technischen Fragestellungen und übernimmst Aufgaben im Second Level Support.\n• Du stellst die Einhaltung relevanter Security- und Compliance-Standards sowie eine professionelle technische Dokumentation sicher.\n\nDas bringst du mit\n• Abgeschlossene Ausbildung in Informatik\n• Mindestens fünf Jahre Berufserfahrung im System Engineering oder IT-Betrieb\n• Fundierte Kenntnisse in Microsoft, VMware und Microsoft 365\n• Praxiserfahrung mit Windows Servern und Clients, Softwareverteilung sowie Patchmanagement\n• Führungserfahrung und Freude daran, ein technisches Team fachlich zu führen und weiterzuentwickeln\n• Begeisterung für Technologie und Motivation, bestehende IT-Lösungen kontinuierlich zu verbessern\n• Analytisches Denkvermögen sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Kommunikationsstärke und Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen\n• Gute Deutschkenntnisse in Wort und Schrift\n• Bereitschaft zur Übernahme von Pikettdienst\n\nDarauf kannst du dich freuen\n• Technologie und Leadership: Eine vielseitige Position, in der du technische Expertise mit fachlicher Führungsverantwortung verbindest und weiterhin nah an der Technik bleibst.\n• Gestaltungsspielraum: Die Möglichkeit, eigene Ideen einzubringen, technische Lösungen mitzugestalten und die ICT-Infrastruktur aktiv weiterzuentwickeln.\n• Persönliche Weiterentwicklung: Weiterbildungsmöglichkeiten zur Förderung deiner technischen und persönlichen Kompetenzen.\n• Offene Unternehmenskultur: Eine gelebte Du-Kultur, flache Hierarchien und ein wertschätzendes Miteinander.\n• Teamspirit: Ein familiäres und kollegiales Arbeitsumfeld mit gegenseitiger Unterstützung und gemeinsamen Mitarbeiterevents.\n• Attraktive Zusatzleistungen: Verschiedene Mitarbeiterrabatte und Vergünstigungen.\n• Arbeit mit Sinn: Mit deiner technischen Expertise leistest du einen wertvollen Beitrag zu einer zuverlässigen und zukunftsorientierten Gesundheitsversorgung.\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Thurgau\n• Festanstellung\n• Part Time, 80-100%\n• Leadership, Microsoft Server, VMWare, Systemtechnik / Infrastruktur, Microsoft 365\n\nJob benefits\n• Employee discounts\n• Events\n• First-name terms\n• Flat hierarchy\n• Further education\n• Strong team spirit",
+      "descriptionByLocale": {
+        "de": "Dein nächster Karriereschritt zwischen Technologie und Leadership\n\nDu begeisterst dich für moderne IT-Infrastrukturen, übernimmst gerne Verantwortung und möchtest deine technische Expertise mit fachlicher Führung verbinden?\n\nFür ein etabliertes und innovatives Unternehmen im Schweizer Gesundheitswesen suchen wir eine erfahrene und engagierte Persönlichkeit, die Freude daran hat, Menschen und Technologien weiterzuentwickeln.\n\nIn dieser vielseitigen Position übernimmst du die fachliche Führung des System Engineering Teams, bleibst selbst aktiv in der Technik und gestaltest die Weiterentwicklung der ICT-Infrastruktur mit. Dich erwartet ein kollegiales Arbeitsumfeld, in dem deine Ideen, dein Fachwissen und deine Eigeninitiative gefragt sind.\n\nDeine Aufgaben\n• Du übernimmst die fachliche Führung und Koordination des System Engineering Teams und förderst die Zusammenarbeit sowie den gemeinsamen Wissensaustausch.\n• Du arbeitest mit einem operativen Anteil von rund 80 % aktiv im System Engineering mit und entwickelst die bestehende ICT-Infrastruktur kontinuierlich weiter.\n• Du betreust moderne IT-Umgebungen mit Schwerpunkt Microsoft, VMware und Microsoft 365.\n• Du entwickelst technische Konzepte, bringst eigene Ideen ein und setzt IT-Projekte um.\n• Du installierst, konfigurierst und betreust Server, Clients und Applikationen.\n• Du analysierst und behebst komplexe technische Störungen und stellst einen stabilen und sicheren IT-Betrieb sicher.\n• Du unterstützt interne Fachbereiche bei technischen Fragestellungen und übernimmst Aufgaben im Second Level Support.\n• Du stellst die Einhaltung relevanter Security- und Compliance-Standards sowie eine professionelle technische Dokumentation sicher.\n\nDas bringst du mit\n• Abgeschlossene Ausbildung in Informatik\n• Mindestens fünf Jahre Berufserfahrung im System Engineering oder IT-Betrieb\n• Fundierte Kenntnisse in Microsoft, VMware und Microsoft 365\n• Praxiserfahrung mit Windows Servern und Clients, Softwareverteilung sowie Patchmanagement\n• Führungserfahrung und Freude daran, ein technisches Team fachlich zu führen und weiterzuentwickeln\n• Begeisterung für Technologie und Motivation, bestehende IT-Lösungen kontinuierlich zu verbessern\n• Analytisches Denkvermögen sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Kommunikationsstärke und Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen\n• Gute Deutschkenntnisse in Wort und Schrift\n• Bereitschaft zur Übernahme von Pikettdienst\n\nDarauf kannst du dich freuen\n• Technologie und Leadership: Eine vielseitige Position, in der du technische Expertise mit fachlicher Führungsverantwortung verbindest und weiterhin nah an der Technik bleibst.\n• Gestaltungsspielraum: Die Möglichkeit, eigene Ideen einzubringen, technische Lösungen mitzugestalten und die ICT-Infrastruktur aktiv weiterzuentwickeln.\n• Persönliche Weiterentwicklung: Weiterbildungsmöglichkeiten zur Förderung deiner technischen und persönlichen Kompetenzen.\n• Offene Unternehmenskultur: Eine gelebte Du-Kultur, flache Hierarchien und ein wertschätzendes Miteinander.\n• Teamspirit: Ein familiäres und kollegiales Arbeitsumfeld mit gegenseitiger Unterstützung und gemeinsamen Mitarbeiterevents.\n• Attraktive Zusatzleistungen: Verschiedene Mitarbeiterrabatte und Vergünstigungen.\n• Arbeit mit Sinn: Mit deiner technischen Expertise leistest du einen wertvollen Beitrag zu einer zuverlässigen und zukunftsorientierten Gesundheitsversorgung.\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Thurgau\n• Festanstellung\n• Part Time, 80-100%\n• Leadership, Microsoft Server, VMWare, Systemtechnik / Infrastruktur, Microsoft 365\n\nJob benefits\n• Employee discounts\n• Events\n• First-name terms\n• Flat hierarchy\n• Further education\n• Strong team spirit",
+        "it": "Dein nächster Karriereschritt zwischen Technologie und Leadership\n\nDu begeisterst dich für moderne IT-Infrastrukturen, übernimmst gerne Verantwortung und möchtest deine technische Expertise mit fachlicher Führung verbinden?\n\nFür ein etabliertes und innovatives Unternehmen im Schweizer Gesundheitswesen suchen wir eine erfahrene und engagierte Persönlichkeit, die Freude daran hat, Menschen und Technologien weiterzuentwickeln.\n\nIn dieser vielseitigen Position übernimmst du die fachliche Führung des System Engineering Teams, bleibst selbst aktiv in der Technik und gestaltest die Weiterentwicklung der ICT-Infrastruktur mit. Dich erwartet ein kollegiales Arbeitsumfeld, in dem deine Ideen, dein Fachwissen und deine Eigeninitiative gefragt sind.\n\nDeine Aufgaben\n• Du übernimmst die fachliche Führung und Koordination des System Engineering Teams und förderst die Zusammenarbeit sowie den gemeinsamen Wissensaustausch.\n• Du arbeitest mit einem operativen Anteil von rund 80 % aktiv im System Engineering mit und entwickelst die bestehende ICT-Infrastruktur kontinuierlich weiter.\n• Du betreust moderne IT-Umgebungen mit Schwerpunkt Microsoft, VMware und Microsoft 365.\n• Du entwickelst technische Konzepte, bringst eigene Ideen ein und setzt IT-Projekte um.\n• Du installierst, konfigurierst und betreust Server, Clients und Applikationen.\n• Du analysierst und behebst komplexe technische Störungen und stellst einen stabilen und sicheren IT-Betrieb sicher.\n• Du unterstützt interne Fachbereiche bei technischen Fragestellungen und übernimmst Aufgaben im Second Level Support.\n• Du stellst die Einhaltung relevanter Security- und Compliance-Standards sowie eine professionelle technische Dokumentation sicher.\n\nDas bringst du mit\n• Abgeschlossene Ausbildung in Informatik\n• Mindestens fünf Jahre Berufserfahrung im System Engineering oder IT-Betrieb\n• Fundierte Kenntnisse in Microsoft, VMware und Microsoft 365\n• Praxiserfahrung mit Windows Servern und Clients, Softwareverteilung sowie Patchmanagement\n• Führungserfahrung und Freude daran, ein technisches Team fachlich zu führen und weiterzuentwickeln\n• Begeisterung für Technologie und Motivation, bestehende IT-Lösungen kontinuierlich zu verbessern\n• Analytisches Denkvermögen sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Kommunikationsstärke und Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen\n• Gute Deutschkenntnisse in Wort und Schrift\n• Bereitschaft zur Übernahme von Pikettdienst\n\nDarauf kannst du dich freuen\n• Technologie und Leadership: Eine vielseitige Position, in der du technische Expertise mit fachlicher Führungsverantwortung verbindest und weiterhin nah an der Technik bleibst.\n• Gestaltungsspielraum: Die Möglichkeit, eigene Ideen einzubringen, technische Lösungen mitzugestalten und die ICT-Infrastruktur aktiv weiterzuentwickeln.\n• Persönliche Weiterentwicklung: Weiterbildungsmöglichkeiten zur Förderung deiner technischen und persönlichen Kompetenzen.\n• Offene Unternehmenskultur: Eine gelebte Du-Kultur, flache Hierarchien und ein wertschätzendes Miteinander.\n• Teamspirit: Ein familiäres und kollegiales Arbeitsumfeld mit gegenseitiger Unterstützung und gemeinsamen Mitarbeiterevents.\n• Attraktive Zusatzleistungen: Verschiedene Mitarbeiterrabatte und Vergünstigungen.\n• Arbeit mit Sinn: Mit deiner technischen Expertise leistest du einen wertvollen Beitrag zu einer zuverlässigen und zukunftsorientierten Gesundheitsversorgung.\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Thurgau\n• Festanstellung\n• Part Time, 80-100%\n• Leadership, Microsoft Server, VMWare, Systemtechnik / Infrastruktur, Microsoft 365\n\nJob benefits\n• Employee discounts\n• Events\n• First-name terms\n• Flat hierarchy\n• Further education\n• Strong team spirit",
+        "en": "Dein nächster Karriereschritt zwischen Technologie und Leadership\n\nDu begeisterst dich für moderne IT-Infrastrukturen, übernimmst gerne Verantwortung und möchtest deine technische Expertise mit fachlicher Führung verbinden?\n\nFür ein etabliertes und innovatives Unternehmen im Schweizer Gesundheitswesen suchen wir eine erfahrene und engagierte Persönlichkeit, die Freude daran hat, Menschen und Technologien weiterzuentwickeln.\n\nIn dieser vielseitigen Position übernimmst du die fachliche Führung des System Engineering Teams, bleibst selbst aktiv in der Technik und gestaltest die Weiterentwicklung der ICT-Infrastruktur mit. Dich erwartet ein kollegiales Arbeitsumfeld, in dem deine Ideen, dein Fachwissen und deine Eigeninitiative gefragt sind.\n\nDeine Aufgaben\n• Du übernimmst die fachliche Führung und Koordination des System Engineering Teams und förderst die Zusammenarbeit sowie den gemeinsamen Wissensaustausch.\n• Du arbeitest mit einem operativen Anteil von rund 80 % aktiv im System Engineering mit und entwickelst die bestehende ICT-Infrastruktur kontinuierlich weiter.\n• Du betreust moderne IT-Umgebungen mit Schwerpunkt Microsoft, VMware und Microsoft 365.\n• Du entwickelst technische Konzepte, bringst eigene Ideen ein und setzt IT-Projekte um.\n• Du installierst, konfigurierst und betreust Server, Clients und Applikationen.\n• Du analysierst und behebst komplexe technische Störungen und stellst einen stabilen und sicheren IT-Betrieb sicher.\n• Du unterstützt interne Fachbereiche bei technischen Fragestellungen und übernimmst Aufgaben im Second Level Support.\n• Du stellst die Einhaltung relevanter Security- und Compliance-Standards sowie eine professionelle technische Dokumentation sicher.\n\nDas bringst du mit\n• Abgeschlossene Ausbildung in Informatik\n• Mindestens fünf Jahre Berufserfahrung im System Engineering oder IT-Betrieb\n• Fundierte Kenntnisse in Microsoft, VMware und Microsoft 365\n• Praxiserfahrung mit Windows Servern und Clients, Softwareverteilung sowie Patchmanagement\n• Führungserfahrung und Freude daran, ein technisches Team fachlich zu führen und weiterzuentwickeln\n• Begeisterung für Technologie und Motivation, bestehende IT-Lösungen kontinuierlich zu verbessern\n• Analytisches Denkvermögen sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Kommunikationsstärke und Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen\n• Gute Deutschkenntnisse in Wort und Schrift\n• Bereitschaft zur Übernahme von Pikettdienst\n\nDarauf kannst du dich freuen\n• Technologie und Leadership: Eine vielseitige Position, in der du technische Expertise mit fachlicher Führungsverantwortung verbindest und weiterhin nah an der Technik bleibst.\n• Gestaltungsspielraum: Die Möglichkeit, eigene Ideen einzubringen, technische Lösungen mitzugestalten und die ICT-Infrastruktur aktiv weiterzuentwickeln.\n• Persönliche Weiterentwicklung: Weiterbildungsmöglichkeiten zur Förderung deiner technischen und persönlichen Kompetenzen.\n• Offene Unternehmenskultur: Eine gelebte Du-Kultur, flache Hierarchien und ein wertschätzendes Miteinander.\n• Teamspirit: Ein familiäres und kollegiales Arbeitsumfeld mit gegenseitiger Unterstützung und gemeinsamen Mitarbeiterevents.\n• Attraktive Zusatzleistungen: Verschiedene Mitarbeiterrabatte und Vergünstigungen.\n• Arbeit mit Sinn: Mit deiner technischen Expertise leistest du einen wertvollen Beitrag zu einer zuverlässigen und zukunftsorientierten Gesundheitsversorgung.\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Thurgau\n• Festanstellung\n• Part Time, 80-100%\n• Leadership, Microsoft Server, VMWare, Systemtechnik / Infrastruktur, Microsoft 365\n\nJob benefits\n• Employee discounts\n• Events\n• First-name terms\n• Flat hierarchy\n• Further education\n• Strong team spirit",
+        "fr": "Dein nächster Karriereschritt zwischen Technologie und Leadership\n\nDu begeisterst dich für moderne IT-Infrastrukturen, übernimmst gerne Verantwortung und möchtest deine technische Expertise mit fachlicher Führung verbinden?\n\nFür ein etabliertes und innovatives Unternehmen im Schweizer Gesundheitswesen suchen wir eine erfahrene und engagierte Persönlichkeit, die Freude daran hat, Menschen und Technologien weiterzuentwickeln.\n\nIn dieser vielseitigen Position übernimmst du die fachliche Führung des System Engineering Teams, bleibst selbst aktiv in der Technik und gestaltest die Weiterentwicklung der ICT-Infrastruktur mit. Dich erwartet ein kollegiales Arbeitsumfeld, in dem deine Ideen, dein Fachwissen und deine Eigeninitiative gefragt sind.\n\nDeine Aufgaben\n• Du übernimmst die fachliche Führung und Koordination des System Engineering Teams und förderst die Zusammenarbeit sowie den gemeinsamen Wissensaustausch.\n• Du arbeitest mit einem operativen Anteil von rund 80 % aktiv im System Engineering mit und entwickelst die bestehende ICT-Infrastruktur kontinuierlich weiter.\n• Du betreust moderne IT-Umgebungen mit Schwerpunkt Microsoft, VMware und Microsoft 365.\n• Du entwickelst technische Konzepte, bringst eigene Ideen ein und setzt IT-Projekte um.\n• Du installierst, konfigurierst und betreust Server, Clients und Applikationen.\n• Du analysierst und behebst komplexe technische Störungen und stellst einen stabilen und sicheren IT-Betrieb sicher.\n• Du unterstützt interne Fachbereiche bei technischen Fragestellungen und übernimmst Aufgaben im Second Level Support.\n• Du stellst die Einhaltung relevanter Security- und Compliance-Standards sowie eine professionelle technische Dokumentation sicher.\n\nDas bringst du mit\n• Abgeschlossene Ausbildung in Informatik\n• Mindestens fünf Jahre Berufserfahrung im System Engineering oder IT-Betrieb\n• Fundierte Kenntnisse in Microsoft, VMware und Microsoft 365\n• Praxiserfahrung mit Windows Servern und Clients, Softwareverteilung sowie Patchmanagement\n• Führungserfahrung und Freude daran, ein technisches Team fachlich zu führen und weiterzuentwickeln\n• Begeisterung für Technologie und Motivation, bestehende IT-Lösungen kontinuierlich zu verbessern\n• Analytisches Denkvermögen sowie eine selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• Kommunikationsstärke und Freude an der Zusammenarbeit mit unterschiedlichen Fachbereichen\n• Gute Deutschkenntnisse in Wort und Schrift\n• Bereitschaft zur Übernahme von Pikettdienst\n\nDarauf kannst du dich freuen\n• Technologie und Leadership: Eine vielseitige Position, in der du technische Expertise mit fachlicher Führungsverantwortung verbindest und weiterhin nah an der Technik bleibst.\n• Gestaltungsspielraum: Die Möglichkeit, eigene Ideen einzubringen, technische Lösungen mitzugestalten und die ICT-Infrastruktur aktiv weiterzuentwickeln.\n• Persönliche Weiterentwicklung: Weiterbildungsmöglichkeiten zur Förderung deiner technischen und persönlichen Kompetenzen.\n• Offene Unternehmenskultur: Eine gelebte Du-Kultur, flache Hierarchien und ein wertschätzendes Miteinander.\n• Teamspirit: Ein familiäres und kollegiales Arbeitsumfeld mit gegenseitiger Unterstützung und gemeinsamen Mitarbeiterevents.\n• Attraktive Zusatzleistungen: Verschiedene Mitarbeiterrabatte und Vergünstigungen.\n• Arbeit mit Sinn: Mit deiner technischen Expertise leistest du einen wertvollen Beitrag zu einer zuverlässigen und zukunftsorientierten Gesundheitsversorgung.\n\nJob profile\n• IT - IT Infrastructure & Operations\n• Thurgau\n• Festanstellung\n• Part Time, 80-100%\n• Leadership, Microsoft Server, VMWare, Systemtechnik / Infrastruktur, Microsoft 365\n\nJob benefits\n• Employee discounts\n• Events\n• First-name terms\n• Flat hierarchy\n• Further education\n• Strong team spirit"
+      },
+      "location": "Thurgau",
+      "canton": "TG",
+      "url": "https://www.coopers.ch/en/jobs/detail.php?refCode=XN5F03",
+      "source": "Coopers Group AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T21:07:49.468Z",
+      "addressLocality": "Thurgau",
+      "addressRegion": "TG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "contracting",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Farmaceutica / Life Sciences",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-22T00:00:00Z",
+      "postedDate": "2026-10-22T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.coopers.ch/en/jobs/detail.php?refCode=XN5F03",
+      "requirements": [
+        "IT - IT Infrastructure & Operations",
+        "Thurgau",
+        "Festanstellung",
+        "Part Time, 80-100%",
+        "Leadership, Microsoft Server, VMWare, Systemtechnik / Infrastruktur, Microsoft 365"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "IT - IT Infrastructure & Operations",
+          "Thurgau",
+          "Festanstellung",
+          "Part Time, 80-100%",
+          "Leadership, Microsoft Server, VMWare, Systemtechnik / Infrastruktur, Microsoft 365"
+        ]
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-system-engineer-m-w-d-coopers-thurgau"
+        ],
+        "en": [
+          "teamleitung-system-engineer-m-w-d-coopers-thurgau"
+        ],
+        "fr": [
+          "teamleitung-system-engineer-m-w-d-coopers-thurgau"
+        ]
+      },
+      "previousSlugs": [
+        "teamleitung-system-engineer-m-w-d-coopers-thurgau"
+      ],
+      "salaryMin": 65000,
+      "salaryMax": 95000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 65000,
+          "maxValue": 95000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8500",
+      "streetAddress": "Thurgau",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-27T21:07:49.468Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T21:23:46.539Z"
     },
     {
       "id": "coopers-6916059d04b5",
