@@ -990,6 +990,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.card.registerTitle': 'Karte hinterlegen',
  'jobBoard.assisted.card.payCta': '{amount} bezahlen',
  'jobBoard.assisted.card.registerCta': 'Zahlungspflichtig bestellen',
+ 'jobBoard.assisted.card.checkPaymentStatus': 'Zahlungsstatus prüfen',
  'jobBoard.assisted.card.processing': 'Warte auf Bestätigung…',
  'jobBoard.assisted.card.preparing': 'Formular wird vorbereitet…',
  'jobBoard.assisted.card.payNote': 'Nach der Zahlung bitten wir dich um deinen Lebenslauf und die nötigen Angaben.',
