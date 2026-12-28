@@ -139,10 +139,10 @@ const URL_PATH = '/fr/calculer-salaire/calcul-salaire-net-frontalier-suisse/';
 const CALCULATOR_PATH = '/fr/calculer-salaire/';
 const LOCALE = 'fr' as const;
 const OG_LOCALE = 'fr_CH';
-const TITLE = 'Calcul salaire net frontalier Suisse 2026 | Frontaliere Ticino';
+const TITLE = `Calcul salaire net frontalier Suisse ${TARIFF_YEAR} | Frontaliere Ticino`;
 const META_DESCRIPTION =
-  'Salaire net d\'un frontalier en Suisse 2026 : cotisations, impôt à la source, exemples au Tessin et règles pour Genève, Vaud et les autres cantons.';
-const H1 = 'Calcul salaire net frontalier en Suisse 2026';
+  `Salaire net d'un frontalier en Suisse avec les barèmes ${TARIFF_YEAR} : cotisations, impôt à la source, exemples au Tessin et règles pour Genève, Vaud et les autres cantons.`;
+const H1 = `Calcul salaire net frontalier en Suisse ${TARIFF_YEAR}`;
 
 // Dense lede — ≤120 chars per CLAUDE.md regola #16. The full numeric story
 // moves into the stat tiles below.
@@ -477,10 +477,10 @@ function renderPage(opts: RenderOpts): RenderResult {
       <span> / </span>
       <a href="${esc(calcUrl)}" class="s-bcl">Calculer le salaire</a>
       <span> / </span>
-      <span>Calcul salaire net frontalier Suisse 2026</span>
+      <span>Calcul salaire net frontalier Suisse ${TARIFF_YEAR}</span>
     </nav>
     <header class="s-YcUNX5">
-      <p style="${HERO_EYEBROW_STYLE}">Calculateur · Frontalier suisse · 2026 · Mis à jour ${esc(dateStamp)}</p>
+      <p style="${HERO_EYEBROW_STYLE}">Calculateur · Frontalier suisse · ${TARIFF_YEAR} · Mis à jour ${esc(dateStamp)}</p>
       <h1 style="${H1_STYLE}">${esc(H1)}</h1>
       <p style="${LEDE_STYLE}">${esc(DENSE_LEDE)}</p>
     </header>

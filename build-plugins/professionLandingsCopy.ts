@@ -1524,7 +1524,7 @@ const IT_SHELL: LocaleShell = {
     liveCount > 0
       ? `${liveCount} offerte per ${role} in Ticino (${buildMonthYearLabel('it')}). Mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese lordo, dato settoriale.`
       : `Per ${role} in Ticino: nessuna offerta. Mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese lordo, dato settoriale.`,
-  h1Template: (role) => `Lavoro da ${role} in Ticino: guida 2026 per frontalieri`,
+  h1Template: (role) => `Lavoro da ${role} in Ticino: guida per frontalieri`,
   ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
       ? `Stai cercando ${s.descriptor}? Nel settore ${sector}, la mediana lorda mensile standardizzata UST ${year} è CHF ${median.toLocaleString('it-CH')}; descrive il settore, non il solo mestiere. ${jobs} posizioni attive di recente. ${s.roleSummary}`
@@ -1560,7 +1560,7 @@ const IT_SHELL: LocaleShell = {
     live > 0
       ? `${live} posizioni aperte per ${role} in Ticino · ${fresh30} nuove di recente · mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese nel settore ${sector}.`
       : `Nessuna posizione aperta al momento per ${role} in Ticino · mediana UST ${year}: CHF ${median.toLocaleString('it-CH')}/mese nel settore ${sector}.`,
-  eyebrow: 'Mestiere · Ticino · 2026',
+  eyebrow: 'Mestiere · Ticino',
   statTileLiveLabel: 'Offerte aperte',
   statTileSalaryLabel: 'Mediana settore · UST',
   statTileFreshLabel: 'Nuove (30 gg)',
@@ -1590,7 +1590,7 @@ const EN_SHELL: LocaleShell = {
       ? `${liveCount} ${role} jobs in Ticino (${buildMonthYearLabel('en')}). UST ${year} sector median: CHF ${median.toLocaleString('en-CH')}/month gross.`
       : `${role} jobs in Ticino: no current openings. UST ${year} sector median: CHF ${median.toLocaleString('en-CH')}/month gross, not profession-specific.`,
   h1Template: (role) =>
-    `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs in Ticino: 2026 cross-border guide`,
+    `${role.charAt(0).toUpperCase()}${role.slice(1)} jobs in Ticino: cross-border guide`,
   ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
       ? `Looking for ${s.descriptor}? The UST ${year} standardised gross monthly median for ${sector} is CHF ${median.toLocaleString('en-CH')}; it describes the whole sector, not this profession alone. ${jobs} recent openings are listed. ${s.roleSummary}`
@@ -1626,7 +1626,7 @@ const EN_SHELL: LocaleShell = {
     live > 0
       ? `${live} open ${role} jobs in Ticino · ${fresh30} recent · UST ${year} median: CHF ${median.toLocaleString('en-CH')}/month for ${sector}.`
       : `No current ${role} openings in Ticino · UST ${year} median: CHF ${median.toLocaleString('en-CH')}/month for ${sector}.`,
-  eyebrow: 'Profession · Ticino · 2026',
+  eyebrow: 'Profession · Ticino',
   statTileLiveLabel: 'Open positions',
   statTileSalaryLabel: 'UST sector median',
   statTileFreshLabel: 'New (30 days)',
@@ -1655,7 +1655,7 @@ const DE_SHELL: LocaleShell = {
     liveCount > 0
       ? `${liveCount} Stellen für ${role} im Tessin (${buildMonthYearLabel('de')}). UST-Sektormedian ${year}: CHF ${median.toLocaleString('de-CH')}/Monat brutto.`
       : `${role} im Tessin: derzeit keine Stellen. UST-Sektormedian ${year}: CHF ${median.toLocaleString('de-CH')}/Monat brutto, kein Berufssalär.`,
-  h1Template: (role) => `${role} im Tessin: Grenzgänger-Leitfaden 2026`,
+  h1Template: (role) => `${role} im Tessin: Grenzgänger-Leitfaden`,
   ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
       ? `Suchen Sie ${s.descriptor}? Der standardisierte UST-Bruttomedian ${year} für den Sektor ${sector} beträgt CHF ${median.toLocaleString('de-CH')} pro Monat. Der Wert gilt für den ganzen Sektor, nicht nur für diesen Beruf. Kürzlich waren ${jobs} passende Stellen aktiv. ${s.roleSummary}`
@@ -1691,7 +1691,7 @@ const DE_SHELL: LocaleShell = {
     live > 0
       ? `${live} offene Stellen für ${role} im Tessin · ${fresh30} kürzlich neu · UST-Median ${year}: CHF ${median.toLocaleString('de-CH')}/Monat im Sektor ${sector}.`
       : `Zurzeit keine offenen Stellen für ${role} im Tessin · UST-Median ${year}: CHF ${median.toLocaleString('de-CH')}/Monat im Sektor ${sector}.`,
-  eyebrow: 'Beruf · Tessin · 2026',
+  eyebrow: 'Beruf · Tessin',
   statTileLiveLabel: 'Offene Stellen',
   statTileSalaryLabel: 'UST-Sektormedian',
   statTileFreshLabel: 'Neu (30 Tage)',
@@ -1725,7 +1725,7 @@ const FR_SHELL: LocaleShell = {
       ? `${liveCount} offres de ${role} au Tessin (${buildMonthYearLabel('fr')}). Médiane OFS du secteur ${year} : CHF ${median.toLocaleString('fr-CH')}/mois brut.`
       : `${role} au Tessin : aucune offre. Médiane OFS du secteur ${year} : CHF ${median.toLocaleString('fr-CH')}/mois brut, pas le salaire du métier.`,
   h1Template: (role) =>
-    `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : guide frontalier 2026`,
+    `${role.charAt(0).toUpperCase()}${role.slice(1)} au Tessin : guide frontalier`,
   ledeTemplate: (s, median, sector, year, jobs) =>
     jobs > 0
       ? `Vous cherchez ${s.descriptor} ? La médiane brute mensuelle standardisée de l’OFS ${year} pour le secteur ${sector} est de CHF ${median.toLocaleString('fr-CH')}. Elle décrit le secteur entier, pas ce métier seul. ${jobs} offres récentes sont répertoriées. ${s.roleSummary}`
@@ -1761,7 +1761,7 @@ const FR_SHELL: LocaleShell = {
     live > 0
       ? `${live} offres de ${role} au Tessin · ${fresh30} récentes · médiane OFS ${year} : CHF ${median.toLocaleString('fr-CH')}/mois dans le secteur ${sector}.`
       : `Aucune offre actuelle de ${role} au Tessin · médiane OFS ${year} : CHF ${median.toLocaleString('fr-CH')}/mois dans le secteur ${sector}.`,
-  eyebrow: 'Métier · Tessin · 2026',
+  eyebrow: 'Métier · Tessin',
   statTileLiveLabel: 'Postes ouverts',
   statTileSalaryLabel: 'Médiane sectorielle OFS',
   statTileFreshLabel: 'Nouveaux (30 j)',

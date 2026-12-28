@@ -221,7 +221,7 @@ const COPY: Record<SalaryStatsLocale, Copy> = {
     cta: 'Calcola il tuo netto frontaliere',
     breadcrumbHome: 'Home',
     breadcrumbCh: 'Svizzera',
-    metaTitle: (c) => `Stipendi Canton ${c} 2026 — mediana e settori (dati BFS)`,
+    metaTitle: (c) => `Stipendi Canton ${c} — mediana e settori (dati BFS)`,
     metaDesc: (c, m, region) =>
       region
         ? `Stipendi nel Canton ${c}: mediana della grande regione ${m}/mese, per settore e posizione. Dati UST LSE 2024.`
@@ -260,7 +260,7 @@ const COPY: Record<SalaryStatsLocale, Copy> = {
     cta: 'Calculate your cross-border net',
     breadcrumbHome: 'Home',
     breadcrumbCh: 'Switzerland',
-    metaTitle: (c) => `Canton ${c} salaries 2026 — median and sectors (BFS data)`,
+    metaTitle: (c) => `Canton ${c} salaries — median and sectors (BFS data)`,
     metaDesc: (c, m, region) =>
       region
         ? `Salaries in Canton ${c}: regional median ${m}/month, by sector and professional position. BFS LSE 2024 data.`
@@ -299,7 +299,7 @@ const COPY: Record<SalaryStatsLocale, Copy> = {
     cta: 'Grenzgänger-Netto berechnen',
     breadcrumbHome: 'Home',
     breadcrumbCh: 'Schweiz',
-    metaTitle: (c) => `Löhne Kanton ${c} 2026 — Median und Branchen (BFS-Daten)`,
+    metaTitle: (c) => `Löhne Kanton ${c} — Median und Branchen (BFS-Daten)`,
     metaDesc: (c, m, region) =>
       region
         ? `Löhne im Kanton ${c}: Median der Grossregion ${m}/Monat, nach Branche und Stellung. BFS-Daten LSE 2024.`
@@ -338,7 +338,7 @@ const COPY: Record<SalaryStatsLocale, Copy> = {
     cta: 'Calculez votre net frontalier',
     breadcrumbHome: 'Accueil',
     breadcrumbCh: 'Suisse',
-    metaTitle: (c) => `Salaires canton ${c} 2026 — médian et secteurs (données OFS)`,
+    metaTitle: (c) => `Salaires canton ${c} — médian et secteurs (données OFS)`,
     metaDesc: (c, m, region) =>
       region
         ? `Salaires dans ${frenchTheCanton(c)} : médiane de la grande région ${m}/mois, par secteur et position. OFS 2024.`
@@ -576,8 +576,8 @@ ${prose}</div>`;
 
   // Budget-aware cascade — same sibling class as salaryProfessionCantonPages.ts
   // / professionCantonLandings.ts (audit:title-length regression #4593):
-  // `metaTitle` carries the "2026 — mediana e settori (dati BFS)" suffix;
-  // falls back to the shorter `h1` template (no year/source clause) when a
+  // `metaTitle` carries the "mediana e settori (dati BFS)" suffix;
+  // falls back to the shorter `h1` template (no source clause) when a
   // longer canton display name would overflow TITLE_MAX_CHARS.
   //
   // The bare `c.h1(cantonName)` fallback used to be the LAST candidate —
@@ -586,10 +586,10 @@ ${prose}</div>`;
   // overflow `metaTitle`. Sibling of the exact bug fixed in
   // employerProfilePagesPlugin.ts (validate-dist run 29794187475, found via
   // check-sibling-patterns.mjs against that fix — CLAUDE.md #6). A trailing
-  // " · 2026" keeps title != h1 by construction (locale-neutral numeric
-  // token, no new translation strings needed) while every Swiss canton name
+  // " · BFS" keeps title != h1 by construction (locale-neutral source tag,
+  // no new translation strings needed) while every Swiss canton name
   // is short enough that this candidate always has budget to spare.
-  const titleCandidates = [c.metaTitle(cantonName), `${c.h1(cantonName)} · 2026`];
+  const titleCandidates = [c.metaTitle(cantonName), `${c.h1(cantonName)} · BFS`];
 
   const html = buildSeoPageHtml({
     locale,
