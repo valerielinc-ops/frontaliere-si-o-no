@@ -14,6 +14,7 @@ import {
   isValidRejectionMemoryEntry,
   REJECTION_MEMORY_SCHEMA_VERSION,
 } from '../lib/event-description-throughput.mjs';
+import { loadEventsDataset } from '../lib/events-utils.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const DATASET_PATHS = [
@@ -75,7 +76,7 @@ function checkDatasets(cache, validByKey) {
   const errors = [];
   for (const filePath of DATASET_PATHS) {
     if (!existsSync(filePath)) continue;
-    const dataset = readJson(filePath);
+    const dataset = filePath === DATASET_PATHS[0] ? loadEventsDataset(filePath) : readJson(filePath);
     for (const event of dataset.events || []) {
       if (event.sourceDescription || event.sourceDescriptionByLocale) {
         errors.push(fail('raw-source-description-in-dataset', { file: path.relative(ROOT, filePath), id: event.id }));
@@ -184,7 +185,7 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  const dataset = existsSync(DATASET_PATHS[0]) ? readJson(DATASET_PATHS[0]) : { events: [] };
+  const dataset = existsSync(DATASET_PATHS[0]) ? loadEventsDataset(DATASET_PATHS[0]) : { events: [] };
   const rewritten = (dataset.events || []).filter((event) => event.description).length;
   console.log(JSON.stringify({ ok: true, datasets: DATASET_PATHS.filter(existsSync).length, events: (dataset.events || []).length, rewritten, cacheEntries: Object.keys(cache.entries || {}).length, rejectionMemoryEntries: Object.keys(cache.rejections || {}).length }));
 }
