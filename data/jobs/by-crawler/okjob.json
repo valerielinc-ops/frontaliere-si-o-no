@@ -434,6 +434,7 @@
       "addressRegion": "TI",
       "addressCountry": "CH",
       "country": "CH",
+      "postalCode": "6850",
       "category": "engineering",
       "contract": "full-time",
       "employmentType": "OTHER",
@@ -462,7 +463,6 @@
         ]
       },
       "firstSeenAt": "2026-12-26T09:03:12.897Z",
-      "needsRetranslation": true,
       "salaryMin": 56000,
       "salaryMax": 82000,
       "salarySource": "estimated",
@@ -476,7 +476,6 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "6850",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:47:31.884Z",

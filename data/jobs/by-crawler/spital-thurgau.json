@@ -12247,7 +12247,7 @@
       "companyDomain": "stgag.ch",
       "title": "Dipl. Pflegefachmann/-frau HF / FH Aufsuchende Dienste ICM und PSÜB",
       "titleByLocale": {
-        "it": "Dipl. Pflegefachmann/-frau HF / FH Aufsuchende Dienste ICM e PSÜB",
+        "it": "Servizi di ricerca ICM e PSÜB",
         "en": "Dipl. Pflegefachmann/-frau HF / FH Searching services ICM and PSÜB",
         "de": "Dipl. Pflegefachmann/-frau HF / FH Aufsuchende Dienste ICM und PSÜB",
         "fr": "Dipl. Pflegefachmann/-frau HF / FH Recherche de services ICM et PSÜB"
@@ -12317,7 +12317,8 @@
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:09:48.677Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "spital-thurgau-90b6022a963e",

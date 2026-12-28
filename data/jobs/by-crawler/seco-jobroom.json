@@ -669,7 +669,6 @@
       "validThrough": "2027-02-23T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -1428,7 +1427,6 @@
       "validThrough": "2027-02-22T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-efz-adecco-bonaduz-01b5de3d"
@@ -5124,7 +5122,6 @@
       "validThrough": "2027-02-22T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "produktionsmechaniker-in-efz-adecco-chur-f247af88"
@@ -7751,7 +7748,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -121562,7 +121558,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "conseiller-ere-clientele-sales-center-banque-cantonale-du-valais-sion-3238771d"
@@ -134467,7 +134462,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-03T09:33:49.647Z",
-      "needsRetranslation": true,
       "salaryMin": 56000,
       "salaryMax": 82000,
       "salarySource": "estimated",
@@ -136489,7 +136483,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "privatkundenberater-in-banque-cantonale-du-valais-visp-a26ae24e"
@@ -151551,7 +151544,7 @@
       },
       "description": "**Introduzione**\n\nPer cliente selezioniamo da subito, TORNITORE CNC\n\n**Responsabilità**\n\nEsegue operazioni diverse su particolari, bussole e magneti\n\nEsegue autocontrolli visivi e dimensionali sui pezzi prodotti\n\nUtilizza strumenti di misura\n\nRiconosce e segnale eventuali difetti\n\nUtilizza correttament ele attrezzature, le macchine e gli strumenti\n\nHa cure della attrezzature\n\nRispetta e applica le norme di sucerezza e comportamentali\n\n**Profilo**\n\nBuona manualità\n\nBuona VIsta\n\nPrecisione\n\nNozioni informatiche di base\n\nConoscenza del disegno tecnico\n\nConoscenza degli strumenti di misura\n\nDisponibilità a lavoro su 2 turni\n\n**Vantaggi**\n\nPossibilità di formazione continua con TempTraning\n\n**Informazioni di Contatto**\n\nPer ulteriori informazioni su questo posto vacante (riferimento: JN -072026-1123159), contatta A020 Lugano al 111111378.\n\n**Chi siamo**\n\nAdecco è leader di mercato per le soluzioni di staffing in Svizzera e nel mondo. Ogni giorno, i nostri team nelle nostre circa 50 sedi in tutta la Svizzera assicurano il miglior incontro tra candidati e clienti in diversi ambiti professionali e settori. Il Adecco Svizzera è una società del Gruppo Adecco, leader a livello globale per Talent Advisory e Solutions. Siamo profondamente convinti di poter far sì che tutti siano in forma per il futuro e impieghiamo più di 3,5 milioni di persone quotidianamente. Reclutiamo, sviluppiamo e creiamo talenti in 60 Paesi, permettendo alle organizzazioni di contribuire a plasmare il futuro del lavoro.",
       "descriptionByLocale": {
-        "de": "**Introduzione**\n\nPer cliente selezioniamo da subito, TORNITORE CNC\n\n**Responsabilità**\n\nEsegue operazioni diverse su particolari, bussole e magneti\n\nEsegue autocontrolli visivi e dimensionali sui pezzi prodotti\n\nUtilizza strumenti di misura\n\nRiconosce e segnale eventuali difetti\n\nUtilizza correttament ele attrezzature, le macchine e gli strumenti\n\nHa cure della attrezzature\n\nRispetta e applica le norme di sucerezza e comportamentali\n\n**Profilo**\n\nBuona manualità\n\nBuona VIsta\n\nPrecisione\n\nNozioni informatiche di base\n\nConoscenza del disegno tecnico\n\nConoscenza degli strumenti di misura\n\nDisponibilità a lavoro su 2 turni\n\n**Vantaggi**\n\nPossibilità di formazione continua con TempTraning\n\n**Informazioni di Contatto**\n\nPer ulteriori informazioni su questo posto vacante (riferimento: JN -072026-1123159), contatta A020 Lugano al 111111378.\n\n**Chi siamo**\n\nAdecco è leader di mercato per le soluzioni di staffing in Svizzera e nel mondo. Ogni giorno, i nostri team nelle nostre circa 50 sedi in tutta la Svizzera assicurano il miglior incontro tra candidati e clienti in diversi ambiti professionali e settori. Il Adecco Svizzera è una società del Gruppo Adecco, leader a livello globale per Talent Advisory e Solutions. Siamo profondamente convinti di poter far sì che tutti siano in forma per il futuro e impieghiamo più di 3,5 milioni di persone quotidianamente. Reclutiamo, sviluppiamo e creiamo talenti in 60 Paesi, permettendo alle organizzazioni di contribuire a plasmare il futuro del lavoro.",
+        "de": "# Einleitungen\n\nFür Kunden, die wir sofort auswählen, CNC TORNITORE\n\n*Verantwortung *\n\nEs führt verschiedene Operationen an Details, Kompassen und Magneten durch\n\nEs führt visuelle und dimensionale Selbstkontrolle an den produzierten Stücken durch\n\nVerwenden Sie Messgeräte\n\nErkennen und Melden von Mängeln\n\nKorrektur und Ausrüstung, Maschinen und Werkzeuge verwenden\n\nEr kümmert sich um die Erde\n\nRespekt und Anwendung der Regeln der Unsicherheit und des Verhaltens\n\n**Profil *\n\nGutes Handbuch\n\nGute Sicht\n\nGenauigkeit\n\nBasisinformationen\n\nTechnisches Zeichenwissen\n\nKenntnisse der Messgeräte\n\nVerfügbarkeit von Arbeiten in 2 Schichten\n\n♪ Vantaggi ♪\n\nMöglichkeit des kontinuierlichen Trainings mit TempTraning\n\n** Kontaktinformationen\n\nFür weitere Informationen über diese freie Stelle (siehe: JN -072026-1123159), kontaktieren Sie A020 Lugano unter 111111378.\n\nWer wir sind ♪\n\nAdecco ist Marktführer für Relaislösungen in der Schweiz und weltweit. Jeden Tag sorgen unsere Teams an unseren rund 50 Standorten in der ganzen Schweiz für das beste Treffen zwischen Kandidaten und Kunden in verschiedenen Berufsbereichen und Branchen. Adecco Schweiz ist ein weltweit führendes Unternehmen für Talent Advisory and Solutions. Wir sind fest davon überzeugt, dass wir alle fit für die Zukunft machen und mehr als 3,5 Millionen mechanische Mitarbeiter ausstatten können. Wir rekrutieren, entwickeln und schaffen Talente in 60 Ländern, so dass Organisationen die Zukunft der Arbeit mitgestalten können.",
         "it": "# Introduzioni #\n\nPer clientela selezioniamo da subito, TORNITORE CNC\n\n*Risponsabilità *\n\nEsegue operazioni diverse su particolari, bussole e magneti\n\nEsegue autocontrolli visivi e dimensionali sui pezzi prodotti\n\nUtilizzare strumenti di misura\n\nRiconosce e segnala eventuali difetti\n\nUtilizza correttoment ele attrezzature, le macchine e gli strumenti\n\nHa cura della Terra\n\nRispetta e applica le norme di sucerezza e comportamentali\n\n**Profilo *\n\nBuona manualità\n\nBuona visione\n\nPrecisione\n\nNozioni informatiche di base\n\nConoscenza del disegno tecnico\n\nConoscenza degli strumenti di misura\n\nDisponibilità di un lavoro su 2 turni\n\n♪Vantaggi ♪\n\nPossibilità di formazione continua con TempTraning\n\n** Informazioni di contatto\n\nPer ulteriori informazioni su questo posto vacante (riferimento: JN -072026-1123159), contatta A020 Lugano al 111111378.\n\n♪Chi siamo ♪\n\nAdecco è leader di mercato per le soluzioni di staffing in Svizzera e nel mondo. Ogni giorno, i nostri team nelle nostre circa 50 sedi in tutta la Svizzera assicurano il miglior incontro tra candidati e clienti in diversi ambiti professionali e settori. Il Adecco Svizzera è una società del Gruppo Adecco, leader a livello globale per Talent Advisory e Solutions. Siamo profondamente convinti di poter far sì che tutti siano in forma per il futuro e attrezzatureamo più di 3,5 milioni di persone meccaniche. Reclutiamo, sviluppiamo e creiamo talenti in 60 Paesi, permettendo alle organizzazioni di contribuire a plasmare il futuro del lavoro.",
         "en": "**Introductions**\n\nPer cliente selezioniamo da subito, TORNITORE CNC\n\n**Responsibility * *\n\nEsegue operazioni diverse su particolari, bussole e magneti\n\nEsegue autocontrolli visivi e dimensionali sui pezzi prodotti\n\nUtilizza strumenti di misura\n\nRiconosce e segnale eventuali difetti\n\nUtilizza correttament ele attrezzature, le macchine e gli strumenti\n\nHa cure della attrezzature\n\nRispetta e applica le norme di sucerezza e comportamentali\n\n**Profilo * *\n\nBuona manualità\n\nBuona VIsta\n\nPrecisions\n\nNozioni informatiche di base\n\nConoscenza del disegno tecnico\n\nConoscenza degli strumenti di misura\n\nDisponibilità a lavoro su 2 turni\n\n**Vantaggi * *\n\nPossibilità di formazione continua con TempTraning\n\n**Informazioni di Contatto * *\n\nPer ulteriori informazioni su questo posto vacante (riferimento: JN -072026-1123159), contatta A020 Lugano al 111111378.\n\n**Chi siamo**\n\nAdecco è leader di mercato per le soluzioni di staffing in Svizzera e nel mondo. Ogni giorno, i nostri team nelle nostre circa 50 sedi in tutta la Svizzera assicurano il miglior incontro tra candidati e clienti in diversi ambiti professionali e settori. Il Adecco Svizzera è una società del Gruppo Adecco, leader a livello global per Talent Advisory e Solutions. Siamo profondamente convinti di poter far sì che tutti siano in forma per il futuro e impieghiamo più di 3,5 milioni di persone quotidianamente. Reclutiamo, sviluppiamo e creiamo talenti in 60 Paesi, permettendo alle organizzazioni di contribuire a plasmare il futuro del lavoro.",
         "fr": "Introductions\n\nPar cliente selezionimo da subito, TORNITORE CNC\n\nResponsabilité * *\n\nEsegue opérazioni divers su particolari, bussole e magnéti\n\nEsegue autocontrolli visivi e dimensionali sui pezzi prodotti\n\nUtilizza strumenti di misura\n\nRiconosce e segnale eventali difetti\n\nUtilizza correttement ele astrezzature, le macchine e gli strumenti\n\nHa guérir della attreszature\n\nRispetta e applica le standard di sucerezza e comportamentali\n\nProfilo * *\n\nBuona manualità\n\nBuona VISTA\n\nPrécisions\n\nNozioni informache di base\n\nConoscenza del disegno tecnico\n\nConoscenza degli strumenti di misura\n\nDisponibilité a lavoro su 2 tourni\n\nVantaggi * *\n\nPossibilità di formazione continua con TempTraning\n\nInformazioni di Contatto * *\n\nPar ulteriori informazioni su questo posto vacante (riferimento: JN -072026-1123159), contatta A020 Lugano al 111111378.\n\nChi siamo\n\nAdecco è leader di mercato per le soluzioni di personnel in Svizzera e nel mondo. Ogni giorno, i nostri team nelle nostre circa 50 sedi in tutta la Svizzera assicurano il miglior incontro tra candidati e clienti in diversi ambiti professionali e settori. Il Adecco Svizzera è una società del Gruppo Adecco, leader d'un livello global par Talent Advisory e Solutions. Siamo profondamente convinti di poter far sì che tutti siano in forma per il futuro e impieghiamo più di 3,5 milioni di persone quotidianamente. Reclutiamo, sviluppiamo e creiamo talenti dans 60 Paesi, permettendo alle organizzazioni di contribuire a plasmare il futuro del lavoro."
@@ -151598,7 +151591,6 @@
         ]
       },
       "firstSeenAt": "2026-11-22T09:35:49.086Z",
-      "needsRetranslation": true,
       "salaryMin": 49500,
       "salaryMax": 74500,
       "salarySource": "estimated",

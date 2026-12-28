@@ -1,111 +1,5 @@
 [
   {
-    "timestamp": "2026-12-03T08:57:18.692Z",
-    "label": "before",
-    "total": 36179,
-    "needsRetranslation": 2436,
-    "suppressed": 93,
-    "incomplete": 2571,
-    "complete": 33608,
-    "slotsPresent": 33608,
-    "flaggedAmongSlotsPresent": 8,
-    "verifiedTranslated": 33600,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 36147,
-    "languageVerified": 34560,
-    "missingByLocale": {
-      "it": 652,
-      "en": 455,
-      "de": 11,
-      "fr": 481
-    },
-    "queueAge": {
-      "count": 2436,
-      "withTimestamp": 2436,
-      "oldestAgeDays": 233.9,
-      "p50AgeDays": 27.5,
-      "p90AgeDays": 151.9,
-      "buckets": {
-        "0-1d": 133,
-        "1-2d": 0,
-        "2-7d": 210,
-        "0-7d": 343,
-        "7-30d": 924,
-        "30-90d": 583,
-        "90-180d": 507,
-        "180d+": 79
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": null,
-    "genderFormRepair": {
-      "measured": false,
-      "status": "cohort-captured",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 868,
-      "sampled": 120,
-      "processed": 0,
-      "residual": 0,
-      "residualRate": null
-    },
-    "publicationHold": {
-      "held": 136,
-      "byCrawler": {
-        "seco-jobroom": 136
-      }
-    },
-    "predicateVersion": "0d5aa44b3bb25f52",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 4,
-      "complete": 4
-    },
-    "topPending": [
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 507
-      },
-      {
-        "company": "Le Régent International School SA",
-        "pending": 195
-      },
-      {
-        "company": "TRAVECO Transporte AG",
-        "pending": 174
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 95
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 93
-      },
-      {
-        "company": "Medbase",
-        "pending": 88
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 54
-      },
-      {
-        "company": "PwC Switzerland",
-        "pending": 46
-      },
-      {
-        "company": "Société coopérative Migros Vaud",
-        "pending": 43
-      },
-      {
-        "company": "Stadt Zürich",
-        "pending": 40
-      }
-    ]
-  },
-  {
     "timestamp": "2026-12-03T11:27:31.972Z",
     "label": "after",
     "total": 36670,
@@ -28903,5 +28797,112 @@
         }
       }
     }
+  },
+  {
+    "timestamp": "2026-12-28T08:03:58.196Z",
+    "label": "before",
+    "total": 35592,
+    "needsRetranslation": 1331,
+    "suppressed": 131,
+    "incomplete": 1379,
+    "complete": 34213,
+    "slotsPresent": 34213,
+    "flaggedAmongSlotsPresent": 47,
+    "verifiedTranslated": 34166,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 35557,
+    "languageVerified": 34513,
+    "missingByLocale": {
+      "it": 291,
+      "en": 300,
+      "de": 33,
+      "fr": 290
+    },
+    "queueAge": {
+      "count": 1331,
+      "withTimestamp": 1331,
+      "oldestAgeDays": 258.9,
+      "p50AgeDays": 30.4,
+      "p90AgeDays": 149.3,
+      "buckets": {
+        "0-1d": 52,
+        "1-2d": 10,
+        "2-7d": 299,
+        "0-7d": 361,
+        "7-30d": 303,
+        "30-90d": 301,
+        "90-180d": 307,
+        "180d+": 59
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": null,
+    "genderFormRepair": {
+      "measured": false,
+      "status": "cohort-captured",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 350,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null
+    },
+    "publicationHold": {
+      "held": 83,
+      "byCrawler": {
+        "ch": 2,
+        "seco-jobroom": 81
+      }
+    },
+    "predicateVersion": "3245628fb0ec33fd",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 142,
+      "complete": 134
+    },
+    "topPending": [
+      {
+        "company": "Chrampfcheibe Dommen Nadig AG",
+        "pending": 124
+      },
+      {
+        "company": "Collardi",
+        "pending": 107
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 93
+      },
+      {
+        "company": "LANDI Zola AG",
+        "pending": 72
+      },
+      {
+        "company": "Société coopérative Migros Genève",
+        "pending": 49
+      },
+      {
+        "company": "Spital Lachen",
+        "pending": 31
+      },
+      {
+        "company": "McDonald's Switzerland",
+        "pending": 26
+      },
+      {
+        "company": "fachkraft.ch GmbH",
+        "pending": 25
+      },
+      {
+        "company": "Stadt Zürich",
+        "pending": 25
+      },
+      {
+        "company": "yellowshark AG",
+        "pending": 25
+      }
+    ]
   }
 ]
