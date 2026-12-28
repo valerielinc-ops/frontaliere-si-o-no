@@ -1970,6 +1970,37 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=6144
         run: node scripts/ci/prune-locale-shard.mjs dist
 
+      # Exact bytes for the noindex cross-locale copies in this build's owned
+      # dist. Publisher rewrites and transport happen later.
+      - name: Attest cross-locale job HTML in the locale dist
+        id: cross-locale-html-evidence
+        if: vars.INCREMENTAL_MANIFEST == '1'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          EVIDENCE_LOCALE: ${{ matrix.locale }}
+          SOURCE_RUN_ID: ${{ github.run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ github.run_attempt }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -o pipefail
+          node scripts/ci/cross-locale-html-evidence.mjs capture \
+            --dist dist --manifest ".cache/incremental-manifest/$EVIDENCE_LOCALE.jsonl" \
+            --active-dataset data/jobs.json --expired-dataset data/expired-jobs.json \
+            --locale "$EVIDENCE_LOCALE" --run-id "$SOURCE_RUN_ID" \
+            --run-attempt "$SOURCE_RUN_ATTEMPT" --source-sha "$SOURCE_SHA" \
+            --out "$RUNNER_TEMP/cross-locale-html/$EVIDENCE_LOCALE.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload cross-locale job HTML evidence
+        if: steps.cross-locale-html-evidence.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: cross-locale-html-${{ matrix.locale }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cross-locale-html/${{ matrix.locale }}.json
+          retention-days: 14
+          if-no-files-found: error
+
       # Run artifact checks after removing other locales. The dotfile audit
       # still runs in every owner leg; non-IT JobPosting schema is also checked
       # after finalization by deploy-publish before any shard push.
