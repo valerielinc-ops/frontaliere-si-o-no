@@ -43,7 +43,7 @@ import { sanitizeSitemapHreflangReciprocity } from '../build-plugins/sitemapAlia
 import { countHtmlBodyWords, MIN_INDEXABLE_WORDS } from '../build-plugins/constants';
 import { stableTitleToken } from '../build-plugins/shared/titleSuffix';
 import { buildEventFactIndex, eventFacts } from '../build-plugins/shared/eventFacts';
-import { buildMinimalRewriteDescriptions } from '../scripts/lib/event-description-fallback.mjs';
+import { buildSwissStopIndex } from '../build-plugins/shared/eventArrival';
 import { parsePath } from '../services/router';
 import { AD_SLOTS } from '../services/adsenseSlots';
 import { withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';
@@ -2881,6 +2881,26 @@ describe('E5 event detail facts', () => {
     expect(page.html).toContain('data-event-facts');
     expect(page.html).toContain('Synthetic Hall, Via Example 3, 6900 Lugano');
     expect(JSON.stringify(schema)).not.toContain('La registrazione descrive un evento');
+  });
+
+  it('tells how to get there among the practical information, only when the stops are given', () => {
+    const event = { ...EVENT, id: 'e6:arrival', geo: { lat: 46.0028, lng: 8.9465 }, address: { street: 'Via Example 3', locality: 'Lugano' } };
+    const render = (swissStops?: ReturnType<typeof buildSwissStopIndex>) => renderEventDetailPage({
+      locale: 'it',
+      event: event as never,
+      swissStops,
+      comune: 'Lugano',
+      eventSlug: 'synthetic-arrival',
+      sameComuneEvents: [event as never],
+      dateStamp: '2026-12-28',
+      distDir,
+      detailHref: (() => null) as never,
+    }).html;
+    const practical = render(buildSwissStopIndex([['Lugano, Prova', 46.0037, 8.9465]])).split('Informazioni pratiche</h2>')[1].split('</section>')[0];
+
+    expect(practical).toContain('Fermata più vicina: Lugano, Prova, a circa 100 metri');
+    expect(practical).toContain('Valico più vicino fra quelli che seguiamo:');
+    expect(render()).not.toContain('Fermata più vicina');
   });
 
   it('keeps a page indexable when its fact section has only two supported facts', () => {
