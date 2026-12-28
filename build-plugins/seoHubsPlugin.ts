@@ -38,6 +38,7 @@ import { buildSeoPageHtml, renderLocaleVariantNavHtml } from './shared/seoPageSh
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../packages/articles/engine/shared/paginationNoindexMarker.mjs';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { jobBoardHeadTags } from './jobBoardGpt';
+import { getActiveJobCountsByLocale } from './jobBoardSeo';
 import {
   ARTICLES_PAGE_SIZE,
   COMPANIES_PAGE_SIZE,
@@ -129,25 +130,25 @@ const SECTION_LABEL: Record<HubLocale, { jobBoard: string; companies: string; ar
 
 const HUB_TITLES: Record<HubLocale, { jobs: string; sectors: string; companies: string; articles: string }> = {
   it: {
-    jobs: 'Tutti gli annunci di lavoro',
+    jobs: 'Archivio delle offerte di lavoro',
     sectors: 'Tutti i settori professionali',
     companies: 'Tutte le aziende che assumono',
     articles: 'Tutti gli articoli per frontalieri',
   },
   en: {
-    jobs: 'All cross-border job listings',
+    jobs: 'Cross-border job listings archive',
     sectors: 'All professional sectors',
     companies: 'All hiring companies',
     articles: 'All cross-border worker articles',
   },
   de: {
-    jobs: 'Alle Stellenangebote',
+    jobs: 'Archiv der Stellenangebote',
     sectors: 'Alle Branchen',
     companies: 'Alle einstellenden Firmen',
     articles: 'Alle Grenzgänger-Artikel',
   },
   fr: {
-    jobs: 'Toutes les offres d’emploi',
+    jobs: 'Archives des offres d’emploi',
     sectors: 'Tous les secteurs',
     companies: 'Toutes les entreprises qui recrutent',
     articles: 'Tous les articles pour frontaliers',
@@ -293,6 +294,24 @@ function jobsActiveLabel(locale: HubLocale, n: number): string {
   }[locale];
 }
 
+function jobArchiveSummary(locale: HubLocale, activeJobs: number, archivePages: number): string {
+  const pages = archivePages.toLocaleString(locale);
+  const archiveSize = {
+    it: archivePages === 1 ? '1 pagina in archivio' : `${pages} pagine in archivio`,
+    en: archivePages === 1 ? '1 archive page' : `${pages} archive pages`,
+    de: archivePages === 1 ? '1 Archivseite' : `${pages} Archivseiten`,
+    fr: archivePages === 1 ? '1 page d’archives' : `${pages} pages d’archives`,
+  }[locale];
+  // The job-board loader also returns zero when the active inventory is unavailable.
+  const activeCount = activeJobs > 0 ? jobsActiveLabel(locale, activeJobs) : {
+    it: 'Conteggio delle offerte attive non disponibile',
+    en: 'Active listing count unavailable',
+    de: 'Anzahl aktiver Stellen nicht verfügbar',
+    fr: 'Nombre d’offres actives indisponible',
+  }[locale];
+  return `${activeCount} · ${archiveSize}`;
+}
+
 /**
  * Narrative H1 distinct from <title> (Semrush W3, Issue 105). Keeps the
  * count + section context user-facing, while the title is keyword-first.
@@ -301,25 +320,25 @@ type HubKeyName = 'jobs' | 'sectors' | 'companies' | 'articles';
 function buildHubH1(locale: HubLocale, hubKey: HubKeyName, count: number, page: number): string {
   const TEMPLATES: Record<HubLocale, Record<HubKeyName, (n: number) => string>> = {
     it: {
-      jobs: (n) => `${n.toLocaleString('it-IT')} annunci di lavoro per frontalieri`,
+      jobs: () => 'Archivio degli annunci: attivi e scaduti',
       sectors: () => `Settori professionali con offerte di lavoro attive`,
       companies: (n) => `${n.toLocaleString('it-IT')} datori di lavoro in Ticino e Svizzera`,
       articles: (n) => `${n.toLocaleString('it-IT')} guide e approfondimenti per frontalieri`,
     },
     en: {
-      jobs: (n) => `${n.toLocaleString('en-US')} cross-border job openings`,
+      jobs: () => 'Job listings archive: active and expired',
       sectors: () => `Professional sectors with active openings`,
       companies: (n) => `${n.toLocaleString('en-US')} employers hiring in Ticino and Switzerland`,
       articles: (n) => `${n.toLocaleString('en-US')} guides and insights for cross-border workers`,
     },
     de: {
-      jobs: (n) => `${n.toLocaleString('de-DE')} Stellenangebote für Grenzgänger`,
+      jobs: () => 'Stellenarchiv: aktive und abgelaufene Anzeigen',
       sectors: () => `Branchen mit aktiven Stellenangeboten`,
       companies: (n) => `${n.toLocaleString('de-DE')} Arbeitgeber im Tessin und in der Schweiz`,
       articles: (n) => `${n.toLocaleString('de-DE')} Ratgeber und Hintergründe für Grenzgänger`,
     },
     fr: {
-      jobs: (n) => `${n.toLocaleString('fr-FR')} offres d’emploi pour frontaliers`,
+      jobs: () => 'Archives des offres : actives et expirées',
       sectors: () => `Secteurs professionnels avec offres actives`,
       companies: (n) => `${n.toLocaleString('fr-FR')} employeurs au Tessin et en Suisse`,
       articles: (n) => `${n.toLocaleString('fr-FR')} guides et analyses pour frontaliers`,
@@ -439,7 +458,7 @@ function buildHubFooterHtml(locale: HubLocale, hubKey: HubKeyName): string {
     it: {
       jobs: [
         `Perché questo indice esiste e a chi serve. La pagina alfabetica delle offerte è il backbone navigazionale del job-board: i frontalieri trovano subito un ruolo specifico (es. "tornitore CNC", "infermiere SACD"), i motori di ricerca crawlano in profondità l'archivio senza dipendere da JavaScript e gli aggregatori di feed fiscali hanno un punto stabile da cui costruire alert. Il flusso ottimale per chi cerca lavoro come frontaliere è: aprire la pagina del ruolo specifico → leggere mansionario, sede e tipologia contrattuale → confrontare il lordo dichiarato con il netto stimato dal <a class="s-IjpSYt" href="${calcPath}">calcolatore stipendio</a> (Permesso G, ritenuta cantonale, contributi sociali) → considerare i costi del pendolarismo prima di decidere.`,
-        `Aggiornamenti e segnalazioni. L'archivio si aggiorna ogni giorno: il crawler estrae nuove offerte dai 40+ ATS aziendali integrati e dalle API ufficiali (Job-Room, concorsi.ti.ch, fonti cantonali), passa la deduplicazione cross-source e pubblica le nuove offerte sulla pagina indice. Le offerte scadute sono rimosse e l'indice rimane piatto: nessuna paginazione fantasma, nessun link rotto. Se trovi un'offerta sbagliata, scaduta o mal classificata segnalacela dalla home: lo correggiamo nel ciclo successivo.`,
+        `Aggiornamenti e segnalazioni. L'archivio si aggiorna ogni giorno: il crawler estrae nuove offerte dai 40+ ATS aziendali integrati e dalle API ufficiali (Job-Room, concorsi.ti.ch, fonti cantonali), passa la deduplicazione cross-source e pubblica le nuove offerte sulla pagina indice. Le offerte scadute restano consultabili nell’archivio. I collegamenti di navigazione seguono le pagine pubblicate. Se trovi un'offerta sbagliata, scaduta o mal classificata segnalacela dalla home: lo correggiamo nel ciclo successivo.`,
       ],
       sectors: [
         `Perché l'indice settoriale è il punto di partenza giusto. Per chi cerca lavoro come frontaliere il "filtro per settore" è quasi sempre più utile del filtro per parola chiave: la stessa mansione viene pubblicata con sinonimi diversi (es. "infermiere", "OSS", "personale sanitario") e il classifier testuale che alimenta queste pagine raccoglie tutte le varianti sotto una stessa categoria. Aprire la pagina settoriale dà una panoramica della concorrenza tra datori di lavoro nello stesso ramo, una mediana salariale di riferimento e l'elenco delle aziende che assumono di più — tre informazioni che la sola lista alfabetica delle offerte non offre. Il <a class="s-IjpSYt" href="${calcPath}">simulatore stipendio</a> traduce il lordo settoriale in netto reale.`,
@@ -457,7 +476,7 @@ function buildHubFooterHtml(locale: HubLocale, hubKey: HubKeyName): string {
     en: {
       jobs: [
         `Why this index exists and who it serves. The alphabetical openings page is the navigational backbone of the job board: cross-border workers find a specific role straight away (e.g. "CNC operator", "home-care nurse"), search engines crawl the archive deeply without depending on JavaScript and feed aggregators get a stable anchor for alert pipelines. The optimal flow when looking for a job as a frontaliere is: open the specific role's page → read the description, location and contract type → compare the gross figure with the net estimated by the <a class="s-IjpSYt" href="${calcPath}">salary calculator</a> (G permit, cantonal withholding, social charges) → factor in commute costs before deciding.`,
-        `Updates and reporting. The archive is updated every day: the crawler pulls new openings from the 40+ integrated company ATS and official APIs (Job-Room, concorsi.ti.ch, cantonal sources), runs cross-source deduplication and publishes them on the index. Expired openings are removed and the index stays flat: no phantom pagination, no broken links. If you find a wrong, expired or mis-classified listing report it from the homepage: we fix it in the next cycle.`,
+        `Updates and reporting. The archive is updated every day: the crawler pulls new openings from the 40+ integrated company ATS and official APIs (Job-Room, concorsi.ti.ch, cantonal sources), runs cross-source deduplication and publishes them on the index. Expired listings remain available in the archive. The navigation links follow the published pages. If you find a wrong, expired or mis-classified listing report it from the homepage: we fix it in the next cycle.`,
       ],
       sectors: [
         `Why the sector index is the right starting point. For job seekers crossing the border, the "filter by sector" is almost always more useful than the keyword filter: the same role gets posted with different synonyms (e.g. "nurse", "healthcare assistant", "OSS") and the text classifier feeding these pages collects every variant under the same category. The sector page gives a snapshot of competing employers in the same branch, a reference salary median and the list of biggest hirers — three pieces of information that an alphabetical openings list simply can't give you. The <a class="s-IjpSYt" href="${calcPath}">salary simulator</a> turns the sector gross into a real net.`,
@@ -475,7 +494,7 @@ function buildHubFooterHtml(locale: HubLocale, hubKey: HubKeyName): string {
     de: {
       jobs: [
         `Warum dieser Index existiert und wem er dient. Die alphabetische Stellenseite ist das navigatorische Rückgrat des Job-Boards: Grenzgänger finden sofort eine bestimmte Rolle (z. B. "CNC-Dreher", "Pflegefachperson Spitex"), Suchmaschinen können das Archiv ohne JavaScript-Abhängigkeit tief crawlen und Feed-Aggregatoren haben einen stabilen Anker für Alert-Pipelines. Der optimale Ablauf für die Stellensuche als Grenzgänger ist: Seite der spezifischen Rolle öffnen → Stellenbeschreibung, Arbeitsort und Vertragsart lesen → das Brutto mit dem geschätzten Netto im <a class="s-IjpSYt" href="${calcPath}">Lohnrechner</a> (G-Bewilligung, kantonale Quellensteuer, Sozialabgaben) vergleichen → die Pendelkosten vor der Entscheidung berücksichtigen.`,
-        `Aktualisierungen und Meldungen. Das Archiv wird täglich aktualisiert: Der Crawler holt neue Stellen aus den 40+ integrierten Unternehmens-ATS und offiziellen APIs (Job-Room, concorsi.ti.ch, kantonale Quellen), führt eine quellenübergreifende Deduplikation durch und veröffentlicht sie auf der Indexseite. Abgelaufene Stellen werden entfernt, der Index bleibt flach: keine Phantom-Paginierung, keine toten Links. Wenn Sie eine falsche, abgelaufene oder falsch klassifizierte Stelle finden, melden Sie sie über die Startseite: wir korrigieren sie im nächsten Zyklus.`,
+        `Aktualisierungen und Meldungen. Das Archiv wird täglich aktualisiert: Der Crawler holt neue Stellen aus den 40+ integrierten Unternehmens-ATS und offiziellen APIs (Job-Room, concorsi.ti.ch, kantonale Quellen), führt eine quellenübergreifende Deduplikation durch und veröffentlicht sie auf der Indexseite. Abgelaufene Anzeigen bleiben im Archiv verfügbar. Die Navigation verweist auf die veröffentlichten Seiten. Wenn Sie eine falsche, abgelaufene oder falsch klassifizierte Stelle finden, melden Sie sie über die Startseite: wir korrigieren sie im nächsten Zyklus.`,
       ],
       sectors: [
         `Warum der Branchenindex der richtige Ausgangspunkt ist. Für die grenzüberschreitende Stellensuche ist der Branchenfilter fast immer nützlicher als der Stichwortfilter: dieselbe Rolle wird mit verschiedenen Synonymen ausgeschrieben (z. B. "Pflegefachperson", "Fachangestellte Gesundheit", "OSS") und der Textklassifikator, der diese Seiten speist, erfasst alle Varianten in derselben Kategorie. Die Branchenseite zeigt eine Momentaufnahme der konkurrierenden Arbeitgeber im selben Bereich, einen Referenz-Lohnmedian und die Top-Arbeitgeber — drei Informationen, die eine alphabetische Stellenliste nicht bieten kann. Der <a class="s-IjpSYt" href="${calcPath}">Lohnsimulator</a> wandelt den Branchenbrutto in reales Netto um.`,
@@ -493,7 +512,7 @@ function buildHubFooterHtml(locale: HubLocale, hubKey: HubKeyName): string {
     fr: {
       jobs: [
         `Pourquoi cet index existe et à qui il sert. La page alphabétique des offres est l'épine dorsale de la navigation du tableau d'offres : les frontaliers trouvent immédiatement un poste précis (ex. "tourneur CNC", "infirmier à domicile"), les moteurs de recherche peuvent crawler l'archive en profondeur sans dépendre de JavaScript et les agrégateurs de flux disposent d'un point d'ancrage stable pour leurs pipelines d'alertes. Le flux optimal pour la recherche d'emploi en tant que frontalier est : ouvrir la page du poste précis → lire le descriptif, le lieu et le type de contrat → comparer le brut affiché au net estimé par le <a class="s-IjpSYt" href="${calcPath}">simulateur de salaire</a> (permis G, retenue cantonale, charges sociales) → tenir compte des coûts du trajet avant de décider.`,
-        `Mises à jour et signalements. L'archive se met à jour chaque jour : le crawler récupère les nouvelles offres des 40+ ATS d'entreprise intégrés et des API officielles (Job-Room, concorsi.ti.ch, sources cantonales), passe la déduplication multi-sources et les publie sur la page d'index. Les offres expirées sont retirées et l'index reste plat : pas de pagination fantôme, pas de liens cassés. Si vous trouvez une offre erronée, expirée ou mal classée, signalez-la depuis la page d'accueil : nous la corrigeons dans le cycle suivant.`,
+        `Mises à jour et signalements. L'archive se met à jour chaque jour : le crawler récupère les nouvelles offres des 40+ ATS d'entreprise intégrés et des API officielles (Job-Room, concorsi.ti.ch, sources cantonales), passe la déduplication multi-sources et les publie sur la page d'index. Les offres expirées restent consultables dans les archives. La navigation renvoie vers les pages publiées. Si vous trouvez une offre erronée, expirée ou mal classée, signalez-la depuis la page d'accueil : nous la corrigeons dans le cycle suivant.`,
       ],
       sectors: [
         `Pourquoi l'index sectoriel est le bon point de départ. Pour la recherche d'emploi côté frontalier, le filtre par secteur est presque toujours plus utile que le filtre par mot-clé : le même poste est publié avec différents synonymes (ex. "infirmier", "aide-soignant", "OSS") et le classifieur textuel qui alimente ces pages regroupe toutes les variantes sous la même catégorie. La page sectorielle donne un instantané des employeurs en concurrence dans la même branche, une médiane salariale de référence et la liste des plus gros recruteurs — trois informations que la liste alphabétique des offres ne peut pas fournir. Le <a class="s-IjpSYt" href="${calcPath}">simulateur de salaire</a> traduit le brut sectoriel en net réel.`,
@@ -1214,6 +1233,7 @@ interface BuildHtmlArgs {
     excerpt?: string;
   }>;
   totalItems: number;
+  activeJobs?: number;
   hasSpaBundle: boolean;
   entryJs: string;
   entryCss: string;
@@ -1277,6 +1297,9 @@ function buildHtml(args: BuildHtmlArgs): string {
   // the realized reduction is a fraction of 110 MB, measured post-merge via
   // measure-deploy-delta, not pre-merge.
   const displayCount = page === 1 ? totalItems : pageItems.length;
+  const headerCount = args.activeJobs !== undefined && page === 1
+    ? jobArchiveSummary(locale, args.activeJobs, totalPages)
+    : countLabel(locale, displayCount);
   const title = sectionOverride ? sectionOverride.title : HUB_TITLES[locale][hubKey];
   const description = sectionOverride ? sectionOverride.description : HUB_DESCRIPTIONS[locale][hubKey];
   // Title ≤60 char (Semrush W2): drop "| Frontaliere Ticino" suffix when adding it
@@ -1486,7 +1509,7 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
       <header class="s-S1RSUf">
         <h1 class="s-e3gkVi">${esc(sectionOverride ? (page > 1 ? `${sectionOverride.h1} — ${pageLabel(locale, page)}` : sectionOverride.h1) : buildHubH1(locale, hubKey, displayCount, page))}</h1>
         <p class="s-OPPwy-">${esc(description)}</p>
-        <p class="s-Sn0UIv">${esc(countLabel(locale, displayCount))}</p>
+        <p class="s-Sn0UIv">${esc(headerCount)}</p>
       </header>
       ${statTilesHtml}
       ${ctaHtmlGlobal}
@@ -3074,6 +3097,8 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
     cantonEmployerCounts,
   } = readJobsData(fs, np, rootDir);
   const currentJobCantons = buildCurrentJobCantonIndex(cantonJobs);
+  // The archive spans cantons; use the same nationwide active inventory as the job board.
+  const activeJobsByLocale = getActiveJobCountsByLocale(rootDir);
   const crawledLogos = readCrawledCompanyLogos(fs, np, rootDir);
   const autoSectorInventory = readAutoSectorHubInventory(rootDir);
 
@@ -3096,15 +3121,28 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
 
     if (hubKey === 'jobs') {
       pageSize = JOBS_PAGE_SIZE;
-      // Use IT canonical slug list as master across all locales so totalPages
-      // is identical per locale — keeps hreflang alternates consistent. When a
-      // locale-specific translated path is missing, fall back to the IT canonical
-      // path (item is still browseable; user lands on the IT detail).
-      for (const { slug, href } of emittedJobArchiveItems(
+      const archiveItems = emittedJobArchiveItems(
         fs, np, distDir, jobSlugs, jobPerLocale, locale, INSPECT_FOREIGN_JOB_LOCALES, currentJobCantons,
-      )) {
-        items.push({ href, label: humanizeSlug(slug) });
+      );
+      const unnamedItems: typeof items = [];
+      const unnamedLabel = {
+        it: 'Annuncio senza titolo',
+        en: 'Untitled job listing',
+        de: 'Stellenanzeige ohne Titel',
+        fr: 'Offre sans titre',
+      }[locale];
+      // Canonical slugs arrive sorted. Partition stably before creating pages.
+      // Translated archives publish one page: preserve the links on that page.
+      const publishedItems = locale === 'it' ? archiveItems : archiveItems.slice(0, pageSize);
+      for (const { slug, href } of publishedItems) {
+        const label = sanitizeJobTitleForDisplay(humanizeSlug(slug));
+        if (/\p{L}/u.test(label)) {
+          items.push({ href, label });
+        } else {
+          unnamedItems.push({ href, label: unnamedLabel });
+        }
       }
+      items = items.concat(unnamedItems);
     } else if (hubKey === 'sectors') {
       const sectionRoot = legacyTiSectionRoot(locale);
       // Sectors with a curated static hub get the canonical URL; the rest fall
@@ -3177,6 +3215,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
       const html = buildHtml({
         locale, hubKey, basePath, page, totalPages: renderTotalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
+        activeJobs: hubKey === 'jobs' ? activeJobsByLocale[locale] : undefined,
       });
       const canonicalPath = paginatedPath(basePath, page);
       writeFile(canonicalPath, html);

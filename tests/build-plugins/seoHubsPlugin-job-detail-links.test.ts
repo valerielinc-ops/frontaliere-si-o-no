@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { buildCantonArchiveJobHref, emitSeoHubs } from '../../build-plugins/seoHubsPlugin';
-import { HUB_LOCALES, HUB_SLUGS, hubSlugFor } from '../../build-plugins/seoHubsData';
-import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
+import { HUB_LOCALES, HUB_SLUGS, JOBS_PAGE_SIZE, hubSlugFor } from '../../build-plugins/seoHubsData';
+import { KNOWN_SLUGS_LEGACY_FILE, writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
 
 describe('SEO job archive detail links', () => {
   let rootDir = '';
@@ -39,6 +39,90 @@ describe('SEO job archive detail links', () => {
       '/it/calcola-stipendio/',
       'fallback-slug',
     )).toBe('/cerca-lavoro-zurigo/fallback-slug/');
+  });
+
+  it('reports live jobs separately from published pages and preserves detail links when moving unnamed jobs', () => {
+    rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-hub-job-archive-'));
+    const distDir = path.join(rootDir, 'dist');
+    fs.mkdirSync(path.join(rootDir, 'data'), { recursive: true });
+    fs.mkdirSync(path.join(rootDir, 'services'), { recursive: true });
+    fs.writeFileSync(path.join(rootDir, 'services/jobDataNormalization.ts'), 'export const CRAWLED_COMPANY_LOGOS = {};');
+
+    const namedSlugs = Array.from({ length: JOBS_PAGE_SIZE }, (_, index) => `role-${String(index).padStart(3, '0')}`);
+    const slugs = ['0-0-0-0', '1', ...namedSlugs];
+    const detailPath = (locale: typeof HUB_LOCALES[number], slug: string) =>
+      HUB_SLUGS[locale].jobsAll.replace(/[^/]+\/$/, `${slug}/`);
+    const registry = slugs.map((slug) => {
+      const translations = HUB_LOCALES.map((locale) => {
+        const href = detailPath(locale, slug);
+        const detailFile = path.join(distDir, href.slice(1), 'index.html');
+        fs.mkdirSync(path.dirname(detailFile), { recursive: true });
+        fs.writeFileSync(detailFile, '<!doctype html>');
+        return [locale, href];
+      });
+      return [slug, Object.fromEntries(translations)] as const;
+    });
+
+    const jobsFile = path.join(rootDir, 'data/jobs.json');
+    const activeJobs = [
+      { id: 'role-000', title: 'Ruolo Ticino', company: 'Esempio SA', canton: 'TI' },
+      { id: 'role-001', title: 'Ruolo Zurigo', company: 'Esempio AG', canton: 'ZH' },
+    ];
+    fs.writeFileSync(jobsFile, JSON.stringify([
+      ...activeJobs,
+      activeJobs[0],
+      { id: 'role-002', title: 'Ruolo scaduto', company: 'Esempio SA', canton: 'TI', expired: true },
+    ]));
+
+    const emit = (entries: typeof registry) => {
+      // Write the legacy input directly because the sharded writer sorts keys.
+      fs.writeFileSync(path.join(rootDir, KNOWN_SLUGS_LEGACY_FILE), JSON.stringify(Object.fromEntries(entries)));
+      const pages = new Map<string, string>();
+      emitSeoHubs({
+        rootDir, distDir, fs, np: path, entryJs: '', entryCss: '', hasSpaBundle: false,
+        qw: (file, html) => { pages.set(path.relative(distDir, file), html); },
+      });
+      return pages;
+    };
+    const archiveHtml = (pages: Map<string, string>, archivePath: string) =>
+      pages.get(path.join(archivePath.slice(1), 'index.html'));
+    const detailLinks = (html: string) =>
+      [...html.matchAll(/<a class="s-7DS5hj" href="([^"]+)">([^<]+)<\/a>/g)].map((match) => match[1]);
+
+    const output = emit(registry);
+    const reorderedOutput = emit([...registry].reverse());
+    const copy = {
+      it: ['Archivio degli annunci: attivi e scaduti', '2 offerte attive · 2 pagine in archivio', 'Annuncio senza titolo'],
+      en: ['Job listings archive: active and expired', '2 active openings · 1 archive page', 'Untitled job listing'],
+      de: ['Stellenarchiv: aktive und abgelaufene Anzeigen', '2 aktive Stellen · 1 Archivseite', 'Stellenanzeige ohne Titel'],
+      fr: ['Archives des offres : actives et expirées', '2 offres actives · 1 page d’archives', 'Offre sans titre'],
+    };
+    for (const locale of HUB_LOCALES) {
+      const base = HUB_SLUGS[locale].jobsAll;
+      const first = archiveHtml(output, base)!;
+      const second = archiveHtml(output, `${base}page-2/`);
+      expect(first).toBe(archiveHtml(reorderedOutput, base));
+      expect(second).toBe(archiveHtml(reorderedOutput, `${base}page-2/`));
+      expect(first).toMatch(new RegExp(`<h1[^>]*>${copy[locale][0]}</h1>`));
+      expect(first).toContain(copy[locale][1]);
+
+      if (locale === 'it') {
+        expect(detailLinks(first)).toEqual(namedSlugs.map((slug) => detailPath(locale, slug)));
+        expect(detailLinks(second!)).toEqual(slugs.slice(0, 2).map((slug) => detailPath(locale, slug)));
+        expect(second).toContain(copy[locale][2]);
+        expect(first).toContain(`rel="next" href="https://frontaliereticino.ch${base}page-2/"`);
+        expect(second).toContain(`rel="prev" href="https://frontaliereticino.ch${base}"`);
+      } else {
+        expect(detailLinks(first)).toEqual([...slugs.slice(2, JOBS_PAGE_SIZE), ...slugs.slice(0, 2)]
+          .map((slug) => detailPath(locale, slug)));
+        expect(first).toContain(copy[locale][2]);
+        expect(second).toBeUndefined();
+      }
+    }
+
+    fs.unlinkSync(jobsFile);
+    expect(archiveHtml(emit(registry), HUB_SLUGS.it.jobsAll))
+      .toContain('Conteggio delle offerte attive non disponibile · 2 pagine in archivio');
   });
 
   it('does not link historical registry entries without an emitted detail page', () => {
