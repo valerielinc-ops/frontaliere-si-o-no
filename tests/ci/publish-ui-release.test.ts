@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import YAML from 'yaml';
 import {
   assertAdditiveKeys,
@@ -15,6 +15,7 @@ import {
   pickSnapshot,
   planRelease,
   PROTECTED_KEYS,
+  readSwapPreflight,
   uploadArgs,
   verifyRelease,
 } from '../../scripts/ci/publish-ui-release.mjs';
@@ -39,6 +40,39 @@ function assetsDir(files: Record<string, string>): string {
 }
 
 const loaderName = (content: string) => `gtag-init-${createHash('sha256').update(content).digest('hex').slice(0, 12)}.js`;
+
+describe('swap preflight reads', () => {
+  const key = 'assets/index-entry.js';
+  const timeout = () => new Error('rclone cat failed (ETIMEDOUT)', { cause: { code: 'ETIMEDOUT' } });
+
+  it('recovers one timeout and identifies the phase and object in the log', async () => {
+    const read = vi.fn().mockImplementationOnce(() => { throw timeout(); }).mockReturnValue('bootstrap');
+    const wait = vi.fn().mockResolvedValue(undefined);
+    const log = vi.fn();
+    await expect(readSwapPreflight({ read }, 'activate', key, wait, log)).resolves.toBe('bootstrap');
+    expect(read.mock.calls).toEqual([[key], [key]]);
+    expect(wait.mock.calls).toEqual([[1_000]]);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining(`activate preflight could not read ${key}`));
+  });
+
+  it('rejects a second timeout without writing to the bucket', async () => {
+    const read = vi.fn(() => { throw timeout(); });
+    const write = vi.fn();
+    const store = { read, write };
+    await expect(readSwapPreflight(store, 'rollback', key, async () => {}, () => {}))
+      .rejects.toThrow(`rollback preflight could not read ${key} (attempt 2)`);
+    expect(read).toHaveBeenCalledTimes(2);
+    expect(write).not.toHaveBeenCalled();
+  });
+
+  it('rejects permanent failures immediately', async () => {
+    const read = vi.fn(() => { throw new Error('permission denied'); });
+    const wait = vi.fn();
+    await expect(readSwapPreflight({ read }, 'activate', key, wait)).rejects.toThrow('permission denied');
+    expect(read).toHaveBeenCalledTimes(1);
+    expect(wait).not.toHaveBeenCalled();
+  });
+});
 
 describe('additive keys', () => {
   it('accepts only this release and content-addressed names', () => {
