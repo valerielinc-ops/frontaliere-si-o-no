@@ -76,8 +76,9 @@ const POLITE_DELAY_MS = 1000;
 const DAY_MS = 86400000;
 const MAX_SCAN_DAYS = 180;
 const DEFAULT_DAYS = MAX_SCAN_DAYS;
-// Keep the first 60 pages unconditional; only confirmed empty pages after that
-// minimum can satisfy the cutoff, so an earlier gap cannot hide day 61.
+// For requested horizons of at least 60 days, keep the first 60 pages
+// unconditional; only confirmed empty pages after that minimum can satisfy
+// the cutoff, so an earlier gap cannot hide day 61.
 const MIN_SCAN_DAYS_BEFORE_EMPTY_STOP = 60;
 const EMPTY_DAYS_TO_STOP = 30;
 // Politeness delay between per-event flyer-image mirror fetches (a distinct
@@ -245,19 +246,49 @@ export function parseDayHtml(html, compact) {
 function hasConfirmedEmptyTioDay(html, compact) {
   const doc = new JSDOM(html).window.document;
   const agendaDay = doc.querySelector('.agenda-day');
+  const expectedUrl = DAY_URL(compact);
+  const canonicalUrls = [...doc.querySelectorAll('link[rel~="canonical"][href]')]
+    .map((link) => link.getAttribute('href'));
+  const openGraphUrls = [...doc.querySelectorAll('meta[property="og:url"][content]')]
+    .map((meta) => meta.getAttribute('content'));
   if (
     !doc.querySelector('#agendaCalendar')
     || !doc.querySelector('#agendaCategory')
     || !doc.querySelector('#agendaLocation')
     || !agendaDay
+    || canonicalUrls.length !== 1
+    || canonicalUrls[0] !== expectedUrl
+    || openGraphUrls.length !== 1
+    || openGraphUrls[0] !== expectedUrl
   ) return false;
 
-  const cards = [...agendaDay.querySelectorAll('.agenda-event')];
+  const cards = [...doc.querySelectorAll('.agenda-event')];
+  if (cards.some((card) => !agendaDay.contains(card))) return false;
+  if (cards.length === 0) return true;
+
   const datePickerHref = /^\/agenda\/day\/\d{8}$/;
-  const hrefs = cards.map((card) => card.querySelector('a[href]')?.getAttribute('href') || '');
-  return hrefs.length > 0
-    && hrefs.includes(`/agenda/day/${compact}`)
-    && hrefs.every((href) => datePickerHref.test(href));
+  const hrefs = cards.map((card) => ({
+    href: card.querySelector('a[href]')?.getAttribute('href') || '',
+    hasTitle: Boolean(text(card.querySelector('.card-title'))),
+  }));
+  return hrefs.some(({ href }) => href === `/agenda/day/${compact}`)
+    && hrefs.every(({ href, hasTitle }) => datePickerHref.test(href) && !hasTitle);
+}
+
+function hasRecognizedTioEventCards(html, compact) {
+  const doc = new JSDOM(html).window.document;
+  const agendaDay = doc.querySelector('.agenda-day');
+  if (!agendaDay) return false;
+
+  const cards = [...doc.querySelectorAll('.agenda-event')];
+  if (cards.length === 0 || cards.some((card) => !agendaDay.contains(card))) return false;
+  const datePickerHref = /^\/agenda\/day\/\d{8}$/;
+  const eventDetailHref = new RegExp(`^/agenda/day/${compact}/\\d+$`);
+  return cards.every((card) => {
+    const href = card.querySelector('a[href]')?.getAttribute('href') || '';
+    if (datePickerHref.test(href)) return !text(card.querySelector('.card-title'));
+    return eventDetailHref.test(href) && Boolean(text(card.querySelector('.card-title')));
+  });
 }
 
 // Thresholds for the low-confidence comune-attribution warning below.
@@ -664,7 +695,8 @@ export async function scanTioDays(today, days = DEFAULT_DAYS, fetchFn = fetchHtm
     pagesOk += 1;
     const events = parseDayHtml(html, compact);
     const confirmedEmpty = events.length === 0 && hasConfirmedEmptyTioDay(html, compact);
-    if (events.length === 0 && !confirmedEmpty) {
+    const hasParseableEvents = events.length > 0 && hasRecognizedTioEventCards(html, compact);
+    if (!confirmedEmpty && !hasParseableEvents) {
       pagesUnknown += 1;
       consecutiveEmptyDaysAfterMinimum = 0;
       continue;

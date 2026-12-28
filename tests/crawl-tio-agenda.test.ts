@@ -29,9 +29,12 @@ const emptyAgendaDayAt = (dayNumber: number) => emptyAgendaFixture
   .replaceAll('{{PREVIOUS}}', compactDayAt(dayNumber - 1))
   .replaceAll('{{CURRENT}}', compactDayAt(dayNumber))
   .replaceAll('{{NEXT}}', compactDayAt(dayNumber + 1));
-const dayEvent = (dayNumber: number, id: number) => (
-  `<div class="agenda-event"><a href="/agenda/day/${compactDayAt(dayNumber)}/${id}">`
-  + `<span class="card-title">Evento di prova ${id}</span></a></div>`
+const zeroCardAgendaDayAt = (dayNumber: number) => emptyAgendaDayAt(dayNumber)
+  .replace(/<div class="agenda-event">[\s\S]*?<\/div>\s*/g, '');
+const dayEvent = (dayNumber: number, id: number) => zeroCardAgendaDayAt(dayNumber).replace(
+  '    </div>\n  </body>',
+  `      <div class="agenda-event"><a href="/agenda/day/${compactDayAt(dayNumber)}/${id}">`
+    + `<span class="card-title">Evento di prova ${id}</span></a></div>\n    </div>\n  </body>`,
 );
 
 describe('Tio targeted event refresh', () => {
@@ -196,6 +199,83 @@ describe('Tio schedule and scan', () => {
       `${compactDayAt(30).slice(0, 4)}-${compactDayAt(30).slice(4, 6)}-${compactDayAt(30).slice(6)}`,
       `${compactDayAt(61).slice(0, 4)}-${compactDayAt(61).slice(4, 6)}-${compactDayAt(61).slice(6)}`,
     ]);
+  });
+
+  it('counts a zero-card agenda as empty when both observed day markers match', async () => {
+    const requestedUrls: string[] = [];
+    const result = await scanTioDays(scanStart, 180, async (url) => {
+      requestedUrls.push(url);
+      return zeroCardAgendaDayAt(requestedUrls.length);
+    });
+
+    expect(requestedUrls).toHaveLength(90);
+    expect(result.pagesOk).toBe(90);
+    expect(result.pagesFail).toBe(0);
+    expect(result.pagesUnknown).toBe(0);
+    expect(result.events).toEqual([]);
+  });
+
+  it('keeps a zero-card agenda unknown when its day markers are absent or wrong', async () => {
+    const invalidMarker = [
+      (html: string, dayNumber: number) => html.replaceAll(
+        `https://www.tio.ch/agenda/day/${compactDayAt(dayNumber)}`,
+        `https://www.tio.ch/agenda/day/${compactDayAt(dayNumber + 1)}`,
+      ),
+      (html: string, _dayNumber: number) => html
+        .replace(/<link rel="canonical"[^>]*\/>\s*/, '')
+        .replace(/<meta property="og:url"[^>]*\/>\s*/, ''),
+    ];
+
+    for (const removeOrChangeMarker of invalidMarker) {
+      const requestedUrls: string[] = [];
+      const result = await scanTioDays(scanStart, 180, async (url) => {
+        requestedUrls.push(url);
+        const dayNumber = requestedUrls.length;
+        const html = zeroCardAgendaDayAt(dayNumber);
+        return dayNumber === 75 ? removeOrChangeMarker(html, dayNumber) : html;
+      });
+
+      expect(requestedUrls).toHaveLength(105);
+      expect(result.pagesOk).toBe(105);
+      expect(result.pagesFail).toBe(0);
+      expect(result.pagesUnknown).toBe(1);
+      expect(result.events).toEqual([]);
+    }
+  });
+
+  it('does not trust a page that mixes parsed and unparsed event cards', async () => {
+    const requestedUrls: string[] = [];
+    const result = await scanTioDays(scanStart, 180, async (url) => {
+      requestedUrls.push(url);
+      const dayNumber = requestedUrls.length;
+      if (dayNumber === 75) {
+        const malformed = `<div class="agenda-event"><a href="/agenda/day/${compactDayAt(dayNumber)}/999"></a></div>`;
+        return dayEvent(dayNumber, dayNumber).replace(
+          '    </div>\n  </body>',
+          `      ${malformed}\n    </div>\n  </body>`,
+        );
+      }
+      if (dayNumber === 100) return dayEvent(dayNumber, dayNumber);
+      return emptyAgendaDayAt(dayNumber);
+    });
+
+    expect(requestedUrls).toHaveLength(130);
+    expect(result.pagesOk).toBe(130);
+    expect(result.pagesFail).toBe(0);
+    expect(result.pagesUnknown).toBe(1);
+    expect(result.events.map(({ id }) => id)).toEqual(['tio-agenda:100']);
+  });
+
+  it('honors a requested horizon shorter than the 60-day cutoff minimum', async () => {
+    const requestedUrls: string[] = [];
+    const result = await scanTioDays(scanStart, 59, async (url) => {
+      requestedUrls.push(url);
+      return zeroCardAgendaDayAt(requestedUrls.length);
+    });
+
+    expect(requestedUrls).toHaveLength(59);
+    expect(result.pagesOk).toBe(59);
+    expect(result.pagesUnknown).toBe(0);
   });
 
   it('does not count failed day pages as empty when deciding the cutoff', async () => {
