@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T21:01:46.067Z",
+  "generatedAt": "2026-12-27T19:24:32.642Z",
   "entries": [
     {
       "at": "2026-08-06T00:11:36.287Z",
@@ -1332,6 +1332,17 @@
       "pendingSlugs": 83,
       "pendingImpressions": 25430,
       "pendingClicks": 959
+    },
+    {
+      "at": "2026-12-27T19:24:32.642Z",
+      "orphanRecords": 57031,
+      "orphanSlugs": 56755,
+      "orphanImpressions": 250470,
+      "orphanClicks": 8377,
+      "registrySlugs": 1660340,
+      "pendingSlugs": 1358,
+      "pendingImpressions": 25722,
+      "pendingClicks": 960
     }
   ]
 }

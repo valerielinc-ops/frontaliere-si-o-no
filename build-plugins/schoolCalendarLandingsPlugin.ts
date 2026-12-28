@@ -55,6 +55,7 @@ import {
   type SchoolYearCalendar,
 } from './schoolCalendarData';
 import { renderSchoolYearLinks } from './schoolCalendarLinks';
+import { LOMBARDY_SCHOOL_CALENDAR_2026_27, LOMBARDY_SCHOOL_CALENDAR_URL } from './lombardySchoolCalendarCopy';
 
 function esc(s: unknown): string {
   return String(s ?? '')
@@ -392,6 +393,16 @@ function renderPage(opts: {
       </p>
     </section>` : '';
 
+  const lombardy = LOMBARDY_SCHOOL_CALENDAR_2026_27[locale];
+  const lombardyComparison = startYear === 2027 ? `
+    <section class="s-KZc0LQ" id="lombardy-school-calendar">
+      <h2 style="${H2_STYLE}">${esc(lombardy.heading)}</h2>
+      <p style="${BODY_STYLE}">${esc(lombardy.dates)}</p>
+      <p style="${BODY_STYLE}">${esc(lombardy.breaks)}</p>
+      <p style="${BODY_STYLE}">${esc(lombardy.local)}</p>
+      <p class="text-sm text-muted"><a href="${esc(LOMBARDY_SCHOOL_CALENDAR_URL)}" style="${LINK_ACCENT_STYLE}">${esc(lombardy.source)}</a></p>
+    </section>` : '';
+
   const body = `
     ${styleBlock}
     <nav class="s-bcr">
@@ -423,6 +434,7 @@ function renderPage(opts: {
       <p style="${BODY_STYLE};max-width:820px">${esc(L.exceptions)}</p>
       <p class="text-sm text-muted"><a href="${esc(cal.sourcePdf)}" rel="noopener" target="_blank" style="${LINK_ACCENT_STYLE}">${esc(L.source(label))}</a> · <a href="${esc(SCHOOL_CALENDAR_SOURCE_INDEX)}" rel="noopener" target="_blank" style="${LINK_ACCENT_STYLE}">ti.ch/decs</a></p>
     </section>
+    ${lombardyComparison}
     ${renderSchoolYearLinks(locale, startYear)}
     <section class="s-KZc0LQ">
       <h2 style="${H2_STYLE}">${esc(L.faqTitle)}</h2>

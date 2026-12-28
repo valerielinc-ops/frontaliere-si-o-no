@@ -919,10 +919,11 @@
       "postalCode": "6804",
       "addressLocality": "Bironico",
       "listing": {
-        "type": "page",
-        "url": "https://www.monteceneri.ch/albo-comunale-modulo?category=Concorsi",
-        "containerSelector": "main",
-        "marker": "Concorsi"
+        "type": "squarespace-category",
+        "url": "https://www.monteceneri.ch/albo-comunale-modulo/category/Concorsi?format=json",
+        "collectionId": "69a18e69a015302c00e4a11e",
+        "collectionPath": "/albo-comunale-modulo",
+        "category": "Concorsi"
       }
     },
     {

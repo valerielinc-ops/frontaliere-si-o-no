@@ -89,6 +89,27 @@ describe('mergeEventsIntoSlice', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
+  it('leaves a skipped Tio detail and its route history intact', () => {
+    const skipped = {
+      id: 'tio-agenda:123', title: 'Mostra', startDate: '2027-02-01', endDate: '2027-02-11',
+      canton: 'TI', comune: 'Lugano', crawledAt: '2026-12-27T10:00:00Z',
+      previousRoutes: [{ canton: 'ticino', comune: 'lugano', slug: 'mostra-2027-02-02' }],
+    };
+    const base = {
+      slicePath, sourceKey: 'tio-agenda', sourceName: 'Tio', goneIds: [],
+      crawledAt: '2026-12-27T10:00:00Z',
+    };
+    mergeEventsIntoSlice({ ...base, freshEvents: [skipped] });
+    mergeEventsIntoSlice({
+      ...base,
+      crawledAt: '2026-12-28T10:00:00Z',
+      freshEvents: [{ id: 'tio-agenda:456', title: 'Concerto', startDate: '2026-12-28' }],
+      detailAttemptCount: 1,
+    });
+    const written = JSON.parse(fs.readFileSync(slicePath, 'utf-8'));
+    expect(written.events.find((event: { id: string }) => event.id === skipped.id)).toEqual(skipped);
+  });
+
   it('writes a new slice when none exists yet', () => {
     const total = mergeEventsIntoSlice({
       slicePath,

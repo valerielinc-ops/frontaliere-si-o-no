@@ -1,7 +1,7 @@
 {
   "key": "blatters-hotel",
   "label": "Blatter",
-  "generatedAt": "2026-12-27T09:12:43.350Z",
+  "generatedAt": "2026-12-28T09:11:58.396Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -42,10 +42,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 10299,
-  "avgDurationMs": 10299,
+  "durationMs": 11013,
+  "avgDurationMs": 11013,
   "durationHistory": [
-    10299
+    11013
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -63,7 +63,7 @@
       "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/etagenportier-f%C3%BCr-die-wintersaison-4067049?rltr=comp",
       "source": "Blatter's Arosa Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:12:33.102Z",
+      "crawledAt": "2026-12-28T09:11:47.282Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       "postalCode": "7050",
       "streetAddress": "Arosa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:12:33.102Z",
+      "validThrough": "2027-03-25T09:11:47.282Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -97,5 +97,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }

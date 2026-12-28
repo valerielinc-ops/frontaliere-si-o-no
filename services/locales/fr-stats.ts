@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 const frStats: Record<string, string> = {
  'salary.title': 'Combien gagnent les frontaliers ?',
  'salary.subtitle': 'Sondage anonyme sur les salaires des travailleurs frontaliers {cantonPrep}. Contribuez et découvrez les stats de votre secteur.',
@@ -95,12 +96,12 @@ const frStats: Record<string, string> = {
  'quiz.q.pension_01.c': '3',
  'quiz.q.pension_01.d': '1',
  'quiz.q.pension_01.explanation': 'Le système suisse repose sur 3 piliers : AVS/AI (1er), LPP/prévoyance professionnelle (2e) et épargne individuelle volontaire (3e).',
- 'quiz.q.pension_02': 'Quel est le versement maximal dans le pilier 3a en 2026 pour une personne ayant un deuxième pilier ?',
- 'quiz.q.pension_02.a': 'CHF 7 258',
+ 'quiz.q.pension_02': 'Quel est le versement maximal dans le pilier 3a en {pension.year.plain} pour une personne ayant un deuxième pilier ?',
+ 'quiz.q.pension_02.a': 'CHF {pension.pillar3a.space}',
  'quiz.q.pension_02.b': 'CHF 5 000',
  'quiz.q.pension_02.c': 'CHF 10 000',
  'quiz.q.pension_02.d': 'CHF 3 600',
- 'quiz.q.pension_02.explanation': 'En 2026, le plafond du 3e pilier (3a) pour les salariés affiliés à une caisse de pension est de CHF 7 258.',
+ 'quiz.q.pension_02.explanation': 'En {pension.year.plain}, le plafond du 3e pilier (3a) pour les salariés affiliés à une caisse de pension est de CHF {pension.pillar3a.space}.',
  'quiz.q.insurance_01': 'En Suisse, l\'assurance maladie obligatoire s\'appelle :',
  'quiz.q.insurance_01.a': 'INPS',
  'quiz.q.insurance_01.b': 'LAMal',
@@ -191,16 +192,16 @@ const frStats: Record<string, string> = {
  'glossary.terms.redditiPF.example': 'Il s\'envoie en principe jusqu\'au 31 octobre de l\'année suivante. Le cadre RW sert à calculer l\'IVAFE, si le solde moyen des comptes suisses auprès du même intermédiaire dépasse 5 000 euros.',
  'glossary.terms.avs.title': 'AVS/AHV (1er pilier)',
  'glossary.terms.avs.desc': 'Assurance Vieillesse et Survivants suisse, premier pilier de prévoyance. Cotisation : 5,3% du salaire brut (part employé).',
- 'glossary.terms.avs.example': 'Sur CHF 80 000 bruts : cotisation AVS employé = CHF 4 240/an. Rente maximale : CHF 2 520/mois (2 560 dès 2027).',
+ 'glossary.terms.avs.example': 'Sur CHF 80 000 bruts : cotisation AVS employé = CHF 4 240/an. Rente maximale : CHF {pension.avsMax.space}/mois.',
  'glossary.terms.lpp.title': 'LPP/BVG (2e pilier)',
  'glossary.terms.lpp.desc': 'Prévoyance professionnelle obligatoire suisse, deuxième pilier. Cotisations croissantes avec l\'âge : 7-18% du salaire coordonné.',
  'glossary.terms.lpp.example': 'À 45 ans avec salaire coordonné de CHF 60 000 : cotisation LPP totale ~15%, moitié à charge de l\'employé.',
  'glossary.terms.terzoPilastro.title': '3e pilier (3a)',
- 'glossary.terms.terzoPilastro.desc': 'Prévoyance individuelle facultative. Avec un deuxième pilier, on peut verser au maximum CHF 7 258 par an en 2026 (CHF 7 373 dès 2027). Le versement ne réduit pas à lui seul l\'impôt à la source : au Tessin, on demande un nouveau calcul jusqu\'au 31 mars de l\'année suivante, si au moins 90 % des revenus sont imposables en Suisse. Source : canton du Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
- 'glossary.terms.terzoPilastro.example': 'Vous versez CHF 7 258 dans le pilier 3a et demandez le nouveau calcul au Tessin. L\'économie n\'est pas garantie : le taux dépend de tous les revenus, y compris italiens.',
+ 'glossary.terms.terzoPilastro.desc': 'Prévoyance individuelle facultative. Avec un deuxième pilier, on peut verser au maximum CHF {pension.pillar3a.space} par an en {pension.year.plain}. Le versement ne réduit pas à lui seul l\'impôt à la source : au Tessin, on demande un nouveau calcul jusqu\'au 31 mars de l\'année suivante, si au moins 90 % des revenus sont imposables en Suisse. Source : canton du Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
+ 'glossary.terms.terzoPilastro.example': 'Vous versez CHF {pension.pillar3a.space} dans le pilier 3a et demandez le nouveau calcul au Tessin. L\'économie n\'est pas garantie : le taux dépend de tous les revenus, y compris italiens.',
  'glossary.terms.rendita.title': 'Rente',
  'glossary.terms.rendita.desc': 'Paiement périodique mensuel reçu à la retraite de l\'AVS et/ou LPP. Alternative au retrait en capital.',
- 'glossary.terms.rendita.example': 'Rente AVS max : CHF 2 520/mois (2 560 dès 2027). Rente LPP : dépend du capital accumulé et du taux de conversion.',
+ 'glossary.terms.rendita.example': 'Rente AVS max : CHF {pension.avsMax.space}/mois. Rente LPP : dépend du capital accumulé et du taux de conversion.',
  'glossary.terms.capitaleLPP.title': 'Capital LPP',
  'glossary.terms.capitaleLPP.desc': 'Somme accumulée dans le 2e pilier. Peut être retirée en capital (imposée une seule fois) ou convertie en rente.',
  'glossary.terms.capitaleLPP.example': 'À la retraite avec CHF 400 000 de capital LPP : rente ~CHF 2 260/mois ou retrait en capital avec ~5-6% d\'impôt.',
@@ -450,7 +451,7 @@ const frStats: Record<string, string> = {
  'weeklyFact.facts.26': 'Les vacances minimales en Suisse sont de 4 semaines (5 semaines avant 20 ans).',
  'weeklyFact.facts.27': 'Dès le 1er janvier 2027, le salaire minimum au Tessin va de 20.50 à 21.00 francs bruts de l\'heure, selon le secteur.',
  'weeklyFact.facts.28': 'Dès 2027, les nouveaux frontaliers du Tessin perdent la déduction cantonale pour enfants ; les anciens la gardent.',
- 'weeklyFact.facts.29': 'La rente AVS maximale est de CHF 2 520/mois en 2026 (CHF 2 560 dès 2027) pour 44 années de cotisation.',
+ 'weeklyFact.facts.29': 'La rente AVS maximale est de CHF {pension.avsMax.space}/mois en {pension.year.plain} pour 44 années de cotisation.',
  'weeklyFact.facts.30': 'Dans le formulaire 730, le salaire suisse va en entier dans le cadre C avec le code 4 : la personne qui calcule l\'impôt déduit les 10 000 euros.',
  'weeklyFact.facts.31': 'Sur les 26 cantons suisses, trois sont limitrophes de l\'Italie : le Tessin, les Grisons et le Valais.',
  'weeklyFact.facts.32': 'Dans le formulaire 730, le crédit pour l\'impôt suisse va à la ligne G4. Dans le formulaire Redditi, il va dans le cadre CE.',
@@ -660,4 +661,4 @@ const frStats: Record<string, string> = {
  'stats.vehicleFuel.other': 'Autres',
 };
 
-export default frStats;
+export default currentPensionContent(frStats);

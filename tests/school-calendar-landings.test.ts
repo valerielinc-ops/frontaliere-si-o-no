@@ -149,6 +149,29 @@ describe('school calendars — render', () => {
     }
   });
 
+  it('compares the 2026/27 Lombardy regional baseline only on the 2027 pages', () => {
+    const expected = {
+      it: ['Lombardia', '7 settembre 2026', '14 settembre 2026', '8 giugno 2027', '30 giugno 2027', '23 dicembre 2026', '6 gennaio 2027', '25 al 30 marzo 2027', 'prima dell’inizio della Quaresima', 'Gli istituti possono adattare'],
+      en: ['Lombardy', '7 September 2026', '14 September 2026', '8 June 2027', '30 June 2027', '23 December 2026', '6 January 2027', '25 to 30 March 2027', 'before Lent begins', 'Schools can adapt'],
+      de: ['Lombardei', '7. September 2026', '14. September 2026', '8. Juni 2027', '30. Juni 2027', '23. Dezember 2026', '6. Januar 2027', '25. bis zum 30. März 2027', 'vor Beginn der Fastenzeit', 'Die Schulen können den regionalen Kalender anpassen'],
+      fr: ['Lombardie', '7 septembre 2026', '14 septembre 2026', '8 juin 2027', '30 juin 2027', '23 décembre 2026', '6 janvier 2027', '25 au 30 mars 2027', 'qui précèdent le début du carême', 'Les établissements peuvent adapter'],
+    };
+    for (const locale of SCHOOL_LOCALES) {
+      for (const startYear of GENERATED_SCHOOL_YEARS) {
+        const { html } = __renderSchoolCalendarPageForTest({ locale, startYear, dateStamp: today });
+        const comparison = html.match(/<section[^>]*id="?lombardy-school-calendar"?[^>]*>([\s\S]*?)<\/section>/)?.[1];
+        if (startYear !== 2027) {
+          expect(comparison).toBeUndefined();
+          continue;
+        }
+        for (const text of expected[locale]) {
+          expect(comparison, locale).toContain(text);
+        }
+        expect(comparison).toContain('https://www.regione.lombardia.it/istruzione-formazione-e-lavoro/formazione-professionale/calendario-scolastico-2026-2027');
+      }
+    }
+  });
+
   it('labels the year from the build date (relative to the DECS dates)', () => {
     const c = schoolCalendarFor(FIRST_GENERATED_START_YEAR)!;
     const at = (d: string) => __renderSchoolCalendarPageForTest({ locale: 'it', startYear: c.startYear, dateStamp: d }).html;

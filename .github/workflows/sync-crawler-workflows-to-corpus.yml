@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/corpus-workflows/**'
       - 'scripts/ci/prepare-crawler-workflow-corpus-sync.mjs'
+      - 'scripts/lib/crawler-contract-observers.mjs'
       - 'scripts/ci/translate-watchdog-pin.mjs'
       - 'scripts/ci/sync-crawler-workflows-to-corpus.sh'
       - 'scripts/lib/crawler-generation-group-ids.mjs'
@@ -35,6 +36,7 @@ jobs:
           sparse-checkout: |
             /.github/corpus-workflows/
             /scripts/ci/prepare-crawler-workflow-corpus-sync.mjs
+            /scripts/lib/crawler-contract-observers.mjs
             /scripts/ci/translate-watchdog-pin.mjs
             /scripts/lib/canonical-json-digest.mjs
             /scripts/lib/corpus-github-pat.mjs

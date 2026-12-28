@@ -55,11 +55,15 @@ import {
 import {
   staticPagesFlushed,
   professionLandingsFlushed,
+  nursingLandingsFlushed,
+  sectorPagesFlushed,
 } from './shared/buildSignals';
 import {
   injectBlockBeforeMainClose,
   type InjectionOutcome,
 } from './shared/injectAfterMain';
+import { buildNursingLandingPath } from './nursingLandingsData';
+import { buildSectorHubPath } from './jobSectorLanding';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 
 /** Idempotency marker for the AE-3 profession-links block. */
@@ -339,6 +343,48 @@ function buildTargets(distDir: string, emittedPaths: readonly string[]): Injecti
   return targets;
 }
 
+const HEALTHCARE_PROFESSIONS: readonly ProfessionId[] = [
+  'infermiere', 'oss', 'psicologo', 'fisioterapista', 'logopedista',
+  'farmacista', 'ostetrica', 'assistente-dentale', 'tecnico-radiologia', 'ottico-optometrista',
+];
+
+const HEALTHCARE_LINK_LABEL: Record<ProfessionLocale, string> = {
+  it: 'Offerte di lavoro nella sanità in Ticino',
+  en: 'Healthcare jobs in Ticino',
+  de: 'Stellen im Tessiner Gesundheitswesen',
+  fr: 'Offres d’emploi dans la santé au Tessin',
+};
+
+async function injectHealthcareLinks(
+  distDir: string,
+  hubTargets: readonly InjectionTarget[],
+  emittedPaths: readonly string[],
+): Promise<void> {
+  await Promise.all([nursingLandingsFlushed, sectorPagesFlushed]);
+  const indexFor = (path: string) => np.join(distDir, path.slice(1), 'index.html');
+  for (const locale of PROFESSION_LOCALES.filter(shouldEmitLocale)) {
+    const href = buildNursingLandingPath(locale, 'healthcare-ticino');
+    if (!fs.existsSync(indexFor(href))) continue;
+    const targets = [
+      ...hubTargets.filter((target) => target.locale === locale).map((target) => target.indexPath),
+      indexFor(buildSectorHubPath(locale, 'infermieri')),
+      indexFor(buildSectorHubPath(locale, 'case-anziani')),
+      indexFor(buildNursingLandingPath(locale, 'nurses')),
+      indexFor(buildNursingLandingPath(locale, 'oss')),
+      ...emittedProfessionIdsForTarget(locale, HEALTHCARE_PROFESSIONS, emittedPaths)
+        .map((id) => indexFor(buildProfessionLandingPath(locale, id))),
+    ];
+    const marker = 'data-healthcare-landing-link';
+    const block = `<aside class="s-t3iAsJ" ${marker}><a class="s-z9nmhV" href="${esc(href)}">${esc(HEALTHCARE_LINK_LABEL[locale])}</a></aside>`;
+    for (const path of targets) {
+      if (!fs.existsSync(path)) continue;
+      const html = fs.readFileSync(path, 'utf-8');
+      const result = injectBlockBeforeMainClose(html, block, marker);
+      if (result.outcome === 'inserted') fs.writeFileSync(path, result.html, 'utf-8');
+    }
+  }
+}
+
 export function professionLandingsLinksPlugin(rootDir: string): Plugin {
   return {
     name: 'profession-landings-links',
@@ -368,11 +414,13 @@ export function professionLandingsLinksPlugin(rootDir: string): Plugin {
       // locale this shard actually emitted. Without this the injector hard-fails
       // on the other locales' pages that the write-gate legitimately skipped
       // (missing-file). No-op in the default all-locale build.
-      const targets = buildTargets(distDir, emittedPaths).filter(
+      const allTargets = buildTargets(distDir, emittedPaths);
+      const targets = allTargets.filter(
         (t) => t.professionIds.length > 0 && shouldEmitLocale(t.locale),
       );
 
       const results = targets.map((t) => patchFile(t));
+      await injectHealthcareLinks(distDir, allTargets, emittedPaths);
 
       const inserted = results.filter((r) => r.outcome === 'inserted').length;
       const duplicate = results.filter((r) => r.outcome === 'duplicate').length;

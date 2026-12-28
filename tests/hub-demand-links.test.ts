@@ -226,7 +226,9 @@ describe('hub renderers', () => {
   });
 
   it('leaves the slot on the canton hubs and on every locale of the Ticino hub', () => {
-    expect(source('jobsSeoPagesPlugin.ts')).toMatch(/listingGrid,\s*(?:\/\/[^\n]*\n\s*)*HUB_DEMAND_LINKS_SLOT,/);
+    expect(source('jobsSeoPagesPlugin.ts')).toMatch(
+      /^[ \t]*listingGrid,\s*freshJobsHtml,\s*(?:\/\/[^\n]*\n\s*)*HUB_DEMAND_LINKS_SLOT,/m,
+    );
     const staticPages = source('staticPagesPlugin.ts');
     const guard = staticPages.indexOf('if (isJobsIndex && !editorialBlocks.includes(HUB_DEMAND_LINKS_SLOT)) editorialBlocks.unshift(HUB_DEMAND_LINKS_SLOT);');
     expect(guard).toBeGreaterThan(-1);

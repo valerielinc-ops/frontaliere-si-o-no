@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 // French translations — on-demand namespace "faq".
 //
 // Loaded by components/pages/FaqSection.tsx through useTranslationNamespace('faq')
@@ -61,11 +62,11 @@ const frNsFaq: Record<string, string> = {
  'faq.questions.pension.q3': 'Les cotisations AVS suisses comptent-elles pour la retraite italienne ?',
  'faq.questions.pension.a3': 'Oui, grâce aux accords bilatéraux CH-UE. Les périodes de cotisation suisses s\'ajoutent aux italiennes pour les exigences minimales.',
  'faq.questions.pension.q4': 'Le 3e pilier est-il intéressant pour un frontalier ?',
- 'faq.questions.pension.a4': 'Cela dépend. Verser dans le pilier 3a (au maximum CHF 7 258 par an en 2026 et CHF 7 373 dès 2027 avec un deuxième pilier) ne réduit pas à lui seul l\'impôt à la source. Au Tessin, vous pouvez demander en ligne, jusqu\'au 31 mars de l\'année suivante, un nouveau calcul de l\'impôt, si au moins 90 % de vos revenus sont imposables en Suisse. L\'économie n\'est pas garantie : le taux dépend de tous les revenus, y compris italiens. Source : canton du Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
+ 'faq.questions.pension.a4': 'Cela dépend. Verser dans le pilier 3a (au maximum CHF {pension.pillar3a.space} par an en {pension.year.plain} avec un deuxième pilier) ne réduit pas à lui seul l\'impôt à la source. Au Tessin, vous pouvez demander en ligne, jusqu\'au 31 mars de l\'année suivante, un nouveau calcul de l\'impôt, si au moins 90 % de vos revenus sont imposables en Suisse. L\'économie n\'est pas garantie : le taux dépend de tous les revenus, y compris italiens. Source : canton du Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
  'faq.questions.pension.q5': 'À quel âge puis-je prendre ma retraite ?',
  'faq.questions.pension.a5': 'En Suisse : 65 ans (hommes et femmes dès 2028). En Italie : 67 ans. Retraite anticipée possible avec des exigences de cotisation spécifiques.',
  'faq.questions.pension.q6': 'Comment la rente AVS est-elle calculée pour un frontalier ?',
- 'faq.questions.pension.a6': 'La rente AVS dépend des années de cotisation et du revenu moyen. Rente maximale : CHF 2 520/mois en 2026 et CHF 2 560 dès 2027 (avec 44 années de cotisation), plus une 13e rente mensuelle dès décembre 2026. Pour chaque année manquante, la rente est réduite de 1/44. Les périodes de cotisation italiennes comptent pour le droit mais pas pour le calcul du montant suisse.',
+ 'faq.questions.pension.a6': 'La rente AVS dépend des années de cotisation et du revenu moyen. Rente maximale : CHF {pension.avsMax.space}/mois en {pension.year.plain} (avec 44 années de cotisation), plus une 13e rente mensuelle dès décembre 2026. Pour chaque année manquante, la rente est réduite de 1/44. Les périodes de cotisation italiennes comptent pour le droit mais pas pour le calcul du montant suisse.',
  'faq.questions.pension.q7': 'Puis-je retirer mon 2e pilier de manière anticipée ?',
  'faq.questions.pension.a7': 'Oui, le retrait anticipé est possible pour : achat de la résidence principale, démarrage d\'une activité indépendante, ou départ définitif de Suisse (retour dans l\'UE). La partie surobligatoire est toujours retirable ; la partie obligatoire uniquement à la retraite ou au retour dans l\'UE.',
  'faq.questions.pension.q8': 'Comment le retrait du 2e pilier est-il imposé ?',
@@ -104,4 +105,4 @@ const frNsFaq: Record<string, string> = {
  'faq.questions.family.a8': 'Les frontaliers reçoivent les allocations familiales suisses : au Tessin, en 2026, 215 francs par mois et par enfant et 268 francs pour un enfant en formation. En Italie, l\'Assegno Unico est destiné aux résidents ayant des enfants à charge. Si les allocations suisses sont inférieures, vous pouvez demander la différence à l\'Italie. Les deux systèmes sont coordonnés par des formulaires européens.',
 };
 
-export default frNsFaq;
+export default currentPensionContent(frNsFaq);

@@ -59,6 +59,7 @@ import { pruneEmptyPreviousSlugLocaleBuckets } from './lib/dedicated-crawler-com
 import { resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { withGuardOff } from './lib/slug-preservation-guard.mjs';
+import { SLUG_REGISTRY_CORRECTIONS } from './lib/slug-registry-corrections.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -383,7 +384,12 @@ export function buildDenylist(commits = DECON_COMMITS) {
       if (!entries.has(key)) entries.set(key, { file, jobId, slug, reason: 'other-town' });
     }
   }
-  for (const g of [...EXPLICIT_GARBAGE, ...OTHER_TOWN_EXPLICIT]) {
+  const attested = SLUG_REGISTRY_CORRECTIONS.flatMap(({ sourcePosting, locales }) => {
+    const scope = sourcePosting?.restoreDenylist;
+    return scope ? Object.values(locales).flatMap(({ from }) =>
+      [from].flat().map((slug) => ({ ...scope, slug }))) : [];
+  });
+  for (const g of [...EXPLICIT_GARBAGE, ...OTHER_TOWN_EXPLICIT, ...attested]) {
     const key = `${g.file}\u0000${g.jobId}\u0000${g.slug}`;
     if (!entries.has(key)) entries.set(key, { ...g });
   }
@@ -487,6 +493,7 @@ function main() {
         + '(this happened in run 29106416912, commit efed987db). jobId is provenance (the job the '
         + 'slug was removed from); the runtime guard matches on file+slug. '
         + 'Reason other-town: addresses of a closed posting of another town, taken from open postings by #23609. '
+        + 'Also includes exact foreign claims from attested source-posting corrections. '
         + 'Regenerate with: node scripts/build-prev-slug-restore-denylist.mjs',
       generatedBy: 'scripts/build-prev-slug-restore-denylist.mjs',
       sourceCommits: [...DECON_COMMITS, OTHER_TOWN_COMMIT],

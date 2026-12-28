@@ -4,6 +4,8 @@ import {
   SEIRO_COMPANY_NAME,
   isSeiroJob,
   isTrustedDomain,
+  seiroCompletePostingIdentities,
+  seiroDetailHasExactCanonical,
 } from '../scripts/lib/seiro-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
@@ -130,4 +132,29 @@ describe('SEIRO GmbH crawler parser', () => {
       expect(validJob.slug).toMatch(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/);
     });
   });
+});
+
+
+it('requires a complete exact Seiro provider census without conflicting IDs or paths', () => {
+  const url = 'https://seiro.ch/api/vacancies?taxonomies=8';
+  const record = { id: 269, path: '/doctor-1626-c' };
+  const read = (records: unknown[], total = records.length, effective = url) =>
+    seiroCompletePostingIdentities(JSON.stringify({
+      currentPage: 1, lastPage: 1, perPage: 70, total, records,
+    }), effective);
+  expect(read([record]).get('https://seiro.ch/jobs/doctor-1626-c')).toBe(269);
+  expect(read([record], 2).size).toBe(0);
+  expect(read([record, { ...record, path: '/other-1627-c' }]).size).toBe(0);
+  expect(read([record, { ...record, id: 270 }]).size).toBe(0);
+  expect(read([record], 1, 'https://seiro.ch/jobs').size).toBe(0);
+  expect(seiroCompletePostingIdentities('<html>Unavailable</html>', url).size).toBe(0);
+});
+
+it('requires a direct detail response with exactly one self-canonical URL', () => {
+  const url = 'https://seiro.ch/jobs/doctor-1626-c';
+  const link = `<link rel="canonical" href="${url}">`;
+  expect(seiroDetailHasExactCanonical(link, url, url)).toBe(true);
+  expect(seiroDetailHasExactCanonical(link, url + '/', url)).toBe(false);
+  expect(seiroDetailHasExactCanonical(link + link, url, url)).toBe(false);
+  expect(seiroDetailHasExactCanonical(link.replace('1626', '1627'), url, url)).toBe(false);
 });

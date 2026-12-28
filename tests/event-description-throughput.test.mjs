@@ -11,6 +11,7 @@ import {
   classifyCodexFailure,
   compareQueueAttemptPriority,
   exponentialBackoffMs,
+  isParkedUnchangedRejection,
   mergeRewriteCaches,
   partitionQueue,
   queueStateForEvent,
@@ -23,6 +24,9 @@ import {
 import {
   EVENT_DESCRIPTION_POLICY_VERSION,
   EVENT_DESCRIPTION_PROMPT_VERSION,
+  EVENT_DESCRIPTION_REWRITE_MODEL,
+  isValidRewriteCacheEntry,
+  rewriteCacheKey,
   sourceDescriptionHash,
 } from '../scripts/lib/event-description-policy.mjs';
 import {
@@ -268,6 +272,35 @@ test('rejection memory contains only safe fields and follows cooldown and parkin
   assert.equal(third.promptVersion, EVENT_DESCRIPTION_PROMPT_VERSION);
 });
 
+test('parked unchanged fallback is skipped until policy or prompt changes', () => {
+  const sourceHash = sourceDescriptionHash({ description: 'Synthetic source with no additional supported wording.' });
+  const event = { id: 'event-parked-unchanged', sourceDescriptionHash: sourceHash };
+  const memory = {};
+  recordRejectionMemory(memory, event, 'new-name', { now: new Date('2026-10-07T00:00:00.000Z') });
+  recordRejectionMemory(memory, event, 'new-name', { now: new Date('2026-10-07T01:00:00.000Z') });
+  recordRejectionMemory(memory, event, 'new-name', { now: new Date('2026-10-07T03:00:00.000Z') });
+  const parkedUnchanged = recordRejectionMemory(memory, event, 'parked-unchanged', {
+    now: new Date('2026-10-07T04:00:00.000Z'),
+  });
+
+  assert.equal(rejectionStatus(parkedUnchanged, { id: event.id, sourceHash, now: new Date('2026-10-07T05:00:00.000Z') }), 'parked');
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, { id: event.id, sourceHash }), true);
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, {
+    id: event.id,
+    sourceHash,
+    policyVersion: `${EVENT_DESCRIPTION_POLICY_VERSION}-next`,
+  }), false);
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, {
+    id: event.id,
+    sourceHash,
+    promptVersion: `${EVENT_DESCRIPTION_PROMPT_VERSION}-next`,
+  }), false);
+  assert.equal(isParkedUnchangedRejection(parkedUnchanged, {
+    id: event.id,
+    sourceHash: sourceDescriptionHash({ description: 'Changed synthetic source.' }),
+  }), false);
+});
+
 test('input-budget skips do not consume definitive rejection memory', () => {
   assert.equal(shouldPersistRejectionMemory({ definitive: true, code: 'input-budget' }), false);
   assert.equal(shouldPersistRejectionMemory({ definitive: true, code: 'new-name' }), true);
@@ -286,11 +319,20 @@ test('selection ranks never-attempted events ahead of retries and reports queue 
   recordRejectionMemory(memory, { id: 'event-2', sourceDescriptionHash: hashes[2] }, 'new-name', { now: new Date('2026-10-06T03:00:00.000Z') });
   recordRejectionMemory(memory, { id: 'event-3', sourceDescriptionHash: hashes[3] }, 'new-name', { now: new Date('2026-10-06T23:30:00.000Z') });
   const cache = { entries: {}, rejections: memory };
+  const sourceRecords = [
+    { id: 'event-0', sourceDescriptionHash: hashes[0] },
+    { id: 'event-1', sourceDescription: '' },
+    { id: 'event-2', sourceDescriptionHash: sourceDescriptionHash({ description: 'Different source prose.' }) },
+    { id: 'event-3', sourceDescriptionHash: hashes[3] },
+  ];
   assert.equal(queueStateForEvent(dataset.events[0], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'new');
   assert.equal(queueStateForEvent(dataset.events[1], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'retryable');
   assert.equal(queueStateForEvent(dataset.events[2], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'parked');
   assert.equal(queueStateForEvent(dataset.events[3], cache, { now: new Date('2026-10-07T00:00:00.000Z') }), 'waiting');
-  assert.deepEqual(summarizeRewriteQueue(dataset, cache, { now: new Date('2026-10-07T00:00:00.000Z') }), {
+  assert.deepEqual(summarizeRewriteQueue(dataset, cache, {
+    now: new Date('2026-10-07T00:00:00.000Z'),
+    sourceRecords,
+  }), {
     pending: 5,
     toAttempt: 3,
     neverAttempted: 2,
@@ -298,8 +340,101 @@ test('selection ranks never-attempted events ahead of retries and reports queue 
     waitingRetry: 1,
     parked: 1,
     accepted: 0,
+    pendingWithoutInputText: 2,
+    pendingWithMismatchedSourceFingerprint: 1,
     workable: 4,
   });
+});
+
+test('queue accepts only policy-displayable rewrites and keeps already visible content closed', () => {
+  const makeEntry = (id, sourceHash, descriptions) => ({
+    id,
+    sourceDescriptionHash: sourceHash,
+    description: descriptions.it,
+    descriptionByLocale: descriptions,
+    model: EVENT_DESCRIPTION_REWRITE_MODEL,
+    promptVersion: EVENT_DESCRIPTION_PROMPT_VERSION,
+    rewrittenAt: '2026-12-28T08:00:00.000Z',
+  });
+  const safeDescriptions = {
+    it: 'L’appuntamento propone attività culturali. La scheda riporta informazioni per i visitatori.',
+    en: 'The event presents cultural activities. The listing provides information for visitors.',
+    de: 'Die Veranstaltung bietet kulturelle Aktivitäten. Der Eintrag enthält Informationen für Besucher.',
+    fr: 'Le rendez-vous propose des activités culturelles. La fiche donne des informations aux visiteurs.',
+  };
+
+  const policyEvent = {
+    id: 'event-policy-cache',
+    title: 'Visita culturale',
+    venue: 'Sala civica',
+    price: { amount: 10, currency: 'CHF', isFree: false },
+    sourceDescription: 'An event welcomes visitors. The listing describes cultural activities for the public.',
+  };
+  const policyHash = sourceDescriptionHash({ description: policyEvent.sourceDescription });
+  const rejectedDescriptions = {
+    it: 'L’ingresso costa 10 CHF. La visita si svolge alla Sala civica.',
+    en: 'Admission costs 10 CHF. The visit takes place at the civic hall.',
+    de: 'Der Eintritt kostet 10 CHF. Der Besuch findet im Stadtsaal statt.',
+    fr: 'L’entrée coûte 10 CHF. La visite a lieu dans la salle civique.',
+  };
+  const policyEntry = makeEntry(policyEvent.id, policyHash, rejectedDescriptions);
+  const policyCache = { entries: { [rewriteCacheKey(policyEvent.id, policyHash)]: policyEntry } };
+  const policyRecord = { ...policyEvent, sourceDescriptionHash: policyHash };
+  const policyDatasetEvent = { id: policyEvent.id, sourceDescriptionHash: policyHash, price: policyEvent.price };
+
+  assert.equal(isValidRewriteCacheEntry(policyEntry, { id: policyEvent.id, sourceHash: policyHash }), true);
+  assert.equal(queueStateForEvent(policyDatasetEvent, policyCache, { sourceRecord: policyRecord }), 'new');
+
+  const oldHash = sourceDescriptionHash({ description: 'The earlier synthetic source mentions a different visit.' });
+  const oldSourceDescription = 'The earlier synthetic source mentions a different visit.';
+  const currentRecord = {
+    id: 'event-hash-mismatch',
+    sourceDescription: 'A new synthetic source announces a local gathering for visitors.',
+  };
+  const currentHash = sourceDescriptionHash({ description: currentRecord.sourceDescription });
+  const oldEntry = makeEntry(currentRecord.id, oldHash, safeDescriptions);
+  const mismatchCache = { entries: { [rewriteCacheKey(currentRecord.id, oldHash)]: oldEntry } };
+  const mismatchEvent = { id: currentRecord.id, sourceDescriptionHash: currentHash };
+  assert.equal(queueStateForEvent(mismatchEvent, mismatchCache, {
+    sourceRecord: { ...currentRecord, sourceDescriptionHash: currentHash },
+  }), 'new');
+
+  const visibleRecord = {
+    id: 'event-already-visible',
+    sourceDescription: 'A synthetic cultural listing shares local visitor information.',
+  };
+  const visibleHash = sourceDescriptionHash({ description: visibleRecord.sourceDescription });
+  const visibleEntry = makeEntry(visibleRecord.id, visibleHash, safeDescriptions);
+  const visibleEvent = {
+    id: visibleRecord.id,
+    sourceDescriptionHash: visibleHash,
+    description: safeDescriptions.it,
+    descriptionByLocale: safeDescriptions,
+    descriptionRewriteValidated: true,
+  };
+  const visibleCache = { entries: { [rewriteCacheKey(visibleRecord.id, visibleHash)]: visibleEntry } };
+  assert.equal(queueStateForEvent(visibleEvent, visibleCache, {
+    sourceRecord: { ...visibleRecord, sourceDescriptionHash: visibleHash },
+  }), 'accepted');
+
+  const summary = summarizeRewriteQueue({ events: [policyDatasetEvent, mismatchEvent, visibleEvent] }, {
+    entries: { ...policyCache.entries, ...mismatchCache.entries, ...visibleCache.entries },
+  }, {
+    sourceRecords: [
+      policyRecord,
+      { id: currentRecord.id, sourceDescription: oldSourceDescription, sourceDescriptionHash: oldHash },
+      { ...visibleRecord, sourceDescriptionHash: visibleHash },
+    ],
+  });
+  assert.equal(summary.accepted, 1);
+  assert.equal(summary.pending, 2);
+  assert.equal(summary.pendingWithMismatchedSourceFingerprint, 1);
+
+  const rewriteSource = readFileSync(path.join(process.cwd(), 'scripts/event-description-rewrite.mjs'), 'utf8');
+  assert.match(rewriteSource, /queueStateForEvent\(\{ \.\.\.current, sourceDescriptionHash: hash \}, cache, \{ sourceRecord: record \}\)/u);
+  assert.match(rewriteSource, /if \(state === 'accepted'\) continue/u);
+  assert.match(rewriteSource, /isParkedUnchangedRejection\(cache\.rejections\?\.\[recordKey\]/u);
+  assert.doesNotMatch(rewriteSource, /if \(isValidRewriteCacheEntry\(cached/u);
 });
 
 test('rejection deltas merge deterministically and accepted entries clear memory', () => {

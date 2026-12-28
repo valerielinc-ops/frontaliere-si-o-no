@@ -1,7 +1,7 @@
 {
   "crawlerKey": "davos-klosters-bergbahnen",
-  "assembledAt": "2026-12-26T22:45:13.017Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-28T10:41:33.643Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "davos-klosters-bergbahnen-708b780574e3",
@@ -46,7 +46,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Service-Restaurant-Bolgen-Plaza-100_j_3958627",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:44:54.239Z",
+      "crawledAt": "2026-12-28T10:41:21.917Z",
       "previousSlugs": [
         "service-restaurant-bolgen-plaza-100-davos-klosters-bergbahnen-davos"
       ],
@@ -74,7 +74,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:44:54.239Z",
+      "validThrough": "2027-01-27T10:41:21.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Seilbahnmechatroniker-in-Parsenn-100_j_3958639",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:44:54.135Z",
+      "crawledAt": "2026-12-28T10:41:21.832Z",
       "previousSlugs": [
         "seilbahnmechatroniker-in-parsenn-100-davos-klosters-bergbahnen-davos",
         "meccatronico-funiviario-a-parsenn-100-davos-klosters-bergbahnen-ag-davos-761809",
@@ -186,7 +186,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:44:54.135Z",
+      "validThrough": "2027-01-27T10:41:21.832Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -232,7 +232,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Paechter-in-Bergrestaurant-Hubelhuette-Rinerhorn_j_4066125",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:44:54.039Z",
+      "crawledAt": "2026-12-28T10:41:21.738Z",
       "firstSeenAt": "2026-12-22T11:49:14.792Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -252,7 +252,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T22:44:54.039Z",
+      "validThrough": "2027-02-06T10:41:21.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -298,7 +298,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebselektriker-in-Immobilienunterhalt-100_j_3958640",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:44:53.929Z",
+      "crawledAt": "2026-12-28T10:41:21.651Z",
       "previousSlugs": [
         "betriebselektriker-in-immobilienunterhalt-100-davos-klosters-bergbahnen-davos",
         "industrial-electrician-realestate-maintenance-100-davos-klosters-bergbahnen-ag-davos",
@@ -346,7 +346,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:44:53.929Z",
+      "validThrough": "2027-01-27T10:41:21.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -392,7 +392,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebs-Mechaniker-in-Parsenn-100_j_3958638",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:44:53.825Z",
+      "crawledAt": "2026-12-28T10:41:21.558Z",
       "previousSlugs": [
         "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos",
         "betriebs-mechaniker-in-parsenn-100-davos-klosters-bergbahnen-davos-7038e2eb",
@@ -527,7 +527,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:44:53.825Z",
+      "validThrough": "2027-01-27T10:41:21.558Z",
       "validThroughSource": "last-observed-window"
     }
   ]

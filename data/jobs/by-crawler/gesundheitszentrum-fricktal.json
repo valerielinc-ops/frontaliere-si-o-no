@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gesundheitszentrum-fricktal",
-  "assembledAt": "2026-12-27T10:34:24.685Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-28T10:44:15.757Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "gesundheitszentrum-fricktal-b5c0a92280ad",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/857/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:34:13.862Z",
+      "crawledAt": "2026-12-28T10:44:04.117Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:34:13.862Z",
+      "validThrough": "2027-01-27T10:44:04.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -129,7 +129,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2222/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:34:11.860Z",
+      "crawledAt": "2026-12-28T10:44:02.128Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -189,7 +189,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:34:11.860Z",
+      "validThrough": "2027-01-27T10:44:02.128Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -224,7 +224,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/1790/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:34:09.871Z",
+      "crawledAt": "2026-12-28T10:44:00.096Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -293,7 +293,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T10:34:09.871Z",
+      "validThrough": "2027-02-20T10:44:00.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -328,7 +328,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2073/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:34:07.886Z",
+      "crawledAt": "2026-12-27T22:29:19.834Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -402,8 +402,10 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:34:07.886Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-26T22:29:19.834Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:44:04.129Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-81b2678d02f3",
@@ -437,7 +439,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2341/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:34:05.868Z",
+      "crawledAt": "2026-12-27T22:29:17.836Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -506,8 +508,10 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T10:34:05.868Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-02-19T22:29:17.836Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:44:04.129Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-25481b61e133",
@@ -541,7 +545,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2134/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:34:03.863Z",
+      "crawledAt": "2026-12-28T10:43:58.101Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -609,7 +613,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T10:34:03.863Z",
+      "validThrough": "2027-02-20T10:43:58.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,7 +647,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2329/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:34:02.004Z",
+      "crawledAt": "2026-12-28T10:43:56.279Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -703,7 +707,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:34:02.004Z",
+      "validThrough": "2027-01-27T10:43:56.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -738,7 +742,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2247/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:34:00.865Z",
+      "crawledAt": "2026-12-28T10:43:55.116Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -807,7 +811,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:34:00.865Z",
+      "validThrough": "2027-01-27T10:43:55.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -842,7 +846,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2418/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:58.843Z",
+      "crawledAt": "2026-12-28T10:43:53.123Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -949,7 +953,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:58.843Z",
+      "validThrough": "2027-01-27T10:43:53.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -984,7 +988,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2278/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:56.867Z",
+      "crawledAt": "2026-12-27T22:29:08.839Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1066,8 +1070,10 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:56.867Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-26T22:29:08.839Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:44:04.129Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-366373203181",
@@ -1100,7 +1106,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2393/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:54.862Z",
+      "crawledAt": "2026-12-28T10:43:51.129Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1165,7 +1171,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:54.862Z",
+      "validThrough": "2027-01-27T10:43:51.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1200,7 +1206,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/1861/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:52.842Z",
+      "crawledAt": "2026-12-27T22:29:04.807Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1261,8 +1267,10 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:52.842Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-26T22:29:04.807Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:44:04.129Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-f233a1a05822",
@@ -1296,7 +1304,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2148/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:50.860Z",
+      "crawledAt": "2026-12-28T10:43:49.131Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1360,7 +1368,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:50.860Z",
+      "validThrough": "2027-01-27T10:43:49.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1395,7 +1403,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2446/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:48.868Z",
+      "crawledAt": "2026-12-28T10:43:47.101Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1462,8 +1470,106 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T10:33:48.868Z",
+      "validThrough": "2027-01-27T10:43:47.101Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gesundheitszentrum-fricktal-c250bb95783f",
+      "slug": "esperto-certificato-in-infermieristica-di-anestesia-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slugByLocale": {
+        "de": "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "it": "esperto-certificato-in-infermieristica-di-anestesia-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "certified-expert-in-anaesthesia-nursing-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "expert-certifie-en-soins-infirmiers-en-anesthesie-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
+      },
+      "company": "Gesundheitszentrum Fricktal",
+      "companyKey": "gesundheitszentrum-fricktal",
+      "companyDomain": "gzf.ch",
+      "title": "Dipl. Expert:in Anästhesiepflege (m/w/d)",
+      "titleByLocale": {
+        "de": "Dipl. Expert:in Anästhesiepflege (m/w/d)",
+        "it": "Esperto/a diplomato/a in assistenza anestesiologica (m/f/d)",
+        "en": "Certified expert in anesthesia nursing (m/f/d)",
+        "fr": "Expert·e diplômé·e en soins d’anesthésie (h/f/d)"
+      },
+      "description": "Gesundheitszentrum Fricktal AG | online seit : 03.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nUnser herzliches, rund 28‑köpfiges Pflegeteam gibt jeden Tag sein Bestes für eine optimale perioperative Versorgung – und vielleicht bald mit dir an unserer Seite. Du schätzt die Zusammenarbeit über Fachgrenzen hinweg, denkst gerne vernetzt und fühlst dich dort wohl, wo an zwei modernen Standorten mit topaktueller Infrastruktur echte Abwechslung entsteht? Dann könnten wir perfekt zueinander passen. Wir freuen uns sehr darauf, dich kennenzulernen und gemeinsam weiterzuwachsen.\n\n• Du führst Anästhesien (Regional- & Vollnarkosen) eigenständig durch bzw. überwachst diese\n• Du betreust Patientinnen und Patienten kompetent während des gesamten perioperativen Prozesses\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen sicher um\n• Du bereitest Materialien, Geräte und Medikamente fachgerecht vor und stellst deren Funktionsfähigkeit sicher\n• Du stellst einen reibungslosen Ablauf des OP-Programms sicher und hältst Qualitätsstandards ein\n\n• Du hast die Ausbildung zur Dipl. Expertin / zum Dipl. Experten Anästhesiepflege NDS HF (CH Anerkennung vorausgesetzt)\n• Du verfügst über aktuelles Fachwissen und idealerweise Erfahrung in verschiedenen anästhesiologischen Bereichen\n• Du arbeitest selbstständig, verantwortungsbewusst, exakt und behältst in anspruchsvollen Situationen die Ruhe\n• Du bist belastbar, flexibel und schätzt die interdisziplinäre Zusammenarbeit\n• Du gehst einfühlsam und professionell mit Patientinnen und Patienten um und kommunizierst klar im Team\n• Du bringst Engagement sowie eine strukturierte, vorausschauende Arbeitsweise mit\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "## Beschreibung\nGesundheitszentrum Fricktal AG | online seit : 03.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nUnser herzliches, rund 28‑köpfiges Pflegeteam gibt jeden Tag sein Bestes für eine optimale perioperative Versorgung – und vielleicht bald mit dir an unserer Seite. Du schätzt die Zusammenarbeit über Fachgrenzen hinweg, denkst gerne vernetzt und fühlst dich dort wohl, wo an zwei modernen Standorten mit topaktueller Infrastruktur echte Abwechslung entsteht? Dann könnten wir perfekt zueinander passen. Wir freuen uns sehr darauf, dich kennenzulernen und gemeinsam weiterzuwachsen.\n\n## Aufgaben\n- Du führst Anästhesien (Regional- & Vollnarkosen) eigenständig durch bzw. überwachst diese\n- Du betreust Patientinnen und Patienten kompetent während des gesamten perioperativen Prozesses\n- Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen sicher um\n- Du bereitest Materialien, Geräte und Medikamente fachgerecht vor und stellst deren Funktionsfähigkeit sicher\n- Du stellst einen reibungslosen Ablauf des OP-Programms sicher und hältst Qualitätsstandards ein\n\n## Anforderungen\n- Du hast die Ausbildung zur Dipl. Expertin / zum Dipl. Experten Anästhesiepflege NDS HF (CH Anerkennung vorausgesetzt)\n- Du verfügst über aktuelles Fachwissen und idealerweise Erfahrung in verschiedenen anästhesiologischen Bereichen\n- Du arbeitest selbstständig, verantwortungsbewusst, exakt und behältst in anspruchsvollen Situationen die Ruhe\n- Du bist belastbar, flexibel und schätzt die interdisziplinäre Zusammenarbeit\n- Du gehst einfühlsam und professionell mit Patientinnen und Patienten um und kommunizierst klar im Team\n- Du bringst Engagement sowie eine strukturierte, vorausschauende Arbeitsweise mit\n\n## Kontakt\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Descrizione\nGesundheitszentrum Fricktal AG | online dal: 03/11/2026\n\nLuogo di lavoro: GZF Rheinfelden\n\nIl nostro cordiale team infermieristico, composto da circa 28 persone, fa del suo meglio ogni giorno per garantire un'assistenza perioperatoria ottimale – e forse presto anche con te al nostro fianco. Apprezzi la collaborazione al di là dei confini disciplinari, ti piace pensare in modo integrato e ti senti a tuo agio dove si crea una vera varietà in due sedi moderne con infrastrutture all'avanguardia? Allora potremmo essere perfetti l'uno per l'altra. Non vediamo l'ora di conoscerti e di crescere insieme.\n\nMansioni\n- Esegui autonomamente le anestesie (anestesia locale e generale) o le monitori\n- Assisti i pazienti in modo competente durante l'intero processo perioperatorio\n- Assisti nelle anestesie eseguite sotto la supervisione di un medico e attui in modo sicuro le prescrizioni mediche\n- Prepara i materiali, le attrezzature e i farmaci in modo professionale e ne garantisce la funzionalità\n- Garantisci il regolare svolgimento del programma operatorio e rispetti gli standard di qualità\n\nRequisiti\n- Hai completato la formazione per diventare esperto/a diplomato/a Esperta / Esperto diplomato in assistenza anestesiologica NDS HF (riconoscimento CH obbligatorio)\n- Disponi di conoscenze specialistiche aggiornate e, idealmente, di esperienza in diversi ambiti dell'anestesiologia\n- Lavori in modo autonomo, responsabile e preciso e mantieni la calma in situazioni impegnative\n- Sei una persona resiliente, flessibile e apprezzi la collaborazione interdisciplinare\n- Tratti i pazienti con empatia e professionalità e comunichi in modo chiaro all'interno del team\n- Sei una persona impegnata e hai un modo di lavorare strutturato e lungimirante\n\nContatto\nhttp://www.gzf.ch\n\nSono interessato/a e desidero candidarmi\n\nTorna indietro",
+        "en": "Health Centre Fricktal AG | online since : 03.11.2026\n\nPlace of work: GZF Rheinfelden\n\nOur heartfelt care team of around 28 members does its best every day for optimal perioperative care – and perhaps soon with you at our side. You value cooperation across technical boundaries, like to think networked and feel comfortable where real variety is created at two modern locations with cutting-edge infrastructure? Then we could fit perfectly together. We look forward to meeting you and growing together.\n\n• You perform anesthesias (regional and general anesthesia) independently or monitor them\n• You provide patient with competent care throughout the perioperative process\n• Assist with medically guided anesthesias and safely implement medical prescriptions\n• You prepare materials, devices and medicines professionally and ensure their functionality\n• You ensure that the operating program runs smoothly and maintains quality standards\n\n• You have the training for Dipl. Expert / Dipl. Expert anesthesia care NDS HF (CH recognition required)\n• You have current expertise and ideally experience in various anesthesiological fields\n• You work independently, responsibly, accurately and keep calm in demanding situations\n• You are resilient, flexible and appreciate the interdisciplinary cooperation\n• You are sensitive and professional with patients and communicate clearly in the team\n• You bring commitment and a structured, forward-looking way of working\n\nhttp://www.gzf.ch\n\nI am interested and would like to apply\n\nBack",
+        "fr": "Centre de santé Fricktal AG en ligne depuis : 03.11.2026\n\nLieu de travail: GZF Rheinfelden\n\nNotre équipe de soins sincères d'environ 28 membres fait de son mieux chaque jour pour des soins périopératoires optimaux – et peut-être bientôt avec vous à nos côtés. Vous appréciez la coopération au-delà des frontières techniques, comme penser réseau et se sentir à l'aise là où la vraie variété est créée dans deux lieux modernes avec une infrastructure de pointe? Alors on pourrait s'adapter parfaitement ensemble. Nous sommes impatients de vous rencontrer et de grandir ensemble.\n\n• Vous effectuez des anesthésies (anesthésie régionale et générale) indépendamment ou vous les surveillez\n• Vous fournissez aux patients des soins compétents tout au long du processus périopératoire\n• Aider à l'anesthésie médicalement guidée et mettre en œuvre en toute sécurité des prescriptions médicales\n• Vous préparez des matériaux, des appareils et des médicaments de manière professionnelle et assurez leur fonctionnalité\n• Vous veillez à ce que le programme d'exploitation fonctionne bien et maintient les normes de qualité\n\n• Vous avez la formation pour Dipl. Expert / Dipl. Expert anesthésie soins NDS HF (CH reconnaissance requise)\n• Vous avez une expertise actuelle et une expérience idéale dans divers domaines anesthésiologiques\n• Vous travaillez de manière indépendante, responsable, précise et calme dans des situations exigeantes\n• Vous êtes résilient, flexible et appréciez la coopération interdisciplinaire\n• Vous êtes sensible et professionnel avec les patients et communiquez clairement dans l'équipe\n• Vous apportez de l'engagement et une façon de travailler structurée et tournée vers l'avenir\n\nhttp://www.gzf.ch\n\nJe suis intéressé et je voudrais m'inscrire\n\nPrécédent"
+      },
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2193/Description/1",
+      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-27T22:28:58.815Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2193/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "en": [
+          "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ],
+        "fr": [
+          "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      ],
+      "salaryMin": 87500,
+      "salaryMax": 124000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 87500,
+          "maxValue": 124000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Gesundheitszentrum Fricktal",
+        "streetAddress": "Riburgerstrasse 12",
+        "postalCode": "4310",
+        "addressLocality": "Rheinfelden",
+        "addressRegion": "AG",
+        "checkedAt": "2026-10-31T20:48:52.002Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Riburgerstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-01-26T22:28:58.815Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-10T23:05:35.604Z",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:44:04.129Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-c17aca429664",
@@ -1496,7 +1602,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2457/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:44.866Z",
+      "crawledAt": "2026-12-28T10:43:45.118Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1556,7 +1662,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:44.866Z",
+      "validThrough": "2027-01-27T10:43:45.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1590,7 +1696,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2444/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:42.868Z",
+      "crawledAt": "2026-12-28T10:43:43.133Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1650,7 +1756,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:42.868Z",
+      "validThrough": "2027-01-27T10:43:43.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1685,7 +1791,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2394/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:40.878Z",
+      "crawledAt": "2026-12-28T10:43:41.136Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1748,7 +1854,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:40.878Z",
+      "validThrough": "2027-01-27T10:43:41.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1783,7 +1889,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2478/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:38.867Z",
+      "crawledAt": "2026-12-27T22:28:50.826Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1844,8 +1950,10 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:38.867Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-26T22:28:50.826Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:44:04.129Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-b860758604e3",
@@ -1879,7 +1987,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2219/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:36.866Z",
+      "crawledAt": "2026-12-28T10:43:39.103Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1939,7 +2047,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T10:33:36.866Z",
+      "validThrough": "2027-02-20T10:43:39.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1974,7 +2082,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2480/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:34.868Z",
+      "crawledAt": "2026-12-28T10:43:37.125Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2036,7 +2144,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-08T10:33:34.868Z",
+      "validThrough": "2027-02-08T10:43:37.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2070,7 +2178,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2483/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:32.865Z",
+      "crawledAt": "2026-12-28T10:43:35.127Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2130,7 +2238,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T10:33:32.865Z",
+      "validThrough": "2027-01-28T10:43:35.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2165,7 +2273,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2518/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:30.868Z",
+      "crawledAt": "2026-12-28T10:43:33.130Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2225,7 +2333,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T10:33:30.868Z",
+      "validThrough": "2027-03-03T10:43:33.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2259,7 +2367,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2120/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:28.874Z",
+      "crawledAt": "2026-12-28T10:43:31.121Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2327,7 +2435,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T10:33:28.874Z",
+      "validThrough": "2027-02-20T10:43:31.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2361,7 +2469,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2529/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:26.863Z",
+      "crawledAt": "2026-12-28T10:43:29.126Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2422,7 +2530,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T10:33:26.863Z",
+      "validThrough": "2027-03-03T10:43:29.126Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2457,7 +2565,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2458/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:24.855Z",
+      "crawledAt": "2026-12-28T10:43:27.104Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2518,7 +2626,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T10:33:24.855Z",
+      "validThrough": "2027-03-03T10:43:27.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2553,7 +2661,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2513/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:22.868Z",
+      "crawledAt": "2026-12-28T10:43:25.127Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2613,7 +2721,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T10:33:22.868Z",
+      "validThrough": "2027-03-03T10:43:25.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2647,7 +2755,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2539/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:20.839Z",
+      "crawledAt": "2026-12-28T10:43:23.101Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2707,7 +2815,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T10:33:20.839Z",
+      "validThrough": "2027-03-05T10:43:23.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2742,7 +2850,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2495/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:18.862Z",
+      "crawledAt": "2026-12-27T22:28:30.809Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2806,8 +2914,10 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:18.862Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-26T22:28:30.809Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:44:04.129Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-fd0d124e2dbc",
@@ -2841,7 +2951,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2525/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:16.860Z",
+      "crawledAt": "2026-12-28T10:43:21.131Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2901,7 +3011,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T10:33:16.860Z",
+      "validThrough": "2027-03-08T10:43:21.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2936,7 +3046,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2491/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:14.839Z",
+      "crawledAt": "2026-12-28T10:43:19.111Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2996,7 +3106,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T10:33:14.839Z",
+      "validThrough": "2027-03-08T10:43:19.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3031,7 +3141,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2543/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:12.870Z",
+      "crawledAt": "2026-12-28T10:43:17.137Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3091,7 +3201,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T10:33:12.870Z",
+      "validThrough": "2027-03-09T10:43:17.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3126,7 +3236,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2523/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:11.079Z",
+      "crawledAt": "2026-12-28T10:43:15.096Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3180,7 +3290,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T10:33:11.079Z",
+      "validThrough": "2027-03-09T10:43:15.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3214,7 +3324,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2548/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:10.603Z",
+      "crawledAt": "2026-12-28T10:43:13.352Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3274,7 +3384,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T10:33:10.603Z",
+      "validThrough": "2027-03-09T10:43:13.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3309,7 +3419,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2554/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:10.143Z",
+      "crawledAt": "2026-12-28T10:43:12.886Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3381,7 +3491,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T10:33:10.143Z",
+      "validThrough": "2027-03-15T10:43:12.886Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3415,7 +3525,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2564/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:09.685Z",
+      "crawledAt": "2026-12-28T10:43:12.412Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3504,7 +3614,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T10:33:09.685Z",
+      "validThrough": "2027-03-15T10:43:12.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3538,7 +3648,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2515/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:09.200Z",
+      "crawledAt": "2026-12-28T10:43:11.962Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3598,7 +3708,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T10:33:09.200Z",
+      "validThrough": "2027-03-08T10:43:11.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3633,7 +3743,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2522/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:08.744Z",
+      "crawledAt": "2026-12-28T10:43:11.523Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3693,7 +3803,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T10:33:08.744Z",
+      "validThrough": "2027-03-09T10:43:11.523Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3727,7 +3837,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2558/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:08.287Z",
+      "crawledAt": "2026-12-28T10:43:11.052Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3787,7 +3897,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T10:33:08.287Z",
+      "validThrough": "2027-03-18T10:43:11.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3822,7 +3932,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2472/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:07.854Z",
+      "crawledAt": "2026-12-28T10:43:10.584Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3884,7 +3994,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T10:33:07.854Z",
+      "validThrough": "2027-01-27T10:43:10.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3919,7 +4029,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2594/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:07.386Z",
+      "crawledAt": "2026-12-28T10:43:10.120Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3973,7 +4083,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-25T10:33:07.386Z",
+      "validThrough": "2027-03-24T10:43:10.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4007,7 +4117,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2540/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:33:06.927Z",
+      "crawledAt": "2026-12-28T10:43:09.652Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4067,8 +4177,91 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-25T10:33:06.927Z",
+      "validThrough": "2027-03-25T10:43:09.652Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gesundheitszentrum-fricktal-27acaee35c09",
+      "slug": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slugByLocale": {
+        "de": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "it": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "dipl-expert-in-anasthesiepflege-nds-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      },
+      "company": "Gesundheitszentrum Fricktal",
+      "companyKey": "gesundheitszentrum-fricktal",
+      "companyDomain": "gzf.ch",
+      "title": "Dipl. Expert:in Anästhesiepflege NDS HF (m/w/d)",
+      "titleByLocale": {
+        "de": "Dipl. Expert:in Anästhesiepflege NDS HF (m/w/d)",
+        "it": "Dipl. Expert:in Anästhesiepflege NDS HF (m/w/d)",
+        "en": "Dipl. Expert:in Anästhesiepflege NDS HF (m/w/d)",
+        "fr": "Dipl. Expert:in Anästhesiepflege NDS HF (m/w/d)"
+      },
+      "description": "Gesundheitszentrum Fricktal AG | online seit : 28.12.2026\n\nArbeitsort : GZF Rheinfelden, Villa Robersten Rheinfelden\n\nRund 28 engagierte Pflegeprofis, zwei moderne Standorte und jede Menge Teamspirit: Bei uns erwartet dich ein Arbeitsumfeld, in dem Zusammenarbeit grossgeschrieben wird und kein Tag wie der andere ist. Du liebst die Dynamik der perioperativen Pflege, denkst über den eigenen Fachbereich hinaus und schätzt ein Team, das gemeinsam anpackt und sich gegenseitig unterstützt? Dann bist du bei uns genau richtig! Bring deine Stärken ein, gestalte mit und werde Teil eines Teams, das gemeinsam etwas bewegt. Wir freuen uns auf dich!\n\n• Du führst Regional- und Allgemeinanästhesien im Rahmen deiner Kompetenzen selbstständig durch und überwachst diese fachgerecht\n• Du begleitest und betreust unsere Patientinnen und Patienten sicher und einfühlsam durch den gesamten perioperativen Prozess\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen zuverlässig um\n• Du sorgst dafür, dass Materialien, Geräte und Medikamente optimal vorbereitet und jederzeit einsatzbereit sind\n• Du trägst aktiv zu einem reibungslosen OP-Ablauf bei und stellst die Einhaltung unserer Qualitäts- und Sicherheitsstandards sicher\n\n• Du verfügst über ein abgeschlossenes Nachdiplomstudium als Dipl. Expertin / Dipl. Experte Anästhesiepflege NDS HF oder eine entsprechende, in der Schweiz anerkannte Qualifikation\n• Du bringst fundiertes Fachwissen mit und hast idealerweise bereits Erfahrung in unterschiedlichen anästhesiologischen Bereichen gesammelt\n• Du arbeitest selbstständig, verantwortungsbewusst und behältst auch in herausfordernden Situationen einen kühlen Kopf\n• Du bist flexibel, denkst mit und schätzt die enge Zusammenarbeit mit verschiedenen Berufsgruppen\n• Du begegnest unseren Patientinnen und Patienten mit Empathie und Professionalität und kommunizierst offen und klar im Team\n• Du packst engagiert mit an, denkst einen Schritt voraus und überzeugst durch deine strukturierte Arbeitsweise\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Gesundheitszentrum Fricktal AG | online seit : 28.12.2026\n\nArbeitsort : GZF Rheinfelden, Villa Robersten Rheinfelden\n\nRund 28 engagierte Pflegeprofis, zwei moderne Standorte und jede Menge Teamspirit: Bei uns erwartet dich ein Arbeitsumfeld, in dem Zusammenarbeit grossgeschrieben wird und kein Tag wie der andere ist. Du liebst die Dynamik der perioperativen Pflege, denkst über den eigenen Fachbereich hinaus und schätzt ein Team, das gemeinsam anpackt und sich gegenseitig unterstützt? Dann bist du bei uns genau richtig! Bring deine Stärken ein, gestalte mit und werde Teil eines Teams, das gemeinsam etwas bewegt. Wir freuen uns auf dich!\n\n• Du führst Regional- und Allgemeinanästhesien im Rahmen deiner Kompetenzen selbstständig durch und überwachst diese fachgerecht\n• Du begleitest und betreust unsere Patientinnen und Patienten sicher und einfühlsam durch den gesamten perioperativen Prozess\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen zuverlässig um\n• Du sorgst dafür, dass Materialien, Geräte und Medikamente optimal vorbereitet und jederzeit einsatzbereit sind\n• Du trägst aktiv zu einem reibungslosen OP-Ablauf bei und stellst die Einhaltung unserer Qualitäts- und Sicherheitsstandards sicher\n\n• Du verfügst über ein abgeschlossenes Nachdiplomstudium als Dipl. Expertin / Dipl. Experte Anästhesiepflege NDS HF oder eine entsprechende, in der Schweiz anerkannte Qualifikation\n• Du bringst fundiertes Fachwissen mit und hast idealerweise bereits Erfahrung in unterschiedlichen anästhesiologischen Bereichen gesammelt\n• Du arbeitest selbstständig, verantwortungsbewusst und behältst auch in herausfordernden Situationen einen kühlen Kopf\n• Du bist flexibel, denkst mit und schätzt die enge Zusammenarbeit mit verschiedenen Berufsgruppen\n• Du begegnest unseren Patientinnen und Patienten mit Empathie und Professionalität und kommunizierst offen und klar im Team\n• Du packst engagiert mit an, denkst einen Schritt voraus und überzeugst durch deine strukturierte Arbeitsweise\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Gesundheitszentrum Fricktal AG | online seit : 28.12.2026\n\nArbeitsort : GZF Rheinfelden, Villa Robersten Rheinfelden\n\nRund 28 engagierte Pflegeprofis, zwei moderne Standorte und jede Menge Teamspirit: Bei uns erwartet dich ein Arbeitsumfeld, in dem Zusammenarbeit grossgeschrieben wird und kein Tag wie der andere ist. Du liebst die Dynamik der perioperativen Pflege, denkst über den eigenen Fachbereich hinaus und schätzt ein Team, das gemeinsam anpackt und sich gegenseitig unterstützt? Dann bist du bei uns genau richtig! Bring deine Stärken ein, gestalte mit und werde Teil eines Teams, das gemeinsam etwas bewegt. Wir freuen uns auf dich!\n\n• Du führst Regional- und Allgemeinanästhesien im Rahmen deiner Kompetenzen selbstständig durch und überwachst diese fachgerecht\n• Du begleitest und betreust unsere Patientinnen und Patienten sicher und einfühlsam durch den gesamten perioperativen Prozess\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen zuverlässig um\n• Du sorgst dafür, dass Materialien, Geräte und Medikamente optimal vorbereitet und jederzeit einsatzbereit sind\n• Du trägst aktiv zu einem reibungslosen OP-Ablauf bei und stellst die Einhaltung unserer Qualitäts- und Sicherheitsstandards sicher\n\n• Du verfügst über ein abgeschlossenes Nachdiplomstudium als Dipl. Expertin / Dipl. Experte Anästhesiepflege NDS HF oder eine entsprechende, in der Schweiz anerkannte Qualifikation\n• Du bringst fundiertes Fachwissen mit und hast idealerweise bereits Erfahrung in unterschiedlichen anästhesiologischen Bereichen gesammelt\n• Du arbeitest selbstständig, verantwortungsbewusst und behältst auch in herausfordernden Situationen einen kühlen Kopf\n• Du bist flexibel, denkst mit und schätzt die enge Zusammenarbeit mit verschiedenen Berufsgruppen\n• Du begegnest unseren Patientinnen und Patienten mit Empathie und Professionalität und kommunizierst offen und klar im Team\n• Du packst engagiert mit an, denkst einen Schritt voraus und überzeugst durch deine strukturierte Arbeitsweise\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Gesundheitszentrum Fricktal AG | online seit : 28.12.2026\n\nArbeitsort : GZF Rheinfelden, Villa Robersten Rheinfelden\n\nRund 28 engagierte Pflegeprofis, zwei moderne Standorte und jede Menge Teamspirit: Bei uns erwartet dich ein Arbeitsumfeld, in dem Zusammenarbeit grossgeschrieben wird und kein Tag wie der andere ist. Du liebst die Dynamik der perioperativen Pflege, denkst über den eigenen Fachbereich hinaus und schätzt ein Team, das gemeinsam anpackt und sich gegenseitig unterstützt? Dann bist du bei uns genau richtig! Bring deine Stärken ein, gestalte mit und werde Teil eines Teams, das gemeinsam etwas bewegt. Wir freuen uns auf dich!\n\n• Du führst Regional- und Allgemeinanästhesien im Rahmen deiner Kompetenzen selbstständig durch und überwachst diese fachgerecht\n• Du begleitest und betreust unsere Patientinnen und Patienten sicher und einfühlsam durch den gesamten perioperativen Prozess\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen zuverlässig um\n• Du sorgst dafür, dass Materialien, Geräte und Medikamente optimal vorbereitet und jederzeit einsatzbereit sind\n• Du trägst aktiv zu einem reibungslosen OP-Ablauf bei und stellst die Einhaltung unserer Qualitäts- und Sicherheitsstandards sicher\n\n• Du verfügst über ein abgeschlossenes Nachdiplomstudium als Dipl. Expertin / Dipl. Experte Anästhesiepflege NDS HF oder eine entsprechende, in der Schweiz anerkannte Qualifikation\n• Du bringst fundiertes Fachwissen mit und hast idealerweise bereits Erfahrung in unterschiedlichen anästhesiologischen Bereichen gesammelt\n• Du arbeitest selbstständig, verantwortungsbewusst und behältst auch in herausfordernden Situationen einen kühlen Kopf\n• Du bist flexibel, denkst mit und schätzt die enge Zusammenarbeit mit verschiedenen Berufsgruppen\n• Du begegnest unseren Patientinnen und Patienten mit Empathie und Professionalität und kommunizierst offen und klar im Team\n• Du packst engagiert mit an, denkst einen Schritt voraus und überzeugst durch deine strukturierte Arbeitsweise\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Gesundheitszentrum Fricktal AG | online seit : 28.12.2026\n\nArbeitsort : GZF Rheinfelden, Villa Robersten Rheinfelden\n\nRund 28 engagierte Pflegeprofis, zwei moderne Standorte und jede Menge Teamspirit: Bei uns erwartet dich ein Arbeitsumfeld, in dem Zusammenarbeit grossgeschrieben wird und kein Tag wie der andere ist. Du liebst die Dynamik der perioperativen Pflege, denkst über den eigenen Fachbereich hinaus und schätzt ein Team, das gemeinsam anpackt und sich gegenseitig unterstützt? Dann bist du bei uns genau richtig! Bring deine Stärken ein, gestalte mit und werde Teil eines Teams, das gemeinsam etwas bewegt. Wir freuen uns auf dich!\n\n• Du führst Regional- und Allgemeinanästhesien im Rahmen deiner Kompetenzen selbstständig durch und überwachst diese fachgerecht\n• Du begleitest und betreust unsere Patientinnen und Patienten sicher und einfühlsam durch den gesamten perioperativen Prozess\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen zuverlässig um\n• Du sorgst dafür, dass Materialien, Geräte und Medikamente optimal vorbereitet und jederzeit einsatzbereit sind\n• Du trägst aktiv zu einem reibungslosen OP-Ablauf bei und stellst die Einhaltung unserer Qualitäts- und Sicherheitsstandards sicher\n\n• Du verfügst über ein abgeschlossenes Nachdiplomstudium als Dipl. Expertin / Dipl. Experte Anästhesiepflege NDS HF oder eine entsprechende, in der Schweiz anerkannte Qualifikation\n• Du bringst fundiertes Fachwissen mit und hast idealerweise bereits Erfahrung in unterschiedlichen anästhesiologischen Bereichen gesammelt\n• Du arbeitest selbstständig, verantwortungsbewusst und behältst auch in herausfordernden Situationen einen kühlen Kopf\n• Du bist flexibel, denkst mit und schätzt die enge Zusammenarbeit mit verschiedenen Berufsgruppen\n• Du begegnest unseren Patientinnen und Patienten mit Empathie und Professionalität und kommunizierst offen und klar im Team\n• Du packst engagiert mit an, denkst einen Schritt voraus und überzeugst durch deine strukturierte Arbeitsweise\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2319/Description/1",
+      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T10:43:09.197Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2319/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 87500,
+      "salaryMax": 124000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 87500,
+          "maxValue": 124000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Gesundheitszentrum Fricktal",
+        "streetAddress": "Riburgerstrasse 12",
+        "postalCode": "4310",
+        "addressLocality": "Rheinfelden",
+        "addressRegion": "AG",
+        "checkedAt": "2026-10-31T20:48:52.002Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Riburgerstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-28T10:43:09.197Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-28T10:43:09.197Z"
     }
   ]
 }

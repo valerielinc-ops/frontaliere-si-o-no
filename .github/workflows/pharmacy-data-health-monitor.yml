@@ -21,7 +21,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: pharmacy-data-health-monitor
@@ -29,6 +28,10 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name == 'schedule'
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -222,3 +225,43 @@ jobs:
             --priority 2 \
             --label Bug \
             --workflow "${{ github.workflow }}"
+
+  dry-run:
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout dispatch revision
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/
+            /services/
+            /data/canton-url-slugs.json
+            /data/pharmacies-*.json
+            /data/pharmacy-*.json
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Replay health dashboard without issue automation
+        run: |
+          status=0
+          node scripts/check-pharmacy-data-health.mjs || status=$?
+          jq -e --argjson status "$status" '
+            (.healthy == true and $status == 0) or
+            (.healthy == false and $status == 1)
+          ' data/pharmacy-data-health-report.json
+
+      - name: Upload dry-run report
+        uses: actions/upload-artifact@v7
+        with:
+          name: pharmacy-data-health-dry-run
+          path: data/pharmacy-data-health-report.json
+          retention-days: 7

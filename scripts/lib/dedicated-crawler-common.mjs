@@ -1198,7 +1198,7 @@ function toNormalizedSet(values) {
  * Temporarily injects the env vars that the old subprocess would receive,
  * then restores the original values after the pipeline completes.
  */
-async function runSharedCrawlerInProcess({ root, env, detailPageCache }) {
+async function runSharedCrawlerInProcess({ root, env, detailPageCache, verifiedDetailSnapshot }) {
   // Save original env values we're about to override
   const overrides = {};
   const originals = {};
@@ -1215,7 +1215,7 @@ async function runSharedCrawlerInProcess({ root, env, detailPageCache }) {
   try {
     // Dynamic import to avoid loading 7k-line module at parse time
     const { runSharedCrawlerPipeline } = await import('./shared-jobs-crawler.mjs');
-    return await runSharedCrawlerPipeline({ detailPageCache });
+    return await runSharedCrawlerPipeline({ detailPageCache, verifiedDetailSnapshot });
   } finally {
     // Restore original env values
     for (const [key, value] of Object.entries(originals)) {
@@ -4890,6 +4890,7 @@ export async function runDedicatedBaseCrawler({
   localizeExistingOnly = false,
   dataJobsPath,
   detailPageCache,
+  verifiedDetailSnapshot,
 }) {
   const scopedCompanyKeys = toNormalizedSet(companyKeys);
   if (scopedCompanyKeys.length === 0) {
@@ -4968,7 +4969,7 @@ export async function runDedicatedBaseCrawler({
     console.log('⏭️ Slice seed skipped: localize-only run already has an explicit working-set file.');
   }
 
-  return runSharedCrawlerInProcess({ root, env, detailPageCache });
+  return runSharedCrawlerInProcess({ root, env, detailPageCache, verifiedDetailSnapshot });
 }
 
 /**
@@ -9114,6 +9115,10 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
   const retainedJobs = [];
   for (const [key, old] of existingByKey) {
     if (matchedExistingKeys.has(key)) continue;
+    if (opts.preserveUnobservedOnIncompleteDetail === true) {
+      retainedJobs.push(old);
+      continue;
+    }
     if (isActiveJobPastRetirement(old, nowMs)) continue;
     if (!missesCountable) {
       retainedJobs.push({ ...old, ...mergeSourcePostingDates({}, old) });

@@ -5,6 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import {
+  JOB_CARD_ICON_SYMBOLS,
   renderJobCardHtml,
   renderJobCardListHtml,
   jobSaveLinkAttrs,
@@ -474,5 +475,28 @@ describe('jobCardHtml — declared workload', () => {
     for (const bounds of [{ pensumMin: null, pensumMax: null }, { pensumMax: 80 }, { pensumMin: 110, pensumMax: 110 }]) {
       expect(renderJobCardHtml({ ...job, ...bounds }, opts)).toBe(plain);
     }
+  });
+});
+
+describe('jobCardHtml — per-item application deadline', () => {
+  it.each([
+    ['it', 'Candidature entro il 31 gennaio 2027'],
+    ['en', 'Apply by 31 January 2027'],
+    ['de', 'Bewerbung bis 31. Januar 2027'],
+    ['fr', 'Candidature jusqu’au 31 janvier 2027'],
+  ] as const)('renders a source deadline in %s', (locale, sentence) => {
+    const html = renderJobCardListHtml([
+      { job: baseJob, href: '/x/', applicationDeadline: '2027-01-31' },
+    ], { locale, interleaveInfeedAds: false });
+
+    expect(html).toContain(`<time datetime="2027-01-31">${sentence}</time>`);
+  });
+
+  it('keeps the shared-list markup unchanged when no deadline is supplied', () => {
+    const options = { locale: 'it' as const, interleaveInfeedAds: false };
+    const html = renderJobCardListHtml([{ job: baseJob, href: '/x/' }], options);
+    const previousMarkup = `${JOB_CARD_ICON_SYMBOLS}<ul role="list" class="list-none p-0 m-0 grid gap-3"><li>${renderJobCardHtml(baseJob, { href: '/x/', locale: 'it' })}</li></ul>`;
+
+    expect(html).toBe(previousMarkup);
   });
 });

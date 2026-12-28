@@ -1,7 +1,7 @@
 {
   "key": "brefispersonal",
   "label": "brefis personal ag",
-  "generatedAt": "2026-12-27T10:00:11.470Z",
+  "generatedAt": "2026-12-28T10:18:41.217Z",
   "total": 24,
   "discovered": 195,
   "parsed": 192,
@@ -48,7 +48,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/4?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "browser"
+        "proxiedBy": "jina"
       },
       {
         "status": 403,
@@ -66,7 +66,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/6?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "browser"
+        "proxiedBy": "jina"
       },
       {
         "status": 403,
@@ -93,7 +93,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/9?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "browser"
+        "proxiedBy": "jina"
       },
       {
         "status": 403,
@@ -102,7 +102,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/10?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "browser"
+        "proxiedBy": "jina"
       },
       {
         "status": 403,
@@ -129,7 +129,7 @@
       {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/13?occupationGroup=0&jobtitle=&place=0",
-        "proxiedBy": "browser"
+        "proxiedBy": "jina"
       },
       {
         "status": 403,
@@ -145,21 +145,31 @@
         "url": "https://brefis.ch/Vacancyboard/Detail/46979"
       },
       {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/Detail/46979",
+        "proxiedBy": "jina"
+      },
+      {
         "status": 403,
         "url": "https://brefis.ch/Vacancyboard/Detail/46978"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/Detail/46978",
+        "proxiedBy": "jina"
       },
       {
         "status": 403,
         "url": "https://brefis.ch/Vacancyboard/Detail/46977"
       },
       {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/Detail/46976"
+      },
+      {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/Detail/46977",
         "proxiedBy": "jina"
-      },
-      {
-        "status": 403,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46976"
       },
       {
         "status": 403,
@@ -171,35 +181,13 @@
         "proxiedBy": "jina"
       },
       {
-        "status": 403,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46974"
-      },
-      {
-        "status": 200,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46978",
-        "proxiedBy": "browser"
-      },
-      {
-        "status": 403,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46973"
-      },
-      {
-        "status": 200,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46979",
-        "proxiedBy": "browser"
-      },
-      {
-        "status": 403,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46972"
-      },
-      {
         "status": 200,
         "url": "https://brefis.ch/Vacancyboard/Detail/46975",
-        "proxiedBy": "browser"
+        "proxiedBy": "jina"
       },
       {
         "status": 403,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46971"
+        "url": "https://brefis.ch/Vacancyboard/Detail/46974"
       },
       {
         "status": 200,
@@ -208,7 +196,7 @@
       },
       {
         "status": 403,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46969"
+        "url": "https://brefis.ch/Vacancyboard/Detail/46973"
       },
       {
         "status": 200,
@@ -217,7 +205,25 @@
       },
       {
         "status": 403,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46968"
+        "url": "https://brefis.ch/Vacancyboard/Detail/46972"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/Detail/46972",
+        "proxiedBy": "jina"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/Detail/46971"
+      },
+      {
+        "status": 200,
+        "url": "https://brefis.ch/Vacancyboard/Detail/46971",
+        "proxiedBy": "jina"
+      },
+      {
+        "status": 403,
+        "url": "https://brefis.ch/Vacancyboard/Detail/46969"
       },
       {
         "status": 200,
@@ -226,16 +232,12 @@
       },
       {
         "status": 403,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46967"
+        "url": "https://brefis.ch/Vacancyboard/Detail/46968"
       },
       {
         "status": 200,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46971",
-        "proxiedBy": "browser"
-      },
-      {
-        "status": 403,
-        "url": "https://brefis.ch/Vacancyboard/Detail/46966"
+        "url": "https://brefis.ch/Vacancyboard/Detail/46968",
+        "proxiedBy": "jina"
       }
     ],
     "listingTerminalStatus": 200,
@@ -255,80 +257,32 @@
   "detailRejected": 3,
   "listedUnpublishedCount": 1,
   "listedRetainedCount": 0,
-  "resurrectedJobs": 1,
+  "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 24,
-  "durationMs": 391434,
-  "avgDurationMs": 391434,
+  "removedCount": 1,
+  "unchangedCount": 23,
+  "durationMs": 353784,
+  "avgDurationMs": 353784,
   "durationHistory": [
-    391434
+    353784
   ],
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "newJobs": [
     {
-      "id": "brefispersonal-cf4b00e892ef",
-      "slug": "installatore-installatrice-sanitario-a-afc-brefis-personal-ag-zurich",
+      "id": "brefispersonal-82665d3df7a7",
+      "slug": "sanitarmonteur-in-gelernt-zh-brefispersonal-ch",
       "company": "brefis personal ag",
       "companyKey": "brefispersonal",
       "companyDomain": "brefis.ch",
-      "title": "Sanitärinstallateur/in EFZ",
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://brefis.ch/Vacancyboard/Detail/46037",
-      "source": "brefis personal ag Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.186Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-05-04",
-      "postedDate": "2026-05-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46037",
-      "firstSeenAt": "2026-09-27T05:22:20.051Z",
-      "salaryMin": 79000,
-      "salaryMax": 116000,
-      "salarySource": "estimated",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.186Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "brefispersonal-befdb12788c6",
-      "slug": "installatore-trice-di-impianti-di-riscaldamento-qualificato-a-brefis-personal-ag-zh",
-      "company": "brefis personal ag",
-      "companyKey": "brefispersonal",
-      "companyDomain": "brefis.ch",
-      "title": "Heizungsmonteur/in gelernt",
+      "title": "Sanitärmonteur/in gelernt",
       "location": "ZH",
       "canton": "ZH",
-      "url": "https://brefis.ch/Vacancyboard/Detail/46040",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46038",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.185Z",
+      "crawledAt": "2026-12-28T10:18:28.555Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -341,26 +295,30 @@
       "sector": "Altro",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-05-14",
-      "postedDate": "2026-05-14",
+      "datePosted": "2026-04-27",
+      "postedDate": "2026-04-27",
       "postingDateSource": "reported",
-      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46040",
-      "firstSeenAt": "2026-12-19T22:35:09.353Z",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46038",
+      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.185Z",
+      "validThrough": "2027-01-27T10:18:28.555Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
+      "firstSeenAt": "2026-12-19T22:35:09.354Z",
+      "_qualityScore": 88,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 25,
+        "translation": 16,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [
     {
       "id": "brefispersonal-ac6cf5f332fa",
       "slug": "installatore-trice-sanitario-a-con-formazione-brefis-personal-ag-zh",
@@ -373,7 +331,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46039",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.185Z",
+      "crawledAt": "2026-12-27T21:12:32.829Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -396,7 +354,99 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.185Z",
+      "validThrough": "2027-01-26T21:12:32.829Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    }
+  ],
+  "unchangedJobs": [
+    {
+      "id": "brefispersonal-cf4b00e892ef",
+      "slug": "installatore-installatrice-sanitario-a-afc-brefis-personal-ag-zurich",
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Sanitärinstallateur/in EFZ",
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46037",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T10:18:28.555Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-04",
+      "postedDate": "2026-05-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46037",
+      "firstSeenAt": "2026-09-27T05:22:20.051Z",
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-27T10:18:28.555Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "brefispersonal-befdb12788c6",
+      "slug": "installatore-trice-di-impianti-di-riscaldamento-qualificato-a-brefis-personal-ag-zh",
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Heizungsmonteur/in gelernt",
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46040",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T10:18:28.554Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8902",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-05-14",
+      "postedDate": "2026-05-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46040",
+      "firstSeenAt": "2026-12-19T22:35:09.353Z",
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-27T10:18:28.554Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -418,7 +468,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46041",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.184Z",
+      "crawledAt": "2026-12-28T10:18:28.554Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -441,7 +491,7 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.184Z",
+      "validThrough": "2027-01-27T10:18:28.554Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -463,7 +513,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46048",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.182Z",
+      "crawledAt": "2026-12-28T10:18:28.551Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -486,7 +536,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.182Z",
+      "validThrough": "2027-01-27T10:18:28.551Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -508,7 +558,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46047",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.182Z",
+      "crawledAt": "2026-12-28T10:18:28.551Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -531,7 +581,7 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.182Z",
+      "validThrough": "2027-01-27T10:18:28.551Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -553,7 +603,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46054",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.180Z",
+      "crawledAt": "2026-12-28T10:18:28.548Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -576,7 +626,7 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.180Z",
+      "validThrough": "2027-01-27T10:18:28.548Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -598,7 +648,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46055",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.177Z",
+      "crawledAt": "2026-12-28T10:18:28.545Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -621,7 +671,7 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.177Z",
+      "validThrough": "2027-01-27T10:18:28.545Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -643,7 +693,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46057",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.177Z",
+      "crawledAt": "2026-12-28T10:18:28.544Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -666,52 +716,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.177Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    },
-    {
-      "id": "brefispersonal-215d1df2cb4e",
-      "slug": "installatore-trice-elettrico-a-in-cfc-brefis-personal-ag-zh",
-      "company": "brefis personal ag",
-      "companyKey": "brefispersonal",
-      "companyDomain": "brefis.ch",
-      "title": "Elektroinstallateur/in EFZ",
-      "location": "ZH",
-      "canton": "ZH",
-      "url": "https://brefis.ch/Vacancyboard/Detail/46060",
-      "source": "brefis personal ag Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.176Z",
-      "addressLocality": "ZH",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4852",
-      "category": "Tecnica",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-06-11",
-      "postedDate": "2026-06-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46060",
-      "firstSeenAt": "2026-12-19T22:35:09.334Z",
-      "salaryMin": 79000,
-      "salaryMax": 116000,
-      "salarySource": "estimated",
-      "streetAddress": "ZH",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.176Z",
+      "validThrough": "2027-01-27T10:18:28.544Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -733,7 +738,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46058",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.176Z",
+      "crawledAt": "2026-12-28T10:18:28.544Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -756,7 +761,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.176Z",
+      "validThrough": "2027-01-27T10:18:28.544Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -778,7 +783,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46062",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.175Z",
+      "crawledAt": "2026-12-28T10:18:28.543Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -801,7 +806,52 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.175Z",
+      "validThrough": "2027-01-27T10:18:28.543Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "brefispersonal-215d1df2cb4e",
+      "slug": "installatore-trice-elettrico-a-in-cfc-brefis-personal-ag-zh",
+      "company": "brefis personal ag",
+      "companyKey": "brefispersonal",
+      "companyDomain": "brefis.ch",
+      "title": "Elektroinstallateur/in EFZ",
+      "location": "ZH",
+      "canton": "ZH",
+      "url": "https://brefis.ch/Vacancyboard/Detail/46060",
+      "source": "brefis personal ag Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T10:18:28.543Z",
+      "addressLocality": "ZH",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4852",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-06-11",
+      "postedDate": "2026-06-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://brefis.ch/Vacancyboard/Detail/46060",
+      "firstSeenAt": "2026-12-19T22:35:09.334Z",
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "streetAddress": "ZH",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-27T10:18:28.543Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -823,7 +873,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46069",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.174Z",
+      "crawledAt": "2026-12-28T10:18:28.540Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -846,7 +896,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.174Z",
+      "validThrough": "2027-01-27T10:18:28.540Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -868,7 +918,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46072",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.173Z",
+      "crawledAt": "2026-12-28T10:18:28.539Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -891,7 +941,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.173Z",
+      "validThrough": "2027-01-27T10:18:28.539Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -913,7 +963,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46071",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.173Z",
+      "crawledAt": "2026-12-28T10:18:28.539Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -936,7 +986,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.173Z",
+      "validThrough": "2027-01-27T10:18:28.539Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -958,7 +1008,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46070",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.173Z",
+      "crawledAt": "2026-12-28T10:18:28.539Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -981,7 +1031,7 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.173Z",
+      "validThrough": "2027-01-27T10:18:28.539Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1003,7 +1053,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46073",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.172Z",
+      "crawledAt": "2026-12-28T10:18:28.538Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1026,7 +1076,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.172Z",
+      "validThrough": "2027-01-27T10:18:28.538Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1048,7 +1098,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46076",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.171Z",
+      "crawledAt": "2026-12-28T10:18:28.537Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1071,7 +1121,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.171Z",
+      "validThrough": "2027-01-27T10:18:28.537Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1093,7 +1143,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46097",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.162Z",
+      "crawledAt": "2026-12-28T10:18:28.528Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1116,7 +1166,7 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.162Z",
+      "validThrough": "2027-01-27T10:18:28.528Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1138,7 +1188,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46114",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.156Z",
+      "crawledAt": "2026-12-28T10:18:28.524Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1161,7 +1211,7 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.156Z",
+      "validThrough": "2027-01-27T10:18:28.524Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1183,7 +1233,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46851",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.148Z",
+      "crawledAt": "2026-12-28T10:18:28.514Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1206,7 +1256,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.148Z",
+      "validThrough": "2027-01-27T10:18:28.514Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1228,7 +1278,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46860",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.146Z",
+      "crawledAt": "2026-12-28T10:18:28.510Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1251,7 +1301,7 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.146Z",
+      "validThrough": "2027-01-27T10:18:28.510Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1273,7 +1323,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46870",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.144Z",
+      "crawledAt": "2026-12-28T10:18:28.507Z",
       "addressLocality": "ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1296,7 +1346,7 @@
       "salarySource": "estimated",
       "streetAddress": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.144Z",
+      "validThrough": "2027-01-27T10:18:28.507Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1318,7 +1368,7 @@
       "url": "https://brefis.ch/Vacancyboard/Detail/46878",
       "source": "brefis personal ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T09:59:57.141Z",
+      "crawledAt": "2026-12-28T10:18:28.502Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1341,7 +1391,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:59:57.141Z",
+      "validThrough": "2027-01-27T10:18:28.502Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1352,5 +1402,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }

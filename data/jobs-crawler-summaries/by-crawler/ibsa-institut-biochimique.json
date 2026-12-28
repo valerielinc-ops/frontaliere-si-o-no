@@ -1,16 +1,16 @@
 {
   "key": "ibsa-institut-biochimique",
   "label": "IBSA",
-  "generatedAt": "2026-12-27T09:02:35.935Z",
+  "generatedAt": "2026-12-28T09:02:43.094Z",
   "total": 6,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 12817,
-  "avgDurationMs": 12817,
+  "durationMs": 13026,
+  "avgDurationMs": 13026,
   "durationHistory": [
-    12817
+    13026
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -101,8 +101,8 @@
       "employmentType": "FULL_TIME",
       "streetAddress": "Collina d'Oro",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-27T21:34:18.405Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-02-11T09:02:42.531Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://career.ibsagroup.com/job/collina-d'oro-international-sales-specialist-ti-6926/1376748455",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -309,5 +309,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }

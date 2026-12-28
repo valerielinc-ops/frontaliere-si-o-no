@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DATA_ROOT } from './config.mjs';
+import { knownStaffingBrandAlias, staffingAliasMatchesEmployer } from '../staffing-brand-aliases.mjs';
 
 /**
  * The checked-in registry is deliberately curated, not a claim that it is the
@@ -11,21 +12,6 @@ import { DATA_ROOT } from './config.mjs';
 export const STAFFING_CLASSIFIER_VERSION = 2;
 export const STAFFING_REGISTRY_RELATIVE_PATH = 'seco-staffing-registry.json';
 export const STAFFING_REGISTRY_PATH = path.join(DATA_ROOT, STAFFING_REGISTRY_RELATIVE_PATH);
-
-// The SECO file is intentionally a curated registry, not an exhaustive list.
-// These are stable, high-signal brands observed in the feed; the registry
-// remains the stronger evidence and is reported separately from this fallback.
-const KNOWN_STAFFING_BRAND_ALIASES = Object.freeze([
-  'agat', 'albedis', 'anker swiss', 'avenir emplois', 'baumont', 'bellini personal',
-  'careerplus', 'carejob', 'das team', 'experis', 'fed group', 'ficoba',
-  'flexsis', 'g and l partner', 'gi group', 'gi life sciences', 'hays',
-  'hotelis', 'il team', 'job ticino', 'le job', 'leteam', 'medicalis',
-  'michael page', 'mito personal', 'moreno placements', 'north south', 'opus emploi',
-  'opus personale', 'pemsa', 'prime international jobs', 'proactif personnel',
-  'provia personal', 'sago personal', 'sigma talent', 'sigma valais', 'sorgeco',
-  'swag swiss work', 'swiss link interim', 'team personnel', 'uniman',
-  'valjob', 'wio personal', 'work management', 'work selection',
-]);
 
 const STRONG_STAFFING_TERMS = Object.freeze([
   'agence', 'agenzia', 'agentur', 'agency',
@@ -150,19 +136,8 @@ export function loadStaffingRegistry(registryPath = STAFFING_REGISTRY_PATH) {
   return normalizedRegistry(document, registryPath);
 }
 
-function aliasMatchesEmployer(alias, employerTokens) {
-  const aliasTokens = alias.split(' ').filter(Boolean);
-  if (!aliasTokens.length || aliasTokens.length > employerTokens.length) return false;
-  for (let start = 0; start <= employerTokens.length - aliasTokens.length; start += 1) {
-    if (aliasTokens.every((token, index) => employerTokens[start + index] === token)) return true;
-  }
-  return false;
-}
-
 function firstKnownBrandAlias(employerName, employerTokens) {
-  const rawTokens = tokenize(employerName);
-  return KNOWN_STAFFING_BRAND_ALIASES.find((alias) =>
-    aliasMatchesEmployer(alias, employerTokens) || aliasMatchesEmployer(alias, rawTokens)) || null;
+  return knownStaffingBrandAlias(employerName, employerTokens);
 }
 
 function staffingEvidence(employerName, context = {}) {
@@ -233,7 +208,7 @@ export function classifyStaffingEmployer(employerName, registry = loadStaffingRe
   }
 
   for (const agency of registry.agencies) {
-    const matchedAlias = agency.aliases.find((alias) => aliasMatchesEmployer(alias, employerTokens));
+    const matchedAlias = agency.aliases.find((alias) => staffingAliasMatchesEmployer(alias, employerTokens));
     if (!matchedAlias) continue;
     return {
       ...base,

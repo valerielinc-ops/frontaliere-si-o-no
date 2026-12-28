@@ -1,7 +1,7 @@
 {
   "crawlerKey": "etat-de-vaud",
-  "assembledAt": "2026-12-27T10:49:20.041Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-28T10:26:57.793Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "etat-de-vaud-6191",
@@ -34,7 +34,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6191",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:06.404Z",
+      "crawledAt": "2026-12-28T10:26:43.512Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:49:06.404Z",
+      "validThrough": "2027-03-03T10:26:43.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6247",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:06.075Z",
+      "crawledAt": "2026-12-28T10:26:43.187Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T10:49:06.075Z",
+      "validThrough": "2027-03-04T10:26:43.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6246",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:05.749Z",
+      "crawledAt": "2026-12-28T10:26:42.863Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T10:49:05.749Z",
+      "validThrough": "2027-03-07T10:26:42.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6065",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:05.318Z",
+      "crawledAt": "2026-12-28T10:26:42.544Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -332,7 +332,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T10:49:05.318Z",
+      "validThrough": "2027-03-08T10:26:42.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6215",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:04.998Z",
+      "crawledAt": "2026-12-28T10:26:42.229Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -445,120 +445,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T10:49:04.998Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-vaud-6261",
-      "slug": "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-      "slugByLocale": {
-        "it": "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "first-deputy-registrar-of-the-cantonal-court-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "de": "erste-r-kanzler-stellvertreter-in-am-kantonsgericht-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "fr": "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Premier·ière greffier·ière adjoint·e au Tribunal cantonal",
-      "titleByLocale": {
-        "it": "Primo·a cancelliere·re aggiunto·a al Tribunale cantonale",
-        "en": "First Deputy Registrar of the Cantonal Court",
-        "de": "Erste·r Kanzler-Stellvertreter·in am Kantonsgericht",
-        "fr": "Premier·ière greffier·ière adjoint·e au Tribunal cantonal"
-      },
-      "description": "Le domaine judiciaire vous intéresse ? L’organisation du travail, la gestion des ressources humaines et la coordination d’activités diversifiées vous motivent ? Vous souhaitez mettre votre expertise juridique et vos compétences managériales au service du Tribunal cantonal et contribuer activement à la direction et au bon fonctionnement de son greffe ? Rejoignez-nous ! Autorité judiciaire supérieure du Canton de Vaud, le Tribunal cantonal assume le double rôle d’autorité juridictionnelle et de direction de l’Ordre judiciaire vaudois. Il est formé de 45 juges cantonales·aux et de juges suppléant·e·s, élu·e·s pour la durée de la législature, ainsi que d’un greffe au service de ses différentes cours. Afin de compléter son équipe, le Tribunal cantonal, à Lausanne, qui emploie près de 200 magistrat·e·s et collaborateur·trice·s, recherche un·e premier·ière greffier·ière adjoint·e.\n\n• Seconder la Première greffière dans ses responsabilités de direction, d’organisation et de gestion du greffe du Tribunal cantonal.\n• Collaborer à la supervision des activités de l’ensemble des collaborateur·trice·s du greffe et assurer un rôle de référent·e, notamment en matière procédurale et informatique.\n• Participer à la gestion des ressources humaines, notamment au recrutement, à l’engagement et à l’accueil des collaborateur·trice·s, ainsi qu’au traitement des différentes situations RH.\n• Superviser les activités comptables et de recouvrement, ainsi que le fonctionnement du service de l’entraide judiciaire internationale en matière civile.\n• Exercer les compétences judiciaires déléguées par la Première greffière, notamment en matière de sentences arbitrales, de délivrance d’attestations et de communication de décisions judiciaires.\n• Assurer la suppléance de la Première greffière durant ses absences et veiller au bon fonctionnement de l’office. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici. Vous avez des questions ? Mme Marie-Pierre Chautard, Première greffière, se tient volontiers à votre disposition au 021 316 15 18.\n\n• Master en droit.\n• Brevet d’avocat·e souhaité.\n• Expérience professionnelle d’au moins 5 ans utile à la fonction, dont 2 ans en qualité de greffier·ière au sein d’une instance judiciaire\n• Très bonnes connaissances du système judiciaire et du droit suisse.\n• Bonnes compétences managériales et aptitude à coordonner et à fédérer des équipes.\n• Très bonnes capacités d’analyse et de synthèse, esprit de décision et sens des responsabilités.\n• Sens de l’organisation et de la coordination, esprit d’initiative et autonomie.\n• Bonnes capacités d’écoute et de communication, entregent et aptitude à favoriser la collaboration. Dans le cadre de la procédure de recrutement, les candidat·e·s seront amené·e·s à présenter un extrait du registre des poursuites ainsi qu’un extrait du casier judiciaire, tous deux datant de moins de 3 mois.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nTi interessa il settore giuridico? L'organizzazione del lavoro, la gestione delle risorse umane e il coordinamento delle diverse attività ti motivano? Vuoi mettere le tue competenze giuridiche e capacità gestionali al servizio del Tribunale cantonale e contribuire attivamente alla gestione e al buon funzionamento del suo registro? Unisciti a noi!\n\nMassima autorità giudiziaria del Canton Vaud, il Tribunale cantonale assume il duplice ruolo di autorità giurisdizionale e di gestione dell'ordinamento giudiziario vodese. È composto da 45 giudici cantonali e giudici supplenti, eletti per la durata della legislatura, nonché da una cancelleria al servizio dei suoi diversi tribunali.\n\nPer completare la sua squadra, il Tribunale cantonale di Losanna, che impiega quasi 200 magistrati e collaboratori, è alla ricerca di un primo vicecancelliere.\n\nMissioni\n\n- Supportare il Primo Cancelliere nelle sue responsabilità di direzione, organizzazione e gestione della cancelleria del Tribunale cantonale.\n- Collaborare alla supervisione delle attività di tutti i dipendenti del Registro e fornire un ruolo di riferimento, in particolare in questioni procedurali e informatiche.\n- Partecipare alla gestione delle risorse umane, in particolare al reclutamento, al coinvolgimento e all'accoglienza dei dipendenti, nonché alla gestione di varie situazioni relative alle risorse umane.\n- Supervisionare le attività di contabilità e recupero, nonché il funzionamento del servizio di assistenza giudiziaria internazionale in materia civile.\n- Esercita i poteri giudiziari delegati dal Primo Cancelliere, in particolare in materia di lodi arbitrali, rilascio di certificati e comunicazione di decisioni giudiziarie.\n- Garantire la sostituzione del Primo Cancelliere durante le sue assenze e garantire il corretto funzionamento dell'ufficio.\n\nTroverete maggiori informazioni nelle specifiche, cliccando qui.\n\nProfilo ricercato\n\n- Master in Law.\n- Richiesta licenza da avvocato.\n- Esperienza professionale di almeno 5 anni utile alla carica, di cui 2 anni come impiegato in un organo giudiziario\n- Ottima conoscenza del sistema giudiziario e del diritto svizzero.\n- Buone capacità manageriali e capacità di coordinare e unire i team.\n- Ottime capacità analitiche e di sintesi, determinazione e senso di responsabilità.\n- Organizzazione e coordinamento, iniziativa e autonomia.\n- Buone capacità di ascolto e comunicazione, capacità interpersonali e capacità di favorire la collaborazione.\n\nCome parte del processo di reclutamento, i candidati dovranno presentare un estratto dal precedente penale e un estratto del precedente penale, entrambi datati meno di 3 mesi fa.\n\nContatto\n\nHa domande? La signora Marie-Pierre Chautard, Capo Segretario, è lieta di essere a vostra disposizione al 021 316 15 18.\n\nApplicazione\n\nPosizione all'interno dell'Amministrazione Cantonale di Vaud (Stato di Vaud), Svizzera.\n\nCandidatevi online sul portale ufficiale del lavoro offerte-emploi.vd.ch.",
-        "en": "Description\n\nAre you interested in the legal field? Do work organization, human resources management and coordination of diverse activities motivate you? Do you want to put your legal expertise and managerial skills at the service of the Cantonal Court and actively contribute to the management and proper functioning of its registry? Join us!\n\nThe highest judicial authority of the Canton of Vaud, the Cantonal Court assumes the dual role of jurisdictional authority and management of the Vaud judicial order. It is made up of 45 cantonal judges and substitute judges, elected for the duration of the legislature, as well as a registry serving its various courts.\n\nTo complete its team, the Cantonal Court in Lausanne, which employs nearly 200 judges and collaborators, is looking for a first deputy clerk.\n\nMissions\n\n- Support the First Registrar in her responsibilities of direction, organization and management of the Cantonal Court registry.\n- Collaborate in supervising the activities of all registry employees and provide a referent role, particularly in procedural and IT matters.\n- Participate in human resources management, particularly in recruiting, engaging and welcoming employees, as well as handling various HR situations.\n- Supervise accounting and recovery activities, as well as the operation of the international mutual legal assistance service in civil matters.\n- Exercise the judicial powers delegated by the First Registrar, particularly in matters of arbitral awards, issuance of certificates and communication of judicial decisions.\n- Ensure the replacement of the First Registrar during her absences and ensure the proper functioning of the office.\n\nYou will find more information in the specifications, by clicking here.\n\nProfile sought\n\n- Master of Law.\n- Lawyer’s license desired.\n- At least 5 years of professional experience relevant to the position, including 2 years as a clerk within a judicial body\n- Very good knowledge of the judicial system and Swiss law.\n- Good managerial skills and ability to coordinate and unite teams.\n- Very good analytical and synthesis skills, decisiveness, and sense of responsibility.\n- Organizational and coordination, initiative, and autonomy.\n- Good listening and communication skills, interpersonal skills, and the ability to foster collaboration.\n\nAs part of the recruitment process, candidates will be required to present an extract from the criminal record as well as an extract from the criminal record, both dated less than 3 months ago.\n\nContact\n\nDo you have questions? Mrs. Marie-Pierre Chautard, Chief Clerk, is happy to be at your disposal at 021 316 15 18.\n\nApplication\n\nPosition within the Vaud Cantonal Administration (State of Vaud), Switzerland.\n\nOnline application on the official offres-emploi.vd.ch career portal.",
-        "de": "Beschreibung\n\nInteressieren Sie sich für den juristischen Bereich? Motivieren Sie Arbeitsorganisation, Personalmanagement und Koordination vielfältiger Tätigkeiten? Möchten Sie Ihr juristisches Fachwissen und Ihre Führungsqualitäten in den Dienst des Kantonsgerichts stellen und aktiv zur Führung und zum ordnungsgemäßen Funktionieren seiner Kanzlei beitragen? Begleiten Sie uns!\n\nAls oberste Justizbehörde des Kantons Waadt übernimmt das Kantonsgericht die Doppelfunktion der Rechtsprechung und Verwaltung der Waadtländer Rechtsordnung. Es besteht aus 45 kantonalen Richtern und Ersatzrichtern, die für die Dauer der Legislaturperiode gewählt werden, sowie einer Kanzlei für die verschiedenen Gerichte.\n\nZur Vervollständigung seines Teams sucht das Kantonsgericht Lausanne, das fast 200 Richter und Mitarbeiter beschäftigt, einen ersten stellvertretenden Gerichtsschreiber.\n\nMissionen\n\n- Unterstützen Sie die erste Kanzlerin bei ihrer Verantwortung für die Leitung, Organisation und Verwaltung der Kanzlei des Kantonsgerichts.\n- Arbeiten Sie bei der Überwachung der Aktivitäten aller Mitarbeiter des Registers mit und fungieren Sie als Referent, insbesondere in Verfahrens- und IT-Angelegenheiten.\n- Beteiligen Sie sich am Personalmanagement, insbesondere an der Rekrutierung, Einbindung und Begrüßung von Mitarbeitern sowie an der Bewältigung verschiedener HR-Situationen.\n- Überwachung der Buchhaltungs- und Beitreibungstätigkeiten sowie des Betriebs des internationalen Rechtshilfedienstes in Zivilsachen.\n- Ausübung der vom Ersten Kanzler übertragenen gerichtlichen Befugnisse, insbesondere in Fragen der Schiedssprüche, der Ausstellung von Urkunden und der Mitteilung gerichtlicher Entscheidungen.\n- Stellen Sie sicher, dass die Erste Kanzlerin während ihrer Abwesenheit ersetzt wird, und stellen Sie sicher, dass das Büro ordnungsgemäß funktioniert.\n\nWeitere Informationen finden Sie in den Spezifikationen, wenn Sie hier klicken.\n\nProfil gesucht\n\n- Master of Law.\n- Anwaltslizenz gewünscht.\n- Mindestens 5 Jahre berufliche Erfahrung, die für die Position relevant sind, darunter 2 Jahre als Referendar in einem gerichtlichen Gremium\n- Sehr gute Kenntnisse des Justizsystems und des schweizerischen Rechts.\n- Gute Managementfähigkeiten und die Fähigkeit, Teams zu koordinieren und zu vereinen.\n- Sehr gute analytische und synthesebezogene Fähigkeiten, Entschlossenheit und Verantwortungsbewusstsein.\n- Organisation und Koordination, Initiative und Autonomie.\n- Gute Zuhör- und Kommunikationsfähigkeiten, zwischenmenschliche Fähigkeiten und die Fähigkeit, Zusammenarbeit zu fördern.\n\nIm Rahmen des Rekrutierungsprozesses müssen die Kandidaten sowohl einen Auszug aus dem Strafregister als auch einen Auszug aus dem Strafregister vorlegen, die beide weniger als 3 Monate zurückliegen.\n\nKontakt\n\nHaben Sie Fragen? Frau Marie-Pierre Chautard, Hauptangestellte, steht Ihnen gerne unter 021 316 15 18 zur Verfügung.\n\nAnwendung\n\nPosition innerhalb der Kantonsverwaltung Vaud (Bundesstaat Waadt), Schweiz.\n\nOnline-Bewerbung auf dem offiziellen offres-emploi.vd.ch Karriereportal.",
-        "fr": "Le domaine judiciaire vous intéresse ? L’organisation du travail, la gestion des ressources humaines et la coordination d’activités diversifiées vous motivent ? Vous souhaitez mettre votre expertise juridique et vos compétences managériales au service du Tribunal cantonal et contribuer activement à la direction et au bon fonctionnement de son greffe ? Rejoignez-nous ! Autorité judiciaire supérieure du Canton de Vaud, le Tribunal cantonal assume le double rôle d’autorité juridictionnelle et de direction de l’Ordre judiciaire vaudois. Il est formé de 45 juges cantonales·aux et de juges suppléant·e·s, élu·e·s pour la durée de la législature, ainsi que d’un greffe au service de ses différentes cours. Afin de compléter son équipe, le Tribunal cantonal, à Lausanne, qui emploie près de 200 magistrat·e·s et collaborateur·trice·s, recherche un·e premier·ière greffier·ière adjoint·e.\n\n• Seconder la Première greffière dans ses responsabilités de direction, d’organisation et de gestion du greffe du Tribunal cantonal.\n• Collaborer à la supervision des activités de l’ensemble des collaborateur·trice·s du greffe et assurer un rôle de référent·e, notamment en matière procédurale et informatique.\n• Participer à la gestion des ressources humaines, notamment au recrutement, à l’engagement et à l’accueil des collaborateur·trice·s, ainsi qu’au traitement des différentes situations RH.\n• Superviser les activités comptables et de recouvrement, ainsi que le fonctionnement du service de l’entraide judiciaire internationale en matière civile.\n• Exercer les compétences judiciaires déléguées par la Première greffière, notamment en matière de sentences arbitrales, de délivrance d’attestations et de communication de décisions judiciaires.\n• Assurer la suppléance de la Première greffière durant ses absences et veiller au bon fonctionnement de l’office. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici. Vous avez des questions ? Mme Marie-Pierre Chautard, Première greffière, se tient volontiers à votre disposition au 021 316 15 18.\n\n• Master en droit.\n• Brevet d’avocat·e souhaité.\n• Expérience professionnelle d’au moins 5 ans utile à la fonction, dont 2 ans en qualité de greffier·ière au sein d’une instance judiciaire\n• Très bonnes connaissances du système judiciaire et du droit suisse.\n• Bonnes compétences managériales et aptitude à coordonner et à fédérer des équipes.\n• Très bonnes capacités d’analyse et de synthèse, esprit de décision et sens des responsabilités.\n• Sens de l’organisation et de la coordination, esprit d’initiative et autonomie.\n• Bonnes capacités d’écoute et de communication, entregent et aptitude à favoriser la collaboration. Dans le cadre de la procédure de recrutement, les candidat·e·s seront amené·e·s à présenter un extrait du registre des poursuites ainsi qu’un extrait du casier judiciaire, tous deux datant de moins de 3 mois.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6261",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:04.678Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Place du Château 1",
-      "category": "Legale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-10",
-      "postedDate": "2026-12-10",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6261",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Master in diritto",
-          "Brevetto di avvocato desiderato",
-          "Almeno 5 anni di esperienza professionale utile alla funzione, di cui 2 come cancelliere·ra in un'istanza giudiziaria",
-          "Molto buone conoscenze del sistema giudiziario e del diritto svizzero",
-          "Buone competenze manageriali e capacità di coordinare e unire squadre",
-          "Molto buone capacità di analisi e sintesi, spirito di decisione e senso di responsabilità",
-          "Senso dell'organizzazione e del coordinamento, spirito di iniziativa e autonomia",
-          "Buone capacità di ascolto e comunicazione, attitudine relazionale e capacità di favorire la collaborazione"
-        ],
-        "en": [
-          "Master's degree in law",
-          "Bar admission (attorney's licence) desirable",
-          "Very good knowledge of the judicial system and Swiss law",
-          "Good management skills and ability to coordinate and bring teams together",
-          "Very good analytical and synthesis skills, decisiveness and sense of responsibility",
-          "Organising and coordinating skills, initiative and autonomy",
-          "Good listening and communication skills, interpersonal flair and ability to foster collaboration",
-          "Good managerial skills and ability to coordinate and unite teams."
-        ],
-        "de": [
-          "Master in Recht",
-          "Anwaltspatent erwünscht",
-          "Sehr gute Kenntnisse des Justizsystems und des schweizerischen Rechts",
-          "Gute Führungskompetenzen und Fähigkeit, Teams zu koordinieren und zu vereinen",
-          "Sehr gute Analyse- und Synthesefähigkeiten, Entscheidungsfreude und Verantwortungsbewusstsein",
-          "Organisationstalent und Koordinationssinn, Initiativefreude und Selbstständigkeit",
-          "Gute Zuhör- und Kommunikationsfähigkeiten, Kontaktfreudigkeit und Fähigkeit, Zusammenarbeit zu fördern"
-        ]
-      },
-      "previousSlugs": [
-        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
-        ],
-        "en": [
-          "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
-        ],
-        "de": [
-          "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T10:53:25.099Z",
-      "salaryMin": 69000,
-      "salaryMax": 118000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 118000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:49:04.678Z",
+      "validThrough": "2027-03-09T10:26:42.229Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -592,7 +479,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6293",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:54.438Z",
+      "crawledAt": "2026-12-28T10:26:32.470Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -614,21 +501,26 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
-        "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
         ],
         "en": [
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
         ],
         "de": [
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
         ],
         "fr": [
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+          "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
         ]
       },
       "firstSeenAt": "2026-07-05T11:43:20.041Z",
@@ -646,7 +538,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:54.438Z",
+      "validThrough": "2027-03-21T10:26:32.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -680,7 +572,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6237",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:03.969Z",
+      "crawledAt": "2026-12-28T10:26:41.586Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -748,7 +640,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:49:03.969Z",
+      "validThrough": "2027-03-10T10:26:41.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -782,7 +674,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6210",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:03.631Z",
+      "crawledAt": "2026-12-28T10:26:41.222Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -834,7 +726,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:49:03.631Z",
+      "validThrough": "2027-03-10T10:26:41.222Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -868,7 +760,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6175",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:03.312Z",
+      "crawledAt": "2026-12-28T10:26:40.899Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -948,7 +840,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:49:03.312Z",
+      "validThrough": "2027-03-10T10:26:40.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -982,7 +874,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6101",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:02.983Z",
+      "crawledAt": "2026-12-28T10:26:40.583Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1039,7 +931,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:49:02.983Z",
+      "validThrough": "2027-03-10T10:26:40.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1073,7 +965,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6268",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:02.657Z",
+      "crawledAt": "2026-12-28T10:26:40.264Z",
       "addressLocality": "Renens VD",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1131,95 +1023,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T10:49:02.657Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "etat-de-vaud-6266",
-      "slug": "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
-      "slugByLocale": {
-        "it": "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
-        "en": "file-manager-at-the-prefecture-etat-de-vaud-administration-cantonale-vaudoise-nyon",
-        "de": "dateimanager-in-der-prafektur-etat-de-vaud-administration-cantonale-vaudoise-nyon",
-        "fr": "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Gestionnaire de dossiers en préfecture",
-      "titleByLocale": {
-        "it": "File manager presso la prefettura",
-        "en": "File manager at the prefecture",
-        "de": "Dateimanager in der Präfektur",
-        "fr": "Gestionnaire de dossiers en préfecture"
-      },
-      "description": "En tant que gestionnaire de dossiers à la préfecture du district de Nyon, vous participez à la gestion de l'ensemble des prestations administratives, pénales et civiles de la préfecture. Votre mission s'inscrit dans une entité évolutive qui propose des tâches variées.\n\n• Gestion des prestations administratives liées aux différentes procédures pénales telles que les contraventions, les ordonnances, les oppositions aux aménagements de paiement\n• Gestion des prestations administratives liées aux différentes procédures de la commission de conciliation en matière de bail à loyer\n• Accueil et renseignements des usagers·ères au guichet de la préfecture\n• Suivi administratif des comptes communes et des associations\n• Gestion des enregistrements comptables de la préfecture CDD 1 an renouvelable, avec perspective de pérennisation du poste. Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ici ou contacter les préfets du district de Nyon, Madame Chantal Turin au 022 557 51 51 ou Monsieur Olivier Fargeon au 022 557 52 83.\n\n• CFC employé·e de commerce ou titre jugé équivalent\n• Expérience professionnelle dans le domaine pénal (greffe de tribunal, étude d'avocat, secteur juridique d'un service étatique)\n• Formation complémentaire en droit pénal\n• Très bonnes connaissances des institutions vaudoises et du fonctionnement institutionnel communal\n• Excellentes capacités en prise de PV\n• Maîtrise des outils informatiques usuels\n• Sens de l'organisation et de la gestion de son temps\n• Capacité d'adaptation et flexibilité\n• Orientation client développée, écoute et communication\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "In qualità di case manager presso la prefettura distrettuale di Nyon, partecipi alla gestione di tutti i servizi amministrativi, penali e civili della prefettura. La tua missione fa parte di un'entità in evoluzione che offre compiti diversi.\n\n• Gestione dei servizi amministrativi legati a vari procedimenti penali quali multe, ordinanze, contestazioni di disposizioni di pagamento\n• Gestione dei servizi amministrativi legati alle varie procedure della commissione di conciliazione in materia di locazioni locative\n• Accoglienza e informazioni agli utenti presso lo sportello della Prefettura\n• Monitoraggio amministrativo delle conti cointestati e delle associazioni\n• Gestione delle scritture contabili della Prefettura Contratto a tempo determinato rinnovabile di 1 anno, con prospettiva di perpetuazione dell'incarico. Per ulteriori informazioni consultare il capitolato d'oneri cliccando qui oppure contattare i prefetti del circondario di Nyon, la signora Chantal Torino allo 022 557 51 51 o il signor Olivier Fargeon allo 022 557 52 83.\n\n• Impiegato commerciale CFC o titolo ritenuto equivalente\n• Esperienza professionale in ambito penale (cancelleria del tribunale, studio legale, settore legale di un servizio statale)\n• Ulteriore formazione in diritto penale\n• Ottima conoscenza delle istituzioni di Vaud e del funzionamento istituzionale municipale\n• Eccellenti capacità di cattura PV\n• Competenza negli strumenti informatici comuni\n• Senso di organizzazione e gestione del tempo\n• Adattabilità e flessibilità\n• Sviluppo dell'orientamento al cliente, dell'ascolto e della comunicazione\n\nPosizione all'interno dell'amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Candidatevi online sul portale ufficiale del lavoro offerte-emploi.vd.ch.",
-        "en": "As a case manager at the Nyon district prefecture, you participate in the management of all administrative, criminal and civil services of the prefecture. Your mission is part of an evolving entity that offers varied tasks.\n\n• Management of administrative services linked to various criminal procedures such as fines, orders, objections to payment arrangements\n• Management of administrative services linked to the various procedures of the conciliation commission regarding rental leases\n• Reception and information for users at the prefecture counter\n• Administrative monitoring of joint accounts and associations\n• Management of the prefecture's accounting records 1-year renewable fixed-term contract, with the prospect of perpetuating the position. For further information, please consult the specifications by clicking here or contact the prefects of the Nyon district, Mrs Chantal Turin on 022 557 51 51 or Mr Olivier Fargeon on 022 557 52 83.\n\n• CFC commercial employee or title deemed equivalent\n• Professional experience in the criminal field (court registry, law firm, legal sector of a state service)\n• Additional training in criminal law\n• Very good knowledge of Vaud institutions and municipal institutional functioning\n• Excellent PV capture capabilities\n• Proficiency in common computer tools\n• Sense of organization and time management\n• Adaptability and flexibility\n• Developed customer orientation, listening and communication\n\nPosition within the Vaud cantonal administration (State of Vaud), Switzerland. Apply online on the official career portal offers-emploi.vd.ch.",
-        "de": "Als Fallmanager/in der Bezirkspräfektur Nyon sind Sie an der Leitung aller Verwaltungs-, Straf- und Zivildienste der Präfektur beteiligt. Ihre Mission ist Teil eines sich entwickelnden Unternehmens, das vielfältige Aufgaben bietet.\n\n• Verwaltung von Verwaltungsdienstleistungen im Zusammenhang mit verschiedenen Strafverfahren wie Bußgeldern, Anordnungen und Einsprüchen gegen Zahlungsvereinbarungen\n• Verwaltung der Verwaltungsdienstleistungen im Zusammenhang mit den verschiedenen Verfahren der Schlichtungskommission für Mietverträge\n• Empfang und Information für Benutzer am Präfekturschalter\n• Administrative Überwachung von Gemeinschaftskonten und Vereinen\n• Verwaltung der Buchhaltungsunterlagen der Präfektur für einen einjährigen verlängerten befristeten Vertrag mit Aussicht auf eine feste Ansiedlung. Für weitere Informationen konsultieren Sie bitte die Spezifikationen unter einem Klick hier oder wenden Sie sich an die Präfekten des Bezirks Nyon, Frau Chantal Turin unter 022 557 51 51 oder Herrn Olivier Fargeon unter 022 557 52 83.\n\n• CFC-gewerblicher Arbeitnehmer oder als gleichwertig angesehener Titel\n• Berufserfahrung im Strafbereich (Gerichtsregister, Kanzlei, Rechtssektor eines staatlichen Dienstes)\n• Zusätzliche Ausbildung im Strafrecht\n• Sehr gutes Wissen über die Institutionen in Vaadt und die kommunale institutionelle Funktionsweise\n• Ausgezeichnete PV-Erfassungsfähigkeiten\n• Beherrschung gängiger IT-Tools\n• Sinn für Organisation und Zeitmanagement\n• Anpassungsfähigkeit und Flexibilität\n• Entwickelte Kundenorientierung, Zuhören und Kommunikation\n\nPosition innerhalb der Kantonsverwaltung Waadt (Bundesstaat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offres-emploi.vd.ch.",
-        "fr": "En tant que gestionnaire de dossiers à la préfecture du district de Nyon, vous participez à la gestion de l'ensemble des prestations administratives, pénales et civiles de la préfecture. Votre mission s'inscrit dans une entité évolutive qui propose des tâches variées.\n\n• Gestion des prestations administratives liées aux différentes procédures pénales telles que les contraventions, les ordonnances, les oppositions aux aménagements de paiement\n• Gestion des prestations administratives liées aux différentes procédures de la commission de conciliation en matière de bail à loyer\n• Accueil et renseignements des usagers·ères au guichet de la préfecture\n• Suivi administratif des comptes communes et des associations\n• Gestion des enregistrements comptables de la préfecture CDD 1 an renouvelable, avec perspective de pérennisation du poste. Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ici ou contacter les préfets du district de Nyon, Madame Chantal Turin au 022 557 51 51 ou Monsieur Olivier Fargeon au 022 557 52 83.\n\n• CFC employé·e de commerce ou titre jugé équivalent\n• Expérience professionnelle dans le domaine pénal (greffe de tribunal, étude d'avocat, secteur juridique d'un service étatique)\n• Formation complémentaire en droit pénal\n• Très bonnes connaissances des institutions vaudoises et du fonctionnement institutionnel communal\n• Excellentes capacités en prise de PV\n• Maîtrise des outils informatiques usuels\n• Sens de l'organisation et de la gestion de son temps\n• Capacité d'adaptation et flexibilité\n• Orientation client développée, écoute et communication\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Nyon",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6266",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:02.310Z",
-      "addressLocality": "Nyon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1260",
-      "streetAddress": "Place du Château 1",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6266",
-      "requirements": [],
-      "requirementsByLocale": {
-        "en": [
-          "Professional experience in the criminal field (court registry, law firm, legal sector of a state service)",
-          "Excellent PV capture capabilities"
-        ]
-      },
-      "previousSlugs": [
-        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
-        ],
-        "en": [
-          "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
-        ],
-        "de": [
-          "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T10:53:22.224Z",
-      "salaryMin": 61000,
-      "salaryMax": 91000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 91000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T10:49:02.310Z",
+      "validThrough": "2027-03-11T10:26:40.264Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1253,7 +1057,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6265",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:01.994Z",
+      "crawledAt": "2026-12-28T10:26:39.922Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1307,7 +1111,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T10:49:01.994Z",
+      "validThrough": "2027-03-11T10:26:39.922Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1341,7 +1145,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6263",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:01.671Z",
+      "crawledAt": "2026-12-28T10:26:39.606Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1403,7 +1207,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:49:01.671Z",
+      "validThrough": "2027-03-14T10:26:39.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1437,7 +1241,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6250",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:01.345Z",
+      "crawledAt": "2026-12-28T10:26:39.285Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1496,7 +1300,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:49:01.345Z",
+      "validThrough": "2027-03-14T10:26:39.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1530,7 +1334,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6251",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:01.023Z",
+      "crawledAt": "2026-12-28T10:26:38.954Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1587,7 +1391,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:49:01.023Z",
+      "validThrough": "2027-03-14T10:26:38.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1621,7 +1425,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6228",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:00.701Z",
+      "crawledAt": "2026-12-28T10:26:38.627Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1675,7 +1479,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:49:00.701Z",
+      "validThrough": "2027-03-14T10:26:38.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1709,7 +1513,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6220",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:00.377Z",
+      "crawledAt": "2026-12-28T10:26:38.303Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1768,7 +1572,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:49:00.377Z",
+      "validThrough": "2027-03-14T10:26:38.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1802,7 +1606,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6270",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:49:00.049Z",
+      "crawledAt": "2026-12-28T10:26:37.985Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1859,7 +1663,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:49:00.049Z",
+      "validThrough": "2027-03-15T10:26:37.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1893,7 +1697,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6269",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:59.716Z",
+      "crawledAt": "2026-12-28T10:26:37.661Z",
       "addressLocality": "Ecublens VD",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1947,7 +1751,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:48:59.716Z",
+      "validThrough": "2027-03-15T10:26:37.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1981,7 +1785,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6285",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:59.394Z",
+      "crawledAt": "2026-12-28T10:26:37.336Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2030,7 +1834,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:48:59.394Z",
+      "validThrough": "2027-03-16T10:26:37.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2064,7 +1868,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6284",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:59.067Z",
+      "crawledAt": "2026-12-28T10:26:37.019Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2113,7 +1917,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:48:59.067Z",
+      "validThrough": "2027-03-16T10:26:37.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2147,7 +1951,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6286",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:58.748Z",
+      "crawledAt": "2026-12-28T10:26:36.697Z",
       "addressLocality": "Epalinges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2196,7 +2000,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:48:58.748Z",
+      "validThrough": "2027-03-16T10:26:36.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2230,7 +2034,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6278",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:58.376Z",
+      "crawledAt": "2026-12-28T10:26:36.372Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2279,7 +2083,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:48:58.376Z",
+      "validThrough": "2027-03-16T10:26:36.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2313,7 +2117,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6277",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:58.047Z",
+      "crawledAt": "2026-12-28T10:26:36.051Z",
       "addressLocality": "Renens VD",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2362,7 +2166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:48:58.047Z",
+      "validThrough": "2027-03-16T10:26:36.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2396,7 +2200,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6275",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:57.715Z",
+      "crawledAt": "2026-12-28T10:26:35.727Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2445,7 +2249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:48:57.715Z",
+      "validThrough": "2027-03-16T10:26:35.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2479,7 +2283,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6287",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:57.395Z",
+      "crawledAt": "2026-12-28T10:26:35.397Z",
       "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2528,7 +2332,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:48:57.395Z",
+      "validThrough": "2027-03-17T10:26:35.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2562,7 +2366,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6272",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:57.066Z",
+      "crawledAt": "2026-12-28T10:26:35.075Z",
       "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2614,7 +2418,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:48:57.066Z",
+      "validThrough": "2027-03-17T10:26:35.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2648,7 +2452,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6304",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:56.736Z",
+      "crawledAt": "2026-12-28T10:26:34.758Z",
       "addressLocality": "Yverdon-Les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2697,7 +2501,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:48:56.736Z",
+      "validThrough": "2027-03-18T10:26:34.758Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2731,7 +2535,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6314",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:56.392Z",
+      "crawledAt": "2026-12-28T10:26:34.433Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2780,7 +2584,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:56.392Z",
+      "validThrough": "2027-03-21T10:26:34.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2814,7 +2618,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6311",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:56.059Z",
+      "crawledAt": "2026-12-28T10:26:34.109Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2863,7 +2667,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:56.059Z",
+      "validThrough": "2027-03-21T10:26:34.109Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2897,7 +2701,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6310",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:55.734Z",
+      "crawledAt": "2026-12-28T10:26:33.789Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2948,7 +2752,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:55.734Z",
+      "validThrough": "2027-03-21T10:26:33.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2982,7 +2786,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6309",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:55.410Z",
+      "crawledAt": "2026-12-28T10:26:33.462Z",
       "addressLocality": "Cully",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3033,7 +2837,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:55.410Z",
+      "validThrough": "2027-03-21T10:26:33.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3067,7 +2871,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6307",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:55.085Z",
+      "crawledAt": "2026-12-28T10:26:33.131Z",
       "addressLocality": "Orbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3116,7 +2920,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:55.085Z",
+      "validThrough": "2027-03-21T10:26:33.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3150,7 +2954,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6300",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:54.761Z",
+      "crawledAt": "2026-12-28T10:26:32.809Z",
       "addressLocality": "Ste-Croix",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3199,7 +3003,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:54.761Z",
+      "validThrough": "2027-03-21T10:26:32.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3233,7 +3037,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6280",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:54.113Z",
+      "crawledAt": "2026-12-28T10:26:32.131Z",
       "addressLocality": "Renens VD",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3287,7 +3091,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:48:54.113Z",
+      "validThrough": "2027-03-21T10:26:32.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3321,7 +3125,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6315",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:53.674Z",
+      "crawledAt": "2026-12-28T10:26:31.800Z",
       "addressLocality": "Yverdon-Les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3372,7 +3176,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:48:53.674Z",
+      "validThrough": "2027-03-22T10:26:31.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3406,7 +3210,7 @@
       "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6318",
       "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:48:53.328Z",
+      "crawledAt": "2026-12-28T10:26:31.452Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3462,8 +3266,293 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:48:53.328Z",
+      "validThrough": "2027-03-23T10:26:31.452Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "etat-de-vaud-6326",
+      "slug": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "slugByLocale": {
+        "fr": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne",
+        "it": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "en": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne",
+        "de": "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne"
+      },
+      "company": "État de Vaud (Administration cantonale vaudoise)",
+      "companyKey": "etat-de-vaud",
+      "companyDomain": "vd.ch",
+      "title": "Spécialiste en évaluation des fonctions, postes et organisations",
+      "titleByLocale": {
+        "fr": "Spécialiste en évaluation des fonctions, postes et organisations",
+        "it": "Spécialiste en évaluation des fonctions, postes et organisations",
+        "en": "Spécialiste en évaluation des fonctions, postes et organisations",
+        "de": "Spécialiste en évaluation des fonctions, postes et organisations"
+      },
+      "description": "Vous souhaitez contribuer à la modernisation des pratiques RH et participer à un projet d’envergure au sein de l’Administration cantonale vaudoise ? Vous évoluerez au sein de la Direction Prospective et Organisations (DPO), qui a pour mission d’assurer la cohérence entre les diverses fonctions, d’assurer une veille des métiers et de prodiguer un accompagnement organisationnel auprès des services de l’Administration cantonale vaudoise. En qualité de spécialiste en évaluation des fonctions, postes et organisations, vous jouerez un rôle clé dans le déploiement de la nouvelle approche de l’enclassement des postes. Vous contribuerez à développer les référentiels métiers, notamment avec l’appui de l’intelligence artificielle, à faire évoluer les méthodes de travail et à accompagner les partenaires RH dans l’appropriation de ces nouveaux dispositifs. Vous serez également amené·e à intervenir auprès des services et à conduire des études et projets spécifiques dans les domaines des fonctions, des métiers et des organisations.\n\n• Déployer et adapter la méthodologie d’enclassement des postes en animant les coopérations nécessaires avec les partenaires RH.\n• Analyser les métiers et les fonctions de l’administration, identifier les besoins en matière de référentiels et prioriser les travaux à mener.\n• Concevoir et produire des référentiels métiers, des cahiers des charges standardisés et des critériologies d’enclassement, en garantissant leur cohérence transversale.\n• Exploiter les possibilités de l’intelligence artificielle générative pour automatiser certaines tâches, optimiser les analyses et accélérer la production des livrables.\n• Concevoir et animer des groupes de travail, des formations et des ateliers afin d’accompagner les partenaires RH dans l’appropriation des nouveaux outils et méthodes.\n• Assurer, pour un portefeuille de services, l’évaluation des postes et des fonctions ainsi que la réalisation d’analyses comparatives de cahiers des charges et de structures organisationnelles dans une optique de cohérence et d’équité.\n• Mener, selon les besoins, des travaux de revérification de fonctions pour la Commission d’évaluation des fonctions, en réalisant des études de terrain, des analyses comparatives et en rédigeant des rapports. Pour de plus amples informations, veuillez consulter le cahier des charges du poste en cliquant ici ou contacter M. Alexandre Peguiron, responsable du secteur Organisations, au 021 316 19 43.\n\n• Master en sciences économiques et sociales ou en psychologie du travail, management ou autre titre universitaire ou formation jugée équivalente.\n• Expérience professionnelle confirmée d’au minimum 2 ans dans le domaine des ressources humaines, idéalement dans l’évaluation des fonctions, la gestion des postes et des organisations ou la conduite de projets RH.\n• Bonnes connaissances du domaine des ressources humaines et de l’organisation ainsi que de la gestion de projets RH.\n• Très bonnes connaissances de l’Administration cantonale vaudoise.\n• Maîtrise de MS Office, notamment des fonctionnalités avancées d’Excel et des tableaux croisés dynamiques, et grande aisance avec les systèmes informatiques (SIRH, GED, etc.).\n• Grande aisance dans l’utilisation de l’intelligence artificielle générative et capacité à en exploiter le potentiel dans un contexte professionnel.\n• Excellentes capacités d’analyse, de synthèse et de rédaction, vision systémique et aptitude à structurer des informations complexes.\n• Esprit d’initiative, curiosité intellectuelle, force de proposition et capacité à développer des solutions innovantes et pragmatiques.\n• Autonomie, sens de l’organisation et de la gestion des priorités, capacité d’adaptation et aptitude à gérer une activité diversifiée.\n• Excellentes capacités relationnelles, aptitude à animer des démarches collaboratives, esprit d’équipe et orientation client élevée.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+      "descriptionByLocale": {
+        "fr": "Vous souhaitez contribuer à la modernisation des pratiques RH et participer à un projet d’envergure au sein de l’Administration cantonale vaudoise ? Vous évoluerez au sein de la Direction Prospective et Organisations (DPO), qui a pour mission d’assurer la cohérence entre les diverses fonctions, d’assurer une veille des métiers et de prodiguer un accompagnement organisationnel auprès des services de l’Administration cantonale vaudoise. En qualité de spécialiste en évaluation des fonctions, postes et organisations, vous jouerez un rôle clé dans le déploiement de la nouvelle approche de l’enclassement des postes. Vous contribuerez à développer les référentiels métiers, notamment avec l’appui de l’intelligence artificielle, à faire évoluer les méthodes de travail et à accompagner les partenaires RH dans l’appropriation de ces nouveaux dispositifs. Vous serez également amené·e à intervenir auprès des services et à conduire des études et projets spécifiques dans les domaines des fonctions, des métiers et des organisations.\n\n• Déployer et adapter la méthodologie d’enclassement des postes en animant les coopérations nécessaires avec les partenaires RH.\n• Analyser les métiers et les fonctions de l’administration, identifier les besoins en matière de référentiels et prioriser les travaux à mener.\n• Concevoir et produire des référentiels métiers, des cahiers des charges standardisés et des critériologies d’enclassement, en garantissant leur cohérence transversale.\n• Exploiter les possibilités de l’intelligence artificielle générative pour automatiser certaines tâches, optimiser les analyses et accélérer la production des livrables.\n• Concevoir et animer des groupes de travail, des formations et des ateliers afin d’accompagner les partenaires RH dans l’appropriation des nouveaux outils et méthodes.\n• Assurer, pour un portefeuille de services, l’évaluation des postes et des fonctions ainsi que la réalisation d’analyses comparatives de cahiers des charges et de structures organisationnelles dans une optique de cohérence et d’équité.\n• Mener, selon les besoins, des travaux de revérification de fonctions pour la Commission d’évaluation des fonctions, en réalisant des études de terrain, des analyses comparatives et en rédigeant des rapports. Pour de plus amples informations, veuillez consulter le cahier des charges du poste en cliquant ici ou contacter M. Alexandre Peguiron, responsable du secteur Organisations, au 021 316 19 43.\n\n• Master en sciences économiques et sociales ou en psychologie du travail, management ou autre titre universitaire ou formation jugée équivalente.\n• Expérience professionnelle confirmée d’au minimum 2 ans dans le domaine des ressources humaines, idéalement dans l’évaluation des fonctions, la gestion des postes et des organisations ou la conduite de projets RH.\n• Bonnes connaissances du domaine des ressources humaines et de l’organisation ainsi que de la gestion de projets RH.\n• Très bonnes connaissances de l’Administration cantonale vaudoise.\n• Maîtrise de MS Office, notamment des fonctionnalités avancées d’Excel et des tableaux croisés dynamiques, et grande aisance avec les systèmes informatiques (SIRH, GED, etc.).\n• Grande aisance dans l’utilisation de l’intelligence artificielle générative et capacité à en exploiter le potentiel dans un contexte professionnel.\n• Excellentes capacités d’analyse, de synthèse et de rédaction, vision systémique et aptitude à structurer des informations complexes.\n• Esprit d’initiative, curiosité intellectuelle, force de proposition et capacité à développer des solutions innovantes et pragmatiques.\n• Autonomie, sens de l’organisation et de la gestion des priorités, capacité d’adaptation et aptitude à gérer une activité diversifiée.\n• Excellentes capacités relationnelles, aptitude à animer des démarches collaboratives, esprit d’équipe et orientation client élevée.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+        "it": "Vous souhaitez contribuer à la modernisation des pratiques RH et participer à un projet d’envergure au sein de l’Administration cantonale vaudoise ? Vous évoluerez au sein de la Direction Prospective et Organisations (DPO), qui a pour mission d’assurer la cohérence entre les diverses fonctions, d’assurer une veille des métiers et de prodiguer un accompagnement organisationnel auprès des services de l’Administration cantonale vaudoise. En qualité de spécialiste en évaluation des fonctions, postes et organisations, vous jouerez un rôle clé dans le déploiement de la nouvelle approche de l’enclassement des postes. Vous contribuerez à développer les référentiels métiers, notamment avec l’appui de l’intelligence artificielle, à faire évoluer les méthodes de travail et à accompagner les partenaires RH dans l’appropriation de ces nouveaux dispositifs. Vous serez également amené·e à intervenir auprès des services et à conduire des études et projets spécifiques dans les domaines des fonctions, des métiers et des organisations.\n\n• Déployer et adapter la méthodologie d’enclassement des postes en animant les coopérations nécessaires avec les partenaires RH.\n• Analyser les métiers et les fonctions de l’administration, identifier les besoins en matière de référentiels et prioriser les travaux à mener.\n• Concevoir et produire des référentiels métiers, des cahiers des charges standardisés et des critériologies d’enclassement, en garantissant leur cohérence transversale.\n• Exploiter les possibilités de l’intelligence artificielle générative pour automatiser certaines tâches, optimiser les analyses et accélérer la production des livrables.\n• Concevoir et animer des groupes de travail, des formations et des ateliers afin d’accompagner les partenaires RH dans l’appropriation des nouveaux outils et méthodes.\n• Assurer, pour un portefeuille de services, l’évaluation des postes et des fonctions ainsi que la réalisation d’analyses comparatives de cahiers des charges et de structures organisationnelles dans une optique de cohérence et d’équité.\n• Mener, selon les besoins, des travaux de revérification de fonctions pour la Commission d’évaluation des fonctions, en réalisant des études de terrain, des analyses comparatives et en rédigeant des rapports. Pour de plus amples informations, veuillez consulter le cahier des charges du poste en cliquant ici ou contacter M. Alexandre Peguiron, responsable du secteur Organisations, au 021 316 19 43.\n\n• Master en sciences économiques et sociales ou en psychologie du travail, management ou autre titre universitaire ou formation jugée équivalente.\n• Expérience professionnelle confirmée d’au minimum 2 ans dans le domaine des ressources humaines, idéalement dans l’évaluation des fonctions, la gestion des postes et des organisations ou la conduite de projets RH.\n• Bonnes connaissances du domaine des ressources humaines et de l’organisation ainsi que de la gestion de projets RH.\n• Très bonnes connaissances de l’Administration cantonale vaudoise.\n• Maîtrise de MS Office, notamment des fonctionnalités avancées d’Excel et des tableaux croisés dynamiques, et grande aisance avec les systèmes informatiques (SIRH, GED, etc.).\n• Grande aisance dans l’utilisation de l’intelligence artificielle générative et capacité à en exploiter le potentiel dans un contexte professionnel.\n• Excellentes capacités d’analyse, de synthèse et de rédaction, vision systémique et aptitude à structurer des informations complexes.\n• Esprit d’initiative, curiosité intellectuelle, force de proposition et capacité à développer des solutions innovantes et pragmatiques.\n• Autonomie, sens de l’organisation et de la gestion des priorités, capacité d’adaptation et aptitude à gérer une activité diversifiée.\n• Excellentes capacités relationnelles, aptitude à animer des démarches collaboratives, esprit d’équipe et orientation client élevée.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+        "en": "Vous souhaitez contribuer à la modernisation des pratiques RH et participer à un projet d’envergure au sein de l’Administration cantonale vaudoise ? Vous évoluerez au sein de la Direction Prospective et Organisations (DPO), qui a pour mission d’assurer la cohérence entre les diverses fonctions, d’assurer une veille des métiers et de prodiguer un accompagnement organisationnel auprès des services de l’Administration cantonale vaudoise. En qualité de spécialiste en évaluation des fonctions, postes et organisations, vous jouerez un rôle clé dans le déploiement de la nouvelle approche de l’enclassement des postes. Vous contribuerez à développer les référentiels métiers, notamment avec l’appui de l’intelligence artificielle, à faire évoluer les méthodes de travail et à accompagner les partenaires RH dans l’appropriation de ces nouveaux dispositifs. Vous serez également amené·e à intervenir auprès des services et à conduire des études et projets spécifiques dans les domaines des fonctions, des métiers et des organisations.\n\n• Déployer et adapter la méthodologie d’enclassement des postes en animant les coopérations nécessaires avec les partenaires RH.\n• Analyser les métiers et les fonctions de l’administration, identifier les besoins en matière de référentiels et prioriser les travaux à mener.\n• Concevoir et produire des référentiels métiers, des cahiers des charges standardisés et des critériologies d’enclassement, en garantissant leur cohérence transversale.\n• Exploiter les possibilités de l’intelligence artificielle générative pour automatiser certaines tâches, optimiser les analyses et accélérer la production des livrables.\n• Concevoir et animer des groupes de travail, des formations et des ateliers afin d’accompagner les partenaires RH dans l’appropriation des nouveaux outils et méthodes.\n• Assurer, pour un portefeuille de services, l’évaluation des postes et des fonctions ainsi que la réalisation d’analyses comparatives de cahiers des charges et de structures organisationnelles dans une optique de cohérence et d’équité.\n• Mener, selon les besoins, des travaux de revérification de fonctions pour la Commission d’évaluation des fonctions, en réalisant des études de terrain, des analyses comparatives et en rédigeant des rapports. Pour de plus amples informations, veuillez consulter le cahier des charges du poste en cliquant ici ou contacter M. Alexandre Peguiron, responsable du secteur Organisations, au 021 316 19 43.\n\n• Master en sciences économiques et sociales ou en psychologie du travail, management ou autre titre universitaire ou formation jugée équivalente.\n• Expérience professionnelle confirmée d’au minimum 2 ans dans le domaine des ressources humaines, idéalement dans l’évaluation des fonctions, la gestion des postes et des organisations ou la conduite de projets RH.\n• Bonnes connaissances du domaine des ressources humaines et de l’organisation ainsi que de la gestion de projets RH.\n• Très bonnes connaissances de l’Administration cantonale vaudoise.\n• Maîtrise de MS Office, notamment des fonctionnalités avancées d’Excel et des tableaux croisés dynamiques, et grande aisance avec les systèmes informatiques (SIRH, GED, etc.).\n• Grande aisance dans l’utilisation de l’intelligence artificielle générative et capacité à en exploiter le potentiel dans un contexte professionnel.\n• Excellentes capacités d’analyse, de synthèse et de rédaction, vision systémique et aptitude à structurer des informations complexes.\n• Esprit d’initiative, curiosité intellectuelle, force de proposition et capacité à développer des solutions innovantes et pragmatiques.\n• Autonomie, sens de l’organisation et de la gestion des priorités, capacité d’adaptation et aptitude à gérer une activité diversifiée.\n• Excellentes capacités relationnelles, aptitude à animer des démarches collaboratives, esprit d’équipe et orientation client élevée.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+        "de": "Vous souhaitez contribuer à la modernisation des pratiques RH et participer à un projet d’envergure au sein de l’Administration cantonale vaudoise ? Vous évoluerez au sein de la Direction Prospective et Organisations (DPO), qui a pour mission d’assurer la cohérence entre les diverses fonctions, d’assurer une veille des métiers et de prodiguer un accompagnement organisationnel auprès des services de l’Administration cantonale vaudoise. En qualité de spécialiste en évaluation des fonctions, postes et organisations, vous jouerez un rôle clé dans le déploiement de la nouvelle approche de l’enclassement des postes. Vous contribuerez à développer les référentiels métiers, notamment avec l’appui de l’intelligence artificielle, à faire évoluer les méthodes de travail et à accompagner les partenaires RH dans l’appropriation de ces nouveaux dispositifs. Vous serez également amené·e à intervenir auprès des services et à conduire des études et projets spécifiques dans les domaines des fonctions, des métiers et des organisations.\n\n• Déployer et adapter la méthodologie d’enclassement des postes en animant les coopérations nécessaires avec les partenaires RH.\n• Analyser les métiers et les fonctions de l’administration, identifier les besoins en matière de référentiels et prioriser les travaux à mener.\n• Concevoir et produire des référentiels métiers, des cahiers des charges standardisés et des critériologies d’enclassement, en garantissant leur cohérence transversale.\n• Exploiter les possibilités de l’intelligence artificielle générative pour automatiser certaines tâches, optimiser les analyses et accélérer la production des livrables.\n• Concevoir et animer des groupes de travail, des formations et des ateliers afin d’accompagner les partenaires RH dans l’appropriation des nouveaux outils et méthodes.\n• Assurer, pour un portefeuille de services, l’évaluation des postes et des fonctions ainsi que la réalisation d’analyses comparatives de cahiers des charges et de structures organisationnelles dans une optique de cohérence et d’équité.\n• Mener, selon les besoins, des travaux de revérification de fonctions pour la Commission d’évaluation des fonctions, en réalisant des études de terrain, des analyses comparatives et en rédigeant des rapports. Pour de plus amples informations, veuillez consulter le cahier des charges du poste en cliquant ici ou contacter M. Alexandre Peguiron, responsable du secteur Organisations, au 021 316 19 43.\n\n• Master en sciences économiques et sociales ou en psychologie du travail, management ou autre titre universitaire ou formation jugée équivalente.\n• Expérience professionnelle confirmée d’au minimum 2 ans dans le domaine des ressources humaines, idéalement dans l’évaluation des fonctions, la gestion des postes et des organisations ou la conduite de projets RH.\n• Bonnes connaissances du domaine des ressources humaines et de l’organisation ainsi que de la gestion de projets RH.\n• Très bonnes connaissances de l’Administration cantonale vaudoise.\n• Maîtrise de MS Office, notamment des fonctionnalités avancées d’Excel et des tableaux croisés dynamiques, et grande aisance avec les systèmes informatiques (SIRH, GED, etc.).\n• Grande aisance dans l’utilisation de l’intelligence artificielle générative et capacité à en exploiter le potentiel dans un contexte professionnel.\n• Excellentes capacités d’analyse, de synthèse et de rédaction, vision systémique et aptitude à structurer des informations complexes.\n• Esprit d’initiative, curiosité intellectuelle, force de proposition et capacité à développer des solutions innovantes et pragmatiques.\n• Autonomie, sens de l’organisation et de la gestion des priorités, capacité d’adaptation et aptitude à gérer une activité diversifiée.\n• Excellentes capacités relationnelles, aptitude à animer des démarches collaboratives, esprit d’équipe et orientation client élevée.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
+      },
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6326",
+      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-28T10:26:31.120Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Place du Château 1",
+      "category": "admin",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Administration publique / Service public",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-28",
+      "postedDate": "2026-12-28",
+      "postingDateSource": "reported",
+      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6326",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "specialiste-en-evaluation-des-fonctions-postes-et-organisations-etat-de-vaud-lausanne"
+      ],
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-28T10:26:31.120Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-28T10:26:31.120Z"
+    },
+    {
+      "id": "etat-de-vaud-6261",
+      "slug": "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "slugByLocale": {
+        "it": "primo-a-cancelliere-re-aggiunto-a-al-tribunale-cantonale-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "en": "first-deputy-registrar-of-the-cantonal-court-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "de": "erste-r-kanzler-stellvertreter-in-am-kantonsgericht-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "fr": "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
+      },
+      "company": "État de Vaud (Administration cantonale vaudoise)",
+      "companyKey": "etat-de-vaud",
+      "companyDomain": "vd.ch",
+      "title": "Premier·ière greffier·ière adjoint·e au Tribunal cantonal",
+      "titleByLocale": {
+        "it": "Primo·a cancelliere·re aggiunto·a al Tribunale cantonale",
+        "en": "First Deputy Registrar of the Cantonal Court",
+        "de": "Erste·r Kanzler-Stellvertreter·in am Kantonsgericht",
+        "fr": "Premier·ière greffier·ière adjoint·e au Tribunal cantonal"
+      },
+      "description": "Le domaine judiciaire vous intéresse ? L’organisation du travail, la gestion des ressources humaines et la coordination d’activités diversifiées vous motivent ? Vous souhaitez mettre votre expertise juridique et vos compétences managériales au service du Tribunal cantonal et contribuer activement à la direction et au bon fonctionnement de son greffe ? Rejoignez-nous ! Autorité judiciaire supérieure du Canton de Vaud, le Tribunal cantonal assume le double rôle d’autorité juridictionnelle et de direction de l’Ordre judiciaire vaudois. Il est formé de 45 juges cantonales·aux et de juges suppléant·e·s, élu·e·s pour la durée de la législature, ainsi que d’un greffe au service de ses différentes cours. Afin de compléter son équipe, le Tribunal cantonal, à Lausanne, qui emploie près de 200 magistrat·e·s et collaborateur·trice·s, recherche un·e premier·ière greffier·ière adjoint·e.\n\n• Seconder la Première greffière dans ses responsabilités de direction, d’organisation et de gestion du greffe du Tribunal cantonal.\n• Collaborer à la supervision des activités de l’ensemble des collaborateur·trice·s du greffe et assurer un rôle de référent·e, notamment en matière procédurale et informatique.\n• Participer à la gestion des ressources humaines, notamment au recrutement, à l’engagement et à l’accueil des collaborateur·trice·s, ainsi qu’au traitement des différentes situations RH.\n• Superviser les activités comptables et de recouvrement, ainsi que le fonctionnement du service de l’entraide judiciaire internationale en matière civile.\n• Exercer les compétences judiciaires déléguées par la Première greffière, notamment en matière de sentences arbitrales, de délivrance d’attestations et de communication de décisions judiciaires.\n• Assurer la suppléance de la Première greffière durant ses absences et veiller au bon fonctionnement de l’office. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici. Vous avez des questions ? Mme Marie-Pierre Chautard, Première greffière, se tient volontiers à votre disposition au 021 316 15 18.\n\n• Master en droit.\n• Brevet d’avocat·e souhaité.\n• Expérience professionnelle d’au moins 5 ans utile à la fonction, dont 2 ans en qualité de greffier·ière au sein d’une instance judiciaire\n• Très bonnes connaissances du système judiciaire et du droit suisse.\n• Bonnes compétences managériales et aptitude à coordonner et à fédérer des équipes.\n• Très bonnes capacités d’analyse et de synthèse, esprit de décision et sens des responsabilités.\n• Sens de l’organisation et de la coordination, esprit d’initiative et autonomie.\n• Bonnes capacités d’écoute et de communication, entregent et aptitude à favoriser la collaboration. Dans le cadre de la procédure de recrutement, les candidat·e·s seront amené·e·s à présenter un extrait du registre des poursuites ainsi qu’un extrait du casier judiciaire, tous deux datant de moins de 3 mois.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+      "descriptionByLocale": {
+        "it": "Descrizione\n\nTi interessa il settore giuridico? L'organizzazione del lavoro, la gestione delle risorse umane e il coordinamento delle diverse attività ti motivano? Vuoi mettere le tue competenze giuridiche e capacità gestionali al servizio del Tribunale cantonale e contribuire attivamente alla gestione e al buon funzionamento del suo registro? Unisciti a noi!\n\nMassima autorità giudiziaria del Canton Vaud, il Tribunale cantonale assume il duplice ruolo di autorità giurisdizionale e di gestione dell'ordinamento giudiziario vodese. È composto da 45 giudici cantonali e giudici supplenti, eletti per la durata della legislatura, nonché da una cancelleria al servizio dei suoi diversi tribunali.\n\nPer completare la sua squadra, il Tribunale cantonale di Losanna, che impiega quasi 200 magistrati e collaboratori, è alla ricerca di un primo vicecancelliere.\n\nMissioni\n\n- Supportare il Primo Cancelliere nelle sue responsabilità di direzione, organizzazione e gestione della cancelleria del Tribunale cantonale.\n- Collaborare alla supervisione delle attività di tutti i dipendenti del Registro e fornire un ruolo di riferimento, in particolare in questioni procedurali e informatiche.\n- Partecipare alla gestione delle risorse umane, in particolare al reclutamento, al coinvolgimento e all'accoglienza dei dipendenti, nonché alla gestione di varie situazioni relative alle risorse umane.\n- Supervisionare le attività di contabilità e recupero, nonché il funzionamento del servizio di assistenza giudiziaria internazionale in materia civile.\n- Esercita i poteri giudiziari delegati dal Primo Cancelliere, in particolare in materia di lodi arbitrali, rilascio di certificati e comunicazione di decisioni giudiziarie.\n- Garantire la sostituzione del Primo Cancelliere durante le sue assenze e garantire il corretto funzionamento dell'ufficio.\n\nTroverete maggiori informazioni nelle specifiche, cliccando qui.\n\nProfilo ricercato\n\n- Master in Law.\n- Richiesta licenza da avvocato.\n- Esperienza professionale di almeno 5 anni utile alla carica, di cui 2 anni come impiegato in un organo giudiziario\n- Ottima conoscenza del sistema giudiziario e del diritto svizzero.\n- Buone capacità manageriali e capacità di coordinare e unire i team.\n- Ottime capacità analitiche e di sintesi, determinazione e senso di responsabilità.\n- Organizzazione e coordinamento, iniziativa e autonomia.\n- Buone capacità di ascolto e comunicazione, capacità interpersonali e capacità di favorire la collaborazione.\n\nCome parte del processo di reclutamento, i candidati dovranno presentare un estratto dal precedente penale e un estratto del precedente penale, entrambi datati meno di 3 mesi fa.\n\nContatto\n\nHa domande? La signora Marie-Pierre Chautard, Capo Segretario, è lieta di essere a vostra disposizione al 021 316 15 18.\n\nApplicazione\n\nPosizione all'interno dell'Amministrazione Cantonale di Vaud (Stato di Vaud), Svizzera.\n\nCandidatevi online sul portale ufficiale del lavoro offerte-emploi.vd.ch.",
+        "en": "Description\n\nAre you interested in the legal field? Do work organization, human resources management and coordination of diverse activities motivate you? Do you want to put your legal expertise and managerial skills at the service of the Cantonal Court and actively contribute to the management and proper functioning of its registry? Join us!\n\nThe highest judicial authority of the Canton of Vaud, the Cantonal Court assumes the dual role of jurisdictional authority and management of the Vaud judicial order. It is made up of 45 cantonal judges and substitute judges, elected for the duration of the legislature, as well as a registry serving its various courts.\n\nTo complete its team, the Cantonal Court in Lausanne, which employs nearly 200 judges and collaborators, is looking for a first deputy clerk.\n\nMissions\n\n- Support the First Registrar in her responsibilities of direction, organization and management of the Cantonal Court registry.\n- Collaborate in supervising the activities of all registry employees and provide a referent role, particularly in procedural and IT matters.\n- Participate in human resources management, particularly in recruiting, engaging and welcoming employees, as well as handling various HR situations.\n- Supervise accounting and recovery activities, as well as the operation of the international mutual legal assistance service in civil matters.\n- Exercise the judicial powers delegated by the First Registrar, particularly in matters of arbitral awards, issuance of certificates and communication of judicial decisions.\n- Ensure the replacement of the First Registrar during her absences and ensure the proper functioning of the office.\n\nYou will find more information in the specifications, by clicking here.\n\nProfile sought\n\n- Master of Law.\n- Lawyer’s license desired.\n- At least 5 years of professional experience relevant to the position, including 2 years as a clerk within a judicial body\n- Very good knowledge of the judicial system and Swiss law.\n- Good managerial skills and ability to coordinate and unite teams.\n- Very good analytical and synthesis skills, decisiveness, and sense of responsibility.\n- Organizational and coordination, initiative, and autonomy.\n- Good listening and communication skills, interpersonal skills, and the ability to foster collaboration.\n\nAs part of the recruitment process, candidates will be required to present an extract from the criminal record as well as an extract from the criminal record, both dated less than 3 months ago.\n\nContact\n\nDo you have questions? Mrs. Marie-Pierre Chautard, Chief Clerk, is happy to be at your disposal at 021 316 15 18.\n\nApplication\n\nPosition within the Vaud Cantonal Administration (State of Vaud), Switzerland.\n\nOnline application on the official offres-emploi.vd.ch career portal.",
+        "de": "Beschreibung\n\nInteressieren Sie sich für den juristischen Bereich? Motivieren Sie Arbeitsorganisation, Personalmanagement und Koordination vielfältiger Tätigkeiten? Möchten Sie Ihr juristisches Fachwissen und Ihre Führungsqualitäten in den Dienst des Kantonsgerichts stellen und aktiv zur Führung und zum ordnungsgemäßen Funktionieren seiner Kanzlei beitragen? Begleiten Sie uns!\n\nAls oberste Justizbehörde des Kantons Waadt übernimmt das Kantonsgericht die Doppelfunktion der Rechtsprechung und Verwaltung der Waadtländer Rechtsordnung. Es besteht aus 45 kantonalen Richtern und Ersatzrichtern, die für die Dauer der Legislaturperiode gewählt werden, sowie einer Kanzlei für die verschiedenen Gerichte.\n\nZur Vervollständigung seines Teams sucht das Kantonsgericht Lausanne, das fast 200 Richter und Mitarbeiter beschäftigt, einen ersten stellvertretenden Gerichtsschreiber.\n\nMissionen\n\n- Unterstützen Sie die erste Kanzlerin bei ihrer Verantwortung für die Leitung, Organisation und Verwaltung der Kanzlei des Kantonsgerichts.\n- Arbeiten Sie bei der Überwachung der Aktivitäten aller Mitarbeiter des Registers mit und fungieren Sie als Referent, insbesondere in Verfahrens- und IT-Angelegenheiten.\n- Beteiligen Sie sich am Personalmanagement, insbesondere an der Rekrutierung, Einbindung und Begrüßung von Mitarbeitern sowie an der Bewältigung verschiedener HR-Situationen.\n- Überwachung der Buchhaltungs- und Beitreibungstätigkeiten sowie des Betriebs des internationalen Rechtshilfedienstes in Zivilsachen.\n- Ausübung der vom Ersten Kanzler übertragenen gerichtlichen Befugnisse, insbesondere in Fragen der Schiedssprüche, der Ausstellung von Urkunden und der Mitteilung gerichtlicher Entscheidungen.\n- Stellen Sie sicher, dass die Erste Kanzlerin während ihrer Abwesenheit ersetzt wird, und stellen Sie sicher, dass das Büro ordnungsgemäß funktioniert.\n\nWeitere Informationen finden Sie in den Spezifikationen, wenn Sie hier klicken.\n\nProfil gesucht\n\n- Master of Law.\n- Anwaltslizenz gewünscht.\n- Mindestens 5 Jahre berufliche Erfahrung, die für die Position relevant sind, darunter 2 Jahre als Referendar in einem gerichtlichen Gremium\n- Sehr gute Kenntnisse des Justizsystems und des schweizerischen Rechts.\n- Gute Managementfähigkeiten und die Fähigkeit, Teams zu koordinieren und zu vereinen.\n- Sehr gute analytische und synthesebezogene Fähigkeiten, Entschlossenheit und Verantwortungsbewusstsein.\n- Organisation und Koordination, Initiative und Autonomie.\n- Gute Zuhör- und Kommunikationsfähigkeiten, zwischenmenschliche Fähigkeiten und die Fähigkeit, Zusammenarbeit zu fördern.\n\nIm Rahmen des Rekrutierungsprozesses müssen die Kandidaten sowohl einen Auszug aus dem Strafregister als auch einen Auszug aus dem Strafregister vorlegen, die beide weniger als 3 Monate zurückliegen.\n\nKontakt\n\nHaben Sie Fragen? Frau Marie-Pierre Chautard, Hauptangestellte, steht Ihnen gerne unter 021 316 15 18 zur Verfügung.\n\nAnwendung\n\nPosition innerhalb der Kantonsverwaltung Vaud (Bundesstaat Waadt), Schweiz.\n\nOnline-Bewerbung auf dem offiziellen offres-emploi.vd.ch Karriereportal.",
+        "fr": "Le domaine judiciaire vous intéresse ? L’organisation du travail, la gestion des ressources humaines et la coordination d’activités diversifiées vous motivent ? Vous souhaitez mettre votre expertise juridique et vos compétences managériales au service du Tribunal cantonal et contribuer activement à la direction et au bon fonctionnement de son greffe ? Rejoignez-nous ! Autorité judiciaire supérieure du Canton de Vaud, le Tribunal cantonal assume le double rôle d’autorité juridictionnelle et de direction de l’Ordre judiciaire vaudois. Il est formé de 45 juges cantonales·aux et de juges suppléant·e·s, élu·e·s pour la durée de la législature, ainsi que d’un greffe au service de ses différentes cours. Afin de compléter son équipe, le Tribunal cantonal, à Lausanne, qui emploie près de 200 magistrat·e·s et collaborateur·trice·s, recherche un·e premier·ière greffier·ière adjoint·e.\n\n• Seconder la Première greffière dans ses responsabilités de direction, d’organisation et de gestion du greffe du Tribunal cantonal.\n• Collaborer à la supervision des activités de l’ensemble des collaborateur·trice·s du greffe et assurer un rôle de référent·e, notamment en matière procédurale et informatique.\n• Participer à la gestion des ressources humaines, notamment au recrutement, à l’engagement et à l’accueil des collaborateur·trice·s, ainsi qu’au traitement des différentes situations RH.\n• Superviser les activités comptables et de recouvrement, ainsi que le fonctionnement du service de l’entraide judiciaire internationale en matière civile.\n• Exercer les compétences judiciaires déléguées par la Première greffière, notamment en matière de sentences arbitrales, de délivrance d’attestations et de communication de décisions judiciaires.\n• Assurer la suppléance de la Première greffière durant ses absences et veiller au bon fonctionnement de l’office. Vous trouverez de plus amples informations dans le cahier des charges, en cliquant ici. Vous avez des questions ? Mme Marie-Pierre Chautard, Première greffière, se tient volontiers à votre disposition au 021 316 15 18.\n\n• Master en droit.\n• Brevet d’avocat·e souhaité.\n• Expérience professionnelle d’au moins 5 ans utile à la fonction, dont 2 ans en qualité de greffier·ière au sein d’une instance judiciaire\n• Très bonnes connaissances du système judiciaire et du droit suisse.\n• Bonnes compétences managériales et aptitude à coordonner et à fédérer des équipes.\n• Très bonnes capacités d’analyse et de synthèse, esprit de décision et sens des responsabilités.\n• Sens de l’organisation et de la coordination, esprit d’initiative et autonomie.\n• Bonnes capacités d’écoute et de communication, entregent et aptitude à favoriser la collaboration. Dans le cadre de la procédure de recrutement, les candidat·e·s seront amené·e·s à présenter un extrait du registre des poursuites ainsi qu’un extrait du casier judiciaire, tous deux datant de moins de 3 mois.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
+      },
+      "location": "Lausanne",
+      "canton": "VD",
+      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6261",
+      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T22:25:53.711Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Place du Château 1",
+      "category": "Legale",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Administration publique / Service public",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-10",
+      "postedDate": "2026-12-10",
+      "postingDateSource": "reported",
+      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6261",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Master in diritto",
+          "Brevetto di avvocato desiderato",
+          "Almeno 5 anni di esperienza professionale utile alla funzione, di cui 2 come cancelliere·ra in un'istanza giudiziaria",
+          "Molto buone conoscenze del sistema giudiziario e del diritto svizzero",
+          "Buone competenze manageriali e capacità di coordinare e unire squadre",
+          "Molto buone capacità di analisi e sintesi, spirito di decisione e senso di responsabilità",
+          "Senso dell'organizzazione e del coordinamento, spirito di iniziativa e autonomia",
+          "Buone capacità di ascolto e comunicazione, attitudine relazionale e capacità di favorire la collaborazione"
+        ],
+        "en": [
+          "Master's degree in law",
+          "Bar admission (attorney's licence) desirable",
+          "Very good knowledge of the judicial system and Swiss law",
+          "Good management skills and ability to coordinate and bring teams together",
+          "Very good analytical and synthesis skills, decisiveness and sense of responsibility",
+          "Organising and coordinating skills, initiative and autonomy",
+          "Good listening and communication skills, interpersonal flair and ability to foster collaboration",
+          "Good managerial skills and ability to coordinate and unite teams."
+        ],
+        "de": [
+          "Master in Recht",
+          "Anwaltspatent erwünscht",
+          "Sehr gute Kenntnisse des Justizsystems und des schweizerischen Rechts",
+          "Gute Führungskompetenzen und Fähigkeit, Teams zu koordinieren und zu vereinen",
+          "Sehr gute Analyse- und Synthesefähigkeiten, Entscheidungsfreude und Verantwortungsbewusstsein",
+          "Organisationstalent und Koordinationssinn, Initiativefreude und Selbstständigkeit",
+          "Gute Zuhör- und Kommunikationsfähigkeiten, Kontaktfreudigkeit und Fähigkeit, Zusammenarbeit zu fördern"
+        ]
+      },
+      "previousSlugs": [
+        "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
+        ],
+        "en": [
+          "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
+        ],
+        "de": [
+          "premier-iere-greffier-iere-adjoint-e-au-tribunal-cantonal-etat-de-vaud-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T10:53:25.099Z",
+      "salaryMin": 69000,
+      "salaryMax": 118000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 118000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-10T22:25:53.711Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:26:43.766Z"
+    },
+    {
+      "id": "etat-de-vaud-6266",
+      "slug": "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+      "slugByLocale": {
+        "it": "file-manager-presso-la-prefettura-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "en": "file-manager-at-the-prefecture-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "de": "dateimanager-in-der-prafektur-etat-de-vaud-administration-cantonale-vaudoise-nyon",
+        "fr": "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
+      },
+      "company": "État de Vaud (Administration cantonale vaudoise)",
+      "companyKey": "etat-de-vaud",
+      "companyDomain": "vd.ch",
+      "title": "Gestionnaire de dossiers en préfecture",
+      "titleByLocale": {
+        "it": "File manager presso la prefettura",
+        "en": "File manager at the prefecture",
+        "de": "Dateimanager in der Präfektur",
+        "fr": "Gestionnaire de dossiers en préfecture"
+      },
+      "description": "En tant que gestionnaire de dossiers à la préfecture du district de Nyon, vous participez à la gestion de l'ensemble des prestations administratives, pénales et civiles de la préfecture. Votre mission s'inscrit dans une entité évolutive qui propose des tâches variées.\n\n• Gestion des prestations administratives liées aux différentes procédures pénales telles que les contraventions, les ordonnances, les oppositions aux aménagements de paiement\n• Gestion des prestations administratives liées aux différentes procédures de la commission de conciliation en matière de bail à loyer\n• Accueil et renseignements des usagers·ères au guichet de la préfecture\n• Suivi administratif des comptes communes et des associations\n• Gestion des enregistrements comptables de la préfecture CDD 1 an renouvelable, avec perspective de pérennisation du poste. Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ici ou contacter les préfets du district de Nyon, Madame Chantal Turin au 022 557 51 51 ou Monsieur Olivier Fargeon au 022 557 52 83.\n\n• CFC employé·e de commerce ou titre jugé équivalent\n• Expérience professionnelle dans le domaine pénal (greffe de tribunal, étude d'avocat, secteur juridique d'un service étatique)\n• Formation complémentaire en droit pénal\n• Très bonnes connaissances des institutions vaudoises et du fonctionnement institutionnel communal\n• Excellentes capacités en prise de PV\n• Maîtrise des outils informatiques usuels\n• Sens de l'organisation et de la gestion de son temps\n• Capacité d'adaptation et flexibilité\n• Orientation client développée, écoute et communication\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
+      "descriptionByLocale": {
+        "it": "In qualità di case manager presso la prefettura distrettuale di Nyon, partecipi alla gestione di tutti i servizi amministrativi, penali e civili della prefettura. La tua missione fa parte di un'entità in evoluzione che offre compiti diversi.\n\n• Gestione dei servizi amministrativi legati a vari procedimenti penali quali multe, ordinanze, contestazioni di disposizioni di pagamento\n• Gestione dei servizi amministrativi legati alle varie procedure della commissione di conciliazione in materia di locazioni locative\n• Accoglienza e informazioni agli utenti presso lo sportello della Prefettura\n• Monitoraggio amministrativo delle conti cointestati e delle associazioni\n• Gestione delle scritture contabili della Prefettura Contratto a tempo determinato rinnovabile di 1 anno, con prospettiva di perpetuazione dell'incarico. Per ulteriori informazioni consultare il capitolato d'oneri cliccando qui oppure contattare i prefetti del circondario di Nyon, la signora Chantal Torino allo 022 557 51 51 o il signor Olivier Fargeon allo 022 557 52 83.\n\n• Impiegato commerciale CFC o titolo ritenuto equivalente\n• Esperienza professionale in ambito penale (cancelleria del tribunale, studio legale, settore legale di un servizio statale)\n• Ulteriore formazione in diritto penale\n• Ottima conoscenza delle istituzioni di Vaud e del funzionamento istituzionale municipale\n• Eccellenti capacità di cattura PV\n• Competenza negli strumenti informatici comuni\n• Senso di organizzazione e gestione del tempo\n• Adattabilità e flessibilità\n• Sviluppo dell'orientamento al cliente, dell'ascolto e della comunicazione\n\nPosizione all'interno dell'amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Candidatevi online sul portale ufficiale del lavoro offerte-emploi.vd.ch.",
+        "en": "As a case manager at the Nyon district prefecture, you participate in the management of all administrative, criminal and civil services of the prefecture. Your mission is part of an evolving entity that offers varied tasks.\n\n• Management of administrative services linked to various criminal procedures such as fines, orders, objections to payment arrangements\n• Management of administrative services linked to the various procedures of the conciliation commission regarding rental leases\n• Reception and information for users at the prefecture counter\n• Administrative monitoring of joint accounts and associations\n• Management of the prefecture's accounting records 1-year renewable fixed-term contract, with the prospect of perpetuating the position. For further information, please consult the specifications by clicking here or contact the prefects of the Nyon district, Mrs Chantal Turin on 022 557 51 51 or Mr Olivier Fargeon on 022 557 52 83.\n\n• CFC commercial employee or title deemed equivalent\n• Professional experience in the criminal field (court registry, law firm, legal sector of a state service)\n• Additional training in criminal law\n• Very good knowledge of Vaud institutions and municipal institutional functioning\n• Excellent PV capture capabilities\n• Proficiency in common computer tools\n• Sense of organization and time management\n• Adaptability and flexibility\n• Developed customer orientation, listening and communication\n\nPosition within the Vaud cantonal administration (State of Vaud), Switzerland. Apply online on the official career portal offers-emploi.vd.ch.",
+        "de": "Als Fallmanager/in der Bezirkspräfektur Nyon sind Sie an der Leitung aller Verwaltungs-, Straf- und Zivildienste der Präfektur beteiligt. Ihre Mission ist Teil eines sich entwickelnden Unternehmens, das vielfältige Aufgaben bietet.\n\n• Verwaltung von Verwaltungsdienstleistungen im Zusammenhang mit verschiedenen Strafverfahren wie Bußgeldern, Anordnungen und Einsprüchen gegen Zahlungsvereinbarungen\n• Verwaltung der Verwaltungsdienstleistungen im Zusammenhang mit den verschiedenen Verfahren der Schlichtungskommission für Mietverträge\n• Empfang und Information für Benutzer am Präfekturschalter\n• Administrative Überwachung von Gemeinschaftskonten und Vereinen\n• Verwaltung der Buchhaltungsunterlagen der Präfektur für einen einjährigen verlängerten befristeten Vertrag mit Aussicht auf eine feste Ansiedlung. Für weitere Informationen konsultieren Sie bitte die Spezifikationen unter einem Klick hier oder wenden Sie sich an die Präfekten des Bezirks Nyon, Frau Chantal Turin unter 022 557 51 51 oder Herrn Olivier Fargeon unter 022 557 52 83.\n\n• CFC-gewerblicher Arbeitnehmer oder als gleichwertig angesehener Titel\n• Berufserfahrung im Strafbereich (Gerichtsregister, Kanzlei, Rechtssektor eines staatlichen Dienstes)\n• Zusätzliche Ausbildung im Strafrecht\n• Sehr gutes Wissen über die Institutionen in Vaadt und die kommunale institutionelle Funktionsweise\n• Ausgezeichnete PV-Erfassungsfähigkeiten\n• Beherrschung gängiger IT-Tools\n• Sinn für Organisation und Zeitmanagement\n• Anpassungsfähigkeit und Flexibilität\n• Entwickelte Kundenorientierung, Zuhören und Kommunikation\n\nPosition innerhalb der Kantonsverwaltung Waadt (Bundesstaat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offres-emploi.vd.ch.",
+        "fr": "En tant que gestionnaire de dossiers à la préfecture du district de Nyon, vous participez à la gestion de l'ensemble des prestations administratives, pénales et civiles de la préfecture. Votre mission s'inscrit dans une entité évolutive qui propose des tâches variées.\n\n• Gestion des prestations administratives liées aux différentes procédures pénales telles que les contraventions, les ordonnances, les oppositions aux aménagements de paiement\n• Gestion des prestations administratives liées aux différentes procédures de la commission de conciliation en matière de bail à loyer\n• Accueil et renseignements des usagers·ères au guichet de la préfecture\n• Suivi administratif des comptes communes et des associations\n• Gestion des enregistrements comptables de la préfecture CDD 1 an renouvelable, avec perspective de pérennisation du poste. Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ici ou contacter les préfets du district de Nyon, Madame Chantal Turin au 022 557 51 51 ou Monsieur Olivier Fargeon au 022 557 52 83.\n\n• CFC employé·e de commerce ou titre jugé équivalent\n• Expérience professionnelle dans le domaine pénal (greffe de tribunal, étude d'avocat, secteur juridique d'un service étatique)\n• Formation complémentaire en droit pénal\n• Très bonnes connaissances des institutions vaudoises et du fonctionnement institutionnel communal\n• Excellentes capacités en prise de PV\n• Maîtrise des outils informatiques usuels\n• Sens de l'organisation et de la gestion de son temps\n• Capacité d'adaptation et flexibilité\n• Orientation client développée, écoute et communication\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
+      },
+      "location": "Nyon",
+      "canton": "VD",
+      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6266",
+      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-27T22:25:51.457Z",
+      "addressLocality": "Nyon",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1260",
+      "streetAddress": "Place du Château 1",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Administration publique / Service public",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-11",
+      "postedDate": "2026-12-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6266",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": [
+          "Professional experience in the criminal field (court registry, law firm, legal sector of a state service)",
+          "Excellent PV capture capabilities"
+        ]
+      },
+      "previousSlugs": [
+        "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
+        ],
+        "en": [
+          "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
+        ],
+        "de": [
+          "gestionnaire-de-dossiers-en-prefecture-etat-de-vaud-nyon"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T10:53:22.224Z",
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 61000,
+          "maxValue": 91000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-11T22:25:51.457Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-28T10:26:43.766Z"
     }
   ]
 }

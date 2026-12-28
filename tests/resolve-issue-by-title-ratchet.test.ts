@@ -113,6 +113,11 @@ const TITLE_DECIDERS: Record<string, Entry> = {
     calls: 1,
     why: 'un allarme rientrato nel diff di stato chiude il titolo stabile di quell\'allarme',
   },
+  'scripts/monitor-googlebot-job-recency.mjs': {
+    // 0 chiamate dirette: default iniettabile di closeIssue.
+    calls: 0,
+    why: 'una finestra completa sopra soglia chiude il solo titolo stabile esatto che lo stesso monitor apre quando le letture sono sotto soglia',
+  },
   'scripts/monitor-telegram-member-count.mjs': {
     calls: 1,
     why: 'il conteggio iscritti cambiato entro la soglia chiude il titolo stabile STABLE_ISSUE_TITLE della stagnazione che lo stesso monitor apre',

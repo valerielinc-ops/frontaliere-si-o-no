@@ -43,6 +43,70 @@ function writeSync(filePath: string, content: string): void {
   fs.writeFileSync(filePath, content, 'utf-8');
 }
 
+it('emits matching canonical routes, editorial typography and ItemList data in both archives', async () => {
+  const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'seohubs-routes-'));
+  const origin = 'https://frontaliereticino.ch';
+  const sections = [
+    { section: 'frontaliere', router: 'routerBlogData', slugConst: 'BLOG_SLUGS', body: 'blog-body', meta: 'blog-meta',
+      overrides: 'packages/articles/engine/shared/frontaliere-article-canonical-overrides.json' },
+    { section: 'svizzera', router: 'routerSwissData', slugConst: 'SWISS_SLUGS', body: 'blog-body-ch', meta: 'blog-meta-ch',
+      overrides: 'data/swiss-article-canonical-overrides.json' },
+  ] as const;
+  const write = (file: string, content: string) => writeSync(path.join(fixtureRoot, file), content);
+  const translation = (entries: Record<string, string>) =>
+    `const entries: Record<string, string> = ${JSON.stringify(entries)}; export default entries;`;
+
+  try {
+    write('services/jobDataNormalization.ts', 'const CRAWLED_COMPANY_LOGOS = {};');
+    const redirects: Record<string, string> = {};
+    for (const { section, router, slugConst, body, meta, overrides } of sections) {
+      const base = `/articoli-${section}`;
+      const slugs = { redirected: { it: 'previous-leaf' }, consolidated: { it: 'shadowed-leaf' } };
+      write(`services/${router}.ts`, `export const ${slugConst} = ${JSON.stringify(slugs)};`);
+      write(`services/locales/${meta}-it.ts`, translation({
+        'blog.article.redirected.title': 'Articolo **aggiornato** a 91\u202fkm',
+        'blog.article.redirected.excerpt': 'Il tragitto è di 91\u202fkm e costa 10\u00a0franchi.',
+        'blog.article.consolidated.excerpt': 'Il permesso vale <<non ancora specificato>>.',
+        'blog.article.consolidated.title': 'Articolo consolidato',
+      }));
+      for (const id of Object.keys(slugs)) {
+        write(`services/locales/${body}/it/${id}.ts`, translation({ [`blog.article.${id}.body1`]: 'Testo di prova.' }));
+      }
+      redirects[`${base}/previous-leaf/`] = `${base}/current-leaf/`;
+      write(overrides, JSON.stringify({ overrides: { 'shadowed-leaf': `${origin}${base}/canonical-leaf/` } }));
+    }
+    write('data/article-redirects.json', JSON.stringify(redirects));
+
+    const fullDir = path.join(fixtureRoot, 'full');
+    emitSeoHubs({ rootDir: fixtureRoot, distDir: fullDir, fs, np: path, ...resolveSpaBundle(fullDir), qw: writeSync });
+    for (const { section } of sections) {
+      const narrowDir = path.join(fixtureRoot, `narrow-${section}`);
+      const narrow = await renderArticleHubPages({ rootDir: fixtureRoot, distDir: narrowDir, section });
+      const archivePath = `articoli-${section}/tutti/index.html`;
+      expect(narrow.pathsByLocale.it).toContain(archivePath);
+      const fullHtml = fs.readFileSync(path.join(fullDir, archivePath), 'utf8');
+      const narrowHtml = fs.readFileSync(path.join(narrowDir, archivePath), 'utf8');
+      for (const leaf of ['current-leaf', 'canonical-leaf']) {
+        const href = `/articoli-${section}/${leaf}/`;
+        for (const html of [fullHtml, narrowHtml]) {
+          expect(html).toContain(`href="${href}"`);
+          expect(html).toContain(`"url":"${origin}${href}"`);
+        }
+      }
+      for (const html of [fullHtml, narrowHtml]) {
+        expect(html).toContain('Articolo aggiornato a 91\u202fkm</span>');
+        expect(html).toContain('Il tragitto è di 91\u202fkm e costa 10\u00a0franchi.');
+        expect(html).toContain('"name":"Articolo aggiornato a 91\u202fkm"');
+        expect(html).toContain('Articolo consolidato</a>');
+        expect(html).not.toContain('non ancora specificato');
+      }
+      expect(narrowHtml === fullHtml, `byte mismatch in ${archivePath}`).toBe(true);
+    }
+  } finally {
+    fs.rmSync(fixtureRoot, { recursive: true, force: true });
+  }
+});
+
 describe('renderArticleHubPages — narrow fast-publish render equals full emitSeoHubs render', () => {
   let fullDir: string;
 

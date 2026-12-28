@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { normalizeEventPeople } from './event-metadata.mjs';
 
 /**
  * Apply a reviewed, source-specific editorial correction to an event.
@@ -14,6 +15,8 @@ export function applyEditorialOverride(event, registry = {}) {
   if (!override || typeof override !== 'object') return event;
 
   const next = { ...event };
+  const performer = normalizeEventPeople(override.performer, event.url, event.url);
+  if (performer) next.performer = performer;
   if (typeof override.category === 'string' && override.category.trim()) {
     next.category = override.category.trim();
   }

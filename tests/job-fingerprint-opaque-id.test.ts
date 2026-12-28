@@ -159,7 +159,9 @@ describe('registry entries filed under a truncated id', () => {
 
 it('restores the attested MPA posting and all eight historic paths without claiming hospitality paths', () => {
   const locales = ['it', 'en', 'de', 'fr'] as const;
-  const correction = SLUG_REGISTRY_CORRECTIONS.find((entry) => entry.sourcePosting)!;
+  const correction = SLUG_REGISTRY_CORRECTIONS.find(
+    ({ key }) => key === 'id|onlyfy.jobs|7fucdjp7605ic6xi6wk5yn527vbbrr9',
+  )!;
   const contaminated = Object.fromEntries(locales.map((locale) => [locale, String(correction.locales[locale]!.from)]));
   const oldRoutes = [
     'medizinische-r-praxisassistentin-80-100-jobsharing-moglich-vitrea-gesundheit-fischingen',

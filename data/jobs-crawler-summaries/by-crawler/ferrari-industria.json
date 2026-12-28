@@ -1,7 +1,7 @@
 {
   "key": "ferrari-industria",
   "label": "Ferrari Industria",
-  "generatedAt": "2026-12-27T10:36:15.900Z",
+  "generatedAt": "2026-12-27T22:17:03.488Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 14294,
-  "avgDurationMs": 14294,
+  "durationMs": 24183,
+  "avgDurationMs": 24183,
   "durationHistory": [
-    14294
+    24183
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.ferrari-industria.ch/it/lavora-con-noi/?jobid=5b5856345b093f9c#:~:text=Venditore%20%2F%20Consulente%20commerciale",
       "source": "ferrari-industria-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-27T10:36:12.514Z",
+      "crawledAt": "2026-12-27T22:16:58.431Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-21T10:36:12.514Z",
+      "validThrough": "2027-03-21T22:16:58.431Z",
       "firstSeenAt": "2026-12-20T22:59:19.575Z",
       "category": "sales",
       "experienceLevel": "junior",
@@ -69,5 +69,5 @@
       }
     }
   ],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "25cbae74d217eb2d113923beea202f504e890723"
 }

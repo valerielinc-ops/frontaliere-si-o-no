@@ -80,6 +80,24 @@ describe('renderTiHubLatestJobsBlock', () => {
     expect(renderTiHubLatestJobsBlock({ ...base, locale: 'it', jobs: [] })).toBe('');
   });
 
+  it('keeps the fresh link block after the card grid inside the existing section', () => {
+    const freshHtml = '<div data-fresh-jobs><h2>Annunci aggiunti</h2></div>';
+    const html = renderTiHubLatestJobsBlock({ ...base, locale: 'it', jobs: [job(1)], freshHtml });
+
+    expect(html.indexOf('data-fresh-jobs')).toBeGreaterThan(html.indexOf('data-listing-grid'));
+    expect(html.match(/<\/section>/g)).toHaveLength(1);
+    expect(html).toContain(`</div>${freshHtml}</section>`);
+  });
+
+  it('keeps a link-only fresh block when there are no rich cards', () => {
+    const freshHtml = '<div data-fresh-jobs><ul><li>Annuncio recente</li></ul></div>';
+    const html = renderTiHubLatestJobsBlock({ ...base, locale: 'it', jobs: [], freshHtml });
+
+    expect(html).toContain('data-listing-grid');
+    expect(html).toContain(freshHtml);
+    expect(html.match(/<\/section>/g)).toHaveLength(1);
+  });
+
   it('puts the short answer of the hub before everything else', () => {
     const answerHtml = '<p data-hub-answer>In Ticino ci sono 2 offerte.</p>';
     const html = renderTiHubLatestJobsBlock({ ...base, locale: 'it', jobs: [job(1)], answerHtml });

@@ -1,7 +1,7 @@
 {
   "key": "averecura",
   "label": "averecura",
-  "generatedAt": "2026-12-27T10:01:46.248Z",
+  "generatedAt": "2026-12-28T10:03:14.355Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -35,16 +35,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 14449,
-  "avgDurationMs": 14449,
+  "unchangedCount": 1,
+  "durationMs": 9830,
+  "avgDurationMs": 9830,
   "durationHistory": [
-    14449
+    9830
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "averecura-f93327af8563",
       "slug": "gestione-stazione-geriatrics-100-averecura-gossau",
@@ -57,7 +59,7 @@
       "url": "https://app.reflinejobs.io/3034/0072/index.html",
       "source": "averecura Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T10:01:32.375Z",
+      "crawledAt": "2026-12-28T10:03:05.038Z",
       "addressLocality": "Gossau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -80,7 +82,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:01:32.375Z",
+      "validThrough": "2027-01-27T10:03:05.038Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -91,7 +93,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }

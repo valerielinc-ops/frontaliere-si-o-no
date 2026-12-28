@@ -214,6 +214,7 @@ describe('Indexing API quota pacing', () => {
   it('post-publish top-ups of both workflows pace themselves on the unspent quota', () => {
     expect(submit(monitor.jobs.indexing.steps)?.run).toContain('--pace-remainder');
     expect(submit(fastPublishJobs.jobs['indexing-top-up'].steps)?.run).toContain('--pace-remainder');
+    expect(fastPublishJobs.jobs['indexing-top-up'].env.INDEXING_API_TOPUP_RESERVE).toBe('60');
   });
 
   it('an explicit indexing_max on dispatch stays a hard cap: no pacing', () => {

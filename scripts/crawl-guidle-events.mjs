@@ -138,7 +138,12 @@ import {
   withEventPriceSource,
 } from './lib/events-utils.mjs';
 import { loadCursor, saveCursor, loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
-import { sanitizeEventForPublication, stripDescriptionTranslationCache } from './lib/event-description-policy.mjs';
+import {
+  loadEventDescriptionRewriteCache,
+  sanitizeEventForPublication,
+  stripDescriptionTranslationCache,
+} from './lib/event-description-policy.mjs';
+import { pickSourceText } from './lib/event-source-text.mjs';
 import { fetchEventBookingPrice, supportedEventBookingUrl } from './lib/event-booking-price.mjs';
 import {
   extractEventOfferMetadata,
@@ -148,6 +153,7 @@ import {
   extractEventPeopleFromTitle,
   firstEventImageUrl,
   fillEventPeopleDefaults,
+  withoutFalseEventPerformers,
   normalizeEventPeople,
 } from './lib/event-metadata.mjs';
 import { parseJsonLdText } from './lib/json-ld-text.mjs';
@@ -564,7 +570,10 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
   const description = cleanText(first.description) || undefined;
   const category = extractCategory(doc, locale);
   const sourceDescription = cleanText(doc.querySelector('[itemprop="description"]')?.textContent) || undefined;
-  const textPeople = extractEventPeopleFromText([sourceDescription, description].filter(Boolean).join('. '));
+  const textPeople = extractEventPeopleFromText(
+    [sourceDescription, description].filter(Boolean).join('. '),
+    { includePerformer: 'explicit' },
+  );
   const titlePeople = extractEventPeopleFromTitle(title, { category });
   const venue = cleanText(first.location?.name) || undefined;
   const address = extractAddress(first.location?.address);
@@ -572,7 +581,7 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
   const imageSourceUrl = occurrences.map((occurrence) => firstEventImageUrl(occurrence.image, SITE_ORIGIN)).find(Boolean);
   const organizer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.organizer, baseUrl || SITE_ORIGIN)).find(Boolean)
     || normalizeEventPeople(textPeople.organizer, baseUrl || SITE_ORIGIN);
-  const performer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.performer, SITE_ORIGIN)).find(Boolean)
+  const sourcePerformer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.performer, SITE_ORIGIN)).find(Boolean)
     || normalizeEventPeople(textPeople.performer, SITE_ORIGIN)
     || normalizeEventPeople(titlePeople.performer, SITE_ORIGIN);
 
@@ -588,10 +597,15 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
   // A structured price already carries the metadata of the Offer it came from.
   const enrichedPrice = !structuredPrice && price && offerMetadata ? { ...price, ...offerMetadata } : price;
   const { geo, canton } = extractGeoAndCanton(doc);
+  const { performer } = withoutFalseEventPerformers(
+    { performer: sourcePerformer, venue, address, placeName: addressLocality, canton },
+    SOURCE,
+  );
 
   return {
     title,
     description,
+    longDescription: sourceDescription,
     ...summary,
     venue,
     address,
@@ -634,12 +648,18 @@ export function mapGuidleEvent(code, localeResults) {
 
   const titleByLocale = {};
   const descriptionByLocale = {};
+  const longDescriptionByLocale = {};
   for (const locale of LOCALES) {
     const d = localeResults[locale];
     if (!d) continue;
     if (d.title) titleByLocale[locale] = d.title;
     if (d.description) descriptionByLocale[locale] = d.description;
+    if (d.longDescription) longDescriptionByLocale[locale] = d.longDescription;
   }
+  const longDescription = longDescriptionByLocale.it
+    || longDescriptionByLocale.en
+    || longDescriptionByLocale.de
+    || longDescriptionByLocale.fr;
 
   return {
     event: fillEventPeopleDefaults({
@@ -665,6 +685,10 @@ export function mapGuidleEvent(code, localeResults) {
       ...(organizer ? { organizer } : {}),
       ...(performer ? { performer } : {}),
     }, SOURCE),
+    longDescription: {
+      description: longDescription || undefined,
+      descriptionByLocale: Object.keys(longDescriptionByLocale).length ? longDescriptionByLocale : undefined,
+    },
     imageSourceUrl,
     addressLocality: primary.addressLocality,
     cantonHint: primary.canton,
@@ -824,6 +848,9 @@ export function targetedGuidleResumeIndex(checkpoint, selectionKey) {
 
 async function main() {
   const { dryRun, limit, ids } = parseGuidleArgs(process.argv.slice(2));
+  const descriptionRewriteCache = loadEventDescriptionRewriteCache(
+    path.join(EVENTS_SLICE_DIR, '..', 'events-description-rewrites.json'),
+  );
   const crawledAt = new Date().toISOString();
   const deadline = Date.now() + RUN_BUDGET_MS;
 
@@ -878,7 +905,16 @@ async function main() {
       });
     } else {
       detailOutcomes.push({ id: eventStableId(SOURCE.key, code), kind: 'mapped' });
-      const { event, imageSourceUrl, addressLocality, cantonHint } = mapped;
+      const { event, imageSourceUrl, addressLocality, cantonHint, longDescription } = mapped;
+      const selectedSourceText = pickSourceText({
+        id: event.id,
+        short: { description: event.description, descriptionByLocale: event.descriptionByLocale },
+        long: longDescription,
+        cache: descriptionRewriteCache,
+        event,
+      });
+      event.description = selectedSourceText.description;
+      event.descriptionByLocale = selectedSourceText.descriptionByLocale;
       if (!Number.isFinite(event.price?.amount) && mapped.bookingUrl) {
         const bookingPrice = await fetchEventBookingPrice(event, mapped.bookingUrl);
         // A third-party ticketing page is not a Guidle field: recorded, not reliable.

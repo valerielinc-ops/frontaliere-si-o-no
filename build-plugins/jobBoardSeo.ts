@@ -24,18 +24,23 @@ import {
 } from '../scripts/lib/active-job-liveness.mjs';
 import type { JobBoardLocale } from './jobBoardSeoPure';
 
+export interface ActiveJobCountsSnapshot {
+  /** False when the source file is missing or cannot be read as an inventory. */
+  available: boolean;
+  counts: Record<JobBoardLocale, number>;
+}
+
 /**
  * Read `data/jobs.json` from `rootDir` and count the same canton inventory delivered to the SPA.
  * Translation eligibility affects detail indexation, never the visible list total.
  * When no canton is supplied, the count covers the national aggregate; callers
- * that render a canton landing pass its explicit canton code.
- * Returns zero counts if the file is missing or malformed — callers should
- * treat zeros as "skip dynamic override".
+ * that render a canton landing pass its explicit canton code. `available`
+ * distinguishes a valid empty inventory from a missing or malformed source.
  */
-export function getActiveJobCountsByLocale(
+export function readActiveJobCountsSnapshotByLocale(
   rootDir: string,
   canton?: string,
-): Record<JobBoardLocale, number> {
+): ActiveJobCountsSnapshot {
   const file = path.resolve(rootDir, 'data/jobs.json');
   try {
     const inventoryCanton = canton ?? '_AGGREGATE_';
@@ -71,12 +76,23 @@ export function getActiveJobCountsByLocale(
     }
 
     return {
-      it: seenByLocale.it.size,
-      en: seenByLocale.en.size,
-      de: seenByLocale.de.size,
-      fr: seenByLocale.fr.size,
+      available: true,
+      counts: {
+        it: seenByLocale.it.size,
+        en: seenByLocale.en.size,
+        de: seenByLocale.de.size,
+        fr: seenByLocale.fr.size,
+      },
     };
   } catch {
-    return { it: 0, en: 0, de: 0, fr: 0 };
+    return { available: false, counts: { it: 0, en: 0, de: 0, fr: 0 } };
   }
+}
+
+/** Count-only compatibility helper for callers that skip unavailable inventories. */
+export function getActiveJobCountsByLocale(
+  rootDir: string,
+  canton?: string,
+): Record<JobBoardLocale, number> {
+  return readActiveJobCountsSnapshotByLocale(rootDir, canton).counts;
 }

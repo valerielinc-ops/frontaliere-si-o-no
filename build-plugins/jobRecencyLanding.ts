@@ -64,6 +64,10 @@ export interface RecencyCompactJobLink {
   company: string;
   location: string;
   href: string;
+  /** Allowlisted links to the same posting in other locales. */
+  alt?: Array<{ locale: JobLandingLocale; href: string }>;
+  /** A search-engine hint for this posting link on the current locale page. */
+  nofollow?: boolean;
 }
 
 export interface JobRecencyLandingModel {
@@ -492,7 +496,7 @@ function buildRecencyHref(
   );
 }
 
-function buildJobDetailHref(
+export function buildJobDetailHref(
   baseUrl: string,
   locale: JobLandingLocale,
   job: JobLike,
@@ -539,6 +543,10 @@ export function buildJobRecencyLandingModel(options: {
    * model would emit. Omitted = every window job is admitted (router/tests).
    */
   isLinkable?: (job: Record<string, unknown>, href: string) => boolean;
+  /** Canonical, allowlisted sibling-locale detail URLs for a compact row. */
+  altHrefsFor?: (job: JobLike) => Array<{ locale: JobLandingLocale; href: string }>;
+  /** Whether the current locale's detail link should carry `rel="nofollow"`. */
+  isNofollow?: (job: JobLike) => boolean;
   /**
    * Cap of the separate "recently added to the site" list (`firstSeenAt` in
    * the last 72 hours, not already linked above). Default 0 = no such list.
@@ -578,6 +586,20 @@ export function buildJobRecencyLandingModel(options: {
       hrefByJob.set(job, href);
     }
     return href;
+  };
+  const compactLinkFor = (job: JobLike): RecencyCompactJobLink => {
+    const j = job as Record<string, unknown>;
+    const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
+    const alt = options.altHrefsFor?.(job);
+    const nofollow = options.isNofollow?.(job);
+    return {
+      title: normalizeSpace(String(titleByLocale[locale] || j.title || 'Offerta lavoro')),
+      company: normalizeSpace(j.company),
+      location: normalizeSpace(j.location),
+      href: hrefFor(job),
+      ...(alt?.length ? { alt } : {}),
+      ...(nofollow ? { nofollow: true } : {}),
+    };
   };
   const scopeMembers = options.scopeCanton ? new Set(expandCantonGroup(options.scopeCanton)) : null;
   const inScope = (job: JobLike): boolean => (
@@ -634,16 +656,7 @@ export function buildJobRecencyLandingModel(options: {
     };
   });
 
-  const moreJobs: RecencyCompactJobLink[] = sortedAll.slice(maxJobs, maxLinkedJobs).map((job) => {
-    const j = job as Record<string, unknown>;
-    const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
-    return {
-      title: normalizeSpace(String(titleByLocale[locale] || j.title || 'Offerta lavoro')),
-      company: normalizeSpace(j.company),
-      location: normalizeSpace(j.location),
-      href: hrefFor(job),
-    };
-  });
+  const moreJobs: RecencyCompactJobLink[] = sortedAll.slice(maxJobs, maxLinkedJobs).map(compactLinkFor);
 
   // "Recently added to the site": decided on `firstSeenAt` ALONE, after (and
   // disjoint from) the freshness-by-reported-date lists. Admission gate and
@@ -672,14 +685,7 @@ export function buildJobRecencyLandingModel(options: {
       if (addedJobs.length >= maxAddedJobs) break;
       if (linkedHrefs.has(href)) continue;
       linkedHrefs.add(href);
-      const j = job as Record<string, unknown>;
-      const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
-      addedJobs.push({
-        title: normalizeSpace(String(titleByLocale[locale] || j.title || 'Offerta lavoro')),
-        company: normalizeSpace(j.company),
-        location: normalizeSpace(j.location),
-        href,
-      });
+      addedJobs.push(compactLinkFor(job));
     }
   }
 
@@ -697,14 +703,7 @@ export function buildJobRecencyLandingModel(options: {
       const href = hrefFor(job);
       if (seenHrefs.has(href)) continue;
       seenHrefs.add(href);
-      const j = job as Record<string, unknown>;
-      const titleByLocale = (j.titleByLocale as Record<string, unknown> | undefined) || {};
-      otherCantonJobs.push({
-        title: normalizeSpace(String(titleByLocale[locale] || j.title || 'Offerta lavoro')),
-        company: normalizeSpace(j.company),
-        location: normalizeSpace(j.location),
-        href,
-      });
+      otherCantonJobs.push(compactLinkFor(job));
     }
   }
 

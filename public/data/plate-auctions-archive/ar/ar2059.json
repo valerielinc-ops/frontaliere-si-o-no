@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ar-1815",
+      "sourceKey": "AR",
+      "sourceRecordId": "1815",
+      "canton": "Appenzello Esterno",
+      "platePrefix": "AR",
+      "plateNumber": "2059",
+      "normalizedPlate": "AR2059",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 800,
+      "startingPriceChf": 750,
+      "bidCount": 2,
+      "minimumIncrementChf": 50,
+      "endsAt": "2026-12-27T17:00:00.000Z",
+      "closedAt": "2026-12-27T17:00:00.000Z",
+      "officialAuctionUrl": "https://eauktion.ar.ch/ecari-auction/ui/app/init",
+      "officialDetailUrl": "https://eauktion.ar.ch/ecari-auction/ui/app/details/app?id=1815",
+      "sourceFetchedAt": "2026-12-27T13:12:30.574Z",
+      "lastVerifiedAt": "2026-12-27T13:12:30.574Z",
+      "firstSeenAt": "2026-12-14T07:52:51.680Z",
+      "lastSeenAt": "2026-12-27T13:12:30.574Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "ac95568982a7"
+    }
+  ]
+}

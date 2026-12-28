@@ -690,6 +690,7 @@ export async function verifyUrlNoRedirect(url, options = {}) {
  *                                             gone from the listing gets an extension while open.
  * @property {Function} [matchKey]          — Custom URL matching for merge dedup
  * @property {boolean}  [preserveExistingSlugs] — Keep every existing active slug for matched stable IDs
+ * @property {boolean}  [preserveExistingOnIncompleteDetail] — An explicit partial detail result may upsert only
  * @property {(jobs: object[]|undefined|null) => boolean} [validateAuthoritativeSnapshot] — Throws unless the fresh batch proves a complete source snapshot
  * @property {boolean}  [allowAuthoritativeEmptySnapshot] — With a validator: `true` publishes the
  *   validated zero instead of keeping stale rows. Without a validator: leave it unset and an empty
@@ -1000,6 +1001,7 @@ export async function runStandardCrawlerPipeline(config) {
     isTrustedDomain,
     matchKey,
     preserveExistingSlugs = false,
+    preserveExistingOnIncompleteDetail = false,
     validateAuthoritativeSnapshot,
     // No default on purpose: `undefined` (stamped proof honoured) and `false`
     // (explicit opt-out) are different answers — see evaluateAuthoritativeSnapshot.
@@ -1244,6 +1246,9 @@ export async function runStandardCrawlerPipeline(config) {
   // an unrecognised value too: read as "nothing reported", it would let a
   // parser that names an unknown failure retire every stored job.
   const reportedFetchOutcome = fetchMetadata?.fetchOutcome ?? counts.lastFetchOutcome;
+  const incompleteDetailUpsert = preserveExistingOnIncompleteDetail
+    && fetchMetadata?.incompleteDetailSnapshot === true
+    && reportedFetchOutcome === 'source_extraction_failed';
   if (reportedFetchOutcome != null && !CRAWLER_FETCH_OUTCOMES.has(reportedFetchOutcome)) {
     console.warn(
       `\n⚠️ ${companyLabel}: unrecognised fetchOutcome ${JSON.stringify(String(reportedFetchOutcome).slice(0, 80))} — a stamped empty snapshot will not be honoured on this run.`,
@@ -1481,6 +1486,7 @@ export async function runStandardCrawlerPipeline(config) {
   const mergeOpts = {
     ...(matchKey ? { matchKey } : {}),
     ...(authoritativeSnapshotVerified ? { retainMissingJobs: false } : {}),
+    ...(incompleteDetailUpsert ? { retainMissingJobs: true, preserveUnobservedOnIncompleteDetail: true } : {}),
     // A partial listing that reports a failed fetch (anti-bot block, selector
     // drift, exhausted retries, ...) did not observe the whole source: its
     // unmatched stored jobs keep their miss streak instead of being charged.
@@ -1517,7 +1523,7 @@ export async function runStandardCrawlerPipeline(config) {
   // A job the merge is about to drop only because the listing no longer has it
   // is read on its own page first (unlisted-closure-check.mjs). A crawler that
   // proved its snapshot complete needs no second opinion.
-  if (!authoritativeSnapshotVerified && !projectsAttribution && closureCheckEnabled(companyKey, { declared: closureCheck })) {
+  if (!incompleteDetailUpsert && !authoritativeSnapshotVerified && !projectsAttribution && closureCheckEnabled(companyKey, { declared: closureCheck })) {
     const unlisted = await keepUnlistedStillOpen({
       stored: listing.mergeable,
       fresh: sourceBodyJobs,
@@ -1542,7 +1548,7 @@ export async function runStandardCrawlerPipeline(config) {
   // the feed as it is. An attribution repair keeps its own projected archive.
   const feedUrls = new Set(parsedJobs.map((job) => job?.url).filter(Boolean));
   const feedKeys = new Set(parsedJobs.map((job) => sourceBodyMatchKey(job)).filter(Boolean));
-  const spontaneous = projectsAttribution
+  const spontaneous = projectsAttribution || incompleteDetailUpsert
     ? { kept: slugStableMergeWithSpontaneous, diverted: [], channels: 0 }
     : divertSpontaneousJobs(slugStableMergeWithSpontaneous, {
       sourceCrawler: companyKey,
@@ -1616,7 +1622,7 @@ export async function runStandardCrawlerPipeline(config) {
   const retainedLive = [];
   // An attribution repair must never publish an archive from an unverified
   // candidate. The verified writer handles routes and projection together.
-  const archived = typeof projectArchiveRow === 'function' ? 0
+  const archived = typeof projectArchiveRow === 'function' || incompleteDetailUpsert ? 0
     : archiveRemovedJobsToSlice(diff.removedJobs, companyKey, {
       activeJobs: clean,
       retainedLive,
@@ -1763,9 +1769,16 @@ export async function runStandardCrawlerPipeline(config) {
   // Evidence-gated write (#5016/#5017). Identical to writeJobsCrawlerSlice
   // until the anti-shrink guard trips; then every disappearing job needs
   // definitive evidence. A degraded/blocked source still fails here.
-  await writeJobsCrawlerSliceVerified(companyKey, sliceJobs, {
+  const writeSlice = incompleteDetailUpsert ? writeJobsCrawlerSlice : writeJobsCrawlerSliceVerified;
+  await writeSlice(companyKey, sliceJobs, {
     isTargetJob: isCompanyJob,
     preserveExistingSlugs,
+    ...(incompleteDetailUpsert ? {
+      forbidRetirement: true,
+      skipRetiredArchive: true,
+      observedJobs: sourceBodyJobs,
+      divertSpontaneous: false,
+    } : {}),
     ...(typeof projectArchiveRow === 'function'
       ? { projectArchiveRow, observedJobs: fetchMetadata.observedJobs }
       : {}),
@@ -1805,7 +1818,7 @@ export async function runStandardCrawlerPipeline(config) {
       ? { listedUnpublishedCount: listing.unpublished, listedRetainedCount: listing.retained.length }
       : {}),
     ...flapSummaryFields(flap),
-    ...(partialSnapshotValidated ? { snapshotCoverage: 'partial' } : {}),
+    ...(partialSnapshotValidated || incompleteDetailUpsert ? { snapshotCoverage: 'partial' } : {}),
     ...(spontaneous.diverted.length > 0 ? { spontaneousChannels: spontaneous.channels } : {}),
     // Per-run proof, not a per-slug guess: true only when this run's parser
     // returned zero jobs AND the proof held — the runner's own

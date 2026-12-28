@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-27T10:29:07.895Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-27T22:09:29.890Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "nord-anglia-6cdc8b6e9062",
@@ -85,7 +85,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T10:28:55.516Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-27T22:09:17.487Z"
     },
     {
       "id": "nord-anglia-7f13815d476b",
@@ -118,7 +120,7 @@
       "url": "https://careers.nordanglia.com/job/Aubonne-Learning-Support-Assistants/1079699301/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.515Z",
+      "crawledAt": "2026-12-27T22:09:17.476Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -165,7 +167,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:28:55.515Z",
+      "validThrough": "2027-01-26T22:09:17.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +201,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-MoniteursMonitrices-SkiSnowboard/1443646733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:28:55.514Z",
+      "crawledAt": "2026-12-27T22:09:17.475Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -246,7 +248,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:28:55.514Z",
+      "validThrough": "2027-01-26T22:09:17.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +282,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-IT-Service-Technician-80/1462981833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.513Z",
+      "crawledAt": "2026-12-27T22:09:17.473Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -330,7 +332,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:55.513Z",
+      "validThrough": "2027-03-21T22:09:17.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -364,7 +366,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Summer-Leadership-Camp-Internship-6-months/1029039901/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.510Z",
+      "crawledAt": "2026-12-27T22:09:17.469Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -414,7 +416,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:28:55.510Z",
+      "validThrough": "2027-03-03T22:09:17.469Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -448,7 +450,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Enseignants-es-Primaire/1145233801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:28:55.509Z",
+      "crawledAt": "2026-12-27T22:09:17.468Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -501,7 +503,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:28:55.509Z",
+      "validThrough": "2027-01-26T22:09:17.468Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -535,7 +537,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Teachers-Primary/1145234101/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.508Z",
+      "crawledAt": "2026-12-27T22:09:17.466Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -585,7 +587,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:28:55.508Z",
+      "validThrough": "2027-01-26T22:09:17.466Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -619,7 +621,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Coordinateur-Technique/1464784733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:28:55.507Z",
+      "crawledAt": "2026-12-27T22:09:17.465Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -681,7 +683,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:28:55.507Z",
+      "validThrough": "2027-03-15T22:09:17.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -715,7 +717,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Temporary-History-andor-Sociology-Teacher/1464801233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.506Z",
+      "crawledAt": "2026-12-27T22:09:17.464Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -777,7 +779,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:28:55.506Z",
+      "validThrough": "2027-03-15T22:09:17.464Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -811,7 +813,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-IB-Teachers/1142314801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.505Z",
+      "crawledAt": "2026-12-27T22:09:17.462Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -861,7 +863,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:28:55.505Z",
+      "validThrough": "2027-01-26T22:09:17.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -886,7 +888,7 @@
       "description": "À PROPOS DE NOUS\n\nLe Collège Alpin Beau Soleil est une communauté scolaire unique dans les Alpes suisses : l’internat accueille 300 élèves âgés de 11 à 18 ans provenant de 60 pays du monde entier et offre une expérience éducative unique. Nous pensons que c’est ce que vous faites qui compte, et nos élèves relèvent des défis 7 jours par semaine, en classe et en dehors, qui les aident à devenir des jeunes capables de conquérir le monde.\n\nLes programmes d’études, en anglais et en français, basés sur le diplôme de l’IB, constituent la base de la réussite scolaire dans les universités du monde entier. Ajoutée à cela, l’expérience de la vie et du travail avec des amis de plusieurs origines fait de nos élèves de véritables citoyens du monde prêts pour l’avenir. Chacun est un individu ici, mais nous faisons partie d’une communauté unique.\n\nNOTRE ENVIRONNEMENT\n\nNotre campus est situé au coeur de Villars-sur-Ollon, en Suisse. Ce village offre un style de vie enviable avec un domaine skiable à deux pas pendant les mois d’hiver et une multitude d’activités sportives et de plein air disponibles tout au long de l’année. Les villes de Montreux, Lausanne et Genève sont toutes à portée de main pour des excursions culturelles ou les loisirs, mais nous voyageons aussi à travers l’Europe et le monde.\n\nBeau Soleil est un lieu de travail inspirant, avec des infrastructures qui n’ont pas leur pareil. Les élèves et le personnel s’épanouissent dans un environnement dont ils sont fiers, et qui incite à faire mieux chaque jour.\n\nVOTRE PROFIL\n\nEn tant que Maintenance Manager, vous pilotez la maintenance préventive des bâtiments et des équipements de l’école et de l’internat. Sous la responsabilité du Director of Facilities, vous coordonnez une équipe de quatre techniciens, supervisez les interventions correctives et participez aux travaux sur le terrain. Vous planifiez les contrôles et les entretiens pour prévenir les pannes, prolonger la durée de vie des équipements et assurer la continuité des activités du campus.\n\nVous pilotez également les projets de rénovation, coordonnez la préparation technique des événements de fin d’année scolaire et contribuez au suivi financier du service. Vous travaillez en étroite collaboration avec les prestataires externes et les équipes de l’établissement, notamment celles de la restauration et de l’enseignement, pour organiser les interventions en tenant compte de leurs besoins et veiller à la qualité des travaux.\n\nVOS TÂCHES PRINCIPALES\n\n• Piloter le plan annuel de maintenance préventive, programmer les contrôles et les entretiens, et tenir à jour l’inventaire des équipements\n\n• Répartir les interventions entre les techniciens et les prestataires, suivre les demandes dans le système de tickets et participer aux travaux sur le terrain\n\n• Coordonner les interventions urgentes, organiser les astreintes et y participer selon le planning établi\n\n• Piloter les projets de rénovation et veiller au respect des délais, des exigences de qualité et des règles de sécurité\n\n• Organiser l’entretien des appartements de l’école et coordonner la préparation technique des événements avec les équipes concernées\n\n• Suivre les stocks, les devis et les commandes, et contribuer à la préparation du budget et au suivi des dépenses de maintenance\n\nQUALITÉS REQUISES\n\nSavoir-faire\n\n• CFC d’agent d’exploitation ou formation équivalente\n\n• Au moins 3 ans dans un poste similaire et 3 ans dans l’encadrement d’une équipe\n\n• Solides connaissances du bâtiment et expérience en maintenance préventive\n\n• Très bon français oral et écrit, bon anglais oral\n\n• Aisance avec Excel, Outlook et les outils de suivi des interventions\n\n• Brevet fédéral de conciergerie ou formation en santé et sécurité au travail, un atout\n\nCompétences relationnelles\n\n• Capacité à fédérer et à accompagner une équipe sur le terrain\n\n• Sens du service et aisance dans les échanges avec les équipes et les prestataires\n\n• Rigueur, autonomie et sens des priorités\n\nSTART DATE\n\nStart date à partir du 1er mars 2027 ou à convenir.\n\nCOMMENT POSTULER\n\nDéposez votre candidature sur notre site de recrutement avec votre CV , votre lettre de motivation et les coordonnées de deux références professionnelles .\n Postuler sur le site de Beau Soleil\n\nDate limite de candidature · Vendredi 15 janvier 2027\n\nLes candidats présélectionnés seront contactés à partir du lundi 11 janvier 2027. Les candidatures pourront être déposées jusqu’à la date limite indiquée.\n\nLe Collège Alpin Beau Soleil s’engage à protéger les enfants et les jeunes et à promouvoir leur bien-être. Un extrait du casier judiciaire sera demandé avant l’engagement.\n\nBeau Soleil est membre du groupe d’écoles Nord Anglia Education qui offre au personnel la possibilité de faire partie d’un réseau mondial d’écoles et de bénéficier des opportunités de formation professionnelle de la première organisation mondiale d’écoles de haut niveau.",
       "descriptionByLocale": {
         "it": "A proposito di\n\nIl Alpine Beau Soleil College è una comunità scolastica unica nelle Alpi Svizzere: la scuola di imbarco accoglie 300 studenti di età pari a 11-18 provenienti da 60 paesi in tutto il mondo e offre un'esperienza educativa unica. Pensiamo sia quello che stai facendo che conta, e i nostri studenti affrontano le sfide 7 giorni alla settimana, dentro e fuori classe, che li aiutano a diventare giovani capaci di conquistare il mondo.\n\nI curricula in inglese e francese, basati sulla laurea IB, costituiscono la base per il successo accademico nelle università di tutto il mondo. Aggiunto a questo, l'esperienza di vita e di lavoro con gli amici di molte origini rende i nostri studenti veri cittadini del mondo pronti per il futuro. Ognuno è un individuo qui, ma siamo parte di una comunità unica.\n\nIl nostro AMBIENTE\n\nIl nostro campus si trova nel cuore di Villars-sur-Ollon, Svizzera. Questo villaggio offre uno stile di vita invidiabile con una zona sciistica a pochi passi durante i mesi invernali e una moltitudine di attività sportive e all'aperto disponibili durante tutto l'anno. Le città di Montreux, Losanna e Ginevra sono tutte raggiungibili per escursioni culturali o per il tempo libero, ma viaggiamo anche in Europa e nel mondo.\n\nBeau Soleil è un posto di lavoro stimolante, con infrastrutture che non hanno lo stesso. Studenti e personale prosperano in un ambiente di cui sono orgogliosi e che li incoraggia a fare meglio ogni giorno.\n\nIl tuo progetto\n\nCome Manutenzione Manager, gestisci la manutenzione preventiva di edifici scolastici e di imbarco e attrezzature. Sotto la responsabilità del direttore delle strutture, coordina un team di quattro tecnici, supervisiona azioni correttive e partecipa al lavoro sul campo. Pianifichi controlli e manutenzione per evitare interruzioni, prolungare la vita delle attrezzature e garantire la continuità delle operazioni del campus.\n\nConduci anche progetti di ristrutturazione, coordina la preparazione tecnica degli eventi di fine scuola e contribuisci al monitoraggio finanziario del servizio. Lavorate a stretto contatto con i fornitori di servizi esterni e i team dell'istituzione, inclusi i team di catering e di insegnamento, per organizzare gli interventi tenendo conto delle loro esigenze e per garantire la qualità del lavoro.\n\nLe tue domande principali\n\n• Pilotare il piano di manutenzione preventiva annuale, i controlli di pianificazione e la manutenzione e mantenere l'inventario delle attrezzature\n\n• Distribuire interventi tra tecnici e fornitori di servizi, monitorare le applicazioni dei biglietti e partecipare al lavoro sul campo\n\n• Coordinare gli interventi urgenti, organizzare e partecipare a pagamenti periodici di penalità secondo il programma stabilito\n\n• Progetti di ristrutturazione pilota e garantire il rispetto delle scadenze, requisiti di qualità e regole di sicurezza\n\n• Organizzare la manutenzione degli appartamenti scolastici e coordinare la preparazione tecnica degli eventi con i team rilevanti\n\n• Monitorare le scorte, le stime e gli ordini, e contribuire alla preparazione di bilancio e monitoraggio delle spese di manutenzione\n\nPRESCRIZIONI DI QUALITÀ\n\nKnow-how\n\n• Agente operativo CFC o formazione equivalente\n\n• Almeno 3 anni in una posizione simile e 3 anni in un team\n\n• Forte conoscenza ed esperienza nella manutenzione preventiva\n\n• Molto buono orale e scritto francese, buon inglese orale\n\n• Aisance con Excel, Outlook e strumenti di monitoraggio degli interventi\n\n• Brevetto federale di servizio o formazione professionale per la salute e la sicurezza, un bene\n\nCapacità di relazione\n\n• Capacità di federazione e accompagnare una squadra a terra\n\n• Senso di servizio e facilità di comunicazione con team e fornitori\n\n• Rigueur, autonomia e direzione delle priorità\n\nDATA DI STATO\n\nData di inizio dal 1° marzo 2027 o da concordare.\n\nCOME POST\n\nApplicare sul nostro sito di reclutamento con il vostro CV, lettera di copertura e dettagli di contatto di due riferimenti professionali.\nApplicare sul sito Beau Soleil\n\nTermine per l'applicazione · Venerdì 15 gennaio 2027\n\nI candidati selezionati saranno contattati a partire da lunedì 11 gennaio 2027. Le domande possono essere presentate entro la scadenza indicata.\n\nAlpine Beau Soleil College si impegna a proteggere i bambini e i giovani e promuovere il loro benessere. Un estratto del verbale penale sarà richiesto prima dell'appuntamento.\n\nBeau Soleil è membro del gruppo Nord Anglia Education, che offre al personale l'opportunità di far parte di una rete globale di scuole e di beneficiare delle opportunità di formazione professionale della principale organizzazione mondiale di scuole di alto livello.",
-        "en": "ABOUT US\n\nThe Alpine Beau Soleil College is a unique school community in the Swiss Alps: the boarding school welcomes 300 students aged 11-18 from 60 countries around the world and offers a unique educational experience. We think it's what you're doing that matters, and our students face the challenges 7 days a week, in and out of class, that help them become young people capable of conquering the world.\n\nThe curricula in English and French, based on the IB degree, form the basis for academic success in universities around the world. Added to this, the experience of life and work with friends of many origins makes our students real citizens of the world ready for the future. Everyone is an individual here, but we are part of a unique community.\n\nOUR ENVIRONMENT\n\nOur campus is located in the heart of Villars-sur-Ollon, Switzerland. This village offers an enviable lifestyle with a ski area within walking distance during the winter months and a multitude of sports and outdoor activities available throughout the year. The cities of Montreux, Lausanne and Geneva are all within reach for cultural excursions or leisure, but we also travel across Europe and the world.\n\nBeau Soleil is an inspiring workplace, with infrastructures that don't have the same. Students and staff thrive in an environment of which they are proud and which encourages them to do better every day.\n\nYOUR PROFILE\n\nAs Maintenance Manager, you manage the preventive maintenance of school and boarding school buildings and equipment. Under the responsibility of the Director of Facilities, you coordinate a team of four technicians, supervise corrective actions and participate in field work. You plan controls and maintenance to prevent outages, extend the life of equipment and ensure the continuity of campus operations.\n\nYou also lead renovation projects, coordinate the technical preparation of end-of-school events and contribute to the financial monitoring of the service. You work closely with external service providers and the institution's teams, including the catering and teaching teams, to organize the interventions taking into account their needs and to ensure the quality of the work.\n\nYOUR MAIN TASKS\n\n• Pilot the annual preventive maintenance plan, schedule controls and maintenance, and maintain equipment inventory\n\n• Distribute interventions between technicians and service providers, monitor ticket applications and participate in field work\n\n• Coordinate urgent interventions, organize and participate in periodic penalty payments according to established schedule\n\n• Pilot renovation projects and ensure compliance with deadlines, quality requirements and safety rules\n\n• Organize maintenance of school apartments and coordinate the technical preparation of events with relevant teams\n\n• Monitor stocks, estimates and orders, and contribute to budget preparation and maintenance expenditure tracking\n\nQUALITY REQUIREMENTS\n\nKnow-how\n\n• CFC operating agent or equivalent training\n\n• At least 3 years in a similar position and 3 years in a team\n\n• Strong building knowledge and experience in preventive maintenance\n\n• Very good oral and written French, good oral English\n\n• Aisance with Excel, Outlook and intervention tracking tools\n\n• Federal concierge patent or occupational health and safety training, an asset\n\nRelationship skills\n\n• Ability to federate and accompany a team on the ground\n\n• Service sense and ease of communication with teams and providers\n\n• Rigueur, autonomy and direction of priorities\n\nSTART DATE\n\nStart date from 1 March 2027 or to be agreed.\n\nHOW TO POST\n\nApply to our recruitment site with your CV, cover letter and contact details of two professional references.\nApply on the Beau Soleil website\n\nApplication deadline · Friday 15 January 2027\n\nSelected candidates will be contacted as of Monday, January 11, 2027. Applications may be submitted by the deadline indicated.\n\nAlpine Beau Soleil College is committed to protecting children and young people and promoting their well-being. An extract of the criminal record will be requested prior to the appointment.\n\nBeau Soleil is a member of the Nord Anglia Education group, which offers staff the opportunity to be part of a global network of schools and to benefit from the vocational training opportunities of the world's leading organisation of high-level schools.",
+        "en": "ABOUT US\n\nThe Alpine Beau Soleil College is a unique school community in the Swiss Alps: the boarding school welcomes 300 students aged 11-18 from 60 countries around the world and offers a unique educational experience. We think that's what you do that matters, and our students are facing the challenges 7 days a week, in and out of class, that help them become young people capable of conquering the world.\n\nThe curricula, in English and French, based on the degree of the IB, form the basis for academic success in universities around the world. Added to this, the experience of life and work with friends of many origins makes our students real citizens of the world ready for the future. Each is an individual here, but we are part of, a unique community.\n\nENVIRONMENT\n\nOur campus is located in the heart of Villars-sur-Ollon, Switzerland. This village offers an enviable lifestyle with a ski area close to you during the winter months and a multitude of sports and outdoor activities available throughout the year. The cities of Montreux, Lausanne and Geneva are all within reach for cultural excursions or leisure, but we also travel across Europe and the world.\n\nBeau Soleil is an inspiring workplace, with infrastructures that don't have the same. Students and staff thrive in an environment of which they are proud, and which encourages them to do better every day.\n\nYOUR PROFILE\n\nAs a Maintenance Manager, you manage the preventive maintenance of the buildings and equipment of the school and the boarding school. Under the responsibility of the Director of the Centre, you coordinate a team of four technicians, supervise corrective actions and participate in the work on the ground. You plan the controls and the interviews to prevent breakdowns, extend the life of the equipment and ensure the continuity of the campus' operations.\n\nYou also lead renovation projects, coordinate the technical preparation of end-of-school events and contribute to the financial monitoring of the service. You work closely with external service providers and the institution's teams, including those of catering and teaching, to organize the interventions taking into account their needs and ensure the quality of the work.\n\nYOUR PRINCIPAL TASKS\n\n• Pilot the annual preventive maintenance plan, schedule controls and maintenance, and maintain the equipment inventory\n\n• Distribute interventions between technicians and service providers, monitor applications in the system of tickets and participate in field work\n\n• Coordinate urgent interventions, organize and participate in the action plan\n\n• Pilot renovation projects and ensure compliance with deadlines, quality requirements and safety rules\n\n• Organize, maintain and coordinate the technical preparation of the events with the relevant teams\n\n• Monitor stocks, estimates and orders, and contribute to budget preparation and maintenance expenditure monitoring\n\nQUALITY REQUIREMENTS\n\nKnowledge\n\n• SWC d, Operations Officer or equivalent training\n\n• At least 3 years in a similar position and 3 years in a management, a team\n\n• Strong building knowledge and experience in preventive maintenance\n\n• Very good oral and written French, good oral English\n\n• Easy to use with Excel, Outlook and intervention tracking tools\n\n• Federal Concierge Patent or Occupational Health and Safety Training, an asset\n\nRelationship skills\n\n• Ability to federate and accompany a team on the ground\n\n• Service sense and ease in dealing with teams and providers\n\n• Rigor, autonomy and sense of priority\n\nDATE\n\nStart date from 1 March 2027 or to be agreed.\n\nHOW TO POST\n\nApply to our recruitment site with your CV, cover letter and contact details of two professional references.\nApply on the Beau Soleil website\n\nDeadline for application · Friday 15 January 2027\n\nPre-selected candidates will be contacted from Monday, January 11, 2027. Applications may be submitted up to the deadline indicated.\n\nAlpin Beau Soleil College is committed to protecting children and young people and promoting their well-being. An extract of the criminal record will be requested before the engagement.\n\nBeau Soleil is a member of the Nord Anglia Education group, which offers staff the opportunity to be part of a global network of schools and to benefit from the vocational training opportunities of the first world organisation of high-level schools.",
         "de": "Über uns\n\nDas Alpine Beau Soleil College ist eine einzigartige Schulgemeinschaft in den Schweizer Alpen: Das Internat begrüßt 300 Schüler im Alter von 11-18 Jahren aus 60 Ländern der Welt und bietet ein einzigartiges Bildungserlebnis. Wir denken, dass es wichtig ist, was Sie tun, und unsere Schüler stehen 7 Tage die Woche vor den Herausforderungen, in und außerhalb des Unterrichts, die ihnen helfen, junge Menschen zu werden, die in der Lage sind, die Welt zu erobern.\n\nDie Curricula in Englisch und Französisch, basierend auf dem IB-Abschluss, bilden die Grundlage für den akademischen Erfolg an Universitäten auf der ganzen Welt. Hinzu kommt, dass die Erfahrung des Lebens und der Arbeit mit Freunden vieler Herkunft unsere Schüler zu echten Bürgern der Welt macht, die für die Zukunft bereit sind. Jeder ist hier ein Individuum, aber wir sind Teil einer einzigartigen Gemeinschaft.\n\nUNSERE UMWELT\n\nUnser Campus befindet sich im Herzen von Villars-sur-Ollon, Schweiz. Dieses Dorf bietet einen beneidenswerten Lebensstil mit einem Skigebiet in den Wintermonaten zu Fuß erreichbar und eine Vielzahl von Sport- und Outdoor-Aktivitäten das ganze Jahr über zur Verfügung. Die Städte Montreux, Lausanne und Genf sind alle in Reichweite für kulturelle Ausflüge oder Freizeit, aber wir reisen auch durch Europa und die Welt.\n\nBeau Soleil ist ein inspirierender Arbeitsplatz mit Infrastrukturen, die nicht dasselbe haben. Studenten und Mitarbeiter gedeihen in einem Umfeld, auf das sie stolz sind und das sie ermutigt, es jeden Tag besser zu machen.\n\nIHR PROFIL\n\nAls Maintenance Manager betreuen Sie die vorbeugende Instandhaltung von Schul- und Internatsgebäuden und Geräten. Unter der Verantwortung des Direktors der Einrichtungen koordinieren Sie ein Team von vier Technikern, überwachen Korrekturmaßnahmen und beteiligen sich an der Feldarbeit. Sie planen Kontrollen und Wartung, um Ausfälle zu verhindern, die Lebensdauer der Geräte zu verlängern und die Kontinuität des Campusbetriebs zu gewährleisten.\n\nSie leiten auch Renovierungsprojekte, koordinieren die technische Vorbereitung von Schulabschlussveranstaltungen und tragen zur finanziellen Überwachung des Dienstes bei. Sie arbeiten eng mit externen Dienstleistern und den Teams der Institution, einschließlich der Catering- und Lehrteams, zusammen, um die Interventionen unter Berücksichtigung ihrer Bedürfnisse zu organisieren und die Qualität der Arbeit zu gewährleisten.\n\nIhre wichtigsten Aufgaben\n\n• Pilotierung des jährlichen präventiven Wartungsplans, Zeitplankontrollen und Wartung sowie Wartung des Ausrüstungsbestands\n\n• Verteilen Sie Interventionen zwischen Technikern und Dienstleistern, überwachen Sie Ticketanträge und nehmen Sie an Feldarbeiten teil\n\n• Koordinieren Sie dringende Interventionen, organisieren und beteiligen Sie sich an periodischen Strafzahlungen nach festgelegtem Zeitplan\n\n• Pilotrenovierungsprojekte und Gewährleistung der Einhaltung von Fristen, Qualitätsanforderungen und Sicherheitsvorschriften\n\n• Organisieren Sie die Wartung von Schulwohnungen und koordinieren Sie die technische Vorbereitung von Veranstaltungen mit relevanten Teams\n\n• Überwachen Sie Bestände, Schätzungen und Aufträge und tragen Sie zur Überwachung der Haushaltsvorbereitung und -wartung bei\n\nQUALITÄTSANFORDERUNGEN\n\nKnowhow\n\n• CFC Operating Agent oder gleichwertige Schulung\n\n• Mindestens 3 Jahre in einer ähnlichen Position und 3 Jahre in einem Team\n\n• Starkes Bauwissen und Erfahrung in der präventiven Instandhaltung\n\n• Sehr gutes mündliches und schriftliches Französisch, gutes mündliches Englisch\n\n• Aisance mit Excel, Outlook und Intervention Tracking Tools\n\n• Bundes-Concierge-Patent oder Arbeitsschutztraining, ein Asset\n\nBeziehungskompetenz\n\n• Fähigkeit zur Vereinigung und Begleitung eines Teams vor Ort\n\n• Service Sinn und einfache Kommunikation mit Teams und Anbietern\n\n• Rigueur, Autonomie und Ausrichtung der Prioritäten\n\nSTARTDAT\n\nStartdatum ab 1. März 2027 oder noch zu vereinbaren.\n\nWIE ZU POSTEN\n\nBewerben Sie sich auf unserer Rekrutierungsseite mit Ihrem Lebenslauf, Anschreiben und Kontaktdaten von zwei professionellen Referenzen.\nBewerben Sie sich auf der Beau Soleil Website\n\nBewerbungsfrist · Freitag 15. Januar 2027\n\nAusgewählte Kandidaten werden ab Montag, dem 11. Januar 2027 kontaktiert. Anträge können fristgerecht eingereicht werden.\n\nDas Alpine Beau Soleil College setzt sich für den Schutz von Kindern und Jugendlichen und deren Wohlergehen ein. Ein Auszug aus dem Strafregister wird vor der Ernennung angefordert.\n\nBeau Soleil ist Mitglied der Gruppe Nord Anglia Education, die Mitarbeitern die Möglichkeit bietet, Teil eines globalen Netzwerks von Schulen zu sein und von den Ausbildungsmöglichkeiten der weltweit führenden Organisation von High-Level-Schulen zu profitieren.",
         "fr": "À PROPOS DE NOUS\n\nLe Collège Alpin Beau Soleil est une communauté scolaire unique dans les Alpes suisses : l’internat accueille 300 élèves âgés de 11 à 18 ans provenant de 60 pays du monde entier et offre une expérience éducative unique. Nous pensons que c’est ce que vous faites qui compte, et nos élèves relèvent des défis 7 jours par semaine, en classe et en dehors, qui les aident à devenir des jeunes capables de conquérir le monde.\n\nLes programmes d’études, en anglais et en français, basés sur le diplôme de l’IB, constituent la base de la réussite scolaire dans les universités du monde entier. Ajoutée à cela, l’expérience de la vie et du travail avec des amis de plusieurs origines fait de nos élèves de véritables citoyens du monde prêts pour l’avenir. Chacun est un individu ici, mais nous faisons partie d’une communauté unique.\n\nNOTRE ENVIRONNEMENT\n\nNotre campus est situé au coeur de Villars-sur-Ollon, en Suisse. Ce village offre un style de vie enviable avec un domaine skiable à deux pas pendant les mois d’hiver et une multitude d’activités sportives et de plein air disponibles tout au long de l’année. Les villes de Montreux, Lausanne et Genève sont toutes à portée de main pour des excursions culturelles ou les loisirs, mais nous voyageons aussi à travers l’Europe et le monde.\n\nBeau Soleil est un lieu de travail inspirant, avec des infrastructures qui n’ont pas leur pareil. Les élèves et le personnel s’épanouissent dans un environnement dont ils sont fiers, et qui incite à faire mieux chaque jour.\n\nVOTRE PROFIL\n\nEn tant que Maintenance Manager, vous pilotez la maintenance préventive des bâtiments et des équipements de l’école et de l’internat. Sous la responsabilité du Director of Facilities, vous coordonnez une équipe de quatre techniciens, supervisez les interventions correctives et participez aux travaux sur le terrain. Vous planifiez les contrôles et les entretiens pour prévenir les pannes, prolonger la durée de vie des équipements et assurer la continuité des activités du campus.\n\nVous pilotez également les projets de rénovation, coordonnez la préparation technique des événements de fin d’année scolaire et contribuez au suivi financier du service. Vous travaillez en étroite collaboration avec les prestataires externes et les équipes de l’établissement, notamment celles de la restauration et de l’enseignement, pour organiser les interventions en tenant compte de leurs besoins et veiller à la qualité des travaux.\n\nVOS TÂCHES PRINCIPALES\n\n• Piloter le plan annuel de maintenance préventive, programmer les contrôles et les entretiens, et tenir à jour l’inventaire des équipements\n\n• Répartir les interventions entre les techniciens et les prestataires, suivre les demandes dans le système de tickets et participer aux travaux sur le terrain\n\n• Coordonner les interventions urgentes, organiser les astreintes et y participer selon le planning établi\n\n• Piloter les projets de rénovation et veiller au respect des délais, des exigences de qualité et des règles de sécurité\n\n• Organiser l’entretien des appartements de l’école et coordonner la préparation technique des événements avec les équipes concernées\n\n• Suivre les stocks, les devis et les commandes, et contribuer à la préparation du budget et au suivi des dépenses de maintenance\n\nQUALITÉS REQUISES\n\nSavoir-faire\n\n• CFC d’agent d’exploitation ou formation équivalente\n\n• Au moins 3 ans dans un poste similaire et 3 ans dans l’encadrement d’une équipe\n\n• Solides connaissances du bâtiment et expérience en maintenance préventive\n\n• Très bon français oral et écrit, bon anglais oral\n\n• Aisance avec Excel, Outlook et les outils de suivi des interventions\n\n• Brevet fédéral de conciergerie ou formation en santé et sécurité au travail, un atout\n\nCompétences relationnelles\n\n• Capacité à fédérer et à accompagner une équipe sur le terrain\n\n• Sens du service et aisance dans les échanges avec les équipes et les prestataires\n\n• Rigueur, autonomie et sens des priorités\n\nSTART DATE\n\nStart date à partir du 1er mars 2027 ou à convenir.\n\nCOMMENT POSTULER\n\nDéposez votre candidature sur notre site de recrutement avec votre CV , votre lettre de motivation et les coordonnées de deux références professionnelles .\nPostuler sur le site de Beau Soleil\n\nDate limite de candidature · Vendredi 15 janvier 2027\n\nLes candidats présélectionnés seront contactés à partir du lundi 11 janvier 2027. Les candidatures pourront être déposées jusqu’à la date limite indiquée.\n\nLe Collège Alpin Beau Soleil s’engage à protéger les enfants et les jeunes et à promouvoir leur bien-être. Un extrait du casier judiciaire sera demandé avant l’engagement.\n\nBeau Soleil est membre du groupe d’écoles Nord Anglia Education qui offre au personnel la possibilité de faire partie d’un réseau mondial d’écoles et de bénéficier des opportunités de formation professionnelle de la première organisation mondiale d’écoles de haut niveau."
       },
@@ -895,7 +897,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Maintenance-Manager/1465907133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:28:55.504Z",
+      "crawledAt": "2026-12-27T22:09:17.460Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -943,8 +945,9 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:55.504Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-21T22:09:17.460Z",
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "nord-anglia-14f7875a4de8",
@@ -977,7 +980,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Part-Time-House-Parent/1465990133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.502Z",
+      "crawledAt": "2026-12-27T22:09:17.458Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1043,7 +1046,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:28:55.502Z",
+      "validThrough": "2027-03-15T22:09:17.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1077,7 +1080,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Head-of-Residential/1465915233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.501Z",
+      "crawledAt": "2026-12-27T22:09:17.456Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1131,7 +1134,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:28:55.501Z",
+      "validThrough": "2027-03-15T22:09:17.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1165,7 +1168,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Assistant-e-Administration-et-Communications/1465976633/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T10:28:55.500Z",
+      "crawledAt": "2026-12-27T22:09:17.454Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -1222,7 +1225,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:28:55.500Z",
+      "validThrough": "2027-03-15T22:09:17.454Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1256,7 +1259,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.499Z",
+      "crawledAt": "2026-12-27T22:09:17.452Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1311,7 +1314,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:28:55.499Z",
+      "validThrough": "2027-03-15T22:09:17.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1345,7 +1348,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.496Z",
+      "crawledAt": "2026-12-27T22:09:17.449Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1399,7 +1402,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:28:55.496Z",
+      "validThrough": "2027-03-15T22:09:17.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1433,7 +1436,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Administrative-Assistant-50/1466344533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.493Z",
+      "crawledAt": "2026-12-27T22:09:17.446Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1488,7 +1491,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:28:55.493Z",
+      "validThrough": "2027-03-18T22:09:17.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1522,7 +1525,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Activity-Leader-on-call/1466739233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.492Z",
+      "crawledAt": "2026-12-27T22:09:17.444Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1577,7 +1580,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:28:55.492Z",
+      "validThrough": "2027-03-18T22:09:17.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1611,7 +1614,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-EHL-Administrative-Intern/1450843433/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.487Z",
+      "crawledAt": "2026-12-27T22:09:17.440Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1661,7 +1664,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T10:28:55.487Z",
+      "validThrough": "2027-01-26T22:09:17.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1695,7 +1698,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Boarding-Assistant-2027_2028/1452579533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-27T10:28:55.479Z",
+      "crawledAt": "2026-12-27T22:09:17.432Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1742,7 +1745,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T10:28:55.479Z",
+      "validThrough": "2027-01-31T22:09:17.432Z",
       "validThroughSource": "last-observed-window"
     }
   ]

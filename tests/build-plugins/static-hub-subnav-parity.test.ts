@@ -94,6 +94,8 @@ describe('served hub bar = bar of the app', () => {
     ['borderMunicipalityPagesPlugin', '/vivere-in-ticino/comuni-di-frontiera/albavilla/'],
     ['borderWaitMapPlugin', '/guida-frontaliere/mappa-live-valichi/'],
     ['borderWaitPagesPlugin', '/traffico-dogane/'],
+    ['carnivalLandingsPlugin', '/rabadan-2027/'],
+    ['carnivalLandingsPlugin', '/carnevali-ticino-2027/'],
     ['comparisonsHubPlugin', '/confronti-frontalieri/'],
     ['costOfLivingLandingsPlugin', '/costo-vita-lugano-ticino/'],
     ['eventsSeoPagesPlugin', '/eventi/'],

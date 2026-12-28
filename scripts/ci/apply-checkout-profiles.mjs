@@ -64,6 +64,7 @@ export const GLOBAL_TESTS_REQUIRED_SPARSE_PATHS = Object.freeze([
   // check-sibling-patterns.mjs importa il registro dei file generati e la sua chiusura.
   '/scripts/ci/generated-files-registry.mjs',
   '/scripts/ci/prepare-crawler-workflow-corpus-sync.mjs',
+  '/scripts/lib/crawler-contract-observers.mjs',
   '/scripts/ci/translate-watchdog-pin.mjs',
   '/scripts/lib/crawler-generation-group-ids.mjs',
   '/scripts/lib/canonical-json-digest.mjs',

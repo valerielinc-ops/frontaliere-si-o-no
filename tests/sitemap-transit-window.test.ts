@@ -23,7 +23,9 @@ import { describe, expect, it } from 'vitest';
 import {
   IN_TRANSIT_WINDOW_MS,
   MAX_PRODUCER_SKEW_MS,
+  collectTransitHreflangSlugs,
   frontierOf,
+  hasHreflangSlugOwnerOrInTransit,
   isInTransit,
   parseSitemapEntries,
   partitionMissingSlugs,
@@ -67,6 +69,20 @@ function sectionBlock(slug: string, lastmod: string): string {
     <xhtml:link rel="alternate" hreflang="it" href="${SWISS_URL_BASE.it}${slug}/" />
     <xhtml:link rel="alternate" hreflang="en" href="${SWISS_URL_BASE.en}${slug}-en/" />
     <lastmod>${lastmod}</lastmod>
+  </url>`;
+}
+
+function multilingualSwissBlock(slug: string, publicationDate?: string): string {
+  const publication = publicationDate
+    ? `<news:news><news:publication_date>${publicationDate}</news:publication_date></news:news>`
+    : '';
+  return `
+  <url>
+    <loc>${SWISS_URL_BASE.it}${slug}/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${SWISS_URL_BASE.en}${slug}-en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="${SWISS_URL_BASE.de}${slug}-de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="${SWISS_URL_BASE.fr}${slug}-fr/" />
+    ${publication}
   </url>`;
 }
 
@@ -178,6 +194,57 @@ describe('a genuinely in-transit state is tolerated (reproduces commit 10c8c817)
     // Non-vacuous: the URLs really were unresolvable, they were excused.
     expect(inTransit.length).toBeGreaterThan(0);
     expect(inTransit.join('\n')).toContain('rimborsi-730-sostituti-imposta');
+  });
+
+  it('passes EN/DE/FR hreflang ownership only for URLs classified in transit', () => {
+    const slug = 'arrivo-recente';
+    const { reported, inTransitUrls } = partitionStaleUrls({
+      entries: parseSitemapEntries(wrap(multilingualSwissBlock(slug, '2026-08-07T06:00:00.000Z'))),
+      validSlugs: { it: new Set<string>(), en: new Set<string>(), de: new Set<string>(), fr: new Set<string>() },
+      patterns: SWISS_LOC_PATTERNS,
+      registryFrontier: '2026-08-07T05:27:14.916Z',
+    });
+    const transitHreflangSlugs = collectTransitHreflangSlugs(inTransitUrls, SWISS_LOC_PATTERNS);
+
+    expect(reported).toEqual([]);
+    expect(inTransitUrls).toEqual([
+      { locale: 'it', url: `${SWISS_URL_BASE.it}${slug}/`, isLoc: true },
+      { locale: 'en', url: `${SWISS_URL_BASE.en}${slug}-en/`, isLoc: false },
+      { locale: 'de', url: `${SWISS_URL_BASE.de}${slug}-de/`, isLoc: false },
+      { locale: 'fr', url: `${SWISS_URL_BASE.fr}${slug}-fr/`, isLoc: false },
+    ]);
+    for (const locale of ['en', 'de', 'fr']) {
+      expect(hasHreflangSlugOwnerOrInTransit({
+        locale,
+        slug: `${slug}-${locale}`,
+        articleIdBySlug: new Map(),
+        transitHreflangSlugs,
+      })).toBe(true);
+    }
+  });
+
+  it.each([
+    ['outside the transit window', '2026-08-05T10:44:20.172Z'],
+    ['undated', undefined],
+  ])('does not grant hreflang ownership to an unknown %s URL', (_label, publicationDate) => {
+    const slug = 'articolo-non-risolto';
+    const { reported, inTransitUrls } = partitionStaleUrls({
+      entries: parseSitemapEntries(wrap(multilingualSwissBlock(slug, publicationDate))),
+      validSlugs: { it: new Set<string>(), en: new Set<string>(), de: new Set<string>(), fr: new Set<string>() },
+      patterns: SWISS_LOC_PATTERNS,
+      registryFrontier: '2026-08-07T05:27:14.916Z',
+    });
+    const transitHreflangSlugs = collectTransitHreflangSlugs(inTransitUrls, SWISS_LOC_PATTERNS);
+
+    expect(inTransitUrls).toEqual([]);
+    expect(reported.some((line) => line.startsWith(`[en] hreflang href: ${SWISS_URL_BASE.en}${slug}-en/`)))
+      .toBe(true);
+    expect(hasHreflangSlugOwnerOrInTransit({
+      locale: 'en',
+      slug: `${slug}-en`,
+      articleIdBySlug: new Map(),
+      transitHreflangSlugs,
+    })).toBe(false);
   });
 
   it('a registry slug published past the sitemap frontier is not reported', () => {

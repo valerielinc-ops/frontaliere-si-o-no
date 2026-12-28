@@ -5,7 +5,9 @@ import { CAREER_LANDING_COPY } from '../build-plugins/careerLandingsCopy';
 import {
   CAREER_LOCALES, parseCareerLandingPath, SCHOOL_COMPETITIONS_ID, schoolCompetitionsLink,
 } from '../build-plugins/careerLandingsData';
+import { buildCareerJobBoardUrl } from '../build-plugins/careerJobsAggregate';
 import { renderSchoolCompetitions } from '../build-plugins/careerLandingsPlugin';
+import { JOB_OFFICIAL_GAZETTE_LANDING_SLUGS } from '../build-plugins/jobEditorialLanding';
 import {
   SCHOOL_COMPETITIONS_COPY, SCHOOL_COMPETITIONS_DEADLINE, SCHOOL_COMPETITIONS_PDF,
 } from '../build-plugins/schoolCompetitionsCopy';
@@ -70,6 +72,8 @@ describe('2027/28 Ticino school competitions', () => {
     expect(rebuilt.window.document.title).toContain(copy.closedTitle);
     expect(rebuilt.window.document.querySelector('#school-competitions-status')?.textContent).toContain(copy.closed);
     expect(rebuilt.window.document.getElementById('school-competitions-closed')).toBeNull();
+    const gazettePath = `${buildCareerJobBoardUrl(locale)}${JOB_OFFICIAL_GAZETTE_LANDING_SLUGS[locale]}/`;
+    expect(rebuilt.window.document.querySelector(`a[href="${gazettePath}"]`)).not.toBeNull();
     rebuilt.window.close();
   });
 });

@@ -13,6 +13,7 @@ import { appendFileSync, realpathSync, writeFileSync } from 'node:fs';
  * Usage:
  *   node scripts/adsense-hourly-monitor.mjs --out=result.json --body-out=issue.md
  *   node scripts/adsense-hourly-monitor.mjs --dry-run      # non scrive su Firestore
+ *   node scripts/adsense-hourly-monitor.mjs --format-dry-run [--out=private.json]
  *   node scripts/adsense-hourly-monitor.mjs --ack=key1,key2  # segna gli allarmi notificati
  *
  * Env: ADSENSE_REFRESH_TOKEN, ADSENSE_CLIENT_ID|GSC_CLIENT_ID,
@@ -22,8 +23,11 @@ import { appendFileSync, realpathSync, writeFileSync } from 'node:fs';
 
 import { pathToFileURL } from 'node:url';
 
+import { resolveAdSenseAccount } from './lib/adsense-account.mjs';
+import { closedFormatWindow, evaluateFormatZeros, formatReportQuery } from './lib/adsense-format-zero.mjs';
 import { GA4_READONLY_SCOPE, fetchRetry, getServiceAccountToken, runGa4Report } from './lib/ga4-service-account.mjs';
 import {
+  ADSENSE_TIME_ZONE,
   ALERT_COLLECTION,
   DEFAULT_CONFIG,
   SNAPSHOT_COLLECTION,
@@ -47,7 +51,11 @@ const DAILY_DAYS = 10;
 
 function parseArgs(argv) {
   const value = (name) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
-  return { out: value('out'), bodyOut: value('body-out'), ack: value('ack'), dryRun: argv.includes('--dry-run') };
+  const formatDryRun = argv.includes('--format-dry-run');
+  const dryRun = argv.includes('--dry-run') || formatDryRun;
+  const ack = value('ack');
+  if (dryRun && ack !== undefined) throw new Error('dry run cannot acknowledge alarms');
+  return { out: value('out'), bodyOut: value('body-out'), ack, dryRun, formatDryRun };
 }
 
 async function adsenseAccessToken(fetchImpl) {
@@ -96,6 +104,26 @@ export async function fetchDailyTotals({ token, from, to, fetchImpl = fetchRetry
     };
   });
   return { rows, currency: data.headers?.find((h) => h.name === 'ESTIMATED_EARNINGS')?.currencyCode ?? null };
+}
+
+export async function fetchFormatZeros({
+  token,
+  clock,
+  fetchImpl = (url, options) => fetchRetry(url, options, 0, 10_000),
+}) {
+  const window = closedFormatWindow(clock);
+  try {
+    const headers = { Authorization: `Bearer ${token}`, 'User-Agent': 'data-check/1.0' };
+    const resource = `${ADSENSE_API}/${resolveAdSenseAccount()}`;
+    const account = await fetchImpl(resource, { headers });
+    if (!account.ok || (await account.json()).timeZone?.id !== ADSENSE_TIME_ZONE) {
+      return evaluateFormatZeros(null, window);
+    }
+    const report = await fetchImpl(`${resource}/reports:generate?${formatReportQuery(window)}`, { headers });
+    return evaluateFormatZeros(report.ok ? await report.json() : null, window);
+  } catch {
+    return evaluateFormatZeros(null, window);
+  }
 }
 
 /** Riscontro indipendente: un guasto di GA4 non deve far perdere lo snapshot AdSense. */
@@ -179,6 +207,18 @@ async function main() {
   const capturedAt = new Date();
   const clock = localClock(capturedAt);
   const token = await adsenseAccessToken(fetchRetry);
+  const formatZeros = await fetchFormatZeros({ token, clock });
+  if (args.formatDryRun) {
+    if (args.out) writeFileSync(args.out, `${JSON.stringify(formatZeros, null, 2)}\n`, { mode: 0o600, flag: 'wx' });
+    if (formatZeros.status === 'unknown') {
+      console.error('[adsense-hourly] format dry run incomplete; measurements withheld');
+      process.exitCode = 1;
+    } else {
+      console.error('[adsense-hourly] format dry run evaluated; measurements withheld');
+    }
+    return;
+  }
+
   const { rows, currency } = await fetchDailyTotals({ token, from: shiftDate(clock.date, -DAILY_DAYS), to: clock.date });
   const byDate = new Map(rows.map((r) => [r.date, r]));
   const yesterday = byDate.get(shiftDate(clock.date, -1));
@@ -198,22 +238,34 @@ async function main() {
   const closed = evaluateClosedDay(rows, clock.date, clock.hour);
   const intraday = evaluateIntraday(snapshots, clock.date);
   const stale = detectStale(snapshots, clock.date) ? clock.date : null;
-  const candidateKeys = [closed.key, intraday.key, stale && `stale-${stale}`].filter(Boolean);
+  const formatKeys = formatZeros.status === 'alarm'
+    ? formatZeros.formats.filter((format) => format.status === 'alarm')
+      .map((format) => `format-zero-${format.code}-${formatZeros.window.end}`)
+    : [];
+  const candidateKeys = [closed.key, intraday.key, stale && `stale-${stale}`, ...formatKeys].filter(Boolean);
   const notified = await notifiedKeys(db, candidateKeys);
   const decision = monitorDecision({ closed, intraday, stale, alreadyNotified: (key) => notified.has(key) });
 
-  const result = { snapshot, closed, intraday, stale, decision, config: DEFAULT_CONFIG, hourly: hourlyDeltas(snapshots, clock.date) };
+  const newFormatKeys = formatKeys.filter((key) => !notified.has(key));
+  const formatStatus = formatZeros.status === 'unknown' ? 'unknown'
+    : newFormatKeys.length ? 'alarm' : formatZeros.status === 'ok' ? 'recovered' : 'pending';
+  const result = {
+    snapshot, closed, intraday, stale, decision, config: DEFAULT_CONFIG, hourly: hourlyDeltas(snapshots, clock.date),
+    formatAlarmKeys: newFormatKeys,
+  };
+  if (process.env.GITHUB_ACTIONS !== 'true') result.formatZeros = formatZeros;
   const json = JSON.stringify(result, null, 2);
   if (args.out) writeFileSync(args.out, `${json}\n`);
   else console.log(json);
   if (args.bodyOut && decision.status === 'alarm') {
     writeFileSync(args.bodyOut, `${buildIssueBody({ decision, runUrl: process.env.RUN_URL })}\n`);
   }
-  if (process.env.GITHUB_OUTPUT) {
+  if (process.env.GITHUB_OUTPUT && !args.dryRun) {
     appendFileSync(process.env.GITHUB_OUTPUT, [
       `status=${decision.status}`,
       `priority=${decision.priority ?? ''}`,
       `alarm_keys=${decision.alarms.map((a) => a.key).join(',')}`,
+      `format_status=${formatStatus}`,
       '',
     ].join('\n'));
   }

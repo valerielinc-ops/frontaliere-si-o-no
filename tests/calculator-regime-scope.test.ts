@@ -215,7 +215,7 @@ describe('the calculator the CTA lands on repeats the scope', () => {
   it('renders the regime-scope paragraph', () => {
     const src = fs.readFileSync(CALC_TAB, 'utf-8');
     expect(src).toContain('calculator.regimeScope.notice');
-    expect(src).toContain('data-testid="calculator-regime-scope"');
+    expect(src).toContain('data-testid={CALCULATOR_SCOPE_NOTICE_TEST_ID}');
   });
 
   it.each([

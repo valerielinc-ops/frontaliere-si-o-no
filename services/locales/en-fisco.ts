@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 const enFisco: Record<string, string> = {
  'pension.planner': 'Planner',
  'pension.pillar3': '3rd Pillar',
@@ -97,7 +98,7 @@ const enFisco: Record<string, string> = {
  'pillar3.topProviders': 'Top Digital 3a Providers (2026)',
  'pillar3.investmentAdvice': '💡 Tip: To maximize returns, choose a digital provider with low management fees (TER < 0.5%) and a good track record.',
  'pillar3.pillarType': 'Pillar Type',
- 'pillar3.type3aDesc': 'Max CHF 7,258/year in 2026 • Withdrawal from 5 years before retirement • For cross-border workers it only counts with a request to recalculate tax at source',
+ 'pillar3.type3aDesc': 'Max CHF {pension.pillar3a.comma}/year in {pension.year.plain} • Withdrawal from 5 years before retirement • For cross-border workers it only counts with a request to recalculate tax at source',
  'pillar3.type3bDesc': 'Partially deductible (varies by canton) • No cap • Free withdrawal',
  'pillar3.parameters': 'Parameters',
  'pillar3.annualContribution': 'Annual contribution (CHF)',
@@ -701,4 +702,4 @@ const enFisco: Record<string, string> = {
  'fisco.faq.a3': 'From the gross in francs you deduct OASI, DI and EO (5.3%), unemployment insurance (1.1%), non-occupational accident insurance (about 0.7%), usually sick pay insurance (about 0.8%), the second pillar according to age and pension fund rules, and tax at source. A new cross-border worker then calculates Italian income tax, with a €10,000 allowance and a credit for the Swiss tax. (Source: Federal Social Insurance Office and Canton Ticino)',
 };
 
-export default enFisco;
+export default currentPensionContent(enFisco);

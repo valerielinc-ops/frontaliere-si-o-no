@@ -436,6 +436,9 @@ describe.skipIf(!BASH_HAS_ASSOCIATIVE_ARRAYS)('git-commit-data.sh --slice-only s
       writeFileSync(join(repoDir, 'data/jobs/by-crawler/active.json'), '[{"id":"active-1"}]\n');
       writeFileSync(join(repoDir, 'data/jobs/by-crawler/retired.json'), '[{"id":"stale-1"}]\n');
       writeFileSync(join(repoDir, NEW_REGISTERED_SLICE_PATH), '[{"id":"fresh-1"}]\n');
+      // Make the new registered slice part of the fixture's pending diff even
+      // if the developer or runner has a global Git exclude for crawler data.
+      execFileSync('git', ['add', '-f', NEW_REGISTERED_SLICE_PATH], { cwd: repoDir });
       writeFileSync(join(repoDir, 'data/translation-cache/retired.json'), '{"stale":true}\n');
 
       execFileSync(

@@ -40,6 +40,18 @@ interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: '3.105.0',
+    date: '2026-12-28',
+    titleKey: 'whatsNew.v31050.title',
+    items: [
+      {
+        type: 'feature',
+        titleKey: 'whatsNew.v31050.festivals.title',
+        descKey: 'whatsNew.v31050.festivals.desc',
+      },
+    ],
+  },
+  {
     version: '3.104.2',
     date: '2026-12-22',
     titleKey: 'whatsNew.v31042.title',

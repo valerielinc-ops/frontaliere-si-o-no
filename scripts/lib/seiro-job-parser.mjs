@@ -15,6 +15,8 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
+import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
+import { isExactSeiroPostingUrl, seiroPostingUrlFromApiPath } from './seiro-posting-url.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { extractDetailFields, isSufficientVacancyDescription } from './prospector/extract.mjs';
 import {
@@ -50,14 +52,42 @@ export function extractSeiroListingCandidates(body = '') {
   if (!Array.isArray(data?.records) || data.lastPage > 1) {
     throw new Error('[seiro] the vacancy API did not return the whole listing');
   }
-  return data.records
-    .filter((record) => record?.title && /^\/[a-z0-9-]+$/i.test(String(record.path || '')))
-    .map((record) => ({
+  return data.records.flatMap((record) => {
+    const url = seiroPostingUrlFromApiPath(record?.path);
+    return record?.title && url ? [{
       title: String(record.title).trim(),
-      url: `https://seiro.ch/jobs${record.path}`,
+      url,
       location: String(record.location || '').trim(),
       via: 'seiro-vacancy-api',
-    }));
+    }] : [];
+  });
+}
+
+export function seiroCompletePostingIdentities(body, effectiveUrl) {
+  if (effectiveUrl !== 'https://seiro.ch/api/vacancies?taxonomies=8') return new Map();
+  let data;
+  try { data = JSON.parse(body); } catch { return new Map(); }
+  if (data?.currentPage !== 1 || data?.lastPage !== 1 || !Array.isArray(data.records)
+    || !Number.isSafeInteger(data.total) || data.total < 1 || data.records.length !== data.total
+    || !Number.isSafeInteger(data.perPage) || data.perPage < data.total) return new Map();
+  const byUrl = new Map();
+  const ids = new Set();
+  for (const row of data.records) {
+    const { id, path } = row || {};
+    const url = seiroPostingUrlFromApiPath(path);
+    if (!Number.isSafeInteger(id) || id < 1 || !url) return new Map();
+    if (ids.has(id) || byUrl.has(url)) return new Map();
+    ids.add(id);
+    byUrl.set(url, id);
+  }
+  return byUrl;
+}
+
+export function seiroDetailHasExactCanonical(html, effectiveUrl, requestedUrl) {
+  if (effectiveUrl !== requestedUrl || !isExactSeiroPostingUrl(requestedUrl)) return false;
+  const canonicals = scanMarkupStartTags(html, 'link').filter(({ raw }) =>
+    readAttr(raw, 'rel').toLowerCase().split(/\s+/u).includes('canonical'));
+  return canonicals.length === 1 && readAttr(canonicals[0].raw, 'href') === requestedUrl;
 }
 
 /**
@@ -145,10 +175,23 @@ function detectEmploymentType(text = '') {
  */
 async function fetchJobListings() {
   const spec = loadSpec(SEIRO_KEY);
-  return runSpecInProduction(spec, {
-    listingExtractor: extractSeiroListingCandidates,
-    detailExtractor: extractSeiroDetailFields,
+  const listingProofs = [];
+  const exactDetails = new Set();
+  const listings = await runSpecInProduction(spec, {
+    listingExtractor(body, effectiveUrl) {
+      const candidates = extractSeiroListingCandidates(body);
+      listingProofs.push(seiroCompletePostingIdentities(body, effectiveUrl));
+      return candidates;
+    },
+    detailExtractor(html, effectiveUrl, options) {
+      const detail = extractSeiroDetailFields(html, effectiveUrl, options);
+      if (seiroDetailHasExactCanonical(html, effectiveUrl, options?.recordUrl)
+        && isSufficientVacancyDescription(detail.description)) exactDetails.add(effectiveUrl);
+      return detail;
+    },
   });
+  const identities = listingProofs.length === 1 ? listingProofs[0] : new Map();
+  return { listings, identities, exactDetails };
 }
 
 /**
@@ -162,7 +205,7 @@ export async function fetchAllSeiroJobs() {
   console.log(`🔍 Fetching SEIRO GmbH jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
+  const { listings, identities, exactDetails } = await fetchJobListings();
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     return copySpecFetchMetadata([], listings || []);
@@ -216,7 +259,9 @@ export async function fetchAllSeiroJobs() {
     const jobSlug = slugify(`${title} ${location} seiro ch`);
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
 
+    const providerId = exactDetails.has(publicUrl) ? identities.get(publicUrl) : null;
     const job = {
+      seiroExactPosting: providerId ? { providerId, url: publicUrl } : null,
       // ── Required fields ──
       id: `seiro-${urlHash}`,
       slug: jobSlug,

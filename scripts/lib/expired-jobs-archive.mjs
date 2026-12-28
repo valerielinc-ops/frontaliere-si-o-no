@@ -46,6 +46,7 @@ import {
   stablePostingIdentities,
 } from './job-identity.mjs';
 import { isHeldFromPublication } from './translation-publication-hold.mjs';
+import { hasExactMedimeoHeldPublicationRoutes } from './medimeo-workplace-hold.mjs';
 import { assertByteSizeCeiling } from './assert-file-size-ceiling.mjs';
 import { readExpiredSliceRows, readExpiredSliceShards, writeExpiredSliceRows } from './expired-slice-store.mjs';
 import {
@@ -1451,6 +1452,12 @@ export function releasePublishedFromArchive(publishedJobs, crawlerKey, opts = {}
   };
 }
 
+export function medimeoRetirementArchiveInput(job, crawlerKey) {
+  if (crawlerKey !== 'medimeo' || !hasExactMedimeoHeldPublicationRoutes(job)
+    || isHeldFromPublication({ ...job, workplaceVerificationHold: null })) return null;
+  return { ...job, location: '', addressLocality: '', postalCode: '', streetAddress: '' };
+}
+
 export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
   if (!crawlerKey) return 0;
   if (!Array.isArray(removedJobs)) return 0;
@@ -1497,22 +1504,25 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
   });
   for (const job of removedJobs) {
     if (!job?.slug) continue;
-    // A job held out of publication for translation (agency admission
-    // threshold) never had a public URL: archiving it would mint an expired
-    // soft-landing page for a route nobody was ever served.
-    if (isHeldFromPublication(job)) continue;
+    // Translation and attribution holds can precede first publication.
+    // A verified Medimeo workplace hold records this posting's exact prior
+    // public paths, which are still owed an archive when the source retires it.
+    const archivedWorkplaceHold = medimeoRetirementArchiveInput(job, crawlerKey);
+    if (isHeldFromPublication(job) && !archivedWorkplaceHold) continue;
+    const archiveJob = archivedWorkplaceHold || job;
     // The posting is still published under another active record: it did not
     // expire. Its routes move onto that record instead of a soft landing that
     // contradicts a live page (findLiveIdentityTwins).
     const liveTwin = liveTwins?.get(job);
     if (
       liveTwin
+      && !archivedWorkplaceHold
       && carryRemovedRoutesOntoLiveTwin(liveTwin, job, `archive-removed-jobs-to-slice/${crawlerKey}/live-identity`)
     ) {
       opts.retainedLive.push({ removed: job, active: liveTwin });
       continue;
     }
-    for (const [routeEntryIndex, entry] of expiredEntriesForRemovedJob(job).entries()) {
+    for (const [routeEntryIndex, entry] of expiredEntriesForRemovedJob(archiveJob).entries()) {
       const ownerKey = archiveRouteOwnerKey(entry);
       const sameRouteRows = byRouteOwner.get(ownerKey) || [];
       const prev = sameRouteRows.find((candidate) => {

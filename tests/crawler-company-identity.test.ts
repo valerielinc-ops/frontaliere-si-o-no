@@ -198,7 +198,7 @@ describe('crawler-company-identity — chi e’ l’azienda di uno slice', () =>
   });
 
   it('riconosce gli slug che non sono un datore di lavoro', () => {
-    for (const slug of ['careers', 'de', 'jobs', 'recruitingapp-2649', 'workable-1123', '']) {
+    for (const slug of ['careers', 'de', 'jobs', 'recruitingapp-2649', 'workable-1123', 'foglio-ufficiale-ti', '']) {
       expect(isNonEmployerSlug(slug), slug).toBe(true);
     }
     for (const slug of ['fust', 'coop', 'spitex-ch', 'saint-gobain-weber-isover', 'recruitingapp-x']) {

@@ -227,21 +227,6 @@ function esc(s: unknown): string {
     .replace(/"/g, '&quot;');
 }
 
-// Escape a crawler-/AI-sourced hub-item label (job title, company, location)
-// for safe emission into `<main class="seo-static-content">`. Scrubs literal
-// markdown FIRST — HTML-escaping does NOT touch `**bold**` or `_`/`=`/`~`
-// separator runs, so a crawled job title like `Onkologie___Ärzte` leaks the
-// `___` straight into the hub listing and trips the 0-tolerance
-// `audit:no-literal-markdown` gate (CLAUDE.md rule #1). Mirrors
-// renderJobCardHtml, which already strips the card title via
-// stripLiteralMarkdown; the compact hub lists (`.thi` / `.s-7DS5hj`) bypassed
-// the card renderer and re-introduced the leak. Idempotent and byte-identical
-// on already-clean company/sector labels.
-function escLabel(s: unknown): string {
-  const { stripLiteralMarkdown } = getSiteShell();
-  return esc(stripLiteralMarkdown(String(s ?? '')));
-}
-
 /** Convert a job slug like "infermiera-bellinzona-eoc" → "Infermiera Bellinzona Eoc" */
 function humanizeSlug(slug: string): string {
   return slug
@@ -829,7 +814,6 @@ function buildHtml(args: BuildHtmlArgs): string {
     asyncCssHeadBlock,
     rootShell,
     railGutters,
-    stripLiteralMarkdown,
     hubLocales: HUB_LOCALES,
     articlesAllPaths,
   } = getSiteShell();
@@ -924,7 +908,7 @@ function buildHtml(args: BuildHtmlArgs): string {
       itemListElement: pageItems.slice(0, 25).map((it, idx) => ({
         '@type': 'ListItem',
         position: (page - 1) * 100 + idx + 1,
-        name: stripLiteralMarkdown(String(it.label ?? '')),
+        name: it.label,
         // Normalise to absolute: pageItems[].href is usually root-relative but
         // may be already-absolute (per-locale job URLs from all-known-job-slugs)
         // — bare `${BASE_URL}${href}` would double-prefix those (issue #2235).
@@ -952,13 +936,13 @@ function buildHtml(args: BuildHtmlArgs): string {
       ? `<ul class="s-0c2lhY">${pageItems
           .map((it) => {
             if (it.excerpt !== undefined) {
-              return `<li><a class="s-6gbS_B" href="${esc(it.href)}"><span class="s-lkdl0F">${escLabel(it.label)}</span><span class="s-hNvHD_">${escLabel(it.excerpt)}</span></a></li>`;
+              return `<li><a class="s-6gbS_B" href="${esc(it.href)}"><span class="s-lkdl0F">${esc(it.label)}</span><span class="s-hNvHD_">${esc(it.excerpt)}</span></a></li>`;
             }
-            return `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escLabel(it.label)}</a></li>`;
+            return `<li><a class="s-7DS5hj" href="${esc(it.href)}">${esc(it.label)}</a></li>`;
           })
           .join('')}</ul>`
       : `<ul class="s-N93mPe">${pageItems
-          .map((it) => `<li><a class="s-7DS5hj" href="${esc(it.href)}">${escLabel(it.label)}</a></li>`)
+          .map((it) => `<li><a class="s-7DS5hj" href="${esc(it.href)}">${esc(it.label)}</a></li>`)
           .join('')}</ul>`;
 
   // Stat tiles + primary CTA — universal across hub kinds. Tiles surface the
@@ -1338,6 +1322,44 @@ function buildCantonArchiveNavHtml(locale: HubLocale, section: ArticleSection, t
   return `<nav class="s-4nYHgH" aria-label="${label}">${topicsBlock}${twinLink}</nav>`;
 }
 
+/** Resolve archive items against the same site and corpus route inputs. */
+export function createArticleArchiveRouteResolver(
+  fs: Pick<typeof fsT, 'readFileSync'>,
+  np: Pick<typeof npT, 'resolve'>,
+  rootDir: string,
+  section: ArticleSection,
+): (href: string) => string {
+  const canonicalOverrideFiles = section === 'frontaliere' || section === 'svizzera'
+    ? CANONICAL_OVERRIDE_FILES[section]
+    : [];
+  const maps = {
+    redirects: loadArticleRouteRedirects(
+      fs,
+      np.resolve(rootDir, 'data/article-redirects.json'),
+      np.resolve(rootDir, 'build-plugins/legacyRedirectsPlugin.ts'),
+    ),
+    canonicalOverrides: loadSwissArticleCanonicalOverrides(
+      fs,
+      canonicalOverrideFiles.map((candidate) => np.resolve(rootDir, candidate)),
+    ),
+  };
+  return (href) => resolveArticleRoutePath(href, maps);
+}
+
+/** Prepare editorial text once, before either archive renderer escapes it. */
+export function articleArchiveItemText(label: string, rawExcerpt: string | undefined) {
+  const { stripLiteralMarkdown } = getSiteShell();
+  // A preview with an unresolved field can misstate the facts in the article.
+  // Keep the link and title when the excerpt cannot be shown in full.
+  const excerpt = rawExcerpt && !/<<[^<>\r\n]+>>/.test(rawExcerpt)
+    ? stripLiteralMarkdown(rawExcerpt)
+    : undefined;
+  return {
+    label: stripLiteralMarkdown(label),
+    excerpt: excerpt && excerpt.length > 140 ? excerpt.slice(0, 137).trimEnd() + '…' : excerpt,
+  };
+}
+
 function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   const {
     baseUrl: BASE_URL,
@@ -1371,22 +1393,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
   // Which locales own a body file: a page exists only with its slug AND its
   // body, the same availability the page count and every other surface judge by.
   const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, section);
-  const canonicalOverrideCandidates = kind === 'frontaliere'
-    ? CANONICAL_OVERRIDE_FILES.frontaliere
-    : kind === 'national'
-      ? CANONICAL_OVERRIDE_FILES.svizzera
-      : [];
-  const articleRouteMaps = {
-    redirects: loadArticleRouteRedirects(
-      fs,
-      np.resolve(rootDir, 'data/article-redirects.json'),
-      np.resolve(rootDir, 'build-plugins/legacyRedirectsPlugin.ts'),
-    ),
-    canonicalOverrides: loadSwissArticleCanonicalOverrides(
-      fs,
-      canonicalOverrideCandidates.map((candidate) => np.resolve(rootDir, candidate)),
-    ),
-  };
+  const resolveArchiveRoute = createArticleArchiveRouteResolver(fs, np, rootDir, section);
 
   for (const locale of locales ?? HUB_LOCALES) {
     const basePath = archiveBases[locale];
@@ -1426,14 +1433,9 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
       if (!isArticleLocaleEmitted(blogUrlSlugs[slug], locale, slug, bodyIds)) continue;
       const label = localeBySlug.get(slug) ?? itBySlug.get(slug) ?? humanizeSlug(slug);
       const urlSlug = blogUrlSlugs[slug]?.[locale] ?? slug;
-      const rawExcerpt = localeExcerpts.get(slug) ?? itExcerpts.get(slug);
-      const excerpt = rawExcerpt && rawExcerpt.length > 140
-        ? rawExcerpt.slice(0, 137).trimEnd() + '…'
-        : rawExcerpt;
       items.push({
-        href: resolveArticleRoutePath(`${prefix}/${blogSection}/${urlSlug}/`, articleRouteMaps),
-        label,
-        excerpt,
+        href: resolveArchiveRoute(`${prefix}/${blogSection}/${urlSlug}/`),
+        ...articleArchiveItemText(label, localeExcerpts.get(slug) ?? itExcerpts.get(slug)),
         id: slug,
       });
     }

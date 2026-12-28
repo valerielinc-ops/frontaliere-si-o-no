@@ -233,7 +233,7 @@ export interface RewardedOfferUnavailableInfo {
 
 export interface RewardedOfferPaidChoice extends Pick<AssistedApplicationOfferProps, 'unifiedCheckout' | 'paymentOptions' | 'paymentWidget' | 'orderAmountCents' | 'orderLaterAmountCents'> {
   onChoiceVisible?: () => void;
-  onChooseFree?: () => void;
+  onChooseFree?: () => boolean | void;
   onChoosePaid: () => void | Promise<void>;
   paidLoading?: boolean;
   error?: string | null;
@@ -270,6 +270,8 @@ export interface RewardedApplicationOfferProps {
    */
   onUnavailable: (reason: string, info?: RewardedOfferUnavailableInfo) => void | Promise<RewardedDirectHandoffOutcome>;
   onDismiss?: () => void;
+  /** Hide the surface while retaining its parent payment order for recovery. */
+  dismissed?: boolean;
   /**
    * The paid application comes first (owner decision 2026-10-03): when the
    * Offerwall is held for the click, the offer shows this choice and releases
@@ -341,6 +343,7 @@ export default function RewardedApplicationOffer({
   onContinue,
   onUnavailable,
   onDismiss,
+  dismissed = false,
   resumed = false,
   onReload,
   startInHandoff = false,
@@ -1067,7 +1070,7 @@ export default function RewardedApplicationOffer({
   // (at once when it is complete, otherwise as soon as Google renders it).
   const chooseFree = () => {
     if (!mountedRef.current || phaseRef.current !== 'choice') return;
-    lastPaidChoiceRef.current?.onChooseFree?.();
+    if (lastPaidChoiceRef.current?.onChooseFree?.() === false) return;
     const decision = decisionRef.current;
     const reloadFirst = decision?.plan === 'reload';
     const noVideoLeft = Boolean(reloadFirst && decision && skipsReload(decision));
@@ -1409,5 +1412,6 @@ export default function RewardedApplicationOffer({
     );
   }
 
+  if (dismissed) return null;
   return typeof document === 'undefined' ? overlay : createPortal(overlay, document.body);
 }

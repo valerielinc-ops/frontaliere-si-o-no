@@ -22,6 +22,7 @@ import {
   parseCityOsDetail,
   parseCityOsList,
   parseDedicatedPage,
+  parseSquarespaceCategoryPage,
 } from '../scripts/lib/ticino-comuni-sources.mjs';
 import {
   TICINO_COMUNI_KEY,
@@ -38,6 +39,8 @@ import {
 } from '../scripts/lib/ticino-comune-employer-identity.mjs';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import { extractPdfJobContentFromUrl } from '../scripts/lib/pdf-job-content.mjs';
+import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { stampWriterObservedCrawledAt } from '../scripts/lib/job-observation-heartbeat.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const NOW = new Date();
@@ -397,6 +400,122 @@ describe('parseDedicatedPage e rendered-cityos', () => {
   });
 });
 
+describe('Monteceneri — Squarespace category evidence', () => {
+  const listing = {
+    type: 'squarespace-category',
+    url: 'https://www.monteceneri.ch/albo-comunale-modulo/category/Concorsi?format=json',
+    collectionId: '69a18e69a015302c00e4a11e',
+    collectionPath: '/albo-comunale-modulo',
+    category: 'Concorsi',
+  };
+  const envelope = {
+    collection: { id: listing.collectionId, fullUrl: listing.collectionPath },
+    categoryFilter: listing.category,
+    emptyFolder: false,
+  };
+  const notice = {
+    id: '69a18e69a015302c00e4a12f',
+    collectionId: listing.collectionId,
+    categories: [listing.category],
+    title: "Concorso per l'assunzione di un/a impiegato/a amministrativo/a",
+    publishOn: Date.parse(daysFromNow(-5)),
+    body: '<p><a href="/s/impiegato-2027.pdf">Scarica il bando</a></p>',
+  };
+  const parse = (body: object, url = listing.url) => parseSquarespaceCategoryPage(JSON.stringify(body), listing, url);
+
+  it('attesta lo zero solo per la categoria e la collezione esatte', async () => {
+    const zero = { ...envelope, empty: true };
+    const result = await fetchTicinoComuneJobs({ ...ESEMPIO, listing }, {
+      client: { fetch: async () => new Response(JSON.stringify(zero)) } as never,
+      now: NOW,
+    });
+    expect(isAuthoritativeEmptySnapshot(result)).toBe(true);
+    for (const invalid of [
+      { ...zero, categoryFilter: 'Avvisi' },
+      { ...zero, emptyFolder: true },
+      { ...zero, collection: { ...zero.collection, id: 'other' } },
+      { ...zero, pagination: { pageSize: 20 } },
+      { ...zero, items: [notice] },
+    ]) {
+      expect(parse(invalid).recognized).toBe(false);
+    }
+  });
+
+  it('segue soltanto un cursore dello stesso albo e conserva il PDF ufficiale', () => {
+    const offset = notice.publishOn;
+    const nextPageUrl = `${listing.collectionPath}?offset=${offset}&category=${listing.category}`;
+    const pagination = { pageSize: 20, nextPage: true, nextPageOffset: offset, nextPageUrl };
+    const page = { ...envelope, empty: false, items: [notice], pagination };
+    const result = parse(page);
+    expect(result).toMatchObject({
+      recognized: true,
+      nextUrl: `https://www.monteceneri.ch${nextPageUrl}&format=json`,
+      rows: [{ title: notice.title, url: 'https://www.monteceneri.ch/s/impiegato-2027.pdf', date: daysFromNow(-5) }],
+    });
+    const earlierNotice = { ...notice, id: '69a18e69a015302c00e4a130', publishOn: offset - 1000 };
+    expect(parse({ ...page, items: [earlierNotice], pagination: { pageSize: 20, prevPage: true } }, result.nextUrl).recognized).toBe(true);
+    for (const wrongCursor of [`https://other.test${nextPageUrl}`, nextPageUrl.replace('Concorsi', 'Avvisi')]) {
+      expect(parse({ ...page, pagination: { ...pagination, nextPageUrl: wrongCursor } }).recognized).toBe(false);
+    }
+    expect(parse(page, result.nextUrl).recognized).toBe(false);
+    expect(parse({ ...page, items: [{ ...notice, body: '<p>PDF non presente</p>' }] }).recognized).toBe(false);
+  });
+
+  it.each([
+    ['timeout', 'unavailable'],
+    ['malformed', 'unrecognized'],
+    ['rate-limited', 'refused'],
+  ])('conserva la prima pagina e marca la scansione parziale se la seguente è %s', async (failure, reason) => {
+    const offset = notice.publishOn;
+    const page = { ...envelope, empty: false, items: [notice], pagination: {
+      pageSize: 20, nextPage: true, nextPageOffset: offset,
+      nextPageUrl: `${listing.collectionPath}?offset=${offset}&category=${listing.category}`,
+    } };
+    const entry = { ...ESEMPIO, listing };
+    const held = { id: 'held', municipalityKey: entry.key, url: 'https://www.monteceneri.ch/s/held.pdf' };
+    const listingRequests: string[] = [];
+    const pdfRequests: string[] = [];
+    const result = await fetchAllTicinoComuniJobs({
+      comuni: [entry], existingJobs: [held], now: NOW,
+      client: {
+        canFetch: async () => ({ allowed: true }),
+        async fetch(url: string) {
+          listingRequests.push(url);
+          if (url === listing.url) return new Response(JSON.stringify(page));
+          if (failure === 'timeout') throw new Error('timeout');
+          if (failure === 'rate-limited') return new Response('', { status: 429 });
+          return new Response(JSON.stringify({ ...page, categoryFilter: 'Avvisi' }));
+        },
+      } as never,
+      extractPdf: (async (url: string) => {
+        pdfRequests.push(url);
+        const text = bando('Il Municipio di Esempio', italianDate(daysFromNow(15)));
+        return { rawText: text, httpStatus: 200 };
+      }) as never,
+    });
+    expect(result).toMatchObject({
+      discoveredCount: 1, fetchOutcome: 'source_extraction_failed',
+      fetchReceipt: { listingCompletion: 'incomplete', fetchDetail: expect.stringContaining(`squarespace-pagination-${reason}`) },
+      jobs: expect.arrayContaining([held]),
+    });
+    expect(isAuthoritativeEmptySnapshot(result)).toBe(false);
+    expect(listingRequests).toHaveLength(2);
+    expect(pdfRequests).toEqual(failure === 'rate-limited' ? [] : ['https://www.monteceneri.ch/s/impiegato-2027.pdf']);
+    expect((result as { jobs: unknown[] }).jobs).toHaveLength(failure === 'rate-limited' ? 1 : 2);
+  });
+
+  it('un annuncio non classificato nel feed non dimostra lo zero', async () => {
+    const page = { ...envelope, empty: false, pagination: { pageSize: 20 },
+      items: [{ ...notice, title: 'Avviso di pubblicazione' }] };
+    const result = await fetchTicinoComuneJobs({ ...ESEMPIO, listing }, {
+      client: { fetch: async () => new Response(JSON.stringify(page)) } as never,
+      now: NOW,
+    });
+    expect(result).toMatchObject({ fetchOutcome: 'source_extraction_failed', partialReason: 'squarespace-unclassified-notice' });
+    expect(isAuthoritativeEmptySnapshot(result)).toBe(false);
+  });
+});
+
 describe('createPoliteClient — robots.txt e Crawl-delay', () => {
   function harness(robots: string, { robotsStatus = 200 } = {}) {
     const calls: string[] = [];
@@ -484,7 +603,9 @@ describe('fetchTicinoComuneJobs — dal listino agli annunci', () => {
     listingStatus = 200,
     disallowed = [] as string[],
     searchBroken = false,
+    searchDenial,
     nextPageLink = '',
+    laterPageFails = false,
   }: {
     rows: string;
     docs: Record<string, Doc>;
@@ -492,9 +613,12 @@ describe('fetchTicinoComuneJobs — dal listino agli annunci', () => {
     listingStatus?: number;
     disallowed?: string[];
     searchBroken?: boolean;
+    searchDenial?: 'timeout' | 'robots' | 'http' | 'rate-limited';
     nextPageLink?: string;
+    laterPageFails?: boolean;
   }) {
     const opened: string[] = [];
+    const listingRequests: string[] = [];
     const client = {
       reserve: async () => 0,
       canFetch: async (url: string) => ({
@@ -502,12 +626,19 @@ describe('fetchTicinoComuneJobs — dal listino agli annunci', () => {
         rule: null,
         crawlDelay: null,
       }),
-      fetch: async (url: string) => new Response(
-        searchBroken && url.includes('param_textsearch=concorso')
-          ? '<html><body>formato inatteso</body></html>'
-          : `<html><body>${nextPageLink}<form name="fric_4925"><select name="fric_4925_cat0"><option value="72" selected="selected">Concorsi</option></select>${rows}${nextPageLink ? `<a href="Albo?ris_pg=${new URL(url).searchParams.get('ris_pg') === '1' ? 2 : Number(new URL(url).searchParams.get('ris_pg')) + 1}">oltre</a>` : ''}</form></body></html>`,
-        { status: listingStatus },
-      ),
+      fetch: async (url: string) => {
+        listingRequests.push(url);
+        const search = url.includes('param_textsearch=concorso');
+        if (laterPageFails && new URL(url).searchParams.get('ris_pg') === '2') throw new Error('timeout test');
+        if (search && searchDenial === 'timeout') throw new Error('timeout test');
+        if (search && searchDenial === 'robots') throw new RobotsDisallowedError(url, '/Albo');
+        return new Response(
+          searchBroken && search
+            ? '<html><body>formato inatteso</body></html>'
+            : `<html><body>${nextPageLink}<form name="fric_4925"><select name="fric_4925_cat0"><option value="72" selected="selected">Concorsi</option></select>${rows}${nextPageLink ? `<a href="Albo?ris_pg=${new URL(url).searchParams.get('ris_pg') === '1' ? 2 : Number(new URL(url).searchParams.get('ris_pg')) + 1}">oltre</a>` : ''}</form></body></html>`,
+          { status: search && searchDenial === 'http' ? 403 : search && searchDenial === 'rate-limited' ? 429 : listingStatus },
+        );
+      },
     };
     const extractPdf = async (url: string) => {
       opened.push(url);
@@ -520,7 +651,7 @@ describe('fetchTicinoComuneJobs — dal listino agli annunci', () => {
       extractPdf: extractPdf as never,
       existingJobs: existingJobs as never,
       now: NOW,
-    }).then((result) => ({ result, opened }));
+    }).then((result) => ({ result, opened, listingRequests }));
   }
 
   const row = (slug: string, title: string, iso = daysFromNow(-5)) => `<div class="liste_div"><table><tr><td>
@@ -621,9 +752,39 @@ describe('fetchTicinoComuneJobs — dal listino agli annunci', () => {
     expect((result as { jobs: unknown[] }).jobs).toHaveLength(1);
   });
 
-  it('una ricerca illeggibile non invalida una categoria confermata', async () => {
+  it('conserva il bando ASSOLO della prima pagina se la paginazione si interrompe', async () => {
+    const { result, listingRequests } = await run({
+      rows: row('Concorso-impiegato-14e5fc00', "Concorso per l'assunzione di un/a impiegato/a amministrativo/a"),
+      docs: { 'Concorso-impiegato': { text: bando('Il Municipio di Esempio', italianDate(daysFromNow(15))) } },
+      nextPageLink: ' ',
+      laterPageFails: true,
+    });
+    expect(result).toMatchObject({ fetchOutcome: 'source_extraction_failed', partialReason: 'assolo-pagination-unavailable' });
+    expect((result as { jobs: unknown[] }).jobs).toHaveLength(1);
+    expect(listingRequests).toHaveLength(2);
+  });
+
+  it('una ricerca illeggibile non trasforma la categoria confermata in uno zero autorevole', async () => {
     const { result } = await run({ rows: '<div>Nessun documento trvato</div>', docs: {}, searchBroken: true });
-    expect(isAuthoritativeEmptySnapshot(result)).toBe(true);
+    expect(isAuthoritativeEmptySnapshot(result)).toBe(false);
+    expect(result).toMatchObject({ fetchOutcome: 'source_extraction_failed', partialReason: 'assolo-search-unrecognized' });
+  });
+
+  it.each(['timeout', 'robots', 'http', 'rate-limited'] as const)('mantiene parziale la categoria confermata quando la ricerca fallisce (%s)', async (searchDenial) => {
+    const { result, opened, listingRequests } = await run({
+      rows: row('Noto-14e5fc00', 'Concorso per un operaio comunale'),
+      docs: { Noto: { text: bando('Il Municipio di Esempio', italianDate(daysFromNow(15))) } },
+      searchDenial,
+    });
+    const documentsAllowed = searchDenial === 'timeout';
+    expect(result).toMatchObject({
+      jobs: documentsAllowed ? [expect.objectContaining({ url: 'https://www.esempio.ch/Noto-14e5fc00?i=1' })] : [],
+      discoveredCount: 1,
+      fetchOutcome: 'source_extraction_failed',
+      partialReason: 'assolo-search-unavailable',
+    });
+    expect(opened).toEqual(documentsAllowed ? ['https://www.esempio.ch/Noto-14e5fc00?i=1'] : []);
+    expect(listingRequests.map((url) => new URL(url).searchParams.get('param_textsearch'))).toEqual(['', 'concorso']);
   });
 
   it('un bando gia\' letto non si riscarica', async () => {
@@ -675,6 +836,31 @@ describe('fetchAllTicinoComuniJobs — un Comune guasto non ferma gli altri', ()
     });
     expect(result).toMatchObject({ fetchOutcome: 'ok' });
     expect((result as { jobs: unknown[] }).jobs).toHaveLength(2);
+  });
+
+  it('riporta la vista complementare incompleta e conserva i posti storici non osservati', async () => {
+    const fresh = { id: 'fresh', url: 'https://esempio.ch/fresh.pdf', municipalityKey: 'comune-di-uno' };
+    const retained = {
+      id: 'retained', url: 'https://esempio.ch/retained.pdf', municipalityKey: 'comune-di-uno',
+      slug: 'retained', title: 'Bando precedente', crawledAt: daysFromNow(-5),
+    };
+    const result = await run({
+      'comune-di-uno': {
+        jobs: [fresh], discoveredCount: 1, fetchOutcome: 'source_extraction_failed', partialReason: 'assolo-search-unavailable',
+      },
+      'comune-di-due': provenEmpty(),
+      'comune-di-tre': provenEmpty(),
+    }, [retained]);
+    expect(result).toMatchObject({
+      jobs: [fresh, retained],
+      fetchOutcome: 'source_extraction_failed',
+      fetchReceipt: { listingCompletion: 'incomplete', fetchDetail: 'comune-di-uno: assolo-search-unavailable' },
+    });
+    expect(isAuthoritativeEmptySnapshot(result)).toBe(false);
+    const jobs = 'jobs' in result ? result.jobs : [];
+    const merged = mergePreserveLocaleData([retained], jobs, { fetchOutcome: 'source_extraction_failed' });
+    stampWriterObservedCrawledAt(merged, NOW);
+    expect(merged.find((record) => record.id === retained.id)?.crawledAt).toBe(retained.crawledAt);
   });
 
   it('un Comune guasto rende l\'esito non pieno e conserva i suoi annunci', async () => {
@@ -765,7 +951,7 @@ describe('registro dei Comuni — copertura dichiarata', () => {
       expect(entry.postalCode, entry.key).toMatch(/^6\d{3}$/);
       expect(entry.streetAddress, entry.key).toBeTruthy();
       expect(entry.listing.url, entry.key).toMatch(/^https:\/\//);
-      expect(['assolo', 'page', 'rendered-cityos'], entry.key).toContain(entry.listing.type);
+      expect(['assolo', 'page', 'rendered-cityos', 'squarespace-category'], entry.key).toContain(entry.listing.type);
       expect(isTrustedComuneUrl(entry, entry.listing.url), entry.key).toBe(true);
     }
   });

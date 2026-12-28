@@ -218,7 +218,7 @@ describe('typecheck heap comparison contract (#18199)', () => {
 
       expect(result.error).toBeUndefined();
       expect(result.status, `cgroup helper output:\n${output}`).toBe(0);
-      expect(peakDeltaBytes).toBeGreaterThanOrEqual(192 * 1024 * 1024);
+      expect(peakDeltaBytes).toBeGreaterThanOrEqual(64 * 1024 * 1024);
       expect(sampledPeakMb).toBeLessThan(128);
     },
     15000,

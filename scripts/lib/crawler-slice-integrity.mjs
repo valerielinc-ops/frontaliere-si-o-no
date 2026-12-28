@@ -18,6 +18,7 @@ import {
   stablePostingIdentities,
 } from './job-identity.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
+import { sameStableIdAndExactOwnPostingUrl } from './single-posting-identity.mjs';
 
 const JOB_SLICE_PATH_RE = /(?:^|\/)data\/jobs\/(?:by-crawler|expired\/by-crawler)\/[^/]+\.json$/;
 const ACTIVE_JOB_SLICE_PATH_RE = /(?:^|\/)data\/jobs\/by-crawler\/[^/]+\.json$/;
@@ -390,7 +391,14 @@ function uniqueIdentities(jobs) {
 }
 
 /** Exact reconciliation proof identity; expired archives may omit URL/id. */
-function ghostReconciliationEntryIdentity(job) {
+export function ghostReconciliationEntryIdentity(job) {
+  const url = String(job?.url ?? '').trim();
+  const id = String(job?.id ?? '').trim();
+  const source = String(job?.sourceIdentity ?? '').trim();
+  // Bind the archive record's own fields. Its URL alone cannot identify the row.
+  if ([url, id, source].filter(Boolean).length > 1) {
+    return `posting:${JSON.stringify([url, id, source])}`;
+  }
   const identity = jobIdentity(job);
   if (identity) return identity;
   const slug = String(job?.slug ?? '').trim();
@@ -403,6 +411,25 @@ function ghostReconciliationEntryIdentity(job) {
   return pairs.some(([, value]) => typeof value === 'string' && value.trim())
     ? `slug-map:${JSON.stringify(pairs)}`
     : null;
+}
+
+/** A shared URL with a missing job ID does not distinguish the archive rows. */
+export function ambiguousGhostArchiveEntries(entries) {
+  const postingUrl = (entry) => {
+    const source = String(entry?.sourceIdentity ?? '').trim();
+    return String(entry?.url ?? '').trim() || (source.startsWith('url:') ? source.slice(4) : '');
+  };
+  const unresolved = new Map();
+  for (const entry of entries) {
+    const url = postingUrl(entry);
+    if (url && !String(entry?.id ?? '').trim()) unresolved.set(url, 0);
+  }
+  if (unresolved.size === 0) return new Set();
+  for (const entry of entries) {
+    const url = postingUrl(entry);
+    if (unresolved.has(url)) unresolved.set(url, unresolved.get(url) + 1);
+  }
+  return new Set(entries.filter((entry) => (unresolved.get(postingUrl(entry)) || 0) > 1));
 }
 
 function uniqueGhostReconciliationEntryIdentities(entries) {
@@ -496,10 +523,17 @@ function isGhostExpiredEntry(entry, activeIndex) {
   return Boolean(routeOwners?.length);
 }
 
+/** A conflicting stable ID cannot be repaired by matching a shared source URL. */
+export function ghostArchiveNamesPosting(expired, active) {
+  const expiredId = String(expired?.id ?? '').trim();
+  const activeId = String(active?.id ?? '').trim();
+  return (!expiredId || !activeId || expiredId === activeId) && archiveRecordNamesPosting(expired, active);
+}
+
 function selectGhostActiveMatch(entry, candidates) {
   if (!Array.isArray(candidates) || candidates.length === 0) return null;
   const expiredIdentities = archiveRecordSourceIdentities(entry);
-  const matches = candidates.filter((candidate) => archiveRecordNamesPosting(entry, candidate));
+  const matches = candidates.filter((candidate) => ghostArchiveNamesPosting(entry, candidate));
   if (expiredIdentities.size > 0) return matches.length === 1 ? matches[0] : null;
   if (candidates.length !== 1 || matches.length !== 1) return null;
   return stablePostingIdentities(candidates[0]).size === 0 ? candidates[0] : null;
@@ -1192,8 +1226,11 @@ function isValidGhostExpiredProofEntry(entry, removedJob) {
   if (JSON.stringify(expired) !== JSON.stringify(removedJob)) return false;
 
   const expiredKey = titleCompanyLocationKey(expired);
-  if (!expiredKey || expiredKey !== titleCompanyLocationKey(match)) return false;
-  if (!archiveRecordNamesPosting(expired, match)) return false;
+  const matchKey = titleCompanyLocationKey(match);
+  if (!expiredKey || !matchKey) return false;
+  const metadataMatch = expiredKey === matchKey;
+  if (!metadataMatch && !sameStableIdAndExactOwnPostingUrl(expired, match)) return false;
+  if (!ghostArchiveNamesPosting(expired, match)) return false;
 
   const overlapRouteKey = String(entry.overlapRouteKey ?? '').trim();
   const expiredRoutes = emittedGhostRouteKeys(expired, { expired: true });
@@ -1204,8 +1241,11 @@ function isValidGhostExpiredProofEntry(entry, removedJob) {
     && activeRoutes?.has(overlapRouteKey)
     && entry.overlapJob
     && typeof entry.overlapJob === 'object'
-    && titleCompanyLocationKey(entry.overlapJob) === expiredKey
-    && titleCompanyLocationKey(entry.overlapJob) === titleCompanyLocationKey(match)
+    && titleCompanyLocationKey(entry.overlapJob) === matchKey
+    && (metadataMatch || (
+      sameStableIdAndExactOwnPostingUrl(entry.overlapJob, match)
+      && [...expiredRoutes].every((route) => activeRoutes.has(route))
+    ))
     && emittedGhostRouteKeys(entry.overlapJob, { expired: false })?.has(overlapRouteKey),
   );
 }
@@ -1236,10 +1276,10 @@ function expiredGhostProofMetadata(proof) {
 /**
  * Prove the narrow expired-slice rewrite performed by reconcileGhostExpired.
  *
- * The assembler removes only archived records that have a title/company/
- * location match with an active record and either share a reachable slug,
- * carry the exact same non-empty Italian slug, or carry one exact non-empty
- * non-Italian locale slug. Bind the proof to the exact before/after bytes and
+ * The assembler supplies an active owner for an overlapping emitted route.
+ * When metadata differs, the pair must share the same stable id and exact
+ * own posting URL, and the active owner must already cover every archive
+ * route. Bind the proof to the exact before/after bytes and
  * require the candidate to be an unchanged subset, so a degraded reader or
  * an unrelated archive rewrite remains fail-closed.
  */
@@ -1282,6 +1322,8 @@ export function isProvenGhostExpiredReconciliation(filePath, previousRaw, nextRa
   const removedEntries = previousEntries.filter((entry) => !nextIds.has(ghostReconciliationEntryIdentity(entry)));
   if (removedEntries.length !== previousEntries.length - nextEntries.length) return false;
   if (ghostProof.entries.length !== removedEntries.length) return false;
+  const ambiguous = ambiguousGhostArchiveEntries(previousEntries);
+  if (removedEntries.some((entry) => ambiguous.has(entry))) return false;
 
   const removedById = new Map(removedEntries.map((entry) => [ghostReconciliationEntryIdentity(entry), entry]));
   const provenIds = new Set();

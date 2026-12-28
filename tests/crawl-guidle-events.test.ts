@@ -656,6 +656,25 @@ describe('mapDetailPageToLocaleData', () => {
     });
   });
 
+  it.each([
+    ['Ein Abend mit Humor.', undefined],
+    ['Ein Abend mit Pfr. Rossi.', undefined],
+    ['Interpreti: Sala Calendula.', undefined],
+    ['Interpreti: Mario Bianchi.', { name: 'Mario Bianchi' }],
+  ])('requires an explicit performer attribution apart from the venue (%s)', (description, performer) => {
+    const mapped = mapDetailPageToLocaleData(buildDetailHtml({
+      jsonLd: JSON.stringify({
+        '@type': 'Event',
+        name: 'Serata delle lanterne',
+        description,
+        startDate: '2027-01-14T19:00:00+01:00',
+        location: { name: 'Sala Calendula' },
+      }),
+    }), 'it');
+    expect(mapped).not.toBeNull();
+    expect(mapped?.performer).toEqual(performer);
+  });
+
   it('keeps named organizer/performer entities and image arrays from source JSON-LD', () => {
     const mapped = mapDetailPageToLocaleData(
       buildDetailHtml({
@@ -854,5 +873,33 @@ describe('mapGuidleEvent', () => {
     const mapped = mapGuidleEvent('AZ3RYEB', { it: null, en: null, de: { ...deData, category: undefined }, fr: null });
     const event = mapped?.event as never as Record<string, unknown>;
     expect(event.category).toBe('Event');
+  });
+});
+
+describe('Guidle long source text mapping', () => {
+  it('carries the detail description beside the event for the private rewrite path', () => {
+    const longDescription = 'An invented event description explains the guided activity and the indoor setting.';
+    const startDate = new Date(Date.now() + 3600_000).toISOString();
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: 'Invented indoor workshop',
+      description: 'A short invented summary.',
+      startDate,
+      location: {
+        '@type': 'Place',
+        name: 'Example Hall',
+        address: { '@type': 'PostalAddress', addressLocality: 'Locarno', addressRegion: 'CH-TI' },
+      },
+    };
+    const html = `<html><head><script type="application/ld+json">${JSON.stringify(jsonLd)}</script></head><body><div itemprop="description">${longDescription}</div></body></html>`;
+    const localeData = mapDetailPageToLocaleData(html, 'it', 'https://example.test/event/ef1/');
+    const mapped = mapGuidleEvent('ef1-invented-workshop', {
+      it: { ...localeData, url: 'https://example.test/event/ef1/' },
+    });
+
+    expect(localeData.longDescription).toBe(longDescription);
+    expect(mapped?.longDescription.descriptionByLocale.it).toBe(longDescription);
+    expect(mapped?.event).not.toHaveProperty('longDescription');
   });
 });

@@ -36,6 +36,7 @@ import { createVacancyLocationBatch, resolveVacancyCanton } from './vacancy-cant
 import { meetsSourceBodyFloor, sourceBodyWordCount } from './source-body-floor.mjs';
 import { htmlToText } from './hospital-custom-html-helpers.mjs';
 import { readClosedElement } from './html-balanced-element.mjs';
+import { stripPersonalJobContacts } from './strip-contact-pii.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -50,7 +51,13 @@ const FEED_URL =
 const CAREER_URL = 'https://www.chuv.ch/fr/chuv-home/professionnels/emplois';
 
 const USER_AGENT = 'FrontaliereTicino-JobCrawler/2.0 (+https://frontaliereticino.ch)';
-const REQUEST_DELAY_MS = 250;
+// Workspace crawler policy: at most one request per second per host.
+const REQUEST_DELAY_MS = 1000;
+const CHUV_ACCESS_BLOCKED = 'CHUV_ACCESS_BLOCKED';
+const ACCESS_CHALLENGE_RX = /(?:cf-chl-|challenge-platform|cf-turnstile|checking your browser|verify you are (?:a )?human|robot check|unusual traffic|access denied)/i;
+const DIRECT_CONTACT_LINE_RX = /^\s*(?:personnes?\s+(?:de\s+)?contact|contact(?:\s+(?:person|personne))?|votre\s+contact|kontakt(?:person)?|ansprechperson|t[eé]l(?:[eé]phone)?|courriel|e[- ]?mail|fax|phone|email)\s*[:：]\s*\S.*$/i;
+const FUNCTION_CONTACT_LINE_RX = /^\s*informations?\s+sur\s+la\s+fonction\b(?=.*\b(?:monsieur|madame|m\.|mme)\b)(?=.*(?:\bt[eé]l(?:[eé]phone)?\b|\bcourriel\b|\be[- ]?mail\b|@)).*$/i;
+const NAMED_CONTACT_WITH_DETAILS_RX = /^\s*(?:Pour\s+(?:tout|plus de)\s+renseignements?\s*,?\s*)?(?:contacter|Contacter|contactez|Contactez|appeler|Appeler|t[eé]léphoner|T[eé]léphoner)(?:\s+à)?\s+(?:(?:Monsieur|Madame|M\.|Mme)\s+)?[A-ZÀ-Þ][a-zà-öø-ÿ'’.-]+(?:\s+[A-ZÀ-Þ][a-zà-öø-ÿ'’.-]+){1,2}\b(?=.*(?:\bt[eé]l(?:[eé]phone)?\b|\bcourriel\b|\be[- ]?mail\b|@|\+41|\b0\d{2}\b)).*$/u;
 
 /* ── Postal code map for CHUV locations (mostly VD) ────────── */
 
@@ -228,10 +235,10 @@ async function fetchFeed() {
 }
 
 /**
- * Vacancy text of a Hireserve detail page: the `job_description` block
- * (summary, Contexte, Mission, Profil, Nous offrons, Contact) without its
- * title, the classification table (department code, level, reference — the
- * labels are served as mis-declared Latin-1) and the trailing share links.
+ * Vacancy text of a Hireserve detail page: the public job-description sections
+ * without its title, personal contact details, classification table (department
+ * code, level, reference — the labels are served as mis-declared Latin-1) and
+ * trailing share links.
  *
  * The parser used to look for `<main>` or a `.vacancy` wrapper, which these
  * pages do not have, so it converted the WHOLE page (menus, login, the
@@ -245,7 +252,20 @@ export function extractChuvDetailDescription(html = '') {
     .replace(/<h1\b[\s\S]*?<\/h1>/gi, ' ')
     .replace(/<div[^>]*\bclass="job_classifications"[\s\S]*?(?=<h2\b)/i, ' ')
     .replace(/<div[^>]*\bclass="[^"]*\bbottomlinks\b[\s\S]*$/i, ' ');
-  return normalizeSpace(htmlToText(body));
+  const contactSafeBody = stripChuvDirectContactBlocks(body);
+  return normalizeSpace(stripPersonalJobContacts(htmlToText(contactSafeBody), 'fr'));
+}
+
+/** Remove explicit personal-contact paragraphs while retaining generic application copy. */
+function stripChuvDirectContactBlocks(html = '') {
+  return html.replace(/<p\b[^>]*>[\s\S]*?<\/p\s*>/gi, (paragraph) => {
+    const text = normalizeSpace(htmlToText(paragraph));
+    return DIRECT_CONTACT_LINE_RX.test(text)
+      || FUNCTION_CONTACT_LINE_RX.test(text)
+      || NAMED_CONTACT_WITH_DETAILS_RX.test(text)
+      ? ' '
+      : paragraph;
+  });
 }
 
 /**
@@ -262,10 +282,21 @@ async function fetchJobDetail(weblink = '') {
         'Accept-Language': 'fr-CH,fr;q=0.9',
       },
     });
+    if (res.status === 403 || res.status === 429) {
+      const error = new Error(`CHUV detail request stopped after HTTP ${res.status}`);
+      error.code = CHUV_ACCESS_BLOCKED;
+      throw error;
+    }
     if (!res.ok) return '';
     const html = await res.text();
+    if (ACCESS_CHALLENGE_RX.test(html)) {
+      const error = new Error('CHUV detail request stopped after an anti-robot challenge');
+      error.code = CHUV_ACCESS_BLOCKED;
+      throw error;
+    }
     return extractChuvDetailDescription(html);
-  } catch {
+  } catch (error) {
+    if (error?.code === CHUV_ACCESS_BLOCKED) throw error;
     return '';
   }
 }

@@ -275,9 +275,9 @@ function readJson(filePath) {
   }
 }
 
-function readNegativeCache() {
+function readNegativeCache(cachePath) {
   const fallback = { version: NEGATIVE_CACHE_VERSION, entries: {} };
-  const value = readJson(NEGATIVE_CACHE_PATH);
+  const value = readJson(cachePath);
   if (!value || typeof value !== 'object' || Array.isArray(value)) return fallback;
   // The key schema includes the version, but discard an old file wholesale so
   // a future format change cannot retain stale decisions accidentally.
@@ -1630,6 +1630,15 @@ async function main() {
     rollbackGuard: createSemanticRollbackGuard(),
   });
   const candidateRecorder = createSemanticCandidateRecorder();
+  // Publish the run start (WRITE-ONCE) so that under the Argos-first ordering this
+  // BULK pass (Phase 2a) — which runs BEFORE the cascade — establishes the shared
+  // run clock. The cascade (Phase 2b) and the leftover mop-up (Phase 2c) then bound
+  // their elapsed-aware deadlines to the TRUE whole-job start, keeping the total
+  // under the 350min timeout. No-op when a marker already exists (cascade-first, or
+  // this being the Phase 2c pass after the cascade seeded it). Uses this process's
+  // start (RUN_START_MS falls back locally when no marker exists yet).
+  markRunStart(RUN_START_MS);
+
   try {
     await runMopup({ dryRun, maxJobs, rollout, candidateRecorder });
     // Every early return of the pass (nothing queued, dry run, budget exhausted)
@@ -1661,16 +1670,14 @@ export function writeMopupSlice(filePath, data) {
   writeJson(filePath, data);
 }
 
-async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) {
-  // Publish the run start (WRITE-ONCE) so that under the Argos-first ordering this
-  // BULK pass (Phase 2a) — which runs BEFORE the cascade — establishes the shared
-  // run clock. The cascade (Phase 2b) and the leftover mop-up (Phase 2c) then bound
-  // their elapsed-aware deadlines to the TRUE whole-job start, keeping the total
-  // under the 350min timeout. No-op when a marker already exists (cascade-first, or
-  // this being the Phase 2c pass after the cascade seeded it). Uses this process's
-  // start (RUN_START_MS falls back locally when no marker exists yet).
-  markRunStart(RUN_START_MS);
-
+export async function runMopup({
+  dryRun,
+  maxJobs,
+  rollout,
+  candidateRecorder = null,
+  sliceDir = BY_CRAWLER_DIR,
+  cachePath = NEGATIVE_CACHE_PATH,
+}) {
   // Elapsed-aware early-out (#2212): if the cascade already consumed the run-wide
   // window, there is no time to safely run a Python batch (spawn timeout =
   // TIME_BUDGET_MS - WRITE_RESERVE_MS would be non-positive, which spawnSync
@@ -1684,13 +1691,13 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
 
   console.log('🔍 [local-mt] Scanning per-crawler slices for translation gaps...\n');
 
-  if (!fs.existsSync(BY_CRAWLER_DIR)) {
+  if (!fs.existsSync(sliceDir)) {
     console.log('ℹ️  by-crawler dir not found — nothing to do.');
     return;
   }
 
-  const sliceFiles = listSliceFileNames(BY_CRAWLER_DIR);
-  const negativeCache = readNegativeCache();
+  const sliceFiles = listSliceFileNames(sliceDir);
+  const negativeCache = readNegativeCache(cachePath);
   const negativeCacheNow = Date.now();
   let negativeCacheHits = 0;
   let negativeCacheChanged = false;
@@ -1716,7 +1723,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   const freshMeter = createFreshCoverageMeter({ now: Date.now() });
 
   for (const file of sliceFiles) {
-    const filePath = path.join(BY_CRAWLER_DIR, file);
+    const filePath = path.join(sliceDir, file);
     const data = readJson(filePath);
     if (!data || !Array.isArray(data.jobs)) {
       unreadSlices += 1;
@@ -1887,7 +1894,9 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     allSlicesSeen: unreadSlices === 0,
   });
   requests.push(...refresh.requests);
-  if (refresh.pruned > 0) negativeCacheChanged = true;
+  // Pruning is independent of the worker. Save it even when nothing is
+  // queued or the worker exits before producing a successful translation.
+  if (!dryRun && refresh.pruned > 0) writeJson(cachePath, negativeCache);
   for (const { file, jobIdx } of refresh.jobs) {
     const key = `${file}#${jobIdx}`;
     if (!jobSeen.has(key)) { jobSeen.add(key); jobsInScope.push({ file, jobIdx }); }
@@ -2071,7 +2080,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
       break;
     }
     filesVisited += 1;
-    const filePath = path.join(BY_CRAWLER_DIR, file);
+    const filePath = path.join(sliceDir, file);
     const data = readJson(filePath);
     if (!data || !Array.isArray(data.jobs)) continue;
 
@@ -2269,7 +2278,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     }
   }
 
-  if (!dryRun && negativeCacheChanged) writeJson(NEGATIVE_CACHE_PATH, negativeCache);
+  if (!dryRun && negativeCacheChanged) writeJson(cachePath, negativeCache);
 
   console.log(`\n📈 [local-mt] Mop-up results:`);
   console.log(`   ${fieldsFilled} locale fields filled across ${filesWritten} slice files`);

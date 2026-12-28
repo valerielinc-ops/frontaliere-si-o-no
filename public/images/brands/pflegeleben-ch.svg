@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <title>PflegeLeben AG</title>
+  <defs>
+    <linearGradient id="plGreenGold" x1="0%" y1="35%" x2="100%" y2="65%">
+      <stop offset="0%" stop-color="#003f2a"/>
+      <stop offset="48%" stop-color="#0a4b33"/>
+      <stop offset="72%" stop-color="#8f7b35"/>
+      <stop offset="100%" stop-color="#d2a345"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" rx="210" fill="#f8f6f0"/>
+  <g transform="translate(500 500) scale(0.92) translate(-605 -480)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M323 477 L615 231 Q624 224 633 231 L811 397" stroke="url(#plGreenGold)" stroke-width="52"/>
+    <path d="M382 476 L382 654 Q382 672 366 679" stroke="#00442e" stroke-width="52"/>
+    <path d="M325 479 L384 479" stroke="#00442e" stroke-width="52"/>
+    <g fill="#00442e" stroke="none">
+      <rect x="500" y="499" width="61" height="60" rx="9"/>
+      <rect x="573" y="499" width="61" height="60" rx="9"/>
+      <rect x="500" y="571" width="61" height="60" rx="9"/>
+      <rect x="573" y="571" width="61" height="60" rx="9"/>
+    </g>
+    <path d="M789 466 C818 407 866 377 910 382 C967 389 987 436 979 494 C962 617 854 696 741 729 C635 758 508 708 398 709 C317 709 257 731 220 755 C278 711 354 692 432 694 C553 696 614 733 724 724 C843 715 931 633 958 527 C979 445 943 406 898 408 C850 410 818 445 789 497 C759 445 725 420 690 431 C653 443 650 489 670 526 C691 564 721 588 781 613 C730 568 701 538 693 505 C684 470 706 446 734 446 C755 446 775 456 789 466 Z" fill="url(#plGreenGold)" stroke="none"/>
+  </g>
+</svg>

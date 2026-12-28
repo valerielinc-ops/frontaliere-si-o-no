@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import { loadEventsDataset } from '../lib/events-utils.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DATASET_PATH = 'data/events.json';
@@ -183,7 +184,7 @@ function main(root = ROOT) {
   let values;
   try {
     values = {
-      dataset: readJson(root, DATASET_PATH),
+      dataset: loadEventsDataset(root, { normalizeStartTimes: false }),
       publicDataset: readJson(root, PUBLIC_DATASET_PATH),
       geocodeCache: readJson(root, GEOCODE_PATH),
       translationCache: readJson(root, TRANSLATION_PATH),

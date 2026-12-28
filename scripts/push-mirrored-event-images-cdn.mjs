@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { assertEventDataGitSize, serializeEventsDataset } from './lib/event-data-json.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 /**
  * Upload the event images THIS run mirrored to the CDN, then make
@@ -93,15 +94,13 @@ function log(msg) {
  * A missing or malformed file is skipped, not an error: the assembled copy
  * under public/ may legitimately not exist yet, and refusing to prune the
  * others because one is unreadable would leave MORE broken references, not
- * fewer. Serialization mirrors the writers exactly
- * (`JSON.stringify(x, null, 2)` + trailing newline) so a prune that changes
- * nothing produces no diff.
+ * fewer. Serialization follows the format of each dataset or slice.
  *
  * Returns the number of events cleaned, per file.
  */
 export function pruneFailedImageRefs(failedNames, files) {
   const broken = new Set(failedNames.map((name) => `/images/events/${name}`));
-  const cleaned = [];
+  const pending = [];
   for (const file of files) {
     let doc;
     try {
@@ -118,12 +117,19 @@ export function pruneFailedImageRefs(failedNames, files) {
       }
     }
     if (n > 0) {
-      try {
-        writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
-        cleaned.push({ file, count: n });
-      } catch (err) {
-        console.warn(`::warning::[events-cdn] could not rewrite ${file}: ${err?.message || err}`);
-      }
+      const isDataset = path.basename(file) === 'events.json';
+      const json = isDataset ? serializeEventsDataset(doc) : `${JSON.stringify(doc, null, 2)}\n`;
+      if (isDataset) assertEventDataGitSize(json, file);
+      pending.push({ file, json, count: n });
+    }
+  }
+  const cleaned = [];
+  for (const { file, json, count } of pending) {
+    try {
+      writeFileSync(file, json);
+      cleaned.push({ file, count });
+    } catch (err) {
+      console.warn(`::warning::[events-cdn] could not rewrite ${file}: ${err?.message || err}`);
     }
   }
   return cleaned;

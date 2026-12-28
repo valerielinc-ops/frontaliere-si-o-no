@@ -19,6 +19,21 @@ const FALLBACK_FACT_LABELS = Object.freeze({
   fr: { venue: 'lieu', comune: 'commune', canton: 'canton', category: 'catégorie', organizer: 'organisateur', performer: 'participant', startDate: 'date', startTime: 'heure', price: 'prix' },
 });
 
+const MINIMAL_REWRITE_OPENERS = Object.freeze({
+  it: 'La registrazione descrive un evento e conserva i riferimenti strutturati disponibili:',
+  en: 'The record describes an event and preserves the available structured references:',
+  de: 'Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben:',
+  fr: 'La fiche décrit un événement et conserve les repères structurés disponibles :',
+});
+
+/** Match only the source-free filler produced below, not an editorial description. */
+export function isMinimalRewriteDescription(value) {
+  if (typeof value !== 'string') return false;
+  const normalized = value.replace(/\s+/gu, ' ').trimStart().toLocaleLowerCase('und');
+  return Object.values(MINIMAL_REWRITE_OPENERS).some((opener) =>
+    normalized.startsWith(opener.replace(/\s+/gu, ' ').toLocaleLowerCase('und')));
+}
+
 function displayFactValue(value) {
   if (typeof value === 'string') return value.replace(/\s+/gu, ' ').trim();
   if (Array.isArray(value)) {

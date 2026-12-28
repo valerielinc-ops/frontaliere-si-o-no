@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 const frFisco: Record<string, string> = {
  'pension.planner': 'Planificateur',
  'pension.pillar3': '3ème Pilier',
@@ -97,7 +98,7 @@ const frFisco: Record<string, string> = {
  'pillar3.topProviders': 'Meilleurs fournisseurs 3a numériques (2026)',
  'pillar3.investmentAdvice': '💡 Conseil : Pour maximiser le rendement, choisissez un fournisseur numérique avec des frais bas (TER < 0.5%) et un bon historique.',
  'pillar3.pillarType': 'Type de pilier',
- 'pillar3.type3aDesc': 'Max CHF 7\'258/an en 2026 • Retrait dès 5 ans avant la retraite • Pour un frontalier, il ne compte qu\'avec une demande de nouveau calcul de l\'impôt à la source',
+ 'pillar3.type3aDesc': 'Max CHF {pension.pillar3a.apostrophe}/an en {pension.year.plain} • Retrait dès 5 ans avant la retraite • Pour un frontalier, il ne compte qu\'avec une demande de nouveau calcul de l\'impôt à la source',
  'pillar3.type3bDesc': 'Partiellement déductible (selon le canton) • Pas de plafond • Retrait libre',
  'pillar3.parameters': 'Paramètres',
  'pillar3.annualContribution': 'Cotisation annuelle (CHF)',
@@ -701,4 +702,4 @@ const frFisco: Record<string, string> = {
  'fisco.faq.a3': 'Du brut en francs, on retire AVS, AI et APG (5,3 %), l\'assurance chômage (1,1 %), les accidents non professionnels (environ 0,7 %), d\'habitude l\'indemnité maladie (environ 0,8 %), le deuxième pilier selon l\'âge et le règlement de la caisse, et l\'impôt à la source. Un nouveau frontalier calcule ensuite l\'IRPEF, avec un abattement de 10 000 euros et le crédit pour l\'impôt suisse. (Source : OFAS et canton du Tessin)',
 };
 
-export default frFisco;
+export default currentPensionContent(frFisco);

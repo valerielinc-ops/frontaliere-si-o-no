@@ -601,8 +601,8 @@ describe('App.tsx — LinkedIn callback path resilience', () => {
     expect(callbackHandler).toContain('if (!state) return;');
   });
 
-  it('returns early when neither code nor error is present', () => {
-    expect(callbackHandler).toContain('if (!code && !errorParam) return;');
+  it('returns early when no callback or bootstrap flow is pending', () => {
+    expect(callbackHandler).toContain('if (!urlCode && !errorParam && !bootstrapPending && !bootstrapUnavailable) return;');
   });
 
   it('uses the decoded state as redirect target after successful sign-in', () => {

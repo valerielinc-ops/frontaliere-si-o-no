@@ -24,6 +24,7 @@ type Step = {
   name?: string;
   if?: string;
   run?: string;
+  env?: Record<string, string>;
   'continue-on-error'?: boolean | string;
 };
 
@@ -71,5 +72,35 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     for (const id of ['crawl-myswitzerland', 'crawl-ge', 'crawl-openagenda', 'crawl-fr', 'crawl-nw', 'crawl-ow', 'crawl-lu', 'crawl-classicascona']) {
       for (const { index } of surfacingStepsFor(id)) expect(index).toBeLessThan(report);
     }
+  });
+
+  it('persists private source deltas with only successful sources before artifact encryption', () => {
+    const merge = steps.findIndex((step) => step.name === 'Merge private event-description source backlog');
+    const encrypt = steps.findIndex((step) => step.name === 'Encrypt private event-description rewrite input');
+    expect(merge).toBeGreaterThanOrEqual(0);
+    expect(encrypt).toBeGreaterThan(merge);
+    expect(String(steps[merge].if)).toContain('always()');
+    expect(String(steps[merge].if)).toContain('inputs.dry_run');
+    expect(steps[merge]['continue-on-error']).not.toBe(true);
+    for (const [id, sourceKey] of [
+      ['crawl-tio', 'tio-agenda'],
+      ['crawl-guidle', 'guidle'],
+      ['crawl-myswitzerland', 'myswitzerland'],
+      ['crawl-ge', 'ge-agenda'],
+      ['crawl-openagenda', 'openagenda'],
+      ['crawl-fr', 'fr-agenda'],
+      ['crawl-nw', 'nw-agenda'],
+      ['crawl-ow', 'ow-agenda'],
+      ['crawl-lu', 'lu-stadt-agenda'],
+      ['crawl-classicascona', 'classicascona'],
+    ]) {
+      const outcomeKey = `CRAWL_${id.slice('crawl-'.length).replaceAll('-', '_').toUpperCase()}_OUTCOME`;
+      const outcomeExpression = '${{ steps.' + id + '.outcome }}';
+      expect(steps[merge].env).toHaveProperty(outcomeKey, outcomeExpression);
+      expect(steps[merge].run).toContain(`--expected-source ${sourceKey}`);
+      expect(steps[merge].run).toContain('[ "${' + outcomeKey + ':-}" = success ] && args+=(--completed-source ' + sourceKey + ')');
+    }
+    expect(steps[merge].run).toContain('= success');
+    expect(steps[merge].run).toContain('merge-private-event-description-backlog.mjs');
   });
 });

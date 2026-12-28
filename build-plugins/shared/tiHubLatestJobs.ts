@@ -69,6 +69,8 @@ export interface TiHubLatestJobsInput {
    * has the cards alone.
    */
   cardsHtml?: string;
+  /** Fresh and rotating link-only lists appended below the 12-card grid. */
+  freshHtml?: string;
 }
 
 function esc(s: string): string {
@@ -182,7 +184,7 @@ const COPY: Record<TiHubLocale, {
  */
 export function renderTiHubLatestJobsBlock(input: TiHubLatestJobsInput): string {
   const cards = input.jobs.slice(0, TI_HUB_LATEST_JOBS_LIMIT);
-  if (cards.length === 0) return '';
+  if (cards.length === 0 && !input.freshHtml) return '';
   const c = COPY[input.locale];
   const now = new Date();
   let latestPosting: string | null = null;
@@ -241,6 +243,7 @@ export function renderTiHubLatestJobsBlock(input: TiHubLatestJobsInput): string 
     `<p>${esc(c.intro)}</p>` +
     latestPostingHtml +
     grid +
+    (input.freshHtml ?? '') +
     `</section>`
   );
 }

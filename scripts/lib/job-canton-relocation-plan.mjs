@@ -13,7 +13,7 @@ const claimsFor = (job, expired) => jobDetailOwnershipRouteClaimsFor(job, { expi
   .map((claim) => withSlash(claim.path));
 
 function validateMove(move) {
-  const { ownerId, sourcePostingUrl, fromCanton, toCanton, sources, historicalSlugs } = move ?? {};
+  const { ownerId, sourcePostingUrl, fromCanton, toCanton, sources, historicalSlugs, compatibilitySource } = move ?? {};
   const posting = sourcePostingUrlHref(sourcePostingUrl);
   const canton = /^[A-Z]{2}$/;
   if (typeof ownerId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(ownerId) || !posting
@@ -36,7 +36,13 @@ function validateMove(move) {
     previousSlugs: historicalSlugs.previousSlugs,
     previousSlugsByLocale: historicalSlugs.previousSlugsByLocale,
   };
-  return { ownerId, posting, fromCanton, toCanton, sources, historical };
+  if (compatibilitySource !== undefined) {
+    const exactMirror = pathsFor('it', historical.slug, { ...historical, canton: fromCanton })[1];
+    if (!exactMirror || exactMirror !== compatibilitySource) {
+      throw new Error(`Invalid canton relocation compatibility source for ${ownerId}`);
+    }
+  }
+  return { ownerId, posting, fromCanton, toCanton, sources, historical, compatibilitySource };
 }
 
 /** Derive exact old-root bridges from explicitly attested canton moves. */
@@ -47,7 +53,9 @@ export function planJobCantonRelocations({ moves, activeJobs, archivedJobs = [] 
   for (const move of validated) {
     if (seenOwners.has(move.ownerId)) throw new Error(`Duplicate canton relocation for ${move.ownerId}`);
     seenOwners.add(move.ownerId);
-    for (const { path } of move.sources) {
+    const sourcePaths = move.sources.map(({ path }) => path);
+    if (move.compatibilitySource) sourcePaths.push(move.compatibilitySource);
+    for (const path of sourcePaths) {
       if (seenSources.has(path)) throw new Error(`Duplicate canton relocation source: ${path}`);
       seenSources.add(path);
     }
@@ -56,7 +64,7 @@ export function planJobCantonRelocations({ moves, activeJobs, archivedJobs = [] 
   const result = { active: [], dormant: [], rejected: [] };
   const pending = [];
   const watched = new Set(seenSources);
-  for (const { ownerId, posting, fromCanton, toCanton, sources, historical } of validated) {
+  for (const { ownerId, posting, fromCanton, toCanton, sources, historical, compatibilitySource } of validated) {
     const matches = activeJobs.filter((job) => (
       ownerOf(job) === ownerId || sourcePostingUrlHref(job?.url) === posting
     ));
@@ -86,7 +94,9 @@ export function planJobCantonRelocations({ moves, activeJobs, archivedJobs = [] 
       result.rejected.push({ ownerId, reason: 'source_not_claimed_by_posting' });
       continue;
     }
-    const routes = sources.map(({ locale, path: source }) => {
+    const missingMirror = compatibilitySource && !claimsFor(owner, false).includes(compatibilitySource);
+    const requiredSources = missingMirror ? [...sources, { locale: 'it', path: compatibilitySource }] : sources;
+    const routes = requiredSources.map(({ locale, path: source }) => {
       const [target] = pathsFor(locale, activeJobPersistedSlugForLocale(owner, locale), owner);
       return { ownerId, locale, source, target };
     });

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "indexSha256": "18f1b7855e6d366bba7e9cb36d20ad7b121236bdc83ba8bbd51878fd91ac77f0",
-  "sitemapSha256": "0c56ade3dcbcfb0bf82c9514f08ee8e4f5a2d50da1acb606fc4dca6e9378e7ee",
+  "indexSha256": "3d7e194a34c882bfb588e4b37acfb5365cd99e926ba0d47e4e8b177aab802688",
+  "sitemapSha256": "4578da3a363bbd885989536befc4b113a7165a2ecd3389e3882a061557c2f140",
   "videos": [
     {
       "kind": "border",
@@ -283,6 +283,57 @@
       "socialImageSha256": "6e046d343144bb9b6a9f55d7762d0cfab2bad3ec1b50553c8be87e4188a2976d"
     },
     {
+      "kind": "border",
+      "slotDay": "2026-12-21",
+      "sourceUrl": "https://frontaliereticino.ch/traffico-dogane/ponte-tresa/oggi/",
+      "sourceLabel": "Attese in dogana",
+      "publishedAt": "2026-12-28T08:35:15.582Z",
+      "durationMs": 52166,
+      "width": 1080,
+      "height": 1920,
+      "sha256": "850052f87628e31fa1f1a19beecef77a525e6bf419c55e5e2616908a4a3d5d46",
+      "sources": {
+        "video": [
+          "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-12-21.mp4",
+          "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-12-21.mp4"
+        ],
+        "poster": [
+          "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-12-21-0.jpg",
+          "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-12-21-0.jpg"
+        ]
+      },
+      "sections": [
+        {
+          "text": "Quando conviene evitare la dogana di Ponte Tresa? Ecco gli orari da segnarsi."
+        },
+        {
+          "heading": "Ora di punta, giorni feriali",
+          "text": "Sulla mappa, in arancione i valichi con più coda."
+        },
+        {
+          "heading": "I 5 peggiori all'ora di punta",
+          "text": "Dal quinto al primo. Quinto: Chiasso Strada, alle 8, un minuto. Quarto: Gaggiolo, alle 18, 2 minuti. Terzo: Chiasso Brogeda, alle 15, 2 minuti. Secondo: Chiasso Centro, alle 16, 2 minuti. Primo: Ponte Tresa, alle 12, 6 minuti."
+        },
+        {
+          "heading": "Ponte Tresa",
+          "text": "Stesso valico, due orari. A Ponte Tresa, alle 12, si aspettano 6 minuti. Alle 15, invece, 3 minuti."
+        },
+        {
+          "heading": "Cosa fare",
+          "text": "Il consiglio. Evita le 12 a Ponte Tresa: alle 15 si aspettano 3 minuti. Prima di partire, guarda l'attesa in diretta."
+        }
+      ],
+      "slug": "quando-conviene-evitare-la-dogana-di-ponte-tresa-2026-12-21",
+      "title": "Quando conviene evitare la dogana di Ponte Tresa? (settimana del 21 dicembre 2026)",
+      "description": "L'ora peggiore ai valichi del Ticino dal 21 dicembre al 27 dicembre: Ponte Tresa alle 12, 6 minuti in media.",
+      "videoUrl": "https://cdn.frontaliereticino.ch/videos/web/quando-conviene-evitare-la-dogana-di-ponte-tresa-2026-12-21-850052f8.mp4",
+      "posterUrl": "https://cdn.frontaliereticino.ch/videos/web/quando-conviene-evitare-la-dogana-di-ponte-tresa-2026-12-21-850052f8.jpg",
+      "mediaSha256": "850052f87628e31fa1f1a19beecef77a525e6bf419c55e5e2616908a4a3d5d46",
+      "socialImageUrl": "https://cdn.frontaliereticino.ch/videos/web/quando-conviene-evitare-la-dogana-di-ponte-tresa-2026-12-21-850052f8-og.jpg",
+      "socialImageSha256": "850052f87628e31fa1f1a19beecef77a525e6bf419c55e5e2616908a4a3d5d46",
+      "pageSha256": "4a1fb14193f15d1c074ad8691ad6fe7d35c7a2e231c898b92d55cb93d4e51c80"
+    },
+    {
       "kind": "article",
       "slotDay": "2026-12-24",
       "sourceUrl": "https://frontaliereticino.ch/articoli-svizzera/aufenthaltsbewilligung-b-quellensteuer/",
@@ -335,7 +386,7 @@
       "mediaSha256": "93bc3bd41f3d88a43a3468cd95cdee483837a562461c61491159714f821b9b23",
       "socialImageUrl": "https://cdn.frontaliereticino.ch/videos/web/aufenthaltsbewilligung-b-e-quellensteuer-2026-tutto-2026-12-24-93bc3bd4-og.jpg",
       "socialImageSha256": "93bc3bd41f3d88a43a3468cd95cdee483837a562461c61491159714f821b9b23",
-      "pageSha256": "8dca84c62d4ccddba5d8a74fa7a2d0ee8629adac323ac4d34466894183324e1b"
+      "pageSha256": "715d88f16800e5840fd7da225c8db83e919f6de531bf5d631c52f6af2ffb1448"
     },
     {
       "kind": "article",
@@ -390,7 +441,7 @@
       "mediaSha256": "cb49d9d8e06f4261b612f9c0cb546b86ad055653605c18160886be9335057b97",
       "socialImageUrl": "https://cdn.frontaliereticino.ch/videos/web/afc-atti-sulla-cooperazione-fiscale-con-l-italia-2026-12-26-cb49d9d8-og.jpg",
       "socialImageSha256": "cb49d9d8e06f4261b612f9c0cb546b86ad055653605c18160886be9335057b97",
-      "pageSha256": "3d9353ad3fba78bc0efd53623076ee8e7f1dc8503e2debc9a407dc4faa46d511"
+      "pageSha256": "0003f318442329ce25511e7d7b97962f052a16cd160f7e6e78ee6dc6a6a46fbc"
     }
   ]
 }

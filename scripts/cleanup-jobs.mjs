@@ -32,7 +32,9 @@ import { compareExpiredAt } from './lib/compare-expired-at.mjs';
 import { decontaminateJobs } from './decontaminate-prev-slugs.mjs';
 import { intFromEnv } from './lib/int-from-env.mjs';
 import {
+  archiveRemovedJobsToSlice,
   collapseDuplicateRouteEntries,
+  medimeoRetirementArchiveInput,
   carryReplacedExpiredEntry,
   normalizeExpiredEntryTitles,
   normalizeExpiredAtEntries,
@@ -60,7 +62,7 @@ async function modelClosedHint() {
 import { buildStableJobIdentity } from './lib/job-identity.mjs';
 import { deduplicateJobsBySlug } from './lib/job-slug-dedup.mjs';
 import { runLocaleSlugRouteClaims } from './lib/locale-slug-route-claims.mjs';
-import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
+import { isHeldFromPublication, isWorkplaceVerificationHeld } from './lib/translation-publication-hold.mjs';
 import { dropHousekeepingDuplicatePostings } from './lib/housekeeping-duplicate-postings.mjs';
 import {
   clearCrossCrawlerDedupProofFile,
@@ -659,6 +661,7 @@ async function main() {
     console.log(`📦 Slice-only housekeeping: ${SLICE_FILE}`);
     const sliceRaw = fs.readFileSync(slicePath, 'utf8');
     const sliceData = JSON.parse(sliceRaw);
+    const crawlerKey = sliceData?.crawlerKey || path.basename(slicePath, '.json');
     const sliceJobs = Array.isArray(sliceData?.jobs) ? sliceData.jobs : (Array.isArray(sliceData) ? sliceData : []);
     if (sliceJobs.length === 0) {
       console.log('ℹ️  Slice is empty — skip housekeeping');
@@ -712,6 +715,7 @@ async function main() {
       const swissDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(now);
       const deadlineRemoved = [];
       let kept = hardenedJobs.filter((job) => {
+        if (isWorkplaceVerificationHeld(job)) return true;
         if (hasClosedLuganoCompetition(job, swissDate)) {
           deadlineRemoved.push({
             job,
@@ -745,12 +749,18 @@ async function main() {
         // `.id` only at data/jobs.json assembly time, so every job.id here is
         // `undefined` and a bare-id Map collapses all of them onto one key,
         // making lookups return an arbitrary sibling job's validation result.
-        const checks = await validateJobUrls(kept.map((j) => ({ id: resolveJobDiffKey(j), url: j.url })), { concurrency: MAX_CONCURRENCY, timeoutMs: TIMEOUT_MS, closedHint: await modelClosedHint() });
+        const checkable = kept.filter((job) => !isWorkplaceVerificationHeld(job)
+          || (medimeoRetirementArchiveInput(job, crawlerKey)
+            && kept.filter((row) => row.id === job.id || row.url === job.url).length === 1));
+        const checks = await validateJobUrls(checkable.map((job) => ({
+          id: resolveJobDiffKey(job), url: job.url,
+          ...(isWorkplaceVerificationHeld(job) ? { directHttpClosureOnly: true } : {}),
+        })), { concurrency: MAX_CONCURRENCY, timeoutMs: TIMEOUT_MS, closedHint: await modelClosedHint() });
         const checkById = new Map(checks.map((c) => [c.id, c]));
         const fallbackCandidates = kept
           .filter((job) => {
             const c = checkById.get(resolveJobDiffKey(job));
-            return c?.valid === false && job.applyUrl && job.applyUrl !== job.url;
+            return !isWorkplaceVerificationHeld(job) && c?.valid === false && job.applyUrl && job.applyUrl !== job.url;
           })
           .map((job) => ({ id: resolveJobDiffKey(job), url: job.applyUrl }));
         const fallbackById = fallbackCandidates.length > 0
@@ -779,7 +789,8 @@ async function main() {
         if (urlRemoved.length > 0) console.log(`🧹 Removed ${urlRemoved.length} invalid-URL jobs from slice.`);
       }
 
-      const slugDedup = deduplicateWithinSliceSlugs(kept);
+      const stillHeld = kept.filter(isWorkplaceVerificationHeld);
+      const slugDedup = deduplicateWithinSliceSlugs(kept.filter((job) => !isWorkplaceVerificationHeld(job)));
       const dedupLosers = slugDedup.archived.map((entry) => entry.loser);
       const dedupCollisions = slugDedup.archived.map((entry) => ({
         removedId: entry.loser.id,
@@ -801,7 +812,7 @@ async function main() {
       if (slugDedup.distinctCollisions.length > 0) {
         console.log(`🔀 Kept ${slugDedup.distinctPostingCount} distinct posting(s) with colliding slugs active under Italian town-specific routes.`);
       }
-      kept = slugDedup.jobs;
+      kept = [...slugDedup.jobs, ...stillHeld];
 
       // Archive removed jobs to per-crawler expired slice (not the shared file).
       // Combines URL/age-prune removals (`sliceRemoved`) with dedup losers
@@ -826,12 +837,14 @@ async function main() {
       }
       // Run even with no removals: the archive helper also repairs legacy
       // title/timestamp values already on disk during a clean crawler run.
-      const crawlerKey = sliceData?.crawlerKey || path.basename(slicePath, '.json');
+      const retiredWorkplaceHolds = urlRemoved.filter(({ job }) => isWorkplaceVerificationHeld(job)).map(({ job }) => job);
       const sliceArchived = archiveExpiredJobsPerCrawler(
-        archiveRefs,
+        archiveRefs.filter(({ id }) => !isWorkplaceVerificationHeld(archiveJobsById.get(id))),
         archiveJobsById,
         crawlerKey,
-      );
+      ) + (retiredWorkplaceHolds.length ? archiveRemovedJobsToSlice(retiredWorkplaceHolds, crawlerKey, {
+        dir: EXPIRED_SLICES_DIR, activeJobs: kept,
+      }) : 0);
       if (sliceArchived > 0) console.log(`📦 Archived ${sliceArchived} expired jobs → data/jobs/expired/by-crawler/${crawlerKey}.json`);
 
       // Write back to slice file (preserve envelope)

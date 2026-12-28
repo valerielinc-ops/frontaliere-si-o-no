@@ -5420,9 +5420,25 @@ async function processCompany(
     sourceFetchFailures: 0,
   };
   const seenCompanyFingerprints = new Set();
-  const adapter = getCompanyAdapter(company);
+  const baseAdapter = getCompanyAdapter(company);
+  const snapshot = runtimeOptions.verifiedDetailSnapshot;
+  const usesVerifiedSnapshot = snapshot?.companyKey && normalizeCompanyKey(company.key) === snapshot.companyKey;
+  const adapter = usesVerifiedSnapshot && baseAdapter ? {
+    ...baseAdapter,
+    authoritativeDetailSnapshot: true,
+    authoritativeLifecycleDomains: snapshot.lifecycleDomains,
+    skipDetailFetchUrls: snapshot.unchangedUrls,
+  } : baseAdapter;
   if (adapter && adapter.enabled === false) {
     return result;
+  }
+  if (usesVerifiedSnapshot) {
+    const domains = new Set(Array.isArray(snapshot.lifecycleDomains) ? snapshot.lifecycleDomains : []);
+    const seeds = adapter?.seedDetailUrls;
+    if (!seeds?.length || !domains.size || !Array.isArray(snapshot.unchangedUrls)
+      || !seeds.every((url) => domains.has(normalizeHost(hostOf(url))))) {
+      throw new Error(`Incomplete verified detail snapshot for ${company.key}`);
+    }
   }
   if (adapter?.authoritativeDetailSnapshot === true) {
     result.authoritativeLifecycleDomains = adapter.authoritativeLifecycleDomains;
@@ -5522,6 +5538,78 @@ async function processCompany(
     });
   };
 
+  const seedDetailUrlKey = (url) => canonicalizeJobUrl(url) || String(url || '').toLowerCase();
+  const acceptJsonLdDetail = (html, detailUrl, seedMeta, isSeedDetail, requireOnePosting = false) => {
+    const detailNodes = extractJobPostingNodes(extractJsonLdBlocks(html));
+    let jsonLdAccepted = false;
+    if (requireOnePosting && detailNodes.length !== 1) return false;
+    for (const node of detailNodes) {
+      const parsed = toJobFromJsonLd(node, company.name, detailUrl, {
+        seedMeta,
+        isSeedDetail,
+      });
+      if (parsed && !parsed.reason && parsed.job) {
+        // Migros pages embed JSON-LD with only the brief overview description.
+        // The full sections (tasks, skills, benefits) live in the SSR HTML.
+        // Enrich the job description with the structured HTML content when
+        // the page is from jobs.migros.ch and richer data is available.
+        if (/jobs\.migros\.ch/i.test(detailUrl)) {
+          const migrosData = extractMigrosStructuredData(html);
+          if (migrosData) {
+            if ((migrosData.description?.length || 0) > (parsed.job.description?.length || 0)) {
+              parsed.job.description = migrosData.description;
+            }
+            if (migrosData.requirements.length > (parsed.job.requirements?.length || 0)) {
+              parsed.job.requirements = migrosData.requirements;
+            }
+            parsed.job._migrosResponsibilities = migrosData.responsibilities;
+            parsed.job._migrosBenefits = migrosData.benefits;
+            parsed.job._migrosWorkPercentage = migrosData.workPercentage;
+            applyMigrosVisibleWorkplaceGeography(parsed.job, migrosData);
+          }
+        }
+        maybeAcceptCandidate(parsed.job, 'jsonld');
+        result.scrapedJobPages += 1;
+        jsonLdAccepted = true;
+      }
+    }
+    return jsonLdAccepted;
+  };
+
+  // An authoritative dedicated caller can supply every detail that needs to
+  // be parsed. It owns transport, including host-level rate-limit decisions.
+  if (usesVerifiedSnapshot) {
+    const seeds = adapter?.seedDetailUrls ?? [];
+    const unchanged = new Set(adapter?.skipDetailFetchUrls ?? []);
+    const cache = runtimeOptions.detailPageCache;
+    if (!(cache instanceof Map) || new Set(seeds).size !== seeds.length
+      || unchanged.size !== snapshot.unchangedUrls.length || cache.size + unchanged.size !== seeds.length) {
+      throw new Error(`Incomplete verified detail cache for ${company.key}`);
+    }
+    for (const url of seeds) {
+      const cached = cache.get(url);
+      if (unchanged.has(url)) {
+        if (cache.has(url)) throw new Error(`Conflicting verified detail proof for ${company.key}`);
+        continue;
+      }
+      if (!cached?.html || cached.responseUrl !== url) {
+        throw new Error(`Missing exact verified detail for ${company.key}`);
+      }
+    }
+    result.reusedDetailUrls = unchanged.size;
+    for (const url of seeds) {
+      if (unchanged.has(url)) continue;
+      const cached = cache.get(url);
+      const before = result.extractedJobs.length;
+      acceptJsonLdDetail(cached.html, url, getAdapterSeedMetaForUrl(adapter, url), true, true);
+      if (result.extractedJobs.length !== before + 1
+        || seedDetailUrlKey(result.extractedJobs[before].url) !== seedDetailUrlKey(url)) {
+        throw new Error(`Verified detail failed source admission for ${company.key}`);
+      }
+    }
+    return result;
+  }
+
   // Dedicated fast path for VF: rely on known Workday feed and skip generic discovery/sitemap scans.
   // This keeps the crawler stable and focused on real VF job detail pages.
   if (isVfCompany && enabledModes.has('workday')) {
@@ -5600,7 +5688,6 @@ async function processCompany(
   // identically; keep the raw Set for fetch/logging and add a canonical-key
   // index just for membership checks.
   const seedDetailUrlKeys = new Set();
-  const seedDetailUrlKey = (url) => canonicalizeJobUrl(url) || String(url || '').toLowerCase();
   const addSeedDetailUrl = (url) => {
     seedDetailUrls.add(url);
     seedDetailUrlKeys.add(seedDetailUrlKey(url));
@@ -5930,39 +6017,7 @@ async function processCompany(
         // extract it directly instead of relying on toJobFromHtmlFallback which may fail on
         // SPA shells with generic <title>/<h1> tags.
         if (signals.hasJsonLdJob) {
-          const detailNodes = extractJobPostingNodes(extractJsonLdBlocks(html));
-          let jsonLdAccepted = false;
-          for (const node of detailNodes) {
-            const parsed = toJobFromJsonLd(node, company.name, detailUrl, {
-              seedMeta,
-              isSeedDetail: isSeedDetailUrl(detailUrl),
-            });
-            if (parsed && !parsed.reason && parsed.job) {
-              // Migros pages embed JSON-LD with only the brief overview description.
-              // The full sections (tasks, skills, benefits) live in the SSR HTML.
-              // Enrich the job description with the structured HTML content when
-              // the page is from jobs.migros.ch and richer data is available.
-              if (/jobs\.migros\.ch/i.test(detailUrl)) {
-                const migrosData = extractMigrosStructuredData(html);
-                if (migrosData) {
-                  if ((migrosData.description?.length || 0) > (parsed.job.description?.length || 0)) {
-                    parsed.job.description = migrosData.description;
-                  }
-                  if (migrosData.requirements.length > (parsed.job.requirements?.length || 0)) {
-                    parsed.job.requirements = migrosData.requirements;
-                  }
-                  parsed.job._migrosResponsibilities = migrosData.responsibilities;
-                  parsed.job._migrosBenefits = migrosData.benefits;
-                  parsed.job._migrosWorkPercentage = migrosData.workPercentage;
-                  applyMigrosVisibleWorkplaceGeography(parsed.job, migrosData);
-                }
-              }
-              maybeAcceptCandidate(parsed.job, 'jsonld');
-              result.scrapedJobPages += 1;
-              jsonLdAccepted = true;
-            }
-          }
-          if (jsonLdAccepted) continue;
+          if (acceptJsonLdDetail(html, detailUrl, seedMeta, isSeedDetailUrl(detailUrl))) continue;
           // JSON-LD present but all nodes rejected (e.g. location filter) — skip HTML fallback.
           // Falling through to toJobFromHtmlFallback would produce the same rejection
           // (same page text, same isTicinoRelevant check) and inflate filteredOutCount.

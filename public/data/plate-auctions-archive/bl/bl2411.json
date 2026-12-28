@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "bl-1199",
+      "sourceKey": "BL",
+      "sourceRecordId": "1199",
+      "canton": "Basilea Campagna",
+      "platePrefix": "BL",
+      "plateNumber": "2411",
+      "normalizedPlate": "BL2411",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 1700,
+      "startingPriceChf": 920,
+      "bidCount": 16,
+      "minimumIncrementChf": 1,
+      "endsAt": "2026-12-27T19:00:00.000Z",
+      "closedAt": "2026-12-27T19:00:00.000Z",
+      "officialAuctionUrl": "https://eauktion.bl.ch/ecari-auction/ui/app/init",
+      "officialDetailUrl": "https://eauktion.bl.ch/ecari-auction/ui/app/details/app?id=1199",
+      "sourceFetchedAt": "2026-12-27T17:47:02.677Z",
+      "lastVerifiedAt": "2026-12-27T17:47:02.677Z",
+      "firstSeenAt": "2026-12-21T11:47:06.306Z",
+      "lastSeenAt": "2026-12-27T17:47:02.677Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "f304efabc28c"
+    }
+  ]
+}

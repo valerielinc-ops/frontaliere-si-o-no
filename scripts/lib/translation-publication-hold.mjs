@@ -149,8 +149,17 @@ export function isEmployerAttributionHeld(job) {
   return job?.employerAttributionHold === true;
 }
 
+export function isWorkplaceVerificationHeld(job) {
+  const hold = job?.workplaceVerificationHold;
+  return job?.companyKey === 'medimeo' && hold?.kind === 'medimeo-source-workplace-unresolved';
+}
+
+export function canPublishIgnoringTranslationHold(job) {
+  return !isEmployerAttributionHeld(job) && !isWorkplaceVerificationHeld(job);
+}
+
 export function isHeldFromPublication(job) {
-  return isEmployerAttributionHeld(job) || isHeldForTranslation(job);
+  return !canPublishIgnoringTranslationHold(job) || isHeldForTranslation(job);
 }
 
 function isHeldForTranslation(job) {

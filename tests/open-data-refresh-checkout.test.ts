@@ -52,6 +52,7 @@ const PUBLISHER_RUNTIME_FILES = [
   'scripts/lib/git-add-resolved.mjs',
   'scripts/lib/resolve-git-add-path.mjs',
   'scripts/lib/read-git-blob.mjs',
+  'scripts/lib/event-data-json.mjs',
   'scripts/lib/compat-path-safety.mjs',
   'scripts/lib/mid-plugins-flag.mjs',
   'scripts/ci/merge-open-data-refresh.mjs',

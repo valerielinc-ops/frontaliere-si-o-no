@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jysk",
-  "assembledAt": "2026-12-26T22:29:26.694Z",
-  "runId": "179831881829971980",
+  "assembledAt": "2026-12-27T22:15:31.151Z",
+  "runId": "179840527129973421",
   "jobs": [
     {
       "id": "company-mds7jz",
@@ -24,7 +24,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "titleByLocale": {
         "it": "Vicedirettoria (a) 80-100% nel ramo di Langnau i. E.",
         "en": "Deputy branch management (a) 80-100% in the branch of Langnau i. E.",
@@ -92,7 +92,7 @@
       "addressRegion": "BE",
       "streetAddress": "Langnau im Emmental",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:29:01.600Z",
+      "validThrough": "2027-03-23T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 70500,
       "salaryMax": 105500
@@ -118,7 +118,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-22T09:09:03.692Z",
       "titleByLocale": {
         "it": "Gestione del ramo aggiunto (a) 80-100 %",
@@ -183,7 +183,7 @@
       "addressRegion": "AG",
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:29:01.600Z",
+      "validThrough": "2027-03-22T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 62500,
       "salaryMax": 93500
@@ -209,7 +209,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-20T22:55:16.886Z",
       "titleByLocale": {
         "it": "Gestione del ramo aggiunto (a) 80% Regione di Thurgau",
@@ -275,7 +275,7 @@
       "addressRegion": "TG",
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-20T22:29:01.600Z",
+      "validThrough": "2027-03-20T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 46400,
       "salaryMax": 69200
@@ -301,7 +301,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-16T21:23:00.285Z",
       "slugByLocale": {
         "it": "addetta-addetto-alle-vendite-a-40-60-nella-filiale-di-wilderswil-jysk-wilderswil",
@@ -340,7 +340,7 @@
       "addressRegion": "BE",
       "streetAddress": "Wilderswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:29:01.600Z",
+      "validThrough": "2027-03-18T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "previousSlugs": [
@@ -389,7 +389,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-18T01:44:08.018Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con responsabilità del magazzino (a) 80-100 % presso la filiale di Wettingen",
@@ -449,7 +449,7 @@
       "addressRegion": "AG",
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:29:01.600Z",
+      "validThrough": "2027-03-17T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 62500,
@@ -476,7 +476,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 20% per supporto il sabato presso la filiale di Regensdorf",
@@ -537,7 +537,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:29:01.600Z",
+      "validThrough": "2027-03-16T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 15200,
@@ -564,7 +564,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 20-40% presso la filiale di Muri b Bern",
@@ -625,7 +625,7 @@
       "addressRegion": "BE",
       "streetAddress": "Muri bei Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:29:01.600Z",
+      "validThrough": "2027-03-16T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 28200,
@@ -652,7 +652,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 40-60% presso la filiale di Regensdorf",
@@ -713,7 +713,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:29:01.600Z",
+      "validThrough": "2027-03-15T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 45600,
@@ -740,7 +740,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Store Manager Apprendista (a) 80-100% per la Region Seeland",
@@ -797,7 +797,7 @@
       "addressRegion": "BE",
       "streetAddress": "Lyss",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:29:01.600Z",
+      "validThrough": "2027-03-14T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern",
       "salaryMin": 61000,
@@ -824,7 +824,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con responsabilità del magazzino (a) 40% presso la filiale di Schlieren",
@@ -884,7 +884,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-13T22:29:01.600Z",
+      "validThrough": "2027-03-13T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 30400,
@@ -911,7 +911,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-a-20-40-presso-la-filiale-heimberg-jysk-heimberg",
@@ -950,7 +950,7 @@
       "addressRegion": "BE",
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:01.600Z",
+      "validThrough": "2027-03-11T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "previousSlugs": [
@@ -1003,7 +1003,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Responsabile di negozio in formazione (tutti i generi) 80–100% per la regione di Thalwil e Wädenswil",
@@ -1061,7 +1061,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Thalwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:01.600Z",
+      "validThrough": "2027-03-11T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 5,
       "experienceLevel": "intern",
@@ -1091,7 +1091,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Vice-responsabile di filiale (a) 80-100% a Baden-Dättwil",
@@ -1153,7 +1153,7 @@
       "addressRegion": "AG",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:01.600Z",
+      "validThrough": "2027-03-11T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 5,
       "experienceLevel": "senior",
@@ -1183,7 +1183,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite, 40% – punto vendita di Baden Dättwil",
@@ -1244,7 +1244,7 @@
       "addressRegion": "AG",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:29:01.600Z",
+      "validThrough": "2027-03-11T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 25000,
@@ -1271,7 +1271,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Store Manager Apprendista (a) 80-100% per la Region Netstal/ Lachen",
@@ -1328,7 +1328,7 @@
       "addressRegion": "GL",
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:29:01.600Z",
+      "validThrough": "2027-03-10T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern",
       "salaryMin": 58000,
@@ -1355,7 +1355,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 40-60% presso la filiale di Kreuzlingen",
@@ -1416,7 +1416,7 @@
       "addressRegion": "TG",
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:29:01.600Z",
+      "validThrough": "2027-03-10T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 34800,
@@ -1443,7 +1443,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-08T21:23:35.779Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite 40% nella filiale di Glatt",
@@ -1504,7 +1504,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:29:01.600Z",
+      "validThrough": "2027-03-08T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 30400,
@@ -1531,7 +1531,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-08T21:23:35.779Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite 60% nel punto vendita di Glatt",
@@ -1592,7 +1592,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:29:01.600Z",
+      "validThrough": "2027-03-08T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 45600,
@@ -1619,7 +1619,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 30-50% - Vendita e magazzino Nuova apertura Shoppi Tivoli, Spreitenbach",
@@ -1676,7 +1676,7 @@
       "addressRegion": "AG",
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:29:01.600Z",
+      "validThrough": "2027-03-08T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 31300,
@@ -1703,7 +1703,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) con responsabilità di reparto 60-80% Nuova apertura Shoppi Tivoli, Spreitenbach",
@@ -1763,7 +1763,7 @@
       "addressRegion": "AG",
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:29:01.600Z",
+      "validThrough": "2027-03-08T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 50000,
@@ -1790,7 +1790,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-08T21:23:35.779Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite – Nuova apertura Glattzentrum 20-100%",
@@ -1851,7 +1851,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:29:01.600Z",
+      "validThrough": "2027-03-08T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 76000,
@@ -1878,7 +1878,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 20-30% (il sabato) Nuova apertura Shoppi Tivoli, Spreitenbach",
@@ -1939,7 +1939,7 @@
       "addressRegion": "AG",
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:29:01.600Z",
+      "validThrough": "2027-03-07T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 18800,
@@ -1966,7 +1966,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-16T23:42:40.879Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 40% Responsabile cassa (venerdì e sabato) Nuova apertura Shoppi Tivoli, Spreitenbach",
@@ -2027,7 +2027,7 @@
       "addressRegion": "AG",
       "streetAddress": "spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:29:01.600Z",
+      "validThrough": "2027-03-07T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 24800,
@@ -2054,7 +2054,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-07T21:32:07.897Z",
       "titleByLocale": {
         "it": "Store Manager Apprendista (a) 100% per la Region Limmattal/Aargau",
@@ -2118,7 +2118,7 @@
       "addressRegion": "AG",
       "streetAddress": "Limmattal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:29:01.600Z",
+      "validThrough": "2027-03-07T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern",
       "previousSlugCantonByLocale": {
@@ -2160,7 +2160,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-23T14:06:50.293Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con responsabilità di magazzino (a) 60% nella filiale di Langenthal",
@@ -2224,7 +2224,7 @@
       "addressRegion": "BE",
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:29:01.600Z",
+      "validThrough": "2027-03-04T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 42300,
       "salaryMax": 63300
@@ -2250,7 +2250,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-04T09:27:53.233Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con responsabilità di magazzino (a) 80% presso la filiale di Oftringen",
@@ -2310,7 +2310,7 @@
       "addressRegion": "AG",
       "streetAddress": "Oftringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:29:01.600Z",
+      "validThrough": "2027-03-04T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 50000,
@@ -2337,7 +2337,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-03T21:30:32.310Z",
       "titleByLocale": {
         "it": "Trainee Store Manager (a) al 100% per la regione della Turgovia",
@@ -2394,7 +2394,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:29:01.600Z",
+      "validThrough": "2027-03-03T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern",
       "salaryMin": 66000,
@@ -2421,7 +2421,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-02T15:03:29.404Z",
       "titleByLocale": {
         "it": "Venditore/venditrice con responsabilità di magazzino (a) 100% presso la filiale di Seewen SZ",
@@ -2481,7 +2481,7 @@
       "addressRegion": "SZ",
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:29:01.600Z",
+      "validThrough": "2027-03-02T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 72000,
@@ -2508,7 +2508,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-02T15:03:29.404Z",
       "slugByLocale": {
         "it": "gestione-di-ramo-aggiunto-a-80-100-nella-filiale-schattdorf-jysk-schattdorf",
@@ -2547,7 +2547,7 @@
       "addressRegion": "UR",
       "streetAddress": "Schattdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:29:01.600Z",
+      "validThrough": "2027-03-01T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "previousSlugs": [
@@ -2608,7 +2608,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-02T15:03:29.404Z",
       "titleByLocale": {
         "it": "Seller (a) 20% nella filiale Baden Dättwil (sabato)",
@@ -2656,7 +2656,7 @@
       "addressRegion": "AG",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:29:01.600Z",
+      "validThrough": "2027-03-01T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "retranslationAttempts": 1,
@@ -2684,7 +2684,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-02T15:03:29.404Z",
       "titleByLocale": {
         "it": "Venditore (a) 50% della succursale della società (ST.MORITZ)",
@@ -2751,7 +2751,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:29:01.600Z",
+      "validThrough": "2027-02-28T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 5,
       "experienceLevel": "junior",
@@ -2781,7 +2781,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-02T15:03:29.404Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 60% presso la filiale di Reinach AG",
@@ -2842,7 +2842,7 @@
       "addressRegion": "BL",
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:29:01.600Z",
+      "validThrough": "2027-02-28T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 37500,
@@ -2869,7 +2869,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-08-14T21:39:43.868Z",
       "slugByLocale": {
         "it": "gestione-del-ramo-aggiunto-a-80-100-nel-ramo-chur-jysk-chur",
@@ -2908,7 +2908,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:29:01.600Z",
+      "validThrough": "2027-02-25T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior",
       "previousSlugs": [
@@ -2969,7 +2969,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-26T21:25:10.676Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) al 50% presso la filiale di Zwingen",
@@ -3030,7 +3030,7 @@
       "addressRegion": "BL",
       "streetAddress": "Zwingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:29:01.600Z",
+      "validThrough": "2027-02-24T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-50-der-filiale-zwingen",
       "experienceLevel": "junior",
@@ -3058,7 +3058,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-03T21:30:32.310Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 40% presso la filiale Sursee",
@@ -3083,24 +3083,40 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee",
-          "verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-l37t7x"
+          "verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-l37t7x",
+          "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee",
+          "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1",
+          "jchde-addetto-a-alle-vendite-a-al-40-presso-la-filiale-di-sursee-jysk-sursee"
         ],
         "en": [
           "verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-l37t7x",
-          "addetto-a-alle-vendite-a-40-presso-la-filiale-sursee-jysk-sursee"
+          "addetto-a-alle-vendite-a-40-presso-la-filiale-sursee-jysk-sursee",
+          "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1",
+          "jchde-addetto-a-alle-vendite-a-al-40-presso-la-filiale-di-sursee-jysk-sursee",
+          "jchde-salesperson-a-40-at-the-sursee-branch-jysk-sursee-dflku1"
         ],
         "de": [
-          "addetto-a-alle-vendite-a-40-presso-la-filiale-sursee-jysk-sursee"
+          "addetto-a-alle-vendite-a-40-presso-la-filiale-sursee-jysk-sursee",
+          "jchde-addetto-a-alle-vendite-a-al-40-presso-la-filiale-di-sursee-jysk-sursee",
+          "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1"
         ],
         "fr": [
           "verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-l37t7x",
-          "addetto-a-alle-vendite-a-40-presso-la-filiale-sursee-jysk-sursee"
+          "addetto-a-alle-vendite-a-40-presso-la-filiale-sursee-jysk-sursee",
+          "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1",
+          "jchde-addetto-a-alle-vendite-a-al-40-presso-la-filiale-di-sursee-jysk-sursee",
+          "jchde-vendeur-euse-a-40-dans-la-filiale-de-sursee-jysk-sursee-dflku1"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee",
         "verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-l37t7x",
-        "addetto-a-alle-vendite-a-40-presso-la-filiale-sursee-jysk-sursee"
+        "addetto-a-alle-vendite-a-40-presso-la-filiale-sursee-jysk-sursee",
+        "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee",
+        "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1",
+        "jchde-addetto-a-alle-vendite-a-al-40-presso-la-filiale-di-sursee-jysk-sursee",
+        "jchde-salesperson-a-40-at-the-sursee-branch-jysk-sursee-dflku1",
+        "jchde-vendeur-euse-a-40-dans-la-filiale-de-sursee-jysk-sursee-dflku1"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -3119,7 +3135,7 @@
       "addressRegion": "LU",
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:29:01.600Z",
+      "validThrough": "2027-02-24T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 28800,
@@ -3146,7 +3162,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-03T21:30:32.310Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 40-50% presso la filiale Sirnach",
@@ -3171,24 +3187,40 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach",
-          "verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-qhqyvo"
+          "verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-qhqyvo",
+          "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach",
+          "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0",
+          "jchde-addetta-o-alle-vendite-a-40-50-nella-filiale-sirnach-jysk-sirnach"
         ],
         "en": [
           "verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-qhqyvo",
-          "addetto-a-alle-vendite-a-40-50-presso-la-filiale-sirnach-jysk-sirnach"
+          "addetto-a-alle-vendite-a-40-50-presso-la-filiale-sirnach-jysk-sirnach",
+          "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0",
+          "jchde-addetta-o-alle-vendite-a-40-50-nella-filiale-sirnach-jysk-sirnach",
+          "jchde-sales-assistant-a-40-50-at-the-sirnach-branch-jysk-sirnach-enkum0"
         ],
         "de": [
-          "addetto-a-alle-vendite-a-40-50-presso-la-filiale-sirnach-jysk-sirnach"
+          "addetto-a-alle-vendite-a-40-50-presso-la-filiale-sirnach-jysk-sirnach",
+          "jchde-addetta-o-alle-vendite-a-40-50-nella-filiale-sirnach-jysk-sirnach",
+          "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0"
         ],
         "fr": [
           "verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-qhqyvo",
-          "addetto-a-alle-vendite-a-40-50-presso-la-filiale-sirnach-jysk-sirnach"
+          "addetto-a-alle-vendite-a-40-50-presso-la-filiale-sirnach-jysk-sirnach",
+          "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0",
+          "jchde-addetta-o-alle-vendite-a-40-50-nella-filiale-sirnach-jysk-sirnach",
+          "jchde-vendeur-euse-a-40-50-dans-la-filiale-sirnach-jysk-sirnach-enkum0"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach",
         "verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-qhqyvo",
-        "addetto-a-alle-vendite-a-40-50-presso-la-filiale-sirnach-jysk-sirnach"
+        "addetto-a-alle-vendite-a-40-50-presso-la-filiale-sirnach-jysk-sirnach",
+        "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach",
+        "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0",
+        "jchde-addetta-o-alle-vendite-a-40-50-nella-filiale-sirnach-jysk-sirnach",
+        "jchde-sales-assistant-a-40-50-at-the-sirnach-branch-jysk-sirnach-enkum0",
+        "jchde-vendeur-euse-a-40-50-dans-la-filiale-sirnach-jysk-sirnach-enkum0"
       ],
       "salarySource": "estimated",
       "baseSalary": {
@@ -3207,7 +3239,7 @@
       "addressRegion": "TG",
       "streetAddress": "Sirnach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:29:01.600Z",
+      "validThrough": "2027-02-23T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "salaryMin": 29000,
@@ -3234,7 +3266,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "titleByLocale": {
         "it": "Venditore con sconto del 30% il sabato al negozio Wetzikon",
         "en": "Salesperson 30% off Saturdays at the Wetzikon store",
@@ -3294,7 +3326,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:29:01.600Z",
+      "validThrough": "2027-02-21T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-30-samstags-der-filiale-wetzikon",
       "firstSeenAt": "2026-11-27T09:27:28.284Z",
@@ -3323,7 +3355,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "slugByLocale": {
         "it": "store-manager-apprendista-a-100-per-la-region-basel-jysk-zwingen-c8crid",
         "en": "store-manager-trainee-a-100-fur-die-region-basel-jysk-zwingen-c8crid",
@@ -3361,7 +3393,7 @@
       "addressRegion": "BL",
       "streetAddress": "Zwingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:29:01.600Z",
+      "validThrough": "2027-02-21T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/store-manager-trainee-100-fuer-die-region-basel",
       "firstSeenAt": "2026-11-27T09:27:28.284Z",
@@ -3408,7 +3440,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-23T21:24:41.166Z",
       "previousSlugsByLocale": {
         "it": [
@@ -3474,7 +3506,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:29:01.600Z",
+      "validThrough": "2027-02-21T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 5,
       "experienceLevel": "intern",
@@ -3504,7 +3536,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-20T22:04:22.407Z",
       "titleByLocale": {
         "it": "Responsabile di filiale (a) 80-100% nella regione SG / AR",
@@ -3565,7 +3597,7 @@
       "addressRegion": "AR",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:29:01.600Z",
+      "validThrough": "2027-02-18T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/filialleiterin-80-100-der-region-sg-ar",
       "experienceLevel": "senior",
@@ -3593,7 +3625,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-19T09:34:06.393Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con funzione aggiuntiva di magazzino (a) 60 - 80% presso la filiale di Coira",
@@ -3653,7 +3685,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:29:01.600Z",
+      "validThrough": "2027-02-17T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-mit-lagerzusatzfunktion-60-80-der-filiale-chur",
       "experienceLevel": "junior",
@@ -3681,7 +3713,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-18T21:19:03.270Z",
       "titleByLocale": {
         "it": "Gestione del ramo aggiunto (a) 80% nel ramo Reinach",
@@ -3742,7 +3774,7 @@
       "addressRegion": "BL",
       "streetAddress": "Reinach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:29:01.600Z",
+      "validThrough": "2027-02-16T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/stellvertretende-filialleitung-80-der-filiale-reinach",
       "experienceLevel": "senior",
@@ -3770,7 +3802,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-18T21:19:03.270Z",
       "titleByLocale": {
         "it": "Venditore/trice (a) 60-80% presso la filiale di Davos",
@@ -3831,7 +3863,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos Platz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:29:01.600Z",
+      "validThrough": "2027-02-16T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-60-80-der-filiale-davos",
       "experienceLevel": "junior",
@@ -3859,7 +3891,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-17T09:26:02.901Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) presso la filiale di Chur",
@@ -3920,7 +3952,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:29:01.600Z",
+      "validThrough": "2027-02-15T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-80-der-filiale-chur",
       "experienceLevel": "junior",
@@ -3948,7 +3980,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "slugByLocale": {
         "it": "venditore-in-a-20-nella-filiale-di-basilea-jysk-pratteln",
         "en": "seller-in-a-20-in-the-basel-branch-jysk-pratteln",
@@ -3986,7 +4018,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:29:01.600Z",
+      "validThrough": "2027-02-14T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "it": [
@@ -4052,7 +4084,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "slugByLocale": {
         "it": "venditore-a-40-60-nel-ramo-schattdorf-jysk-schattdorf",
@@ -4118,7 +4150,7 @@
       "addressRegion": "UR",
       "streetAddress": "Schattdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:29:01.600Z",
+      "validThrough": "2027-02-09T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-40-60-der-filiale-schattdorf",
       "experienceLevel": "junior",
@@ -4146,7 +4178,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-09-11T13:37:28.541Z",
       "slugByLocale": {
         "it": "gestione-del-ramo-aggiunto-a-80-100-nel-ramo-heimberg-jysk-heimberg",
@@ -4185,7 +4217,7 @@
       "addressRegion": "BE",
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T22:29:01.600Z",
+      "validThrough": "2027-02-05T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/stellvertretende-filialleitung-80-100-der-filiale-heimberg",
       "experienceLevel": "senior",
@@ -4227,7 +4259,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "titleByLocale": {
         "it": "Gestione del ramo aggiunto 80-100% nella regione di Zurigo",
@@ -4292,7 +4324,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:29:01.600Z",
+      "validThrough": "2027-02-04T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/stellvertretende-filialleitung-80-100-der-region-zuerich",
       "experienceLevel": "senior",
@@ -4320,7 +4352,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-a-60-presso-la-filiale-hinwil-jysk-hinwil",
@@ -4359,7 +4391,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:29:01.600Z",
+      "validThrough": "2027-02-03T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "it": [
@@ -4426,7 +4458,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-20T09:33:40.054Z",
       "titleByLocale": {
         "it": "Venditore (a) 50% nella filiale di Schaffhausen",
@@ -4487,7 +4519,7 @@
       "addressRegion": "SH",
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:29:01.600Z",
+      "validThrough": "2027-01-31T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-50-der-filiale-schaffhausen",
       "experienceLevel": "junior",
@@ -4515,7 +4547,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite (a) 40-60% nella filiale di Wettingen",
@@ -4580,7 +4612,7 @@
       "addressRegion": "AG",
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:29:01.600Z",
+      "validThrough": "2027-01-31T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-40-60-der-filiale-wettingen",
       "experienceLevel": "junior",
@@ -4608,7 +4640,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "titleByLocale": {
         "it": "Addetto/a alle vendite con responsabilità di magazzino (a) 40-60% presso la filiale di Seewen",
@@ -4679,7 +4711,7 @@
       "addressRegion": "SZ",
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "previousSlugCantonByLocale": {
         "it": {
@@ -4722,7 +4754,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "titleByLocale": {
         "it": "Addetto/a al disimballaggio (a) 40% nella filiale di Seewen",
@@ -4787,7 +4819,7 @@
       "addressRegion": "SZ",
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-auspackhilfe-40-der-filiale-seewen",
       "experienceLevel": "junior",
@@ -4815,7 +4847,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-10T12:19:52.077Z",
       "slugByLocale": {
         "it": "venditore-a-60-nel-ramo-stans-jysk-stans",
@@ -4878,7 +4910,7 @@
       "addressRegion": "NW",
       "streetAddress": "Stans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-60-der-filiale-stans",
       "experienceLevel": "junior",
@@ -4906,7 +4938,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-09-04T23:01:25.650Z",
       "slugByLocale": {
         "it": "venditore-in-a-40-nel-ramo-dell-aia-jysk-sennwald",
@@ -4969,7 +5001,7 @@
       "addressRegion": "SG",
       "streetAddress": "Sennwald",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-40-der-filiale-haag",
       "experienceLevel": "junior",
@@ -4997,7 +5029,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "titleByLocale": {
         "it": "Venditore/trice (a) 60-80%% presso la filiale di Wangs (Sargans)",
@@ -5062,7 +5094,7 @@
       "addressRegion": "SG",
       "streetAddress": "Vilters-Wangs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-60-80-der-filiale-wangs-sargans",
       "experienceLevel": "junior",
@@ -5090,7 +5122,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-11-15T03:06:57.552Z",
       "titleByLocale": {
         "it": "Venditore/trice con responsabilità del magazzino (a) 60-80% presso la filiale di Sirnach",
@@ -5150,7 +5182,7 @@
       "addressRegion": "TG",
       "streetAddress": "Sirnach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/verkaeuferin-mit-lagerverantwortung-60-80-der-filiale-sirnach",
       "experienceLevel": "junior",
@@ -5178,7 +5210,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-22T22:27:45.850Z",
       "slugByLocale": {
         "it": "venditore-in-a-50-nel-ramo-dietlikon-jysk-dietlikon",
@@ -5281,7 +5313,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 38000,
       "salaryMax": 56800
@@ -5307,7 +5339,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-25T22:37:46.146Z",
       "titleByLocale": {
         "it": "Commesso/a 50% nella filiale Dietlikon",
@@ -5376,7 +5408,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 38000,
       "salaryMax": 56800
@@ -5402,7 +5434,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-25T22:37:46.146Z",
       "titleByLocale": {
         "it": "Commesso/a 50% nella regione di Zurigo",
@@ -5471,7 +5503,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 38000,
       "salaryMax": 56800
@@ -5497,7 +5529,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-12-25T22:37:46.146Z",
       "titleByLocale": {
         "it": "Apprendista Impiegato/a del commercio al dettaglio CFC (a) – Neueröffnung Shoppi Tivoli Spreitenbach",
@@ -5558,7 +5590,7 @@
       "addressRegion": "AG",
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -5584,7 +5616,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-09-01T10:36:30.824Z",
       "slugByLocale": {
         "it": "store-manager-apprendista-a-80-100-per-la-region-baden-jysk-baden-dyd3i9",
@@ -5625,7 +5657,7 @@
       "addressRegion": "AG",
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 1,
       "previousSlugs": [
@@ -5666,7 +5698,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-08-14T21:39:43.868Z",
       "slugByLocale": {
         "it": "store-manager-apprendista-a-80-100-per-la-filiale-herisau-jysk-herisau-21et7w",
@@ -5729,7 +5761,7 @@
       "addressRegion": "AR",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 58000,
       "salaryMax": 87000
@@ -5755,7 +5787,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-chur-jysk-chur-1m6bpf",
@@ -5818,7 +5850,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -5844,7 +5876,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-schlieren-jysk-schlieren-cfmcfk",
@@ -5907,7 +5939,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -5933,7 +5965,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-thalwil-jysk-thalwil-hymfsw",
@@ -5996,7 +6028,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Thalwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -6022,7 +6054,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-wettingen-jysk-wettingen-yjcd42",
@@ -6085,7 +6117,7 @@
       "addressRegion": "AG",
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -6111,7 +6143,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-bachenbulach-jysk-bachenbulach-bw4i0s",
@@ -6174,7 +6206,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Bachenbülach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -6200,7 +6232,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-cham-jysk-cham-1m6c6s",
@@ -6263,7 +6295,7 @@
       "addressRegion": "ZG",
       "streetAddress": "Cham",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -6289,7 +6321,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-herisau-jysk-herisau-hu3y8o",
@@ -6352,7 +6384,7 @@
       "addressRegion": "AR",
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -6378,7 +6410,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-seewen-schwyz-jysk-schwyz-li8sp1",
@@ -6441,7 +6473,7 @@
       "addressRegion": "SZ",
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -6467,7 +6499,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "titleByLocale": {
         "it": "Apprendista impiegata/o del commercio al dettaglio AFC (a) presso la filiale di Wetzikon",
@@ -6528,7 +6560,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -6554,7 +6586,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-30T22:22:51.016Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-winterthur-jysk-winterthur-50j6nj",
@@ -6617,7 +6649,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -6643,7 +6675,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "firstSeenAt": "2026-07-06T22:30:32.370Z",
       "slugByLocale": {
         "it": "apprendista-impiegato-a-del-commercio-al-dettaglio-cfc-a-in-der-filiale-schattdorf-jysk-schattdorf-qrsmyr",
@@ -6727,7 +6759,7 @@
       "addressRegion": "UR",
       "streetAddress": "Schattdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 10000,
       "salaryMax": 18200
@@ -6753,7 +6785,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "jysk",
       "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-26T22:29:01.600Z",
+      "crawledAt": "2026-12-27T22:15:14.338Z",
       "slugByLocale": {
         "it": "venditore-in-a-20-nel-ramo-dietlikon-jysk-dietlikon",
         "en": "seller-in-a-20-in-the-dietlikon-branch-jysk-dietlikon",
@@ -6836,7 +6868,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:29:01.600Z",
+      "validThrough": "2027-01-26T22:15:14.338Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 15200,
       "salaryMax": 22700
@@ -7253,172 +7285,6 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 61000,
       "salaryMax": 91000,
-      "experienceLevel": "junior"
-    },
-    {
-      "id": "company-dflku1",
-      "slug": "jchde-addetto-a-alle-vendite-a-al-40-presso-la-filiale-di-sursee-jysk-sursee",
-      "company": "JYSK",
-      "title": "JCHDE_Verkäufer/in (a) 40% in der Filiale Sursee",
-      "location": "Sursee",
-      "canton": "LU",
-      "category": "admin",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "Begeisterst du dich für den Verkauf und möchtest mit deinem Team den besten Kundenservice bieten? Dann könntest du die Verkäuferin oder der Verkäufer sein, die/den wir suchen! 🙋\nWAS WIR DIR BIETEN\n\nDu erhältst die Chance, einem Detailhandelsunternehmen beizutreten, das als Arbeitgeberin die erste Wahl der Kandidatinnen und Kandidaten sein möchte. Als JYSK-Botschafter/in bekommst du folgende Vorteile:\n\n- Entwicklungsmöglichkeiten durch exzellente Ausbildung und Mentoring\n\n- Interne Wettbewerbe zwischen den Filialen mit attraktiven Preisen wie Geldbeträge oder Gutscheine\n\n- Überdurchschnittlicher Umsatzbonus für das gesamte Team\n\n- 20% Rabatt bei JYSK und anderen Unternehmen der Lars Larsen Gruppe\n\n- Top Pensionskassenleistungen\n\n- 5 Wochen Ferien, welche sich alle 5 Dienstjahre erhöhen\n\n- Weitere Vorteile wie z.B. eine überdurchschnittliche Unfallzusatzversicherung, verschiedene Aktivitäten (Jahresfeier, Teamevents) und tolle Jubiläumsgeschenke\nWORUM ES IN DEINEM NÄCHSTEN JOB GEHEN WIRD\n\n- Du bist verantwortlich für den Verkauf in der Filiale und bietest unseren Kundinnen und Kunden einen Top-Service\n\n- Du stellst sicher, dass die Filiale sauber und gut mit unseren Produkten aufgefüllt ist\n\n- Du hilfst beim Empfangen und Einlagern der Waren\n\n- Du übernimmst Verantwortung für einen eigenen Bereich (z.B. Matratzen, Möbel), und führst diesen selbständig\nLerne hier eine unserer Verkäuferinnen kennen und erfahre, wie wir als Arbeitgeberin dastehen.\nWAS DU MITBRINGEN SOLLTEST\n\n- Du bist kontaktfreudig, ergreifst Initiativen und bietest unseren Kundinnen und Kunden das beste Einkaufserlebnis\n\n- Du hast eine ansteckende Begeisterung und geniesst das Gespräch mit Kundinnen und Kunden\n\n- Du hast eine Teamplayer-Mentalität\n\n- Du fühlst dich in einem dynamischen Arbeitsumfeld im ständigen Wandel bestens aufgehoben\n\n- Du magst körperliche Arbeit, hast eine Hands-On Mentalität und gehst mit gutem Beispiel voran\n\n- Du bist flexibel und bereit auch an Samstagen zu arbeiten\nBEWIRB DICH NOCH HEUTE!",
-      "requirements": [],
-      "featured": false,
-      "datePosted": "2026-11-26T10:27:47+01:00",
-      "postedDate": "2026-11-26T10:27:47+01:00",
-      "postingDateSource": "reported",
-      "url": "https://jobs.de.jysk.ch/offene-stellen/jchdeverkaeuferin-40-der-filiale-sursee",
-      "applyUrl": "https://jobs.de.jysk.ch/offene-stellen/jchdeverkaeuferin-40-der-filiale-sursee",
-      "source": "Company Careers Crawler",
-      "companyKey": "jysk",
-      "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-02T15:03:29.404Z",
-      "firstSeenAt": "2026-11-26T21:25:10.676Z",
-      "titleByLocale": {
-        "it": "JCHDE_Addetto/a alle vendite (a) al 40% presso la filiale di Sursee",
-        "en": "JCHDE_Salesperson (a) 40% at the Sursee branch",
-        "de": "JCHDE_Verkäufer/in (a) 40% in der Filiale Sursee",
-        "fr": "JCHDE_Vendeur/euse (a) à 40 % dans la filiale de Sursee"
-      },
-      "descriptionByLocale": {
-        "it": "Sei appassionato di vendita e vuoi offrire il miglior servizio clienti con il tuo team? Allora potresti essere il venditore che stiamo cercando!\nCosa ti offriamo\n\nAvrai la possibilità di aderire a una società di vendita al dettaglio che vuole essere la prima scelta di candidati come datore di lavoro. Come Ambasciatore JYSK ottieni i seguenti vantaggi:\n\n- Opportunità di sviluppo attraverso un'eccellente formazione e mentoring\n\n- Competizioni interne tra le filiali con prezzi attraenti come importi di denaro o buoni\n\n- Bonus di vendita superiore alla media per l'intero team\n\n- 20% di sconto su JYSK e altre società del Gruppo Lars Larsen\n\n- Servizi pensionistici\n\n- 5 settimane di vacanza, che aumenta ogni 5 anni di servizio\n\n- Ulteriori vantaggi come un'assicurazione infortuni sopra la media, varie attività (anniversario, eventi di squadra) e grandi regali di anniversario\nPerché andrà nel tuo prossimo lavoro\n\n- Sei responsabile per la vendita nel negozio e offrire ai nostri clienti un servizio top\n\n- Assicurati che il negozio sia pulito e ben riempito con i nostri prodotti\n\n- Aiuta a ricevere e memorizzare le merci\n\n- Si assume la responsabilità per la propria area (ad esempio materassi, mobili), e gestire in modo indipendente\nVieni a conoscere una delle nostre donne qui e scopri come siamo datore di lavoro.\nCosa dovresti portare con te\n\n- Sei socievole, prendi iniziative e offri ai nostri clienti la migliore esperienza di shopping\n\n- Hai un entusiasmo contagioso e goditi la conversazione con i clienti\n\n- Hai una mentalità da giocatore di squadra\n\n- Ti senti in un ambiente di lavoro dinamico in costante cambiamento\n\n- Ti piace il lavoro fisico, avere una mentalità hands-on e guidare per esempio\n\n- Sei flessibile e pronto a lavorare il sabato\nDatti da fare oggi.",
-        "en": "Are you passionate about selling and want to offer the best customer service with your team? Then you could be the seller we are looking for! 🙋\nWhat we offer you\n\nYou will get the chance to join a retail company that wants to be the first choice of candidates as an employer. As a JYSK Ambassador you get the following advantages:\n\n- Development opportunities through excellent training and mentoring\n\n- Internal competitions between the branches with attractive prices such as amounts of money or vouchers\n\n- Above-average sales bonus for the entire team\n\n- 20% discount at JYSK and other Lars Larsen Group companies\n\n- Top pension funds services\n\n- 5 weeks of vacation, which increases every 5 years of service\n\n- Further advantages such as an above-average accident insurance, various activities (anniversary, team events) and great anniversary gifts\nWhy It Will Go In Your Next Job\n\n- You are responsible for the sale in the store and offer our customers a top service\n\n- You make sure the store is clean and well filled with our products\n\n- You help to receive and store the goods\n\n- You take responsibility for your own area (e.g. mattresses, furniture), and manage it independently\nGet to know one of our saleswomen here and find out how we stand as an employer.\nWhat you should bring with you\n\n- You are sociable, take initiatives and offer our customers the best shopping experience\n\n- You have a contagious enthusiasm and enjoy the conversation with customers\n\n- You have a team player mentality\n\n- You feel in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mentality and lead by example\n\n- You are flexible and ready to work on Saturdays\nGive yourself today.",
-        "de": "Begeisterst du dich für den Verkauf und möchtest mit deinem Team den besten Kundenservice bieten? Dann könntest du die Verkäuferin oder der Verkäufer sein, die/den wir suchen! 🙋\nWAS WIR DIR BIETEN\n\nDu erhältst die Chance, einem Detailhandelsunternehmen beizutreten, das als Arbeitgeberin die erste Wahl der Kandidatinnen und Kandidaten sein möchte. Als JYSK-Botschafter/in bekommst du folgende Vorteile:\n\n- Entwicklungsmöglichkeiten durch exzellente Ausbildung und Mentoring\n\n- Interne Wettbewerbe zwischen den Filialen mit attraktiven Preisen wie Geldbeträge oder Gutscheine\n\n- Überdurchschnittlicher Umsatzbonus für das gesamte Team\n\n- 20% Rabatt bei JYSK und anderen Unternehmen der Lars Larsen Gruppe\n\n- Top Pensionskassenleistungen\n\n- 5 Wochen Ferien, welche sich alle 5 Dienstjahre erhöhen\n\n- Weitere Vorteile wie z.B. eine überdurchschnittliche Unfallzusatzversicherung, verschiedene Aktivitäten (Jahresfeier, Teamevents) und tolle Jubiläumsgeschenke\nWORUM ES IN DEINEM NÄCHSTEN JOB GEHEN WIRD\n\n- Du bist verantwortlich für den Verkauf in der Filiale und bietest unseren Kundinnen und Kunden einen Top-Service\n\n- Du stellst sicher, dass die Filiale sauber und gut mit unseren Produkten aufgefüllt ist\n\n- Du hilfst beim Empfangen und Einlagern der Waren\n\n- Du übernimmst Verantwortung für einen eigenen Bereich (z.B. Matratzen, Möbel), und führst diesen selbständig\nLerne hier eine unserer Verkäuferinnen kennen und erfahre, wie wir als Arbeitgeberin dastehen.\nWAS DU MITBRINGEN SOLLTEST\n\n- Du bist kontaktfreudig, ergreifst Initiativen und bietest unseren Kundinnen und Kunden das beste Einkaufserlebnis\n\n- Du hast eine ansteckende Begeisterung und geniesst das Gespräch mit Kundinnen und Kunden\n\n- Du hast eine Teamplayer-Mentalität\n\n- Du fühlst dich in einem dynamischen Arbeitsumfeld im ständigen Wandel bestens aufgehoben\n\n- Du magst körperliche Arbeit, hast eine Hands-On Mentalität und gehst mit gutem Beispiel voran\n\n- Du bist flexibel und bereit auch an Samstagen zu arbeiten\nBEWIRB DICH NOCH HEUTE!",
-        "fr": "Êtes-vous passionné par la vente et voulez-vous offrir le meilleur service à la clientèle avec votre équipe? Alors vous pourriez être le vendeur que nous recherchons !\nCe que nous vous offrons\n\nVous aurez la chance de rejoindre une entreprise de détail qui veut être le premier choix de candidats en tant qu'employeur. En tant qu'ambassadeur JYSK, vous bénéficiez des avantages suivants :\n\n- Possibilités de développement grâce à une excellente formation et à un excellent encadrement\n\n- Concours internes entre les branches avec des prix attractifs tels que des montants d'argent ou des bons\n\n- Prime de vente supérieure à la moyenne pour toute l'équipe\n\n- 20% de réduction chez JYSK et d'autres sociétés du groupe Lars Larsen\n\n- Les principaux services des fonds de pension\n\n- 5 semaines de vacances, ce qui augmente tous les 5 ans de service\n\n- D'autres avantages comme une assurance accident supérieure à la moyenne, diverses activités (anniversaire, événements d'équipe) et de grands cadeaux d'anniversaire\nPourquoi il va aller dans votre prochain travail\n\n- Vous êtes responsable de la vente dans le magasin et offrez à nos clients un service haut de gamme\n\n- Vous assurez-vous que le magasin est propre et bien rempli avec nos produits\n\n- Vous aidez à recevoir et stocker les marchandises\n\n- Vous assumez la responsabilité de votre propre zone (p. ex. matelas, meubles) et vous la gérez de façon indépendante.\nApprenez à connaître une de nos vendeuses ici et découvrez comment nous sommes en tant qu'employeur.\nCe que vous devriez apporter avec vous\n\n- Vous êtes sociable, prenez des initiatives et offrez à nos clients la meilleure expérience d'achat\n\n- Vous avez un enthousiasme contagieux et profitez de la conversation avec les clients\n\n- Vous avez une mentalité de joueur d'équipe\n\n- Vous vous sentez dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez une mentalité pratique et l'exemple\n\n- Vous êtes flexible et prêt à travailler le samedi\nDonnez-vous aujourd'hui."
-      },
-      "slugByLocale": {
-        "it": "jchde-addetto-a-alle-vendite-a-al-40-presso-la-filiale-di-sursee-jysk-sursee",
-        "en": "jchde-salesperson-a-40-at-the-sursee-branch-jysk-sursee-dflku1",
-        "de": "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1",
-        "fr": "jchde-vendeur-euse-a-40-dans-la-filiale-de-sursee-jysk-sursee-dflku1"
-      },
-      "requirementsByLocale": {},
-      "sourceLang": "de",
-      "previousSlugsByLocale": {
-        "it": [
-          "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee",
-          "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1"
-        ],
-        "en": [
-          "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1"
-        ],
-        "fr": [
-          "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1"
-        ]
-      },
-      "previousSlugs": [
-        "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee",
-        "jchde-verkaufer-in-a-40-in-der-filiale-sursee-jysk-sursee-dflku1"
-      ],
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 28800,
-          "maxValue": 43000,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "postalCode": "6210",
-      "addressLocality": "Sursee",
-      "addressRegion": "LU",
-      "streetAddress": "Sursee",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T15:03:29.404Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/jchdeverkaeuferin-40-der-filiale-sursee",
-      "salaryMin": 28800,
-      "salaryMax": 43000,
-      "experienceLevel": "junior"
-    },
-    {
-      "id": "company-enkum0",
-      "slug": "jchde-addetta-o-alle-vendite-a-40-50-nella-filiale-sirnach-jysk-sirnach",
-      "company": "JYSK",
-      "title": "JCHDE_Verkäufer/in (a) 40-50% in der Filiale \"Sirnach\"",
-      "location": "Sirnach",
-      "canton": "TG",
-      "category": "admin",
-      "contract": "part-time",
-      "currency": "CHF",
-      "description": "Begeisterst du dich für den Verkauf und möchtest mit deinem Team den besten Kundenservice bieten? Dann könntest du die Verkäuferin oder der Verkäufer sein, die/den wir suchen! 🙋\nWAS WIR DIR BIETEN\n\nDu erhältst die Chance, einem Detailhandelsunternehmen beizutreten, das als Arbeitgeberin die erste Wahl der Kandidatinnen und Kandidaten sein möchte. Als JYSK-Botschafter/in bekommst du folgende Vorteile:\n\n- Entwicklungsmöglichkeiten durch exzellente Ausbildung und Mentoring\n\n- Interne Wettbewerbe zwischen den Filialen mit attraktiven Preisen wie Geldbeträge oder Gutscheine\n\n- Überdurchschnittlicher Umsatzbonus für das gesamte Team\n\n- 20% Rabatt bei JYSK und anderen Unternehmen der Lars Larsen Gruppe\n\n- Top Pensionskassenleistungen\n\n- 5 Wochen Ferien, welche sich alle 5 Dienstjahre erhöhen\n\n- Weitere Vorteile wie z.B. eine überdurchschnittliche Unfallzusatzversicherung, verschiedene Aktivitäten (Jahresfeier, Teamevents) und tolle Jubiläumsgeschenke\nWORUM ES IN DEINEM NÄCHSTEN JOB GEHEN WIRD\n\n- Du bist verantwortlich für den Verkauf in der Filiale und bietest unseren Kundinnen und Kunden einen Top-Service\n\n- Du stellst sicher, dass die Filiale sauber und gut mit unseren Produkten aufgefüllt ist\n\n- Du hilfst beim Empfangen und Einlagern der Waren\n\n- Du übernimmst Verantwortung für einen eigenen Bereich (z.B. Matratzen, Möbel), und führst diesen selbständig\nLerne hier eine unserer Verkäuferinnen kennen und erfahre, wie wir als Arbeitgeberin dastehen.\nWAS DU MITBRINGEN SOLLTEST\n\n- Du bist kontaktfreudig, ergreifst Initiativen und bietest unseren Kundinnen und Kunden das beste Einkaufserlebnis\n\n- Du hast eine ansteckende Begeisterung und geniesst das Gespräch mit Kundinnen und Kunden\n\n- Du hast eine Teamplayer-Mentalität\n\n- Du fühlst dich in einem dynamischen Arbeitsumfeld im ständigen Wandel bestens aufgehoben\n\n- Du magst körperliche Arbeit, hast eine Hands-On Mentalität und gehst mit gutem Beispiel voran\n\n- Du bist flexibel und bereit auch an Samstagen zu arbeiten\nBEWIRB DICH NOCH HEUTE!",
-      "requirements": [],
-      "featured": false,
-      "datePosted": "2026-11-25T16:28:06+01:00",
-      "postedDate": "2026-11-25T16:28:06+01:00",
-      "postingDateSource": "reported",
-      "url": "https://jobs.de.jysk.ch/offene-stellen/jchdeverkaeuferin-40-50-der-filiale-sirnach",
-      "applyUrl": "https://jobs.de.jysk.ch/offene-stellen/jchdeverkaeuferin-40-50-der-filiale-sirnach",
-      "source": "Company Careers Crawler",
-      "companyKey": "jysk",
-      "companyDomain": "jysk.ch",
-      "crawledAt": "2026-12-02T15:03:29.404Z",
-      "firstSeenAt": "2026-11-25T21:26:29.154Z",
-      "titleByLocale": {
-        "it": "JCHDE_Addetta/o alle vendite (a) 40-50% nella filiale \"Sirnach\"",
-        "en": "JCHDE_Sales Assistant (a) 40-50% at the \"Sirnach\" branch",
-        "de": "JCHDE_Verkäufer/in (a) 40-50% in der Filiale \"Sirnach\"",
-        "fr": "JCHDE_Vendeur/euse (a) 40-50% dans la filiale \"Sirnach\""
-      },
-      "descriptionByLocale": {
-        "it": "Sei appassionato di vendita e vuoi offrire il miglior servizio clienti con il tuo team? Allora potresti essere il venditore che stiamo cercando!\nCosa ti offriamo\n\nAvrai la possibilità di aderire a una società di vendita al dettaglio che vuole essere la prima scelta di candidati come datore di lavoro. Come Ambasciatore JYSK ottieni i seguenti vantaggi:\n\n- Opportunità di sviluppo attraverso un'eccellente formazione e mentoring\n\n- Competizioni interne tra sportelli con premi interessanti come importi di denaro o buoni\n\n- Bonus di vendita superiore alla media per l'intero team\n\n- 20% di sconto su JYSK e altre società del Gruppo Lars Larsen\n\n- Servizi pensionistici\n\n- 5 settimane di vacanza, che aumenta ogni 5 anni di servizio\n\n- Ulteriori vantaggi come un'assicurazione contro gli infortuni sopra la media, varie attività (anniversario, eventi di squadra) e grandi regali di anniversario\nPerché andrà nel tuo prossimo lavoro\n\n- Sei responsabile per la vendita nel negozio e offrire ai nostri clienti un servizio top\n\n- Assicurati che il negozio sia pulito e ben riempito con i nostri prodotti\n\n- Aiuta a ricevere e memorizzare le merci\n\n- Si assume la responsabilità per la propria area (ad esempio materassi, mobili) e gestire in modo indipendente\nVieni a conoscere una delle nostre donne qui e scopri come siamo datore di lavoro.\nCosa dovresti portare con te\n\n- Sei socievole, prendi iniziative e offri ai nostri clienti la migliore esperienza di shopping\n\n- Hai un entusiasmo contagioso e goditi la conversazione con i clienti\n\n- Hai una mentalità da giocatore di squadra\n\n- Ti senti in un ambiente di lavoro dinamico in costante cambiamento\n\n- Ti piace il lavoro fisico, avere una mentalità hands-on e guidare per esempio\n\n- Sei flessibile e disposto a lavorare il sabato\nDatti da fare oggi.",
-        "en": "Are you passionate about selling and want to offer the best customer service with your team? Then you could be the seller we are looking for! 🙋\nWhat we offer you\n\nYou will get the chance to join a retail company that wants to be the first choice of candidates as an employer. As a JYSK Ambassador you get the following advantages:\n\n- Development opportunities through excellent training and mentoring\n\n- Internal competitions between branches with attractive prizes such as amounts of money or vouchers\n\n- Above-average sales bonus for the entire team\n\n- 20% discount at JYSK and other Lars Larsen Group companies\n\n- Top pension funds services\n\n- 5 weeks of vacation, which increases every 5 years of service\n\n- Further advantages such as an above-average accident insurance, various activities (anniversary, team events) and great anniversary gifts\nWhy It Will Go In Your Next Job\n\n- You are responsible for the sale in the store and offer our customers a top service\n\n- You make sure the store is clean and well filled with our products\n\n- You help to receive and store the goods\n\n- You take responsibility for your own area (e.g. mattresses, furniture) and manage it independently\nGet to know one of our saleswomen here and find out how we stand as an employer.\nWhat you should bring with you\n\n- You are sociable, take initiatives and offer our customers the best shopping experience\n\n- You have a contagious enthusiasm and enjoy the conversation with customers\n\n- You have a team player mentality\n\n- You feel in a dynamic working environment in constant change\n\n- You like physical work, have a hands-on mentality and lead by example\n\n- You are flexible and willing to work on Saturdays\nGive yourself today.",
-        "de": "Begeisterst du dich für den Verkauf und möchtest mit deinem Team den besten Kundenservice bieten? Dann könntest du die Verkäuferin oder der Verkäufer sein, die/den wir suchen! 🙋\nWAS WIR DIR BIETEN\n\nDu erhältst die Chance, einem Detailhandelsunternehmen beizutreten, das als Arbeitgeberin die erste Wahl der Kandidatinnen und Kandidaten sein möchte. Als JYSK-Botschafter/in bekommst du folgende Vorteile:\n\n- Entwicklungsmöglichkeiten durch exzellente Ausbildung und Mentoring\n\n- Interne Wettbewerbe zwischen den Filialen mit attraktiven Preisen wie Geldbeträge oder Gutscheine\n\n- Überdurchschnittlicher Umsatzbonus für das gesamte Team\n\n- 20% Rabatt bei JYSK und anderen Unternehmen der Lars Larsen Gruppe\n\n- Top Pensionskassenleistungen\n\n- 5 Wochen Ferien, welche sich alle 5 Dienstjahre erhöhen\n\n- Weitere Vorteile wie z.B. eine überdurchschnittliche Unfallzusatzversicherung, verschiedene Aktivitäten (Jahresfeier, Teamevents) und tolle Jubiläumsgeschenke\nWORUM ES IN DEINEM NÄCHSTEN JOB GEHEN WIRD\n\n- Du bist verantwortlich für den Verkauf in der Filiale und bietest unseren Kundinnen und Kunden einen Top-Service\n\n- Du stellst sicher, dass die Filiale sauber und gut mit unseren Produkten aufgefüllt ist\n\n- Du hilfst beim Empfangen und Einlagern der Waren\n\n- Du übernimmst Verantwortung für einen eigenen Bereich (z.B. Matratzen, Möbel), und führst diesen selbständig\nLerne hier eine unserer Verkäuferinnen kennen und erfahre, wie wir als Arbeitgeberin dastehen.\nWAS DU MITBRINGEN SOLLTEST\n\n- Du bist kontaktfreudig, ergreifst Initiativen und bietest unseren Kundinnen und Kunden das beste Einkaufserlebnis\n\n- Du hast eine ansteckende Begeisterung und geniesst das Gespräch mit Kundinnen und Kunden\n\n- Du hast eine Teamplayer-Mentalität\n\n- Du fühlst dich in einem dynamischen Arbeitsumfeld im ständigen Wandel bestens aufgehoben\n\n- Du magst körperliche Arbeit, hast eine Hands-On Mentalität und gehst mit gutem Beispiel voran\n\n- Du bist flexibel und bereit auch an Samstagen zu arbeiten\nBEWIRB DICH NOCH HEUTE!",
-        "fr": "Êtes-vous passionné par la vente et voulez-vous offrir le meilleur service à la clientèle avec votre équipe? Alors vous pourriez être le vendeur que nous recherchons !\nCe que nous vous offrons\n\nVous aurez la chance de rejoindre une entreprise de détail qui veut être le premier choix de candidats en tant qu'employeur. En tant qu'ambassadeur JYSK, vous bénéficiez des avantages suivants :\n\n- Possibilités de développement grâce à une excellente formation et à un excellent encadrement\n\n- Concours internes entre branches avec des prix attractifs tels que des montants d'argent ou des bons\n\n- Prime de vente supérieure à la moyenne pour toute l'équipe\n\n- 20% de réduction chez JYSK et d'autres sociétés du groupe Lars Larsen\n\n- Les principaux services des fonds de pension\n\n- 5 semaines de vacances, ce qui augmente tous les 5 ans de service\n\n- D'autres avantages comme une assurance accident supérieure à la moyenne, diverses activités (anniversaire, événements d'équipe) et de grands cadeaux d'anniversaire\nPourquoi il va aller dans votre prochain travail\n\n- Vous êtes responsable de la vente dans le magasin et offrir à nos clients un service haut de gamme\n\n- Vous assurez-vous que le magasin est propre et bien rempli avec nos produits\n\n- Vous aidez à recevoir et stocker les marchandises\n\n- Vous assumez la responsabilité de votre propre zone (p. ex. matelas, meubles) et vous la gérez de façon indépendante\nApprenez à connaître une de nos vendeuses ici et découvrez comment nous sommes en tant qu'employeur.\nCe que vous devriez apporter avec vous\n\n- Vous êtes sociable, prenez des initiatives et offrez à nos clients la meilleure expérience d'achat\n\n- Vous avez un enthousiasme contagieux et profitez de la conversation avec les clients\n\n- Vous avez une mentalité de joueur d'équipe\n\n- Vous vous sentez dans un environnement de travail dynamique en constante évolution\n\n- Vous aimez le travail physique, avez une mentalité pratique et l'exemple\n\n- Vous êtes flexible et prêt à travailler le samedi\nDonnez-vous aujourd'hui."
-      },
-      "slugByLocale": {
-        "it": "jchde-addetta-o-alle-vendite-a-40-50-nella-filiale-sirnach-jysk-sirnach",
-        "en": "jchde-sales-assistant-a-40-50-at-the-sirnach-branch-jysk-sirnach-enkum0",
-        "de": "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0",
-        "fr": "jchde-vendeur-euse-a-40-50-dans-la-filiale-sirnach-jysk-sirnach-enkum0"
-      },
-      "requirementsByLocale": {},
-      "sourceLang": "de",
-      "previousSlugsByLocale": {
-        "it": [
-          "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach",
-          "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0"
-        ],
-        "en": [
-          "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0"
-        ],
-        "fr": [
-          "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0"
-        ]
-      },
-      "previousSlugs": [
-        "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach",
-        "jchde-verkaufer-in-a-40-50-in-der-filiale-sirnach-jysk-sirnach-enkum0"
-      ],
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 29000,
-          "maxValue": 43300,
-          "unitText": "YEAR"
-        }
-      },
-      "employmentType": "FULL_TIME",
-      "postalCode": "8370",
-      "addressLocality": "Sirnach",
-      "addressRegion": "TG",
-      "streetAddress": "Sirnach",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T15:03:29.404Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.de.jysk.ch/offene-stellen/jchdeverkaeuferin-40-50-der-filiale-sirnach",
-      "salaryMin": 29000,
-      "salaryMax": 43300,
       "experienceLevel": "junior"
     },
     {

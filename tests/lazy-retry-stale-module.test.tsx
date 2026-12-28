@@ -26,7 +26,7 @@
 
 import React, { Component, Suspense } from 'react';
 import type { ComponentType, ReactElement, ReactNode } from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -109,6 +109,7 @@ describe('lazyRetry — resolved-but-unusable module (#5533)', () => {
   });
   afterEach(() => {
     errorSpy.mockRestore();
+    vi.useRealTimers();
   });
 
   it('recovers when the first import resolves `undefined`', async () => {
@@ -153,6 +154,7 @@ describe('lazyRetry — resolved-but-unusable module (#5533)', () => {
     // CDN-propagation delay before rejecting, and then asks for a reload:
     // stub it the way tests/resilient-import.test.ts does, so jsdom does not
     // raise "Not implemented: navigation".
+    vi.useFakeTimers();
     const reload = vi.fn();
     Object.defineProperty(window, 'location', {
       configurable: true,
@@ -162,11 +164,19 @@ describe('lazyRetry — resolved-but-unusable module (#5533)', () => {
 
     renderLazy(factory as never);
 
-    await waitFor(() => expect(screen.getByTestId('crash')).toBeInTheDocument(), { timeout: 8000 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2_000);
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(screen.getByTestId('crash')).toBeInTheDocument();
     const message = screen.getByTestId('crash').textContent ?? '';
     expect(message).not.toContain("reading 'default'");
     expect(message).toContain('Failed to fetch dynamically imported module');
-  }, 15000);
+    await act(async () => { await vi.advanceTimersByTimeAsync(2_999); });
+    expect(reload).not.toHaveBeenCalled();
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('lazyRetry — parse-time SyntaxError from a chunk URL (#5531)', () => {
@@ -178,6 +188,7 @@ describe('lazyRetry — parse-time SyntaxError from a chunk URL (#5531)', () => 
   });
   afterEach(() => {
     errorSpy.mockRestore();
+    vi.useRealTimers();
   });
 
   it('retries after an HTML-parsed-as-JavaScript SyntaxError', async () => {

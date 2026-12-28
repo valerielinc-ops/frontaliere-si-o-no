@@ -29,9 +29,9 @@ on:
   workflow_dispatch:
     inputs:
       days:
-        description: 'Days horizon to crawl'
+        description: 'Days horizon to crawl for tio.ch'
         required: false
-        default: '21'
+        default: '180'
       dry_run:
         description: 'Keep the run preview-only unless explicitly disabled.'
         required: false
@@ -314,7 +314,7 @@ jobs:
         if: ${{ !inputs.myswitzerland_ids && !inputs.guidle_ids }}
         env:
           # Dispatch inputs reach the shell as DATA, never as script text.
-          INPUT_DAYS: ${{ github.event.inputs.days || '21' }}
+          INPUT_DAYS: ${{ github.event.inputs.days || '180' }}
           INPUT_TIO_IDS: ${{ inputs.tio_ids || '' }}
         run: |
           args=()
@@ -464,6 +464,41 @@ jobs:
         # ~60 pages at 2 s each: a stuck host must not eat the job budget.
         timeout-minutes: 10
         run: node scripts/crawl-classicascona-events.mjs
+
+      - name: Merge private event-description source backlog
+        if: always() && inputs.dry_run != true && inputs.dry_run != 'true'
+        env:
+          CRAWL_TIO_OUTCOME: ${{ steps.crawl-tio.outcome }}
+          CRAWL_GUIDLE_OUTCOME: ${{ steps.crawl-guidle.outcome }}
+          CRAWL_MYSWITZERLAND_OUTCOME: ${{ steps.crawl-myswitzerland.outcome }}
+          CRAWL_GE_OUTCOME: ${{ steps.crawl-ge.outcome }}
+          CRAWL_OPENAGENDA_OUTCOME: ${{ steps.crawl-openagenda.outcome }}
+          CRAWL_FR_OUTCOME: ${{ steps.crawl-fr.outcome }}
+          CRAWL_NW_OUTCOME: ${{ steps.crawl-nw.outcome }}
+          CRAWL_OW_OUTCOME: ${{ steps.crawl-ow.outcome }}
+          CRAWL_LU_OUTCOME: ${{ steps.crawl-lu.outcome }}
+          CRAWL_CLASSICASCONA_OUTCOME: ${{ steps.crawl-classicascona.outcome }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "${EVENT_DESCRIPTION_SOURCE_EXPORT_PATH:-}" ]; then
+            args+=(--input "$EVENT_DESCRIPTION_SOURCE_EXPORT_PATH")
+          fi
+          args+=(--expected-source tio-agenda --expected-source guidle --expected-source myswitzerland)
+          args+=(--expected-source ge-agenda --expected-source openagenda --expected-source fr-agenda)
+          args+=(--expected-source nw-agenda --expected-source ow-agenda --expected-source lu-stadt-agenda)
+          args+=(--expected-source classicascona)
+          [ "${CRAWL_TIO_OUTCOME:-}" = success ] && args+=(--completed-source tio-agenda)
+          [ "${CRAWL_GUIDLE_OUTCOME:-}" = success ] && args+=(--completed-source guidle)
+          [ "${CRAWL_MYSWITZERLAND_OUTCOME:-}" = success ] && args+=(--completed-source myswitzerland)
+          [ "${CRAWL_GE_OUTCOME:-}" = success ] && args+=(--completed-source ge-agenda)
+          [ "${CRAWL_OPENAGENDA_OUTCOME:-}" = success ] && args+=(--completed-source openagenda)
+          [ "${CRAWL_FR_OUTCOME:-}" = success ] && args+=(--completed-source fr-agenda)
+          [ "${CRAWL_NW_OUTCOME:-}" = success ] && args+=(--completed-source nw-agenda)
+          [ "${CRAWL_OW_OUTCOME:-}" = success ] && args+=(--completed-source ow-agenda)
+          [ "${CRAWL_LU_OUTCOME:-}" = success ] && args+=(--completed-source lu-stadt-agenda)
+          [ "${CRAWL_CLASSICASCONA_OUTCOME:-}" = success ] && args+=(--completed-source classicascona)
+          node scripts/merge-private-event-description-backlog.mjs "${args[@]}"
 
       - name: Encrypt private event-description rewrite input
         if: always() && inputs.dry_run != true && inputs.dry_run != 'true'

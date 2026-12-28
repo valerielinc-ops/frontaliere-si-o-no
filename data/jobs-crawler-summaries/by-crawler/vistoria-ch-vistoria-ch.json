@@ -1,0 +1,98 @@
+{
+  "key": "vistoria-ch-vistoria-ch",
+  "label": "Vistoria Group",
+  "generatedAt": "2026-12-28T10:35:38.268Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "vistoria-ch-vistoria-ch",
+    "seedUrls": [
+      "https://vistoria.ch/stellen/vg-056-sachbearbeiter-in-versicherungsleistungen-20261205.html"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://vistoria.ch/stellen/vg-056-sachbearbeiter-in-versicherungsleistungen-20261205.html"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 4492,
+  "avgDurationMs": 4492,
+  "durationHistory": [
+    4492
+  ],
+  "newJobs": [
+    {
+      "id": "vistoria-ch-vistoria-ch-84c6d003c179",
+      "slug": "sachbearbeiter-in-versicherungsleistungen-zurich-zh-vistoria-ch-vistoria-ch-ch",
+      "company": "Vistoria Group",
+      "companyKey": "vistoria-ch-vistoria-ch",
+      "companyDomain": "vistoria.ch",
+      "title": "Sachbearbeiter/in Versicherungsleistungen",
+      "location": "Zürich, ZH",
+      "canton": "ZH",
+      "url": "https://vistoria.ch/stellen/vg-056-sachbearbeiter-in-versicherungsleistungen-20261205.html",
+      "source": "Vistoria Group Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-28T10:35:34.573Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "category": "finance",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-05",
+      "postedDate": "2026-12-05",
+      "postingDateSource": "reported",
+      "applyUrl": "https://vistoria.ch/stellen/vg-056-sachbearbeiter-in-versicherungsleistungen-20261205.html",
+      "needsRetranslation": true,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-05T10:35:34.573Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-28T10:35:34.573Z",
+      "_qualityScore": 84,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
+}

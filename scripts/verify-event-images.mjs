@@ -2,6 +2,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadEventsDataset } from './lib/events-utils.mjs';
 import {
   validateEventImageRegistryForPublishedEvents,
   verifyPublishedEventImages,
@@ -14,7 +15,8 @@ function argument(name, fallback = '') {
 
 const eventsPath = path.resolve(argument('--events', 'data/events.json'));
 const registryPath = path.resolve(argument('--registry', 'data/event-image-library.json'));
-const eventsDoc = JSON.parse(fs.readFileSync(eventsPath, 'utf8'));
+if (!fs.existsSync(eventsPath)) throw new Error(`Events dataset not found: ${eventsPath}`);
+const eventsDoc = loadEventsDataset(eventsPath);
 const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
 const errors = [];
 const events = eventsDoc.events || [];

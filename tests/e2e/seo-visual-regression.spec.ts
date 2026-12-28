@@ -231,6 +231,25 @@ for (const c of CASES) {
     await waitForNoAboveFoldSkeletons(page, page.viewportSize()?.height ?? 800);
     // Brief settle: wait for layout shift to stabilize after font load.
     await page.waitForTimeout(500);
+    if (c.name === 'home') {
+      const notice = page.locator('#root [data-calculator-scope-host] > p');
+      const offset = await notice.evaluate((paragraph) => {
+        const host = paragraph.parentElement;
+        const following = host?.parentElement?.nextElementSibling;
+        if (!host || !following) throw new Error('Calculator content after the scope notice is missing.');
+        const gap = () => following.getBoundingClientRect().top - paragraph.getBoundingClientRect().bottom;
+        const adoptedGap = gap();
+        // Match the regular React layout used after client navigation.
+        host.replaceWith(paragraph);
+        try {
+          return adoptedGap - gap();
+        } finally {
+          paragraph.replaceWith(host);
+          host.appendChild(paragraph);
+        }
+      });
+      expect.soft(offset, 'adopting the existing notice preserves calculator spacing').toBeCloseTo(0, 0);
+    }
     // Viewport-only screenshot (1280x800). Full-page / element screenshots
     // are unstable on SPA pages with lazy-loaded cards + ads auto-inject —
     // the page keeps growing taller and Playwright fails with "Failed to

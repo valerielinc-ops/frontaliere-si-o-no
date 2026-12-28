@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 const deStats: Record<string, string> = {
  'salary.title': 'Wie viel verdienen Grenzgänger?',
  'salary.subtitle': 'Anonyme Gehaltsumfrage für Grenzgänger {cantonPrep}. Beitragen und Statistiken für Ihren Sektor entdecken.',
@@ -95,12 +96,12 @@ const deStats: Record<string, string> = {
  'quiz.q.pension_01.c': '3',
  'quiz.q.pension_01.d': '1',
  'quiz.q.pension_01.explanation': 'Das Schweizer System basiert auf 3 Säulen: AHV/IV (1.), BVG/berufliche Vorsorge (2.) und freiwilliges individuelles Sparen (3.).',
- 'quiz.q.pension_02': 'Wie viel darf man 2026 mit zweiter Säule höchstens in die Säule 3a einzahlen?',
- 'quiz.q.pension_02.a': 'CHF 7.258',
+ 'quiz.q.pension_02': 'Wie viel darf man {pension.year.plain} mit zweiter Säule höchstens in die Säule 3a einzahlen?',
+ 'quiz.q.pension_02.a': 'CHF {pension.pillar3a.dot}',
  'quiz.q.pension_02.b': 'CHF 5.000',
  'quiz.q.pension_02.c': 'CHF 10.000',
  'quiz.q.pension_02.d': 'CHF 3.600',
- 'quiz.q.pension_02.explanation': '2026 beträgt das Maximum der 3. Säule (3a) für Arbeitnehmer mit Pensionskassenanschluss CHF 7.258.',
+ 'quiz.q.pension_02.explanation': '{pension.year.plain} beträgt das Maximum der 3. Säule (3a) für Arbeitnehmer mit Pensionskassenanschluss CHF {pension.pillar3a.dot}.',
  'quiz.q.insurance_01': 'Die obligatorische Krankenversicherung in der Schweiz heisst:',
  'quiz.q.insurance_01.a': 'INPS',
  'quiz.q.insurance_01.b': 'KVG',
@@ -191,16 +192,16 @@ const deStats: Record<string, string> = {
  'glossary.terms.redditiPF.example': 'Einzureichen in der Regel bis zum 31. Oktober des Folgejahres. Der Abschnitt RW dient zur Berechnung der IVAFE, wenn das durchschnittliche Guthaben der Schweizer Konten beim selben Finanzintermediär 5000 Euro übersteigt.',
  'glossary.terms.avs.title': 'AHV (1. Säule)',
  'glossary.terms.avs.desc': 'Schweizerische Alters- und Hinterlassenenversicherung, erste Vorsorgersäule. Beitrag: 5,3% des Bruttolohns (Arbeitnehmeranteil).',
- 'glossary.terms.avs.example': 'Bei CHF 80.000 brutto: AHV-Beitrag Arbeitnehmer = CHF 4.240/Jahr. Maximalrente: CHF 2.520/Monat (ab 2027 2.560).',
+ 'glossary.terms.avs.example': 'Bei CHF 80.000 brutto: AHV-Beitrag Arbeitnehmer = CHF 4.240/Jahr. Maximalrente: CHF {pension.avsMax.dot}/Monat.',
  'glossary.terms.lpp.title': 'BVG (2. Säule)',
  'glossary.terms.lpp.desc': 'Obligatorische berufliche Vorsorge, zweite Säule. Beiträge steigen mit dem Alter: 7-18% des koordinierten Lohns.',
  'glossary.terms.lpp.example': 'Mit 45 Jahren bei koordiniertem Lohn von CHF 60.000: BVG-Gesamtbeitrag ~15%, Hälfte vom Arbeitnehmer.',
  'glossary.terms.terzoPilastro.title': '3. Säule (3a)',
- 'glossary.terms.terzoPilastro.desc': 'Freiwillige individuelle Vorsorge. Mit zweiter Säule sind 2026 höchstens CHF 7\'258 (ab 2027 CHF 7\'373) pro Jahr möglich. Die Einzahlung senkt die Quellensteuer nicht automatisch: Im Tessin verlangt man bis zum 31. März des Folgejahres eine Neuberechnung, wenn mindestens 90 % der Einkünfte in der Schweiz steuerbar sind. Quelle: Kanton Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
- 'glossary.terms.terzoPilastro.example': 'Du zahlst CHF 7\'258 in die Säule 3a ein und verlangst im Tessin die Neuberechnung. Eine Ersparnis ist nicht garantiert: Der Steuersatz richtet sich nach allen Einkünften, auch nach den italienischen.',
+ 'glossary.terms.terzoPilastro.desc': 'Freiwillige individuelle Vorsorge. Mit zweiter Säule sind {pension.year.plain} höchstens CHF {pension.pillar3a.apostrophe} pro Jahr möglich. Die Einzahlung senkt die Quellensteuer nicht automatisch: Im Tessin verlangt man bis zum 31. März des Folgejahres eine Neuberechnung, wenn mindestens 90 % der Einkünfte in der Schweiz steuerbar sind. Quelle: Kanton Tessin, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
+ 'glossary.terms.terzoPilastro.example': 'Du zahlst CHF {pension.pillar3a.apostrophe} in die Säule 3a ein und verlangst im Tessin die Neuberechnung. Eine Ersparnis ist nicht garantiert: Der Steuersatz richtet sich nach allen Einkünften, auch nach den italienischen.',
  'glossary.terms.rendita.title': 'Rente',
  'glossary.terms.rendita.desc': 'Monatliche periodische Zahlung im Ruhestand von AHV und/oder BVG. Alternative zum Kapitalbezug.',
- 'glossary.terms.rendita.example': 'Max. AHV-Rente: CHF 2.520/Monat (ab 2027 2.560). BVG-Rente: abhängig vom angesammelten Kapital und Umwandlungssatz.',
+ 'glossary.terms.rendita.example': 'Max. AHV-Rente: CHF {pension.avsMax.dot}/Monat. BVG-Rente: abhängig vom angesammelten Kapital und Umwandlungssatz.',
  'glossary.terms.capitaleLPP.title': 'BVG-Kapital',
  'glossary.terms.capitaleLPP.desc': 'In der 2. Säule angesammeltes Guthaben. Kann als Kapital bezogen (einmal besteuert) oder in Rente umgewandelt werden.',
  'glossary.terms.capitaleLPP.example': 'Bei Pensionierung mit CHF 400.000 BVG-Kapital: Rente ~CHF 2.260/Monat oder Kapitalbezug mit ~5-6% Steuer.',
@@ -450,7 +451,7 @@ const deStats: Record<string, string> = {
  'weeklyFact.facts.26': 'Der Mindestferienanspruch in der Schweiz beträgt 4 Wochen (5 Wochen unter 20 Jahren).',
  'weeklyFact.facts.27': 'Ab dem 1. Januar 2027 beträgt der Mindestlohn im Tessin je nach Branche 20.50 bis 21.00 Franken brutto pro Stunde.',
  'weeklyFact.facts.28': 'Ab 2027 verlieren neue Grenzgänger im Tessin den kantonalen Kinderabzug; alte behalten ihn.',
- 'weeklyFact.facts.29': 'Die maximale AHV-Rente beträgt 2026 CHF 2.520/Monat (ab 2027 CHF 2.560) bei 44 Beitragsjahren.',
+ 'weeklyFact.facts.29': 'Die maximale AHV-Rente beträgt {pension.year.plain} CHF {pension.avsMax.dot}/Monat bei 44 Beitragsjahren.',
  'weeklyFact.facts.30': 'Im Formular 730 gehört der Schweizer Lohn vollständig mit Code 4 in den Abschnitt C: Die 10\'000 Euro zieht ab, wer die Steuer berechnet.',
  'weeklyFact.facts.31': 'Von den 26 Schweizer Kantonen grenzen drei an Italien: Tessin, Graubünden und Wallis.',
  'weeklyFact.facts.32': 'Im Formular 730 gehört die Anrechnung der Schweizer Steuer in die Zeile G4. Im Formular Redditi gehört sie in den Abschnitt CE.',
@@ -660,4 +661,4 @@ const deStats: Record<string, string> = {
  'stats.vehicleFuel.other': 'Andere',
 };
 
-export default deStats;
+export default currentPensionContent(deStats);

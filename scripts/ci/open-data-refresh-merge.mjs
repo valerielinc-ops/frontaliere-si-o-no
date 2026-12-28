@@ -1,3 +1,4 @@
+import { assertEventDataGitSize, serializeEventRewriteArchive } from '../lib/event-data-json.mjs';
 const TELEGRAM_LEDGER_PATHS = new Set([
   'data/telegram-posted-jobs.json',
   'data/telegram-posted-announcements.json',
@@ -137,11 +138,9 @@ function mergeEventDescriptionRewriteCache(file, baseRaw, remoteRaw, refreshRaw)
     remote.entries ?? {},
     refresh.entries ?? {},
   )).sort(([left], [right]) => left.localeCompare(right)));
-  return `${JSON.stringify({
-    ...remote,
-    ...refresh,
-    entries: mergedEntries,
-  }, null, 2)}\n`;
+  const json = serializeEventRewriteArchive({ ...remote, ...refresh, entries: mergedEntries });
+  assertEventDataGitSize(json, file);
+  return json;
 }
 
 function parseHot404Document(raw, label) {

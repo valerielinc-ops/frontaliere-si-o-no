@@ -1220,7 +1220,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
       // attempts; FR_MAX_TOTAL_RELOADS backstops the total across all of them.
       var FR_MAX_RELOADS = 2;
       var FR_MAX_TOTAL_RELOADS = 6;
-      function frConsumeReloadBudget(sig) {
+      function frReadReloadBudget(sig) {
         var budget = {};
         try {
           var parsed = JSON.parse(sessionStorage.getItem('_swReloadCount') || '{}');
@@ -1230,9 +1230,16 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
         var total = 0;
         for (var k in budget) if (Object.prototype.hasOwnProperty.call(budget, k)) total += budget[k];
         var count = budget[key] || 0;
-        if (count >= FR_MAX_RELOADS || total >= FR_MAX_TOTAL_RELOADS) return false;
-        budget[key] = count + 1;
-        try { sessionStorage.setItem('_swReloadCount', JSON.stringify(budget)); } catch (e) {}
+        return { budget: budget, key: key, count: count, allowed: count < FR_MAX_RELOADS && total < FR_MAX_TOTAL_RELOADS };
+      }
+      function frHasReloadBudget(sig) {
+        return frReadReloadBudget(sig).allowed;
+      }
+      function frConsumeReloadBudget(sig) {
+        var state = frReadReloadBudget(sig);
+        if (!state.allowed) return false;
+        state.budget[state.key] = state.count + 1;
+        try { sessionStorage.setItem('_swReloadCount', JSON.stringify(state.budget)); } catch (e) {}
         return true;
       }
       // Unregister any leftover service workers from previous deploys.
@@ -1254,14 +1261,58 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
       // Time-boxed so a hung refetch never blocks the reload. Mirrors
       // bustAssetHttpCache() in services/resilientImport.ts — kept inline because
       // this bootstrap script runs before any module JS loads.
-      function frBustAssetCacheThenReload() {
-        function reload() { try { location.reload(); } catch (e) {} }
+      function frBustAssetCacheThenReload(signature, onReload, onBlocked) {
+        function notifyBlocked() {
+          if (!onBlocked) return;
+          try { onBlocked(); } catch (e) {}
+        }
+        if (!frHasReloadBudget(signature)) { notifyBlocked(); return; }
+        var expectedHref = window.location.href;
+        var cancelled = false;
+        var finished = false;
+        var cacheReady = false;
+        var cacheTimeout;
+        var navigationTimeout;
+        function cleanup() {
+          window.removeEventListener('pagehide', cancelForNavigation);
+          window.removeEventListener('popstate', cancelForNavigation);
+          window.removeEventListener('hashchange', cancelForNavigation);
+          if (cacheTimeout !== undefined) window.clearTimeout(cacheTimeout);
+          if (navigationTimeout !== undefined) window.clearTimeout(navigationTimeout);
+        }
+        function cancelForNavigation() {
+          if (cancelled || finished) return;
+          cancelled = true;
+          cleanup();
+        }
+        function reloadIfCurrent() {
+          if (cancelled || finished) return;
+          if (window.location.href !== expectedHref) { cancelForNavigation(); return; }
+          finished = true;
+          cleanup();
+          if (!frConsumeReloadBudget(signature)) { notifyBlocked(); return; }
+          try { if (onReload) onReload(); } catch (e) {}
+          try { window.location.reload(); } catch (e) {}
+        }
         function clearCacheStorage() {
           if (!('caches' in window)) return Promise.resolve();
           return caches.keys().then(function(names) {
             return Promise.all(names.map(function(n) { return caches.delete(n); }));
           }).catch(function() {});
         }
+        function finishCacheBust() {
+          if (cancelled || finished || cacheReady) return;
+          if (window.location.href !== expectedHref) { cancelForNavigation(); return; }
+          cacheReady = true;
+          if (cacheTimeout !== undefined) {
+            window.clearTimeout(cacheTimeout);
+            cacheTimeout = undefined;
+          }
+          navigationTimeout = window.setTimeout(reloadIfCurrent, 3000);
+        }
+        window.addEventListener('pagehide', cancelForNavigation);
+        window.addEventListener('popstate', cancelForNavigation);
+        window.addEventListener('hashchange', cancelForNavigation);
         var urls = [];
         try {
           var entries = (window.performance && performance.getEntriesByType)
@@ -1271,11 +1322,6 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
             if (/\/assets\/.+\.(js|css)(\?|$)/.test(n)) urls.push(n);
           }
         } catch (e) {}
-        // Second, INDEPENDENT enumeration path — always unioned (not just when
-        // Resource Timing comes back empty), so a partial buffer eviction still
-        // recovers the entries still present as DOM nodes. Cannot cover chunks
-        // loaded via dynamic import() (never leave a DOM element) — the
-        // setResourceTimingBufferSize raise above is the real mitigation there.
         try {
           var els = document.querySelectorAll('script[src*="/assets/"], link[href*="/assets/"]');
           for (var j = 0; j < els.length; j++) {
@@ -1283,25 +1329,32 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
             if (u) urls.push(u);
           }
         } catch (e) {}
+        // Keep resource timing and DOM enumeration as independent, unioned paths.
         var uniq = [];
         for (var k = 0; k < urls.length; k++) if (uniq.indexOf(urls[k]) === -1) uniq.push(urls[k]);
-        if (!uniq.length || typeof fetch !== 'function') { clearCacheStorage().then(reload, reload); return; }
-        var done = false;
-        function finish() { if (done) return; done = true; reload(); }
-        setTimeout(finish, 4000);
+        if (!uniq.length || typeof fetch !== 'function') {
+          clearCacheStorage().then(finishCacheBust, finishCacheBust);
+          return;
+        }
+        cacheTimeout = window.setTimeout(finishCacheBust, 4000);
         clearCacheStorage().then(function() {
-          // credentials:'same-origin' matches the spec-default credentials mode
-          // of a <script type="module"> with no crossorigin attribute (this
-          // site's entry script) in BOTH deploy shapes: on the CDN
-          // (cdn.frontaliereticino.ch, cross-origin) it omits credentials same
-          // as the old hardcoded 'omit'; when ASSET_CDN is unset (chunks
-          // same-origin) it correctly INCLUDES them, matching what the module
-          // loader actually sent — avoiding a distinct, differently-cached
-          // response for the same URL (issue #3149).
+          // Match the module loader credentials mode for CDN and same-origin assets.
           return Promise.all(uniq.map(function(u) {
             return fetch(u, { cache: 'reload', mode: 'cors', credentials: 'same-origin' }).catch(function() {});
           }));
-        }).then(finish, finish);
+        }).then(finishCacheBust, finishCacheBust);
+      }
+      function frMarkResourceError(timestamp, status) {
+        try {
+          var errors = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
+          for (var i = errors.length - 1; i >= 0; i--) {
+            if (errors[i].ts === timestamp) {
+              errors[i].triggeredReload = status;
+              sessionStorage.setItem('_resourceErrors', JSON.stringify(errors));
+              return;
+            }
+          }
+        } catch (e) {}
       }
       // Suppress Firebase SDK internal IndexedDB DOMExceptions (race condition
       // when IDB connection closes during page suspend/resume on iOS Safari).
@@ -1317,6 +1370,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
       // TRACKING: Every resource error is stored in sessionStorage._resourceErrors
       // (JSON array). Force reloads are stored in _forceReloadInfo. Both are
       // read and reported by Analytics.initGlobalErrorTracking() once React boots.
+      // Resource load errors do not bubble; capture lets this window handler see them.
       window.addEventListener('error', function(e) {
         if (e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK')) {
           var src = e.target.src || e.target.href || '';
@@ -1328,6 +1382,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
           // CHUNK_LOAD_ERROR_SUBSTRINGS comment there for why). issue #4304.
           var isAdBlocked = /analytics|tracking|adsense|adsbygoogle|googletag|firebase|gtag|recaptcha|clarity\.ms|fundingchoices|cloudflareinsights|doubleclick\.net|googlesyndication\.com|[0-9a-f]{32,}\.com\/tag\/|t\.frontaliereticino\.ch/i.test(src);
 
+          var resourceErrorTs = new Date().toISOString();
           // Always store the resource error for analytics (even ad-blocked ones)
           try {
             if (isAdBlocked) sessionStorage.setItem('_adBlockSeen', '1');
@@ -1341,7 +1396,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
               pagePath: location.pathname + location.search,
               adBlocked: isAdBlocked,
               triggeredReload: false,
-              ts: new Date().toISOString()
+              ts: resourceErrorTs
             });
             // Keep max 20 entries to avoid storage overflow
             if (errors.length > 20) errors = errors.slice(-20);
@@ -1351,40 +1406,28 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
           if (!isAsset) return;
           // Skip reload for ad-blocked analytics/tracking chunks
           if (isAdBlocked) return;
-          // Per-signature reload budget: allow at most FR_MAX_RELOADS reloads
-          // for THIS resource, up to FR_MAX_TOTAL_RELOADS overall this session.
-          if (!frConsumeReloadBudget(src)) {
+          // The budget and reload markers are committed only after the route settles.
+          frBustAssetCacheThenReload(src, function() {
+            frMarkResourceError(resourceErrorTs, true);
             try {
-              var blocked = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
-              if (blocked.length > 0) blocked[blocked.length - 1].triggeredReload = 'blocked';
-              sessionStorage.setItem('_resourceErrors', JSON.stringify(blocked));
+              sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
+                source: 'index_html_script',
+                reason: 'stale_chunk_' + tagType,
+                resource: src.slice(0, 300),
+                pagePath: location.pathname + location.search,
+                timestamp: new Date().toISOString()
+              }));
             } catch(ex) {}
-            return;
-          }
-          try {
-            var errs = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
-            if (errs.length > 0) errs[errs.length - 1].triggeredReload = true;
-            sessionStorage.setItem('_resourceErrors', JSON.stringify(errs));
-          } catch(ex) {}
-          try {
-            sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
-              source: 'index_html_script',
-              reason: 'stale_chunk_' + tagType,
-              resource: src.slice(0, 300),
-              pagePath: location.pathname + location.search,
-              timestamp: new Date().toISOString()
-            }));
-          } catch(ex) {}
-          try {
-            sessionStorage.setItem('_swErrorInfo', JSON.stringify({
-              resource: src,
-              pagePath: location.pathname + location.search,
-              timestamp: new Date().toISOString()
-            }));
-          } catch(ex) {}
-          // A purged /assets/ script/link 404'd: bust the HTTP cache (in case a
-          // stale-but-200 sibling lingers) then reload onto a current set.
-          frBustAssetCacheThenReload();
+            try {
+              sessionStorage.setItem('_swErrorInfo', JSON.stringify({
+                resource: src,
+                pagePath: location.pathname + location.search,
+                timestamp: new Date().toISOString()
+              }));
+            } catch(ex) {}
+          }, function() {
+            frMarkResourceError(resourceErrorTs, 'blocked');
+          });
         }
       }, true);
       // Catch CROSS-CHUNK VERSION-SKEW errors thrown OUTSIDE React (event
@@ -1442,18 +1485,17 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
                    /\bundefined is not an object \(evaluating '[^']*\.(?:track|init|set)[A-Za-z]*'\)/i.test(m));
         var skewLink = /does not provide an export named|import not found|indirect export|Importing binding name/.test(m);
         if (!skewCall && !skewLink) return;
-        if (!frConsumeReloadBudget(m)) return;
-        try {
-          sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
-            source: 'index_html_skew',
-            reason: 'version_skew_typeerror',
-            resource: m.slice(0, 300),
-            pagePath: location.pathname + location.search,
-            timestamp: new Date().toISOString()
-          }));
-        } catch(ex) {}
-        // HTTP-cache bust (not just CacheStorage) — see frBustAssetCacheThenReload.
-        frBustAssetCacheThenReload();
+        frBustAssetCacheThenReload(m, function() {
+          try {
+            sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
+              source: 'index_html_skew',
+              reason: 'version_skew_typeerror',
+              resource: m.slice(0, 300),
+              pagePath: location.pathname + location.search,
+              timestamp: new Date().toISOString()
+            }));
+          } catch(ex) {}
+        });
       });
       // Catch dynamic import() rejections (React.lazy chunk 404s from stale SW
       // cache) AND link-time version-skew SyntaxErrors (#3097) from an import()
@@ -1477,6 +1519,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
         // Keep in sync with AD_BLOCKER_TRIGGER_PATTERNS in services/resilientImport.ts
         // (this inline bootstrap script cannot import a module). issue #4304.
         var isAdBlocked = /analytics|tracking|adsense|adsbygoogle|googletag|firebase|gtag|recaptcha|clarity\.ms|fundingchoices|cloudflareinsights|doubleclick\.net|googlesyndication\.com|[0-9a-f]{32,}\.com\/tag\/|t\.frontaliereticino\.ch/i.test(reason);
+        var importErrorTs = new Date().toISOString();
 
         try {
           if (isAdBlocked) sessionStorage.setItem('_adBlockSeen', '1');
@@ -1489,45 +1532,35 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
             pagePath: location.pathname + location.search,
             adBlocked: isAdBlocked,
             triggeredReload: false,
-            ts: new Date().toISOString()
+            ts: importErrorTs
           });
           if (errors.length > 20) errors = errors.slice(-20);
           sessionStorage.setItem('_resourceErrors', JSON.stringify(errors));
         } catch(ex) {}
 
         if (isAdBlocked) return;
-        if (!frConsumeReloadBudget(reason)) {
+        frBustAssetCacheThenReload(reason, function() {
+          frMarkResourceError(importErrorTs, true);
           try {
-            var blocked = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
-            if (blocked.length > 0) blocked[blocked.length - 1].triggeredReload = 'blocked';
-            sessionStorage.setItem('_resourceErrors', JSON.stringify(blocked));
+            sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
+              source: 'index_html_import',
+              reason: 'dynamic_import_failure',
+              resource: reason.slice(0, 300),
+              pagePath: location.pathname + location.search,
+              timestamp: new Date().toISOString()
+            }));
           } catch(ex) {}
-          return;
-        }
-        try {
-          var errs = JSON.parse(sessionStorage.getItem('_resourceErrors') || '[]');
-          if (errs.length > 0) errs[errs.length - 1].triggeredReload = true;
-          sessionStorage.setItem('_resourceErrors', JSON.stringify(errs));
-        } catch(ex) {}
-        try {
-          sessionStorage.setItem('_forceReloadInfo', JSON.stringify({
-            source: 'index_html_import',
-            reason: 'dynamic_import_failure',
-            resource: reason.slice(0, 300),
-            pagePath: location.pathname + location.search,
-            timestamp: new Date().toISOString()
-          }));
-        } catch(ex) {}
-        try {
-          sessionStorage.setItem('_swErrorInfo', JSON.stringify({
-            resource: reason.slice(0, 300),
-            pagePath: location.pathname + location.search,
-            timestamp: new Date().toISOString(),
-            type: 'dynamic_import'
-          }));
-        } catch(ex) {}
-        // HTTP-cache bust (not just CacheStorage) — see frBustAssetCacheThenReload.
-        frBustAssetCacheThenReload();
+          try {
+            sessionStorage.setItem('_swErrorInfo', JSON.stringify({
+              resource: reason.slice(0, 300),
+              pagePath: location.pathname + location.search,
+              timestamp: new Date().toISOString(),
+              type: 'dynamic_import'
+            }));
+          } catch(ex) {}
+        }, function() {
+          frMarkResourceError(importErrorTs, 'blocked');
+        });
       });
     </script>
     <script type="module" src="/index.tsx"></script>
@@ -1776,7 +1809,7 @@ g.callbackQueue.push({'CONSENT_DATA_READY':function(){if(!tcfApiReady&&typeof wi
     <script type="application/ld+json" id="hp-home-faq-ld">{"@context":"https://schema.org","@type":"FAQPage","name":"Domande frequenti sui frontalieri tra Italia e Svizzera","url":"https://frontaliereticino.ch/","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Chi è frontaliere ai fini fiscali del nuovo accordo?","acceptedAnswer":{"@type":"Answer","text":"La definizione fiscale richiede residenza fiscale in un comune dell’elenco bilaterale entro 20 km dal confine, lavoro in Ticino, Grigioni o Vallese e rientro in linea di principio quotidiano. Per motivi professionali sono ammesse fino a 45 giornate senza rientro per anno civile. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"Chi può rientrare nel regime transitorio dei vecchi frontalieri?","acceptedAnswer":{"@type":"Answer","text":"Rientra nel regime chi soddisfaceva la definizione fiscale di frontaliere e lavorava in Ticino, Grigioni o Vallese il 17 luglio 2023 oppure nel periodo dal 31 dicembre 2018 al 17 luglio 2023. L’ESTV precisa che non è previsto un periodo minimo di occupazione, ma devono sussistere le condizioni fiscali applicabili. Ai fini fiscali il rientro è in linea di principio quotidiano; il permesso G UE/AELS richiede invece il rientro almeno settimanale. Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’imposta alla fonte ordinaria e l’Italia riconosce il credito per l’imposta svizzera secondo le regole applicabili. Fonte: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"La data dell’ultimo contratto decide se sono vecchio o nuovo frontaliere?","acceptedAnswer":{"@type":"Answer","text":"No. La classificazione dipende dal possesso dei requisiti fiscali e dall’attività qualificante nel periodo previsto dall’accordo, non dalla sola data del contratto attuale. Verifica la storia lavorativa e le condizioni con l’autorità fiscale competente. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"Cambiare datore di lavoro fa perdere automaticamente il regime transitorio?","acceptedAnswer":{"@type":"Answer","text":"No, il cambio di datore non determina da solo la perdita del regime. L’ESTV chiarisce che può contare un periodo qualificante anche se non coincide con l’ultimo impiego; restano da verificare i requisiti fiscali e la documentazione del caso. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"Come pagano le imposte i nuovi frontalieri fiscali?","acceptedAnswer":{"@type":"Answer","text":"Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte. L’Italia assoggetta il reddito alle proprie regole e riconosce un credito per le imposte svizzere pagate, secondo le condizioni applicabili. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"L’80% è una ripartizione delle imposte tra Svizzera e Italia?","acceptedAnswer":{"@type":"Answer","text":"No. L’80% indica la quota dell’aliquota ordinaria svizzera applicata alla ritenuta dei nuovi frontalieri fiscali; non descrive una divisione del reddito o del gettito tra i due Paesi. L’Italia applica le proprie regole e riconosce il credito per l’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"Che cosa significa la franchigia di 10.000 euro per i frontalieri?","acceptedAnswer":{"@type":"Answer","text":"L’articolo 4 della legge italiana n. 83/2023 prevede, ai fini dell’imposizione italiana, una franchigia di 10.000 euro sui redditi da lavoro dipendente prodotti in Svizzera dai lavoratori frontalieri che rientrano nella definizione legale. Verifica requisiti e modalità di dichiarazione per la tua situazione: non è un rimborso automatico né una riduzione dell’imposta svizzera. Fonte Normattiva: https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=4&atto.codiceRedazionale=23G00087&atto.dataPubblicazioneGazzetta=2023-06-30&bloccoAggiornamentoBreadCrumb=true&classica=true&dataVigenza=09%2F09%2F2026&generaTabId=true&tipoDettaglio=singolavigenza&title=lbl.dettaglioAtto"}},{"@type":"Question","name":"Come si evita la doppia imposizione per i nuovi frontalieri?","acceptedAnswer":{"@type":"Answer","text":"L’Italia riconosce un credito per le imposte pagate in Svizzera sul reddito interessato. Il credito si determina secondo le regole fiscali italiane applicabili al caso concreto; non va confuso con un rimborso automatico dell’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"Il 2033 è la scadenza del regime dei vecchi frontalieri?","acceptedAnswer":{"@type":"Answer","text":"No. Il 2033 è l’ultimo anno fiscale per la compensazione finanziaria del 40% che i Cantoni svizzeri interessati versano all’Italia. Il documento ESTV non indica quella data come scadenza automatica dello status fiscale individuale. Fonte: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"La fascia dei 20 km si misura dalla mia abitazione?","acceptedAnswer":{"@type":"Answer","text":"Ai fini dell’accordo conta la residenza fiscale in un comune incluso nell’elenco bilaterale ufficiale dei comuni della zona di 20 km, non una misura dal singolo indirizzo. La presenza nell’elenco, da sola, non basta: devono essere soddisfatte anche le altre condizioni fiscali. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"Il permesso G e lo status fiscale di frontaliere sono la stessa cosa?","acceptedAnswer":{"@type":"Answer","text":"No. Per i cittadini UE/AELS il permesso G riguarda residenza all’estero, lavoro in Svizzera e rientro almeno settimanale; non prevede una zona di frontiera. La definizione fiscale dell’accordo Italia–Svizzera ha requisiti distinti, tra cui comune nell’elenco dei 20 km e rientro in linea di principio quotidiano. Fonti: https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"Quanti giorni posso non rientrare in Italia per lavoro?","acceptedAnswer":{"@type":"Answer","text":"Per la definizione fiscale dell’accordo è ammesso non rientrare ogni giorno per motivi professionali fino a 45 giorni per anno civile. Se il limite è superato, secondo l’ESTV si perde lo status di frontaliere ai sensi dell’accordo per quell’anno. Fonte: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"}},{"@type":"Question","name":"Come si esercita il diritto di opzione tra LAMal e copertura italiana?","acceptedAnswer":{"@type":"Answer","text":"Il diritto di opzione dipende da cittadinanza, residenza e situazione assicurativa. I frontalieri UE/AELS/UK con permesso G sono soggetti all’obbligo assicurativo svizzero dall’inizio del contratto; chi può assicurarsi nel Paese di residenza deve presentare una domanda formale di esenzione all’autorità del Cantone di lavoro entro tre mesi. L’esercizio tacito non è valido. Fonte UFSP/BAG: https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera"}},{"@type":"Question","name":"Dove verifico l’imposta alla fonte applicabile al mio caso?","acceptedAnswer":{"@type":"Answer","text":"Consulta le tabelle ufficiali dell’anno fiscale e del Cantone di lavoro. In Ticino le tariffe dipendono dalla categoria applicabile e dai dati personali; per lo status previsto dall’accordo verifica anche i requisiti fiscali. Il simulatore offre una stima e non sostituisce la decisione dell’autorità. Fonte Canton Ticino: https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/informazioni-sullimposte-alla-fonte/"}}]}</script>
 
     <!-- Italian-only blocks: renderLocaleRootShell removes every data-hp-it-only script on /en/, /de/ and /fr/. -->
-    <script type="application/ld+json" data-hp-it-only>{"@context":"https://schema.org","@type":"DefinedTermSet","name":"Glossario Frontalieri Svizzera-Italia","description":"Definizioni dei termini chiave per i lavoratori frontalieri tra Svizzera e Italia","url":"https://frontaliereticino.ch/glossario-frontaliere/","hasDefinedTerm":[{"@type":"DefinedTerm","name":"Frontaliere","description":"Lavoratore che risiede in Italia e lavora in Svizzera con permesso G, pendolando quotidianamente o settimanalmente attraverso il confine.","url":"https://frontaliereticino.ch/glossario-frontaliere/frontaliere/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"Imposta alla fonte","description":"Tassa trattenuta direttamente dallo stipendio dal datore di lavoro svizzero, con aliquote progressive dallo 0% al 24% in Canton Ticino, variabili per reddito, stato civile e figli.","url":"https://frontaliereticino.ch/glossario-frontaliere/imposta-alla-fonte/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"Franchigia €10.000","description":"Esenzione fiscale annuale di €10.000 per i nuovi frontalieri: i primi €10.000 del reddito svizzero convertito in EUR sono esenti dall'IRPEF italiana.","url":"https://frontaliereticino.ch/glossario-frontaliere/franchigia/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"LAMal","description":"Assicurazione malattia obbligatoria svizzera (Legge federale sull'assicurazione malattie). I frontalieri scelgono tra LAMal svizzera e SSN italiano entro 3 mesi dall'inizio del lavoro.","url":"https://frontaliereticino.ch/glossario-frontaliere/lamal/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"AVS","description":"Assicurazione Vecchiaia e Superstiti, il 1° pilastro del sistema pensionistico svizzero. Contributo del 5,3% sul salario lordo, pensione massima CHF 2.520/mese.","url":"https://frontaliereticino.ch/glossario-frontaliere/avs/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"LPP","description":"Legge sulla Previdenza Professionale, il 2° pilastro pensionistico svizzero. Contributi del 7-18% secondo l'età, accumulati come capitale individuale presso la cassa pensione aziendale.","url":"https://frontaliereticino.ch/glossario-frontaliere/lpp/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"Ristorni fiscali","description":"Compensazioni fiscali che la Svizzera versa ai comuni italiani di frontiera, pari al 40% dell'imposta alla fonte dei vecchi frontalieri. In fase di eliminazione graduale 2024-2033.","url":"https://frontaliereticino.ch/glossario-frontaliere/ristorni/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"Permesso G","description":"Permesso per lavoratori frontalieri (Grenzgängerbewilligung) rilasciato a chi risiede in un paese UE/AELS e lavora in Svizzera. Validità 5 anni, rinnovabile.","url":"https://frontaliereticino.ch/glossario-frontaliere/permesso-g/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"}]}</script>
+    <script type="application/ld+json" data-hp-it-only>{"@context":"https://schema.org","@type":"DefinedTermSet","name":"Glossario Frontalieri Svizzera-Italia","description":"Definizioni dei termini chiave per i lavoratori frontalieri tra Svizzera e Italia","url":"https://frontaliereticino.ch/glossario-frontaliere/","hasDefinedTerm":[{"@type":"DefinedTerm","name":"Frontaliere","description":"Lavoratore che risiede in Italia e lavora in Svizzera con permesso G, pendolando quotidianamente o settimanalmente attraverso il confine.","url":"https://frontaliereticino.ch/glossario-frontaliere/frontaliere/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"Imposta alla fonte","description":"Tassa trattenuta direttamente dallo stipendio dal datore di lavoro svizzero, con aliquote progressive dallo 0% al 24% in Canton Ticino, variabili per reddito, stato civile e figli.","url":"https://frontaliereticino.ch/glossario-frontaliere/imposta-alla-fonte/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"Franchigia €10.000","description":"Esenzione fiscale annuale di €10.000 per i nuovi frontalieri: i primi €10.000 del reddito svizzero convertito in EUR sono esenti dall'IRPEF italiana.","url":"https://frontaliereticino.ch/glossario-frontaliere/franchigia/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"LAMal","description":"Assicurazione malattia obbligatoria svizzera (Legge federale sull'assicurazione malattie). I frontalieri scelgono tra LAMal svizzera e SSN italiano entro 3 mesi dall'inizio del lavoro.","url":"https://frontaliereticino.ch/glossario-frontaliere/lamal/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"AVS","description":"Assicurazione Vecchiaia e Superstiti, il 1° pilastro del sistema pensionistico svizzero. Contributo del 5,3% sul salario lordo, pensione massima CHF {pension.avsMax.dot}/mese.","url":"https://frontaliereticino.ch/glossario-frontaliere/avs/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"LPP","description":"Legge sulla Previdenza Professionale, il 2° pilastro pensionistico svizzero. Contributi del 7-18% secondo l'età, accumulati come capitale individuale presso la cassa pensione aziendale.","url":"https://frontaliereticino.ch/glossario-frontaliere/lpp/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"Ristorni fiscali","description":"Compensazioni fiscali che la Svizzera versa ai comuni italiani di frontiera, pari al 40% dell'imposta alla fonte dei vecchi frontalieri. In fase di eliminazione graduale 2024-2033.","url":"https://frontaliereticino.ch/glossario-frontaliere/ristorni/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"},{"@type":"DefinedTerm","name":"Permesso G","description":"Permesso per lavoratori frontalieri (Grenzgängerbewilligung) rilasciato a chi risiede in un paese UE/AELS e lavora in Svizzera. Validità 5 anni, rinnovabile.","url":"https://frontaliereticino.ch/glossario-frontaliere/permesso-g/","inDefinedTermSet":"https://frontaliereticino.ch/glossario-frontaliere/"}]}</script>
     <script type="application/ld+json" data-hp-it-only>{"@context":"https://schema.org","@type":"Dataset","name":"Statistiche Frontalieri Canton Ticino","description":"Dati statistici sui lavoratori frontalieri in Canton Ticino: numero di frontalieri, stipendi mediani per settore, trend storici. Fonte: UST/BFS (Ufficio federale di statistica) e USTAT (Ufficio di statistica del Cantone Ticino, Notiziario statistico 2026-18).","url":"https://frontaliereticino.ch/statistiche/","creator":{"@type":"Organization","@id":"https://frontaliereticino.ch/#organization","name":"Frontaliere Ticino","url":"https://frontaliereticino.ch/"},"license":"https://frontaliereticino.ch/termini-di-servizio/#licenza-dati","isBasedOn":[{"@type":"CreativeWork","name":"Grenzgängerstatistik (UST/BFS)","url":"https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/ggs"},{"@type":"CreativeWork","name":"Ufficio di statistica del Cantone Ticino (USTAT)","url":"https://www4.ti.ch/dfe/dr/ustat/"}],"temporalCoverage":"2020/2026","spatialCoverage":{"@type":"Place","name":"Canton Ticino, Switzerland"},"variableMeasured":[{"@type":"PropertyValue","name":"Numero frontalieri (I trimestre 2026, USTAT)","value":"78561"},{"@type":"PropertyValue","name":"Stipendio mediano","value":"CHF 62.000-68.000/anno"},{"@type":"PropertyValue","name":"Variazione annua frontalieri (I trimestre 2026, USTAT)","value":"-0,5%"}]}</script>
 
   </body>

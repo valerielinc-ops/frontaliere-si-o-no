@@ -90,6 +90,7 @@ const NON_EMPLOYER_SLUGS = new Set([
   // A multi-employer feed: its slice names hundreds of companies, none of them
   // the crawler.
   'seco-jobroom',
+  'foglio-ufficiale-ti',
   'careers',
   'career',
   'jobs',

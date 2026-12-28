@@ -46,10 +46,19 @@ describe('runBudgetFor with --pace-remainder', () => {
     expect(quotaDayElapsed(at('07:59'))).toBeCloseTo(1439 / 1440, 5);
   });
 
+  it('holds the top-up reserve until 05:00 in Los Angeles', () => {
+    for (const pacing of [[], ['--pace-remainder']]) {
+      const args = parseArgs(['--max', '15', '--max-first-run', '140', ...pacing]);
+      expect(runBudgetFor(args, 140, at('09:00'))).toBe(0);
+      expect(runBudgetFor(args, 140, at('12:59'))).toBe(0);
+      expect(runBudgetFor(args, 140, at('13:00'))).toBe(15);
+    }
+  });
+
   it('a top-up takes more of the unspent quota the later the Pacific day', () => {
     const args = parseArgs(['--max', '15', '--max-first-run', '140', '--pace-remainder']);
     // 60 requests left (the opening run spent 140).
-    expect(runBudgetFor(args, 140, at('09:00'))).toBe(15);
+    expect(runBudgetFor(args, 140, at('13:00'))).toBe(15);
     expect(runBudgetFor(args, 140, at('20:00'))).toBe(30);
     expect(runBudgetFor(args, 140, at('04:00'))).toBe(50);
     expect(runBudgetFor(args, 140, at('07:55'))).toBe(60);

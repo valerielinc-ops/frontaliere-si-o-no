@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readVerifiedCrawlerObservers } from '../lib/crawler-contract-observers.mjs';
 
 export const DEFAULT_CONTRACT_PATH = '.github/corpus-workflows/contract.json';
 export const SOURCE_COMMIT_RE = /^[a-f0-9]{40}$/u;
@@ -84,10 +85,11 @@ function parseArgs(argv) {
       options.write = true;
       continue;
     }
-    if (argument === '--path' || argument === '--source-commit') {
+    if (argument === '--path' || argument === '--source-commit' || argument === '--observer-dir') {
       const value = argv[index + 1];
       if (!value) throw new Error(`${argument} requires a value`);
       if (argument === '--path') options.contractPath = value;
+      else if (argument === '--observer-dir') options.observerDir = value;
       else options.sourceCommit = value;
       index += 1;
       continue;
@@ -109,6 +111,7 @@ function runCli(argv = process.argv.slice(2)) {
   const options = parseArgs(argv);
   const contractPath = path.resolve(options.contractPath);
   const before = fs.readFileSync(contractPath, 'utf8');
+  readVerifiedCrawlerObservers(path.resolve(options.observerDir || path.dirname(contractPath)), JSON.parse(before));
   const after = reattestCrawlerContractText(before, options.sourceCommit);
   const changed = before !== after;
 

@@ -82,10 +82,13 @@ import {
   countDedupSkipped,
   recordOutcome,
   reserveQuota,
+  applyGooglebotReads,
   judgeLive,
   spentOn,
 } from './lib/indexing-jobs-planner.mjs';
 import { loadDatasetJobEntries, mergeJobSources, judgeDatasetLive, inspectPublishedJob } from './lib/indexing-jobs-dataset.mjs';
+import { DEFAULT_ZONE_NAME, fetchGooglebotPaths, resolveZoneId, withCfRetry } from './lib/cf-analytics.mjs';
+import { freshLinksPercent } from '../build-plugins/shared/freshLinksExperiment.mjs';
 
 import { loadJobDemand } from './lib/indexing-jobs-demand.mjs';
 import { readPriorityFile } from './lib/indexing-priority-file.mjs';
@@ -95,6 +98,9 @@ const DEFAULT_MAX = 15;
 const MAX_RETRIES = 2;
 const FETCH_TIMEOUT_MS = 20_000;
 const INDEXING_PUBLISH = 'https://indexing.googleapis.com/v3/urlNotifications:publish';
+const GOOGLEBOT_HOUR_MS = 60 * 60 * 1000;
+const GOOGLEBOT_LOOKBACK_HOURS = 72;
+const DEFAULT_INDEXING_API_TOPUP_RESERVE = 60;
 export { DAILY_BUDGET };
 const USER_AGENT = 'frontaliere-indexing-api/2.0 (+https://frontaliereticino.ch)';
 
@@ -157,10 +163,45 @@ export function runBudgetFor(args, spent, now = new Date()) {
   // An explicit --max 0 (e.g. indexing_max=0 on dispatch) is a hard stop:
   // the first-run share must never turn "send nothing" into 2,000 requests.
   if (!(args.max > 0)) return 0;
-  const remaining = Math.max(0, DAILY_BUDGET - spent);
+  let remaining = Math.max(0, DAILY_BUDGET - spent);
+  if (pacificHour(now) < 5) {
+    const configured = process.env.INDEXING_API_TOPUP_RESERVE;
+    const numericReserve = configured == null || String(configured).trim() === ''
+      ? DEFAULT_INDEXING_API_TOPUP_RESERVE
+      : Number(configured);
+    const reserve = Number.isFinite(numericReserve) && numericReserve >= 0
+      ? Math.min(DAILY_BUDGET, Math.floor(numericReserve))
+      : DEFAULT_INDEXING_API_TOPUP_RESERVE;
+    remaining = Math.min(remaining, Math.max(0, DAILY_BUDGET - reserve - spent));
+  }
   let cap = spent === 0 && args.maxFirstRun > args.max ? args.maxFirstRun : args.max;
   if (args.paceRemainder) cap = Math.max(cap, Math.ceil(remaining * quotaDayElapsed(now)));
   return Math.max(0, Math.min(cap, remaining));
+}
+
+function pacificHour(now) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', hour: '2-digit', hourCycle: 'h23',
+  }).formatToParts(now);
+  return Number(parts.find((part) => part.type === 'hour')?.value);
+}
+
+/** The next contiguous batch of missing Cloudflare hours, capped to 72 hours. */
+export function googlebotReadWindow(readThrough, now = new Date()) {
+  const nowMs = new Date(now).getTime();
+  if (!Number.isFinite(nowMs)) throw new Error('Invalid Googlebot observation clock.');
+  const untilMs = Math.floor(nowMs / GOOGLEBOT_HOUR_MS) * GOOGLEBOT_HOUR_MS;
+  const maxLookbackMs = GOOGLEBOT_LOOKBACK_HOURS * GOOGLEBOT_HOUR_MS;
+  const checkpoint = Date.parse(readThrough);
+  const hasCheckpoint = Number.isFinite(checkpoint) && checkpoint <= untilMs;
+  const sinceMs = hasCheckpoint
+    ? Math.max(checkpoint, untilMs - maxLookbackMs)
+    : untilMs - maxLookbackMs;
+  if (sinceMs >= untilMs) return null;
+  return {
+    since: new Date(sinceMs).toISOString(),
+    until: new Date(untilMs).toISOString(),
+  };
 }
 
 // ── Sitemaps ────────────────────────────────────────────────
@@ -353,6 +394,7 @@ export const SOURCES = ['sitemap', 'dataset'];
  */
 export function formatRunReport({
   outcome, byTier = {}, bySource = {}, sources = null, dedupSkipped = 0, liveSkipped = 0, notLive = 0, failed = 0,
+  alreadyReadSkipped = 0, outsideGroupSkipped = 0, missingIdSkipped = 0,
   spent = 0, budget = DAILY_BUDGET, today,
 }) {
   const tiers = TIERS.map((t) => `${t}=${byTier[t] || 0}`).join(' ');
@@ -367,15 +409,15 @@ export function formatRunReport({
       : `input: ${sources.sitemap} sitemap URLs + ${sources.datasetOnly} dataset-only of ${sources.dataset} dataset URLs${sources.datasetWarning ? ` (${cleanReportText(sources.datasetWarning)})` : ''}`)
     : null;
   return {
-    line: `${outcome}: sent ${sent} (${tiers}) [${perSource}], skipped ${dedupSkipped} for dedup + ${liveSkipped} by live check (${notLive} dataset-only not published yet), failed ${failed}; quota ${spent}/${budget} used, ${left} left (day ${today} PT)${input ? `; ${input}` : ''}`,
+    line: `${outcome}: sent ${sent} (${tiers}) [${perSource}], skipped ${dedupSkipped} for dedup + ${liveSkipped} by live check (${notLive} dataset-only not published yet), ${alreadyReadSkipped} because Googlebot already read the page; excluded ${outsideGroupSkipped} by cohort + ${missingIdSkipped} alternate-language URL(s) without a job id; failed ${failed}; quota ${spent}/${budget} used, ${left} left (day ${today} PT)${input ? `; ${input}` : ''}`,
     table: [
       '## Google Indexing API — job pages',
       '',
       `**${outcome}**`,
       '',
-      '| new | delete | priority | updated | backlog | skipped: dedup | skipped: live check | failed | quota used | quota left |',
-      '|---|---|---|---|---|---|---|---|---|---|',
-      `| ${TIERS.map((t) => byTier[t] || 0).join(' | ')} | ${dedupSkipped} | ${liveSkipped} | ${failed} | ${spent}/${budget} | ${left} |`,
+      '| new | delete | priority | updated | backlog | skipped: dedup | skipped: live check | skipped: already read | excluded: cohort | excluded: missing id | failed | quota used | quota left |',
+      '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
+      `| ${TIERS.map((t) => byTier[t] || 0).join(' | ')} | ${dedupSkipped} | ${liveSkipped} | ${alreadyReadSkipped} | ${outsideGroupSkipped} | ${missingIdSkipped} | ${failed} | ${spent}/${budget} | ${left} |`,
       '',
       '| source | new | delete | priority | updated | backlog |',
       '|---|---|---|---|---|---|',
@@ -393,10 +435,11 @@ export async function main(argv = process.argv.slice(2)) {
   log('📨', `Google Indexing API — JobPosting notifications (quota day ${today} PT, daily quota ${DAILY_BUDGET}${args.dryRun ? ', DRY RUN' : ''})`);
 
   const counts = { liveSkipped: 0, notLive: 0, failed: 0 };
+  const filterStats = { outsideGroup: 0, missingId: 0, alreadyRead: 0 };
   const byTier = {};
   const bySource = { sitemap: {}, dataset: {} };
-  const newValueCounts = [0, 0, 0];
-  const sentByValue = [0, 0, 0];
+  const newValueCounts = [0, 0, 0, 0];
+  const sentByValue = [0, 0, 0, 0];
   const countSent = (item) => {
     if (!args.dryRun && item.tier === 'new') sentByValue[item.valueGroup - 1] += 1;
     byTier[item.tier] = (byTier[item.tier] || 0) + 1;
@@ -409,6 +452,9 @@ export async function main(argv = process.argv.slice(2)) {
   const report = (outcome, level = 'notice') => {
     const r = formatRunReport({
       outcome, byTier, bySource, sources, dedupSkipped, liveSkipped: counts.liveSkipped, notLive: counts.notLive, failed: counts.failed,
+      alreadyReadSkipped: filterStats.alreadyRead,
+      outsideGroupSkipped: filterStats.outsideGroup,
+      missingIdSkipped: filterStats.missingId,
       spent: ledger ? spentOn(ledger, today) : 0, today,
     });
     const buckets = (counts) => counts.map((n, i) => `g${i + 1}=${n}`).join(' ');
@@ -455,8 +501,40 @@ export async function main(argv = process.argv.slice(2)) {
   log('🔀', `${merged.entries.length} URLs after merge: ${merged.counts.sitemap} from sitemaps, ${merged.counts.datasetOnly} only in the dataset (${merged.counts.both} in both)`);
   observeSitemap(ledger, merged.entries, today, { datasetOnly: merged.datasetOnly });
   applySourceUrls(ledger, merged.entries, sourceUrls);
-  dedupSkipped = countDedupSkipped(ledger, { today, priority });
   const save = () => { if (!args.dryRun) writeLedgerFile(args.ledger, ledger); };
+  let useGooglebotReads = false;
+  if (!args.dryRun) {
+    const window = googlebotReadWindow(ledger.readThrough);
+    if (!window) {
+      useGooglebotReads = true;
+    } else {
+      const priorReadThrough = ledger.readThrough;
+      const priorReadMarks = new Map(Object.entries(ledger.urls).map(([url, entry]) => [url, entry.r]));
+      try {
+        if (!process.env.CF_API_TOKEN) throw new Error('Cloudflare Analytics token is unavailable.');
+        const zoneId = await withCfRetry(
+          () => resolveZoneId(process.env.CF_API_TOKEN, DEFAULT_ZONE_NAME, process.env.CF_ZONE_ID),
+          { label: 'Cloudflare Analytics zone lookup', token: process.env.CF_API_TOKEN },
+        );
+        const observations = await fetchGooglebotPaths(process.env.CF_API_TOKEN, zoneId, window);
+        applyGooglebotReads(ledger, observations, window.until);
+        save();
+        useGooglebotReads = true;
+      } catch {
+        if (priorReadThrough === undefined) delete ledger.readThrough;
+        else ledger.readThrough = priorReadThrough;
+        for (const [url, previousRead] of priorReadMarks) {
+          if (previousRead === undefined) delete ledger.urls[url].r;
+          else ledger.urls[url].r = previousRead;
+        }
+        // The Indexing API order stays intact when any observation window is
+        // incomplete or the complete result cannot be persisted. Do not advance
+        // readThrough or apply partial rows.
+        console.log('::warning title=Indexing API (jobs)::Cloudflare Googlebot observation unavailable or incomplete; read checkpoint preserved and ordinary ordering used');
+      }
+    }
+  }
+  dedupSkipped = countDedupSkipped(ledger, { today, priority });
   const reserveRequest = () => {
     const reserved = reserveQuota(ledger, today);
     if (reserved) save();
@@ -472,7 +550,8 @@ export async function main(argv = process.argv.slice(2)) {
   }
   const plan = planSubmissions(ledger, {
     today, max: runBudget, priority, groups: buildJobGroups(merged.entries, merged.datasetOnly),
-    hasDemand: loadJobDemand(), newValueCounts,
+    hasDemand: loadJobDemand(), newValueCounts, freshPercent: freshLinksPercent(),
+    useGooglebotReads, filterStats,
   });
   if (plan.length === 0) { save(); report('Nothing to notify'); return; }
 

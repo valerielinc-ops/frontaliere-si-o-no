@@ -15,7 +15,7 @@ const locales = ['it', 'en', 'de', 'fr'] as const;
 const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 const description = 'Unsere Filiale sucht eine erfahrene Fachperson für den Verkauf. Sie beraten die Kundschaft und unterstützen das Team bei der Warenpräsentation, der Lagerverwaltung und der Planung. Wir bieten eine gründliche Einführung und die Möglichkeit, sich im Betrieb weiterzuentwickeln.';
 
-it('renders exact JU bridges to the same localized AG posting while retaining the unrelated archive', async () => {
+it('renders exact JU and Italian compatibility bridges to the same localized AG posting while retaining the unrelated archive', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'canton-relocation-render-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -43,8 +43,13 @@ it('renders exact JU bridges to the same localized AG posting while retaining th
   const normalizedClaims = (row: typeof job) => jobDetailOwnershipRouteClaimsFor(row, { expired: false })
     .filter((claim) => claim.resolved && claim.path)
     .map(({ locale, path }) => ({ locale, path: path!.replace(/\/?$/, '/') }));
-  const retained = new Set(normalizedClaims(job).map(({ path }) => path));
-  const sources = normalizedClaims({ ...job, canton: 'JU' }).filter(({ path }) => !retained.has(path));
+  const historical = {
+    ...job, slug: 'vecchio-addetto-vendita-limmattal',
+    slugByLocale: { ...job.slugByLocale, it: 'vecchio-addetto-vendita-limmattal' },
+  };
+  const retained = new Set(normalizedClaims(historical).map(({ path }) => path));
+  const sources = normalizedClaims({ ...historical, canton: 'JU' }).filter(({ path }) => !retained.has(path));
+  const compatibilitySource = '/cerca-lavoro-ticino/vecchio-addetto-vendita-limmattal/';
   const archiveRoutes = Object.fromEntries(locales.map((locale) => [
     locale, buildCanonicalJobDetailPath(locale, 'JU', archived.slug),
   ]));
@@ -60,7 +65,7 @@ it('renders exact JU bridges to the same localized AG posting while retaining th
     fs.writeFileSync(path.join(data, 'expired-jobs.json'), JSON.stringify([archived]));
     fs.writeFileSync(path.join(data, 'job-canton-relocations.json'), JSON.stringify([{
       ownerId: job.id, sourcePostingUrl: job.url, fromCanton: 'JU', toCanton: 'AG', sources,
-      historicalSlugs: { slug: job.slug, slugByLocale: job.slugByLocale, previousSlugsByLocale: job.previousSlugsByLocale },
+      historicalSlugs: historical, compatibilitySource,
     }]));
     writeAllKnownJobSlugs({ [archived.slug]: archiveRoutes }, root);
     vi.stubEnv('BUILD_LOCALE', '');
@@ -73,7 +78,7 @@ it('renders exact JU bridges to the same localized AG posting while retaining th
 
     const read = (route: string) => fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
     expect(new Set(sources.map(({ locale }) => locale))).toEqual(new Set(locales));
-    for (const { locale, path: source } of sources) {
+    for (const { locale, path: source } of [...sources, { locale: 'it', path: compatibilitySource }]) {
       const language = locale as (typeof locales)[number];
       const target = buildCanonicalJobDetailPath(language, 'AG', job.slugByLocale[language]);
       const canonical = 'https://frontaliereticino.ch' + target;

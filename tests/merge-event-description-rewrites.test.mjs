@@ -7,7 +7,7 @@ import path from 'node:path';
 import { sourceDescriptionHash, rewriteCacheKey, EVENT_DESCRIPTION_PROMPT_VERSION, EVENT_DESCRIPTION_REWRITE_MODEL } from '../scripts/lib/event-description-policy.mjs';
 import { recordRejectionMemory } from '../scripts/lib/event-description-throughput.mjs';
 
-test('merge computes the estimate from successful runs in the last 24 hours', () => {
+test('merge preserves dataset-wide input diagnostics once across shards', () => {
   const root = mkdtempSync(path.join(os.tmpdir(), 'event-description-merge-test-'));
   try {
     const source = { description: 'Synthetic private source text for the merge test.' };
@@ -42,7 +42,10 @@ test('merge computes the estimate from successful runs in the last 24 hours', ()
     writeFileSync(datasetPath, `${JSON.stringify(dataset)}\n`);
     writeFileSync(path.join(root, 'base.json'), `${JSON.stringify(cache)}\n`);
     writeFileSync(path.join(shardDir, 'cache.json'), `${JSON.stringify({ entries: { [acceptedKey]: accepted }, rejections: rejectionMemory })}\n`);
-    writeFileSync(path.join(shardDir, 'stats.json'), `${JSON.stringify({ shardIndex: 0, selected: 2, accepted: 1, rejected: 1, eventAttempts: 2, observedElapsedMs: 10, rejectionCodes: { 'new-name': 1 }, rejectionDetails: {} })}\n`);
+    writeFileSync(path.join(shardDir, 'stats.json'), `${JSON.stringify({ shardIndex: 0, selected: 2, accepted: 1, rejected: 1, eventAttempts: 2, observedElapsedMs: 10, pendingWithoutInputText: 7, pendingWithMismatchedSourceFingerprint: 3, rejectionCodes: { 'new-name': 1 }, rejectionDetails: {} })}\n`);
+    const secondShardDir = path.join(root, 'shards', '1');
+    mkdirSync(secondShardDir, { recursive: true });
+    writeFileSync(path.join(secondShardDir, 'stats.json'), `${JSON.stringify({ shardIndex: 1, selected: 0, accepted: 0, pendingWithoutInputText: 7, pendingWithMismatchedSourceFingerprint: 3 })}\n`);
     writeFileSync(path.join(recentDir, 'event-description-rewrite-stats.json'), `${JSON.stringify({ runId: 'old-run', completedAt: new Date().toISOString(), accepted: 10 })}\n`);
     writeFileSync(planPath, JSON.stringify({ effectiveShards: 1, eventsPerShard: 2 }));
 
@@ -65,6 +68,8 @@ test('merge computes the estimate from successful runs in the last 24 hours', ()
     assert.equal(result.toAttempt, 1);
     assert.equal(result.waitingRetry, 1);
     assert.equal(result.queueRemaining, 2);
+    assert.equal(result.pendingWithoutInputText, 7);
+    assert.equal(result.pendingWithMismatchedSourceFingerprint, 3);
     assert.equal(result.cacheChanged, true);
     assert.equal(JSON.parse(readFileSync(statsOutput, 'utf8')).estimatedDaysRemaining, 0.18);
   } finally {

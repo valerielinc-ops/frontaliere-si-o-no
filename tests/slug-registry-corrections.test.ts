@@ -15,7 +15,8 @@ import {
   loadSlugRegistry,
   mergeAndDeduplicate,
 } from '../scripts/lib/dedicated-crawler-common.mjs';
-import { SLUG_REGISTRY_CORRECTIONS } from '../scripts/lib/slug-registry-corrections.mjs';
+import { repairSourcePostingSlugOwnership, SLUG_REGISTRY_CORRECTIONS } from '../scripts/lib/slug-registry-corrections.mjs';
+import { denylistKey, loadRestoreDenylist } from '../scripts/backfill-prev-slugs-from-loss-events.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const tmpDirs: string[] = [];
@@ -34,6 +35,43 @@ const correction = {
     en: { from: ['cookie-manager-acme-bern-ab12', 'cookie-manager-acme-bern'], to: 'electrician-acme-bern' },
   },
 };
+
+it('keeps clinic routes out of Michel cook history without modifying the prior clinic claimant', () => {
+  const michel = SLUG_REGISTRY_CORRECTIONS.find(({ key }) => key === 'id|jobalino.ch|1af8bea8f78facaf3dc9f46b4b3caf47')!;
+  const claims = Object.fromEntries(Object.entries(michel.locales).map(([locale, slot]) => [locale, [slot.from].flat()[0]]));
+  const targets = Object.fromEntries(Object.entries(michel.locales).map(([locale, slot]) => [locale, slot.to]));
+  const clinicCurrentSlug = 'estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b';
+  const oldSlugs = [...Object.values(claims), clinicCurrentSlug];
+  const cook = {
+    id: 'michel-gruppe-ag-e67bba77f50e', url: michel.sourcePosting!.url, canton: 'BE',
+    slug: targets.it, slugByLocale: targets,
+    previousSlugs: [...oldSlugs, 'legitimate-cook-history'],
+    previousSlugsByLocale: {
+      it: [...oldSlugs, 'legitimate-cook-history'],
+      en: [claims.en, clinicCurrentSlug],
+      de: [clinicCurrentSlug],
+      fr: [clinicCurrentSlug],
+    },
+  };
+  const clinic = {
+    ...structuredClone(cook), id: 'privatklinik-meiringen-7ae63225eb4d',
+    url: 'https://my.jobalino.ch/job/1d991810344cccb46bd66587de7fb38a/sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich-psychiatrie',
+    slug: clinicCurrentSlug, slugByLocale: { ...claims, it: clinicCurrentSlug },
+  };
+  const untouched = structuredClone(clinic);
+  expect(repairSourcePostingSlugOwnership(clinic)).toBe(false);
+  expect(clinic).toEqual(untouched);
+  expect(repairSourcePostingSlugOwnership(cook)).toBe(true);
+  expect(cook.slugByLocale).toEqual(targets);
+  expect(cook.previousSlugs).toEqual(['legitimate-cook-history']);
+  expect(cook.previousSlugsByLocale).toEqual({ it: ['legitimate-cook-history'], en: [], de: [], fr: [] });
+  expect(repairSourcePostingSlugOwnership(cook)).toBe(false);
+  const denylist = loadRestoreDenylist();
+  for (const slug of oldSlugs) {
+    expect(denylist.has(denylistKey('michel-gruppe-ag.json', slug))).toBe(true);
+    expect(denylist.has(denylistKey('privatklinik-meiringen.json', slug))).toBe(false);
+  }
+});
 
 describe('applySlugRegistryCorrections', () => {
   const wrongEntry = () => ({

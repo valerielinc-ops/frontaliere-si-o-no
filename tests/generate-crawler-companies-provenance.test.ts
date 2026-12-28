@@ -99,6 +99,14 @@ function run(fixture: Fixture) {
 const jobs = (n: number, addressLocality: string, canton: string, extra: object = {}) =>
   Array.from({ length: n }, () => ({ company: 'Acme Prova', addressLocality, canton, ...extra }));
 
+describe('generate-crawler-companies — source multi-datore', () => {
+  it('non crea una scheda azienda per il Foglio ufficiale', () => {
+    const result = run({ runners: { 'foglio-ufficiale-ti': 'Foglio ufficiale del Cantone Ticino' } });
+    expect(result.status).toBe(0);
+    expect((JSON.parse(result.raw) as Entry[]).some((entry) => entry.key === 'foglio-ufficiale-ti')).toBe(false);
+  });
+});
+
 describe('generate-crawler-companies — la sede si scrive solo se qualcuno la dice', () => {
   it('senza HQ, senza annunci e senza voce precedente i due campi mancano', () => {
     const entry = run({ runners: { 'acme-prova': 'Acme Prova' } }).entry('acme-prova');

@@ -354,6 +354,8 @@ MERGE_REFRESH_SCRIPT_DIR="$(mktemp -d)"
 mkdir -p "$MERGE_REFRESH_SCRIPT_DIR/scripts/ci" "$MERGE_REFRESH_SCRIPT_DIR/scripts/lib"
 git show "${REFRESH_BASE}:scripts/ci/open-data-refresh-merge.mjs" \
   > "$MERGE_REFRESH_SCRIPT_DIR/scripts/ci/open-data-refresh-merge.mjs"
+git show "${REFRESH_BASE}:scripts/lib/event-data-json.mjs" \
+  > "$MERGE_REFRESH_SCRIPT_DIR/scripts/lib/event-data-json.mjs"
 git show "${REFRESH_BASE}:scripts/lib/read-git-blob.mjs" \
   > "$MERGE_REFRESH_SCRIPT_DIR/scripts/lib/read-git-blob.mjs"
 

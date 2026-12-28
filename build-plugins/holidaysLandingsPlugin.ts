@@ -51,6 +51,7 @@ import {
   type HolidayRecord,
 } from './holidaysLandingsData';
 import { buildSchoolCalendarPath, schoolCalendarFor } from './schoolCalendarData';
+import { emitCarnivalLandings } from './carnivalLandingsPlugin';
 import {
   buildHolidaysDataset,
   holidayFocusYear,
@@ -976,6 +977,14 @@ export function holidaysLandingsPlugin(rootDir: string): Plugin {
         }
       }
 
+      const t0 = Date.now();
+      const written = await collector.flush();
+      console.log(
+        `\x1b[36m[holidays]\x1b[0m Generated ${pagesWritten} pages (${thinSkipped} thin-skipped) — flushed ${written} files in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
+      );
+
+      const carnivalEntries = await emitCarnivalLandings(rootDir, dateStamp);
+      sitemapEntries.push(...carnivalEntries);
       if (sitemapEntries.length > 0) {
         try {
           fs.writeFileSync(
@@ -987,13 +996,6 @@ export function holidaysLandingsPlugin(rootDir: string): Plugin {
           console.warn('\x1b[33m[holidays]\x1b[0m sitemap write failed:', err);
         }
       }
-
-      const t0 = Date.now();
-      const written = await collector.flush();
-      console.log(
-        `\x1b[36m[holidays]\x1b[0m Generated ${pagesWritten} pages (${thinSkipped} thin-skipped) — flushed ${written} files in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
-      );
-
       if (fs.existsSync(np.join(distDir, 'sitemap-holidays.xml'))) {
         patchSitemapIndex(distDir, dateStamp);
       }

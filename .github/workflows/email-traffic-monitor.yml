@@ -1,0 +1,52 @@
+name: Email traffic monitor
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+
+concurrency:
+  group: email-traffic-monitor
+  cancel-in-progress: false
+
+jobs:
+  email-traffic:
+    name: Monitor Email traffic
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout monitor scripts
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          sparse-checkout: scripts
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install GA4 auth client
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ga4-deps" --no-save --ignore-scripts --no-fund --no-audit google-auth-library@11.1.0 >/dev/null
+          ln -s "$RUNNER_TEMP/ga4-deps/node_modules" node_modules
+
+      - name: Evaluate Email traffic
+        id: email
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/monitor-email-traffic.mjs
+
+      - name: Open or update the Email traffic issue
+        if: steps.email.outputs.status == 'alarm'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Traffico GA4 Email sotto soglia per due giorni consecutivi" \
+            --description "Le sessioni del canale Email sono sotto soglia in due giorni chiusi consecutivi. Controllare il report Acquisizione traffico di GA4 con la dimensione Gruppo di canali predefinito della sessione." \
+            --priority 2 \
+            --label Bug \
+            --workflow "${{ github.workflow }}"

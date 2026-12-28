@@ -20,6 +20,7 @@
 import { JSDOM } from 'jsdom';
 
 import { normalizeSpace, parseMunicipalDate } from './ticino-comuni-job-parser.mjs';
+import { classifyNoticeTitle } from './ticino-comuni-notice.mjs';
 
 export const ASSOLO_TEXT_QUERY = 'concorso';
 export const MAX_ASSOLO_PAGES = 5;
@@ -172,6 +173,104 @@ export function parseDedicatedPage(html, view) {
     }
     const rows = anchorRows(container, view.baseUrl, (href) => DOCUMENT_HREF_RE.test(href));
     return { recognized: true, empty: rows.length === 0, rows, hasNextPage: false };
+  } finally {
+    dom.window.close();
+  }
+}
+
+/** The category's provider envelope, rather than its site-wide navigation. */
+export function parseSquarespaceCategoryPage(json, listing, requestUrl) {
+  const unknown = (reason) => ({ recognized: false, empty: false, rows: [], hasNextPage: false, reason });
+  let page;
+  try {
+    page = JSON.parse(json);
+  } catch {
+    return unknown('risposta Squarespace non JSON');
+  }
+  if (page?.collection?.id !== listing.collectionId
+    || page.collection.fullUrl !== listing.collectionPath
+    || page.categoryFilter !== listing.category || page.emptyFolder !== false) {
+    return unknown('collezione o categoria Squarespace non confermata');
+  }
+
+  const request = new URL(requestUrl);
+  const offset = Number(request.searchParams.get('offset'));
+  if (page.empty === true && !offset && page.pagination == null
+    && (page.items == null || (Array.isArray(page.items) && page.items.length === 0))) {
+    return { recognized: true, empty: true, rows: [], hasNextPage: false };
+  }
+  const pagination = page.pagination;
+  if (page.empty !== false || !Array.isArray(page.items) || page.items.length === 0
+    || !Number.isSafeInteger(pagination?.pageSize) || pagination.pageSize < 1
+    || page.items.length > pagination.pageSize) {
+    return unknown('elenco o paginazione Squarespace incompleti');
+  }
+  let nextUrl;
+  if (pagination.nextPage === true) {
+    if (typeof pagination.nextPageUrl !== 'string' || !Number.isSafeInteger(pagination.nextPageOffset)
+      || pagination.nextPageOffset <= 0 || pagination.nextPageOffset !== page.items.at(-1)?.publishOn
+      || (offset && pagination.nextPageOffset >= offset)) {
+      return unknown('cursore Squarespace non progressivo');
+    }
+    let next;
+    try {
+      next = new URL(pagination.nextPageUrl, request);
+    } catch {
+      return unknown('URL del cursore Squarespace non valido');
+    }
+    if (next.origin !== request.origin || next.username || next.password || next.hash
+      || next.pathname !== listing.collectionPath || next.searchParams.get('category') !== listing.category
+      || next.searchParams.get('offset') !== String(pagination.nextPageOffset)
+      || [...next.searchParams.keys()].sort().join(',') !== 'category,offset') {
+      return unknown('cursore Squarespace fuori dalla categoria verificata');
+    }
+    next.searchParams.set('format', 'json');
+    nextUrl = next.href;
+  } else if (pagination.nextPageUrl != null || pagination.nextPageOffset != null
+    || (pagination.nextPage !== false && (pagination.nextPage != null || page.items.length >= pagination.pageSize))) {
+    return unknown('fine paginazione Squarespace non confermata');
+  }
+
+  const itemIds = new Set();
+  const rows = [];
+  let unclassified = false;
+  for (const item of page.items) {
+    if (item?.collectionId !== listing.collectionId || !Array.isArray(item.categories)
+      || !item.categories.includes(listing.category) || !/^[a-f0-9]{24}$/i.test(item.id ?? '')
+      || itemIds.has(item.id) || typeof item.title !== 'string' || !item.title.trim()
+      || !Number.isSafeInteger(item.publishOn) || item.publishOn <= 0 || item.publishOn > 8.64e15
+      || (offset && item.publishOn >= offset)) {
+      return unknown('riga Squarespace senza identità, categoria o data verificate');
+    }
+    itemIds.add(item.id);
+    const kind = classifyNoticeTitle(item.title);
+    if (kind === 'form') continue;
+    if (kind !== 'job' && kind !== 'attachment') {
+      unclassified = true;
+      continue;
+    }
+    const pdfs = sameSiteNoticePdfs(item.body, request);
+    if (pdfs.length !== 1) return unknown('PDF del concorso Squarespace assente o ambiguo');
+    rows.push({ title: item.title.trim(), date: new Date(item.publishOn).toISOString().slice(0, 10), url: pdfs[0] });
+  }
+  return {
+    recognized: true, empty: false, rows, hasNextPage: Boolean(nextUrl), nextUrl, itemIds: [...itemIds],
+    ...(unclassified ? { truncated: true, partialReason: 'squarespace-unclassified-notice' } : {}),
+  };
+}
+
+function sameSiteNoticePdfs(body, request) {
+  const dom = new JSDOM(typeof body === 'string' ? body : '');
+  try {
+    const pdfs = new Set();
+    for (const link of dom.window.document.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href');
+      if (!href || !isPdfHref(href, request)) continue;
+      const url = new URL(href, request);
+      if (url.origin !== request.origin || url.username || url.password || url.hash) continue;
+      pdfs.add(url.href);
+    }
+    return [...pdfs];
   } finally {
     dom.window.close();
   }

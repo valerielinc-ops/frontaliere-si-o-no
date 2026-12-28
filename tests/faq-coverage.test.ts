@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FAQ_TRANSLATIONS } from '@/services/seo/faq-translations';
+import { currentPensionContent } from '@/services/pensionParameters';
 import { unescapeTsString } from '../scripts/lib/unescape-ts-string.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -51,7 +52,8 @@ function extractQuestionsFromFile(absPath: string, rel: string): SourceQuestion[
  QUESTION_NAME_RE.lastIndex = 0;
  let m: RegExpExecArray | null;
  while ((m = QUESTION_NAME_RE.exec(content)) !== null) {
- results.push({ question: unescapeJsonString(m[1]), source: rel });
+ // Match the key used by the rendered catalogue, including year-sensitive copy.
+ results.push({ question: currentPensionContent(unescapeJsonString(m[1])), source: rel });
  }
  return results;
 }

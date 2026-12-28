@@ -491,17 +491,21 @@
     "slugByLocale": {
       "it": "specialista-specialist-performance-management-invoicing-a-klinik-barmelweid-barmelweid",
       "en": "specialist-specialist-performance-management-invoicing-a-klinik-barmelweid-barmelweid",
-      "de": "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid",
+      "de": "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166",
       "fr": "specialiste-specialiste-gestion-du-rendement-et-facturation-a-klinik-barmelweid-barmelweid"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-06T09:23:42.084Z",
-    "previousSlugs": [
-      "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166",
         "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid"
+      ],
+      "en": [
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166"
+      ],
+      "fr": [
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166"
       ]
     },
     "postalCode": "5017",
@@ -515,9 +519,21 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid": "AG"
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166": "AG"
+      },
+      "de": {
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166": "AG"
+      },
+      "en": {
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166": "AG"
+      },
+      "fr": {
+        "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid-c092e166": "AG"
       }
-    }
+    },
+    "previousSlugs": [
+      "fachspezialist-fachspezialistin-leistungsmanagement-fakturierung-a-klinik-barmelweid"
+    ]
   },
   {
     "slug": "segreteria-medica-a-klinik-barmelweid-barmelweid-b47216",

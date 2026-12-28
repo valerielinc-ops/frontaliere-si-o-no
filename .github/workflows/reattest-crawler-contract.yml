@@ -19,6 +19,7 @@ on:
       - 'scripts/ci/crawler-generation-roster.json'
       - 'scripts/lib/canonical-json-digest.mjs'
       - 'scripts/lib/crawler-contract-cardinality.mjs'
+      - 'scripts/lib/crawler-contract-observers.mjs'
       - 'scripts/ci/crawler-retry-cmd.sh'
       - 'scripts/ci/prepare-crawler-workflow-corpus-sync.mjs'
       - 'scripts/ci/translate-recovery-successor-guard.mjs'
@@ -58,6 +59,7 @@ jobs:
           sparse-checkout: |
             /.github/corpus-workflows/
             /scripts/ci/reattest-crawler-contract.mjs
+            /scripts/lib/crawler-contract-observers.mjs
             /scripts/ci/verify-crawler-contract-provenance.mjs
             /scripts/lib/canonical-json-digest.mjs
             /scripts/lib/crawler-contract-cardinality.mjs
@@ -179,6 +181,7 @@ jobs:
           cp "$CONTRACT_PATH" "$verification_contract"
           node scripts/ci/reattest-crawler-contract.mjs \
             --path "$verification_contract" \
+            --observer-dir "$(dirname "$CONTRACT_PATH")" \
             --source-commit "$SOURCE_COMMIT" \
             --write
           node scripts/ci/verify-crawler-contract-provenance.mjs \

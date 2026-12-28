@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => ({
   readExistingCrawlerJobs: vi.fn((): object[] => []),
   runDedicatedBaseCrawler: vi.fn(async () => undefined),
   validateDedicatedLocaleCoverage: vi.fn(() => undefined),
+  writeJobsCrawlerSlice: vi.fn(),
   writeJobsCrawlerSliceVerified: vi.fn(async () => ({ written: true, shrinkAccepted: false })),
   writeSummaryCrawlerSlice: vi.fn(() => undefined),
   registerCrawlerSummaryGuard: vi.fn(),
@@ -48,7 +49,7 @@ vi.mock('../scripts/jobs-url-helper.mjs', () => ({
 }));
 
 vi.mock('../scripts/assemble-jobs-dataset.mjs', () => ({
-  writeJobsCrawlerSlice: vi.fn(),
+  writeJobsCrawlerSlice: mocks.writeJobsCrawlerSlice,
   writeJobsCrawlerSliceVerified: mocks.writeJobsCrawlerSliceVerified,
   writeSummaryCrawlerSlice: mocks.writeSummaryCrawlerSlice,
   registerCrawlerSummaryGuard: mocks.registerCrawlerSummaryGuard,
@@ -98,17 +99,6 @@ vi.mock('../scripts/lib/slug-truncate.mjs', () => ({
 import {
   runStandardCrawlerPipeline,
 } from '../scripts/lib/crawler-template.mjs';
-import { markAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
-import {
-  CRAWLER_ABORT_KINDS,
-  WORKDAY_COOLDOWN_ABORT_KIND,
-  CRAWLER_FETCH_FAILURE_OUTCOMES,
-  normalizeAbortKind,
-  CRAWLER_FETCH_OUTCOMES,
-  fetchOutcomeAllowsStampedEmpty,
-} from '../scripts/lib/crawler-fetch-outcome.mjs';
-
-import { runStandardCrawlerPipeline } from '../scripts/lib/crawler-template.mjs';
 import { listedUnpublishedWarning, splitListedUnpublished } from '../scripts/lib/listed-vacancy-retention.mjs';
 import { keepSlugsUnique } from '../scripts/lib/unique-slug-guard.mjs';
 
@@ -156,6 +146,35 @@ describe('a vacancy the source still lists', () => {
   afterEach(() => {
     vi.clearAllMocks();
     fs.rmSync(SCRATCH_PATH, { force: true });
+  });
+
+  it('keeps even old unobserved rows in an opt-in partial detail write', async () => {
+    const retained = onItsLastMiss(2);
+    const veryOld = job(3, { crawledAt: hoursAgo(90 * 24), crawlerMissStreak: 2 });
+    const fresh = job(1);
+    mocks.readExistingCrawlerJobs.mockReturnValue([retained, veryOld]);
+    await runStandardCrawlerPipeline({
+      companyKey: COMPANY_KEY,
+      companyLabel: 'Example AG',
+      root: os.tmpdir(),
+      fetchJobs: async () => ({
+        jobs: [fresh], listedVacancyUrls: [fresh.url, retained.url],
+        fetchOutcome: 'source_extraction_failed', incompleteDetailSnapshot: true,
+      }),
+      isCompanyJob: (row: { companyKey?: string }) => row.companyKey === COMPANY_KEY,
+      defaultSourceLang: 'de',
+      preserveExistingOnIncompleteDetail: true,
+    });
+    expect(mocks.writeJobsCrawlerSlice).toHaveBeenCalledWith(
+      COMPANY_KEY,
+      expect.arrayContaining([expect.objectContaining({ id: veryOld.id, crawledAt: veryOld.crawledAt, crawlerMissStreak: 2 })]),
+      expect.objectContaining({
+        forbidRetirement: true, skipRetiredArchive: true,
+        observedJobs: [expect.objectContaining({ id: fresh.id })],
+      }),
+    );
+    expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+    expect(mocks.archiveRemovedJobsToSlice).not.toHaveBeenCalled();
   });
 
   it('stays, unchanged and with its miss streak cleared, while the unlisted one retires', async () => {

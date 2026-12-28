@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { assertEventDataGitSize, serializeEventRewriteArchive } from './lib/event-data-json.mjs';
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -14,6 +15,7 @@ import {
   mergeRewriteCaches,
   summarizeRewriteQueue,
 } from './lib/event-description-throughput.mjs';
+import { loadEventsDataset } from './lib/events-utils.mjs';
 
 function argument(name, fallback = '') {
   const index = process.argv.indexOf(name);
@@ -44,6 +46,12 @@ function findFiles(root, basename) {
 
 function sumStats(stats, key) {
   return stats.reduce((total, shard) => total + (Number(shard[key]) || 0), 0);
+}
+
+// Every shard sees the full source export, so these dataset-wide diagnostics
+// are repeated in each shard stats file and must not be added together.
+function maxStats(stats, key) {
+  return stats.reduce((maximum, shard) => Math.max(maximum, Number(shard[key]) || 0), 0);
 }
 
 function mergeCounterMaps(stats, key) {
@@ -85,7 +93,7 @@ function mergeStats(statsFiles, plan, mergedCache, datasetPath, recentStatsFiles
   const stats = statsFiles.map((file) => readJson(file, {})).filter(Boolean);
   const sum = (key) => sumStats(stats, key);
   const durationMs = stats.reduce((max, shard) => Math.max(max, Number(shard.durationMs) || 0), 0);
-  const dataset = readJson(datasetPath, { events: [] });
+  const dataset = loadEventsDataset(datasetPath);
   const queueState = summarizeRewriteQueue(dataset, mergedCache);
   const accepted = sum('accepted');
   const currentStats = {
@@ -143,6 +151,8 @@ function mergeStats(statsFiles, plan, mergedCache, datasetPath, recentStatsFiles
     retryable: queueState.retryable,
     waitingRetry: queueState.waitingRetry,
     parked: queueState.parked,
+    pendingWithoutInputText: maxStats(stats, 'pendingWithoutInputText'),
+    pendingWithMismatchedSourceFingerprint: maxStats(stats, 'pendingWithMismatchedSourceFingerprint'),
     queueRemaining: queueState.workable,
     acceptedPerDay,
     recentSuccessfulRuns: recentRuns.length,
@@ -191,8 +201,10 @@ const output = {
   entries: merged.entries,
   rejections: merged.rejections,
 };
+const json = serializeEventRewriteArchive(output);
+assertEventDataGitSize(json, 'events-description-rewrites.json');
 mkdirSync(path.dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, `${JSON.stringify(output, null, 2)}\n`, { mode: 0o600 });
+writeFileSync(outputPath, json, { mode: 0o600 });
 
 const plan = planPath ? readJson(planPath, {}) : {};
 const recentStatsFiles = recentStatsDir ? findFiles(recentStatsDir, 'event-description-rewrite-stats.json') : [];

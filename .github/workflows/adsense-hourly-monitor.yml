@@ -23,6 +23,11 @@ on:
     - cron: '7 * * * *'
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: 'Evaluate the closed-day format report without Firestore, issues, or financial output'
+        required: false
+        default: false
+        type: boolean
       loop_clock:
         description: 'Set only by the Cloud Scheduler loop clock (entry id @ slot): it names the run, nothing else reads it'
         required: false
@@ -35,6 +40,7 @@ concurrency:
 
 jobs:
   monitor:
+    if: github.event_name != 'workflow_dispatch' || !inputs.dry_run
     name: Snapshot and evaluate AdSense
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -141,6 +147,35 @@ jobs:
             --workflow "${{ github.workflow }}" \
             --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
+      - name: Open or update the format issue
+        if: steps.monitor.outputs.format_status == 'alarm'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Revenue AdSense: controllare i formati" \
+            --exact-title \
+            --require-persisted \
+            --description "AdSense detected a format-level alert. Use the authorized private runtime to review the measurement." \
+            --priority 3 \
+            --label Bug \
+            --label revenue \
+            --label adsense-hourly-monitor \
+            --workflow "${{ github.workflow }}"
+          node scripts/adsense-hourly-monitor.mjs "--ack=$(node -p "require('./adsense-hourly.json').formatAlarmKeys.join(',')")"
+
+      - name: Resolve the format issue after a measured recovery
+        if: steps.monitor.outputs.format_status == 'recovered'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs --resolve \
+            --title "Revenue AdSense: controllare i formati" \
+            --exact-title \
+            --workflow "${{ github.workflow }}" \
+            --run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
       - name: Cleanup credentials
         if: always()
         run: rm -f /tmp/firebase-sa.json
@@ -161,3 +196,46 @@ jobs:
             --priority 2 \
             --label Bug \
             --workflow "${{ github.workflow }}"
+
+      # Keep format coverage failures distinct from aggregate monitor failures.
+      # This step follows the aggregate failure reporter so it cannot open an issue.
+      - name: Fail on unknown format coverage
+        if: always() && steps.monitor.outputs.format_status == 'unknown'
+        run: |
+          echo 'AdSense format monitor unknown; measurements withheld.' >&2
+          exit 1
+
+  format-dry-run:
+    if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+    name: Evaluate format report (read only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            services
+            packages/articles/engine/shared
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Read AdSense credentials from Remote Config
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          umask 077
+          credential_file="$(mktemp)"
+          trap 'rm -f "$credential_file"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$credential_file"
+          GOOGLE_APPLICATION_CREDENTIALS="$credential_file" node scripts/load-rc-env.mjs --only-env=ADSENSE_REFRESH_TOKEN,ADSENSE_CLIENT_ID,ADSENSE_CLIENT_SECRET,GSC_CLIENT_ID,GSC_CLIENT_SECRET
+
+      - name: Check closed-day format coverage
+        run: node scripts/adsense-hourly-monitor.mjs --format-dry-run

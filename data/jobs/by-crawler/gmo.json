@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gmo",
-  "assembledAt": "2026-12-27T09:51:09.371Z",
-  "runId": "179836201829972700",
+  "assembledAt": "2026-12-28T09:51:55.146Z",
+  "runId": "179844847029974141",
   "jobs": [
     {
       "id": "gmo-06d32a1fe66e",
@@ -35,7 +35,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-assistant-en-pediatrie-4",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.910Z",
+      "crawledAt": "2026-12-28T09:51:43.658Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -84,7 +84,98 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.910Z",
+      "validThrough": "2027-01-27T09:51:43.658Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gmo-4b5a5ae3e4b8",
+      "slug": "esperti-medici-gmo-lugano",
+      "slugByLocale": {
+        "it": "esperti-medici-gmo-lugano",
+        "en": "medical-experts-gmo-lugano",
+        "de": "medizinische-experten-gmo-lugano",
+        "fr": "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
+      },
+      "slugDisambiguator": "4b5a5ae3",
+      "company": "gmo",
+      "companyKey": "gmo",
+      "companyDomain": "arsante.ch",
+      "title": "Experts médicaux",
+      "titleByLocale": {
+        "it": "Esperti medici",
+        "en": "Medical Experts",
+        "de": "Medizinische Experten",
+        "fr": "Experts médicaux"
+      },
+      "description": "Le Centre d’Expertise Médicale de Lancy (CEML) recherche des médecins spécialistes en :\n- Médecine interne\n- Rhumatologie\n- Psychiatrie\n- Neuropsychologie\ntitulaires du titre FMH et de la certification SIM, souhaitant collaborer avec notre équipe médico-administrative, selon leurs disponibilités.\nNous mettons à disposition un accompagnement complet comprenant la préparation des dossiers (résumé des pièces et élaboration d’un chablon adapté aux questions d’expertise), des locaux équipés, le matériel nécessaire à la réalisation des expertises, la frappe des dictées ainsi qu’une relecture des rapports par un médecin spécialiste.\nLe CEML propose également un accompagnement et une formation, assurés par ses médecins collaborateurs, experts SIM, bénéficiant d’une solide expérience dans le domaine des expertises médicales.\nNous serions heureux de vous compter parmi nos collaborateurs et restons volontiers à votre disposition pour tout renseignement complémentaire.",
+      "descriptionByLocale": {
+        "it": "Descrizione\n\nIl Centre d’Expertise Médicale de Lancy (CEML) è alla ricerca di medici specialisti in:\n- Medicina interna\n- Reumatologia\n- Psichiatria\n- Neuropsicologia\n\ntitolari del titolo FMH e della certificazione SIM, desiderando collaborare con il nostro team medico-amministrativo, in base alla loro disponibilità.\n\nCosa offriamo\n\nMettiamo a disposizione un accompagnamento completo comprendente:\n- la preparazione dei fascicoli (riepilogo dei documenti ed elaborazione di un chablon adatto alle domande di perizia)\n- locali attrezzati\n- il materiale necessario per l'esecuzione delle perizie\n- la battitura dei dettati\n- una revisione dei rapporti da parte di un medico specialista\n\nIl CEML offre anche supporto e formazione, forniti dai suoi medici collaboratori, esperti SIM, con una solida esperienza nel campo delle competenze mediche.\n\nContatti\n\nSaremo lieti di annoverarvi tra i nostri collaboratori e restiamo volentieri a vostra disposizione per qualsiasi ulteriore informazione.",
+        "en": "Description\n\nThe Center for Medical Expertise of Lancy (CEML) is looking for medical specialists in: - Internal medicine - Rheumatology - Psychiatry - Neuropsychology\n\nholders of the FMH and SIM certification, wishing to collaborate with our medico-administrative team, according to their availability.\n\nWhat we offer\n\nWe provide a complete accompaniment including: - preparation of the files (summary of the parts and preparation of, a chablon adapted to the questions of, expertise) - equipped premises - the equipment necessary to carry out the expert's assessments - the striking of the dictations - a rereading of the reports by a specialist doctor\n\nThe CEML also offers support and training, provided by its collaborating doctors, SIM experts, who have a solid experience in the field of medical expertise.\n\nContact\n\nWe would be happy to include you in our staff and will be happy to remain at your disposal for further information.",
+        "de": "Beschreibung\n\nDas Centre d 'Expertise Médicale de Lancy (CEML) sucht Fachärzte für:\n- Innere Medizin\n- Rheumatologie\n- Psychiatrie\n- Neuropsychologie\n\ninhaber des FMH-Titels und der SIM-Zertifizierung, die je nach Verfügbarkeit mit unserem medizinisch-administrativen Team zusammenarbeiten möchten.\n\nWas wir bieten\n\nWir stellen eine umfassende Begleitung zur Verfügung, die Folgendes umfasst:\n- Vorbereitung der Dossiers (Zusammenfassung der Teile und Ausarbeitung einer an die Sachverständigenfragen angepassten Schablone)\n- ausgestattete Räumlichkeiten\n- das für die Erstellung der Gutachten erforderliche Material\n- das Tippen von Diktaten\n- Korrekturlesen der Berichte durch einen Facharzt\n\nCEML bietet auch Unterstützung und Schulungen an, die von seinen mitarbeitenden Ärzten, SIM-Experten, mit einer soliden Erfahrung auf dem Gebiet der medizinischen Gutachten durchgeführt werden.\n\nKontakt\n\nGerne zählen wir Sie zu unseren Mitarbeitern und stehen Ihnen für weitere Auskünfte gerne zur Verfügung.",
+        "fr": "Le Centre d’Expertise Médicale de Lancy (CEML) recherche des médecins spécialistes en :\n- Médecine interne\n- Rhumatologie\n- Psychiatrie\n- Neuropsychologie\ntitulaires du titre FMH et de la certification SIM, souhaitant collaborer avec notre équipe médico-administrative, selon leurs disponibilités.\nNous mettons à disposition un accompagnement complet comprenant la préparation des dossiers (résumé des pièces et élaboration d’un chablon adapté aux questions d’expertise), des locaux équipés, le matériel nécessaire à la réalisation des expertises, la frappe des dictées ainsi qu’une relecture des rapports par un médecin spécialiste.\nLe CEML propose également un accompagnement et une formation, assurés par ses médecins collaborateurs, experts SIM, bénéficiant d’une solide expérience dans le domaine des expertises médicales.\nNous serions heureux de vous compter parmi nos collaborateurs et restons volontiers à votre disposition pour tout renseignement complémentaire."
+      },
+      "location": "1213 Petit-Lancy",
+      "canton": "GE",
+      "url": "https://www.arsante.ch/emploi/experts-medicaux-93",
+      "source": "gmo Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-28T09:51:43.657Z",
+      "addressLocality": "Petit-Lancy",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1213",
+      "category": "health",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.arsante.ch/emploi/experts-medicaux-93",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "experts-medicaux-gmo-ch",
+        "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "experts-medicaux-gmo-ch",
+          "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
+        ],
+        "en": [
+          "experts-medicaux-gmo-ch",
+          "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
+        ],
+        "de": [
+          "experts-medicaux-gmo-ch",
+          "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
+        ],
+        "fr": [
+          "experts-medicaux-gmo-ch"
+        ]
+      },
+      "firstSeenAt": "2026-08-28T05:19:25.346Z",
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Petit-Lancy",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-27T09:51:43.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +210,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-mebeko-fmh-unite-de-soins-intermediaires-uatm-83",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.909Z",
+      "crawledAt": "2026-12-28T09:51:43.657Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -168,7 +259,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.909Z",
+      "validThrough": "2027-01-27T09:51:43.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +294,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-73",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.909Z",
+      "crawledAt": "2026-12-28T09:51:43.657Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -252,7 +343,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.909Z",
+      "validThrough": "2027-01-27T09:51:43.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -287,7 +378,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-specialiste-fmh-72",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.909Z",
+      "crawledAt": "2026-12-28T09:51:43.657Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -336,7 +427,7 @@
       },
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.909Z",
+      "validThrough": "2027-01-27T09:51:43.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -371,7 +462,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-interniste-generaliste-fmh-28",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.909Z",
+      "crawledAt": "2026-12-28T09:51:43.657Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -420,7 +511,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.909Z",
+      "validThrough": "2027-01-27T09:51:43.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +546,7 @@
       "url": "https://www.arsante.ch/emploi/medecin-expert-18",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.909Z",
+      "crawledAt": "2026-12-28T09:51:43.657Z",
       "addressLocality": "Petit-Lancy",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -506,7 +597,7 @@
       },
       "streetAddress": "Petit-Lancy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.909Z",
+      "validThrough": "2027-01-27T09:51:43.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -541,7 +632,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-102",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.908Z",
+      "crawledAt": "2026-12-28T09:51:43.656Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -598,7 +689,7 @@
       },
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.908Z",
+      "validThrough": "2027-01-27T09:51:43.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -633,7 +724,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-98",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.908Z",
+      "crawledAt": "2026-12-28T09:51:43.656Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -687,7 +778,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.908Z",
+      "validThrough": "2027-01-27T09:51:43.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -722,7 +813,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-pediatrique-95",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.908Z",
+      "crawledAt": "2026-12-28T09:51:43.656Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -778,7 +869,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.908Z",
+      "validThrough": "2027-01-27T09:51:43.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -813,7 +904,7 @@
       "url": "https://www.arsante.ch/emploi/psychologue-psychotherapeute-fsp-94",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.908Z",
+      "crawledAt": "2026-12-28T09:51:43.656Z",
       "addressLocality": "Le Lignon",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -864,98 +955,7 @@
       },
       "streetAddress": "Le Lignon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.908Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gmo-4b5a5ae3e4b8",
-      "slug": "esperti-medici-gmo-lugano",
-      "slugByLocale": {
-        "it": "esperti-medici-gmo-lugano",
-        "en": "medical-experts-gmo-lugano",
-        "de": "medizinische-experten-gmo-lugano",
-        "fr": "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
-      },
-      "slugDisambiguator": "4b5a5ae3",
-      "company": "gmo",
-      "companyKey": "gmo",
-      "companyDomain": "arsante.ch",
-      "title": "Experts médicaux",
-      "titleByLocale": {
-        "it": "Esperti medici",
-        "en": "Medical Experts",
-        "de": "Medizinische Experten",
-        "fr": "Experts médicaux"
-      },
-      "description": "Le Centre d’Expertise Médicale de Lancy (CEML) recherche des médecins spécialistes en :\n- Médecine interne\n- Rhumatologie\n- Psychiatrie\n- Neuropsychologie\ntitulaires du titre FMH et de la certification SIM, souhaitant collaborer avec notre équipe médico-administrative, selon leurs disponibilités.\nNous mettons à disposition un accompagnement complet comprenant la préparation des dossiers (résumé des pièces et élaboration d’un chablon adapté aux questions d’expertise), des locaux équipés, le matériel nécessaire à la réalisation des expertises, la frappe des dictées ainsi qu’une relecture des rapports par un médecin spécialiste.\nLe CEML propose également un accompagnement et une formation, assurés par ses médecins collaborateurs, experts SIM, bénéficiant d’une solide expérience dans le domaine des expertises médicales.\nNous serions heureux de vous compter parmi nos collaborateurs et restons volontiers à votre disposition pour tout renseignement complémentaire.",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nIl Centre d’Expertise Médicale de Lancy (CEML) è alla ricerca di medici specialisti in:\n- Medicina interna\n- Reumatologia\n- Psichiatria\n- Neuropsicologia\n\ntitolari del titolo FMH e della certificazione SIM, desiderando collaborare con il nostro team medico-amministrativo, in base alla loro disponibilità.\n\nCosa offriamo\n\nMettiamo a disposizione un accompagnamento completo comprendente:\n- la preparazione dei fascicoli (riepilogo dei documenti ed elaborazione di un chablon adatto alle domande di perizia)\n- locali attrezzati\n- il materiale necessario per l'esecuzione delle perizie\n- la battitura dei dettati\n- una revisione dei rapporti da parte di un medico specialista\n\nIl CEML offre anche supporto e formazione, forniti dai suoi medici collaboratori, esperti SIM, con una solida esperienza nel campo delle competenze mediche.\n\nContatti\n\nSaremo lieti di annoverarvi tra i nostri collaboratori e restiamo volentieri a vostra disposizione per qualsiasi ulteriore informazione.",
-        "en": "Description\n\nThe Center for Medical Expertise of Lancy (CEML) is looking for medical specialists in: - Internal medicine - Rheumatology - Psychiatry - Neuropsychology\n\nholders of the FMH and SIM certification, wishing to collaborate with our medico-administrative team, according to their availability.\n\nWhat we offer\n\nWe provide a complete accompaniment including: - preparation of the files (summary of the parts and preparation of, a chablon adapted to the questions of, expertise) - equipped premises - the equipment necessary to carry out the expert's assessments - the striking of the dictations - a rereading of the reports by a specialist doctor\n\nThe CEML also offers support and training, provided by its collaborating doctors, SIM experts, who have a solid experience in the field of medical expertise.\n\nContact\n\nWe would be happy to include you in our staff and will be happy to remain at your disposal for further information.",
-        "de": "Beschreibung\n\nDas Centre d 'Expertise Médicale de Lancy (CEML) sucht Fachärzte für:\n- Innere Medizin\n- Rheumatologie\n- Psychiatrie\n- Neuropsychologie\n\ninhaber des FMH-Titels und der SIM-Zertifizierung, die je nach Verfügbarkeit mit unserem medizinisch-administrativen Team zusammenarbeiten möchten.\n\nWas wir bieten\n\nWir stellen eine umfassende Begleitung zur Verfügung, die Folgendes umfasst:\n- Vorbereitung der Dossiers (Zusammenfassung der Teile und Ausarbeitung einer an die Sachverständigenfragen angepassten Schablone)\n- ausgestattete Räumlichkeiten\n- das für die Erstellung der Gutachten erforderliche Material\n- das Tippen von Diktaten\n- Korrekturlesen der Berichte durch einen Facharzt\n\nCEML bietet auch Unterstützung und Schulungen an, die von seinen mitarbeitenden Ärzten, SIM-Experten, mit einer soliden Erfahrung auf dem Gebiet der medizinischen Gutachten durchgeführt werden.\n\nKontakt\n\nGerne zählen wir Sie zu unseren Mitarbeitern und stehen Ihnen für weitere Auskünfte gerne zur Verfügung.",
-        "fr": "Le Centre d’Expertise Médicale de Lancy (CEML) recherche des médecins spécialistes en :\n- Médecine interne\n- Rhumatologie\n- Psychiatrie\n- Neuropsychologie\ntitulaires du titre FMH et de la certification SIM, souhaitant collaborer avec notre équipe médico-administrative, selon leurs disponibilités.\nNous mettons à disposition un accompagnement complet comprenant la préparation des dossiers (résumé des pièces et élaboration d’un chablon adapté aux questions d’expertise), des locaux équipés, le matériel nécessaire à la réalisation des expertises, la frappe des dictées ainsi qu’une relecture des rapports par un médecin spécialiste.\nLe CEML propose également un accompagnement et une formation, assurés par ses médecins collaborateurs, experts SIM, bénéficiant d’une solide expérience dans le domaine des expertises médicales.\nNous serions heureux de vous compter parmi nos collaborateurs et restons volontiers à votre disposition pour tout renseignement complémentaire."
-      },
-      "location": "1213 Petit-Lancy",
-      "canton": "GE",
-      "url": "https://www.arsante.ch/emploi/experts-medicaux-93",
-      "source": "gmo Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.908Z",
-      "addressLocality": "Petit-Lancy",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1213",
-      "category": "health",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.arsante.ch/emploi/experts-medicaux-93",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "experts-medicaux-gmo-ch",
-        "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "experts-medicaux-gmo-ch",
-          "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
-        ],
-        "en": [
-          "experts-medicaux-gmo-ch",
-          "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
-        ],
-        "de": [
-          "experts-medicaux-gmo-ch",
-          "experts-medicaux-gmo-1213-petit-lancy-4b5a5ae3"
-        ],
-        "fr": [
-          "experts-medicaux-gmo-ch"
-        ]
-      },
-      "firstSeenAt": "2026-08-28T05:19:25.346Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Petit-Lancy",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.908Z",
+      "validThrough": "2027-01-27T09:51:43.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -990,7 +990,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-a-70-106",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.907Z",
+      "crawledAt": "2026-12-28T09:51:43.655Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1039,7 +1039,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.907Z",
+      "validThrough": "2027-01-27T09:51:43.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1074,7 +1074,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-105",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.907Z",
+      "crawledAt": "2026-12-28T09:51:43.655Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1123,7 +1123,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.907Z",
+      "validThrough": "2027-01-27T09:51:43.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1158,7 +1158,7 @@
       "url": "https://www.arsante.ch/emploi/pharmacien-ne-responsable-a-100-103",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.907Z",
+      "crawledAt": "2026-12-28T09:51:43.655Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1207,7 +1207,88 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:50:57.907Z",
+      "validThrough": "2027-01-27T09:51:43.655Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gmo-a29a35ecb67c",
+      "slug": "assistente-medico-al-50-80-gmo-1227-les-acacias-a29a35ec",
+      "slugByLocale": {
+        "it": "assistente-medico-al-50-80-gmo-1227-les-acacias-a29a35ec",
+        "en": "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec",
+        "de": "assistent-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec",
+        "fr": "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec"
+      },
+      "slugDisambiguator": "a29a35ec",
+      "company": "gmo",
+      "companyKey": "gmo",
+      "companyDomain": "arsante.ch",
+      "title": "Assistant·e médical·e à 50-80%",
+      "titleByLocale": {
+        "it": "Assistente medico al 50-80%",
+        "en": "Medical assistant at 50-80%",
+        "de": "Assistent·e médical·e à 50-80%",
+        "fr": "Assistant·e médical·e à 50-80%"
+      },
+      "description": "Le Centre Médical des Acacias recrute un·e assistant·e médical·e à 50-80%.\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,",
+      "descriptionByLocale": {
+        "it": "Il centro medico di Acacia sta reclutando un assistente medico del 50-80%.\nLa vostra missione:\nNell'ambito delle vostre attività, dovrete accogliere e consigliare i pazienti in un ambiente professionale e sicuro, nonché gestire appuntamenti, segretariato, ecc. Sarà necessario preparare attrezzature mediche, assistere i medici, se necessario, e eseguire la cura sotto la responsabilità del medico.\nLe tue capacità:\n- Assistente medico CFC\n- Hai il diritto di praticare nel Cantone di Ginevra,\n- Hai uno spirito di squadra,\n- Sei flessibile e motivato.\n- Siete organizzati e avete un senso di priorità,\n- Sei discreto e coscienzioso,",
+        "en": "The Acacia Medical Centre is recruiting a 50-80% medical assistant.\nYour mission:\nAs part of your activities, you will have to welcome and advise patients in a professional and secure environment as well as manage appointments, secretariat, etc. You will need to prepare medical equipment, assist practitioners, if necessary, and perform care under the responsibility of the physician.\nYour skills:\n- Medical assistant CFC\n- You have your right to practice in the Canton of Geneva,\n- You have a team spirit,\n- You are flexible and motivated.\n- You are organized and have a sense of priority,\n- You are discreet and conscientious,",
+        "de": "Das Acacia Medical Center rekrutiert einen 50-80% medizinischen Assistenten.\nIhre Mission:\nIm Rahmen Ihrer Aktivitäten müssen Sie Patienten in einem professionellen und sicheren Umfeld begrüßen und beraten sowie Termine, Sekretariat usw. verwalten. Sie müssen medizinische Geräte vorbereiten, bei Bedarf Praktiker unterstützen und die Pflege unter der Verantwortung des Arztes durchführen.\nIhre Fähigkeiten:\n- Medizinische Assistenz CFC\n- Sie haben das Recht, im Kanton Genf zu praktizieren,\n- Du hast einen Teamgeist,\n- Sie sind flexibel und motiviert.\n- Sie sind organisiert und haben ein Gefühl der Priorität,\n- Du bist diskret und gewissenhaft,",
+        "fr": "Le Centre Médical des Acacias recrute un·e assistant·e médical·e à 50-80%.\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,"
+      },
+      "location": "1227 Les Acacias",
+      "canton": "GE",
+      "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-50-80-109",
+      "source": "gmo Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-28T09:51:43.654Z",
+      "addressLocality": "Les Acacias",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1227",
+      "category": "health",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-50-80-109",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec"
+        ],
+        "de": [
+          "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec"
+        ]
+      },
+      "firstSeenAt": "2026-11-02T21:28:15.924Z",
+      "salaryMin": 68000,
+      "salaryMax": 96800,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68000,
+          "maxValue": 96800,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Les Acacias",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-01T09:51:43.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1242,7 +1323,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medicale-a-50-108",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.906Z",
+      "crawledAt": "2026-12-28T09:51:43.654Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1291,7 +1372,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:50:57.906Z",
+      "validThrough": "2027-02-01T09:51:43.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1326,7 +1407,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-60-107",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.906Z",
+      "crawledAt": "2026-12-28T09:51:43.654Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1372,253 +1453,7 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:50:57.906Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gmo-823b83e9a629",
-      "slug": "80-assistente-medico-gmo-1226-thonex-823b83e9",
-      "slugByLocale": {
-        "it": "80-assistente-medico-gmo-1226-thonex-823b83e9",
-        "en": "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9",
-        "de": "assistent-e-medical-e-a-80-gmo-1226-thonex-823b83e9",
-        "fr": "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9"
-      },
-      "slugDisambiguator": "823b83e9",
-      "company": "gmo",
-      "companyKey": "gmo",
-      "companyDomain": "arsante.ch",
-      "title": "Assistant·e médical·e à 80%",
-      "titleByLocale": {
-        "it": "80% assistente medico",
-        "en": "80% medical assistant",
-        "de": "Assistent·e médical·e à 80%",
-        "fr": "Assistant·e médical·e à 80%"
-      },
-      "description": "Le Centre de Santé Belle-Terre recrute un·e assistant·e médical·e à 80 % dès janvier 2027.\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,",
-      "descriptionByLocale": {
-        "it": "Il Belle-Terres Health Centre recluta un assistente medico dell'80% dal gennaio 2027.\nLa vostra missione:\nNell'ambito delle vostre attività, dovrete accogliere e consigliare i pazienti in un ambiente professionale e sicuro, nonché gestire appuntamenti, segretariato, ecc. Sarà necessario preparare attrezzature mediche, assistere i medici, se necessario, e eseguire la cura sotto la responsabilità del medico.\nLe tue capacità:\n- Assistente medico CFC\n- Hai il diritto di praticare nel Cantone di Ginevra,\n- Hai uno spirito di squadra,\n- Sei flessibile e motivato.\n- Siete organizzati e avete un senso di priorità,\n- Sei discreto e coscienzioso,",
-        "en": "The Belle-Terres Health Centre recruits an 80% medical assistant from January 2027.\nYour mission:\nAs part of your activities, you will have to welcome and advise patients in a professional and secure environment as well as manage appointments, secretariat, etc. You will need to prepare medical equipment, assist practitioners, if necessary, and perform care under the responsibility of the physician.\nYour skills:\n- Medical assistant CFC\n- You have your right to practice in the Canton of Geneva,\n- You have a team spirit,\n- You are flexible and motivated.\n- You are organized and have a sense of priority,\n- You are discreet and conscientious,",
-        "de": "Das Belle-Terres Health Center rekrutiert ab Januar 2027 einen 80%igen medizinischen Assistenten.\nIhre Mission:\nIm Rahmen Ihrer Aktivitäten müssen Sie Patienten in einem professionellen und sicheren Umfeld begrüßen und beraten sowie Termine, Sekretariat usw. verwalten. Sie müssen medizinische Geräte vorbereiten, bei Bedarf Praktiker unterstützen und die Pflege unter der Verantwortung des Arztes durchführen.\nIhre Fähigkeiten:\n- Medizinische Assistenz CFC\n- Sie haben das Recht, im Kanton Genf zu praktizieren,\n- Du hast einen Teamgeist,\n- Sie sind flexibel und motiviert.\n- Sie sind organisiert und haben ein Gefühl der Priorität,\n- Du bist diskret und gewissenhaft,",
-        "fr": "Le Centre de Santé Belle-Terre recrute un·e assistant·e médical·e à 80 % dès janvier 2027.\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,"
-      },
-      "location": "1226 Thônex",
-      "canton": "GE",
-      "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-80-110",
-      "source": "gmo Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.905Z",
-      "addressLocality": "Thônex",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1226",
-      "category": "health",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-80-110",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9"
-        ],
-        "de": [
-          "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9"
-        ]
-      },
-      "firstSeenAt": "2026-11-02T21:28:15.894Z",
-      "salaryMin": 68000,
-      "salaryMax": 96800,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 96800,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Thônex",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:50:57.905Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gmo-a29a35ecb67c",
-      "slug": "assistente-medico-al-50-80-gmo-1227-les-acacias-a29a35ec",
-      "slugByLocale": {
-        "it": "assistente-medico-al-50-80-gmo-1227-les-acacias-a29a35ec",
-        "en": "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec",
-        "de": "assistent-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec",
-        "fr": "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec"
-      },
-      "slugDisambiguator": "a29a35ec",
-      "company": "gmo",
-      "companyKey": "gmo",
-      "companyDomain": "arsante.ch",
-      "title": "Assistant·e médical·e à 50-80%",
-      "titleByLocale": {
-        "it": "Assistente medico al 50-80%",
-        "en": "Medical assistant at 50-80%",
-        "de": "Assistent·e médical·e à 50-80%",
-        "fr": "Assistant·e médical·e à 50-80%"
-      },
-      "description": "Le Centre Médical des Acacias recrute un·e assistant·e médical·e à 50-80%.\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,",
-      "descriptionByLocale": {
-        "it": "Il centro medico di Acacia sta reclutando un assistente medico del 50-80%.\nLa vostra missione:\nNell'ambito delle vostre attività, dovrete accogliere e consigliare i pazienti in un ambiente professionale e sicuro, nonché gestire appuntamenti, segretariato, ecc. Sarà necessario preparare attrezzature mediche, assistere i medici, se necessario, e eseguire la cura sotto la responsabilità del medico.\nLe tue capacità:\n- Assistente medico CFC\n- Hai il diritto di praticare nel Cantone di Ginevra,\n- Hai uno spirito di squadra,\n- Sei flessibile e motivato.\n- Siete organizzati e avete un senso di priorità,\n- Sei discreto e coscienzioso,",
-        "en": "The Acacia Medical Centre is recruiting a 50-80% medical assistant.\nYour mission:\nAs part of your activities, you will have to welcome and advise patients in a professional and secure environment as well as manage appointments, secretariat, etc. You will need to prepare medical equipment, assist practitioners, if necessary, and perform care under the responsibility of the physician.\nYour skills:\n- Medical assistant CFC\n- You have your right to practice in the Canton of Geneva,\n- You have a team spirit,\n- You are flexible and motivated.\n- You are organized and have a sense of priority,\n- You are discreet and conscientious,",
-        "de": "Das Acacia Medical Center rekrutiert einen 50-80% medizinischen Assistenten.\nIhre Mission:\nIm Rahmen Ihrer Aktivitäten müssen Sie Patienten in einem professionellen und sicheren Umfeld begrüßen und beraten sowie Termine, Sekretariat usw. verwalten. Sie müssen medizinische Geräte vorbereiten, bei Bedarf Praktiker unterstützen und die Pflege unter der Verantwortung des Arztes durchführen.\nIhre Fähigkeiten:\n- Medizinische Assistenz CFC\n- Sie haben das Recht, im Kanton Genf zu praktizieren,\n- Du hast einen Teamgeist,\n- Sie sind flexibel und motiviert.\n- Sie sind organisiert und haben ein Gefühl der Priorität,\n- Du bist diskret und gewissenhaft,",
-        "fr": "Le Centre Médical des Acacias recrute un·e assistant·e médical·e à 50-80%.\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,"
-      },
-      "location": "1227 Les Acacias",
-      "canton": "GE",
-      "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-50-80-109",
-      "source": "gmo Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.905Z",
-      "addressLocality": "Les Acacias",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1227",
-      "category": "health",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-50-80-109",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec"
-        ],
-        "de": [
-          "assistant-e-medical-e-a-50-80-gmo-1227-les-acacias-a29a35ec"
-        ]
-      },
-      "firstSeenAt": "2026-11-02T21:28:15.924Z",
-      "salaryMin": 68000,
-      "salaryMax": 96800,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 96800,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Les Acacias",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:50:57.905Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "gmo-073c5775352b",
-      "slug": "infermiera-in-ematologia-gmo-1213-onex-073c5775",
-      "slugByLocale": {
-        "it": "infermiera-in-ematologia-gmo-1213-onex-073c5775",
-        "en": "nurse-in-haematology-gmo-1213-onex-073c5775",
-        "de": "krankenschwester-in-der-hamatologie-gmo-1213-onex-073c5775",
-        "fr": "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
-      },
-      "slugDisambiguator": "073c5775",
-      "company": "gmo",
-      "companyKey": "gmo",
-      "companyDomain": "arsante.ch",
-      "title": "Infirmier·ère en hématologie",
-      "titleByLocale": {
-        "it": "Infermiera in ematologia",
-        "en": "Nurse in haematology",
-        "de": "Krankenschwester in der Hämatologie",
-        "fr": "Infirmier·ère en hématologie"
-      },
-      "description": "Le Groupe médical d’Onex SA, cabinet de la Dre E. Mahne, recherche un·e infirmier·ère motivé·e et expérimenté·e pour renforcer son service d’hématologie à Onex. Vous rejoindrez une équipe dynamique dans un environnement technique et stimulant, où la qualité des soins, la précision des gestes et le confort du patient sont au coeur de nos priorités.\nVos missions\n- Assurer l’accueil et le suivi infirmier des patients en hématologie.\n- Réaliser les prises de sang, les prélèvements et les mesures des paramètres vitaux.\n- Assister le médecin lors des consultations et des actes médicaux.\n- Assurer la préparation et la réalisation des traitements hématologiques et onco-hématologiques.\n- Assurer le suivi des résultats biologiques et la coordination des examens complémentaires.\n- Accompagner et informer les patients tout au long de leur parcours de soins.\nVotre profil\n- Diplôme d’infirmier·ère reconnu en Suisse et droit de pratique sur le canton de Genève.\n- Expérience en hématologie (un atout).\n- Maîtrise des gestes techniques d’urgence.\n- Rigueur, sens de l’organisation et autonomie.\n- Bon esprit d’équipe et excellentes capacités relationnelles avec les patients et collègues.\nNous offrons\n- Pas de gardes de nuit ni de week-end.\n- Horaires fixes du lundi au vendredi (entre un 40% et 60%).\n- 5 semaines de vacances par an\n- Un environnement de travail convivial, technique et hautement qualifié.\n- Une entrée en fonction prévue entre septembre et octobre.",
-      "descriptionByLocale": {
-        "it": "Il Gruppo Medico di Onex SA, lo studio del Dr. E. Mahne, sta cercando un'infermiera motivata ed esperta per rafforzare il suo dipartimento di ematologia in Onex. Si unirà a un team dinamico in un ambiente stimolante e tecnico, dove la qualità della cura, l'accuratezza dei gesti e il comfort del paziente sono al centro delle nostre priorità.\nLe vostre missioni\n- Fornire assistenza e follow-up in ematologia.\n- Condurre campioni di sangue, campioni e misurazioni di parametri vitali.\n- Assistere il medico durante le consultazioni e le procedure mediche.\n- Assicurare la preparazione e l'implementazione di trattamenti ematologici e onco-haematologici.\n- Monitorare i risultati biologici e coordinare ulteriori recensioni.\n- Accompagnare e informare i pazienti durante il loro viaggio di cura.\nIl tuo profilo\n- Diploma di infermiera riconosciuto in Svizzera e diritto di pratica nel cantone di Ginevra.\n- Esperienza in ematologia (un bene).\n- Controllo delle azioni di emergenza tecnica.\n- Rigor, senso di organizzazione e autonomia.\n- Buon spirito di squadra e relazioni eccellenti con pazienti e colleghi.\nOffriamo\n- Niente guardie notturne o weekend.\n- Orario fisso dal lunedì al venerdì (tra il 40% e il 60%).\n- 5 settimane di vacanza all'anno\n- Un ambiente di lavoro amichevole, tecnico e altamente qualificato.\n- Una data di inizio tra settembre e ottobre.",
-        "en": "The Medical Group of Onex SA, the firm of Dr. E. Mahne, is looking for a motivated and experienced nurse to strengthen her department of haematology in Onex. You will join a dynamic team in a stimulating and technical environment, where the quality of care, the accuracy of gestures and the patient's comfort are at the heart of our priorities.\nYour missions\n- Provide nursing care and follow-up in haematology.\n- Conduct blood samples, samples and measurements of vital parameters.\n- Assist the doctor during consultations and medical procedures.\n- Ensure the preparation and implementation of haematological and onco-haematological treatments.\n- Monitor biological results and coordinate further reviews.\n- Accompany and inform patients throughout their care journey.\nYour profile\n- Diploma of nurse recognized in Switzerland and right of practice in the canton of Geneva.\n- Experience in haematology (an asset).\n- Control of technical emergency actions.\n- Rigor, sense of organization and autonomy.\n- Good team spirit and excellent relationships with patients and colleagues.\nWe offer\n- No night guards or weekends.\n- Fixed hours Monday to Friday (between 40% and 60%).\n- 5 weeks of vacation per year\n- A friendly, technical and highly qualified working environment.\n- A start date between September and October.",
-        "de": "Die Medical Group von Onex SA, die Firma von Dr. E. Mahne, sucht eine motivierte und erfahrene Krankenschwester, um ihre Abteilung für Hämatologie in Onex zu stärken. Sie werden einem dynamischen Team in einem anregenden und technischen Umfeld beitreten, in dem die Qualität der Pflege, die Genauigkeit der Gesten und der Komfort des Patienten im Mittelpunkt unserer Prioritäten stehen.\nIhre Missionen\n- Pflege und Nachsorge in der Hämatologie.\n- Durchführung von Blutproben, Proben und Messungen der Vitalparameter.\n- Unterstützen Sie den Arzt bei Konsultationen und medizinischen Verfahren.\n- Vorbereitung und Durchführung hämatologischer und onkohämatologischer Behandlungen.\n- Überwachung der biologischen Ergebnisse und Koordinierung weiterer Überprüfungen.\n- Begleiten und informieren Sie Patienten während ihrer gesamten Pflegereise.\nDein Profil\n- Diplom einer in der Schweiz anerkannten Krankenschwester und Ausübungsrecht im Kanton Genf.\n- Erfahrung in der Hämatologie (ein Asset).\n- Kontrolle der technischen Notfallmaßnahmen.\n- Strenge, Sinn für Organisation und Autonomie.\n- Guter Teamgeist und ausgezeichnete Beziehungen zu Patienten und Kollegen.\nWir bieten\n- Keine Nachtwächter oder Wochenenden.\n- Feste Zeiten Montag bis Freitag (zwischen 40% und 60%).\n- 5 Wochen Urlaub pro Jahr\n- Ein freundliches, technisches und hochqualifiziertes Arbeitsumfeld.\n- Ein Startdatum zwischen September und Oktober.",
-        "fr": "Le Groupe médical d’Onex SA, cabinet de la Dre E. Mahne, recherche un·e infirmier·ère motivé·e et expérimenté·e pour renforcer son service d’hématologie à Onex. Vous rejoindrez une équipe dynamique dans un environnement technique et stimulant, où la qualité des soins, la précision des gestes et le confort du patient sont au coeur de nos priorités.\nVos missions\n- Assurer l’accueil et le suivi infirmier des patients en hématologie.\n- Réaliser les prises de sang, les prélèvements et les mesures des paramètres vitaux.\n- Assister le médecin lors des consultations et des actes médicaux.\n- Assurer la préparation et la réalisation des traitements hématologiques et onco-hématologiques.\n- Assurer le suivi des résultats biologiques et la coordination des examens complémentaires.\n- Accompagner et informer les patients tout au long de leur parcours de soins.\nVotre profil\n- Diplôme d’infirmier·ère reconnu en Suisse et droit de pratique sur le canton de Genève.\n- Expérience en hématologie (un atout).\n- Maîtrise des gestes techniques d’urgence.\n- Rigueur, sens de l’organisation et autonomie.\n- Bon esprit d’équipe et excellentes capacités relationnelles avec les patients et collègues.\nNous offrons\n- Pas de gardes de nuit ni de week-end.\n- Horaires fixes du lundi au vendredi (entre un 40% et 60%).\n- 5 semaines de vacances par an\n- Un environnement de travail convivial, technique et hautement qualifié.\n- Une entrée en fonction prévue entre septembre et octobre."
-      },
-      "location": "1213 Onex",
-      "canton": "GE",
-      "url": "https://www.arsante.ch/emploi/infirmier-ere-en-hematologie-112",
-      "source": "gmo Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.904Z",
-      "addressLocality": "Onex",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1213",
-      "category": "health",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.arsante.ch/emploi/infirmier-ere-en-hematologie-112",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
-        ],
-        "en": [
-          "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
-        ],
-        "de": [
-          "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
-        ]
-      },
-      "firstSeenAt": "2026-11-03T21:25:47.344Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Onex",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:50:57.904Z",
+      "validThrough": "2027-02-01T09:51:43.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1653,7 +1488,7 @@
       "url": "https://www.arsante.ch/emploi/assistant-e-en-pharmacie-111",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.904Z",
+      "crawledAt": "2026-12-28T09:51:43.653Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1702,7 +1537,88 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:50:57.904Z",
+      "validThrough": "2027-02-01T09:51:43.653Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gmo-823b83e9a629",
+      "slug": "80-assistente-medico-gmo-1226-thonex-823b83e9",
+      "slugByLocale": {
+        "it": "80-assistente-medico-gmo-1226-thonex-823b83e9",
+        "en": "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9",
+        "de": "assistent-e-medical-e-a-80-gmo-1226-thonex-823b83e9",
+        "fr": "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9"
+      },
+      "slugDisambiguator": "823b83e9",
+      "company": "gmo",
+      "companyKey": "gmo",
+      "companyDomain": "arsante.ch",
+      "title": "Assistant·e médical·e à 80%",
+      "titleByLocale": {
+        "it": "80% assistente medico",
+        "en": "80% medical assistant",
+        "de": "Assistent·e médical·e à 80%",
+        "fr": "Assistant·e médical·e à 80%"
+      },
+      "description": "Le Centre de Santé Belle-Terre recrute un·e assistant·e médical·e à 80 % dès janvier 2027.\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,",
+      "descriptionByLocale": {
+        "it": "Il Belle-Terres Health Centre recluta un assistente medico dell'80% dal gennaio 2027.\nLa vostra missione:\nNell'ambito delle vostre attività, dovrete accogliere e consigliare i pazienti in un ambiente professionale e sicuro, nonché gestire appuntamenti, segretariato, ecc. Sarà necessario preparare attrezzature mediche, assistere i medici, se necessario, e eseguire la cura sotto la responsabilità del medico.\nLe tue capacità:\n- Assistente medico CFC\n- Hai il diritto di praticare nel Cantone di Ginevra,\n- Hai uno spirito di squadra,\n- Sei flessibile e motivato.\n- Siete organizzati e avete un senso di priorità,\n- Sei discreto e coscienzioso,",
+        "en": "The Belle-Terres Health Centre recruits an 80% medical assistant from January 2027.\nYour mission:\nAs part of your activities, you will have to welcome and advise patients in a professional and secure environment as well as manage appointments, secretariat, etc. You will need to prepare medical equipment, assist practitioners, if necessary, and perform care under the responsibility of the physician.\nYour skills:\n- Medical assistant CFC\n- You have your right to practice in the Canton of Geneva,\n- You have a team spirit,\n- You are flexible and motivated.\n- You are organized and have a sense of priority,\n- You are discreet and conscientious,",
+        "de": "Das Belle-Terres Health Center rekrutiert ab Januar 2027 einen 80%igen medizinischen Assistenten.\nIhre Mission:\nIm Rahmen Ihrer Aktivitäten müssen Sie Patienten in einem professionellen und sicheren Umfeld begrüßen und beraten sowie Termine, Sekretariat usw. verwalten. Sie müssen medizinische Geräte vorbereiten, bei Bedarf Praktiker unterstützen und die Pflege unter der Verantwortung des Arztes durchführen.\nIhre Fähigkeiten:\n- Medizinische Assistenz CFC\n- Sie haben das Recht, im Kanton Genf zu praktizieren,\n- Du hast einen Teamgeist,\n- Sie sind flexibel und motiviert.\n- Sie sind organisiert und haben ein Gefühl der Priorität,\n- Du bist diskret und gewissenhaft,",
+        "fr": "Le Centre de Santé Belle-Terre recrute un·e assistant·e médical·e à 80 % dès janvier 2027.\nVotre mission :\nDans le cadre de vos activités, vous aurez à accueillir et conseiller les patients dans un climat professionnel et sécurisant ainsi que gérer les rendez-vous, le secrétariat, etc. Vous devrez préparer le matériel médical, assister, si besoin, les praticiens et exécuter des soins sous la responsabilité du médecin.\nVos compétences :\n- CFC d'assistant· e médical· e\n- Vous avez votre droit de pratique sur le canton de Genève,\n- Vous avez l'esprit d'équipe,\n- Vous êtes flexible et motivé· e,\n- Vous êtes organisé· e et avez le sens des priorités,\n- Vous êtes discret· e et consciencieux-se,"
+      },
+      "location": "1226 Thônex",
+      "canton": "GE",
+      "url": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-80-110",
+      "source": "gmo Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-28T09:51:43.653Z",
+      "addressLocality": "Thônex",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1226",
+      "category": "health",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.arsante.ch/emploi/assistant-e-medical-e-a-80-110",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9"
+        ],
+        "de": [
+          "assistant-e-medical-e-a-80-gmo-1226-thonex-823b83e9"
+        ]
+      },
+      "firstSeenAt": "2026-11-02T21:28:15.894Z",
+      "salaryMin": 68000,
+      "salaryMax": 96800,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68000,
+          "maxValue": 96800,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Thônex",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-01T09:51:43.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1737,7 +1653,7 @@
       "url": "https://www.arsante.ch/emploi/infirmier-ere-pour-le-service-de-cardiologie-80-113",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.903Z",
+      "crawledAt": "2026-12-28T09:51:43.652Z",
       "addressLocality": "Onex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1786,7 +1702,91 @@
       },
       "streetAddress": "Onex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:50:57.903Z",
+      "validThrough": "2027-02-22T09:51:43.652Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gmo-073c5775352b",
+      "slug": "infermiera-in-ematologia-gmo-1213-onex-073c5775",
+      "slugByLocale": {
+        "it": "infermiera-in-ematologia-gmo-1213-onex-073c5775",
+        "en": "nurse-in-haematology-gmo-1213-onex-073c5775",
+        "de": "krankenschwester-in-der-hamatologie-gmo-1213-onex-073c5775",
+        "fr": "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
+      },
+      "slugDisambiguator": "073c5775",
+      "company": "gmo",
+      "companyKey": "gmo",
+      "companyDomain": "arsante.ch",
+      "title": "Infirmier·ère en hématologie",
+      "titleByLocale": {
+        "it": "Infermiera in ematologia",
+        "en": "Nurse in haematology",
+        "de": "Krankenschwester in der Hämatologie",
+        "fr": "Infirmier·ère en hématologie"
+      },
+      "description": "Le Groupe médical d’Onex SA, cabinet de la Dre E. Mahne, recherche un·e infirmier·ère motivé·e et expérimenté·e pour renforcer son service d’hématologie à Onex. Vous rejoindrez une équipe dynamique dans un environnement technique et stimulant, où la qualité des soins, la précision des gestes et le confort du patient sont au coeur de nos priorités.\nVos missions\n- Assurer l’accueil et le suivi infirmier des patients en hématologie.\n- Réaliser les prises de sang, les prélèvements et les mesures des paramètres vitaux.\n- Assister le médecin lors des consultations et des actes médicaux.\n- Assurer la préparation et la réalisation des traitements hématologiques et onco-hématologiques.\n- Assurer le suivi des résultats biologiques et la coordination des examens complémentaires.\n- Accompagner et informer les patients tout au long de leur parcours de soins.\nVotre profil\n- Diplôme d’infirmier·ère reconnu en Suisse et droit de pratique sur le canton de Genève.\n- Expérience en hématologie (un atout).\n- Maîtrise des gestes techniques d’urgence.\n- Rigueur, sens de l’organisation et autonomie.\n- Bon esprit d’équipe et excellentes capacités relationnelles avec les patients et collègues.\nNous offrons\n- Pas de gardes de nuit ni de week-end.\n- Horaires fixes du lundi au vendredi (entre un 40% et 60%).\n- 5 semaines de vacances par an\n- Un environnement de travail convivial, technique et hautement qualifié.\n- Une entrée en fonction prévue entre septembre et octobre.",
+      "descriptionByLocale": {
+        "it": "Il Gruppo Medico di Onex SA, lo studio del Dr. E. Mahne, sta cercando un'infermiera motivata ed esperta per rafforzare il suo dipartimento di ematologia in Onex. Si unirà a un team dinamico in un ambiente stimolante e tecnico, dove la qualità della cura, l'accuratezza dei gesti e il comfort del paziente sono al centro delle nostre priorità.\nLe vostre missioni\n- Fornire assistenza e follow-up in ematologia.\n- Condurre campioni di sangue, campioni e misurazioni di parametri vitali.\n- Assistere il medico durante le consultazioni e le procedure mediche.\n- Assicurare la preparazione e l'implementazione di trattamenti ematologici e onco-haematologici.\n- Monitorare i risultati biologici e coordinare ulteriori recensioni.\n- Accompagnare e informare i pazienti durante il loro viaggio di cura.\nIl tuo profilo\n- Diploma di infermiera riconosciuto in Svizzera e diritto di pratica nel cantone di Ginevra.\n- Esperienza in ematologia (un bene).\n- Controllo delle azioni di emergenza tecnica.\n- Rigor, senso di organizzazione e autonomia.\n- Buon spirito di squadra e relazioni eccellenti con pazienti e colleghi.\nOffriamo\n- Niente guardie notturne o weekend.\n- Orario fisso dal lunedì al venerdì (tra il 40% e il 60%).\n- 5 settimane di vacanza all'anno\n- Un ambiente di lavoro amichevole, tecnico e altamente qualificato.\n- Una data di inizio tra settembre e ottobre.",
+        "en": "The Medical Group of Onex SA, the firm of Dr. E. Mahne, is looking for a motivated and experienced nurse to strengthen her department of haematology in Onex. You will join a dynamic team in a stimulating and technical environment, where the quality of care, the accuracy of gestures and the patient's comfort are at the heart of our priorities.\nYour missions\n- Provide nursing care and follow-up in haematology.\n- Conduct blood samples, samples and measurements of vital parameters.\n- Assist the doctor during consultations and medical procedures.\n- Ensure the preparation and implementation of haematological and onco-haematological treatments.\n- Monitor biological results and coordinate further reviews.\n- Accompany and inform patients throughout their care journey.\nYour profile\n- Diploma of nurse recognized in Switzerland and right of practice in the canton of Geneva.\n- Experience in haematology (an asset).\n- Control of technical emergency actions.\n- Rigor, sense of organization and autonomy.\n- Good team spirit and excellent relationships with patients and colleagues.\nWe offer\n- No night guards or weekends.\n- Fixed hours Monday to Friday (between 40% and 60%).\n- 5 weeks of vacation per year\n- A friendly, technical and highly qualified working environment.\n- A start date between September and October.",
+        "de": "Die Medical Group von Onex SA, die Firma von Dr. E. Mahne, sucht eine motivierte und erfahrene Krankenschwester, um ihre Abteilung für Hämatologie in Onex zu stärken. Sie werden einem dynamischen Team in einem anregenden und technischen Umfeld beitreten, in dem die Qualität der Pflege, die Genauigkeit der Gesten und der Komfort des Patienten im Mittelpunkt unserer Prioritäten stehen.\nIhre Missionen\n- Pflege und Nachsorge in der Hämatologie.\n- Durchführung von Blutproben, Proben und Messungen der Vitalparameter.\n- Unterstützen Sie den Arzt bei Konsultationen und medizinischen Verfahren.\n- Vorbereitung und Durchführung hämatologischer und onkohämatologischer Behandlungen.\n- Überwachung der biologischen Ergebnisse und Koordinierung weiterer Überprüfungen.\n- Begleiten und informieren Sie Patienten während ihrer gesamten Pflegereise.\nDein Profil\n- Diplom einer in der Schweiz anerkannten Krankenschwester und Ausübungsrecht im Kanton Genf.\n- Erfahrung in der Hämatologie (ein Asset).\n- Kontrolle der technischen Notfallmaßnahmen.\n- Strenge, Sinn für Organisation und Autonomie.\n- Guter Teamgeist und ausgezeichnete Beziehungen zu Patienten und Kollegen.\nWir bieten\n- Keine Nachtwächter oder Wochenenden.\n- Feste Zeiten Montag bis Freitag (zwischen 40% und 60%).\n- 5 Wochen Urlaub pro Jahr\n- Ein freundliches, technisches und hochqualifiziertes Arbeitsumfeld.\n- Ein Startdatum zwischen September und Oktober.",
+        "fr": "Le Groupe médical d’Onex SA, cabinet de la Dre E. Mahne, recherche un·e infirmier·ère motivé·e et expérimenté·e pour renforcer son service d’hématologie à Onex. Vous rejoindrez une équipe dynamique dans un environnement technique et stimulant, où la qualité des soins, la précision des gestes et le confort du patient sont au coeur de nos priorités.\nVos missions\n- Assurer l’accueil et le suivi infirmier des patients en hématologie.\n- Réaliser les prises de sang, les prélèvements et les mesures des paramètres vitaux.\n- Assister le médecin lors des consultations et des actes médicaux.\n- Assurer la préparation et la réalisation des traitements hématologiques et onco-hématologiques.\n- Assurer le suivi des résultats biologiques et la coordination des examens complémentaires.\n- Accompagner et informer les patients tout au long de leur parcours de soins.\nVotre profil\n- Diplôme d’infirmier·ère reconnu en Suisse et droit de pratique sur le canton de Genève.\n- Expérience en hématologie (un atout).\n- Maîtrise des gestes techniques d’urgence.\n- Rigueur, sens de l’organisation et autonomie.\n- Bon esprit d’équipe et excellentes capacités relationnelles avec les patients et collègues.\nNous offrons\n- Pas de gardes de nuit ni de week-end.\n- Horaires fixes du lundi au vendredi (entre un 40% et 60%).\n- 5 semaines de vacances par an\n- Un environnement de travail convivial, technique et hautement qualifié.\n- Une entrée en fonction prévue entre septembre et octobre."
+      },
+      "location": "1213 Onex",
+      "canton": "GE",
+      "url": "https://www.arsante.ch/emploi/infirmier-ere-en-hematologie-112",
+      "source": "gmo Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-28T09:51:43.652Z",
+      "addressLocality": "Onex",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1213",
+      "category": "health",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.arsante.ch/emploi/infirmier-ere-en-hematologie-112",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
+        ],
+        "en": [
+          "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
+        ],
+        "de": [
+          "infirmier-ere-en-hematologie-gmo-1213-onex-073c5775"
+        ]
+      },
+      "firstSeenAt": "2026-11-03T21:25:47.344Z",
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Onex",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-02T09:51:43.652Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1821,7 +1821,7 @@
       "url": "https://www.arsante.ch/emploi/specialiste-en-medecine-interne-generale-fmh-114",
       "source": "gmo Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-27T09:50:57.902Z",
+      "crawledAt": "2026-12-28T09:51:43.650Z",
       "addressLocality": "Crissier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1870,7 +1870,7 @@
       },
       "streetAddress": "Crissier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:50:57.902Z",
+      "validThrough": "2027-02-23T09:51:43.650Z",
       "validThroughSource": "last-observed-window"
     }
   ]

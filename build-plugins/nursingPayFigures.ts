@@ -1,3 +1,4 @@
+import { LPP_ENTRY_THRESHOLD_CHF, PENSION_PARAMETERS_YEAR } from '../services/pensionParameters';
 /**
  * Every large CHF amount printed on the nursing / OSS / healthcare landings,
  * with the document, page and date it comes from. The copy interpolates these
@@ -62,10 +63,11 @@ export const CLINICS = {
 } as const;
 
 /** LPP entry threshold, annual salary from one employer. */
-export const LPP_THRESHOLD = {
-  y2026: { chf: 22_680, source: 'lpp', ref: 'soglia d’entrata 2026' },
-  y2027: { chf: 23_040, source: 'lpp', ref: 'soglia d’entrata 2027' },
-} as const satisfies Record<string, PayFigure>;
+export const LPP_THRESHOLD: PayFigure = {
+  chf: LPP_ENTRY_THRESHOLD_CHF,
+  source: 'lpp',
+  ref: `soglia d’entrata ${PENSION_PARAMETERS_YEAR}`,
+};
 
 /** Average adult premium in Ticino 2027, deductibles and models included. */
 export const TICINO_PREMIUM_2027: PayFigure = { chf: 603.6, source: 'premium', page: 1, ref: 'TI, adulti, 2027' };

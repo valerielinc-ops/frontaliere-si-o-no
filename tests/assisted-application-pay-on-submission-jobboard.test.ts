@@ -13,19 +13,37 @@ function between(start: string, end: string): string {
 }
 
 describe('JobBoard, two ways to pay', () => {
+  it('routes every JobBoard SumUp submit through the controlled panel and records the exact checkout first', () => {
+    expect(source).not.toMatch(/<SumUpPaymentWidget\b/);
+    const panel = between('const assistedApplicationCardPanelJsx =', 'const checkoutContinueJob');
+    expect(panel).toContain('<AssistedApplicationCardPanel');
+    expect(panel).toContain('onSubmitStart={async (widgetContext) =>');
+    expect(panel).toContain('markAssistedApplicationPaymentAttempt(');
+    expect(panel).toContain('payment.orderId, widgetContext.checkoutId, panelPaymentOption, locale, payment.user');
+    expect(panel).toContain('updateSumUpPaymentRecoveryStatus(\'pending\')');
+  });
+
+  it('keeps the uncertain server-marked checkout locked across option changes and close', () => {
+    expect(source).toContain('markAssistedApplicationPaymentAttempt(');
+    expect(source).toContain('payment.orderId, widgetContext.checkoutId, panelPaymentOption, locale, payment.user');
+    expect(source).toContain('clearLocalAssistedApplicationPaymentAttempt(payment.orderId, \'now\')');
+    expect(source).toContain('disabled: sumUpPaymentBusy || sumUpPaymentRecoveryStatus !== \'idle\' || sumUpPaymentSubmissionLockRef.current');
+    expect(source).toContain('if (sumUpPaymentSubmissionLockRef.current && sumUpPaymentRecoveryStatusRef.current !== \'idle\')');
+  });
+
   it('reads the public switch for both the unified checkout and the rewarded SumUp sheet', () => {
     expect(source).toMatch(/const sumUpSheetCheckout = assistedApplicationVariant === 'rewarded_ad'\s*&& assistedApplicationPaymentProviderReady\s*&& assistedApplicationPaymentProvider === 'sumup';/);
     expect(source).toContain('useAssistedApplicationPayOnSubmission(unifiedAssistedCheckout || sumUpSheetCheckout)');
     expect(source).toMatch(/const payOnSubmissionOffered = \(unifiedAssistedCheckout \|\| sumUpSheetCheckout\)\s*&& payOnSubmissionFlag.enabled && payLaterBlock !== 'unavailable';/);
     expect(source).toContain('const unifiedPaymentOptions = payOnSubmissionOffered ? {');
     expect(source).toContain('paymentOptions={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentOptions : unifiedAssistedCheckout ? unifiedPaymentOptions : undefined}');
-    expect(source).toMatch(/\) : unifiedAssistedCheckout && activeSumUpPayment \? \(\s*<Suspense[^]*?<SumUpPaymentWidget/);
+    expect(source).toMatch(/\) : unifiedAssistedCheckout && activeSumUpPayment \? \(\s*assistedApplicationCardPanelJsx/);
   });
 
   it('opens the separate sheet from the paid choice and keeps the original widget when the second option is off or unavailable', () => {
     expect(source).toContain("onChoosePaid: () => startAssistedCheckout(rewardedApplicationJob, { trigger: 'offerwall_first' })");
     const sheet = between('const assistedApplicationOfferJsx = activeSumUpPayment', ') : assistedApplicationJob && assistedOfferAvailable');
-    expect(sheet).toMatch(/\{payOnSubmissionOffered \? \(\s*<SumUpPaymentSheet[^]*?<AssistedApplicationPaymentChoice[^]*?\{assistedApplicationCardPanelJsx\}[^]*?<\/SumUpPaymentSheet>\s*\) : \(\s*<SumUpPaymentWidget\s*checkoutId=\{activeSumUpPayment.checkoutId\}/);
+    expect(sheet).toMatch(/<SumUpPaymentSheet[^]*?<AssistedApplicationPaymentChoice[^]*?\{assistedApplicationCardPanelJsx\}[^]*?<\/SumUpPaymentSheet>/);
     expect(sheet).toContain('onSelect={selectSheetPayOption}');
     expect(sheet).toContain('onPrepare={prepareCardSetup}');
     expect(sheet).toContain('prices={sheetPaymentPrices}');
@@ -38,10 +56,10 @@ describe('JobBoard, two ways to pay', () => {
     expect(checkout).toMatch(/const key = [^\n]+authUser\?\.uid[^\n]+;\s*if \(boardCheckoutAutoStartRef\.current === key\) return;\s*boardCheckoutAutoStartRef\.current = key;/);
     expect(checkout).toContain("void startBoardCheckout(job, 'auto')");
     expect(source).toContain('...(isBoardCheckout ? { trigger: OFFERWALL_FIRST_UNIFIED_TRIGGER } : {})');
-    expect(source).toContain('activeSumUpPayment && !unifiedAssistedCheckout && !boardFallbackSingleScreen && !(boardSingleScreen && rewardedApplicationJob)');
+    expect(source).toContain('activeSumUpPayment && !sumUpPaymentDismissed && !unifiedAssistedCheckout && !boardFallbackSingleScreen && !(boardSingleScreen && rewardedApplicationJob)');
     const offer = between('const rewardedApplicationOfferJsx', 'const authGateModalJsx');
     expect(offer).toContain('(!activeSumUpPayment || boardSingleScreen)');
-    expect(offer).toMatch(/\.\.\.\(boardSingleScreen \? \{[^]*?onChoiceVisible: \(\) => autoStartBoardCheckout\(rewardedApplicationJob\),\s*onChooseFree: invalidateAssistedCheckout,[^]*?\.\.\.boardCheckoutPaymentProps/);
+    expect(offer).toMatch(/\.\.\.\(boardSingleScreen \? \{[^]*?onChoiceVisible: \(\) => autoStartBoardCheckout\(rewardedApplicationJob\),\s*onChooseFree: \(\) => invalidateAssistedCheckout\(\),[^]*?\.\.\.boardCheckoutPaymentProps/);
   });
 
   it('wires the spontaneous cards to a paid offer on both human surfaces', () => {
@@ -88,13 +106,13 @@ describe('JobBoard, two ways to pay', () => {
     expect(payment).toContain('<div className="min-h-[496px] min-w-0">{assistedApplicationCardPanelJsx}</div>');
 
     const fallback = between('const assistedApplicationOfferJsx', 'const spontaneousOfferJsx');
-    expect(fallback).toMatch(/activeSumUpPayment && !unifiedAssistedCheckout && !boardFallbackSingleScreen[^]*?<SumUpPaymentSheet/);
+    expect(fallback).toMatch(/activeSumUpPayment && !sumUpPaymentDismissed && !unifiedAssistedCheckout && !boardFallbackSingleScreen[^]*?<SumUpPaymentSheet/);
     expect(fallback).toContain('unifiedCheckout={unifiedAssistedCheckout || boardFallbackSingleScreen}');
     expect(fallback).toContain('paymentWidget={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentWidget :');
     expect(fallback).toContain('onChoosePaid={boardFallbackSingleScreen ? retryUnifiedCheckout : handleAssistedPaid}');
     expect(fallback).toContain('onChooseExternal={handleAssistedExternal}');
     const external = between('const handleAssistedExternal', 'const handleRewardedApplicationContinue');
-    expect(external).toMatch(/invalidateAssistedCheckout\(\);\s*setAssistedApplicationJob\(null\);/);
+    expect(external).toMatch(/if \(!invalidateAssistedCheckout\(\)\) return;\s*setAssistedApplicationJob\(null\);/);
   });
 
   it('reports the shown and selected events with the bacheca trigger and passes the selection to card setup', () => {
@@ -114,7 +132,8 @@ describe('JobBoard, two ways to pay', () => {
     // that order is there.
     expect(prepare).toContain('cardSetupLookaheadRef.current.prepare({');
     expect(prepare).toContain('hasForm: cardSetup?.orderId === payment.orderId,');
-    expect(prepare).toContain('create: (orderId) => createAssistedApplicationCardSetup({ orderId, locale }, authUser),');
+    expect(prepare).toContain('create: async (orderId) => {');
+    expect(prepare).toContain('createAssistedApplicationCardSetup({ orderId, locale }, authUser)');
     // A late answer for a closed or replaced offer is dropped.
     expect(prepare).toContain('isStale: (version) => assistedCheckoutRequestVersionRef.current !== version,');
   });
@@ -142,19 +161,51 @@ describe('JobBoard, two ways to pay', () => {
 
   it('hands the panel only the selected checkout while keeping the other checkout prepared for a later choice', () => {
     const panel = between('<AssistedApplicationCardPanel', '</Suspense>');
-    expect(panel).toContain("checkoutId={assistedPayOption === 'on_submission' ? registerCheckoutId : payCheckoutId}");
+    expect(panel).toContain("checkoutId={panelPaymentOption === 'on_submission' ? registerCheckoutId : payCheckoutId}");
     expect(panel).not.toContain('standbyCheckoutId');
     expect(source).toMatch(/const registerCheckoutId = !activeSumUpPayment \|\| sheetCheckoutNeedsRefresh\s*\? null : cardSetup\?\.orderId === activeSumUpPayment\.orderId \? cardSetup\.checkoutId : null;/);
-    expect(source).toMatch(/const payCheckoutId = !activeSumUpPayment \|\| cardCheckoutFailed \|\| sheetCheckoutNeedsRefresh\s*\? null : activeSumUpPayment\.checkoutId;/);
+    expect(source).toMatch(/const payCheckoutId = !activeSumUpPayment \|\| cardCheckoutFailed \|\| sheetCheckoutNeedsRefresh\s*\|\| sumUpPaymentExpiredCheckoutId === activeSumUpPayment\?\.checkoutId\s*\? null : activeSumUpPayment\.checkoutId;/);
   });
 
   it('receives SumUp response details and records invalid input reasons plus a missing-response timeout', () => {
     const response = between('const handleSumUpResponse = useCallback(', 'const handleSumUpReady = useCallback(');
-    expect(response).toContain('(type: string, body: unknown)');
+    expect(response).toContain('(type: string, body: unknown, widgetContext?');
     expect(response).toContain("trackAssistedApplicationEvent('checkout_invalid'");
     expect(response).toContain('getAssistedApplicationSumUpResponseReason(body)');
     expect(response).toContain("reason: 'no_response'");
   });
+
+  it('checks the same order before reopening SumUp after an ambiguous response', () => {
+    const check = between('const checkSumUpPaymentStatus = useCallback(', 'const handleSumUpReady = useCallback(');
+    expect(check).toContain('verifyPaymentStatus: true');
+    expect(check).toContain('expectedCheckoutId: payment.checkoutId');
+    expect(check).toContain('verifyAssistedApplicationCardSetup');
+    expect(check).toContain('checkoutId: setup.checkoutId');
+    expect(check).toContain("assistedPayOption === 'on_submission'");
+    expect(check).toContain("result.status === 'paid'");
+    expect(check).toContain("result.status === 'pending'");
+    expect(check).toContain("result.recoveryState === 'retryable'");
+    expect(check).toMatch(/if \(result\.recoveryState === 'pending'\) \{\s*updateSumUpPaymentRecoveryStatus\('pending'\);\s*return;\s*\}/);
+    expect(check).toContain('setSumUpPaymentBusy(false)');
+    const response = between('const handleSumUpResponse = useCallback(', 'const checkSumUpPaymentStatus = useCallback(');
+    expect(response).toMatch(/if \(type === 'fail' \|\| type === 'error'\) \{[^]*?updateSumUpPaymentRecoveryStatus\('pending'\);/);
+    expect(response).toMatch(/if \(type === 'invalid'\) \{[^]*?sumUpPaymentSubmissionLockRef\.current = true;[^]*?updateSumUpPaymentRecoveryStatus\('pending'\);/);
+  });
+
+  it('allows replacement only after an explicit EXPIRED status, using the same order and old checkout identity', () => {
+    const paymentRetry = between('const retryExpiredPaymentCheckout = useCallback(', 'const handleSumUpReady');
+    expect(paymentRetry).toContain('retryTerminalCheckout: true');
+    expect(paymentRetry).toContain('expectedCheckoutId: expiredCheckoutId');
+    expect(paymentRetry).toContain('result.checkoutId !== expiredCheckoutId');
+    const setupRetry = between('const retryCardSetup = useCallback(', 'The offer is counted once');
+    expect(setupRetry).toContain('retryTerminalCheckout: true');
+    expect(setupRetry).toContain('expectedCheckoutId: expiredCheckoutId');
+    expect(setupRetry).toContain("result.terminalStatus === 'FAILED'");
+    const status = between('const checkSumUpPaymentStatus = useCallback(', 'const handleSumUpReady = useCallback(');
+    expect(status).toContain("result.terminalStatus === 'EXPIRED'");
+    expect(status).toContain("result.terminalStatus === 'FAILED'");
+  });
+
 
   it('does not create the registration ahead of need: it is prepared only at the second option (pointer, focus) or when chosen', () => {
     // The owner\'s rule (card setup created the first time it is needed): no effect prepares it on the order alone.
@@ -175,6 +226,7 @@ describe('JobBoard, two ways to pay', () => {
 
   it('resets the choice with the rest of the checkout when the offer closes', () => {
     const invalidate = between('const invalidateAssistedCheckout = useCallback(', 'const [jobDetailPromptCategory');
+    expect(invalidate).toContain('if (sumUpPaymentSubmissionLockRef.current && sumUpPaymentRecoveryStatusRef.current !== \'idle\')');
     expect(invalidate).toContain("setAssistedPayOption('now');");
     expect(invalidate).toContain('setCardSetup(null);');
     expect(invalidate).toContain('setPayLaterBlock(null);');
@@ -185,7 +237,8 @@ describe('JobBoard, two ways to pay', () => {
     expect(prepare).toContain('cardSetupLookaheadRef.current.prepare({');
     expect(prepare).toContain("chosen: () => assistedPayOptionRef.current === 'on_submission'");
     // The confirmation goes through the look-ahead, never straight from the hover handler.
-    expect(prepare).toContain("onRegistered: (_orderId, amountCents) => completeSumUpOrder(payment, 'on_submission', amountCents)");
+    expect(prepare).toContain("onRegistered: (_orderId, amountCents) => {");
+    expect(prepare).toContain("completeSumUpOrder(payment, 'on_submission', amountCents);");
     const select = between('const selectAssistedPayOption = useCallback(', 'The order may be created');
     expect(select).toContain('assistedPayOptionRef.current = option;');
     expect(source).toContain('onPrepare: () => { void prepareCardSetup(); }');

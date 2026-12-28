@@ -21,7 +21,10 @@ export interface AssistedApplicationCardSetupResult {
   orderId: string;
   /** Absent when the card is already registered. */
   checkoutId: string | null;
-  status: 'pending' | 'authorized';
+  status: 'pending' | 'authorized' | 'failed' | 'expired' | 'terminal';
+  /** Present only when the read-only endpoint proves the exact checkout's recovery state. */
+  recoveryState?: 'pending' | 'retryable' | 'terminal';
+  terminalStatus?: 'FAILED' | 'EXPIRED';
   /** What the card will be charged; absent from older functions. */
   amountCents?: number;
 }

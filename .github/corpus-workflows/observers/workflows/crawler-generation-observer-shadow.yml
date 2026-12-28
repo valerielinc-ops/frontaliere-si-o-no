@@ -148,6 +148,7 @@ jobs:
             /scripts/lib/read-large-json.mjs
             /scripts/lib/regenerate-slugs-helpers.mjs
             /scripts/lib/repair-mojibake.mjs
+            /scripts/lib/single-posting-identity.mjs
             /scripts/lib/slug-history-journal.mjs
             /scripts/lib/slug-preservation-guard.mjs
             /scripts/lib/slug-truncate.mjs
@@ -523,6 +524,7 @@ jobs:
             /scripts/lib/read-large-json.mjs
             /scripts/lib/regenerate-slugs-helpers.mjs
             /scripts/lib/repair-mojibake.mjs
+            /scripts/lib/single-posting-identity.mjs
             /scripts/lib/slug-history-journal.mjs
             /scripts/lib/slug-preservation-guard.mjs
             /scripts/lib/slug-truncate.mjs
@@ -672,6 +674,7 @@ jobs:
             /scripts/lib/read-large-json.mjs
             /scripts/lib/regenerate-slugs-helpers.mjs
             /scripts/lib/repair-mojibake.mjs
+            /scripts/lib/single-posting-identity.mjs
             /scripts/lib/slug-history-journal.mjs
             /scripts/lib/slug-preservation-guard.mjs
             /scripts/lib/slug-truncate.mjs

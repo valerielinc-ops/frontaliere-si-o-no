@@ -3,11 +3,10 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 /**
  * Artificialy — Dedicated Crawler
  *
- * Crawls https://www.artificialy.com/it/career
- * 1. Fetches career page HTML (site behind Cloudflare — may fail with 403)
- * 2. Parses job listings via JSON-LD, HTML cards, or link extraction
- * 3. Keeps jobs whose location matches a Swiss target canton
- * 4. Merges into data/jobs.json
+ * Collects the company careers pages and the Artificialy JazzHR tenant.
+ * Publishes Swiss vacancies with indexable source descriptions.
+ * A JazzHR vacancy can retire after an exact closure probe and complete
+ * JazzHR listing evidence for the same run.
  *
  * Artificialy: Swiss AI company, offices in Lugano (TI) and Zurich.
  * Specializes in finance, healthcare, manufacturing AI solutions.
@@ -61,6 +60,18 @@ import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
+import {
+  createCrawlerFetchReceipt,
+  finalizeCrawlerFetchReceipt,
+  recordCrawlerFetchReceiptPage,
+} from './lib/crawler-fetch-receipt.mjs';
+import {
+  ARTIFICIALY_JAZZHR_LISTING,
+  artificialyJazzHrPostingId,
+  artificialyJazzHrStableId,
+  confirmArtificialyJazzHrRetirements,
+  fetchArtificialyJazzHrListings,
+} from './lib/artificialy-jazzhr.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -195,7 +206,7 @@ function isTargetJob(job = {}) {
 function isTrustedDomain(rawUrl = '') {
   try {
     const host = new URL(rawUrl).hostname.toLowerCase();
-    return host.endsWith('artificialy.com') || host.endsWith('linkedin.com');
+    return host.endsWith('artificialy.com') || host.endsWith('linkedin.com') || Boolean(artificialyJazzHrPostingId(rawUrl));
   } catch {
     return false;
   }
@@ -244,6 +255,11 @@ async function enrichArtificialyListings(listings) {
 }
 
 export async function fetchArtificialyCareerPage(fetchImpl = fetchText) {
+  const receipt = createCrawlerFetchReceipt({ companyKey: COMPANY_KEY, seedUrls: CAREER_URLS });
+  const finish = (items, discovered, fetchOutcome, abortKind) => ({
+    items, discovered, parsed: items.length, fetchOutcome, abortKind,
+    fetchReceipt: finalizeCrawlerFetchReceipt(receipt, { fetchOutcome }),
+  });
   let fetchedPage = false;
   let blockedPage = false;
   let discoveredCount = 0;
@@ -256,6 +272,7 @@ export async function fetchArtificialyCareerPage(fetchImpl = fetchText) {
       try {
         console.log(`  Fetching ${url} (attempt ${attempt + 1})...`);
         const html = await fetchImpl(url);
+        recordCrawlerFetchReceiptPage(receipt, {}, url, 'listing');
         fetchedPage = true;
         const { items: parsedItems, blocked } = parseArtificialyCareerPage(html);
 
@@ -278,13 +295,7 @@ export async function fetchArtificialyCareerPage(fetchImpl = fetchText) {
         const items = filterArtificialyListingsWithIndexableSourceBody(enriched.listings);
         if (items.length > 0) {
           console.log(`  Found ${items.length} jobs from ${url}`);
-          return {
-            items,
-            discovered: parsedItems.length,
-            parsed: items.length,
-            fetchOutcome: 'ok',
-            abortKind: null,
-          };
+          return finish(items, parsedItems.length, 'ok', null);
         }
 
         const thinCount = enriched.listings.length - items.length;
@@ -294,6 +305,7 @@ export async function fetchArtificialyCareerPage(fetchImpl = fetchText) {
         console.log(`  ${reason} from ${url} (HTML length: ${html.length})`);
         break;
       } catch (err) {
+        recordCrawlerFetchReceiptPage(receipt, { status: err.status }, url, 'listing');
         console.log(`  Fetch failed for ${url}: ${err.message}`);
         if (attempt < MAX_RETRIES) {
           await sleep(RETRY_DELAY_MS);
@@ -316,13 +328,7 @@ export async function fetchArtificialyCareerPage(fetchImpl = fetchText) {
   if (detailSelectorMisses > 0) {
     console.warn(`  ⚠️ ${detailSelectorMisses} LinkedIn detail page(s) did not expose a publishable body`);
   }
-  return {
-    items: [],
-    discovered: discoveredCount,
-    parsed: 0,
-    fetchOutcome,
-    abortKind,
-  };
+  return finish([], discoveredCount, fetchOutcome, abortKind);
 }
 
 async function fetchAllListings() {
@@ -336,12 +342,46 @@ async function fetchAllListings() {
   console.log(`Swiss target locations: ${swissJobs.length}`);
 
   const filteredEmpty = result.items.length > 0 && swissJobs.length === 0;
+  const fetchOutcome = filteredEmpty ? 'filtered_empty' : result.fetchOutcome;
   return {
     ...result,
     items: swissJobs,
     parsed: swissJobs.length,
-    fetchOutcome: filteredEmpty ? 'filtered_empty' : result.fetchOutcome,
+    fetchOutcome,
+    fetchReceipt: { ...result.fetchReceipt, fetchOutcome },
     abortKind: filteredEmpty ? null : result.abortKind,
+  };
+}
+
+export async function fetchArtificialySourceListings({
+  fetchLegacy = fetchAllListings,
+  fetchJazzHr = fetchArtificialyJazzHrListings,
+} = {}) {
+  const results = await Promise.allSettled([Promise.resolve().then(fetchLegacy), Promise.resolve().then(fetchJazzHr)]);
+  const [legacy, jazzHr] = results.map((result, index) => {
+    if (result.status === 'fulfilled') return result.value;
+    const receipt = createCrawlerFetchReceipt({
+      companyKey: COMPANY_KEY,
+      seedUrls: index === 0 ? CAREER_URLS : [ARTIFICIALY_JAZZHR_LISTING],
+    });
+    const fetchOutcome = 'connection_error';
+    return {
+      items: [], discovered: 0, parsed: 0, fetchOutcome, abortKind: 'connection-level-fetch',
+      fetchReceipt: finalizeCrawlerFetchReceipt(receipt, { fetchOutcome, fetchDetail: result.reason?.message }),
+    };
+  });
+  const preferred = legacy.items.length && !jazzHr.items.length
+    ? legacy
+    : legacy.fetchOutcome === 'filtered_empty' && jazzHr.fetchOutcome !== 'ok'
+      ? legacy
+      : jazzHr;
+  return {
+    ...preferred,
+    items: [...legacy.items, ...jazzHr.items],
+    discovered: legacy.discovered + jazzHr.discovered,
+    parsed: legacy.parsed + jazzHr.parsed,
+    sourceFetchReceipts: { legacy: legacy.fetchReceipt, jazzHr: jazzHr.fetchReceipt },
+    jazzHr,
   };
 }
 
@@ -350,7 +390,9 @@ function buildArtificialyJob(row) {
   const localized = buildArtificialyLocalizedContent({ ...row, sourceLang });
   const canton = inferArtificialyCanton(row);
   const detailUrl = row.applyUrl || `${CAREER_URLS[0]}`;
+  const jazzHrId = artificialyJazzHrPostingId(detailUrl);
   return {
+    ...(jazzHrId ? { id: artificialyJazzHrStableId(jazzHrId) } : {}),
     title: localized.titleByLocale.it,
     slug: localized.slugByLocale.it,
     url: detailUrl,
@@ -399,16 +441,34 @@ export function dropArtificialyFabricatedText(job) {
 }
 
 function jobMatchKey(job = {}) {
-  return extractStableJobId(job.url) || String(job.slug || '').trim().toLowerCase();
+  const jazzHrId = artificialyJazzHrPostingId(job.url);
+  return jazzHrId
+    ? `jazzhr:${jazzHrId}`
+    : extractStableJobId(job.url) || String(job.slug || '').trim().toLowerCase();
 }
 
-function mergeJobs(discoveredJobs) {
-  const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
-  const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
-  const targetExisting = existing.filter(isTargetJob);
-  const fossils = targetExisting.filter((job) => dropArtificialyFabricatedText(job)).length;
-  if (fossils > 0) console.log(`  🧹 Removed the former invented description from ${fossils} stored Artificialy job(s); they will be retranslated`);
-  const beforeSnapshot = snapshotJobSlugs(targetExisting);
+/** Matching role names flag ambiguity across sources. They never move identity or history. */
+export function selectArtificialySourceUpserts(existing, discovered) {
+  const titles = (job) => [job.title, ...Object.values(job.titleByLocale || {})]
+    .map((title) => String(title || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const priorKeys = new Set(existing.map(jobMatchKey));
+  const items = [];
+  let quarantined = 0;
+  for (const job of discovered) {
+    const fromJazzHr = Boolean(artificialyJazzHrPostingId(job.url));
+    const names = new Set(titles(job));
+    const ambiguous = !priorKeys.has(jobMatchKey(job)) && [...existing, ...discovered].some((other) => (
+      Boolean(artificialyJazzHrPostingId(other.url)) !== fromJazzHr
+      && titles(other).some((name) => names.has(name))
+    ));
+    if (ambiguous) quarantined += 1;
+    else items.push(job);
+  }
+  return { items, quarantined };
+}
+
+export function mergeArtificialySourceRows(targetExisting, discoveredJobs, retirementProof = []) {
   const existingByKey = new Map(targetExisting.map((job) => [jobMatchKey(job), job]));
 
   let added = 0;
@@ -432,6 +492,20 @@ function mergeJobs(discoveredJobs) {
     return merged;
   });
 
+  // Neither provider's absence can close an offer from another provider.
+  const observedKeys = new Set(mergedTarget.map(jobMatchKey));
+  const retiredRows = new Set(retirementProof.map(({ job }) => job));
+  mergedTarget.push(...targetExisting.filter((job) => !observedKeys.has(jobMatchKey(job)) && !retiredRows.has(job)));
+  return { mergedTarget, added, updated };
+}
+
+function mergeJobs(discoveredJobs, existing, retirementProof) {
+  const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
+  const targetExisting = existing.filter(isTargetJob);
+  const fossils = targetExisting.filter((job) => dropArtificialyFabricatedText(job)).length;
+  if (fossils > 0) console.log(`  🧹 Removed the former invented description from ${fossils} stored Artificialy job(s); they will be retranslated`);
+  const beforeSnapshot = snapshotJobSlugs(targetExisting);
+  const { mergedTarget, added, updated } = mergeArtificialySourceRows(targetExisting, discoveredJobs, retirementProof);
   const allJobs = [...nonTargetJobs, ...mergedTarget];
   writeJson(DATA_JOBS, allJobs);
   writeJson(PUBLIC_JOBS, allJobs);
@@ -442,7 +516,7 @@ function mergeJobs(discoveredJobs) {
   writeCrawlChangeSummaryToGH(diff, 'Artificialy');
   writeJobsSummary(mergedTarget, 'Artificialy');
   printPublishedJobUrls(mergedTarget, 'Artificialy');
-  return { total: mergedTarget.length, added, updated, diff };
+  return { total: mergedTarget.length, added, updated, diff, mergedTarget };
 }
 
 function updateAdapterConfig(jobs) {
@@ -496,6 +570,22 @@ function cleanStoredJobsOnSoftExit() {
   });
 }
 
+export async function writeArtificialySlice(jobs, observedJobs, retirementProof) {
+  if (!retirementProof.length) {
+    writeJobsCrawlerSlice(COMPANY_KEY, jobs, { observedJobs });
+    return;
+  }
+  await writeJobsCrawlerSliceVerified(COMPANY_KEY, jobs, {
+    observedJobs,
+    housekeepingProof: retirementProof,
+    // Complete, exact closure evidence is handled by the writer's proof path.
+    // A shrink that reaches this callback has no complete retirement proof.
+    validate: async () => {
+      throw new Error('[artificialy] Refusing shrink without exact JazzHR closure evidence for every removed row');
+    },
+  });
+}
+
 async function main() {
   setCrawlerStartTime();
   const counts = { discovered: null, parsed: null, lastFetchOutcome: null, abortKind: null };
@@ -505,45 +595,54 @@ async function main() {
   console.log('===============================================');
   console.log(`  URLs: ${CAREER_URLS.join(', ')}\n`);
 
-  const crawl = await fetchAllListings();
+  const crawl = await fetchArtificialySourceListings();
   counts.discovered = crawl.discovered;
   counts.parsed = crawl.parsed;
   counts.lastFetchOutcome = crawl.fetchOutcome;
   counts.abortKind = crawl.abortKind;
-  const listings = crawl.items;
-  if (listings.length === 0) {
-    console.log('No Artificialy Swiss-located jobs found — skipping merge.');
-    console.log('(Site may be blocked by Cloudflare managed challenge)');
-    printCrawlChangeSummary({ newJobs: [], updatedJobs: [], removedJobs: [], unchangedCount: 0 }, 'Artificialy');
-    if (crawl.fetchOutcome === 'filtered_empty') {
-      writeSummaryCrawlerSlice({
-        key: COMPANY_KEY,
-        label: COMPANY_NAME,
-        generatedAt: new Date().toISOString(),
-        total: 0,
-        discovered: crawl.discovered,
-        parsed: crawl.parsed,
-        written: 0,
-        lastFetchOutcome: crawl.fetchOutcome,
-        abortKind: null,
-        newCount: 0,
-        updatedCount: 0,
-        removedCount: 0,
-        unchangedCount: 0,
-        newJobs: [],
-        updatedJobs: [],
-        removedJobs: [],
-        unchangedJobs: [],
-      });
-    }
+  counts.fetchReceipt = crawl.fetchReceipt;
+  const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
+  const selected = selectArtificialySourceUpserts(existing.filter(isTargetJob), crawl.items.map(buildArtificialyJob));
+  const retirementProof = await confirmArtificialyJazzHrRetirements(existing, crawl.jazzHr);
+  const sourceEvidence = {
+    fetchReceipt: counts.fetchReceipt,
+    sourceFetchReceipts: crawl.sourceFetchReceipts,
+    jazzHrListedIds: crawl.jazzHr.listedPostingIds || [],
+    crossSourceQuarantined: selected.quarantined,
+  };
+  if (selected.quarantined > 0) {
+    console.warn(`  ⚠️ ${selected.quarantined} cross-source vacancy match(es) quarantined without exact posting proof`);
+  }
+  if (selected.items.length === 0 && retirementProof.length === 0) {
+    printCrawlChangeSummary({ newJobs: [], updatedJobs: [], removedJobs: [], unchangedCount: 0 }, COMPANY_NAME);
     await cleanStoredJobsOnSoftExit();
+    writeSummaryCrawlerSlice({
+      key: COMPANY_KEY,
+      label: COMPANY_NAME,
+      generatedAt: new Date().toISOString(),
+      total: 0,
+      discovered: counts.discovered,
+      parsed: counts.parsed,
+      written: 0,
+      lastFetchOutcome: counts.lastFetchOutcome,
+      ...sourceEvidence,
+      abortKind: counts.abortKind || (selected.quarantined ? 'no-jobs-parsed' : null),
+      earlyExit: true,
+      exitCode: 0,
+      newCount: 0,
+      updatedCount: 0,
+      removedCount: 0,
+      unchangedCount: 0,
+      newJobs: [],
+      updatedJobs: [],
+      removedJobs: [],
+      unchangedJobs: [],
+    });
     return;
   }
 
-  const jobs = listings.map(buildArtificialyJob);
-
-  const { total, added, updated, diff} = mergeJobs(jobs);
-  updateAdapterConfig(jobs);
+  const { total, added, updated, diff, mergedTarget } = mergeJobs(selected.items, existing, retirementProof);
+  updateAdapterConfig(mergedTarget);
 
   console.log('\nRunning locale fill for Artificialy jobs...');
   await translateMissingJobLocales({
@@ -562,7 +661,7 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isTargetJob) : [];
-  writeJobsCrawlerSlice(COMPANY_KEY, _sliceJobs);
+  await writeArtificialySlice(_sliceJobs, selected.items, retirementProof);
   writeSummaryCrawlerSlice({
     key: COMPANY_KEY,
     label: 'Artificialy',
@@ -572,6 +671,8 @@ async function main() {
     parsed: counts.parsed,
     written: _sliceJobs.length,
     lastFetchOutcome: counts.lastFetchOutcome || 'ok',
+    ...sourceEvidence,
+    jazzHrRetirementEvidence: retirementProof.map(({ job, status }) => ({ id: artificialyJazzHrPostingId(job.url), url: job.url, status })),
     abortKind: null,
     newCount: diff.newJobs.length,
     updatedCount: diff.updatedJobs.length,

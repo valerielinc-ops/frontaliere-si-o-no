@@ -38,6 +38,12 @@ import {
 } from './jobBoardSections.mjs';
 import { DAILY_BUDGET } from './indexing-api-quota.mjs';
 import { ASCII_NAMED_REFS } from './html-ascii-named-refs.mjs';
+import {
+  isFreshLinksHoldout,
+  linkBucket,
+  NOTIFY_SALT,
+} from '../../build-plugins/shared/freshLinksExperiment.mjs';
+import { hasKnownStaffingBrandAlias } from './staffing-brand-aliases.mjs';
 
 export const LEDGER_VERSION = 1;
 export { DAILY_BUDGET };
@@ -91,6 +97,7 @@ const cantonSectionRx = (slugs) => new RegExp(
   `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-(?:der-)?(?:${slugs})/`,
 );
 const PREFERRED_CANTON_PATH_RX = cantonSectionRx('ticino|tessin|grigioni|graubunden|grisons');
+const TICINO_PATH_RX = cantonSectionRx('ticino|tessin');
 const DEMANDED_CANTON_PATH_RX = cantonSectionRx(
   'vallese|valais|wallis|vaud|waadt|ginevra|geneva|genf|geneve|friburgo|fribourg|freiburg',
 );
@@ -204,15 +211,74 @@ export function urlLocale(url) {
  */
 export function buildJobGroups(entries, datasetOnly = null) {
   const groups = new Map();
-  for (const { loc, group, sourceLang } of entries) {
+  for (const { loc, group, sourceLang, id, company } of entries) {
     if (!group) continue;
     groups.set(loc, {
       key: group,
       sourceLang: LOCALE_ORDER.includes(sourceLang) ? sourceLang : null,
+      ...(typeof id === 'string' && id ? { id } : {}),
+      ...(typeof company === 'string' && company ? { company } : {}),
       ...(datasetOnly ? { listed: !datasetOnly.has(loc) } : {}),
     });
   }
   return groups;
+}
+
+function normalizedObservationPath(rawPath) {
+  if (typeof rawPath !== 'string') return null;
+  const path = rawPath.trim().split(/[?#]/, 1)[0];
+  if (!path.startsWith('/')) return null;
+  const collapsed = path.replace(/\/{2,}/g, '/');
+  return collapsed.endsWith('/') ? collapsed : `${collapsed}/`;
+}
+
+/**
+ * Record positive Googlebot observations only for URLs already in the
+ * notification ledger. The caller invokes this only after the entire
+ * Cloudflare window has been read successfully, so a partial response cannot
+ * create a false "already read" marker.
+ * @param {object} ledger mutated in place
+ * @param {Array<{path:string,readAt:string}>} observations
+ * @param {string} readThrough ISO hour boundary through which the query is complete
+ * @returns {number} existing URL entries whose read day advanced
+ */
+export function applyGooglebotReads(ledger, observations, readThrough) {
+  const throughMs = Date.parse(readThrough);
+  if (!Number.isFinite(throughMs) || !Array.isArray(observations)) {
+    throw new Error('Invalid complete Googlebot observation window.');
+  }
+  const validated = observations.map((observation) => {
+    const path = normalizedObservationPath(observation?.path);
+    const readAt = Date.parse(observation?.readAt);
+    if (!path || !Number.isFinite(readAt) || readAt > throughMs) {
+      throw new Error('Cloudflare returned an incomplete Googlebot path row.');
+    }
+    return { path, readAt };
+  });
+  const byPath = new Map();
+  for (const [url, entry] of Object.entries(ledger.urls || {})) {
+    try {
+      const path = normalizedObservationPath(new URL(url).pathname);
+      if (path && entry && typeof entry === 'object') byPath.set(path, { url, entry });
+    } catch { /* malformed ledger URLs are not observation targets */ }
+  }
+
+  let advanced = 0;
+  for (const { path, readAt } of validated) {
+    const target = byPath.get(path);
+    if (!target) continue;
+    const readDay = new Date(readAt).toISOString().slice(0, 10);
+    if (!target.entry.r || readDay > target.entry.r) {
+      target.entry.r = readDay;
+      advanced += 1;
+    }
+  }
+
+  const existingThrough = Date.parse(ledger.readThrough);
+  if (!Number.isFinite(existingThrough) || throughMs >= existingThrough) {
+    ledger.readThrough = new Date(throughMs).toISOString();
+  }
+  return advanced;
 }
 
 /**
@@ -407,17 +473,34 @@ export function observeSitemap(ledger, entries, today, { datasetOnly = null } = 
  * is not an active sitemap job.
  *
  * @param {object} ledger
- * @param {{today: string, max: number, priority?: string[], groups?: Map<string, {key: string, sourceLang?: string|null, listed?: boolean}>|null, hasDemand?: (url: string) => boolean, newValueCounts?: number[]|null}} opts
+ * @param {{today: string, max: number, priority?: string[], groups?: Map<string, {key: string, sourceLang?: string|null, listed?: boolean, id?: string, company?: string}>|null, hasDemand?: (url: string) => boolean, newValueCounts?: number[]|null, freshPercent?: number, useGooglebotReads?: boolean, filterStats?: {outsideGroup?: number, missingId?: number, alreadyRead?: number}}} opts
  * @returns {Array<{url: string, type: 'URL_UPDATED'|'URL_DELETED', tier: string, valueGroup?: number}>}
  */
-export function planSubmissions(ledger, { today, max, priority = [], groups = null, hasDemand = () => false, newValueCounts = null }) {
+export function planSubmissions(ledger, {
+  today,
+  max,
+  priority = [],
+  groups = null,
+  hasDemand = () => false,
+  newValueCounts = null,
+  freshPercent = 0,
+  useGooglebotReads = true,
+  filterStats = null,
+}) {
   if (!(max > 0)) return [];
+  const stats = filterStats || {};
+  stats.outsideGroup ??= 0;
+  stats.missingId ??= 0;
+  stats.alreadyRead ??= 0;
   const out = [];
   const taken = new Set();
   // One request per job in the notify-as-UPDATED tiers: a job already chosen
   // by an earlier tier (new, priority, updated) is not chosen again through
   // another locale. Backlog siblings and URL_DELETED are deliberately exempt.
   const chosenJobs = new Set();
+  const readBlockedJobs = new Set();
+  const countedReadUrls = new Set();
+  const excludedUrls = new Map();
   const jobKeyOf = (url) => groups?.get(url)?.key ?? url;
   const ONE_PER_JOB = new Set(['new', 'priority', 'updated']);
   const push = (url, type, tier) => {
@@ -432,18 +515,56 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   };
   const fresh = (e) => isFreshEntry(e, today);
   const entries = Object.entries(ledger.urls);
+  const isExcluded = (url) => {
+    if (excludedUrls.has(url)) return true;
+    if (freshPercent !== 80) return false;
+    const info = groups?.get(url);
+    const alternateLanguage = urlLocale(url) !== 'it';
+    let reason = null;
+    if (urlLocale(url) !== 'it' && !info?.id) reason = 'missing-id';
+    else if (info?.id && ((alternateLanguage && isFreshLinksHoldout(info.id, freshPercent))
+      || linkBucket(info.id, NOTIFY_SALT) >= 90)) {
+      reason = 'outside-group';
+    }
+    if (!reason) return false;
+    excludedUrls.set(url, reason);
+    if (reason === 'missing-id') stats.missingId += 1;
+    else stats.outsideGroup += 1;
+    return true;
+  };
+  const readDay = (value) => typeof value === 'string' ? value.slice(0, 10) : '';
+  const readSuppressed = (url, entry, tier) => {
+    if (!useGooglebotReads || !entry?.r) return false;
+    const r = readDay(entry.r);
+    const m = readDay(entry.m);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r)) return false;
+    let suppressed = false;
+    if (tier === 'priority') suppressed = !entry.s;
+    else if (tier === 'updated') suppressed = Boolean(m && r > m);
+    else suppressed = !(m && m > r);
+    if (suppressed && !countedReadUrls.has(url)) {
+      countedReadUrls.add(url);
+      stats.alreadyRead += 1;
+    }
+    return suppressed;
+  };
 
   // Jobs: ledger URLs grouped by the job they belong to.
   const jobs = new Map();
   const isListed = (url) => groups?.get(url)?.listed === true;
   for (const [url, e] of entries) {
     const key = groups?.get(url)?.key ?? url;
-    const job = jobs.get(key) || jobs.set(key, { urls: [], covered: false, sourceLang: null, anyListed: false }).get(key);
+    const job = jobs.get(key) || jobs.set(key, {
+      urls: [], covered: false, sourceLang: null, anyListed: false, id: null, company: null,
+    }).get(key);
     job.urls.push(url);
     if (e.s) job.covered = true;
     if (isListed(url)) job.anyListed = true;
-    const lang = groups?.get(url)?.sourceLang;
+    const info = groups?.get(url);
+    const lang = info?.sourceLang;
     if (lang) job.sourceLang = lang;
+    if (info?.id) job.id = info.id;
+    if (info?.company) job.company = info.company;
   }
   // A job the build lists in the sitemaps is notified only through a URL the
   // build lists: the pages it leaves out (noindex, not self-canonical, thin,
@@ -454,11 +575,12 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   const jobOfUrl = new Map();
   for (const job of jobs.values()) for (const u of job.urls) jobOfUrl.set(u, job);
   const preferredOf = (job, candidates) => {
-    const listedIn = (lang) => candidates.find((u) => isListed(u) && urlLocale(u) === lang);
+    const eligible = candidates.filter((url) => !isExcluded(url));
+    const listedIn = (lang) => eligible.find((u) => isListed(u) && urlLocale(u) === lang);
     return (inPreferredCanton(job.urls) && listedIn('it')) || (job.sourceLang && listedIn(job.sourceLang));
   };
   const representativeOf = (job) => {
-    const candidates = job.urls.filter((u) => fresh(ledger.urls[u]) && isEligible(job, u));
+    const candidates = job.urls.filter((u) => fresh(ledger.urls[u]) && isEligible(job, u) && !isExcluded(u));
     const preferred = preferredOf(job, candidates);
     if (preferred) return preferred;
     for (const lang of LOCALE_ORDER) {
@@ -482,10 +604,14 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   const newUrls = [];
   for (const job of jobs.values()) {
     if (!job.rep || !job.urls.some((url) => isNew(ledger.urls[url]))) continue;
+    if (readSuppressed(job.rep, ledger.urls[job.rep], 'new')) {
+      readBlockedJobs.add(jobKeyOf(job.rep));
+      continue;
+    }
     const activeUrls = job.urls.filter((url) => !ledger.urls[url].gone);
-    const group = newJobValueGroup(activeUrls, hasDemand);
+    const group = newJobValueGroup(activeUrls, hasDemand, job.company);
     valueGroups.set(job.rep, group);
-    if (newValueCounts) newValueCounts[group - 1] += 1;
+    if (newValueCounts) newValueCounts[group - 1] = (newValueCounts[group - 1] || 0) + 1;
     newUrls.push(job.rep);
   }
   newUrls.sort((a, b) => valueGroups.get(a) - valueGroups.get(b)
@@ -502,7 +628,17 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
     if (priorityJobs.has(key)) priorityJobs.get(key).push(url);
     else priorityJobs.set(key, [url]);
   }
-  const priorityUrls = [...priorityJobs.values()].map((urls) => preferredOf(jobOfUrl.get(urls[0]), urls) || urls[0]);
+  const priorityUrls = [];
+  for (const urls of priorityJobs.values()) {
+    const job = jobOfUrl.get(urls[0]);
+    const selected = preferredOf(job, urls) || urls.find((url) => !isExcluded(url));
+    if (!selected) continue;
+    if (readSuppressed(selected, ledger.urls[selected], 'priority')) {
+      readBlockedJobs.add(jobKeyOf(selected));
+      continue;
+    }
+    priorityUrls.push(selected);
+  }
   const reserved = Math.min(priorityUrls.length, Math.floor(max * PRIORITY_RESERVE_SHARE));
   const newHead = Math.max(0, max - reserved);
   newUrls.slice(0, newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));
@@ -510,14 +646,35 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   newUrls.slice(newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));
   priorityUrls.slice(reserved).forEach((url) => push(url, 'URL_UPDATED', 'priority'));
 
-  for (const [url, e] of entries) {
-    if (fresh(e) && e.s && e.m && e.m > e.s) push(url, 'URL_UPDATED', 'updated');
+  const updatedUrls = [];
+  for (const job of jobs.values()) {
+    const candidates = job.urls.filter((url) => {
+      const entry = ledger.urls[url];
+      return fresh(entry) && entry.s && entry.m && entry.m > entry.s;
+    });
+    if (!candidates.length) continue;
+    const selected = preferredOf(job, candidates) || candidates.find((url) => !isExcluded(url));
+    if (!selected) continue;
+    if (readSuppressed(selected, ledger.urls[selected], 'updated')) {
+      readBlockedJobs.add(jobKeyOf(selected));
+      continue;
+    }
+    updatedUrls.push(selected);
   }
+  for (const url of updatedUrls) push(url, 'URL_UPDATED', 'updated');
   const backlog = entries
-    .filter(([url, e]) => fresh(e) && !e.s && isEligible(jobOfUrl.get(url), url))
+    .filter(([url, e]) => fresh(e) && !e.s && isEligible(jobOfUrl.get(url), url) && !isExcluded(url))
     .sort(([ua, a], [ub, b]) => Number(representatives.has(ub)) - Number(representatives.has(ua))
       || (b.m || '').localeCompare(a.m || '') || backlogRank(ua) - backlogRank(ub));
-  for (const [url] of backlog) push(url, 'URL_UPDATED', 'backlog');
+  for (const [url, entry] of backlog) {
+    const key = jobKeyOf(url);
+    if (readBlockedJobs.has(key)) continue;
+    if (readSuppressed(url, entry, 'backlog')) {
+      readBlockedJobs.add(key);
+      continue;
+    }
+    push(url, 'URL_UPDATED', 'backlog');
+  }
 
   entries
     .filter(([, e]) => e.gone && !e.d && !(e.o && !e.s) && !(e.g && daysBetween(e.g, today) < GONE_RECHECK_DAYS))
@@ -545,14 +702,16 @@ export function countDedupSkipped(ledger, { today = null, priority = [] } = {}) 
 
 /**
  * 1: Ticino or Grisons. 2: a French-speaking border canton, or a title people
- * search. 3: the rest. "Has a listed Italian page" is no criterion: nearly
+ * search. 3: the rest. 4: known staffing agencies outside Ticino. "Has a listed Italian page" is no criterion: nearly
  * every job has one, so on 2026-12-23 group 1 held 3,679 of 3,876 new jobs and
  * the 200 requests followed the date alone.
  * @param {string[]} urls locale URLs of one job
  * @param {(url: string) => boolean} hasDemand
- * @returns {1|2|3}
+ * @param {string|null} [company]
+ * @returns {1|2|3|4}
  */
-export function newJobValueGroup(urls, hasDemand) {
+export function newJobValueGroup(urls, hasDemand, company = null) {
+  if (hasKnownStaffingBrandAlias(company) && !inCantons(urls, TICINO_PATH_RX)) return 4;
   if (inPreferredCanton(urls)) return 1;
   return inCantons(urls, DEMANDED_CANTON_PATH_RX) || urls.some(hasDemand) ? 2 : 3;
 }

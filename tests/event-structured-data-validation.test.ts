@@ -32,6 +32,25 @@ describe('validateEventStructuredData', () => {
     expect(validateEventStructuredData({ ...EVENT, location }, '/dist/event/index.html')).toEqual([]);
   });
 
+  it('allows an unknown country only for callers that opt into E7 future-event validation', () => {
+    const location = structuredClone(EVENT.location);
+    delete (location.address as Record<string, unknown>).addressCountry;
+    const event = { ...EVENT, location };
+
+    expect(validateEventStructuredData(event, '/dist/event/index.html').map(({ field }) => field)).toContain('location.address');
+    expect(validateEventStructuredData(event, '/dist/event/index.html', { allowUnknownAddressCountry: true })).toEqual([]);
+  });
+
+  it('still rejects a malformed known country when unknown countries are allowed', () => {
+    const location = structuredClone(EVENT.location);
+    (location.address as Record<string, unknown>).addressCountry = '';
+
+    const errors = validateEventStructuredData({ ...EVENT, location }, '/dist/event/index.html', {
+      allowUnknownAddressCountry: true,
+    });
+    expect(errors.map(({ field }) => field)).toContain('location.address');
+  });
+
   it('accepts supported Event status arrays and rejects arrays with unknown members', () => {
     const valid = validateEventStructuredData({
       ...EVENT,

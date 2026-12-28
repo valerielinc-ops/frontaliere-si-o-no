@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { assertEventDataGitSize, serializeEventRewriteArchive } from './lib/event-data-json.mjs';
 
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import os from 'node:os';
@@ -11,7 +12,6 @@ import {
   EVENT_DESCRIPTION_PROMPT_VERSION,
   EVENT_DESCRIPTION_REWRITE_MODEL,
   factsForPrompt,
-  isValidRewriteCacheEntry,
   loadEventDescriptionRewriteCache,
   rewriteCacheKey,
   sourceDescriptionHash,
@@ -29,6 +29,7 @@ import {
   emptyRewriteStats,
   exponentialBackoffMs,
   isCircuitBreakerFailure,
+  isParkedUnchangedRejection,
   normalizeShardCount,
   recordRejectionMemory,
   queueStateForEvent,
@@ -40,6 +41,7 @@ import {
   buildMinimalRewriteDescriptions,
   meetsPoorSourceWordFloor,
 } from './lib/event-description-fallback.mjs';
+import { loadEventsDataset } from './lib/events-utils.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DEFAULT_DATASET = path.join(REPO_ROOT, 'data', 'events.json');
@@ -146,10 +148,6 @@ function parseArgs(argv) {
     dryRun: argv.includes('--dry-run'),
     empty,
   };
-}
-
-function readJson(pathname) {
-  return JSON.parse(readFileSync(pathname, 'utf8'));
 }
 
 function loadSourceRecords(pathname) {
@@ -349,7 +347,6 @@ function normalizeModelResult(result) {
 }
 
 function writeCache(cachePath, cache) {
-  mkdirSync(path.dirname(cachePath), { recursive: true });
   const tempPath = `${cachePath}.tmp-${process.pid}`;
   const orderedEntries = Object.fromEntries(Object.entries(cache.entries || {}).sort(([left], [right]) => left.localeCompare(right)));
   const orderedRejections = Object.fromEntries(Object.entries(cache.rejections || {}).sort(([left], [right]) => left.localeCompare(right)));
@@ -363,7 +360,10 @@ function writeCache(cachePath, cache) {
     entries: orderedEntries,
     rejections: orderedRejections,
   };
-  writeFileSync(tempPath, `${JSON.stringify(output, null, 2)}\n`, { mode: 0o600 });
+  const json = serializeEventRewriteArchive(output);
+  assertEventDataGitSize(json, 'events-description-rewrites.json');
+  mkdirSync(path.dirname(cachePath), { recursive: true });
+  writeFileSync(tempPath, json, { mode: 0o600 });
   renameSync(tempPath, cachePath);
   return output;
 }
@@ -383,7 +383,7 @@ function makeCacheEntry(record, descriptions) {
 
 function selectQueue(records, dataset, cache, options) {
   const currentById = new Map((dataset.events || []).map((event) => [event.id, event]));
-  const queueState = summarizeRewriteQueue(dataset, cache);
+  const queueState = summarizeRewriteQueue(dataset, cache, { sourceRecords: records });
   const seen = new Set();
   const queue = [];
   const parkedQueue = [];
@@ -397,7 +397,7 @@ function selectQueue(records, dataset, cache, options) {
     seen.add(recordKey);
     const currentHash = current.sourceDescriptionHash || sourceDescriptionHash(current);
     if (currentHash !== hash) continue;
-    const state = queueStateForEvent({ ...current, sourceDescriptionHash: hash }, cache);
+    const state = queueStateForEvent({ ...current, sourceDescriptionHash: hash }, cache, { sourceRecord: record });
     const candidate = {
       ...record,
       sourceDescriptionHash: hash,
@@ -406,10 +406,13 @@ function selectQueue(records, dataset, cache, options) {
       sourceQuality: isPoorSource(sourceTexts(record)) ? 'poor' : 'normal',
       currentEvent: current,
     };
-    const cached = cache.entries?.[rewriteCacheKey(candidate.id, hash)];
-    if (isValidRewriteCacheEntry(cached, { id: candidate.id, sourceHash: hash })) continue;
+    if (state === 'accepted') continue;
     if (!withinDays(current.startDate, options.days)) continue;
     if (state === 'parked') {
+      if (isParkedUnchangedRejection(cache.rejections?.[recordKey], {
+        id: record.id,
+        sourceHash: hash,
+      })) continue;
       candidate.selectionClass = 'parked';
       parkedQueue.push(candidate);
     } else if (state === 'new' || state === 'retryable') {
@@ -643,6 +646,8 @@ function finishStats(stats, queue, options, queueState) {
     retryable: queueState.retryable,
     waitingRetry: queueState.waitingRetry,
     parked: queueState.parked,
+    pendingWithoutInputText: queueState.pendingWithoutInputText,
+    pendingWithMismatchedSourceFingerprint: queueState.pendingWithMismatchedSourceFingerprint,
     model: EVENT_DESCRIPTION_REWRITE_MODEL,
     promptVersion: EVENT_DESCRIPTION_PROMPT_VERSION,
     policyVersion: EVENT_DESCRIPTION_POLICY_VERSION,
@@ -700,7 +705,7 @@ async function main() {
   if (!existsSync(options.sourceExport)) throw new Error('private source export not found');
   if (!existsSync(options.dataset)) throw new Error('dataset not found');
   const records = loadSourceRecords(options.sourceExport);
-  const dataset = readJson(options.dataset);
+  const dataset = loadEventsDataset(options.dataset);
   const cache = loadEventDescriptionRewriteCache(options.cache);
   cache.entries ||= {};
   cache.rejections ||= {};
@@ -770,6 +775,11 @@ async function main() {
         acceptRecord(record, descriptions, cache, acceptedEntries, stats, { fallback: true });
       } else {
         stats.parkedUnchanged += 1;
+        rejectRecords(stats, [record], 'parked-unchanged', {
+          rejectionMemory: cache.rejections,
+          rejectionEntries,
+          definitive: true,
+        });
       }
     }
     for (const record of selectedQueue) {
@@ -788,7 +798,7 @@ async function main() {
   } else {
     modelQueue.push(...selectedQueue);
   }
-  if (!options.dryRun && stats.acceptedByFallback > 0) writeCache(options.cache, cache);
+  if (!options.dryRun && (stats.acceptedByFallback > 0 || stats.parkedUnchanged > 0)) writeCache(options.cache, cache);
   const { batches, inputBudgetSkipped } = buildBatches(modelQueue, options);
   stats.inputBudgetSkipped += inputBudgetSkipped.length;
   if (inputBudgetSkipped.length) rejectRecords(stats, inputBudgetSkipped, 'input-budget', {
@@ -809,7 +819,7 @@ async function main() {
     }
   }
   if (options.outputCache) writeCache(path.resolve(options.outputCache), { ...cache, entries: acceptedEntries, rejections: rejectionEntries });
-  const finalQueueState = summarizeRewriteQueue(dataset, cache);
+  const finalQueueState = summarizeRewriteQueue(dataset, cache, { sourceRecords: records });
   const finalStats = finishStats({
     ...stats,
     completedAt: new Date().toISOString(),

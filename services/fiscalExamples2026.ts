@@ -1,5 +1,6 @@
 import { calculateSimulation } from './calculationService';
 import { DEFAULT_INPUTS } from '../constants';
+import { federal as federal2026 } from '../data/pension-parameters/2026.json';
 
 /**
  * Cambio fisso degli esempi: la tabella delle pagine cita sempre lo stesso valore,
@@ -57,6 +58,11 @@ export function buildFiscalExamples2026(fx: number = FISCAL_EXAMPLES_FX): Fiscal
   return FISCAL_EXAMPLE_PROFILES.map((profile) => {
     const result = calculateSimulation({
       ...DEFAULT_INPUTS,
+      ticinoWithholdingTaxYear: 2026,
+      avsRate: federal2026.contributions.employeePct / 100,
+      acRate: federal2026.unemployment.employeePct / 100,
+      unemploymentSalaryCapCHF: federal2026.unemployment.salaryCapCHF,
+      lppSalaryLimits: federal2026.lpp,
       annualIncomeCHF: profile.grossCHF,
       healthInsuranceCHF: 0,
       maritalStatus: profile.maritalStatus,

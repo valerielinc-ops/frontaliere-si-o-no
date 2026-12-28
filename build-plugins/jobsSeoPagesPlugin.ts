@@ -2,6 +2,7 @@ import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { regionWageSentence } from './shared/lseSentences';
 import { JOB_CATEGORY_LABELS, JOB_META_LABELS, jobMetaLocale } from '../services/jobMetaLabels';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
+import { readMedimeoWorkplaceContinuity } from '../scripts/lib/medimeo-workplace-hold.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import { JOBS_ROOT_SITEMAP_DEPLOY_CAP, SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 import { createStreamingSitemapWriter } from '../scripts/lib/streaming-sitemap-writer.mjs';
@@ -15,6 +16,7 @@ import { renderExpiredRelatedJobsHtml, type ExpiredRelatedJobsHtml } from './sha
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
+import { collectSeiroArchiveContinuityCandidates, hasExactSeiroProviderEvidence } from '../scripts/lib/seiro-archive-continuity.mjs';
 import { planJobCantonRelocations } from '../scripts/lib/job-canton-relocation-plan.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, createNewJobsCoverage, formatNewJobsCoverageLog, newJobFirstSeenIso, renderNewJobsSitemap } from '../scripts/lib/new-jobs-sitemap.mjs';
@@ -100,7 +102,7 @@ import np from 'node:path';
 import path from 'path';
 import os from 'node:os';
 import type { Plugin } from 'vite';
-import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_REDIRECT_SCRIPT, robotsMetaForContent, ROBOTS_INDEX_ENHANCED, ROBOTS_NOINDEX_FOLLOW, robotsMetaEnhancedForContent, countHtmlBodyWords, MIN_INDEXABLE_WORDS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, FAVICON_LINKS, EARLY_BOOT_SCRIPT, CDN_PRECONNECT_HINT } from './constants';
+import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_REDIRECT_SCRIPT, robotsMetaForContent, ROBOTS_INDEX_ENHANCED, ROBOTS_INDEX_ENHANCED_CONTENT, ROBOTS_NOINDEX_FOLLOW, robotsMetaEnhancedForContent, countHtmlBodyWords, MIN_INDEXABLE_WORDS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, FAVICON_LINKS, EARLY_BOOT_SCRIPT, CDN_PRECONNECT_HINT } from './constants';
 import { buildSimplePage, asyncCssHeadBlock, rootShell, esc as escHtml } from './htmlTemplate';
 import { railGutters } from './shared/railGutters';
 import { buildSeoPageHtml as buildSeoPageHtmlBase } from './shared/seoPageShell';
@@ -556,6 +558,8 @@ import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRow
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
 import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
+import { freshLinksPercent, rotationLinksPercent } from './shared/freshLinksExperiment.mjs';
+import { renderFreshJobsBlock, selectFreshJobLinks, selectRotationJobLinks } from './shared/freshJobsBlock';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
@@ -3269,6 +3273,13 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  if (activeJobIds && jobsSeoSample !== null) {
   throw new Error('[jobs-seo-pages] activeJobIds cannot be combined with JOBS_SEO_SAMPLE');
  }
+ const workplaceRoutes = options.fastLane ? [] : readMedimeoWorkplaceContinuity(rootDir);
+ if (workplaceRoutes.length) {
+  const heldOwners = new Set(workplaceRoutes.map(({ ownerId }) => ownerId));
+  if (validJobs.some(({ id }) => heldOwners.has(String(id)))) {
+   throw new Error('[jobs-seo-pages] A workplace-held vacancy is still in active publication input');
+  }
+ }
  type CantonRelocationRoute = { ownerId: string; locale: JobSeoLocale; source: string; target: string };
  const cantonRelocationFile = np.resolve(rootDir, 'data/job-canton-relocations.json');
  const cantonMoves = !options.fastLane && fs.existsSync(cantonRelocationFile) ? readJsonFile(cantonRelocationFile) : [];
@@ -4235,6 +4246,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    ? href
    : null;
  };
+ const hubLinksNowMs = Date.now();
+ const hubFreshLinksPercent = freshLinksPercent();
+ const hubRotationLinksPercent = rotationLinksPercent();
  // Ticino hub data area. /cerca-lavoro-ticino/ (+ locale twins) is emitted by
  // staticPagesPlugin, which has no view of the active-detail registry above,
  // so its HTML linked zero job details. Render the stat tiles + 12 latest
@@ -4258,12 +4272,45 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
     const href = activeCanonicalJobHref(job, locale);
     if (href) linkable.push({ job, href });
    }
+   const freshCandidatePool = visibleIds
+    ? filterFastLaneHubInventory(tiPool, visibleIds)
+    : tiPool;
+   const featuredLinks = linkable.map(({ job, href }) => ({ job, href, id: stableJobId(job) }));
+   const freshLinks = selectFreshJobLinks({
+    jobs: freshCandidatePool,
+    locale,
+    canton: 'TI',
+    percent: hubFreshLinksPercent,
+    nowMs: hubLinksNowMs,
+    excludeIds: new Set(featuredLinks.map(({ id }) => id)),
+    excludeHrefs: new Set(featuredLinks.map(({ href }) => href)),
+    hrefFor: (job) => activeCanonicalJobHref(job, locale),
+   });
+   const openLinks = selectRotationJobLinks({
+    jobs: freshCandidatePool,
+    locale,
+    canton: 'TI',
+    percent: hubRotationLinksPercent,
+    nowMs: hubLinksNowMs,
+    excludeIds: new Set([...featuredLinks, ...freshLinks].map(({ id }) => id)),
+    excludeHrefs: new Set([...featuredLinks, ...freshLinks].map(({ href }) => href)),
+    hrefFor: (job) => activeCanonicalJobHref(job, locale),
+   });
+   const freshHtml = renderFreshJobsBlock({
+    locale,
+    baseUrl: BASE_URL,
+    freshJobs: freshLinks,
+    openJobs: openLinks,
+    featuredJobs: featuredLinks,
+    includeItemList: locale === 'it',
+   });
    const tiSectionPath = withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, 'TI')}`.replace(/\/+/g, '/'));
    const tiFacts = hubJobFacts(tiPool, locale);
    tiBlocks[locale] = renderTiHubLatestJobsBlock({
     locale,
     jobs: linkable,
     cardsHtml: renderJobCardsWithInfeedAds({ locale, canton: 'TI', jobs: linkable }),
+    freshHtml,
     // The tile names the same employer, with the same count, as the answer above it.
     stats: { ...tiStats, topEmployer: tiFacts.employers[0] ?? tiStats.topEmployer },
     todayHref: `${tiSectionPath}${getJobTodayLandingSlug(locale, 'TI')}/`,
@@ -7032,11 +7079,13 @@ ${companyFollowHtml}
      addressLocality?: string;
      companyDomain?: string;
      url?: string;
+     applicationDeadline?: string;
      id?: string;
      slug?: string;
      category?: string;
    }>,
    locale: JobCardLocale = 'it',
+   withDeadline = false,
  ) => {
    if (items.length === 0) {
      return '<p class="s-heE-6f">—</p>';
@@ -7064,7 +7113,11 @@ ${companyFollowHtml}
          companyDomain: item.companyDomain,
          url: item.url,
        };
-       return { job, href: item.href };
+       return {
+         job,
+         href: item.href,
+         ...(withDeadline ? { applicationDeadline: item.applicationDeadline } : {}),
+       };
      }),
      { locale },
    );
@@ -7686,11 +7739,11 @@ ${staticAnalyticsHtml}
  <h2 class="s-CqexyJ">${esc(model.feed.label)}</h2>
  <a class="s-YszcPD" href="${sectionRootUrl}">${esc(model.openAllLabel)}</a>
  </div>
- ${renderJobList(model.feed.jobs)}
+ ${renderJobList(model.feed.jobs, locale, true)}
  </section>
  ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
- ${renderJobList(model.latestJobs)}
+ ${renderJobList(model.latestJobs, locale, true)}
  </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
@@ -13035,6 +13088,38 @@ ${staticAnalyticsHtml}
        jobs: linkableCantonJobs as Array<{ job: JobCardJob; href: string }>,
        adExperimentActive: STATIC_INFEED_AD_EXPERIMENT_ACTIVE,
      });
+     const featuredLinks = linkableCantonJobs.map(({ job, href }) => ({ job, href, id: stableJobId(job) }));
+     const freshLinks = entry.key === AGGREGATE_KEY
+      ? []
+      : selectFreshJobLinks({
+        jobs: cantonJobsAll,
+        locale: entry.locale,
+        canton: entry.key,
+        percent: hubFreshLinksPercent,
+        nowMs: hubLinksNowMs,
+        excludeIds: new Set(featuredLinks.map(({ id }) => id)),
+        excludeHrefs: new Set(featuredLinks.map(({ href }) => href)),
+        hrefFor: (job) => activeCanonicalJobHref(job, entry.locale),
+       });
+     const openLinks = entry.key === AGGREGATE_KEY
+      ? []
+      : selectRotationJobLinks({
+        jobs: cantonJobsAll,
+        locale: entry.locale,
+        canton: entry.key,
+        percent: hubRotationLinksPercent,
+        nowMs: hubLinksNowMs,
+        excludeIds: new Set([...featuredLinks, ...freshLinks].map(({ id }) => id)),
+        excludeHrefs: new Set([...featuredLinks, ...freshLinks].map(({ href }) => href)),
+        hrefFor: (job) => activeCanonicalJobHref(job, entry.locale),
+       });
+     const freshJobsHtml = renderFreshJobsBlock({
+      locale: entry.locale,
+      baseUrl: BASE_URL,
+      freshJobs: freshLinks,
+      openJobs: openLinks,
+      featuredJobs: featuredLinks,
+     });
 
      // buildSeoPageHtml already emits the crawler-facing outer
      // `<main class="seo-static-content">` sibling of `<div id="root">`.
@@ -13525,6 +13610,7 @@ ${staticAnalyticsHtml}
        subPageNav,
        cantonListSection,
        listingGrid,
+       freshJobsHtml,
        // The hub's pages people search for, filled by hubDemandLinksPlugin.
        HUB_DEMAND_LINKS_SLOT,
        // BFS-depth closure — link Phase 8a sub-pages from the canton hub
@@ -14175,7 +14261,10 @@ ${staticAnalyticsHtml}
 
  // 2. Load expired job data for rich content (previousSlugs, title, company, etc.)
  const expiredJobsPath = np.resolve(rootDir, 'data/expired-jobs.json');
- const watchedCantonRoutes = new Set(cantonRoutes.flatMap(({ source, target }) => [source, target]));
+ const watchedCantonRoutes = new Set([
+  ...cantonRoutes.flatMap(({ source, target }) => [source, target]),
+  ...workplaceRoutes.map(({ path }) => path),
+ ]);
  const archiveCantonCollisions = new Set<string>();
  let expiredJobsData: any[] = [];
  // Archive files that are there and could not be read.
@@ -14313,6 +14402,20 @@ ${staticAnalyticsHtml}
  }
  // The bounded assembled file also supplies localized leaves for registry
  // keys whose own slug differs from the path's final segment.
+ const seiroArchiveSlice = np.join(expiredSlicesDir, 'seiro.json');
+ let seiroContinuity: ReturnType<typeof collectSeiroArchiveContinuityCandidates> = null;
+ if (validJobs.some(hasExactSeiroProviderEvidence) && fs.existsSync(seiroArchiveSlice)) {
+  try {
+   const seiroArchive = Array.from(iterateJsonArrayFile(seiroArchiveSlice))
+    .filter((row) => !isRetiredJobPosting(row));
+   seiroContinuity = collectSeiroArchiveContinuityCandidates(validJobs, seiroArchive);
+  } catch (error) {
+   console.warn(`[jobs-seo-pages] Seiro archive continuity unavailable: ${String(error)}`);
+  }
+ }
+ if (seiroContinuity) {
+  for (const row of expiredJobsData) seiroContinuity.observe(row, false);
+ }
  expiredArchiveOwners.add(
   includeOffensiveRedirectTargets(expiredJobsData), Infinity, _expiredJobRecency, () => true, observeArchive,
   crossLocaleAliasPlanForSelectedOwner,
@@ -14327,7 +14430,10 @@ ${staticAnalyticsHtml}
  for (const sliceFile of listJobsSeoExpiredSliceFiles(expiredSlicesDir)) {
  try {
  for (const row of iterateJsonArrayFile(np.resolve(expiredSlicesDir, sliceFile))) {
-  if (!isRetiredJobPosting(row)) yield row;
+  if (!isRetiredJobPosting(row)) {
+   seiroContinuity?.observe(row, true);
+   yield row;
+  }
  }
  } catch (error) {
   skippedExpiredFiles.push(sliceFile);
@@ -15267,6 +15373,44 @@ ${staticAnalyticsHtml}
  _qwFlat(safeTargets.flatPath!, html);
  return true;
  };
+ const seiroPlans = skippedExpiredFiles.length === 0 ? seiroContinuity?.plans() ?? [] : [];
+ for (const seiroPlan of seiroPlans) {
+  const newBridges: { source: string; target: string; locale: JobSeoLocale }[] = [];
+  const targetProof = new Map<string, boolean>();
+  const shardRoutesProven = seiroPlan.routes.every(({ source, target, locale: routeLocale }) => {
+   const locale = routeLocale as JobSeoLocale;
+   if (!shouldEmitLocale(locale)) return true;
+   const expectedCanonical = `${BASE_URL}${target}`;
+   if (!targetProof.has(target)) {
+    const slug = demandRouteSlug(target);
+    const ownerKey = activeJobPathOwnerKey(seiroPlan.canton, locale, slug);
+    const html = readCachedOrEmittedHtml(jobHtmlCache, jobsSeoHtmlCacheKey(locale, target), distDir, target);
+    targetProof.set(target, emittedActiveJobOwnerIds.get(ownerKey) === seiroPlan.ownerId
+     && Boolean(html && hasExactCanonicalHref(html, expectedCanonical)
+      && !hasNoindexRobotsMeta(html) && html.includes(ROBOTS_INDEX_ENHANCED_CONTENT) && html.includes('"@type":"JobPosting"')
+      && html.includes(`"value":"${seiroPlan.ownerId}"`)));
+   }
+   if (!targetProof.get(target)) return false;
+   if (source === target) return true;
+   const existing = readCachedOrEmittedHtml(jobHtmlCache, jobsSeoHtmlCacheKey(locale, source), distDir, source);
+   if (existing) {
+    return hasExactCanonicalHref(existing, expectedCanonical)
+     && existing.includes(`location.replace("${expectedCanonical}"`);
+   }
+   if (!writeSoftLandingPage(source.slice(1), '', false, locale, true)) return false;
+   newBridges.push({ source, target, locale });
+   return true;
+  });
+  if (shardRoutesProven) {
+   for (const { source, target, locale } of newBridges) {
+    const html = buildFlatBridgeFromSibling('', `${BASE_URL}${target}`);
+    if (!writeSoftLandingPage(source.slice(1), html, false, locale)) {
+     throw new Error(`[jobs-seo-pages] Cannot emit verified Seiro historical route: ${source}`);
+    }
+    bridgeClaimedPaths.add(source);
+   }
+  }
+ }
  const resolveExpiredPathForEmission = (
   locale: JobSeoLocale,
   trackedPath: string,
@@ -18944,6 +19088,24 @@ ${staticAnalyticsHtml}
  }
  if (exactCantonRelocations) {
   console.log(`[jobs-seo-pages] canton relocations: emitted=${exactCantonRelocations}`);
+ }
+ const workplaceContinuityCopy = {
+  it: ['Sede di lavoro da verificare', 'Consulta l’annuncio ufficiale'],
+  en: ['Workplace awaiting verification', 'View the official vacancy'],
+  de: ['Arbeitsort wird geprüft', 'Offizielles Stelleninserat ansehen'],
+  fr: ['Lieu de travail à vérifier', 'Consulter l’annonce officielle'],
+ } as const;
+ for (const { ownerId, sourceUrl, path: route, locale: routeLocale } of workplaceRoutes) {
+  const locale = routeLocale as JobSeoLocale;
+  if (!shouldEmitLocale(locale)) continue;
+  if (archiveCantonCollisions.has(route) || skippedExpiredFiles.length) {
+   throw new Error(`[jobs-seo-pages] Cannot prove workplace hold route: ${route}`);
+  }
+  const [title, link] = workplaceContinuityCopy[locale];
+  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${BASE_URL}${esc(route)}"><title>${esc(title)}</title></head><body><main data-workplace-hold-owner="${esc(ownerId)}"><h1>${esc(title)}</h1><p><a href="${esc(sourceUrl)}">${esc(link)}</a></p></main></body></html>`;
+  if (!writeSoftLandingPage(route.slice(1), html, false, locale)) {
+   throw new Error(`[jobs-seo-pages] Cannot emit workplace hold route: ${route}`);
+  }
  }
  // Iterate the large registry directly instead of materializing one tuple
  // array per slug. The registry is close to 900k entries on production builds;

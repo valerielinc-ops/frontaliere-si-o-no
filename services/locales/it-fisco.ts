@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 // Italian translations — fisco page chunk
 const translations: Record<string, string> = {
  'pension.planner': 'Pianificatore',
@@ -108,7 +109,7 @@ const translations: Record<string, string> = {
  
  // Input Card
  'pillar3.pillarType': 'Tipo di Pilastro',
- 'pillar3.type3aDesc': 'Max CHF 7\'258/anno nel 2026 • Prelievo da 5 anni prima della pensione • Per un frontaliere conta solo con una domanda di ricalcolo dell\'imposta alla fonte',
+ 'pillar3.type3aDesc': 'Max CHF {pension.pillar3a.apostrophe}/anno nel {pension.year.plain} • Prelievo da 5 anni prima della pensione • Per un frontaliere conta solo con una domanda di ricalcolo dell\'imposta alla fonte',
  'pillar3.type3bDesc': 'Parzialmente deducibile (varia per cantone) • Nessun tetto • Prelievo libero',
  'pillar3.parameters': 'Parametri',
  'pillar3.annualContribution': 'Contributo annuo (CHF)',
@@ -722,4 +723,4 @@ const translations: Record<string, string> = {
  'fisco.faq.q3': 'Come si calcola lo stipendio netto di un frontaliere?',
  'fisco.faq.a3': 'Dal lordo in franchi si tolgono AVS, AI e IPG (5,3%), assicurazione contro la disoccupazione (1,1%), infortuni non professionali (circa 0,7%), di solito l\'indennità di malattia (circa 0,8%), il secondo pilastro secondo età e regolamento della cassa, e l\'imposta alla fonte. Un nuovo frontaliere calcola poi l\'IRPEF, con 10.000 euro di franchigia e il credito per l\'imposta svizzera. (Fonte: UFAS e Canton Ticino)',
 };
-export default translations;
+export default currentPensionContent(translations);

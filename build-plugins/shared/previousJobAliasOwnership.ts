@@ -31,6 +31,15 @@ function advertisement(record: unknown): string | null {
   return parts.every(Boolean) ? parts.join('\u0000') : null;
 }
 
+function postingPlace(record: unknown): string | null {
+  if (!record || typeof record !== 'object' || Array.isArray(record)) return null;
+  const row = record as Record<string, unknown>;
+  const value = row.addressLocality || row.location;
+  if (typeof value !== 'string') return null;
+  const normalized = value.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  return normalized || null;
+}
+
 /** The advertisements more than one open record carries: none of them is "the" copy. */
 function repeatedAdvertisements(openRecords: readonly unknown[]): Set<string> {
   const seen = new Set<string>();
@@ -60,8 +69,11 @@ export function createPreviousJobAliasOwnership(
   const archives = new Map<string, string | null>();
   // The one advertisement every archived claimant of a path carries, if any.
   const archiveAds = new Map<string, string | null>();
-  // Paths where a closed record still has its page: never taken over.
+  // Paths where a closed record still has its current page.
   const standingPaths = new Set<string>();
+  // A legacy TI or cross-locale Worker alias can cross canton paths, so retain
+  // the known places for every standing (locale, slug) archive address too.
+  const standingPlacesByAlias = new Map<string, Set<string>>();
   const repeatedAds = repeatedAdvertisements(openRecords);
   // One closed advertisement, open again exactly once.
   const republishedAs = (ad: string | null | undefined, job: unknown): boolean =>
@@ -95,6 +107,12 @@ export function createPreviousJobAliasOwnership(
   const normalizedTarget = (path: string) => path.replace(/\/+$/, '');
   const candidateKey = (job: ActiveJobSlugMapRow, locale: string): string =>
     JSON.stringify([String(job.id || job.slug || ''), localizedActiveJobSlug(job, locale)]);
+  const conflictsWithStandingPlace = (locale: JobCanonLocale, slug: string, job: unknown): boolean => {
+    const claimantPlace = postingPlace(job);
+    return Boolean(claimantPlace)
+      && [...(standingPlacesByAlias.get(workerKey(locale, slug)) ?? [])]
+        .some((archivedPlace) => archivedPlace !== claimantPlace);
+  };
 
   // Every closed record passes here, whether or not the archive index keeps the
   // slug: an address another advertisement used is never redirected.
@@ -174,7 +192,16 @@ export function createPreviousJobAliasOwnership(
           recordOwner(archives, path, owner);
           if (ad === undefined) ad = advertisement(record);
           recordOwner(archiveAds, path, ad);
-          if (standsAt(record, locale, slug)) standingPaths.add(path);
+          if (standsAt(record, locale, slug)) {
+            standingPaths.add(path);
+            const place = postingPlace(record);
+            if (place) {
+              const key = workerKey(locale, slug);
+              const places = standingPlacesByAlias.get(key) ?? new Set<string>();
+              places.add(place);
+              standingPlacesByAlias.set(key, places);
+            }
+          }
         }
         recordArchiveWorkerOwner(locale, slug, path, owner);
       }
@@ -183,6 +210,17 @@ export function createPreviousJobAliasOwnership(
 
   const admitRendered: AdmitPreviousJobAlias = (locale, canton, slug, job) => {
     const path = buildCanonicalJobDetailPath(locale, canton, slug);
+    const aliasKey = workerKey(locale, slug);
+    // Check the canton-blind alias before the exact active path: the archive's
+    // current route can stand in another canton than this claimant's bridge.
+    const reject = (): false => {
+      const paths = rejected.get(slug) ?? new Set<string>();
+      paths.add(path);
+      rejected.set(slug, paths);
+      rejectedWorkerKeys.add(aliasKey);
+      return false;
+    };
+    if (conflictsWithStandingPlace(locale, slug, job)) return reject();
     if (!archives.has(path)) return true;
     const owner = archives.get(path);
     const claimant = owner && primaryPosting(job);
@@ -190,14 +228,9 @@ export function createPreviousJobAliasOwnership(
     // title and place) keeps claiming its former address. Sending that address
     // to the one open copy is what the reader wants; refusing left it on the
     // listing. An address where the closed copy still has its page stays.
-    if ((!owner || !claimant || owner !== claimant)
-      && !(!standingPaths.has(path) && republishedAs(archiveAds.get(path), job))) {
-      const paths = rejected.get(slug) ?? new Set<string>();
-      paths.add(path);
-      rejected.set(slug, paths);
-      rejectedWorkerKeys.add(workerKey(locale, slug));
-      return false;
-    }
+    const samePosting = Boolean(owner && claimant && owner === claimant);
+    const sameRepublishedAd = !standingPaths.has(path) && republishedAs(archiveAds.get(path), job);
+    if (!samePosting && !sameRepublishedAd) return reject();
     const claims = admitted.get(path) ?? new Set<string>();
     claims.add(candidateKey(job, locale));
     admitted.set(path, claims);
@@ -209,6 +242,11 @@ export function createPreviousJobAliasOwnership(
   };
 
   const admitWorker: AdmitPreviousJobAlias = (locale, canton, slug, job) => {
+    const key = workerKey(locale, slug);
+    if (conflictsWithStandingPlace(locale, slug, job)) {
+      rejectedWorkerKeys.add(key);
+      return false;
+    }
     const path = buildCanonicalJobDetailPath(locale, canton, slug);
     return !archives.has(path) || admitted.get(path)?.has(candidateKey(job, locale)) === true;
   };
@@ -257,7 +295,8 @@ export function createPreviousJobAliasOwnership(
     owner === undefined || (owner !== null && crossLocaleTargetOwners.get(normalizedTarget(target)) === owner);
 
   const admitCrossLocaleDestination = (locale: JobCanonLocale, slug: string, target: string): boolean =>
-    admitsCrossLocaleTarget(archiveWorkerOwners.get(workerKey(locale, slug)), target);
+    !rejectedWorkerKeys.has(workerKey(locale, slug))
+      && admitsCrossLocaleTarget(archiveWorkerOwners.get(workerKey(locale, slug)), target);
 
   const ownsObservedArchive = (path: string, record: Posting | undefined): boolean => {
     const owner = archives.get(path);

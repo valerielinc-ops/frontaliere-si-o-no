@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import { spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs, { realpathSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { XMLValidator } from "fast-xml-parser";
 import {
   fetchFastPageGeneration,
   propagateFastShards,
@@ -13,6 +15,7 @@ import {
 import { sectionTreePhysicalPath } from "./lib/ticino-tree-fanout.mjs";
 import { purgeCdnAssets } from "./lib/cdn-shell-assets.mjs";
 import { readJsonFile } from "./lib/read-large-json.mjs";
+import { readMedimeoWorkplaceContinuity } from "./lib/medimeo-workplace-hold.mjs";
 import { planJobCantonRelocations } from "./lib/job-canton-relocation-plan.mjs";
 import { hasExactCanonicalHref } from "../build-plugins/shared/headLinkPatterns.ts";
 import { sourcePostingUrlHref } from "./lib/job-identity.mjs";
@@ -58,6 +61,7 @@ import { SITEMAP_SHARD_CAP } from "./lib/sitemap-limits.mjs";
 import {
   NEW_JOBS_SITEMAP_EMPTY,
   NEW_JOBS_SITEMAP_PATH,
+  pruneNewJobsSitemapForServing,
   mergeNewJobsSitemap,
 } from "./lib/new-jobs-sitemap.mjs";
 import { notifyFastNewJobs } from "./lib/new-jobs-search-notify.mjs";
@@ -243,30 +247,6 @@ async function fetchLiveText(url, { allowMissing = false, redirect = "follow" } 
       `[jobs-fast] GET ${new URL(url).pathname} returned HTTP ${response.status}`,
     );
   return response.text();
-}
-
-async function fetchLiveTextWithRetry(
-  url,
-  { attempts = 6, initialDelayMs = 1_500 } = {},
-) {
-  let lastError;
-  for (let attempt = 0; attempt < attempts; attempt += 1) {
-    try {
-      return await fetchLiveText(url);
-    } catch (error) {
-      lastError = error;
-      if (attempt + 1 < attempts)
-        await new Promise((resolve) =>
-          setTimeout(resolve, initialDelayMs * 2 ** attempt),
-        );
-    }
-  }
-  throw (
-    lastError ||
-    new Error(
-      `[jobs-fast] live verification failed for ${new URL(url).pathname}`,
-    )
-  );
 }
 
 async function fetchLiveStatus(url) {
@@ -1462,6 +1442,31 @@ function hubCardHrefs(block) {
     .map(({ raw }) => readAttr(raw, "href"));
 }
 
+/** A fast hub may not remove a held card before the full release does. */
+function hasHeldWorkplaceHubCard(html, workplaceHeldPaths) {
+  return hubCardHrefs(html).some((href) => {
+    let url;
+    try { url = new URL(href, BASE_URL); } catch { return false; }
+    return url.origin === BASE_URL && workplaceHeldPaths.has(url.pathname.replace(/\/+$/, "") + "/");
+  });
+}
+
+export async function prepareFastLaneHubUpdates(updates, { workplaceHeldPaths, fetchLive, write }) {
+  const written = [];
+  const deferred = [];
+  for (const update of updates) {
+    const live = await fetchLive(update.path);
+    if (workplaceHeldPaths.size && hasHeldWorkplaceHubCard(live, workplaceHeldPaths)) {
+      console.log(`[jobs-fast] Held job card stays in the live hub until full publish: ${update.path}`);
+      deferred.push(update);
+      continue;
+    }
+    await write(update, live);
+    written.push(update);
+  }
+  return { written, deferred };
+}
+
 /**
  * The served hub with the list of this run. The clean-up does not depend on the
  * list: a hub that stored edge additions is rewritten even if its list is the same.
@@ -1606,27 +1611,68 @@ export async function verifyPublishedDetails(
   return { liveIndexablePaths };
 }
 
-export async function verifyPublishedSitemaps({ updates, removalsByPath }, fetchText = fetchLiveTextWithRetry) {
+export async function verifyPublishedSitemaps(
+  { updates, removalsByPath },
+  fetchText = fetchLiveText,
+  {
+    attempts = 6,
+    initialDelayMs = 1_500,
+    wait = (delay) => new Promise((resolve) => setTimeout(resolve, delay)),
+    assertWriterHealthy = () => {},
+    log = console,
+  } = {},
+) {
+  if (!Number.isInteger(attempts) || attempts < 1) throw new Error("[jobs-fast] invalid sitemap readback attempts");
+  const digest = (xml) => createHash("sha256").update(xml, "utf8").digest("hex");
+  let verifiedNewJobLocs = null;
   for (const [pathname, expectedXml] of updates) {
-    const liveXml = await fetchText(`${BASE_URL}${pathname}`);
-    const expectedLocs = extractXmlLocs(expectedXml);
-    const liveLocs = extractXmlLocs(liveXml);
-    for (const loc of expectedLocs) {
-      if (!liveLocs.has(loc))
-        throw new Error(
-          `[jobs-fast] live sitemap ${pathname} is missing ${loc}`,
-        );
-    }
-    for (const loc of removalsByPath.get(pathname) || []) {
-      if (liveLocs.has(loc))
-        throw new Error(
-          `[jobs-fast] live sitemap ${pathname} still contains removed ${loc}`,
-        );
+    const payloadDigest = digest(expectedXml);
+    const payloadLocs = extractXmlLocs(expectedXml);
+    const removedLocs = removalsByPath.get(pathname) || [];
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      assertWriterHealthy();
+      let liveXml;
+      let readError;
+      try {
+        liveXml = await fetchText(`${BASE_URL}${pathname}`);
+      } catch (error) {
+        readError = error;
+      }
+      assertWriterHealthy();
+      // The Worker legitimately drops URLs from the rolling 72-hour sitemap
+      // between upload and readback. Compare with that same cutoff at read time.
+      const expectedLocs = pathname === NEW_JOBS_SITEMAP_PATH
+        ? extractXmlLocs(pruneNewJobsSitemapForServing(expectedXml))
+        : payloadLocs;
+      const servedLocs = extractXmlLocs(liveXml ?? "");
+      const servedDigest = typeof liveXml === "string" ? digest(liveXml) : null;
+      const complete = typeof liveXml === "string"
+        && /^\s*(?:<\?xml[^>]*\?>\s*)?<urlset(?:\s|>)/u.test(liveXml)
+        && !/<!\s*(?:DOCTYPE|ENTITY)\b/iu.test(liveXml)
+        && XMLValidator.validate(liveXml) === true;
+      const missing = [...expectedLocs].filter((loc) => !servedLocs.has(loc));
+      const retained = [...removedLocs].filter((loc) => servedLocs.has(loc));
+      const evidence = JSON.stringify({
+        path: pathname, attempt, attempts, payloadDigest, servedDigest,
+        payloadLocs: payloadLocs.size, expectedLocs: expectedLocs.size, servedLocs: servedLocs.size,
+        missing: missing.length, missingSample: missing.slice(0, 3),
+        retained: retained.length, retainedSample: retained.slice(0, 3),
+        error: readError?.message ?? (!complete ? "incomplete sitemap response" : undefined),
+      });
+      if (complete && missing.length === 0 && retained.length === 0) {
+        log.log(`[jobs-fast] sitemap readback verified ${evidence}`);
+        if (pathname === NEW_JOBS_SITEMAP_PATH) verifiedNewJobLocs = servedLocs;
+        break;
+      }
+      if (attempt === attempts) {
+        throw new Error(`[jobs-fast] live sitemap ${pathname} readback failed: ${evidence}`);
+      }
+      log.warn(`[jobs-fast] sitemap readback pending ${evidence}`);
+      await wait(initialDelayMs * 2 ** (attempt - 1));
     }
   }
-  console.log(
-    `[jobs-fast] live sitemap verification=passed files=${updates.size}`,
-  );
+  log.log(`[jobs-fast] live sitemap verification=passed files=${updates.size}`);
+  return { verifiedNewJobLocs };
 }
 
 /**
@@ -1711,13 +1757,12 @@ async function publishNewJobsSitemap({
     if (result.error) throw result.error;
     if (result.code !== 0)
       throw new Error(`edge publish failed (exit ${result.code})`);
-    await verifyPublishedSitemaps({
+    const { verifiedNewJobLocs } = await verifyPublishedSitemaps({
       updates: new Map([[NEW_JOBS_SITEMAP_PATH, merged]]),
       removalsByPath: new Map([[NEW_JOBS_SITEMAP_PATH, removeLocs]]),
-    });
-    const liveLocs = extractXmlLocs(merged);
-    const added = newlyListedJobUrls(blocks, liveXml, liveLocs);
-    console.log(`[jobs-fast] new-jobs sitemap published urls=${liveLocs.size} added=${added.length}`);
+    }, undefined, { assertWriterHealthy: () => heartbeat.assertHealthy() });
+    const added = newlyListedJobUrls(blocks, liveXml, verifiedNewJobLocs);
+    console.log(`[jobs-fast] new-jobs sitemap published urls=${verifiedNewJobLocs.size} added=${added.length}`);
     await notifyFastNewJobs(added);
   } catch (error) {
     heartbeat.setChild(null);
@@ -2385,6 +2430,9 @@ export async function runJobsFastPublish({
       "[jobs-fast] JOBS_SEO_SAMPLE must be unset for production rendering",
     );
 
+  const heldRoutes = readMedimeoWorkplaceContinuity(rootDir);
+  const workplaceHeldPaths = new Set(heldRoutes.map(({ path }) => path));
+
   const persistedRetryHubs = await readFastPublishPendingHubs();
   // Pending hubs are durable and acknowledged only after verified publish.
   // Bound the render input so a legacy backlog larger than the page cap is
@@ -2415,8 +2463,10 @@ export async function runJobsFastPublish({
     ]);
   const { jobsSeoPagesPlugin, compareActiveJobsByStableOrder, planFastLaneHubUpdates } = jobRenderer;
   const { employerProfilePagesPlugin } = employerRenderer;
+  const heldOwnerIds = new Set(heldRoutes.map(({ ownerId }) => ownerId));
   const rawJobs = parseJobInput(readJsonFile(dataPath));
   const eligibleJobs = rawJobs
+    .filter((job) => !heldOwnerIds.has(job.id))
     .filter((job) => activeJobLivenessExclusionReason(job) === null)
     .filter((job) => !isFixtureJob(job))
     .filter((job) => isListingInventoryJob(job))
@@ -2443,7 +2493,7 @@ export async function runJobsFastPublish({
       resolveJobCanton: canton.resolveJobCanton,
       pathOwners: fullBuildPathOwners,
     });
-  const fullBuildActiveJobDetailLocs = new Set();
+  const fullBuildActiveJobDetailLocs = new Set([...workplaceHeldPaths].map((route) => BASE_URL + route));
   for (const job of validJobs) {
     for (const route of pathsForJob(job)) {
       fullBuildActiveJobDetailLocs.add(`${BASE_URL}${route}`);
@@ -2531,8 +2581,9 @@ export async function runJobsFastPublish({
   }
   const publishableDiscovered = discovered.filter((candidate) => {
     if (waitingForCantonHandoff.has(candidate.id)) return false;
-    const pageCount =
-      (discoveredPagePlan.pagesById.get(candidate.id) || []).length;
+    const pages = discoveredPagePlan.pagesById.get(candidate.id) || [];
+    if (pages.some(({ path }) => workplaceHeldPaths.has(path))) return false;
+    const pageCount = pages.length;
     return (
       pageCount > 0 ||
       (candidate.ownershipChangePending === true &&
@@ -2906,13 +2957,23 @@ export async function runJobsFastPublish({
       return payload;
     };
     const prepareHubUpdates = async (heartbeat = null) => {
-      for (const update of receipt.hubUpdates || []) {
-        heartbeat?.assertHealthy();
-        const patched = await patchLiveHubPage(update, await fetchLiveText(`${BASE_URL}${update.path}`));
-        const target = scopePlan.register(update.path, false);
-        fs.writeFileSync(target, patched, "utf8");
-        await assertHubUpdateSelection(update, fs.readFileSync(target, "utf8"));
-      }
+      const { written, deferred } = await prepareFastLaneHubUpdates(receipt.hubUpdates || [], {
+        workplaceHeldPaths,
+        fetchLive: (route) => {
+          heartbeat?.assertHealthy();
+          return fetchLiveText(`${BASE_URL}${route}`);
+        },
+        write: async (update, live) => {
+          heartbeat?.assertHealthy();
+          const patched = await patchLiveHubPage(update, live);
+          const target = scopePlan.register(update.path, false);
+          fs.writeFileSync(target, patched, "utf8");
+          await assertHubUpdateSelection(update, fs.readFileSync(target, "utf8"));
+        },
+      });
+      receipt = { ...receipt, hubUpdates: written };
+      outputPageCount = receipt.pages.length + written.length;
+      return deferred;
     };
 
     const stampScopePages = () => {
@@ -3005,14 +3066,18 @@ export async function runJobsFastPublish({
         );
         return { outcome: "stale-sitemap-snapshot", offers: 0, pages: 0 };
       }
-      await prepareHubUpdates(heartbeat);
+      const allHubUpdates = receipt.hubUpdates;
+      const heldHubUpdates = await prepareHubUpdates(heartbeat);
       heartbeat.assertHealthy();
+      if (heldHubUpdates.length && candidates.length === 0 && outputPageCount === 0) {
+        await updateFastPublishPendingHubs({ add: heldHubUpdates });
+        return heldResult("workplace-hubs-deferred");
+      }
       const markers = stampScopePages();
       const runnerTemp = path.join(tempDir, "runner-temp");
       fs.mkdirSync(runnerTemp, { recursive: true });
       let stateRecords;
       let sitemapPayload = await prepareSitemaps(liveJobsSitemap);
-      const allHubUpdates = receipt.hubUpdates;
       const fetchGeneration = (url) => fetchFastPageGeneration(url, markers.get(new URL(url).pathname), {
         assertHealthy: () => heartbeat.assertHealthy(),
         fetchText: (target) => fetchLiveText(target, { allowMissing: true }),
@@ -3066,7 +3131,9 @@ export async function runJobsFastPublish({
                 `[jobs-fast] edge sitemap publish failed (exit ${result.code})`,
               );
           }
-          await verifyPublishedSitemaps(sitemapPayload);
+          await verifyPublishedSitemaps(sitemapPayload, undefined, {
+            assertWriterHealthy: () => heartbeat.assertHealthy(),
+          });
         },
         saveJobs: async () => {
           await markFastPublishJobsPublished(stateRecords);

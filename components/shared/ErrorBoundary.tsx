@@ -7,6 +7,7 @@ import {
   isVersionSkewError,
   recoverFromStaleChunk,
   clearAssetCaches,
+  createPageReloadGuard,
   isChunkLoadError,
   isModuleParseError,
 } from '../../services/resilientImport';
@@ -231,7 +232,7 @@ export class ErrorBoundary extends Component<Props, State> {
  });
  // Fire-and-forget: schedules at most one reload. If the guard blocks it,
  // the error UI below stays visible with a manual refresh button.
- void recoverFromStaleChunk(`version_skew:${msg.slice(0, 80)}`);
+ void recoverFromStaleChunk(`version_skew:${msg.slice(0, 80)}`, snapUrl);
  }
 
  const fp = ErrorBoundary.fingerprint(error);
@@ -417,7 +418,10 @@ export class ErrorBoundary extends Component<Props, State> {
  // Clear both asset cache layers before reloading. If the user landed here via
  // a version-skew (#3097), a plain reload re-serves the same stale chunk and
  // leaves them stuck; cache:'reload' refetches a fresh set.
- void clearAssetCaches().finally(() => window.location.reload());
+ const navigation = createPageReloadGuard();
+ void clearAssetCaches()
+  .then(() => navigation.reloadIfCurrent())
+  .catch(() => navigation.cancel());
  }}
  className="flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover text-on-accent rounded-xl font-bold transition-colors"
  >

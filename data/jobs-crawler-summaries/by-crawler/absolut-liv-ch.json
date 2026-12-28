@@ -1,7 +1,7 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-27T11:08:17.786Z",
+  "generatedAt": "2026-12-28T11:03:24.194Z",
   "total": 1,
   "discovered": 97,
   "parsed": 90,
@@ -236,10 +236,10 @@
   "updatedCount": 0,
   "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 115152,
-  "avgDurationMs": 115152,
+  "durationMs": 115596,
+  "avgDurationMs": 115596,
   "durationHistory": [
-    115152
+    115596
   ],
   "newJobs": [
     {
@@ -254,7 +254,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100209-1-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-27T11:08:13.639Z",
+      "crawledAt": "2026-12-28T11:03:19.422Z",
       "addressLocality": "Region Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -277,7 +277,7 @@
       "salaryMax": 89000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T11:08:13.639Z",
+      "validThrough": "2027-02-16T11:03:19.422Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-27T11:08:13.639Z",
       "_qualityScore": 84,
@@ -292,25 +292,25 @@
   "updatedJobs": [],
   "removedJobs": [
     {
-      "id": "absolut-liv-ch-1d7c8acf4930",
-      "slug": "bau-projektassistent-in-60-80-absolutliv-ag-region-aarau",
+      "id": "absolut-liv-ch-b3f95d6de771",
+      "slug": "gelernte-r-logistiker-in-cfc-nach-lehre-region-aarau-absolutliv-ag-region-aarau",
       "company": "absolutLIV AG",
       "companyKey": "absolut-liv-ch",
       "companyDomain": "absolut-liv.ch",
-      "title": "Bau-Projektassistent*in 60 - 80 %",
+      "title": "Gelernte*r Logistiker*in EFZ / nach Lehre / Region Aarau",
       "location": "Region Aarau",
       "canton": "AG",
-      "url": "https://absolut-liv.ch/jobs/2240-100054-11-1",
+      "url": "https://absolut-liv.ch/jobs/2240-100005-114-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-26T22:47:45.908Z",
+      "crawledAt": "2026-12-27T22:26:59.305Z",
       "addressLocality": "Region Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "5034",
+      "postalCode": "5000",
       "streetAddress": "Region Aarau",
-      "category": "engineering",
+      "category": "Logistica",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -320,14 +320,15 @@
       "datePosted": "2026-11-18",
       "postedDate": "2026-11-18",
       "postingDateSource": "reported",
-      "applyUrl": "https://absolut-liv.ch/jobs/2240-100054-11-1",
-      "salaryMin": 56000,
-      "salaryMax": 82000,
+      "applyUrl": "https://absolut-liv.ch/jobs/2240-100005-114-1",
+      "needsRetranslation": true,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:47:45.908Z",
+      "validThrough": "2027-02-16T22:26:59.305Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-25T11:08:00.682Z",
+      "firstSeenAt": "2026-12-24T22:54:19.673Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -338,5 +339,5 @@
     }
   ],
   "unchangedJobs": [],
-  "codeCommit": "8d42fb0ca5c993ec6bbdd9d6251a4c7f9914e19b"
+  "codeCommit": "fe473f0bb0fdb7fe4d33cbd01324e1ec725274c8"
 }

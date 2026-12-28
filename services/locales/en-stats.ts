@@ -1,3 +1,4 @@
+import { currentPensionContent } from '../pensionParameters';
 const enStats: Record<string, string> = {
  'salary.title': 'How much do cross-border workers earn?',
  'salary.subtitle': 'Anonymous salary survey for cross-border workers in {canton}. Contribute and discover stats for your sector.',
@@ -95,12 +96,12 @@ const enStats: Record<string, string> = {
  'quiz.q.pension_01.c': '3',
  'quiz.q.pension_01.d': '1',
  'quiz.q.pension_01.explanation': 'The Swiss system is based on 3 pillars: AVS/AI (1st), LPP/occupational pension (2nd), and voluntary individual savings (3rd).',
- 'quiz.q.pension_02': 'What is the most you can pay into pillar 3a in 2026 if you have a second pillar?',
- 'quiz.q.pension_02.a': 'CHF 7,258',
+ 'quiz.q.pension_02': 'What is the most you can pay into pillar 3a in {pension.year.plain} if you have a second pillar?',
+ 'quiz.q.pension_02.a': 'CHF {pension.pillar3a.comma}',
  'quiz.q.pension_02.b': 'CHF 5,000',
  'quiz.q.pension_02.c': 'CHF 10,000',
  'quiz.q.pension_02.d': 'CHF 3,600',
- 'quiz.q.pension_02.explanation': 'In 2026 the maximum 3rd pillar (3a) limit for employees affiliated with a pension fund is CHF 7,258.',
+ 'quiz.q.pension_02.explanation': 'In {pension.year.plain} the maximum 3rd pillar (3a) limit for employees affiliated with a pension fund is CHF {pension.pillar3a.comma}.',
  'quiz.q.insurance_01': 'In Switzerland, mandatory health insurance is called:',
  'quiz.q.insurance_01.a': 'INPS',
  'quiz.q.insurance_01.b': 'LAMal',
@@ -191,16 +192,16 @@ const enStats: Record<string, string> = {
  'glossary.terms.redditiPF.example': 'As a rule it is filed by 31 October of the following year. Section RW is used to calculate IVAFE, if the average balance of your Swiss accounts with the same intermediary exceeds €5,000.',
  'glossary.terms.avs.title': 'AVS/AHV (1st pillar)',
  'glossary.terms.avs.desc': 'Swiss Old Age and Survivors\' Insurance, first pension pillar. Contribution: 5.3% of gross salary (employee share).',
- 'glossary.terms.avs.example': 'On CHF 80,000 gross: employee AVS contribution = CHF 4,240/year. Maximum pension: CHF 2,520/month (2,560 from 2027).',
+ 'glossary.terms.avs.example': 'On CHF 80,000 gross: employee AVS contribution = CHF 4,240/year. Maximum pension: CHF {pension.avsMax.comma}/month.',
  'glossary.terms.lpp.title': 'LPP/BVG (2nd pillar)',
  'glossary.terms.lpp.desc': 'Mandatory Swiss occupational pension, second pillar. Contributions increase with age: 7-18% of coordinated salary.',
  'glossary.terms.lpp.example': 'At age 45 with coordinated salary of CHF 60,000: total LPP contribution ~15%, half paid by employee.',
  'glossary.terms.terzoPilastro.title': '3rd pillar (3a)',
- 'glossary.terms.terzoPilastro.desc': 'Voluntary individual pension saving. With a second pillar you can pay in at most CHF 7,258 a year in 2026 (CHF 7,373 from 2027). The payment does not reduce tax at source by itself: in Ticino you request a recalculation by 31 March of the following year, if at least 90% of your income is taxable in Switzerland. Source: Canton Ticino, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
- 'glossary.terms.terzoPilastro.example': 'You pay CHF 7,258 into pillar 3a and request the recalculation in Ticino. A saving is not guaranteed: the rate is based on all income, including income in Italy.',
+ 'glossary.terms.terzoPilastro.desc': 'Voluntary individual pension saving. With a second pillar you can pay in at most CHF {pension.pillar3a.comma} a year in {pension.year.plain}. The payment does not reduce tax at source by itself: in Ticino you request a recalculation by 31 March of the following year, if at least 90% of your income is taxable in Switzerland. Source: Canton Ticino, https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/richiesta-di-correzione-dellimposizione-alla-fonte',
+ 'glossary.terms.terzoPilastro.example': 'You pay CHF {pension.pillar3a.comma} into pillar 3a and request the recalculation in Ticino. A saving is not guaranteed: the rate is based on all income, including income in Italy.',
  'glossary.terms.rendita.title': 'Pension annuity',
  'glossary.terms.rendita.desc': 'Monthly periodic payment received in retirement from AVS and/or LPP. Alternative to lump-sum withdrawal.',
- 'glossary.terms.rendita.example': 'Max AVS annuity: CHF 2,520/month (2,560 from 2027). LPP annuity: depends on accumulated capital and conversion rate.',
+ 'glossary.terms.rendita.example': 'Max AVS annuity: CHF {pension.avsMax.comma}/month. LPP annuity: depends on accumulated capital and conversion rate.',
  'glossary.terms.capitaleLPP.title': 'LPP capital',
  'glossary.terms.capitaleLPP.desc': 'Sum accumulated in the 2nd pillar. Can be withdrawn as a lump sum (taxed once) or converted to annuity.',
  'glossary.terms.capitaleLPP.example': 'At retirement with CHF 400,000 LPP capital: annuity ~CHF 2,260/month or lump-sum with ~5-6% tax.',
@@ -450,7 +451,7 @@ const enStats: Record<string, string> = {
  'weeklyFact.facts.26': 'Minimum holidays in Switzerland are 4 weeks (5 weeks under age 20).',
  'weeklyFact.facts.27': 'From 1 January 2027 the minimum wage in Ticino ranges from CHF 20.50 to CHF 21.00 gross an hour, depending on the sector.',
  'weeklyFact.facts.28': 'From 2027, new cross-border workers in Ticino lose the cantonal child deduction; old ones keep it.',
- 'weeklyFact.facts.29': 'The maximum AVS pension is CHF 2,520/month in 2026 (CHF 2,560 from 2027) for 44 years of contributions.',
+ 'weeklyFact.facts.29': 'The maximum AVS pension is CHF {pension.avsMax.comma}/month in {pension.year.plain} for 44 years of contributions.',
  'weeklyFact.facts.30': 'In the 730 form the Swiss salary goes in full in section C with code 4: whoever calculates the tax deducts the €10,000.',
  'weeklyFact.facts.31': 'Of the 26 Swiss cantons, three border Italy: Ticino, Graubünden and Valais.',
  'weeklyFact.facts.32': 'In the 730 form the credit for Swiss tax goes in line G4. In the Redditi form it goes in section CE instead.',
@@ -660,4 +661,4 @@ const enStats: Record<string, string> = {
  'stats.vehicleFuel.other': 'Other',
 };
 
-export default enStats;
+export default currentPensionContent(enStats);

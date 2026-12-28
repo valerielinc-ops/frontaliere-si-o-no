@@ -184,7 +184,7 @@ describe('jobsSeoPagesPlugin wires the payload the renderer actually emits', () 
       'expiredDataObj.salaryMin = jobSalaryMin',
       'expiredDataObj.salaryMax = jobSalaryMax',
       'expiredDataObj.salarySource = jobSalarySource',
-      'expiredDataObj.postalCode = ejData.postalCode',
+      'expiredDataObj.postalCode = archivedPostalCode',
     ]) {
       expect(emittedCode).toContain(field);
     }

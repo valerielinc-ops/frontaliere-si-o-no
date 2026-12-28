@@ -1012,6 +1012,21 @@ describe('mapEventRecord', () => {
     expect(mapEventRecord('abc123', { it: { ...hitIt, title: '' } })).toBeNull();
   });
 
+  it.each([
+    ['Ein Abend mit Humor.', undefined],
+    ['Ein Abend mit Pfr. Rossi.', undefined],
+    ['Interpreti: Sala Calendula.', undefined],
+    ['Interpreti: Mario Bianchi.', { name: 'Mario Bianchi' }],
+  ])('requires an explicit performer attribution in indexed and detail copy (%s)', (copy, performer) => {
+    const hit = { ...hitIt, title: 'Serata delle lanterne', place: 'Sala Calendula', leadText: undefined };
+    const indexed = mapEventRecord('performer-fixture', { it: { ...hit, content: copy } });
+    const detail = mapEventRecord('performer-fixture', { it: hit }, { detailHtml: `<p>${copy}</p>` });
+    expect(indexed?.event).toBeDefined();
+    expect(detail?.event).toBeDefined();
+    expect(indexed?.event.performer).toEqual(performer);
+    expect(detail?.event.performer).toEqual(performer);
+  });
+
   it('maps a single-locale hit to a SiteEvent-shaped record with index-only fields', () => {
     const mapped = mapEventRecord('abc123', { it: hitIt });
     expect(mapped).not.toBeNull();
@@ -1385,5 +1400,26 @@ describe('source optional metadata fallbacks', () => {
     expect(firstEventImageUrl({ src: '/-/media/events/autechre.jpg' }, 'https://www.myswitzerland.com/en-ch/events/autechre')).toBe(
       'https://www.myswitzerland.com/-/media/events/autechre.jpg',
     );
+  });
+});
+
+describe('MySwitzerland long source text mapping', () => {
+  it('keeps the short lead and exposes combined long source only beside the event', () => {
+    const lead = 'A guided workshop takes place in the library.';
+    const content = `${lead} Participants make a small paper model during the session.`;
+    const executionTime = Math.floor(Date.now() / 1000) + 3600;
+    const mapped = mapEventRecord('ef1-invented-workshop', {
+      it: {
+        title: 'Invented workshop',
+        leadText: lead,
+        content,
+        executionDates: [executionTime],
+        url: '/it/events/ef1-invented-workshop',
+      },
+    });
+
+    expect(mapped?.event.description).toBe(lead);
+    expect(mapped?.longDescription.descriptionByLocale.it).toBe(content);
+    expect(mapped?.event).not.toHaveProperty('longDescription');
   });
 });

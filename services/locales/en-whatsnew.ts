@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31050.title': 'Festivals and traditions in Ticino',
+  'whatsNew.v31050.festivals.title': 'Five guides in the Ticino events calendar',
+  'whatsNew.v31050.festivals.desc': 'Explore the San Martino Fair, the Grape Festival, chestnut festivals, Christmas markets and the Locarno Film Festival.',
   'whatsNew.v31042.title': "Health insurance comparison",
   'whatsNew.v31042.healthPremiums.title': "LAMal premiums for residents of Italy",
   'whatsNew.v31042.healthPremiums.desc': "LAMal premiums for Italy by year and accident cover, with monthly and annual amounts.",

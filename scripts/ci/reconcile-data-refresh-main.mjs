@@ -31,6 +31,7 @@ const EVENT_DERIVED_DATASET_PATHS = [
   'data/events.json',
   'public/data/events.json',
 ];
+const EVENT_PARTS_ROOT = 'data/events-parti';
 const EVENT_SOURCE_SLICE_ROOT = 'data/events/by-source';
 const EVENT_SOURCE_CHECKPOINT_ROOT = 'data/events/checkpoints';
 const EVENT_REWRITE_CACHE_PATH = 'data/events-description-rewrites.json';
@@ -314,11 +315,26 @@ async function regenerateEventDataset({ tree, head, base, main, cacheOverrides, 
     // The prior dataset is only used by the assembler for route/history
     // retention. Prefer the stable refresh tree; the event list itself comes
     // exclusively from the merged source slices.
-    const priorDataset = readBlob(head, 'data/events.json', { encoding: null })
-      ?? readBlob(main, 'data/events.json', { encoding: null })
-      ?? readBlob(base, 'data/events.json', { encoding: null });
+    let priorDataset = null;
+    let priorDatasetTree = null;
+    for (const candidateTree of [head, main, base]) {
+      const candidateDataset = readBlob(candidateTree, 'data/events.json', { encoding: null });
+      if (candidateDataset === null) continue;
+      priorDataset = candidateDataset;
+      priorDatasetTree = candidateTree;
+      break;
+    }
     mkdirSync(path.dirname(datasetPath), { recursive: true });
     writeFileSync(datasetPath, priorDataset ?? '{"schemaVersion":1,"events":[]}\n');
+    if (priorDatasetTree) {
+      for (const file of treeFiles(priorDatasetTree, EVENT_PARTS_ROOT)) {
+        const content = readBlob(priorDatasetTree, file, { encoding: null });
+        if (content === null) throw new Error(`Cannot read prior event part ${file} from ${priorDatasetTree}`);
+        const target = path.join(tempRoot, file);
+        mkdirSync(path.dirname(target), { recursive: true });
+        writeFileSync(target, content);
+      }
+    }
 
     const imageLibrary = readBlob(tree, EVENT_IMAGE_LIBRARY_PATH, { encoding: null });
     const previousImageLibraryPath = process.env.EVENT_IMAGE_LIBRARY_PATH;

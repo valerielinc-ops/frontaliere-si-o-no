@@ -27,6 +27,8 @@ import path from 'node:path';
 import { reconcileGhostExpired } from '../scripts/assemble-jobs-dataset.mjs';
 import { reconcileExpiredSlugs } from '../scripts/reconcile-job-slugs.mjs';
 import { stableSlugHash } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { isProvenGhostExpiredReconciliation } from '../scripts/lib/crawler-slice-integrity.mjs';
+import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { archiveRecordNamesPosting, archiveRecordSourceIdentities } from '../scripts/lib/job-identity.mjs';
 
 // Once a ghost is found, reconcileGhostExpired scans and rewrites `sliceDir`,
@@ -119,6 +121,103 @@ describe('reconcileGhostExpired — source identity guard (#11596)', () => {
     expect(mergedSlugs).toBeGreaterThan(0);
     expect(cleanedExpired).toEqual([]);
     expect(active.previousSlugs).toContain('pasticceria-a-example-hospital-liestal');
+  });
+
+  describe('metadata changes for the same source posting', () => {
+    function archiveBeforeCorrection(overrides = {}) {
+      const active = activeSibling();
+      return archivedDuplicate({
+        id: active.id,
+        title: 'Untranslated medical placement title',
+        slug: active.slug,
+        slugByLocale: { ...active.slugByLocale },
+        previousSlugs: [],
+        previousSlugsByLocale: {},
+        sourceIdentity: `url:${ACTIVE_URL}`,
+        ...overrides,
+      });
+    }
+
+    const proofPath = 'data/jobs/expired/by-crawler/metadata-correction.json';
+
+    function guardAcceptsRemoval(
+      active: ReturnType<typeof activeSibling>,
+      archived: ReturnType<typeof archiveBeforeCorrection>,
+      retained: ReturnType<typeof archiveBeforeCorrection>[] = [],
+    ) {
+      const activeRoutes = new Set(jobDetailOwnershipRouteClaimsFor(active, { expired: false }).map((claim) => claim.routeKey));
+      const overlap = jobDetailOwnershipRouteClaimsFor(archived, { expired: true })
+        .find((claim) => activeRoutes.has(claim.routeKey));
+      const baseRaw = JSON.stringify([archived, ...retained]);
+      const candidateRaw = JSON.stringify(retained);
+      return isProvenGhostExpiredReconciliation(proofPath, baseRaw, candidateRaw, {
+        schemaVersion: 1,
+        type: 'ghost-expired-reconciliation',
+        path: proofPath,
+        baseRaw,
+        candidateRaw,
+        entries: [{ expired: archived, match: active, overlapJob: active, overlapRouteKey: overlap?.routeKey }],
+      });
+    }
+
+    it.each([undefined, ACTIVE_URL])('keeps the sibling with a different ID sharing the URL (%s)', (url) => {
+      const active = activeSibling();
+      const archived = archiveBeforeCorrection({ url });
+      const sibling = archiveBeforeCorrection({ url, id: 'independent-posting', title: active.title });
+      const localSliceDir = fs.mkdtempSync(path.join(sliceDir, 'shared-url-'));
+      const slicePath = path.join(localSliceDir, 'shared-url.json');
+      fs.writeFileSync(slicePath, JSON.stringify([archived, sibling]));
+
+      const result = reconcileGhostExpired([active], [archived, sibling], { sliceDir: localSliceDir });
+
+      expect(result.ghostCount).toBe(1);
+      expect(result.cleanedExpired).toEqual([sibling]);
+      expect(JSON.parse(fs.readFileSync(slicePath, 'utf8'))).toEqual([sibling]);
+      expect(guardAcceptsRemoval(active, archived, [sibling])).toBe(true);
+      expect(guardAcceptsRemoval(active, sibling, [archived])).toBe(false);
+    });
+
+    it('releases the archive when the exact URL and unique stable ID match and all routes are covered', () => {
+      const active = activeSibling();
+      const archived = archiveBeforeCorrection();
+      const slicePath = path.join(sliceDir, proofPath);
+      const localSliceDir = path.dirname(slicePath);
+      fs.mkdirSync(localSliceDir, { recursive: true });
+      fs.writeFileSync(slicePath, JSON.stringify([archived]));
+
+      const result = reconcileGhostExpired([active], [archived], { sliceDir: localSliceDir });
+
+      expect(result.ghostCount).toBe(1);
+      expect(result.mergedSlugs).toBe(0);
+      expect(result.cleanedExpired).toEqual([]);
+      expect(JSON.parse(fs.readFileSync(slicePath, 'utf8'))).toEqual([]);
+      expect(guardAcceptsRemoval(active, archived)).toBe(true);
+    });
+
+    it('keeps an archived posting with the same stable ID but a different own URL', () => {
+      const active = activeSibling();
+      const archived = archiveBeforeCorrection({ sourceIdentity: `url:${ARCHIVED_URL}` });
+      const result = reconcileGhostExpired([active], [archived], { sliceDir });
+
+      expect(result.ghostCount).toBe(0);
+      expect(result.cleanedExpired).toEqual([archived]);
+      expect(guardAcceptsRemoval(active, archived)).toBe(false);
+    });
+
+    it('keeps an exact source match when one of its historical routes lacks active coverage', () => {
+      const active = activeSibling();
+      const historicSlug = 'former-medical-placement-example-hospital-liestal';
+      const archived = archiveBeforeCorrection({
+        previousSlugsByLocale: { fr: [historicSlug] },
+      });
+      const result = reconcileGhostExpired([active], [archived], { sliceDir });
+
+      expect(result.ghostCount).toBe(0);
+      expect(result.retainedGhostCount).toBe(1);
+      expect(result.cleanedExpired).toEqual([archived]);
+      expect(active.previousSlugsByLocale).not.toHaveProperty('fr');
+      expect(guardAcceptsRemoval(active, archived)).toBe(false);
+    });
   });
 
   it('matches on sourceIdentityHistory, but moves no route and keeps the record', () => {

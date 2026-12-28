@@ -372,6 +372,70 @@ describe('jobEditorialLanding', () => {
     expect(model.faq).toHaveLength(3);
   });
 
+  it('includes Foglio ufficiale notices beyond the old cap and forwards source deadlines', () => {
+    const jobs = Array.from({ length: 22 }, (_, index) => job({
+      slug: `foglio-${index + 1}`,
+      title: `Ruolo pubblico ${index + 1}`,
+      company: 'Ente pubblico di prova',
+      companyKey: 'foglio-ufficiale-ti',
+      location: 'Bellinzona',
+      url: `https://www.amtsblattportal.ch/api/v1/publications/public-${index + 1}/pdf`,
+      postedDate: `2026-12-${String(index + 1).padStart(2, '0')}`,
+      deadline: '2027-01-31',
+      validThrough: '2027-01-31',
+      validThroughSource: 'source',
+    }));
+    const options = {
+      jobs,
+      now: '2027-01-01T10:00:00.000+01:00',
+      localizedSlug: (item: Record<string, unknown>) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    };
+
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const model = buildJobOfficialGazetteLandingModel({ ...options, locale });
+      expect(model.totalJobs).toBe(22);
+      expect(model.feed.jobs).toHaveLength(22);
+      expect(model.feed.jobs[0]).toMatchObject({ title: 'Ruolo pubblico 22', applicationDeadline: '2027-01-31' });
+    }
+  });
+
+  it('does not use a recent Foglio read to age out the separate canton portal feed', () => {
+    const model = buildJobOfficialGazetteLandingModel({
+      jobs: [
+        job({
+          slug: 'old-canton-portal',
+          title: 'Posto del portale cantonale',
+          company: 'Repubblica e Cantone Ticino',
+          companyDomain: 'concorsi.ti.ch',
+          url: 'https://www.concorsi.ti.ch/offerte-d-impieghi.html?yid=old',
+          postedDate: '2026-11-01',
+          crawledAt: '2026-11-02T04:00:00.000Z',
+        }),
+        job({
+          slug: 'fresh-foglio',
+          title: 'Posto del Foglio ufficiale',
+          company: 'Comune di prova',
+          companyKey: 'foglio-ufficiale-ti',
+          url: 'https://www.amtsblattportal.ch/api/v1/publications/fresh/pdf',
+          postedDate: '2026-12-27',
+          crawledAt: '2026-12-27T04:00:00.000Z',
+          deadline: '2027-01-31',
+        }),
+      ],
+      locale: 'it',
+      now: '2026-12-27T12:00:00.000Z',
+      localizedSlug: (item) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    });
+
+    expect(model.totalJobs).toBe(2);
+  });
+
   it('counts only the official competitions still open and links the public competitions page', () => {
     const official = (slug: string, extra: Record<string, unknown>) => job({
       slug,

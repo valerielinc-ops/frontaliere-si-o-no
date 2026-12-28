@@ -105,7 +105,7 @@ describe('profession aggregate FeaturedJob projection', () => {
     // the call so a future "let's broaden to all of CH" attempt fails this
     // test with a clear diff instead of silently corrupting TI section copy.
     expect(src, 'imports resolveJobCanton from cantonSection').toMatch(
-      /import\s*\{\s*resolveJobCanton\s*\}\s*from\s*'\.\/shared\/cantonSection'/,
+      /import\s*\{[^}]*\bresolveJobCanton\b[^}]*\}\s*from\s*'\.\/shared\/cantonSection'/,
     );
     expect(src, 'filters loadJobs output to canton TI inside aggregateProfessionJobs').toMatch(
       /resolveJobCanton\([\s\S]*?\)\s*===\s*'TI'/,

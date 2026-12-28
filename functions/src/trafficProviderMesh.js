@@ -227,7 +227,11 @@ function openTransportDataQuota(plan) {
     })],
     // Five calls/minute => at least 12.5s between reservations, shared by
     // overlapping schedulers through Firestore.
-    rateLimit: { maxPerMinute: 5, minIntervalMs: 12_500 },
+    rateLimit: {
+      maxPerMinute: 5,
+      minIntervalMs: 12_500,
+      ...(plan === 'traffic-situations' ? { dedupeIntervalMs: 10 * 60_000 } : {}),
+    },
   });
 }
 
@@ -513,6 +517,38 @@ export function computeProviderBudgetDecision({
   return { allowed: true, count: current + calls };
 }
 
+/** Pure spacing decision for the shared reservation ledger. `dedupeIntervalMs`
+ *  is a local single-producer window; it does not replace the provider's
+ *  contractual rate limit (`minIntervalMs` / `maxPerMinute`).
+ */
+export function computeProviderRateDecision({
+  lastRequestAtMs,
+  nowMs,
+  rateLimit,
+  reservationExists = false,
+}) {
+  const minIntervalMs = Number(rateLimit?.minIntervalMs ?? 0);
+  const dedupeIntervalMs = Number(rateLimit?.dedupeIntervalMs ?? 0);
+  const checksSpacing = minIntervalMs > 0 || dedupeIntervalMs > 0;
+  if (!checksSpacing) return { allowed: true };
+  if (!Number.isFinite(nowMs) || !Number.isFinite(minIntervalMs) || minIntervalMs < 0
+    || !Number.isFinite(dedupeIntervalMs) || dedupeIntervalMs < 0) {
+    return { allowed: false, reason: 'invalid-rate-config' };
+  }
+  if (reservationExists && (!Number.isSafeInteger(lastRequestAtMs) || lastRequestAtMs <= 0)) {
+    return { allowed: false, reason: 'invalid-rate-state' };
+  }
+  if (!Number.isSafeInteger(lastRequestAtMs) || lastRequestAtMs <= 0) return { allowed: true };
+  const elapsedMs = nowMs - lastRequestAtMs;
+  if (elapsedMs < dedupeIntervalMs) {
+    return { allowed: false, reason: 'dedupe-window', retryAfterMs: dedupeIntervalMs - elapsedMs };
+  }
+  if (elapsedMs < minIntervalMs) {
+    return { allowed: false, reason: 'rate-limit', retryAfterMs: minIntervalMs - elapsedMs };
+  }
+  return { allowed: true };
+}
+
 function ensureAdminApp() {
   if (!getApps().length) initializeApp({ credential: applicationDefault() });
 }
@@ -646,24 +682,21 @@ export async function reserveTrafficProviderRequest(providerId, operation = 'rou
     const rawLastRequestAtMs = rateData?.lastRequestAtMs;
     const lastRequestAtMs = parsePersistedInteger(rawLastRequestAtMs);
     const nowMs = now.getTime();
+    const rateDecision = computeProviderRateDecision({
+      lastRequestAtMs,
+      nowMs,
+      rateLimit: quota.rateLimit,
+      reservationExists: Boolean(rateSnap?.exists),
+    });
     const minIntervalMs = quota.rateLimit?.minIntervalMs ?? 0;
-    if (minIntervalMs > 0 && rateSnap?.exists
-      && (!Number.isSafeInteger(lastRequestAtMs) || lastRequestAtMs <= 0)) {
+    const dedupeIntervalMs = quota.rateLimit?.dedupeIntervalMs ?? 0;
+    if (!rateDecision.allowed) {
       return {
         allowed: false,
-        reason: 'invalid-rate-state',
+        reason: rateDecision.reason,
         provider: providerId,
         operation,
-      };
-    }
-    if (minIntervalMs > 0 && Number.isFinite(lastRequestAtMs) && lastRequestAtMs > 0
-      && nowMs - lastRequestAtMs < minIntervalMs) {
-      return {
-        allowed: false,
-        reason: 'rate-limit',
-        provider: providerId,
-        operation,
-        retryAfterMs: minIntervalMs - (nowMs - lastRequestAtMs),
+        retryAfterMs: rateDecision.retryAfterMs,
       };
     }
     const failed = decisions.find((item) => !item.decision.allowed);
@@ -706,6 +739,7 @@ export async function reserveTrafficProviderRequest(providerId, operation = 'rou
       operation,
       lastRequestAtMs: nowMs,
       minIntervalMs,
+      ...(dedupeIntervalMs > 0 ? { dedupeIntervalMs } : {}),
       updatedAt,
     });
     return {
