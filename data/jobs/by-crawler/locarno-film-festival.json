@@ -1,7 +1,7 @@
 {
   "crawlerKey": "locarno-film-festival",
-  "assembledAt": "2026-12-26T22:53:29.846Z",
-  "runId": "179832553535555200",
+  "assembledAt": "2026-12-28T11:12:15.411Z",
+  "runId": "179845622555781934",
   "jobs": [
     {
       "id": "locarno-film-festival-fffde5263eb5",
@@ -34,7 +34,7 @@
       "url": "https://www.locarnofestival.ch/it/dam/jcr:8babdf3f-a3ab-4d2c-ba9f-c23344d5f342/lff80_public%20affairs%20coordinator.pdf",
       "source": "Locarno Film Festival Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T22:53:17.965Z",
+      "crawledAt": "2026-12-28T11:12:00.475Z",
       "addressLocality": "Locarno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T22:53:17.965Z",
+      "validThrough": "2027-03-24T11:12:00.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.locarnofestival.ch/it/dam/jcr:9d89be5b-87f6-4c9b-a0b7-24aa33ebb3f2/lff80_f&b%20and%20events%20intern.pdf",
       "source": "Locarno Film Festival Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T22:53:17.963Z",
+      "crawledAt": "2026-12-28T11:12:00.473Z",
       "addressLocality": "Locarno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -175,7 +175,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:53:17.963Z",
+      "validThrough": "2027-03-24T11:12:00.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "url": "https://www.locarnofestival.ch/it/dam/jcr:db841b92-c599-458e-8e0a-3b8a1fed7484/lff80_website%20&%20digital%20platforms%20assistant.pdf",
       "source": "Locarno Film Festival Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-26T22:53:17.961Z",
+      "crawledAt": "2026-12-28T11:12:00.470Z",
       "addressLocality": "Locarno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -277,7 +277,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:53:17.961Z",
+      "validThrough": "2027-03-24T11:12:00.470Z",
       "validThroughSource": "last-observed-window"
     }
   ]
