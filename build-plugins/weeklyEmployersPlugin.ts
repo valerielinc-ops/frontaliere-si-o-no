@@ -1623,7 +1623,7 @@ export interface WeeklyCopy {
   rolesTitle: string;
   rolesEmpty: string;
   relatedLinksTitle: string;
-  relatedLinksCityHub: (city: string) => string;
+  relatedLinksCityHub: (place: string) => string;
   relatedLinksEmployerBrand: (employer: string) => string;
   jobsCountLabel: (count: number) => string;
   deltaPositive: (count: number) => string;
@@ -1641,7 +1641,7 @@ export interface WeeklyCopy {
   archiveNoindexNote: string;
   updatedLabel: string;
   // Extra body copy — helps hit ≥300 words without feeling templatey
-  editorialBlock: (city: string) => string;
+  editorialBlock: (place: string) => string;
   methodologyBlock: string;
   // ── Company × City page copy (D-2 Expansion B) ────────────────
   companyCityH1Current: (employer: string, city: string) => string;
@@ -1740,7 +1740,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Questa settimana ${place} ${c} aziende hanno pubblicato ${j} offerte attive.`,
     heroSummaryNoDelta: (place, c, j) =>
       `Risultano ${place} ${c} aziende con ${j} offerte attive. Dati iniziali — il delta settimanale sarà disponibile dalla settimana prossima.`,
-    intro: (city) =>
+    intro: (place) =>
       `Classifica aggiornata ogni lunedì mattina delle aziende con il maggior numero di nuove offerte pubblicate ${place} nell'ultima settimana. Utile per capire chi sta assumendo davvero oggi, quali ruoli stanno crescendo e dove concentrare la candidatura spontanea prima della concorrenza. I dati vengono dai siti di annunci che controlliamo: portali aziendali, piattaforme ATS e API pubbliche.`,
     topCompaniesTitle: 'Top aziende che stanno assumendo',
     topCompaniesEmpty: 'Nessuna nuova offerta rilevata in questa zona negli ultimi 7 giorni.',
@@ -1772,7 +1772,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       'Ogni azienda porta alle sue offerte pubblicate sulla nostra bacheca, dove puoi candidarti direttamente o aprire il sito ufficiale dell\'azienda.',
     archiveNoindexNote: 'Archivio storico — mantenuto per continuità, non più aggiornato.',
     updatedLabel: 'Aggiornamento',
-    editorialBlock: (city) =>
+    editorialBlock: (place) =>
       `La fotografia settimanale delle aziende che assumono ${place} è utile a più profili: frontalieri italiani che cercano il primo ingaggio, lavoratori già in Ticino che vogliono cambiare ruolo, residenti svizzeri che valutano offerte più competitive. Monitorare i picchi di pubblicazione aiuta a individuare i datori di lavoro che stanno espandendo l\'organico — e quindi quelli più aperti a candidature spontanee anche se al momento non c\'è una posizione esattamente in linea con il profilo.`,
     methodologyBlock:
       'Metodologia: ogni lunedì mattina alle 06:00 UTC confrontiamo in automatico l’elenco delle offerte attive con quello della settimana precedente e calcoliamo un delta per azienda. Aziende con delta positivo salgono in classifica. Le aziende "nuove" sono quelle mai viste nelle rilevazioni delle ultime 12 settimane. Il breakdown dei ruoli è costruito raggruppando le prime 3 parole del titolo offerta, con piccola tolleranza per varianti di formattazione.',
@@ -1871,7 +1871,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `This week ${place} ${c} companies have ${j} active openings.`,
     heroSummaryNoDelta: (place, c, j) =>
       `${c} companies ${place} currently have ${j} active openings. Baseline data — weekly delta available starting next week.`,
-    intro: (city) =>
+    intro: (place) =>
       `Leaderboard refreshed every Monday morning ranking the companies with the most new openings posted ${place} over the last 7 days. Useful to see who is actually hiring right now, which roles are trending, and where to focus outreach before the competition. Data comes from the job sites we check: company career pages, ATS platforms, and public APIs.`,
     topCompaniesTitle: 'Top companies hiring',
     topCompaniesEmpty: 'No new openings detected in this area over the past 7 days.',
@@ -1902,7 +1902,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       'Each company links to its active openings on our job board, where you can apply directly or open the company\'s official page.',
     archiveNoindexNote: 'Historical archive — kept for continuity, no longer updated.',
     updatedLabel: 'Updated',
-    editorialBlock: (city) =>
+    editorialBlock: (place) =>
       `The weekly list of companies hiring ${place} is useful for multiple profiles: Italian cross-border workers looking for their first role, workers already in Ticino aiming to switch positions, and Swiss residents evaluating more competitive offers. Tracking publication spikes helps spot employers actively growing their workforce — and therefore those most open to spontaneous applications even when there is no posting that perfectly matches the profile.`,
     methodologyBlock:
       'Methodology: every Monday morning at 06:00 UTC we automatically compare the list of active openings with the previous week\'s and compute a per-company delta. Companies with a positive delta move up the leaderboard. "New" companies are those never seen in the last 12 weekly lists. The role breakdown groups the first 3 words of the job title, with small tolerance for formatting variants.',
@@ -1998,7 +1998,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Diese Woche haben ${place} ${c} Unternehmen ${j} aktive offene Stellen.`,
     heroSummaryNoDelta: (place, c, j) =>
       `Aktuell haben ${place} ${c} Unternehmen ${j} aktive Stellen. Basisdaten — die Wochenveränderung ist ab nächster Woche verfügbar.`,
-    intro: (city) =>
+    intro: (place) =>
       `Rangliste, jeden Montagmorgen aktualisiert, der Unternehmen mit den meisten neuen Stellen ${place} in den letzten 7 Tagen. Hilfreich, um zu sehen, wer jetzt wirklich einstellt, welche Rollen im Trend liegen und wo sich eine Initiativbewerbung vor der Konkurrenz lohnt. Die Daten stammen aus den Stellenportalen, die wir prüfen: Karriereseiten, ATS-Plattformen und öffentliche APIs.`,
     topCompaniesTitle: 'Top-Unternehmen mit offenen Stellen',
     topCompaniesEmpty:
@@ -2030,7 +2030,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       'Jedes Unternehmen verlinkt auf seine aktiven Stellen auf unserem Job-Board, wo Sie sich direkt bewerben oder die offizielle Firmenseite öffnen können.',
     archiveNoindexNote: 'Historisches Archiv — zur Kontinuität aufbewahrt, nicht mehr aktualisiert.',
     updatedLabel: 'Aktualisiert',
-    editorialBlock: (city) =>
+    editorialBlock: (place) =>
       `Die wöchentliche Aufnahme der Unternehmen, die ${place} einstellen, ist für mehrere Zielgruppen nützlich: italienische Grenzgänger auf Jobsuche, Personen mit Arbeitsplatz im Tessin, die wechseln möchten, und Schweizer Einheimische, die attraktivere Angebote prüfen. Publikationsspitzen helfen dabei, Arbeitgeber zu erkennen, die gerade ihre Belegschaft ausbauen — und daher offener für Initiativbewerbungen sind, auch wenn aktuell keine exakt passende Stelle ausgeschrieben ist.`,
     methodologyBlock:
       'Methodik: Jeden Montagmorgen um 06:00 UTC vergleichen wir automatisch die Liste der aktiven Stellen mit jener der Vorwoche und berechnen eine firmenspezifische Veränderung. Unternehmen mit positiver Veränderung steigen in der Rangliste. "Neue" Unternehmen sind solche, die in den letzten 12 Wochenlisten nie vorkamen. Die Rollenaufteilung gruppiert die ersten drei Wörter des Stellentitels mit geringer Toleranz für Formatvarianten.',
@@ -2129,7 +2129,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Cette semaine ${place}, ${c} entreprises ont ${j} offres actives.`,
     heroSummaryNoDelta: (place, c, j) =>
       `Actuellement ${place}, ${c} entreprises ont ${j} offres actives. Données initiales — la variation hebdomadaire sera disponible dès la semaine prochaine.`,
-    intro: (city) =>
+    intro: (place) =>
       `Classement mis à jour chaque lundi matin des entreprises ayant publié le plus de nouvelles offres ${place} ces 7 derniers jours. Utile pour identifier qui recrute vraiment maintenant, quels rôles sont en hausse et où concentrer ses candidatures spontanées avant la concurrence. Les données sont tirées des sites d\'offres d\'emploi que nous consultons : pages carrière, plateformes ATS et API publiques.`,
     topCompaniesTitle: 'Meilleures entreprises qui recrutent',
     topCompaniesEmpty: 'Aucune nouvelle offre détectée dans cette zone ces 7 derniers jours.',
@@ -2160,7 +2160,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       'Chaque entreprise renvoie vers ses offres actives sur notre tableau, où vous pouvez postuler directement ou ouvrir le site officiel de l\'entreprise.',
     archiveNoindexNote: 'Archive historique — conservée pour continuité, non mise à jour.',
     updatedLabel: 'Mis à jour',
-    editorialBlock: (city) =>
+    editorialBlock: (place) =>
       `L\'image hebdomadaire des entreprises qui recrutent ${place} est utile à plusieurs profils : frontaliers italiens en recherche de premier poste, personnes déjà installées au Tessin souhaitant changer de poste, et résidents suisses évaluant des offres plus compétitives. Surveiller les pics de publication aide à repérer les employeurs qui étoffent leurs équipes — et donc ceux qui sont les plus ouverts aux candidatures spontanées même lorsqu\'aucun poste ne correspond exactement au profil.`,
     methodologyBlock:
       'Méthodologie : chaque lundi matin à 06:00 UTC, nous comparons automatiquement la liste des offres actives avec celle de la semaine précédente et calculons une variation par entreprise. Les entreprises avec une variation positive montent dans le classement. Les "nouvelles" entreprises sont celles jamais observées dans les 12 derniers relevés hebdomadaires. La répartition par rôle regroupe les trois premiers mots du titre de l\'offre, avec une petite tolérance aux variantes de formatage.',
