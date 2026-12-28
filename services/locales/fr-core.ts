@@ -1710,6 +1710,7 @@ const frCore: Record<string, string> = {
  'jobBoard.authGateOrEmail': 'ou par email',
  'jobBoard.authGateEmailPlaceholder': 'Votre email',
  'jobBoard.authGateEmailCta': 'Continuer avec email',
+ 'jobBoard.linkedinReturnEmailHint': 'Vous n’avez pas réussi à vous connecter ? Saisissez votre adresse e-mail',
  'jobBoard.authGateNewsletterNote': 'En entrant votre email, vous recevrez aussi notre newsletter avec des mises à jour pour les frontaliers.',
  'jobBoard.gate.title': 'Découvrez comment postuler à cette offre',
  "jobBoard.gate.applicationTitle": "Connectez-vous gratuitement pour lire l’offre complète",

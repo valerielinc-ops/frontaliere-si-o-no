@@ -844,7 +844,7 @@ export const collectAstraRoadEvents = onSchedule(
 export const getAstraRoadEvents = onRequest(
   {
     region: 'europe-west6',
-    memory: '256MiB',
+    memory: '512MiB',
     timeoutSeconds: 30,
     cors: ['https://frontaliereticino.ch'],
   },

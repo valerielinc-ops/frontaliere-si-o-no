@@ -48,6 +48,7 @@ import {
   injectHomepageSeoContent,
   injectLocaleMainNav,
   HOMEPAGE_SEO_TITLES,
+  HOMEPAGE_STATIC_H1_TEXT,
   NAV_LABELS,
   renderLocaleRootShell,
 } from '../../build-plugins/staticPagesPlugin';
@@ -299,13 +300,7 @@ describe('locale-root SPA shells — internal links (#5428)', () => {
     const template = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
     const html = renderLocaleRootShell(template, locale);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
-    expect(html).toContain(
-      {
-        en: 'Swiss Cross-Border Salary Calculator 2026',
-        de: 'Schweizer Grenzgänger-Lohnrechner 2026',
-        fr: 'Calculateur Salaire Frontalier Suisse 2026',
-      }[locale],
-    );
+    expect(html).toContain(HOMEPAGE_STATIC_H1_TEXT[locale]);
     expect(html).not.toContain('position:absolute;left:-9999px');
   });
 

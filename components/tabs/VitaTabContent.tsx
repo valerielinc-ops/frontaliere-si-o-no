@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import { lazyRetry } from '@/services/lazyRetry';
 import { useTranslation } from '@/services/i18n';
+import { headlineYear, withHeadlineYear } from '@/services/seo/tariffYearTitle';
 import { useNavigation } from '@/services/NavigationContext';
 import { useTabContent } from '@/services/TabContentContext';
 import { SkeletonComparator } from '@/components/shared/Skeletons';
@@ -19,12 +20,15 @@ export default function VitaTabContent() {
  const { t, locale } = useTranslation();
  const { vitaSubTab } = useNavigation();
  const { userProfile, authUser } = useTabContent();
+ const isVitaLanding = typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/vivere-in-ticino';
+ const sectionTitle = t(vitaSubTab === 'municipalities' ? 'guide.tabs.municipalities' : 'seoContent.vita.title');
+ const heading = isVitaLanding ? withHeadlineYear(sectionTitle, headlineYear()) : sectionTitle;
 
  return (
  <div className="max-w-7xl mx-auto">
  <TitledSection title={(
  <div data-speakable>
- <h1 className="text-base sm:text-2xl font-bold font-display text-heading mb-2 sm:mb-4">{t(vitaSubTab === 'municipalities' ? 'guide.tabs.municipalities' : 'seoContent.vita.title')}</h1>
+ <h1 className="text-base sm:text-2xl font-bold font-display text-heading mb-2 sm:mb-4">{heading}</h1>
  </div>
  )}>
  <DataFreshness dateKind="reviewed" source={t('freshness.source.bfs')} sourceUrl={`https://www.bfs.admin.ch/${locale}/`} variant="badge" />

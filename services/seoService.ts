@@ -145,7 +145,15 @@ import { TYPES_ACCEPT_IN_LANGUAGE } from './seo/inlanguage-whitelist';
 import { EDITORIAL_TEAM_ID, ORGANIZATION_LD } from './seo/organizationLd';
 import { withoutShardArticleNodes } from './seo/blogArticleRuntimeLd';
 import { BORDER_MUNICIPALITY_COUNT } from './borderMunicipalityCount';
-import { seoEntryForTariffYear } from './seo/tariffYearTitle';
+import {
+ headlineYear,
+ serpYearForTitle,
+ seoEntryForTariffYear,
+ usesFullHeadlineMetadata,
+ usesHeadlineYear,
+ withHeadlineYear,
+ withYear,
+} from './seo/tariffYearTitle';
 import { defaultTicinoCalculatorTaxYear } from './ticinoTariffYear';
 
 /**
@@ -216,7 +224,7 @@ const SERP_EXPERIMENT_DEFAULTS = {
  enabled: true,
  variant: 'year_intent' as SerpExperimentVariant,
  targets: '*',
- year: '2026',
+ year: '2027',
 };
 
 type SerpExperimentVariant = 'control' | 'year_intent' | 'intent_simulation';
@@ -232,7 +240,7 @@ const serpExperimentState: SerpExperimentState = {
  enabled: false,
  variant: 'control',
  targets: new Set(),
- year: '2026',
+ year: '2027',
  loaded: false,
 };
 
@@ -616,7 +624,7 @@ function restoreCachedSerpExperimentState(): void {
  ? cached.variant
  : 'control';
  serpExperimentState.targets = parseSerpExperimentTargets(cached.targets || '');
- serpExperimentState.year = (cached.year || '2026').trim() || '2026';
+ serpExperimentState.year = (cached.year || '2027').trim() || '2027';
  } catch {
  // Ignore malformed cache
  }
@@ -639,7 +647,7 @@ function loadSerpExperimentState(): void {
  ? variantRaw
  : 'control';
  serpExperimentState.targets = parseSerpExperimentTargets(targetsRaw);
- serpExperimentState.year = (yearRaw || '2026').trim() || '2026';
+ serpExperimentState.year = (yearRaw || '2027').trim() || '2027';
  // RC override vs defaults is expected behavior, not a warning condition.
  // The AdminPanel surfaces this via getSerpExperimentDiagnostics().hasRemoteOverride
  // for operators who need to inspect drift — no console channel needed.
@@ -771,8 +779,10 @@ function applySerpTitleDescriptionVariant(
 
  const MAX_TITLE_LENGTH = 60;
  const MAX_DESCRIPTION_LENGTH = 160;
- const year = serpExperimentState.year;
  const cleanTitle = title.replace(/\s+\|\s+Frontaliere Ticino$/i, '').trim();
+ const titleYear = serpYearForTitle(cleanTitle, serpExperimentState.year);
+ const year = titleYear === undefined ? '' : String(titleYear);
+ const titleAlreadyNamesYear = titleYear === undefined;
 
  // Clause-boundary truncation (shared, build-plugins/shared/titleSuffix.ts):
  // strips dangling ` | X` pipe segments AND dangling conjunctions/prepositions
@@ -781,7 +791,7 @@ function applySerpTitleDescriptionVariant(
  const safeTruncate = truncateTitleAtClauseBoundary;
 
  if (serpExperimentState.variant === 'year_intent') {
- const suffix = ` ${year} | ${intent}`;
+ const suffix = titleAlreadyNamesYear ? ` | ${intent}` : ` ${year} | ${intent}`;
  let experimentTitle: string;
  if (cleanTitle.length + suffix.length <= MAX_TITLE_LENGTH) {
  experimentTitle = `${cleanTitle}${suffix}`;
@@ -790,7 +800,7 @@ function applySerpTitleDescriptionVariant(
  const truncatedClean = maxClean >= MIN_PEELED_TITLE_CHARS ? safeTruncate(cleanTitle, maxClean) : '';
  experimentTitle = truncatedClean.length >= MIN_PEELED_TITLE_CHARS ? `${truncatedClean}${suffix}` : title;
  }
- const experimentDesc = `${description} Aggiornato ${year} con focus: ${intent}.`;
+ const experimentDesc = titleAlreadyNamesYear ? description : `${description} Aggiornato ${year} con focus: ${intent}.`;
  return {
  title: experimentTitle,
  description: experimentDesc.length <= MAX_DESCRIPTION_LENGTH ? experimentDesc : description,
@@ -799,7 +809,7 @@ function applySerpTitleDescriptionVariant(
  }
 
  if (serpExperimentState.variant === 'intent_simulation') {
- const suffix = ` | ${intent} | ${year}`;
+ const suffix = titleAlreadyNamesYear ? ` | ${intent}` : ` | ${intent} | ${year}`;
  let experimentTitle: string;
  if (cleanTitle.length + suffix.length <= MAX_TITLE_LENGTH) {
  experimentTitle = `${cleanTitle}${suffix}`;
@@ -808,7 +818,7 @@ function applySerpTitleDescriptionVariant(
  const truncatedClean = maxClean >= MIN_PEELED_TITLE_CHARS ? safeTruncate(cleanTitle, maxClean) : '';
  experimentTitle = truncatedClean.length >= MIN_PEELED_TITLE_CHARS ? `${truncatedClean}${suffix}` : title;
  }
- const experimentDesc = `${description} Simulazione aggiornata ${year} per ${intent}.`;
+ const experimentDesc = titleAlreadyNamesYear ? description : `${description} Simulazione aggiornata ${year} per ${intent}.`;
  return {
  title: experimentTitle,
  description: experimentDesc.length <= MAX_DESCRIPTION_LENGTH ? experimentDesc : description,
@@ -2006,11 +2016,20 @@ export async function updateMetaTags(section: string): Promise<void> {
  const legalSeo = sectionKey === 'privacy' || sectionKey === 'terms' || sectionKey === 'data-deletion'
  ? (await import('./legal/documents')).buildLegalSeo(sectionKey, locale) : null;
  if (updateEpoch !== seoUpdateEpoch || window.location.pathname !== pathnameSnapshot) return;
- const localizedSeoContent = hasOwnSeoEntry
+ const rawLocalizedSeoContent = hasOwnSeoEntry
  ? { title: metadata.title, description: metadata.description, keywords: metadata.keywords }
  : pharmacyMetadata
  ? pharmacyMetadata
  : (legalSeo ? { ...legalSeo, keywords: metadata.keywords } : null) ?? authorMetadata ?? glossarySeo ?? resolveLocalizedSeoContent(sectionKey, metadata, locale, route.jobBoardCanton);
+ const localizedSeoContent = {
+  ...rawLocalizedSeoContent,
+  title: usesHeadlineYear(metadata.canonicalPath)
+   ? withHeadlineYear(rawLocalizedSeoContent.title, headlineYear())
+   : rawLocalizedSeoContent.title,
+  description: usesFullHeadlineMetadata(metadata.canonicalPath)
+   ? withYear(rawLocalizedSeoContent.description, headlineYear())
+   : rawLocalizedSeoContent.description,
+ };
  const dialectTitleByLocale: Record<Locale, string> = {
  it: 'Dialetto Ticinese | 64 Espressioni e Proverbi | Frontaliere Ticino',
  en: 'Ticinese Dialect | 64 Expressions and Proverbs | Frontaliere Ticino',

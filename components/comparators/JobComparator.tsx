@@ -9,6 +9,7 @@ import { useTranslation } from '@/services/i18n';
 import { lazyRetry } from '@/services/lazyRetry';
 import { compareJob, MAX_OFFER_SALARY, readOfferPrefill, type ComparedJob, type OfferTaxProfile } from '@/services/offerComparison';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
+import { withHeadlineYear } from '@/services/seo/tariffYearTitle';
 import { TI_TARIFF_MAX_CHILDREN } from '@/services/withholdingTariffTi';
 import carFuel from '@/services/transportCarFuel';
 
@@ -122,7 +123,9 @@ export default function JobComparator({ userProfile }: { userProfile?: UserProfi
   };
 
   return <div className="space-y-4" onChangeCapture={() => { hasEdited.current = true; }}>
-    <ToolTitle className="text-2xl font-extrabold text-heading sm:text-4xl">{t('jobs.v2.title')}</ToolTitle>
+    <ToolTitle className="text-2xl font-extrabold text-heading sm:text-4xl">
+      {withHeadlineYear(t('jobs.v2.title'), taxYear)}
+    </ToolTitle>
     <div className="grid grid-cols-2 gap-3">
       <fieldset className="min-w-0">
         <legend className="font-bold text-heading">{t('jobs.v2.today')}</legend>

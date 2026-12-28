@@ -1733,6 +1733,7 @@ const enCore: Record<string, string> = {
  'jobBoard.authGateOrEmail': 'or with email',
  'jobBoard.authGateEmailPlaceholder': 'Your email',
  'jobBoard.authGateEmailCta': 'Continue with email',
+ 'jobBoard.linkedinReturnEmailHint': 'Couldn’t sign in? Enter your email',
  'jobBoard.authGateNewsletterNote': 'By entering your email you will also receive our newsletter with updates for cross-border workers.',
  'jobBoard.gate.title': 'See how to apply for this job',
  "jobBoard.gate.applicationTitle": "Sign in free to read the full listing",

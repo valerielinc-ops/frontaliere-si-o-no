@@ -1736,6 +1736,7 @@ const deCore: Record<string, string> = {
  'jobBoard.authGateOrEmail': 'oder mit E-Mail',
  'jobBoard.authGateEmailPlaceholder': 'Ihre E-Mail',
  'jobBoard.authGateEmailCta': 'Weiter mit E-Mail',
+ 'jobBoard.linkedinReturnEmailHint': 'Hat die Anmeldung nicht geklappt? Gib deine E-Mail-Adresse ein',
  'jobBoard.authGateNewsletterNote': 'Mit Eingabe Ihrer E-Mail erhalten Sie auch unseren Newsletter mit Updates für Grenzgänger.',
  'jobBoard.gate.title': 'So bewirbst du dich für diese Stelle',
  "jobBoard.gate.applicationTitle": "Kostenlos anmelden und die vollständige Anzeige lesen",

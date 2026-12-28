@@ -23,6 +23,8 @@ import { AUTHGATE_HEADLINE_EXPERIMENT_ID, useAuthGateHeadlineVariant } from '@/s
 import { reportCaughtError } from '@/services/errorReporter';
 import { upsertUnifiedEmailSubscriber } from '@/services/newsletterSubscribers';
 import { currentJobGateAssignment, recordJobGateExposure, shouldBypassJobGateExperiment, useJobGateExperiment } from '@/hooks/useJobGateExperiment';
+import { useLinkedInReturnRecovery } from '@/hooks/useLinkedInReturnRecovery';
+import { LinkedInReturnEmailHint } from '@/components/community/LinkedInReturnEmailHint';
 import { getJobGateSubscriberVariant, JOBGATE_EXPERIMENT_ID } from '@/services/jobGateExperiment';
 import { jobGateSkin } from '@/components/community/jobGateSkin';
 import EmailConsentCheckbox from '@/components/shared/EmailConsentCheckbox';
@@ -97,6 +99,8 @@ interface JobExpiredViewProps {
  onBack?: () => void;
  /** When true the user is already authenticated — hide the sign-in block. */
  hasAccess?: boolean;
+ /** Auth state is still resolving, for example while an OAuth callback is active. */
+ authLoading?: boolean;
  /** Total active jobs count for social proof in auth gate. */
  totalActiveJobs?: number;
  /** SPA navigation: navigate to company filter page of a canton. */
@@ -152,7 +156,7 @@ function buildLocalSearchSlug(term: string, locale: string): string {
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
 const NO_ACTIVE_JOBS: readonly ActiveEmployerJob[] = [];
 
-export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAccess: hasAccessProp, totalActiveJobs, onNavigateToCompany, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
+export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAccess: hasAccessProp, authLoading = false, totalActiveJobs, onNavigateToCompany, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob, onPostJob, onNavigateToSearch }: JobExpiredViewProps) {
  const [locale] = useLocale();
  const jobLinkRef = useNavExperiment();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
@@ -172,6 +176,13 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  // Hide login block if user is already authenticated (prop) or has email access (localStorage)
  const isCrawlerVisitor = isCrawlerVisitorAgent(navigator.userAgent || '');
  const alreadySignedIn = isCrawlerVisitor || hasAccessProp || !!readBestEffortLocalStorage(JOB_EMAIL_ACCESS_KEY);
+ const linkedinReturnFailed = useLinkedInReturnRecovery({
+  linkedInBusy,
+  emailBusy,
+  authLoading,
+  hasAccess: alreadySignedIn,
+  clearLinkedInBusy: () => setLinkedInBusy(false),
+ });
  // Postal code and border crossings: only the signed-in view shows them.
  const { placeRuntime: jobPlaceRuntime, pending: jobDetailRuntimePending } = useJobDetailRuntime(alreadySignedIn ? job.slug : null);
   const jobGate = useJobGateExperiment(shouldBypassJobGateExperiment() || alreadySignedIn);
@@ -1143,6 +1154,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  <div className={gateSkin.divider} />
  </summary>
  <form onSubmit={handleEmailSubmit} className="mt-3 space-y-2">
+ <LinkedInReturnEmailHint visible={linkedinReturnFailed} />
  <EmailInput
  value={emailInput}
  onChange={setEmailInput}

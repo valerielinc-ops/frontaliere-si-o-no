@@ -1,4 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { createHash } from 'node:crypto';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   ASTRA_ROAD_EVENTS_MAX_AGE_MS,
   buildAstraRoadEventsResponse,
@@ -10,6 +12,14 @@ import {
 
 const baseTime = Date.now();
 const iso = (offset = 0) => new Date(baseTime + offset).toISOString();
+
+beforeEach(() => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 function record(id: string, {
   title = 'A2 Chiasso -> S. Gottardo: fixture',
@@ -56,7 +66,40 @@ function memoryDb() {
       return result;
     },
     read: () => stored,
+    write: (value: Record<string, unknown>) => { stored = value; },
   };
+}
+
+function sha256(value: string | Buffer) {
+  return createHash('sha256').update(value).digest('hex');
+}
+
+function largeCompressibleSoap(targetBytes: number) {
+  const base = soap();
+  const commentBytes = targetBytes - Buffer.byteLength(base, 'utf8') - 7;
+  if (commentBytes <= 0) throw new Error('fixture target is too small');
+  const xml = base.replace('<s:Body>', `<s:Body><!--${'x'.repeat(commentBytes)}-->`);
+  return xml;
+}
+
+function largeRevokedSoap(window: number, targetBytes: number) {
+  const title = `Revocato: ${'\\'.repeat(230)}`;
+  const localizedTitles = ['it-CH', 'de-CH', 'fr-CH', 'en-CH']
+    .map((locale) => `<value lang="${locale}">${title}</value>`).join('');
+  const records = Array.from({ length: 1_800 }, (_, index) => {
+    const id = `${window}-${index}`;
+    return `<situation id="s-${id}" version="0"><situationRecord id="r-${id}" version="0" xsi:type="AbnormalTraffic">
+      <situationRecordVersionTime>${iso(window * 10 * 60_000)}</situationRecordVersionTime>
+      <validity><validityStatus>active</validityStatus><validityTimeSpecification>
+        <overallStartTime>${iso(-60_000)}</overallStartTime><overallEndTime>${iso(60 * 60_000)}</overallEndTime>
+      </validityTimeSpecification></validity>
+      <generalPublicComment><comment><values>${localizedTitles}</values></comment></generalPublicComment>
+    </situationRecord></situation>`;
+  }).join('');
+  const base = soap(records, window * 10 * 60_000);
+  const commentBytes = targetBytes - Buffer.byteLength(base, 'utf8') - 7;
+  if (commentBytes <= 0) throw new Error('revocation fixture exceeds target size');
+  return base.replace('<s:Body>', `<s:Body><!--${'x'.repeat(commentBytes)}-->`);
 }
 
 function responseMock() {
@@ -83,8 +126,55 @@ describe('ASTRA private full snapshot and public projection', () => {
       source: 'Federal Roads Office (FEDRO) Traffic Data Platform (TDP)',
       events: [{ road: 'A2', cantons: ['TI', 'UR'], title: 'A2 Chiasso -> S. Gottardo: fixture' }],
     });
+    expect(db.read()).toMatchObject({ schemaVersion: 1, requestedAt: baseTime, fetchedAt: baseTime + 1 });
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 2 }))
+      .resolves.toMatchObject({ status: 'ok', snapshot: { schemaVersion: 1 } });
     expect(JSON.stringify(db.read())).not.toContain('A2 Chiasso');
     expect(JSON.stringify(db.read()).length).toBeLessThan(700_000);
+  });
+
+  it('round-trips a complete compressed v1 snapshot whose decoded JSON exceeds the old 3 MB reader cap', async () => {
+    const db = memoryDb();
+    const xml = largeCompressibleSoap(2_999_900);
+    expect(Buffer.byteLength(xml, 'utf8')).toBe(2_999_900);
+
+    await expect(storeAstraFullSnapshot(db, xml, { requestedAt: baseTime, fetchedAt: baseTime + 1 }))
+      .resolves.toMatchObject({ status: 'stored', situations: 0 });
+
+    const stored = db.read();
+    expect(stored).toMatchObject({ schemaVersion: 1 });
+    const decodedBytes = gunzipSync(Buffer.from(String(stored?.payloadGzipBase64), 'base64')).byteLength;
+    expect(decodedBytes).toBeGreaterThan(3_000_000);
+    expect(Buffer.byteLength(JSON.stringify(stored), 'utf8')).toBeLessThan(700_000);
+
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 2 }))
+      .resolves.toMatchObject({ status: 'ok', snapshot: { schemaVersion: 1 } });
+    await expect(buildAstraRoadEventsResponse(db, { now: baseTime + 2 }))
+      .resolves.toMatchObject({ status: 'fresh', events: [] });
+  });
+
+  it('reads a v1 snapshot over 12 MB when two bounded feed windows retain revocations', async () => {
+    const db = memoryDb();
+    const targetXmlBytes = 2_999_900;
+    const firstWindow = largeRevokedSoap(0, targetXmlBytes);
+    const secondWindow = largeRevokedSoap(1, targetXmlBytes);
+    await expect(storeAstraFullSnapshot(db, firstWindow, { requestedAt: baseTime, fetchedAt: baseTime + 1 }))
+      .resolves.toMatchObject({ status: 'stored', situations: 1_800 });
+    await expect(storeAstraFullSnapshot(db, secondWindow, {
+      requestedAt: baseTime + 10 * 60_000,
+      fetchedAt: baseTime + 10 * 60_000 + 1,
+    })).resolves.toMatchObject({ status: 'stored', situations: 3_600 });
+
+    const stored = db.read();
+    if (!stored) throw new Error('expected retained-revocation snapshot');
+    const decodedBytes = gunzipSync(Buffer.from(String(stored.payloadGzipBase64), 'base64')).byteLength;
+    expect(decodedBytes).toBeGreaterThan(12_000_000);
+    expect(decodedBytes).toBeLessThanOrEqual(64_000_000);
+    expect(Buffer.byteLength(JSON.stringify(stored), 'utf8')).toBeLessThan(700_000);
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 10 * 60_000 + 2 }))
+      .resolves.toMatchObject({ status: 'ok', snapshot: { state: { situations: expect.any(Array) } } });
+    await expect(buildAstraRoadEventsResponse(db, { now: baseTime + 10 * 60_000 + 2 }))
+      .resolves.toMatchObject({ status: 'fresh', events: [] });
   });
 
   it('keeps a revocation through an out-of-order full response and never publishes the cancelled notice', async () => {
@@ -183,6 +273,7 @@ describe('ASTRA private full snapshot and public projection', () => {
     const db = memoryDb();
     const missing = await buildAstraRoadEventsResponse(db, { now: baseTime });
     expect(missing).toMatchObject({ status: 'unknown', events: null, fetchedAt: null });
+    expect(missing).not.toHaveProperty('diagnostic');
 
     await storeAstraFullSnapshot(db, soap(situation('queue-1', record('record-1'))), {
       requestedAt: baseTime,
@@ -190,10 +281,93 @@ describe('ASTRA private full snapshot and public projection', () => {
     });
     const stale = await buildAstraRoadEventsResponse(db, { now: baseTime + ASTRA_ROAD_EVENTS_MAX_AGE_MS + 1 });
     expect(stale).toMatchObject({ status: 'unknown', events: null });
+    expect(stale).not.toHaveProperty('diagnostic');
 
     const response = responseMock();
     await serveAstraRoadEvents({ method: 'POST' }, response, { db, now: baseTime });
     expect(response.statusCode).toBe(405);
     expect(response.headers['Cache-Control']).toBe('no-store');
+  });
+
+  it('logs only fixed diagnostics for missing, stale, malformed, and oversized v1 snapshots', async () => {
+    const overResponseLimitDb = memoryDb();
+    await expect(storeAstraFullSnapshot(overResponseLimitDb, largeCompressibleSoap(3_000_001), {
+      requestedAt: baseTime,
+      fetchedAt: baseTime + 1,
+    })).resolves.toEqual({ status: 'invalid-input' });
+    expect(overResponseLimitDb.read()).toBeNull();
+
+    const db = memoryDb();
+    await expect(readAstraFullSnapshot(db, { now: baseTime }))
+      .resolves.toEqual({ status: 'missing', snapshot: null });
+    await storeAstraFullSnapshot(db, soap(situation('queue-1', record('record-1'))), {
+      requestedAt: baseTime,
+      fetchedAt: baseTime + 1,
+    });
+    const stored = db.read();
+    if (!stored) throw new Error('expected v1 snapshot fixture');
+
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 2, maxAgeMs: 0 }))
+      .resolves.toMatchObject({ status: 'stale', snapshot: { schemaVersion: 1 } });
+
+    db.write({ ...stored, payloadSha256: '0'.repeat(64) });
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 2 }))
+      .resolves.toEqual({ status: 'invalid', snapshot: null });
+    await expect(buildAstraRoadEventsResponse(db, { now: baseTime + 2 }))
+      .resolves.toMatchObject({ status: 'unknown', events: null });
+
+    db.write({ ...stored, payloadGzipBase64: 'A'.repeat(700_001) });
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 2 }))
+      .resolves.toEqual({ status: 'invalid', snapshot: null });
+
+    const payloadGzipBase64 = gzipSync(Buffer.alloc(64_000_001, 0x78)).toString('base64');
+    db.write({
+      schemaVersion: 1,
+      source: 'Federal Roads Office (FEDRO) Traffic Data Platform (TDP)',
+      publicationTime: baseTime,
+      requestedAt: baseTime,
+      fetchedAt: baseTime,
+      xmlSha256: '0'.repeat(64),
+      payloadSha256: sha256(payloadGzipBase64),
+      payloadGzipBase64,
+    });
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 1 }))
+      .resolves.toEqual({ status: 'invalid', snapshot: null });
+
+    const oversizedXml = 'x'.repeat(3_000_001);
+    const oversizedXmlPayload = JSON.stringify({ schemaVersion: 1, xml: oversizedXml, state: {} });
+    const oversizedXmlGzipBase64 = gzipSync(Buffer.from(oversizedXmlPayload, 'utf8')).toString('base64');
+    db.write({
+      schemaVersion: 1,
+      source: 'Federal Roads Office (FEDRO) Traffic Data Platform (TDP)',
+      publicationTime: baseTime,
+      requestedAt: baseTime,
+      fetchedAt: baseTime,
+      xmlSha256: sha256(oversizedXml),
+      payloadSha256: sha256(oversizedXmlGzipBase64),
+      payloadGzipBase64: oversizedXmlGzipBase64,
+    });
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 1 }))
+      .resolves.toEqual({ status: 'invalid', snapshot: null });
+
+    const diagnostics = vi.mocked(console.warn).mock.calls
+      .filter(([message]) => message === 'ASTRA road events snapshot read diagnostic')
+      .map(([, fields]) => fields?.diagnostic);
+    expect(diagnostics).toEqual(['missing', 'stale', 'format', 'format', 'limit', 'limit', 'limit']);
+    expect(JSON.stringify(diagnostics)).not.toMatch(/stack|sha256|error|exception/iu);
+  });
+
+  it('classifies a future fetched timestamp as format without exposing raw validation details', async () => {
+    const db = memoryDb();
+    await storeAstraFullSnapshot(db, soap(situation('queue-1', record('record-1'))), {
+      requestedAt: baseTime,
+      fetchedAt: baseTime + 10,
+    });
+    await expect(readAstraFullSnapshot(db, { now: baseTime + 9 }))
+      .resolves.toEqual({ status: 'invalid', snapshot: null });
+    const response = await buildAstraRoadEventsResponse(db, { now: baseTime + 9 });
+    expect(response).toMatchObject({ status: 'unknown', events: null });
+    expect(response).not.toHaveProperty('diagnostic');
+    expect(console.warn).toHaveBeenCalledWith('ASTRA road events snapshot read diagnostic', { diagnostic: 'format' });
   });
 });

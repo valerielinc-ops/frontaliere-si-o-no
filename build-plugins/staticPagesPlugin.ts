@@ -71,7 +71,15 @@ import { PUBLIC_CONTACT_EMAIL } from '../services/publicContact';
 import { compareArticleSourceDates } from '../services/articleSourceDates';
 import { ticinoTariffRateForMonthly } from '../services/withholdingTariffTi';
 import { BUILD_TARIFF_YEAR } from './shared/buildTariffYear';
-import { followsTariffYear, headlineFollowsTariffYear, withYear } from '../services/seo/tariffYearTitle';
+import {
+ followsTariffYear,
+ headlineFollowsTariffYear,
+ headlineYear,
+ usesFullHeadlineMetadata,
+ usesHeadlineYear,
+ withHeadlineYear,
+ withYear,
+} from '../services/seo/tariffYearTitle';
 import { EDITORIAL_TEAM_ID } from '../services/seo/organizationLd';
 import { localizeOfficialSourceRootLinks } from './shared/officialSourceRootLinks';
 import { countItalianFrontaliereArticleDetails, formatArticleCountEvidence } from './shared/publishedMeasurements.mjs';
@@ -161,6 +169,21 @@ export function withholdingRateExamplesIt(): string {
   const year = BUILD_TARIFF_YEAR;
   const pct = (code: string, monthly: number) => `${(ticinoTariffRateForMonthly(code, monthly, year) * 100).toFixed(1).replace('.', ',')}%`;
   return `Nel ${year} una persona sola senza figli paga ${pct('A0', 4000)} con 4.000 franchi al mese, ${pct('A0', 6000)} con 6.000 e ${pct('A0', 10000)} con 10.000 se è un vecchio frontaliere; ${pct('R0', 4000)}, ${pct('R0', 6000)} e ${pct('R0', 10000)} se è un nuovo frontaliere.`;
+}
+
+function staticHeadlineYear(path: string | undefined): number {
+ return usesHeadlineYear(path) ? headlineYear() : BUILD_TARIFF_YEAR;
+}
+
+function staticHeadline(path: string | undefined, text: string): string {
+ if (usesHeadlineYear(path)) return withHeadlineYear(text, headlineYear());
+ return headlineFollowsTariffYear(path) ? withYear(text, BUILD_TARIFF_YEAR) : text;
+}
+
+function staticDescription(path: string | undefined, text: string): string {
+ return usesFullHeadlineMetadata(path) || followsTariffYear(path)
+  ? withYear(text, staticHeadlineYear(path))
+  : text;
 }
 
 /** Does a page's JSON-LD (one or more documents) already describe the site organization, not just point at it? */
@@ -441,6 +464,21 @@ export function capTitle70(s: string, routeKey = ''): string {
    (candidate) => escapedLength(`${candidate}${token}`),
  );
  return `${cappedHeadline}${token}`;
+}
+
+/** Build the static H1 from its explicit metadata or the dated OG-title fallback. */
+export function staticPageH1FromSeoData(
+ seoData: { h1?: string; ogT: string; title: string },
+ locale: 'it' | 'en' | 'de' | 'fr',
+): string {
+ const stripBrand = (value: string) => value.replace(/\s*[|·]\s*Frontaliere Ticino\s*$/i, '').trim();
+ const cleanH1 = (value: string) => value
+  .replace(/^[\p{Extended_Pictographic}\u{FE0F}\s]+/u, '')
+  .replace(/\s*\|\s*/g, ' — ')
+  .trim();
+ const fallback = cleanH1(stripBrand(seoData.ogT)) || seoData.ogT;
+ const raw = seoData.h1 && seoData.h1.trim().length > 0 ? seoData.h1 : fallback;
+ return differentiateH1FromTitle(raw, capTitle70(seoData.title), locale);
 }
 
 // ── FAQ page dedicated pre-rendering ──────────────────────────────────
@@ -848,14 +886,15 @@ function isHomeCriticalStaticPath(urlPath: string): boolean {
 // four core tools, FAQs about cross-border life and work, and a
 // methodology note on data sources.
 type HpSeoLocale = 'it' | 'en' | 'de' | 'fr';
+export const HOMEPAGE_HEADLINE_YEAR = headlineYear();
 export const HOMEPAGE_SEO_TITLES: Record<HpSeoLocale, string> = {
- it: 'Frontalieri Svizzera 2026: calcolo netto',
- en: 'Swiss cross-border salary calculator 2026',
- de: 'Grenzgänger Schweiz: Nettolohn 2026',
- fr: 'Frontaliers Suisse : salaire net 2026',
+ it: withYear('Frontalieri Svizzera 2026: calcolo netto', HOMEPAGE_HEADLINE_YEAR),
+ en: withYear('Swiss cross-border salary calculator 2026', HOMEPAGE_HEADLINE_YEAR),
+ de: withYear('Grenzgänger Schweiz: Nettolohn 2026', HOMEPAGE_HEADLINE_YEAR),
+ fr: withYear('Frontaliers Suisse : salaire net 2026', HOMEPAGE_HEADLINE_YEAR),
 };
 
-const HOMEPAGE_SEO_META: Record<HpSeoLocale, {
+export const HOMEPAGE_SEO_META: Record<HpSeoLocale, {
  title: string;
  description: string;
  ogDescription: string;
@@ -863,26 +902,26 @@ const HOMEPAGE_SEO_META: Record<HpSeoLocale, {
 }> = {
  it: {
   title: HOMEPAGE_SEO_TITLES.it,
-  description: 'Calcola il netto come frontaliere in Svizzera 2026: simulatore per nuovi e vecchi frontalieri. Imposta alla fonte Ticino, IRPEF, AVS/LPP. Nuovo accordo fiscale incluso.',
-  ogDescription: 'Calcola il tuo stipendio netto come frontaliere in Svizzera 2026: simulatore per nuovi e vecchi frontalieri, imposta alla fonte Ticino, IRPEF Italia, AVS/LPP.',
+  description: withYear('Calcola il netto come frontaliere in Svizzera 2026: simulatore per nuovi e vecchi frontalieri. Imposta alla fonte Ticino, IRPEF, AVS/LPP. Nuovo accordo fiscale incluso.', HOMEPAGE_HEADLINE_YEAR),
+  ogDescription: withYear('Calcola il tuo stipendio netto come frontaliere in Svizzera 2026: simulatore per nuovi e vecchi frontalieri, imposta alla fonte Ticino, IRPEF Italia, AVS/LPP.', HOMEPAGE_HEADLINE_YEAR),
   ogLocale: 'it_CH',
  },
  en: {
   title: HOMEPAGE_SEO_TITLES.en,
-  description: 'Calculate your 2026 Swiss net salary as a cross-border worker: source tax, AVS/LPP, Italian IRPEF and the new agreement.',
-  ogDescription: 'Estimate your Swiss take-home pay: source tax, AVS/LPP, Italian IRPEF and the new tax agreement for cross-border workers.',
+  description: `Calculate your ${HOMEPAGE_HEADLINE_YEAR} Swiss net salary as a cross-border worker: source tax, AVS/LPP, Italian IRPEF and the new agreement.`,
+  ogDescription: `Estimate your ${HOMEPAGE_HEADLINE_YEAR} Swiss take-home pay: source tax, AVS/LPP, Italian IRPEF and the new tax agreement for cross-border workers.`,
   ogLocale: 'en_CH',
  },
  de: {
   title: HOMEPAGE_SEO_TITLES.de,
-  description: 'Berechnen Sie Ihren Nettolohn in der Schweiz 2026: Quellensteuer, AHV/BVG, italienische IRPEF, Krankenkasse und das neue Abkommen.',
-  ogDescription: 'Schätzen Sie Ihren Schweizer Nettolohn als Grenzgänger: Quellensteuer, AHV/BVG, italienische IRPEF und das neue Steuerabkommen.',
+  description: `Berechnen Sie Ihren Nettolohn in der Schweiz ${HOMEPAGE_HEADLINE_YEAR}: Quellensteuer, AHV/BVG, italienische IRPEF, Krankenkasse und das neue Abkommen.`,
+  ogDescription: `Schätzen Sie Ihren Schweizer Nettolohn als Grenzgänger ${HOMEPAGE_HEADLINE_YEAR}: Quellensteuer, AHV/BVG, italienische IRPEF und das neue Steuerabkommen.`,
   ogLocale: 'de_CH',
  },
  fr: {
   title: HOMEPAGE_SEO_TITLES.fr,
-  description: 'Calculez votre salaire net suisse 2026 : impôt à la source, AVS/LPP, IRPEF italienne, assurance maladie et nouvel accord.',
-  ogDescription: 'Estimez votre revenu net suisse de frontalier : impôt à la source, AVS/LPP, IRPEF italienne et nouvel accord fiscal.',
+  description: `Calculez votre salaire net suisse ${HOMEPAGE_HEADLINE_YEAR} : impôt à la source, AVS/LPP, IRPEF italienne, assurance maladie et nouvel accord.`,
+  ogDescription: `Estimez votre revenu net suisse de frontalier en ${HOMEPAGE_HEADLINE_YEAR} : impôt à la source, AVS/LPP, IRPEF italienne et nouvel accord fiscal.`,
   ogLocale: 'fr_CH',
  },
 };
@@ -911,7 +950,17 @@ function replaceTagAttribute(
  return html.replace(tagRx, (tag) => tag.replace(targetRx, '$1"' + esc(replacement) + '"'));
 }
 
-function replaceHomepageSeoHead(html: string, locale: HpSeoLocale): string {
+export function replaceHomepageSeoHead(html: string, locale: HpSeoLocale): string {
+ let out = replaceHomepageSeoCopy(html, locale);
+ const homeUrl = BASE_URL + '/' + locale + '/';
+ out = replaceTagAttribute(out, 'meta', 'property', 'og:url', 'content', homeUrl);
+ out = replaceTagAttribute(out, 'meta', 'name', 'twitter:url', 'content', homeUrl);
+ out = replaceTagAttribute(out, 'link', 'rel', 'canonical', 'href', homeUrl);
+ return out;
+}
+
+/** Update homepage copy while preserving canonical, hreflang, and social URL bytes. */
+export function replaceHomepageSeoCopy(html: string, locale: HpSeoLocale): string {
  const copy = HOMEPAGE_SEO_META[locale];
  const description = clampMetaDescription(copy.description, undefined, locale);
  const socialDescription = clampMetaDescription(copy.ogDescription, undefined, locale);
@@ -923,9 +972,6 @@ function replaceHomepageSeoHead(html: string, locale: HpSeoLocale): string {
  out = replaceTagAttribute(out, 'meta', 'name', 'twitter:description', 'content', socialDescription);
  out = replaceTagAttribute(out, 'meta', 'property', 'og:locale', 'content', copy.ogLocale);
  out = replaceTagAttribute(out, 'meta', 'name', 'citation_language', 'content', locale);
- out = replaceTagAttribute(out, 'meta', 'property', 'og:url', 'content', BASE_URL + '/' + locale + '/');
- out = replaceTagAttribute(out, 'meta', 'name', 'twitter:url', 'content', BASE_URL + '/' + locale + '/');
- out = replaceTagAttribute(out, 'link', 'rel', 'canonical', 'href', BASE_URL + '/' + locale + '/');
  return out;
 }
 
@@ -1054,12 +1100,12 @@ function homepageCalculatorStepsHtml(locale: HpSeoLocale): string {
  return `<section id="hp-calculator-steps" class="mx-auto max-w-5xl px-5 py-6" aria-labelledby="hp-calculator-steps-title"><h2 id="hp-calculator-steps-title" class="font-display text-xl font-bold text-heading">${copy.heading}</h2><ol class="mt-3 list-decimal space-y-2 pl-6 text-body">${copy.steps.map((step) => `<li>${esc(step)}</li>`).join('')}</ol><a class="mt-3 inline-block font-semibold text-link underline" href="${calculatorIndexPath(locale)}">${esc(calculatorEntryCopy[locale].link)}</a></section>`;
 }
 
-const HOMEPAGE_STATIC_H1_TEXT: Record<HpSeoLocale, string> = {
+export const HOMEPAGE_STATIC_H1_TEXT: Record<HpSeoLocale, string> = {
  // Stesso testo di `seoContent.calculator.title`, l'H1 dopo l'idratazione.
- it: 'Calcolatore Stipendio Frontaliere Svizzera 2026',
- en: 'Swiss Cross-Border Salary Calculator 2026',
- de: 'Schweizer Grenzgänger-Lohnrechner 2026',
- fr: 'Calculateur Salaire Frontalier Suisse 2026',
+ it: withYear('Calcolatore Stipendio Frontaliere Svizzera 2026', HOMEPAGE_HEADLINE_YEAR),
+ en: withYear('Swiss Cross-Border Salary Calculator 2026', HOMEPAGE_HEADLINE_YEAR),
+ de: withYear('Schweizer Grenzgänger-Lohnrechner 2026', HOMEPAGE_HEADLINE_YEAR),
+ fr: withYear('Calculateur Salaire Frontalier Suisse 2026', HOMEPAGE_HEADLINE_YEAR),
 };
 
 /**
@@ -3445,8 +3491,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  }
  }
- const dated = (text: string) => (followsTariffYear(cp) ? withYear(text, BUILD_TARIFF_YEAR) : text);
- const headline = (text: string) => (headlineFollowsTariffYear(cp) ? withYear(text, BUILD_TARIFF_YEAR) : text);
+ const dated = (text: string) => staticDescription(cp, text);
+ const headline = (text: string) => staticHeadline(cp, text);
  seoMap.set(seoKey(cp), { title: headline(title), desc: dated(desc), ogT: headline(ogT), ogD: dated(ogD), h1: h1 ? headline(h1) : undefined, sd });
  }
  }
@@ -3577,16 +3623,16 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // URL slug instead of falling back to Italian metadata.
  const LOCALE_HOME: Record<string, { title: string; desc: string }> = {
  en: {
- title: `Cross-Border Worker Tax Simulator ${BUILD_TARIFF_YEAR} | Frontaliere Ticino`,
- desc: `Free tax simulation for cross-border workers Switzerland-Italy ${BUILD_TARIFF_YEAR}: calculate net salary, Swiss withholding tax, Italian IRPEF, AVS/LPP pensions.`,
+ title: `Cross-Border Worker Tax Simulator ${HOMEPAGE_HEADLINE_YEAR} | Frontaliere Ticino`,
+ desc: `Free tax simulation for cross-border workers Switzerland-Italy ${HOMEPAGE_HEADLINE_YEAR}: calculate net salary, Swiss withholding tax, Italian IRPEF, AVS/LPP pensions.`,
  },
  de: {
- title: `Grenzgänger Steuersimulator ${BUILD_TARIFF_YEAR} | Frontaliere Ticino`,
- desc: `Kostenlose Steuersimulation für Grenzgänger Schweiz-Italien ${BUILD_TARIFF_YEAR}: Nettolohn berechnen, Quellensteuer Tessin, IRPEF Italien, AHV/BVG.`,
+ title: `Grenzgänger Steuersimulator ${HOMEPAGE_HEADLINE_YEAR} | Frontaliere Ticino`,
+ desc: `Kostenlose Steuersimulation für Grenzgänger Schweiz-Italien ${HOMEPAGE_HEADLINE_YEAR}: Nettolohn berechnen, Quellensteuer Tessin, IRPEF Italien, AHV/BVG.`,
  },
  fr: {
- title: `Simulateur Fiscal Frontalier ${BUILD_TARIFF_YEAR} | Frontaliere Ticino`,
- desc: `Simulation fiscale gratuite pour frontaliers Suisse-Italie ${BUILD_TARIFF_YEAR} : calcul salaire net, impôt à la source Tessin, IRPEF Italie, AVS/LPP.`,
+ title: `Simulateur Fiscal Frontalier ${HOMEPAGE_HEADLINE_YEAR} | Frontaliere Ticino`,
+ desc: `Simulation fiscale gratuite pour frontaliers Suisse-Italie ${HOMEPAGE_HEADLINE_YEAR} : calcul salaire net, impôt à la source Tessin, IRPEF Italie, AVS/LPP.`,
  },
  };
 
@@ -3757,12 +3803,13 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // evergreen Guide siblings from the shared map before the generic fallback.
  const localizedGuideSeo = resolveGuideLocaleSeoByPath(sourceCanonicalPath, locale);
  if (localizedGuideSeo) {
-  const title = buildTitleWithBrand(localizedGuideSeo.title);
+  const title = staticHeadline(sourceCanonicalPath, buildTitleWithBrand(localizedGuideSeo.title));
+  const description = staticDescription(sourceCanonicalPath, localizedGuideSeo.description);
   return {
    title,
-   desc: localizedGuideSeo.description,
+   desc: description,
    ogT: title,
-   ogD: localizedGuideSeo.description,
+   ogD: description,
   sd: italianSeo.sd,
  };
  }
@@ -3773,12 +3820,13 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // page intent in the first HTML seen by search crawlers.
  const localizedFiscoSeo = resolveFiscoLocaleSeoByPath(sourceCanonicalPath, locale);
  if (localizedFiscoSeo) {
-  const title = buildTitleWithBrand(localizedFiscoSeo.title);
+  const title = staticHeadline(sourceCanonicalPath, buildTitleWithBrand(localizedFiscoSeo.title));
+  const description = staticDescription(sourceCanonicalPath, localizedFiscoSeo.description);
   return {
    title,
-   desc: localizedFiscoSeo.description,
+   desc: description,
    ogT: title,
-   ogD: localizedFiscoSeo.description,
+   ogD: description,
    sd: italianSeo.sd,
   };
  }
@@ -4531,8 +4579,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
   ...currentJob, country: 'CH' as const, canton: 'TI', salary: 68_000,
   distanceKm: 30, travelMinutes: 45, remoteDays: 1, tollsEUR: 2, parking: 80, dailyMeal: 8,
  };
- const current = compareJob(currentJob, DEFAULT_INPUTS, FISCAL_EXAMPLES_FX, litresPer100Km, fuelEUR, 2026);
- const offer = compareJob(ticinoOffer, DEFAULT_INPUTS, FISCAL_EXAMPLES_FX, litresPer100Km, fuelEUR, 2026);
+ const current = compareJob(currentJob, DEFAULT_INPUTS, FISCAL_EXAMPLES_FX, litresPer100Km, fuelEUR, BUILD_TARIFF_YEAR);
+ const offer = compareJob(ticinoOffer, DEFAULT_INPUTS, FISCAL_EXAMPLES_FX, litresPer100Km, fuelEUR, BUILD_TARIFF_YEAR);
  const eur = (amount: number | null) => amount === null ? '—' : `€ ${formatInteger(amount, 'it')}`;
  const hours = (amount: number) => amount.toLocaleString('it-IT', { maximumFractionDigits: 1 });
  const difference = current.remainingEUR === null || offer.remainingEUR === null ? null : offer.remainingEUR - current.remainingEUR;
@@ -4542,7 +4590,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<strong>2. Controlla la stima fiscale.</strong> Per il lavoro in Italia il comparatore applica i contributi ordinari del dipendente, gli scaglioni IRPEF 2026, le detrazioni e le addizionali che indichi. Per il Ticino usa il simulatore del sito, con età, situazione familiare, regime fiscale e comune di residenza. Converte il netto svizzero da CHF a EUR prima di confrontare le due somme.`,
  `<strong>3. Inserisci tragitto e benefit per entrambi i lavori.</strong> Carburante e pedaggi dipendono dai chilometri e dai giorni in sede. Puoi cambiare consumo e prezzo al litro, indicare il parcheggio mensile e aggiungere i buoni pasto per giornata in sede o altri benefit netti mensili. Le ore di viaggio compaiono a parte, così puoi valutare quanto tempo richiede il cambio di lavoro.`,
  `<h2 class="text-xl font-bold text-heading">Esempio calcolato: lavoro in Italia e offerta in Ticino</h2>`,
- `L’esempio riguarda una persona di ${DEFAULT_INPUTS.age} anni, non coniugata e senza figli, residente in un comune italiano dell’elenco dei 20 km, con regime da nuovo frontaliere. Assume addizionali del ${DEFAULT_INPUTS.itAddizionaleRate * 100}%, tariffe 2026, cambio fisso di ${FISCAL_EXAMPLES_FX.toLocaleString('it-IT')} EUR per CHF, consumo di ${litresPer100Km.toLocaleString('it-IT')} l/100 km e benzina a ${fuelEUR.toLocaleString('it-IT', { minimumFractionDigits: 2 })} €/l. Sono ipotesi dell’esempio, da sostituire con i dati del proprio contratto e percorso.`,
+ `L’esempio riguarda una persona di ${DEFAULT_INPUTS.age} anni, non coniugata e senza figli, residente in un comune italiano dell’elenco dei 20 km, con regime da nuovo frontaliere. Assume addizionali del ${DEFAULT_INPUTS.itAddizionaleRate * 100}%, tariffe ${BUILD_TARIFF_YEAR}, cambio fisso di ${FISCAL_EXAMPLES_FX.toLocaleString('it-IT')} EUR per CHF, consumo di ${litresPer100Km.toLocaleString('it-IT')} l/100 km e benzina a ${fuelEUR.toLocaleString('it-IT', { minimumFractionDigits: 2 })} €/l. Sono ipotesi dell’esempio, da sostituire con i dati del proprio contratto e percorso.`,
  `<strong>Oggi, Italia.</strong> Con ${eur(currentJob.salary)} lordi all’anno, ${currentJob.distanceKm} km e ${currentJob.travelMinutes} minuti a tratta, si assumono 20 giorni in sede al mese, senza pedaggi, parcheggio o benefit. Il motore stima ${eur(current.netEUR)} netti al mese e ${eur(current.commuteEUR)} di tragitto. Restano <strong>${eur(current.remainingEUR)} al mese</strong>, con ${hours(current.travelHours)} ore di viaggio.`,
  `<strong>L’offerta, Ticino.</strong> Con CHF ${formatInteger(ticinoOffer.salary, 'it')} lordi all’anno, ${ticinoOffer.distanceKm} km e ${ticinoOffer.travelMinutes} minuti a tratta e un giorno di telelavoro a settimana, si assumono € ${ticinoOffer.tollsEUR} di pedaggio al giorno, CHF ${ticinoOffer.parking} di parcheggio al mese e CHF ${ticinoOffer.dailyMeal} di buoni pasto per giorno in sede. Il motore stima ${eur(offer.netEUR)} netti, ${eur(offer.commuteEUR)} di tragitto, ${eur(offer.parkingEUR)} di parcheggio e ${eur(offer.benefitsEUR)} di benefit. Restano <strong>${eur(offer.remainingEUR)} al mese</strong>, con ${hours(offer.travelHours)} ore di viaggio. La differenza stimata è <strong>${eur(difference)} in più al mese</strong>.`,
  `<h2 class="text-xl font-bold text-heading">Quali offerte copre il calcolo</h2>`,
@@ -6083,30 +6131,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // Use border outline (not background:#e2e8f0) to reserve space without triggering skeleton-dominated detection
  const sp = 'border:1px solid #e2e8f0;border-radius:12px;background:#ffffff';
  const skeletonAnim = '';
- // H.6: H1 differentiation from title — prefer seoData.h1 override when set,
- // otherwise fall back to ogT WITH the trailing " | Frontaliere Ticino" brand
- // suffix stripped so <h1> reliably differs from the SERP <title>. Without
- // the strip, pages whose ogT carries the brand suffix produce identical
- // <title> and <h1> strings (Semrush "Duplicate H1 and title tags").
- const stripBrand = (s: string) => s.replace(/\s*[|·]\s*Frontaliere Ticino\s*$/i, '').trim();
- // SERP-style ogT decorations (🔥 prefix, " | Aggiornate Oggi" tail) read as
- // clickbait in an on-page <h1>. Strip leading pictographs and turn pipes
- // into an em-dash: "🔥 5914 Offerte … | Aggiornate Oggi" →
- // "5914 Offerte … — Aggiornate Oggi". The <title>/ogT keep their format.
- const cleanH1 = (s: string) =>
- s.replace(/^[\p{Extended_Pictographic}\u{FE0F}\s]+/u, '').replace(/\s*\|\s*/g, ' — ').trim();
- const h1Fallback = cleanH1(stripBrand(seoData.ogT)) || seoData.ogT;
- // Last-resort discriminator: if title == fallback (page that lacks the
- // brand suffix entirely), append a separator so the strings still differ.
- // Apply via differentiateH1FromTitle (locale-aware) so the same protection
- // covers both the seoData.h1-override and the ogT-fallback paths — without
- // it, en/de/fr SPA shells with a long IT-suffix-free title hit the
- // audit:h1-title-duplicates ratchet.
  const h1Locale: 'it' | 'en' | 'de' | 'fr' =
  locale === 'en' || locale === 'de' || locale === 'fr' ? locale : 'it';
- const h1RawText = (seoData.h1 && seoData.h1.trim().length > 0)
- ? seoData.h1
- : h1Fallback;
  const guideDossierH1BySlug: Record<string, Record<'it' | 'en' | 'de' | 'fr', string>> = {
  'tassa-salute-frontalieri': {
   it: 'Contributo sanitario dei frontalieri: cosa sapere',
@@ -6159,7 +6185,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  };
  const guideDossierSlug = canonicalPath.replace(/\/+$/, '').split('/').pop() ?? '';
  const guideDossierH1 = guideDossierH1BySlug[guideDossierSlug]?.[h1Locale];
- const h1Text = guideDossierH1 ?? differentiateH1FromTitle(h1RawText, capTitle70(seoData.title), h1Locale);
+ const h1Text = guideDossierH1 ?? staticPageH1FromSeoData(seoData, h1Locale);
 
  // #5001 punto 2 — la hero del glossario, descritta UNA volta e usata tre:
  // l'<img> nel body, l'ImageObject in JSON-LD e og:image. Sta qui, in scope di
