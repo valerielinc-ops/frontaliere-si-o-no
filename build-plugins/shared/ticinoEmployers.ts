@@ -3,6 +3,7 @@
  * most open ads in Ticino, how many businesses the canton has, what they pay.
  */
 import { activeJobLivenessExclusionReason, selectLiveListingInventory } from '../../scripts/lib/active-job-liveness.mjs';
+import { isKnownSwissMunicipalityInCanton, swissCityFromLocationField } from '../../scripts/lib/target-swiss-locations.mjs';
 import { buildEmployerProfilePath } from './companyProfileSlug.mjs';
 import { cityLabel, groupJobsByEmployerSlug, topBy } from './employerProfileRecords.mjs';
 import { escHtml } from './htmlEscape';
@@ -27,6 +28,12 @@ export function ticinoEmployerAd(job: Record<string, unknown>): TicinoEmployerAd
   return Object.fromEntries(AD_FIELDS.filter((field) => job[field]).map((field) => [field, String(job[field])]));
 }
 
+/** The Ticino place named by the ad; an ad that names only the canton, or a place elsewhere, has none. */
+function ticinoPlace(ad: TicinoEmployerAd): string | null {
+  const city = swissCityFromLocationField(cityLabel(ad) ?? '', 'TI');
+  return isKnownSwissMunicipalityInCanton(city, 'TI', { allowOfficialLocality: true }) ? city : null;
+}
+
 /** Employers by open ads, each employer and each vacancy once, as on the employer profiles. */
 export function rankTicinoEmployers(ads: readonly TicinoEmployerAd[], limit = MAX_EMPLOYERS): TicinoEmployer[] {
   return [...groupJobsByEmployerSlug(selectLiveListingInventory(ads))]
@@ -34,7 +41,7 @@ export function rankTicinoEmployers(ads: readonly TicinoEmployerAd[], limit = MA
       slug,
       name: topBy(group, (ad: TicinoEmployerAd) => ad.company, 1)[0].name,
       ads: group.length,
-      cities: topBy(group, cityLabel, 2).map((city: { name: string }) => city.name),
+      cities: topBy(group, ticinoPlace, 2).map((city: { name: string }) => city.name),
     }))
     .sort((a, b) => b.ads - a.ads || a.name.localeCompare(b.name, 'it'))
     .slice(0, limit);

@@ -130,6 +130,7 @@ import { renderUnemploymentComparison } from './comparisons/unemploymentComparis
 import { permitGAnswerHtml } from './shared/permitGGuideLink';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
+import { TICINO_EMPLOYERS_METADATA } from '../services/seo/ticinoEmployersMetadata.mjs';
 import { isSectionPageOwnedPath } from './shared/sectionPageOwnership';
 import { renderSpaTabEditorial, resolveSpaTabStaticPage, spaTabLocaleSeo } from './shared/spaTabStaticContent';
 import { isPasteLinkStaticPage, renderPasteLinkEditorial } from './shared/pasteLinkStaticContent';
@@ -3807,6 +3808,12 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  if (sourceCanonicalPath === FOX_TOWN_SOURCE_PATH) {
   const localized = resolveFoxTownLocaleSeo(locale);
   if (localized) return { ...localized, sd: italianSeo.sd };
+ }
+
+ if (sourceCanonicalPath === `${TICINO_EMPLOYERS_PATH}/` && (locale === 'en' || locale === 'de' || locale === 'fr')) {
+  const { title: headline, description, h1 } = TICINO_EMPLOYERS_METADATA[locale];
+  const title = buildTitleWithBrand(headline);
+  return { title, desc: description, ogT: title, ogD: description, h1, sd: italianSeo.sd };
  }
 
  // The article landings have translated routes but no SEO-map entry: the slug

@@ -1991,61 +1991,29 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  companies: {
- title: 'Aziende che Assumono in Ticino 2026: Lista Settori',
- h1: 'Aziende che assumono in Ticino 2026 — settori e stipendi',
- description: 'Aziende che assumono in Ticino 2026: lista per settore (banche, farmaceutico, industria, ICT) con sede Lugano/Mendrisio/Chiasso e stipendi medi frontalieri.',
- keywords: 'aziende che assumono in ticino, nomi ditte in svizzera che assumono, aziende canton ticino, aziende ticino lavoro, aziende che assumono svizzera italiana, settori lavoro ticino, opportunità lavoro frontalieri, carriere svizzera, stipendi ticino, lista aziende ticino',
- ogTitle: 'Aziende che Assumono in Ticino 2026 | Lista per Settore',
- ogDescription: '🏢 Aziende che assumono in Ticino nel 2026: lista per settore e città, sedi Lugano/Mendrisio/Chiasso e stipendi medi frontalieri.',
+ title: 'Aziende che assumono in Ticino: chi ha più annunci',
+ h1: 'Aziende che assumono in Ticino: i datori con più annunci aperti',
+ description: 'I 30 datori di lavoro con più annunci aperti in Ticino, con il numero e la città. Quante aziende ci sono per distretto e quanto pagano i settori.',
+ keywords: 'aziende che assumono in ticino, nomi ditte in svizzera che assumono, aziende canton ticino, aziende ticino lavoro, aziende che assumono svizzera italiana, lista aziende ticino, quante aziende in ticino, stipendi ticino per settore',
+ ogTitle: 'Aziende che assumono in Ticino: chi ha più annunci',
+ ogDescription: 'I 30 datori di lavoro con più annunci aperti in Ticino, con il numero e la città. Quante aziende ci sono per distretto e quanto pagano i settori.',
  canonicalPath: '/vivere-in-ticino/aziende-svizzera-italiana/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "CollectionPage",
- "name": "Aziende che Assumono in Ticino",
+ "name": "Aziende che assumono in Ticino",
  "url": `${BASE_URL}/vivere-in-ticino/aziende-svizzera-italiana/`,
- "description": "Principali aziende che assumono frontalieri nel Canton Ticino: settori tecnologia, finanza, farmaceutico, industria e servizi",
+ "description": "I datori di lavoro con più annunci aperti in Ticino, le aziende per distretto e gli stipendi per settore",
  "inLanguage": "it"
- },
- {
- "@context": "https://schema.org",
- "@type": "ItemList",
- "name": "Aziende principali in Ticino",
- "itemListElement": [
- {
- "@type": "ListItem",
- "position": 1,
- "item": { "@type": "Organization", "name": "UBS", "url": "https://www.ubs.com" }
- },
- {
- "@type": "ListItem",
- "position": 2,
- "item": { "@type": "Organization", "name": "Banca dello Stato del Canton Ticino", "url": "https://www.bancastato.ch" }
- },
- {
- "@type": "ListItem",
- "position": 3,
- "item": { "@type": "Organization", "name": "VF International", "url": "https://www.vfc.com" }
- },
- {
- "@type": "ListItem",
- "position": 4,
- "item": { "@type": "Organization", "name": "Helsinn", "url": "https://www.helsinn.com" }
- },
- {
- "@type": "ListItem",
- "position": 5,
- "item": { "@type": "Organization", "name": "IBSA Institut Biochimique", "url": "https://www.ibsa.ch" }
- }
- ]
  },
  {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quali sono i nomi delle ditte in Svizzera che assumono frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Nel 2026 le principali ditte in Svizzera italiana che assumono frontalieri sono concentrate in 5 settori: banche-finanza (UBS, BancaStato, Raiffeisen Svizzera italiana, EFG), farmaceutico/biotech (Helsinn a Lugano, IBSA a Lamone, Cosmo Pharmaceuticals a Lainate-Mendrisio, Cerbios-Pharma a Barbengo), industria medtech (Medacta International a Castel San Pietro, Dätwyler a Schattdorf-Altdorf con stabilimento in Ticino), ICT e servizi (PostFinance, SUPSI, Swisscom business, Rhenus logistica a Stabio), retail-lusso (VF International a Stabio, Gucci Logistica a Cadempino). Per l'elenco completo ufficiale delle aziende autorizzate ad assumere frontalieri consulta [SECO — Registro aziende prestatrici](https://www.sem.admin.ch/sem/it/home/themen/arbeit.html)." } },
- { "@type": "Question", "name": "Aziende in Canton Ticino: quante sono e dove cercarle nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Nel Canton Ticino sono registrate circa 36.700 aziende attive (fonte: [USTAT — Censimento aziende 2024](https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=temi.dati&proID=28)), di cui oltre 5.300 con almeno 10 dipendenti. Il 52% ha sede nel Distretto di Lugano, il 22% nel Mendrisiotto, l'11% nel Luganese-Malcantone e il 15% nel Bellinzonese-Locarnese. Per cercarle: Registro di Commercio (zefix.ch) per dati ufficiali, Orell-Füssli per bilanci, Moneyhouse per network aziendali, SUPSI Alumni per contatti diretti. Le offerte di lavoro aziendali sono raccolte su JobUp, JobScout24 e sul nostro aggregatore [Frontaliere Ticino — Job Board](/cerca-lavoro-ticino). I frontalieri italiani (circa 79.000 secondo USTAT) rappresentano circa il 32% della forza lavoro ticinese." } },
- { "@type": "Question", "name": "Come candidarsi alle aziende svizzero-italiane che assumono frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per candidarsi efficacemente alle aziende svizzero-italiane nel 2026 servono 4 documenti: CV in formato Europass o svizzero (1-2 pagine, foto-tessera, dettaglio scolastico EFZ/maturità, lingue con livello CEFR), lettera di motivazione personalizzata per la ditta, copia del permesso G in corso di validità (o dichiarazione di richiesta), casellario giudiziale italiano tradotto. I canali principali: pagine carriere corporate (UBS Careers, Medacta Careers, Helsinn Careers), LinkedIn con filtro 'Canton Ticino', JobUp/JobScout24, agenzie interinali SECO-autorizzate (Adecco, Manpower, Randstad, Kelly Services). Per i lavoratori OSS/infermieri la candidatura passa per MEBEKO con riconoscimento titolo. Tempo medio di selezione: 3-6 settimane. Fonte: [SECO — Orientamento al mercato del lavoro](https://www.sem.admin.ch/sem/it/home/themen/arbeit.html)." } }
+ { "@type": "Question", "name": "Quali sono i nomi delle ditte che assumono in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "La tabella di questa pagina elenca i 30 datori di lavoro con più annunci aperti in Ticino e si aggiorna con il sito. Ci sono agenzie di collocamento, come Adecco e Randstad, e datori diretti, come VF International a Stabio, Delvitech a Mendrisio, l'Amministrazione cantonale e l'Ente ospedaliero cantonale. Il numero indica gli annunci pubblicati, non le persone assunte." } },
+ { "@type": "Question", "name": "Quante aziende ci sono in Canton Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Nel 2023 in Ticino c'erano 40'669 aziende, agricoltura compresa: 19'397 nel distretto di Lugano, 6'989 in quello di Mendrisio, 6'639 in quello di Locarno, 4'861 in quello di Bellinzona e le altre nelle valli. Fonte: [USTAT, Annuario statistico ticinese 2026](https://www3.ti.ch/DFE/DR/USTAT/allegati/volume/tic_2026.pdf)." } },
+ { "@type": "Question", "name": "Come ci si candida a un'azienda ticinese da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Apri il datore dalla tabella: trovi i suoi annunci e, in ogni annuncio, il collegamento per candidarti. Chi ha la cittadinanza di un Paese UE o AELS può lavorare come frontaliere per un datore di qualunque cantone. Il permesso G vale cinque anni con un contratto a tempo indeterminato o di oltre un anno, altrimenti quanto il contratto. Fonte: [Segreteria di Stato della migrazione](https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri)." } }
  ]
  }
  ]

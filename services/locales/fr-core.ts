@@ -1,4 +1,5 @@
 import { EXCHANGE_METADATA } from '../seo/exchangeMetadata.mjs';
+import { TICINO_EMPLOYERS_METADATA } from '../seo/ticinoEmployersMetadata.mjs';
 import { PUBLIC_CONTACT_EMAIL } from '../publicContact';
 
 const frCore: Record<string, string> = {
@@ -3526,7 +3527,8 @@ Règles :
  'seo.borderMap.description': 'Carte interactive de la frontière Italie-Suisse : 9 passages tessinois (Chiasso, Brogeda, Gaggiolo, Ponte Tresa) avec temps d\'attente, webcams et communes.',
  'seo.livingCH.description': 'Vivre en Suisse comme frontalier : coût de la vie, loyers au Tessin, système de santé LAMal, écoles, transports, impôts et démarches dans un guide pratique.',
  'seo.livingIT.description': 'Vivre en Italie en travaillant en Suisse : avantages et inconvénients, coûts plus bas, déductions fiscales, santé SSN, écoles italiennes et qualité de vie.',
- 'seo.companies.description': 'Entreprises qui recrutent au Tessin : liste par secteur (banques, pharma, industrie, ICT) avec sièges à Lugano, Mendrisio, Chiasso et salaires moyens.',
+ 'seo.companies.title': TICINO_EMPLOYERS_METADATA.fr.title,
+ 'seo.companies.description': TICINO_EMPLOYERS_METADATA.fr.description,
  'seo.schools.description': 'Guide des écoles du canton du Tessin pour frontaliers : crèche, maternelle, primaire, collège et lycée, avec coûts, horaires et proximité des frontières.',
  'seo.places.description': 'Que visiter au canton du Tessin : montagnes, lacs, villes, culture, activités familiales et shopping, avec des conseils pour les frontaliers du coin.',
  'seo.municipalities.description': 'Les {borderMunicipalityCount} communes italiennes de la liste officielle, en tout ou en partie à moins de 20 km de la frontière suisse : carte, distances et surtaxe IRPEF.',
