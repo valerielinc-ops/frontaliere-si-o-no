@@ -53,6 +53,7 @@ import {
   buildPdfBackedDescription,
   extractPdfJobContentFromUrl,
 } from './lib/pdf-job-content.mjs';
+import { removeItalianContactNames } from './lib/public-employer-source.mjs';
 import { getCompanyDefaults } from './lib/crawler-location-config.mjs';
 import { dropFabricatedDescriptions } from './lib/drop-fabricated-description.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
@@ -857,7 +858,7 @@ export async function fetchMendrisioJobs({
  * ufficiale disponibile in PDF."); the deadline stays in `validThrough`.
  */
 function buildDescription(parsed, pdfText = '') {
-  return buildPdfBackedDescription({ pdfText, fallbackText: parsed.descriptionText || '' });
+  return removeItalianContactNames(buildPdfBackedDescription({ pdfText, fallbackText: parsed.descriptionText || '' }));
 }
 
 /** Fragments only the crawler's former intro and footer wrote. */
