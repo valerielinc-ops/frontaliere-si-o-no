@@ -2,7 +2,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { allEndedEvents } from './lib/events-retention.mjs';
 import {
   applyDescriptionRewrite,
@@ -364,8 +364,7 @@ async function main(argv = process.argv.slice(2)) {
   });
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) {
+if (isInvokedDirectly(import.meta.url)) {
   try {
     await main();
   } catch {

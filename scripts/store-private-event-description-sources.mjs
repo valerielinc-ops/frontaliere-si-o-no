@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { mergePrivateEventDescriptionBacklog } from './merge-private-event-description-backlog.mjs';
 import {
   EVENT_DESCRIPTION_BACKLOG_OBJECT,
@@ -30,8 +30,7 @@ async function main() {
   });
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) {
+if (isInvokedDirectly(import.meta.url)) {
   try {
     await main();
   } catch {
