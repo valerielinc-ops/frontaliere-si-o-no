@@ -27,6 +27,8 @@ import { AUTHGATE_HEADLINE_EXPERIMENT_ID, useAuthGateHeadlineVariant } from '@/s
 import { reportCaughtError } from '@/services/errorReporter';
 import { upsertUnifiedEmailSubscriber } from '@/services/newsletterSubscribers';
 import { currentJobGateAssignment, recordJobGateExposure, shouldBypassJobGateExperiment, useJobGateExperiment } from '@/hooks/useJobGateExperiment';
+import { useLinkedInReturnRecovery } from '@/hooks/useLinkedInReturnRecovery';
+import { LinkedInReturnEmailHint } from '@/components/community/LinkedInReturnEmailHint';
 import { getJobGateSubscriberVariant, JOBGATE_EXPERIMENT_ID } from '@/services/jobGateExperiment';
 import { jobGateSkin } from '@/components/community/jobGateSkin';
 import EmailConsentCheckbox from '@/components/shared/EmailConsentCheckbox';
@@ -101,6 +103,8 @@ interface JobOrphanViewProps {
  onBack?: () => void;
  /** When true the user is already authenticated — hide the sign-in block. */
  hasAccess?: boolean;
+ /** Auth state is still resolving, for example while an OAuth callback is active. */
+ authLoading?: boolean;
  totalActiveJobs?: number;
  /** Active jobs, for the list of a URL without a page of its own. */
  activeJobs?: readonly OpenJob[];
@@ -304,7 +308,7 @@ export function extractActiveJobLinks(html: string): ActiveJobLink[] {
  return links;
 }
 
-export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, totalActiveJobs, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob }: JobOrphanViewProps) {
+export default function JobOrphanView({ slug, canton, findActiveJob, onBack, hasAccess: hasAccessProp, authLoading = false, totalActiveJobs, activeJobs = NO_ACTIVE_JOBS, onNavigateToJob }: JobOrphanViewProps) {
  const [locale] = useLocale();
  const jobLinkRef = useNavExperiment();
   const { headline: gateHeadline, variant: headlineVariant } = useAuthGateHeadlineVariant(locale, t('jobBoard.gate.title'));
@@ -325,6 +329,13 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  // Hide login block if user is already authenticated (prop) or has email access (localStorage)
  const isCrawlerVisitor = isCrawlerVisitorAgent(navigator.userAgent || '');
  const alreadySignedIn = isCrawlerVisitor || hasAccessProp || !!readBestEffortLocalStorage(JOB_EMAIL_ACCESS_KEY);
+ const linkedinReturnFailed = useLinkedInReturnRecovery({
+  linkedInBusy,
+  emailBusy,
+  authLoading,
+  hasAccess: alreadySignedIn,
+  clearLinkedInBusy: () => setLinkedInBusy(false),
+ });
   const jobGate = useJobGateExperiment(shouldBypassJobGateExperiment() || alreadySignedIn);
   const gateVariant = jobGate.enrolled ? jobGate.arm : headlineVariant;
   const gateExperimentId = jobGate.enrolled ? JOBGATE_EXPERIMENT_ID : AUTHGATE_HEADLINE_EXPERIMENT_ID;
@@ -953,6 +964,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  <div className={gateSkin.divider} />
  </summary>
  <form onSubmit={handleEmailSubmit} className="mt-3 space-y-2">
+ <LinkedInReturnEmailHint visible={linkedinReturnFailed} />
  <EmailInput
  value={emailInput}
  onChange={setEmailInput}

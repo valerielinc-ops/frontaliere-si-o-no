@@ -24,6 +24,8 @@ import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLin
 import { reportCaughtError } from '@/services/errorReporter';
 import { upsertNewsletterSubscriber } from '@/services/newsletterSubscribers';
 import { currentJobGateAssignment, recordJobGateExposure, shouldBypassJobGateExperiment, useJobGateExperiment } from '@/hooks/useJobGateExperiment';
+import { useLinkedInReturnRecovery } from '@/hooks/useLinkedInReturnRecovery';
+import { LinkedInReturnEmailHint } from '@/components/community/LinkedInReturnEmailHint';
 import { getJobGateSubscriberVariant, JOBGATE_EXPERIMENT_ID } from '@/services/jobGateExperiment';
 import { jobGateSkin } from '@/components/community/jobGateSkin';
 import { AUTHGATE_HEADLINE_EXPERIMENT_ID } from '@/services/authGateExperiment';
@@ -80,6 +82,8 @@ interface JobBridgeViewProps {
  onBack?: () => void;
  /** When true the user is already authenticated — hide the sign-in block. */
  hasAccess?: boolean;
+ /** Auth state is still resolving, for example while an OAuth callback is active. */
+ authLoading?: boolean;
 }
 
 // Canonical TI legacy section table — imported, never re-declared (issue #7491).
@@ -155,7 +159,7 @@ const EMAIL_CTA_COPY: Record<string, string> = {
 const JOB_EMAIL_ACCESS_KEY = 'ft_job_email';
 const COUNTDOWN_SECONDS = 3;
 
-export default function JobBridgeView({ targetSlug, jobData, relatedJobs = [], onBack, hasAccess: hasAccessProp }: JobBridgeViewProps) {
+export default function JobBridgeView({ targetSlug, jobData, relatedJobs = [], onBack, hasAccess: hasAccessProp, authLoading = false }: JobBridgeViewProps) {
  const [locale] = useLocale();
  const googleButtonRef = useRef<HTMLDivElement>(null);
  const [googleButtonReady, setGoogleButtonReady] = useState(false);
@@ -168,6 +172,13 @@ export default function JobBridgeView({ targetSlug, jobData, relatedJobs = [], o
 
  // Hide login block if user is already authenticated (prop) or has email access (localStorage)
  const alreadySignedIn = isCrawlerVisitorAgent(navigator.userAgent || '') || hasAccessProp || !!readBestEffortLocalStorage(JOB_EMAIL_ACCESS_KEY);
+ const linkedinReturnFailed = useLinkedInReturnRecovery({
+  linkedInBusy,
+  emailBusy,
+  authLoading,
+  hasAccess: alreadySignedIn,
+  clearLinkedInBusy: () => setLinkedInBusy(false),
+ });
  const jobGate = useJobGateExperiment(shouldBypassJobGateExperiment() || alreadySignedIn);
  const gateVariant = jobGate.enrolled ? jobGate.arm : 'control';
  const gateExperimentId = jobGate.enrolled ? JOBGATE_EXPERIMENT_ID : AUTHGATE_HEADLINE_EXPERIMENT_ID;
@@ -559,6 +570,7 @@ export default function JobBridgeView({ targetSlug, jobData, relatedJobs = [], o
  <div className={gateSkin.divider} />
  </div>
  <form onSubmit={handleEmailSubmit} className="space-y-2">
+ <LinkedInReturnEmailHint visible={linkedinReturnFailed} />
  <EmailInput
  value={emailInput}
  onChange={setEmailInput}

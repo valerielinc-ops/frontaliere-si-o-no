@@ -36,6 +36,8 @@ import {
 } from '@/services/jobBoardInventory';
 import React, { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, Suspense } from 'react';
 import { useSyncExternalStore } from 'react';
+import { useLinkedInReturnRecovery } from '@/hooks/useLinkedInReturnRecovery';
+import { LinkedInReturnEmailHint } from '@/components/community/LinkedInReturnEmailHint';
 import { lazyRetry } from '@/services/lazyRetry';
 import { resilientImport } from '@/services/resilientImport';
 import { cdnDataUrl } from '@/services/cdnDataBase';
@@ -4271,6 +4273,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
  );
  const authResolved = !authLoading;
  const hasAccess = isLoggedIn || emailAccessGranted || isCrawlerVisitor;
+ const linkedinReturnFailed = useLinkedInReturnRecovery({
+  linkedInBusy: authBusy === 'linkedin',
+  emailBusy: authBusy === 'email',
+  authLoading,
+  hasAccess,
+  clearLinkedInBusy: () => setAuthBusy((current) => (current === 'linkedin' ? null : current)),
+ });
 
  // A save tapped on the GATE, then unlocked by the email-capture form instead
  // of by signing in. `emailAccessGranted` grants access with NO Firebase uid,
@@ -11033,6 +11042,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  onSubmit={(e) => { e.preventDefault(); void handleEmailAccess(); }}
  className="space-y-2"
  >
+ <LinkedInReturnEmailHint visible={linkedinReturnFailed} />
  <EmailInput
  value={emailInput}
  onChange={setEmailInput}
@@ -11125,6 +11135,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  relatedJobs={[]}
  onBack={backToList}
  hasAccess={hasAccess}
+ authLoading={authLoading}
  />
  );
  }
@@ -12068,6 +12079,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  relatedJobs={fullLoadPending ? [] : relatedJobsForNotFound}
  onBack={backToList}
  hasAccess={hasAccess}
+ authLoading={authLoading}
  totalActiveJobs={jobs.length}
  onNavigateToCompany={(slug, canton) => { onJobRouteChange?.(slug, canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
  activeJobs={sortedJobs}
@@ -12086,6 +12098,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }}
  onBack={backToList}
  hasAccess={hasAccess}
+ authLoading={authLoading}
  totalActiveJobs={jobs.length}
  activeJobs={sortedJobs}
  onNavigateToJob={(slug, canton) => { onJobRouteChange?.(slug, canton || getJobMetaForSlug(slug)?.canton); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
@@ -12186,6 +12199,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }}
  className="mt-3 space-y-2"
  >
+ <LinkedInReturnEmailHint visible={linkedinReturnFailed} />
  <EmailInput
  value={emailInput}
  onChange={setEmailInput}
