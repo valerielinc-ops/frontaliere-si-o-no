@@ -980,7 +980,7 @@ const CARE_CLUSTER_DEFS: Record<JobCareClusterKey, {
  },
 };
 
-const HEALTHCARE_TITLE_ROLE_REGEX = /\b(nurse|infermier\w*|midwife|ostetric\w*|caregiver|oss\b|operatore socio\w*|operatrice socio\w*|socioassist\w*|assistente di cura|assistente di studio medico|medical assistant|assistant medical|dietist\w*|therap\w*|physio\w*|ergoterap\w*|educator\w*|educatric\w*|educatori|educatore|educatori|socioeduc\w*|social care|geriatri\w*|spitex|medic\w*|sanitar\w*)\b/i;
+const HEALTHCARE_TITLE_ROLE_REGEX = /\b(nurse|nursing|infermier\w*|infirmi[eè]r\w*|pflegefach\w*|pflegepersonal|pfleger\w*|krankenpfleg\w*|krankenschw\w*|midwife|ostetric\w*|caregiver|healthcare assistant|oss\b|operatore socio\w*|operatrice socio\w*|socioassist\w*|assistente di cura|assistente di studio medico|medical assistant|assistant medical|dietist\w*|therap\w*|physio\w*|ergoterap\w*|educator\w*|educatric\w*|educatori|educatore|socioeduc\w*|social care|geriatri\w*|spitex|medic\w*|sanitar\w*)\b/i;
 const LOCATION_COPY: Record<JobLandingLocale, {
  heading: (location: string) => string;
  title: (location: string) => string;
@@ -1232,12 +1232,10 @@ const JOB_SECTOR_DEFS: Record<JobLandingSectorKey, {
  label: { it: 'Sanita', en: 'Health', de: 'Gesundheit', fr: 'Sante' },
  matcher: (job) => {
  const titleText = normalizeSpace(`${job.title || ''}`);
- const contextText = normalizeSpace(`${job.title || ''} ${job.description || ''}`);
- // Same bare-"oss" collision fixed in CARE_CLUSTER_DEFS.oss above (e.g.
- // SAP's "OSS notes" support jargon) — keep it title-only here too.
- if (normalizeSpace(job.category || '').toLowerCase() === 'health') return true;
- if (/\boss\b/i.test(titleText)) return true;
- return /\b(nurse|infermier|caregiver|socioassist|health|clinic|clinica|hospital|ospedal|spitex)\b/i.test(contextText);
+  // Category labels can be broad, and descriptions can mention unrelated
+  // care terms. Require both health metadata and a profession in the title.
+  return normalizeSpace(job.category || '').toLowerCase() === 'health'
+   && HEALTHCARE_TITLE_ROLE_REGEX.test(titleText);
  },
  },
  finance: {

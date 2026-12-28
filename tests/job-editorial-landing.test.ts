@@ -320,6 +320,54 @@ describe('jobEditorialLanding', () => {
     }
   });
 
+  it('requires health category and a healthcare role in the title', () => {
+    const expectedTitles = [
+      'Infermiere di reparto',
+      'Registered Nurse',
+      'Pflegefachfrau EFZ',
+      'Infirmière diplômée',
+      'Assistente di studio medico',
+    ];
+    const unrelatedTitles = [
+      'Giardiniere',
+      'Professore di marketing',
+      'Idraulico',
+      'Consulente assicurativo',
+      'Ingegnere qualità',
+    ];
+    const jobs = [
+      ...expectedTitles.map((title, index) => job({
+        slug: `health-role-${index}`,
+        title,
+        category: 'health',
+        location: 'Chiasso',
+        postedDate: '2026-03-09',
+      })),
+      ...unrelatedTitles.map((title, index) => job({
+        slug: `health-unrelated-${index}`,
+        title,
+        category: 'health',
+        location: 'Chiasso',
+        postedDate: '2026-03-09',
+      })),
+      job({ slug: 'nurse-wrong-category', title: 'Registered Nurse', category: 'finance', location: 'Chiasso' }),
+    ];
+    const model = buildJobLocationSectorLandingModel({
+      jobs,
+      locale: 'it',
+      location: 'Chiasso',
+      sectorKey: 'health',
+      now: '2026-03-09T10:00:00.000+01:00',
+      localizedSlug: (item) => String(item.slug),
+      baseUrl: 'https://frontaliereticino.ch',
+      sectionSlug: 'cerca-lavoro-ticino',
+      localePrefix: '',
+    });
+
+    expect(model.totalJobs).toBe(expectedTitles.length);
+    expect(new Set(model.feed.jobs.map((item) => item.title))).toEqual(new Set(expectedTitles));
+  });
+
   it('builds an official gazette landing from indexed canton competitions', () => {
     const jobs = [
       job({
@@ -734,9 +782,9 @@ describe('jobEditorialLanding', () => {
 
   it('builds a sector-region landing model', () => {
     const healthJobs = [
-      job({ id: 'h1', category: 'health', location: 'Lugano' }),
-      job({ id: 'h2', category: 'health', location: 'Bellinzona' }),
-      job({ id: 'f1', category: 'finance', location: 'Lugano' }),
+      job({ id: 'h1', title: 'Infermiere di reparto', category: 'health', location: 'Lugano' }),
+      job({ id: 'h2', title: 'Assistente di studio medico', category: 'health', location: 'Bellinzona' }),
+      job({ id: 'f1', title: 'Contabile', category: 'finance', location: 'Lugano' }),
     ];
     const model = buildJobSectorRegionLandingModel({
       jobs: healthJobs,
