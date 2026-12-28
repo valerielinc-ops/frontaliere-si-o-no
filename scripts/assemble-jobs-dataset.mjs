@@ -126,6 +126,7 @@ import { loadSourceHostOwnership, dropForeignOwnedVacancies } from './lib/crawle
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
 import { createPostingProof, holdsEveryRoute, mergeGhostRoutes, postingMetadataKey } from './lib/ghost-route-transfer.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from './lib/published-slug-stability.mjs';
+import { validateJyskRequisitionHandoffs } from './lib/jysk-requisition-reconciliation.mjs';
 import { sameStableIdAndExactOwnPostingUrl } from './lib/single-posting-identity.mjs';
 import { detailDropSummaryFields } from './lib/crawler-detail-drop.mjs';
 import { stampCodeCommit } from './lib/checkout-code-commit.mjs';
@@ -2998,9 +2999,13 @@ export function isNearDuplicateLocalizedTitle(candidate, source) {
  *   evidence for every removed job when accepting a source-verified shrink or
  *   a deliberate thin-source quarantine. Internal callers only; unproven
  *   removals remain blocked by the byte guard.
+ * @param {boolean} [options.forbidRetirement] - Partial detail runs may upsert
+ *   only while every prior posting keeps its exact identity.
  * @param {boolean} [options.divertSpontaneous] - Default true: titles of a
  *   spontaneous application leave the vacancies for the channel data. Pass
  *   `false` only for a source that is not a crawl (the paid publisher ads).
+ * @param {object[]} [options.jyskRequisitionHandoffs] - JYSK-only exact requisition handoffs
+ *   whose route coverage is rechecked on the final writer payload.
  * @param {boolean} [options.skipRetiredArchive] - Internal: the verified
  *   wrapper already archived ALL the measured removals at its evidence
  *   boundary; prevents the retry write from duplicating that archive call.
@@ -3804,6 +3809,18 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     console.warn(`  🧩 placeholder artifacts repaired: ${artifacts.fields} text field(s), ${artifacts.slugs} slug(s) (${crawlerKey})`);
   }
 
+  if (options.forbidRetirement === true) {
+    if (!priorJobs && fs.existsSync(slicePath)) {
+      throw new Error(`[partial-detail] ${crawlerKey}: the existing slice cannot be verified`);
+    }
+    const exactRow = (job) => JSON.stringify([job.id ?? '', job.url ?? '', job.referenceNumber ?? '']);
+    const finalGroups = Map.groupBy(finalJobs, exactRow);
+    const priorGroups = Map.groupBy(priorJobs || [], exactRow);
+    if ([...priorGroups].some(([key, jobs]) => (finalGroups.get(key)?.length || 0) < jobs.length)) {
+      throw new Error(`[partial-detail] ${crawlerKey}: refusing a slice that would remove or rekey an existing posting`);
+    }
+  }
+
   // Every ordinary removal crosses this write boundary, including the many
   // bespoke runners that do not use crawler-template's diff/archive step.
   // Archive the exact prior records before replacing the active slice. The
@@ -3811,7 +3828,7 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // callers may reach the same boundary without duplicating records. Missing
   // title evidence is not repaired with a guessed label: the active write is
   // refused and the previously served row stays on disk.
-  const removedJobs = Array.isArray(existingSlice?.jobs)
+  const removedJobs = options.forbidRetirement !== true && Array.isArray(existingSlice?.jobs)
     ? removedJobsForArchive(existingSlice.jobs, mergedJobs)
     : [];
   assertRemovedJobsArchivable(removedJobs, crawlerKey);
@@ -3821,17 +3838,32 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   const writerHousekeepingProof = typeof options.projectArchiveRow === 'function'
     ? options.housekeepingProof
     : mergeHousekeepingProofs(options.housekeepingProof, spontaneousProofFor(removedJobs));
-  // Removals the caller archives itself (housekeeping proof). Only those: every
-  // other row this write retires is still archived here.
-  const callerArchivedKeys = new Set((options.callerArchivedJobs || []).map(shrinkJobKey));
+  // The caller already archived these exact rows. Other exemptions must prove
+  // that the posting and all of its routes remain live under a verified owner.
+  const archiveExemptKeys = new Set((options.callerArchivedJobs || []).map(shrinkJobKey));
+  if (options.jyskRequisitionHandoffs?.length) {
+    if (crawlerKey !== 'jysk') throw new TypeError('Exact JYSK requisition handoffs require the JYSK writer');
+    const baseline = [...(priorJobs || [])];
+    const baselineKeys = new Set(baseline.map(shrinkJobKey));
+    // A newly found alternate URL may exist only in the current disk seed.
+    baseline.push(...(existingSlice?.jobs || []).filter((job) => !baselineKeys.has(shrinkJobKey(job))));
+    const exemptions = validateJyskRequisitionHandoffs({
+      coalesced: options.jyskRequisitionHandoffs,
+      priorJobs: baseline,
+      finalJobs,
+      archivedJobs: readExpiredSliceRows(crawlerKey, { dir: EXPIRED_SLICES_DIR }),
+    });
+    for (const job of exemptions) archiveExemptKeys.add(shrinkJobKey(job));
+  }
   // `finalJobs` is the payload written below, so a route carried onto an active
   // twin of a removed row (same posting, new slug) is persisted with it.
   const projectArchiveRow = options.projectArchiveRow;
   const projectedArchive = typeof projectArchiveRow === 'function';
-  const archived = options.skipRetiredArchive || projectedArchive
+  const skipArchive = options.skipRetiredArchive || projectedArchive || options.forbidRetirement === true;
+  const archived = skipArchive
     ? 0
     : archiveRemovedJobsToSlice(
-      removedJobs.filter((job) => !callerArchivedKeys.has(shrinkJobKey(job))),
+      removedJobs.filter((job) => !archiveExemptKeys.has(shrinkJobKey(job))),
       crawlerKey,
       { liveJobs: finalJobs, retainedLive: [] },
     );
@@ -3940,9 +3972,9 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // (2026-11-10, d2f9db568bf6) dropped postings with GSC clicks that never
   // reached data/jobs/expired/by-crawler. The archive merges by slug, so the
   // callers that already archived see an idempotent write.
-  if (!options.skipRetiredArchive && !projectedArchive) {
+  if (!skipArchive) {
     archiveRetiredSliceRows(
-      crawlerKey, priorJobs, currentEntry.slice.jobs, ownershipHandedOver, callerArchivedKeys,
+      crawlerKey, priorJobs, currentEntry.slice.jobs, ownershipHandedOver, archiveExemptKeys,
     );
   }
   // Spontaneous applications the crawler dropped from the vacancies go to their

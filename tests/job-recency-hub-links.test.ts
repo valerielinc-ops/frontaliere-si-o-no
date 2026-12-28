@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  JOB_RECENCY_LANDING_SLUGS,
   RECENCY_HUB_MAX_LINKED_JOBS,
   buildJobRecencyLandingModel,
   type JobRecencyVariant,
@@ -11,7 +12,10 @@ import {
   jobRecencyPagesPlugin,
   renderRecencyCompactListHtml,
 } from '../build-plugins/jobRecencyPagesPlugin';
-import { setActiveJobSitemapLocs } from '../build-plugins/shared/buildSignals';
+import {
+  setActiveJobSitemapLocs,
+  setJobSitemapAllowlist,
+} from '../build-plugins/shared/buildSignals';
 import { reset as resetWriteRegistry } from '../build-plugins/sharedWriteRegistry';
 import {
   RECENCY_HUB_LINK_LABEL,
@@ -126,6 +130,42 @@ describe('recency hub model: every admitted job of the window is linked', () => 
     const model = buildJobRecencyLandingModel(modelOptions([observed, job('riportato', 2)], 'it', { maxJobs: 1, maxLinkedJobs: 5 }));
     expect(model.totalJobs).toBe(1);
     expect(model.jobs[0].slug).toBe('riportato');
+  });
+});
+
+describe('optional fresh-language metadata on compact rows', () => {
+  it('fills all three compact lists and leaves the default row shape unchanged', () => {
+    const jobs = [
+      job('main-row', 1, { id: 'main-row' }),
+      job('other-canton-row', 2, { id: 'other-canton-row', canton: 'ZH', location: 'Zurigo' }),
+      observed('added-row', 1, { id: 'added-row' }),
+    ];
+    const extra = {
+      maxJobs: 0,
+      maxLinkedJobs: 10,
+      maxAddedJobs: 10,
+      scopeCanton: 'TI',
+      maxOtherCantonJobs: 10,
+      isLinkable: () => true,
+      altHrefsFor: (candidate: Record<string, unknown>) => [{
+        locale: 'fr' as const,
+        href: `${BASE}/fr/${SECTION.fr}/${String(candidate.slug)}/`,
+      }],
+      isNofollow: () => true,
+    };
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', extra));
+    const expectedAlt = (slug: string) => [{ locale: 'fr', href: `${BASE}/fr/${SECTION.fr}/${slug}/` }];
+
+    expect(model.moreJobs[0]).toMatchObject({ alt: expectedAlt('main-row'), nofollow: true });
+    expect(model.addedJobs[0]).toMatchObject({ alt: expectedAlt('added-row'), nofollow: true });
+    expect(model.otherCantonJobs[0]).toMatchObject({ alt: expectedAlt('other-canton-row'), nofollow: true });
+
+    const defaults = buildJobRecencyLandingModel(modelOptions([job('default-row', 1)], 'it', {
+      maxJobs: 0,
+      maxLinkedJobs: 1,
+    }));
+    expect(defaults.moreJobs[0]).not.toHaveProperty('alt');
+    expect(defaults.moreJobs[0]).not.toHaveProperty('nofollow');
   });
 });
 
@@ -258,13 +298,33 @@ describe('compact list markup', () => {
     expect(html).not.toContain(BASE);
     expect(html).toContain('Cuoco &amp; pizzaiolo');
     expect(html).toContain('Rossi &quot;SA&quot;');
-    expect(html.match(/min-height:44px/g)).toHaveLength(1);
+    expect(html).toContain('min-height:44px');
     expect(html.match(/<style>/g)).toHaveLength(1);
     expect(html.match(/<li><a /g)).toHaveLength(2);
     expect(html).toContain('content-visibility:auto;contain-intrinsic-size:auto 62px');
+    expect(html).toContain('.fjr-language-links>a{');
     expect(html).toContain('<ul class="fjr">');
     expect(html).toContain('<h2');
     expect((html.match(/<a /g) || []).length).toBe(2);
+  });
+
+  it('renders localized row links with canonical paths and labels, and nofollows the posting link', () => {
+    const html = renderRecencyCompactListHtml([{
+      ...rows[0],
+      nofollow: true,
+      alt: [
+        { locale: 'fr', href: `${BASE}/fr/${SECTION.fr}/cuistot/` },
+        { locale: 'de', href: `${BASE}/de/${SECTION.de}/koch/` },
+      ],
+    }], 'Tous les postes');
+
+    expect(html).toContain('href="/cerca-lavoro-ticino/cuoco/" rel="nofollow"');
+    expect(html).toContain('href="/fr/trouver-emploi-tessin/cuistot/" hreflang="fr"');
+    expect(html).toContain('aria-label="Français: Cuoco &amp; pizzaiolo"');
+    expect(html).toContain('>FR</a>');
+    expect(html).toContain('href="/de/jobs-im-tessin/koch/" hreflang="de"');
+    expect(html).toContain('>DE</a>');
+    expect(html).toContain('data-has-language-links');
   });
 
   it('is empty when there is nothing beyond the cards', () => {
@@ -316,43 +376,116 @@ describe('links from the Ticino hub and the canton hubs to the recency hub', () 
 });
 
 describe('static rendering of the recency hubs', () => {
-  let root: string;
+  let fixture: ReturnType<typeof createFixture>;
+  let cleanupFixture: (() => void) | undefined;
 
-  beforeEach(() => {
-    root = fs.mkdtempSync(path.join(os.tmpdir(), 'recency-hub-links-'));
+  function createFixture() {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'recency-hub-links-'));
+    cleanupFixture = () => fs.rmSync(root, { recursive: true, force: true });
     fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
     fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    return {
+      root,
+      writeJobs(jobs: unknown[]) {
+        fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify(jobs));
+      },
+    };
+  }
+
+  beforeEach(() => {
+    fixture = createFixture();
     resetWriteRegistry();
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     vi.stubEnv('FAST_BUILD', '');
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '0');
   });
 
   afterEach(() => {
     setActiveJobSitemapLocs(null);
+    setJobSitemapAllowlist(null);
     resetWriteRegistry();
     vi.restoreAllMocks();
     vi.unstubAllEnvs();
-    fs.rmSync(root, { recursive: true, force: true });
+    const cleanup = cleanupFixture;
+    cleanupFixture = undefined;
+    cleanup?.();
   });
 
   const read = (locale: (typeof LOCALES)[number], variantSlug: string) =>
-    fs.readFileSync(path.join(root, 'dist', `${PREFIX[locale]}/${SECTION[locale]}/${variantSlug}/index.html`.replace(/^\//, '')), 'utf8');
+    fs.readFileSync(path.join(fixture.root, 'dist', `${PREFIX[locale]}/${SECTION[locale]}/${variantSlug}/index.html`.replace(/^\//, '')), 'utf8');
 
   const anchors = (html: string, prefix: string) =>
     [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((h) => h.startsWith(prefix));
+
+  const localizedJobHref = (candidate: Record<string, unknown>, locale: (typeof LOCALES)[number]) => {
+    const slugByLocale = candidate.slugByLocale as Record<string, unknown> | undefined;
+    const localizedSlug = typeof slugByLocale?.[locale] === 'string' ? slugByLocale[locale] : candidate.slug;
+    return `${BASE}${PREFIX[locale]}/${SECTION[locale]}/${String(localizedSlug)}/`;
+  };
+
+  const freshCohortJobs = () => [
+    ...Array.from({ length: 32 }, (_, index) => job(`riempitivo-${index}`, index + 1, { id: `riempitivo-${index}` })),
+    job('fresh-in-group', 70, {
+      id: 'job-1',
+      slugByLocale: { it: 'fresh-in-group', en: 'fresh-role', de: 'frische-stelle', fr: 'offre-fraiche' },
+    }),
+    job('fresh-holdout', 71, {
+      id: 'svar-spitalverbund-ar-07411f3f4838',
+      slugByLocale: { it: 'fresh-holdout', en: 'holdout-role', de: 'holdout-stelle', fr: 'offre-holdout' },
+    }),
+  ];
+
+  const compactSection = (html: string, marker: string) => {
+    const markerAt = html.indexOf(marker);
+    if (markerAt < 0) return '';
+    const start = html.lastIndexOf('<section', markerAt);
+    const end = html.indexOf('</section>', markerAt);
+    return start < 0 || end < 0 ? '' : html.slice(start, end + '</section>'.length);
+  };
+
+  const compactRowForSlug = (section: string, slug: string) =>
+    [...section.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g)]
+      .map((match) => match[0])
+      .find((row) => row.includes(`/${slug}/`)) ?? '';
+
+  it('links each hub title to the other three locale variants', async () => {
+    fixture.writeJobs([]);
+    setActiveJobSitemapLocs(null);
+    setJobSitemapAllowlist(null);
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+
+    const languageNames = { it: 'Italiano', en: 'English', de: 'Deutsch', fr: 'Français' } as const;
+    for (const locale of LOCALES) {
+      for (const variant of ['last-3-days', 'since-yesterday'] as const) {
+        const html = read(locale, JOB_RECENCY_LANDING_SLUGS[variant][locale]);
+        const nav = /<nav data-recency-locale-links[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
+        expect(nav, `${variant} ${locale}`).not.toBe('');
+        expect(nav.match(/<a data-recency-locale-link\b/g) ?? [], `${variant} ${locale}`).toHaveLength(3);
+        expect(html.indexOf('<h1')).toBeLessThan(html.indexOf('data-recency-locale-links'));
+        for (const otherLocale of LOCALES.filter((candidate) => candidate !== locale)) {
+          const href = variant === 'last-3-days'
+            ? recencyHubPath(otherLocale)
+            : `${PREFIX[otherLocale]}/${SECTION[otherLocale]}/${JOB_RECENCY_LANDING_SLUGS[variant][otherLocale]}/`;
+          expect(nav, `${variant} ${locale} -> ${otherLocale}`).toContain(`href="${href}" hreflang="${otherLocale}"`);
+          expect(nav, `${variant} ${locale} -> ${otherLocale}`).toContain(`>${languageNames[otherLocale]}</a>`);
+        }
+        expect(nav).not.toContain(`hreflang="${locale}"`);
+      }
+    }
+  });
 
   it.each(LOCALES)('%s: the hub HTML links every admitted window job and none of the others', async (locale) => {
     // 40 admitted jobs inside the window (more than the 30 rich cards), one
     // not admitted (noindex), one outside the window.
     const admitted = Array.from({ length: 40 }, (_, i) => job(`attivo-${i}`, i + 1));
     const jobs = [...admitted, job('non-indicizzabile', 0.5), job('scaduto-da-giorni', 200)];
-    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify(jobs));
+    fixture.writeJobs(jobs);
     setActiveJobSitemapLocs(new Set(admitted.map((j) => `${BASE}${PREFIX[locale]}/${SECTION[locale]}/${j.slug}/`)));
     // The registry holds only this locale's URLs: the other three hubs of the
     // run are empty-state pages, and only this locale's hub is asserted.
 
-    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
 
     const html = read(locale, locale === 'it' ? 'ultimi-3-giorni' : { en: 'last-3-days', de: 'letzte-3-tage', fr: 'derniers-3-jours' }[locale]);
     const jobLinks = anchors(html, `${PREFIX[locale]}/${SECTION[locale]}/`).filter((h) => /\/attivo-|non-indicizzabile|scaduto/.test(h));
@@ -365,6 +498,95 @@ describe('static rendering of the recency hubs', () => {
     for (const href of unique) expect(href.endsWith('/'), href).toBe(true);
     // Newest first: the freshest posting comes before the oldest one.
     expect(html.indexOf('/attivo-0/')).toBeLessThan(html.indexOf('/attivo-39/'));
+  });
+
+  it.each(['0', '80', '100'] as const)('%s percent renders the correct fresh cohort and nofollow behavior', async (percent) => {
+    const jobs = freshCohortJobs();
+    const [fresh, holdout] = jobs.slice(-2);
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', percent);
+    fixture.writeJobs(jobs);
+    setActiveJobSitemapLocs(new Set(jobs.flatMap((candidate) => LOCALES.map((locale) => localizedJobHref(candidate, locale)))));
+    setJobSitemapAllowlist(new Set([fresh, holdout].flatMap((candidate) =>
+      (['fr', 'de', 'en'] as const).map((locale) => localizedJobHref(candidate, locale)),
+    )));
+
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+
+    const itHtml = read('it', 'ultimi-3-giorni');
+    const itSection = compactSection(itHtml, 'data-recency-all-jobs');
+    const freshRow = compactRowForSlug(itSection, 'fresh-in-group');
+    const holdoutRow = compactRowForSlug(itSection, 'fresh-holdout');
+    expect(freshRow).not.toBe('');
+    expect(holdoutRow).not.toBe('');
+    expect(freshRow.match(/hreflang="(?:fr|de|en)"/g) ?? []).toHaveLength(percent === '0' ? 0 : 3);
+    expect(holdoutRow.match(/hreflang="(?:fr|de|en)"/g) ?? []).toHaveLength(percent === '100' ? 3 : 0);
+
+    const frHtml = read('fr', 'derniers-3-jours');
+    const frSection = compactSection(frHtml, 'data-recency-all-jobs');
+    const frHoldoutRow = compactRowForSlug(frSection, 'offre-holdout');
+    expect(frHoldoutRow).not.toBe('');
+    expect(frHoldoutRow.includes('rel="nofollow"')).toBe(percent === '80');
+  });
+
+  it('uses the full locale allowlist when the active build registry only contains Italian', async () => {
+    const jobs = freshCohortJobs();
+    const [fresh] = jobs.slice(-2);
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '80');
+    fixture.writeJobs(jobs);
+    setActiveJobSitemapLocs(new Set(jobs.map((candidate) => localizedJobHref(candidate, 'it'))));
+    setJobSitemapAllowlist(new Set([
+      localizedJobHref(fresh, 'fr'),
+      localizedJobHref(fresh, 'de'),
+    ]));
+
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+
+    const html = read('it', 'ultimi-3-giorni');
+    const section = compactSection(html, 'data-recency-all-jobs');
+    const row = compactRowForSlug(section, 'fresh-in-group');
+    expect(row).toContain('hreflang="fr"');
+    expect(row).toContain('hreflang="de"');
+    expect(row).not.toContain('hreflang="en"');
+  });
+
+  it('fails closed for fresh-language links while the full sitemap allowlist is null', async () => {
+    const jobs = freshCohortJobs();
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '80');
+    fixture.writeJobs(jobs);
+    setActiveJobSitemapLocs(new Set(jobs.map((candidate) => localizedJobHref(candidate, 'it'))));
+    setJobSitemapAllowlist(null);
+
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+
+    const html = read('it', 'ultimi-3-giorni');
+    const section = compactSection(html, 'data-recency-all-jobs');
+    const row = compactRowForSlug(section, 'fresh-in-group');
+    expect(row).not.toContain('data-recency-row-language-links');
+    expect(row).not.toContain('hreflang=');
+  });
+
+  it('caps 3000 synthetic jobs at 6000 language links without dropping any posting row', async () => {
+    const jobs = Array.from({ length: 3000 }, (_, index) =>
+      job(`cap-${index}`, (index % 70) + 1, { id: `job-${index}` }),
+    );
+    vi.stubEnv('JOB_FRESH_LINKS_PERCENT', '80');
+    fixture.writeJobs(jobs);
+    setActiveJobSitemapLocs(new Set(jobs.map((candidate) => localizedJobHref(candidate, 'it'))));
+    setJobSitemapAllowlist(new Set(jobs.flatMap((candidate) =>
+      (['fr', 'de', 'en'] as const).map((locale) => localizedJobHref(candidate, locale)),
+    )));
+
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+
+    const html = read('it', 'ultimi-3-giorni');
+    const section = compactSection(html, 'data-recency-all-jobs');
+    const compactRows = section.match(/<li\b/g) ?? [];
+    const languageLinks = section.match(/hreflang="(?:fr|de|en)"/g) ?? [];
+    const richCards = html.match(/class="jc-link"/g) ?? [];
+    expect(compactRows).toHaveLength(2970);
+    expect(languageLinks).toHaveLength(6000);
+    expect(richCards).toHaveLength(30);
+    expect(compactRows.length + richCards.length).toBe(3000);
   });
 
   it('derives title, counts, cards and ItemList from live stable-ID route owners', async () => {
@@ -426,11 +648,11 @@ describe('static rendering of the recency hubs', () => {
       legacyExpired,
       uniqueLive,
     ];
-    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify(candidates));
+    fixture.writeJobs(candidates);
     setActiveJobSitemapLocs(new Set(candidates.map((candidate) =>
       `${BASE}/cerca-lavoro-ticino/${candidate.slug}/`)));
 
-    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
 
     const html = read('it', 'ultimi-3-giorni');
     expect(/<title>([^<]*)<\/title>/.exec(html)?.[1]).toContain('5 nuove');
@@ -468,12 +690,12 @@ describe('static rendering of the recency hubs', () => {
   it.each(LOCALES)('%s: the hub renders a separate "added to the site" section, gated, deduplicated and kept out of JSON-LD', async (locale) => {
     const reported = Array.from({ length: 3 }, (_, i) => job(`riportato-${i}`, i + 1, { firstSeenAt: hoursAgo(i + 1) }));
     const seen = [observed('visto-ok', 2), observed('visto-noindex', 3), observed('visto-vecchio', 100)];
-    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([...reported, ...seen]));
+    fixture.writeJobs([...reported, ...seen]);
     setActiveJobSitemapLocs(new Set(
       [...reported, seen[0]].map((j) => `${BASE}${PREFIX[locale]}/${SECTION[locale]}/${j.slug}/`),
     ));
 
-    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
 
     const variantSlug = locale === 'it' ? 'ultimi-3-giorni' : { en: 'last-3-days', de: 'letzte-3-tage', fr: 'derniers-3-jours' }[locale];
     const html = read(locale, variantSlug);
@@ -494,9 +716,9 @@ describe('static rendering of the recency hubs', () => {
   });
 
   it('with no registry (no admission gate) no first-seen posting is linked from any hub', async () => {
-    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([job('uno', 1), observed('visto-senza-registro', 2)]));
+    fixture.writeJobs([job('uno', 1), observed('visto-senza-registro', 2)]);
     setActiveJobSitemapLocs(null);
-    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
     for (const locale of LOCALES) {
       const variantSlug = locale === 'it' ? 'ultimi-3-giorni' : { en: 'last-3-days', de: 'letzte-3-tage', fr: 'derniers-3-jours' }[locale];
       const html = read(locale, variantSlug);
@@ -513,21 +735,21 @@ describe('static rendering of the recency hubs', () => {
     const signals = await import('../build-plugins/shared/buildSignals');
     const registry = await import('../build-plugins/sharedWriteRegistry');
     registry.reset();
-    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([observed('visto-ok', 1), observed('visto-fuori-registro', 2)]));
+    fixture.writeJobs([observed('visto-ok', 1), observed('visto-fuori-registro', 2)]);
     // The registry lists the Italian URL of 'visto-ok' only.
     signals.setActiveJobSitemapLocs(new Set([`${BASE}/cerca-lavoro-ticino/visto-ok/`]));
     try {
-      await (fresh.jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+      await (fresh.jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
     } finally {
       signals.setActiveJobSitemapLocs(null);
       registry.reset();
     }
-    const itHub = fs.readFileSync(path.join(root, 'dist/cerca-lavoro-ticino/ultimi-3-giorni/index.html'), 'utf8');
+    const itHub = fs.readFileSync(path.join(fixture.root, 'dist/cerca-lavoro-ticino/ultimi-3-giorni/index.html'), 'utf8');
     expect(itHub).toContain('/cerca-lavoro-ticino/visto-ok/');
     expect(itHub).not.toContain('visto-fuori-registro');
     // Locales the shard does not render: whatever was written has no anchor for either href.
     for (const [locale, variantSlug] of [['en', 'last-3-days'], ['de', 'letzte-3-tage'], ['fr', 'derniers-3-jours']] as const) {
-      const file = path.join(root, 'dist', `${PREFIX[locale]}/${SECTION[locale]}/${variantSlug}/index.html`.replace(/^\//, ''));
+      const file = path.join(fixture.root, 'dist', `${PREFIX[locale]}/${SECTION[locale]}/${variantSlug}/index.html`.replace(/^\//, ''));
       if (!fs.existsSync(file)) continue;
       const html = fs.readFileSync(file, 'utf8');
       expect(html, locale).not.toContain('visto-fuori-registro');
@@ -536,16 +758,16 @@ describe('static rendering of the recency hubs', () => {
   });
 
   it('with no recently added posting the section is not emitted', async () => {
-    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([job('uno', 1)]));
+    fixture.writeJobs([job('uno', 1)]);
     setActiveJobSitemapLocs(null);
-    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
     expect(read('it', 'ultimi-3-giorni')).not.toContain('data-recency-added-jobs');
   });
 
   it('with no registry (FAST_BUILD / no jobs producer) the live route-owner window remains available', async () => {
-    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([job('uno', 1), job('due', 2)]));
+    fixture.writeJobs([job('uno', 1), job('due', 2)]);
     setActiveJobSitemapLocs(null);
-    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    await (jobRecencyPagesPlugin(fixture.root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
     const html = read('it', 'ultimi-3-giorni');
     expect(html).toContain('/cerca-lavoro-ticino/uno/');
     expect(html).toContain('/cerca-lavoro-ticino/due/');

@@ -45,6 +45,8 @@ import { stableTitleToken } from '../build-plugins/shared/titleSuffix';
 import { parsePath } from '../services/router';
 import { AD_SLOTS } from '../services/adsenseSlots';
 import { withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';
+import { buildMinimalRewriteDescriptions, isMinimalRewriteDescription } from '../scripts/lib/event-description-fallback.mjs';
+import { validateEventStructuredData } from '../scripts/lib/event-structured-data-validation.mjs';
 import { attachPlaceNames, retainPublishedPastEvents } from '../scripts/assemble-events-dataset.mjs';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventDetailNoindexTargetMarker.mjs';
@@ -273,7 +275,7 @@ describe('eventLd source attribution (#3125)', () => {
     expect(ld.performer).toEqual(withPeople.performer);
   });
 
-  it('omits Event markup when the source has no verified performer', () => {
+  it('keeps Event markup when the source has no verified performer', () => {
     const description = 'Il trio con la cantante albanese-svizzera Elina Duni, il chitarrista britannico Rob Luft e il flicornista svizzero Matthieu Michel è noto per il suo dialogo fluido tra jazz, folk e chanson. Incontra il Vision String Quartet di Berlino.';
     const sourceEvent = {
       ...EVENT,
@@ -284,7 +286,9 @@ describe('eventLd source attribution (#3125)', () => {
       venue: 'Teatro del Gatto',
       url: 'https://www.tio.ch/agenda/day/20260928/63833',
     };
-    expect(eventLd(sourceEvent as never, 'it')).toBeNull();
+    const sourceSchema = eventLd(sourceEvent as never, 'it') as Record<string, any>;
+    expect(sourceSchema['@type']).toBe('Event');
+    expect(sourceSchema.performer).toBeUndefined();
 
     const unknown = eventLd({
       ...EVENT,
@@ -292,8 +296,9 @@ describe('eventLd source attribution (#3125)', () => {
       category: 'Konzert',
       description: 'Ein toller Abend mit Musik.',
       performer: undefined,
-    } as never, 'it');
-    expect(unknown).toBeNull();
+    } as never, 'it') as Record<string, any>;
+    expect(unknown['@type']).toBe('Event');
+    expect(unknown.performer).toBeUndefined();
   });
 
   it('does not use the event page as an organizer homepage', () => {
@@ -396,12 +401,14 @@ describe('eventLd source attribution (#3125)', () => {
     expect(ld.organizer).toEqual({ '@type': 'Organization', name: 'Schweizer Skischule Fiesch', url: 'https://example.com/e' });
   });
 
-  it('omits Event markup when the venue is the only apparent performer', () => {
-    expect(eventLd({
+  it('omits an unverified performer while keeping the required Event data', () => {
+    const schema = eventLd({
       ...EVENT,
       venue: 'Fiescheralp 4',
       performer: { '@type': 'Organization', name: 'Fiescheralp 4' },
-    } as never, 'it')).toBeNull();
+    } as never, 'it') as Record<string, any>;
+    expect(schema['@type']).toBe('Event');
+    expect(schema.performer).toBeUndefined();
   });
 
   it('keeps a named act that only looks like an address, and a venue organizing its own show', () => {
@@ -532,6 +539,142 @@ describe('renderEventDetailPage', () => {
     distDir,
     detailHref: detailHref as never,
   });
+
+  it('emits validator-clean future Event JSON-LD in four locales with only proven countries', () => {
+    const titles = {
+      it: 'Evento pubblico sintetico',
+      en: 'Synthetic public event',
+      de: 'Synthetische öffentliche Veranstaltung',
+      fr: 'Événement public synthétique',
+    } as const;
+    const cases = [
+      { id: 'ch', locality: 'Lugano', comune: 'Lugano', placeName: 'Lugano', canton: 'TI', country: 'CH' },
+      { id: 'li', locality: '', comune: '', placeName: 'Vaduz', canton: '', country: 'LI' },
+      { id: 'unknown', locality: 'Singen', comune: 'Singen', placeName: 'Singen', canton: '', country: undefined },
+      { id: 'at', locality: 'Bregenz', comune: 'Bregenz', placeName: 'Bregenz', canton: '', country: undefined },
+    ] as const;
+
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      for (const countryCase of cases) {
+        const event = {
+          ...EVENT,
+          id: `e7:${countryCase.id}:${locale}`,
+          title: 'Synthetic public event',
+          titleByLocale: titles,
+          startDate: '2027-01-15',
+          endDate: '2027-01-15',
+          startTime: undefined,
+          venue: 'Synthetic Hall',
+          comune: countryCase.comune,
+          placeName: countryCase.placeName,
+          canton: countryCase.canton,
+          address: { street: 'Synthetic Avenue 1', locality: countryCase.locality },
+          performer: undefined,
+          organizer: undefined,
+          price: undefined,
+        };
+        const rendered = renderEventDetailPage({
+          locale,
+          event: event as never,
+          comune: countryCase.placeName,
+          eventSlug: slugifyEvent(event),
+          sameComuneEvents: [event] as never,
+          dateStamp: '2026-12-28',
+          distDir,
+          detailHref: (() => null) as never,
+        });
+        const eventSchema = [...rendered.html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+          .map((match) => JSON.parse(match[1]!) as Record<string, any>)
+          .find((schema) => schema['@type'] === 'Event');
+
+        expect(eventSchema).toBeDefined();
+        expect(eventSchema?.name).toBe(titles[locale]);
+        expect(eventSchema?.performer).toBeUndefined();
+        expect(eventSchema?.organizer).toBeUndefined();
+        expect(eventSchema?.offers).toBeUndefined();
+        expect(eventSchema?.location.address.addressCountry).toBe(countryCase.country);
+        expect(validateEventStructuredData(eventSchema, rendered.urlPath, { allowUnknownAddressCountry: true })).toEqual([]);
+      }
+    }
+  });
+
+  it('keeps the E5 source-free filler in human copy and uses factual JSON-LD instead', () => {
+    const fallback = buildMinimalRewriteDescriptions({ facts: { venue: 'Synthetic Hall', comune: 'Lugano' } });
+    expect(fallback).toBeTruthy();
+    const titles = {
+      it: 'Evento pubblico sintetico',
+      en: 'Synthetic public event',
+      de: 'Synthetische öffentliche Veranstaltung',
+      fr: 'Événement public synthétique',
+    } as const;
+
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const event = {
+        ...EVENT,
+        id: `e7:filler:${locale}`,
+        title: 'Synthetic public event',
+        titleByLocale: titles,
+        startDate: '2027-01-15',
+        endDate: '2027-01-15',
+        venue: 'Synthetic Hall',
+        comune: 'Lugano',
+        address: { street: 'Synthetic Avenue 1', locality: 'Lugano' },
+        description: fallback![locale],
+        descriptionByLocale: fallback,
+        descriptionRewriteValidated: true,
+        descriptionNamesVerified: true,
+      };
+      const rendered = renderEventDetailPage({
+        locale,
+        event: event as never,
+        comune: 'Lugano',
+        eventSlug: slugifyEvent(event),
+        sameComuneEvents: [event] as never,
+        dateStamp: '2026-12-28',
+        distDir,
+        detailHref: (() => null) as never,
+      });
+      const eventSchema = [...rendered.html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+        .map((match) => JSON.parse(match[1]!) as Record<string, any>)
+        .find((schema) => schema['@type'] === 'Event');
+
+      expect(rendered.html).toContain(fallback![locale]);
+      expect(eventSchema).toBeDefined();
+      expect(isMinimalRewriteDescription(String(eventSchema?.description))).toBe(false);
+      expect(eventSchema?.description).not.toBe(fallback![locale]);
+      expect(eventSchema?.description).toContain(titles[locale]);
+      expect(validateEventStructuredData(eventSchema, rendered.urlPath, { allowUnknownAddressCountry: true })).toEqual([]);
+    }
+  });
+
+  it.each([
+    'TEST - Synthetic probe',
+    'test - prova',
+    'Test - Mixed case probe',
+    'Test Event',
+    'Test Veranstaltung',
+    'Sera privata (intern)',
+  ])(
+    'keeps the page but omits Event JSON-LD for non-public title %s',
+    (title) => {
+      const startDate = '2027-01-15';
+      const event = { ...EVENT, id: `e7:non-public:${title}`, title, startDate, endDate: startDate };
+      const rendered = renderEventDetailPage({
+        locale: 'it',
+        event: event as never,
+        comune: 'Lugano',
+        eventSlug: slugifyEvent(event),
+        sameComuneEvents: [event] as never,
+        dateStamp: '2026-12-28',
+        distDir,
+        detailHref: (() => null) as never,
+      });
+
+      expect(rendered.urlPath.endsWith('/')).toBe(true);
+      expect(rendered.html).toContain('"@type":"BreadcrumbList"');
+      expect(rendered.html).not.toContain('"@type":"Event"');
+    },
+  );
 
   it('declares demand-gated upcoming details without changing their content or ad policy', () => {
     const demandGated = renderEventDetailPage({
@@ -774,7 +917,7 @@ describe('renderEventDetailPage', () => {
     expect(new Set(titles).size).toBe(titles.length);
   });
 
-  it('uses a source-provided multi-day range in metadata and FAQ without partial Event markup', () => {
+  it('uses a source-provided multi-day range in metadata, FAQ and valid Event markup', () => {
     const multiDayEvent = {
       ...EVENT,
       id: 'myswitzerland:14afb8e8eff74937bc703ae26d632bdb',
@@ -812,8 +955,11 @@ describe('renderEventDetailPage', () => {
     expect(title).toContain('11–15 nov 2026');
     expect(descriptionTag).toContain('15 nov 2026');
     expect(rendered.html).toContain('href="' + canonicalUrl + '"');
-    expect(eventSchema).toBeUndefined();
-    expect(rendered.html).not.toContain('"@type":"Event"');
+    expect(eventSchema).toBeDefined();
+    expect(eventSchema?.startDate).toBe('2026-11-11');
+    expect(eventSchema?.endDate).toBe('2026-11-15');
+    expect(validateEventStructuredData(eventSchema, canonicalUrl, { allowUnknownAddressCountry: true })).toEqual([]);
+    expect(rendered.html).toContain('"@type":"Event"');
     expect(String(faqSchema?.mainEntity?.[0]?.acceptedAnswer?.text)).toContain('15 nov 2026');
   });
 
@@ -826,16 +972,16 @@ describe('renderEventDetailPage', () => {
     expect(page.html).toContain('max-image-preview:large');
     expect(page.html).not.toContain('noindex');
   });
-  it('keeps incomplete Event facts out of JSON-LD while preserving canonical, breadcrumb and FAQ', () => {
+  it('publishes an Event with Google-required facts while preserving canonical, breadcrumb and FAQ', () => {
     // (HTML is minified — JSON-LD has no spaces after colons)
     expect(page.html).toContain('Concerto sinfonico al LAC');
-    expect(page.html).not.toContain('"@type":"Event"');
+    expect(page.html).toContain('"@type":"Event"');
     expect(page.html).toContain(`href="https://frontaliereticino.ch/eventi/ticino/lugano/${slugifyEvent(EVENT)}/"`);
     expect(page.html).toContain('"@type":"BreadcrumbList"');
     expect(page.html).toContain('"@type":"FAQPage"');
   });
   it('keeps the detail page factual and indexable while the rewrite is pending', () => {
-    expect(page.html).not.toContain('"@type":"Event"');
+    expect(page.html).toContain('"@type":"Event"');
     const eventSchema = eventLd(EVENT as never, 'it') as Record<string, unknown>;
     expect(String(eventSchema.description)).toContain('Concerto sinfonico al LAC');
     expect(String(eventSchema.description).length).toBeGreaterThanOrEqual(30);
@@ -874,7 +1020,7 @@ describe('renderEventDetailPage', () => {
     expect(markedUpPage.html).toContain('L’exposition présente un programme musical. La séance se déroule à Bâle.');
     expect(markedUpPage.html).not.toContain('&lt;b&gt;');
     expect(markedUpPage.html).not.toContain('<b>');
-    expect(markedUpPage.html).not.toContain('"@type":"Event"');
+    expect(markedUpPage.html).toContain('"@type":"Event"');
     const candidate = eventLd(markedUpEvent as never, 'fr') as Record<string, unknown>;
     expect(String(candidate.description)).toContain('L’exposition présente un programme musical. La séance se déroule à Bâle.');
   });
@@ -903,7 +1049,7 @@ describe('renderEventDetailPage', () => {
     expect(corruptPage.html).not.toContain('Ch�mistube');
     expect(corruptPage.html).not.toContain('Grotzenb�el');
     expect(corruptPage.html).not.toContain('*Alpine Gouache*');
-    expect(corruptPage.html).not.toContain('"@type":"Event"');
+    expect(corruptPage.html).toContain('"@type":"Event"');
     expect(schema.location.name).toBe('Braunwald');
     expect(schema.location.address.streetAddress).toBeUndefined();
     expect(schema.location.address.addressLocality).toBe('Braunwald');
@@ -945,11 +1091,11 @@ describe('renderEventDetailPage', () => {
     expect(generatedPage.html).toContain('/images/events/library/event-musica-ticino-confine-primavera-estate.webp');
     expect(generatedPage.html).toContain('Immagine illustrativa generata con IA');
     expect(generatedPage.html).toContain('https://openai.com/policies/terms-of-use/');
-    expect(generatedPage.html).not.toContain('"@type":"Event"');
-    const imageSchema = [...generatedPage.html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    expect(generatedPage.html).toContain('"@type":"Event"');
+    const eventSchema = [...generatedPage.html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
       .map((match) => JSON.parse(match[1]!) as Record<string, any>)
-      .find((schema) => schema['@type'] === 'ImageObject');
-    expect(imageSchema?.license).toBe('https://openai.com/policies/terms-of-use/');
+      .find((schema) => schema['@type'] === 'Event');
+    expect(eventSchema?.image?.license).toBe('https://openai.com/policies/terms-of-use/');
     expect(generatedPage.html).toContain('property=og:image:type content=image/jpeg');
   });
 

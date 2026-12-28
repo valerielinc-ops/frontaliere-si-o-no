@@ -121,7 +121,15 @@ export function datasetJobEntries(index, slugMap, { resolvers = loadCantonResolv
     // grouping the planner uses to notify a job through a single URL.
     const group = urls.find((u) => !/^https:\/\/[^/]+\/(?:en|de|fr)\//.test(u)) || urls[0];
     const sourceLang = sourceLangById.get(job.id) ?? (DATASET_LOCALES.includes(job.sourceLang) ? job.sourceLang : null);
-    for (const loc of urls) out.push({ loc, lastmod, id: job.id, group, ...(sourceLang ? { sourceLang } : {}) });
+    const company = typeof job.company === 'string' && job.company.trim() ? job.company.trim() : null;
+    for (const loc of urls) out.push({
+      loc,
+      lastmod,
+      id: job.id,
+      group,
+      ...(sourceLang ? { sourceLang } : {}),
+      ...(company ? { company } : {}),
+    });
   }
   return out;
 }
@@ -144,6 +152,8 @@ export function mergeJobSources(sitemapEntries, datasetEntries) {
       if (e.lastmod && (!prev.lastmod || e.lastmod > prev.lastmod)) prev.lastmod = e.lastmod;
       if (!prev.group && e.group) prev.group = e.group;
       if (e.sourceLang) prev.sourceLang = e.sourceLang;
+      if (e.id) prev.id = e.id;
+      if (e.company) prev.company = e.company;
       continue;
     }
     byUrl.set(e.loc, {
@@ -151,6 +161,8 @@ export function mergeJobSources(sitemapEntries, datasetEntries) {
       lastmod: e.lastmod ?? null,
       ...(e.group ? { group: e.group } : {}),
       ...(e.sourceLang ? { sourceLang: e.sourceLang } : {}),
+      ...(e.id ? { id: e.id } : {}),
+      ...(e.company ? { company: e.company } : {}),
     });
     datasetOnly.set(e.loc, e.id ?? null);
   }

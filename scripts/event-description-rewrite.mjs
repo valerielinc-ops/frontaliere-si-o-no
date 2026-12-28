@@ -11,7 +11,6 @@ import {
   EVENT_DESCRIPTION_PROMPT_VERSION,
   EVENT_DESCRIPTION_REWRITE_MODEL,
   factsForPrompt,
-  isValidRewriteCacheEntry,
   loadEventDescriptionRewriteCache,
   rewriteCacheKey,
   sourceDescriptionHash,
@@ -398,7 +397,7 @@ function selectQueue(records, dataset, cache, options) {
     seen.add(recordKey);
     const currentHash = current.sourceDescriptionHash || sourceDescriptionHash(current);
     if (currentHash !== hash) continue;
-    const state = queueStateForEvent({ ...current, sourceDescriptionHash: hash }, cache);
+    const state = queueStateForEvent({ ...current, sourceDescriptionHash: hash }, cache, { sourceRecord: record });
     const candidate = {
       ...record,
       sourceDescriptionHash: hash,
@@ -407,8 +406,7 @@ function selectQueue(records, dataset, cache, options) {
       sourceQuality: isPoorSource(sourceTexts(record)) ? 'poor' : 'normal',
       currentEvent: current,
     };
-    const cached = cache.entries?.[rewriteCacheKey(candidate.id, hash)];
-    if (isValidRewriteCacheEntry(cached, { id: candidate.id, sourceHash: hash })) continue;
+    if (state === 'accepted') continue;
     if (!withinDays(current.startDate, options.days)) continue;
     if (state === 'parked') {
       if (isParkedUnchangedRejection(cache.rejections?.[recordKey], {
