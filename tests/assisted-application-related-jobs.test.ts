@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { buildReviewPayload } from '../functions/src/assistedApplicationReview.js';
+import { applicationConciergeOfferAvailable, assistedApplicationAfterSendIsEnabled } from '../functions/src/assistedApplicationAfterSend.js';
 import { findAfterSendRelatedJobs, type SimilarJobCandidate } from '../services/similarJobs';
 
 const ORDER = {
@@ -21,13 +22,15 @@ const DRAFT = {
   questions: [],
 };
 
-function reviewPayload(state: string, order = ORDER) {
+function reviewPayload(state: string, order = ORDER, afterSendEnabled = false, conciergeOfferAvailable = false) {
   return buildReviewPayload({
     order,
     flow: { state, round: 1 },
     draft: DRAFT,
     round: 1,
     coverLetterUrl: null,
+    afterSendEnabled,
+    conciergeOfferAvailable,
   });
 }
 
@@ -47,21 +50,24 @@ function listing(overrides: Partial<SimilarJobCandidate> = {}): SimilarJobCandid
 
 describe('assisted application related-job contract', () => {
   it('adds only public listing match fields after submission', () => {
-    expect(reviewPayload('submitted').job.relatedMatch).toEqual({
+    expect(reviewPayload('submitted', ORDER, true, true).job.relatedMatch).toEqual({
       listingId: ORDER.jobId,
-      location: ORDER.location,
+      location: 'lugano',
       canton: ORDER.canton,
     });
+    expect(reviewPayload('submitted', ORDER, true, true).conciergeOfferAvailable).toBe(true);
 
     for (const state of ['candidate_review', 'submitting', 'withdrawn']) {
-      expect(reviewPayload(state).job).not.toHaveProperty('relatedMatch');
+      expect(reviewPayload(state, ORDER, true, true).job).not.toHaveProperty('relatedMatch');
+      expect(reviewPayload(state, ORDER, true, true)).not.toHaveProperty('conciergeOfferAvailable');
     }
+    expect(reviewPayload('submitted').job).not.toHaveProperty('relatedMatch');
   });
 
   it('returns no match source when the submitted order has no listing fields', () => {
     const emptyOrder = { locale: 'it', jobTitle: ORDER.jobTitle, companyName: ORDER.companyName };
-    expect(reviewPayload('submitted', emptyOrder).job.relatedMatch).toBeNull();
-    expect(reviewPayload('candidate_review', emptyOrder).job).not.toHaveProperty('relatedMatch');
+    expect(reviewPayload('submitted', emptyOrder, true).job.relatedMatch).toBeNull();
+    expect(reviewPayload('candidate_review', emptyOrder, true).job).not.toHaveProperty('relatedMatch');
   });
 
   it('uses the existing scorer after submission, capped at three same-trade jobs in the same normalized place and canton', () => {
@@ -98,5 +104,40 @@ describe('assisted application related-job contract', () => {
 
     expect(findAfterSendRelatedJobs('submitted', source, [listing({ id: 'far', location: 'Chiasso' })], computeSimilarJobs)).toEqual([]);
     expect(computeSimilarJobs).not.toHaveBeenCalled();
+  });
+
+  it('requires a known locality; a shared canton alone is not a match', () => {
+    const source = listing({ id: 'source', location: '' });
+    const computeSimilarJobs = vi.fn((_source: SimilarJobCandidate, pool: SimilarJobCandidate[]) => pool);
+
+    expect(findAfterSendRelatedJobs('submitted', source, [listing({ id: 'same-canton', location: '' })], computeSimilarJobs)).toEqual([]);
+    expect(computeSimilarJobs).not.toHaveBeenCalled();
+  });
+
+  it('keeps the after-send flag fail-closed and hides the service when active or unverified', async () => {
+    expect(await assistedApplicationAfterSendIsEnabled(async () => 'on')).toBe(true);
+    expect(await assistedApplicationAfterSendIsEnabled(async () => 'true')).toBe(false);
+    expect(await assistedApplicationAfterSendIsEnabled(async () => { throw new Error('offline'); })).toBe(false);
+
+    const nowMs = Date.now();
+    const query = (docs: Array<Record<string, unknown>>) => ({
+      collection: () => ({ where: () => ({ get: async () => ({ docs: docs.map((record) => ({ data: () => record })) }) }) }),
+    });
+    const order = { userId: 'fixture-user' };
+    expect(await applicationConciergeOfferAvailable({
+      db: query([{ userId: 'fixture-user', serviceStatus: 'active', paymentStatus: 'paid', expiresAt: nowMs + 60_000 }]),
+      order,
+      nowMs,
+    })).toBe(false);
+    expect(await applicationConciergeOfferAvailable({
+      db: query([{ userId: 'fixture-user', serviceStatus: 'expired', paymentStatus: 'paid', expiresAt: nowMs - 60_000 }]),
+      order,
+      nowMs,
+    })).toBe(true);
+    expect(await applicationConciergeOfferAvailable({
+      db: { collection: () => ({ where: () => ({ get: async () => { throw new Error('offline'); } }) }) },
+      order,
+      nowMs,
+    })).toBe(false);
   });
 });

@@ -13,6 +13,12 @@ export const APPLICATION_CONCIERGE_PRICE_EUR_CENTS = 3999;
 export const APPLICATION_CONCIERGE_CURRENCY = 'eur';
 export const APPLICATION_CONCIERGE_DURATION_DAYS = 30;
 export const APPLICATION_CONCIERGE_MAX_POSITIONS = 10;
+export const APPLICATION_CONCIERGE_PATHS = Object.freeze({
+  it: '/automatizza-ricerca-lavoro-svizzera',
+  en: '/en/automate-job-search-switzerland',
+  de: '/de/arbeitssuche-schweiz-automatisieren',
+  fr: '/fr/automatiser-recherche-emploi-suisse',
+});
 export const APPLICATION_CONCIERGE_MAX_OPEN_PROPOSALS = 3;
 export const APPLICATION_CONCIERGE_MAX_OPEN_PREPROPOSAL_CHECKS = 3;
 // The consent texts candidates agreed to, oldest first; the last is the one shown now and recorded on a new

@@ -31,6 +31,11 @@ import { canWithdrawApplication, withdrawAssistedApplication, WithdrawalError } 
 import { submissionGuard, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { applyAutomationEvent, draftRefFor, flowRefFor, orderRefFor } from './assistedApplicationAutomation.js';
 import { applicationFileName, checkDraftTexts, clean, cleanBlock } from './assistedApplicationAiDraftCore.js';
+import { getRemoteConfigValue } from './remoteConfigSecrets.js';
+import {
+  applicationConciergeOfferAvailable,
+  assistedApplicationAfterSendIsEnabled,
+} from './assistedApplicationAfterSend.js';
 import { letterBlocksFor, rebuildLetterPdf } from './assistedApplicationLetterPdf.js';
 import {
   MAX_PHOTO_BYTES, PHOTO_TYPES, jpegIsWhole, photoAdvice, rebuildInPlaceDocx, rebuildTailoredCvPdf, supersededPhotoPdf, tailoredCvCarriesPhoto, tailoredCvChanges,
@@ -122,14 +127,21 @@ function safeHttpsUrl(value) {
   }
 }
 
-/** Public listing fields used to find related jobs; never expose them before submission. */
+function normalizedPublicPlace(value) {
+  return String(value || '').split(/[,(]/)[0].trim()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/\./g, '').replace(/\([a-z]+\)/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120);
+}
+
+/** Minimal public listing fields used for related jobs; never expose them before submission. */
 function relatedJobMatchSourceOf(order) {
   const listingId = clean(order?.jobId, 200);
-  const location = clean(order?.location, 200);
+  const location = normalizedPublicPlace(order?.addressLocality || order?.location);
   const canton = clean(order?.canton, 80);
-  if (!listingId && !location && !canton) return null;
+  if (!listingId) return null;
   return {
-    ...(listingId ? { listingId } : {}),
+    listingId,
     ...(location ? { location } : {}),
     ...(canton ? { canton } : {}),
   };
@@ -419,7 +431,8 @@ export function sendReviewResponse(res, { status, body, file, noStore }) {
 }
 
 export function buildReviewPayload({ order, orderId = '', flow, draft, round, coverLetterUrl, tailoredCvUrl = null, inPlaceCvUrl = null, originalCvUrl = null, documentUrls = {}, keptDocuments = null, submission = {}, answerEvidence = [],
-  communicationLocale = order?.locale || 'it', editSnapshotSecret = '', nowMs = Date.now(), visibleAnswers = null, answerMemory = null }) {
+  communicationLocale = order?.locale || 'it', editSnapshotSecret = '', nowMs = Date.now(), visibleAnswers = null, answerMemory = null,
+  afterSendEnabled = false, conciergeOfferAvailable = false }) {
   const locale = normalizeAnswerCommunicationLocale(communicationLocale)
     || normalizeAnswerCommunicationLocale(order?.locale) || 'it';
   const current = Number(flow?.round) || 1;
@@ -527,8 +540,11 @@ export function buildReviewPayload({ order, orderId = '', flow, draft, round, co
       applyUrl: channel.applyUrl || draft?.job?.applyUrl || '',
       channel: channel.type || null,
       channelLabel: channel.label || null,
-      ...(state === 'submitted' ? { relatedMatch: relatedJobMatchSourceOf(order) } : {}),
+      ...(state === 'submitted' && afterSendEnabled && channel.type !== 'whatsapp' && order?.submissionChannel !== 'whatsapp'
+        ? { relatedMatch: relatedJobMatchSourceOf(order) } : {}),
     },
+    ...(state === 'submitted' && afterSendEnabled && channel.type !== 'whatsapp' && order?.submissionChannel !== 'whatsapp'
+      ? { conciergeOfferAvailable: conciergeOfferAvailable === true } : {}),
     postalSubmission: flow?.postalSubmission?.enabled === true ? {
       recipient: clean(flow.postalSubmission.recipient, 200),
       address: cleanBlock(flow.postalSubmission.address, 1000),
@@ -1046,6 +1062,11 @@ export async function handleAssistedApplicationReview(req, deps) {
         loadEmployerResponse(orderRef, order),
         loadEmployerResponseTimeline(orderRef, order),
       ]);
+      const afterSendEnabled = flow?.state === 'submitted'
+        && await assistedApplicationAfterSendIsEnabled(deps.readConfig || getRemoteConfigValue);
+      const conciergeOfferCanShow = Boolean(afterSendEnabled
+        && order?.submissionChannel !== 'whatsapp'
+        && await applicationConciergeOfferAvailable({ db: deps.db, order, nowMs }));
       // One projection for what the page shows and for the revisions its save is compared with.
       const visibleAnswers = candidateVisibleAnswers({ orderId, order, flow, draft, runnerContext, nowMs });
       const answerMemory = deps.answerMemory === true && draft?.questions?.length
@@ -1053,7 +1074,8 @@ export async function handleAssistedApplicationReview(req, deps) {
       const payload = buildReviewPayload({ order, orderId, flow: reviewFlow, draft, round, coverLetterUrl, tailoredCvUrl, inPlaceCvUrl, originalCvUrl, documentUrls, keptDocuments, submission,
         answerEvidence: runnerContext.answerEvidence,
         communicationLocale: normalizeAnswerCommunicationLocale(runnerContext.communicationLocale)
-          || normalizeAnswerCommunicationLocale(order?.locale) || 'it', editSnapshotSecret: authorization.reviewSecret, nowMs, visibleAnswers, answerMemory });
+          || normalizeAnswerCommunicationLocale(order?.locale) || 'it', editSnapshotSecret: authorization.reviewSecret, nowMs, visibleAnswers, answerMemory,
+        afterSendEnabled, conciergeOfferAvailable: conciergeOfferCanShow });
       return { status: 200, body: { ...payload,
         // What each shown answer is stored as now: the save tells a newer answer from another tab
         // apart from a technical write, which never touches these values.

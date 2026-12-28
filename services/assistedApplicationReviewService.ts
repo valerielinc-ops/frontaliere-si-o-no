@@ -217,10 +217,13 @@ export interface ReviewPayload {
     /** Minimal public listing keys for related-job matching; present only after submission. */
     relatedMatch?: {
       listingId?: string;
+      /** ASCII, lowercase city slug; absent means the locality is unknown. */
       location?: string;
       canton?: string;
     } | null;
   };
+  /** True only after submission, with the feature enabled and no active service. */
+  conciergeOfferAvailable?: boolean;
   /** Postal submission details, visible only on this signed candidate page. */
   postalSubmission?: {
     recipient: string;
