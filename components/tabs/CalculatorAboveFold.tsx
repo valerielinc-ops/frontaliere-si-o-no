@@ -6,8 +6,9 @@ import { useTranslation } from '@/services/i18n';
 import { isLocaleRoot } from '@/services/router';
 import { calculatorEntryCopy } from '@/services/calculatorEntryCopy';
 import { calculatorIndexPath, isCalculatorIndexPath } from '@/services/calculatorIndexPath';
-import { withYear } from '@/services/seo/tariffYearTitle';
+import { headlineYear, withYear } from '@/services/seo/tariffYearTitle';
 import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
+import Tables2027Notice from '@/components/fisco/Tables2027Notice';
 import {
  CALCULATOR_SCOPE_NOTICE_CLASS,
  CALCULATOR_SCOPE_NOTICE_ID,
@@ -49,12 +50,13 @@ export default function CalculatorAboveFold() {
    {showCalculatorHeading && (
     <div className="space-y-8">
      <h1 className="text-xl sm:text-2xl font-extrabold font-display text-heading tracking-tight mb-1">
-      {withYear(t(onCalculatorIndex ? 'seoContent.calculatorIndex.title' : 'seoContent.calculator.title'), defaultTicinoCalculatorTaxYear())}
+      {withYear(t(onCalculatorIndex ? 'seoContent.calculatorIndex.title' : 'seoContent.calculator.title'), headlineYear())}
      </h1>
      <p className="text-sm text-muted mb-4">
       {onCalculatorIndex ? calculatorEntryCopy[locale].intro : t('seoContent.calculator.subtitle')}
       {isLocaleRoot(pathname) && <> {' '}<a className="font-semibold text-link underline" href={calculatorIndexPath(locale)}>{calculatorEntryCopy[locale].link}</a></>}
      </p>
+     <Tables2027Notice calculatorYear={defaultTicinoCalculatorTaxYear()} />
 
      <CalculatorScopeNotice key={locale} copy={t('calculator.regimeScope.notice')} />
     </div>
