@@ -37,6 +37,7 @@
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import CANTON_URL_SLUGS_RAW from '../../data/canton-url-slugs.json' with { type: 'json' };
 import {
   normalizeDescriptionSpace,
   normalizeSpace,
@@ -93,6 +94,12 @@ const RECONCILED_SLICES = new WeakSet();
  * widened through `SECO_JOBROOM_CANTONS` once translation has absorbed them.
  */
 export const DEFAULT_CANTONS = Object.freeze(['TI', 'GR', 'VS']);
+const KNOWN_CANTON_CODES = new Set(
+  Object.keys(CANTON_URL_SLUGS_RAW.cantons).flatMap((code) => {
+    const members = CANTON_URL_SLUGS_RAW.cantonGroups?.[code]?.members;
+    return Array.isArray(members) && members.length > 0 ? members : [code];
+  }),
+);
 
 const ONLINE_SINCE_DAYS = 30;
 const SNAPSHOT_ATTEMPTS = 2;
@@ -583,8 +590,8 @@ async function readOmittedAdvertisement(job, { cantons, now, fetchOptions = {}, 
 /**
  * The verdict on one omitted ad from the ad's own record, whichever request
  * delivered it (its detail page or a row of a wider search): withdrawn,
- * ended, no longer public, or the job it publishes today. `null` when the
- * record proves nothing.
+ * ended, no longer public, outside the configured scope, or the job it
+ * publishes today. `null` when the record proves nothing.
  */
 function judgeOmittedAdvertisement(advertisement, { cantons, now }) {
   const { status, publication } = advertisement;
@@ -601,7 +608,8 @@ function judgeOmittedAdvertisement(advertisement, { cantons, now }) {
     if (end < zurichDay(now)) return { reason: 'job-room-publication-ended' };
   }
   const canton = advertisement.jobContent?.location?.cantonCode;
-  if (!cantons.includes(canton)) return null;
+  if (!KNOWN_CANTON_CODES.has(canton)) return null;
+  if (!cantons.includes(canton)) return { reason: 'canton-out-of-scope' };
   const verdict = classifyAdvertisement({ jobAdvertisement: advertisement }, now);
   return verdict.candidate ? { job: verdict.candidate.job } : null;
 }
