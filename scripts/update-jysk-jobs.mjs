@@ -50,6 +50,8 @@ import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { archiveRemovedJobsToSlice, releasePublishedFromArchive } from './lib/expired-jobs-archive.mjs';
 import { closureCheckEnabled, probeVacancyPage } from './lib/unlisted-closure-check.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
+import { readExpiredSliceRows } from './lib/expired-slice-store.mjs';
+import { reconcileJyskRequisitions } from './lib/jysk-requisition-reconciliation.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -392,6 +394,18 @@ async function main() {
     isTargetJob: isJyskJob,
   });
 
+  // Coalesce only source-proven requisitions, after localized AG routes exist.
+  const workingJobs = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
+  const isUsableObservation = observedJobs?.length && Array.isArray(workingJobs);
+  const reconciled = isUsableObservation ? await reconcileJyskRequisitions({
+    jobs: workingJobs,
+    priorJobs: beforeJobs,
+    observedJobs,
+    moves: readJsonFile(path.join(ROOT, 'data', 'job-canton-relocations.json')),
+    archivedJobs: readExpiredSliceRows(JYSK_KEY),
+  }) : { coalesced: [], observedJobs: [] };
+  if (reconciled.coalesced.length) writeJsonAtomic(DATA_JOBS, reconciled.jobs);
+
   // Step 5: Stats + validation
   const stats = logStats(_beforeSnapshot);
   const crawlDiff = stats.crawlDiff;
@@ -407,7 +421,7 @@ async function main() {
   const _durationMs = getCrawlerElapsedMs();
   const _sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const _sliceJobs = Array.isArray(_sliceRaw) ? _sliceRaw.filter(isJyskJob) : [];
-  const observed = new Set(observedJobs?.map((job) => job?.url).filter(Boolean));
+  const observed = new Set(reconciled.observedJobs.map((job) => job?.url).filter(Boolean));
   const closedUrls = new Set(lifecycle.closed.map(({ url }) => url).filter((url) => !observed.has(url)));
   const verifiedLiveUrls = new Set(checkUnlisted ? crawlUrls : []);
   const kept = _sliceJobs.filter(({ url }) => !closedUrls.has(url));
@@ -421,7 +435,10 @@ async function main() {
   }
   const archive = releasePublishedFromArchive(live, JYSK_KEY);
   if (archive.released > 0) console.log(`  ♻️ ${archive.released} expired record(s) of published ads folded back into them.`);
-  writeJobsCrawlerSlice(JYSK_KEY, kept);
+  writeJobsCrawlerSlice(JYSK_KEY, kept, {
+    observedJobs: reconciled.observedJobs,
+    jyskRequisitionHandoffs: reconciled.coalesced,
+  });
   archive.commit();
   writeSummaryCrawlerSlice({
     key: JYSK_KEY,
