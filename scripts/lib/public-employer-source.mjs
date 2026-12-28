@@ -288,16 +288,33 @@ export function removeContactPersons(description = '') {
   }).filter((line) => line !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-const ITALIAN_PERSON_RE = /(?:(?<!\p{L})(?:la\s+)?(?:vostra\s+|nostra\s+)?persona\s+di\s+(?:contatto|riferimento)\s*:?\s*(?:\p{L}+,\s*)?)?(?<!\p{L})(?:sig\.(?:\s?ra|\s?na)?|signor[ae]?|dott\.(?:\s?ssa)?|dr\.)\s+\p{Lu}[\p{L}'’-]+(?:\s+(?:de|del|della|di|da|von|van))?(?:\s+\p{Lu}[\p{Ll}'’-]+)?/giu;
+const ITALIAN_NAME = String.raw`\p{Lu}[\p{L}'’-]+(?:\s+(?:(?:de|del|della|di|da|von|van)\s+)?(?!(?:Tel|Telefono|Fax|Email|E-mail|Via|Piazza)(?!\p{L}))\p{Lu}[\p{L}'’-]+)`;
+const ITALIAN_PERSON_RE = new RegExp([
+  String.raw`(?:,\s*)?(?<!\p{L})(?:(?:[Ll]a\s+)?(?:(?:[Vv]ostr|[Nn]ostr)a\s+)?[Pp]ersona\s+di\s+(?:contatto|riferimento)\s*:?\s*(?:\p{L}+,\s*)?)?`,
+  // «sig. Rossi» is a person; «dott. Economia» may be a degree, so that title needs name and surname.
+  String.raw`(?:(?:[Ss]ig\.(?:\s?(?:ra|na))?|[Ss]ignor(?:a|e|ina)?)\s+${ITALIAN_NAME}{0,3}|(?:[Dd]ott\.(?:\s?ssa)?|[Dd]r\.)\s+${ITALIAN_NAME}{1,3})`,
+].join(''), 'gu');
+
+/** Stands for a removed person while the words around it are mended; never in a source text. */
+const REMOVED = '\u0000';
 
 /**
  * An Italian notice names whom to ask with a courtesy title («persona di
- * contatto Direttore, sig. Nome Cognome»): name, title and label go. Run it
- * before {@link removeContactPersons}, while the number still ends the name.
+ * contatto Direttore, sig. Nome Cognome»): name, title and label go, the office
+ * stays. A text without such a person comes back as it is. Run it before
+ * {@link removeContactPersons}.
  */
 export function removeItalianContactNames(text = '') {
-  return String(text).replace(ITALIAN_PERSON_RE, (match) => (/\s\p{Lu}[\p{L}'’-]+\s*$/u.test(match) ? ' ' : match))
-    .replace(/[^\S\n]{2,}/g, ' ');
+  return String(text)
+    .replace(ITALIAN_PERSON_RE, REMOVED)
+    // «al sig. Nome Cognome, Segretario comunale» → «al Segretario comunale»
+    .replace(/(?<!\p{L})(al|alla|il|la|dal|dalla)\s*\u0000\s*,\s*(?!(?:tel|fax|e-?mail)(?!\p{L}))(?=\p{L})/giu, '$1 ')
+    // «presso la sig.ra Nome Cognome, tel.» → «presso la persona di contatto, tel.»
+    .replace(/(?<!\p{L})(alla|la|dalla)\s*\u0000/giu, '$1 persona di contatto')
+    .replace(/(?<!\p{L})(al|il|dal)\s*\u0000/giu, '$1 contatto')
+    .replace(/[^\S\n]*\u0000(?=\s*(?:[,.;]|\n|$))/g, '')
+    .replace(/(^|\n)\u0000[^\S\n]*/g, '$1')
+    .replace(/[^\S\n]*\u0000[^\S\n]*/g, ' ');
 }
 
 /* ── Workplace ─────────────────────────────────────────────── */

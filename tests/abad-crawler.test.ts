@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { removeItalianContactNames } from '../scripts/lib/public-employer-source.mjs';
 import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   fetchAllAbadJobs,
@@ -89,5 +90,19 @@ describe('ABAD job parser', () => {
     const page = (items: string) => `<main><strong>Posizioni vacanti</strong><ul>${items}</ul><strong>Candidature spontanee</strong></main>`;
     expect(() => parseAbadListing(page('<li><a href="https://www.abad.ch/annuncio/infermiera/">Infermiera/e</a></li>'))).toThrow(/not PDF notices/);
     expect(() => parseAbadListing(page('<li>Infermiera/e, scrivere in sede</li>'))).toThrow(/no readable notice/);
+  });
+
+  it.each([
+    ['possono essere richieste al Sig. Nome Inventato, Segretario comunale, tel. 091 000 00 00', 'possono essere richieste al Segretario comunale, tel. 091 000 00 00'],
+    ['contattare la Vicesegretaria, signora Nome Inventato Cognome allo 091 000 00 00', 'contattare la Vicesegretaria allo 091 000 00 00'],
+    ['rivolgersi al Segretario comunale, sig. Nome Inventato, al seguente numero', 'rivolgersi al Segretario comunale, al seguente numero'],
+    ['rivolgersi alla signora Inventata per informazioni', 'rivolgersi alla persona di contatto per informazioni'],
+    ['presso la sig.ra Nome Inventato, responsabile della Sezione, tel. 091 000 00 00', 'presso la responsabile della Sezione, tel. 091 000 00 00'],
+    ['presso il signor Nome Inventato, tel. 091 000 00 00', 'presso il contatto, tel. 091 000 00 00'],
+    ['due  spazi , e una virgola staccata', 'due  spazi , e una virgola staccata'],
+    ['Gentile signora, egregio signor candidato', 'Gentile signora, egregio signor candidato'],
+    ['laurea magistrale (dott. Economia)', 'laurea magistrale (dott. Economia)'],
+  ])('takes the person out of «%s» and leaves the office', (text, expected) => {
+    expect(removeItalianContactNames(text)).toBe(expected);
   });
 });
