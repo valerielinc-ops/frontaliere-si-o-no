@@ -289,18 +289,18 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- // ── Q6: 2026 taxation ──
- "Come funziona la tassazione dei frontalieri nel 2026?": {
+ // ── Q6: taxation by cross-border worker status ──
+ "Come funziona la tassazione dei frontalieri secondo il loro status fiscale?": {
  en: {
- q: "How does the taxation of cross-border workers work in 2026?",
+ q: "How does tax treatment depend on cross-border worker status?",
  a: "Since 2024, new tax cross-border workers qualifying under the agreement pay 80% of ordinary Swiss withholding tax and Italian tax with credit for Swiss tax. They meet the tax definition but do not qualify under Article 9 through eligible employment between 31 December 2018 and 17 July 2023. The Italian €10,000 allowance separately requires the conditions of Italian law. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Wie funktioniert die Besteuerung der Grenzgänger im Jahr 2026?",
+ q: "Wie hängt die Besteuerung vom Status als Grenzgänger ab?",
  a: "Seit 2024 zahlen neue steuerliche Grenzgänger im Sinne des Abkommens 80% der ordentlichen Schweizer Quellensteuer und italienische Steuer mit Anrechnung der Schweizer Steuer. Sie erfüllen die steuerliche Definition, profitieren jedoch nicht aufgrund qualifizierender Beschäftigung zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 von Artikel 9. Der italienische Freibetrag von 10.000 € setzt gesondert die italienischen gesetzlichen Bedingungen voraus. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Comment fonctionne l'imposition des frontaliers en 2026 ?",
+ q: "Comment l’imposition dépend-elle du statut fiscal du frontalier ?",
  a: "Depuis 2024, les nouveaux frontaliers fiscaux admis par l’accord paient 80% de l’impôt suisse à la source ordinaire et l’impôt italien avec crédit pour l’impôt suisse. Ils répondent à la définition fiscale sans bénéficier de l’article 9 grâce à une activité admissible entre le 31 décembre 2018 et le 17 juillet 2023. La franchise italienne de 10.000 € exige séparément les conditions de la loi italienne. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
@@ -1170,17 +1170,17 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q61: New agreement (2020) ──
- "Come funziona nel 2026 il nuovo accordo fiscale frontalieri?": {
+ "Come funziona l’accordo fiscale Italia-Svizzera per i frontalieri?": {
  en: {
- q: "How does the cross-border tax agreement work in 2026?",
+ q: "How does the Italy–Switzerland tax agreement for cross-border workers work?",
  a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Wie funktioniert 2026 das neue Grenzgänger-Steuerabkommen?",
+ q: "Wie funktioniert das Grenzgänger-Steuerabkommen zwischen Italien und der Schweiz?",
  a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Comment fonctionne en 2026 le nouvel accord fiscal des frontaliers ?",
+ q: "Comment fonctionne l’accord fiscal entre l’Italie et la Suisse pour les frontaliers ?",
  a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
@@ -2919,18 +2919,18 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Payslip simulator FAQ (new frontaliere 2026) ──
- "Che cos'è il nuovo accordo frontalieri in vigore nel 2026?": {
+ "Che cos'è l’accordo Italia-Svizzera del 2020 sui frontalieri?": {
  en: {
- q: "What is the new cross-border worker agreement in force in 2026?",
- a: "It is the Italy–Switzerland tax agreement that entered into force on 17 July 2023 and applies from 1 January 2024, not a new agreement signed in 2026. It distinguishes old workers qualifying under Article 9, whose covered salary is taxed only in Switzerland, from new tax cross-border workers: the latter pay 80% of ordinary Swiss withholding tax and Italian tax with a credit. The hire date alone does not determine status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ q: "What is the 2020 Italy–Switzerland agreement on cross-border workers?",
+ a: "It is the Italy–Switzerland tax agreement signed in 2020. It entered into force on 17 July 2023 and applies from 1 January 2024. It distinguishes old workers qualifying under Article 9, whose covered salary is taxed only in Switzerland, from new tax cross-border workers: the latter pay 80% of ordinary Swiss withholding tax and Italian tax with a credit. The hire date alone does not determine status. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  de: {
- q: "Was ist das 2026 geltende neue Grenzgaengerabkommen?",
- a: "Gemeint ist das Steuerabkommen Italien–Schweiz, das am 17. Juli 2023 in Kraft trat und seit dem 1. Januar 2024 angewendet wird, kein 2026 neu abgeschlossenes Abkommen. Es unterscheidet alte Grenzgänger nach Artikel 9, deren erfasster Lohn nur in der Schweiz besteuert wird, von neuen steuerlichen Grenzgängern: Diese zahlen 80% der ordentlichen Schweizer Quellensteuer und italienische Steuer mit Anrechnung. Das Einstellungsdatum allein bestimmt den Status nicht. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ q: "Was ist das Grenzgängerabkommen von 2020 zwischen Italien und der Schweiz?",
+ a: "Gemeint ist das 2020 unterzeichnete Steuerabkommen Italien–Schweiz. Es trat am 17. Juli 2023 in Kraft und wird seit dem 1. Januar 2024 angewendet. Es unterscheidet alte Grenzgänger nach Artikel 9, deren erfasster Lohn nur in der Schweiz besteuert wird, von neuen steuerlichen Grenzgängern: Diese zahlen 80% der ordentlichen Schweizer Quellensteuer und italienische Steuer mit Anrechnung. Das Einstellungsdatum allein bestimmt den Status nicht. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  },
  fr: {
- q: "Qu'est-ce que le nouvel accord des frontaliers en vigueur en 2026 ?",
- a: "Il s’agit de l’accord fiscal Italie–Suisse entré en vigueur le 17 juillet 2023 et applicable depuis le 1er janvier 2024, non d’un nouvel accord signé en 2026. Il distingue les anciens frontaliers admissibles selon l’article 9, dont le salaire concerné est imposé uniquement en Suisse, des nouveaux frontaliers fiscaux : ces derniers paient 80% de l’impôt suisse à la source ordinaire et l’impôt italien avec crédit. La date d’embauche ne détermine pas seule le statut. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
+ q: "Qu’est-ce que l’accord de 2020 entre l’Italie et la Suisse sur les frontaliers ?",
+ a: "Il s’agit de l’accord fiscal Italie–Suisse signé en 2020, entré en vigueur le 17 juillet 2023 et applicable depuis le 1er janvier 2024. Il distingue les anciens frontaliers admissibles selon l’article 9, dont le salaire concerné est imposé uniquement en Suisse, des nouveaux frontaliers fiscaux : ces derniers paient 80% de l’impôt suisse à la source ordinaire et l’impôt italien avec crédit. La date d’embauche ne détermine pas seule le statut. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
  },
 
@@ -3039,17 +3039,17 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
  // ── New coverage: seo-pages.ts (tax/cost/stats/jobs/13th/maternity/comparison) ──
- "Come si calcolano le tasse per i nuovi frontalieri 2026?": {
+ "Quali sono i passaggi per calcolare le tasse dei nuovi frontalieri?": {
  en: {
- q: "How are taxes calculated for new cross-border workers in 2026?",
+ q: "What are the steps for calculating taxes for new cross-border workers?",
  a: "The calculation follows three steps: first, Swiss social contributions are deducted (AVS 5.3%, unemployment insurance 1.1%, BVG based on age), then the withholding tax is read in the official Ticino tariff in force (R, S, T or U for new cross-border workers, which already includes the 80% cap of the ordinary rate), finally Italian IRPEF is calculated on the EUR-converted income minus the €10,000 exemption, with a tax credit for taxes already paid in Switzerland."
  },
  de: {
- q: "Wie werden die Steuern fuer neue Grenzgaenger 2026 berechnet?",
+ q: "Wie werden die Steuern für neue Grenzgänger berechnet?",
  a: "Die Berechnung erfolgt in drei Schritten: zuerst werden die Schweizer Sozialabgaben abgezogen (AHV 5,3 %, ALV 1,1 %, BVG je nach Alter), dann wird die Quellensteuer im geltenden offiziellen Tessiner Tarif abgelesen (R, S, T oder U für neue Grenzgänger, der die 80-%-Grenze des ordentlichen Satzes bereits enthält), zum Schluss wird die italienische IRPEF auf das in EUR umgerechnete Einkommen abzueglich des Freibetrags von 10.000 EUR berechnet, unter Anrechnung der in der Schweiz bereits gezahlten Steuern."
  },
  fr: {
- q: "Comment sont calculees les impots pour les nouveaux frontaliers en 2026 ?",
+ q: "Comment calcule-t-on les impôts des nouveaux frontaliers ?",
  a: "Le calcul suit trois etapes : d'abord les cotisations sociales suisses sont deduites (AVS 5,3 %, AC 1,1 %, LPP selon l'age), puis l'impot a la source est lu dans le bareme officiel du Tessin en vigueur (R, S, T ou U pour les nouveaux frontaliers, qui inclut deja le plafond de 80 % du taux ordinaire), enfin l'IRPEF italien est calcule sur le revenu converti en EUR diminue de la franchise de 10 000 EUR, avec un credit d'impot pour les impots deja payes en Suisse."
  }
  },
@@ -3549,17 +3549,17 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- "Quali sono i requisiti per lavorare come frontaliere in Svizzera nel 2026?": {
+ "Quali sono i requisiti del permesso G per i frontalieri UE/AELS?": {
  en: {
- q: "What are the requirements to work as a cross-border worker in Switzerland in 2026?",
+ q: "What are the requirements for an EU/EFTA cross-border commuter permit?",
  a: "To work as a cross-border worker in Switzerland you need EU/EFTA citizenship, a home in an EU/EFTA country, an employment contract with a Swiss employer and the G permit issued by the canton. The G permit lasts five years if the contract is open-ended or longer than one year, otherwise as long as the contract. There is no limit on distance from the border."
  },
  de: {
- q: "Welche Voraussetzungen gelten 2026 für die Arbeit als Grenzgänger in der Schweiz?",
+ q: "Welche Voraussetzungen gelten für die Grenzgängerbewilligung G EU/EFTA?",
  a: "Wer als Grenzgänger in der Schweiz arbeiten will, braucht die Staatsangehörigkeit eines EU/EFTA-Staates, einen Wohnsitz in einem EU/EFTA-Staat, einen Arbeitsvertrag mit einem Schweizer Arbeitgeber und die G-Bewilligung des Kantons. Die G-Bewilligung gilt fünf Jahre, wenn der Vertrag unbefristet ist oder länger als ein Jahr dauert, sonst so lange wie der Vertrag. Eine Höchstentfernung zur Grenze gibt es nicht."
  },
  fr: {
- q: "Quelles sont les conditions pour travailler comme frontalier en Suisse en 2026 ?",
+ q: "Quelles sont les conditions du permis G pour les frontaliers de l’UE/AELE ?",
  a: "Pour travailler comme frontalier en Suisse, il faut la nationalité d'un pays de l'UE/AELE, un domicile dans un pays de l'UE/AELE, un contrat de travail avec un employeur suisse et le permis G délivré par le canton. Le permis G dure cinq ans si le contrat est à durée indéterminée ou dépasse un an, sinon autant que le contrat. Il n'y a pas de limite de distance par rapport à la frontière."
  }
  },
@@ -3979,10 +3979,10 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Tassazione hub FAQ ──
- "Qual è la differenza fiscale tra vecchi e nuovi frontalieri nel 2026?": {
- en: { q: "What is the tax difference between old and new cross-border workers in 2026?", a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- de: { q: "Worin besteht der steuerliche Unterschied zwischen alten und neuen Grenzgaengern 2026?", a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- fr: { q: "Quelle est la difference fiscale entre anciens et nouveaux frontaliers en 2026 ?", a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
+ "Qual è la differenza fiscale tra vecchi e nuovi frontalieri secondo l’accordo del 2020?": {
+ en: { q: "How does the 2020 agreement tax old and new cross-border workers differently?", a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ de: { q: "Wie unterscheidet das Abkommen von 2020 bei der Besteuerung alter und neuer Grenzgänger?", a: "Für neue steuerliche Grenzgänger wendet die Schweiz 80% des ordentlichen Quellensteuertarifs an; Italien besteuert das Einkommen mit Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung der Einnahmen zwischen den Staaten. Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ fr: { q: "Comment l’accord de 2020 distingue-t-il l’imposition des anciens et des nouveaux frontaliers ?", a: "Pour les nouveaux frontaliers fiscaux, la Suisse applique 80% du taux ordinaire de retenue; l’Italie impose le revenu en accordant un crédit pour l’impôt suisse. Les 80% ne sont pas un partage des recettes entre les États. Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Come si evita la doppia imposizione fiscale Italia-Svizzera?": {
  en: { q: "How do you avoid Italy-Switzerland double taxation?", a: "New cross-border workers declare Swiss income in the Italian return and apply a tax credit equal to the Swiss withholding tax already paid (capped at the IRPEF due on the same income). Old cross-border workers are exempt because they pay only in Switzerland." },
@@ -4029,10 +4029,10 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  de: { q: "Wie funktioniert das Steuerregime alter Grenzgänger?", a: "Alte Grenzgänger, die Artikel 9 erfüllen, behalten die ausschliessliche Schweizer Besteuerung des erfassten Lohns. Das Regime endet nicht automatisch 2033 oder 2034; 2033 ist das letzte Steuerjahr der Ausgleichszahlungen an Italien. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
  fr: { q: "Comment fonctionne le régime des anciens frontaliers ?", a: "Les anciens frontaliers remplissant les conditions de l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. Ce régime ne prend pas automatiquement fin en 2033 ou 2034; 2033 est la dernière année fiscale des compensations versées à l’Italie. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
- "Cosa cambia con il Nuovo Accordo del 17 luglio 2023?": {
- en: { q: "What changes with the New Agreement of 17 July 2023?", a: "The agreement entered into force on 17 July 2023 and applies from 1 January 2024. New tax frontier workers pay 80% of ordinary Swiss withholding and Italian tax with credit for Swiss tax. Qualifying old workers retain exclusive Swiss taxation of the covered salary under Article 9. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- de: { q: "Was aendert sich mit dem Neuen Abkommen vom 17. Juli 2023?", a: "Das Abkommen trat am 17. Juli 2023 in Kraft und gilt seit 1. Januar 2024. Neue steuerliche Grenzgänger zahlen 80% der ordentlichen Schweizer Quellensteuer sowie italienische Steuer mit Anrechnung der Schweizer Steuer. Qualifizierte alte Grenzgänger behalten nach Artikel 9 die ausschliessliche Schweizer Besteuerung des erfassten Lohns. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- fr: { q: "Qu'est-ce qui change avec le Nouvel Accord du 17 juillet 2023 ?", a: "L’accord est entré en vigueur le 17 juillet 2023 et s’applique depuis le 1er janvier 2024. Les nouveaux frontaliers fiscaux paient 80% de l’impôt suisse à la source ordinaire et l’impôt italien avec crédit pour l’impôt suisse. Les anciens frontaliers admissibles conservent l’imposition exclusivement suisse du salaire concerné selon l’article 9. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
+ "Quali regole fiscali si applicano dal 2024 con l’accordo del 2020?": {
+ en: { q: "Which tax rules apply from 2024 under the 2020 agreement?", a: "The agreement entered into force on 17 July 2023 and applies from 1 January 2024. New tax frontier workers pay 80% of ordinary Swiss withholding and Italian tax with credit for Swiss tax. Qualifying old workers retain exclusive Swiss taxation of the covered salary under Article 9. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ de: { q: "Welche Steuerregeln gelten seit 2024 nach dem Abkommen von 2020?", a: "Das Abkommen trat am 17. Juli 2023 in Kraft und gilt seit 1. Januar 2024. Neue steuerliche Grenzgänger zahlen 80% der ordentlichen Schweizer Quellensteuer sowie italienische Steuer mit Anrechnung der Schweizer Steuer. Qualifizierte alte Grenzgänger behalten nach Artikel 9 die ausschliessliche Schweizer Besteuerung des erfassten Lohns. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ fr: { q: "Quelles règles fiscales s’appliquent depuis 2024 en vertu de l’accord de 2020 ?", a: "L’accord est entré en vigueur le 17 juillet 2023 et s’applique depuis le 1er janvier 2024. Les nouveaux frontaliers fiscaux paient 80% de l’impôt suisse à la source ordinaire et l’impôt italien avec crédit pour l’impôt suisse. Les anciens frontaliers admissibles conservent l’imposition exclusivement suisse du salaire concerné selon l’article 9. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
 
  // ── Tassa salute landing FAQ ──
@@ -4204,10 +4204,10 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Sprint 2 pillar-page FAQ translations (filled in by Sprint 4 follow-up) ──
- "Quanto pagano di tasse i frontalieri in Svizzera nel 2026?": {
- en: { q: "How much tax do cross-border workers pay in Switzerland in 2026?", a: "Tax depends on the cantonal tariff, income and family circumstances. New tax cross-border workers pay 80% of ordinary Swiss withholding tax alongside Italian tax with credit. Old workers qualifying under Article 9 remain taxed only in Switzerland on the covered salary. Use the year’s tariff and documented status rather than a general average percentage. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- de: { q: "Wie viel Steuern zahlen Grenzgaenger 2026 in der Schweiz?", a: "Die Steuer hängt vom kantonalen Tarif, Einkommen und Familienverhältnissen ab. Neue steuerliche Grenzgänger zahlen 80% der ordentlichen Schweizer Quellensteuer neben italienischer Steuer mit Anrechnung. Alte Grenzgänger nach Artikel 9 bleiben auf den erfassten Lohn allein in der Schweiz steuerpflichtig. Massgeblich sind der Jahrestarif und der belegte Status, kein pauschaler Durchschnittssatz. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- fr: { q: "Combien d'impots paient les frontaliers en Suisse en 2026 ?", a: "L’impôt dépend du barème cantonal, du revenu et de la situation familiale. Les nouveaux frontaliers fiscaux paient 80% de l’impôt suisse à la source ordinaire, avec imposition italienne et crédit. Les anciens admissibles selon l’article 9 restent imposés seulement en Suisse sur le salaire concerné. Utilisez le barème de l’année et le statut documenté, non un pourcentage moyen général. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
+ "Da cosa dipendono le tasse dei frontalieri in Svizzera?": {
+ en: { q: "What determines how much tax cross-border workers pay in Switzerland?", a: "Tax depends on the cantonal tariff, income and family circumstances. New tax cross-border workers pay 80% of ordinary Swiss withholding tax alongside Italian tax with credit. Old workers qualifying under Article 9 remain taxed only in Switzerland on the covered salary. Use the year’s tariff and documented status rather than a general average percentage. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ de: { q: "Wovon hängt die Steuerlast der Grenzgänger in der Schweiz ab?", a: "Die Steuer hängt vom kantonalen Tarif, Einkommen und Familienverhältnissen ab. Neue steuerliche Grenzgänger zahlen 80% der ordentlichen Schweizer Quellensteuer neben italienischer Steuer mit Anrechnung. Alte Grenzgänger nach Artikel 9 bleiben auf den erfassten Lohn allein in der Schweiz steuerpflichtig. Massgeblich sind der Jahrestarif und der belegte Status, kein pauschaler Durchschnittssatz. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ fr: { q: "De quoi dépend l’impôt payé par les frontaliers en Suisse ?", a: "L’impôt dépend du barème cantonal, du revenu et de la situation familiale. Les nouveaux frontaliers fiscaux paient 80% de l’impôt suisse à la source ordinaire, avec imposition italienne et crédit. Les anciens admissibles selon l’article 9 restent imposés seulement en Suisse sur le salaire concerné. Utilisez le barème de l’année et le statut documenté, non un pourcentage moyen général. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Qual è la differenza fra nuovi e vecchi frontalieri?": {
  en: { q: "What's the difference between new and old cross-border workers?", a: "For new fiscal cross-border workers, Switzerland applies 80% of its ordinary withholding rate; Italy taxes the income with a credit for Swiss tax. The 80% is not a revenue split between the two countries. Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
@@ -4336,10 +4336,10 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  de: { q: "Muss ich als Grenzgaenger eine italienische Steuererklaerung einreichen?", a: "Qualifizierte alte Grenzgänger zahlen keine italienische IRPEF auf den von Artikel 9 erfassten Schweizer Lohn. Andere Einkünfte und Meldepflichten sind separat zu prüfen. Neue steuerliche Grenzgänger deklarieren das Einkommen auch in Italien mit Anrechnung der Schweizer Steuer. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
  fr: { q: "Dois-je remplir une declaration italienne en tant que frontalier ?", a: "Les anciens frontaliers qualifiés ne paient pas d’IRPEF italienne sur le salaire suisse couvert par l’article 9; les autres revenus et obligations déclaratives doivent être examinés séparément. Les nouveaux frontaliers fiscaux déclarent aussi le revenu en Italie avec crédit pour l’impôt suisse. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
- "Cosa succede se cambio datore di lavoro in Svizzera nel 2026?": {
- en: { q: "What happens if I change Swiss employer in 2026?", a: "Changing employer does not automatically end old cross-border-worker treatment. Eligibility depends on fiscal frontier employment during 31 December 2018–17 July 2023 and the applicable conditions. Give the new employer the documentation needed to apply the correct tax tariff. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- de: { q: "Was passiert beim Arbeitgeberwechsel in der Schweiz 2026?", a: "Ein Arbeitgeberwechsel beendet das alte Grenzgängerregime nicht automatisch. Entscheidend sind eine steuerliche Grenzgängertätigkeit zwischen 31. Dezember 2018 und 17. Juli 2023 sowie die geltenden Voraussetzungen. Dem neuen Arbeitgeber die Nachweise für den richtigen Steuertarif vorlegen. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
- fr: { q: "Que se passe-t-il si je change d'employeur suisse en 2026 ?", a: "Changer d’employeur ne met pas automatiquement fin au régime des anciens frontaliers. Il faut examiner l’activité comme frontalier fiscal entre le 31 décembre 2018 et le 17 juillet 2023 et les conditions applicables. Transmettre au nouvel employeur les justificatifs du tarif fiscal correct. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
+ "Cosa succede al regime fiscale se cambio datore di lavoro in Svizzera?": {
+ en: { q: "What happens to my tax status if I change employers in Switzerland?", a: "Changing employer does not automatically end old cross-border-worker treatment. Eligibility depends on fiscal frontier employment during 31 December 2018–17 July 2023 and the applicable conditions. Give the new employer the documentation needed to apply the correct tax tariff. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ de: { q: "Was bedeutet ein Arbeitgeberwechsel in der Schweiz für meinen Steuerstatus?", a: "Ein Arbeitgeberwechsel beendet das alte Grenzgängerregime nicht automatisch. Entscheidend sind eine steuerliche Grenzgängertätigkeit zwischen 31. Dezember 2018 und 17. Juli 2023 sowie die geltenden Voraussetzungen. Dem neuen Arbeitgeber die Nachweise für den richtigen Steuertarif vorlegen. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
+ fr: { q: "Que devient mon régime fiscal si je change d’employeur en Suisse ?", a: "Changer d’employeur ne met pas automatiquement fin au régime des anciens frontaliers. Il faut examiner l’activité comme frontalier fiscal entre le 31 décembre 2018 et le 17 juillet 2023 et les conditions applicables. Transmettre au nouvel employeur les justificatifs du tarif fiscal correct. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Come si recupera l'imposta alla fonte pagata in eccesso in Ticino?": {
  en: { q: "How do you reclaim overpaid Ticino withholding tax?", a: "A withholding error is different from subsequent ordinary assessment (TOU). ESTV FAQ 5.3 excludes TOU for fiscal frontier workers under the Italy–Switzerland agreement; earning over CHF 120,000 does not automatically grant access. For an incorrect deduction, check payroll with the employer and the correction procedure and deadlines with the cantonal tax authority. No fixed refund is guaranteed. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },

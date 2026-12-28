@@ -49,7 +49,7 @@ const frNsFaq: Record<string, string> = {
  'faq.questions.health.a4': 'Les enfants résidant en Italie peuvent être assurés avec une LAMal séparée (prime enfant réduite) ou le SSN italien gratuit.',
  'faq.questions.health.q5': 'Comment fonctionnent les modèles HMO ou Telmed ?',
  'faq.questions.health.a5': 'Avec le modèle HMO, vous vous adressez d\'abord à un centre médical ; avec Telmed, vous appelez d\'abord un service téléphonique ; en échange, la prime est plus basse. Ces modèles sont réservés aux personnes domiciliées en Suisse : si vous habitez en Italie, seul le modèle ordinaire s\'applique.',
- 'faq.questions.health.q6': 'Combien coûte la LAMal pour un frontalier en 2026 ?',
+ 'faq.questions.health.q6': 'Combien coûte la LAMal pour un frontalier en 2026 et en 2027 ?',
  'faq.questions.health.a6': 'Si vous habitez en Italie, vous ne payez pas la prime du Tessin : chaque caisse maladie fixe une prime pour les personnes domiciliées en Italie. En 2026, un adulte paie entre 279.00 et 487.20 francs par mois sans couverture accidents ; en 2027, entre 306.90 et 509.40 francs.',
  'faq.questions.health.q7': 'Puis-je passer du SSN à la LAMal après le choix initial ?',
  'faq.questions.health.a7': "Le changement n’est ni libre ni automatique tous les trois ans. Pour une personne assurée à la LAMal, la naissance d’un enfant peut rouvrir le droit d’option dans les trois mois. La situation familiale compte : vérifiez votre cas auprès du canton de travail et de l’ASL italienne.",

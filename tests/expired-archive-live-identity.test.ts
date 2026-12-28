@@ -5,9 +5,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   archiveRemovedJobsToSlice,
+  createSameIdentityArchiveIndex,
   findLiveIdentityTwins,
   localeRouteKeys,
 } from '../scripts/lib/expired-jobs-archive.mjs';
+import { dedupHeuristicKey } from '../scripts/lib/dedicated-crawler-common.mjs';
+import { archiveRecordNamesPosting, hasSameJobSourcePosting, mcdoExactPostingIdentity } from '../scripts/lib/job-identity.mjs';
 
 const KEY = 'acme-testwerke';
 
@@ -43,6 +46,70 @@ describe('archiveRemovedJobsToSlice: a posting that is still active does not exp
   let dir: string;
   beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'live-identity-')); });
   afterEach(() => { rmSync(dir, { recursive: true, force: true }); });
+
+  it('does not absorb a different McDonald’s requisition from contaminated history', () => {
+    const oldUrl = 'https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319396-7';
+    const nextUrl = 'https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-319396-6';
+    const retiredSlug = 'crew-mcdonalds-switzerland-zurich-p8-319396-7';
+    const replacementSlug = 'crew-mcdonalds-switzerland-zurich-p8-319396-6';
+    const retired = job({
+      url: oldUrl, id: 'mcdonalds-old', slug: retiredSlug, slugByLocale: { it: retiredSlug },
+      title: 'Crew', company: 'McDonald’s Switzerland', companyKey: 'mcdonald-s-switzerland',
+      canton: 'ZH', location: 'Zürich',
+    });
+    const active = job({
+      ...retired, url: nextUrl, id: 'mcdonalds-next', slug: replacementSlug,
+      slugByLocale: { it: replacementSlug },
+    });
+    const archive = {
+      ...active, url: undefined, sourceIdentity: `url:${nextUrl.toLowerCase()}`,
+      sourceIdentityHistory: [{ sourceIdentity: `url:${oldUrl.toLowerCase()}` }],
+    };
+    const retiredArchive = { ...retired, url: undefined, sourceIdentity: `url:${oldUrl.toLowerCase()}` };
+    const archiveIndex = createSameIdentityArchiveIndex([archive]);
+    expect(archiveIndex.absorb(retiredArchive)).toBeNull();
+    expect(archiveRecordNamesPosting(archive, retired)).toBe(false);
+    expect(hasSameJobSourcePosting(archive, retired)).toBe(false);
+    expect(dedupHeuristicKey(retired)).not.toBe(dedupHeuristicKey(active));
+
+    const legacyUrl = 'https://jobs.mcdonalds.ch/fr-ch/crew';
+    const legacy = {
+      url: legacyUrl, sourceIdentityHistory: [{ sourceIdentity: `url:${oldUrl}` }],
+    };
+    expect(hasSameJobSourcePosting(legacy, retired)).toBe(false);
+    expect(hasSameJobSourcePosting({
+      ...retired, sourceIdentityHistory: [{ sourceIdentity: `url:${legacyUrl}` }],
+    }, legacy)).toBe(false);
+    expect(archiveRecordNamesPosting(legacy, retired)).toBe(false);
+    expect(archiveRecordNamesPosting(retired, legacy)).toBe(false);
+
+    const conflict = { ...retired, sourceIdentity: `url:${nextUrl}` };
+    expect(mcdoExactPostingIdentity(conflict)).toBeNull();
+    expect(hasSameJobSourcePosting(conflict, retired)).toBe(false);
+    expect(hasSameJobSourcePosting(retired, conflict)).toBe(false);
+    expect(archiveRecordNamesPosting(conflict, active)).toBe(false);
+    expect(archiveIndex.absorb(conflict)).toBeNull();
+
+    const reissuedPath = { ...active, url: nextUrl.replace('/fr-ch/crew/', '/de-ch/mitarbeit/'), id: 'new-row-id' };
+    expect(dedupHeuristicKey(reissuedPath)).toBe(dedupHeuristicKey(active));
+    expect(archiveRecordNamesPosting(archive, reissuedPath)).toBe(true);
+    const renamed = 'crew-mcdonalds-switzerland-zurich-reissued';
+    const sameArchive = {
+      ...reissuedPath, url: undefined, sourceIdentity: `url:${reissuedPath.url}`,
+      slug: renamed, slugByLocale: { it: renamed },
+    };
+    expect(archiveIndex.absorb(sameArchive)?.record).toBe(archive);
+    for (const routeKey of localeRouteKeys(sameArchive, { expired: true })) {
+      expect(localeRouteKeys(archive, { expired: true }).has(routeKey)).toBe(true);
+    }
+
+    expect(archiveRemovedJobsToSlice([retired], KEY, { dir, liveJobs: [active], retainedLive: [] })).toBe(1);
+    const [written] = readArchive(dir);
+    for (const routeKey of localeRouteKeys(retired, { expired: true })) {
+      expect(localeRouteKeys(written, { expired: true }).has(routeKey)).toBe(true);
+    }
+    expect(active.previousSlugs).toBeUndefined();
+  });
 
   it('keeps the old slugs as previous slugs of the active record and archives nothing', () => {
     // The crawler re-titled the posting: new slugs, same source URL and id.

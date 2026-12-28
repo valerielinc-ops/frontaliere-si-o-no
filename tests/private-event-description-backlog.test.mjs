@@ -3,14 +3,26 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import {
   EVENT_DESCRIPTION_BACKUP_OBJECT,
   ensurePrivateEventDescriptionSourcesBackup,
   readPrivateEventDescriptionSourcesSnapshot,
   uploadPrivateEventDescriptionSources,
 } from '../scripts/lib/private-event-description-sources.mjs';
-import { mergePrivateEventDescriptionBacklog } from '../scripts/merge-private-event-description-backlog.mjs';
-import { sourceDescriptionHash } from '../scripts/lib/event-description-policy.mjs';
+import {
+  MERGE_REFUSAL_CODES,
+  mergePrivateEventDescriptionBacklog,
+  mergeRefusalCode,
+  openPrivateBacklogBucket,
+} from '../scripts/merge-private-event-description-backlog.mjs';
+import {
+  EVENT_DESCRIPTION_PROMPT_VERSION,
+  EVENT_DESCRIPTION_REWRITE_MODEL,
+  rewriteCacheKey,
+  sourceDescriptionHash,
+} from '../scripts/lib/event-description-policy.mjs';
 
 const SECRET_SENTINEL = 'SYNTHETIC_PRIVATE_DESCRIPTION_SENTINEL';
 
@@ -38,8 +50,60 @@ function tempFiles() {
 
 function writeSlice(sourceDir, sourceKey, records) {
   fs.writeFileSync(path.join(sourceDir, `${sourceKey}.json`), JSON.stringify({
-    events: records.map((record) => ({ id: record.id, sourceDescriptionHash: record.sourceDescriptionHash })),
+    events: records.map((record) => ({
+      id: record.id,
+      sourceDescriptionHash: record.sourceDescriptionHash,
+      ...(record.startDate ? { startDate: record.startDate } : {}),
+    })),
   }));
+}
+
+const TODAY = '2026-12-28';
+const ended = (record) => ({ ...record, startDate: '2026-12-20' });
+const upcoming = (record) => ({ ...record, startDate: '2027-01-15' });
+
+function writeRewriteCache(cachePath, records) {
+  const descriptionByLocale = {
+    it: 'La mostra riunisce opere locali. L\'appuntamento si tiene al museo civico.',
+    en: 'The exhibition brings together local works. The event takes place at the civic museum.',
+    de: 'Die Ausstellung versammelt lokale Werke. Der Anlass findet im Stadtmuseum statt.',
+    fr: 'L’exposition réunit des œuvres locales. Le rendez-vous a lieu au musée civique.',
+  };
+  fs.writeFileSync(cachePath, JSON.stringify({
+    entries: Object.fromEntries(records.map((record) => [rewriteCacheKey(record.id, record.sourceDescriptionHash), {
+      id: record.id,
+      sourceDescriptionHash: record.sourceDescriptionHash,
+      description: descriptionByLocale.it,
+      descriptionByLocale,
+      model: EVENT_DESCRIPTION_REWRITE_MODEL,
+      promptVersion: EVENT_DESCRIPTION_PROMPT_VERSION,
+      rewrittenAt: '2026-12-26T08:00:00.000Z',
+    }])),
+  }));
+}
+
+/** Run one complete guidle merge against an in-memory backlog. */
+async function runGuidleMerge(files, { baseline, incoming, events, rewritten = [] }) {
+  fs.writeFileSync(files.inputPath, incoming.map((record) => JSON.stringify(record)).join('\n'));
+  writeSlice(files.sourceDir, 'guidle', events);
+  writeRewriteCache(files.cachePath, rewritten);
+  const operations = [];
+  const logs = [];
+  let written = null;
+  const outcome = await mergePrivateEventDescriptionBacklog({
+    inputPath: files.inputPath,
+    bucket: {},
+    sourceDir: files.sourceDir,
+    cachePath: files.cachePath,
+    expectedSourceKeys: ['guidle'],
+    completedSourceKeys: ['guidle'],
+    todayIso: TODAY,
+    readSnapshot: async () => snapshot(baseline.map((record) => JSON.stringify(record)).join('\n'), '1'),
+    ensureBackup: async () => { operations.push('backup'); },
+    upload: async (_bucket, content) => { operations.push('upload'); written = content.toString(); },
+    log: (line) => logs.push(line),
+  }).then((result) => ({ result }), (error) => ({ error }));
+  return { ...outcome, operations, logs, written };
 }
 
 function snapshot(content, generation = '1') {
@@ -317,6 +381,115 @@ test('an existing backup without verifiable provenance refuses the backlog publi
       upload: async () => { uploads += 1; },
     }), /unknown provenance/u);
     assert.equal(uploads, 0);
+  } finally {
+    files.cleanup();
+  }
+});
+
+test('finished rows may empty most of the backlog without tripping the collapse guard', async () => {
+  const files = tempFiles();
+  try {
+    const pending = upcoming(makeRecord('event-pending', 'guidle'));
+    const incoming = upcoming(makeRecord('event-new', 'guidle'));
+    const done = ['a', 'b', 'c'].map((name) => upcoming(makeRecord(`event-rewritten-${name}`, 'guidle')));
+    const past = ['a', 'b', 'c', 'd'].map((name) => ended(makeRecord(`event-ended-${name}`, 'guidle')));
+    const { result, operations, logs, written } = await runGuidleMerge(files, {
+      baseline: [pending, ...done, ...past],
+      incoming: [incoming],
+      events: [pending, incoming, ...done, ...past],
+      rewritten: done,
+    });
+
+    assert.equal(result?.written, true);
+    assert.deepEqual(operations, ['backup', 'upload']);
+    assert.deepEqual(result.counts, {
+      received: 1,
+      added: 1,
+      removed: 7,
+      total: 2,
+      removedByReason: { ended: 4, rewritten: 3, superseded: 0, missing: 0 },
+      inputState: 'records',
+      sourceScope: 'complete',
+      partialSourceCount: 0,
+    });
+    assert.deepEqual(written.trim().split('\n').map((line) => JSON.parse(line).id), ['event-new', 'event-pending']);
+    assert.doesNotMatch(logs.join('\n'), new RegExp(SECRET_SENTINEL, 'u'));
+  } finally {
+    files.cleanup();
+  }
+});
+
+for (const { name, stillListed, reason } of [
+  { name: 'events missing from the slice', stillListed: () => [], reason: 'missing' },
+  {
+    name: 'fingerprints that changed without a finished rewrite',
+    stillListed: (records) => records.map((record) => ({ ...record, sourceDescriptionHash: 'f'.repeat(64) })),
+    reason: 'superseded',
+  },
+]) {
+  test(`collapse guard still refuses ${name}, even beside finished rows`, async () => {
+    const files = tempFiles();
+    try {
+      const kept = upcoming(makeRecord('event-kept', 'guidle'));
+      const lost = ['a', 'b', 'c'].map((suffix) => upcoming(makeRecord(`event-lost-${suffix}`, 'guidle')));
+      const past = ['a', 'b', 'c', 'd'].map((suffix) => ended(makeRecord(`event-ended-${suffix}`, 'guidle')));
+      const { error, operations, logs } = await runGuidleMerge(files, {
+        baseline: [kept, ...lost, ...past],
+        incoming: [kept],
+        events: [kept, ...stillListed(lost), ...past],
+      });
+
+      assert.match(error?.message ?? '', /collapse guard/u);
+      assert.equal(mergeRefusalCode(error), 'collapse-guard');
+      assert.deepEqual(operations, []);
+      const { removedByReason } = JSON.parse(logs.at(-1));
+      assert.deepEqual(removedByReason, { ended: 4, rewritten: 0, superseded: 0, missing: 0, [reason]: 3 });
+    } finally {
+      files.cleanup();
+    }
+  });
+}
+
+test('every refusal maps to a closed code that never carries private text', async () => {
+  const files = tempFiles();
+  try {
+    const good = upcoming(makeRecord('event-good', 'guidle'));
+    const forged = { ...good, sourceDescription: `${SECRET_SENTINEL} changed` };
+    const cases = [
+      [{ baseline: [good], incoming: [{ ...good, id: '' }], events: [good] }, 'input-record-invalid'],
+      [{ baseline: [good], incoming: [forged], events: [good] }, 'input-fingerprint-mismatch'],
+      [{ baseline: [forged], incoming: [good], events: [good] }, 'backlog-fingerprint-mismatch'],
+      [{ baseline: [{ ...good, sourceDescriptionHash: 'short' }], incoming: [good], events: [good] }, 'backlog-record-invalid'],
+    ];
+    for (const [input, expected] of cases) {
+      const { error, operations } = await runGuidleMerge(files, input);
+      assert.equal(mergeRefusalCode(error), expected);
+      assert.deepEqual(operations, []);
+    }
+    const closed = await openPrivateBacklogBucket(async () => { throw new Error(SECRET_SENTINEL); }).catch((error) => error);
+    assert.equal(mergeRefusalCode(closed), 'storage-unavailable');
+    assert.doesNotMatch(closed.message, new RegExp(SECRET_SENTINEL, 'u'));
+
+    // An error from elsewhere cannot smuggle its own text in as a code.
+    assert.equal(mergeRefusalCode(Object.assign(new Error('x'), { refusalCode: 'collapse-guard' })), 'unexpected');
+    assert.equal(mergeRefusalCode(new Error(SECRET_SENTINEL)), 'unexpected');
+    assert.ok(MERGE_REFUSAL_CODES.every((code) => /^[a-z-]+$/u.test(code)));
+  } finally {
+    files.cleanup();
+  }
+});
+
+test('the command prints the refusal code and nothing from the input', () => {
+  const files = tempFiles();
+  try {
+    fs.writeFileSync(files.inputPath, `{${SECRET_SENTINEL}`);
+    const run = spawnSync(process.execPath, [
+      fileURLToPath(new URL('../scripts/merge-private-event-description-backlog.mjs', import.meta.url)),
+      '--input', files.inputPath,
+    ], { encoding: 'utf8' });
+    assert.equal(run.status, 1);
+    assert.match(run.stderr, /merge refused: input-unreadable; no source text logged/u);
+    assert.doesNotMatch(run.stdout + run.stderr, new RegExp(SECRET_SENTINEL, 'u'));
   } finally {
     files.cleanup();
   }

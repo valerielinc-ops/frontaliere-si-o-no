@@ -36,6 +36,7 @@ import { realpathSync } from 'node:fs';
  */
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { failIfSourceUnreachable } from './lib/icms-agenda.mjs';
 import { createAgendaCrawler } from './lib/agenda-crawler-factory.mjs';
 import { sanitizeEventForPublication } from './lib/event-description-policy.mjs';
 import { EVENT_SOURCES, eventStableId, loadCantonComuni, resolveComune, isoDay, isEventImageSourceAllowed } from './lib/events-utils.mjs';
@@ -361,6 +362,10 @@ const crawler = createAgendaCrawler({
   iterations: MAX_PAGES,
   horizonDays: HORIZON_DAYS,
   stopOnEmptyPage: true,
+  maxConsecutiveFailures: 3,
+  stopOnAccessBlocked: true,
+  // Three pages timing out, including one retry per page, fit in two minutes.
+  fetchTimeoutMs: 18_000,
   // The listing already supplies the title/date/description facts. Detail
   // pages add optional tariff/canonical metadata, so an unavailable detail
   // must not discard a fresh, source-backed listing row.
@@ -370,7 +375,9 @@ const crawler = createAgendaCrawler({
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes('--dry-run');
-  const { events } = await crawler.crawl({ dryRun });
+  const result = await crawler.crawl({ dryRun });
+  if (failIfSourceUnreachable(SOURCE.key, result)) return;
+  const { events } = result;
   if (dryRun) {
     console.log(JSON.stringify(events.slice(0, 3).map(sanitizeEventForPublication), null, 2));
   }

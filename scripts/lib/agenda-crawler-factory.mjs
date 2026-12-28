@@ -43,7 +43,9 @@
  * crawl-events.yml opens a failure issue instead of letting the dataset go
  * silently stale — mirrors crawl-tio-agenda.mjs's own guard exactly. If every
  * fetch failed instead (network/WAF), that's treated as transient: soft-exit
- * 0, no slice write, existing slice on disk is left untouched.
+ * 0 by default, no slice write, existing slice on disk is left untouched.
+ * Sources may opt into a consecutive failed-page limit and report a total
+ * outage at their entry point.
  *
  * Termination for page-indexed sources (no fixed day horizon): two optional,
  * off-by-default knobs so day-indexed sources (there are none on this
@@ -79,6 +81,8 @@ const DEFAULT_IMAGE_MIRROR_DELAY_MS = 150;
 const DEFAULT_ITERATIONS = 21;
 const CONSECUTIVE_EMPTY_LIMIT = 2;
 
+class AgendaAccessBlockedError extends Error {}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
@@ -90,6 +94,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * @property {number} [iterations] - default loop count / hard safety ceiling.
  * @property {number} [horizonDays] - stop once furthest-seen startDate reaches today+N.
  * @property {boolean} [stopOnEmptyPage] - stop after 2 consecutive empty-but-ok pages (once >=1 event seen).
+ * @property {number} [maxConsecutiveFailures] - abort pagination after this many failed pages in a row.
+ * @property {boolean} [stopOnAccessBlocked] - abort all collection immediately on HTTP 403 or 429.
  * @property {string} [userAgent]
  * @property {number} [fetchTimeoutMs]
  * @property {number} [fetchRetries] - max transient retries per URL.
@@ -116,6 +122,8 @@ export function createAgendaCrawler(config) {
     iterations: defaultIterations = DEFAULT_ITERATIONS,
     horizonDays,
     stopOnEmptyPage = false,
+    maxConsecutiveFailures = Infinity,
+    stopOnAccessBlocked = false,
     userAgent = DEFAULT_USER_AGENT,
     fetchTimeoutMs = DEFAULT_FETCH_TIMEOUT_MS,
     fetchRetries = DEFAULT_FETCH_RETRIES,
@@ -149,6 +157,9 @@ export function createAgendaCrawler(config) {
         const timer = setTimeout(() => controller.abort(), fetchTimeoutMs);
         try {
           const res = await fetchImpl(url, { headers: { 'User-Agent': userAgent }, signal: controller.signal });
+          if (stopOnAccessBlocked && (res.status === 403 || res.status === 429)) {
+            throw new AgendaAccessBlockedError(`HTTP ${res.status} — stopping collection, previous slice kept`);
+          }
           if (RETRYABLE_STATUS.has(res.status)) {
             const error = new Error(`HTTP ${res.status} for ${url}`);
             error.status = res.status;
@@ -162,7 +173,8 @@ export function createAgendaCrawler(config) {
           clearTimeout(timer);
         }
       }, { retries: fetchRetries, retryBaseMs: fetchRetryBaseMs });
-    } catch {
+    } catch (err) {
+      if (err instanceof AgendaAccessBlockedError) throw err;
       return null;
     }
   }
@@ -201,6 +213,7 @@ export function createAgendaCrawler(config) {
     const byId = new Map();
     let pagesOk = 0;
     let pagesFail = 0;
+    let consecutiveFailures = 0;
     let emptyStreak = 0;
     let maxSeenDate = '';
     const detailFailureIds = [];
@@ -209,10 +222,18 @@ export function createAgendaCrawler(config) {
       const html = await fetchHtml(baseUrl(i));
       if (!html) {
         pagesFail += 1;
+        consecutiveFailures += 1;
+        if (consecutiveFailures >= maxConsecutiveFailures) {
+          if (pagesOk > 0) {
+            throw new Error(`${consecutiveFailures} consecutive page fetch failures after ${pagesOk} successful page(s) — previous slice kept`);
+          }
+          break;
+        }
         if (i < iterations - 1) await sleep(politeDelayMs);
         continue;
       }
       pagesOk += 1;
+      consecutiveFailures = 0;
 
       let parsed = [];
       try {
@@ -284,6 +305,7 @@ export function createAgendaCrawler(config) {
             ...(detailResult && typeof detailResult === 'object' ? detailResult : {}),
           };
         } catch (err) {
+          if (err instanceof AgendaAccessBlockedError) throw err;
           console.warn(`[${sourceKey}] detail enrichment failed for ${event.id}: ${err?.message || err}`);
           detailFailureIds.push(event.id);
         }

@@ -2870,7 +2870,7 @@ Regole:
 - Se la domanda è fuori tema, chiedi gentilmente di restare in tema
 - Non dare consulenza legale o fiscale specifica — suggerisci sempre di consultare un professionista
 - Mantieni le risposte brevi (max 200 parole) a meno che non venga chiesto di approfondire
-- Usa dati aggiornati al 2026 (Nuovo Accordo fiscale)
+- Usa dati verificati per l’anno e il regime fiscale della domanda
 - Non inventare numeri o aliquote — usa solo dati verificati
 - Quando menzioni uno strumento del sito, INSERISCI un link con la sintassi [nome strumento](nav:azione) nel testo della risposta
 - Esempio di link: "Puoi usare il [calcolatore stipendio](nav:calculator) per simulare il netto."
@@ -3438,7 +3438,7 @@ Regole:
  'relatedTools.glossary.desc': 'Tutti i termini fiscali e legali che ogni frontaliero deve conoscere.',
 
  // ─── SEO Content Blocks (category landing pages) ────────────────────
- 'seoContent.trust.accuracy': 'Dati aggiornati 2026',
+ 'seoContent.trust.accuracy': 'Fonti dei dati',
  'seoContent.trust.updated': 'Aggiornamento settimanale',
  'seoContent.trust.free': '100% gratuito',
  'seoContent.dataUpdated': 'Dati aggiornati a marzo 2026 — Fonti: UST, UFSP, AFC',
@@ -3559,7 +3559,7 @@ Regole:
  'emailConfirmed.welcome': 'Grazie per esserti iscritto alla newsletter di Frontaliere Ticino! Riceverai aggiornamenti su stipendi, tasse, offerte di lavoro e tutto ciò che ti serve per lavorare al meglio in Svizzera.',
  'emailConfirmed.exploreTitle': 'Esplora i nostri strumenti',
  'emailConfirmed.cta.calculator.title': 'Calcola il tuo stipendio netto',
- 'emailConfirmed.cta.calculator.desc': 'Simula la busta paga con le aliquote 2026',
+ 'emailConfirmed.cta.calculator.desc': 'Simula la tua busta paga',
  'emailConfirmed.cta.jobs.title': 'Cerca lavoro in {canton}',
  'emailConfirmed.cta.jobs.desc': 'Offerte selezionate per frontalieri qualificati',
  'emailConfirmed.cta.blog.title': 'Leggi gli articoli',
@@ -3638,7 +3638,7 @@ Regole:
  'seo.borderMap.description': 'Mappa interattiva del confine Italia-Svizzera: 9 valichi del Ticino (Chiasso, Brogeda, Gaggiolo, Ponte Tresa) con ultima attesa rilevata, webcam e comuni.',
  'seo.livingCH.description': 'Vivere in Svizzera da frontaliere: costo della vita, affitti in Ticino, sistema sanitario LAMal, scuole, trasporti, tasse e burocrazia in una guida pratica.',
  'seo.livingIT.description': 'Vivere in Italia lavorando in Svizzera: vantaggi e svantaggi, costi più bassi, detrazioni fiscali, sanità SSN, scuole italiane e qualità della vita.',
- 'seo.companies.description': 'Aziende che assumono in Ticino nel 2026: elenco per settore (banche, farmaceutico, industria, ICT) con sedi a Lugano, Mendrisio e Chiasso e stipendi medi.',
+ 'seo.companies.description': 'Aziende che assumono in Ticino: elenco per settore (banche, farmaceutico, industria, ICT) con sedi a Lugano, Mendrisio e Chiasso e stipendi medi.',
  'seo.schools.description': 'Guida alle scuole del Canton Ticino per frontalieri: nido, infanzia, elementare, media e liceo, con costi, orari e vicinanza ai valichi di confine.',
  'seo.places.description': 'Cosa visitare in Canton Ticino: montagne, laghi, città, cultura, attività per famiglie e shopping, con consigli per i frontalieri che vivono in zona.',
  'seo.municipalities.description': 'I {borderMunicipalityCount} comuni italiani dell\'elenco ufficiale, con territorio in tutto o in parte entro 20 km dal confine svizzero: mappa con distanze e addizionale IRPEF.',

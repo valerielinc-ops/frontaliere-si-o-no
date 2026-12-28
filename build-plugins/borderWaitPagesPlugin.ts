@@ -97,6 +97,7 @@ import {
   renderBorderWaitComparison,
   renderBorderWaitPicker,
 } from './borderWaitComparison';
+import { renderA9Closures, type A9ClosuresFile } from './borderWaitA9Closures';
 import { isAttestedArchiveCell, renderArchiveMonthInsights, type ArchiveHistoryDay } from './borderWaitArchiveInsights';
 import { cleanNamespaces, cleanSitemapFiles } from './shared/distNamespaceCleanup';
 import { adSlotHtml } from './lib/adSlotHtml';
@@ -1345,6 +1346,13 @@ const LOCALE_OG: Record<BorderWaitLocale, string> = {
 
 const WEBCAM_REFRESH_JS = `<script>(function(){var imgs=document.querySelectorAll('[data-webcam-refresh]');imgs.forEach(function(img){var base=img.getAttribute('data-webcam-base-url');var interval=parseInt(img.getAttribute('data-webcam-refresh'),10);if(!base||!interval||interval<10000)return;if(!img.getAttribute('src'))img.src=base;setInterval(function(){img.src=base+(base.indexOf('?')>-1?'&':'?')+'v='+Date.now();},interval);});})();</script>`;
 
+const CHIASSO_ROAD_EVENTS_HEADING: Record<BorderWaitLocale, string> = {
+  it: 'Avvisi stradali ufficiali',
+  en: 'Official road notices',
+  de: 'Offizielle Verkehrsmeldungen',
+  fr: 'Avis routiers officiels',
+};
+
 /**
  * Renders an extended commuter-context prose section that fattens the
  * text-to-HTML ratio so the per-crossing leaf pages stay above the 10 %
@@ -1911,6 +1919,7 @@ interface LeafInputs {
   crossing: BorderCrossingSlug;
   current: BorderWaitCurrent;
   history: BorderWaitHistoryDay[];
+  a9Closures: A9ClosuresFile | null;
   archiveMonths: readonly string[];
   today: Date;
   alternates: Record<BorderWaitLocale, string>;
@@ -2106,7 +2115,20 @@ function renderLeafPage(inp: LeafInputs): string {
     </div>
   </section>`;
 
+  // An empty hidden slot keeps the opted-out page at exactly the current
+  // layout. The browser fills and reveals it only after Remote Config enables
+  // the public road-events feed.
+  const chiassoRoadEventsPanelHtml = crossing === 'chiasso-brogeda'
+    ? `<section class="s-ziawP1" data-chiasso-road-events-panel data-road-events-locale="${locale}" aria-live="polite" hidden>
+    <h2 style="${H2_STYLE}">${esc(CHIASSO_ROAD_EVENTS_HEADING[locale])}</h2>
+    <div data-chiasso-road-events-content></div>
+  </section>`
+    : '';
+
   const accruingCaptionHtml = `<p class="s-Wnl1Ux">${esc(copy.chartDataAccruing)}</p>`;
+
+  // The A9 ends at this crossing: its closures decide how to reach it from Italy.
+  const a9ClosuresHtml = crossing === 'chiasso-brogeda' ? renderA9Closures(inp.a9Closures, locale, today) : '';
 
   // Hourly chart (needs ≥1 day with samples)
   const hourlyHtml = hasToday
@@ -2394,8 +2416,10 @@ function renderLeafPage(inp: LeafInputs): string {
     <p style="${LEDE_STYLE}">${esc(description)}</p>
   </header>
   ${currentCardHtml}
+  ${chiassoRoadEventsPanelHtml}
   <p class="mt-2 mb-4 text-sm text-body">${esc(copy.scopeNote)}</p>
   <p style="${HERO_EYEBROW_STYLE}">${esc(freshnessCopy.generated)} · <time datetime="${today.toISOString()}">${esc(formatSourceDate(today.toISOString(), locale, today))}</time></p>
+  ${a9ClosuresHtml}
   ${adviceBannerHtml}
   ${renderAboveFoldJobCta(locale)}
   ${webcamHtml}
@@ -3304,6 +3328,8 @@ export function getWebcamOgImageUrl(
 export function generateBorderWaitPages(opts: {
   current: BorderWaitCurrent;
   history?: BorderWaitHistoryDay[];
+  /** data/a9-closures.json; without it the Chiasso page says the data is not available. */
+  a9Closures?: A9ClosuresFile | null;
   /** Generated archive HTML; only indexable pages are linked from their leaf. */
   archivePages?: Readonly<Record<string, string>>;
   today?: Date;
@@ -3387,6 +3413,7 @@ export function generateBorderWaitPages(opts: {
         crossing,
         current,
         history,
+        a9Closures: opts.a9Closures ?? null,
         archiveMonths,
         today,
         alternates: buildCrossingAlternates(crossing),
@@ -3469,6 +3496,7 @@ export function borderWaitPagesPlugin(rootDir: string): Plugin {
         perCrossing: {},
       });
       const history = readHistory(rootDir);
+      const a9Closures = readJsonSafe<A9ClosuresFile | null>(np.resolve(rootDir, 'data', 'a9-closures.json'), null);
       // BUILD_ID (deploy-wide timestamp, derived from DEPLOY_BUILD_ID), NOT a
       // fresh `new Date()` — this "today" gates which past months qualify
       // for archive pages, and on the matrix deploy the it/en/de/fr shards
@@ -3505,7 +3533,7 @@ export function borderWaitPagesPlugin(rootDir: string): Plugin {
         np.join(rootDir, 'data', 'border-wait-recovery-archive.json'),
       );
       const archives = generateBorderWaitArchives({ history: [...archivedHistory, ...history], today, distDir });
-      const pages = generateBorderWaitPages({ current, history, archivePages: archives, today, distDir });
+      const pages = generateBorderWaitPages({ current, history, a9Closures, archivePages: archives, today, distDir });
 
       const collector = new WriteCollector({ distDir, pluginName: 'borderWaitPagesPlugin' });
       let pagesWritten = 0;

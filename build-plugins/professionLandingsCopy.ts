@@ -175,9 +175,9 @@ const IT_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'educatore',
     descriptor: 'il lavoro da educatore sociale in Ticino',
     roleSummary:
-      'Gli educatori sociali in Ticino operano in strutture residenziali per minori, comunità terapeutiche, centri diurni per disabili e servizi di prossimità. L\'offerta è contenuta ma altamente qualificata, con CCL dedicato.',
+      'Gli educatori sociali in Ticino possono lavorare in strutture per minori, comunità, centri diurni e servizi di prossimità. La disciplina del titolo dipende dal tipo di attività e di struttura; anche l’inquadramento contrattuale va verificato sul campo di applicazione del datore.',
     requisiti:
-      'Laurea triennale in Scienze dell\'Educazione, Servizio Sociale o Educazione Professionale; riconoscimento SEFRI; conoscenza delle normative LIPMin (protezione del minore) e LAS (aiuto sociale).',
+      'Per la candidatura documenta titolo, contenuti della formazione ed esperienza pratica; verifica se la mansione e la struttura richiedono un riconoscimento specifico e quali conoscenze cantonali sono pertinenti.',
     typicalTasks:
       'Accompagnamento educativo individualizzato, redazione di progetti educativi, coordinamento con famiglie e rete sanitaria, gestione di gruppi terapeutici, supporto al reinserimento sociale.',
   },
@@ -185,9 +185,9 @@ const IT_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'autista',
     descriptor: 'il lavoro da autista professionale in Ticino',
     roleSummary:
-      'Le principali richieste di autisti in Ticino riguardano trasporto merci (C/CE), autobus di linea (D Postbus, AutoPostale), trasporto turistico e servizio navette aeroportuali. CCL obbligatorio in tutta la Svizzera.',
+      'Le mansioni da autista in Ticino possono riguardare trasporto merci (C/CE), autobus (D), trasporto turistico e navette. Patente, attestato di capacità e contratto collettivo dipendono dalla categoria del veicolo, dal trasporto e dal campo di applicazione del datore.',
     requisiti:
-      'Patente italiana C/CE o D/DE, CQC italiana valida, conversione OAut entro 12 mesi dal primo impiego in Svizzera, certificato medico, nessun precedente grave per guida sotto effetto di sostanze.',
+      'Patente valida per la categoria del veicolo; per trasporti di merci C/C1 o di persone D/D1 verifica il certificato di capacità previsto dall’OAut. La conversione della patente si valuta separatamente in base a domicilio, categoria e veicolo.',
     typicalTasks:
       'Consegne quotidiane tra Italia e Svizzera, rispetto dei tempi di guida Regolamento (CE) 561/2006, uso del tachigrafo digitale, carico e scarico merci, manutenzione ordinaria del veicolo.',
   },
@@ -195,9 +195,9 @@ const IT_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'muratore',
     descriptor: 'il lavoro da muratore edile in Ticino',
     roleSummary:
-      'L\'edilizia in Ticino è uno dei settori con maggiore presenza di frontalieri italiani. Il CNM (Contratto nazionale mantello) fissa salari minimi obbligatori in tutta la Svizzera, applicati senza deroghe.',
+      'Il lavoro da muratore edile può rientrare nel campo d’applicazione del CNM dell’edilizia e del genio civile. La copertura dipende dall’attività principale dell’impresa e dal ruolo svolto; il contratto e le eccezioni vanno verificati per il caso concreto.',
     requisiti:
-      'Qualifica IeFP edilizia (triennale) o diploma tecnico + riconoscimento SEFRI; conoscenza delle norme SUVA su DPI e sicurezza cantiere; patentini specifici per ponteggi e macchine operatrici.',
+      'Documenta qualifica o esperienza edile, formazione sulla sicurezza e gli eventuali attestati richiesti per attrezzature o mansioni specifiche; verifica separatamente se il ruolo richiede un riconoscimento o un’autorizzazione.',
     typicalTasks:
       'Esecuzione di opere in calcestruzzo armato, muratura portante, intonaci, posa di elementi prefabbricati, gestione del cantiere secondo standard svizzeri, controllo qualità post-getto.',
   },
@@ -225,9 +225,9 @@ const IT_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'elettricista',
     descriptor: 'il lavoro da elettricista installatore in Ticino',
     roleSummary:
-      'L\'installazione elettrica in Ticino è una professione regolamentata ESTI. L\'accesso pieno richiede il diploma AFC e l\'autorizzazione federale per impianti sotto tensione; molti frontalieri iniziano come aiuto-montatori.',
+      'Nel settore elettrico il requisito dipende dall’attività concreta: alcuni lavori d’installazione e controllo soggetti all’OIBT richiedono una specifica autorizzazione ESTI. Il titolo professionale generico non basta da solo a stabilire quale autorizzazione o riconoscimento serva.',
     requisiti:
-      'Qualifica IeFP elettrotecnica o perito elettrotecnico ITIS, riconoscimento SEFRI, autorizzazione ESTI per impianti sotto tensione, conoscenza della NIBT (Norme sugli impianti a bassa tensione).',
+      'Documenta formazione ed esperienza elettrotecnica; confronta le mansioni dell’offerta con i requisiti OIBT e verifica con ESTI se occorrono riconoscimento di equivalenza o autorizzazione per quella specifica attività.',
     typicalTasks:
       'Posa di canaline e cavi, realizzazione di quadri elettrici, test di isolamento, diagnostica guasti, messa in servizio di impianti domotici, compilazione della documentazione ESTI.',
   },
@@ -420,9 +420,9 @@ const EN_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'social educator',
     descriptor: 'social-educator roles in Ticino',
     roleSummary:
-      'Social educators in Ticino work in residential homes for minors, therapeutic communities, day centres for the disabled, and community outreach services. Demand is limited but fully covered by a dedicated collective agreement.',
+      'Social educators in Ticino may work in youth institutions, communities, day centres and outreach services. Qualification rules depend on the activity and type of institution; contract coverage also depends on the employer’s scope.',
     requisiti:
-      'Italian bachelor in Educational Sciences, Social Work or Vocational Pedagogy; SEFRI recognition; knowledge of LIPMin and LAS cantonal regulations.',
+      'For an application, document your qualification, course content and practical experience. Check whether the specific role and institution require recognition and which cantonal rules apply.',
     typicalTasks:
       'Individual educational mentoring, drafting personalized plans, liaison with families and healthcare network, group facilitation, reintegration support.',
   },
@@ -430,9 +430,9 @@ const EN_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'driver',
     descriptor: 'professional-driver roles in Ticino',
     roleSummary:
-      'Ticino demand concentrates on freight C/CE, public bus D (AutoPostale), tourism coach and airport shuttles. A sector-wide collective agreement applies across Switzerland.',
+      'Driver roles in Ticino may involve freight (C/CE), buses (D), tourist coaches and shuttles. Licence, capacity certificate and collective-agreement coverage depend on the vehicle category, type of transport and employer scope.',
     requisiti:
-      'Italian C/CE or D/DE licence, valid CQC, OAut conversion within 12 months of first Swiss employment, medical certificate, clean driving record.',
+      'Hold a valid licence for the vehicle category. For goods transport in C/C1 or passenger transport in D/D1, check the capacity certificate required by OAut. Licence exchange is a separate question based on residence, category and vehicle.',
     typicalTasks:
       'Daily cross-border or domestic deliveries, compliance with Regulation (EC) 561/2006 driving hours, digital tachograph use, loading and unloading, basic vehicle upkeep.',
   },
@@ -440,9 +440,9 @@ const EN_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'mason',
     descriptor: 'mason roles in Ticino',
     roleSummary:
-      'Construction is one of Ticino\'s largest cross-border employers. The CNM main-construction collective agreement sets binding minimum wages across Switzerland with no derogation.',
+      'Masonry work may fall within the scope of the main-construction collective agreement (CNM). Coverage depends on the company’s main activity and the worker’s role; check the agreement and its exceptions for the specific case.',
     requisiti:
-      'Italian IeFP construction qualification or technical diploma plus SEFRI recognition; SUVA PPE and site-safety knowledge; certificates for scaffolding and plant operation.',
+      'Document your construction qualification or experience, safety training and any certificates required for specific equipment or duties. Check separately whether the role requires recognition or a permit.',
     typicalTasks:
       'Reinforced concrete works, load-bearing masonry, plastering, prefabricated element placement, Swiss-standard site management, post-pour quality checks.',
   },
@@ -470,9 +470,9 @@ const EN_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'electrician',
     descriptor: 'electrician roles in Ticino',
     roleSummary:
-      'Electrical installation is an ESTI-regulated profession. Full access requires an AFC diploma and federal authorisation for live-installation work; many Italian newcomers start as assistant fitters.',
+      'Electrical-sector requirements depend on the actual task: some installation and inspection work under the OIBT requires a specific ESTI authorisation. The generic job title alone does not determine which authorisation or recognition is needed.',
     requisiti:
-      'Italian IeFP electrotechnics qualification or ITIS perito elettrotecnico diploma, SEFRI recognition, ESTI authorisation for live installations, knowledge of NIBT low-voltage standards.',
+      'Document your electrical training and experience; compare the vacancy duties with OIBT requirements and ask ESTI whether equivalence recognition or an authorisation is required for that activity.',
     typicalTasks:
       'Cable-tray and cable laying, switchboard assembly, insulation testing, fault diagnostics, smart-home commissioning, ESTI documentation compilation.',
   },
@@ -663,9 +663,9 @@ const DE_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'Sozialpädagoge',
     descriptor: 'Sozialpädagogik-Stellen im Tessin',
     roleSummary:
-      'Sozialpädagogen im Tessin arbeiten in Wohngruppen für Minderjährige, therapeutischen Gemeinschaften, Tagesstätten für Menschen mit Behinderung und aufsuchenden Diensten. Kleines, aber hochqualifiziertes Angebot mit eigenem GAV.',
+      'Sozialpädagogen im Tessin arbeiten unter anderem in Einrichtungen für Minderjährige, Gemeinschaften, Tagesstätten und aufsuchenden Diensten. Die Anerkennung hängt von Tätigkeit und Einrichtung ab; auch die GAV-Unterstellung richtet sich nach dem Geltungsbereich des Arbeitgebers.',
     requisiti:
-      'Italienisches Bachelor in Erziehungswissenschaften, Sozialer Arbeit oder Berufspädagogik; SEFRI-Anerkennung; Kenntnis der kantonalen LIPMin- und LAS-Normen.',
+      'Für die Bewerbung sollten Abschluss, Ausbildungsinhalte und Praxiserfahrung dokumentiert werden. Prüfen Sie, ob die konkrete Stelle und Einrichtung eine Anerkennung erfordern und welche kantonalen Vorschriften gelten.',
     typicalTasks:
       'Individuelle Begleitung, Erstellung von Förderplänen, Kooperation mit Familien und Gesundheitswesen, Gruppenleitung, Reintegrationsarbeit.',
   },
@@ -673,9 +673,9 @@ const DE_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'Berufskraftfahrer',
     descriptor: 'Fahrer-Stellen im Tessin',
     roleSummary:
-      'Im Tessin gefragt: Güterverkehr C/CE, Postauto D, Reisecar und Flughafen-Shuttle. Schweizweiter GAV obligatorisch.',
+      'Fahrertätigkeiten im Tessin können Güterverkehr (C/CE), Busse (D), Reisecars und Shuttles umfassen. Führerausweis, Fähigkeitsausweis und GAV-Unterstellung hängen von Fahrzeugkategorie, Transportart und Geltungsbereich des Arbeitgebers ab.',
     requisiti:
-      'Italienische Lizenz C/CE oder D/DE, gültiger CQC, OAut-Konversion innerhalb von 12 Monaten, ärztliches Zeugnis, einwandfreier Leumund.',
+      'Erforderlich ist ein gültiger Führerausweis für die Fahrzeugkategorie. Für Gütertransporte mit C/C1 und Personentransporte mit D/D1 ist der nach der OAut vorgeschriebene Fähigkeitsausweis zu prüfen. Der Führerausweisumtausch ist davon getrennt und hängt von Wohnsitz, Kategorie und Fahrzeug ab.',
     typicalTasks:
       'Täglicher Transport, Einhalten der Verordnung (EG) 561/2006 Lenkzeiten, digitaler Tachograph, Be- und Entladung, Grundwartung.',
   },
@@ -683,9 +683,9 @@ const DE_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'Maurer',
     descriptor: 'Maurer-Stellen im Tessin',
     roleSummary:
-      'Das Bauhauptgewerbe ist einer der grössten Grenzgänger-Arbeitgeber im Tessin. Der Landesmantelvertrag (LMV/CNM) schreibt schweizweit verbindliche Mindestlöhne ohne Abweichung vor.',
+      'Maurerarbeiten können in den Geltungsbereich des Landesmantelvertrags (LMV/CNM) fallen. Die Unterstellung hängt von der Haupttätigkeit des Betriebs und der Funktion des Arbeitnehmers ab; Vertrag und Ausnahmen sind im Einzelfall zu prüfen.',
     requisiti:
-      'Italienische IeFP-Bauqualifikation oder technisches Diplom plus SEFRI-Anerkennung; SUVA-PPE- und Baustellensicherheit; Zertifikate für Gerüste und Baumaschinen.',
+      'Dokumentieren Sie Bauabschluss oder Berufserfahrung, Sicherheitsschulung und allfällige Nachweise für bestimmte Geräte oder Aufgaben. Prüfen Sie separat, ob die Stelle eine Anerkennung oder Bewilligung verlangt.',
     typicalTasks:
       'Stahlbetonarbeiten, tragendes Mauerwerk, Putz, Einbau von Fertigteilen, Baustellen nach Schweizer Standard, Nachbeton-Qualitätsprüfungen.',
   },
@@ -713,9 +713,9 @@ const DE_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'Elektroinstallateur',
     descriptor: 'Elektroinstallateur-Stellen im Tessin',
     roleSummary:
-      'Die Elektroinstallation ist ein ESTI-regulierter Beruf. Vollzugang benötigt AFC-Diplom und eidgenössische Bewilligung für Arbeiten an unter Spannung stehenden Anlagen; viele italienische Einsteiger starten als Hilfsmonteure.',
+      'Im Elektrobereich hängen die Anforderungen von der konkreten Tätigkeit ab: Für bestimmte Installations- und Kontrollarbeiten nach NIV ist eine ESTI-Bewilligung erforderlich. Die allgemeine Berufsbezeichnung allein zeigt nicht, welche Bewilligung oder Anerkennung nötig ist.',
     requisiti:
-      'Italienische IeFP-Elektrotechnik-Qualifikation oder ITIS-Perito-Elettrotecnico-Diplom, SEFRI-Anerkennung, ESTI-Bewilligung, NIBT-Kenntnisse.',
+      'Dokumentieren Sie Ihre elektrotechnische Ausbildung und Erfahrung; vergleichen Sie die Aufgaben mit den NIV-Anforderungen und klären Sie mit dem ESTI, ob für die Tätigkeit eine Gleichwertigkeitsanerkennung oder Bewilligung erforderlich ist.',
     typicalTasks:
       'Kabelkanal- und Kabelverlegung, Schaltschrankbau, Isolationsprüfung, Fehlerdiagnose, Inbetriebnahme von Smart-Home-Anlagen, ESTI-Dokumentation.',
   },
@@ -906,9 +906,9 @@ const FR_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'éducateur social',
     descriptor: 'les emplois d\'éducateur social au Tessin',
     roleSummary:
-      'Les éducateurs sociaux du Tessin exercent en foyers pour mineurs, communautés thérapeutiques, centres de jour pour personnes en situation de handicap et services de proximité. Offre limitée mais très qualifiée avec CCT dédiée.',
+      'Les éducateurs sociaux du Tessin peuvent travailler en institution pour mineurs, en communauté, en centre de jour et dans des services de proximité. Les exigences de reconnaissance dépendent de l’activité et de l’établissement ; le champ de la CCT dépend aussi de l’employeur.',
     requisiti:
-      'Bachelor italien en sciences de l\'éducation, service social ou éducation professionnelle; reconnaissance SEFRI; connaissance des normes LIPMin et LAS.',
+      'Pour une candidature, documentez le diplôme, le contenu de la formation et l’expérience pratique. Vérifiez si le poste et l’établissement exigent une reconnaissance et quelles règles cantonales s’appliquent.',
     typicalTasks:
       'Accompagnement éducatif individualisé, rédaction de projets, liaison famille-santé, animation de groupes, soutien à la réinsertion.',
   },
@@ -916,9 +916,9 @@ const FR_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'chauffeur professionnel',
     descriptor: 'les postes de chauffeur au Tessin',
     roleSummary:
-      'La demande tessinoise se concentre sur le fret C/CE, les bus D (CarPostal), autocars touristiques et navettes aéroportuaires. CCT obligatoire dans toute la Suisse.',
+      'Les postes de chauffeur au Tessin peuvent concerner le fret (C/CE), les bus (D), les autocars touristiques et les navettes. Permis, certificat de capacité et champ d’application de la CCT dépendent de la catégorie du véhicule, du transport et de l’employeur.',
     requisiti:
-      'Permis italien C/CE ou D/DE, CQC valide, conversion OAut dans les 12 mois du premier emploi suisse, certificat médical, casier vierge.',
+      'Permis valable pour la catégorie du véhicule ; pour le transport de marchandises C/C1 ou de personnes D/D1, vérifiez le certificat de capacité prévu par l’OAut. L’échange du permis est une question distincte, selon le domicile, la catégorie et le véhicule.',
     typicalTasks:
       'Livraisons quotidiennes, respect du Règlement (CE) 561/2006 sur les temps de conduite, tachygraphe numérique, chargement/déchargement, entretien de base.',
   },
@@ -926,9 +926,9 @@ const FR_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'maçon',
     descriptor: 'les emplois de maçon au Tessin',
     roleSummary:
-      'Le bâtiment est l\'un des plus grands employeurs frontaliers du Tessin. La CNM (convention-cadre du gros œuvre) impose des salaires minimaux contraignants sans dérogation.',
+      'Les travaux de maçonnerie peuvent relever du champ d’application de la CNM du gros œuvre. La couverture dépend de l’activité principale de l’entreprise et de la fonction du salarié ; le contrat et ses exceptions sont à vérifier pour chaque situation.',
     requisiti:
-      'Qualification italienne IeFP bâtiment ou diplôme technique avec reconnaissance SEFRI; EPI SUVA et sécurité chantier; certificats échafaudage et engins.',
+      'Documentez votre qualification ou expérience dans le bâtiment, la formation à la sécurité et les attestations éventuellement requises pour des tâches ou équipements spécifiques. Vérifiez séparément si le poste exige une reconnaissance ou une autorisation.',
     typicalTasks:
       'Ouvrages en béton armé, maçonnerie porteuse, enduits, pose de préfabriqués, gestion de chantier au standard suisse, contrôles post-coulage.',
   },
@@ -956,9 +956,9 @@ const FR_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     role: 'électricien installateur',
     descriptor: 'les postes d\'électricien au Tessin',
     roleSummary:
-      'L\'installation électrique est une profession réglementée par l\'ESTI. L\'accès complet exige le diplôme AFC et l\'autorisation fédérale pour intervenir sous tension; beaucoup d\'italiens commencent comme aide-monteurs.',
+      'Dans le domaine électrique, les exigences dépendent de l’activité concrète : certains travaux d’installation et de contrôle soumis à l’OIBT exigent une autorisation spécifique de l’ESTI. Le titre général du poste ne suffit pas à déterminer la reconnaissance ou l’autorisation requise.',
     requisiti:
-      'Qualification italienne IeFP électrotechnique ou diplôme ITIS perito elettrotecnico, reconnaissance SEFRI, autorisation ESTI pour interventions sous tension, connaissance NIBT basse tension.',
+      'Documentez votre formation et votre expérience en électrotechnique ; comparez les tâches de l’offre aux exigences de l’OIBT et vérifiez auprès de l’ESTI si une reconnaissance d’équivalence ou une autorisation est requise pour cette activité.',
     typicalTasks:
       'Pose de chemins de câbles et câblage, montage d\'armoires, tests d\'isolement, diagnostic de pannes, mise en service domotique, documentation ESTI.',
   },
@@ -1109,6 +1109,282 @@ const PROFESSION_STRINGS_BY_LOCALE: Record<ProfessionLocale, Record<ProfessionId
   en: EN_PROFESSION_STRINGS,
   de: DE_PROFESSION_STRINGS,
   fr: FR_PROFESSION_STRINGS,
+};
+
+interface ProfessionSpecificRuleCopy {
+  recognitionHeading: string;
+  recognitionQuestion: string;
+  recognitionParagraphs: readonly [string, string, string];
+  collectiveAgreementParagraphs: readonly [string, string, string];
+}
+
+const SEFRI_REGULATED_PROFESSIONS_LIST: Record<ProfessionLocale, string> = {
+  it: 'https://www.sbfi.admin.ch/dam/it/sd-web/nYCQdqjJPbgI/Liste_regl_Berufe_I.pdf',
+  en: 'https://www.sbfi.admin.ch/dam/en/sd-web/nYCQdqjJPbgI/Liste_regl_Berufe_E.pdf',
+  de: 'https://www.sbfi.admin.ch/dam/de/sd-web/nYCQdqjJPbgI/Liste_regl_Berufe_D.pdf',
+  fr: 'https://www.sbfi.admin.ch/dam/fr/sd-web/nYCQdqjJPbgI/Liste_regl_Berufe_F.pdf',
+};
+const SEFRI_RECOGNITION_FAQ: Record<ProfessionLocale, string> = {
+  it: 'https://www.sbfi.admin.ch/it/faq-processo-di-riconoscimento-delle-qualifiche-professionali/',
+  en: 'https://www.sbfi.admin.ch/en/faq-recognition-procedure-for-professional-qualifications/',
+  de: 'https://www.sbfi.admin.ch/de/faq-anerkennungsverfahren-von-berufsqualifikationen/',
+  fr: 'https://www.sbfi.admin.ch/fr/faq-procedure-de-reconnaissance-des-qualifications-professionnelles/',
+};
+const RECOGNITION_SWISS = {
+  it: 'https://www.recognition.swiss/it/',
+  en: 'https://www.recognition.swiss/en/',
+  de: 'https://www.recognition.swiss/de/',
+  fr: 'https://www.recognition.swiss/fr/',
+} satisfies Record<ProfessionLocale, string>;
+const FEDLEX_OAUT = 'https://www.fedlex.admin.ch/eli/cc/2007/437/it/';
+const FEDLEX_OAC = 'https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/it/';
+const TICINO_FOREIGN_LICENCE = 'https://www4.ti.ch/di/sc/conducenti/licenza-di-condurre-estera/';
+const ESTI_FOREIGN_QUALIFICATIONS = 'https://www.esti.admin.ch/it/temi/riconoscimento-di-qualifiche-professionali-straniere-in-elettrotecnica/';
+const FEDLEX_OIBT = 'https://www.fedlex.admin.ch/eli/cc/2002/22/it/';
+const SECO_GENERAL_SCOPE_CLAS = 'https://www.seco.admin.ch/it/contratti-collettivi-di-lavoro-confederazione/';
+const SECO_PRIVATE_LAW_FAQ: Record<ProfessionLocale, string> = {
+  it: 'https://www.seco.admin.ch/it/faq-fonti-del-diritto-del-lavoro-privato/',
+  en: 'https://www.seco.admin.ch/it/faq-fonti-del-diritto-del-lavoro-privato/',
+  de: 'https://www.seco.admin.ch/de/rechtsquellen-zum-privaten-arbeitsrecht/',
+  fr: 'https://www.seco.admin.ch/fr/faq-source-du-droit-prive-du-travail/',
+};
+const CNM_DECREE = 'https://www.seco.admin.ch/dam/seco/it/dokumente/Arbeit/Personenfreizuegigkeit/Gesamtarbeitsvertr%C3%A4ge%20und%20Normalarbeitsvertr%C3%A4ge/Gesamtarbeitsvertr%C3%A4ge%20Bund/Allgemeinverbindlich%20erkl%C3%A4rte%20Gesamtarbeitsvertr%C3%A4ge/Bauhauptgewerbe/bauhauptgewerbe_beschluss_04_11_2025.pdf.download.pdf/bauhauptgewerbe_beschluss_04_11_2025_it.pdf';
+
+const PROFESSION_SPECIFIC_RULE_COPY: Partial<
+  Record<ProfessionId, Record<ProfessionLocale, ProfessionSpecificRuleCopy>>
+> = {
+  educatore: {
+    it: {
+      recognitionHeading: 'Riconoscimento in base al ruolo e alla struttura',
+      recognitionQuestion: 'Quale riconoscimento può servire a un educatore sociale in Ticino?',
+      recognitionParagraphs: [
+        `La lista SEFRI distingue il «lavoro sociale», con regolamentazione cantonale eterogenea, dal personale che svolge compiti pedagogici negli istituti per fanciulli, adolescenti e giovani adulti, indicato come regolamentato a livello federale. Perciò la qualifica «educatore sociale» da sola non determina se il riconoscimento è obbligatorio. [Fonte: SEFRI, elenco delle professioni regolamentate, maggio 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.it}).`,
+        `Individua mansioni e tipo di struttura: cerca il profilo su [riconoscimento.swiss](${RECOGNITION_SWISS.it}) e verifica con l’autorità indicata se si tratta di lavoro sociale o di attività pedagogica in un istituto per minori. La FAQ SEFRI precisa che una decisione positiva nel settore B per educatore sociale dovrebbe valere anche nel settore A delle istituzioni per bambini e giovani. Per le professioni regolamentate il riconoscimento è richiesto prima dell’esercizio; procedura e documenti dipendono dal profilo. [Fonte: SEFRI — FAQ sul riconoscimento](${SEFRI_RECOGNITION_FAQ.it}).`,
+        'Prima di presentare una pratica, chiedi al datore e all’autorità competente in Ticino quale categoria corrisponde alla posizione concreta. La lista SEFRI segnala il perimetro, mentre l’autorità conferma i requisiti applicabili al singolo posto.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Il titolo di educatore sociale non basta per stabilire quale CCL si applichi: il campo può dipendere dal tipo di istituto, dall’attività principale dell’ente e dalla posizione. Non attribuire quindi un unico CCL a tutte le strutture. [Fonte: SECO — CCL dichiarati d’obbligatorietà generale](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Per i rapporti di lavoro privati, la SECO spiega che ogni CCL definisce il proprio campo materiale e personale e si applica ai rapporti che vi rientrano; in un’impresa con attività diverse possono inoltre valere accordi differenti per sezioni separate. [Fonte: SECO — fonti del diritto del lavoro privato](${SECO_PRIVATE_LAW_FAQ.it}).`,
+        'Per una posizione concreta controlla il contratto, la natura dell’istituto e il campo d’applicazione dell’accordo; se resta un dubbio, chiedi al datore o alla commissione paritetica competente. La pagina SECO elenca gli accordi federali dichiarati generalmente obbligatori.',
+      ],
+    },
+    en: {
+      recognitionHeading: 'Recognition depends on the role and institution',
+      recognitionQuestion: 'What recognition may a social educator need in Ticino?',
+      recognitionParagraphs: [
+        `The SERI list treats social work as subject to heterogeneous cantonal regulation. It separately lists staff performing educational duties in institutions for children, adolescents and young adults as federally regulated. The title “social educator” alone therefore does not establish whether recognition is mandatory. [Source: SERI regulated-professions list, May 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.en}).`,
+        `Identify the duties and institution first: search the profile on [recognition.swiss](${RECOGNITION_SWISS.en}) and confirm with the listed authority whether the role is social work or pedagogical work in a youth institution. SERI says a positive decision for field B as a social educator should also be valid for field A, institutions for children and young people. Recognition is required before practising a regulated profession; the procedure and documents depend on the profile. [Source: SERI recognition FAQ](${SEFRI_RECOGNITION_FAQ.en}).`,
+        'Before filing an application, ask the employer and the competent Ticino authority which category matches the actual position. The SERI list helps define the scope; the competent authority confirms the requirements for the specific job.',
+      ],
+      collectiveAgreementParagraphs: [
+        `The title “social educator” alone does not determine which collective agreement applies. Coverage can depend on the institution, the employer’s main activity and the position, so one agreement should not be attributed to every setting. [Source: SECO list of generally binding collective agreements](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `For private employment, SECO explains that each agreement defines its material and personal scope and applies to employment relationships within that scope. Different agreements may apply to separate business units with different activities. [Source: SECO — private employment-law FAQ (Italian)](${SECO_PRIVATE_LAW_FAQ.en}).`,
+        'For a specific vacancy, check the employment contract, the institution’s activity and the agreement’s scope; ask the employer or competent joint commission if anything is unclear. SECO lists federal agreements declared generally binding.',
+      ],
+    },
+    de: {
+      recognitionHeading: 'Anerkennung je nach Funktion und Einrichtung',
+      recognitionQuestion: 'Welche Anerkennung kann eine Sozialpädagogin oder ein Sozialpädagoge im Tessin benötigen?',
+      recognitionParagraphs: [
+        `Die SBFI-Liste führt die Soziale Arbeit mit heterogener kantonaler Reglementierung auf. Davon getrennt nennt sie pädagogisches Personal in Einrichtungen für Kinder, Jugendliche und junge Erwachsene als eidgenössisch reglementiert. Die Berufsbezeichnung «Sozialpädagoge» allein zeigt daher nicht, ob eine Anerkennung obligatorisch ist. [Quelle: SBFI-Liste der reglementierten Berufe, Mai 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.de}).`,
+        `Klären Sie Aufgaben und Einrichtung: Suchen Sie das Profil auf [recognition.swiss](${RECOGNITION_SWISS.de}) und fragen Sie die angegebene Behörde, ob die Stelle zur Sozialen Arbeit oder zu pädagogischen Aufgaben in einer Jugendeinrichtung gehört. Laut SBFI sollte eine positive Verfügung für Bereich B als Sozialpädagoge auch für Bereich A, Kinder- und Jugendeinrichtungen, gelten. Bei reglementierten Berufen ist die Anerkennung vor der Berufsausübung erforderlich; Ablauf und Unterlagen richten sich nach dem Profil. [Quelle: SBFI-FAQ zur Anerkennung](${SEFRI_RECOGNITION_FAQ.de}).`,
+        'Klären Sie vor einem Gesuch mit dem Arbeitgeber und der zuständigen Tessiner Behörde, welche Kategorie auf die konkrete Stelle zutrifft. Die SBFI-Liste zeigt den Rahmen; die Behörde bestätigt die Anforderungen für die einzelne Stelle.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Aus der Berufsbezeichnung Sozialpädagoge lässt sich nicht allein ableiten, welcher GAV gilt. Die Unterstellung kann von der Einrichtung, der Haupttätigkeit des Arbeitgebers und der Stelle abhängen; ein GAV sollte daher nicht pauschal allen Einrichtungen zugeordnet werden. [Quelle: SECO — allgemeinverbindliche Gesamtarbeitsverträge](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Für privatrechtliche Arbeitsverhältnisse erklärt das SECO, dass jeder GAV seinen sachlichen und persönlichen Geltungsbereich festlegt und nur innerhalb dieses Bereichs gilt. Bei getrennten Betriebsteilen mit unterschiedlichen Tätigkeiten können verschiedene GAV gelten. [Quelle: SECO — Rechtsquellen des privaten Arbeitsrechts](${SECO_PRIVATE_LAW_FAQ.de}).`,
+        'Prüfen Sie bei einer konkreten Stelle den Arbeitsvertrag, die Tätigkeit der Einrichtung und den Geltungsbereich des GAV. Bei offenen Fragen wenden Sie sich an den Arbeitgeber oder die zuständige paritätische Kommission. SECO führt die eidgenössisch allgemeinverbindlichen GAV auf.',
+      ],
+    },
+    fr: {
+      recognitionHeading: 'Reconnaissance selon le poste et l’établissement',
+      recognitionQuestion: 'Quelle reconnaissance un éducateur social peut-il devoir obtenir au Tessin ?',
+      recognitionParagraphs: [
+        `La liste du SEFRI indique que le travail social relève d’une réglementation cantonale hétérogène. Elle distingue le personnel chargé de tâches pédagogiques dans les institutions pour enfants, adolescents et jeunes adultes, classé comme réglementé au niveau fédéral. Le titre « éducateur social » ne permet donc pas, à lui seul, de savoir si la reconnaissance est obligatoire. [Source : liste SEFRI des professions réglementées, mai 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.fr}).`,
+        `Identifiez les tâches et l’établissement : recherchez le profil sur [recognition.swiss](${RECOGNITION_SWISS.fr}) et vérifiez auprès de l’autorité indiquée s’il relève du travail social ou de tâches pédagogiques dans une institution pour jeunes. Le SEFRI précise qu’une décision positive pour le domaine B comme éducateur social devrait aussi valoir pour le domaine A des institutions pour enfants et jeunes. La reconnaissance est exigée avant l’exercice d’une profession réglementée ; la procédure et les pièces dépendent du profil. [Source : FAQ du SEFRI sur la reconnaissance](${SEFRI_RECOGNITION_FAQ.fr}).`,
+        'Avant de déposer un dossier, demandez à l’employeur et à l’autorité tessinoise compétente quelle catégorie correspond au poste concret. La liste du SEFRI aide à définir le périmètre ; l’autorité confirme les exigences applicables au poste.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Le titre d’éducateur social ne suffit pas à déterminer quelle CCT s’applique. Le champ dépend de l’établissement, de l’activité principale de l’employeur et du poste ; il ne faut donc pas attribuer une CCT unique à tous les contextes. [Source : SECO — CCT déclarées de force obligatoire](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Pour les rapports de travail de droit privé, le SECO précise que chaque CCT définit son champ matériel et personnel et ne s’applique qu’aux rapports qui y entrent. Des accords différents peuvent s’appliquer à des unités séparées exerçant des activités distinctes. [Source : SECO — droit privé du travail](${SECO_PRIVATE_LAW_FAQ.fr}).`,
+        'Pour un poste précis, vérifiez le contrat de travail, l’activité de l’établissement et le champ de la CCT ; en cas de doute, adressez-vous à l’employeur ou à la commission paritaire compétente. Le SECO répertorie les CCT fédérales déclarées de force obligatoire.',
+      ],
+    },
+  },
+  autista: {
+    it: {
+      recognitionHeading: 'Patente e certificato di capacità',
+      recognitionQuestion: 'Per guidare professionalmente in Ticino servono patente svizzera o CQC?',
+      recognitionParagraphs: [
+        `Per il trasporto professionale di persone con veicoli D/D1 e di merci con C/C1 l’OAut prevede il certificato di capacità, salve le eccezioni dell’art. 3. L’art. 2 cpv. 3 riguarda chi è domiciliato fuori UE/AELS e lavora per un’impresa svizzera; l’art. 5 richiede il certificato secondo il diritto UE/AELS a chi risiede nell’UE/AELS o lavora per un’impresa lì stabilita. Un residente in Italia ricade nella prima condizione dell’art. 5, non nella regola sul certificato svizzero per residenti fuori UE/AELS. Non è un riconoscimento SEFRI generico del mestiere. [OAut, RS 741.521, testo vigente dal 1° luglio 2022, artt. 2, 3 e 5](${FEDLEX_OAUT}).`,
+        `La patente segue regole separate: l’art. 42 cpv. 3bis lett. a OAC riguarda chi risiede in Svizzera da 12 mesi senza aver soggiornato all’estero per più di tre mesi consecutivi; la lett. b, in vigore dal 1° luglio 2025, riguarda in particolare patenti non UE/AELS usate professionalmente su veicoli svizzeri delle categorie C/D e sottocategorie C1/D1 o con permesso TPP. Il Ticino indica inoltre casi specifici per patenti UE/AELS con categorie professionali quando è detenuto o necessario il solo CQC svizzero, oltre a casi particolari. [OAC, RS 741.51, testo vigente dal 1° gennaio 2026, art. 42 cpv. 3bis](${FEDLEX_OAC}); [Sezione della circolazione TI](${TICINO_FOREIGN_LICENCE}).`,
+        'Valuta domicilio, Stato che ha rilasciato la patente, categoria, tipo di trasporto e immatricolazione. Chiedi alla Sezione della circolazione ticinese quale attestato o licenza si applica; non dedurre una scadenza dal primo impiego in Svizzera.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Non si può dedurre un CCL valido per tutti gli autisti dal solo titolo: contano l’attività dell’impresa e il campo materiale e personale dell’accordo. [Fonte: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Per i rapporti di lavoro privati, la SECO precisa che un CCL vincola solo i rapporti compresi nel suo campo; possono applicarsi accordi diversi a settori o unità aziendali distinti. [Fonte: SECO — fonti del diritto del lavoro privato](${SECO_PRIVATE_LAW_FAQ.it}).`,
+        'Per l’offerta concreta verifica il settore del datore, le mansioni e il contratto indicato. Consulta l’elenco SECO e chiedi alla commissione paritetica competente se il perimetro non è chiaro.',
+      ],
+    },
+    en: {
+      recognitionHeading: 'Driving licence and capacity certificate',
+      recognitionQuestion: 'Does professional driving in Ticino require a Swiss licence or CQC?',
+      recognitionParagraphs: [
+        `For professional passenger transport in D/D1 vehicles and goods transport in C/C1, OAut provides for a capacity certificate, subject to Article 3 exceptions. Article 2(3) concerns drivers who live outside the EU/EFTA and work for a Swiss company; Article 5 requires the certificate under EU/EFTA rules for drivers resident in the EU/EFTA or employed by a company there. A driver resident in Italy falls under Article 5’s residence rule, not the Swiss-certificate rule for residents outside the EU/EFTA. This is separate from general recognition of the occupation by SERI. [OAut, SR 741.521, text in force from 1 July 2022, Articles 2, 3 and 5](${FEDLEX_OAUT}).`,
+        `Licence exchange is separate: Article 42(3bis)(a) OAC concerns people resident in Switzerland for 12 months who have not spent more than three consecutive months abroad during that period. Letter (b), in force since 1 July 2025, concerns in particular non-EU/EFTA licences used professionally on Swiss-registered C/D or C1/D1 vehicles, or vehicles requiring a professional passenger-transport permit (TPP). Ticino also lists specific cases for EU/EFTA licences with professional categories when only a Swiss CQC is held or required, as well as other special cases. [OAC, SR 741.51, text in force from 1 January 2026, Article 42(3bis)](${FEDLEX_OAC}); [Ticino road traffic office](${TICINO_FOREIGN_LICENCE}).`,
+        'Check residence, licence-issuing country, category, transport type and vehicle registration with the Ticino road traffic office. Do not infer an exchange deadline from the first Swiss job.',
+      ],
+      collectiveAgreementParagraphs: [
+        `A collective agreement cannot be inferred for every driver from the job title. Coverage depends on the company’s activity and the agreement’s material and personal scope. [Source: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `For private employment, SECO says an agreement binds employment relationships within its defined scope; separate sectors or business units may have different agreements. [Source: SECO — private employment-law FAQ (Italian)](${SECO_PRIVATE_LAW_FAQ.en}).`,
+        'For a vacancy, check the employer’s sector, duties and stated contract. Consult the SECO list and ask the competent joint commission if the scope is unclear.',
+      ],
+    },
+    de: {
+      recognitionHeading: 'Führerausweis und Fähigkeitsausweis',
+      recognitionQuestion: 'Braucht man für berufliches Fahren im Tessin einen Schweizer Führerausweis oder CQC?',
+      recognitionParagraphs: [
+        `Für gewerbliche Personentransporte mit D/D1 und Gütertransporte mit C/C1 sieht die OAut einen Fähigkeitsausweis vor, vorbehaltlich der Ausnahmen nach Artikel 3. Artikel 2 Absatz 3 betrifft Personen mit Wohnsitz ausserhalb EU/EFTA, die bei einem Schweizer Unternehmen arbeiten; Artikel 5 verlangt den Nachweis nach EU/EFTA-Recht von Personen mit Wohnsitz in der EU/EFTA oder Anstellung bei einem dort niedergelassenen Unternehmen. Wer in Italien wohnt, fällt unter die Wohnsitzregel in Artikel 5 und nicht unter die Schweizer-Ausweis-Regel für Personen ausserhalb EU/EFTA. Dies ist keine allgemeine Anerkennung des Berufs durch das SBFI. [OAut, SR 741.521, Fassung seit 1. Juli 2022, Artikel 2, 3 und 5](${FEDLEX_OAUT}).`,
+        `Der Führerausweis folgt eigenen Regeln: Artikel 42 Absatz 3bis Buchstabe a VZV betrifft Personen, die seit zwölf Monaten in der Schweiz wohnen und sich während dieser Zeit nicht länger als drei Monate in Folge im Ausland aufgehalten haben. Buchstabe b gilt seit 1. Juli 2025 und betrifft insbesondere Nicht-EU/EFTA-Ausweise für berufliche Fahrten mit in der Schweiz zugelassenen Fahrzeugen der Kategorien C/D und Unterkategorien C1/D1 oder mit einer Bewilligung für berufsmässigen Personentransport (TPP). Das Tessin nennt für EU/EFTA-Ausweise mit Berufskategorien zudem bestimmte Fälle, in denen nur der Schweizer Fähigkeitsausweis gehalten oder benötigt wird, sowie besondere Fälle. [VZV, SR 741.51, Fassung seit 1. Januar 2026, Artikel 42 Absatz 3bis](${FEDLEX_OAC}); [Strassenverkehrsamt Tessin](${TICINO_FOREIGN_LICENCE}).`,
+        'Prüfen Sie Wohnsitz, Ausstellerstaat, Kategorie, Transportart und Fahrzeugzulassung beim Tessiner Strassenverkehrsamt. Leiten Sie keine Umtauschfrist aus dem ersten Schweizer Arbeitsverhältnis ab.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Aus der Berufsbezeichnung Fahrer lässt sich kein GAV für alle Stellen ableiten. Entscheidend sind Tätigkeit des Betriebs und sachlicher sowie persönlicher Geltungsbereich. [Quelle: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Für privatrechtliche Arbeitsverhältnisse bindet laut SECO ein GAV nur innerhalb seines Geltungsbereichs; getrennte Branchen oder Betriebsteile können verschiedenen Verträgen unterstehen. [Quelle: SECO — Rechtsquellen des privaten Arbeitsrechts](${SECO_PRIVATE_LAW_FAQ.de}).`,
+        'Prüfen Sie Branche, Aufgaben und genannten Vertrag. Nutzen Sie die SECO-Liste und fragen Sie bei Unklarheit die zuständige paritätische Kommission.',
+      ],
+    },
+    fr: {
+      recognitionHeading: 'Permis de conduire et certificat de capacité',
+      recognitionQuestion: 'La conduite professionnelle au Tessin exige-t-elle un permis suisse ou une CQC ?',
+      recognitionParagraphs: [
+        `Pour le transport professionnel de personnes en D/D1 et de marchandises en C/C1, l’OAut prévoit un certificat de capacité, sous réserve des exceptions de l’article 3. L’article 2, alinéa 3, concerne les conducteurs domiciliés hors UE/AELE et employés par une entreprise suisse ; l’article 5 exige le certificat selon le droit UE/AELE pour les personnes domiciliées dans l’UE/AELE ou employées par une entreprise qui y est établie. Une personne domiciliée en Italie relève de la règle de résidence de l’article 5, pas de celle du certificat suisse pour les résidents hors UE/AELE. Il ne s’agit pas d’une reconnaissance générale du métier par le SEFRI. [OAut, RS 741.521, texte en vigueur depuis le 1er juillet 2022, articles 2, 3 et 5](${FEDLEX_OAUT}).`,
+        `L’échange du permis est distinct : l’article 42, alinéa 3bis, lettre a, OAC vise les personnes domiciliées en Suisse depuis douze mois qui n’ont pas séjourné plus de trois mois consécutifs à l’étranger durant cette période. La lettre b, en vigueur depuis le 1er juillet 2025, concerne notamment les permis hors UE/AELE utilisés professionnellement sur des véhicules suisses des catégories C/D et sous-catégories C1/D1 ou nécessitant une autorisation de transport professionnel de personnes (TPP). Le Tessin indique aussi des cas précis pour les permis UE/AELE avec catégories professionnelles lorsque seule la CQC suisse est détenue ou nécessaire, ainsi que d’autres cas particuliers. [OAC, RS 741.51, texte en vigueur depuis le 1er janvier 2026, art. 42, al. 3bis](${FEDLEX_OAC}) ; [service tessinois de la circulation](${TICINO_FOREIGN_LICENCE}).`,
+        'Vérifiez domicile, pays de délivrance, catégorie, transport et immatriculation auprès du service tessinois de la circulation. Ne déduisez pas de délai d’échange de la date du premier emploi suisse.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Le titre de chauffeur ne permet pas de conclure qu’une CCT s’applique à tous les postes. Le champ dépend de l’activité de l’entreprise et de l’accord. [Source : SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Pour les rapports de travail de droit privé, le SECO précise qu’une CCT ne lie que les rapports compris dans son champ défini ; des secteurs ou unités distincts peuvent relever d’accords différents. [Source : SECO — droit privé du travail](${SECO_PRIVATE_LAW_FAQ.fr}).`,
+        'Pour une offre, vérifiez le secteur de l’employeur, les tâches et le contrat indiqué. Consultez la liste du SECO et demandez à la commission paritaire si le champ est incertain.',
+      ],
+    },
+  },
+  muratore: {
+    it: {
+      recognitionHeading: 'Riconoscimento del titolo e permessi specifici',
+      recognitionQuestion: 'Serve il riconoscimento SEFRI per lavorare come muratore in Ticino?',
+      recognitionParagraphs: [
+        `Nell’elenco SEFRI di maggio 2025 non compare una voce generale per il mestiere di muratore. L’elenco include invece attività edilizie specifiche e autorità diverse; l’assenza di una voce generica non risolve i requisiti di ogni mansione o autorizzazione. [Fonte: SEFRI, elenco delle professioni regolamentate, maggio 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.it}).`,
+        `Non dedurre quindi un obbligo generale di riconoscimento SEFRI per ogni assunzione da muratore e non presumere che il titolo italiano sia riconosciuto automaticamente. Cerca il profilo su [riconoscimento.swiss](${RECOGNITION_SWISS.it}); per attività specialistiche o autorizzazioni cantonali verifica con l’autorità indicata e con il datore.` ,
+        'Documenta qualifica ed esperienza e separa il riconoscimento del titolo dagli attestati di sicurezza o dai permessi richiesti per attrezzature e mansioni specifiche. La procedura si determina in base alle attività effettive del posto.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Il CNM dell’edilizia e del genio civile ha portata nazionale, ma l’obbligatorietà generale vale nel suo campo d’applicazione e prevede eccezioni per alcuni rami nei Cantoni Ginevra e Vaud. [Fonte: SECO, elenco aggiornato](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Il decreto delimita l’applicazione in base all’attività principale dell’impresa e alle categorie di lavoratori comprese; non stabilisce che ogni mansione edilizia ricada sempre nel CNM. [Decreto CNM del 4 novembre 2025](${CNM_DECREE}).`,
+        'Per verificare una posizione controlla attività principale del datore, mansioni e campo personale del CNM. In Ticino l’ambito va accertato sul contratto e sul decreto applicabile, senza dedurre “nessuna deroga” dal solo titolo di muratore.',
+      ],
+    },
+    en: {
+      recognitionHeading: 'Diploma recognition and task-specific permits',
+      recognitionQuestion: 'Does a mason need SERI recognition to work in Ticino?',
+      recognitionParagraphs: [
+        `The SERI list of May 2025 has no general entry for masonry work. It does list specific construction activities under different authorities; the absence of a general entry does not settle every task or permit requirement. [Source: SERI regulated-professions list, May 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.en}).`,
+        `Do not infer a general SERI recognition requirement for every mason job, and do not assume an Italian qualification is automatically recognised. Search the profile on [recognition.swiss](${RECOGNITION_SWISS.en}); for specialist duties or cantonal permits, check with the listed authority and employer.`,
+        'Document your qualification and experience separately from safety certificates or permits required for particular equipment and duties. The applicable procedure depends on the actual work in the vacancy.',
+      ],
+      collectiveAgreementParagraphs: [
+        `The main-construction collective agreement (CNM) has nationwide territorial scope, but its generally binding provisions apply within its defined scope and have exceptions for some branches in Geneva and Vaud. [Source: current SECO list](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `The decree defines coverage by the company’s main activity and the workers included; it does not say every construction task is always covered. [CNM decree of 4 November 2025](${CNM_DECREE}).`,
+        'For a vacancy, check the employer’s main activity, duties and the CNM’s personal scope. Verify the specific contract and decree; the job title “mason” does not establish that there are no exceptions.',
+      ],
+    },
+    de: {
+      recognitionHeading: 'Diplomanerkennung und tätigkeitsbezogene Bewilligungen',
+      recognitionQuestion: 'Müssen Maurerinnen und Maurer für eine Stelle im Tessin ihr Diplom beim SBFI anerkennen lassen?',
+      recognitionParagraphs: [
+        `Die SBFI-Liste vom Mai 2025 enthält keinen allgemeinen Eintrag für Maurerarbeiten. Sie führt bestimmte Bautätigkeiten mit unterschiedlichen zuständigen Behörden auf; das Fehlen eines allgemeinen Eintrags klärt nicht jede Aufgabe oder Bewilligung. [Quelle: SBFI-Liste der reglementierten Berufe, Mai 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.de}).`,
+        `Leiten Sie daraus keine allgemeine SBFI-Anerkennungspflicht für jede Maurerstelle ab und nehmen Sie keine automatische Anerkennung eines italienischen Abschlusses an. Suchen Sie das Profil auf [recognition.swiss](${RECOGNITION_SWISS.de}); klären Sie Spezialaufgaben oder kantonale Bewilligungen mit der angegebenen Behörde und dem Arbeitgeber.`,
+        'Dokumentieren Sie Abschluss und Erfahrung getrennt von Sicherheitsnachweisen oder Bewilligungen für bestimmte Geräte und Aufgaben. Das Verfahren richtet sich nach der konkreten Tätigkeit der Stelle.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Der LMV/CNM des Bauhauptgewerbes gilt territorial in der ganzen Schweiz. Seine allgemeinverbindlichen Bestimmungen gelten jedoch innerhalb des definierten Geltungsbereichs; für einige Branchen in Genf und Waadt bestehen Ausnahmen. [Quelle: aktuelle SECO-Liste](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Das Dekret bestimmt die Unterstellung nach der Haupttätigkeit des Betriebs und den einbezogenen Arbeitnehmern; nicht jede Bautätigkeit fällt automatisch darunter. [CNM-Dekret vom 4. November 2025](${CNM_DECREE}).`,
+        'Prüfen Sie bei einer Stelle die Haupttätigkeit des Arbeitgebers, die Aufgaben und den persönlichen Geltungsbereich des LMV. Vertrag und Dekret sind massgeblich; aus der Bezeichnung Maurer folgt nicht «ohne Ausnahmen».',
+      ],
+    },
+    fr: {
+      recognitionHeading: 'Reconnaissance du diplôme et autorisations liées aux tâches',
+      recognitionQuestion: 'Un maçon doit-il faire reconnaître son diplôme par le SEFRI pour travailler au Tessin ?',
+      recognitionParagraphs: [
+        `La liste SEFRI de mai 2025 ne contient pas d’entrée générale pour le métier de maçon. Elle répertorie certaines activités de construction relevant d’autorités différentes ; l’absence d’une entrée générale ne tranche pas toutes les tâches ni les autorisations. [Source : liste SEFRI des professions réglementées, mai 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.fr}).`,
+        `N’en déduisez pas une obligation générale de reconnaissance SEFRI pour tout poste de maçon et ne supposez pas une reconnaissance automatique du diplôme italien. Recherchez le profil sur [recognition.swiss](${RECOGNITION_SWISS.fr}) ; vérifiez les tâches spécialisées et permis cantonaux auprès de l’autorité indiquée et de l’employeur.`,
+        'Documentez la qualification et l’expérience séparément des attestations de sécurité ou permis liés à des équipements et tâches particuliers. La procédure dépend du travail réellement demandé.',
+      ],
+      collectiveAgreementParagraphs: [
+        `La CNM du gros œuvre a une portée territoriale nationale, mais ses dispositions déclarées de force obligatoire s’appliquent dans son champ défini et certaines branches des cantons de Genève et Vaud font exception. [Source : liste SECO actuelle](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Le décret délimite la couverture selon l’activité principale de l’entreprise et les travailleurs concernés ; il ne rend pas chaque tâche de construction automatiquement assujettie. [Décret CNM du 4 novembre 2025](${CNM_DECREE}).`,
+        'Pour une offre, vérifiez l’activité principale de l’employeur, les tâches et le champ personnel de la CNM. Consultez le contrat et le décret applicable ; le titre de maçon ne permet pas de conclure à l’absence de toute exception.',
+      ],
+    },
+  },
+  elettricista: {
+    it: {
+      recognitionHeading: 'Riconoscimento e autorizzazioni secondo l’attività',
+      recognitionQuestion: 'Quali autorizzazioni servono a un elettricista installatore in Ticino?',
+      recognitionParagraphs: [
+        `La lista SEFRI indica l’elettricista (controllore, installatore o operaio) sotto l’autorità ESTI. L’OIBT richiede un’autorizzazione per specifici lavori d’installazione; il titolo generico non significa che ogni mansione richieda la stessa autorizzazione. [SEFRI, elenco maggio 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.it}); [OIBT, artt. 6 e 10](${FEDLEX_OIBT}).`,
+        `Chi ha una formazione estera e vuole esercitare stabilmente una professione elettrotecnica regolamentata deve chiedere a ESTI il riconoscimento di equivalenza. Per prestazioni temporanee di fornitori UE/AELS è prevista una dichiarazione SEFRI e la verifica delle qualifiche da parte di ESTI. [Fonte: ESTI — qualifiche estere](${ESTI_FOREIGN_QUALIFICATIONS}).`,
+        'Prima di presentare la domanda, confronta responsabilità e compiti dell’offerta con il tipo di autorizzazione OIBT. Per il caso individuale, verifica con ESTI se serve il riconoscimento del titolo, una licenza d’installazione o un’autorizzazione limitata.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Il titolo di elettricista non determina da solo quale CCL copra la posizione: occorre verificare attività dell’impresa e campo definito dal contratto. [Fonte: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Per i rapporti di lavoro privati, un CCL si applica ai rapporti compresi nel suo campo materiale e personale; per attività o unità aziendali distinte possono valere accordi differenti. [Fonte: SECO — fonti del diritto del lavoro privato](${SECO_PRIVATE_LAW_FAQ.it}).`,
+        'Controlla nel contratto quale accordo è richiamato e confronta le mansioni con il campo d’applicazione pubblicato. Per dubbi, chiedi al datore o alla commissione paritetica competente.',
+      ],
+    },
+    en: {
+      recognitionHeading: 'Recognition and authorisation depend on the task',
+      recognitionQuestion: 'Which authorisations may an electrical installer need in Ticino?',
+      recognitionParagraphs: [
+        `The SERI list places electricians (inspectors, installers or workers) under ESTI. OIBT requires an authorisation for specific installation work; the generic job title does not mean every task needs the same authorisation. [SERI list, May 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.en}); [OIBT, Articles 6 and 10](${FEDLEX_OIBT}).`,
+        `A person with foreign training who intends to practise a regulated electrotechnical profession on a permanent basis must apply to ESTI for equivalence recognition. EU/EFTA service providers have a separate SERI declaration procedure, with qualifications checked by ESTI. [Source: ESTI foreign qualifications](${ESTI_FOREIGN_QUALIFICATIONS}).`,
+        'Before applying, compare the vacancy’s duties and responsibility with the relevant OIBT authorisation. Ask ESTI whether the specific case requires diploma recognition, an installation licence or a limited authorisation.',
+      ],
+      collectiveAgreementParagraphs: [
+        `The title “electrician” alone does not determine which collective agreement covers a job. Check the company’s activity and the agreement’s defined scope. [Source: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `For private employment, an agreement applies to employment relationships within its material and personal scope; separate activities or business units may have different agreements. [Source: SECO — private employment-law FAQ (Italian)](${SECO_PRIVATE_LAW_FAQ.en}).`,
+        'Check which agreement the contract refers to and compare the duties with its published scope. Ask the employer or competent joint commission if needed.',
+      ],
+    },
+    de: {
+      recognitionHeading: 'Anerkennung und Bewilligung je nach Tätigkeit',
+      recognitionQuestion: 'Welche Bewilligungen braucht ein Elektroinstallateur im Tessin?',
+      recognitionParagraphs: [
+        `Die SBFI-Liste führt Elektriker (Kontrolleur, Installateur oder Arbeiter) unter der Zuständigkeit des ESTI auf. Die NIV verlangt für bestimmte Installationsarbeiten eine Bewilligung; die allgemeine Berufsbezeichnung bedeutet nicht, dass jede Aufgabe dieselbe Bewilligung erfordert. [SBFI-Liste, Mai 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.de}); [NIV, Artikel 6 und 10](${FEDLEX_OIBT}).`,
+        `Wer eine ausländische Ausbildung abgeschlossen hat und dauerhaft einen reglementierten elektrotechnischen Beruf ausüben will, muss beim ESTI die Gleichwertigkeitsanerkennung beantragen. Für vorübergehende Dienstleistungen von EU/EFTA-Anbietern gilt ein separates SBFI-Meldeverfahren mit Qualifikationsprüfung durch das ESTI. [Quelle: ESTI — ausländische Qualifikationen](${ESTI_FOREIGN_QUALIFICATIONS}).`,
+        'Vergleichen Sie vor einem Gesuch Aufgaben und Verantwortung der Stelle mit der nötigen NIV-Bewilligung. Klären Sie mit dem ESTI, ob Anerkennung des Abschlusses, Installationsbewilligung oder eine eingeschränkte Bewilligung erforderlich ist.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Aus der Berufsbezeichnung Elektriker lässt sich nicht allein ableiten, welcher GAV gilt. Entscheidend sind die Tätigkeit des Betriebs und der definierte Vertragsgeltungsbereich. [Quelle: SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Für privatrechtliche Arbeitsverhältnisse gilt ein GAV innerhalb seines sachlichen und persönlichen Geltungsbereichs; für getrennte Tätigkeiten oder Betriebsteile können andere Verträge gelten. [Quelle: SECO — Rechtsquellen des privaten Arbeitsrechts](${SECO_PRIVATE_LAW_FAQ.de}).`,
+        'Prüfen Sie den im Vertrag genannten GAV und vergleichen Sie die Aufgaben mit dessen veröffentlichtem Geltungsbereich. Fragen Sie bei Bedarf den Arbeitgeber oder die zuständige paritätische Kommission.',
+      ],
+    },
+    fr: {
+      recognitionHeading: 'Reconnaissance et autorisations selon l’activité',
+      recognitionQuestion: 'Quelles autorisations un électricien installateur peut-il devoir obtenir au Tessin ?',
+      recognitionParagraphs: [
+        `La liste SEFRI place l’électricien (contrôleur, installateur ou ouvrier) sous l’autorité de l’ESTI. L’OIBT exige une autorisation pour certains travaux d’installation ; le titre général ne signifie pas que chaque tâche requiert la même autorisation. [Liste SEFRI, mai 2025](${SEFRI_REGULATED_PROFESSIONS_LIST.fr}) ; [OIBT, articles 6 et 10](${FEDLEX_OIBT}).`,
+        `La personne formée à l’étranger qui veut exercer durablement une profession électrotechnique réglementée doit demander à l’ESTI la reconnaissance d’équivalence. Les prestataires UE/AELE ont une procédure de déclaration SEFRI distincte, avec vérification des qualifications par l’ESTI. [Source : ESTI — qualifications étrangères](${ESTI_FOREIGN_QUALIFICATIONS}).`,
+        'Avant une demande, comparez les tâches et responsabilités du poste à l’autorisation OIBT concernée. Vérifiez auprès de l’ESTI si le cas exige la reconnaissance du diplôme, une autorisation d’installation ou une autorisation limitée.',
+      ],
+      collectiveAgreementParagraphs: [
+        `Le titre d’électricien ne permet pas, à lui seul, de déterminer quelle CCT couvre un poste. Vérifiez l’activité de l’entreprise et le champ défini par l’accord. [Source : SECO](${SECO_GENERAL_SCOPE_CLAS}).`,
+        `Pour les rapports de travail de droit privé, une CCT s’applique aux rapports compris dans son champ matériel et personnel ; des activités ou unités distinctes peuvent relever d’accords différents. [Source : SECO — droit privé du travail](${SECO_PRIVATE_LAW_FAQ.fr}).`,
+        'Vérifiez la CCT mentionnée dans le contrat et comparez les tâches à son champ publié. En cas de doute, demandez à l’employeur ou à la commission paritaire compétente.',
+      ],
+    },
+  },
 };
 
 // ─────────────────────────────────────────────────────────────────
@@ -1495,6 +1771,7 @@ function buildSections(
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
   const shell = LOCALE_SHELLS[locale];
   const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
+  const specificRuleCopy = PROFESSION_SPECIFIC_RULE_COPY[id]?.[locale];
   const salaryParagraphs = [salarySourceParagraph(locale, id), ...salaryContextParagraphs(locale, strings)];
 
   if (locale === 'it') {
@@ -1507,8 +1784,8 @@ function buildSections(
         ],
       },
       {
-        title: shell.sectionHeadings.recognition,
-        paragraphs: [
+        title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
+        paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
           facts.regulated
             ? `Il ruolo di ${strings.role} in Svizzera è una professione regolamentata: per essere assunti a tempo pieno o accedere ai concorsi pubblici serve il riconoscimento del titolo italiano da parte di ${facts.recognitionAuthority}. La procedura è disciplinata dall'Accordo sulla libera circolazione delle persone CH-UE e dura tipicamente ${minLead}–${maxLead} mesi dall'inoltro della pratica completa.`
             : `Il ruolo di ${strings.role} in Svizzera non è una professione regolamentata: non è obbligatorio ottenere il riconoscimento del titolo italiano prima dell'assunzione. Tuttavia, molti datori di lavoro considerano la pratica ${facts.recognitionAuthority} un segnale positivo per posizioni tecniche o per accedere a concorsi pubblici.`,
@@ -1520,7 +1797,7 @@ function buildSections(
       },
       {
         title: shell.sectionHeadings.ccl,
-        paragraphs: [
+        paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
           `Il contratto di riferimento per ${strings.role} in Ticino è il **${facts.cclReference}**. [Fonte: SECO — CCL/GAV](${facts.cclUrl}) — consultato ${buildMonthYearLabel('it')}.`,
         ],
       },
@@ -1561,8 +1838,8 @@ function buildSections(
         ],
       },
       {
-        title: shell.sectionHeadings.recognition,
-        paragraphs: [
+        title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
+        paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
           facts.regulated
             ? `The role of ${strings.role} in Switzerland is a regulated profession. Full-time hiring and public-sector tenders require Italian-diploma recognition from ${facts.recognitionAuthority}. The procedure derives from the EU-Switzerland Free Movement Agreement and typically takes ${minLead}–${maxLead} months from complete-file submission. [source: ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`
             : `The role of ${strings.role} is not regulated in Switzerland: Italian diploma recognition is not mandatory for hiring. Nevertheless, many employers value an ${facts.recognitionAuthority} dossier as a quality signal for technical or public-sector positions. [source: ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`,
@@ -1574,7 +1851,7 @@ function buildSections(
       },
       {
         title: shell.sectionHeadings.ccl,
-        paragraphs: [
+        paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
           `The applicable collective agreement for ${strings.role} in Ticino is the **${facts.cclReference}**. It governs minimum salary, 13th-month pay, holidays, night/holiday surcharges, notice periods, sickness and injury indemnities. [source: SECO — General-scope CLAs](${facts.cclUrl}).`,
           `Cross-border G-permit workers are fully covered by the Swiss CLA: wages, holidays, 13th month, shift allowances. Swiss social insurance (AVS, AI, IPG, AD, LAINF, LPP) is withheld at source or paid by the employer, with aggregation under Regulation (EC) 883/2004 [source: INPS — Swiss pensions].`,
           `Watch for derogations by small employers or sectors without a CLA: in that case the individual contract applies within SECO customary wage levels to prevent wage dumping.`,
@@ -1622,8 +1899,8 @@ function buildSections(
         ],
       },
       {
-        title: shell.sectionHeadings.recognition,
-        paragraphs: [
+        title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
+        paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
           facts.regulated
             ? `Der Beruf ${strings.role} ist in der Schweiz reglementiert. Für eine Vollanstellung oder den Zugang zu öffentlichen Ausschreibungen ist die Anerkennung des italienischen Diploms durch ${facts.recognitionAuthority} nötig. Das Verfahren stützt sich auf das Freizügigkeitsabkommen CH-EU und dauert typischerweise ${minLead}–${maxLead} Monate. [Quelle: ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`
             : `Der Beruf ${strings.role} ist in der Schweiz nicht reglementiert: eine Anerkennung des italienischen Diploms ist für die Anstellung nicht obligatorisch. Viele Arbeitgeber schätzen ein ${facts.recognitionAuthority}-Dossier dennoch als Qualitätssignal. [Quelle: ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`,
@@ -1635,7 +1912,7 @@ function buildSections(
       },
       {
         title: shell.sectionHeadings.ccl,
-        paragraphs: [
+        paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
           `Der einschlägige Gesamtarbeitsvertrag für ${strings.role} im Tessin ist der **${facts.cclReference}**. Er regelt Mindestlohn, 13. Monatslohn, Ferien, Nacht- und Feiertagszuschläge, Kündigungsfristen, Krankheits- und Unfallindemnitäten. [Quelle: SECO — Allgemeinverbindliche GAV](${facts.cclUrl}).`,
           `Grenzgänger mit G-Bewilligung sind voll unter dem Schweizer GAV: Löhne, Ferien, 13., Schichtzulagen. Sozialversicherungen (AHV, IV, EO, ALV, UVG, BVG) werden an der Quelle einbehalten, Zusammenrechnung nach Verordnung (EG) 883/2004 [Quelle: INPS].`,
           `Achtung auf Abweichungen für kleine Arbeitgeber oder nicht abgedeckte Branchen: dann gilt der individuelle Vertrag unter Beachtung der SECO-Vergleichslöhne zur Verhinderung von Lohndumping.`,
@@ -1683,8 +1960,8 @@ function buildSections(
       ],
     },
     {
-      title: shell.sectionHeadings.recognition,
-      paragraphs: [
+      title: specificRuleCopy?.recognitionHeading ?? shell.sectionHeadings.recognition,
+      paragraphs: specificRuleCopy ? [...specificRuleCopy.recognitionParagraphs] : [
         facts.regulated
           ? `Le métier de ${strings.role} est réglementé en Suisse. Un engagement à temps plein ou l'accès aux concours publics exige la reconnaissance du diplôme italien par ${facts.recognitionAuthority}. La procédure découle de l'Accord sur la libre circulation CH-UE et dure typiquement ${minLead}–${maxLead} mois. [source : ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`
           : `Le métier de ${strings.role} n'est pas réglementé en Suisse : la reconnaissance du diplôme italien n'est pas obligatoire pour l'embauche. De nombreux employeurs valorisent néanmoins un dossier ${facts.recognitionAuthority} comme signal qualité. [source : ${facts.recognitionAuthority}](${facts.recognitionAuthorityUrl}).`,
@@ -1696,7 +1973,7 @@ function buildSections(
     },
     {
       title: shell.sectionHeadings.ccl,
-      paragraphs: [
+      paragraphs: specificRuleCopy ? [...specificRuleCopy.collectiveAgreementParagraphs] : [
         `La convention collective applicable pour ${strings.role} au Tessin est la **${facts.cclReference}**. Elle régit le salaire minimum, le 13e mois, les vacances, les suppléments nuit/fériés, les délais de congé, les indemnités maladie et accident. [source : SECO — CCT de portée générale](${facts.cclUrl}).`,
         `Les frontaliers avec permis G sont intégralement couverts par la CCT suisse : salaires, vacances, 13e, indemnités de rotation. Les assurances sociales (AVS, AI, APG, AC, LAA, LPP) sont prélevées à la source, avec totalisation selon le Règlement (CE) 883/2004 [source : INPS].`,
         `Attention aux dérogations pour les petits employeurs ou secteurs sans CCT : le contrat individuel s'applique dans le respect des salaires usuels SECO pour éviter le dumping salarial.`,
@@ -1740,14 +2017,17 @@ function buildSections(
 function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandingFaq[] {
   const facts = PROFESSION_FACTS[id];
   const strings = PROFESSION_STRINGS_BY_LOCALE[locale][id];
+  const specificRuleCopy = PROFESSION_SPECIFIC_RULE_COPY[id]?.[locale];
   const [minLead, maxLead] = facts.recognitionLeadTimeMonths;
   const salaryAnswer = salarySourceParagraph(locale, id);
 
   if (locale === 'it') {
     return [
       {
-        question: `Serve il riconoscimento del titolo italiano per lavorare come ${strings.role} in Ticino?`,
-        answer: facts.regulated
+        question: specificRuleCopy?.recognitionQuestion ?? `Serve il riconoscimento del titolo italiano per lavorare come ${strings.role} in Ticino?`,
+        answer: specificRuleCopy
+          ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
+          : facts.regulated
           ? `Sì — ${strings.role} è una professione regolamentata. Il riconoscimento è obbligatorio per l'assunzione a tempo pieno o per accedere ai concorsi pubblici. L'autorità competente è ${facts.recognitionAuthority} e la procedura dura ${minLead}–${maxLead} mesi. Fonte: ${facts.recognitionAuthorityUrl}.`
           : `No — ${strings.role} non è una professione regolamentata. Puoi essere assunto direttamente con il diploma italiano. La pratica ${facts.recognitionAuthority} resta facoltativa ma utile per concorsi pubblici. Fonte: ${facts.recognitionAuthorityUrl}.`,
       },
@@ -1757,7 +2037,9 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
       },
       {
         question: `Quale CCL si applica a ${strings.role} in Ticino?`,
-        answer: `Il contratto di riferimento è **${facts.cclReference}**, pubblicato e consultabile sul sito SECO. Regola salario minimo, 13a mensilità, vacanze, indennità turni, preavvisi e indennità malattia. Fonte: ${facts.cclUrl}.`,
+        answer: specificRuleCopy
+          ? specificRuleCopy.collectiveAgreementParagraphs[0]
+          : `Il contratto di riferimento è **${facts.cclReference}**, pubblicato e consultabile sul sito SECO. Regola salario minimo, 13a mensilità, vacanze, indennità turni, preavvisi e indennità malattia. Fonte: ${facts.cclUrl}.`,
       },
       {
         question: `Quali sono i principali datori di lavoro in Ticino per ${strings.role}?`,
@@ -1769,8 +2051,10 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
   if (locale === 'en') {
     return [
       {
-        question: `Do I need Italian diploma recognition to work as a ${strings.role} in Ticino?`,
-        answer: facts.regulated
+        question: specificRuleCopy?.recognitionQuestion ?? `Do I need Italian diploma recognition to work as a ${strings.role} in Ticino?`,
+        answer: specificRuleCopy
+          ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
+          : facts.regulated
           ? `Yes — ${strings.role} is a regulated profession. Recognition is mandatory for full-time employment or public-sector competitions. The competent authority is ${facts.recognitionAuthority} and the procedure takes ${minLead}–${maxLead} months. Source: ${facts.recognitionAuthorityUrl}.`
           : `No — ${strings.role} is not a regulated profession. You can be hired directly with your Italian diploma. The ${facts.recognitionAuthority} dossier remains optional but useful for public-sector tenders. Source: ${facts.recognitionAuthorityUrl}.`,
       },
@@ -1780,7 +2064,9 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
       },
       {
         question: `Which collective agreement applies to ${strings.role} in Ticino?`,
-        answer: `The reference contract is **${facts.cclReference}**, published on the SECO website. It sets minimum wage, 13th month, holidays, shift premiums, notice periods and sickness indemnities. Source: ${facts.cclUrl}.`,
+        answer: specificRuleCopy
+          ? specificRuleCopy.collectiveAgreementParagraphs[0]
+          : `The reference contract is **${facts.cclReference}**, published on the SECO website. It sets minimum wage, 13th month, holidays, shift premiums, notice periods and sickness indemnities. Source: ${facts.cclUrl}.`,
       },
       {
         question: `Who are the main Ticino employers for ${strings.role}s?`,
@@ -1792,8 +2078,10 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
   if (locale === 'de') {
     return [
       {
-        question: `Brauche ich die italienische Diplom-Anerkennung, um als ${strings.role} im Tessin zu arbeiten?`,
-        answer: facts.regulated
+        question: specificRuleCopy?.recognitionQuestion ?? `Brauche ich die italienische Diplom-Anerkennung, um als ${strings.role} im Tessin zu arbeiten?`,
+        answer: specificRuleCopy
+          ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
+          : facts.regulated
           ? `Ja — ${strings.role} ist ein reglementierter Beruf. Die Anerkennung ist für eine Vollanstellung oder öffentliche Ausschreibungen obligatorisch. Zuständige Behörde: ${facts.recognitionAuthority}, Dauer ${minLead}–${maxLead} Monate. Quelle: ${facts.recognitionAuthorityUrl}.`
           : `Nein — ${strings.role} ist kein reglementierter Beruf. Sie können direkt mit dem italienischen Diplom angestellt werden. Das ${facts.recognitionAuthority}-Dossier bleibt optional, aber für öffentliche Ausschreibungen nützlich. Quelle: ${facts.recognitionAuthorityUrl}.`,
       },
@@ -1803,7 +2091,9 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
       },
       {
         question: `Welcher GAV gilt für ${strings.role} im Tessin?`,
-        answer: `Der massgebende Vertrag ist **${facts.cclReference}**, auf der SECO-Website veröffentlicht. Er regelt Mindestlohn, 13., Ferien, Schichtzulagen, Kündigungsfristen und Krankheitsindemnitäten. Quelle: ${facts.cclUrl}.`,
+        answer: specificRuleCopy
+          ? specificRuleCopy.collectiveAgreementParagraphs[0]
+          : `Der massgebende Vertrag ist **${facts.cclReference}**, auf der SECO-Website veröffentlicht. Er regelt Mindestlohn, 13., Ferien, Schichtzulagen, Kündigungsfristen und Krankheitsindemnitäten. Quelle: ${facts.cclUrl}.`,
       },
       {
         question: `Wer sind die wichtigsten Tessiner Arbeitgeber für ${strings.role}?`,
@@ -1815,8 +2105,10 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
   // FR
   return [
     {
-      question: `La reconnaissance du diplôme italien est-elle nécessaire pour travailler comme ${strings.role} au Tessin ?`,
-      answer: facts.regulated
+      question: specificRuleCopy?.recognitionQuestion ?? `La reconnaissance du diplôme italien est-elle nécessaire pour travailler comme ${strings.role} au Tessin ?`,
+      answer: specificRuleCopy
+        ? specificRuleCopy.recognitionParagraphs.slice(0, 2).join(' ')
+        : facts.regulated
         ? `Oui — ${strings.role} est une profession réglementée. La reconnaissance est obligatoire pour un engagement à temps plein ou l'accès aux concours publics. Autorité compétente : ${facts.recognitionAuthority}, durée ${minLead}–${maxLead} mois. Source : ${facts.recognitionAuthorityUrl}.`
         : `Non — ${strings.role} n'est pas une profession réglementée. Vous pouvez être engagé directement avec votre diplôme italien. Le dossier ${facts.recognitionAuthority} reste facultatif mais utile pour les concours publics. Source : ${facts.recognitionAuthorityUrl}.`,
     },
@@ -1826,7 +2118,9 @@ function buildFaqs(locale: ProfessionLocale, id: ProfessionId): ProfessionLandin
     },
     {
       question: `Quelle CCT s'applique aux ${strings.role} au Tessin ?`,
-      answer: `Le contrat de référence est **${facts.cclReference}**, publié sur le site SECO. Il fixe le salaire minimum, le 13e, les vacances, les suppléments de rotation, les délais de congé et les indemnités maladie. Source : ${facts.cclUrl}.`,
+      answer: specificRuleCopy
+        ? specificRuleCopy.collectiveAgreementParagraphs[0]
+        : `Le contrat de référence est **${facts.cclReference}**, publié sur le site SECO. Il fixe le salaire minimum, le 13e, les vacances, les suppléments de rotation, les délais de congé et les indemnités maladie. Source : ${facts.cclUrl}.`,
     },
     {
       question: `Quels sont les principaux employeurs tessinois pour les ${strings.role} ?`,

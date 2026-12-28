@@ -2781,7 +2781,7 @@ Rules:
 - If the question is off-topic, politely ask to stay on topic
 - Do not give specific legal or tax advice — always suggest consulting a professional
 - Keep answers brief (max 200 words) unless asked to elaborate
-- Use data updated to 2026 (New Fiscal Agreement)
+- Use verified data for the tax year and regime relevant to the question
 - Do not make up numbers or tax rates — only use verified data
 - When mentioning a site tool, INSERT a link using [tool name](nav:action) syntax in the response text
 - Link example: "You can use the [salary calculator](nav:calculator) to simulate your net pay."
@@ -3349,7 +3349,7 @@ Rules:
  'relatedTools.glossary.desc': 'All fiscal and legal terms every cross-border worker should know.',
 
  // ─── SEO Content Blocks (category landing pages) ────────────────────
- 'seoContent.trust.accuracy': 'Updated data 2026',
+ 'seoContent.trust.accuracy': 'Data sources',
  'seoContent.trust.updated': 'Weekly updates',
  'seoContent.trust.free': '100% free',
  'seoContent.dataUpdated': 'Data updated March 2026 — Sources: FSO, FOPH, FTA',
@@ -3470,7 +3470,7 @@ Rules:
  'emailConfirmed.welcome': 'Thank you for subscribing to the Frontaliere Ticino newsletter! You\'ll receive updates on salaries, taxes, job offers and everything you need to make the most of working in Switzerland.',
  'emailConfirmed.exploreTitle': 'Explore our tools',
  'emailConfirmed.cta.calculator.title': 'Calculate your net salary',
- 'emailConfirmed.cta.calculator.desc': 'Simulate your payslip with 2026 tax rates',
+ 'emailConfirmed.cta.calculator.desc': 'Simulate your payslip',
  'emailConfirmed.cta.jobs.title': 'Find jobs in {canton}',
  'emailConfirmed.cta.jobs.desc': 'Selected vacancies for qualified cross-border workers',
  'emailConfirmed.cta.blog.title': 'Read the articles',
@@ -3549,7 +3549,7 @@ Rules:
  'seo.borderMap.description': 'Interactive Italy-Switzerland border map: 9 Ticino crossings (Chiasso, Brogeda, Gaggiolo, Ponte Tresa) with latest waiting times, webcams and nearby towns.',
  'seo.livingCH.description': 'Living in Switzerland as a cross-border worker: cost of living, Ticino rents, the LAMal health system, schools, transport, taxes and red tape in one guide.',
  'seo.livingIT.description': 'Living in Italy while working in Switzerland: pros and cons, lower costs, tax deductions, the SSN health system, Italian schools and quality of life.',
- 'seo.companies.description': 'Companies hiring in Ticino in 2026: a list by sector (banking, pharma, industry, ICT) with offices in Lugano, Mendrisio and Chiasso and average salaries.',
+ 'seo.companies.description': 'Companies hiring in Ticino: a list by sector (banking, pharma, industry, ICT) with offices in Lugano, Mendrisio and Chiasso and average salaries.',
  'seo.schools.description': 'Guide to schools in Canton Ticino for cross-border families: nursery, kindergarten, primary, middle and high school, with costs, hours and border proximity.',
  'seo.places.description': 'What to visit in Canton Ticino: mountains, lakes, cities, culture, family activities and shopping, with tips for cross-border workers living nearby.',
  'seo.municipalities.description': 'The {borderMunicipalityCount} Italian municipalities on the official list, wholly or partly within 20 km of the Swiss border: map with distances and IRPEF surtax.',

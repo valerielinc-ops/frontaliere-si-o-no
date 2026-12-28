@@ -1370,7 +1370,9 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       // leaving the flow open let that run report a handoff later and reopen
       // an order already sent. Closing it also fences the run: its claim and
       // its final-click mark need `submitting` (assistedApplicationSubmissionGuard.js).
-      if (!OWNER_SUBMITTED_STATES.has(state)) return ignore('not_taken_over');
+      if (!OWNER_SUBMITTED_STATES.has(state) && !(event.fromQueue === true && !TERMINAL_STATES.has(state))) {
+        return ignore('not_taken_over');
+      }
       if (isPostalSubmission(flow)) return ignore('postal_submission_requires_candidate');
       next.state = 'submitted';
       next.deadlineAt = null;

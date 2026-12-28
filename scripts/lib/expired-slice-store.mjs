@@ -62,6 +62,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hasExpiredPersonalJobContactPolicy, repairExpiredPersonalJobContacts } from './strip-contact-pii.mjs';
 import { readJsonFile } from './read-large-json.mjs';
 import { writeJsonAtomic } from './atomic-write-json.mjs';
 import { assertByteSizeCeiling } from './assert-file-size-ceiling.mjs';
@@ -198,6 +199,19 @@ function rowIdentity(row) {
 export function writeExpiredSliceRows(key, rows, opts = {}) {
   if (!key) throw new TypeError('expired slice key is required');
   if (!Array.isArray(rows)) throw new TypeError('expired slice rows must be an array');
+  if (hasExpiredPersonalJobContactPolicy(key)) {
+    rows = rows.map((row) => {
+      if (!row || typeof row !== 'object' || Array.isArray(row)) return row;
+      const descriptions = row.descriptionByLocale;
+      return {
+        ...row,
+        ...(descriptions && typeof descriptions === 'object' && {
+          descriptionByLocale: Array.isArray(descriptions) ? [...descriptions] : { ...descriptions },
+        }),
+      };
+    });
+    repairExpiredPersonalJobContacts(key, rows);
+  }
   const dir = opts.dir || DEFAULT_EXPIRED_SLICES_DIR;
   const target = opts.shardTargetBytes ?? EXPIRED_SLICE_SHARD_TARGET_BYTES;
   const hardCeiling = opts.hardCeilingBytes ?? EXPIRED_SLICE_SIZE_LIMIT_BYTES;

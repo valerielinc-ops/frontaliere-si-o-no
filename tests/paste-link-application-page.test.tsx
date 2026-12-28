@@ -4,6 +4,8 @@
  * and the check restarts by itself once the candidate is signed in (also after a redirect, i.e. a new mount).
  */
 import React from 'react';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
@@ -36,6 +38,7 @@ import PasteLinkApplicationPage from '@/components/community/PasteLinkApplicatio
 import { clearPendingPasteLink, readPendingPasteLink, savePendingPasteLink } from '@/services/pasteLinkApplication';
 
 const LINK = 'https://jobs.example.ch/addetto';
+const pageSource = readFileSync(resolve(process.cwd(), 'components/community/PasteLinkApplicationPage.tsx'), 'utf8');
 const user = { uid: 'user-42', getIdToken: async () => 'token', isAnonymous: false };
 const accepted = {
   status: 'accepted',
@@ -145,6 +148,19 @@ describe('PasteLinkApplicationPage: the price on screen', () => {
     expect((await screen.findByTestId('card-panel')).getAttribute('data-amount')).toBe(String(cents));
     expect(amountOf(screen.getByTestId('paste-link-today').textContent)).toContain(shown);
     expect(trackMock).toHaveBeenCalledWith('checkout_started', expect.objectContaining({ price_eur_cents: cents }));
+  });
+});
+
+describe('PasteLinkApplicationPage: backend-confirmed order measurement', () => {
+  it('does not count the widget success callback before the order page reads the backend state', () => {
+    const start = pageSource.indexOf('const handlePaymentResponse = useCallback(');
+    const end = pageSource.indexOf('// The order is paid:', start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const response = pageSource.slice(start, end);
+    expect(response).toContain("if (type === 'success') {");
+    expect(response).toContain('window.location.assign(returnUrl.toString());');
+    expect(response).not.toContain("trackAssistedApplicationEvent('assisted_application_order_confirmed'");
   });
 });
 

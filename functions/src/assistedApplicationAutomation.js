@@ -24,6 +24,7 @@
  * ASSISTED_APPLICATION_AUTOMATION ('true' = on). Default: off.
  */
 
+import { answerConfirmationHash } from './assistedApplicationAnswerConfirmation.js';
 import { clampRetryAfterMs } from './lib/retryAfter.js';
 import { FieldValue } from 'firebase-admin/firestore';
 import { randomUUID } from 'node:crypto';
@@ -114,6 +115,10 @@ const CLOSED_ORDER_STATUSES = new Set(['submitted', 'withdrawn', 'refunded']);
 const CLOSED_ORDER_IGNORED_EVENTS = new Set([
   'submit_handoff', 'submit_failed', 'submit_needs_candidate',
   'portal_auto_retry', 'owner_retry_submit', 'draft_auto_retry', 'alias_propagating', 'alias_ready',
+  'tick', 'candidate_approve', 'candidate_reject', 'candidate_answers', 'candidate_document_uploaded',
+  'draft_ready', 'draft_failed', 'draft_restarted',
+  'owner_approve', 'owner_regenerate', 'owner_resume',
+  'repair_facts', 'posting_closure_recorded', 'candidate_stale_archive',
 ]);
 const STARTABLE_STATUSES = new Set(['awaiting_upload', 'ready_for_manual_submission', 'in_progress']);
 const SUPPORTED_CV_TYPES = new Set(['pdf', 'docx', 'doc']);
@@ -588,9 +593,12 @@ export async function applyAutomationEvent({ db, orderId, event, actor = 'system
     const order = orderSnapshot.data() || {};
     const storedFlow = flowSnapshot.data() || {};
     // The queue (or the owner's extension) closed the order while a run was out, or a retry came due after:
-    // the outcome is recorded as ignored, never applied.
-    if (CLOSED_ORDER_IGNORED_EVENTS.has(event.type) && CLOSED_ORDER_STATUSES.has(order.submissionStatus)) {
+    // the outcome is recorded as ignored, never applied. Keep fact-repair recovery falling through to its
+    // dedicated eligibility guard so `automationDueAt` is cleared with the expected reason (`not_paid`, etc.).
+    if (CLOSED_ORDER_IGNORED_EVENTS.has(event.type) && CLOSED_ORDER_STATUSES.has(order.submissionStatus)
+      && !((event.type === 'repair_facts' || event.type === 'tick') && needsFactRepair(storedFlow))) {
       claim('ignored:order_closed');
+      if (order.automationDueAt != null) transaction.set(orderRef, { automationDueAt: null }, { merge: true });
       outcome = { ok: false, ignored: 'order_closed', state: storedFlow.state };
       return;
     }
@@ -719,13 +727,39 @@ export async function applyAutomationEvent({ db, orderId, event, actor = 'system
     }
     // Keep the submitted values as their source records; transitionAnswers is
     // a validated projection for this decision, not a replacement for what
-    // the candidate or owner actually saved.
+    // the candidate or owner actually saved. When the candidate or owner asks to
+    // regenerate the draft, advance the order's verified confirmation hashes to
+    // the new round so previously confirmed answers stay valid without being asked again.
+    let confirmationHashes = candidateAnswerContext.orderAnswerConfirmationHashes;
+    if ((event.type === 'candidate_reject' || event.type === 'owner_regenerate')
+      && Number(nextFlow.round) > (Number(flow.round) || 1)) {
+      const targetDraft = { ...(draft || {}), round: nextFlow.round };
+      const carried = {};
+      for (const [key, compatibilityHash] of Object.entries(candidateAnswerContext.orderAnswerCompatibility || {})) {
+        const source = candidateAnswerContext.orderAnswerSources?.[key];
+        if (!compatibilityHash || !source?.kind) continue;
+        const hash = answerConfirmationHash({
+          userId: order.userId,
+          orderId,
+          order,
+          flow: nextFlow,
+          draft: targetDraft,
+          questionSnapshotHash: compatibilityHash,
+          sourceKind: source.kind,
+          originSource: source.originSource,
+          originCvFingerprint: source.originCvFingerprint,
+        });
+        if (hash) carried[key] = hash;
+      }
+      confirmationHashes = carried;
+      nextFlow.questionAnswerConfirmationHashes = carried;
+    }
     const persistedFlow = { ...nextFlow, answers: flow.answers && typeof flow.answers === 'object' && !Array.isArray(flow.answers)
       ? flow.answers : {},
       questionAnswers: candidateAnswerContext.orderAnswers, questionAnswerSnapshots: candidateAnswerContext.orderAnswerSnapshots,
       questionAnswerSnapshotIds: candidateAnswerContext.orderAnswerSnapshotIds,
       questionAnswerCompatibility: candidateAnswerContext.orderAnswerCompatibility,
-      questionAnswerConfirmationHashes: candidateAnswerContext.orderAnswerConfirmationHashes,
+      questionAnswerConfirmationHashes: confirmationHashes,
       questionAnswerSources: candidateAnswerContext.orderAnswerSources };
     const receiptResult = writeSubmissionReceipt ? await writeSubmissionReceipt({ transaction, flow, order, draft, event, nextFlow: persistedFlow }) : null;
     const accountFailure = getAccountFailure(event);
@@ -1108,7 +1142,23 @@ export async function postingClosureForOrder({ db, orderId, order, fetchImpl = f
   const draftSnapshot = await draftRefFor(db, orderId).get();
   const draft = draftSnapshot.exists ? draftSnapshot.data() || {} : {};
   const postingUrl = await resolvePostingAddressOf(draft, order, { fetchImpl, resolve });
-  const liveness = await checkPostingLiveness({ order, posting: { postingUrl }, fetchImpl, resolve });
+  let liveness = await checkPostingLiveness({ order, posting: { postingUrl }, fetchImpl, resolve });
+  if (!postingSaysClosed(liveness)) {
+    const applyUrl = String(draft?.channel?.applyUrl || draft?.job?.applyUrl || '').trim();
+    const channelPostingUrl = String(draft?.channel?.postingUrl || '').trim();
+    const replacedStaleApplyUrl = Boolean(postingUrl && channelPostingUrl && postingUrl !== channelPostingUrl && applyUrl === channelPostingUrl);
+    const aggregatorPosting = (() => {
+      try {
+        return /(?:^|\.)(?:job-room\.ch|work\.swiss)$/i.test(new URL(String(postingUrl || '')).hostname);
+      } catch {
+        return false;
+      }
+    })();
+    if (/^https?:\/\//i.test(applyUrl) && applyUrl !== String(postingUrl || '').trim() && (!replacedStaleApplyUrl || aggregatorPosting)) {
+      const applyLiveness = await checkPostingLiveness({ order, posting: { postingUrl: applyUrl }, fetchImpl, resolve });
+      if (postingSaysClosed(applyLiveness)) liveness = applyLiveness;
+    }
+  }
   if (!postingSaysClosed(liveness)) return false;
   const closure = liveness.page?.result === 'expired' ? nativeClosureOf({ reason: liveness.page.code }, nowMs) : null;
   return { closed: true, closure };
@@ -1304,6 +1354,12 @@ export async function runAutomationSweep({ db, runEffect, nowMs = Date.now(), po
         continue;
       }
       if (receiptResult?.receiptVerified) continue;
+      // An order already sent, withdrawn or refunded never ticks, reminds, auto-approves or retries again.
+      if (CLOSED_ORDER_STATUSES.has(order.submissionStatus)) {
+        if (order.automationDueAt != null) await orderRefFor(db, doc.id).set({ automationDueAt: null }, { merge: true });
+        summary.ignored += 1;
+        continue;
+      }
       // A closed ad whose native proof is on record, on an order stopped for it in a round that waited for the
       // candidate, or under the Terms that refund nothing once the process started: withdrawn by the employer
       // (owner decisions 2026-11-11), never retried nor reminded.

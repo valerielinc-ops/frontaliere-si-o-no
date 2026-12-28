@@ -279,6 +279,8 @@ export interface AssistedApplicationAdminOrder {
   orderId: string;
   jobId: string;
   jobUrl: string;
+  publicJobUrl?: string;
+  publishedJobUrl?: string;
   companyId: string;
   companyName: string;
   jobTitle: string;
