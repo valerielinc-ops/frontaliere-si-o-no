@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-28T15:08:33.665Z",
+  "updatedAt": "2026-12-28T15:12:17.159Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -982901,12 +982901,12 @@
     },
     "kobot-personal@gossau-sg": {
       "key": "kobot-personal@gossau-sg",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:54.559Z",
-      "updatedAt": "2026-12-28T14:41:05.382Z",
+      "updatedAt": "2026-12-28T15:12:17.107Z",
       "name": "Kobot Personal GmbH",
       "city": "Gossau SG",
       "zip": "9200",
@@ -983681,7 +983681,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23864",
+      "promotionBranch": "prospector/promote-2026-12-28"
     },
     "kobot.ch": {
       "key": "kobot.ch",
@@ -1657739,12 +1657741,12 @@
     },
     "stellenprofis-zurich@zurich": {
       "key": "stellenprofis-zurich@zurich",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:25:27.644Z",
-      "updatedAt": "2026-12-28T14:38:33.204Z",
+      "updatedAt": "2026-12-28T15:12:17.108Z",
       "name": "Stellenprofis Zürich AG",
       "city": "Zürich",
       "zip": "8050",
@@ -1658445,7 +1658447,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23864",
+      "promotionBranch": "prospector/promote-2026-12-28"
     },
     "stellentreff-winterthur@winterthur": {
       "key": "stellentreff-winterthur@winterthur",
@@ -2670421,12 +2670425,12 @@
     },
     "vistoria@dietikon": {
       "key": "vistoria@dietikon",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-19T09:24:38.980Z",
-      "updatedAt": "2026-12-28T14:38:54.049Z",
+      "updatedAt": "2026-12-28T15:12:17.108Z",
       "name": "Vistoria Group",
       "secoEmployerName": "Vistoria Group",
       "secoEmployerClassification": "direct",
@@ -2670709,7 +2670713,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23864",
+      "promotionBranch": "prospector/promote-2026-12-28"
     },
     "rivero": {
       "key": "rivero",
