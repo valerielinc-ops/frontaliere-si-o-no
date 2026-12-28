@@ -10,6 +10,7 @@
   ],
   "detailTemplate": "/stellenanzeige/*",
   "detailEnrichment": true,
+  "detailTitleLeadIn": "Sie suchen eine neue Herausforderung als",
   "employerSiteLocationFallback": true,
   "detailFetchWorkers": 4,
   "sampleVacancyCount": 7,

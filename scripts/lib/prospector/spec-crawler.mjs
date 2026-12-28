@@ -3278,7 +3278,9 @@ export async function runSpecInProduction(spec, runtime = {}) {
             }
             youstyIdentities.add(detail.youstyApprenticeshipId);
           }
-          const rawTitles = rawDetailTitleEvidence(page.body);
+          const rawTitles = rawDetailTitleEvidence(page.body, {
+            detailTitleLeadIn: spec.detailTitleLeadIn,
+          });
           const decision = resolveDetailOrListingSwissGeography(detail, row, {
             officialEmployerSiteLocation,
           });
@@ -3348,6 +3350,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
           const title = selectPublishableTitle(detail.title, row.title, [
             rawTitles.rawH1Title,
             rawTitles.rawOpenGraphTitle,
+            rawTitles.rawLeadInTitle,
             rawTitles.rawDocumentTitle,
           ], { company: publishable.company || spec.companyName });
           if (!title) { titleDrops++; continue; }
@@ -3363,6 +3366,7 @@ export async function runSpecInProduction(spec, runtime = {}) {
               { source: 'listing', value: row.title },
               { source: 'raw_h1', value: rawTitles.rawH1Title },
               { source: 'raw_open_graph', value: rawTitles.rawOpenGraphTitle },
+              { source: 'raw_lead_in', value: rawTitles.rawLeadInTitle },
               { source: 'raw_document_title', value: vacancyTitleFromDocumentTitle(rawTitles.rawDocumentTitle) },
             ].find(({ value }) => title === String(value || '').replace(/\s+/g, ' ').trim())?.source || 'unknown',
           };
