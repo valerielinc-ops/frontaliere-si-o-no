@@ -22,6 +22,10 @@ const ROBOTS = readFileSync(resolve(ROOT, 'public/robots.txt'), 'utf-8');
 
 type Node = Record<string, unknown>;
 
+/** The canonical notice follows the clock, the inlined literal does not: compare everything but the end year. */
+const withoutCopyrightEndYear = (value: unknown): unknown =>
+  JSON.parse(JSON.stringify(value).replace(/© 2024–\d{4}/g, '© 2024–'));
+
 function jsonLd(html: string): Node[] {
   const { document } = new JSDOM(html).window;
   return [...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -81,7 +85,7 @@ describe('the Italian home template', () => {
 
   it('describes one publisher: logo object, no second profile per network', () => {
     const organization = byType(nodes, 'Organization')[0];
-    expect(organization.logo).toEqual(JSON.parse(JSON.stringify(ORGANIZATION_LD.logo)));
+    expect(withoutCopyrightEndYear(organization.logo)).toEqual(withoutCopyrightEndYear(ORGANIZATION_LD.logo));
     expect(organization.sameAs).toEqual([...ORGANIZATION_SAME_AS]);
     const hosts = ORGANIZATION_SAME_AS.map(hostOf);
     expect(new Set(hosts).size).toBe(hosts.length);

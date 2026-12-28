@@ -70,10 +70,12 @@ describe('report panel provenance', () => {
       datePosted: daysAgo(dayOfYear + 5),
       postedDate: daysAgo(dayOfYear + 5),
     };
+    // On 1 January «yesterday» still belongs to the previous year.
+    const newerAge = dayOfYear > 1 ? 1 : 0;
     const newer = {
       ...older,
-      datePosted: daysAgo(1),
-      postedDate: daysAgo(1),
+      datePosted: daysAgo(newerAge),
+      postedDate: daysAgo(newerAge),
     };
     const previousYear = now.getUTCFullYear() - 1;
     fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([older, newer]));
