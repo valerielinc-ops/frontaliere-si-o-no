@@ -63,7 +63,7 @@ describe('swiss stops file', () => {
   });
 
   it('converts Swiss coordinates and keeps only stops in service', () => {
-    // Reference point from swisstopo's own description of the formula.
+    // Expected values from geodesy.geo.admin.ch/reframe, the official converter.
     const { lat, lng } = lv95ToWgs84(2_700_000, 1_100_000);
     expect(lat).toBeCloseTo(46.04413, 4);
     expect(lng).toBeCloseTo(8.73050, 4);
@@ -72,7 +72,7 @@ describe('swiss stops file', () => {
       '"Lugano, Centro",Haltestelle,Bus,,2717261,1096067', 'Chiusa,Haltestelle,Bus,20261231,2717261,1096067',
       'Molo,Haltestelle,Schiff,,2717261,1096067', 'Bivio,Spurwechsel,,,2717261,1096067',
     ];
-    expect(parseStops(`\uFEFF${head}\r\n${rows.join('\r\n')}\r\n`)).toEqual([['Lugano, Centro', 46.00597, 8.95246]]);
+    expect(parseStops(`\uFEFF${head}\r\n${rows.join('\r\n')}\r\n`)).toEqual([['Lugano, Centro', 46.00598, 8.95245]]);
     expect(() => parseStops('Nome,E,N\nLugano,1,2')).toThrow(/CSV column missing/);
   });
 });
