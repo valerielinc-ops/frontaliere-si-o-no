@@ -24,6 +24,7 @@ export function formatPensionCopy(copy, { year, federal }) {
     avsMin: federal.avs.minMonthlyCHF,
     avsMax: federal.avs.maxMonthlyCHF,
     avsCouple: federal.avs.maxMonthlyCHF * 1.5,
+    avsMax30Years: Math.round((federal.avs.maxMonthlyCHF * 30) / federal.avs.fullContributionYears),
     lppEntry: federal.lpp.entryThresholdCHF,
     lppDeduction: federal.lpp.coordinationDeductionCHF,
     lppMax: federal.lpp.maxInsuredSalaryCHF,

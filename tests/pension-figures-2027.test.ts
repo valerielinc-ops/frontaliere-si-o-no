@@ -16,10 +16,10 @@ afterEach(() => {
 
 describe('UTC rollover of the official AVS, LPP and pillar 3a figures', () => {
   it.each([
-    ['2026-12-31T23:59:59Z', 2026, 1260, 2520, 22680, 26460, 7258, 36288, 53390],
-    ['2027-01-01T00:00:00Z', 2027, 1280, 2560, 23040, 26880, 7373, 36864, 52970],
+    ['2026-12-31T23:59:59Z', 2026, 1260, 2520, 22680, 26460, 7258, 36288, 53390, '1.718'],
+    ['2027-01-01T00:00:00Z', 2027, 1280, 2560, 23040, 26880, 7373, 36864, 52970, '1.745'],
   ] as const)('uses the edition in force at %s across the calculator, copy and metadata', async (
-    clock, year, avsMin, avsMax, lppEntry, lppDeduction, pillar3a, pillar3aWithoutLpp, coordinatedSalary,
+    clock, year, avsMin, avsMax, lppEntry, lppDeduction, pillar3a, pillar3aWithoutLpp, coordinatedSalary, avsMax30Years,
   ) => {
     vi.useFakeTimers({ now: new Date(clock), toFake: ['Date'] });
     vi.resetModules();
@@ -46,6 +46,10 @@ describe('UTC rollover of the official AVS, LPP and pillar 3a figures', () => {
     const withoutLpp = calculateSimulation({ ...simulationInputs, lppRate25_34: 0 });
     expect(withLpp.itResident.socialContributions - withoutLpp.itResident.socialContributions)
       .toBeCloseTo(coordinatedSalary * DEFAULT_INPUTS.lppRate25_34);
+
+    for (const text of [metadata.pension.description, metadata.pension.ogDescription]) {
+      expect(text).toContain(`Con 30 anni di contributi la rendita AVS è al massimo ${avsMax30Years} CHF/mese`);
+    }
 
     const { title, description, ogDescription, structuredData } = metadata.pillar3;
     for (const text of [title, description, ogDescription]) expect(text).toContain(String(year));
