@@ -74,9 +74,9 @@ export const FAQ_permessi: ReadonlyArray<FaqHubEntry> = [
     },
     sources: [
       'https://www.fedlex.admin.ch/eli/oc/2023/410/it',
-      'https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html',
-      'https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht_eu_efta/ausweis_g__grenzgaengerbewilligung.html',
-      'https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta.html',
+      'https://www.sem.admin.ch/en/g-eu-efta-permit-cross-border-commuters',
+      'https://www.sem.admin.ch/en/permit-g-cross-border-commuter-permit',
+      'https://www.sem.admin.ch/it/permesso-g-ue-aels-per-frontalieri',
     ],
   },
   {
