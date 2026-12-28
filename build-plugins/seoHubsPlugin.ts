@@ -3118,12 +3118,14 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
 
     let items: Array<{ href: string; label: string; logo?: string | null; jobCount?: number; emoji?: string; excerpt?: string }> = [];
     let pageSize = 100;
+    let archiveInventoryTotal: number | undefined;
 
     if (hubKey === 'jobs') {
       pageSize = JOBS_PAGE_SIZE;
       const archiveItems = emittedJobArchiveItems(
         fs, np, distDir, jobSlugs, jobPerLocale, locale, INSPECT_FOREIGN_JOB_LOCALES, currentJobCantons,
       );
+      archiveInventoryTotal = archiveItems.length;
       const unnamedItems: typeof items = [];
       const unnamedLabel = {
         it: 'Annuncio senza titolo',
@@ -3199,21 +3201,14 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
       }
     }
 
-    const total = items.length;
-    const totalPages = Math.max(1, Math.ceil(total / pageSize));
-    // Keep the large non-IT job archive cap. Company directories are a
-    // separate inventory: truncating them to page 1 made valid company
-    // page-N URLs 404 and hid their remaining records. Emit their real
-    // pages in every locale; navigation must use the same emission policy.
-    // Page-1 hreflang remains reciprocal; page-N entries self-reference
-    // their actual locale (buildHtml emits no page-N head alternates).
-    const emitNonItPageN = hubKey === 'companies' || hubKey === 'sectors';
-    const renderTotalPages = locale === 'it' || emitNonItPageN ? totalPages : 1;
+    // Archive totals count all linkable detail pages, including those beyond
+    // the translated job archives' existing one-page publishing cap.
+    const total = archiveInventoryTotal ?? items.length;
+    const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
     for (let page = 1; page <= totalPages; page++) {
-      if (page > 1 && locale !== 'it' && !emitNonItPageN) continue;
       const slice = items.slice((page - 1) * pageSize, page * pageSize);
       const html = buildHtml({
-        locale, hubKey, basePath, page, totalPages: renderTotalPages,
+        locale, hubKey, basePath, page, totalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
         activeJobs: hubKey === 'jobs' ? activeJobsByLocale[locale] : undefined,
       });
@@ -3251,7 +3246,7 @@ export function emitSeoHubs(args: EmitArgs): { pagesEmitted: number; sitemapEntr
 
     // Emit matching range indexes wherever this family emits archive pages.
     // Article archives use a separate core and never reach this function.
-    if ((locale === 'it' || emitNonItPageN) && totalPages > PAGINATION_INDEX_THRESHOLD) {
+    if (totalPages > PAGINATION_INDEX_THRESHOLD) {
       const parentPath = basePath.replace(/[^/]+\/$/, '');
       const parentLabel = hubKey === 'companies'
         ? SECTION_LABEL[locale].companies

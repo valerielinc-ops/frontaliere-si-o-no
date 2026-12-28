@@ -105,6 +105,7 @@ describe('SEO job archive detail links', () => {
       expect(second).toBe(archiveHtml(reorderedOutput, `${base}page-2/`));
       expect(first).toMatch(new RegExp(`<h1[^>]*>${copy[locale][0]}</h1>`));
       expect(first).toContain(copy[locale][1]);
+      expect(first).toContain(`"numberOfItems":${slugs.length}`);
 
       if (locale === 'it') {
         expect(detailLinks(first)).toEqual(namedSlugs.map((slug) => detailPath(locale, slug)));
@@ -117,6 +118,8 @@ describe('SEO job archive detail links', () => {
           .map((slug) => detailPath(locale, slug)));
         expect(first).toContain(copy[locale][2]);
         expect(second).toBeUndefined();
+        expect(first).not.toContain('rel="next"');
+        expect(first).not.toContain(`${base}page-2/`);
       }
     }
 
