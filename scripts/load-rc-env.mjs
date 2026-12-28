@@ -1015,9 +1015,12 @@ async function fetchTemplateViaRest(namespace = 'firebase') {
 // ─── Main ────────────────────────────────────────────────────────────────
 
 function parseArgs(argv) {
-  if (!argv.length) return { onlyEnvKeys: null };
+  if (!argv.length) return { onlyEnvKeys: null, emitAstraRemoteConfigReady: false };
+  if (argv.length === 1 && argv[0] === '--for-astra-road-events') {
+    return { onlyEnvKeys: null, emitAstraRemoteConfigReady: true };
+  }
   if (argv.length !== 1 || !argv[0].startsWith('--only-env=')) {
-    throw new Error('usage: load-rc-env.mjs [--only-env=ENV_KEY,ENV_KEY]');
+    throw new Error('usage: load-rc-env.mjs [--only-env=ENV_KEY,ENV_KEY | --for-astra-road-events]');
   }
   const raw = argv[0].slice('--only-env='.length);
   const names = raw.split(',').map((name) => name.trim()).filter(Boolean);
@@ -1031,7 +1034,7 @@ function parseArgs(argv) {
   if (!names.length || names.some((name) => !/^[A-Z][A-Z0-9_]*$/u.test(name) || !mappedEnvKeys.has(name))) {
     throw new Error('`--only-env` must list known uppercase environment keys');
   }
-  return { onlyEnvKeys: new Set(names) };
+  return { onlyEnvKeys: new Set(names), emitAstraRemoteConfigReady: false };
 }
 
 async function fetchScopedServerTemplate() {
@@ -1087,7 +1090,14 @@ async function loadOvertureServerFlag() {
   appendFileSync(envFile, `${OVERTURE_SERVER_RC_KEY}=${enabled}\n`);
 }
 
-async function main({ onlyEnvKeys = null } = {}) {
+async function appendAstraRemoteConfigReady(value) {
+  const envFile = process.env.GITHUB_ENV;
+  if (!envFile) return;
+  const { appendFileSync } = await import('node:fs');
+  appendFileSync(envFile, `ASTRA_REMOTE_CONFIG_READY=${value}\n`);
+}
+
+async function main({ onlyEnvKeys = null, emitAstraRemoteConfigReady = false } = {}) {
   if (onlyEnvKeys?.has(OVERTURE_SERVER_RC_KEY)) return loadOvertureServerFlag();
   if (onlyEnvKeys?.has(PLACES_SERVER_RC_KEY)) return loadPlacesServerKey();
   const isCI = !!process.env.GITHUB_ENV;
@@ -1097,7 +1107,9 @@ async function main({ onlyEnvKeys = null } = {}) {
   if (!federatedAccessToken && !process.env.GOOGLE_APPLICATION_CREDENTIALS) {
     console.warn('⚠️  GOOGLE_APPLICATION_CREDENTIALS not set — skipping RC secret loading.');
     console.warn('   Secrets must come from environment variables or GH Secrets.');
-    process.exit(0);
+    if (emitAstraRemoteConfigReady) await appendAstraRemoteConfigReady('false');
+    else process.exit(0);
+    return;
   }
 
   // 2. Init Firebase Admin (absent on no-install fast paths — see step 3)
@@ -1139,11 +1151,15 @@ async function main({ onlyEnvKeys = null } = {}) {
       } catch (restErr) {
         console.warn(`   REST fallback also failed: ${restErr.message}`);
         console.warn('   Falling back to environment variables / GH Secrets.');
-        process.exit(0);
+        if (emitAstraRemoteConfigReady) await appendAstraRemoteConfigReady('false');
+        else process.exit(0);
+        return;
       }
     } else {
       console.warn('   Falling back to environment variables / GH Secrets.');
-      process.exit(0);
+      if (emitAstraRemoteConfigReady) await appendAstraRemoteConfigReady('false');
+      else process.exit(0);
+      return;
     }
   }
 
@@ -1218,8 +1234,9 @@ async function main({ onlyEnvKeys = null } = {}) {
   if (isCI) {
     const { appendFileSync } = await import('node:fs');
     const envFile = process.env.GITHUB_ENV;
-    const exported = [...lines, 'ASTRA_REMOTE_CONFIG_READY=true'];
-    appendFileSync(envFile, exported.join('\n') + '\n');
+    const exported = [...lines];
+    if (emitAstraRemoteConfigReady) exported.push('ASTRA_REMOTE_CONFIG_READY=true');
+    if (exported.length > 0) appendFileSync(envFile, exported.join('\n') + '\n');
   } else if (!isCI) {
     // Print to stdout for eval
     for (const line of lines) {
@@ -1252,10 +1269,9 @@ if (directInvocation) {
     main(options).catch(async (err) => {
       console.warn(`⚠️  load-rc-env failed: ${err?.message || 'Unknown error'}`);
       console.warn('   Falling back to environment variables / GH Secrets.');
-      if (process.env.GITHUB_ENV) {
+      if (options?.emitAstraRemoteConfigReady && process.env.GITHUB_ENV) {
         try {
-          const { appendFileSync } = await import('node:fs');
-          appendFileSync(process.env.GITHUB_ENV, 'ASTRA_REMOTE_CONFIG_READY=false\n');
+          await appendAstraRemoteConfigReady('false');
         } catch {
           // The collector treats an absent readiness marker as fail-closed in CI.
         }

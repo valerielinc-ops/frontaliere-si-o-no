@@ -66,7 +66,7 @@ jobs:
       - name: Load secrets from Remote Config
         id: load-remote-config
         continue-on-error: true
-        run: node scripts/load-rc-env.mjs
+        run: node scripts/load-rc-env.mjs --for-astra-road-events
 
       - name: Collect road events
         run: node scripts/collect-road-events.mjs

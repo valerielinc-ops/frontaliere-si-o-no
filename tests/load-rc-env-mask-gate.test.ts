@@ -156,12 +156,20 @@ globalThis.fetch = async (url) => {
 };
 `);
       const githubEnv = path.join(dir, 'github-env');
-      const run = spawnSync(process.execPath, ['--import', pathToFileURL(preload).href, path.join(dir, 'scripts', 'load-rc-env.mjs')], {
+      const runLoader = (args: string[], envFile: string) => spawnSync(process.execPath, [
+        '--import', pathToFileURL(preload).href, path.join(dir, 'scripts', 'load-rc-env.mjs'), ...args,
+      ], {
         encoding: 'utf8',
         timeout: 60_000,
         // Built from scratch: a variable already set would win over the Remote Config value.
-        env: { PATH: `${path.dirname(process.execPath)}:/usr/bin:/bin`, GITHUB_ENV: githubEnv, GOOGLE_APPLICATION_CREDENTIALS: credentials },
+        env: {
+          PATH: `${path.dirname(process.execPath)}:/usr/bin:/bin`,
+          GITHUB_ACTIONS: 'true',
+          GITHUB_ENV: envFile,
+          GOOGLE_APPLICATION_CREDENTIALS: credentials,
+        },
       });
+      const run = runLoader([], githubEnv);
       expect(run.status, run.stdout + run.stderr).toBe(0);
       // The premise of this test: the Admin SDK was not found, so the faked `fetch` served the template.
       expect(run.stderr).toContain('using the dependency-free REST path');
@@ -177,6 +185,61 @@ globalThis.fetch = async (url) => {
         'NEWSLETTER_AC_SCHEME=legacy',
         `RESEND_API_KEY=${SECRET}`,
       ]);
+
+      const astraEnv = path.join(dir, 'github-env-astra');
+      const astraRun = runLoader(['--for-astra-road-events'], astraEnv);
+      expect(astraRun.status, astraRun.stdout + astraRun.stderr).toBe(0);
+      expect(fs.readFileSync(astraEnv, 'utf8').trim().split('\n').sort()).toEqual([
+        'ASSISTED_APPLICATION_DOCX_INPLACE=on',
+        'ASSISTED_APPLICATION_DOSSIER_MODE=single',
+        'ASSISTED_APPLICATION_PDF_RENDERER=legacy',
+        'ASTRA_REMOTE_CONFIG_READY=true',
+        'NEWSLETTER_AC_SCHEME=legacy',
+        `RESEND_API_KEY=${SECRET}`,
+      ]);
+
+      const ambiguousEnv = path.join(dir, 'github-env-ambiguous');
+      const ambiguousRun = runLoader(['--for-astra-road-events', '--only-env=RESEND_API_KEY'], ambiguousEnv);
+      expect(ambiguousRun.status).not.toBe(0);
+      expect(fs.existsSync(ambiguousEnv)).toBe(false);
+      const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'collect-road-events.yml'), 'utf8');
+      expect(workflow).toContain('run: node scripts/load-rc-env.mjs --for-astra-road-events');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('writes false readiness only for the explicit ASTRA caller when the RC read fails', () => {
+    const dir = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'load-rc-env-astra-failure-'));
+    try {
+      for (const file of scanImportClosure({ entries: ['scripts/load-rc-env.mjs'] }).files) {
+        fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+        fs.copyFileSync(path.join(ROOT, file), path.join(dir, file));
+      }
+      const preload = path.join(dir, 'failed-fetch.mjs');
+      fs.writeFileSync(preload, `globalThis.fetch = async () => new Response('{}', { status: 400 });\n`);
+      const loader = path.join(dir, 'scripts', 'load-rc-env.mjs');
+      const runLoader = (args: string[], envFile: string) => spawnSync(process.execPath, [
+        '--import', pathToFileURL(preload).href, loader, ...args,
+      ], {
+        encoding: 'utf8',
+        timeout: 60_000,
+        env: {
+          PATH: `${path.dirname(process.execPath)}:/usr/bin:/bin`,
+          GITHUB_ACTIONS: 'true',
+          GITHUB_ENV: envFile,
+          REMOTE_CONFIG_ACCESS_TOKEN: 'synthetic-token',
+          REMOTE_CONFIG_PROJECT_ID: 'test-project',
+        },
+      });
+
+      const genericEnv = path.join(dir, 'generic-env');
+      expect(runLoader([], genericEnv).status).toBe(0);
+      expect(fs.existsSync(genericEnv)).toBe(false);
+
+      const astraEnv = path.join(dir, 'astra-env');
+      expect(runLoader(['--for-astra-road-events'], astraEnv).status).toBe(0);
+      expect(fs.readFileSync(astraEnv, 'utf8')).toBe('ASTRA_REMOTE_CONFIG_READY=false\n');
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
@@ -213,6 +276,7 @@ describe('social credentials scoped by namespace', () => {
       expect(content).toContain('SERVER_YOUTUBE_UPLOAD_CHECKPOINT_KEY=server-checkpoint-fixture');
       expect(content).not.toContain('client-wrong');
       expect(content).not.toContain('conditional-value');
+      expect(content).not.toContain('ASTRA_REMOTE_CONFIG_READY');
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

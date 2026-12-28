@@ -183,12 +183,13 @@ describe('ASTRA shadow on the canton collector full', () => {
     xml: string,
     enabled: string | undefined,
     expectedExit = 0,
-    functionEnabled = false,
+    functionEnabled: boolean | null = false,
     rcReady = true,
   ) {
     vi.resetModules();
     vi.stubEnv(flag, enabled);
-    vi.stubEnv('ASTRA_ROAD_EVENTS_FUNCTION_ENABLED', functionEnabled ? 'true' : 'false');
+    if (functionEnabled === null) delete process.env.ASTRA_ROAD_EVENTS_FUNCTION_ENABLED;
+    else vi.stubEnv('ASTRA_ROAD_EVENTS_FUNCTION_ENABLED', functionEnabled ? 'true' : 'false');
     vi.stubEnv('ASTRA_REMOTE_CONFIG_READY', rcReady ? 'true' : 'false');
     vi.stubEnv('GITHUB_ACTIONS', 'true');
     vi.stubEnv('OPENTRANSPORTDATA_ASTRA_SITUATION_TOKEN', 'synthetic-only');
@@ -247,7 +248,7 @@ describe('ASTRA shadow on the canton collector full', () => {
     try {
       await expect(import('../scripts/collect-road-events.mjs')).rejects.toBe(done);
       expect(exit).toHaveBeenCalledWith(expectedExit);
-      const shouldPull = !functionEnabled && rcReady;
+      const shouldPull = functionEnabled !== true && rcReady;
       expect(reserve).toHaveBeenCalledTimes(shouldPull ? 1 : 0);
       if (shouldPull) {
         expect(reserve).toHaveBeenCalledExactlyOnceWith('opentransportdata', 'traffic-situations');
@@ -288,6 +289,14 @@ describe('ASTRA shadow on the canton collector full', () => {
     expect(bad.outputs).toEqual([]);
     expect(bad.requests).toEqual(off.requests);
     expect(bad.shadow).toEqual([]);
+  });
+
+  it('keeps the legacy ASTRA writer when the Function flag is absent', async () => {
+    const xml = document(situation('test-only-private-id', record('1', { title: 'Lavori Chiasso' })));
+    const absent = await collect(xml, undefined, 0, null);
+    expect(absent.requests.filter(([, method]) => method === 'POST')).toHaveLength(1);
+    expect(absent.outputs.map(([path]) => path.match(/(?:public\/)?data\/road-events\.json$/u)?.[0]))
+      .toEqual(['data/road-events.json', 'public/data/road-events.json']);
   });
 
   it('switches the legacy collector to the private Function snapshot without dropping canton source collection', async () => {
